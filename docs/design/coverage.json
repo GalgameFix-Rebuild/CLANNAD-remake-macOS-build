@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "integrity_ok": true,
+  "full_faithfulness_ready": false,
+  "scripts": {
+    "source_files": 239,
+    "source_extensions": {
+      ".inc": 11,
+      ".ss": 228
+    },
+    "compiler_version": "0.5.8",
+    "const_profile": 0,
+    "compiler_status": {
+      "preprocessor_definitions": 11,
+      "typed_ast": 227,
+      "syntax_ast_unbound": 1
+    },
+    "counts": {
+      "lines": 314390,
+      "bytes": 11498163,
+      "labels": 1033,
+      "definitions": 1985,
+      "raw_calls": 311101,
+      "expanded_calls": 704860,
+      "expanded_control_flow": 311878,
+      "resource_references": 173833,
+      "diagnostics": 5
+    },
+    "failed_frontends": [
+      {
+        "file": "_system_language.ss",
+        "status": "syntax_ast_unbound",
+        "diagnostics": [
+          {
+            "path": "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/scripts/source/_system_language.ss",
+            "line": 223,
+            "message": "TNMSERR_MA_ELEMENT_UNKNOWN (keylist.clear)",
+            "severity": 1,
+            "code": "MA"
+          }
+        ],
+        "unbound_elements": 217,
+        "compatibility_probe": {
+          "unknown_element": "keylist.clear",
+          "profiles_declaring_exact_element": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "probe": {
+            "const_profile": 2,
+            "typed_ast": true,
+            "diagnostics": []
+          },
+          "boundary": "A successful alternate table binds this source statically; it does not identify the original engine profile or prove runtime behavior."
+        }
+      }
+    ],
+    "transfer_observations": {
+      "resolved": 1778
+    },
+    "diagnostics": [
+      {
+        "file": "_CL_forCLANNAD.inc",
+        "code": "RAW_UNMATCHED_OPEN",
+        "severity": "warning",
+        "line": 834,
+        "token": "{",
+        "boundary": "Raw macros may introduce or consume delimiters during expansion."
+      },
+      {
+        "file": "_CL_forCLANNAD.inc",
+        "code": "RAW_UNMATCHED_OPEN",
+        "severity": "warning",
+        "line": 837,
+        "token": "{",
+        "boundary": "Raw macros may introduce or consume delimiters during expansion."
+      },
+      {
+        "file": "_CL_forCLANNAD.inc",
+        "code": "RAW_UNMATCHED_OPEN",
+        "severity": "warning",
+        "line": 839,
+        "token": "{",
+        "boundary": "Raw macros may introduce or consume delimiters during expansion."
+      },
+      {
+        "file": "_CL_forCLANNAD.inc",
+        "code": "RAW_UNMATCHED_OPEN",
+        "severity": "warning",
+        "line": 842,
+        "token": "{",
+        "boundary": "Raw macros may introduce or consume delimiters during expansion."
+      },
+      {
+        "file": "_system_language.ss",
+        "code": "COMPILER_MA",
+        "severity": "error",
+        "line": 223,
+        "message": "TNMSERR_MA_ELEMENT_UNKNOWN (keylist.clear)"
+      }
+    ],
+    "bound_element_bindings": 605
+  },
+  "text": {
+    "localization_tables": 23,
+    "global_id_entries": 107178,
+    "literal_source_message_calls": 101411,
+    "distinct_source_text_ids": 101410,
+    "nonliteral_message_calls": [],
+    "missing_texts": [],
+    "raw_voice_calls": 42752,
+    "noncall_macro_parameter_references": {
+      "@koe": 2
+    },
+    "boundary": "Templates and source callsites only; branch conditions, name substitutions and voice pairing remain runtime concerns."
+  },
+  "gan": {
+    "animation_count": 38,
+    "set_count": 299,
+    "frame_count": 19954,
+    "verification": {
+      "animation_count": 38,
+      "set_count": 299,
+      "frame_count": 19954,
+      "saved_analysis_reports_verified": 38,
+      "all_source_bytes_round_trip": true,
+      "siglus_ssu_every_frame_cross_check": true,
+      "unresolved_default_image_resources": [
+        "mn_sla_xd00"
+      ],
+      "patterns_not_in_default_image": {
+        "stmcmb01": [
+          65,
+          66,
+          67,
+          68,
+          69
+        ]
+      }
+    }
+  },
+  "opening_sample": {
+    "messages": 85,
+    "events": 150,
+    "unclassified_visual_source_lines": 0,
+    "original_runtime_comparison_complete": false
+  },
+  "verification_plan": {
+    "source": "docs/design/verification-plan.md",
+    "sha256": "0e80a7061c3b88d54bea109783b920b5731bfe935fb4c2d2700565fbcaa7db73",
+    "planned_cases": 44,
+    "runtime_results_collected_by_this_tool": false
+  },
+  "pending_gates": [
+    "Compiler profile compatibility and the one unbound source file",
+    "Dynamic control-flow and state-dependent resource evaluation",
+    "Full engine command semantics, including async property events and non-crossfade wipes",
+    "TCC decoding, weather attribution and exact compositing",
+    "Audio loop units, input priority, persistence and rollback merge rules",
+    "Original-engine observation cases in docs/design/verification-plan.md",
+    "16:9 per-resource adaptation specifications and full runtime VM implementation"
+  ],
+  "source_model_fingerprint": "7d3015c2acd2a393c5648d6a53d6585a465dab9d4433bb2944d68786c528c4d8",
+  "resources": {
+    "counts": {
+      "g00": 2367,
+      "image_files": 4101,
+      "gan": 38,
+      "gan_sets": 299,
+      "gan_frames": 19954,
+      "bgm": 51,
+      "voice_archives": 191,
+      "voice": 42729,
+      "sfx": 56,
+      "movie": 3,
+      "dbs": 27,
+      "cgm": 1,
+      "tcc": 1,
+      "script_sources": 239,
+      "compiled_scenes": 228
+    },
+    "reference_resolution_counts": {
+      "casefold": 21017,
+      "dynamic": 166,
+      "exact": 51765,
+      "macro_alias": 1882,
+      "missing": 14
+    },
+    "missing_literals": 14,
+    "dynamic_expressions": 166,
+    "verification": {
+      "expected_counts_match": true,
+      "source_hashes_match": true,
+      "content_mode": "full_rehash_and_png_validation",
+      "computed_hashes_this_run": 54373,
+      "voice_payloads_byte_identical_to_ovk": 42729,
+      "note": "Voice table IDs and archive bounds are verified in both modes. Strict mode also compares every OGG payload to its original OVK entry.",
+      "semantic_sha256": "ca0587a1132864f0d1fb5d0f45c5b8473240340631756db114b2db191a1dfd46",
+      "semantic_digest_keys": [
+        "source_package",
+        "counts",
+        "resources",
+        "source_documents",
+        "resource_alias_definitions",
+        "references",
+        "dependencies"
+      ]
+    }
+  }
+}

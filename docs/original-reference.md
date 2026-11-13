@@ -23,6 +23,7 @@
 | 原引擎配置，仅作开发参考 | `reference/original/config/Gameexe.ini` |
 | CG 鉴赏表分析及保留的 TCC 二进制 | `reference/original/config/support/` |
 | 提取报告和对照验证 | `reference/original/extraction-report.json`、`catalog/dialogue-validation.json` |
+| 全量展开剧本、调用图、资源依赖及完整性报告 | `reference/model/`，见 [设计底稿入口](design/README.md) |
 
 有全局文本编号的数据库按列号读取：`0` 日文、`2` 简体中文、`50` 原始说话人、`500` 文本编号。不同表的列顺序不同；工具不按固定列位置猜测。没有全局编号的姓名翻译表另存为 `catalog/name-translations.json`。原有姓名变量与控制标记保留，未擅自替换成固定称呼。
 
