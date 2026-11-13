@@ -1,0 +1,30 @@
+# 开场演出解析验证样本
+
+基线 Git 提交为 `aaec418`。本样本用于验证全量分析所需的数据结构，当前项目重点已转向全量剧本、演出和设计基准；此处不代表完整原游戏已恢复。
+
+`tools/parse_opening_direction.py` 从原始标签区段、跨场景调用及宏定义生成 `assets/direction/opening.json`：150个顺序事件、85句台词、10次转场、7组并行演出、13次语音、3次音乐播放、2次异步淡出、7次等待及8项窗口操作。12项姓名/日期/标题/成就元数据保留为明确的范围外项。调用和返回已内联，同时保留审计标记。
+
+`tools/parse_gan.py` 导出38文件、299集合、19,954帧到 `assets/direction/animations.json`，包含原坐标、原字段、字节重建及独立工具逐帧校验记录。原图资源不足或模板绑定存在疑问的开场外项保留诊断。
+
+已确认并用于验证样本的行为：
+
+- 转场编号0为500ms、4为2000ms，以 `_system_adv.ss` 中的实际赋值为准。
+- `MFADE` 是异步音乐停止包络，与后置WAIT共用时钟。
+- `TIMEWAIT_KEY` 结束等待时不推进其他并行任务的时钟；转场跳过只完成当前转场。原版全局SKIP开关和原生key_skip的合并规则仍需运行核对。
+- 署名各对象按源位置、各自GAN起点、逐帧TR及坐标独立运行，保留对象分组复用和PSC_END清除规则。
+- 天空由PSC6驱动，保留原长图纵向运动、文字层、阳光与光晕层；没有执行被注释的BG080换图语句。
+- 窗口开闭和临时400ms动画设置进入状态；暂停冻结演出及音频，保存恢复包含等待、动画、包络和音乐位置。
+
+新图和原图的几何/视觉适配仍有明确限制：天空两种原图块映射为同一张重绘图，采用cover/overscan保留云朵比例；阳光、光晕、署名线条和文字由新渲染器重画，保留时序与加算方式，形状并未逐像素核对；窗口动画mode保留，当前用透明度开闭实现，原生具体曲线/形态待对照。完整原版音频循环点、收集标志副作用和全部引擎primitive也不是本样本的完成项。
+
+```bash
+python3 tools/parse_opening_direction.py
+python3 -m unittest discover -s tools -p 'test_parse_opening_direction.py' -v
+.build-deps/media-venv/bin/python tools/parse_gan.py --verify-ssu
+bash tools/build.sh test --locked --all-targets
+bash tools/build.sh build --locked
+./启动重制原型.sh --x11 --smoke-test
+./启动重制原型.sh --wayland --smoke-test
+```
+
+后续完整设计依据 [重制设计基准](design/reconstruction.md) 和 [原系统审计](design/original-engine.md)。

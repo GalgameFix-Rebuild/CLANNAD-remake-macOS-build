@@ -8,6 +8,7 @@ pub enum Scene {
     #[default]
     Hill,
     Black,
+    White,
     Snow,
     Road,
     Gate,
@@ -94,6 +95,12 @@ pub struct Snapshot {
     pub story_id: String,
     pub node_id: String,
     pub history: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub direction: Option<crate::direction::PlaybackSnapshot>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub direction_history: Vec<crate::direction::PlaybackSnapshot>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub direction_pending: Option<crate::direction::PlaybackSnapshot>,
 }
 
 pub struct Engine {
@@ -169,6 +176,13 @@ impl Engine {
         Ok(())
     }
 
+    pub fn visit(&mut self, target: &str) -> Result<()> {
+        if self.node().id == target {
+            return Ok(());
+        }
+        self.go(target)
+    }
+
     /// False means a choice or the end was reached; advancing never skips a choice.
     pub fn advance(&mut self) -> bool {
         if !self.node().choices.is_empty() {
@@ -214,6 +228,9 @@ impl Engine {
             story_id: self.story.id.clone(),
             node_id: self.node().id.clone(),
             history: self.history.clone(),
+            direction: None,
+            direction_history: Vec::new(),
+            direction_pending: None,
         }
     }
 

@@ -54,7 +54,7 @@ impl App {
         }
         match self.stage {
             0 => {
-                self.ui.perform(Action::Start(false));
+                self.ui.perform(Action::Jump("prologue.1000160".into()));
                 assert_eq!(self.ui.engine.node().scene, Scene::Snow);
             }
             1 => {

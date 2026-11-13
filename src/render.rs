@@ -15,7 +15,7 @@ pub type Rect = [f32; 4];
 
 pub fn scene_texture(scene: Scene) -> usize {
     match scene {
-        Scene::Black => 0,
+        Scene::Black | Scene::White => 0,
         Scene::Hill => 1,
         Scene::Snow => 2,
         Scene::Road => 3,
@@ -32,6 +32,8 @@ pub struct Quad {
     pub texture: usize,
     pub tint: [f32; 4],
     pub bottom_tint: [f32; 4],
+    pub additive: bool,
+    pub shape: f32,
 }
 pub struct Text {
     pub id: String,
@@ -52,6 +54,8 @@ impl Frame {
             texture: 0,
             tint,
             bottom_tint: tint,
+            additive: false,
+            shape: 0.,
         });
     }
     pub fn image(&mut self, rect: Rect, texture: usize, alpha: f32) {
@@ -60,6 +64,8 @@ impl Frame {
             texture,
             tint: [1., 1., 1., alpha],
             bottom_tint: [1., 1., 1., alpha],
+            additive: false,
+            shape: 0.,
         });
     }
     pub fn vertical_gradient(&mut self, rect: Rect, top: [f32; 4], bottom: [f32; 4]) {
@@ -68,6 +74,18 @@ impl Frame {
             texture: 0,
             tint: top,
             bottom_tint: bottom,
+            additive: false,
+            shape: 0.,
+        });
+    }
+    pub fn glow(&mut self, rect: Rect, tint: [f32; 4], ring: bool) {
+        self.quads.push(Quad {
+            rect,
+            texture: 0,
+            tint,
+            bottom_tint: tint,
+            additive: true,
+            shape: if ring { 2. } else { 1. },
         });
     }
     pub fn text(
@@ -93,6 +111,7 @@ struct Vertex {
     position: [f32; 2],
     uv: [f32; 2],
     color: [f32; 4],
+    shape: f32,
 }
 struct CachedText {
     buffer: Buffer,
@@ -109,6 +128,7 @@ pub struct Renderer {
     queue: wgpu::Queue,
     config: wgpu::SurfaceConfiguration,
     pipeline: wgpu::RenderPipeline,
+    additive_pipeline: wgpu::RenderPipeline,
     textures: Vec<wgpu::BindGroup>,
     vertices: wgpu::Buffer,
     capacity: usize,
@@ -148,38 +168,74 @@ impl Renderer {
             label: Some("new 2D scene shader"),
             source: wgpu::ShaderSource::Wgsl(include_str!("scene.wgsl").into()),
         });
-        const ATTRS: [wgpu::VertexAttribute; 3] =
-            wgpu::vertex_attr_array![0=>Float32x2,1=>Float32x2,2=>Float32x4];
-        let pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
-            label: Some("new visual novel compositor"),
-            layout: None,
-            vertex: wgpu::VertexState {
-                module: &shader,
-                entry_point: Some("vertex_main"),
-                compilation_options: Default::default(),
-                buffers: &[Some(wgpu::VertexBufferLayout {
-                    array_stride: std::mem::size_of::<Vertex>() as u64,
-                    step_mode: wgpu::VertexStepMode::Vertex,
-                    attributes: &ATTRS,
-                })],
-            },
-            primitive: Default::default(),
-            depth_stencil: None,
-            multisample: Default::default(),
-            fragment: Some(wgpu::FragmentState {
-                module: &shader,
-                entry_point: Some("fragment_main"),
-                compilation_options: Default::default(),
-                targets: &[Some(wgpu::ColorTargetState {
-                    format: config.format,
-                    blend: Some(wgpu::BlendState::ALPHA_BLENDING),
-                    write_mask: wgpu::ColorWrites::ALL,
-                })],
-            }),
-            multiview_mask: None,
-            cache: None,
+        const ATTRS: [wgpu::VertexAttribute; 4] =
+            wgpu::vertex_attr_array![0=>Float32x2,1=>Float32x2,2=>Float32x4,3=>Float32];
+        let layout = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
+            label: Some("shared scene textures"),
+            entries: &[
+                wgpu::BindGroupLayoutEntry {
+                    binding: 0,
+                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    ty: wgpu::BindingType::Texture {
+                        sample_type: wgpu::TextureSampleType::Float { filterable: true },
+                        view_dimension: wgpu::TextureViewDimension::D2,
+                        multisampled: false,
+                    },
+                    count: None,
+                },
+                wgpu::BindGroupLayoutEntry {
+                    binding: 1,
+                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    ty: wgpu::BindingType::Sampler(wgpu::SamplerBindingType::Filtering),
+                    count: None,
+                },
+            ],
         });
-        let layout = pipeline.get_bind_group_layout(0);
+        let pipeline_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
+            label: Some("scene pipeline layout"),
+            bind_group_layouts: &[Some(&layout)],
+            immediate_size: 0,
+        });
+        let make_pipeline = |blend| {
+            device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+                label: Some("new visual novel compositor"),
+                layout: Some(&pipeline_layout),
+                vertex: wgpu::VertexState {
+                    module: &shader,
+                    entry_point: Some("vertex_main"),
+                    compilation_options: Default::default(),
+                    buffers: &[Some(wgpu::VertexBufferLayout {
+                        array_stride: std::mem::size_of::<Vertex>() as u64,
+                        step_mode: wgpu::VertexStepMode::Vertex,
+                        attributes: &ATTRS,
+                    })],
+                },
+                primitive: Default::default(),
+                depth_stencil: None,
+                multisample: Default::default(),
+                fragment: Some(wgpu::FragmentState {
+                    module: &shader,
+                    entry_point: Some("fragment_main"),
+                    compilation_options: Default::default(),
+                    targets: &[Some(wgpu::ColorTargetState {
+                        format: config.format,
+                        blend: Some(blend),
+                        write_mask: wgpu::ColorWrites::ALL,
+                    })],
+                }),
+                multiview_mask: None,
+                cache: None,
+            })
+        };
+        let pipeline = make_pipeline(wgpu::BlendState::ALPHA_BLENDING);
+        let additive_pipeline = make_pipeline(wgpu::BlendState {
+            color: wgpu::BlendComponent {
+                src_factor: wgpu::BlendFactor::SrcAlpha,
+                dst_factor: wgpu::BlendFactor::One,
+                operation: wgpu::BlendOperation::Add,
+            },
+            alpha: wgpu::BlendComponent::OVER,
+        });
         let sampler = device.create_sampler(&wgpu::SamplerDescriptor {
             mag_filter: wgpu::FilterMode::Linear,
             min_filter: wgpu::FilterMode::Linear,
@@ -262,6 +318,7 @@ impl Renderer {
             queue,
             config,
             pipeline,
+            additive_pipeline,
             textures,
             vertices,
             capacity,
@@ -312,6 +369,7 @@ impl Renderer {
                     color: std::array::from_fn(|i| {
                         quad.tint[i] * (1. - v) + quad.bottom_tint[i] * v
                     }),
+                    shape: quad.shape,
                 });
             }
         }
@@ -441,9 +499,19 @@ impl Renderer {
                 })],
                 ..Default::default()
             });
-            pass.set_pipeline(&self.pipeline);
+            pass.set_scissor_rect(
+                ox.max(0.) as u32,
+                oy.max(0.) as u32,
+                (W * scale).floor().max(1.) as u32,
+                (H * scale).floor().max(1.) as u32,
+            );
             pass.set_vertex_buffer(0, self.vertices.slice(..));
             for (i, quad) in frame.quads.iter().enumerate() {
+                pass.set_pipeline(if quad.additive {
+                    &self.additive_pipeline
+                } else {
+                    &self.pipeline
+                });
                 pass.set_bind_group(0, &self.textures[quad.texture], &[]);
                 pass.draw((i as u32 * 6)..(i as u32 * 6 + 6), 0..1);
             }

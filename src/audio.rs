@@ -7,10 +7,10 @@ pub struct Audio {
     music: Option<Player>,
     voice: Option<Player>,
     nature: Option<Player>,
-    effect: Option<Player>,
     theme: &'static str,
     pub music_volume: f32,
     pub voice_volume: f32,
+    music_gain: f32,
 }
 impl Audio {
     pub fn inactive() -> Self {
@@ -19,10 +19,10 @@ impl Audio {
             music: None,
             voice: None,
             nature: None,
-            effect: None,
             theme: "",
             music_volume: 0.28,
             voice_volume: 0.9,
+            music_gain: 1.,
         }
     }
     pub fn new() -> Self {
@@ -54,9 +54,11 @@ impl Audio {
         self.device.is_some()
     }
     pub fn set_theme(&mut self, theme: &'static str) {
-        if self.theme == theme {
-            return;
+        if self.theme != theme {
+            self.restore_music(theme, 0);
         }
+    }
+    pub fn restore_music(&mut self, theme: &'static str, elapsed_ms: u64) {
         self.theme = theme;
         if let Some(nature) = &self.nature {
             if theme == "fantasy" {
@@ -66,19 +68,22 @@ impl Audio {
             }
         }
         if let Some(old) = self.music.take() {
-            old.stop()
+            old.stop();
         }
         let Some(device) = &self.device else { return };
-        let bytes: &'static [u8] = match theme {
-            "fantasy" => include_bytes!("../assets/audio/fantasy.ogg"),
-            "town" => include_bytes!("../assets/audio/town.ogg"),
-            _ => include_bytes!("../assets/audio/nagisa.ogg"),
-        };
-        if let Ok(audio) = Decoder::try_from(Cursor::new(bytes)) {
-            let player = Player::connect_new(device.mixer());
-            player.append(audio.repeat_infinite());
-            player.set_volume(self.music_volume);
-            self.music = Some(player);
+        let bytes = music_bytes(theme);
+        match music_loop(bytes) {
+            Ok((mut source, duration_ms)) => {
+                let position = std::time::Duration::from_millis(elapsed_ms % duration_ms.max(1));
+                if let Err(error) = source.try_seek(position) {
+                    eprintln!("Music restore seek failed: {error}");
+                }
+                let player = Player::connect_new(device.mixer());
+                player.append(source);
+                player.set_volume(self.music_volume * self.music_gain);
+                self.music = Some(player);
+            }
+            Err(error) => eprintln!("Music decode failed: {error}"),
         }
     }
     pub fn play_voice(&mut self, id: Option<&str>) {
@@ -99,27 +104,75 @@ impl Audio {
     pub fn speaking(&self) -> bool {
         self.voice.as_ref().is_some_and(|v| !v.empty())
     }
-    pub fn footstep(&mut self) {
-        let Some(device) = &self.device else { return };
-        if let Ok(audio) = Decoder::try_from(Cursor::new(
-            include_bytes!("../assets/audio/footstep.wav").as_slice(),
-        )) {
-            let player = Player::connect_new(device.mixer());
-            player.append(audio);
-            player.set_volume(0.16);
-            self.effect = Some(player);
+    pub fn stop_music(&mut self) {
+        if let Some(player) = self.music.take() {
+            player.stop();
+        }
+        self.theme = "";
+        if let Some(nature) = &self.nature {
+            nature.pause();
+        }
+    }
+    pub fn set_music_gain(&mut self, gain: f32) {
+        self.music_gain = gain.clamp(0., 1.);
+        if let Some(player) = &self.music {
+            player.set_volume(self.music_volume * self.music_gain);
+        }
+    }
+    pub fn pause(&self) {
+        for player in [&self.music, &self.voice, &self.nature]
+            .into_iter()
+            .flatten()
+        {
+            player.pause();
+        }
+    }
+    pub fn resume(&self) {
+        for player in [&self.music, &self.voice].into_iter().flatten() {
+            player.play();
+        }
+        if self.theme != "fantasy" {
+            if let Some(nature) = &self.nature {
+                nature.play();
+            }
         }
     }
     pub fn set_volumes(&mut self, music: f32, voice: f32) {
         self.music_volume = music;
         self.voice_volume = voice;
         if let Some(player) = &self.music {
-            player.set_volume(music)
+            player.set_volume(music * self.music_gain)
         }
         if let Some(player) = &self.voice {
             player.set_volume(voice)
         }
     }
+}
+
+fn music_bytes(theme: &str) -> &'static [u8] {
+    match theme {
+        "fantasy" => include_bytes!("../assets/audio/fantasy.ogg"),
+        "town" => include_bytes!("../assets/audio/town.ogg"),
+        _ => include_bytes!("../assets/audio/nagisa.ogg"),
+    }
+}
+fn music_loop(
+    bytes: &'static [u8],
+) -> anyhow::Result<(rodio::decoder::LoopedDecoder<Cursor<&'static [u8]>>, u64)> {
+    let finite = Decoder::builder()
+        .with_data(Cursor::new(bytes))
+        .with_byte_len(bytes.len() as u64)
+        .with_seekable(true)
+        .build()?;
+    let duration = finite
+        .total_duration()
+        .ok_or_else(|| anyhow::anyhow!("Missing music duration"))?;
+    let source = Decoder::builder()
+        .with_data(Cursor::new(bytes))
+        .with_byte_len(bytes.len() as u64)
+        .with_seekable(true)
+        .build_looped()?;
+    Ok((source, duration.as_millis() as u64))
 }
 
 #[cfg(test)]
@@ -148,6 +201,26 @@ mod tests {
                     .next()
                     .is_some()
             );
+        }
+    }
+
+    #[test]
+    fn looping_music_supports_real_seek_without_shortening_future_loops() {
+        for theme in ["fantasy", "town", "nagisa"] {
+            let (mut source, duration) = music_loop(music_bytes(theme)).unwrap();
+            assert!(duration > 2000);
+            source
+                .try_seek(std::time::Duration::from_millis(2000))
+                .unwrap();
+            assert!(source.next().is_some());
+            source
+                .try_seek(std::time::Duration::from_millis(duration - 1))
+                .unwrap();
+            for _ in 0..1000 {
+                assert!(source.next().is_some());
+            }
+            source.try_seek(std::time::Duration::ZERO).unwrap();
+            assert!(source.next().is_some());
         }
     }
 }

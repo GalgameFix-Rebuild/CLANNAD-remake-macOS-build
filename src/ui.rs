@@ -3,6 +3,7 @@ use crate::{
     render::{Frame, Rect},
 };
 use clannad_remake::{
+    direction::{AnimationBank, Cue, Director, PlaybackSnapshot},
     persistence,
     story::{Engine, OPENING_SHOTS, Scene},
 };
@@ -73,11 +74,12 @@ pub struct Ui {
     history_offset: usize,
     save_dir: PathBuf,
     toast: Option<(String, Instant)>,
-    displayed_scene: Scene,
-    previous_scene: Scene,
-    scene_started: Instant,
-    current_credit: String,
-    credit_started: Instant,
+    pub director: Director,
+    animations: AnimationBank,
+    last_tick: Instant,
+    direction_history: Vec<PlaybackSnapshot>,
+    departure: Option<PlaybackSnapshot>,
+    submillis_us: u64,
 }
 impl Ui {
     pub fn new(save_dir: PathBuf) -> anyhow::Result<Self> {
@@ -91,6 +93,15 @@ impl Ui {
             }
         }
         let save_dir = save_dir.join(&engine.story.id);
+        let director = Director::embedded()?;
+        director.validate_nodes(
+            &engine
+                .story
+                .nodes
+                .iter()
+                .map(|n| n.id.clone())
+                .collect::<Vec<_>>(),
+        )?;
         Ok(Self {
             engine,
             audio: Audio::inactive(),
@@ -106,11 +117,12 @@ impl Ui {
             history_offset: 0,
             save_dir,
             toast: None,
-            displayed_scene: Scene::Hill,
-            previous_scene: Scene::Hill,
-            scene_started: Instant::now(),
-            current_credit: String::new(),
-            credit_started: Instant::now(),
+            director,
+            animations: AnimationBank::embedded()?,
+            last_tick: Instant::now(),
+            direction_history: Vec::new(),
+            departure: None,
+            submillis_us: 0,
         })
     }
     fn notify(&mut self, text: impl Into<String>) {
@@ -121,43 +133,85 @@ impl Ui {
         self.audio = Audio::new();
         self.audio.set_volumes(volumes.0, volumes.1);
         if self.view == View::Play {
-            self.audio.set_theme(self.engine.node().music.key());
-            self.audio.play_voice(self.engine.node().voice.as_deref());
+            self.sync_audio(true);
         } else {
             self.audio.set_theme("nagisa");
         }
     }
     pub fn complete(&self) -> bool {
-        self.reveal_all
-            || self.line_started.elapsed().as_secs_f32() * self.speed
-                >= self.engine.node().text.graphemes(true).count() as f32
+        self.director.is_message()
+            && (self.reveal_all
+                || self.message_seconds() * self.speed
+                    >= self.engine.node().text.graphemes(true).count() as f32)
+    }
+    fn message_seconds(&self) -> f32 {
+        self.director
+            .now_ms
+            .saturating_sub(self.director.state.message_started_ms) as f32
+            / 1000.
     }
     fn line_changed(&mut self) {
         self.line_started = Instant::now();
         self.reveal_all = false;
         self.hidden = false;
-        let node = self.engine.node();
-        if self.displayed_scene != node.scene {
-            self.previous_scene = self.displayed_scene;
-            self.displayed_scene = node.scene;
-            self.scene_started = Instant::now();
+    }
+    fn sync_audio(&mut self, voice: bool) {
+        if let Some(resource) = self.director.state.music.resource.as_deref() {
+            self.audio.restore_music(
+                music_theme(resource),
+                self.director
+                    .now_ms
+                    .saturating_sub(self.director.state.music.started_ms),
+            );
+        } else {
+            self.audio.stop_music();
         }
-        let credit = node.credit.as_ref().map_or("", |c| c.heading.as_str());
-        if self.current_credit != credit {
-            self.current_credit = credit.to_owned();
-            self.credit_started = Instant::now();
+        self.audio
+            .set_music_gain(self.director.state.music.gain(self.director.now_ms));
+        self.audio
+            .play_voice(if voice && self.director.is_message() {
+                self.engine.node().voice.as_deref()
+            } else {
+                None
+            });
+    }
+    fn apply_cues(&mut self, cues: Vec<Cue>) {
+        for cue in cues {
+            match cue {
+                Cue::Message(id) => {
+                    if self.engine.node().id != id {
+                        if let Some(saved) = self.departure.take() {
+                            self.direction_history.push(saved);
+                        }
+                        self.engine.visit(&id).expect("validated direction message");
+                    }
+                    self.line_changed();
+                }
+                Cue::Music(resource) => self.audio.set_theme(music_theme(&resource)),
+                Cue::Voice(id) => self.audio.play_voice(Some(&id)),
+                Cue::End => {
+                    self.view = View::End;
+                    self.audio.play_voice(None);
+                    self.save(0);
+                }
+            }
         }
-        self.audio.set_theme(node.music.key());
-        self.audio.play_voice(node.voice.as_deref());
-        if node.id == "hill.walk" {
-            self.audio.footstep();
-        }
+        self.audio
+            .set_music_gain(self.director.state.music.gain(self.director.now_ms));
     }
     fn slot(&self, slot: usize) -> PathBuf {
         self.save_dir.join(format!("slot-{slot}.json"))
     }
     pub fn save(&mut self, slot: usize) {
-        match persistence::write_snapshot(&self.slot(slot), &self.engine.snapshot()) {
+        if self.director.gate == clannad_remake::direction::Gate::Ready {
+            self.notify("开始阅读后再保存");
+            return;
+        }
+        let mut snapshot = self.engine.snapshot();
+        snapshot.direction = Some(self.director.snapshot());
+        snapshot.direction_history = self.direction_history.clone();
+        snapshot.direction_pending = self.departure.clone();
+        match persistence::write_snapshot(&self.slot(slot), &snapshot) {
             Ok(()) => self.notify(if slot == 0 {
                 "快速存档已保存"
             } else {
@@ -167,10 +221,53 @@ impl Ui {
         }
     }
     pub fn load(&mut self, slot: usize) {
-        match persistence::read_snapshot(&self.slot(slot)).and_then(|s| self.engine.restore(s)) {
+        let restored = (|| -> anyhow::Result<_> {
+            let saved = persistence::read_snapshot(&self.slot(slot))?;
+            if let Some(direction) = &saved.direction {
+                self.director.validate_snapshot(direction, &saved.node_id)?;
+            }
+            anyhow::ensure!(
+                saved.direction_history.len() <= saved.history.len(),
+                "演出历史长度无效"
+            );
+            for (node, direction) in saved.history.iter().zip(&saved.direction_history) {
+                self.director.validate_snapshot(direction, node)?;
+            }
+            let direction = saved.direction.clone();
+            let mut history = saved.direction_history.clone();
+            let pending = saved.direction_pending.clone();
+            if let Some(pending) = &pending {
+                self.director.validate_snapshot(pending, &saved.node_id)?;
+            }
+            if history.len() < saved.history.len() {
+                let mut replay = self.director.clone();
+                history.clear();
+                for id in &saved.history {
+                    replay.seek(id)?;
+                    history.push(replay.snapshot());
+                }
+            }
+            self.engine.restore(saved)?;
+            if let Some(direction) = direction {
+                self.director.restore(direction, &self.engine.node().id)?;
+            } else {
+                self.director.seek(&self.engine.node().id)?;
+            }
+            self.direction_history = history;
+            self.departure = pending;
+            Ok(())
+        })();
+        match restored {
             Ok(()) => {
-                self.view = View::Play;
+                self.view = if self.director.gate == clannad_remake::direction::Gate::Finished {
+                    View::End
+                } else {
+                    View::Play
+                };
                 self.line_changed();
+                self.sync_audio(true);
+                self.audio.resume();
+                self.last_tick = Instant::now();
                 self.notify("已回到存档位置");
             }
             Err(error) => self.notify(format!("读取失败：{error}")),
@@ -181,12 +278,36 @@ impl Ui {
             Action::Start(preview) => {
                 self.engine.restart(preview);
                 self.view = View::Play;
-                self.line_changed();
+                self.direction_history.clear();
+                self.departure = None;
+                self.last_tick = Instant::now();
+                self.reveal_all = false;
+                self.audio.resume();
+                self.audio.play_voice(None);
+                self.audio.stop_music();
+                if preview {
+                    self.director
+                        .seek(&self.engine.node().id)
+                        .expect("preview direction");
+                    self.line_changed();
+                    self.sync_audio(true);
+                } else {
+                    let cues = self.director.reset();
+                    self.apply_cues(cues);
+                }
             }
             Action::Jump(id) => match self.engine.seek(&id) {
                 Ok(()) => {
                     self.view = View::Play;
+                    self.director
+                        .seek(&self.engine.node().id)
+                        .expect("shot direction");
+                    self.direction_history.clear();
+                    self.departure = None;
                     self.line_changed();
+                    self.sync_audio(true);
+                    self.last_tick = Instant::now();
+                    self.audio.resume();
                     self.reveal_all = true;
                 }
                 Err(error) => self.notify(error.to_string()),
@@ -203,26 +324,50 @@ impl Ui {
                     self.hidden = false;
                     return Signal::None;
                 }
-                if !self.complete() {
+                if !self.director.is_message() {
+                    let cues = self.director.advance();
+                    self.apply_cues(cues);
+                } else if !self.complete() {
                     self.reveal_all = true;
-                } else if self.engine.advance() {
-                    self.line_changed();
-                } else if self.engine.node().choices.is_empty() {
-                    self.view = View::End;
+                } else {
+                    self.departure = Some(self.director.snapshot());
                     self.audio.play_voice(None);
-                    self.save(0);
+                    let cues = self.director.advance();
+                    self.apply_cues(cues);
                 }
             }
             Action::Rollback => {
                 if self.view == View::Play && self.engine.rollback() {
+                    let restored = self
+                        .direction_history
+                        .pop()
+                        .filter(|s| s.state.message.as_deref() == Some(&self.engine.node().id));
+                    if let Some(saved) = restored {
+                        self.director
+                            .restore(saved, &self.engine.node().id)
+                            .expect("rollback direction");
+                    } else {
+                        self.director
+                            .seek(&self.engine.node().id)
+                            .expect("rollback entry");
+                    }
+                    self.departure = None;
                     self.line_changed();
+                    self.sync_audio(true);
+                    self.last_tick = Instant::now();
                     self.reveal_all = true;
                 }
             }
             Action::Open(view) => {
+                self.last_tick = Instant::now();
+                if self.view == View::Play && view != View::Title {
+                    self.audio.pause();
+                }
                 if view == View::Title {
+                    self.audio.set_music_gain(1.);
                     self.audio.set_theme("nagisa");
                     self.audio.play_voice(None);
+                    self.audio.resume();
                 }
                 if matches!(self.view, View::Title | View::Play | View::End) {
                     self.previous = self.view;
@@ -231,9 +376,14 @@ impl Ui {
                 self.history_offset = 0;
             }
             Action::Back => {
+                self.last_tick = Instant::now();
                 self.view = self.previous;
-                self.line_started = Instant::now();
-                self.reveal_all = true;
+                if self.view == View::Play
+                    && self.director.gate == clannad_remake::direction::Gate::Finished
+                {
+                    self.view = View::End;
+                }
+                self.audio.resume();
             }
             Action::Save(slot) => self.save(slot),
             Action::Load(slot) => self.load(slot),
@@ -292,12 +442,25 @@ impl Ui {
         Signal::None
     }
     pub fn update(&mut self) {
+        let now = Instant::now();
+        let micros = now
+            .duration_since(self.last_tick)
+            .as_micros()
+            .min(u64::MAX as u128) as u64
+            + self.submillis_us;
+        let delta = micros / 1000;
+        self.submillis_us = micros % 1000;
+        self.last_tick = now;
+        if self.view == View::Play {
+            let cues = self.director.tick(delta);
+            self.apply_cues(cues);
+        }
         let count = self.engine.node().text.graphemes(true).count() as f32;
         if self.view == View::Play
             && self.automatic
             && self.complete()
             && !self.audio.speaking()
-            && self.line_started.elapsed().as_secs_f32() > count / self.speed + 1.8
+            && self.message_seconds() > count / self.speed + 1.8
         {
             self.perform(Action::Advance);
         }
@@ -363,65 +526,89 @@ impl Ui {
         self.buttons.push(Button { rect, action });
     }
 
-    fn draw_credit(&self, f: &mut Frame) {
-        let Some(credit) = &self.engine.node().credit else {
-            return;
-        };
-        let elapsed = self.credit_started.elapsed().as_secs_f32();
-        let opacity = (elapsed / 0.7).min(1.) * ((11. - elapsed) / 1.5).clamp(0., 1.);
-        if opacity <= 0. {
-            return;
+    fn draw_direction_layers(&self, f: &mut Frame, text_fade: f32) {
+        let mut layers = Vec::new();
+        for active in &self.director.state.psc {
+            if let Some(definition) = self.director.psc_definition(active.index) {
+                for layer in &definition.layers {
+                    if layer.visible {
+                        layers.push((active, definition, layer));
+                    }
+                }
+            }
         }
-        let (x, y) = if credit.right {
-            (875., 290.)
-        } else {
-            (75., 50.)
-        };
-        let color = if self.displayed_scene == Scene::Snow {
-            [61, 77, 103, (255. * opacity) as u8]
-        } else {
-            [245, 249, 255, (255. * opacity) as u8]
-        };
-        if self.displayed_scene != Scene::Snow {
-            let shadow = [9, 22, 40, (210. * opacity) as u8];
-            f.text(
-                "credit_heading_shadow",
-                &credit.heading,
-                [x + 1., y + 1., 320., 35.],
-                20.,
-                shadow,
-            );
-            f.text(
-                "credit_names_shadow",
-                &credit.names,
-                [x + 1., y + 46., 320., 160.],
-                22.,
-                shadow,
-            );
+        layers.sort_by_key(|(_, _, layer)| layer.object_offset);
+        for (active, definition, layer) in layers {
+            let elapsed = self.director.now_ms.saturating_sub(active.started_ms);
+            let Some(frame) = self
+                .animations
+                .sample(&layer.animation, layer.start_set, elapsed)
+            else {
+                continue;
+            };
+            if frame.pattern < 0 || frame.tr_byte == 0 {
+                continue;
+            }
+            let alpha = frame.tr_byte as f32 / 255.;
+            let x = (layer.position[0] + frame.x) as f32;
+            let y = (layer.position[1] + frame.y) as f32 * 0.75;
+            let resource = layer.resource.to_ascii_uppercase();
+            if resource == "SPSCKEY00" {
+                // Preserve cloud proportions using cover/overscan for the original 1440px tall pan.
+                f.image(
+                    [x - 320., y, 1920., 1080.],
+                    crate::render::scene_texture(Scene::Sky),
+                    alpha,
+                );
+            } else if resource == "SPSCKEY20" {
+                debug_assert_eq!(layer.blend_id, 1);
+                f.glow([x, y, 850., 642.], [1., 0.97, 0.88, alpha * 0.32], false);
+            } else if resource == "SPSCKEY30" {
+                debug_assert_eq!(layer.blend_id, 1);
+                f.glow([x, y, 837., 315.75], [0.75, 0.86, 1., alpha * 0.24], true);
+            } else if resource.starts_with("SPSCLT") {
+                f.glow([x, y, 195., 146.25], [1., 0.97, 0.90, alpha * 0.45], false);
+            } else if resource.starts_with("SPSCLN") {
+                f.rect([x, y, 929., 1.], [0.45, 0.55, 0.68, alpha * 0.6]);
+            } else {
+                let light_background = matches!(
+                    resource_scene(&self.director.state.resource),
+                    Scene::Snow | Scene::White
+                );
+                let color = if light_background {
+                    [61, 77, 103, (255. * alpha * text_fade) as u8]
+                } else {
+                    [245, 249, 255, (255. * alpha * text_fade) as u8]
+                };
+                let key = format!("psc{}.{}", active.index, layer.object_offset);
+                if resource == "SPSCKEY10" {
+                    f.text(key, "presented by Key", [x, y, 480., 106.], 32., color);
+                } else if let Some(credit) = &definition.credit {
+                    let heading = resource.starts_with("SPSCJOB");
+                    let text = if heading {
+                        &credit.heading
+                    } else {
+                        &credit.names
+                    };
+                    if !light_background {
+                        f.text(
+                            format!("{key}.shadow"),
+                            text,
+                            [x + 1., y + 1., 430., 160.],
+                            if heading { 20. } else { 19. },
+                            [8, 20, 37, (220. * alpha * text_fade) as u8],
+                        );
+                    }
+                    f.text(
+                        key,
+                        text,
+                        [x, y, 430., 160.],
+                        if heading { 20. } else { 19. },
+                        color,
+                    );
+                }
+            }
         }
-        f.text(
-            "credit_heading",
-            &credit.heading,
-            [x, y, 320., 35.],
-            20.,
-            color,
-        );
-        f.rect(
-            [x, y + 36., 300., 1.],
-            [
-                color[0] as f32 / 255.,
-                color[1] as f32 / 255.,
-                color[2] as f32 / 255.,
-                opacity * 0.5,
-            ],
-        );
-        f.text(
-            "credit_names",
-            &credit.names,
-            [x, y + 45., 320., 160.],
-            22.,
-            color,
-        );
     }
 
     pub fn frame(&mut self) -> Frame {
@@ -430,11 +617,16 @@ impl Ui {
         if self.view == View::Title {
             draw_scene(&mut f, Scene::Hill, 1.);
         } else {
-            let fade = (self.scene_started.elapsed().as_secs_f32() / 0.48).clamp(0., 1.);
-            if fade < 1. {
-                draw_scene(&mut f, self.previous_scene, 1.);
+            let transition = self.director.state.transition.as_ref();
+            if let Some(transition) = transition.filter(|t| t.progress(self.director.now_ms) < 1.) {
+                let fade = transition.progress(self.director.now_ms);
+                draw_scene(&mut f, resource_scene(&transition.from), 1.);
+                self.draw_direction_layers(&mut f, 1. - fade);
+                draw_scene(&mut f, resource_scene(&transition.to), fade);
+            } else {
+                draw_scene(&mut f, resource_scene(&self.director.state.resource), 1.);
+                self.draw_direction_layers(&mut f, 1.);
             }
-            draw_scene(&mut f, self.displayed_scene, fade);
         }
         if self.view == View::Title {
             // A quiet reading surface on the sky; the landscape remains the hero.
@@ -496,26 +688,30 @@ impl Ui {
                 MUTED,
             );
         } else {
-            if self.view == View::Play && !self.hidden {
-                self.draw_credit(&mut f);
+            if self.view == View::Play
+                && !self.hidden
+                && self.director.state.window.opacity(self.director.now_ms) > 0.
+            {
+                let quad_start = f.quads.len();
+                let text_start = f.text.len();
                 // Keep the original blue dialogue motif, with a quiet wide
                 // reading band and a soft top edge instead of a solid box.
                 f.vertical_gradient(
-                    [0., 492., 1280., 36.],
+                    [0., 536., 1280., 36.],
                     [0.025, 0.065, 0.14, 0.],
                     [0.025, 0.065, 0.14, 0.86],
                 );
-                f.rect([0., 528., 1280., 192.], [0.025, 0.065, 0.14, 0.86]);
-                f.rect([80., 528., 1120., 1.], [0.68, 0.79, 0.96, 0.28]);
+                f.rect([0., 572., 1280., 148.], [0.025, 0.065, 0.14, 0.86]);
+                f.rect([80., 572., 1120., 1.], [0.68, 0.79, 0.96, 0.28]);
                 let node = self.engine.node();
                 let has_name = !node.speaker.is_empty();
                 if has_name {
-                    f.rect([80., 486., 200., 38.], [0.04, 0.10, 0.21, 0.88]);
-                    f.rect([80., 486., 3., 38.], [0.70, 0.82, 0.97, 0.9]);
+                    f.rect([80., 530., 200., 38.], [0.04, 0.10, 0.21, 0.88]);
+                    f.rect([80., 530., 3., 38.], [0.70, 0.82, 0.97, 0.9]);
                     f.text(
                         "speaker",
                         &node.speaker,
-                        [101., 490., 168., 32.],
+                        [101., 534., 168., 32.],
                         19.,
                         [223, 235, 255, 255],
                     );
@@ -525,13 +721,13 @@ impl Ui {
                 } else {
                     node.text
                         .graphemes(true)
-                        .take((self.line_started.elapsed().as_secs_f32() * self.speed) as usize)
+                        .take((self.message_seconds() * self.speed) as usize)
                         .collect::<String>()
                 };
                 f.text(
                     "dialogue",
                     text,
-                    [100., 551., 1080., 105.],
+                    [100., 588., 1080., 78.],
                     27.,
                     [242, 246, 254, 255],
                 );
@@ -576,6 +772,14 @@ impl Ui {
                     15.,
                     [158, 184, 220, 255],
                 );
+                let opacity = self.director.state.window.opacity(self.director.now_ms);
+                for quad in &mut f.quads[quad_start..] {
+                    quad.tint[3] *= opacity;
+                    quad.bottom_tint[3] *= opacity;
+                }
+                for text in &mut f.text[text_start..] {
+                    text.color[3] = (text.color[3] as f32 * opacity) as u8;
+                }
             } else if self.view != View::Play {
                 f.rect([0., 0., 1280., 720.], [0.02, 0.045, 0.055, 0.36]);
                 f.rect([70., 55., 1140., 610.], [0.96, 0.95, 0.91, 0.98]);
@@ -900,13 +1104,91 @@ fn contains(r: Rect, p: (f32, f32)) -> bool {
 }
 
 fn draw_scene(f: &mut Frame, scene: Scene, alpha: f32) {
-    if scene == Scene::Black {
-        f.rect([0., 0., 1280., 720.], [0.008, 0.014, 0.025, alpha]);
+    if matches!(scene, Scene::Black | Scene::White) {
+        let value = if scene == Scene::White { 1. } else { 0. };
+        f.rect([0., 0., 1280., 720.], [value, value, value, alpha]);
     } else {
         f.image(
             [0., 0., 1280., 720.],
             crate::render::scene_texture(scene),
             alpha,
         );
+    }
+}
+
+fn music_theme(resource: &str) -> &'static str {
+    match resource {
+        "BGM26A" => "fantasy",
+        "BGM01" => "town",
+        "BGM02A" => "nagisa",
+        _ => panic!("unmapped opening music {resource}"),
+    }
+}
+fn resource_scene(resource: &str) -> Scene {
+    match resource.to_ascii_uppercase().as_str() {
+        "KURO" => Scene::Black,
+        "SIRO" => Scene::White,
+        "BG300" => Scene::Snow,
+        "BG031" => Scene::Road,
+        "BG033" => Scene::Gate,
+        "BG080" => Scene::Sky,
+        "BG011" => Scene::Hill,
+        "FGNG01A" => Scene::NagisaA,
+        "FGNG01B" => Scene::NagisaB,
+        "FGNG01C" => Scene::NagisaC,
+        "FGNG01D" => Scene::NagisaD,
+        _ => panic!("unmapped opening scene {resource}"),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn temporary_ui(label: &str) -> (Ui, PathBuf) {
+        let path =
+            std::env::temp_dir().join(format!("clannad-direction-{label}-{}", std::process::id()));
+        (Ui::new(path.clone()).unwrap(), path)
+    }
+    #[test]
+    fn legacy_save_history_is_rebuilt_before_saving_again() {
+        let (mut ui, path) = temporary_ui("legacy");
+        for _ in 0..5 {
+            ui.engine.advance();
+        }
+        persistence::write_snapshot(&ui.slot(1), &ui.engine.snapshot()).unwrap();
+        ui.load(1);
+        assert_eq!(ui.direction_history.len(), 5);
+        ui.reveal_all = true;
+        ui.perform(Action::Advance);
+        let id = ui.engine.node().id.clone();
+        ui.save(2);
+        ui.perform(Action::Jump("hill.question".into()));
+        ui.load(2);
+        assert_eq!(ui.engine.node().id, id);
+        assert_eq!(
+            ui.direction_history.len(),
+            ui.engine.snapshot().history.len()
+        );
+        std::fs::remove_dir_all(path).unwrap();
+    }
+    #[test]
+    fn end_save_and_back_keep_the_end_view_and_pause_keeps_the_clock() {
+        let (mut ui, path) = temporary_ui("end");
+        ui.perform(Action::Jump("hill.00640".into()));
+        ui.perform(Action::Advance);
+        assert_eq!(ui.view, View::End);
+        ui.perform(Action::Back);
+        assert_eq!(ui.view, View::End);
+        ui.load(0);
+        assert_eq!(ui.view, View::End);
+        ui.perform(Action::Jump("hill.sigh".into()));
+        let before = ui.director.snapshot();
+        ui.perform(Action::Open(View::Settings));
+        ui.last_tick = Instant::now() - Duration::from_secs(2);
+        ui.update();
+        assert_eq!(before, ui.director.snapshot());
+        ui.perform(Action::Back);
+        assert_eq!(before, ui.director.snapshot());
+        std::fs::remove_dir_all(path).unwrap();
     }
 }
