@@ -1,0 +1,183 @@
+{
+  "version": "opening-eight-scenes-v3",
+  "mode": "Built-in image_gen",
+  "direction": "Eight original-reference opening shots, newly painted in contemporary Japanese anime visual-novel style; 16:9 composition, refined linework, natural light, balanced modern face and eye proportions.",
+  "scope": "BG300, BG031, BG033, BG080, FGNG01A/B/C/D. Full-screen event CGs replace the earlier standing-sprite staging for this excerpt.",
+  "style_prompt": "Contemporary premium Japanese anime visual-novel art direction: elegant fine variable-weight linework, natural perspective, coherent soft cinematic daylight, sophisticated pastel color grading, painterly depth and restrained bloom. Modern 2020s art, clearly newly drawn; avoid the old game's glossy thick outlines, oversized 2000s eyes and flat airbrushed shading. Preserve the reference's narrative content and location. A complete opaque 16:9 landscape image, target 1920x1080 or higher, no pillarboxing, letterboxing, screenshots, UI, subtitles, lettering, logos or credits. Expand the 4:3 composition laterally with natural scene continuation; do not stretch the original or crop off important features. Credits and dialogue are rendered separately by the game.",
+  "assets": [
+    {
+      "name": "snow",
+      "path": "assets/art/opening-v3/snow.png",
+      "original_reference": "reference/original/images/BG300/BG300.png",
+      "original_resource": "g00/BG300.g00",
+      "continuity_master": null,
+      "prompt": "Use case: style-transfer. Asset: opening snow-world background. Reference image 1 is the original BG300. Repaint this same near-white, empty, melancholy snow world: very pale lavender-blue snow stretching into mist, subtle diagonally wind-sculpted snow ripples, delicate flakes at different depths, a barely perceptible horizon. The world feels vast, silent and lonely; keep the minimal almost-abstract framing and large quiet central space, no visible people, footprints, buildings, trees or mountains. Add refined physical snow texture and soft atmospheric depth without turning the image into a different place. Contemporary premium Japanese anime visual-novel art direction: elegant fine variable-weight linework, natural perspective, coherent soft cinematic daylight, sophisticated pastel color grading, painterly depth and restrained bloom. Modern 2020s art, clearly newly drawn; avoid the old game's glossy thick outlines, oversized 2000s eyes and flat airbrushed shading. Preserve the reference's narrative content and location. A complete opaque 16:9 landscape image, target 1920x1080 or higher, no pillarboxing, letterboxing, screenshots, UI, subtitles, lettering, logos or credits. Expand the 4:3 composition laterally with natural scene continuation; do not stretch the original or crop off important features. Credits and dialogue are rendered separately by the game.",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-10d99d67-adc8-4dbb-9559-8afe14ed25c3.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "sha256": "5f40c7a8afa1c3c58673b2a058ec1f62b6db964623b785dc24be9bfbdf7be1e2",
+      "reference_image_sha256": "ed51f26b32021e37f58c2da2eb8ce77125131915f47002fbae1728619725543e",
+      "original_resource_sha256": "dd9d80cd536c582e2ef7453213f8f3e8da66e61a6acb52714c12f699a4e0dd7e"
+    },
+    {
+      "name": "road",
+      "path": "assets/art/opening-v3/road.png",
+      "original_reference": "reference/original/images/BG031/BG031.png",
+      "original_resource": "g00/BG031.g00",
+      "continuity_master": null,
+      "prompt": "Use case: style-transfer. Asset: school-route background. Reference image 1 is original BG031. Repaint the exact winding Japanese hillside road: paved road enters the lower foreground and curves right into dense green trees, tall concrete wall and chain-link fence on the left, a slender red roadside sign pole, utility pole and overhead wires near the middle, green mountain glimpsed beyond, rough grassy bank and wooden posts along the right. Preserve the location, direction, vegetation and road markings. Bright spring morning with rich but balanced fresh foliage, luminous blue sky, nuanced reflected light, delicately rendered concrete and asphalt. Small roadside signs may keep their physical shapes but no invented legible wording. Empty road, no people or vehicles, no cherry avenue or sea. Contemporary premium Japanese anime visual-novel art direction: elegant fine variable-weight linework, natural perspective, coherent soft cinematic daylight, sophisticated pastel color grading, painterly depth and restrained bloom. Modern 2020s art, clearly newly drawn; avoid the old game's glossy thick outlines, oversized 2000s eyes and flat airbrushed shading. Preserve the reference's narrative content and location. A complete opaque 16:9 landscape image, target 1920x1080 or higher, no pillarboxing, letterboxing, screenshots, UI, subtitles, lettering, logos or credits. Expand the 4:3 composition laterally with natural scene continuation; do not stretch the original or crop off important features. Credits and dialogue are rendered separately by the game.",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-4011e682-8ed0-44c7-b61c-0a92e0bcc71d.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "sha256": "5cda533af23065101d4b3421f0d6c5c6c5d71c59d4724e6b26b9534b5f7f4bb7",
+      "reference_image_sha256": "b04b947b1d721cc3e7ca8a58aaeccc9bf4e370e36eca3dea0079fb1968a18f52",
+      "original_resource_sha256": "88f5c8ce8db20764c0a7bf3539159201ac3d62e68fec6808d0fda5a541e47809"
+    },
+    {
+      "name": "gate",
+      "path": "assets/art/opening-v3/gate.png",
+      "original_reference": "reference/original/images/BG033/BG033.png",
+      "original_resource": "g00/BG033.g00",
+      "continuity_master": null,
+      "prompt": "Use case: style-transfer. Asset: school entrance approach background. Reference image 1 is original BG033. Repaint the same empty Japanese school street: thick roadside tree trunk at the left third, tree canopy reaching overhead, gently winding asphalt road into distant town, continuous dark green pedestrian guardrails, small white bollard with yellow cap in the foreground, utility poles and wires, low pale concrete school boundary wall and open metal school gate on the right, school building partly visible behind trees. Preserve camera height, road layout and all major reference landmarks. Brilliant but soft spring daylight, refined luminous green foliage, cinematic subtle distant haze, clean photographic perspective, painterly architectural detail. No people or vehicles, no added signage or text. Contemporary premium Japanese anime visual-novel art direction: elegant fine variable-weight linework, natural perspective, coherent soft cinematic daylight, sophisticated pastel color grading, painterly depth and restrained bloom. Modern 2020s art, clearly newly drawn; avoid the old game's glossy thick outlines, oversized 2000s eyes and flat airbrushed shading. Preserve the reference's narrative content and location. A complete opaque 16:9 landscape image, target 1920x1080 or higher, no pillarboxing, letterboxing, screenshots, UI, subtitles, lettering, logos or credits. Expand the 4:3 composition laterally with natural scene continuation; do not stretch the original or crop off important features. Credits and dialogue are rendered separately by the game.",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-61dfd6c5-8648-45f6-83f2-2ea247d143fb.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "sha256": "62307f1079c0c059ee7405927d459f04425f33382b66c53da303dfa5a9cf1002",
+      "reference_image_sha256": "f8e7af3544542ab9a93b7341f10593f04c3a70c2f4de2beeb523d61a0d3f6304",
+      "original_resource_sha256": "b725e53d96bdfc0d69a4f8ec983cb0d5403674e29813c50a2570390a965f2932"
+    },
+    {
+      "name": "sky",
+      "path": "assets/art/opening-v3/sky.png",
+      "original_reference": "reference/original/images/BG080/BG080.png",
+      "original_resource": "g00/BG080.g00",
+      "continuity_master": null,
+      "prompt": "Use case: style-transfer. Asset: upward-look sky shot during the opening encounter. Reference image 1 is original BG080. Repaint the same view looking straight into an expansive clear blue spring sky: softly sunlit white cumulus entering at upper LEFT, smaller broken clouds near lower edge and right, open blue in the center, subtle warm glare from just outside upper left. A quiet exhale and moment of hesitation, beautiful airy atmosphere and finely painted luminous cloud edges. Keep the sky-only composition: no horizon, ground, trees, birds, people or buildings. Contemporary premium Japanese anime visual-novel art direction: elegant fine variable-weight linework, natural perspective, coherent soft cinematic daylight, sophisticated pastel color grading, painterly depth and restrained bloom. Modern 2020s art, clearly newly drawn; avoid the old game's glossy thick outlines, oversized 2000s eyes and flat airbrushed shading. Preserve the reference's narrative content and location. A complete opaque 16:9 landscape image, target 1920x1080 or higher, no pillarboxing, letterboxing, screenshots, UI, subtitles, lettering, logos or credits. Expand the 4:3 composition laterally with natural scene continuation; do not stretch the original or crop off important features. Credits and dialogue are rendered separately by the game.",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-821a7074-4f55-4250-9b8c-83e49e05f68b.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "sha256": "846c626bfe4cc3436b03304f4cb5825814e8a1794cb5beb49bd1134d25552857",
+      "reference_image_sha256": "9065e6ee86d1916bd47df1066872499cbe1e38ee3b518749891bb88a27b0d8ff",
+      "original_resource_sha256": "160532a9154168f9e824918180e43304219ac9d155175c453600a243f4187986"
+    },
+    {
+      "name": "nagisa-a",
+      "path": "assets/art/opening-v3/nagisa-a.png",
+      "original_reference": "reference/original/images/FGNG01A/FGNG01A.png",
+      "original_resource": "g00/FGNG01A.g00",
+      "continuity_master": null,
+      "prompt": "Use case: identity-preserve and style-transfer. Asset: full-screen opening event CG, expression A, Nagisa noticed under the cherry blossoms. Reference image 1 is original FGNG01A and defines the character, pose, scene and mood. Redraw the SAME waist/shoulders-up event illustration in a distinctly modern anime style. Nagisa is at the right half in left-facing three-quarter profile, upper torso extending out below the frame. Keep her shoulder-length warm chestnut-brown hair, exactly two long arched antenna strands and two small red clips on the visible side; amber-brown eyes of balanced modern anime proportions, a natural delicate face and chin, restrained highlights. She looks quietly uncertain and a little lonely toward the upper-left distance, mouth closed, no cheerful smile. Her cream-yellow school jacket has a white sailor shoulder collar with double burgundy stripes over a closed deep navy high-neck undershirt: preserve those uniform details; no ribbon or open neckline. Left half opens into softly backlit cherry tree trunks, lush green shrubs, and a luminous pale pink/ivory blossom canopy. Preserve original camera angle and feeling, but expand sides to a well-composed 16:9 shot and keep the top hair strands comfortably inside the frame. Gentle spring sun through petals, luminous soft rim light, fine strands and nuanced fabric. Lower quarter remains mainly torso and background for game dialogue overlay; keep her eyes well above it. IMPORTANT: modernize facial anatomy and eye size and rendering, not simply upscale or trace the 2000s face. Do not reuse a generic standing full-body sprite. Contemporary premium Japanese anime visual-novel art direction: elegant fine variable-weight linework, natural perspective, coherent soft cinematic daylight, sophisticated pastel color grading, painterly depth and restrained bloom. Modern 2020s art, clearly newly drawn; avoid the old game's glossy thick outlines, oversized 2000s eyes and flat airbrushed shading. Preserve the reference's narrative content and location. A complete opaque 16:9 landscape image, target 1920x1080 or higher, no pillarboxing, letterboxing, screenshots, UI, subtitles, lettering, logos or credits. Expand the 4:3 composition laterally with natural scene continuation; do not stretch the original or crop off important features. Credits and dialogue are rendered separately by the game.",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-36335bd3-0ac2-4efe-b1df-323bb5c337ed.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "sha256": "aca3edafcb1c08a4986f81ddd638b41f6d478d3a0467548c236757a49d0961f7",
+      "reference_image_sha256": "8afb81837c531bac4045d4007c59ca9b7ab1d529adaa00199898d096bfb6828b",
+      "original_resource_sha256": "5c2ca398cefe2ddc99aeac8d5d3fa1297e0768fe3140e565ceeead0ba1388289"
+    },
+    {
+      "name": "nagisa-b",
+      "path": "assets/art/opening-v3/nagisa-b.png",
+      "original_reference": "reference/original/images/FGNG01B/FGNG01B.png",
+      "original_resource": "g00/FGNG01B.g00",
+      "continuity_master": "assets/art/opening-v3/nagisa-a.png",
+      "prompt": "Use case: identity-preserve. Asset: expression variant of the same 16:9 opening event CG. Image 1 is the NEW modern remake CG and is the edit target and strict continuity master. Image 2 is the OLD original expression reference ONLY. Keep the entire cherry-blossom background, trees, lighting, camera, colors, outfit, collar, body position, framing, face identity, hair coloring and fine illustration style from image 1 unchanged. Change only Nagisa's facial expression and the small head movement described below, using image 2 for the emotional beat, not for its old rendering or proportions. She lowers and slightly nods her head, closes both eyes, draws her brows together with shy nervous determination, and has a single tiny sweat bead at her temple. Her lips are closed. Match the original reference's hesitant nod without changing her identity. Keep her two antenna strands and two red hair clips, chestnut shoulder-length hair and exact cream/white/burgundy sailor collar over a deep navy closed high-neck undershirt. No new accessories. Maintain the same full 16:9 image size and the same character scale and position on the right half, expand neither the scene nor her body. Contemporary premium Japanese anime visual-novel art direction: elegant fine variable-weight linework, natural perspective, coherent soft cinematic daylight, sophisticated pastel color grading, painterly depth and restrained bloom. Modern 2020s art, clearly newly drawn; avoid the old game's glossy thick outlines, oversized 2000s eyes and flat airbrushed shading. Preserve the reference's narrative content and location. A complete opaque 16:9 landscape image, target 1920x1080 or higher, no pillarboxing, letterboxing, screenshots, UI, subtitles, lettering, logos or credits. Expand the 4:3 composition laterally with natural scene continuation; do not stretch the original or crop off important features. Credits and dialogue are rendered separately by the game.",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-50917e87-b9ce-4ce3-96fd-509e0ed67336.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "sha256": "420d5b7462952a4ef7bbf2a33440f47d6adc80bd4d8507aa39bb836b21c4134c",
+      "reference_image_sha256": "c1ee9935352c47850a850863ebb32401e1fa5004282ed1a699a49749473d6f69",
+      "original_resource_sha256": "f1ec58d6e734d808fada7c02a94e37995a6f76cac6512c6b6a91eddb92dd7a38",
+      "continuity_master_sha256": "aca3edafcb1c08a4986f81ddd638b41f6d478d3a0467548c236757a49d0961f7"
+    },
+    {
+      "name": "nagisa-c",
+      "path": "assets/art/opening-v3/nagisa-c.png",
+      "original_reference": "reference/original/images/FGNG01C/FGNG01C.png",
+      "original_resource": "g00/FGNG01C.g00",
+      "continuity_master": "assets/art/opening-v3/nagisa-a.png",
+      "prompt": "Use case: identity-preserve. Asset: expression variant of the same 16:9 opening event CG. Image 1 is the NEW modern remake CG and is the edit target and strict continuity master. Image 2 is the OLD original expression reference ONLY. Keep the entire cherry-blossom background, trees, lighting, camera, colors, outfit, collar, body position, framing, face identity, hair coloring and fine illustration style from image 1 unchanged. Change only Nagisa's facial expression and the small head movement described below, using image 2 for the emotional beat, not for its old rendering or proportions. Return her head to the upright left-facing three-quarter pose. She looks a little upward toward the school with a gentle uncertain, thoughtful gaze, slightly lowered upper eyelids and softly parted lips as she quietly asks a question. Match the original reference's speaking expression, distinct from expression A's silent hesitation; keep the SAME modern eye size and facial anatomy as image 1. Keep her two antenna strands and two red hair clips, chestnut shoulder-length hair and exact cream/white/burgundy sailor collar over a deep navy closed high-neck undershirt. No new accessories. Maintain the same full 16:9 image size and the same character scale and position on the right half, expand neither the scene nor her body. Contemporary premium Japanese anime visual-novel art direction: elegant fine variable-weight linework, natural perspective, coherent soft cinematic daylight, sophisticated pastel color grading, painterly depth and restrained bloom. Modern 2020s art, clearly newly drawn; avoid the old game's glossy thick outlines, oversized 2000s eyes and flat airbrushed shading. Preserve the reference's narrative content and location. A complete opaque 16:9 landscape image, target 1920x1080 or higher, no pillarboxing, letterboxing, screenshots, UI, subtitles, lettering, logos or credits. Expand the 4:3 composition laterally with natural scene continuation; do not stretch the original or crop off important features. Credits and dialogue are rendered separately by the game.",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-b22cde6f-c898-4df5-99a0-76a699bfabd9.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "sha256": "054ea6cf8e0e677616442ced0bd5dd389a75849c62cb5f904c3083e6c1411e9e",
+      "reference_image_sha256": "b7e31a11e898fdaa331cdf928e340c444d70c850d6b6f434ee2cf5ca1a115d70",
+      "original_resource_sha256": "2d2788b40e3de9a4f82f9c9daff8c3f0ec20ff939a9576caadbbb73b4a270984",
+      "continuity_master_sha256": "aca3edafcb1c08a4986f81ddd638b41f6d478d3a0467548c236757a49d0961f7"
+    },
+    {
+      "name": "nagisa-d",
+      "path": "assets/art/opening-v3/nagisa-d.png",
+      "original_reference": "reference/original/images/FGNG01D/FGNG01D.png",
+      "original_resource": "g00/FGNG01D.g00",
+      "continuity_master": "assets/art/opening-v3/nagisa-a.png",
+      "prompt": "Use case: identity-preserve. Asset: expression variant of the same 16:9 opening event CG. Image 1 is the NEW modern remake CG and is the edit target and strict continuity master. Image 2 is the OLD original expression reference ONLY. Keep the entire cherry-blossom background, trees, lighting, camera, colors, outfit, collar, body position, framing, face identity, hair coloring and fine illustration style from image 1 unchanged. Change only Nagisa's facial expression and the small head movement described below, using image 2 for the emotional beat, not for its old rendering or proportions. She turns her head toward the viewer, a little tilted, both eyes now clearly visible. Her eyebrows lift subtly, eyes open wider with a natural startled gaze and lips make a tiny parted 'eh?' expression. Keep realistic modern anime eye proportions; do not inflate them into the old reference's enormous eyes. Match the original reference's surprised turn. Keep her two antenna strands and two red hair clips, chestnut shoulder-length hair and exact cream/white/burgundy sailor collar over a deep navy closed high-neck undershirt. No new accessories. Maintain the same full 16:9 image size and the same character scale and position on the right half, expand neither the scene nor her body. Contemporary premium Japanese anime visual-novel art direction: elegant fine variable-weight linework, natural perspective, coherent soft cinematic daylight, sophisticated pastel color grading, painterly depth and restrained bloom. Modern 2020s art, clearly newly drawn; avoid the old game's glossy thick outlines, oversized 2000s eyes and flat airbrushed shading. Preserve the reference's narrative content and location. A complete opaque 16:9 landscape image, target 1920x1080 or higher, no pillarboxing, letterboxing, screenshots, UI, subtitles, lettering, logos or credits. Expand the 4:3 composition laterally with natural scene continuation; do not stretch the original or crop off important features. Credits and dialogue are rendered separately by the game.",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-06bd88a2-d4d4-41c6-9173-71ad20cd80f3.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "sha256": "11fb6909a2b9290734cb04be7809ca41319069eb8c7ecd21b4a5a566888a0bb4",
+      "reference_image_sha256": "da6441b1db238c95def5514310b265007967a3f85ed132021368512b50e1e270",
+      "original_resource_sha256": "f7456bc51a867b8c15db37d3b863abfbee7435c90a4be50c2a98f2b06533279d",
+      "continuity_master_sha256": "aca3edafcb1c08a4986f81ddd638b41f6d478d3a0467548c236757a49d0961f7"
+    }
+  ],
+  "story": "assets/story/opening.json",
+  "story_messages": 85,
+  "original_voice_clips": 13,
+  "original_music": [
+    "BGM26A",
+    "BGM01",
+    "BGM02A"
+  ],
+  "credit_source": "reference/original/scripts/source/seen9076.ss",
+  "previous_version": "assets/art/archive/reference-v2/art-prompts.json",
+  "retained_title_art": "assets/art/hill.png",
+  "notes": [
+    "Original composition and mood are references; new images are not upscales.",
+    "UI, subtitles and staff credits are rendered by Rust, not baked into generated art.",
+    "The artwork aspect ratio is approximately 16:9 (1672x941); the runtime canvas is exactly 1280x720.",
+    "This bounded excerpt stops after hill text ID 640. Subsequent scenes are not implemented."
+  ],
+  "user_screenshots": [
+    {
+      "path": "reference/user-opening/01.png",
+      "sha256": "6eb6b36fdd7accf752d67d3285a6affe8fbfa48e66524d7b66ac82539482ac41"
+    },
+    {
+      "path": "reference/user-opening/02.png",
+      "sha256": "ff6d3b1862d8f8fc663f1853e9e00458f78d349ffff4162e06c6540072a93a16"
+    },
+    {
+      "path": "reference/user-opening/03.png",
+      "sha256": "36caaf014fef1f89f8b229db6831a33408872d49417ecf648150af537c283b57"
+    },
+    {
+      "path": "reference/user-opening/04.png",
+      "sha256": "2047ab3c531c8322d076fd85a2403948b9fd8fd1d541b3bd4e11c147e7b29491"
+    },
+    {
+      "path": "reference/user-opening/05.png",
+      "sha256": "8a8ebeacf4ebb059aad2f24f84d331aa73ff547c577157b51c6624d24e8f83c5"
+    },
+    {
+      "path": "reference/user-opening/06.png",
+      "sha256": "f93189bedb9832eb227265e4cfb8b499b50e8c0842cd6090fb7df430d651c548"
+    },
+    {
+      "path": "reference/user-opening/07.png",
+      "sha256": "e49665f834fabfd9e9e4bb8ca4646d358db20c5c41f3fa4e534639be179e2c9c"
+    },
+    {
+      "path": "reference/user-opening/08.png",
+      "sha256": "7cc1d1189b01c2d45cccf90181aa744cfdfa38905237ba81a01dc7f0c79b32c6"
+    }
+  ]
+}

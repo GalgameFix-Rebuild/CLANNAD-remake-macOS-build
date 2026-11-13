@@ -1,0 +1,23 @@
+{
+  "development_priority": "linux",
+  "linux": {
+    "status": "active",
+    "window_backends": ["wayland", "x11"],
+    "audio": "ALSA through CPAL/rodio",
+    "package": "native executable with notices in tar.gz"
+  },
+  "windows": {
+    "status": "deferred_until_linux_is_stable",
+    "reserved_window_backend": "winit Win32",
+    "reserved_graphics_backend": "wgpu DirectX 12",
+    "reserved_audio_backend": "CPAL WASAPI",
+    "reserved_package": ".exe"
+  },
+  "macos": {
+    "status": "deferred_until_linux_is_stable",
+    "reserved_window_backend": "winit AppKit",
+    "reserved_graphics_backend": "wgpu Metal",
+    "reserved_audio_backend": "CPAL CoreAudio",
+    "reserved_package": ".app"
+  }
+}

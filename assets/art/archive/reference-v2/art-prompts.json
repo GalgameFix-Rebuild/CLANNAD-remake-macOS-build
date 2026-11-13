@@ -1,0 +1,72 @@
+{
+  "version": "original-reference-v2",
+  "mode": "Built-in image_gen",
+  "status": "Generated from extracted original references and installed as the current game art.",
+  "direction": "Faithful original location and character design, newly painted for the existing Rust desktop prototype.",
+  "references": [
+    {
+      "path": "reference/original/images/BG011/BG011.png",
+      "source_resource": "g00/BG011.g00",
+      "role": "Background composition, perspective, location and lighting",
+      "image_sha256": "bbbbfaf5fb55134e7305b068c24ff60790899b8bf4060ca4bc0252e14fa2f43f",
+      "source_sha256": "ba2da01492279effc78dc682f6a2f7fdb24441df8bdadc92c31ed83ebb8d1e86"
+    },
+    {
+      "path": "reference/original/images/cgng10/cgng10.png",
+      "source_resource": "g00/cgng10.g00",
+      "role": "Nagisa standing design, face, expression and collar",
+      "image_sha256": "2759d40f2f1f17bc2f23c38a9bf78b6ed5976a33695dc30f5033a3cc0ea5bf6f",
+      "source_sha256": "fb4be2033e51371f19f13b79519d66ca87691da062d4b4bf63313e8751d330d2"
+    },
+    {
+      "path": "reference/original/images/FGNG01A/FGNG01A.png",
+      "source_resource": "g00/FGNG01A.g00",
+      "role": "Nagisa hair, clips, side profile and uniform detail",
+      "image_sha256": "8afb81837c531bac4045d4007c59ca9b7ab1d529adaa00199898d096bfb6828b",
+      "source_sha256": "5c2ca398cefe2ddc99aeac8d5d3fa1297e0768fe3140e565ceeead0ba1388289"
+    }
+  ],
+  "prompts": {
+    "background": "Use case: style-transfer.\nAsset type: final game background for a native 16:9 visual novel remake.\nInput image 1 is the authoritative original CLANNAD background BG011, a composition and location reference. Redraw this SAME location from scratch with refined contemporary hand-painted 2D anime background art. Preserve its identity and perspective: an empty grey paved uphill path runs from the broad lower foreground toward a vanishing point at the upper RIGHT; closely spaced old cherry-tree trunks on both sides, a dense luminous pale pink and ivory blossom canopy, a tall weathered grey stone wall behind the trees on the LEFT, low clipped green hedges along the curb, and dappled morning sunlight across the pavement. Keep the enclosure and quiet spring atmosphere, proportions of trees and road, and the light coming through the upper-left canopy faithful to the reference.\nComposition: widescreen 16:9, target 1920x1080 or larger. Adapt the original 4:3 framing by naturally extending the scene horizontally, retaining the important canopy, left stone wall, and foreground path. Maintain clear navigable pavement on the right half for a character sprite; keep the original path direction. The camera remains at eye level looking up the same shaded cherry avenue. The image itself has no character.\nFinish: beautifully controlled fine edges, painterly foliage, convincing bark and stone texture, elegant atmospheric depth, delicate sun shafts, grounded soft colors, clear detail suitable for a modern high resolution visual novel. Freshly drawn art, not an upscaled screenshot. Preserve the reference geography: no sea, skyline, town panorama, railings, school building, or newly invented gate. No people, text, UI, signature, border or watermark. Opaque background.",
+    "character": "Use case: identity-preserve.\nAsset type: final transparent character sprite of Nagisa Furukawa for a native visual novel remake.\nInput image 1 (cgng10) is the authoritative original standing character design and gentle expression. Input image 2 (FGNG01A) is an additional original reference for her side hair silhouette, hair clips, eye color and layered uniform collar. Redraw Nagisa as a new high resolution contemporary 2D anime game sprite, keeping her instantly recognizable original character design and modest proportions. These original images, not any earlier generated draft, define the design.\nPreserve: shoulder-length warm chestnut-brown hair, exactly two distinctive long arched antenna strands, layered bangs, two small red rectangular hair clips on the viewer's RIGHT, soft amber-brown eyes, a delicate face and quiet closed-mouth smile. Keep the original cream-yellow school jacket, white sailor shoulder collar with double burgundy stripe trim, and the deep navy HIGH CLOSED NECK undershirt visible from neck to upper chest. The neck and chest clothing must match the references: no open V neckline, necktie, front bow or ribbon. The cream jacket closes down the center with its plain small round buttons. Preserve these details faithfully while refining linework, anatomy, fabric folds and subtle painted cel shading.\nComposition: a single complete full-body standing figure centered on a portrait 2:3 canvas, approximately 1024x1536 or higher. Draw the whole figure from both hair antenna tips to the soles with comfortable transparent margins. Face the viewer with just a very slight turn, relaxed posture, shoulders and torso close to the standing reference. Extend the cropped original uniform naturally into a navy pleated knee-length skirt, dark knee socks and brown school loafers. A simple dark navy school bag held naturally at her side may follow the established game sprite function, without hiding the collar or torso. Gentle warm spring daylight from upper left. Modest ordinary school attire.\nBackground must be truly transparent RGBA, alpha zero everywhere outside the character and bag, crisp anti-aliased silhouette with clean hair tips. NO backdrop of any color, no painted transparency checkerboard, no scenery, no glow, no vignette, no light haze, no ground or floor shadow, no atmospheric pixels surrounding the silhouette. No text, UI, border or watermark."
+  },
+  "outputs": [
+    "assets/art/hill.png",
+    "assets/art/nagisa.png"
+  ],
+  "notes": [
+    "The original background is 4:3; the redraw extends it to widescreen while preserving the scene layout.",
+    "The original sprite references show the upper body. The redraw extends it to a full body for the existing portrait sprite slot; lower-body pose and bag are an adaptation.",
+    "Original audio and runtime story are unchanged."
+  ],
+  "previous_version": "assets/art/archive/text-only-v1/art-prompts.json",
+  "reference_guide": "docs/original-reference.md",
+  "output_details": [
+    {
+      "path": "assets/art/hill.png",
+      "sha256": "70ed9550cdc16fbaea904e36c36b6017e1b6766f07d0d87a5508557dee0e0e81",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/art/nagisa.png",
+      "sha256": "adb0b1edd4ab5f3b6a70c39e84e0ad5b85f2aaa49f995f6d4119ebeea8cd7a5b",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "fully_transparent_pixels": 1188256,
+      "total_pixels": 1572864,
+      "visible_alpha_bbox": [
+        270,
+        7,
+        666,
+        1531
+      ]
+    }
+  ]
+}

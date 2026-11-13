@@ -1,0 +1,35 @@
+name: Linux native builds
+on:
+  workflow_dispatch:
+    inputs:
+      enable_future_platforms:
+        description: Enable Windows and macOS when their porting stage starts
+        required: false
+        type: boolean
+        default: false
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.enable_future_platforms && '["ubuntu-latest","windows-latest","macos-latest"]' || '["ubuntu-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libxkbcommon-dev libwayland-dev
+      - run: cargo test --locked --all-targets
+      - run: cargo build --locked --release
+      - run: python tools/package.py --profile release
+      - uses: actions/upload-artifact@v7
+        with:
+          name: clannad-remake-${{ runner.os }}-${{ runner.arch }}
+          path: dist/*
+          if-no-files-found: error

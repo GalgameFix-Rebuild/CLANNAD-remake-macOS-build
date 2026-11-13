@@ -1,0 +1,329 @@
+#![cfg_attr(
+    all(target_os = "windows", not(debug_assertions)),
+    windows_subsystem = "windows"
+)]
+mod audio;
+mod render;
+mod ui;
+use anyhow::{Context, Result};
+use clannad_remake::story::{OPENING_SHOTS, Scene};
+use std::{
+    sync::Arc,
+    time::{Duration, Instant},
+};
+use ui::{Action, Signal, Ui, View};
+use winit::{
+    application::ApplicationHandler,
+    dpi::LogicalSize,
+    event::{ElementState, MouseButton, MouseScrollDelta, WindowEvent},
+    event_loop::{ActiveEventLoop, ControlFlow, EventLoop},
+    keyboard::{Key, NamedKey},
+    window::{Fullscreen, Window, WindowId},
+};
+
+struct App {
+    renderer: Option<render::Renderer>,
+    ui: Ui,
+    next_frame: Instant,
+    smoke: bool,
+    stage: usize,
+    stage_started: Instant,
+    smoke_position: String,
+    error: Option<String>,
+    occluded: bool,
+}
+impl App {
+    fn signal(&mut self, signal: Signal, events: &ActiveEventLoop) {
+        match signal {
+            Signal::Quit => events.exit(),
+            Signal::Fullscreen => {
+                if let Some(r) = &self.renderer {
+                    r.window.set_fullscreen(if r.window.fullscreen().is_some() {
+                        None
+                    } else {
+                        Some(Fullscreen::Borderless(None))
+                    });
+                }
+            }
+            Signal::None => {}
+        }
+    }
+    fn smoke_step(&mut self, events: &ActiveEventLoop) {
+        if !self.smoke || self.stage_started.elapsed() < Duration::from_millis(650) {
+            return;
+        }
+        match self.stage {
+            0 => {
+                self.ui.perform(Action::Start(false));
+                assert_eq!(self.ui.engine.node().scene, Scene::Snow);
+            }
+            1 => {
+                self.ui.perform(Action::Jump("hill.00040".into()));
+            }
+            2 => {
+                self.ui.perform(Action::Jump("hill.00160".into()));
+            }
+            3 => {
+                self.ui.perform(Action::Jump("hill.sigh".into()));
+                assert!(self.ui.audio.speaking());
+            }
+            4 => {
+                self.ui.perform(Action::Start(true));
+            }
+            5 => {
+                self.ui.perform(Action::Jump("hill.nod".into()));
+            }
+            6 => {
+                for _ in 0..40 {
+                    if self.ui.engine.node().id == "hill.question" {
+                        break;
+                    }
+                    self.ui.perform(Action::Advance);
+                }
+                assert_eq!(self.ui.engine.node().id, "hill.question");
+                assert!(self.ui.audio.speaking());
+                self.smoke_position = self.ui.engine.node().id.clone();
+                self.ui.save(1);
+            }
+            7 => {
+                self.ui.perform(Action::Jump("hill.surprised".into()));
+                assert_eq!(self.ui.engine.node().scene, Scene::NagisaD);
+            }
+            8 => {
+                self.ui.perform(Action::Advance);
+                self.ui.perform(Action::Advance);
+                self.ui.load(1);
+                assert_eq!(self.ui.engine.node().id, self.smoke_position);
+            }
+            9 => {
+                self.ui.perform(Action::Open(View::History));
+            }
+            10 => {
+                self.ui.perform(Action::Back);
+                self.ui.perform(Action::Open(View::Settings));
+            }
+            11 => {
+                self.ui.perform(Action::Back);
+                self.ui.perform(Action::Rollback);
+            }
+            12 => {
+                self.ui.perform(Action::Open(View::Scenes));
+            }
+            13 => {
+                println!(
+                    "SMOKE_OK shots=8 adapter={:?} audio={} node={}",
+                    self.renderer.as_ref().unwrap().adapter_name,
+                    self.ui.audio.available(),
+                    self.ui.engine.node().id
+                );
+                events.exit();
+            }
+            _ => {}
+        }
+        if self.stage <= 8 {
+            eprintln!(
+                "SMOKE_SHOT stage={} scene={:?}",
+                self.stage,
+                self.ui.engine.node().scene
+            );
+        }
+        self.stage += 1;
+        self.stage_started = Instant::now();
+    }
+}
+impl ApplicationHandler for App {
+    fn resumed(&mut self, events: &ActiveEventLoop) {
+        if self.renderer.is_some() {
+            return;
+        }
+        let attributes = Window::default_attributes()
+            .with_title("CLANNAD · 春日坂道")
+            .with_inner_size(LogicalSize::new(1280., 720.))
+            .with_min_inner_size(LogicalSize::new(800., 450.))
+            .with_visible(false);
+        let result = (|| -> Result<render::Renderer> {
+            let window = Arc::new(events.create_window(attributes)?);
+            pollster::block_on(render::Renderer::new(window, events))
+        })();
+        match result {
+            Ok(renderer) => {
+                // Decode/upload the scene library before starting real-time audio.
+                self.ui.start_audio();
+                eprintln!("Renderer: {}", renderer.adapter_name);
+                renderer.window.set_visible(true);
+                renderer.window.request_redraw();
+                self.renderer = Some(renderer);
+            }
+            Err(error) => {
+                self.error = Some(format!("{error:#}"));
+                events.exit();
+            }
+        }
+    }
+    fn window_event(&mut self, events: &ActiveEventLoop, _id: WindowId, event: WindowEvent) {
+        match event {
+            WindowEvent::CloseRequested => {
+                if !self.smoke && self.ui.view != View::Title {
+                    self.ui.save(0);
+                }
+                events.exit();
+            }
+            WindowEvent::Resized(size) => {
+                if let Some(r) = &mut self.renderer {
+                    r.resize(size.width, size.height);
+                }
+            }
+            WindowEvent::Occluded(value) => {
+                self.occluded = value;
+                self.next_frame = Instant::now();
+            }
+            WindowEvent::CursorMoved { position, .. } => {
+                if let Some(r) = &self.renderer {
+                    self.ui.cursor = r.logical_pointer(position.x as f32, position.y as f32);
+                }
+            }
+            WindowEvent::MouseInput {
+                state: ElementState::Released,
+                button: MouseButton::Left,
+                ..
+            } => {
+                let signal = self.ui.click();
+                self.signal(signal, events);
+            }
+            WindowEvent::MouseInput {
+                state: ElementState::Released,
+                button: MouseButton::Right,
+                ..
+            } => self.ui.escape(),
+            WindowEvent::MouseWheel { delta, .. } => {
+                if self.ui.view == View::History {
+                    let y = match delta {
+                        MouseScrollDelta::LineDelta(_, y) => y,
+                        MouseScrollDelta::PixelDelta(p) => p.y as f32,
+                    };
+                    self.ui.perform(Action::Scroll(if y > 0. { 1 } else { -1 }));
+                }
+            }
+            WindowEvent::KeyboardInput { event, .. }
+                if event.state == ElementState::Pressed && !event.repeat =>
+            {
+                let action = match event.logical_key {
+                    Key::Named(NamedKey::Space | NamedKey::Enter) => Some(Action::Advance),
+                    Key::Named(NamedKey::ArrowLeft | NamedKey::Backspace) => Some(Action::Rollback),
+                    Key::Named(NamedKey::Escape) => {
+                        self.ui.escape();
+                        None
+                    }
+                    Key::Named(NamedKey::F5) => {
+                        if self.ui.view == View::Play {
+                            Some(Action::Save(0))
+                        } else {
+                            None
+                        }
+                    }
+                    Key::Named(NamedKey::F9) => Some(Action::Load(0)),
+                    Key::Named(NamedKey::F11) => Some(Action::Fullscreen),
+                    Key::Character(ref k) if k.eq_ignore_ascii_case("h") => {
+                        if self.ui.view == View::Play {
+                            self.ui.hidden = !self.ui.hidden;
+                        }
+                        None
+                    }
+                    _ => None,
+                };
+                if let Some(action) = action {
+                    let signal = self.ui.perform(action);
+                    self.signal(signal, events);
+                }
+            }
+            WindowEvent::RedrawRequested => {
+                self.ui.update();
+                let frame = self.ui.frame();
+                if let Some(renderer) = &mut self.renderer {
+                    if let Err(error) = renderer.draw(&frame) {
+                        self.error = Some(format!("{error:#}"));
+                        events.exit();
+                        return;
+                    }
+                }
+                self.smoke_step(events);
+                self.next_frame = Instant::now() + Duration::from_millis(16);
+            }
+            _ => {}
+        }
+    }
+    fn about_to_wait(&mut self, events: &ActiveEventLoop) {
+        if self.occluded {
+            events.set_control_flow(ControlFlow::Wait);
+            return;
+        }
+        if Instant::now() >= self.next_frame {
+            if let Some(renderer) = &self.renderer {
+                renderer.window.request_redraw();
+            }
+            self.next_frame = Instant::now() + Duration::from_millis(16);
+        }
+        events.set_control_flow(ControlFlow::WaitUntil(self.next_frame));
+    }
+}
+fn main() -> Result<()> {
+    let smoke = std::env::args().any(|a| a == "--smoke-test");
+    anyhow::ensure!(
+        !(std::env::args().any(|a| a == "--x11") && std::env::args().any(|a| a == "--wayland")),
+        "请只选择一种 Linux 窗口后端：--x11 或 --wayland"
+    );
+    let save_dir = if smoke {
+        std::env::temp_dir().join(format!("clannad-runtime-smoke-{}", std::process::id()))
+    } else {
+        clannad_remake::persistence::save_directory()?
+    };
+    let mut ui = Ui::new(save_dir.clone())?;
+    if std::env::args().any(|a| a == "--preview") {
+        ui.perform(Action::Start(true));
+    }
+    if std::env::args().any(|a| a == "--gallery") {
+        ui.perform(Action::Open(View::Scenes));
+    }
+    let args: Vec<String> = std::env::args().collect();
+    if let Some(position) = args.iter().position(|a| a == "--shot") {
+        let key = args.get(position + 1).context("--shot 后需要场景名称")?;
+        let (_, _, node) = OPENING_SHOTS
+            .iter()
+            .find(|(name, _, _)| name == key)
+            .context(
+                "未知场景，可用 snow、road、gate、sky、nagisa-a、nagisa-b、nagisa-c、nagisa-d",
+            )?;
+        ui.perform(Action::Jump((*node).into()));
+    }
+    let mut builder = EventLoop::builder();
+    #[cfg(target_os = "linux")]
+    if std::env::args().any(|a| a == "--x11") {
+        use winit::platform::x11::EventLoopBuilderExtX11;
+        builder.with_x11();
+    }
+    #[cfg(target_os = "linux")]
+    if std::env::args().any(|a| a == "--wayland") {
+        use winit::platform::wayland::EventLoopBuilderExtWayland;
+        builder.with_wayland();
+    }
+    let event_loop = builder.build().context("无法创建桌面窗口事件循环")?;
+    let mut app = App {
+        renderer: None,
+        ui,
+        next_frame: Instant::now(),
+        smoke,
+        stage: 0,
+        stage_started: Instant::now(),
+        smoke_position: String::new(),
+        error: None,
+        occluded: false,
+    };
+    event_loop.run_app(&mut app)?;
+    if smoke {
+        let _ = std::fs::remove_dir_all(save_dir);
+    }
+    if let Some(error) = app.error {
+        anyhow::bail!(error)
+    }
+    Ok(())
+}

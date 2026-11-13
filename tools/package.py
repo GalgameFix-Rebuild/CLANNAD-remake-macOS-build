@@ -1,0 +1,43 @@
+"""Bundle a native binary and its notices on the platform that built it."""
+from pathlib import Path
+import argparse,os,platform,shutil,subprocess,plistlib,tarfile,zipfile
+
+base=Path(__file__).resolve().parents[1]
+parser=argparse.ArgumentParser()
+parser.add_argument('--profile',choices=['release','debug'],default='release')
+args=parser.parse_args()
+system=platform.system().lower()
+arch=platform.machine().lower()
+name=f'clannad-remake-{system}-{arch}'
+output=base/'dist'/name
+output.mkdir(parents=True,exist_ok=True)
+source=base/'target'/args.profile/('clannad-remake.exe' if system=='windows' else 'clannad-remake')
+if not source.exists():raise SystemExit(f'Build the executable first: {source}')
+if system=='darwin':
+    app=output/'CLANNAD.app/Contents'
+    (app/'MacOS').mkdir(parents=True,exist_ok=True)
+    binary=app/'MacOS/clannad-remake'
+    with (app/'Info.plist').open('wb') as f:
+        plistlib.dump(dict(CFBundleName='CLANNAD',CFBundleDisplayName='CLANNAD 春日坂道',CFBundleExecutable='clannad-remake',CFBundleIdentifier='org.springhill.clannad-remake',CFBundlePackageType='APPL',CFBundleShortVersionString='0.2.0',NSHighResolutionCapable=True),f)
+else:binary=output/source.name
+shutil.copy2(source,binary)
+if system!='windows':binary.chmod(0o755)
+if args.profile=='debug' and system=='linux' and shutil.which('strip'):
+    subprocess.run(['strip',str(binary)],check=True)
+for file,name_ in [(base/'README.md','README.md'),(base/'assets/fonts/OFL.txt','FONT-LICENSE.txt'),(base/'assets/audio/provenance.json','AUDIO-PROVENANCE.json'),(base/'art-prompts.json','ART-PROVENANCE.json')]:
+    if file.exists():shutil.copy2(file,output/name_)
+for name_ in ['original-reference.md','opening-eight-scenes.md']:
+    guide=base/'docs'/name_
+    if guide.exists():
+        (output/'docs').mkdir(exist_ok=True)
+        shutil.copy2(guide,output/'docs'/name_)
+if system=='linux':
+    archive=output.with_suffix('.tar.gz')
+    with tarfile.open(archive,'w:gz') as f:f.add(output,arcname=output.name)
+else:
+    archive=output.with_suffix('.zip')
+    with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as f:
+        for p in output.rglob('*'):
+            if p.is_file():f.write(p,p.relative_to(output.parent))
+print('Native package:',output)
+print('Archive:',archive)
