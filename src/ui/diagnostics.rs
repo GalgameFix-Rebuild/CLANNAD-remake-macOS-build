@@ -292,8 +292,9 @@ impl Ui {
             }
             let _ = writeln!(
                 out,
-                "  chapter={} flags={:?} choice_count={} review_mode={} shake={:?}",
+                "  chapter={} date_badge_visible={} flags={:?} choice_count={} review_mode={} shake={:?}",
                 director.state.date,
+                director.state.date_visible(),
                 director.state.flags,
                 director.choice_options().len(),
                 self.review_mode,

@@ -195,6 +195,7 @@ impl ApplicationHandler for App {
                         .pointer_moved(r.logical_pointer(position.x as f32, position.y as f32));
                 }
             }
+            WindowEvent::CursorLeft { .. } => self.ui.pointer_moved((-1., -1.)),
             WindowEvent::MouseInput {
                 state: ElementState::Released,
                 button,

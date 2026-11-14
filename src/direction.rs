@@ -335,6 +335,16 @@ impl Default for State {
         }
     }
 }
+impl State {
+    /// Map the original date flag to the remake's reading footer. Plain black
+    /// and white shots, event CGs and full-screen calendars carry no badge.
+    pub fn date_visible(&self) -> bool {
+        self.flags.get("@日付表示").copied().unwrap_or(0) != 0
+            && self.calendar.is_none()
+            && !matches!(self.resource.as_str(), "KURO" | "SIRO")
+            && !self.resource.starts_with("FG")
+    }
+}
 fn initial_date() -> String {
     "4月14日 · 第一章".into()
 }
@@ -585,6 +595,13 @@ impl Director {
                     self.wait(duration_ms + close_ms, interruptible, Barrier::Transition);
                 }
                 Step::Music { resource, fade_ms } => {
+                    // Original-engine H probe: playing the same active BGM
+                    // leaves get_play_pos unchanged. A stop/fade is separate.
+                    if self.state.music.resource.as_ref() == Some(&resource)
+                        && self.state.music.fade_to == 1.
+                    {
+                        continue;
+                    }
                     self.state.music = MusicState {
                         resource: Some(resource.clone()),
                         started_ms: self.now_ms,
@@ -891,8 +908,8 @@ impl Director {
         }
     }
 
-    /// This revision only inserts calendar events. Preserve live flags, clocks,
-    /// history and gates, remapping cursors through their original source events.
+    /// Preserve live flags, clocks, history and gates across reviewed revisions,
+    /// remapping cursors through their original source events.
     pub fn upgrade_snapshot(&self, mut saved: PlaybackSnapshot) -> Result<PlaybackSnapshot> {
         if saved.fingerprint != self.fingerprint {
             let revision = self
@@ -1123,6 +1140,33 @@ mod tests {
         d.advance();
         assert_eq!(d.now_ms, 2500);
         assert_eq!(d.state.message.as_deref(), Some("b"));
+    }
+
+    #[test]
+    fn repeated_active_bgm_keeps_progress_and_does_not_emit_restart() {
+        let mut d = Director::parse(
+            r#"{"steps":[
+            {"kind":"music","resource":"BGM10B"},
+            {"kind":"message","node_id":"a"},
+            {"kind":"music","resource":"BGM10B"},
+            {"kind":"message","node_id":"b"},
+            {"kind":"music_fade","duration_ms":1000},
+            {"kind":"wait","duration_ms":1500},
+            {"kind":"music","resource":"BGM10B"},
+            {"kind":"message","node_id":"c"}]}"#,
+        )
+        .unwrap();
+        d.reset();
+        d.tick(2000);
+        let music = d.state.music.clone();
+        let cues = d.advance();
+        assert!(!cues.iter().any(|c| matches!(c, Cue::Music(_))));
+        assert_eq!(d.state.music, music);
+        d.advance();
+        let cues = d.tick(1500);
+        assert!(cues.iter().any(|c| matches!(c, Cue::Music(_))));
+        assert_eq!(d.state.music.started_ms, 3500);
+        assert_eq!(d.state.music.gain(d.now_ms), 1.);
     }
     #[test]
     fn save_mid_wait_round_trips_exact_time_and_rejects_corruption_atomically() {
@@ -1364,5 +1408,41 @@ mod tests {
         new.restore(old.snapshot(), "chapter1.02520").unwrap();
         new.choose(1).unwrap();
         assert_eq!(new.state.message.as_deref(), Some("chapter1.02610"));
+    }
+
+    #[test]
+    fn date_badge_follows_original_flag_and_background_across_save_restore() {
+        let mut d = Director::embedded().unwrap();
+        for (node, visible) in [
+            ("prologue.1000160", false),
+            ("hill.girl", false),
+            ("chapter1.00700", true),
+            ("chapter1.00990", false), // Original black background.
+            ("chapter1.01080", true),
+            ("chapter1.01830", true),
+            ("chapter1.02210", false), // Date flag turned off after midnight.
+            ("chapter2.03030", true),
+        ] {
+            d.seek(node).unwrap();
+            assert_eq!(d.state.date_visible(), visible, "{node}");
+            let saved = d.snapshot();
+            d.seek("chapter1.00700").unwrap();
+            d.restore(saved, node).unwrap();
+            assert_eq!(d.state.date_visible(), visible, "restored {node}");
+        }
+    }
+
+    #[test]
+    fn calendar_revision_saves_preserve_positions_and_date_flag() {
+        let mut old =
+            Director::parse(include_str!("../assets/direction/opening-calendar-v5.json")).unwrap();
+        let mut new = Director::embedded().unwrap();
+        for id in old.score.review_routes.keys().cloned().collect::<Vec<_>>() {
+            old.seek(&id).unwrap();
+            let before = old.snapshot();
+            new.restore(before.clone(), &id).unwrap();
+            assert_eq!(new.state, before.state);
+            assert_eq!(new.gate, before.gate);
+        }
     }
 }

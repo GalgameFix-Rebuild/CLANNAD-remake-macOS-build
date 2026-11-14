@@ -1,10 +1,13 @@
 use rodio::{Decoder, DeviceSinkBuilder, MixerDeviceSink, Player, Source};
 use std::io::Cursor;
+mod music;
+use music::MusicSource;
 include!(concat!(env!("OUT_DIR"), "/voice_assets.rs"));
 
 pub struct Audio {
     device: Option<MixerDeviceSink>,
     music: Option<Player>,
+    decoded_music: Option<(&'static str, MusicSource)>,
     voice: Option<Player>,
     nature: Option<Player>,
     nature_enabled: bool,
@@ -29,6 +32,7 @@ impl Audio {
         Self {
             device: None,
             music: None,
+            decoded_music: None,
             voice: None,
             nature: None,
             nature_enabled: false,
@@ -103,11 +107,22 @@ impl Audio {
             old.stop();
         }
         let Some(device) = &self.device else { return };
-        let bytes = music_bytes(theme);
-        match music_loop(bytes) {
-            Ok((mut source, duration_ms)) => {
-                let position = std::time::Duration::from_millis(elapsed_ms % duration_ms.max(1));
-                if let Err(error) = source.try_seek(position) {
+        if self
+            .decoded_music
+            .as_ref()
+            .is_some_and(|(cached, _)| *cached != theme)
+        {
+            self.decoded_music = None;
+        }
+        let loaded = if let Some((_, source)) = &self.decoded_music {
+            Ok(source.clone())
+        } else {
+            MusicSource::decode(music_bytes(theme), music::specification(theme))
+        };
+        match loaded {
+            Ok(mut source) => {
+                self.decoded_music = Some((theme, source.clone()));
+                if let Err(error) = source.try_seek(std::time::Duration::from_millis(elapsed_ms)) {
                     eprintln!("Music restore seek failed: {error}");
                 }
                 let player = Player::connect_new(device.mixer());
@@ -163,22 +178,11 @@ impl Audio {
             };
         let mut result = Vec::new();
         if !self.theme.is_empty() {
-            let (resource, asset) = match self.theme {
-                "fantasy" => ("BGM26A", "assets/audio/fantasy.ogg"),
-                "town" => ("BGM01", "assets/audio/town.ogg"),
-                "title" => ("BGM30", "assets/audio/title.ogg"),
-                "nagisa" => ("BGM02A", "assets/audio/nagisa.ogg"),
-                "BGM08A" => ("BGM08A", "assets/audio/BGM08A.ogg"),
-                "BGM08C" => ("BGM08C", "assets/audio/BGM08C.ogg"),
-                "BGM10" => ("BGM10", "assets/audio/BGM10.ogg"),
-                "BGM10B" => ("BGM10B", "assets/audio/BGM10B.ogg"),
-                "BGM14" => ("BGM14", "assets/audio/BGM14.ogg"),
-                _ => unreachable!("unbound music theme"),
-            };
+            let spec = music::specification(self.theme);
             result.push(track(
                 "bgm",
-                resource,
-                asset.into(),
+                spec.resource.as_str(),
+                spec.asset.clone(),
                 &self.music,
                 self.music_volume * self.music_gain,
             ));
@@ -288,25 +292,6 @@ fn music_bytes(theme: &str) -> &'static [u8] {
         _ => unreachable!("unbound music theme"),
     }
 }
-fn music_loop(
-    bytes: &'static [u8],
-) -> anyhow::Result<(rodio::decoder::LoopedDecoder<Cursor<&'static [u8]>>, u64)> {
-    let finite = Decoder::builder()
-        .with_data(Cursor::new(bytes))
-        .with_byte_len(bytes.len() as u64)
-        .with_seekable(true)
-        .build()?;
-    let duration = finite
-        .total_duration()
-        .ok_or_else(|| anyhow::anyhow!("Missing music duration"))?;
-    let source = Decoder::builder()
-        .with_data(Cursor::new(bytes))
-        .with_byte_len(bytes.len() as u64)
-        .with_seekable(true)
-        .build_looped()?;
-    Ok((source, duration.as_millis() as u64))
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -339,24 +324,42 @@ mod tests {
     }
 
     #[test]
-    fn looping_music_supports_real_seek_without_shortening_future_loops() {
-        for theme in [
-            "fantasy", "town", "nagisa", "title", "BGM08A", "BGM08C", "BGM10", "BGM10B", "BGM14",
-        ] {
-            let (mut source, duration) = music_loop(music_bytes(theme)).unwrap();
-            assert!(duration > 2000);
+    fn every_retained_music_track_keeps_the_original_pcm_timebase_and_loop_point() {
+        assert_eq!(music::specifications().len(), 9);
+        for spec in music::specifications() {
+            // This fully decodes each OGG and rejects changed frame counts,
+            // channels or sample rates before using the original NWA ranges.
+            let mut source = MusicSource::decode(music_bytes(&spec.theme), spec).unwrap();
+            assert!(spec.asset.starts_with("assets/audio/"));
+            let channels = usize::from(spec.channels);
+            // Seek to the first exact whole millisecond after the initial end,
+            // then verify the frame mapping against a fresh linear decoder.
+            let elapsed_ms =
+                (spec.end_frame - spec.start_frame) as u64 * 1000 / u64::from(spec.sample_rate) + 1;
+            let elapsed_frame =
+                (u128::from(elapsed_ms) * u128::from(spec.sample_rate) / 1000) as usize;
+            let extra = elapsed_frame - (spec.end_frame - spec.start_frame);
+            let expected = Decoder::try_from(Cursor::new(music_bytes(&spec.theme)))
+                .unwrap()
+                .skip((spec.loop_frame + extra) * channels)
+                .take(128)
+                .collect::<Vec<_>>();
             source
-                .try_seek(std::time::Duration::from_millis(2000))
+                .try_seek(std::time::Duration::from_millis(elapsed_ms))
                 .unwrap();
-            assert!(source.next().is_some());
-            source
-                .try_seek(std::time::Duration::from_millis(duration - 1))
-                .unwrap();
-            for _ in 0..1000 {
-                assert!(source.next().is_some());
-            }
+            assert_eq!(
+                source.by_ref().take(128).collect::<Vec<_>>(),
+                expected,
+                "{}",
+                spec.resource
+            );
+            // Returning to time zero restores the intro as well.
             source.try_seek(std::time::Duration::ZERO).unwrap();
-            assert!(source.next().is_some());
+            let expected_intro = Decoder::try_from(Cursor::new(music_bytes(&spec.theme)))
+                .unwrap()
+                .take(128)
+                .collect::<Vec<_>>();
+            assert_eq!(source.take(128).collect::<Vec<_>>(), expected_intro);
         }
     }
 }

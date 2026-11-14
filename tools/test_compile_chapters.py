@@ -69,11 +69,21 @@ class ChapterCompilerTests(unittest.TestCase):
             self.assertTrue(all(s['source']==block[0]['source'] for s in block))
 
     def test_legacy_cursor_mapping_preserves_source_events_after_insertions(self):
-        old=json.loads((BASE/'assets/direction/opening-v5.json').read_text())
-        for revision in self.score['compatible_revisions']:
+        records=json.loads((BASE/'assets/direction/legacy-v5-fingerprints.json').read_text())
+        for revision,record in zip(self.score['compatible_revisions'],records,strict=True):
+            old=json.loads((BASE/'assets/direction'/record['baseline']).read_text())
             for i,step in enumerate(old['steps'],1):
                 cursor=revision['cursors'][i]
                 self.assertEqual(self.score['steps'][cursor-1]['source'],step['source'])
-        self.assertEqual(len(self.score['compatible_revisions']),2)
+        self.assertEqual(len(self.score['compatible_revisions']),3)
+
+    def test_full_coverage_includes_prefix_and_source_scaled_emphasis(self):
+        covered={(r['source']['file'],r['source']['line'])
+                 for r in self.score['coverage']['active_source_lines']}
+        self.assertIn(('seen0414.ss',21),covered)
+        self.assertIn(('seen6900.ss',17),covered)
+        by_id={n['id']:n for n in self.story['nodes']}
+        for ident in ['chapter1.01450','chapter1.01710']:
+            self.assertEqual(by_id[ident]['text_size'],41*0.75)
 
 if __name__=='__main__':unittest.main()

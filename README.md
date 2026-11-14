@@ -6,12 +6,15 @@
 
 目前可以连续游玩完整第一章（4月14日，含雪原序章）和第二章开头的坂道、教室两个场景。首页“继续游戏”提供进度恢复、存档浏览和41个检查入口。范围、分支及演出适配见 [章节制作说明](docs/chapters-v5.md)。全量原作分析和后续设计见 [设计底稿入口](docs/design/README.md)。
 
+当前优先完成第一章对照验收：[逐场静态核对表](docs/chapter-one-audit.md)、[原版与重制观察账本](docs/chapter-one-observations.md)。9首现用配乐已接入原循环点，日期显示、强调字号和环境声使用已按原脚本校正。
+
 ## 本次约定
 
 - 保留《CLANNAD》的人物与剧情。当前有 **477段原中文台词**：第一章299段，第二章前两场178段；包括录音带选择、七种多周目即兴变化及椋的道歉／无视分支。
 - **沿用原作音频**：接入9首配乐（含首页）、124段原配音，保留3项音效资源。新增语音使用完整九位编号，避免跨场景重名。来源与哈希见 `assets/audio/provenance.json`。
 - 程序、剧情执行、界面、存档与回退逻辑重新编写。
 - **以原图为重绘依据**：十张开场画面之外，新增11张16:9背景与34张透明角色差分，分别用于渚、春原和椋。采用当代日系动画画风。原始生成PNG保持不变，透明立绘通过绘制位置统一各表情构图。另有两张日期过场插画，记录见 `assets/art/calendar-v1/`。提示词、参考和哈希见 `assets/art/chapter-provenance.json`；早期开场记录见 `art-prompts.json`。
+- **沿用最初重制版的画风**（2026-11-14确认）：以目前已接入游戏的重制图为后续制作的风格参考，搁置进一步重新设计画风。春原的 `sunohara-modern-v1`、`v2` 仅保留为风格试验预览，不替换现用CG，也不作为后续人物制作基准。
 - 新程序自行实现运行逻辑。开发工具可以只读提取原图、脚本、文本、配置和音频；运行包使用已嵌入的资源，无须安装原游戏。
 
 ## 技术结构
@@ -50,7 +53,7 @@ Linux 可通过 `--wayland` 或 `--x11` 显式选择窗口后端，例如 `./lau
 
 每次鼠标点击结束后，控制台立即输出一组定位日志，以空行结束：点击动作与结果、剧情节点/台词及原脚本行号、当前演出事件与等待、实际背景/CG和重绘文件、转场及GAN图层、配乐/配音/环境声的资源名、原始来源和播放状态。日志区分转场前后画面、声音暂停/结束/设备不可用，并报告缺失动画。可用 `./launch.sh 2>&1 | tee session.log` 保存完整输出。
 
-重制程序自行管理存档，未实现原引擎存档导入。不同故事修订版使用各自的存档子目录，早期样片存档保留。当前章节采用原转场时间，wipe 101、quake 013、窗口形态和光效以确定性的原生效果适配；原音频循环点和范围外章节仍需后续工作。
+重制程序自行管理存档，未实现原引擎存档导入。不同故事修订版使用各自的存档子目录，早期样片存档保留。当前章节采用原转场时间，wipe 101、quake 013、窗口形态和光效以确定性的原生效果适配；音频设备端时序、原生fade/duck曲线和范围外章节仍需后续工作。
 
 ## 构建
 
@@ -70,7 +73,7 @@ Windows / macOS：`cargo build --release --locked`。
 
 美术：内置 image_gen 重绘的前八张图位于 `assets/art/opening-v3/`，新增两张位于 `assets/art/opening-v4/`。环境对应 `BG300`、`BG031`、`BG033`、`BG080`、`BG011`，人物事件 CG 对应 `FGNG01A`～`E`。对话、姓名和制作人员署名由 Rust 绘制，未烘焙进图像。开场 Key 标识使用原版 `SPSCKEY10` 透明贴图，包含 “presented by” 和图形 Logo，按原 GAN 时序显隐并保持贴图比例；来源与哈希见 `assets/branding/provenance.json`。首页按原版 `STT_BG00` 重绘树林背景，位于 `assets/art/title-v1/`；字标、片假名和版权标识使用原版透明贴图，五项初始菜单由 Rust 绘制。入场、菜单操作、来源与实现范围见 [标题首页](docs/title-screen.md)。此前全身立绘保留在素材目录，人物镜头使用完整事件 CG。早期生成记录分别保存在 `assets/art/archive/`。镜头表及美术说明见 [开场场景](docs/opening-eight-scenes.md)，提取工作流程见 [原素材参考说明](docs/original-reference.md)。
 
-字体：从 [Noto CJK 官方仓库](https://github.com/notofonts/noto-cjk)下载的独立字体文件，OFL 许可附于 `assets/fonts/OFL.txt`，未从游戏目录复制。
+字体：正文 Regular 来自 [Noto CJK 官方仓库](https://github.com/notofonts/noto-cjk)的独立字体文件；首页菜单嵌入 Noto Serif CJK SC SemiBold（600 字重），从系统 `fonts-noto-cjk-extra` 字体包提取简体中文独立字面，来源及哈希见 `assets/fonts/semibold-provenance.json`。OFL 许可附于 `assets/fonts/OFL.txt`，未从游戏目录复制。
 
 章节制作：`tools/compile_chapters.py` 从原脚本、官方中文表和已复核序章生成生产剧情与演出，并穷举64组原条件／选择组合验证全部台词可达。`tools/import_chapter_audio.py` 导入新增原音频，`tools/catalog_chapter_art.py` 校验生成图片及透明立绘的绘制位置。`tools/import_opening.py` 与 `tools/parse_opening_direction.py` 只重建 `prologue.json` 序章回归基线；随后运行章节编译器更新生产文件。
 

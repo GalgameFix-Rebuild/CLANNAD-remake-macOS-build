@@ -228,10 +228,9 @@ impl Ui {
         self.sync_ambience();
     }
     fn sync_ambience(&mut self) {
-        self.audio.set_outdoor_ambience(matches!(
-            self.director.state.resource.as_str(),
-            "BG031" | "BG033" | "BG011" | "FGNG01A" | "FGNG01B" | "FGNG01C" | "FGNG01D" | "FGNG01E"
-        ));
+        // No ambient PCM command occurs in the currently authored scope.
+        // SIZEN belongs to a later original scene, not every outdoor picture.
+        self.audio.set_outdoor_ambience(false);
     }
     fn slot(&self, slot: usize) -> PathBuf {
         self.save_dir.join(format!("slot-{slot}.json"))
@@ -827,13 +826,15 @@ impl Ui {
                         action,
                     );
                 }
-                f.text(
-                    "chapter",
-                    &self.director.state.date,
-                    [100., 683., 330., 28.],
-                    15.,
-                    [158, 184, 220, 255],
-                );
+                if self.director.state.date_visible() {
+                    f.text(
+                        "chapter",
+                        &self.director.state.date,
+                        [100., 683., 330., 28.],
+                        15.,
+                        [158, 184, 220, 255],
+                    );
+                }
                 let opacity = self.director.state.window.opacity(self.director.now_ms);
                 for quad in &mut f.quads[quad_start..] {
                     quad.tint[3] *= opacity;

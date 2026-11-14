@@ -349,8 +349,11 @@ class Compiler:
             elif match := re.fullmatch(r'@WIN_ANM_(MOD|TIME)_RESET', statement, re.I):
                 self.emit('window', filename, line,
                           **{'reset_mode' if match[1].upper() == 'MOD' else 'reset_time': True})
+            elif match := re.fullmatch(r'@日付表示\s*=\s*@(しない|する)', statement):
+                self.emit('assign', filename, line, variable='@日付表示',
+                          value={'literal': int(match[1] == 'する')})
             elif (statement in ['@名前と呼称＿初期化', '@名前＿渚＿女の子', '@名前＿秋生＿男']
-                  or re.match(r'@(日付表示|編目|日付月|日付日|日付曜日)\s*=', statement)
+                  or re.match(r'@(編目|日付月|日付日|日付曜日)\s*=', statement)
                   or re.fullmatch(r'@日付データ\(\w+\)', statement)
                   or statement.startswith(('@SET_TITLE(', '@アチーブメント(', 'steam.set_achievement('))):
                 category = 'nonvisual_metadata'

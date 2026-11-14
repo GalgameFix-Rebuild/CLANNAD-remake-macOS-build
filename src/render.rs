@@ -1,9 +1,10 @@
 use anyhow::{Context, Result};
 use bytemuck::{Pod, Zeroable};
 use clannad_remake::story::Scene;
+use glyphon::cosmic_text::Align;
 use glyphon::{
     Attrs, Buffer, Cache, Color, Family, FontSystem, Metrics, Resolution, Shaping, SwashCache,
-    TextArea, TextAtlas, TextBounds, TextRenderer, Viewport,
+    TextArea, TextAtlas, TextBounds, TextRenderer, Viewport, Weight,
 };
 use std::{collections::HashMap, sync::Arc};
 use wgpu::util::DeviceExt;
@@ -51,6 +52,27 @@ pub struct Text {
     pub rect: Rect,
     pub size: f32,
     pub color: [u8; 4],
+    pub style: TextStyle,
+}
+#[derive(Clone, Copy)]
+pub struct TextStyle {
+    pub weight: Weight,
+    pub centered: bool,
+    pub tracking: f32,
+    pub scale: f32,
+    /// Color and radius in logical pixels. The fill is drawn after the outline.
+    pub outline: Option<([u8; 4], f32)>,
+}
+impl Default for TextStyle {
+    fn default() -> Self {
+        Self {
+            weight: Weight::NORMAL,
+            centered: false,
+            tracking: 0.,
+            scale: 1.,
+            outline: None,
+        }
+    }
 }
 #[derive(Default)]
 pub struct Frame {
@@ -106,12 +128,24 @@ impl Frame {
         size: f32,
         color: [u8; 4],
     ) {
+        self.styled_text(id, value, rect, size, color, TextStyle::default());
+    }
+    pub fn styled_text(
+        &mut self,
+        id: impl Into<String>,
+        value: impl Into<String>,
+        rect: Rect,
+        size: f32,
+        color: [u8; 4],
+        style: TextStyle,
+    ) {
         self.text.push(Text {
             id: id.into(),
             value: value.into(),
             rect,
             size,
             color,
+            style,
         });
     }
 }
@@ -129,6 +163,9 @@ struct CachedText {
     size: f32,
     width: f32,
     height: f32,
+    tracking: f32,
+    centered: bool,
+    weight: Weight,
 }
 
 pub struct Renderer {
@@ -318,9 +355,14 @@ impl Renderer {
                 ],
             }));
         }
-        let mut fonts = FontSystem::new_with_fonts([glyphon::fontdb::Source::Binary(Arc::new(
-            include_bytes!("../assets/fonts/NotoSerifSC.otf").to_vec(),
-        ))]);
+        let mut fonts = FontSystem::new_with_fonts([
+            glyphon::fontdb::Source::Binary(Arc::new(
+                include_bytes!("../assets/fonts/NotoSerifSC.otf").to_vec(),
+            )),
+            glyphon::fontdb::Source::Binary(Arc::new(
+                include_bytes!("../assets/fonts/NotoSerifSC-SemiBold.otf").to_vec(),
+            )),
+        ]);
         fonts.db_mut().set_serif_family("Noto Serif CJK SC");
         let cache = Cache::new(&device);
         let viewport = Viewport::new(&device, &cache);
@@ -422,11 +464,17 @@ impl Renderer {
                     size: 0.,
                     width: 0.,
                     height: 0.,
+                    tracking: 0.,
+                    centered: false,
+                    weight: Weight::NORMAL,
                 });
             if cached.text != text.value
                 || cached.size != size
                 || cached.width != width
                 || cached.height != height
+                || cached.tracking != text.style.tracking
+                || cached.centered != text.style.centered
+                || cached.weight != text.style.weight
             {
                 cached.buffer.set_metrics_and_size(
                     Metrics::new(size, size * 1.5),
@@ -435,15 +483,21 @@ impl Renderer {
                 );
                 cached.buffer.set_text(
                     &text.value,
-                    &Attrs::new().family(Family::Name("Noto Serif CJK SC")),
+                    &Attrs::new()
+                        .family(Family::Name("Noto Serif CJK SC"))
+                        .weight(text.style.weight)
+                        .letter_spacing(text.style.tracking),
                     Shaping::Advanced,
-                    None,
+                    text.style.centered.then_some(Align::Center),
                 );
                 cached.buffer.shape_until_scroll(&mut self.fonts, false);
                 cached.text = text.value.clone();
                 cached.size = size;
                 cached.width = width;
                 cached.height = height;
+                cached.tracking = text.style.tracking;
+                cached.centered = text.style.centered;
+                cached.weight = text.style.weight;
             }
         }
         self.viewport.update(
@@ -453,28 +507,40 @@ impl Renderer {
                 height: self.config.height,
             },
         );
-        let areas = frame.text.iter().map(|text| {
-            let x = ox + text.rect[0] * scale;
-            let y = oy + text.rect[1] * scale;
-            TextArea {
+        let areas = frame.text.iter().flat_map(|text| {
+            // Scale around the label's center without reshaping the font on every
+            // hover frame. The same shaped buffer serves every outline sample.
+            let text_scale = text.style.scale;
+            let x = ox + (text.rect[0] + text.rect[2] * (1. - text_scale) * 0.5) * scale;
+            let y = oy + (text.rect[1] + text.rect[3] * (1. - text_scale) * 0.5) * scale;
+            let padding = text.style.outline.map_or(0., |(_, radius)| radius * scale);
+            let area = |dx: f32, dy: f32, color: [u8; 4]| TextArea {
                 buffer: &self.buffers[&text.id].buffer,
-                left: x,
-                top: y,
-                scale: 1.,
+                left: x + dx,
+                top: y + dy,
+                scale: text_scale,
                 bounds: TextBounds {
-                    left: x.floor() as i32,
-                    top: y.floor() as i32,
-                    right: (x + text.rect[2] * scale).ceil() as i32,
-                    bottom: (y + text.rect[3] * scale).ceil() as i32,
+                    left: (x - padding).floor() as i32,
+                    top: (y - padding).floor() as i32,
+                    right: (x + text.rect[2] * scale * text_scale + padding).ceil() as i32,
+                    bottom: (y + text.rect[3] * scale * text_scale + padding).ceil() as i32,
                 },
-                default_color: Color::rgba(
-                    text.color[0],
-                    text.color[1],
-                    text.color[2],
-                    text.color[3],
-                ),
+                default_color: Color::rgba(color[0], color[1], color[2], color[3]),
                 custom_glyphs: &[],
+            };
+            let mut layers = Vec::with_capacity(if text.style.outline.is_some() { 13 } else { 1 });
+            if let Some((color, radius)) = text.style.outline {
+                for i in 0..12 {
+                    let angle = std::f32::consts::TAU * i as f32 / 12.;
+                    layers.push(area(
+                        angle.cos() * radius * scale,
+                        angle.sin() * radius * scale,
+                        color,
+                    ));
+                }
             }
+            layers.push(area(0., 0., text.color));
+            layers
         });
         self.text_renderer.prepare(
             &self.device,

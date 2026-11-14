@@ -96,6 +96,16 @@ def main():
                     result=click(button=2)
                     assert 'review_mode=true' in result
                     assert 'dynamic:chapter_asset' not in result
+                    badge_expected={
+                        'prologue.1000160':False,'hill.girl':False,
+                        'chapter1.00700':True,'chapter1.00990':False,
+                        'chapter1.01080':True,'chapter1.02210':False,
+                        'chapter2.03030':True,
+                    }.get(entry['node_id'])
+                    if badge_expected is not None and not entry.get('calendar'):
+                        assert f'date_badge_visible={str(badge_expected).lower()}' in result,result
+                    ambience=next(line for line in result.splitlines() if 'audio ambience ' in line)
+                    assert 'state=playing' not in ambience,ambience
                     capture('calendar-'+entry['calendar'] if entry.get('calendar') else entry['node_id'])
                     if entry['node_id']=='chapter1.02520':
                         click();assert 'choice_count=2' in click(button=2)
@@ -116,7 +126,7 @@ def main():
             with (OUT/'smoke.log').open('w') as log:
                 result=subprocess.run([str(BASE/'launch.sh'),'--x11','--smoke-test'],cwd=BASE,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=60)
             assert result.returncode==0,(OUT/'smoke.log').read_text()[-3000:]
-            print(f'CHAPTERS_NATIVE_OK checkpoints={len(entries)} choices_save_restore=true review_progress_isolated=true',flush=True)
+            print(f'CHAPTERS_NATIVE_OK checkpoints={len(entries)} choices_save_restore=true review_progress_isolated=true date_flags_and_ambience=true',flush=True)
         finally:
             if connection:x11.XCloseDisplay(connection)
             if app and app.poll() is None:

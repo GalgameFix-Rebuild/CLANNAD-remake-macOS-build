@@ -52,7 +52,8 @@ class Compiler:
         self.steps = self.score['steps']
         self.background, self.close, self.pending_voice = 'BG011', False, None
         self.calendar_date = 'SDTA0414'
-        self.labels, self.fixups, self.coverage = {}, [], []
+        self.labels, self.fixups = {}, []
+        self.coverage = copy.deepcopy(self.score['coverage']['active_source_lines'])
         self.rows = {s: {r['text_id']: r for r in json.loads(
             (BASE/f'reference/original/scripts/dialogue-zh/{s}.json').read_text())['dialogue']}
             for s in ['seen0414', 'seen0415', 'seen3415']}
@@ -144,7 +145,7 @@ class Compiler:
             speaker = {'女の子':'女孩','女生徒':'女学生','生徒':'学生','教師':'教师','声':'声音'}.get(speaker,speaker)
             self.nodes.append(dict(id=nodeid, text=row['chinese'], speaker=speaker, scene='chapter',
                                    voice=self.pending_voice, source=dict(scene=scene,line=line,text_id=ident),
-                                   text_size=36 if '@SIZE(36)' in text else 27))
+                                   text_size=30.75 if '@SIZE(36)' in text else 27))
             self.pending_voice = None
             if '@SHAKE(' in text:
                 pat = int(re.search(r'@SHAKE\((\d+)\)',text)[1]);self.emit('shake',scene,line,pattern=pat)
@@ -259,23 +260,22 @@ class Compiler:
                           scope=self.score['scope'],nodes=self.nodes)
         routes['chapter1.02520']=dict(initial_flags={'@ラップ回数':1},choices=[0])
         self.score['review_routes']=routes
-        old_path=BASE/'assets/direction/opening-v5.json'
-        old_text=old_path.read_text()
-        old=json.loads(old_text)
-        old_groups,new_groups={},{}
-        for i,s in enumerate(old['steps']):old_groups.setdefault((s['source']['file'],s['source']['line']),[]).append(i)
+        new_groups={}
         for i,s in enumerate(self.steps):new_groups.setdefault((s['source']['file'],s['source']['line']),[]).append(i)
-        cursors=[0]*(len(old['steps'])+1)
-        for key,indices in old_groups.items():
-            new_indices=new_groups[key]
-            assert len(indices)==len(new_indices) or (len(indices)==1 and key[1] in [16,241]),key
-            for ordinal,index in enumerate(indices):
-                cursors[index+1]=new_indices[ordinal if len(indices)==len(new_indices) else -1]+1
-        fingerprint=0xcbf29ce484222325
-        for byte in old_text.encode():fingerprint=((fingerprint^byte)*0x100000001b3)&((1<<64)-1)
         legacy=json.loads((BASE/'assets/direction/legacy-v5-fingerprints.json').read_text())
-        assert f'{fingerprint:016x}' in [r['fingerprint'] for r in legacy]
-        self.score['compatible_revisions']=[dict(fingerprint=r['fingerprint'],cursors=cursors) for r in legacy]
+        self.score['compatible_revisions']=[]
+        for revision in legacy:
+            old=json.loads((BASE/'assets/direction'/revision['baseline']).read_text())
+            assert len(old['steps']) == revision['event_count']
+            old_groups={}
+            for i,s in enumerate(old['steps']):old_groups.setdefault((s['source']['file'],s['source']['line']),[]).append(i)
+            cursors=[0]*(len(old['steps'])+1)
+            for key,indices in old_groups.items():
+                new_indices=new_groups[key]
+                assert len(indices)==len(new_indices) or (len(indices)==1 and key[1] in [16,241]),key
+                for ordinal,index in enumerate(indices):
+                    cursors[index+1]=new_indices[ordinal if len(indices)==len(new_indices) else -1]+1
+            self.score['compatible_revisions'].append(dict(fingerprint=revision['fingerprint'],cursors=cursors))
         self.score['coverage']=dict(message_count=len(self.nodes),event_count=len(self.steps),
                                    by_kind=dict(Counter(s['kind'] for s in self.steps)),
                                    explored_fixtures=64,all_messages_reachable=True,unresolved_visual=[],

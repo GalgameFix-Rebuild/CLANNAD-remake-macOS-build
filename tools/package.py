@@ -27,10 +27,15 @@ if args.profile=='debug' and system=='linux' and shutil.which('strip'):
 for file,name_ in [(base/'README.md','README.md'),(base/'assets/fonts/OFL.txt','FONT-LICENSE.txt'),(base/'assets/audio/provenance.json','AUDIO-PROVENANCE.json'),(base/'art-prompts.json','ART-PROVENANCE.json'),(base/'assets/branding/provenance.json','BRAND-PROVENANCE.json'),(base/'assets/art/title-v1/provenance.json','TITLE-ART-PROVENANCE.json')]:
     if file.exists():shutil.copy2(file,output/name_)
 chapter_art=base/'assets/art/chapter-provenance.json'
+font_provenance=base/'assets/fonts/semibold-provenance.json'
+if font_provenance.exists():shutil.copy2(font_provenance,output/'FONT-SEMIBOLD-PROVENANCE.json')
 if chapter_art.exists():shutil.copy2(chapter_art,output/'CHAPTER-ART-PROVENANCE.json')
 calendar_art=base/'assets/art/calendar-v1/provenance.json'
 if calendar_art.exists():shutil.copy2(calendar_art,output/'CALENDAR-ART-PROVENANCE.json')
-for name_ in ['original-reference.md','opening-eight-scenes.md','title-screen.md','chapters-v5.md','date-calendar.md']:
+music_loops=base/'assets/audio/music-loops.json'
+if music_loops.exists():shutil.copy2(music_loops,output/'MUSIC-LOOPS.json')
+for name_ in ['original-reference.md','opening-eight-scenes.md','title-screen.md','chapters-v5.md','date-calendar.md',
+              'music-playback.md','chapter-one-audit.md','chapter-one-observations.md']:
     guide=base/'docs'/name_
     if guide.exists():
         (output/'docs').mkdir(exist_ok=True)

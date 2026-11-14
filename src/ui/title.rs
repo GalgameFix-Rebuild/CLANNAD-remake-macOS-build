@@ -3,7 +3,7 @@ use super::*;
 use winit::keyboard::{Key, NamedKey};
 
 pub(super) const INTRO_MS: u64 = 5200;
-const MENU_X: f32 = 850.;
+const MENU_X: f32 = 837.;
 const MENU_Y: f32 = 307.;
 const MENU_STEP: f32 = 54.;
 const MENU_WIDTH: f32 = 326.;
@@ -14,6 +14,8 @@ pub(super) struct TitleState {
     pub elapsed_ms: u64,
     pub selection: usize,
     pub pending: Option<(usize, u64)>,
+    keyboard_focus: bool,
+    emphasis: [f32; 5],
 }
 
 #[cfg(test)]
@@ -111,6 +113,17 @@ impl TitleState {
     fn phase(&self, start: u64, duration: u64) -> f32 {
         (self.elapsed_ms.saturating_sub(start) as f32 / duration as f32).min(1.)
     }
+    fn focused(&self, pointer: (f32, f32)) -> Option<usize> {
+        if let Some((index, _)) = self.pending {
+            Some(index)
+        } else if !self.ready() {
+            None
+        } else if self.keyboard_focus {
+            Some(self.selection)
+        } else {
+            (0..5).find(|i| contains(menu_rect(*i), pointer))
+        }
+    }
 }
 
 fn menu_items() -> [(&'static str, &'static str, Action); 5] {
@@ -147,6 +160,7 @@ impl Ui {
     pub fn pointer_moved(&mut self, pointer: (f32, f32)) {
         self.cursor = pointer;
         if self.view == View::Title && self.title.ready() {
+            self.title.keyboard_focus = false;
             if let Some(index) = (0..5).find(|i| contains(menu_rect(*i), pointer)) {
                 self.title.selection = index;
             }
@@ -169,6 +183,17 @@ impl Ui {
     }
     pub(super) fn tick_title(&mut self, delta: u64) {
         self.title.elapsed_ms = self.title.elapsed_ms.saturating_add(delta).min(INTRO_MS);
+        let focused = self.title.focused(self.cursor);
+        let blend = 1. - (-(delta as f32) / 65.).exp();
+        for (index, emphasis) in self.title.emphasis.iter_mut().enumerate() {
+            let target = if focused == Some(index) { 1. } else { 0. };
+            *emphasis += (target - *emphasis) * blend;
+            // End on exact font scale/positions rather than leaving a subpixel
+            // tail that can keep the glyph rasterization different at rest.
+            if (*emphasis - target).abs() < 0.001 {
+                *emphasis = target;
+            }
+        }
         if let Some((index, elapsed)) = self.title.pending.as_mut() {
             *elapsed = elapsed.saturating_add(delta);
             if *elapsed >= 1000 {
@@ -188,6 +213,7 @@ impl Ui {
         match key {
             Key::Named(NamedKey::ArrowUp | NamedKey::ArrowDown) => {
                 self.title.finish();
+                self.title.keyboard_focus = true;
                 let offset = if matches!(key, Key::Named(NamedKey::ArrowUp)) {
                     4
                 } else {
@@ -196,7 +222,10 @@ impl Ui {
                 self.title.selection = (self.title.selection + offset) % 5;
                 Some(Signal::None)
             }
-            Key::Named(NamedKey::Enter | NamedKey::Space) => Some(self.activate_title()),
+            Key::Named(NamedKey::Enter | NamedKey::Space) => {
+                self.title.keyboard_focus = true;
+                Some(self.activate_title())
+            }
             _ => None,
         }
     }
@@ -239,30 +268,30 @@ impl Ui {
             logo,
         );
         let menu = self.title.phase(3700, 1500).powi(2) * (1. - leaving);
-        // Like STT_MB00, a pale reading area sits only behind the menu.
-        frame.vertical_gradient(
-            [MENU_X - 22., 284., MENU_WIDTH + 44., 310.],
-            [1., 1., 1., menu * 0.66],
-            [1., 1., 1., 0.],
-        );
         for (index, (id, label, _)) in menu_items().into_iter().enumerate() {
             let rect = menu_rect(index);
-            let selected = self.title.selection == index;
-            if selected {
-                frame.rect(
-                    [rect[0] - 9., rect[1] + 15., 3., 18.],
-                    [0.08, 0.36, 0.29, menu * 0.9],
-                );
-            }
-            frame.text(
+            let emphasis = self.title.emphasis[index];
+            let color = std::array::from_fn(|channel| {
+                if channel == 3 {
+                    (255. * menu) as u8
+                } else {
+                    let normal = [50., 70., 62.][channel];
+                    let active = [11., 101., 83.][channel];
+                    (normal + (active - normal) * emphasis).round() as u8
+                }
+            });
+            frame.styled_text(
                 format!("title_{id}"),
                 label,
-                [rect[0] + 62., rect[1] + 4., rect[2] - 66., 40.],
-                26.,
-                if selected {
-                    [29, 79, 63, (255. * menu) as u8]
-                } else {
-                    [45, 61, 57, (230. * menu) as u8]
+                [rect[0], rect[1] + 2. - emphasis * 1.5, rect[2], 42.],
+                28.,
+                color,
+                crate::render::TextStyle {
+                    weight: glyphon::Weight::SEMIBOLD,
+                    centered: true,
+                    tracking: 0.1,
+                    scale: 1. + emphasis * 0.065,
+                    outline: Some(([255, 255, 248, (230. * menu) as u8], 1.1 + emphasis * 0.2)),
                 },
             );
             if self.title.ready() {

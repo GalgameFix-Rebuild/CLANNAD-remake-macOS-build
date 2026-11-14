@@ -39,10 +39,11 @@
       }
     },
     {
-      "kind": "unsupported",
-      "command": "＠日付表示=＠しない",
-      "classification": "nonvisual_metadata",
-      "reason": "Name/date/title/achievement metadata retained; outside bounded visual playback.",
+      "kind": "assign",
+      "variable": "@日付表示",
+      "value": {
+        "literal": 0
+      },
       "source": {
         "file": "seen0414.ss",
         "line": 21
@@ -4906,7 +4907,8 @@
     "message_count": 89,
     "event_count": 156,
     "by_kind": {
-      "unsupported": 12,
+      "unsupported": 11,
+      "assign": 1,
       "call": 1,
       "window": 8,
       "scene": 12,
@@ -4920,8 +4922,8 @@
       "psc_end": 1
     },
     "by_classification": {
-      "nonvisual_metadata": 12,
-      "resolved": 144,
+      "nonvisual_metadata": 11,
+      "resolved": 145,
       "combined_into_scene": 12
     },
     "unresolved_visual": [],
@@ -4955,7 +4957,7 @@
           "file": "seen0414.ss",
           "line": 21
         },
-        "classification": "nonvisual_metadata",
+        "classification": "resolved",
         "emitted_steps": 1
       },
       {
