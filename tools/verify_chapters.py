@@ -5,23 +5,35 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 import time
 from capture_opening import own_window
 
 BASE=Path(__file__).resolve().parents[1]
-OUT=BASE/'artifacts/chapters-v5'
+OUT=BASE/'artifacts/april15/native'
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
     display=next(':'+str(i) for i in range(94,120) if not Path('/tmp/.X11-unix/X'+str(i)).exists())
     env=dict(os.environ,DISPLAY=display)
     os.environ['DISPLAY']=display
-    xvfb=app=None;connection=None
+    xvfb=app=None;connection=None;sink_module=None
     with tempfile.TemporaryDirectory(prefix='clannad-chapter-check-') as saves:
         env['XDG_DATA_HOME']=saves
+        fonts=Path.home()/'.local/share/fonts'
+        if fonts.exists():(Path(saves)/'fonts').symlink_to(fonts,target_is_directory=True)
+        preferences=Path.home()/'.local/share/clannad-remake/saves/font-settings.json'
+        if preferences.exists():
+            target=Path(saves)/'clannad-remake/saves/font-settings.json';target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(preferences,target)
         try:
+            sink='clannad_chapters_'+str(os.getpid())
+            sink_module=subprocess.check_output(['pactl','load-module','module-null-sink','sink_name='+sink,'rate=44100','channels=2'],text=True).strip()
+            env['PULSE_SINK']=sink
+            alsa=OUT/'alsa.conf';alsa.write_text('</usr/share/alsa/alsa.conf>\npcm.!default { type pulse }\nctl.!default { type pulse }\n')
+            env['ALSA_CONFIG_PATH']=str(alsa)
             with (OUT/'xvfb.log').open('w') as log:
                 xvfb=subprocess.Popen(['Xvfb',display,'-screen','0','1360x800x24','-nolisten','tcp','-ac'],stdout=log,stderr=subprocess.STDOUT)
             deadline=time.monotonic()+5
@@ -110,10 +122,10 @@ def main():
                     if entry['node_id']=='chapter1.02520':
                         click();assert 'choice_count=2' in click(button=2)
                         key(0xffc2) # F5, explicit save at choice.
-                        click(600,325);assert 'chapter1.02610' in click(button=2)
+                        click(600,502);assert 'chapter1.02610' in click(button=2)
                         key(0xffc6) # F9, exact choice restored.
                         assert 'choice_count=2' in click(button=2)
-                        click(600,262);assert 'chapter1.02900' in click(button=2)
+                        click(600,454);assert 'chapter1.02900' in click(button=2)
                     key(0xff1b);click(300,482)
                 print(f'CHECKPOINT_GROUP_OK group={group} count={len(group_entries)}',flush=True)
             # F5 above deliberately creates one quick save; all later review jumps
@@ -134,5 +146,6 @@ def main():
                 try:app.wait(timeout=5)
                 except subprocess.TimeoutExpired:app.kill();app.wait()
             if xvfb:xvfb.terminate();xvfb.wait(timeout=5)
+            if sink_module:subprocess.run(['pactl','unload-module',sink_module],check=True)
 
 if __name__=='__main__':main()

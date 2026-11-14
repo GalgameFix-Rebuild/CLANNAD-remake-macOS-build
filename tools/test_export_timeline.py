@@ -1,0 +1,117 @@
+import copy
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from compile_chapters import Compiler, BASE, condition, evaluate
+from export_timeline import build_timeline, choice_id, option_id, json_text, validate_timeline
+
+
+def route_events(score, route, target):
+    """Walk the production score; the timeline itself does not execute it."""
+    flags, choices = route['initial_flags'].copy(), iter(route['choices'])
+    pc, stack = 0, []
+    for _ in range(len(score['steps'])*2):
+        if pc == len(score['steps']): return
+        step=score['steps'][pc];pc+=1;kind=step['kind']
+        if kind=='message':
+            yield step['node_id'], None
+            if step['node_id']==target:return
+        elif kind=='branch':
+            if not condition(step,flags):pc=step['false_target']
+        elif kind=='goto':pc=step['target']
+        elif kind=='call' and 'target' in step:stack.append(pc);pc=step['target']
+        elif kind=='return' and stack:pc=stack.pop()
+        elif kind=='assign':flags[step['variable']]=evaluate(step['value'],flags)
+        elif kind=='choice':
+            selected=next(choices);flags[step['variable']]=selected
+            yield choice_id(step), option_id(step['source']['file'].removesuffix('.ss'),step['options'][selected]['text_id'])
+    raise AssertionError('Production route did not reach its destination')
+
+
+class TimelineTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.compiler=Compiler()
+        cls.story,cls.score=cls.compiler.result()
+        cls.metadata=json.loads((BASE/'assets/story/timeline-scenes.json').read_text())
+        cls.timeline=build_timeline(cls.story,cls.score,cls.metadata,cls.compiler.timeline_message_links)
+
+    def test_catalog_contains_only_navigation_points_and_all_choices(self):
+        timeline=self.timeline
+        self.assertEqual({n['kind'] for n in timeline['nodes']},{'scene','choice'})
+        self.assertEqual(sum(n['kind']=='choice' for n in timeline['nodes']),12)
+        self.assertEqual(sum(len(n.get('options',[])) for n in timeline['nodes']),24)
+        self.assertLess(len(json_text(timeline).encode()),100_000)
+        for node in timeline['nodes']:
+            self.assertNotIn('operations',node)
+            self.assertNotIn('condition',node)
+        for obsolete in ['bindings','events','messages','coverage','semantics']:
+            self.assertNotIn(obsolete,timeline)
+        validate_timeline(timeline,self.story,self.score,self.metadata)
+
+    def test_every_review_route_follows_the_compact_connections(self):
+        entries={n['entry_message']:n['id'] for n in self.timeline['nodes'] if n['kind']=='scene'}
+        choices={n['id'] for n in self.timeline['nodes'] if n['kind']=='choice'}
+        links={(l['source'],l['target'],l.get('option_id')) for l in self.timeline['links']}
+        for target,route in self.score['review_routes'].items():
+            current,pending=None,None
+            with self.subTest(target=target):
+                for ident,selected in route_events(self.score,route,target):
+                    node=ident if ident in choices else entries.get(ident)
+                    if node is None:continue
+                    if current is not None:self.assertIn((current,node,pending),links)
+                    else:self.assertEqual(node,self.timeline['entry_node'])
+                    current,pending=node,selected
+
+    def test_shared_kotomi_event_keeps_both_real_continuations(self):
+        nodes={n['id']:n for n in self.timeline['nodes']}
+        links=self.timeline['links']
+        entry=next(n['id'] for n in nodes.values() if n['entry_message']=='chapter2.kotomi.03000010')
+        calls=[l for l in links if l['target']==entry and 'option_id' in l]
+        self.assertEqual(len(calls),2)
+        self.assertNotEqual(calls[0]['source'],calls[1]['source'])
+        leave=next(n['id'] for n in nodes.values() if n['entry_message']=='chapter2.kotomi.03002000')
+        targets={nodes[l['target']]['entry_message'] for l in links if l['source']==leave}
+        self.assertEqual(targets,{'chapter2.04890','chapter2.06400'})
+
+    def test_ids_and_links_survive_line_and_program_counter_changes(self):
+        story,score=copy.deepcopy(self.story),copy.deepcopy(self.score)
+        for message in story['nodes']:message['source']['line']+=500
+        for step in score['steps']:
+            step['source']['line']+=500
+            if 'target' in step:step['target']+=1
+            if 'false_target' in step:step['false_target']+=1
+        score['steps'].insert(0,dict(kind='wait',duration_ms=17,interruptible=True,source=dict(file='seen0414.ss',line=1)))
+        changed=build_timeline(story,score,self.metadata,self.compiler.timeline_message_links)
+        self.assertEqual(changed['nodes'],self.timeline['nodes'])
+        self.assertEqual(changed['links'],self.timeline['links'])
+        self.assertNotEqual(changed['inputs'],self.timeline['inputs'])
+
+    def test_compiled_output_is_reproducible(self):
+        self.assertEqual((BASE/'assets/story/timeline.json').read_text(),json_text(self.timeline))
+
+    def test_ci_check_needs_only_public_data_and_detects_stale_inputs(self):
+        with tempfile.TemporaryDirectory(prefix='clannad-timeline-ci-') as root:
+            root=Path(root);(root/'tools').mkdir()
+            shutil.copyfile(BASE/'tools/export_timeline.py',root/'tools/export_timeline.py')
+            files={'assets/story/timeline.json':self.timeline,'assets/story/opening.json':self.story,
+                   'assets/direction/opening.json':self.score,'assets/story/timeline-scenes.json':self.metadata}
+            for name,data in files.items():
+                path=root/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json_text(data))
+            command=[sys.executable,str(root/'tools/export_timeline.py'),'--check']
+            result=subprocess.run(command,cwd=root,capture_output=True,text=True)
+            self.assertEqual(result.returncode,0,result.stderr)
+            self.assertFalse((root/'docs').exists())
+            meta=copy.deepcopy(self.metadata);meta['scenes'][0]['title']='Changed title'
+            (root/'assets/story/timeline-scenes.json').write_text(json_text(meta))
+            result=subprocess.run(command,cwd=root,capture_output=True,text=True)
+            self.assertNotEqual(result.returncode,0)
+            self.assertIn('stale',result.stderr)
+
+
+if __name__=='__main__':unittest.main()

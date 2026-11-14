@@ -10,7 +10,7 @@ class ChapterCompilerTests(unittest.TestCase):
     def test_complete_source_messages_and_exact_localization(self):
         expected=[]
         import re
-        for s,first,last in [('seen0414',222,99999),('seen0415',1,175),('seen3415',1,99999)]:
+        for s,first,last in [('seen0414',222,99999),('seen0415',1,99999),('seen3415',1,99999),('seen4415',1,99999),('seen2415',1,99999)]:
             expected += [(s,int(m[1])) for _,t in tokens(s,first,last)
                          if (m:=re.search(r'@mes\(\s*(\d+)',t))]
         actual=[(n['source']['scene'],n['source']['text_id']) for n in self.story['nodes'][89:]]
@@ -19,7 +19,7 @@ class ChapterCompilerTests(unittest.TestCase):
             table=json.loads((BASE/f"reference/original/scripts/dialogue-zh/{node['source']['scene']}.json").read_text())
             row=next(r for r in table['dialogue'] if r['text_id']==node['source']['text_id'])
             self.assertEqual(node['text'],row['chinese'])
-        self.assertEqual(len(self.story['nodes']),477)
+        self.assertEqual(len(self.story['nodes']),1686)
 
     def test_prefix_direction_and_dialogue_remain_reviewed(self):
         prefix=json.loads((BASE/'assets/direction/prologue.json').read_text())['steps']
@@ -75,7 +75,25 @@ class ChapterCompilerTests(unittest.TestCase):
             for i,step in enumerate(old['steps'],1):
                 cursor=revision['cursors'][i]
                 self.assertEqual(self.score['steps'][cursor-1]['source'],step['source'])
-        self.assertEqual(len(self.score['compatible_revisions']),3)
+        self.assertEqual(len(self.score['compatible_revisions']),4)
+
+    def test_shared_kotomi_calls_and_early_tomoyo_returns_are_real_control_flow(self):
+        steps=self.score['steps']
+        calls=[s for s in steps if s['kind']=='call' and s.get('scene_file')=='seen4415']
+        self.assertEqual(len(calls),2)
+        self.assertEqual(calls[0]['target'],calls[1]['target'])
+        self.assertEqual(steps[calls[0]['target']]['source']['file'],'seen4415.ss')
+        self.assertEqual(sum(s['kind']=='return' and s['source']['file']=='seen2415.ss' for s in steps),3)
+        end=next(s for s in steps if s.get('next_scene')=='seen0416')
+        self.assertEqual(end['target'],len(steps))
+        self.assertNotIn('seen0416.ss',{s['source']['file'] for s in steps})
+
+    def test_source_timed_effects_and_persistent_day_flags_are_retained(self):
+        steps=self.score['steps']
+        self.assertEqual([s['delay_ms'] for s in steps if s['kind']=='portrait_schedule'],[1028,2298,1660])
+        self.assertTrue(any(s['kind']=='scene' and s.get('filter_mode')=='sepia' and s['resource']=='BG046' for s in steps))
+        self.assertEqual(sum(s['kind']=='portrait_motion' and s['motion']=='drag' for s in steps),2)
+        self.assertTrue(any(s['kind']=='assign' and s['variable']=='@ことみ感情度フラグ' and s['value'].get('offset')==1 for s in steps))
 
     def test_full_coverage_includes_prefix_and_source_scaled_emphasis(self):
         covered={(r['source']['file'],r['source']['line'])

@@ -1,0 +1,481 @@
+{
+  "schema_version": 1,
+  "description": "玩家时间线的场景名称、日期和稳定台词锚点。连接由章节编译器采集，人物标签用于导航筛选。",
+  "scenes": [
+    {
+      "id": "scene.prologue.snow",
+      "title": "雪原序章",
+      "date": "prologue",
+      "script": "seen6900",
+      "entry_message": "prologue.1000020",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.apr14.morning",
+      "title": "上学路上的独白",
+      "date": "0414",
+      "script": "seen0414",
+      "entry_message": "hill.00020",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.apr14.nagisa",
+      "title": "坂道初遇渚",
+      "date": "0414",
+      "script": "seen0414",
+      "entry_message": "hill.girl",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr14.class",
+      "title": "课堂点名",
+      "date": "0414",
+      "script": "seen0414",
+      "entry_message": "chapter1.00700",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.apr14.dismissal",
+      "title": "放学与校门",
+      "date": "0414",
+      "script": "seen0414",
+      "entry_message": "chapter1.00810",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.apr14.homeward",
+      "title": "归途与家庭回忆",
+      "date": "0414",
+      "script": "seen0414",
+      "entry_message": "chapter1.00920",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.apr14.home",
+      "title": "回到家中",
+      "date": "0414",
+      "script": "seen0414",
+      "entry_message": "chapter1.01040",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.apr14.night-town",
+      "title": "夜晚的小镇",
+      "date": "0414",
+      "script": "seen0414",
+      "entry_message": "chapter1.01100",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.apr14.dorm",
+      "title": "学生宿舍",
+      "date": "0414",
+      "script": "seen0414",
+      "entry_message": "chapter1.01130",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr14.corridor",
+      "title": "走廊的骚动",
+      "date": "0414",
+      "script": "seen0414",
+      "entry_message": "chapter1.01230",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr14.room",
+      "title": "春原的房间",
+      "date": "0414",
+      "script": "seen0414",
+      "entry_message": "chapter1.01490",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr14.late-talk",
+      "title": "夜深的谈话",
+      "date": "0414",
+      "script": "seen0414",
+      "entry_message": "chapter1.02210",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr14.tape",
+      "title": "录音带与即兴说唱",
+      "date": "0414",
+      "script": "seen0414",
+      "entry_message": "chapter1.02390",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.slope",
+      "title": "坂道再会",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.03030",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr15.class",
+      "title": "早晨的教室",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.03610",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.apr15.ryou",
+      "title": "藤林椋的课间事件",
+      "date": "0415",
+      "script": "seen3415",
+      "entry_message": "chapter2.ryou.02002020",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.apr15.recorded",
+      "title": "录音带的第二天",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.03640",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.lunch-recorded-skip",
+      "title": "录音路径·翘课后的午休",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.04890",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.lesson-recorded",
+      "title": "录音路径·留在课堂",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.05350",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.lunch-recorded-class",
+      "title": "录音路径·上课后的午休",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.05570",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.not-recorded",
+      "title": "没有录音的早晨",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.06040",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.lunch-normal-skip",
+      "title": "未录音路径·翘课后的午休",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.06400",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.lesson-normal",
+      "title": "未录音路径·留在课堂",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.06850",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.lunch-normal-class",
+      "title": "未录音路径·上课后的午休",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.07090",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.kotomi-corridor",
+      "title": "旧校舍·翘课",
+      "date": "0415",
+      "script": "seen4415",
+      "entry_message": "chapter2.kotomi.03000010",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.apr15.kotomi-nap",
+      "title": "空教室的午睡",
+      "date": "0415",
+      "script": "seen4415",
+      "entry_message": "chapter2.kotomi.03000060",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.apr15.kotomi-library",
+      "title": "图书室·一之濑琴美",
+      "date": "0415",
+      "script": "seen4415",
+      "entry_message": "chapter2.kotomi.03000490",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.apr15.kotomi-leave",
+      "title": "告别琴美",
+      "date": "0415",
+      "script": "seen4415",
+      "entry_message": "chapter2.kotomi.03002000",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.apr15.lunch-corridor",
+      "title": "午休走廊与中庭选择",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.07530",
+      "route_tags": [
+        "common",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr15.nagisa-lunch",
+      "title": "中庭里的渚",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.07680",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr15.afternoon",
+      "title": "回到下午的课堂",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.08880",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.apr15.school-commotion",
+      "title": "第五节课后的校门骚动",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.09120",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.apr15.tomoyo-watch",
+      "title": "教室窗边·避开或围观",
+      "date": "0415",
+      "script": "seen2415",
+      "entry_message": "chapter2.tomoyo.05000010",
+      "route_tags": [
+        "tomoyo",
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.tomoyo-incident",
+      "title": "校门前的冲突",
+      "date": "0415",
+      "script": "seen2415",
+      "entry_message": "chapter2.tomoyo.05000300",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.apr15.tomoyo-interest",
+      "title": "智代·是否感兴趣",
+      "date": "0415",
+      "script": "seen2415",
+      "entry_message": "chapter2.tomoyo.05000650",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.apr15.tomoyo-meet",
+      "title": "办公室外·坂上智代",
+      "date": "0415",
+      "script": "seen2415",
+      "entry_message": "chapter2.tomoyo.05000930",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.apr15.dismissal",
+      "title": "放学",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.09180",
+      "route_tags": [
+        "common",
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.cafeteria",
+      "title": "放学后的食堂",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.09300",
+      "route_tags": [
+        "sunohara",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr15.nagisa-search",
+      "title": "旧校舍里寻找渚",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.09480",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr15.clubroom",
+      "title": "空无一人的演剧部",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.09840",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr15.sunset",
+      "title": "夕阳下的告别",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.10180",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr15.sunset-slope",
+      "title": "黄昏的樱花坂道",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.10280",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr15.no-search",
+      "title": "放学后没有寻找渚",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.10350",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.apr15.dorm",
+      "title": "晚上的宿舍与美佐枝",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.10750",
+      "route_tags": [
+        "misae",
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.room",
+      "title": "杂志与填字游戏",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.11420",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.midnight",
+      "title": "深夜的谈话",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.12860",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.end",
+      "title": "离开宿舍·一天结束",
+      "date": "0415",
+      "script": "seen0415",
+      "entry_message": "chapter2.13080",
+      "route_tags": [
+        "common"
+      ]
+    }
+  ]
+}

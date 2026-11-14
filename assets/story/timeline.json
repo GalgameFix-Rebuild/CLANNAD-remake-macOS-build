@@ -1,0 +1,1563 @@
+{
+  "schema_version": 2,
+  "story_id": "clannad-april14-and-april15-two-scenes-v5",
+  "entry_node": "scene.prologue.snow",
+  "inputs": {
+    "story": "ad723d999f16c58321fcacf22e1bbd51b3ee971bf23f5418c7ae5eaa160267a6",
+    "score": "15236e48cb334294ca450b4e2ff2cec901516db3cf0596b94116631ad581b383",
+    "scenes": "299a10b0402948c77d70afb11e94c008faae1d66e754f1cd2e10d8a3e9ee504f"
+  },
+  "nodes": [
+    {
+      "id": "scene.prologue.snow",
+      "kind": "scene",
+      "title": "雪原序章",
+      "date": "prologue",
+      "section_id": "scene.prologue.snow",
+      "entry_message": "prologue.1000020",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.apr14.morning",
+      "kind": "scene",
+      "title": "上学路上的独白",
+      "date": "0414",
+      "section_id": "scene.apr14.morning",
+      "entry_message": "hill.00020",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.apr14.nagisa",
+      "kind": "scene",
+      "title": "坂道初遇渚",
+      "date": "0414",
+      "section_id": "scene.apr14.nagisa",
+      "entry_message": "hill.girl",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr14.class",
+      "kind": "scene",
+      "title": "课堂点名",
+      "date": "0414",
+      "section_id": "scene.apr14.class",
+      "entry_message": "chapter1.00700",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.apr14.dismissal",
+      "kind": "scene",
+      "title": "放学与校门",
+      "date": "0414",
+      "section_id": "scene.apr14.dismissal",
+      "entry_message": "chapter1.00810",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.apr14.homeward",
+      "kind": "scene",
+      "title": "归途与家庭回忆",
+      "date": "0414",
+      "section_id": "scene.apr14.homeward",
+      "entry_message": "chapter1.00920",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.apr14.home",
+      "kind": "scene",
+      "title": "回到家中",
+      "date": "0414",
+      "section_id": "scene.apr14.home",
+      "entry_message": "chapter1.01040",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.apr14.night-town",
+      "kind": "scene",
+      "title": "夜晚的小镇",
+      "date": "0414",
+      "section_id": "scene.apr14.night-town",
+      "entry_message": "chapter1.01100",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.apr14.dorm",
+      "kind": "scene",
+      "title": "学生宿舍",
+      "date": "0414",
+      "section_id": "scene.apr14.dorm",
+      "entry_message": "chapter1.01130",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr14.corridor",
+      "kind": "scene",
+      "title": "走廊的骚动",
+      "date": "0414",
+      "section_id": "scene.apr14.corridor",
+      "entry_message": "chapter1.01230",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr14.room",
+      "kind": "scene",
+      "title": "春原的房间",
+      "date": "0414",
+      "section_id": "scene.apr14.room",
+      "entry_message": "chapter1.01490",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr14.late-talk",
+      "kind": "scene",
+      "title": "夜深的谈话",
+      "date": "0414",
+      "section_id": "scene.apr14.late-talk",
+      "entry_message": "chapter1.02210",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr14.tape",
+      "kind": "scene",
+      "title": "录音带与即兴说唱",
+      "date": "0414",
+      "section_id": "scene.apr14.tape",
+      "entry_message": "chapter1.02390",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.at.chapter1.02440",
+      "kind": "scene",
+      "title": "录音带与即兴说唱 · 好，把我的原创说唱录进去好了。",
+      "date": "0414",
+      "section_id": "scene.apr14.tape",
+      "entry_message": "chapter1.02440",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.at.chapter1.02610",
+      "kind": "scene",
+      "title": "录音带与即兴说唱 · 「蒙古手刀！」",
+      "date": "0414",
+      "section_id": "scene.apr14.tape",
+      "entry_message": "chapter1.02610",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.at.chapter1.02650",
+      "kind": "scene",
+      "title": "录音带与即兴说唱 · 「爬上陆地完成进化的六角恐龙！」",
+      "date": "0414",
+      "section_id": "scene.apr14.tape",
+      "entry_message": "chapter1.02650",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.at.chapter1.02700",
+      "kind": "scene",
+      "title": "录音带与即兴说唱 · 「MADE IN CHINA！」",
+      "date": "0414",
+      "section_id": "scene.apr14.tape",
+      "entry_message": "chapter1.02700",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.at.chapter1.02740",
+      "kind": "scene",
+      "title": "录音带与即兴说唱 · 「喔喔喔咕咕咕！」",
+      "date": "0414",
+      "section_id": "scene.apr14.tape",
+      "entry_message": "chapter1.02740",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.at.chapter1.02770",
+      "kind": "scene",
+      "title": "录音带与即兴说唱 · 「青面獠牙大春原拟！」",
+      "date": "0414",
+      "section_id": "scene.apr14.tape",
+      "entry_message": "chapter1.02770",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.at.chapter1.02810",
+      "kind": "scene",
+      "title": "录音带与即兴说唱 · 「武士头！」",
+      "date": "0414",
+      "section_id": "scene.apr14.tape",
+      "entry_message": "chapter1.02810",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.at.chapter1.02860",
+      "kind": "scene",
+      "title": "录音带与即兴说唱 · 「噗…」",
+      "date": "0414",
+      "section_id": "scene.apr14.tape",
+      "entry_message": "chapter1.02860",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.at.chapter1.02880",
+      "kind": "scene",
+      "title": "录音带与即兴说唱 · （…不玩了。实在太蠢…）",
+      "date": "0414",
+      "section_id": "scene.apr14.tape",
+      "entry_message": "chapter1.02880",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.at.chapter1.02900",
+      "kind": "scene",
+      "title": "录音带与即兴说唱 · 「…不玩了。实在太蠢…」",
+      "date": "0414",
+      "section_id": "scene.apr14.tape",
+      "entry_message": "chapter1.02900",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.at.chapter1.02910",
+      "kind": "scene",
+      "title": "录音带与即兴说唱 · 马上就遇到了挫折。",
+      "date": "0414",
+      "section_id": "scene.apr14.tape",
+      "entry_message": "chapter1.02910",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.at.chapter1.02970",
+      "kind": "scene",
+      "title": "录音带与即兴说唱 · 虽然之前把我单独留在房间里的时候，我肯定…",
+      "date": "0414",
+      "section_id": "scene.apr14.tape",
+      "entry_message": "chapter1.02970",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.slope",
+      "kind": "scene",
+      "title": "坂道再会",
+      "date": "0415",
+      "section_id": "scene.apr15.slope",
+      "entry_message": "chapter2.03030",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr15.class",
+      "kind": "scene",
+      "title": "早晨的教室",
+      "date": "0415",
+      "section_id": "scene.apr15.class",
+      "entry_message": "chapter2.03610",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.apr15.ryou",
+      "kind": "scene",
+      "title": "藤林椋的课间事件",
+      "date": "0415",
+      "section_id": "scene.apr15.ryou",
+      "entry_message": "chapter2.ryou.02002020",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.at.chapter2.ryou.02002480",
+      "kind": "scene",
+      "title": "藤林椋的课间事件 · 「不好意思，我说得有些过分了。」",
+      "date": "0415",
+      "section_id": "scene.apr15.ryou",
+      "entry_message": "chapter2.ryou.02002480",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.at.chapter2.ryou.02003180",
+      "kind": "scene",
+      "title": "藤林椋的课间事件 · 「喂冈崎，别把班长弄哭了哦，当心她老姐过…",
+      "date": "0415",
+      "section_id": "scene.apr15.ryou",
+      "entry_message": "chapter2.ryou.02003180",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.apr15.recorded",
+      "kind": "scene",
+      "title": "录音带的第二天",
+      "date": "0415",
+      "section_id": "scene.apr15.recorded",
+      "entry_message": "chapter2.03640",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.at.chapter2.04110",
+      "kind": "scene",
+      "title": "录音带的第二天 · 「噗ーーーーーー！」",
+      "date": "0415",
+      "section_id": "scene.apr15.recorded",
+      "entry_message": "chapter2.04110",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.at.chapter2.04550",
+      "kind": "scene",
+      "title": "录音带的第二天 · 「你啊，是招惹别人的天才吧。」",
+      "date": "0415",
+      "section_id": "scene.apr15.recorded",
+      "entry_message": "chapter2.04550",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.lunch-recorded-skip",
+      "kind": "scene",
+      "title": "录音路径·翘课后的午休",
+      "date": "0415",
+      "section_id": "scene.apr15.lunch-recorded-skip",
+      "entry_message": "chapter2.04890",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.lesson-recorded",
+      "kind": "scene",
+      "title": "录音路径·留在课堂",
+      "date": "0415",
+      "section_id": "scene.apr15.lesson-recorded",
+      "entry_message": "chapter2.05350",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.lunch-recorded-class",
+      "kind": "scene",
+      "title": "录音路径·上课后的午休",
+      "date": "0415",
+      "section_id": "scene.apr15.lunch-recorded-class",
+      "entry_message": "chapter2.05570",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.at.chapter2.05780",
+      "kind": "scene",
+      "title": "录音路径·上课后的午休 · 「你好，这里是我们的座位哦。」",
+      "date": "0415",
+      "section_id": "scene.apr15.lunch-recorded-class",
+      "entry_message": "chapter2.05780",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.not-recorded",
+      "kind": "scene",
+      "title": "没有录音的早晨",
+      "date": "0415",
+      "section_id": "scene.apr15.not-recorded",
+      "entry_message": "chapter2.06040",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.lunch-normal-skip",
+      "kind": "scene",
+      "title": "未录音路径·翘课后的午休",
+      "date": "0415",
+      "section_id": "scene.apr15.lunch-normal-skip",
+      "entry_message": "chapter2.06400",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.lesson-normal",
+      "kind": "scene",
+      "title": "未录音路径·留在课堂",
+      "date": "0415",
+      "section_id": "scene.apr15.lesson-normal",
+      "entry_message": "chapter2.06850",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.lunch-normal-class",
+      "kind": "scene",
+      "title": "未录音路径·上课后的午休",
+      "date": "0415",
+      "section_id": "scene.apr15.lunch-normal-class",
+      "entry_message": "chapter2.07090",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.at.chapter2.07280",
+      "kind": "scene",
+      "title": "未录音路径·上课后的午休 · 「你好，这里是我们的座位哦。」",
+      "date": "0415",
+      "section_id": "scene.apr15.lunch-normal-class",
+      "entry_message": "chapter2.07280",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.lunch-corridor",
+      "kind": "scene",
+      "title": "午休走廊与中庭选择",
+      "date": "0415",
+      "section_id": "scene.apr15.lunch-corridor",
+      "entry_message": "chapter2.07530",
+      "route_tags": [
+        "common",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.at.chapter2.07670",
+      "kind": "scene",
+      "title": "午休走廊与中庭选择 · （春原一时也回不来…还是去看看吧…）",
+      "date": "0415",
+      "section_id": "scene.apr15.lunch-corridor",
+      "entry_message": "chapter2.07670",
+      "route_tags": [
+        "common",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr15.nagisa-lunch",
+      "kind": "scene",
+      "title": "中庭里的渚",
+      "date": "0415",
+      "section_id": "scene.apr15.nagisa-lunch",
+      "entry_message": "chapter2.07680",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.at.chapter2.08450",
+      "kind": "scene",
+      "title": "中庭里的渚 · 我可不想染上这灰暗的气氛。",
+      "date": "0415",
+      "section_id": "scene.apr15.nagisa-lunch",
+      "entry_message": "chapter2.08450",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.at.chapter2.08580",
+      "kind": "scene",
+      "title": "中庭里的渚 · 听她说了这么多，没办法简单说一句那你加油…",
+      "date": "0415",
+      "section_id": "scene.apr15.nagisa-lunch",
+      "entry_message": "chapter2.08580",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr15.afternoon",
+      "kind": "scene",
+      "title": "回到下午的课堂",
+      "date": "0415",
+      "section_id": "scene.apr15.afternoon",
+      "entry_message": "chapter2.08880",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.at.chapter2.08900",
+      "kind": "scene",
+      "title": "回到下午的课堂 · 「我回来了…」",
+      "date": "0415",
+      "section_id": "scene.apr15.afternoon",
+      "entry_message": "chapter2.08900",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.apr15.school-commotion",
+      "kind": "scene",
+      "title": "第五节课后的校门骚动",
+      "date": "0415",
+      "section_id": "scene.apr15.school-commotion",
+      "entry_message": "chapter2.09120",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.apr15.dismissal",
+      "kind": "scene",
+      "title": "放学",
+      "date": "0415",
+      "section_id": "scene.apr15.dismissal",
+      "entry_message": "chapter2.09180",
+      "route_tags": [
+        "common",
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.cafeteria",
+      "kind": "scene",
+      "title": "放学后的食堂",
+      "date": "0415",
+      "section_id": "scene.apr15.cafeteria",
+      "entry_message": "chapter2.09300",
+      "route_tags": [
+        "sunohara",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr15.nagisa-search",
+      "kind": "scene",
+      "title": "旧校舍里寻找渚",
+      "date": "0415",
+      "section_id": "scene.apr15.nagisa-search",
+      "entry_message": "chapter2.09480",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr15.clubroom",
+      "kind": "scene",
+      "title": "空无一人的演剧部",
+      "date": "0415",
+      "section_id": "scene.apr15.clubroom",
+      "entry_message": "chapter2.09840",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr15.sunset",
+      "kind": "scene",
+      "title": "夕阳下的告别",
+      "date": "0415",
+      "section_id": "scene.apr15.sunset",
+      "entry_message": "chapter2.10180",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr15.sunset-slope",
+      "kind": "scene",
+      "title": "黄昏的樱花坂道",
+      "date": "0415",
+      "section_id": "scene.apr15.sunset-slope",
+      "entry_message": "chapter2.10280",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr15.no-search",
+      "kind": "scene",
+      "title": "放学后没有寻找渚",
+      "date": "0415",
+      "section_id": "scene.apr15.no-search",
+      "entry_message": "chapter2.10350",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.at.chapter2.10580",
+      "kind": "scene",
+      "title": "放学后没有寻找渚 · 「嗯嗯，你真是个好人。以后有事叫我们就是…",
+      "date": "0415",
+      "section_id": "scene.apr15.no-search",
+      "entry_message": "chapter2.10580",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.apr15.dorm",
+      "kind": "scene",
+      "title": "晚上的宿舍与美佐枝",
+      "date": "0415",
+      "section_id": "scene.apr15.dorm",
+      "entry_message": "chapter2.10750",
+      "route_tags": [
+        "misae",
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.at.chapter2.10930",
+      "kind": "scene",
+      "title": "晚上的宿舍与美佐枝 · 「美佐枝小姐对他们太好了。」",
+      "date": "0415",
+      "section_id": "scene.apr15.dorm",
+      "entry_message": "chapter2.10930",
+      "route_tags": [
+        "misae",
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.at.chapter2.11400",
+      "kind": "scene",
+      "title": "晚上的宿舍与美佐枝 · 「哎…」",
+      "date": "0415",
+      "section_id": "scene.apr15.dorm",
+      "entry_message": "chapter2.11400",
+      "route_tags": [
+        "misae",
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.room",
+      "kind": "scene",
+      "title": "杂志与填字游戏",
+      "date": "0415",
+      "section_id": "scene.apr15.room",
+      "entry_message": "chapter2.11420",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.at.chapter2.11760",
+      "kind": "scene",
+      "title": "杂志与填字游戏 · 「还给我，这本我都还没看呢。」",
+      "date": "0415",
+      "section_id": "scene.apr15.room",
+      "entry_message": "chapter2.11760",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.midnight",
+      "kind": "scene",
+      "title": "深夜的谈话",
+      "date": "0415",
+      "section_id": "scene.apr15.midnight",
+      "entry_message": "chapter2.12860",
+      "route_tags": [
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.end",
+      "kind": "scene",
+      "title": "离开宿舍·一天结束",
+      "date": "0415",
+      "section_id": "scene.apr15.end",
+      "entry_message": "chapter2.13080",
+      "route_tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "scene.apr15.kotomi-corridor",
+      "kind": "scene",
+      "title": "旧校舍·翘课",
+      "date": "0415",
+      "section_id": "scene.apr15.kotomi-corridor",
+      "entry_message": "chapter2.kotomi.03000010",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.apr15.kotomi-nap",
+      "kind": "scene",
+      "title": "空教室的午睡",
+      "date": "0415",
+      "section_id": "scene.apr15.kotomi-nap",
+      "entry_message": "chapter2.kotomi.03000060",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.apr15.kotomi-library",
+      "kind": "scene",
+      "title": "图书室·一之濑琴美",
+      "date": "0415",
+      "section_id": "scene.apr15.kotomi-library",
+      "entry_message": "chapter2.kotomi.03000490",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.at.chapter2.kotomi.03001310",
+      "kind": "scene",
+      "title": "图书室·一之濑琴美 · 「那我就吃一点吧。」",
+      "date": "0415",
+      "section_id": "scene.apr15.kotomi-library",
+      "entry_message": "chapter2.kotomi.03001310",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.at.chapter2.kotomi.03001600",
+      "kind": "scene",
+      "title": "图书室·一之濑琴美 · 「不，不用了。」",
+      "date": "0415",
+      "section_id": "scene.apr15.kotomi-library",
+      "entry_message": "chapter2.kotomi.03001600",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.at.chapter2.kotomi.03001990",
+      "kind": "scene",
+      "title": "图书室·一之濑琴美 · 「打扰你了。」",
+      "date": "0415",
+      "section_id": "scene.apr15.kotomi-library",
+      "entry_message": "chapter2.kotomi.03001990",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.apr15.kotomi-leave",
+      "kind": "scene",
+      "title": "告别琴美",
+      "date": "0415",
+      "section_id": "scene.apr15.kotomi-leave",
+      "entry_message": "chapter2.kotomi.03002000",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.apr15.tomoyo-watch",
+      "kind": "scene",
+      "title": "教室窗边·避开或围观",
+      "date": "0415",
+      "section_id": "scene.apr15.tomoyo-watch",
+      "entry_message": "chapter2.tomoyo.05000010",
+      "route_tags": [
+        "tomoyo",
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.at.chapter2.tomoyo.05000200",
+      "kind": "scene",
+      "title": "教室窗边·避开或围观 · 我站了起来。",
+      "date": "0415",
+      "section_id": "scene.apr15.tomoyo-watch",
+      "entry_message": "chapter2.tomoyo.05000200",
+      "route_tags": [
+        "tomoyo",
+        "sunohara"
+      ]
+    },
+    {
+      "id": "scene.apr15.tomoyo-incident",
+      "kind": "scene",
+      "title": "校门前的冲突",
+      "date": "0415",
+      "section_id": "scene.apr15.tomoyo-incident",
+      "entry_message": "chapter2.tomoyo.05000300",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.apr15.tomoyo-interest",
+      "kind": "scene",
+      "title": "智代·是否感兴趣",
+      "date": "0415",
+      "section_id": "scene.apr15.tomoyo-interest",
+      "entry_message": "chapter2.tomoyo.05000650",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.at.chapter2.tomoyo.05000860",
+      "kind": "scene",
+      "title": "智代·是否感兴趣 · 用来打发时间正合适。",
+      "date": "0415",
+      "section_id": "scene.apr15.tomoyo-interest",
+      "entry_message": "chapter2.tomoyo.05000860",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.apr15.tomoyo-meet",
+      "kind": "scene",
+      "title": "办公室外·坂上智代",
+      "date": "0415",
+      "section_id": "scene.apr15.tomoyo-meet",
+      "entry_message": "chapter2.tomoyo.05000930",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "choice.seen0414.00002410.00002420",
+      "kind": "choice",
+      "title": "（这种东西根本没办法听…）",
+      "date": "0414",
+      "entry_message": "chapter1.02390",
+      "options": [
+        {
+          "id": "option.seen0414.00002410",
+          "text": "录点东西进去覆盖掉"
+        },
+        {
+          "id": "option.seen0414.00002420",
+          "text": "还是算了"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen0414.00002550.00002560",
+      "kind": "choice",
+      "title": "然而…再也想不出任何词来了。",
+      "date": "0414",
+      "entry_message": "chapter1.02520",
+      "options": [
+        {
+          "id": "option.seen0414.00002550",
+          "text": "不玩了。实在太蠢…"
+        },
+        {
+          "id": "option.seen0414.00002560",
+          "text": "随便想点词出来"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen3415.02002450.02002460",
+      "kind": "choice",
+      "title": "好像说过火了。",
+      "date": "0415",
+      "entry_message": "chapter2.ryou.02002430",
+      "options": [
+        {
+          "id": "option.seen3415.02002450",
+          "text": "道个歉吧"
+        },
+        {
+          "id": "option.seen3415.02002460",
+          "text": "不当回事"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen0415.00004850.00004860",
+      "kind": "choice",
+      "title": "（发呆…）",
+      "date": "0415",
+      "entry_message": "chapter2.04830",
+      "options": [
+        {
+          "id": "option.seen0415.00004850",
+          "text": "翘课"
+        },
+        {
+          "id": "option.seen0415.00004860",
+          "text": "上课"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen0415.00006360.00006370",
+      "kind": "choice",
+      "title": "（发呆…）",
+      "date": "0415",
+      "entry_message": "chapter2.06340",
+      "options": [
+        {
+          "id": "option.seen0415.00006360",
+          "text": "翘课"
+        },
+        {
+          "id": "option.seen0415.00006370",
+          "text": "上课"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen0415.00007640.00007650",
+      "kind": "choice",
+      "title": "果然是她。",
+      "date": "0415",
+      "entry_message": "chapter2.07620",
+      "options": [
+        {
+          "id": "option.seen0415.00007640",
+          "text": "前往中庭"
+        },
+        {
+          "id": "option.seen0415.00007650",
+          "text": "还是算了"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen0415.00008420.00008430",
+      "kind": "choice",
+      "title": "我居然听她说了这么一大段故事。",
+      "date": "0415",
+      "entry_message": "chapter2.08400",
+      "options": [
+        {
+          "id": "option.seen0415.00008420",
+          "text": "该走了"
+        },
+        {
+          "id": "option.seen0415.00008430",
+          "text": "继续听下去"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen0415.00009450.00009460",
+      "kind": "choice",
+      "title": "回想起我中午遇到的那个女孩。",
+      "date": "0415",
+      "entry_message": "chapter2.09430",
+      "options": [
+        {
+          "id": "option.seen0415.00009450",
+          "text": "很在意"
+        },
+        {
+          "id": "option.seen0415.00009460",
+          "text": "不在意"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen0415.00010900.00010910",
+      "kind": "choice",
+      "title": "「那帮家伙还是小学生吗…」",
+      "date": "0415",
+      "entry_message": "chapter2.10880",
+      "options": [
+        {
+          "id": "option.seen0415.00010900",
+          "text": "上前搭话"
+        },
+        {
+          "id": "option.seen0415.00010910",
+          "text": "还是算了"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen4415.03001280.03001290",
+      "kind": "choice",
+      "title": "不知道为什么，我有了少许的罪恶感。",
+      "date": "0415",
+      "entry_message": "chapter2.kotomi.03001260",
+      "options": [
+        {
+          "id": "option.seen4415.03001280",
+          "text": "吃"
+        },
+        {
+          "id": "option.seen4415.03001290",
+          "text": "拒绝"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen2415.05000170.05000180",
+      "kind": "choice",
+      "title": "…没有比这个更恼人的事情了吧。",
+      "date": "0415",
+      "entry_message": "chapter2.tomoyo.05000150",
+      "options": [
+        {
+          "id": "option.seen2415.05000170",
+          "text": "赶紧闪人"
+        },
+        {
+          "id": "option.seen2415.05000180",
+          "text": "看热闹"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen2415.05000610.05000620",
+      "kind": "choice",
+      "title": "「哈哈…那是啥？」",
+      "date": "0415",
+      "entry_message": "chapter2.tomoyo.05000590",
+      "options": [
+        {
+          "id": "option.seen2415.05000610",
+          "text": "兴趣十足"
+        },
+        {
+          "id": "option.seen2415.05000620",
+          "text": "毫无兴趣"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "source": "choice.seen0414.00002410.00002420",
+      "target": "scene.at.chapter1.02440",
+      "option_id": "option.seen0414.00002410"
+    },
+    {
+      "source": "choice.seen0414.00002410.00002420",
+      "target": "scene.at.chapter1.02970",
+      "option_id": "option.seen0414.00002420"
+    },
+    {
+      "source": "choice.seen0414.00002550.00002560",
+      "target": "scene.at.chapter1.02610",
+      "option_id": "option.seen0414.00002560"
+    },
+    {
+      "source": "choice.seen0414.00002550.00002560",
+      "target": "scene.at.chapter1.02650",
+      "option_id": "option.seen0414.00002560"
+    },
+    {
+      "source": "choice.seen0414.00002550.00002560",
+      "target": "scene.at.chapter1.02700",
+      "option_id": "option.seen0414.00002560"
+    },
+    {
+      "source": "choice.seen0414.00002550.00002560",
+      "target": "scene.at.chapter1.02740",
+      "option_id": "option.seen0414.00002560"
+    },
+    {
+      "source": "choice.seen0414.00002550.00002560",
+      "target": "scene.at.chapter1.02770",
+      "option_id": "option.seen0414.00002560"
+    },
+    {
+      "source": "choice.seen0414.00002550.00002560",
+      "target": "scene.at.chapter1.02810",
+      "option_id": "option.seen0414.00002560"
+    },
+    {
+      "source": "choice.seen0414.00002550.00002560",
+      "target": "scene.at.chapter1.02860",
+      "option_id": "option.seen0414.00002560"
+    },
+    {
+      "source": "choice.seen0414.00002550.00002560",
+      "target": "scene.at.chapter1.02900",
+      "option_id": "option.seen0414.00002550"
+    },
+    {
+      "source": "choice.seen0415.00004850.00004860",
+      "target": "scene.apr15.kotomi-corridor",
+      "option_id": "option.seen0415.00004850"
+    },
+    {
+      "source": "choice.seen0415.00004850.00004860",
+      "target": "scene.apr15.lesson-recorded",
+      "option_id": "option.seen0415.00004860"
+    },
+    {
+      "source": "choice.seen0415.00006360.00006370",
+      "target": "scene.apr15.kotomi-corridor",
+      "option_id": "option.seen0415.00006360"
+    },
+    {
+      "source": "choice.seen0415.00006360.00006370",
+      "target": "scene.apr15.lesson-normal",
+      "option_id": "option.seen0415.00006370"
+    },
+    {
+      "source": "choice.seen0415.00007640.00007650",
+      "target": "scene.apr15.afternoon",
+      "option_id": "option.seen0415.00007650"
+    },
+    {
+      "source": "choice.seen0415.00007640.00007650",
+      "target": "scene.at.chapter2.07670",
+      "option_id": "option.seen0415.00007640"
+    },
+    {
+      "source": "choice.seen0415.00008420.00008430",
+      "target": "scene.at.chapter2.08450",
+      "option_id": "option.seen0415.00008420"
+    },
+    {
+      "source": "choice.seen0415.00008420.00008430",
+      "target": "scene.at.chapter2.08580",
+      "option_id": "option.seen0415.00008430"
+    },
+    {
+      "source": "choice.seen0415.00009450.00009460",
+      "target": "scene.apr15.nagisa-search",
+      "option_id": "option.seen0415.00009450"
+    },
+    {
+      "source": "choice.seen0415.00009450.00009460",
+      "target": "scene.apr15.no-search",
+      "option_id": "option.seen0415.00009460"
+    },
+    {
+      "source": "choice.seen0415.00010900.00010910",
+      "target": "scene.at.chapter2.10930",
+      "option_id": "option.seen0415.00010900"
+    },
+    {
+      "source": "choice.seen0415.00010900.00010910",
+      "target": "scene.at.chapter2.11400",
+      "option_id": "option.seen0415.00010910"
+    },
+    {
+      "source": "choice.seen2415.05000170.05000180",
+      "target": "scene.apr15.tomoyo-incident",
+      "option_id": "option.seen2415.05000180"
+    },
+    {
+      "source": "choice.seen2415.05000170.05000180",
+      "target": "scene.at.chapter2.tomoyo.05000200",
+      "option_id": "option.seen2415.05000170"
+    },
+    {
+      "source": "choice.seen2415.05000610.05000620",
+      "target": "scene.apr15.tomoyo-interest",
+      "option_id": "option.seen2415.05000620"
+    },
+    {
+      "source": "choice.seen2415.05000610.05000620",
+      "target": "scene.at.chapter2.tomoyo.05000860",
+      "option_id": "option.seen2415.05000610"
+    },
+    {
+      "source": "choice.seen3415.02002450.02002460",
+      "target": "scene.at.chapter2.ryou.02002480",
+      "option_id": "option.seen3415.02002450"
+    },
+    {
+      "source": "choice.seen3415.02002450.02002460",
+      "target": "scene.at.chapter2.ryou.02003180",
+      "option_id": "option.seen3415.02002460"
+    },
+    {
+      "source": "choice.seen4415.03001280.03001290",
+      "target": "scene.at.chapter2.kotomi.03001310",
+      "option_id": "option.seen4415.03001280"
+    },
+    {
+      "source": "choice.seen4415.03001280.03001290",
+      "target": "scene.at.chapter2.kotomi.03001600",
+      "option_id": "option.seen4415.03001290"
+    },
+    {
+      "source": "scene.apr14.class",
+      "target": "scene.apr14.dismissal"
+    },
+    {
+      "source": "scene.apr14.corridor",
+      "target": "scene.apr14.room"
+    },
+    {
+      "source": "scene.apr14.dismissal",
+      "target": "scene.apr14.homeward"
+    },
+    {
+      "source": "scene.apr14.dorm",
+      "target": "scene.apr14.corridor"
+    },
+    {
+      "source": "scene.apr14.home",
+      "target": "scene.apr14.night-town"
+    },
+    {
+      "source": "scene.apr14.homeward",
+      "target": "scene.apr14.home"
+    },
+    {
+      "source": "scene.apr14.late-talk",
+      "target": "scene.apr14.tape"
+    },
+    {
+      "source": "scene.apr14.morning",
+      "target": "scene.apr14.nagisa"
+    },
+    {
+      "source": "scene.apr14.nagisa",
+      "target": "scene.apr14.class"
+    },
+    {
+      "source": "scene.apr14.night-town",
+      "target": "scene.apr14.dorm"
+    },
+    {
+      "source": "scene.apr14.room",
+      "target": "scene.apr14.late-talk"
+    },
+    {
+      "source": "scene.apr14.tape",
+      "target": "choice.seen0414.00002410.00002420"
+    },
+    {
+      "source": "scene.apr15.afternoon",
+      "target": "scene.at.chapter2.08900"
+    },
+    {
+      "source": "scene.apr15.cafeteria",
+      "target": "choice.seen0415.00009450.00009460"
+    },
+    {
+      "source": "scene.apr15.cafeteria",
+      "target": "scene.at.chapter2.10580"
+    },
+    {
+      "source": "scene.apr15.class",
+      "target": "scene.apr15.ryou"
+    },
+    {
+      "source": "scene.apr15.clubroom",
+      "target": "scene.apr15.sunset"
+    },
+    {
+      "source": "scene.apr15.dismissal",
+      "target": "scene.apr15.cafeteria"
+    },
+    {
+      "source": "scene.apr15.dorm",
+      "target": "choice.seen0415.00010900.00010910"
+    },
+    {
+      "source": "scene.apr15.kotomi-corridor",
+      "target": "scene.apr15.kotomi-nap"
+    },
+    {
+      "source": "scene.apr15.kotomi-leave",
+      "target": "scene.apr15.lunch-normal-skip"
+    },
+    {
+      "source": "scene.apr15.kotomi-leave",
+      "target": "scene.apr15.lunch-recorded-skip"
+    },
+    {
+      "source": "scene.apr15.kotomi-library",
+      "target": "choice.seen4415.03001280.03001290"
+    },
+    {
+      "source": "scene.apr15.kotomi-nap",
+      "target": "scene.apr15.kotomi-library"
+    },
+    {
+      "source": "scene.apr15.lesson-normal",
+      "target": "scene.apr15.lunch-normal-class"
+    },
+    {
+      "source": "scene.apr15.lesson-recorded",
+      "target": "scene.apr15.lunch-recorded-class"
+    },
+    {
+      "source": "scene.apr15.lunch-corridor",
+      "target": "choice.seen0415.00007640.00007650"
+    },
+    {
+      "source": "scene.apr15.lunch-normal-class",
+      "target": "scene.at.chapter2.07280"
+    },
+    {
+      "source": "scene.apr15.lunch-normal-skip",
+      "target": "scene.at.chapter2.07280"
+    },
+    {
+      "source": "scene.apr15.lunch-recorded-class",
+      "target": "scene.at.chapter2.05780"
+    },
+    {
+      "source": "scene.apr15.lunch-recorded-skip",
+      "target": "scene.at.chapter2.05780"
+    },
+    {
+      "source": "scene.apr15.midnight",
+      "target": "scene.apr15.end"
+    },
+    {
+      "source": "scene.apr15.nagisa-lunch",
+      "target": "choice.seen0415.00008420.00008430"
+    },
+    {
+      "source": "scene.apr15.nagisa-search",
+      "target": "scene.apr15.clubroom"
+    },
+    {
+      "source": "scene.apr15.no-search",
+      "target": "scene.apr15.dorm"
+    },
+    {
+      "source": "scene.apr15.not-recorded",
+      "target": "choice.seen0415.00006360.00006370"
+    },
+    {
+      "source": "scene.apr15.recorded",
+      "target": "scene.at.chapter2.04110"
+    },
+    {
+      "source": "scene.apr15.room",
+      "target": "scene.at.chapter2.11760"
+    },
+    {
+      "source": "scene.apr15.ryou",
+      "target": "choice.seen3415.02002450.02002460"
+    },
+    {
+      "source": "scene.apr15.school-commotion",
+      "target": "scene.apr15.tomoyo-watch"
+    },
+    {
+      "source": "scene.apr15.slope",
+      "target": "scene.apr15.class"
+    },
+    {
+      "source": "scene.apr15.sunset",
+      "target": "scene.apr15.sunset-slope"
+    },
+    {
+      "source": "scene.apr15.sunset-slope",
+      "target": "scene.apr15.dorm"
+    },
+    {
+      "source": "scene.apr15.tomoyo-incident",
+      "target": "choice.seen2415.05000610.05000620"
+    },
+    {
+      "source": "scene.apr15.tomoyo-interest",
+      "target": "scene.apr15.dismissal"
+    },
+    {
+      "source": "scene.apr15.tomoyo-meet",
+      "target": "scene.apr15.dismissal"
+    },
+    {
+      "source": "scene.apr15.tomoyo-watch",
+      "target": "choice.seen2415.05000170.05000180"
+    },
+    {
+      "source": "scene.at.chapter1.02440",
+      "target": "choice.seen0414.00002550.00002560"
+    },
+    {
+      "source": "scene.at.chapter1.02440",
+      "target": "scene.at.chapter1.02900"
+    },
+    {
+      "source": "scene.at.chapter1.02610",
+      "target": "scene.at.chapter1.02880"
+    },
+    {
+      "source": "scene.at.chapter1.02650",
+      "target": "scene.at.chapter1.02880"
+    },
+    {
+      "source": "scene.at.chapter1.02700",
+      "target": "scene.at.chapter1.02880"
+    },
+    {
+      "source": "scene.at.chapter1.02740",
+      "target": "scene.at.chapter1.02880"
+    },
+    {
+      "source": "scene.at.chapter1.02770",
+      "target": "scene.at.chapter1.02880"
+    },
+    {
+      "source": "scene.at.chapter1.02810",
+      "target": "scene.at.chapter1.02880"
+    },
+    {
+      "source": "scene.at.chapter1.02860",
+      "target": "scene.at.chapter1.02880"
+    },
+    {
+      "source": "scene.at.chapter1.02880",
+      "target": "scene.at.chapter1.02910"
+    },
+    {
+      "source": "scene.at.chapter1.02900",
+      "target": "scene.at.chapter1.02910"
+    },
+    {
+      "source": "scene.at.chapter1.02910",
+      "target": "scene.apr15.slope"
+    },
+    {
+      "source": "scene.at.chapter1.02970",
+      "target": "scene.apr15.slope"
+    },
+    {
+      "source": "scene.at.chapter2.04110",
+      "target": "scene.at.chapter2.04550"
+    },
+    {
+      "source": "scene.at.chapter2.04550",
+      "target": "choice.seen0415.00004850.00004860"
+    },
+    {
+      "source": "scene.at.chapter2.05780",
+      "target": "scene.apr15.lunch-corridor"
+    },
+    {
+      "source": "scene.at.chapter2.07280",
+      "target": "scene.apr15.lunch-corridor"
+    },
+    {
+      "source": "scene.at.chapter2.07670",
+      "target": "scene.apr15.nagisa-lunch"
+    },
+    {
+      "source": "scene.at.chapter2.08450",
+      "target": "scene.at.chapter2.08900"
+    },
+    {
+      "source": "scene.at.chapter2.08580",
+      "target": "scene.at.chapter2.08900"
+    },
+    {
+      "source": "scene.at.chapter2.08900",
+      "target": "scene.apr15.school-commotion"
+    },
+    {
+      "source": "scene.at.chapter2.10580",
+      "target": "scene.apr15.dorm"
+    },
+    {
+      "source": "scene.at.chapter2.10930",
+      "target": "scene.apr15.room"
+    },
+    {
+      "source": "scene.at.chapter2.11400",
+      "target": "scene.apr15.room"
+    },
+    {
+      "source": "scene.at.chapter2.11760",
+      "target": "scene.apr15.midnight"
+    },
+    {
+      "source": "scene.at.chapter2.kotomi.03001310",
+      "target": "scene.at.chapter2.kotomi.03001990"
+    },
+    {
+      "source": "scene.at.chapter2.kotomi.03001600",
+      "target": "scene.at.chapter2.kotomi.03001990"
+    },
+    {
+      "source": "scene.at.chapter2.kotomi.03001990",
+      "target": "scene.apr15.kotomi-leave"
+    },
+    {
+      "source": "scene.at.chapter2.ryou.02002480",
+      "target": "scene.apr15.not-recorded"
+    },
+    {
+      "source": "scene.at.chapter2.ryou.02002480",
+      "target": "scene.apr15.recorded"
+    },
+    {
+      "source": "scene.at.chapter2.ryou.02003180",
+      "target": "scene.apr15.not-recorded"
+    },
+    {
+      "source": "scene.at.chapter2.ryou.02003180",
+      "target": "scene.apr15.recorded"
+    },
+    {
+      "source": "scene.at.chapter2.tomoyo.05000200",
+      "target": "scene.apr15.dismissal"
+    },
+    {
+      "source": "scene.at.chapter2.tomoyo.05000860",
+      "target": "scene.apr15.tomoyo-meet"
+    },
+    {
+      "source": "scene.prologue.snow",
+      "target": "scene.apr14.morning"
+    }
+  ]
+}

@@ -47,6 +47,8 @@ pub struct Quad {
     horizontal_gradient: bool,
     pub additive: bool,
     pub shape: f32,
+    pub rotation: f32,
+    pub pivot: [f32; 2],
 }
 pub struct Text {
     pub id: String,
@@ -121,6 +123,8 @@ impl Frame {
             horizontal_gradient: false,
             additive: false,
             shape: 0.,
+            rotation: 0.,
+            pivot: [0., 0.],
         });
     }
     pub fn image(&mut self, rect: Rect, texture: usize, alpha: f32) {
@@ -132,6 +136,8 @@ impl Frame {
             horizontal_gradient: false,
             additive: false,
             shape: 0.,
+            rotation: 0.,
+            pivot: [0., 0.],
         });
     }
     pub fn vertical_gradient(&mut self, rect: Rect, top: [f32; 4], bottom: [f32; 4]) {
@@ -143,6 +149,8 @@ impl Frame {
             horizontal_gradient: false,
             additive: false,
             shape: 0.,
+            rotation: 0.,
+            pivot: [0., 0.],
         });
     }
     pub fn horizontal_gradient(&mut self, rect: Rect, left: [f32; 4], right: [f32; 4]) {
@@ -154,6 +162,8 @@ impl Frame {
             horizontal_gradient: true,
             additive: false,
             shape: 0.,
+            rotation: 0.,
+            pivot: [0., 0.],
         });
     }
     pub fn glow(&mut self, rect: Rect, tint: [f32; 4], ring: bool) {
@@ -165,6 +175,8 @@ impl Frame {
             horizontal_gradient: false,
             additive: true,
             shape: if ring { 2. } else { 1. },
+            rotation: 0.,
+            pivot: [0., 0.],
         });
     }
     pub fn text(
@@ -274,7 +286,14 @@ impl Renderer {
         surface.configure(&device, &config);
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("new 2D scene shader"),
-            source: wgpu::ShaderSource::Wgsl(include_str!("scene.wgsl").into()),
+            source: wgpu::ShaderSource::Wgsl(
+                concat!(
+                    include_str!("tone_curves.wgsl"),
+                    "\n",
+                    include_str!("scene.wgsl")
+                )
+                .into(),
+            ),
         });
         const ATTRS: [wgpu::VertexAttribute; 4] =
             wgpu::vertex_attr_array![0=>Float32x2,1=>Float32x2,2=>Float32x4,3=>Float32];
@@ -482,8 +501,11 @@ impl Renderer {
         for quad in &frame.quads {
             let [x, y, w, h] = quad.rect;
             for (u, v) in [(0., 0.), (0., 1.), (1., 1.), (0., 0.), (1., 1.), (1., 0.)] {
-                let px = ox + (x + u * w) * scale;
-                let py = oy + (y + v * h) * scale;
+                let dx = x + u * w - quad.pivot[0];
+                let dy = y + v * h - quad.pivot[1];
+                let (sin, cos) = quad.rotation.sin_cos();
+                let px = ox + (quad.pivot[0] + dx * cos - dy * sin) * scale;
+                let py = oy + (quad.pivot[1] + dx * sin + dy * cos) * scale;
                 let blend = if quad.horizontal_gradient { u } else { v };
                 vertices.push(Vertex {
                     position: [

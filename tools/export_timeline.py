@@ -1,0 +1,196 @@
+"""Small scene/choice catalog for a future player-facing route tree.
+
+The chapter compiler supplies observed message connections. This exporter
+groups those connections into navigation points; story execution and state
+restoration remain the responsibility of the existing runtime.
+"""
+from __future__ import annotations
+
+import argparse
+import bisect
+import hashlib
+import json
+from collections import defaultdict
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parents[1]
+TIMELINE_PATH = Path('assets/story/timeline.json')
+INPUTS = {'story': 'assets/story/opening.json', 'score': 'assets/direction/opening.json',
+          'scenes': 'assets/story/timeline-scenes.json'}
+
+
+def json_text(data):
+    return json.dumps(data, ensure_ascii=False, indent=2) + '\n'
+
+
+def digest(data):
+    return hashlib.sha256(json_text(data).encode('utf-8')).hexdigest()
+
+
+def choice_id(step):
+    script = step['source']['file'].removesuffix('.ss')
+    return 'choice.' + script + '.' + '.'.join(f'{i:08d}' for i in sorted(o['text_id'] for o in step['options']))
+
+
+def option_id(script, text_id):
+    return f'option.{script}.{text_id:08d}'
+
+
+def scene_membership(story, metadata):
+    messages = {m['id']: m for m in story['nodes']}
+    anchors = defaultdict(list)
+    assert len({s['id'] for s in metadata['scenes']}) == len(metadata['scenes'])
+    for scene in metadata['scenes']:
+        entry = messages[scene['entry_message']]
+        assert entry['source']['scene'] == scene['script'], scene
+        anchors[scene['script']].append((entry['source']['line'], scene['id']))
+    for rows in anchors.values():
+        rows.sort()
+        assert len({line for line, _ in rows}) == len(rows)
+    membership = {}
+    for message in messages.values():
+        rows = anchors[message['source']['scene']]
+        assert rows, message['id']
+        pos = max(0, bisect.bisect_right([r[0] for r in rows], message['source']['line']) - 1)
+        membership[message['id']] = rows[pos][1]
+    return membership
+
+
+def build_timeline(story, score, metadata, message_links):
+    messages = {m['id']: m for m in story['nodes']}
+    sections = {s['id']: s for s in metadata['scenes']}
+    membership = scene_membership(story, metadata)
+    outgoing, incoming = defaultdict(list), defaultdict(set)
+    entries = {s['entry_message'] for s in sections.values()} | {story['start']}
+    for source, target, option in sorted(message_links, key=lambda row:(row[0],row[1],row[2] or -1)):
+        outgoing[source].append((target, option))
+        incoming[target].add(source)
+        if option is not None or membership[source] != membership[target]:
+            entries.add(target)
+    # Keep a shared continuation as a single navigation definition. The future
+    # UI unfolds separate visits to it under their actual parent paths.
+    entries.update(m for m, parents in incoming.items() if len(parents) > 1)
+    menus = {}
+    for step in score['steps']:
+        if step['kind'] == 'choice':
+            for option in step['options']:
+                menus[(step['source']['file'].removesuffix('.ss'), option['text_id'])] = step
+    nodes, entry_nodes = {}, {}
+    for message in story['nodes']:
+        if message['id'] not in entries: continue
+        scene = sections[membership[message['id']]]
+        authored = message['id'] == scene['entry_message']
+        ident = scene['id'] if authored else 'scene.at.' + message['id']
+        title = scene['title']
+        if not authored:
+            title += ' · ' + message['text'][:20] + ('…' if len(message['text']) > 20 else '')
+        nodes[ident] = dict(id=ident, kind='scene', title=title, date=scene['date'],
+                            section_id=scene['id'], entry_message=message['id'], route_tags=scene['route_tags'])
+        entry_nodes[message['id']] = ident
+    links = set()
+    for entry, source_node in entry_nodes.items():
+        visited, work = set(), [entry]
+        while work:
+            current = work.pop()
+            if current in visited: continue
+            visited.add(current)
+            for target, selected in outgoing[current]:
+                if selected is not None:
+                    script = messages[current]['source']['scene']
+                    menu = menus[(script, selected)]
+                    ident = choice_id(menu)
+                    section = sections[membership[current]]
+                    if ident not in nodes:
+                        nodes[ident] = dict(id=ident, kind='choice', title=messages[current]['text'],
+                            date=section['date'], entry_message=current,
+                            options=[dict(id=option_id(script, o['text_id']), text=o['text']) for o in menu['options']])
+                    else:
+                        assert nodes[ident]['entry_message'] == current
+                    links.add((source_node, ident, None))
+                    links.add((ident, entry_nodes[target], option_id(script, selected)))
+                elif target in entries:
+                    links.add((source_node, entry_nodes[target], None))
+                else:
+                    work.append(target)
+    timeline = dict(schema_version=2, story_id=story['id'], entry_node=entry_nodes[story['start']],
+        inputs={role: digest(data) for role, data in [('story', story), ('score', score), ('scenes', metadata)]},
+        nodes=list(nodes.values()), links=[dict(source=a, target=b, **({'option_id': o} if o else {}))
+            for a, b, o in sorted(links, key=lambda item: (item[0], item[1], item[2] or ''))])
+    validate_timeline(timeline, story, score, metadata)
+    return timeline
+
+
+def validate_timeline(timeline, story, score, metadata):
+    assert timeline['schema_version'] == 2, 'Recompile the chapter timeline'
+    assert timeline['story_id'] == story['id']
+    for role, data in [('story', story), ('score', score), ('scenes', metadata)]:
+        assert timeline['inputs'][role] == digest(data), 'Timeline is stale; run tools/compile_chapters.py'
+    nodes = {n['id']: n for n in timeline['nodes']}
+    assert len(nodes) == len(timeline['nodes']) and timeline['entry_node'] in nodes
+    messages = {m['id'] for m in story['nodes']}
+    menus = {choice_id(s): s for s in score['steps'] if s['kind'] == 'choice'}
+    assert {n['id'] for n in nodes.values() if n['kind'] == 'choice'} == set(menus)
+    for node in nodes.values():
+        assert node['kind'] in ['scene', 'choice'] and node['entry_message'] in messages
+        if node['kind'] == 'choice':
+            menu = menus[node['id']]
+            script = menu['source']['file'].removesuffix('.ss')
+            assert node['options'] == [dict(id=option_id(script, o['text_id']),text=o['text']) for o in menu['options']]
+    triples, reached_options = set(), set()
+    adjacency = defaultdict(list)
+    for link in timeline['links']:
+        source, target, option = link['source'], link['target'], link.get('option_id')
+        assert source in nodes and target in nodes
+        assert (source, target, option) not in triples
+        triples.add((source, target, option));adjacency[source].append(target)
+        if nodes[source]['kind'] == 'choice':
+            assert option in {o['id'] for o in nodes[source]['options']}
+            reached_options.add(option)
+        else:
+            assert option is None
+    assert reached_options == {o['id'] for n in nodes.values() for o in n.get('options', [])}
+    reached, work = set(), [timeline['entry_node']]
+    while work:
+        node = work.pop()
+        if node in reached: continue
+        reached.add(node);work.extend(adjacency[node])
+    assert reached == set(nodes), 'Unconnected navigation points'
+
+
+def write_timeline(timeline):
+    (BASE / TIMELINE_PATH).write_text(json_text(timeline), encoding='utf-8')
+
+
+def mermaid(timeline):
+    """Optional temporary preview; documentation is not generated on each build."""
+    aliases = {n['id']: f'n{i}' for i, n in enumerate(timeline['nodes'])}
+    options = {o['id']: o['text'] for n in timeline['nodes'] for o in n.get('options', [])}
+    def label(text):
+        return text.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;').replace('>', '&gt;')
+    lines = ['flowchart TD']
+    for node in timeline['nodes']:
+        left, right = ('{', '}') if node['kind'] == 'choice' else ('[', ']')
+        lines.append(f'    {aliases[node["id"]]}{left}"{label(node["title"])}"{right}')
+    for link in timeline['links']:
+        arrow = f'-->|"{label(options[link["option_id"]])}"|' if 'option_id' in link else '-->'
+        lines.append(f'    {aliases[link["source"]]} {arrow} {aliases[link["target"]]}')
+    return '\n'.join(lines) + '\n'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true', help='Check data references and source revisions')
+    parser.add_argument('--mermaid', type=Path, help='Write one optional preview to the requested path')
+    args = parser.parse_args()
+    timeline = json.loads((BASE / TIMELINE_PATH).read_text(encoding='utf-8'))
+    data = {role: json.loads((BASE/path).read_text(encoding='utf-8')) for role,path in INPUTS.items()}
+    validate_timeline(timeline, data['story'], data['score'], data['scenes'])
+    if args.mermaid:
+        args.mermaid.parent.mkdir(parents=True, exist_ok=True)
+        args.mermaid.write_text(mermaid(timeline), encoding='utf-8')
+    print(json.dumps(dict(scene_points=sum(n['kind']=='scene' for n in timeline['nodes']),
+                          choices=sum(n['kind']=='choice' for n in timeline['nodes']),
+                          links=len(timeline['links'])), ensure_ascii=False))
+
+
+if __name__ == '__main__': main()

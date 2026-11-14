@@ -159,6 +159,9 @@ impl Ui {
                 ))
     }
     pub fn pointer_moved(&mut self, pointer: (f32, f32)) {
+        if pointer != self.cursor {
+            self.choice_pointer_moved(pointer);
+        }
         self.cursor = pointer;
         if self.view == View::Title && self.title.ready() {
             self.title.keyboard_focus = false;
@@ -205,6 +208,9 @@ impl Ui {
         }
     }
     pub fn menu_key(&mut self, key: &Key) -> Option<Signal> {
+        if self.view == View::Play && !self.director.choice_options().is_empty() {
+            return self.choice_key(key);
+        }
         if self.view == View::Fonts {
             return self.font_dropdown_key(key);
         }

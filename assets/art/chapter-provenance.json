@@ -999,5 +999,1205 @@
       "assets/art/chapter-two/CGRY15.png",
       "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/cgry25/cgry25.png"
     ]
+  },
+  {
+    "resource": "BG011Y",
+    "prompt": "Use case: style-transfer. Production CLANNAD remake background BG011Y. Image 1 is the exact original location, camera angle and golden sunset reference; image 2 is the approved remake painting style and lighting reference. Faithfully repaint image 1, retaining its cherry trees, road/path geometry, distant school, walls, railings and sun direction, naturally extending horizontally to opaque 16:9 landscape, 1672x941 or higher. Match the existing detailed Japanese visual novel style and colors of image 2. No people, no invented props, no UI, text, watermarks, collage or style redesign.",
+    "references": [
+      "reference/original/images/BG011Y/BG011Y.png",
+      "assets/art/chapter-one/BG031Y.png"
+    ],
+    "reference": "reference/original/images/BG011Y/BG011Y.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-fc984772-bbf0-414a-bd46-bd6e5957507a.png",
+    "output": "assets/art/chapter-two/BG011Y.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "sha256": "0f7288e29c4d8deb1d6ca7ab14a1a0f58584d9242a682bfedf7ab4c2b36d77b3"
+  },
+  {
+    "resource": "BG014Y",
+    "prompt": "Use case: style-transfer. Production CLANNAD remake background BG014Y. Image 1 is the exact original location, camera angle and golden sunset reference; image 2 is the approved remake painting style and lighting reference. Faithfully repaint image 1, retaining its cherry trees, road/path geometry, distant school, walls, railings and sun direction, naturally extending horizontally to opaque 16:9 landscape, 1672x941 or higher. Match the existing detailed Japanese visual novel style and colors of image 2. No people, no invented props, no UI, text, watermarks, collage or style redesign.",
+    "references": [
+      "reference/original/images/BG014Y/BG014Y.png",
+      "assets/art/chapter-one/BG031Y.png"
+    ],
+    "reference": "reference/original/images/BG014Y/BG014Y.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-4f4e8d98-8fbd-4f8c-bec2-f0025712a282.png",
+    "output": "assets/art/chapter-two/BG014Y.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "sha256": "aa146c6abe600ee13f1526f5629f82fac8bc5c047a98ba798342bd3ca8777ca0"
+  },
+  {
+    "resource": "BG016",
+    "prompt": "Use case: style-transfer. Production asset BG016 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake painting, location continuity and detail reference. Repaint image 1 in the style of image 2. Complete opaque 16:9 landscape, target 1672x941 or larger. Preserve exact camera direction, original architecture, geometry, narrative objects, people that actually appear, their clothing, lighting/time of day, and emotional staging. Extend original composition sideways naturally. No stretch, no substitution of location, no invented people. Match the detailed hand-painted Japanese visual novel art already approved.  Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/BG016/BG016.png",
+      "assets/art/chapter-one/BG021H.png"
+    ],
+    "reference": "reference/original/images/BG016/BG016.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-c6939a46-5863-42e1-9d39-ac1dbd0a1aab.png",
+    "output": "assets/art/chapter-two/BG016.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "sha256": "ba4d9c9a76dd9d6fb31de8f5ed4e6ec300576d8fa7f5d4d5c94ee8bc7d5a8d3e"
+  },
+  {
+    "resource": "BG018",
+    "prompt": "Use case: style-transfer. Production asset BG018 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake painting, location continuity and detail reference. Repaint image 1 in the style of image 2. Complete opaque 16:9 landscape, target 1672x941 or larger. Preserve exact camera direction, original architecture, geometry, narrative objects, people that actually appear, their clothing, lighting/time of day, and emotional staging. Extend original composition sideways naturally. No stretch, no substitution of location, no invented people. Match the detailed hand-painted Japanese visual novel art already approved.  Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/BG018/BG018.png",
+      "assets/art/chapter-one/BG021H.png"
+    ],
+    "reference": "reference/original/images/BG018/BG018.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-4df026c8-f440-4f91-b278-c451af98780e.png",
+    "output": "assets/art/chapter-two/BG018.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "sha256": "425deca98f11310462aab952b0ce9a1d5071aa39a9e25f39b99f1d8dfc630924"
+  },
+  {
+    "resource": "BG020",
+    "prompt": "Use case: style-transfer. Production asset BG020 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake painting, location continuity and detail reference. Repaint image 1 in the style of image 2. Complete opaque 16:9 landscape, target 1672x941 or larger. Preserve exact camera direction, original architecture, geometry, narrative objects, people that actually appear, their clothing, lighting/time of day, and emotional staging. Extend original composition sideways naturally. No stretch, no substitution of location, no invented people. Match the detailed hand-painted Japanese visual novel art already approved.  Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/BG020/BG020.png",
+      "assets/art/chapter-one/BG021H.png"
+    ],
+    "reference": "reference/original/images/BG020/BG020.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-e6454959-1cf1-4a4d-853d-18d53cdf003b.png",
+    "output": "assets/art/chapter-two/BG020.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "sha256": "42f1c81433dadaea183a78ee688d0ffb3a490a010a3df431eff437d6cca56755"
+  },
+  {
+    "resource": "BG021E",
+    "prompt": "Use case: style-transfer. Production asset BG021E for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake painting, location continuity and detail reference. Repaint image 1 in the style of image 2. Complete opaque 16:9 landscape, target 1672x941 or larger. Preserve exact camera direction, original architecture, geometry, narrative objects, people that actually appear, their clothing, lighting/time of day, and emotional staging. Extend original composition sideways naturally. No stretch, no substitution of location, no invented people. Match the detailed hand-painted Japanese visual novel art already approved.  Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/BG021E/BG021E.png",
+      "assets/art/chapter-one/BG021H.png"
+    ],
+    "reference": "reference/original/images/BG021E/BG021E.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-00283a4f-c368-4001-b2df-b5dc270b24d5.png",
+    "output": "assets/art/chapter-two/BG021E.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "sha256": "20fdfc2f9d81228b5c33ebd2bf771ec1e1b01a6c7efa9f499ff2955c12dd41e8"
+  },
+  {
+    "resource": "BG022A",
+    "prompt": "Use case: style-transfer. Production asset BG022A for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake painting, location continuity and detail reference. Repaint image 1 in the style of image 2. Complete opaque 16:9 landscape, target 1672x941 or larger. Preserve exact camera direction, original architecture, geometry, narrative objects, people that actually appear, their clothing, lighting/time of day, and emotional staging. Extend original composition sideways naturally. No stretch, no substitution of location, no invented people. Match the detailed hand-painted Japanese visual novel art already approved.  Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/BG022A/BG022A.png",
+      "assets/art/chapter-one/BG021H.png"
+    ],
+    "reference": "reference/original/images/BG022A/BG022A.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-d85b2e6d-f550-41c9-bb66-edf3e291e0c8.png",
+    "output": "assets/art/chapter-two/BG022A.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "sha256": "a1e1da987850f6a2983eb2a22552931c59b45683abbdd2e7fb6cc62cc5ea332b"
+  },
+  {
+    "resource": "BG023",
+    "prompt": "Use case: style-transfer. Production asset BG023 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake painting, location continuity and detail reference. Repaint image 1 in the style of image 2. Complete opaque 16:9 landscape, target 1672x941 or larger. Preserve exact camera direction, original architecture, geometry, narrative objects, people that actually appear, their clothing, lighting/time of day, and emotional staging. Extend original composition sideways naturally. No stretch, no substitution of location, no invented people. Match the detailed hand-painted Japanese visual novel art already approved.  Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/BG023/BG023.png",
+      "assets/art/chapter-one/BG021H.png"
+    ],
+    "reference": "reference/original/images/BG023/BG023.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-4c75f13e-72ac-4694-ae7a-69442c231af4.png",
+    "output": "assets/art/chapter-two/BG023.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "sha256": "5cc8cefcf3b21e610e598ebf89113575163c43c1c5ae3c02b16a098421c7b49f"
+  },
+  {
+    "resource": "BG024",
+    "prompt": "Use case: style-transfer. Production asset BG024 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake painting, location continuity and detail reference. Repaint image 1 in the style of image 2. Complete opaque 16:9 landscape, target 1672x941 or larger. Preserve exact camera direction, original architecture, geometry, narrative objects, people that actually appear, their clothing, lighting/time of day, and emotional staging. Extend original composition sideways naturally. No stretch, no substitution of location, no invented people. Match the detailed hand-painted Japanese visual novel art already approved.  Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/BG024/BG024.png",
+      "assets/art/chapter-one/BG021H.png"
+    ],
+    "reference": "reference/original/images/BG024/BG024.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-c9b3c422-e1e6-4d78-954b-acc36cf2ed10.png",
+    "output": "assets/art/chapter-two/BG024.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "sha256": "ee83ea4c90bf8efd301540eebed837732cc814ef9e24f3fb3887f2880e528cb9"
+  },
+  {
+    "resource": "BG025",
+    "prompt": "Use case: style-transfer. Production asset BG025 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake painting, location continuity and detail reference. Repaint image 1 in the style of image 2. Complete opaque 16:9 landscape, target 1672x941 or larger. Preserve exact camera direction, original architecture, geometry, narrative objects, people that actually appear, their clothing, lighting/time of day, and emotional staging. Extend original composition sideways naturally. No stretch, no substitution of location, no invented people. Match the detailed hand-painted Japanese visual novel art already approved.  Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/BG025/BG025.png",
+      "assets/art/chapter-one/BG021H.png"
+    ],
+    "reference": "reference/original/images/BG025/BG025.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-a680eb55-27e3-4b6f-893f-1e72fef844f3.png",
+    "output": "assets/art/chapter-two/BG025.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "sha256": "c1fe1ca1e1c9eb7a5cb2140db8f32afd630d8ba61991da86a6064c29d31ece04"
+  },
+  {
+    "resource": "BG025A",
+    "prompt": "Use case: style-transfer. Production asset BG025A for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake painting, location continuity and detail reference. Repaint image 1 in the style of image 2. Complete opaque 16:9 landscape, target 1672x941 or larger. Preserve exact camera direction, original architecture, geometry, narrative objects, people that actually appear, their clothing, lighting/time of day, and emotional staging. Extend original composition sideways naturally. No stretch, no substitution of location, no invented people. Match the detailed hand-painted Japanese visual novel art already approved.  Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/BG025A/BG025A.png",
+      "assets/art/chapter-one/BG021H.png"
+    ],
+    "reference": "reference/original/images/BG025A/BG025A.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-4fc2fed8-6703-455b-98f6-3831c6c5978f.png",
+    "output": "assets/art/chapter-two/BG025A.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "sha256": "ba8bf8b50499e7caa835fc94fdc47052795c9d9069a939e2a7626bc7d9e6de0a"
+  },
+  {
+    "resource": "BG027",
+    "prompt": "Use case: style-transfer. Production asset BG027 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake painting, location continuity and detail reference. Repaint image 1 in the style of image 2. Complete opaque 16:9 landscape, target 1672x941 or larger. Preserve exact camera direction, original architecture, geometry, narrative objects, people that actually appear, their clothing, lighting/time of day, and emotional staging. Extend original composition sideways naturally. No stretch, no substitution of location, no invented people. Match the detailed hand-painted Japanese visual novel art already approved.  Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/BG027/BG027.png",
+      "assets/art/chapter-one/BG021H.png"
+    ],
+    "reference": "reference/original/images/BG027/BG027.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-7686a65d-760e-4a77-8ab2-b5f98be9104c.png",
+    "output": "assets/art/chapter-two/BG027.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "sha256": "6c2f2aed8cedc503f26bce995d63d6d559ec20799b1035f68f7a41ecf9e6d130"
+  },
+  {
+    "resource": "BG046",
+    "prompt": "Use case: style-transfer. Production asset BG046 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake painting, location continuity and detail reference. Repaint image 1 in the style of image 2. Complete opaque 16:9 landscape, target 1672x941 or larger. Preserve exact camera direction, original architecture, geometry, narrative objects, people that actually appear, their clothing, lighting/time of day, and emotional staging. Extend original composition sideways naturally. No stretch, no substitution of location, no invented people. Match the detailed hand-painted Japanese visual novel art already approved. Same room geometry and furniture as image 2, but DAYLIGHT lighting and opened curtains exactly as image 1. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/BG046/BG046.png",
+      "assets/art/chapter-one/BG046N.png"
+    ],
+    "reference": "reference/original/images/BG046/BG046.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-c958154b-c3c2-4b2f-bdba-8015a1f33962.png",
+    "output": "assets/art/chapter-two/BG046.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "sha256": "853be8e733fa7abc5e306374caf9d1c6e8aab07ed58de0d85284e7f9fbbab473"
+  },
+  {
+    "resource": "CGMS13",
+    "prompt": "Use case: style-transfer. Asset: CLANNAD remake CGMS13. Image 1 is the ORIGINAL exact character identity, expression, pose, costume and scene reference. Image 2 is ONLY the APPROVED remake painting style; do not copy the different person's identity. Faithfully repaint image 1 with the refined linework, shading and detail level of image 2. Keep the original CLANNAD face proportions, eyes, hair shape/color, age and identity recognizable; do NOT redesign, mature, masculinize or change the character. A single transparent character sprite, head to waist like the original, fully include hair and shoulders, generous transparent padding. Preserve EXACT original expression, gaze, mouth shape, hand position, outfit and accessories. True alpha background, no scene, no ground, no text. Match the already approved remake style; no new art-direction experiment, no UI, captions, logo, watermark or collage.",
+    "references": [
+      "reference/original/images/cgms13/cgms13.png",
+      "assets/art/chapter-two/CGNG30.png"
+    ],
+    "reference": "reference/original/images/cgms13/cgms13.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-7dd12b28-cbcb-42c7-bd3c-60abafe2fb9b.png",
+    "output": "assets/art/chapter-two/CGMS13.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "d394ca83b03cf925e46a940ba5bee9640b3e55f075a753821177693f6f7457c9",
+    "opaque_bounds": [
+      277,
+      37,
+      1218,
+      1086
+    ]
+  },
+  {
+    "resource": "CGMS13H",
+    "prompt": "Use case: identity-preserve. Production asset CGMS13H for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgms13h/cgms13h.png",
+      "assets/art/chapter-two/CGMS13.png"
+    ],
+    "reference": "reference/original/images/cgms13h/cgms13h.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-8e443298-bc33-49a8-b552-72bc8aa7d0ff.png",
+    "output": "assets/art/chapter-two/CGMS13H.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "fe46b3f90d5f5f3f61dc403e0feeb6b188eaaba88525dc24b4259dacddd023c3",
+    "opaque_bounds": [
+      344,
+      36,
+      1064,
+      1086
+    ]
+  },
+  {
+    "resource": "CGMS15",
+    "prompt": "Use case: identity-preserve. Production asset CGMS15 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgms15/cgms15.png",
+      "assets/art/chapter-two/CGMS13.png"
+    ],
+    "reference": "reference/original/images/cgms15/cgms15.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-0b45a794-93b1-49c8-a7c0-a470191cb8af.png",
+    "output": "assets/art/chapter-two/CGMS15.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "d5c45080ee525e5526e0bc6cf61c8bb11f26c0a87562b379f8009411ee8b8c41",
+    "opaque_bounds": [
+      262,
+      35,
+      1212,
+      1086
+    ]
+  },
+  {
+    "resource": "CGMS15H",
+    "prompt": "Use case: identity-preserve. Production asset CGMS15H for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgms15h/cgms15h.png",
+      "assets/art/chapter-two/CGMS13.png"
+    ],
+    "reference": "reference/original/images/cgms15h/cgms15h.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-03539ac5-0a87-42ee-a018-e64ff82d6a64.png",
+    "output": "assets/art/chapter-two/CGMS15H.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "25f62d1cbc4f0c000d348c3d89c507cfc452cc6cbc6fcd322b1215d92cd900fd",
+    "opaque_bounds": [
+      351,
+      34,
+      1070,
+      1086
+    ]
+  },
+  {
+    "resource": "CGMS18",
+    "prompt": "Use case: identity-preserve. Production asset CGMS18 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgms18/cgms18.png",
+      "assets/art/chapter-two/CGMS13.png"
+    ],
+    "reference": "reference/original/images/cgms18/cgms18.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-80570c62-0d37-4170-b3bf-e9fc2c9b0801.png",
+    "output": "assets/art/chapter-two/CGMS18.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "eafe0e52dc2917bb4a569bf63f969b050de50caa8aa545077f8800978ddbedd0",
+    "opaque_bounds": [
+      269,
+      31,
+      1230,
+      1086
+    ]
+  },
+  {
+    "resource": "CGMS19",
+    "prompt": "Use case: identity-preserve. Production asset CGMS19 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgms19/cgms19.png",
+      "assets/art/chapter-two/CGMS13.png"
+    ],
+    "reference": "reference/original/images/cgms19/cgms19.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-140afa9f-be58-4585-b5a8-273b17dc50c9.png",
+    "output": "assets/art/chapter-two/CGMS19.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "eb15671876c8962e98375259ac6977513d7a8013ec36ad75e794eefa4f24e759",
+    "opaque_bounds": [
+      279,
+      30,
+      1238,
+      1086
+    ]
+  },
+  {
+    "resource": "CGMS20",
+    "prompt": "Use case: identity-preserve. Production asset CGMS20 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgms20/cgms20.png",
+      "assets/art/chapter-two/CGMS13.png"
+    ],
+    "reference": "reference/original/images/cgms20/cgms20.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-eace295b-50ac-40d4-9903-86447ae7b68d.png",
+    "output": "assets/art/chapter-two/CGMS20.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "3a1eb532caa00832adfafe8ad9059a667c96698eafc56f7f06c5c59bda9bdc80",
+    "opaque_bounds": [
+      265,
+      33,
+      1226,
+      1086
+    ]
+  },
+  {
+    "resource": "CGMS21",
+    "prompt": "Use case: identity-preserve. Production asset CGMS21 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgms21/cgms21.png",
+      "assets/art/chapter-two/CGMS13.png"
+    ],
+    "reference": "reference/original/images/cgms21/cgms21.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-68eb3756-cb13-4423-9d4b-3f09956ff80b.png",
+    "output": "assets/art/chapter-two/CGMS21.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "05e6558fb2de7ee471860896023aa34694a6bea9aaf6d554cf651465bdb212b6",
+    "opaque_bounds": [
+      273,
+      28,
+      1218,
+      1086
+    ]
+  },
+  {
+    "resource": "CGNG10",
+    "prompt": "Use case: identity-preserve. Production asset CGNG10 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgng10/cgng10.png",
+      "assets/art/chapter-two/CGNG10Z.png"
+    ],
+    "reference": "reference/original/images/cgng10/cgng10.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-4c14fddb-63eb-452b-a853-28f86a06ae30.png",
+    "output": "assets/art/chapter-two/CGNG10.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "be5852712bd9056f607c1a5b7a83e539ecc6a271a32ad7e5c45c96821596fb55",
+    "opaque_bounds": [
+      421,
+      73,
+      1041,
+      1086
+    ]
+  },
+  {
+    "resource": "CGNG12Z",
+    "prompt": "Use case: identity-preserve. Production asset CGNG12Z for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgng12z/cgng12z.png",
+      "assets/art/chapter-two/CGNG10Z.png"
+    ],
+    "reference": "reference/original/images/cgng12z/cgng12z.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-b12058d3-3da6-45a4-8a15-431d7ddce0a7.png",
+    "output": "assets/art/chapter-two/CGNG12Z.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "1f47a4c2a8f8cb0d013b90da1720e1e2219962ab3b280aa88859bee0d25f927c",
+    "opaque_bounds": [
+      405,
+      35,
+      1057,
+      1086
+    ]
+  },
+  {
+    "resource": "CGNG13Z",
+    "prompt": "Use case: identity-preserve. Production asset CGNG13Z for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgng13z/cgng13z.png",
+      "assets/art/chapter-two/CGNG10Z.png"
+    ],
+    "reference": "reference/original/images/cgng13z/cgng13z.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-5d29ebd7-3ecd-409e-af71-ca9b507f39dc.png",
+    "output": "assets/art/chapter-two/CGNG13Z.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "082445d5a3f9733cae9d0a21d11b49aa3ef4aa491ef8e5df82f93f684f0f29db",
+    "opaque_bounds": [
+      409,
+      11,
+      1072,
+      1086
+    ]
+  },
+  {
+    "resource": "CGNG14Z",
+    "prompt": "Use case: identity-preserve. Production asset CGNG14Z for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgng14z/cgng14z.png",
+      "assets/art/chapter-two/CGNG10Z.png"
+    ],
+    "reference": "reference/original/images/cgng14z/cgng14z.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-9c7b6714-d3b0-4238-8c13-0cf3b56f5386.png",
+    "output": "assets/art/chapter-two/CGNG14Z.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "7b638f05e7886f30b18b534595ecebdf47f0e1412759aaa31e30b88041beb2d1",
+    "opaque_bounds": [
+      429,
+      113,
+      1037,
+      1086
+    ]
+  },
+  {
+    "resource": "CGNG17Z",
+    "prompt": "Use case: identity-preserve. Production asset CGNG17Z for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgng17z/cgng17z.png",
+      "assets/art/chapter-two/CGNG10Z.png"
+    ],
+    "reference": "reference/original/images/cgng17z/cgng17z.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-094f8e27-7f0c-4db8-92f1-9831f8cd8031.png",
+    "output": "assets/art/chapter-two/CGNG17Z.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "f8c1e5b626465037fc8ef4e71deaca8819330387680c69e687a5b5a187e704cb",
+    "opaque_bounds": [
+      419,
+      59,
+      1055,
+      1086
+    ]
+  },
+  {
+    "resource": "CGNG34",
+    "prompt": "Use case: identity-preserve. Production asset CGNG34 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgng34/cgng34.png",
+      "assets/art/chapter-two/CGNG30.png"
+    ],
+    "reference": "reference/original/images/cgng34/cgng34.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-07fceb81-56f8-45b3-bcc9-5e3875a67b5a.png",
+    "output": "assets/art/chapter-two/CGNG34.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "96e797a32f02760be7812abcc6d2eff594df615aa305dc7c01b34a98a43dc5b1",
+    "opaque_bounds": [
+      385,
+      72,
+      1065,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH10",
+    "prompt": "Use case: style-transfer. Asset: CLANNAD remake CGSH10. Image 1 is the ORIGINAL exact character identity, expression, pose, costume and scene reference. Image 2 is ONLY the APPROVED remake painting style; do not copy the different person's identity. Faithfully repaint image 1 with the refined linework, shading and detail level of image 2. Keep the original CLANNAD face proportions, eyes, hair shape/color, age and identity recognizable; do NOT redesign, mature, masculinize or change the character. A single transparent character sprite, head to waist like the original, fully include hair and shoulders, generous transparent padding. Preserve EXACT original expression, gaze, mouth shape, hand position, outfit and accessories. True alpha background, no scene, no ground, no text. Match the already approved remake style; no new art-direction experiment, no UI, captions, logo, watermark or collage.",
+    "references": [
+      "reference/original/images/cgsh10/cgsh10.png",
+      "assets/art/chapter-one/CGSH10B.png"
+    ],
+    "reference": "reference/original/images/cgsh10/cgsh10.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-f2c05edb-f67e-4c70-a085-a1b5d32b6af7.png",
+    "output": "assets/art/chapter-two/CGSH10.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "9436b4a806f45fbf776b9c54fac48e0d00716aea3ada90a125e63a7931a4418f",
+    "opaque_bounds": [
+      120,
+      41,
+      1139,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH12",
+    "prompt": "Use case: identity-preserve. Production asset CGSH12 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgsh12/cgsh12.png",
+      "assets/art/chapter-two/CGSH10.png"
+    ],
+    "reference": "reference/original/images/cgsh12/cgsh12.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-a90d642a-07d4-4511-8113-2c01094c6adc.png",
+    "output": "assets/art/chapter-two/CGSH12.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "31c63d268cd5cf9d759ecf5a10a173c59aee66e705996ba0bbf9bdfe02ae5aff",
+    "opaque_bounds": [
+      116,
+      36,
+      1144,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH12B",
+    "prompt": "Use case: identity-preserve. Production asset CGSH12B for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgsh12b/cgsh12b.png",
+      "assets/art/chapter-one/CGSH10B.png"
+    ],
+    "reference": "reference/original/images/cgsh12b/cgsh12b.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-21ba3b7a-633b-4ff8-9d4e-1c072a6df5f2.png",
+    "output": "assets/art/chapter-two/CGSH12B.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "dd0a74492c2f9bcb5dab25c302c0b2b7aec257a209266706813509295d1272be",
+    "opaque_bounds": [
+      125,
+      35,
+      1134,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH13",
+    "prompt": "Use case: identity-preserve. Production asset CGSH13 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgsh13/cgsh13.png",
+      "assets/art/chapter-two/CGSH10.png"
+    ],
+    "reference": "reference/original/images/cgsh13/cgsh13.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-a67f736b-f1f2-45da-b756-a2544d32d809.png",
+    "output": "assets/art/chapter-two/CGSH13.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "1713c87ba4bc3b3fc7e16fd71232663986151895ad63cdb83c85e543bcd7c824",
+    "opaque_bounds": [
+      125,
+      38,
+      1145,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH14",
+    "prompt": "Use case: identity-preserve. Production asset CGSH14 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgsh14/cgsh14.png",
+      "assets/art/chapter-two/CGSH10.png"
+    ],
+    "reference": "reference/original/images/cgsh14/cgsh14.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-6c5cf029-0c3b-4b11-b53e-158965753dfc.png",
+    "output": "assets/art/chapter-two/CGSH14.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "2634c9226f61c2ffd4f7990c2f046a00d864c95fd318a38ade45241352bc7ede",
+    "opaque_bounds": [
+      124,
+      29,
+      1140,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH14B",
+    "prompt": "Use case: identity-preserve. Production asset CGSH14B for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgsh14b/cgsh14b.png",
+      "assets/art/chapter-one/CGSH10B.png"
+    ],
+    "reference": "reference/original/images/cgsh14b/cgsh14b.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-616a5af0-a55d-4b38-8f7d-1ed70f14c912.png",
+    "output": "assets/art/chapter-two/CGSH14B.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "8cc540d782f0a8711378bd167c4c5aa33df36ebd36291bebe5d28170132051c9",
+    "opaque_bounds": [
+      111,
+      27,
+      1151,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH15",
+    "prompt": "Use case: identity-preserve. Production asset CGSH15 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgsh15/cgsh15.png",
+      "assets/art/chapter-two/CGSH10.png"
+    ],
+    "reference": "reference/original/images/cgsh15/cgsh15.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-9ce95755-d78a-412e-a96b-04ff706b36ba.png",
+    "output": "assets/art/chapter-two/CGSH15.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "1ac0ffec010a3e47a53d75770eb3cda9bb25cb52d5f57a998b73798c83254b12",
+    "opaque_bounds": [
+      122,
+      38,
+      1138,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH16",
+    "prompt": "Use case: identity-preserve. Production asset CGSH16 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgsh16/cgsh16.png",
+      "assets/art/chapter-two/CGSH10.png"
+    ],
+    "reference": "reference/original/images/cgsh16/cgsh16.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-e975db10-bbdb-4731-8529-8098f7ecfb37.png",
+    "output": "assets/art/chapter-two/CGSH16.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "c90d1e4dfdbddd8fddcfec5326fe876029d07d0972bdae621a89896e7ba9f460",
+    "opaque_bounds": [
+      120,
+      38,
+      1146,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH17",
+    "prompt": "Use case: identity-preserve. Production asset CGSH17 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgsh17/cgsh17.png",
+      "assets/art/chapter-two/CGSH10.png"
+    ],
+    "reference": "reference/original/images/cgsh17/cgsh17.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-9ecf9c74-00f1-4e1e-bd19-69b9b330dda0.png",
+    "output": "assets/art/chapter-two/CGSH17.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "af37334fcd611f297429471febcebc9387053f431b826739cf2154a0e9d8273a",
+    "opaque_bounds": [
+      106,
+      36,
+      1140,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH18",
+    "prompt": "Use case: identity-preserve. Production asset CGSH18 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgsh18/cgsh18.png",
+      "assets/art/chapter-two/CGSH10.png"
+    ],
+    "reference": "reference/original/images/cgsh18/cgsh18.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-c8661953-e37a-4d1f-9577-779f3c0c28f4.png",
+    "output": "assets/art/chapter-two/CGSH18.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "99320d5af99d063592af815791085bb20f65fc550bba6c4ff62e7bd781305c48",
+    "opaque_bounds": [
+      118,
+      38,
+      1146,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH19",
+    "prompt": "Use case: identity-preserve. Production asset CGSH19 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgsh19/cgsh19.png",
+      "assets/art/chapter-two/CGSH10.png"
+    ],
+    "reference": "reference/original/images/cgsh19/cgsh19.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-679433dd-8dff-4050-9220-ce8affda6ce9.png",
+    "output": "assets/art/chapter-two/CGSH19.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "7a8e5a846fab561c99c94ae82a1cd0ed026d83834e65c2886655d34c68313e9a",
+    "opaque_bounds": [
+      118,
+      33,
+      1149,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH20",
+    "prompt": "Use case: identity-preserve. Production asset CGSH20 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgsh20/cgsh20.png",
+      "assets/art/chapter-two/CGSH10.png"
+    ],
+    "reference": "reference/original/images/cgsh20/cgsh20.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-4cfcf7a4-3ffd-4bf0-821f-b952f4f9910a.png",
+    "output": "assets/art/chapter-two/CGSH20.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "4f0eac49adde90cb7895d1f414938224170e3f1161bd912b7c96c00caa31c797",
+    "opaque_bounds": [
+      126,
+      36,
+      1160,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH20B",
+    "prompt": "Use case: identity-preserve. Production asset CGSH20B for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgsh20b/cgsh20b.png",
+      "assets/art/chapter-one/CGSH10B.png"
+    ],
+    "reference": "reference/original/images/cgsh20b/cgsh20b.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-0038eb55-9a41-4f4c-aef7-4f35c6c416d4.png",
+    "output": "assets/art/chapter-two/CGSH20B.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "dbf505a16c3384687f9c4026893a43c21771097b37636a975f5ee1499018aa9f",
+    "opaque_bounds": [
+      118,
+      34,
+      1156,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH21B",
+    "prompt": "Use case: identity-preserve. Production asset CGSH21B for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgsh21b/cgsh21b.png",
+      "assets/art/chapter-one/CGSH10B.png"
+    ],
+    "reference": "reference/original/images/cgsh21b/cgsh21b.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-26d140ed-da59-4a8a-89e1-6f3f5973117d.png",
+    "output": "assets/art/chapter-two/CGSH21B.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "6ef412a69154fbefda340bfff34dc33579dcdb18c93a0204dd6217c5aee18071",
+    "opaque_bounds": [
+      118,
+      36,
+      1144,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH22",
+    "prompt": "Use case: identity-preserve. Production asset CGSH22 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgsh22/cgsh22.png",
+      "assets/art/chapter-two/CGSH10.png"
+    ],
+    "reference": "reference/original/images/cgsh22/cgsh22.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-1f864bcb-bf3c-4c6b-aa5f-b5dd8f344fae.png",
+    "output": "assets/art/chapter-two/CGSH22.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "96bae492fa4466a6a208fc129f8ff71fe54427d383812db2bf7e462a638c3738",
+    "opaque_bounds": [
+      113,
+      36,
+      1133,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH23",
+    "prompt": "Use case: identity-preserve. Production asset CGSH23 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgsh23/cgsh23.png",
+      "assets/art/chapter-two/CGSH10.png"
+    ],
+    "reference": "reference/original/images/cgsh23/cgsh23.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-128ef67c-06ab-44d2-b15a-4b2825c4fb55.png",
+    "output": "assets/art/chapter-two/CGSH23.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "59f9fd7fb3d6420043f333f6185bc58dad0fdea6215ddc3d84ac20d89719a6b4",
+    "opaque_bounds": [
+      106,
+      32,
+      1141,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH24",
+    "prompt": "Use case: identity-preserve. Production asset CGSH24 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgsh24/cgsh24.png",
+      "assets/art/chapter-two/CGSH10.png"
+    ],
+    "reference": "reference/original/images/cgsh24/cgsh24.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-14ebd417-9bef-411f-8212-85cea7fdd53b.png",
+    "output": "assets/art/chapter-two/CGSH24.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "8c4d6a3a249c43238cc8ee955ee821729e23b1d72d979d5efde3ce79f7f5d3e3",
+    "opaque_bounds": [
+      126,
+      33,
+      1143,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH25",
+    "prompt": "Use case: identity-preserve. Production asset CGSH25 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgsh25/cgsh25.png",
+      "assets/art/chapter-two/CGSH10.png"
+    ],
+    "reference": "reference/original/images/cgsh25/cgsh25.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-40d72f21-dbd4-4220-9732-5da964558de0.png",
+    "output": "assets/art/chapter-two/CGSH25.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "8b374984796ea988bfb14200b68bfef3c0ac8ab3868980fbcff5209208adbf7c",
+    "opaque_bounds": [
+      122,
+      38,
+      1143,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH25B",
+    "prompt": "Use case: identity-preserve. Production asset CGSH25B for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgsh25b/cgsh25b.png",
+      "assets/art/chapter-one/CGSH10B.png"
+    ],
+    "reference": "reference/original/images/cgsh25b/cgsh25b.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-cd287d87-26f8-4788-aacb-ca8b655c15e3.png",
+    "output": "assets/art/chapter-two/CGSH25B.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "46762455630e469a0cfa8cb3688311dcdb5335ed5247dde4da25c05804092d1f",
+    "opaque_bounds": [
+      119,
+      27,
+      1152,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH26",
+    "prompt": "Use case: identity-preserve. Production asset CGSH26 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgsh26/cgsh26.png",
+      "assets/art/chapter-two/CGSH10.png"
+    ],
+    "reference": "reference/original/images/cgsh26/cgsh26.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-57364497-e85d-4e51-b33f-b55286e1eaa5.png",
+    "output": "assets/art/chapter-two/CGSH26.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "6c181f4603d1917bc831599d3100af5369de2141fdb5d5bc906763b76ac65fdc",
+    "opaque_bounds": [
+      116,
+      30,
+      1154,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH27",
+    "prompt": "Use case: identity-preserve. Production asset CGSH27 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgsh27/cgsh27.png",
+      "assets/art/chapter-two/CGSH10.png"
+    ],
+    "reference": "reference/original/images/cgsh27/cgsh27.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-20dbdc5a-f4cd-4d2c-bb93-978c21cde89d.png",
+    "output": "assets/art/chapter-two/CGSH27.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "181a03cb6205f2c678e99a78eba97c4926ba8e4ebe8e39b2c9444d1fe54ef09e",
+    "opaque_bounds": [
+      121,
+      35,
+      1149,
+      1086
+    ]
+  },
+  {
+    "resource": "CGTM11",
+    "prompt": "Use case: style-transfer. Asset: CLANNAD remake CGTM11. Image 1 is the ORIGINAL exact character identity, expression, pose, costume and scene reference. Image 2 is ONLY the APPROVED remake painting style; do not copy the different person's identity. Faithfully repaint image 1 with the refined linework, shading and detail level of image 2. Keep the original CLANNAD face proportions, eyes, hair shape/color, age and identity recognizable; do NOT redesign, mature, masculinize or change the character. A single transparent character sprite, head to waist like the original, fully include hair and shoulders, generous transparent padding. Preserve EXACT original expression, gaze, mouth shape, hand position, outfit and accessories. True alpha background, no scene, no ground, no text. Match the already approved remake style; no new art-direction experiment, no UI, captions, logo, watermark or collage.",
+    "references": [
+      "reference/original/images/cgtm11/cgtm11.png",
+      "assets/art/chapter-two/CGNG30.png"
+    ],
+    "reference": "reference/original/images/cgtm11/cgtm11.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-3e657980-187f-4cec-bea7-45961dee5297.png",
+    "output": "assets/art/chapter-two/CGTM11.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "dbfa10fdd2d56864b8a56687b094e963b8c6419522735d72f0a3d627c473fce4",
+    "opaque_bounds": [
+      343,
+      76,
+      1230,
+      1086
+    ]
+  },
+  {
+    "resource": "CGTM13",
+    "prompt": "Use case: identity-preserve. Production asset CGTM13 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgtm13/cgtm13.png",
+      "assets/art/chapter-two/CGTM11.png"
+    ],
+    "reference": "reference/original/images/cgtm13/cgtm13.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-e714437a-002b-4280-9e0e-5eeb6b69e7ae.png",
+    "output": "assets/art/chapter-two/CGTM13.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "5b8b74f4715667525228f43b2b32664aa510139455413ff8fee2a506b871b69a",
+    "opaque_bounds": [
+      328,
+      73,
+      1234,
+      1086
+    ]
+  },
+  {
+    "resource": "CGTM18",
+    "prompt": "Use case: identity-preserve. Production asset CGTM18 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/cgtm18/cgtm18.png",
+      "assets/art/chapter-two/CGTM11.png"
+    ],
+    "reference": "reference/original/images/cgtm18/cgtm18.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-0022146f-4782-49a6-9172-4e953b4f45e2.png",
+    "output": "assets/art/chapter-two/CGTM18.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": true,
+    "sha256": "505a57a3d88c1beec371c5a6c25e4472c7805d8a6b0df9ca6730e75ee64a34da",
+    "opaque_bounds": [
+      338,
+      74,
+      1219,
+      1086
+    ]
+  },
+  {
+    "resource": "FGKT01A",
+    "prompt": "Use case: style-transfer. Asset: CLANNAD remake FGKT01A. Image 1 is the ORIGINAL exact character identity, expression, pose, costume and scene reference. Image 2 is ONLY the APPROVED remake painting style; do not copy the different person's identity. Faithfully repaint image 1 with the refined linework, shading and detail level of image 2. Keep the original CLANNAD face proportions, eyes, hair shape/color, age and identity recognizable; do NOT redesign, mature, masculinize or change the character. A complete opaque 16:9 landscape 1672x941 or larger. Preserve the original library scene, camera above seated Kotomi, blue violet long hair with pink ornaments, cream sailor uniform, scissors, cut book and lunch details. Extend scene naturally sideways, no stretch. Keep exact pose, expression and framing relationships. Match the already approved remake style; no new art-direction experiment, no UI, captions, logo, watermark or collage.",
+    "references": [
+      "reference/original/images/FGKT01A/FGKT01A.png",
+      "assets/art/chapter-one/BG021H.png"
+    ],
+    "reference": "reference/original/images/FGKT01A/FGKT01A.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-bd77a105-1e7b-4000-b2e4-6ab1ed7ab11e.png",
+    "output": "assets/art/chapter-two/FGKT01A.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "sha256": "77ffee24a6020627e5fa7128893beb5a6e67ffea364135e1487cfe230e89a40c"
+  },
+  {
+    "resource": "FGKT01B",
+    "prompt": "Use case: style-transfer. Production asset FGKT01B for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake painting, location continuity and detail reference. Repaint image 1 in the style of image 2. Complete opaque 16:9 landscape, target 1672x941 or larger. Preserve exact camera direction, original architecture, geometry, narrative objects, people that actually appear, their clothing, lighting/time of day, and emotional staging. Extend original composition sideways naturally. No stretch, no substitution of location, no invented people. Match the detailed hand-painted Japanese visual novel art already approved. Keep Kotomi IDENTICAL to image 2, same library floor/objects/hair/face/uniform and camera; only change expression, hands, scissors/book/lunch as shown in original image 1. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/FGKT01B/FGKT01B.png",
+      "assets/art/chapter-two/FGKT01A.png"
+    ],
+    "reference": "reference/original/images/FGKT01B/FGKT01B.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-eef267b1-9313-4cac-a04b-5e11282b68ae.png",
+    "output": "assets/art/chapter-two/FGKT01B.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "sha256": "50a76bfb19ddb98b6921e0fbea824c22f318cbe7d531fe43e31d37b812de4c4b"
+  },
+  {
+    "resource": "FGKT01C",
+    "prompt": "Use case: style-transfer. Production asset FGKT01C for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake painting, location continuity and detail reference. Repaint image 1 in the style of image 2. Complete opaque 16:9 landscape, target 1672x941 or larger. Preserve exact camera direction, original architecture, geometry, narrative objects, people that actually appear, their clothing, lighting/time of day, and emotional staging. Extend original composition sideways naturally. No stretch, no substitution of location, no invented people. Match the detailed hand-painted Japanese visual novel art already approved. Keep Kotomi IDENTICAL to image 2, same library floor/objects/hair/face/uniform and camera; only change expression, hands, scissors/book/lunch as shown in original image 1. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+    "references": [
+      "reference/original/images/FGKT01C/FGKT01C.png",
+      "assets/art/chapter-two/FGKT01A.png"
+    ],
+    "reference": "reference/original/images/FGKT01C/FGKT01C.png",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-7d3d0df1-94df-40bf-9e09-236a6b18605a.png",
+    "output": "assets/art/chapter-two/FGKT01C.png",
+    "generator": "built-in image_gen",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "sha256": "ff96866a14fdac910d3dfa807dcae3f4f1cf2591f40201f0569dd4dd3aa0c9b2"
   }
 ]

@@ -60,7 +60,7 @@ impl Ui {
             17.,
             MUTED,
         );
-        for (i, label) in ["第一章 · 4月14日", "第二章 · 前两个场景", "分支检查"]
+        for (i, label) in ["第一章 · 4月14日", "第二章 · 4月15日", "分支检查"]
             .iter()
             .enumerate()
         {
@@ -342,7 +342,7 @@ mod tests {
             }
         }
         assert_eq!(ui.view, View::End);
-        assert!(std::fs::metadata(ui.slot(0)).unwrap().len() <= 1024 * 1024);
+        assert!(std::fs::metadata(ui.slot(0)).unwrap().len() <= persistence::MAX_SAVE_BYTES);
         let saved = persistence::read_snapshot(&ui.slot(0)).unwrap();
         assert!(saved.history.len() > 350);
         ui.perform(Action::Start(false));

@@ -30,7 +30,7 @@ for entry in range(0,241,20):
     shutil.copy2(WORK/'voice'/f'z0414_{entry}.ogg',dst)
     record(src,dst,f'original Nagisa voice, entry {entry}')
 
-for code,name in [('SIZEN','nature.wav'),('FOOTSTEP','footstep.wav'),('TRET','title-select.wav')]:
+for code,name in [('SIZEN','nature.wav'),('FOOTSTEP','footstep.wav'),('TRET','title-select.wav'),('S00','choice-hover.wav')]:
     src=ORIGINAL/'wav'/f'{code}.nwa';decode(src,WORK)
     shutil.copy2(WORK/f'{code}.wav',OUT/name)
     record(src,OUT/name,'original sound effect')

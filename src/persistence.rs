@@ -1,8 +1,11 @@
 use crate::story::Snapshot;
-use anyhow::{Context, Result, bail};
+use anyhow::{Context, Result, bail, ensure};
 use std::fs::{self, File};
 use std::io::Write;
 use std::path::{Path, PathBuf};
+
+/// Full stage snapshots and rollback history span both completed days.
+pub const MAX_SAVE_BYTES: u64 = 16 * 1024 * 1024;
 
 pub fn save_directory() -> Result<PathBuf> {
     let dirs = directories::ProjectDirs::from("org", "springhill", "clannad-remake")
@@ -15,6 +18,7 @@ pub fn write_snapshot(path: &Path, snapshot: &Snapshot) -> Result<()> {
     fs::create_dir_all(parent)?;
     let temporary = path.with_extension("tmp");
     let bytes = serde_json::to_vec_pretty(snapshot)?;
+    ensure!(bytes.len() as u64 <= MAX_SAVE_BYTES, "存档内容超出容量上限");
     let mut file = File::create(&temporary).context("无法创建存档")?;
     file.write_all(&bytes)?;
     file.sync_all()?;
@@ -25,7 +29,7 @@ pub fn write_snapshot(path: &Path, snapshot: &Snapshot) -> Result<()> {
 
 pub fn read_snapshot(path: &Path) -> Result<Snapshot> {
     let meta = fs::metadata(path).context("这里还没有存档")?;
-    if meta.len() > 1024 * 1024 {
+    if meta.len() > MAX_SAVE_BYTES {
         bail!("存档文件大小异常");
     }
     serde_json::from_slice(&fs::read(path)?).context("存档损坏，无法读取")

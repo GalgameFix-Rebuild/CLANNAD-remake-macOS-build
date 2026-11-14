@@ -87,11 +87,11 @@ impl App {
                 self.ui.perform(Action::Jump("hill.nod".into()));
             }
             6 => {
-                for _ in 0..40 {
-                    if self.ui.engine.node().id == "hill.question" {
-                        break;
-                    }
+                // Advance once per real frame. Tight-loop clicks cannot finish
+                // a transition when the reading preference forbids skipping it.
+                if self.ui.engine.node().id != "hill.question" {
                     self.ui.perform(Action::Advance);
+                    return;
                 }
                 assert_eq!(self.ui.engine.node().id, "hill.question");
                 assert!(self.ui.audio.speaking());

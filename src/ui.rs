@@ -12,11 +12,13 @@ use clannad_remake::{
 use std::{path::PathBuf, time::Instant};
 use unicode_segmentation::UnicodeSegmentation;
 mod calendar;
+mod choices;
 mod continuation;
 mod diagnostics;
 mod fonts;
 mod preferences;
 mod settings;
+mod stage;
 mod title;
 mod toast;
 
@@ -109,6 +111,7 @@ pub struct Ui {
     submillis_us: u64,
     diagnostics: diagnostics::Logger,
     title: title::TitleState,
+    choices: choices::ChoiceState,
     navigation: Vec<View>,
     review_mode: bool,
     review_group: usize,
@@ -202,6 +205,7 @@ impl Ui {
             submillis_us: 0,
             diagnostics: diagnostics::Logger::new()?,
             title: title::TitleState::default(),
+            choices: choices::ChoiceState::default(),
             navigation: Vec::new(),
             review_mode: false,
             review_group: 0,
@@ -288,6 +292,14 @@ impl Ui {
                             self.direction_history.push(saved);
                         }
                         self.engine.visit(&id).expect("validated direction message");
+                        // Engine keeps the newest 1,000 messages. Evict matching
+                        // stage snapshots with the same boundary, so a long day
+                        // remains loadable and rollback stays aligned.
+                        let excess = self
+                            .direction_history
+                            .len()
+                            .saturating_sub(self.engine.history_nodes().count());
+                        self.direction_history.drain(..excess);
                     }
                     self.line_changed();
                 }
@@ -683,6 +695,7 @@ impl Ui {
         if self.view == View::Title {
             self.tick_title(delta);
         }
+        self.tick_choices(delta);
         if self.view == View::Play
             && self.director.is_message()
             && self.complete()
@@ -871,7 +884,20 @@ impl Ui {
             if let Some(transition) = transition.filter(|t| t.progress(self.director.now_ms) < 1.) {
                 let fade = transition.progress(self.director.now_ms);
                 let card_text_start = f.text.len();
-                draw_stage(&mut f, &transition.from, &transition.from_portraits, 1.);
+                stage::draw(
+                    &mut f,
+                    &transition.from,
+                    &transition.from_portraits,
+                    1.,
+                    stage::Effects {
+                        filter: &transition.from_filter,
+                        tone: transition.from_tone,
+                        motion: transition.from_motion.as_ref(),
+                        change: None,
+                        now: self.director.now_ms,
+                        animations: &self.animations,
+                    },
+                );
                 if let Some(calendar) = &transition.from_calendar {
                     calendar::draw(
                         &mut f,
@@ -886,13 +912,34 @@ impl Ui {
                     text.color[3] = (text.color[3] as f32 * (1. - fade)) as u8;
                 }
                 self.draw_direction_layers(&mut f, 1. - fade);
-                draw_stage(&mut f, &transition.to, &transition.to_portraits, fade);
+                stage::draw(
+                    &mut f,
+                    &transition.to,
+                    &transition.to_portraits,
+                    fade,
+                    stage::Effects {
+                        filter: &transition.to_filter,
+                        tone: transition.to_tone,
+                        motion: None,
+                        change: None,
+                        now: self.director.now_ms,
+                        animations: &self.animations,
+                    },
+                );
             } else {
-                draw_stage(
+                stage::draw(
                     &mut f,
                     &self.director.state.resource,
                     &self.director.state.portraits,
                     1.,
+                    stage::Effects {
+                        filter: &self.director.state.filter_mode,
+                        tone: *self.director.state.flags.get("@キャラ色").unwrap_or(&0),
+                        motion: self.director.state.portrait_motion.as_ref(),
+                        change: self.director.state.portrait_change.as_ref(),
+                        now: self.director.now_ms,
+                        animations: &self.animations,
+                    },
                 );
                 self.draw_direction_layers(&mut f, 1.);
                 if let Some(calendar) = &self.director.state.calendar {
@@ -1265,7 +1312,7 @@ impl Ui {
                     View::End => {
                         f.text(
                             "end_note",
-                            "已读完第一章与第二章开头的两个场景。",
+                            "已读完4月14日与4月15日的全部制作内容。",
                             [280., 245., 850., 80.],
                             30.,
                             INK,
@@ -1293,23 +1340,7 @@ impl Ui {
                 }
             }
         }
-        if self.view == View::Play && !self.director.choice_options().is_empty() {
-            let choices = self.director.choice_options().to_vec();
-            for (i, choice) in choices.into_iter().enumerate() {
-                let rect = [330., 240. + i as f32 * 65., 620., 55.];
-                f.rect(rect, [0.95, 0.94, 0.89, 0.98]);
-                self.button(
-                    &mut f,
-                    &format!("choice{i}"),
-                    &choice.text,
-                    rect,
-                    Action::Choice(i),
-                    true,
-                    false,
-                );
-                f.text.last_mut().unwrap().font = FontTarget::Game;
-            }
-        }
+        self.draw_choices(&mut f);
         if self.view == View::Play
             && let Some(shake) = &self.director.state.shake
         {
@@ -1387,6 +1418,13 @@ fn music_theme(resource: &str) -> &'static str {
         "BGM10" => "BGM10",
         "BGM10B" => "BGM10B",
         "BGM14" => "BGM14",
+        "BGM05A" => "BGM05A",
+        "BGM06" => "BGM06",
+        "BGM08B" => "BGM08B",
+        "BGM09A" => "BGM09A",
+        "BGM09B" => "BGM09B",
+        "BGM11" => "BGM11",
+        "BGM15" => "BGM15",
         _ => panic!("unmapped opening music {resource}"),
     }
 }
@@ -1541,9 +1579,11 @@ mod tests {
     #[test]
     fn end_save_and_back_keep_the_end_view_and_pause_keeps_the_clock() {
         let (mut ui, path) = temporary_ui("end");
-        let final_node = ui.engine.story.nodes.last().unwrap().id.clone();
+        let final_node = "chapter2.13080".to_owned();
         ui.perform(Action::Jump(final_node));
         ui.perform(Action::Advance);
+        let cues = ui.director.tick(10000);
+        ui.apply_cues(cues);
         // Inspection does not autosave; a deliberate save can retain its exact end state.
         ui.save(0);
         assert_eq!(ui.view, View::End);

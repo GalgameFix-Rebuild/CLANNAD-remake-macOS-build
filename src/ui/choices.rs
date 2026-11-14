@@ -1,0 +1,298 @@
+//! Story choices share typography with dialogue, with their own visual treatment.
+use super::{Action, Button, FontTarget, Frame, Rect, Signal, Ui, View, contains};
+use crate::render::TextStyle;
+use winit::keyboard::{Key, NamedKey};
+
+const WIDTH: f32 = 560.;
+const FONT_SIZE: f32 = 23.;
+const TEXT_INSET: f32 = 76.;
+const HEIGHT: f32 = 36.;
+const GAP: f32 = 12.;
+const BOTTOM: f32 = 520.;
+
+#[derive(Default)]
+pub(super) struct ChoiceState {
+    event: Option<usize>,
+    elapsed_ms: u64,
+    selection: Option<usize>,
+    keyboard_focus: bool,
+    emphasis: Vec<f32>,
+    last_focus: Option<usize>,
+}
+impl ChoiceState {
+    fn sync(&mut self, event: usize, count: usize) {
+        if count == 0 {
+            *self = Self::default();
+        } else if self.event != Some(event) || self.emphasis.len() != count {
+            *self = Self {
+                event: Some(event),
+                emphasis: vec![0.; count],
+                ..Self::default()
+            };
+        }
+    }
+    fn focused(&self, pointer: (f32, f32)) -> Option<usize> {
+        if self.keyboard_focus {
+            self.selection
+        } else {
+            (0..self.emphasis.len())
+                .find(|&i| contains(choice_rect(i, self.emphasis.len()), pointer))
+        }
+    }
+    fn focus_changed(&mut self, pointer: (f32, f32)) -> bool {
+        let focused = self.focused(pointer);
+        let entered = focused.is_some() && focused != self.last_focus;
+        self.last_focus = focused;
+        entered
+    }
+}
+
+fn choice_rect(index: usize, count: usize) -> Rect {
+    let total = count as f32 * HEIGHT + count.saturating_sub(1) as f32 * GAP;
+    [
+        (1280. - WIDTH) * 0.5,
+        BOTTOM - total + index as f32 * (HEIGHT + GAP),
+        WIDTH,
+        HEIGHT,
+    ]
+}
+
+impl Ui {
+    pub(super) fn choice_pointer_moved(&mut self, pointer: (f32, f32)) {
+        self.choices
+            .sync(self.director.cursor(), self.director.choice_options().len());
+        self.choices.keyboard_focus = false;
+        if self.view != View::Play {
+            self.choices.last_focus = None;
+            return;
+        }
+        self.sound_choice_focus(pointer);
+    }
+
+    fn sound_choice_focus(&mut self, pointer: (f32, f32)) {
+        if self.choices.focus_changed(pointer) {
+            self.audio.play_choice_hover();
+        }
+    }
+
+    pub(super) fn tick_choices(&mut self, delta: u64) {
+        let count = self.director.choice_options().len();
+        self.choices.sync(self.director.cursor(), count);
+        if self.view != View::Play || count == 0 {
+            return;
+        }
+        self.choices.elapsed_ms = self.choices.elapsed_ms.saturating_add(delta).min(220);
+        let focused = self.choices.focused(self.cursor);
+        let blend = 1. - (-(delta as f32) / 55.).exp();
+        for (index, emphasis) in self.choices.emphasis.iter_mut().enumerate() {
+            let target = if focused == Some(index) { 1. } else { 0. };
+            *emphasis += (target - *emphasis) * blend;
+            if (*emphasis - target).abs() < 0.001 {
+                *emphasis = target;
+            }
+        }
+    }
+
+    pub(super) fn choice_key(&mut self, key: &Key) -> Option<Signal> {
+        let count = self.director.choice_options().len();
+        if count == 0 {
+            return None;
+        }
+        self.choices.sync(self.director.cursor(), count);
+        match key {
+            Key::Named(NamedKey::ArrowUp | NamedKey::ArrowDown) => {
+                let down = matches!(key, Key::Named(NamedKey::ArrowDown));
+                let focused = self.choices.focused(self.cursor);
+                self.choices.selection = Some(match (focused, down) {
+                    (Some(i), true) => (i + 1) % count,
+                    (Some(i), false) => (i + count - 1) % count,
+                    (None, true) => 0,
+                    (None, false) => count - 1,
+                });
+                self.choices.keyboard_focus = true;
+                self.sound_choice_focus(self.cursor);
+                Some(Signal::None)
+            }
+            Key::Named(NamedKey::Enter | NamedKey::Space) => {
+                // A continuation key cannot accidentally accept a new choice.
+                if let Some(index) = self.choices.focused(self.cursor) {
+                    return Some(self.perform(Action::Choice(index)));
+                }
+                Some(Signal::None)
+            }
+            _ => None,
+        }
+    }
+
+    pub(super) fn draw_choices(&mut self, frame: &mut Frame) {
+        if self.view != View::Play {
+            return;
+        }
+        let options = self.director.choice_options();
+        let count = options.len();
+        if count == 0 {
+            return;
+        }
+        self.choices.sync(self.director.cursor(), count);
+        let progress = if self.settings.no_window_animation {
+            1.
+        } else {
+            (self.choices.elapsed_ms as f32 / 220.).min(1.)
+        };
+        let alpha = 1. - (1. - progress).powi(3);
+        for (index, option) in options.iter().enumerate() {
+            let rect = choice_rect(index, count);
+            let [x, top, w, h] = rect;
+            let y = top + (1. - alpha) * 6.;
+            let active = self.choices.emphasis[index];
+            let pale = [
+                0.91 - active * 0.14,
+                0.97 - active * 0.04,
+                1.,
+                (0.82 + active * 0.12) * alpha,
+            ];
+            let blue = [
+                0.78 - active * 0.14,
+                0.90 - active * 0.04,
+                0.97,
+                (0.86 + active * 0.10) * alpha,
+            ];
+            // Feathered ends keep the scenery visible; the centre stays legible.
+            frame.horizontal_gradient([x, y, 36., h], [pale[0], pale[1], pale[2], 0.], pale);
+            frame.horizontal_gradient([x + 36., y, w - 72., h], pale, blue);
+            frame.horizontal_gradient(
+                [x + w - 36., y, 36., h],
+                blue,
+                [blue[0], blue[1], blue[2], 0.],
+            );
+            frame.horizontal_gradient(
+                [x + 36., y, (w - 72.) * 0.5, 1.],
+                [1., 1., 1., 0.],
+                [1., 1., 1., 0.75 * alpha],
+            );
+            frame.horizontal_gradient(
+                [x + w * 0.5, y, (w - 72.) * 0.5, 1.],
+                [1., 1., 1., 0.75 * alpha],
+                [1., 1., 1., 0.],
+            );
+            frame.rect(
+                [x + 60., y + h - 1., w - 120., 1.],
+                [0.32, 0.58, 0.73, (0.12 + active * 0.35) * alpha],
+            );
+            frame.text(
+                format!("choice_focus{index}"),
+                "◇",
+                [x + 46., y + (h - 22.5) * 0.5, 24., 22.5],
+                15.,
+                [40, 101, 130, (255. * active * alpha) as u8],
+            );
+            frame.styled_text(
+                format!("choice{index}"),
+                &option.text,
+                [
+                    x + TEXT_INSET,
+                    y + (h - FONT_SIZE * 1.5) * 0.5,
+                    w - TEXT_INSET * 2.,
+                    FONT_SIZE * 1.5,
+                ],
+                FONT_SIZE,
+                [
+                    42 - (active * 20.) as u8,
+                    66 + (active * 12.) as u8,
+                    84 + (active * 25.) as u8,
+                    (255. * alpha) as u8,
+                ],
+                TextStyle {
+                    centered: true,
+                    tracking: 0.04,
+                    ..TextStyle::default()
+                },
+            );
+            frame.text.last_mut().unwrap().font = FontTarget::Game;
+            // Geometry is stable throughout the entrance and hover transition.
+            self.buttons.push(Button {
+                rect,
+                action: Action::Choice(index),
+            });
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn focus_sound_fires_on_entry_or_change_but_not_motion_or_exit() {
+        let mut state = ChoiceState::default();
+        state.sync(10, 2);
+        assert!(state.focus_changed((640., 454.)));
+        assert!(!state.focus_changed((650., 455.)));
+        assert!(!state.focus_changed((650., 455.)));
+        assert!(state.focus_changed((640., 502.)));
+        assert!(!state.focus_changed((640., 478.))); // Gap.
+        assert!(state.focus_changed((640., 502.))); // Re-enter.
+        state.keyboard_focus = true;
+        state.selection = Some(1);
+        assert!(!state.focus_changed((-1., -1.))); // Same item, new input mode.
+        state.selection = Some(0);
+        assert!(state.focus_changed((-1., -1.)));
+        assert!(!state.focus_changed((-1., -1.)));
+        state.sync(11, 0);
+        assert!(!state.focus_changed((640., 454.)));
+    }
+
+    #[test]
+    fn keyboard_requires_focus_and_selects_the_same_branch_as_mouse() {
+        let (mut ui, path) = super::super::tests::temporary_ui("choice-keyboard");
+        ui.perform(Action::Jump("chapter1.02520".into()));
+        ui.perform(Action::Advance);
+        assert_eq!(ui.director.choice_options().len(), 2);
+        let saved = ui.director.snapshot();
+        ui.menu_key(&Key::Named(NamedKey::Enter));
+        assert_eq!(ui.director.snapshot(), saved);
+        ui.menu_key(&Key::Named(NamedKey::ArrowUp));
+        assert_eq!(ui.choices.selection, Some(1));
+        ui.menu_key(&Key::Named(NamedKey::ArrowDown));
+        assert_eq!(ui.choices.selection, Some(0));
+        ui.menu_key(&Key::Named(NamedKey::Enter));
+        assert_eq!(ui.engine.node().id, "chapter1.02900");
+        if path.exists() {
+            std::fs::remove_dir_all(path).unwrap();
+        }
+    }
+
+    #[test]
+    fn pointer_and_reentry_clear_stale_choice_focus() {
+        let (mut ui, path) = super::super::tests::temporary_ui("choice-focus");
+        ui.perform(Action::Jump("chapter1.02520".into()));
+        ui.perform(Action::Advance);
+        ui.tick_choices(220);
+        ui.menu_key(&Key::Named(NamedKey::ArrowDown));
+        assert_eq!(ui.choices.focused(ui.cursor), Some(0));
+        ui.pointer_moved((10., 10.));
+        assert_eq!(ui.choices.focused(ui.cursor), None);
+        let frame = ui.frame();
+        assert_eq!(
+            frame
+                .text
+                .iter()
+                .filter(|t| t.id == "choice0" && t.font == FontTarget::Game)
+                .count(),
+            1
+        );
+        let rect = choice_rect(1, 2);
+        ui.pointer_moved((rect[0] + 200., rect[1] + 20.));
+        assert_eq!(ui.choices.focused(ui.cursor), Some(1));
+        ui.perform(Action::Choice(1));
+        ui.tick_choices(220);
+        ui.perform(Action::Jump("chapter1.02520".into()));
+        ui.perform(Action::Advance);
+        ui.pointer_moved((-1., -1.));
+        ui.tick_choices(220);
+        assert_eq!(ui.choices.focused(ui.cursor), None);
+        if path.exists() {
+            std::fs::remove_dir_all(path).unwrap();
+        }
+    }
+}

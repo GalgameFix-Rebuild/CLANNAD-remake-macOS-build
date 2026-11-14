@@ -156,6 +156,125 @@
       "start_frame": 0,
       "end_frame": 4276296,
       "loop_frame": 393629
+    },
+    {
+      "theme": "BGM05A",
+      "resource": "BGM05A",
+      "asset": "assets/audio/BGM05A.ogg",
+      "asset_sha256": "4885898f1f88d5c70125611867563887ca71e395b2010b213007758507c32fe8",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1279,
+        "text": "#BGM.006 = \"BGM05A\" , \"BGM05A\" , 00000000 , 99999999 , 00081603"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 6239435,
+      "start_frame": 0,
+      "end_frame": 6239435,
+      "loop_frame": 81603
+    },
+    {
+      "theme": "BGM06",
+      "resource": "BGM06",
+      "asset": "assets/audio/BGM06.ogg",
+      "asset_sha256": "b579a40d01dcefa6bc193e8b127ef8a2074d2ddfdc54ae9f4095555d685d6676",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1284,
+        "text": "#BGM.011 = \"BGM06\"  , \"BGM06\"  , 00000000 , 99999999 , 00068000"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 5147887,
+      "start_frame": 0,
+      "end_frame": 5147887,
+      "loop_frame": 68000
+    },
+    {
+      "theme": "BGM08B",
+      "resource": "BGM08B",
+      "asset": "assets/audio/BGM08B.ogg",
+      "asset_sha256": "4142382fb33a015a96a33a027c5f78b7571d80272dbb4a7ffb876cd159d6b27f",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1287,
+        "text": "#BGM.014 = \"BGM08B\" , \"BGM08B\" , 00000000 , 99999999 , 00177441"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 4484759,
+      "start_frame": 0,
+      "end_frame": 4484759,
+      "loop_frame": 177441
+    },
+    {
+      "theme": "BGM09A",
+      "resource": "BGM09A",
+      "asset": "assets/audio/BGM09A.ogg",
+      "asset_sha256": "230be95833bd536c2911b7de5d7a6952187ac01fa5fe078bde9a0b74caa4a77c",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1290,
+        "text": "#BGM.017 = \"BGM09A\" , \"BGM09A\" , 00000000 , 99999999 , 00196933"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 4178557,
+      "start_frame": 0,
+      "end_frame": 4178557,
+      "loop_frame": 196933
+    },
+    {
+      "theme": "BGM09B",
+      "resource": "BGM09B",
+      "asset": "assets/audio/BGM09B.ogg",
+      "asset_sha256": "dedb2b2309db77d0a7d35b5a7c1e3516fd3352a053212904c5cf0ce629e8b1f7",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1291,
+        "text": "#BGM.018 = \"BGM09B\" , \"BGM09B\" , 00000000 , 99999999 , 00197094"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 4178697,
+      "start_frame": 0,
+      "end_frame": 4178697,
+      "loop_frame": 197094
+    },
+    {
+      "theme": "BGM11",
+      "resource": "BGM11",
+      "asset": "assets/audio/BGM11.ogg",
+      "asset_sha256": "97e0c1397c9f4e0d663603b25e99e103764da3b55f8be21849d58583d9b2fcda",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1295,
+        "text": "#BGM.022 = \"BGM11\"  , \"BGM11\"  , 00000000 , 99999999 , 00812204"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 4575193,
+      "start_frame": 0,
+      "end_frame": 4575193,
+      "loop_frame": 812204
+    },
+    {
+      "theme": "BGM15",
+      "resource": "BGM15",
+      "asset": "assets/audio/BGM15.ogg",
+      "asset_sha256": "caf5bb4b8242a4feb62314ab6e93404b2f8fb21b6f69d8277eef5af9024af7fe",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1298,
+        "text": "#BGM.025 = \"BGM15\"  , \"BGM15\"  , 00000000 , 99999999 , 00425208"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 5271844,
+      "start_frame": 0,
+      "end_frame": 5271844,
+      "loop_frame": 425208
     }
   ]
 }

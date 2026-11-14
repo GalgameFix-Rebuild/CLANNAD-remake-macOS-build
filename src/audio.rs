@@ -20,6 +20,7 @@ pub struct Audio {
     preview: Option<Player>,
     preview_id: Option<String>,
     title_select: Option<Player>,
+    choice_hover: Option<Player>,
     settings: AudioSettings,
     focused: bool,
     duck_gain: f32,
@@ -49,6 +50,7 @@ impl Audio {
             preview: None,
             preview_id: None,
             title_select: None,
+            choice_hover: None,
             settings: AudioSettings::default(),
             focused: true,
             duck_gain: 1.,
@@ -105,6 +107,23 @@ impl Audio {
                 self.title_select = Some(player);
             }
             Err(error) => eprintln!("Title selection sound decode failed: {error}"),
+        }
+    }
+    pub fn play_choice_hover(&mut self) {
+        if let Some(old) = self.choice_hover.take() {
+            old.stop();
+        }
+        let Some(device) = &self.device else { return };
+        match Decoder::try_from(Cursor::new(
+            include_bytes!("../assets/audio/choice-hover.wav").as_slice(),
+        )) {
+            Ok(source) => {
+                let player = Player::connect_new(device.mixer());
+                player.set_volume(self.choice_hover_gain());
+                player.append(source);
+                self.choice_hover = Some(player);
+            }
+            Err(error) => eprintln!("Choice hover sound decode failed: {error}"),
         }
     }
     pub fn set_theme(&mut self, theme: &'static str) {
@@ -266,6 +285,15 @@ impl Audio {
                 self.settings.bus_gain(AudioBus::System, self.focused),
             ));
         }
+        if self.choice_hover.is_some() {
+            result.push(track(
+                "sfx",
+                "S00",
+                "assets/audio/choice-hover.wav".into(),
+                &self.choice_hover,
+                self.choice_hover_gain(),
+            ));
+        }
         result
     }
     pub fn speaking(&self) -> bool {
@@ -297,6 +325,10 @@ impl Audio {
         }
     }
     pub fn pause(&self) {
+        // Hover ticks are transient feedback, never queued across a menu visit.
+        if let Some(player) = &self.choice_hover {
+            player.stop();
+        }
         if let Some(player) = &self.preview {
             player.stop();
         }
@@ -392,6 +424,10 @@ impl Audio {
         )
     }
 
+    fn choice_hover_gain(&self) -> f32 {
+        0.45 * self.settings.bus_gain(AudioBus::System, self.focused)
+    }
+
     fn refresh_mix(&self) {
         if let Some(player) = &self.music {
             player.set_volume(self.music_output_gain());
@@ -408,6 +444,9 @@ impl Audio {
         if let Some(player) = &self.title_select {
             player.set_volume(self.settings.bus_gain(AudioBus::System, self.focused));
         }
+        if let Some(player) = &self.choice_hover {
+            player.set_volume(self.choice_hover_gain());
+        }
     }
 }
 
@@ -422,12 +461,48 @@ fn music_bytes(theme: &str) -> &'static [u8] {
         "BGM10" => include_bytes!("../assets/audio/BGM10.ogg"),
         "BGM10B" => include_bytes!("../assets/audio/BGM10B.ogg"),
         "BGM14" => include_bytes!("../assets/audio/BGM14.ogg"),
+        "BGM05A" => include_bytes!("../assets/audio/BGM05A.ogg"),
+        "BGM06" => include_bytes!("../assets/audio/BGM06.ogg"),
+        "BGM08B" => include_bytes!("../assets/audio/BGM08B.ogg"),
+        "BGM09A" => include_bytes!("../assets/audio/BGM09A.ogg"),
+        "BGM09B" => include_bytes!("../assets/audio/BGM09B.ogg"),
+        "BGM11" => include_bytes!("../assets/audio/BGM11.ogg"),
+        "BGM15" => include_bytes!("../assets/audio/BGM15.ogg"),
         _ => unreachable!("unbound music theme"),
     }
 }
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn hover_clip_is_short_and_obeys_system_master_and_focus_mutes() {
+        let source = Decoder::try_from(Cursor::new(
+            include_bytes!("../assets/audio/choice-hover.wav").as_slice(),
+        ))
+        .unwrap();
+        let duration = source.total_duration().unwrap().as_millis();
+        assert!((80..=110).contains(&duration));
+        assert!(source.into_iter().any(|sample| sample.abs() > 0.01));
+        let mut audio = Audio::inactive();
+        let mut settings = AudioSettings::default();
+        settings.volumes[0] = 0.5;
+        settings.volumes[AudioBus::System.index()] = 0.8;
+        settings.enabled[AudioBus::Effects.index()] = false;
+        settings.mute_unfocused = true;
+        audio.apply_settings(&settings);
+        assert!((audio.choice_hover_gain() - 0.18).abs() < 0.0001);
+        audio.set_focused(false);
+        assert_eq!(audio.choice_hover_gain(), 0.);
+        audio.set_focused(true);
+        settings.enabled[AudioBus::System.index()] = false;
+        audio.apply_settings(&settings);
+        assert_eq!(audio.choice_hover_gain(), 0.);
+        settings.enabled[AudioBus::System.index()] = true;
+        settings.enabled[AudioBus::Master.index()] = false;
+        audio.apply_settings(&settings);
+        assert_eq!(audio.choice_hover_gain(), 0.);
+    }
 
     #[test]
     fn settings_preview_preserves_story_identity_and_uses_its_own_actor_gain() {
@@ -505,7 +580,7 @@ mod tests {
 
     #[test]
     fn every_retained_music_track_keeps_the_original_pcm_timebase_and_loop_point() {
-        assert_eq!(music::specifications().len(), 9);
+        assert_eq!(music::specifications().len(), 16);
         for spec in music::specifications() {
             // This fully decodes each OGG and rejects changed frame counts,
             // channels or sample rates before using the original NWA ranges.

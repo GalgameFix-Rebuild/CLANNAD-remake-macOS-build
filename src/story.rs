@@ -310,9 +310,9 @@ mod tests {
                 break;
             }
             count += 1;
-            assert!(count < 500);
+            assert!(count < e.story.nodes.len() * 2);
         }
-        assert_eq!(e.story.nodes.len(), 477);
+        assert_eq!(e.story.nodes.len(), 1686);
         assert!(count > 350);
     }
     #[test]

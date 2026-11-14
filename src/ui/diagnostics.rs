@@ -300,6 +300,15 @@ impl Ui {
                 self.review_mode,
                 director.state.shake
             );
+            let _ = writeln!(
+                out,
+                "  stage filter={} character_tone={} motion={:?} delayed_portrait={:?} return_stack={:?}",
+                director.state.filter_mode,
+                director.state.flags.get("@キャラ色").copied().unwrap_or(0),
+                director.state.portrait_motion,
+                director.state.portrait_change,
+                director.state.return_stack
+            );
             if let Some(t) = transition {
                 let _ = writeln!(
                     out,
@@ -370,7 +379,11 @@ impl Ui {
         );
         let tracks = self.audio.diagnostics();
         for channel in ["bgm", "voice", "ambience", "sfx", "preview"] {
-            if let Some(track) = tracks.iter().find(|t| t.channel == channel) {
+            let mut matching = tracks.iter().filter(|t| t.channel == channel).peekable();
+            if matching.peek().is_none() {
+                let _ = writeln!(out, "  audio {channel}=none");
+            }
+            for track in matching {
                 let _ = write!(
                     out,
                     "  audio {channel} id={} asset={} original={} state={} position_ms={} volume={:.3}",
@@ -400,8 +413,6 @@ impl Ui {
                     }
                 }
                 out.push('\n');
-            } else {
-                let _ = writeln!(out, "  audio {channel}=none");
             }
         }
         if let Some((notice, _)) = &self.toast {

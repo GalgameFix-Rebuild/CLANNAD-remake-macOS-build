@@ -9,7 +9,8 @@ const SCENE_RESOURCES: &[&str] = &[
     "FGNG01E", "BG011",
 ];
 const MUSIC_RESOURCES: &[&str] = &[
-    "BGM26A", "BGM01", "BGM02A", "BGM08A", "BGM08C", "BGM10", "BGM10B", "BGM14",
+    "BGM26A", "BGM01", "BGM02A", "BGM05A", "BGM06", "BGM08A", "BGM08B", "BGM08C", "BGM09A",
+    "BGM09B", "BGM10", "BGM10B", "BGM11", "BGM14", "BGM15",
 ];
 fn valid_resource(resource: &str) -> bool {
     SCENE_RESOURCES.contains(&resource.to_ascii_uppercase().as_str())
@@ -23,12 +24,15 @@ fn valid_portrait(resource: &str) -> bool {
 pub struct Value {
     variable: Option<String>,
     literal: Option<i32>,
+    #[serde(default)]
+    offset: i32,
 }
 impl Value {
     fn get(&self, flags: &HashMap<String, i32>) -> i32 {
         self.variable
             .as_ref()
             .map_or(self.literal.unwrap_or(0), |v| *flags.get(v).unwrap_or(&0))
+            .saturating_add(self.offset)
     }
 }
 #[derive(Clone, Debug, Deserialize)]
@@ -56,6 +60,8 @@ pub enum Step {
         interruptible: bool,
         #[serde(default)]
         close_window: bool,
+        #[serde(default)]
+        filter_mode: String,
     },
     Music {
         resource: String,
@@ -87,8 +93,20 @@ pub enum Step {
         index: usize,
     },
     PscEnd,
-    Call {},
+    Call {
+        #[serde(default)]
+        target: Option<usize>,
+    },
     Return {},
+    PortraitSchedule {
+        resource: String,
+        delay_ms: u64,
+        duration_ms: u64,
+    },
+    PortraitMotion {
+        motion: String,
+        duration_ms: u64,
+    },
     Branch {
         left: Value,
         op: String,
@@ -209,6 +227,30 @@ pub struct Transition {
     pub to_portraits: Vec<String>,
     #[serde(default)]
     pub from_calendar: Option<Calendar>,
+    #[serde(default)]
+    pub from_filter: String,
+    #[serde(default)]
+    pub to_filter: String,
+    #[serde(default)]
+    pub from_tone: i32,
+    #[serde(default)]
+    pub to_tone: i32,
+    #[serde(default)]
+    pub from_motion: Option<PortraitMotion>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct PortraitChange {
+    pub resource: String,
+    pub started_ms: u64,
+    pub duration_ms: u64,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct PortraitMotion {
+    pub motion: String,
+    pub started_ms: u64,
+    pub duration_ms: u64,
 }
 
 impl Transition {
@@ -308,6 +350,14 @@ pub struct State {
     pub portraits: Vec<String>,
     #[serde(default)]
     pub flags: HashMap<String, i32>,
+    #[serde(default)]
+    pub return_stack: Vec<usize>,
+    #[serde(default)]
+    pub filter_mode: String,
+    #[serde(default)]
+    pub portrait_change: Option<PortraitChange>,
+    #[serde(default)]
+    pub portrait_motion: Option<PortraitMotion>,
     #[serde(default = "initial_date")]
     pub date: String,
     #[serde(default)]
@@ -327,6 +377,10 @@ impl Default for State {
             resource: "KURO".into(),
             portraits: Vec::new(),
             flags: HashMap::new(),
+            return_stack: Vec::new(),
+            filter_mode: String::new(),
+            portrait_change: None,
+            portrait_motion: None,
             date: initial_date(),
             shake: None,
             calendar: None,
@@ -361,6 +415,18 @@ impl Shake {
     pub fn offset(&self, now: u64) -> [f32; 2] {
         let t = now.saturating_sub(self.started_ms);
         match self.pattern {
+            2 => {
+                let x = if t < 32 {
+                    10.
+                } else if t < 56 {
+                    -10.
+                } else if t < 72 {
+                    10.
+                } else {
+                    0.
+                };
+                [x, 0.]
+            }
             1 => {
                 let y = if t < 32 {
                     10.
@@ -472,11 +538,26 @@ impl Director {
                     );
                 }
                 Step::Goto { target } => ensure!(*target <= score.steps.len(), "跳转超出范围"),
+                Step::Call { target } => {
+                    ensure!(target.is_none_or(|t| t < score.steps.len()), "调用超出范围")
+                }
+                Step::PortraitMotion {
+                    motion,
+                    duration_ms,
+                } => ensure!(
+                    ["reset", "sway", "drag", "rotate"].contains(&motion.as_str())
+                        && *duration_ms <= 2000,
+                    "人物移动指令无效"
+                ),
+                Step::Scene { filter_mode, .. } => ensure!(
+                    ["", "none", "sepia"].contains(&filter_mode.as_str()),
+                    "画面滤镜无效"
+                ),
                 Step::Choice { options, .. } => {
                     ensure!((2..=6).contains(&options.len()), "选择项数量无效")
                 }
                 Step::Shake { pattern } => {
-                    ensure!([0, 1, 4, 13].contains(pattern), "震动模式未绑定")
+                    ensure!([0, 1, 2, 4, 13].contains(pattern), "震动模式未绑定")
                 }
                 Step::CalendarPhase { phase } => ensure!(
                     ["background", "parts"].contains(&phase.as_str()),
@@ -547,6 +628,9 @@ impl Director {
                         "日期图片未绑定"
                     );
                 }
+                Step::PortraitSchedule { resource, .. } => {
+                    ensure!(valid_portrait(resource), "延时人物资源未绑定")
+                }
                 _ => {}
             }
         }
@@ -607,6 +691,7 @@ impl Director {
                     duration_ms,
                     interruptible,
                     close_window,
+                    filter_mode,
                 } => {
                     let duration_ms = self.visual_duration(duration_ms, self.no_transitions);
                     let close_ms = if close_window && self.state.window.shown {
@@ -623,9 +708,16 @@ impl Director {
                         from_portraits: self.state.portraits.clone(),
                         to_portraits: portraits.clone(),
                         from_calendar: self.state.calendar.take(),
+                        from_filter: self.state.filter_mode.clone(),
+                        to_filter: filter_mode.clone(),
+                        from_tone: *self.state.flags.get("@キャラ色").unwrap_or(&0),
+                        to_tone: *self.state.flags.get("@キャラ色").unwrap_or(&0),
+                        from_motion: self.state.portrait_motion.take(),
                     };
                     self.state.resource = resource;
                     self.state.portraits = portraits;
+                    self.state.filter_mode = filter_mode;
+                    self.state.portrait_change = None;
                     self.state.transition = Some(transition);
                     self.wait(duration_ms + close_ms, interruptible, Barrier::Transition);
                 }
@@ -759,6 +851,42 @@ impl Director {
                     }
                 }
                 Step::Goto { target } => self.cursor = target,
+                Step::Call {
+                    target: Some(target),
+                } => {
+                    self.state.return_stack.push(self.cursor);
+                    self.cursor = target;
+                }
+                Step::Return {} => {
+                    if let Some(target) = self.state.return_stack.pop() {
+                        self.cursor = target;
+                    }
+                }
+                Step::PortraitSchedule {
+                    resource,
+                    delay_ms,
+                    duration_ms,
+                } => {
+                    self.state.portrait_change = Some(PortraitChange {
+                        resource,
+                        started_ms: self.now_ms + delay_ms,
+                        duration_ms,
+                    });
+                }
+                Step::PortraitMotion {
+                    motion,
+                    duration_ms,
+                } => {
+                    self.state.portrait_motion = if motion == "reset" {
+                        None
+                    } else {
+                        Some(PortraitMotion {
+                            motion,
+                            started_ms: self.now_ms,
+                            duration_ms,
+                        })
+                    };
+                }
                 Step::Assign { variable, value } => {
                     let v = value.get(&self.state.flags);
                     self.state.flags.insert(variable, v);
@@ -775,7 +903,7 @@ impl Director {
                         })
                     }
                 }
-                Step::Call {} | Step::Return {} | Step::Unsupported { .. } => {}
+                Step::Call { target: None } | Step::Unsupported { .. } => {}
             }
         }
         if self.cursor == self.score.steps.len() && self.gate == Gate::Ready {
@@ -812,12 +940,26 @@ impl Director {
                 }
             }
         }
+        self.settle_portrait(false);
         cues
+    }
+
+    fn settle_portrait(&mut self, force: bool) {
+        if self
+            .state
+            .portrait_change
+            .as_ref()
+            .is_some_and(|c| force || self.now_ms >= c.started_ms + c.duration_ms)
+        {
+            let change = self.state.portrait_change.take().unwrap();
+            self.state.portraits = vec![change.resource];
+        }
     }
 
     pub fn advance(&mut self) -> Vec<Cue> {
         match self.gate {
             Gate::Message => {
+                self.settle_portrait(true);
                 self.gate = Gate::Ready;
                 self.pump()
             }
@@ -961,6 +1103,16 @@ impl Director {
                 .cursors
                 .get(saved.cursor)
                 .context("旧存档演出位置超出范围")?;
+            for cursor in &mut saved.state.return_stack {
+                *cursor = *revision
+                    .cursors
+                    .get(*cursor)
+                    .context("旧存档调用位置超出范围")?;
+            }
+            // A formerly finished April-15 prefix now continues into the day.
+            if saved.gate == Gate::Finished && saved.cursor < self.score.steps.len() {
+                saved.gate = Gate::Ready;
+            }
             saved.fingerprint = self.fingerprint.clone();
         }
         Ok(saved)
@@ -1063,11 +1215,44 @@ impl Director {
             "剧情变量无效"
         );
         ensure!(
+            saved.state.return_stack.len() <= 8
+                && saved.state.return_stack.iter().all(|&pc| pc > 0
+                    && matches!(
+                        self.score.steps.get(pc - 1),
+                        Some(Step::Call { target: Some(_) })
+                    )),
+            "存档调用栈无效"
+        );
+        ensure!(
+            ["", "none", "sepia"].contains(&saved.state.filter_mode.as_str()),
+            "存档滤镜无效"
+        );
+        ensure!(
+            saved
+                .state
+                .portrait_change
+                .as_ref()
+                .is_none_or(|c| valid_portrait(&c.resource)
+                    && c.duration_ms <= 2000
+                    && c.started_ms <= saved.now_ms + 10000),
+            "延时表情状态无效"
+        );
+        ensure!(
+            saved
+                .state
+                .portrait_motion
+                .as_ref()
+                .is_none_or(|m| ["sway", "drag", "rotate"].contains(&m.motion.as_str())
+                    && m.started_ms <= saved.now_ms
+                    && m.duration_ms <= 2000),
+            "人物移动状态无效"
+        );
+        ensure!(
             saved
                 .state
                 .shake
                 .as_ref()
-                .is_none_or(|s| [1, 4, 13].contains(&s.pattern) && s.started_ms <= saved.now_ms),
+                .is_none_or(|s| [1, 2, 4, 13].contains(&s.pattern) && s.started_ms <= saved.now_ms),
             "震动状态无效"
         );
         ensure!(
@@ -1446,7 +1631,7 @@ mod tests {
     }
 
     #[test]
-    fn chapter_control_flow_covers_all_477_lines_across_original_flag_and_choice_paths() {
+    fn chapter_control_flow_covers_both_complete_days_and_all_original_paths() {
         use std::collections::HashSet;
         let mut d = Director::embedded().unwrap();
         let story =
@@ -1455,7 +1640,7 @@ mod tests {
         d.validate_nodes(&ids).unwrap();
         let mut seen = HashSet::new();
         for rap in 0..8 {
-            for mask in 0..8 {
+            for mask in 0..2048 {
                 d.cursor = 0;
                 d.now_ms = 0;
                 d.state = State::default();
@@ -1463,7 +1648,7 @@ mod tests {
                 d.state.flags.insert("@ラップ回数".into(), rap);
                 d.pump();
                 let mut choice = 0;
-                for _ in 0..2000 {
+                for _ in 0..10000 {
                     match d.gate {
                         Gate::Message => {
                             seen.insert(d.state.message.clone().unwrap());
@@ -1485,7 +1670,7 @@ mod tests {
                 assert_eq!(d.gate, Gate::Finished);
                 assert!(d.state.date.contains("4月15日"));
                 assert_eq!(d.state.flags.get("@日付曜日"), Some(&2));
-                assert_eq!(d.state.flags.get("@日付表示"), Some(&1));
+                assert_eq!(d.state.flags.get("@日付表示"), Some(&0));
                 assert_eq!(
                     d.state.flags.get("@オリジナルラップを歌った"),
                     if mask & 1 == 0 { Some(&1) } else { None }
@@ -1496,10 +1681,132 @@ mod tests {
     }
 
     #[test]
+    fn shared_library_event_returns_to_each_caller_after_save_restore() {
+        for (entry, destination) in [
+            ("chapter2.04830", "chapter2.04890"),
+            ("chapter2.06340", "chapter2.06400"),
+        ] {
+            for meal in [0, 1] {
+                let mut d = Director::embedded().unwrap();
+                d.seek(entry).unwrap();
+                d.advance();
+                d.choose(0).unwrap();
+                let mut restored = false;
+                for _ in 0..1500 {
+                    if d.state.message.as_deref() == Some(destination) {
+                        break;
+                    }
+                    match d.gate {
+                        Gate::Message => {
+                            if d.state
+                                .message
+                                .as_deref()
+                                .is_some_and(|id| id.starts_with("chapter2.kotomi"))
+                                && !restored
+                            {
+                                assert_eq!(d.state.return_stack.len(), 1);
+                                let saved = d.snapshot();
+                                let node = d.state.message.clone().unwrap();
+                                let mut other = Director::embedded().unwrap();
+                                other.restore(saved.clone(), &node).unwrap();
+                                assert_eq!(saved, other.snapshot());
+                                d = other;
+                                restored = true;
+                            }
+                            d.advance();
+                        }
+                        Gate::Choice => {
+                            d.choose(meal).unwrap();
+                        }
+                        Gate::Time { until_ms, .. } => {
+                            d.tick(until_ms - d.now_ms);
+                        }
+                        Gate::Ready => {
+                            d.pump();
+                        }
+                        Gate::Finished => panic!("Library event failed to return"),
+                    }
+                }
+                assert!(restored);
+                assert_eq!(d.state.message.as_deref(), Some(destination));
+                assert!(d.state.return_stack.is_empty());
+                assert_eq!(
+                    d.state.flags.get("@１５日または１６日ことみに会った"),
+                    Some(&1)
+                );
+                assert_eq!(
+                    d.state
+                        .flags
+                        .get("@ことみ感情度フラグ")
+                        .copied()
+                        .unwrap_or(0),
+                    i32::from(meal == 0)
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn delayed_portrait_survives_restore_and_click_completes_it() {
+        let mut d = Director::embedded().unwrap();
+        d.seek("chapter2.04410").unwrap();
+        let change = d.state.portrait_change.clone().unwrap();
+        assert_eq!(change.started_ms - d.now_ms, 1028);
+        let before = d.state.portraits.clone();
+        d.tick(1100);
+        let saved = d.snapshot();
+        let mut other = Director::embedded().unwrap();
+        other.restore(saved.clone(), "chapter2.04410").unwrap();
+        assert_eq!(saved, other.snapshot());
+        assert_eq!(other.state.portraits, before);
+        other.tick(228);
+        assert_eq!(other.state.portraits, ["CGSH23"]);
+        d.advance();
+        assert!(d.state.portrait_change.is_none());
+        assert_eq!(d.state.portraits, ["CGSH23"]);
+    }
+
+    #[test]
+    fn old_finished_prefix_continues_into_april15_without_losing_flags() {
+        let mut old = Director::parse(include_str!(
+            "../assets/direction/opening-april15-prefix-v5.json"
+        ))
+        .unwrap();
+        let last = old
+            .score
+            .steps
+            .iter()
+            .rev()
+            .find_map(|s| {
+                if let Step::Message { node_id } = s {
+                    Some(node_id.clone())
+                } else {
+                    None
+                }
+            })
+            .unwrap();
+        old.seek(&last).unwrap();
+        old.advance();
+        assert_eq!(old.gate, Gate::Finished);
+        let flags = old.state.flags.clone();
+        let mut new = Director::embedded().unwrap();
+        new.restore(old.snapshot(), &last).unwrap();
+        assert_eq!(new.state.flags, flags);
+        assert_eq!(new.gate, Gate::Ready);
+        for _ in 0..10 {
+            if new.is_message() {
+                break;
+            }
+            new.tick(3000);
+        }
+        assert_eq!(new.state.message.as_deref(), Some("chapter2.03640"));
+    }
+
+    #[test]
     fn every_review_route_reconstructs_and_snapshot_restores_complete_stage() {
         let mut d = Director::embedded().unwrap();
         let ids: Vec<_> = d.score.review_routes.keys().cloned().collect();
-        assert_eq!(ids.len(), 477);
+        assert_eq!(ids.len(), 1686);
         for id in ids {
             d.seek(&id).unwrap();
             assert_eq!(d.state.message.as_deref(), Some(id.as_str()));
