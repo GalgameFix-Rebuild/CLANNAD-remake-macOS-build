@@ -1,4 +1,4 @@
-//! Deterministic execution of the bounded, source-derived opening score.
+//! Deterministic execution of the bounded, source-derived chapter score.
 //! Rendering and audio consume this clock; waits never sleep the UI thread.
 use anyhow::{Context, Result, bail, ensure};
 use serde::{Deserialize, Serialize};
@@ -8,6 +8,38 @@ const SCENE_RESOURCES: &[&str] = &[
     "SIRO", "KURO", "BG300", "BG031", "BG033", "FGNG01A", "FGNG01B", "FGNG01C", "FGNG01D",
     "FGNG01E", "BG011",
 ];
+const MUSIC_RESOURCES: &[&str] = &[
+    "BGM26A", "BGM01", "BGM02A", "BGM08A", "BGM08C", "BGM10", "BGM10B", "BGM14",
+];
+fn valid_resource(resource: &str) -> bool {
+    SCENE_RESOURCES.contains(&resource.to_ascii_uppercase().as_str())
+        || crate::assets::art(resource).is_some()
+}
+fn valid_portrait(resource: &str) -> bool {
+    crate::assets::art(resource).is_some() || ["FGMS32", "FGMS33", "FGMS34"].contains(&resource)
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct Value {
+    variable: Option<String>,
+    literal: Option<i32>,
+}
+impl Value {
+    fn get(&self, flags: &HashMap<String, i32>) -> i32 {
+        self.variable
+            .as_ref()
+            .map_or(self.literal.unwrap_or(0), |v| *flags.get(v).unwrap_or(&0))
+    }
+}
+#[derive(Clone, Debug, Deserialize)]
+pub struct ChoiceOption {
+    pub text: String,
+}
+#[derive(Clone, Debug, Deserialize)]
+struct ReviewRoute {
+    initial_flags: HashMap<String, i32>,
+    choices: Vec<usize>,
+}
 
 #[derive(Clone, Debug, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
@@ -17,6 +49,8 @@ pub enum Step {
     },
     Scene {
         resource: String,
+        #[serde(default)]
+        portraits: Vec<String>,
         duration_ms: u64,
         #[serde(default)]
         interruptible: bool,
@@ -55,6 +89,29 @@ pub enum Step {
     PscEnd,
     Call {},
     Return {},
+    Branch {
+        left: Value,
+        op: String,
+        right: Value,
+        false_target: usize,
+    },
+    Goto {
+        target: usize,
+    },
+    Assign {
+        variable: String,
+        value: Value,
+    },
+    Choice {
+        variable: String,
+        options: Vec<ChoiceOption>,
+    },
+    Chapter {
+        date: String,
+    },
+    Shake {
+        pattern: u32,
+    },
     Unsupported {
         classification: String,
     },
@@ -65,6 +122,8 @@ struct Score {
     steps: Vec<Step>,
     #[serde(default)]
     psc_definitions: Vec<PscDefinition>,
+    #[serde(default)]
+    review_routes: HashMap<String, ReviewRoute>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -96,6 +155,10 @@ pub struct Transition {
     pub to: String,
     pub started_ms: u64,
     pub duration_ms: u64,
+    #[serde(default)]
+    pub from_portraits: Vec<String>,
+    #[serde(default)]
+    pub to_portraits: Vec<String>,
 }
 
 impl Transition {
@@ -187,6 +250,14 @@ impl MusicState {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct State {
     pub resource: String,
+    #[serde(default)]
+    pub portraits: Vec<String>,
+    #[serde(default)]
+    pub flags: HashMap<String, i32>,
+    #[serde(default = "initial_date")]
+    pub date: String,
+    #[serde(default)]
+    pub shake: Option<Shake>,
     pub transition: Option<Transition>,
     pub window: Window,
     pub psc: Vec<ActivePsc>,
@@ -198,12 +269,64 @@ impl Default for State {
     fn default() -> Self {
         Self {
             resource: "KURO".into(),
+            portraits: Vec::new(),
+            flags: HashMap::new(),
+            date: initial_date(),
+            shake: None,
             transition: None,
             window: Window::default(),
             psc: Vec::new(),
             music: MusicState::default(),
             message: None,
             message_started_ms: 0,
+        }
+    }
+}
+fn initial_date() -> String {
+    "4月14日 · 第一章".into()
+}
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Shake {
+    pub pattern: u32,
+    pub started_ms: u64,
+}
+impl Shake {
+    pub fn offset(&self, now: u64) -> [f32; 2] {
+        let t = now.saturating_sub(self.started_ms);
+        match self.pattern {
+            1 => {
+                let y = if t < 32 {
+                    10.
+                } else if t < 56 {
+                    -10.
+                } else if t < 72 {
+                    10.
+                } else {
+                    0.
+                };
+                [0., y * 0.75]
+            }
+            4 => {
+                let x = if t < 32 {
+                    10.
+                } else if t < 64 {
+                    -10.
+                } else if t < 96 {
+                    10.
+                } else if t < 120 {
+                    -10.
+                } else if t < 136 {
+                    10.
+                } else {
+                    0.
+                };
+                [x, 0.]
+            }
+            13 if t >= 400 && t < 400 + 72 * 12 => {
+                let sign = if (t - 400) % 72 < 36 { 1. } else { -1. };
+                [20. * sign, 3. * sign]
+            }
+            _ => [0., 0.],
         }
     }
 }
@@ -221,6 +344,7 @@ pub enum Barrier {
 pub enum Gate {
     Ready,
     Message,
+    Choice,
     Time {
         until_ms: u64,
         interruptible: bool,
@@ -267,6 +391,25 @@ impl Director {
                     "仍有未解析的视觉指令：{classification}"
                 );
             }
+            match step {
+                Step::Branch {
+                    op, false_target, ..
+                } => {
+                    ensure!(
+                        ["==", "!=", ">", "<", ">=", "<="].contains(&op.as_str())
+                            && *false_target <= score.steps.len(),
+                        "分支指令无效"
+                    );
+                }
+                Step::Goto { target } => ensure!(*target <= score.steps.len(), "跳转超出范围"),
+                Step::Choice { options, .. } => {
+                    ensure!((2..=6).contains(&options.len()), "选择项数量无效")
+                }
+                Step::Shake { pattern } => {
+                    ensure!([0, 1, 4, 13].contains(pattern), "震动模式未绑定")
+                }
+                _ => {}
+            }
         }
         let hash = json.bytes().fold(0xcbf29ce484222325_u64, |h, b| {
             (h ^ b as u64).wrapping_mul(0x100000001b3)
@@ -301,14 +444,20 @@ impl Director {
         );
         for step in &self.score.steps {
             match step {
-                Step::Music { resource, .. } => ensure!(
-                    ["BGM26A", "BGM01", "BGM02A"].contains(&resource.as_str()),
-                    "未绑定的配乐"
-                ),
-                Step::Scene { resource, .. } => ensure!(
-                    SCENE_RESOURCES.contains(&resource.to_ascii_uppercase().as_str()),
-                    "未绑定的场景"
-                ),
+                Step::Music { resource, .. } => {
+                    ensure!(MUSIC_RESOURCES.contains(&resource.as_str()), "未绑定的配乐")
+                }
+                Step::Scene {
+                    resource,
+                    portraits,
+                    ..
+                } => {
+                    ensure!(valid_resource(resource), "未绑定的场景：{resource}");
+                    ensure!(
+                        portraits.iter().all(|r| valid_portrait(r)),
+                        "未绑定的角色或文字画面"
+                    );
+                }
                 Step::PscStart { index } => {
                     ensure!(self.psc_definition(*index).is_some(), "缺少并行动画定义")
                 }
@@ -328,7 +477,10 @@ impl Director {
 
     fn pump(&mut self) -> Vec<Cue> {
         let mut cues = Vec::new();
+        let mut budget = self.score.steps.len() * 2;
         while self.gate == Gate::Ready && self.cursor < self.score.steps.len() {
+            assert!(budget > 0, "direction control-flow cycle");
+            budget -= 1;
             let step = self.score.steps[self.cursor].clone();
             self.cursor += 1;
             match step {
@@ -341,6 +493,7 @@ impl Director {
                 }
                 Step::Scene {
                     resource,
+                    portraits,
                     duration_ms,
                     interruptible,
                     close_window,
@@ -356,8 +509,11 @@ impl Director {
                         to: resource.clone(),
                         started_ms: self.now_ms + close_ms,
                         duration_ms,
+                        from_portraits: self.state.portraits.clone(),
+                        to_portraits: portraits.clone(),
                     };
                     self.state.resource = resource;
+                    self.state.portraits = portraits;
                     self.state.transition = Some(transition);
                     self.wait(duration_ms + close_ms, interruptible, Barrier::Transition);
                 }
@@ -427,6 +583,44 @@ impl Director {
                     });
                 }
                 Step::PscEnd => self.state.psc.clear(),
+                Step::Branch {
+                    left,
+                    op,
+                    right,
+                    false_target,
+                } => {
+                    let a = left.get(&self.state.flags);
+                    let b = right.get(&self.state.flags);
+                    let passes = match op.as_str() {
+                        "==" => a == b,
+                        "!=" => a != b,
+                        ">" => a > b,
+                        "<" => a < b,
+                        ">=" => a >= b,
+                        "<=" => a <= b,
+                        _ => unreachable!(),
+                    };
+                    if !passes {
+                        self.cursor = false_target;
+                    }
+                }
+                Step::Goto { target } => self.cursor = target,
+                Step::Assign { variable, value } => {
+                    let v = value.get(&self.state.flags);
+                    self.state.flags.insert(variable, v);
+                }
+                Step::Choice { .. } => self.gate = Gate::Choice,
+                Step::Chapter { date } => self.state.date = date,
+                Step::Shake { pattern } => {
+                    self.state.shake = if pattern == 0 {
+                        None
+                    } else {
+                        Some(Shake {
+                            pattern,
+                            started_ms: self.now_ms,
+                        })
+                    }
+                }
                 Step::Call {} | Step::Return {} | Step::Unsupported { .. } => {}
             }
         }
@@ -497,6 +691,26 @@ impl Director {
     pub fn is_message(&self) -> bool {
         self.gate == Gate::Message
     }
+    pub fn choice_options(&self) -> &[ChoiceOption] {
+        if self.gate == Gate::Choice
+            && let Some(Step::Choice { options, .. }) =
+                self.score.steps.get(self.cursor.saturating_sub(1))
+        {
+            options
+        } else {
+            &[]
+        }
+    }
+    pub fn choose(&mut self, index: usize) -> Result<Vec<Cue>> {
+        ensure!(self.gate == Gate::Choice, "当前没有待选项");
+        let Step::Choice { variable, options } = &self.score.steps[self.cursor - 1] else {
+            bail!("选择位置无效")
+        };
+        ensure!(index < options.len(), "选择项不存在");
+        self.state.flags.insert(variable.clone(), index as i32);
+        self.gate = Gate::Ready;
+        Ok(self.pump())
+    }
 
     /// Number of consumed events; identifies the source event owning the gate.
     pub fn cursor(&self) -> usize {
@@ -512,7 +726,16 @@ impl Director {
                 .any(|s| matches!(s, Step::Message { node_id } if node_id == id)),
             "演出时间轴中没有该台词：{id}"
         );
-        self.reset();
+        let route = self.score.review_routes.get(id).cloned();
+        self.cursor = 0;
+        self.now_ms = 0;
+        self.state = State::default();
+        self.gate = Gate::Ready;
+        if let Some(route) = &route {
+            self.state.flags = route.initial_flags.clone();
+        }
+        self.pump();
+        let mut choices = route.map(|r| r.choices).unwrap_or_default().into_iter();
         for _ in 0..=self.score.steps.len() * 2 {
             if self.is_message() && self.state.message.as_deref() == Some(id) {
                 return Ok(());
@@ -523,6 +746,9 @@ impl Director {
                 }
                 Gate::Message => {
                     self.advance();
+                }
+                Gate::Choice => {
+                    self.choose(choices.next().context("检查入口缺少分支路径")?)?;
                 }
                 Gate::Ready => {
                     self.pump();
@@ -544,15 +770,19 @@ impl Director {
     }
 
     pub fn validate_snapshot(&self, saved: &PlaybackSnapshot, node: &str) -> Result<()> {
-        let resources = SCENE_RESOURCES;
         ensure!(
-            resources.contains(&saved.state.resource.to_ascii_uppercase().as_str()),
+            valid_resource(&saved.state.resource)
+                && saved.state.portraits.iter().all(|r| valid_portrait(r)),
             "存档中的场景资源无效"
         );
         if let Some(t) = &saved.state.transition {
             ensure!(
-                resources.contains(&t.from.to_ascii_uppercase().as_str())
-                    && resources.contains(&t.to.to_ascii_uppercase().as_str()),
+                valid_resource(&t.from)
+                    && valid_resource(&t.to)
+                    && t.from_portraits
+                        .iter()
+                        .chain(&t.to_portraits)
+                        .all(|r| valid_portrait(r)),
                 "存档中的转场资源无效"
             );
         }
@@ -562,7 +792,7 @@ impl Director {
                 .music
                 .resource
                 .as_ref()
-                .is_none_or(|r| ["BGM26A", "BGM01", "BGM02A"].contains(&r.as_str())),
+                .is_none_or(|r| MUSIC_RESOURCES.contains(&r.as_str())),
             "存档中的配乐资源无效"
         );
         if let Gate::Time { until_ms, .. } = saved.gate {
@@ -598,6 +828,29 @@ impl Director {
                 "演出阻塞位置无效"
             );
         }
+        if saved.gate == Gate::Choice {
+            ensure!(
+                matches!(&self.score.steps[saved.cursor - 1], Step::Choice { .. }),
+                "选择阻塞位置无效"
+            );
+        }
+        ensure!(
+            saved.state.flags.len() <= 128
+                && saved
+                    .state
+                    .flags
+                    .iter()
+                    .all(|(k, v)| k.len() <= 256 && v.unsigned_abs() <= 1000000),
+            "剧情变量无效"
+        );
+        ensure!(
+            saved
+                .state
+                .shake
+                .as_ref()
+                .is_none_or(|s| [1, 4, 13].contains(&s.pattern) && s.started_ms <= saved.now_ms),
+            "震动状态无效"
+        );
         ensure!(
             saved
                 .state
@@ -741,9 +994,9 @@ mod tests {
     #[test]
     fn original_score_runs_all_messages_once_with_real_barriers_and_parallel_layers() {
         let story =
-            crate::story::Engine::parse(include_str!("../assets/story/opening.json")).unwrap();
+            crate::story::Engine::parse(include_str!("../assets/story/prologue.json")).unwrap();
         let ids: Vec<_> = story.story.nodes.iter().map(|n| n.id.clone()).collect();
-        let mut d = Director::embedded().unwrap();
+        let mut d = Director::parse(include_str!("../assets/direction/prologue.json")).unwrap();
         d.validate_nodes(&ids).unwrap();
         d.reset();
         assert!(!d.is_message());
@@ -762,6 +1015,7 @@ mod tests {
                 Gate::Time { until_ms, .. } => d.tick(until_ms - d.now_ms),
                 Gate::Finished => break,
                 Gate::Ready => d.tick(0),
+                Gate::Choice => panic!("No choices in reviewed prologue fixture"),
             };
             voices += cues.iter().filter(|c| matches!(c, Cue::Voice(_))).count();
         }
@@ -775,5 +1029,78 @@ mod tests {
         assert_ne!(before, d.snapshot());
         d.restore(before.clone(), "hill.sigh").unwrap();
         assert_eq!(before, d.snapshot());
+    }
+
+    #[test]
+    fn chapter_control_flow_covers_all_477_lines_across_original_flag_and_choice_paths() {
+        use std::collections::HashSet;
+        let mut d = Director::embedded().unwrap();
+        let story =
+            crate::story::Engine::parse(include_str!("../assets/story/opening.json")).unwrap();
+        let ids: Vec<_> = story.story.nodes.iter().map(|n| n.id.clone()).collect();
+        d.validate_nodes(&ids).unwrap();
+        let mut seen = HashSet::new();
+        for rap in 0..8 {
+            for mask in 0..8 {
+                d.cursor = 0;
+                d.now_ms = 0;
+                d.state = State::default();
+                d.gate = Gate::Ready;
+                d.state.flags.insert("@ラップ回数".into(), rap);
+                d.pump();
+                let mut choice = 0;
+                for _ in 0..2000 {
+                    match d.gate {
+                        Gate::Message => {
+                            seen.insert(d.state.message.clone().unwrap());
+                            d.advance();
+                        }
+                        Gate::Time { until_ms, .. } => {
+                            d.tick(until_ms - d.now_ms);
+                        }
+                        Gate::Choice => {
+                            d.choose((mask >> choice) & 1).unwrap();
+                            choice += 1;
+                        }
+                        Gate::Ready => {
+                            d.pump();
+                        }
+                        Gate::Finished => break,
+                    }
+                }
+                assert_eq!(d.gate, Gate::Finished);
+                assert!(d.state.date.contains("4月15日"));
+                assert_eq!(
+                    d.state.flags.get("@オリジナルラップを歌った"),
+                    if mask & 1 == 0 { Some(&1) } else { None }
+                );
+            }
+        }
+        assert_eq!(seen, ids.into_iter().collect());
+    }
+
+    #[test]
+    fn every_review_route_reconstructs_and_snapshot_restores_complete_stage() {
+        let mut d = Director::embedded().unwrap();
+        let ids: Vec<_> = d.score.review_routes.keys().cloned().collect();
+        assert_eq!(ids.len(), 477);
+        for id in ids {
+            d.seek(&id).unwrap();
+            assert_eq!(d.state.message.as_deref(), Some(id.as_str()));
+            let saved = d.snapshot();
+            let mut restored = Director::embedded().unwrap();
+            restored.restore(saved.clone(), &id).unwrap();
+            assert_eq!(restored.snapshot(), saved);
+        }
+        d.seek("chapter1.02520").unwrap();
+        d.advance();
+        assert_eq!(d.gate, Gate::Choice);
+        let choice = d.snapshot();
+        d.choose(1).unwrap();
+        assert_eq!(d.state.message.as_deref(), Some("chapter1.02610"));
+        assert_eq!(d.state.flags["@ラップ回数（ローカル）"], 1);
+        d.restore(choice, "chapter1.02520").unwrap();
+        d.choose(0).unwrap();
+        assert_eq!(d.state.message.as_deref(), Some("chapter1.02900"));
     }
 }

@@ -1,0 +1,55 @@
+import itertools
+import json
+import unittest
+from compile_chapters import Compiler, BASE, condition, evaluate, tokens
+
+class ChapterCompilerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls): cls.story,cls.score=Compiler().result()
+
+    def test_complete_source_messages_and_exact_localization(self):
+        expected=[]
+        import re
+        for s,first,last in [('seen0414',222,99999),('seen0415',1,175),('seen3415',1,99999)]:
+            expected += [(s,int(m[1])) for _,t in tokens(s,first,last)
+                         if (m:=re.search(r'@mes\(\s*(\d+)',t))]
+        actual=[(n['source']['scene'],n['source']['text_id']) for n in self.story['nodes'][89:]]
+        self.assertCountEqual(actual,expected)
+        for node in self.story['nodes'][89:]:
+            table=json.loads((BASE/f"reference/original/scripts/dialogue-zh/{node['source']['scene']}.json").read_text())
+            row=next(r for r in table['dialogue'] if r['text_id']==node['source']['text_id'])
+            self.assertEqual(node['text'],row['chinese'])
+        self.assertEqual(len(self.story['nodes']),477)
+
+    def test_prefix_direction_and_dialogue_remain_reviewed(self):
+        prefix=json.loads((BASE/'assets/direction/prologue.json').read_text())['steps']
+        self.assertEqual(self.score['steps'][:len(prefix)],prefix)
+        old=json.loads((BASE/'assets/story/prologue.json').read_text())['nodes']
+        for a,b in zip(old,self.story['nodes']):
+            for key in ['id','text','speaker','voice','scene','credit','source']:
+                self.assertEqual(a.get(key),b.get(key))
+
+    def test_both_choice_results_and_seven_rap_variants_reachable(self):
+        routes=self.score['review_routes']
+        for i,id in enumerate([2610,2650,2700,2740,2770,2810,2860],1):
+            route=routes[f'chapter1.{id:05d}']
+            self.assertEqual(route,dict(initial_flags={'@ラップ回数':i},choices=[0,1]))
+        self.assertEqual(routes['chapter1.02970']['choices'],[1])
+        self.assertEqual(routes['chapter2.ryou.02002480']['choices'][-1],0)
+        self.assertEqual(routes['chapter2.ryou.02003200']['choices'][-1],1)
+        by_id={n['id']:n for n in self.story['nodes']}
+        self.assertEqual([c['target'] for c in by_id['chapter1.02390']['choices']],
+                         ['chapter1.02440','chapter1.02970'])
+        self.assertEqual([c['target'] for c in by_id['chapter2.ryou.02002430']['choices']],
+                         ['chapter2.ryou.02002480','chapter2.ryou.02003180'])
+
+    def test_existing_export_is_reproducible_and_assets_present(self):
+        self.assertEqual(self.story,json.loads((BASE/'assets/story/opening.json').read_text()))
+        self.assertEqual(self.score,json.loads((BASE/'assets/direction/opening.json').read_text()))
+        from pathlib import Path
+        assets={p.stem for d in ['chapter-one','chapter-two'] for p in (BASE/'assets/art'/d).glob('*.png')}
+        for step in self.score['steps']:
+            for p in step.get('portraits',[]):self.assertTrue(p in assets or p.startswith('FGMS'))
+            if step['kind']=='voice':self.assertTrue((BASE/f"assets/audio/voice-{step['clip_id']}.ogg").is_file())
+
+if __name__=='__main__':unittest.main()

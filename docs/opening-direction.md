@@ -1,8 +1,10 @@
 # 开场演出解析验证样本
 
+此页记录已复核的89句序章基线，现保存为 `assets/story/prologue.json` 与 `assets/direction/prologue.json`。生产用的 `opening.json` 已扩展到477句／864条事件，详见 [章节制作说明](chapters-v5.md)。
+
 基线 Git 提交为 `aaec418`。本样本用于验证全量分析所需的数据结构，当前项目重点已转向全量剧本、演出和设计基准；此处不代表完整原游戏已恢复。
 
-`tools/parse_opening_direction.py` 从原始标签区段、跨场景调用及宏定义生成 `assets/direction/opening.json`：156个顺序事件、89句台词、12次转场、7组并行演出、13次语音、3次音乐播放、2次异步淡出、7次等待及8项窗口操作。12项姓名/日期/标题/成就元数据保留为明确的范围外项。调用和返回已内联，同时保留审计标记。
+`tools/parse_opening_direction.py` 从原始标签区段、跨场景调用及宏定义生成 `assets/direction/prologue.json`：156个顺序事件、89句台词、12次转场、7组并行演出、13次语音、3次音乐播放、2次异步淡出、7次等待及8项窗口操作。12项姓名/日期/标题/成就元数据保留为明确的范围外项。调用和返回已内联，同时保留审计标记。
 
 `tools/parse_gan.py` 导出38文件、299集合、19,954帧到 `assets/direction/animations.json`，包含原坐标、原字段、字节重建及独立工具逐帧校验记录。原图资源不足或模板绑定存在疑问的开场外项保留诊断。
 

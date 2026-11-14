@@ -23,7 +23,7 @@ pub type Rect = [f32; 4];
 
 pub fn scene_texture(scene: Scene) -> usize {
     match scene {
-        Scene::Black | Scene::White => 0,
+        Scene::Black | Scene::White | Scene::Chapter => 0,
         Scene::Hill => 1,
         Scene::Snow => 2,
         Scene::Road => 3,
@@ -270,7 +270,13 @@ impl Renderer {
             Some(include_bytes!("../assets/branding/clannad-copyright.png").as_slice()),
             Some(include_bytes!("../assets/art/opening-v4/nagisa-e.png").as_slice()),
             Some(include_bytes!("../assets/art/opening-v4/uphill.png").as_slice()),
-        ] {
+        ]
+        .into_iter()
+        .chain(
+            clannad_remake::assets::CHAPTER_ART
+                .iter()
+                .map(|a| Some(a.bytes)),
+        ) {
             let image = if let Some(bytes) = bytes {
                 image::load_from_memory(bytes)?.to_rgba8()
             } else {

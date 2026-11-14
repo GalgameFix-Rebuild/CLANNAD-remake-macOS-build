@@ -1,0 +1,41 @@
+"""Measure unmodified generated PNGs for consistent native sprite placement.
+
+Reads alpha for layout only; never crops, repaints, or writes raster pixels.
+"""
+import hashlib
+import json
+from pathlib import Path
+from PIL import Image
+
+BASE=Path(__file__).resolve().parents[1]
+
+def main():
+    manifest=json.loads((BASE/'assets/art/chapter-provenance.json').read_text())
+    layouts=[]
+    for row in manifest:
+        path=BASE/row['output'];ident=row['resource']
+        assert hashlib.sha256(path.read_bytes()).hexdigest()==row['sha256']
+        with Image.open(path) as image:
+            assert list(image.size)==row['size']
+            if ident.startswith('CG'):
+                assert image.mode=='RGBA'
+                alpha=image.getchannel('A')
+                bounds=alpha.point(lambda value:255 if value>=128 else 0).getbbox()
+                assert bounds and alpha.getextrema()==(0,255)
+                # Original sprites have identical pose-family framing. Generated
+                # variants differ in canvas padding; normalize only the GPU quad.
+                top=32 if ident.startswith('CGSH') else 72 if ident.startswith('CGRY') else 82 if ident in ['CGNG10Z','CGNG16Z','CGNG18'] else 55
+                layouts.append('\t'.join(map(str,[ident,*bounds,top])))
+                row['opaque_bounds']=list(bounds)
+                master='CGSH10B' if ident.startswith('CGSH') else 'CGRY15' if ident.startswith('CGRY') else 'CGNG30'
+                folder='chapter-one' if ident.startswith('CGSH') else 'chapter-two'
+                row['references']=([f'assets/art/{folder}/{master}.png'] if ident!=master else [])+[row['reference']]
+                if ident=='CGNG30':row['references'].insert(0,'assets/art/opening-v3/nagisa-d.png')
+            else:
+                assert image.width/image.height>1.77 and image.width/image.height<1.79
+                row['references']=[row['reference']]
+    (BASE/'assets/art/chapter-layout.tsv').write_text('\n'.join(layouts)+'\n')
+    (BASE/'assets/art/chapter-provenance.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+    print(f'Validated {len(manifest)} unmodified images; measured {len(layouts)} sprite placements')
+
+if __name__=='__main__':main()

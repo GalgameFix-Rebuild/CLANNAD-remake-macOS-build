@@ -64,5 +64,5 @@ payload = dict(id='clannad-original-opening-ten-shots-v4', title='四月十四�
                source_tables=[dict(path=f'reference/original/scripts/dialogue-zh/{s}.json',
                                    sha256=hashlib.sha256((REFERENCE/f'{s}.json').read_bytes()).hexdigest())
                               for s in ['seen6900','seen0414']])
-(BASE/'assets/story/opening.json').write_text(json.dumps(payload, ensure_ascii=False, indent=2)+'\n')
+(BASE/'assets/story/prologue.json').write_text(json.dumps(payload, ensure_ascii=False, indent=2)+'\n')
 print(f'Migrated {len(nodes)} original messages and {sum(n["voice"] is not None for n in nodes)} voice calls.')

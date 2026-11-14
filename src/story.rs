@@ -19,6 +19,7 @@ pub enum Scene {
     NagisaD,
     NagisaE,
     Uphill,
+    Chapter,
 }
 
 #[derive(Debug, Clone, Copy, Default, Deserialize, PartialEq, Eq)]
@@ -85,6 +86,17 @@ pub struct Node {
     pub next: Option<String>,
     #[serde(default)]
     pub choices: Vec<Choice>,
+    #[serde(default)]
+    pub background: String,
+    #[serde(default)]
+    pub portraits: Vec<String>,
+    #[serde(default)]
+    pub alternatives: Vec<String>,
+    #[serde(default = "default_text_size")]
+    pub text_size: f32,
+}
+fn default_text_size() -> f32 {
+    27.
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -99,6 +111,8 @@ pub struct Snapshot {
     pub story_id: String,
     pub node_id: String,
     pub history: Vec<String>,
+    #[serde(default)]
+    pub review: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub direction: Option<crate::direction::PlaybackSnapshot>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -135,6 +149,7 @@ impl Engine {
                 .next
                 .iter()
                 .chain(node.choices.iter().map(|c| &c.target))
+                .chain(node.alternatives.iter())
             {
                 if !index.contains_key(target) {
                     bail!("剧情跳转目标不存在：{target}");
@@ -232,6 +247,7 @@ impl Engine {
             story_id: self.story.id.clone(),
             node_id: self.node().id.clone(),
             history: self.history.clone(),
+            review: false,
             direction: None,
             direction_history: Vec::new(),
             direction_pending: None,
@@ -272,6 +288,7 @@ impl Engine {
             let node = &self.story.nodes[self.index[&id]];
             pending.extend(node.next.iter().cloned());
             pending.extend(node.choices.iter().map(|c| c.target.clone()));
+            pending.extend(node.alternatives.iter().cloned());
         }
         visited.len() == self.story.nodes.len()
     }
@@ -282,15 +299,21 @@ mod tests {
     use super::*;
     const DEMO: &str = include_str!("../assets/story/opening.json");
     #[test]
-    fn entire_new_opening_is_reachable_and_finishes() {
+    fn every_authored_branch_is_reachable_and_default_route_finishes() {
         let mut e = Engine::parse(DEMO).unwrap();
         assert!(e.validate_reachable());
         let mut count = 1;
-        while e.advance() {
+        loop {
+            if !e.node().choices.is_empty() {
+                e.choose(0).unwrap();
+            } else if !e.advance() {
+                break;
+            }
             count += 1;
-            assert!(count < 100);
+            assert!(count < 500);
         }
-        assert_eq!(count, e.story.nodes.len());
+        assert_eq!(e.story.nodes.len(), 477);
+        assert!(count > 350);
     }
     #[test]
     fn rollback_and_save_preserve_exact_story_position_and_history() {
@@ -342,6 +365,9 @@ mod tests {
         let mut shots = Vec::new();
         loop {
             let node = e.node();
+            if node.scene == Scene::Chapter {
+                break;
+            }
             if shots.last() != Some(&node.scene) {
                 shots.push(node.scene);
             }

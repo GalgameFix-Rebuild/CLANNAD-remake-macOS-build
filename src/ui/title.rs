@@ -48,7 +48,7 @@ mod tests {
     #[test]
     fn keyboard_routes_initial_menu_and_return_preserves_story_clock() {
         for (index, view) in [
-            (1, View::Load),
+            (1, View::Continue),
             (2, View::Settings),
             (3, View::Credits),
             (4, View::QuitConfirm),
@@ -116,7 +116,7 @@ impl TitleState {
 fn menu_items() -> [(&'static str, &'static str, Action); 5] {
     [
         ("new_game", "开始游戏", Action::Start(false)),
-        ("load_game", "读取存档", Action::Open(View::Load)),
+        ("load_game", "继续游戏", Action::Open(View::Continue)),
         ("configuration", "环境设置", Action::Open(View::Settings)),
         ("credits", "制作人员", Action::Open(View::Credits)),
         ("quit_game", "退出游戏", Action::Open(View::QuitConfirm)),
@@ -137,7 +137,11 @@ impl Ui {
             || (self.previous == View::Title
                 && matches!(
                     self.view,
-                    View::Load | View::Settings | View::Credits | View::QuitConfirm
+                    View::Continue
+                        | View::Load
+                        | View::Settings
+                        | View::Credits
+                        | View::QuitConfirm
                 ))
     }
     pub fn pointer_moved(&mut self, pointer: (f32, f32)) {

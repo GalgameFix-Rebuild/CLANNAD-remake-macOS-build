@@ -176,7 +176,7 @@ impl ApplicationHandler for App {
         match event {
             WindowEvent::CloseRequested => {
                 if !self.smoke && self.ui.view != View::Title {
-                    self.ui.save(0);
+                    self.ui.autosave();
                 }
                 events.exit();
             }
@@ -299,13 +299,20 @@ fn main() -> Result<()> {
     let args: Vec<String> = std::env::args().collect();
     if let Some(position) = args.iter().position(|a| a == "--shot") {
         let key = args.get(position + 1).context("--shot 后需要场景名称")?;
-        let (_, _, node) = OPENING_SHOTS
+        let node = OPENING_SHOTS
             .iter()
             .find(|(name, _, _)| name == key)
-            .context(
-                "未知场景，可用 snow、road、gate、sky、nagisa-a、nagisa-b、nagisa-c、nagisa-d、nagisa-e、uphill",
-            )?;
-        ui.perform(Action::Jump((*node).into()));
+            .map(|(_, _, node)| node.to_string())
+            .or_else(|| {
+                ui.engine
+                    .story
+                    .nodes
+                    .iter()
+                    .find(|n| n.id == *key)
+                    .map(|n| n.id.clone())
+            })
+            .context("未知场景，可用开场场景名称或剧情节点编号")?;
+        ui.perform(Action::Jump(node));
     }
     let mut builder = EventLoop::builder();
     #[cfg(target_os = "linux")]

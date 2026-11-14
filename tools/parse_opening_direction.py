@@ -16,7 +16,7 @@ import re
 BASE = Path(__file__).resolve().parents[1]
 SOURCE = BASE / 'reference/original/scripts/source'
 CONFIG = BASE / 'reference/original/config/Gameexe.ini'
-OUTPUT = BASE / 'assets/direction/opening.json'
+OUTPUT = BASE / 'assets/direction/prologue.json'
 
 
 def sha(path):
@@ -250,7 +250,7 @@ def config_windows():
 
 class Compiler:
     def __init__(self):
-        story = json.loads((BASE/'assets/story/opening.json').read_text())
+        story = json.loads((BASE/'assets/story/prologue.json').read_text())
         self.messages = {(node['source']['scene'], node['source']['text_id']): node['id']
                          for node in story['nodes']}
         self.last_hill_text = max(ident for (scene, ident) in self.messages if scene == 'seen0414')

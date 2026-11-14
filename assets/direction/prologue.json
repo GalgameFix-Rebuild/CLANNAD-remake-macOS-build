@@ -1,0 +1,6325 @@
+{
+  "version": 1,
+  "scope": "Original seen0414 Z00 calls seen6900 Z00, then continues through text 680.",
+  "source_canvas": [
+    1280,
+    960
+  ],
+  "entry_scene": "seen0414",
+  "entry_label": "00",
+  "steps": [
+    {
+      "kind": "unsupported",
+      "command": "@名前と呼称＿初期化",
+      "classification": "nonvisual_metadata",
+      "reason": "Name/date/title/achievement metadata retained; outside bounded visual playback.",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 13
+      }
+    },
+    {
+      "kind": "unsupported",
+      "command": "@名前＿渚＿女の子",
+      "classification": "nonvisual_metadata",
+      "reason": "Name/date/title/achievement metadata retained; outside bounded visual playback.",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 14
+      }
+    },
+    {
+      "kind": "unsupported",
+      "command": "@名前＿秋生＿男",
+      "classification": "nonvisual_metadata",
+      "reason": "Name/date/title/achievement metadata retained; outside bounded visual playback.",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 15
+      }
+    },
+    {
+      "kind": "unsupported",
+      "command": "＠日付表示=＠しない",
+      "classification": "nonvisual_metadata",
+      "reason": "Name/date/title/achievement metadata retained; outside bounded visual playback.",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 21
+      }
+    },
+    {
+      "kind": "call",
+      "scene_file": "seen6900",
+      "label": "00",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 23
+      }
+    },
+    {
+      "kind": "unsupported",
+      "command": "@SET_TITLE(01000010, ,プロローグ)",
+      "classification": "nonvisual_metadata",
+      "reason": "Name/date/title/achievement metadata retained; outside bounded visual playback.",
+      "source": {
+        "file": "seen6900.ss",
+        "line": 8
+      }
+    },
+    {
+      "kind": "window",
+      "style": "fantasy",
+      "window_id": 2,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 10
+      }
+    },
+    {
+      "kind": "scene",
+      "resource": "SIRO",
+      "effect_id": 4,
+      "engine_wipe_id": 0,
+      "duration_ms": 2000,
+      "wait": true,
+      "interruptible": true,
+      "close_window": true,
+      "prepare_source": {
+        "file": "seen6900.ss",
+        "line": 12
+      },
+      "transition_source": {
+        "file": "_system_adv.ss",
+        "line": 68
+      },
+      "macro": "BC00",
+      "source": {
+        "file": "seen6900.ss",
+        "line": 13
+      }
+    },
+    {
+      "kind": "music",
+      "resource": "BGM26A",
+      "fade_ms": 0,
+      "macro_expression": "@幻想のテーマ",
+      "source": {
+        "file": "seen6900.ss",
+        "line": 15
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000020",
+      "text_id": 1000020,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 17
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000030",
+      "text_id": 1000030,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 18
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000040",
+      "text_id": 1000040,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 19
+      }
+    },
+    {
+      "kind": "scene",
+      "resource": "BG300",
+      "effect_id": 4,
+      "engine_wipe_id": 0,
+      "duration_ms": 2000,
+      "wait": true,
+      "interruptible": true,
+      "close_window": true,
+      "prepare_source": {
+        "file": "seen6900.ss",
+        "line": 21
+      },
+      "transition_source": {
+        "file": "_system_adv.ss",
+        "line": 68
+      },
+      "macro": "BC00",
+      "source": {
+        "file": "seen6900.ss",
+        "line": 22
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000050",
+      "text_id": 1000050,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 24
+      }
+    },
+    {
+      "kind": "psc_start",
+      "index": 0,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 28
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000060",
+      "text_id": 1000060,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 30
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000070",
+      "text_id": 1000070,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 31
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000080",
+      "text_id": 1000080,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 32
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000090",
+      "text_id": 1000090,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 33
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000100",
+      "text_id": 1000100,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 34
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000110",
+      "text_id": 1000110,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 35
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000120",
+      "text_id": 1000120,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 36
+      }
+    },
+    {
+      "kind": "psc_start",
+      "index": 1,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 39
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000130",
+      "text_id": 1000130,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 41
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000140",
+      "text_id": 1000140,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 42
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000150",
+      "text_id": 1000150,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 43
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000160",
+      "text_id": 1000160,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 44
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000170",
+      "text_id": 1000170,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 45
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000180",
+      "text_id": 1000180,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 46
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000190",
+      "text_id": 1000190,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 47
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000200",
+      "text_id": 1000200,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 48
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000210",
+      "text_id": 1000210,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 49
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000220",
+      "text_id": 1000220,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 50
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "prologue.1000230",
+      "text_id": 1000230,
+      "scene_file": "seen6900",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 51
+      }
+    },
+    {
+      "kind": "music_fade",
+      "duration_ms": 5000,
+      "wait": false,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 53
+      }
+    },
+    {
+      "kind": "window",
+      "show": false,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 55
+      }
+    },
+    {
+      "kind": "wait",
+      "duration_ms": 1000,
+      "interruptible": false,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 57
+      }
+    },
+    {
+      "kind": "scene",
+      "resource": "KURO",
+      "effect_id": 4,
+      "engine_wipe_id": 0,
+      "duration_ms": 2000,
+      "wait": true,
+      "interruptible": true,
+      "close_window": true,
+      "prepare_source": {
+        "file": "seen6900.ss",
+        "line": 59
+      },
+      "transition_source": {
+        "file": "_system_adv.ss",
+        "line": 68
+      },
+      "macro": "BC00",
+      "source": {
+        "file": "seen6900.ss",
+        "line": 60
+      }
+    },
+    {
+      "kind": "unsupported",
+      "command": "steam.set_achievement(ACH_PROLOGUE)",
+      "classification": "nonvisual_metadata",
+      "reason": "Name/date/title/achievement metadata retained; outside bounded visual playback.",
+      "source": {
+        "file": "seen6900.ss",
+        "line": 63
+      }
+    },
+    {
+      "kind": "unsupported",
+      "command": "@アチーブメント(001)",
+      "classification": "nonvisual_metadata",
+      "reason": "Name/date/title/achievement metadata retained; outside bounded visual playback.",
+      "source": {
+        "file": "seen6900.ss",
+        "line": 64
+      }
+    },
+    {
+      "kind": "wait",
+      "duration_ms": 2000,
+      "interruptible": false,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 66
+      }
+    },
+    {
+      "kind": "window",
+      "style": "normal",
+      "window_id": 0,
+      "source": {
+        "file": "seen6900.ss",
+        "line": 68
+      }
+    },
+    {
+      "kind": "return",
+      "scene_file": "seen6900",
+      "source": {
+        "file": "seen6900.ss",
+        "line": 69
+      }
+    },
+    {
+      "kind": "unsupported",
+      "command": "＠編目=＠学園編",
+      "classification": "nonvisual_metadata",
+      "reason": "Name/date/title/achievement metadata retained; outside bounded visual playback.",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 26
+      }
+    },
+    {
+      "kind": "unsupported",
+      "command": "＠日付月=4",
+      "classification": "nonvisual_metadata",
+      "reason": "Name/date/title/achievement metadata retained; outside bounded visual playback.",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 27
+      }
+    },
+    {
+      "kind": "unsupported",
+      "command": "＠日付日=14",
+      "classification": "nonvisual_metadata",
+      "reason": "Name/date/title/achievement metadata retained; outside bounded visual playback.",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 28
+      }
+    },
+    {
+      "kind": "unsupported",
+      "command": "＠日付曜日=＠月曜日",
+      "classification": "nonvisual_metadata",
+      "reason": "Name/date/title/achievement metadata retained; outside bounded visual playback.",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 29
+      }
+    },
+    {
+      "kind": "unsupported",
+      "command": "@日付データ(SDTA0414)",
+      "classification": "nonvisual_metadata",
+      "reason": "Name/date/title/achievement metadata retained; outside bounded visual playback.",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 30
+      }
+    },
+    {
+      "kind": "wait",
+      "duration_ms": 3000,
+      "interruptible": false,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 36
+      }
+    },
+    {
+      "kind": "music",
+      "resource": "BGM01",
+      "fade_ms": 0,
+      "macro_expression": "@町",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 38
+      }
+    },
+    {
+      "kind": "wait",
+      "duration_ms": 2000,
+      "interruptible": false,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 40
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00020",
+      "text_id": 20,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 42
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00030",
+      "text_id": 30,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 43
+      }
+    },
+    {
+      "kind": "scene",
+      "resource": "BG031",
+      "effect_id": 4,
+      "engine_wipe_id": 0,
+      "duration_ms": 2000,
+      "wait": true,
+      "interruptible": true,
+      "close_window": true,
+      "prepare_source": {
+        "file": "seen0414.ss",
+        "line": 63
+      },
+      "transition_source": {
+        "file": "_system_adv.ss",
+        "line": 68
+      },
+      "macro": "BC00",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 64
+      }
+    },
+    {
+      "kind": "psc_start",
+      "index": 2,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 67
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00040",
+      "text_id": 40,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 69
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00050",
+      "text_id": 50,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 70
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00060",
+      "text_id": 60,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 72
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00070",
+      "text_id": 70,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 73
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00080",
+      "text_id": 80,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 75
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00090",
+      "text_id": 90,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 76
+      }
+    },
+    {
+      "kind": "psc_start",
+      "index": 3,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 79
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00100",
+      "text_id": 100,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 81
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00110",
+      "text_id": 110,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 82
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00120",
+      "text_id": 120,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 83
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00130",
+      "text_id": 130,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 84
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00140",
+      "text_id": 140,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 85
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00150",
+      "text_id": 150,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 86
+      }
+    },
+    {
+      "kind": "scene",
+      "resource": "BG033",
+      "effect_id": 4,
+      "engine_wipe_id": 0,
+      "duration_ms": 2000,
+      "wait": true,
+      "interruptible": true,
+      "close_window": true,
+      "prepare_source": {
+        "file": "seen0414.ss",
+        "line": 88
+      },
+      "transition_source": {
+        "file": "_system_adv.ss",
+        "line": 68
+      },
+      "macro": "BC00",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 89
+      }
+    },
+    {
+      "kind": "psc_start",
+      "index": 4,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 92
+      }
+    },
+    {
+      "kind": "psc_start",
+      "index": 5,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 94
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00160",
+      "text_id": 160,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 96
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00170",
+      "text_id": 170,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 97
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00180",
+      "text_id": 180,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 98
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00190",
+      "text_id": 190,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 99
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00200",
+      "text_id": 200,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 100
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00210",
+      "text_id": 210,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 101
+      }
+    },
+    {
+      "kind": "scene",
+      "resource": "KURO",
+      "effect_id": 0,
+      "engine_wipe_id": 0,
+      "duration_ms": 500,
+      "wait": true,
+      "interruptible": true,
+      "close_window": true,
+      "prepare_source": {
+        "file": "seen0414.ss",
+        "line": 103
+      },
+      "transition_source": {
+        "file": "_system_adv.ss",
+        "line": 64
+      },
+      "macro": "BC00",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 104
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00220",
+      "text_id": 220,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 106
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00230",
+      "text_id": 230,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 107
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00240",
+      "text_id": 240,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 108
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00250",
+      "text_id": 250,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 109
+      }
+    },
+    {
+      "kind": "window",
+      "show": false,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 112
+      }
+    },
+    {
+      "kind": "wait",
+      "duration_ms": 900,
+      "interruptible": false,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 113
+      }
+    },
+    {
+      "kind": "psc_start",
+      "index": 6,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 114
+      }
+    },
+    {
+      "kind": "wait",
+      "duration_ms": 6250,
+      "interruptible": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 115
+      }
+    },
+    {
+      "kind": "window",
+      "animation_mode": 1,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 119
+      }
+    },
+    {
+      "kind": "window",
+      "animation_ms": 400,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 120
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00260",
+      "text_id": 260,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 121
+      }
+    },
+    {
+      "kind": "window",
+      "reset_mode": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 122
+      }
+    },
+    {
+      "kind": "window",
+      "reset_time": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 123
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00270",
+      "text_id": 270,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 124
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00280",
+      "text_id": 280,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 125
+      }
+    },
+    {
+      "kind": "voice",
+      "voice_id": "041400000",
+      "clip_id": "000",
+      "actor_code": 0,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 128
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.sigh",
+      "text_id": 290,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 129
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00300",
+      "text_id": 300,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 130
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00310",
+      "text_id": 310,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 131
+      }
+    },
+    {
+      "kind": "music_fade",
+      "duration_ms": 2500,
+      "wait": false,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 133
+      }
+    },
+    {
+      "kind": "wait",
+      "duration_ms": 2500,
+      "interruptible": false,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 135
+      }
+    },
+    {
+      "kind": "music",
+      "resource": "BGM02A",
+      "fade_ms": 0,
+      "macro_expression": "@渚",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 137
+      }
+    },
+    {
+      "kind": "scene",
+      "resource": "FGNG01A",
+      "effect_id": 4,
+      "engine_wipe_id": 0,
+      "duration_ms": 2000,
+      "wait": true,
+      "interruptible": true,
+      "close_window": true,
+      "prepare_source": {
+        "file": "seen0414.ss",
+        "line": 139
+      },
+      "transition_source": {
+        "file": "_system_adv.ss",
+        "line": 68
+      },
+      "macro": "FG00",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 140
+      }
+    },
+    {
+      "kind": "psc_end",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 142
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.girl",
+      "text_id": 320,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 145
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00330",
+      "text_id": 330,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 146
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00340",
+      "text_id": 340,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 147
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00350",
+      "text_id": 350,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 148
+      }
+    },
+    {
+      "kind": "voice",
+      "voice_id": "041400020",
+      "clip_id": "020",
+      "actor_code": 0,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 149
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00360",
+      "text_id": 360,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 150
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00370",
+      "text_id": 370,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 151
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00380",
+      "text_id": 380,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 152
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00390",
+      "text_id": 390,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 153
+      }
+    },
+    {
+      "kind": "scene",
+      "resource": "FGNG01B",
+      "effect_id": 0,
+      "engine_wipe_id": 0,
+      "duration_ms": 500,
+      "wait": true,
+      "interruptible": true,
+      "close_window": true,
+      "prepare_source": {
+        "file": "seen0414.ss",
+        "line": 155
+      },
+      "transition_source": {
+        "file": "_system_adv.ss",
+        "line": 64
+      },
+      "macro": "FG00",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 156
+      }
+    },
+    {
+      "kind": "voice",
+      "voice_id": "041400040",
+      "clip_id": "040",
+      "actor_code": 0,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 158
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.nod",
+      "text_id": 400,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 159
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00410",
+      "text_id": 410,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 160
+      }
+    },
+    {
+      "kind": "voice",
+      "voice_id": "041400060",
+      "clip_id": "060",
+      "actor_code": 0,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 164
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00420",
+      "text_id": 420,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 165
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00430",
+      "text_id": 430,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 166
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00440",
+      "text_id": 440,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 167
+      }
+    },
+    {
+      "kind": "scene",
+      "resource": "FGNG01C",
+      "effect_id": 0,
+      "engine_wipe_id": 0,
+      "duration_ms": 500,
+      "wait": true,
+      "interruptible": true,
+      "close_window": true,
+      "prepare_source": {
+        "file": "seen0414.ss",
+        "line": 169
+      },
+      "transition_source": {
+        "file": "_system_adv.ss",
+        "line": 64
+      },
+      "macro": "FG00",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 170
+      }
+    },
+    {
+      "kind": "voice",
+      "voice_id": "041400080",
+      "clip_id": "080",
+      "actor_code": 0,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 172
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.question",
+      "text_id": 450,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 173
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00460",
+      "text_id": 460,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 174
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00470",
+      "text_id": 470,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 175
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00480",
+      "text_id": 480,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 176
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00490",
+      "text_id": 490,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 177
+      }
+    },
+    {
+      "kind": "voice",
+      "voice_id": "041400100",
+      "clip_id": "100",
+      "actor_code": 0,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 178
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00500",
+      "text_id": 500,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 179
+      }
+    },
+    {
+      "kind": "voice",
+      "voice_id": "041400120",
+      "clip_id": "120",
+      "actor_code": 0,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 180
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00510",
+      "text_id": 510,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 181
+      }
+    },
+    {
+      "kind": "voice",
+      "voice_id": "041400140",
+      "clip_id": "140",
+      "actor_code": 0,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 182
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00520",
+      "text_id": 520,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 183
+      }
+    },
+    {
+      "kind": "voice",
+      "voice_id": "041400160",
+      "clip_id": "160",
+      "actor_code": 0,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 184
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00530",
+      "text_id": 530,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 185
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00540",
+      "text_id": 540,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 186
+      }
+    },
+    {
+      "kind": "voice",
+      "voice_id": "041400180",
+      "clip_id": "180",
+      "actor_code": 0,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 187
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00550",
+      "text_id": 550,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 188
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00560",
+      "text_id": 560,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 190
+      }
+    },
+    {
+      "kind": "voice",
+      "voice_id": "041400200",
+      "clip_id": "200",
+      "actor_code": 0,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 192
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00570",
+      "text_id": 570,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 193
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00580",
+      "text_id": 580,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 194
+      }
+    },
+    {
+      "kind": "scene",
+      "resource": "FGNG01D",
+      "effect_id": 0,
+      "engine_wipe_id": 0,
+      "duration_ms": 500,
+      "wait": true,
+      "interruptible": true,
+      "close_window": true,
+      "prepare_source": {
+        "file": "seen0414.ss",
+        "line": 196
+      },
+      "transition_source": {
+        "file": "_system_adv.ss",
+        "line": 64
+      },
+      "macro": "FG00",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 197
+      }
+    },
+    {
+      "kind": "voice",
+      "voice_id": "041400220",
+      "clip_id": "220",
+      "actor_code": 0,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 199
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.surprised",
+      "text_id": 590,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 200
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00600",
+      "text_id": 600,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 201
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00610",
+      "text_id": 610,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 202
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00620",
+      "text_id": 620,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 203
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00630",
+      "text_id": 630,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 204
+      }
+    },
+    {
+      "kind": "voice",
+      "voice_id": "041400240",
+      "clip_id": "240",
+      "actor_code": 0,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 205
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00640",
+      "text_id": 640,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 206
+      }
+    },
+    {
+      "kind": "scene",
+      "resource": "FGNG01E",
+      "effect_id": 0,
+      "engine_wipe_id": 0,
+      "duration_ms": 500,
+      "wait": true,
+      "interruptible": true,
+      "close_window": true,
+      "prepare_source": {
+        "file": "seen0414.ss",
+        "line": 208
+      },
+      "transition_source": {
+        "file": "_system_adv.ss",
+        "line": 64
+      },
+      "macro": "FG00",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 209
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.breeze",
+      "text_id": 650,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 211
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00660",
+      "text_id": 660,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 212
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00670",
+      "text_id": 670,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 213
+      }
+    },
+    {
+      "kind": "scene",
+      "resource": "BG011",
+      "effect_id": 4,
+      "engine_wipe_id": 0,
+      "duration_ms": 2000,
+      "wait": true,
+      "interruptible": true,
+      "close_window": true,
+      "prepare_source": {
+        "file": "seen0414.ss",
+        "line": 215
+      },
+      "transition_source": {
+        "file": "_system_adv.ss",
+        "line": 68
+      },
+      "macro": "BC00",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 216
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.uphill",
+      "text_id": 680,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 218
+      }
+    }
+  ],
+  "psc_definitions": [
+    {
+      "index": 0,
+      "source": {
+        "file": "seen9076.ss",
+        "line": 58
+      },
+      "start_all_parallel": true,
+      "operations": [
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 62
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 63
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 64
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 65
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 76
+          },
+          "kind": "object_create",
+          "resource": "SPSCLN00",
+          "pattern": 0
+        },
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 77
+          },
+          "kind": "load_gan",
+          "animation": "SPSCLN00"
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 96
+          },
+          "kind": "object_create",
+          "resource": "SPSCLT00",
+          "pattern": 0
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 97
+          },
+          "kind": "load_gan",
+          "animation": "SPSCLT00"
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 120
+          },
+          "kind": "object_create",
+          "resource": "SPSCJOB00",
+          "pattern": 0
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 121
+          },
+          "kind": "load_gan",
+          "animation": "SPSCJOB00"
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 122
+          },
+          "kind": "object_create",
+          "resource": "SPSCNM00",
+          "pattern": 0
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 123
+          },
+          "kind": "load_gan",
+          "animation": "SPSCNM00"
+        },
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 155
+          },
+          "kind": "position",
+          "x": -650,
+          "y": 75
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 156
+          },
+          "kind": "position",
+          "x": 490,
+          "y": -16
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 157
+          },
+          "kind": "position",
+          "x": 45,
+          "y": 29
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 158
+          },
+          "kind": "position",
+          "x": 88,
+          "y": 83
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 183
+          },
+          "kind": "blend",
+          "blend_id": 1
+        },
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 243
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 244
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 245
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 246
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "kind": "display_commit",
+          "source": {
+            "file": "seen9076.ss",
+            "line": 247
+          }
+        },
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 248
+          },
+          "kind": "visibility",
+          "visible": true
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 249
+          },
+          "kind": "visibility",
+          "visible": true
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 250
+          },
+          "kind": "visibility",
+          "visible": true
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 251
+          },
+          "kind": "visibility",
+          "visible": true
+        }
+      ],
+      "reset_objects": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "layers": [
+        {
+          "object_offset": 0,
+          "object_number": 50,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 76
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 77
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 155
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 243
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 248
+            }
+          },
+          "resource": "SPSCLN00",
+          "initial_pattern": 0,
+          "animation": "SPSCLN00",
+          "position": [
+            -650,
+            75
+          ],
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        },
+        {
+          "object_offset": 1,
+          "object_number": 51,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 96
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 97
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 156
+            },
+            "blend_id": {
+              "file": "seen9076.ss",
+              "line": 183
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 244
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 249
+            }
+          },
+          "resource": "SPSCLT00",
+          "initial_pattern": 0,
+          "animation": "SPSCLT00",
+          "position": [
+            490,
+            -16
+          ],
+          "blend_id": 1,
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        },
+        {
+          "object_offset": 2,
+          "object_number": 52,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 120
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 121
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 157
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 245
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 250
+            }
+          },
+          "resource": "SPSCJOB00",
+          "initial_pattern": 0,
+          "animation": "SPSCJOB00",
+          "position": [
+            45,
+            29
+          ],
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        },
+        {
+          "object_offset": 3,
+          "object_number": 53,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 122
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 123
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 158
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 246
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 251
+            }
+          },
+          "resource": "SPSCNM00",
+          "initial_pattern": 0,
+          "animation": "SPSCNM00",
+          "position": [
+            88,
+            83
+          ],
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        }
+      ],
+      "unresolved": [],
+      "credit": {
+        "heading": "original picture",
+        "names": "Itaru Hinoue",
+        "source": {
+          "file": "seen9076.ss",
+          "line": 20
+        }
+      }
+    },
+    {
+      "index": 1,
+      "source": {
+        "file": "seen9076.ss",
+        "line": 58
+      },
+      "start_all_parallel": true,
+      "operations": [
+        {
+          "object_offset": 10,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 68
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 11,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 69
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 12,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 70
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 13,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 71
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 10,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 81
+          },
+          "kind": "object_create",
+          "resource": "SPSCLN01",
+          "pattern": 0
+        },
+        {
+          "object_offset": 10,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 82
+          },
+          "kind": "load_gan",
+          "animation": "SPSCLN01"
+        },
+        {
+          "object_offset": 11,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 99
+          },
+          "kind": "object_create",
+          "resource": "SPSCLT01",
+          "pattern": 0
+        },
+        {
+          "object_offset": 11,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 100
+          },
+          "kind": "load_gan",
+          "animation": "SPSCLT01"
+        },
+        {
+          "object_offset": 12,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 125
+          },
+          "kind": "object_create",
+          "resource": "SPSCJOB01",
+          "pattern": 0
+        },
+        {
+          "object_offset": 12,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 126
+          },
+          "kind": "load_gan",
+          "animation": "SPSCJOB00"
+        },
+        {
+          "object_offset": 13,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 127
+          },
+          "kind": "object_create",
+          "resource": "SPSCNM01",
+          "pattern": 0
+        },
+        {
+          "object_offset": 13,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 128
+          },
+          "kind": "load_gan",
+          "animation": "SPSCNM00"
+        },
+        {
+          "object_offset": 10,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 161
+          },
+          "kind": "position",
+          "x": 1319,
+          "y": 549
+        },
+        {
+          "object_offset": 11,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 162
+          },
+          "kind": "position",
+          "x": 625,
+          "y": 458
+        },
+        {
+          "object_offset": 12,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 163
+          },
+          "kind": "position",
+          "x": 786,
+          "y": 501
+        },
+        {
+          "object_offset": 13,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 164
+          },
+          "kind": "position",
+          "x": 824,
+          "y": 562
+        },
+        {
+          "object_offset": 11,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 186
+          },
+          "kind": "blend",
+          "blend_id": 1
+        },
+        {
+          "object_offset": 10,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 254
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "object_offset": 11,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 255
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "object_offset": 12,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 256
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "object_offset": 13,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 257
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "kind": "display_commit",
+          "source": {
+            "file": "seen9076.ss",
+            "line": 258
+          }
+        },
+        {
+          "object_offset": 10,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 259
+          },
+          "kind": "visibility",
+          "visible": true
+        },
+        {
+          "object_offset": 11,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 260
+          },
+          "kind": "visibility",
+          "visible": true
+        },
+        {
+          "object_offset": 12,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 261
+          },
+          "kind": "visibility",
+          "visible": true
+        },
+        {
+          "object_offset": 13,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 262
+          },
+          "kind": "visibility",
+          "visible": true
+        }
+      ],
+      "reset_objects": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "layers": [
+        {
+          "object_offset": 10,
+          "object_number": 60,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 81
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 82
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 161
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 254
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 259
+            }
+          },
+          "resource": "SPSCLN01",
+          "initial_pattern": 0,
+          "animation": "SPSCLN01",
+          "position": [
+            1319,
+            549
+          ],
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        },
+        {
+          "object_offset": 11,
+          "object_number": 61,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 99
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 100
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 162
+            },
+            "blend_id": {
+              "file": "seen9076.ss",
+              "line": 186
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 255
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 260
+            }
+          },
+          "resource": "SPSCLT01",
+          "initial_pattern": 0,
+          "animation": "SPSCLT01",
+          "position": [
+            625,
+            458
+          ],
+          "blend_id": 1,
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        },
+        {
+          "object_offset": 12,
+          "object_number": 62,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 125
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 126
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 163
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 256
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 261
+            }
+          },
+          "resource": "SPSCJOB01",
+          "initial_pattern": 0,
+          "animation": "SPSCJOB00",
+          "position": [
+            786,
+            501
+          ],
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        },
+        {
+          "object_offset": 13,
+          "object_number": 63,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 127
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 128
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 164
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 257
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 262
+            }
+          },
+          "resource": "SPSCNM01",
+          "initial_pattern": 0,
+          "animation": "SPSCNM00",
+          "position": [
+            824,
+            562
+          ],
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        }
+      ],
+      "unresolved": [],
+      "credit": {
+        "heading": "scenario",
+        "names": "Jun Maeda\nK a i\nYuuichi Suzumoto",
+        "source": {
+          "file": "seen9076.ss",
+          "line": 24
+        }
+      }
+    },
+    {
+      "index": 2,
+      "source": {
+        "file": "seen9076.ss",
+        "line": 58
+      },
+      "start_all_parallel": true,
+      "operations": [
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 62
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 63
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 64
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 65
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 76
+          },
+          "kind": "object_create",
+          "resource": "SPSCLN00",
+          "pattern": 0
+        },
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 77
+          },
+          "kind": "load_gan",
+          "animation": "SPSCLN00"
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 102
+          },
+          "kind": "object_create",
+          "resource": "SPSCLT00",
+          "pattern": 0
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 103
+          },
+          "kind": "load_gan",
+          "animation": "SPSCLT00"
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 130
+          },
+          "kind": "object_create",
+          "resource": "SPSCJOB02",
+          "pattern": 0
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 131
+          },
+          "kind": "load_gan",
+          "animation": "SPSCJOB00"
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 132
+          },
+          "kind": "object_create",
+          "resource": "SPSCNM02",
+          "pattern": 0
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 133
+          },
+          "kind": "load_gan",
+          "animation": "SPSCNM00"
+        },
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 155
+          },
+          "kind": "position",
+          "x": -650,
+          "y": 75
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 156
+          },
+          "kind": "position",
+          "x": 490,
+          "y": -16
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 157
+          },
+          "kind": "position",
+          "x": 45,
+          "y": 29
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 158
+          },
+          "kind": "position",
+          "x": 88,
+          "y": 83
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 183
+          },
+          "kind": "blend",
+          "blend_id": 1
+        },
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 243
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 244
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 245
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 246
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "kind": "display_commit",
+          "source": {
+            "file": "seen9076.ss",
+            "line": 247
+          }
+        },
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 248
+          },
+          "kind": "visibility",
+          "visible": true
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 249
+          },
+          "kind": "visibility",
+          "visible": true
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 250
+          },
+          "kind": "visibility",
+          "visible": true
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 251
+          },
+          "kind": "visibility",
+          "visible": true
+        }
+      ],
+      "reset_objects": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "layers": [
+        {
+          "object_offset": 0,
+          "object_number": 50,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 76
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 77
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 155
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 243
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 248
+            }
+          },
+          "resource": "SPSCLN00",
+          "initial_pattern": 0,
+          "animation": "SPSCLN00",
+          "position": [
+            -650,
+            75
+          ],
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        },
+        {
+          "object_offset": 1,
+          "object_number": 51,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 102
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 103
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 156
+            },
+            "blend_id": {
+              "file": "seen9076.ss",
+              "line": 183
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 244
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 249
+            }
+          },
+          "resource": "SPSCLT00",
+          "initial_pattern": 0,
+          "animation": "SPSCLT00",
+          "position": [
+            490,
+            -16
+          ],
+          "blend_id": 1,
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        },
+        {
+          "object_offset": 2,
+          "object_number": 52,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 130
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 131
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 157
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 245
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 250
+            }
+          },
+          "resource": "SPSCJOB02",
+          "initial_pattern": 0,
+          "animation": "SPSCJOB00",
+          "position": [
+            45,
+            29
+          ],
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        },
+        {
+          "object_offset": 3,
+          "object_number": 53,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 132
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 133
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 158
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 246
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 251
+            }
+          },
+          "resource": "SPSCNM02",
+          "initial_pattern": 0,
+          "animation": "SPSCNM00",
+          "position": [
+            88,
+            83
+          ],
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        }
+      ],
+      "unresolved": [],
+      "credit": {
+        "heading": "music",
+        "names": "Sinji Orito\nMagome Togoshi\nwith Key",
+        "source": {
+          "file": "seen9076.ss",
+          "line": 30
+        }
+      }
+    },
+    {
+      "index": 3,
+      "source": {
+        "file": "seen9076.ss",
+        "line": 58
+      },
+      "start_all_parallel": true,
+      "operations": [
+        {
+          "object_offset": 10,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 68
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 11,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 69
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 12,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 70
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 13,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 71
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 10,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 81
+          },
+          "kind": "object_create",
+          "resource": "SPSCLN01",
+          "pattern": 0
+        },
+        {
+          "object_offset": 10,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 82
+          },
+          "kind": "load_gan",
+          "animation": "SPSCLN01"
+        },
+        {
+          "object_offset": 11,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 105
+          },
+          "kind": "object_create",
+          "resource": "SPSCLT01",
+          "pattern": 0
+        },
+        {
+          "object_offset": 11,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 106
+          },
+          "kind": "load_gan",
+          "animation": "SPSCLT01"
+        },
+        {
+          "object_offset": 12,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 135
+          },
+          "kind": "object_create",
+          "resource": "SPSCJOB03",
+          "pattern": 0
+        },
+        {
+          "object_offset": 12,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 136
+          },
+          "kind": "load_gan",
+          "animation": "SPSCJOB00"
+        },
+        {
+          "object_offset": 13,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 137
+          },
+          "kind": "object_create",
+          "resource": "SPSCNM03",
+          "pattern": 0
+        },
+        {
+          "object_offset": 13,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 138
+          },
+          "kind": "load_gan",
+          "animation": "SPSCNM00"
+        },
+        {
+          "object_offset": 10,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 167
+          },
+          "kind": "position",
+          "x": 1319,
+          "y": 589
+        },
+        {
+          "object_offset": 11,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 168
+          },
+          "kind": "position",
+          "x": 625,
+          "y": 497
+        },
+        {
+          "object_offset": 12,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 169
+          },
+          "kind": "position",
+          "x": 786,
+          "y": 541
+        },
+        {
+          "object_offset": 13,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 170
+          },
+          "kind": "position",
+          "x": 824,
+          "y": 602
+        },
+        {
+          "object_offset": 11,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 186
+          },
+          "kind": "blend",
+          "blend_id": 1
+        },
+        {
+          "object_offset": 10,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 254
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "object_offset": 11,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 255
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "object_offset": 12,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 256
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "object_offset": 13,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 257
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "kind": "display_commit",
+          "source": {
+            "file": "seen9076.ss",
+            "line": 258
+          }
+        },
+        {
+          "object_offset": 10,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 259
+          },
+          "kind": "visibility",
+          "visible": true
+        },
+        {
+          "object_offset": 11,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 260
+          },
+          "kind": "visibility",
+          "visible": true
+        },
+        {
+          "object_offset": 12,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 261
+          },
+          "kind": "visibility",
+          "visible": true
+        },
+        {
+          "object_offset": 13,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 262
+          },
+          "kind": "visibility",
+          "visible": true
+        }
+      ],
+      "reset_objects": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "layers": [
+        {
+          "object_offset": 10,
+          "object_number": 60,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 81
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 82
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 167
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 254
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 259
+            }
+          },
+          "resource": "SPSCLN01",
+          "initial_pattern": 0,
+          "animation": "SPSCLN01",
+          "position": [
+            1319,
+            589
+          ],
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        },
+        {
+          "object_offset": 11,
+          "object_number": 61,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 105
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 106
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 168
+            },
+            "blend_id": {
+              "file": "seen9076.ss",
+              "line": 186
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 255
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 260
+            }
+          },
+          "resource": "SPSCLT01",
+          "initial_pattern": 0,
+          "animation": "SPSCLT01",
+          "position": [
+            625,
+            497
+          ],
+          "blend_id": 1,
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        },
+        {
+          "object_offset": 12,
+          "object_number": 62,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 135
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 136
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 169
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 256
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 261
+            }
+          },
+          "resource": "SPSCJOB03",
+          "initial_pattern": 0,
+          "animation": "SPSCJOB00",
+          "position": [
+            786,
+            541
+          ],
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        },
+        {
+          "object_offset": 13,
+          "object_number": 63,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 137
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 138
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 170
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 257
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 262
+            }
+          },
+          "resource": "SPSCNM03",
+          "initial_pattern": 0,
+          "animation": "SPSCNM00",
+          "position": [
+            824,
+            602
+          ],
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        }
+      ],
+      "unresolved": [],
+      "credit": {
+        "heading": "graphics",
+        "names": "Shinory\nNa-Ga\nMochisuke\nTorino",
+        "source": {
+          "file": "seen9076.ss",
+          "line": 36
+        }
+      }
+    },
+    {
+      "index": 4,
+      "source": {
+        "file": "seen9076.ss",
+        "line": 58
+      },
+      "start_all_parallel": true,
+      "operations": [
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 62
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 63
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 64
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 65
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 76
+          },
+          "kind": "object_create",
+          "resource": "SPSCLN00",
+          "pattern": 0
+        },
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 77
+          },
+          "kind": "load_gan",
+          "animation": "SPSCLN00"
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 108
+          },
+          "kind": "object_create",
+          "resource": "SPSCLT00",
+          "pattern": 0
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 109
+          },
+          "kind": "load_gan",
+          "animation": "SPSCLT00"
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 140
+          },
+          "kind": "object_create",
+          "resource": "SPSCJOB04",
+          "pattern": 0
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 141
+          },
+          "kind": "load_gan",
+          "animation": "SPSCJOB00"
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 142
+          },
+          "kind": "object_create",
+          "resource": "SPSCNM04",
+          "pattern": 0
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 143
+          },
+          "kind": "load_gan",
+          "animation": "SPSCNM00"
+        },
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 155
+          },
+          "kind": "position",
+          "x": -650,
+          "y": 75
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 156
+          },
+          "kind": "position",
+          "x": 490,
+          "y": -16
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 157
+          },
+          "kind": "position",
+          "x": 45,
+          "y": 29
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 158
+          },
+          "kind": "position",
+          "x": 88,
+          "y": 83
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 183
+          },
+          "kind": "blend",
+          "blend_id": 1
+        },
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 243
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 244
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 245
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 246
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "kind": "display_commit",
+          "source": {
+            "file": "seen9076.ss",
+            "line": 247
+          }
+        },
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 248
+          },
+          "kind": "visibility",
+          "visible": true
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 249
+          },
+          "kind": "visibility",
+          "visible": true
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 250
+          },
+          "kind": "visibility",
+          "visible": true
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 251
+          },
+          "kind": "visibility",
+          "visible": true
+        }
+      ],
+      "reset_objects": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "layers": [
+        {
+          "object_offset": 0,
+          "object_number": 50,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 76
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 77
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 155
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 243
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 248
+            }
+          },
+          "resource": "SPSCLN00",
+          "initial_pattern": 0,
+          "animation": "SPSCLN00",
+          "position": [
+            -650,
+            75
+          ],
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        },
+        {
+          "object_offset": 1,
+          "object_number": 51,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 108
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 109
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 156
+            },
+            "blend_id": {
+              "file": "seen9076.ss",
+              "line": 183
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 244
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 249
+            }
+          },
+          "resource": "SPSCLT00",
+          "initial_pattern": 0,
+          "animation": "SPSCLT00",
+          "position": [
+            490,
+            -16
+          ],
+          "blend_id": 1,
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        },
+        {
+          "object_offset": 2,
+          "object_number": 52,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 140
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 141
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 157
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 245
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 250
+            }
+          },
+          "resource": "SPSCJOB04",
+          "initial_pattern": 0,
+          "animation": "SPSCJOB00",
+          "position": [
+            45,
+            29
+          ],
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        },
+        {
+          "object_offset": 3,
+          "object_number": 53,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 142
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 143
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 158
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 246
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 251
+            }
+          },
+          "resource": "SPSCNM04",
+          "initial_pattern": 0,
+          "animation": "SPSCNM00",
+          "position": [
+            88,
+            83
+          ],
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        }
+      ],
+      "unresolved": [],
+      "credit": {
+        "heading": "program",
+        "names": "Namahamu",
+        "source": {
+          "file": "seen9076.ss",
+          "line": 43
+        }
+      }
+    },
+    {
+      "index": 5,
+      "source": {
+        "file": "seen9076.ss",
+        "line": 58
+      },
+      "start_all_parallel": true,
+      "operations": [
+        {
+          "object_offset": 10,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 68
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 11,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 69
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 12,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 70
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 13,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 71
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 10,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 86
+          },
+          "kind": "object_create",
+          "resource": "SPSCLN00",
+          "pattern": 0
+        },
+        {
+          "object_offset": 10,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 87
+          },
+          "kind": "load_gan",
+          "animation": "SPSCLN00"
+        },
+        {
+          "object_offset": 11,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 111
+          },
+          "kind": "object_create",
+          "resource": "SPSCLT00",
+          "pattern": 0
+        },
+        {
+          "object_offset": 11,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 112
+          },
+          "kind": "load_gan",
+          "animation": "SPSCLT00"
+        },
+        {
+          "object_offset": 12,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 145
+          },
+          "kind": "object_create",
+          "resource": "SPSCJOB05",
+          "pattern": 0
+        },
+        {
+          "object_offset": 12,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 146
+          },
+          "kind": "load_gan",
+          "animation": "SPSCJOB00"
+        },
+        {
+          "object_offset": 13,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 147
+          },
+          "kind": "object_create",
+          "resource": "SPSCNM05",
+          "pattern": 0
+        },
+        {
+          "object_offset": 13,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 148
+          },
+          "kind": "load_gan",
+          "animation": "SPSCNM00"
+        },
+        {
+          "object_offset": 10,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 173
+          },
+          "kind": "position",
+          "x": -650,
+          "y": 235
+        },
+        {
+          "object_offset": 11,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 174
+          },
+          "kind": "position",
+          "x": 490,
+          "y": 144
+        },
+        {
+          "object_offset": 12,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 175
+          },
+          "kind": "position",
+          "x": 45,
+          "y": 189
+        },
+        {
+          "object_offset": 13,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 176
+          },
+          "kind": "position",
+          "x": 88,
+          "y": 243
+        },
+        {
+          "object_offset": 11,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 186
+          },
+          "kind": "blend",
+          "blend_id": 1
+        },
+        {
+          "object_offset": 10,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 254
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "object_offset": 11,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 255
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "object_offset": 12,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 256
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "object_offset": 13,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 257
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "kind": "display_commit",
+          "source": {
+            "file": "seen9076.ss",
+            "line": 258
+          }
+        },
+        {
+          "object_offset": 10,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 259
+          },
+          "kind": "visibility",
+          "visible": true
+        },
+        {
+          "object_offset": 11,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 260
+          },
+          "kind": "visibility",
+          "visible": true
+        },
+        {
+          "object_offset": 12,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 261
+          },
+          "kind": "visibility",
+          "visible": true
+        },
+        {
+          "object_offset": 13,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 262
+          },
+          "kind": "visibility",
+          "visible": true
+        }
+      ],
+      "reset_objects": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "layers": [
+        {
+          "object_offset": 10,
+          "object_number": 60,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 86
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 87
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 173
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 254
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 259
+            }
+          },
+          "resource": "SPSCLN00",
+          "initial_pattern": 0,
+          "animation": "SPSCLN00",
+          "position": [
+            -650,
+            235
+          ],
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        },
+        {
+          "object_offset": 11,
+          "object_number": 61,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 111
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 112
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 174
+            },
+            "blend_id": {
+              "file": "seen9076.ss",
+              "line": 186
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 255
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 260
+            }
+          },
+          "resource": "SPSCLT00",
+          "initial_pattern": 0,
+          "animation": "SPSCLT00",
+          "position": [
+            490,
+            144
+          ],
+          "blend_id": 1,
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        },
+        {
+          "object_offset": 12,
+          "object_number": 62,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 145
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 146
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 175
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 256
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 261
+            }
+          },
+          "resource": "SPSCJOB05",
+          "initial_pattern": 0,
+          "animation": "SPSCJOB00",
+          "position": [
+            45,
+            189
+          ],
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        },
+        {
+          "object_offset": 13,
+          "object_number": 63,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 147
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 148
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 176
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 257
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 262
+            }
+          },
+          "resource": "SPSCNM05",
+          "initial_pattern": 0,
+          "animation": "SPSCNM00",
+          "position": [
+            88,
+            243
+          ],
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        }
+      ],
+      "unresolved": [],
+      "credit": {
+        "heading": "effect",
+        "names": "Youhei Sueda",
+        "source": {
+          "file": "seen9076.ss",
+          "line": 47
+        }
+      }
+    },
+    {
+      "index": 6,
+      "source": {
+        "file": "seen9076.ss",
+        "line": 58
+      },
+      "start_all_parallel": true,
+      "operations": [
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 62
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 63
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 64
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 65
+          },
+          "kind": "object_reset"
+        },
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 199
+          },
+          "kind": "object_create",
+          "resource": "SPSCKEY00",
+          "pattern": 0
+        },
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 200
+          },
+          "kind": "load_gan",
+          "animation": "SPSCKEY00"
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 201
+          },
+          "kind": "object_create",
+          "resource": "SPSCKEY10",
+          "pattern": 0
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 202
+          },
+          "kind": "load_gan",
+          "animation": "SPSCKEY10"
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 203
+          },
+          "kind": "object_create",
+          "resource": "SPSCKEY20",
+          "pattern": 0
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 204
+          },
+          "kind": "load_gan",
+          "animation": "SPSCKEY20"
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 205
+          },
+          "kind": "object_create",
+          "resource": "SPSCKEY30",
+          "pattern": 0
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 206
+          },
+          "kind": "load_gan",
+          "animation": "SPSCKEY30"
+        },
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 208
+          },
+          "kind": "position",
+          "x": 0,
+          "y": -480
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 209
+          },
+          "kind": "position",
+          "x": 395,
+          "y": 376
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 210
+          },
+          "kind": "position",
+          "x": 0,
+          "y": -139
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 211
+          },
+          "kind": "position",
+          "x": 443,
+          "y": 398
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 213
+          },
+          "kind": "blend",
+          "blend_id": 1
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 214
+          },
+          "kind": "blend",
+          "blend_id": 1
+        },
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 265
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 266
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 267
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 268
+          },
+          "kind": "start_gan",
+          "set": 0,
+          "option": 0
+        },
+        {
+          "kind": "display_commit",
+          "source": {
+            "file": "seen9076.ss",
+            "line": 269
+          }
+        },
+        {
+          "object_offset": 0,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 270
+          },
+          "kind": "visibility",
+          "visible": true
+        },
+        {
+          "object_offset": 1,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 271
+          },
+          "kind": "visibility",
+          "visible": true
+        },
+        {
+          "object_offset": 2,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 272
+          },
+          "kind": "visibility",
+          "visible": true
+        },
+        {
+          "object_offset": 3,
+          "source": {
+            "file": "seen9076.ss",
+            "line": 273
+          },
+          "kind": "visibility",
+          "visible": true
+        }
+      ],
+      "reset_objects": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "layers": [
+        {
+          "object_offset": 0,
+          "object_number": 50,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 199
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 200
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 208
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 265
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 270
+            }
+          },
+          "resource": "SPSCKEY00",
+          "initial_pattern": 0,
+          "animation": "SPSCKEY00",
+          "position": [
+            0,
+            -480
+          ],
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        },
+        {
+          "object_offset": 1,
+          "object_number": 51,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 201
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 202
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 209
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 266
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 271
+            }
+          },
+          "resource": "SPSCKEY10",
+          "initial_pattern": 0,
+          "animation": "SPSCKEY10",
+          "position": [
+            395,
+            376
+          ],
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        },
+        {
+          "object_offset": 2,
+          "object_number": 52,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 203
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 204
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 210
+            },
+            "blend_id": {
+              "file": "seen9076.ss",
+              "line": 213
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 267
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 272
+            }
+          },
+          "resource": "SPSCKEY20",
+          "initial_pattern": 0,
+          "animation": "SPSCKEY20",
+          "position": [
+            0,
+            -139
+          ],
+          "blend_id": 1,
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        },
+        {
+          "object_offset": 3,
+          "object_number": 53,
+          "source_fields": {
+            "resource": {
+              "file": "seen9076.ss",
+              "line": 205
+            },
+            "animation": {
+              "file": "seen9076.ss",
+              "line": 206
+            },
+            "position": {
+              "file": "seen9076.ss",
+              "line": 211
+            },
+            "blend_id": {
+              "file": "seen9076.ss",
+              "line": 214
+            },
+            "start_gan": {
+              "file": "seen9076.ss",
+              "line": 268
+            },
+            "visible": {
+              "file": "seen9076.ss",
+              "line": 273
+            }
+          },
+          "resource": "SPSCKEY30",
+          "initial_pattern": 0,
+          "animation": "SPSCKEY30",
+          "position": [
+            443,
+            398
+          ],
+          "blend_id": 1,
+          "start_set": 0,
+          "start_option": 0,
+          "visible": true
+        }
+      ],
+      "unresolved": [],
+      "credit": {
+        "heading": "presented by Key",
+        "names": "",
+        "source": {
+          "file": "seen9076.ss",
+          "line": 51
+        }
+      }
+    }
+  ],
+  "psc_end_definition": {
+    "reset_objects": [
+      0,
+      1,
+      2,
+      3,
+      10,
+      11,
+      12,
+      13
+    ],
+    "source": {
+      "file": "seen9076.ss",
+      "line": 308
+    }
+  },
+  "transitions": {
+    "0": {
+      "effect_id": 0,
+      "engine_wipe_id": 0,
+      "duration_ms": 500,
+      "options": {
+        "speedMode": 0,
+        "option1": 0,
+        "option2": 0,
+        "option3": 0,
+        "option4": 0,
+        "option5": 0,
+        "option6": 0
+      },
+      "source": {
+        "file": "_system_adv.ss",
+        "line": 64
+      }
+    },
+    "4": {
+      "effect_id": 4,
+      "engine_wipe_id": 0,
+      "duration_ms": 2000,
+      "options": {
+        "speedMode": 0,
+        "option1": 0,
+        "option2": 0,
+        "option3": 0,
+        "option4": 0,
+        "option5": 0,
+        "option6": 0
+      },
+      "source": {
+        "file": "_system_adv.ss",
+        "line": 68
+      }
+    }
+  },
+  "window_defaults": {
+    "0": {
+      "open_animation_mode": 1,
+      "open_animation_mode_source": {
+        "file": "Gameexe.ini",
+        "line": 818
+      },
+      "open_animation_ms": 300,
+      "open_animation_ms_source": {
+        "file": "Gameexe.ini",
+        "line": 819
+      },
+      "close_animation_mode": 1,
+      "close_animation_mode_source": {
+        "file": "Gameexe.ini",
+        "line": 820
+      },
+      "close_animation_ms": 300,
+      "close_animation_ms_source": {
+        "file": "Gameexe.ini",
+        "line": 821
+      }
+    },
+    "2": {
+      "open_animation_mode": 1,
+      "open_animation_mode_source": {
+        "file": "Gameexe.ini",
+        "line": 898
+      },
+      "open_animation_ms": 300,
+      "open_animation_ms_source": {
+        "file": "Gameexe.ini",
+        "line": 899
+      },
+      "close_animation_mode": 1,
+      "close_animation_mode_source": {
+        "file": "Gameexe.ini",
+        "line": 900
+      },
+      "close_animation_ms": 300,
+      "close_animation_ms_source": {
+        "file": "Gameexe.ini",
+        "line": 901
+      }
+    }
+  },
+  "transition_speed": {
+    "default": "normal",
+    "normal_multiplier": 1,
+    "high_multiplier": 0.5,
+    "disabled_duration_ms": 0,
+    "source": {
+      "file": "_system_adv.ss",
+      "line": 131
+    },
+    "default_source": {
+      "file": "_system_config.ss",
+      "line": 738
+    }
+  },
+  "coverage": {
+    "message_count": 89,
+    "event_count": 156,
+    "by_kind": {
+      "unsupported": 12,
+      "call": 1,
+      "window": 8,
+      "scene": 12,
+      "music": 3,
+      "message": 89,
+      "psc_start": 7,
+      "music_fade": 2,
+      "wait": 7,
+      "return": 1,
+      "voice": 13,
+      "psc_end": 1
+    },
+    "by_classification": {
+      "nonvisual_metadata": 12,
+      "resolved": 144,
+      "combined_into_scene": 12
+    },
+    "unresolved_visual": [],
+    "active_source_lines": [
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 13
+        },
+        "classification": "nonvisual_metadata",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 14
+        },
+        "classification": "nonvisual_metadata",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 15
+        },
+        "classification": "nonvisual_metadata",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 21
+        },
+        "classification": "nonvisual_metadata",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 8
+        },
+        "classification": "nonvisual_metadata",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 10
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 12
+        },
+        "classification": "combined_into_scene",
+        "emitted_steps": 0
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 13
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 15
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 17
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 18
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 19
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 21
+        },
+        "classification": "combined_into_scene",
+        "emitted_steps": 0
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 22
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 24
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 28
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 30
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 31
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 32
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 33
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 34
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 35
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 36
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 39
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 41
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 42
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 43
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 44
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 45
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 46
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 47
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 48
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 49
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 50
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 51
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 53
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 55
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 57
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 59
+        },
+        "classification": "combined_into_scene",
+        "emitted_steps": 0
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 60
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 63
+        },
+        "classification": "nonvisual_metadata",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 64
+        },
+        "classification": "nonvisual_metadata",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 66
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 68
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen6900.ss",
+          "line": 69
+        },
+        "classification": "resolved"
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 23
+        },
+        "classification": "resolved",
+        "emitted_steps": 39
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 26
+        },
+        "classification": "nonvisual_metadata",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 27
+        },
+        "classification": "nonvisual_metadata",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 28
+        },
+        "classification": "nonvisual_metadata",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 29
+        },
+        "classification": "nonvisual_metadata",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 30
+        },
+        "classification": "nonvisual_metadata",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 36
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 38
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 40
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 42
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 43
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 63
+        },
+        "classification": "combined_into_scene",
+        "emitted_steps": 0
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 64
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 67
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 69
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 70
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 72
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 73
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 75
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 76
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 79
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 81
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 82
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 83
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 84
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 85
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 86
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 88
+        },
+        "classification": "combined_into_scene",
+        "emitted_steps": 0
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 89
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 92
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 94
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 96
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 97
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 98
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 99
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 100
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 101
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 103
+        },
+        "classification": "combined_into_scene",
+        "emitted_steps": 0
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 104
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 106
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 107
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 108
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 109
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 112
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 113
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 114
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 115
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 119
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 120
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 121
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 122
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 123
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 124
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 125
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 128
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 129
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 130
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 131
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 133
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 135
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 137
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 139
+        },
+        "classification": "combined_into_scene",
+        "emitted_steps": 0
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 140
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 142
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 145
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 146
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 147
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 148
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 149
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 150
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 151
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 152
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 153
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 155
+        },
+        "classification": "combined_into_scene",
+        "emitted_steps": 0
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 156
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 158
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 159
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 160
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 164
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 165
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 166
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 167
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 169
+        },
+        "classification": "combined_into_scene",
+        "emitted_steps": 0
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 170
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 172
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 173
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 174
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 175
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 176
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 177
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 178
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 179
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 180
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 181
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 182
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 183
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 184
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 185
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 186
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 187
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 188
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 190
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 192
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 193
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 194
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 196
+        },
+        "classification": "combined_into_scene",
+        "emitted_steps": 0
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 197
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 199
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 200
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 201
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 202
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 203
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 204
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 205
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 206
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 208
+        },
+        "classification": "combined_into_scene",
+        "emitted_steps": 0
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 209
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 211
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 212
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 213
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 215
+        },
+        "classification": "combined_into_scene",
+        "emitted_steps": 0
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 216
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 218
+        },
+        "classification": "resolved"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "file": "seen0414.ss",
+      "sha256": "8124c7a87036738d9072d49016aeb1062a7e0741378a3c7c306accf69fa9a286"
+    },
+    {
+      "file": "seen6900.ss",
+      "sha256": "840b0944900d527b88abb847c5617b7aca51765216253b6dbe2e53be0bcde31b"
+    },
+    {
+      "file": "seen9076.ss",
+      "sha256": "59503423ac3e91ba2f9361e566d8401c2abc256b8e3e207784c06b68e36ab52a"
+    },
+    {
+      "file": "_CL_forCLANNAD.ss",
+      "sha256": "1456a4de2e080efe59775a0c4e0df369802b50e6ca5567501ec415101b91a7ab"
+    },
+    {
+      "file": "_CL_forCLANNAD.inc",
+      "sha256": "0c0f3fa8103ed7769ca5922cacfd1ad4d64c693c22622f14b865430767607b43"
+    },
+    {
+      "file": "_system_adv.ss",
+      "sha256": "380b3ba6dd84949996f3078042787ce55848ffde87cb1ab4ee55637e742b9f9d"
+    },
+    {
+      "file": "_system_adv.inc",
+      "sha256": "670e7d02c73a28bb50846e37da4ecced655eeaf731854a9415a6fa5566d9e9c2"
+    },
+    {
+      "file": "_system_language.inc",
+      "sha256": "8f077d78cb10f1545cc7a0f383dc4aa9e29ff18a1f6d907c06dddc0a175121ec"
+    },
+    {
+      "file": "_CL_sys01.inc",
+      "sha256": "2a092679e41e43ae49e7e69ce7acf171504d168494bb4982032ac1edacd8ec8a"
+    },
+    {
+      "file": "_system_config.ss",
+      "sha256": "efd7891e4497e9aced0c2a0e990c16b346e1d682fbb23e8f8108b88c5f68eb22"
+    },
+    {
+      "file": "Gameexe.ini",
+      "sha256": "6a532d3d2676f51e134bcd36f17208bcc91ff58ce3c9cc54a38196f67b1fc04e"
+    }
+  ],
+  "limitations": [
+    "Static bounded compiler, not a general Siglus interpreter.",
+    "Engine window-animation type IDs and unspecified default blend modes retain raw values.",
+    "Layer composition and animation playback must be validated in the Rust runtime.",
+    "Wipe duration assignments are authoritative; older inline comments have contradictory values."
+  ]
+}

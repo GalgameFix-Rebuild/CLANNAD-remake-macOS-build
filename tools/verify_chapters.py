@@ -1,0 +1,120 @@
+"""Exercise the actual chapter hub in an isolated native X11 window and saves."""
+import ctypes
+import ctypes.util
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+import time
+from capture_opening import own_window
+
+BASE=Path(__file__).resolve().parents[1]
+OUT=BASE/'artifacts/chapters-v5'
+
+def main():
+    OUT.mkdir(parents=True,exist_ok=True)
+    display=next(':'+str(i) for i in range(94,120) if not Path('/tmp/.X11-unix/X'+str(i)).exists())
+    env=dict(os.environ,DISPLAY=display)
+    os.environ['DISPLAY']=display
+    xvfb=app=None;connection=None
+    with tempfile.TemporaryDirectory(prefix='clannad-chapter-check-') as saves:
+        env['XDG_DATA_HOME']=saves
+        try:
+            with (OUT/'xvfb.log').open('w') as log:
+                xvfb=subprocess.Popen(['Xvfb',display,'-screen','0','1360x800x24','-nolisten','tcp','-ac'],stdout=log,stderr=subprocess.STDOUT)
+            deadline=time.monotonic()+5
+            while not Path('/tmp/.X11-unix/X'+display[1:]).exists():
+                assert xvfb.poll() is None and time.monotonic()<deadline;time.sleep(.05)
+            path=OUT/'runtime.log'
+            with path.open('w') as log:
+                app=subprocess.Popen([str(BASE/'launch.sh'),'--x11'],cwd=BASE,env=env,stdout=log,stderr=subprocess.STDOUT)
+            deadline=time.monotonic()+45
+            while time.monotonic()<deadline:
+                if app.poll() is not None:raise RuntimeError(path.read_text())
+                window=own_window(app.pid) if 'Renderer:' in path.read_text() else None
+                if window:
+                    info=subprocess.check_output(['xwininfo','-id',window],text=True,env=env)
+                    if 'IsViewable' in info:break
+                time.sleep(.1)
+            else:raise RuntimeError('No own native window')
+            x=int(re.search(r'Absolute upper-left X:\s*(-?\d+)',info)[1]);y=int(re.search(r'Absolute upper-left Y:\s*(-?\d+)',info)[1])
+            x11=ctypes.CDLL(ctypes.util.find_library('X11'));xt=ctypes.CDLL(ctypes.util.find_library('Xtst'))
+            x11.XOpenDisplay.argtypes=[ctypes.c_char_p];x11.XOpenDisplay.restype=ctypes.c_void_p
+            x11.XSetInputFocus.argtypes=[ctypes.c_void_p,ctypes.c_ulong,ctypes.c_int,ctypes.c_ulong]
+            x11.XFlush.argtypes=[ctypes.c_void_p];x11.XCloseDisplay.argtypes=[ctypes.c_void_p]
+            x11.XKeysymToKeycode.argtypes=[ctypes.c_void_p,ctypes.c_ulong];x11.XKeysymToKeycode.restype=ctypes.c_uint
+            xt.XTestFakeMotionEvent.argtypes=[ctypes.c_void_p,ctypes.c_int,ctypes.c_int,ctypes.c_int,ctypes.c_ulong]
+            xt.XTestFakeButtonEvent.argtypes=[ctypes.c_void_p,ctypes.c_uint,ctypes.c_int,ctypes.c_ulong]
+            xt.XTestFakeKeyEvent.argtypes=[ctypes.c_void_p,ctypes.c_uint,ctypes.c_int,ctypes.c_ulong]
+            connection=x11.XOpenDisplay(display.encode());assert connection
+            x11.XSetInputFocus(connection,int(window,16),2,0);x11.XFlush(connection)
+            seq=0
+            def key(sym):
+                code=x11.XKeysymToKeycode(connection,sym)
+                xt.XTestFakeKeyEvent(connection,code,1,0);xt.XTestFakeKeyEvent(connection,code,0,0)
+                x11.XFlush(connection);time.sleep(.12)
+            def click(px=640,py=280,button=1):
+                nonlocal seq
+                seq+=1
+                xt.XTestFakeMotionEvent(connection,-1,x+px,y+py,0)
+                xt.XTestFakeButtonEvent(connection,button,1,0);xt.XTestFakeButtonEvent(connection,button,0,0)
+                x11.XFlush(connection)
+                marker=f'[CLICK #{seq}]';deadline=time.monotonic()+5
+                while time.monotonic()<deadline:
+                    data=path.read_text()
+                    if marker in data and '\n\n' in data.split(marker,1)[1]:
+                        time.sleep(.08)
+                        return data.split(marker,1)[1].split('\n\n',1)[0]
+                    assert app.poll() is None;time.sleep(.02)
+                raise RuntimeError('Missing flushed click record')
+            def capture(name):
+                subprocess.run(['import','-window',window,str(OUT/(name+'.png'))],check=True,env=env,timeout=15)
+            click();click(960,384);time.sleep(1.2)
+            assert 'view=Continue->Continue' in click(button=2)
+            capture('continue-first-chapter')
+            entries=json.loads((BASE/'assets/story/checkpoints.json').read_text())
+            for group in range(3):
+                group_entries=[e for e in entries if e['group']==group]
+                for index,entry in enumerate(group_entries):
+                    click(200+350*group,250)
+                    for _ in range(index//6):click(1080,612)
+                    if index==0:capture(f'continue-group-{group}')
+                    pos=index%6
+                    result=click(350+535*(pos%2),338+92*(pos//2))
+                    assert f'->"{entry["node_id"]}"' in result,(entry,result)
+                    time.sleep(.35)
+                    result=click(button=2)
+                    assert 'review_mode=true' in result
+                    assert 'dynamic:chapter_asset' not in result
+                    capture(entry['node_id'])
+                    if entry['node_id']=='chapter1.02520':
+                        click();assert 'choice_count=2' in click(button=2)
+                        key(0xffc2) # F5, explicit save at choice.
+                        click(600,325);assert 'chapter1.02610' in click(button=2)
+                        key(0xffc6) # F9, exact choice restored.
+                        assert 'choice_count=2' in click(button=2)
+                        click(600,262);assert 'chapter1.02900' in click(button=2)
+                    key(0xff1b);click(300,482)
+                print(f'CHECKPOINT_GROUP_OK group={group} count={len(group_entries)}',flush=True)
+            # F5 above deliberately creates one quick save; all later review jumps
+            # and return-to-title/close actions must preserve that exact position.
+            quick=list(Path(saves).rglob('slot-0.json'));assert len(quick)==1
+            saved=json.loads(quick[0].read_text())
+            assert saved['node_id']=='chapter1.02520' and saved['review'], 'Review autosave replaced explicit save'
+            assert path.read_text().count('[CLICK #')==seq
+            app.terminate();app.wait(timeout=5)
+            with (OUT/'smoke.log').open('w') as log:
+                result=subprocess.run([str(BASE/'launch.sh'),'--x11','--smoke-test'],cwd=BASE,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=60)
+            assert result.returncode==0,(OUT/'smoke.log').read_text()[-3000:]
+            print(f'CHAPTERS_NATIVE_OK checkpoints={len(entries)} choices_save_restore=true review_progress_isolated=true',flush=True)
+        finally:
+            if connection:x11.XCloseDisplay(connection)
+            if app and app.poll() is None:
+                app.terminate()
+                try:app.wait(timeout=5)
+                except subprocess.TimeoutExpired:app.kill();app.wait()
+            if xvfb:xvfb.terminate();xvfb.wait(timeout=5)
+
+if __name__=='__main__':main()

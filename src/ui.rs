@@ -12,6 +12,7 @@ use std::{
     time::{Duration, Instant},
 };
 use unicode_segmentation::UnicodeSegmentation;
+mod continuation;
 mod diagnostics;
 mod title;
 
@@ -31,6 +32,7 @@ pub enum View {
     End,
     Credits,
     QuitConfirm,
+    Continue,
 }
 #[derive(Clone, Debug)]
 pub enum Action {
@@ -54,6 +56,8 @@ pub enum Action {
     Fullscreen,
     SkipTitle,
     TitleSelect(usize),
+    ReviewGroup(usize),
+    ReviewPage(i32),
 }
 pub enum Signal {
     None,
@@ -88,6 +92,10 @@ pub struct Ui {
     submillis_us: u64,
     diagnostics: diagnostics::Logger,
     title: title::TitleState,
+    navigation: Vec<View>,
+    review_mode: bool,
+    review_group: usize,
+    review_page: usize,
 }
 impl Ui {
     pub fn new(save_dir: PathBuf) -> anyhow::Result<Self> {
@@ -133,6 +141,10 @@ impl Ui {
             submillis_us: 0,
             diagnostics: diagnostics::Logger::new()?,
             title: title::TitleState::default(),
+            navigation: Vec::new(),
+            review_mode: false,
+            review_group: 0,
+            review_page: 0,
         })
     }
     fn notify(&mut self, text: impl Into<String>) {
@@ -150,7 +162,8 @@ impl Ui {
         self.last_tick = Instant::now();
     }
     pub fn complete(&self) -> bool {
-        self.director.is_message()
+        (self.director.is_message()
+            || self.director.gate == clannad_remake::direction::Gate::Choice)
             && (self.reveal_all
                 || self.message_seconds() * self.speed
                     >= self.engine.node().text.graphemes(true).count() as f32)
@@ -167,6 +180,7 @@ impl Ui {
         self.hidden = false;
     }
     fn sync_audio(&mut self, voice: bool) {
+        self.sync_ambience();
         if let Some(resource) = self.director.state.music.resource.as_deref() {
             self.audio.restore_music(
                 music_theme(resource),
@@ -198,17 +212,24 @@ impl Ui {
                     }
                     self.line_changed();
                 }
-                Cue::Music(resource) => self.audio.set_theme(music_theme(&resource)),
+                Cue::Music(resource) => self.audio.restore_music(music_theme(&resource), 0),
                 Cue::Voice(id) => self.audio.play_voice(Some(&id)),
                 Cue::End => {
                     self.view = View::End;
                     self.audio.play_voice(None);
-                    self.save(0);
+                    self.autosave();
                 }
             }
         }
         self.audio
             .set_music_gain(self.director.state.music.gain(self.director.now_ms));
+        self.sync_ambience();
+    }
+    fn sync_ambience(&mut self) {
+        self.audio.set_outdoor_ambience(matches!(
+            self.director.state.resource.as_str(),
+            "BG031" | "BG033" | "BG011" | "FGNG01A" | "FGNG01B" | "FGNG01C" | "FGNG01D" | "FGNG01E"
+        ));
     }
     fn slot(&self, slot: usize) -> PathBuf {
         self.save_dir.join(format!("slot-{slot}.json"))
@@ -219,6 +240,7 @@ impl Ui {
             return;
         }
         let mut snapshot = self.engine.snapshot();
+        snapshot.review = self.review_mode;
         snapshot.direction = Some(self.director.snapshot());
         snapshot.direction_history = self.direction_history.clone();
         snapshot.direction_pending = self.departure.clone();
@@ -234,6 +256,7 @@ impl Ui {
     pub fn load(&mut self, slot: usize) {
         let restored = (|| -> anyhow::Result<_> {
             let saved = persistence::read_snapshot(&self.slot(slot))?;
+            let review = saved.review;
             if let Some(direction) = &saved.direction {
                 self.director.validate_snapshot(direction, &saved.node_id)?;
             }
@@ -266,10 +289,12 @@ impl Ui {
             }
             self.direction_history = history;
             self.departure = pending;
-            Ok(())
+            Ok(review)
         })();
         match restored {
-            Ok(()) => {
+            Ok(review) => {
+                self.review_mode = review;
+                self.navigation.clear();
                 self.view = if self.director.gate == clannad_remake::direction::Gate::Finished {
                     View::End
                 } else {
@@ -287,6 +312,8 @@ impl Ui {
     pub fn perform(&mut self, action: Action) -> Signal {
         match action {
             Action::Start(preview) => {
+                self.review_mode = preview;
+                self.navigation.clear();
                 self.engine.restart(preview);
                 self.view = View::Play;
                 self.direction_history.clear();
@@ -309,6 +336,9 @@ impl Ui {
             }
             Action::Jump(id) => match self.engine.seek(&id) {
                 Ok(()) => {
+                    self.review_mode = true;
+                    self.navigation.clear();
+                    self.automatic = false;
                     self.view = View::Play;
                     self.director
                         .seek(&self.engine.node().id)
@@ -375,6 +405,8 @@ impl Ui {
                     self.audio.pause();
                 }
                 if view == View::Title {
+                    self.autosave();
+                    self.navigation.clear();
                     self.audio.set_music_gain(1.);
                     self.audio.set_theme("title");
                     self.audio.play_voice(None);
@@ -384,12 +416,15 @@ impl Ui {
                 if matches!(self.view, View::Title | View::Play | View::End) {
                     self.previous = self.view;
                 }
+                if view != View::Title {
+                    self.navigation.push(self.view);
+                }
                 self.view = view;
                 self.history_offset = 0;
             }
             Action::Back => {
                 self.last_tick = Instant::now();
-                self.view = self.previous;
+                self.view = self.navigation.pop().unwrap_or(self.previous);
                 if self.view == View::Play
                     && self.director.gate == clannad_remake::direction::Gate::Finished
                 {
@@ -423,9 +458,20 @@ impl Ui {
                     (self.history_offset as i32 + delta).clamp(0, max as i32) as usize;
             }
             Action::Choice(i) => {
-                if self.engine.choose(i).is_ok() {
-                    self.line_changed();
+                if self.view == View::Play {
+                    if let Ok(cues) = self.director.choose(i) {
+                        self.audio.play_voice(None);
+                        self.apply_cues(cues);
+                    }
                 }
+            }
+            Action::ReviewGroup(group) => {
+                self.review_group = group.min(2);
+                self.review_page = 0;
+            }
+            Action::ReviewPage(delta) => {
+                let max = self.review_page_count().saturating_sub(1);
+                self.review_page = (self.review_page as i32 + delta).clamp(0, max as i32) as usize;
             }
             Action::Quit => return Signal::Quit,
             Action::Fullscreen => return Signal::Fullscreen,
@@ -461,6 +507,7 @@ impl Ui {
         let count = self.engine.node().text.graphemes(true).count() as f32;
         if self.view == View::Play
             && self.automatic
+            && self.director.is_message()
             && self.complete()
             && !self.audio.speaking()
             && self.message_seconds() > count / self.speed + 1.8
@@ -631,11 +678,22 @@ impl Ui {
             let transition = self.director.state.transition.as_ref();
             if let Some(transition) = transition.filter(|t| t.progress(self.director.now_ms) < 1.) {
                 let fade = transition.progress(self.director.now_ms);
-                draw_scene(&mut f, resource_scene(&transition.from), 1.);
+                let card_text_start = f.text.len();
+                draw_stage(&mut f, &transition.from, &transition.from_portraits, 1.);
+                // Text is composited after quads; explicitly fade outgoing
+                // source title cards rather than relying on the next background.
+                for text in &mut f.text[card_text_start..] {
+                    text.color[3] = (text.color[3] as f32 * (1. - fade)) as u8;
+                }
                 self.draw_direction_layers(&mut f, 1. - fade);
-                draw_scene(&mut f, resource_scene(&transition.to), fade);
+                draw_stage(&mut f, &transition.to, &transition.to_portraits, fade);
             } else {
-                draw_scene(&mut f, resource_scene(&self.director.state.resource), 1.);
+                draw_stage(
+                    &mut f,
+                    &self.director.state.resource,
+                    &self.director.state.portraits,
+                    1.,
+                );
                 self.draw_direction_layers(&mut f, 1.);
             }
         }
@@ -682,7 +740,7 @@ impl Ui {
                     "dialogue",
                     text,
                     [100., 588., 1080., 78.],
-                    27.,
+                    node.text_size,
                     [242, 246, 254, 255],
                 );
                 f.text(
@@ -721,7 +779,7 @@ impl Ui {
                 }
                 f.text(
                     "chapter",
-                    &self.engine.story.title,
+                    &self.director.state.date,
                     [100., 683., 330., 28.],
                     15.,
                     [158, 184, 220, 255],
@@ -744,9 +802,10 @@ impl Ui {
                     View::History => "沿途的话语",
                     View::Settings => "按你的节奏阅读",
                     View::Scenes => "开场场景",
-                    View::End => "初遇",
+                    View::End => "章节结束",
                     View::Credits => "制作人员",
                     View::QuitConfirm => "退出游戏",
+                    View::Continue => "继续游戏",
                     _ => "",
                 };
                 f.text("panel_heading", heading, [110., 85., 880., 70.], 35., INK);
@@ -761,6 +820,7 @@ impl Ui {
                 );
                 f.rect([110., 160., 1050., 1.], [0.49, 0.54, 0.49, 0.3]);
                 match self.view {
+                    View::Continue => self.draw_continuation(&mut f),
                     View::Credits => self.draw_title_credits(&mut f),
                     View::QuitConfirm => {
                         f.text(
@@ -795,7 +855,7 @@ impl Ui {
                             ("保存故事", Action::Open(View::Save)),
                             ("读取存档", Action::Open(View::Load)),
                             ("历史记录", Action::Open(View::History)),
-                            ("场景回看", Action::Open(View::Scenes)),
+                            ("章节检查", Action::Open(View::Continue)),
                             ("返回标题", Action::Open(View::Title)),
                         ]
                         .into_iter()
@@ -1044,7 +1104,7 @@ impl Ui {
                     View::End => {
                         f.text(
                             "end_note",
-                            "初遇的开场片段，到这里暂告一段落。",
+                            "已读完第一章与第二章开头的两个场景。",
                             [280., 245., 850., 80.],
                             30.,
                             INK,
@@ -1052,9 +1112,9 @@ impl Ui {
                         self.button(
                             &mut f,
                             "again",
-                            "重温相遇",
+                            "从第一章开始",
                             [300., 405., 300., 65.],
-                            Action::Start(true),
+                            Action::Start(false),
                             true,
                             true,
                         );
@@ -1072,8 +1132,8 @@ impl Ui {
                 }
             }
         }
-        if self.view == View::Play && self.complete() && !self.engine.node().choices.is_empty() {
-            let choices = self.engine.node().choices.clone();
+        if self.view == View::Play && !self.director.choice_options().is_empty() {
+            let choices = self.director.choice_options().to_vec();
             for (i, choice) in choices.into_iter().enumerate() {
                 let rect = [330., 240. + i as f32 * 65., 620., 55.];
                 f.rect(rect, [0.95, 0.94, 0.89, 0.98]);
@@ -1092,7 +1152,50 @@ impl Ui {
             f.rect([350., 30., 580., 50.], [0.96, 0.95, 0.91, 0.98]);
             f.text("toast", message, [370., 39., 540., 40.], 20., INK);
         }
+        if self.view == View::Play
+            && let Some(shake) = &self.director.state.shake
+        {
+            let offset = shake.offset(self.director.now_ms);
+            for q in &mut f.quads {
+                q.rect[0] += offset[0];
+                q.rect[1] += offset[1];
+            }
+            for t in &mut f.text {
+                t.rect[0] += offset[0];
+                t.rect[1] += offset[1];
+            }
+        }
         f
+    }
+}
+fn draw_stage(f: &mut Frame, resource: &str, portraits: &[String], alpha: f32) {
+    if let Some(art) = clannad_remake::assets::art(resource) {
+        f.image([0., 0., 1280., 720.], art.texture, alpha);
+    } else {
+        draw_scene(f, resource_scene(resource), alpha);
+    }
+    for portrait in portraits {
+        if let Some(art) = clannad_remake::assets::art(portrait) {
+            f.image(art.sprite_rect, art.texture, alpha);
+        } else if let Some(text) = match portrait.as_str() {
+            "FGMS32" => Some("我们开始一起攀登。"),
+            "FGMS33" => Some("这长长的，"),
+            "FGMS34" => Some("这长长的，长长的坡道。"),
+            _ => None,
+        } {
+            f.text(
+                format!("card.{portrait}"),
+                text,
+                [
+                    if portrait == "FGMS32" { 481. } else { 449. },
+                    345.,
+                    650.,
+                    62.,
+                ],
+                32.,
+                [20, 25, 30, (255. * alpha) as u8],
+            );
+        }
     }
 }
 fn contains(r: Rect, p: (f32, f32)) -> bool {
@@ -1117,6 +1220,11 @@ fn music_theme(resource: &str) -> &'static str {
         "BGM26A" => "fantasy",
         "BGM01" => "town",
         "BGM02A" => "nagisa",
+        "BGM08A" => "BGM08A",
+        "BGM08C" => "BGM08C",
+        "BGM10" => "BGM10",
+        "BGM10B" => "BGM10B",
+        "BGM14" => "BGM14",
         _ => panic!("unmapped opening music {resource}"),
     }
 }
@@ -1134,7 +1242,8 @@ fn resource_scene(resource: &str) -> Scene {
         "FGNG01C" => Scene::NagisaC,
         "FGNG01D" => Scene::NagisaD,
         "FGNG01E" => Scene::NagisaE,
-        _ => panic!("unmapped opening scene {resource}"),
+        _ if clannad_remake::assets::art(resource).is_some() => Scene::Chapter,
+        _ => panic!("unmapped scene {resource}"),
     }
 }
 
@@ -1269,8 +1378,11 @@ mod tests {
     #[test]
     fn end_save_and_back_keep_the_end_view_and_pause_keeps_the_clock() {
         let (mut ui, path) = temporary_ui("end");
-        ui.perform(Action::Jump("hill.uphill".into()));
+        let final_node = ui.engine.story.nodes.last().unwrap().id.clone();
+        ui.perform(Action::Jump(final_node));
         ui.perform(Action::Advance);
+        // Inspection does not autosave; a deliberate save can retain its exact end state.
+        ui.save(0);
         assert_eq!(ui.view, View::End);
         ui.perform(Action::Back);
         assert_eq!(ui.view, View::End);
@@ -1285,5 +1397,31 @@ mod tests {
         ui.perform(Action::Back);
         assert_eq!(before, ui.director.snapshot());
         std::fs::remove_dir_all(path).unwrap();
+    }
+
+    #[test]
+    fn source_title_cards_fade_out_before_the_next_scene() {
+        let (mut ui, _) = temporary_ui("cards");
+        ui.perform(Action::Jump("hill.uphill".into()));
+        ui.perform(Action::Advance);
+        let cues = ui.director.tick(3300);
+        ui.apply_cues(cues);
+        assert_eq!(ui.director.state.portraits, ["FGMS32"]);
+        let frame = ui.frame();
+        assert_eq!(
+            frame
+                .text
+                .iter()
+                .find(|t| t.id == "card.FGMS32")
+                .unwrap()
+                .color[3],
+            255
+        );
+        let cues = ui.director.tick(3500);
+        ui.apply_cues(cues);
+        let frame = ui.frame();
+        let card = frame.text.iter().find(|t| t.id == "card.FGMS32").unwrap();
+        assert_eq!(card.value, "我们开始一起攀登。");
+        assert!((120..=135).contains(&card.color[3]));
     }
 }

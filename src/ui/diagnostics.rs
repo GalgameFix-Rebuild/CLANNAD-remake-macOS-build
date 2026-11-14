@@ -254,6 +254,24 @@ impl Ui {
                 .filter(|t| t.progress(now) < 1.);
             let base = transition.map_or(director.state.resource.as_str(), |t| t.from.as_str());
             let _ = writeln!(out, "  render base {}", resource(base));
+            for (i, portrait) in director.state.portraits.iter().enumerate() {
+                let binding = clannad_remake::assets::art(portrait)
+                    .map_or("text:source_title_card", |a| a.path);
+                let _ = writeln!(
+                    out,
+                    "  portrait layer={} resource={} asset={} position=center",
+                    i, portrait, binding
+                );
+            }
+            let _ = writeln!(
+                out,
+                "  chapter={} flags={:?} choice_count={} review_mode={} shake={:?}",
+                director.state.date,
+                director.state.flags,
+                director.choice_options().len(),
+                self.review_mode,
+                director.state.shake
+            );
             if let Some(t) = transition {
                 let _ = writeln!(
                     out,
@@ -381,7 +399,8 @@ fn resource(name: &str) -> String {
         } else {
             "none"
         },
-        scene_asset(resource_scene(name))
+        clannad_remake::assets::art(name)
+            .map_or_else(|| scene_asset(resource_scene(name)), |a| a.path)
     )
 }
 fn scene_asset(scene: Scene) -> &'static str {
@@ -399,6 +418,7 @@ fn scene_asset(scene: Scene) -> &'static str {
         Scene::NagisaD => "assets/art/opening-v3/nagisa-d.png",
         Scene::NagisaE => "assets/art/opening-v4/nagisa-e.png",
         Scene::Uphill => "assets/art/opening-v4/uphill.png",
+        Scene::Chapter => "dynamic:chapter_asset",
     }
 }
 fn layer_binding(name: &str) -> &'static str {

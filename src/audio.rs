@@ -7,6 +7,7 @@ pub struct Audio {
     music: Option<Player>,
     voice: Option<Player>,
     nature: Option<Player>,
+    nature_enabled: bool,
     theme: &'static str,
     pub music_volume: f32,
     pub voice_volume: f32,
@@ -30,6 +31,7 @@ impl Audio {
             music: None,
             voice: None,
             nature: None,
+            nature_enabled: false,
             theme: "",
             music_volume: 0.28,
             voice_volume: 0.9,
@@ -91,7 +93,7 @@ impl Audio {
     pub fn restore_music(&mut self, theme: &'static str, elapsed_ms: u64) {
         self.theme = theme;
         if let Some(nature) = &self.nature {
-            if matches!(theme, "fantasy" | "title") {
+            if !self.nature_enabled || matches!(theme, "fantasy" | "title") {
                 nature.pause();
             } else {
                 nature.play();
@@ -165,7 +167,13 @@ impl Audio {
                 "fantasy" => ("BGM26A", "assets/audio/fantasy.ogg"),
                 "town" => ("BGM01", "assets/audio/town.ogg"),
                 "title" => ("BGM30", "assets/audio/title.ogg"),
-                _ => ("BGM02A", "assets/audio/nagisa.ogg"),
+                "nagisa" => ("BGM02A", "assets/audio/nagisa.ogg"),
+                "BGM08A" => ("BGM08A", "assets/audio/BGM08A.ogg"),
+                "BGM08C" => ("BGM08C", "assets/audio/BGM08C.ogg"),
+                "BGM10" => ("BGM10", "assets/audio/BGM10.ogg"),
+                "BGM10B" => ("BGM10B", "assets/audio/BGM10B.ogg"),
+                "BGM14" => ("BGM14", "assets/audio/BGM14.ogg"),
+                _ => unreachable!("unbound music theme"),
             };
             result.push(track(
                 "bgm",
@@ -205,6 +213,16 @@ impl Audio {
     pub fn speaking(&self) -> bool {
         self.voice.as_ref().is_some_and(|v| !v.empty())
     }
+    pub fn set_outdoor_ambience(&mut self, enabled: bool) {
+        self.nature_enabled = enabled;
+        if let Some(nature) = &self.nature {
+            if enabled && !matches!(self.theme, "fantasy" | "title" | "") {
+                nature.play();
+            } else {
+                nature.pause();
+            }
+        }
+    }
     pub fn stop_music(&mut self) {
         if let Some(player) = self.music.take() {
             player.stop();
@@ -235,7 +253,7 @@ impl Audio {
         {
             player.play();
         }
-        if !matches!(self.theme, "fantasy" | "title" | "") {
+        if self.nature_enabled && !matches!(self.theme, "fantasy" | "title" | "") {
             if let Some(nature) = &self.nature {
                 nature.play();
             }
@@ -261,7 +279,13 @@ fn music_bytes(theme: &str) -> &'static [u8] {
         "fantasy" => include_bytes!("../assets/audio/fantasy.ogg"),
         "town" => include_bytes!("../assets/audio/town.ogg"),
         "title" => include_bytes!("../assets/audio/title.ogg"),
-        _ => include_bytes!("../assets/audio/nagisa.ogg"),
+        "nagisa" => include_bytes!("../assets/audio/nagisa.ogg"),
+        "BGM08A" => include_bytes!("../assets/audio/BGM08A.ogg"),
+        "BGM08C" => include_bytes!("../assets/audio/BGM08C.ogg"),
+        "BGM10" => include_bytes!("../assets/audio/BGM10.ogg"),
+        "BGM10B" => include_bytes!("../assets/audio/BGM10B.ogg"),
+        "BGM14" => include_bytes!("../assets/audio/BGM14.ogg"),
+        _ => unreachable!("unbound music theme"),
     }
 }
 fn music_loop(
@@ -288,9 +312,11 @@ mod tests {
     use super::*;
     #[test]
     fn every_retained_voice_clip_decodes_to_audio_samples() {
-        for number in (0..=240).step_by(20) {
-            let id = format!("{number:03}");
-            let data = voice_bytes(&id).expect("required original voice asset");
+        let story =
+            clannad_remake::story::Engine::parse(include_str!("../assets/story/opening.json"))
+                .unwrap();
+        for id in story.story.nodes.iter().filter_map(|n| n.voice.as_ref()) {
+            let data = voice_bytes(id).expect("required original voice asset");
             let mut decoder = Decoder::try_from(Cursor::new(data)).unwrap();
             assert!(decoder.next().is_some(), "empty voice {id}");
         }
@@ -314,7 +340,9 @@ mod tests {
 
     #[test]
     fn looping_music_supports_real_seek_without_shortening_future_loops() {
-        for theme in ["fantasy", "town", "nagisa", "title"] {
+        for theme in [
+            "fantasy", "town", "nagisa", "title", "BGM08A", "BGM08C", "BGM10", "BGM10B", "BGM14",
+        ] {
             let (mut source, duration) = music_loop(music_bytes(theme)).unwrap();
             assert!(duration > 2000);
             source

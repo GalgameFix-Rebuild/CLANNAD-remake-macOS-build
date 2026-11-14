@@ -3,13 +3,24 @@ fn main() {
     let base = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap());
     let mut source =
         String::from("pub fn voice_bytes(id: &str) -> Option<&'static [u8]> { match id {\n");
-    for entry in (0..=240).step_by(20) {
-        let name = format!("voice-{entry:03}.ogg");
-        let file = base.join("assets/audio").join(&name);
+    println!("cargo:rerun-if-changed=assets/audio");
+    let mut audio: Vec<_> = fs::read_dir(base.join("assets/audio"))
+        .unwrap()
+        .map(|e| e.unwrap().path())
+        .collect();
+    audio.sort();
+    for file in &audio {
+        let name = file.file_name().unwrap().to_str().unwrap();
+        let Some(entry) = name
+            .strip_prefix("voice-")
+            .and_then(|n| n.strip_suffix(".ogg"))
+        else {
+            continue;
+        };
         println!("cargo:rerun-if-changed={}", file.display());
         if file.exists() {
             source.push_str(&format!(
-                "\"{entry:03}\" => Some(include_bytes!({:?})),\n",
+                "\"{entry}\" => Some(include_bytes!({:?})),\n",
                 file
             ));
         }
@@ -17,6 +28,58 @@ fn main() {
     source.push_str("_ => None } }\n");
     fs::write(
         PathBuf::from(env::var("OUT_DIR").unwrap()).join("voice_assets.rs"),
+        source,
+    )
+    .unwrap();
+    let mut arts = Vec::new();
+    for folder in ["assets/art/chapter-one", "assets/art/chapter-two"] {
+        println!("cargo:rerun-if-changed={folder}");
+        arts.extend(
+            fs::read_dir(base.join(folder))
+                .unwrap()
+                .map(|e| e.unwrap().path())
+                .filter(|p| p.extension().is_some_and(|s| s == "png")),
+        );
+    }
+    arts.sort();
+    println!("cargo:rerun-if-changed=assets/art/chapter-layout.tsv");
+    let layouts = fs::read_to_string(base.join("assets/art/chapter-layout.tsv")).unwrap();
+    let mut source = String::from(
+        "pub struct Art { pub resource: &'static str, pub texture: usize, pub path: &'static str, pub bytes: &'static [u8], pub size: [f32;2], pub sprite_rect: [f32;4] }\npub static CHAPTER_ART: &[Art] = &[\n",
+    );
+    for (i, file) in arts.iter().enumerate() {
+        println!("cargo:rerun-if-changed={}", file.display());
+        let bytes = fs::read(file).unwrap();
+        assert_eq!(&bytes[..8], b"\x89PNG\r\n\x1a\n");
+        let width = u32::from_be_bytes(bytes[16..20].try_into().unwrap());
+        let height = u32::from_be_bytes(bytes[20..24].try_into().unwrap());
+        let resource = file.file_stem().unwrap().to_str().unwrap();
+        let path = file.strip_prefix(&base).unwrap().to_str().unwrap();
+        let rect = if resource.starts_with("CG") {
+            let line = layouts
+                .lines()
+                .find(|line| line.split('\t').next() == Some(resource))
+                .expect("sprite layout missing");
+            let n: Vec<f32> = line
+                .split('\t')
+                .skip(1)
+                .map(|n| n.parse().unwrap())
+                .collect();
+            let scale = (720. - n[4]) / (n[3] - n[1]);
+            [
+                640. - (n[0] + n[2]) * 0.5 * scale,
+                n[4] - n[1] * scale,
+                width as f32 * scale,
+                height as f32 * scale,
+            ]
+        } else {
+            [0., 0., 1280., 720.]
+        };
+        source.push_str(&format!("Art {{resource:{resource:?},texture:{},path:{path:?},bytes:include_bytes!({file:?}),size:[{width}.,{height}.],sprite_rect:{rect:?}}},\n", i+17));
+    }
+    source.push_str("];\npub fn art(resource:&str)->Option<&'static Art>{CHAPTER_ART.iter().find(|a|a.resource.eq_ignore_ascii_case(resource))}\n");
+    fs::write(
+        PathBuf::from(env::var("OUT_DIR").unwrap()).join("chapter_assets.rs"),
         source,
     )
     .unwrap();
