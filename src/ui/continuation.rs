@@ -8,6 +8,8 @@ struct Checkpoint {
     label: String,
     detail: String,
     node_id: String,
+    #[serde(default)]
+    calendar: Option<String>,
 }
 static CHECKPOINTS: LazyLock<Vec<Checkpoint>> = LazyLock::new(|| {
     serde_json::from_str(include_str!("../../assets/story/checkpoints.json"))
@@ -93,7 +95,20 @@ impl Ui {
                 .iter()
                 .find(|n| n.id == entry.node_id)
                 .expect("checkpoint node");
-            if let Some(art) = clannad_remake::assets::art(&node.background) {
+            if entry.calendar.is_some() {
+                f.rect([x + 8., y + 8., 112., 63.], [1., 1., 1., 1.]);
+                f.text(
+                    format!("calendar_thumbnail{i}"),
+                    if entry.calendar.as_deref() == Some("0414") {
+                        "4 / 14"
+                    } else {
+                        "4 / 15"
+                    },
+                    [x + 24., y + 24., 96., 36.],
+                    22.,
+                    MUTED,
+                );
+            } else if let Some(art) = clannad_remake::assets::art(&node.background) {
                 f.image([x + 8., y + 8., 112., 63.], art.texture, 1.);
             } else {
                 let scene = if node.background.is_empty() {
@@ -123,7 +138,10 @@ impl Ui {
             );
             self.buttons.push(Button {
                 rect,
-                action: Action::Jump(entry.node_id.clone()),
+                action: entry.calendar.as_ref().map_or_else(
+                    || Action::Jump(entry.node_id.clone()),
+                    |id| Action::Calendar(id.clone()),
+                ),
             });
         }
         let pages = self.review_page_count();
@@ -176,7 +194,7 @@ mod tests {
                 shown += ui
                     .buttons
                     .iter()
-                    .filter(|b| matches!(b.action, Action::Jump(_)))
+                    .filter(|b| matches!(b.action, Action::Jump(_) | Action::Calendar(_)))
                     .count();
                 ui.perform(Action::ReviewPage(1));
             }
@@ -191,8 +209,13 @@ mod tests {
         ui.perform(Action::Back);
         assert_eq!(ui.view, View::Title);
         for c in CHECKPOINTS.iter() {
-            ui.perform(Action::Jump(c.node_id.clone()));
-            assert_eq!(ui.engine.node().id, c.node_id);
+            if let Some(id) = &c.calendar {
+                ui.perform(Action::Calendar(id.clone()));
+                assert_eq!(ui.director.state.calendar.as_ref().unwrap().id, *id);
+            } else {
+                ui.perform(Action::Jump(c.node_id.clone()));
+                assert_eq!(ui.engine.node().id, c.node_id);
+            }
             ui.frame();
         }
     }
@@ -222,6 +245,109 @@ mod tests {
         assert_eq!(normal, std::fs::read(ui.slot(0)).unwrap());
         ui.perform(Action::Continue);
         assert!(!ui.review_mode);
+        std::fs::remove_dir_all(p).unwrap();
+    }
+
+    #[test]
+    fn calendar_entries_render_dates_restore_mid_animation_and_keep_previous_progress() {
+        let (mut ui, p) = ui("calendar");
+        for (id, label) in [("0414", "4月14日（周一）"), ("0415", "4月15日（周二）")] {
+            ui.perform(Action::Calendar(id.into()));
+            let cues = ui.director.tick(2400);
+            ui.apply_cues(cues);
+            let saved = ui.director.snapshot();
+            ui.save(1);
+            let frame = ui.frame();
+            assert_eq!(
+                frame
+                    .text
+                    .iter()
+                    .find(|t| t.id == "calendar.date")
+                    .unwrap()
+                    .value,
+                label
+            );
+            let cues = ui.director.tick(2200);
+            ui.apply_cues(cues);
+            ui.load(1);
+            assert_eq!(ui.director.snapshot(), saved);
+            assert!(ui.review_mode);
+            ui.autosave();
+            assert!(!ui.slot(0).exists());
+            ui.perform(Action::Open(View::Pause));
+            assert!(
+                ui.frame()
+                    .text
+                    .iter()
+                    .all(|t| !t.id.starts_with("calendar."))
+            );
+        }
+        std::fs::remove_dir_all(p).unwrap();
+    }
+
+    #[test]
+    fn loading_pre_calendar_save_migrates_history_and_preserves_live_choice_flags() {
+        let (mut ui, p) = ui("legacy-calendar");
+        let mut old =
+            Director::parse(include_str!("../../assets/direction/opening-v5.json")).unwrap();
+        let history = ["chapter1.00700", "chapter1.01490", "chapter1.02390"];
+        let mut snapshot = ui.engine.snapshot();
+        snapshot.history = history.iter().map(|s| s.to_string()).collect();
+        snapshot.direction_history = history
+            .iter()
+            .map(|id| {
+                old.seek(id).unwrap();
+                old.snapshot()
+            })
+            .collect();
+        old.seek("chapter1.02520").unwrap();
+        old.advance();
+        snapshot.node_id = "chapter1.02520".into();
+        snapshot.direction = Some(old.snapshot());
+        persistence::write_snapshot(&ui.slot(1), &snapshot).unwrap();
+        ui.load(1);
+        assert_eq!(ui.view, View::Play);
+        assert_eq!(ui.director.choice_options().len(), 2);
+        assert_eq!(ui.engine.node().id, "chapter1.02520");
+        assert_eq!(ui.direction_history.len(), 3);
+        ui.perform(Action::Choice(1));
+        assert_eq!(ui.engine.node().id, "chapter1.02610");
+        std::fs::remove_dir_all(p).unwrap();
+    }
+
+    #[test]
+    fn complete_normal_route_with_calendar_history_remains_loadable() {
+        use clannad_remake::direction::Gate;
+        let (mut ui, p) = ui("whole-route-save");
+        ui.perform(Action::Start(false));
+        for _ in 0..2000 {
+            if ui.view == View::End {
+                break;
+            }
+            match ui.director.gate {
+                Gate::Message => {
+                    ui.reveal_all = true;
+                    ui.perform(Action::Advance);
+                }
+                Gate::Choice => {
+                    ui.perform(Action::Choice(0));
+                }
+                Gate::Time { until_ms, .. } => {
+                    let cues = ui.director.tick(until_ms - ui.director.now_ms);
+                    ui.apply_cues(cues);
+                }
+                _ => panic!("unexpected chapter gate"),
+            }
+        }
+        assert_eq!(ui.view, View::End);
+        assert!(std::fs::metadata(ui.slot(0)).unwrap().len() <= 1024 * 1024);
+        let saved = persistence::read_snapshot(&ui.slot(0)).unwrap();
+        assert!(saved.history.len() > 350);
+        ui.perform(Action::Start(false));
+        ui.load(0);
+        assert_eq!(ui.view, View::End);
+        assert_eq!(ui.engine.node().id, saved.node_id);
+        assert_eq!(ui.direction_history.len(), saved.history.len());
         std::fs::remove_dir_all(p).unwrap();
     }
 }

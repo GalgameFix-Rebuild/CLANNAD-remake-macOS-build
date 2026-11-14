@@ -32,7 +32,11 @@ fn main() {
     )
     .unwrap();
     let mut arts = Vec::new();
-    for folder in ["assets/art/chapter-one", "assets/art/chapter-two"] {
+    for folder in [
+        "assets/art/chapter-one",
+        "assets/art/chapter-two",
+        "assets/art/calendar-v1",
+    ] {
         println!("cargo:rerun-if-changed={folder}");
         arts.extend(
             fs::read_dir(base.join(folder))

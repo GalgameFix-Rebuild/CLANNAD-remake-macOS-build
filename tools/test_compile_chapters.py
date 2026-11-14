@@ -52,4 +52,28 @@ class ChapterCompilerTests(unittest.TestCase):
             for p in step.get('portraits',[]):self.assertTrue(p in assets or p.startswith('FGMS'))
             if step['kind']=='voice':self.assertTrue((BASE/f"assets/audio/voice-{step['clip_id']}.ogg").is_file())
 
+    def test_multiline_calendar_macro_expands_into_full_visual_sequence(self):
+        from parse_opening_direction import cleaned_lines
+        inc=cleaned_lines('_CL_forCLANNAD.inc')
+        index=next(i for i,(_,t) in enumerate(inc) if '@カレンダー' in t)
+        self.assertIn('savepoint',inc[index][1])
+        self.assertEqual(inc[index+1][1],'$calendar')
+        starts=[i for i,s in enumerate(self.score['steps']) if s['kind']=='calendar_start']
+        self.assertEqual(len(starts),2)
+        for i,ident in zip(starts,['0414','0415']):
+            block=self.score['steps'][i:i+7]
+            self.assertEqual(block[0]['id'],ident)
+            self.assertEqual(block[0]['date_resource'],'SCLA'+ident+'_ZH')
+            self.assertEqual([s['duration_ms'] for s in block if s['kind']=='wait'],[1000,1000,800,2000])
+            self.assertTrue(all(s.get('interruptible',True) for s in block))
+            self.assertTrue(all(s['source']==block[0]['source'] for s in block))
+
+    def test_legacy_cursor_mapping_preserves_source_events_after_insertions(self):
+        old=json.loads((BASE/'assets/direction/opening-v5.json').read_text())
+        for revision in self.score['compatible_revisions']:
+            for i,step in enumerate(old['steps'],1):
+                cursor=revision['cursors'][i]
+                self.assertEqual(self.score['steps'][cursor-1]['source'],step['source'])
+        self.assertEqual(len(self.score['compatible_revisions']),2)
+
 if __name__=='__main__':unittest.main()

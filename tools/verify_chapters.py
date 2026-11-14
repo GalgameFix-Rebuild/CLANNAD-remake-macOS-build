@@ -83,12 +83,20 @@ def main():
                     if index==0:capture(f'continue-group-{group}')
                     pos=index%6
                     result=click(350+535*(pos%2),338+92*(pos//2))
-                    assert f'->"{entry["node_id"]}"' in result,(entry,result)
-                    time.sleep(.35)
+                    if entry.get('calendar'):
+                        assert f'calendar id={entry["calendar"]}' in result,result
+                        time.sleep(2.2);key(0xffc2)
+                        time.sleep(.8);key(0xffc6)
+                        restored=click(button=2)
+                        assert f'calendar id={entry["calendar"]}' in restored and 'date_visible=true' in restored,restored
+                        time.sleep(1.0)
+                    else:
+                        assert f'->"{entry["node_id"]}"' in result,(entry,result)
+                        time.sleep(.35)
                     result=click(button=2)
                     assert 'review_mode=true' in result
                     assert 'dynamic:chapter_asset' not in result
-                    capture(entry['node_id'])
+                    capture('calendar-'+entry['calendar'] if entry.get('calendar') else entry['node_id'])
                     if entry['node_id']=='chapter1.02520':
                         click();assert 'choice_count=2' in click(button=2)
                         key(0xffc2) # F5, explicit save at choice.

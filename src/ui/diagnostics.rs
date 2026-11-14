@@ -254,6 +254,33 @@ impl Ui {
                 .filter(|t| t.progress(now) < 1.);
             let base = transition.map_or(director.state.resource.as_str(), |t| t.from.as_str());
             let _ = writeln!(out, "  render base {}", resource(base));
+            if let Some(calendar) = director
+                .state
+                .calendar
+                .as_ref()
+                .or_else(|| transition.and_then(|t| t.from_calendar.as_ref()))
+            {
+                let fade = if director.state.calendar.is_some() {
+                    1.
+                } else {
+                    transition.map_or(1., |t| 1. - t.progress(now))
+                };
+                let asset = clannad_remake::assets::art(&calendar.illustration)
+                    .map_or("missing", |a| a.path);
+                let _ = writeln!(
+                    out,
+                    "  calendar id={} background=SCLAB00 binding=procedural:calendar_paper illustration={} asset={} date_resource={} label={:?} paper_alpha={:.3} illustration_alpha={:.3} date_x={:.1} date_visible={} source=_CL_forCLANNAD.ss:600",
+                    calendar.id,
+                    calendar.illustration,
+                    asset,
+                    calendar.date_resource,
+                    calendar.label,
+                    calendar.background_opacity(now) * fade,
+                    calendar.illustration_opacity(now) * fade,
+                    794. + calendar.date_offset(now),
+                    calendar.parts_started_ms.is_some()
+                );
+            }
             for (i, portrait) in director.state.portraits.iter().enumerate() {
                 let binding = clannad_remake::assets::art(portrait)
                     .map_or("text:source_title_card", |a| a.path);

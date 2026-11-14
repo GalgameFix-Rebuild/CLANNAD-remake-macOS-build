@@ -12,6 +12,7 @@ use std::{
     time::{Duration, Instant},
 };
 use unicode_segmentation::UnicodeSegmentation;
+mod calendar;
 mod continuation;
 mod diagnostics;
 mod title;
@@ -38,6 +39,7 @@ pub enum View {
 pub enum Action {
     Start(bool),
     Jump(String),
+    Calendar(String),
     Continue,
     Advance,
     Rollback,
@@ -255,7 +257,16 @@ impl Ui {
     }
     pub fn load(&mut self, slot: usize) {
         let restored = (|| -> anyhow::Result<_> {
-            let saved = persistence::read_snapshot(&self.slot(slot))?;
+            let mut saved = persistence::read_snapshot(&self.slot(slot))?;
+            if let Some(direction) = saved.direction.take() {
+                saved.direction = Some(self.director.upgrade_snapshot(direction)?);
+            }
+            for direction in &mut saved.direction_history {
+                *direction = self.director.upgrade_snapshot(direction.clone())?;
+            }
+            if let Some(pending) = saved.direction_pending.take() {
+                saved.direction_pending = Some(self.director.upgrade_snapshot(pending)?);
+            }
             let review = saved.review;
             if let Some(direction) = &saved.direction {
                 self.director.validate_snapshot(direction, &saved.node_id)?;
@@ -354,6 +365,29 @@ impl Ui {
                 Err(error) => self.notify(error.to_string()),
             },
             Action::Continue => self.load(0),
+            Action::Calendar(id) => match self.director.seek_calendar(&id) {
+                Ok(()) => {
+                    let node = self
+                        .director
+                        .state
+                        .message
+                        .as_ref()
+                        .expect("calendar follows story message")
+                        .clone();
+                    self.engine.seek(&node).expect("calendar source position");
+                    self.review_mode = true;
+                    self.navigation.clear();
+                    self.automatic = false;
+                    self.direction_history.clear();
+                    self.departure = None;
+                    self.view = View::Play;
+                    self.line_changed();
+                    self.sync_audio(false);
+                    self.audio.resume();
+                    self.last_tick = Instant::now();
+                }
+                Err(error) => self.notify(error.to_string()),
+            },
             Action::Advance => {
                 if self.view == View::Title {
                     return self.activate_title();
@@ -680,6 +714,14 @@ impl Ui {
                 let fade = transition.progress(self.director.now_ms);
                 let card_text_start = f.text.len();
                 draw_stage(&mut f, &transition.from, &transition.from_portraits, 1.);
+                if let Some(calendar) = &transition.from_calendar {
+                    calendar::draw(
+                        &mut f,
+                        calendar,
+                        self.director.now_ms,
+                        self.view == View::Play,
+                    );
+                }
                 // Text is composited after quads; explicitly fade outgoing
                 // source title cards rather than relying on the next background.
                 for text in &mut f.text[card_text_start..] {
@@ -695,6 +737,14 @@ impl Ui {
                     1.,
                 );
                 self.draw_direction_layers(&mut f, 1.);
+                if let Some(calendar) = &self.director.state.calendar {
+                    calendar::draw(
+                        &mut f,
+                        calendar,
+                        self.director.now_ms,
+                        self.view == View::Play,
+                    );
+                }
             }
         }
         if self.view == View::Title {

@@ -297,6 +297,12 @@ fn main() -> Result<()> {
         ui.perform(Action::Open(View::Scenes));
     }
     let args: Vec<String> = std::env::args().collect();
+    if let Some(position) = args.iter().position(|a| a == "--calendar") {
+        let day = args
+            .get(position + 1)
+            .context("--calendar 后需要0414或0415")?;
+        ui.perform(Action::Calendar(day.clone()));
+    }
     if let Some(position) = args.iter().position(|a| a == "--shot") {
         let key = args.get(position + 1).context("--shot 后需要场景名称")?;
         let node = OPENING_SHOTS

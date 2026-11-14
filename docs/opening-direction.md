@@ -1,6 +1,6 @@
 # 开场演出解析验证样本
 
-此页记录已复核的89句序章基线，现保存为 `assets/story/prologue.json` 与 `assets/direction/prologue.json`。生产用的 `opening.json` 已扩展到477句／864条事件，详见 [章节制作说明](chapters-v5.md)。
+此页记录已复核的89句序章基线，现保存为 `assets/story/prologue.json` 与 `assets/direction/prologue.json`。生产用的 `opening.json` 已扩展到477句／876条事件，详见 [章节制作说明](chapters-v5.md)。
 
 基线 Git 提交为 `aaec418`。本样本用于验证全量分析所需的数据结构，当前项目重点已转向全量剧本、演出和设计基准；此处不代表完整原游戏已恢复。
 

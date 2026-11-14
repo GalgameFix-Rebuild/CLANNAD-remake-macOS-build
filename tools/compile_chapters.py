@@ -51,6 +51,7 @@ class Compiler:
         self.nodes = self.story['nodes']
         self.steps = self.score['steps']
         self.background, self.close, self.pending_voice = 'BG011', False, None
+        self.calendar_date = 'SDTA0414'
         self.labels, self.fixups, self.coverage = {}, [], []
         self.rows = {s: {r['text_id']: r for r in json.loads(
             (BASE/f'reference/original/scripts/dialogue-zh/{s}.json').read_text())['dialogue']}
@@ -186,9 +187,28 @@ class Compiler:
         elif m := re.fullmatch(r'(@[^=]+)=(@[^=]+|\d+)',text):
             raw=m[2].strip()
             self.emit('assign',scene,line,variable=m[1],value=value(str(self.constants.get(raw,raw))))
-        elif text.startswith(('@日付データ(','@SET_TITLE(')) or text=='@カレンダー':
+        elif m := re.fullmatch(r'@日付データ\((SDTA\d+)\)',text):
+            self.calendar_date=m[1]
             self.emit('unsupported',scene,line,classification='nonvisual_metadata',command=text,
-                      reason='Savepoint/date database/window title metadata; no calendar animation in macro.')
+                      reason='Date resource name is resolved by the following calendar call.')
+        elif text=='@カレンダー':
+            ident=self.calendar_date[-4:]
+            assert ident in ['0414','0415'],ident
+            self.emit('calendar_start',scene,line,id=ident,illustration='SCLAP00' if ident=='0414' else 'SCLAP01',
+                      label='4月14日（周一）' if ident=='0414' else '4月15日（周二）',
+                      background='SCLAB00',date_resource='SCLA'+ident+'_ZH',creates_savepoint=True,
+                      macro_source=dict(file='_CL_forCLANNAD.ss',line=600))
+            for kind,fields,source_line in [
+                ('wait',dict(duration_ms=1000,interruptible=True),689),
+                ('calendar_phase',dict(phase='background'),692),
+                ('wait',dict(duration_ms=1000,interruptible=True),696),
+                ('calendar_phase',dict(phase='parts'),698),
+                ('wait',dict(duration_ms=800,interruptible=True),712),
+                ('wait',dict(duration_ms=2000,interruptible=True),715)]:
+                self.emit(kind,scene,line,**fields,macro_source=dict(file='_CL_forCLANNAD.ss',line=source_line))
+        elif text.startswith('@SET_TITLE('):
+            self.emit('unsupported',scene,line,classification='nonvisual_metadata',command=text,
+                      reason='Localized operating-system window title metadata retained.')
         else:raise ValueError(f'Unresolved active source: {scene}:{line} {text}')
         self.coverage.append(dict(source=dict(file=scene+'.ss',line=line),emitted_steps=len(self.steps)-before))
 
@@ -239,6 +259,23 @@ class Compiler:
                           scope=self.score['scope'],nodes=self.nodes)
         routes['chapter1.02520']=dict(initial_flags={'@ラップ回数':1},choices=[0])
         self.score['review_routes']=routes
+        old_path=BASE/'assets/direction/opening-v5.json'
+        old_text=old_path.read_text()
+        old=json.loads(old_text)
+        old_groups,new_groups={},{}
+        for i,s in enumerate(old['steps']):old_groups.setdefault((s['source']['file'],s['source']['line']),[]).append(i)
+        for i,s in enumerate(self.steps):new_groups.setdefault((s['source']['file'],s['source']['line']),[]).append(i)
+        cursors=[0]*(len(old['steps'])+1)
+        for key,indices in old_groups.items():
+            new_indices=new_groups[key]
+            assert len(indices)==len(new_indices) or (len(indices)==1 and key[1] in [16,241]),key
+            for ordinal,index in enumerate(indices):
+                cursors[index+1]=new_indices[ordinal if len(indices)==len(new_indices) else -1]+1
+        fingerprint=0xcbf29ce484222325
+        for byte in old_text.encode():fingerprint=((fingerprint^byte)*0x100000001b3)&((1<<64)-1)
+        legacy=json.loads((BASE/'assets/direction/legacy-v5-fingerprints.json').read_text())
+        assert f'{fingerprint:016x}' in [r['fingerprint'] for r in legacy]
+        self.score['compatible_revisions']=[dict(fingerprint=r['fingerprint'],cursors=cursors) for r in legacy]
         self.score['coverage']=dict(message_count=len(self.nodes),event_count=len(self.steps),
                                    by_kind=dict(Counter(s['kind'] for s in self.steps)),
                                    explored_fixtures=64,all_messages_reachable=True,unresolved_visual=[],
@@ -255,6 +292,7 @@ def main():
     for path,data in [('assets/story/opening.json',story),('assets/direction/opening.json',score)]:
         (BASE/path).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     entries=[]
+    entries.append(dict(group=0,label='4月14日 · 日期标题',detail='完整日期过场，然后进入课堂',node_id='chapter1.00700',calendar='0414'))
     shots=[('白色世界','prologue.1000160'),('上学的路','hill.00040'),('空荡的校门','hill.00160'),
            ('仰望天空','hill.sigh'),('树下的女孩','hill.girl'),('轻轻点头','hill.nod'),
            ('你喜欢这所学校吗','hill.question'),('惊讶的回眸','hill.surprised'),
@@ -266,6 +304,7 @@ def main():
               ('春原的房间','chapter1.01490'),('夜深的谈话','chapter1.02210'),
               ('录音带的选择','chapter1.02390')]
     for label,id in shots:entries.append(dict(group=0,label=label,detail='第一章 · 4月14日',node_id=id))
+    entries.append(dict(group=1,label='4月15日 · 日期标题',detail='完整日期过场，然后进入坂道',node_id='chapter2.03030',calendar='0415'))
     for label,id in [('坂道再会','chapter2.03030'),('早晨的教室','chapter2.03610'),
                      ('课间与藤林椋','chapter2.ryou.02002020')]:
         entries.append(dict(group=1,label=label,detail='第二章 · 第1场 坂道 / 第2场 教室',node_id=id))

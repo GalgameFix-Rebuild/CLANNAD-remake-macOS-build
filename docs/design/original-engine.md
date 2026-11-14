@@ -94,7 +94,7 @@
 
 原生 API 表仅证明 a/c/f/g/z 为不同 intlist（本地 `siglus_ssu/const.py:1318–1326`），不证明它们的保存、读档回滚、进程退出写盘时机。脚本中的“全局”注释和用途支持 G、Z 承载跨局元数据的判断；**普通/快速存读档的原参数H对照已确认**：A–F/S/namae_local恢复槽位值，G/Z/M/namae_global保留读取前当前值；其他回退形式仍需单独验证。不可把所有银行当作一个随槽位覆盖的字典。
 
-日期不是装饰文字：`@カレンダー` 先 `savepoint` 再 `$calendar`（`_CL_forCLANNAD.inc:53–54`）；`$calendar` 根据篇章、月日、星期选图片和本地化文件（`_CL_forCLANNAD.ss:600–675`），含 1000ms 等待、透明度/位移事件、800ms 定时节点、2000ms 等待（`:679–718`）。日期角标由 `$disp_date` 和 DNAME_DATE 生成在对象100（`:1132–1143`）。
+日期不是装饰文字：`@カレンダー` 先 `savepoint` 再 `$calendar`（`_CL_forCLANNAD.inc:53–54`）；`$calendar` 根据篇章、月日、星期选图片和本地化文件（`_CL_forCLANNAD.ss:600–675`），含 1000ms 等待、透明度/位移事件、800ms 定时节点、2000ms 等待（`:689–718`）。日期角标由 `$disp_date` 和 DNAME_DATE 生成在对象100（`:1132–1143`）。
 
 ### 文本数据库、姓名和语言
 

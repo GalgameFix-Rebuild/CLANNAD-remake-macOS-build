@@ -112,6 +112,15 @@ pub enum Step {
     Shake {
         pattern: u32,
     },
+    CalendarStart {
+        id: String,
+        label: String,
+        illustration: String,
+        date_resource: String,
+    },
+    CalendarPhase {
+        phase: String,
+    },
     Unsupported {
         classification: String,
     },
@@ -124,6 +133,45 @@ struct Score {
     psc_definitions: Vec<PscDefinition>,
     #[serde(default)]
     review_routes: HashMap<String, ReviewRoute>,
+    #[serde(default)]
+    compatible_revisions: Vec<CompatibleRevision>,
+}
+#[derive(Debug, Deserialize)]
+struct CompatibleRevision {
+    fingerprint: String,
+    cursors: Vec<usize>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Calendar {
+    pub id: String,
+    pub label: String,
+    pub illustration: String,
+    pub date_resource: String,
+    pub started_ms: u64,
+    pub background_started_ms: Option<u64>,
+    pub parts_started_ms: Option<u64>,
+}
+impl Calendar {
+    pub fn background_opacity(&self, now: u64) -> f32 {
+        self.background_started_ms
+            .map_or(0., |start| calendar_tr(now.saturating_sub(start)))
+    }
+    pub fn illustration_opacity(&self, now: u64) -> f32 {
+        // Ordinary TR=-250 is clamped to 0 by the original property setter.
+        self.parts_started_ms
+            .map_or(0., |start| calendar_tr(now.saturating_sub(start)))
+    }
+    pub fn date_offset(&self, now: u64) -> f32 {
+        let t = self.parts_started_ms.map_or(0., |start| {
+            (now.saturating_sub(start) as f64 / 1000.).clamp(0., 1.)
+        });
+        // Original interpolation 2: quadratic ease-out, truncation toward zero.
+        (-50. + 50. * (1. - (1. - t).powi(2))) as i32 as f32
+    }
+}
+fn calendar_tr(elapsed: u64) -> f32 {
+    (255. * (elapsed as f64 / 1000.).min(1.)) as u32 as f32 / 255.
 }
 
 #[derive(Debug, Deserialize)]
@@ -159,6 +207,8 @@ pub struct Transition {
     pub from_portraits: Vec<String>,
     #[serde(default)]
     pub to_portraits: Vec<String>,
+    #[serde(default)]
+    pub from_calendar: Option<Calendar>,
 }
 
 impl Transition {
@@ -258,6 +308,8 @@ pub struct State {
     pub date: String,
     #[serde(default)]
     pub shake: Option<Shake>,
+    #[serde(default)]
+    pub calendar: Option<Calendar>,
     pub transition: Option<Transition>,
     pub window: Window,
     pub psc: Vec<ActivePsc>,
@@ -273,6 +325,7 @@ impl Default for State {
             flags: HashMap::new(),
             date: initial_date(),
             shake: None,
+            calendar: None,
             transition: None,
             window: Window::default(),
             psc: Vec::new(),
@@ -408,6 +461,10 @@ impl Director {
                 Step::Shake { pattern } => {
                     ensure!([0, 1, 4, 13].contains(pattern), "震动模式未绑定")
                 }
+                Step::CalendarPhase { phase } => ensure!(
+                    ["background", "parts"].contains(&phase.as_str()),
+                    "日期演出阶段无效"
+                ),
                 _ => {}
             }
         }
@@ -461,6 +518,15 @@ impl Director {
                 Step::PscStart { index } => {
                     ensure!(self.psc_definition(*index).is_some(), "缺少并行动画定义")
                 }
+                Step::CalendarStart {
+                    id, illustration, ..
+                } => {
+                    ensure!(
+                        ["0414", "0415"].contains(&id.as_str())
+                            && crate::assets::art(illustration).is_some(),
+                        "日期图片未绑定"
+                    );
+                }
                 _ => {}
             }
         }
@@ -511,6 +577,7 @@ impl Director {
                         duration_ms,
                         from_portraits: self.state.portraits.clone(),
                         to_portraits: portraits.clone(),
+                        from_calendar: self.state.calendar.take(),
                     };
                     self.state.resource = resource;
                     self.state.portraits = portraits;
@@ -537,6 +604,37 @@ impl Director {
                     // Asynchronous, matching bgm.stop(time). A following wait owns blocking.
                 }
                 Step::Voice { clip_id } => cues.push(Cue::Voice(clip_id)),
+                Step::CalendarStart {
+                    id,
+                    label,
+                    illustration,
+                    date_resource,
+                } => {
+                    self.state.window.show(false, self.now_ms);
+                    self.state.window.duration_ms = 0;
+                    self.state.transition = None;
+                    self.state.calendar = Some(Calendar {
+                        id,
+                        label,
+                        illustration,
+                        date_resource,
+                        started_ms: self.now_ms,
+                        background_started_ms: None,
+                        parts_started_ms: None,
+                    });
+                }
+                Step::CalendarPhase { phase } => {
+                    let calendar = self
+                        .state
+                        .calendar
+                        .as_mut()
+                        .expect("calendar phase without start");
+                    if phase == "background" {
+                        calendar.background_started_ms = Some(self.now_ms);
+                    } else {
+                        calendar.parts_started_ms = Some(self.now_ms);
+                    }
+                }
                 Step::Wait {
                     duration_ms,
                     interruptible,
@@ -719,6 +817,26 @@ impl Director {
 
     /// Rebuild a shot's canonical entry by replaying preceding effects without audio side effects.
     pub fn seek(&mut self, id: &str) -> Result<()> {
+        self.seek_entry(id, None)
+    }
+
+    pub fn seek_calendar(&mut self, id: &str) -> Result<()> {
+        let node = match id {
+            "0414" => "chapter1.00700",
+            "0415" => "chapter2.03030",
+            _ => bail!("未知日期过场"),
+        };
+        ensure!(
+            self.score
+                .steps
+                .iter()
+                .any(|s| matches!(s,Step::CalendarStart{id:date,..} if date==id)),
+            "缺少日期过场"
+        );
+        self.seek_entry(node, Some(id))
+    }
+
+    fn seek_entry(&mut self, id: &str, calendar: Option<&str>) -> Result<()> {
         ensure!(
             self.score
                 .steps
@@ -737,7 +855,11 @@ impl Director {
         self.pump();
         let mut choices = route.map(|r| r.choices).unwrap_or_default().into_iter();
         for _ in 0..=self.score.steps.len() * 2 {
-            if self.is_message() && self.state.message.as_deref() == Some(id) {
+            if calendar.is_some_and(|id| self.state.calendar.as_ref().is_some_and(|c| c.id == id)) {
+                return Ok(());
+            }
+            if calendar.is_none() && self.is_message() && self.state.message.as_deref() == Some(id)
+            {
                 return Ok(());
             }
             match self.gate {
@@ -769,13 +891,54 @@ impl Director {
         }
     }
 
+    /// This revision only inserts calendar events. Preserve live flags, clocks,
+    /// history and gates, remapping cursors through their original source events.
+    pub fn upgrade_snapshot(&self, mut saved: PlaybackSnapshot) -> Result<PlaybackSnapshot> {
+        if saved.fingerprint != self.fingerprint {
+            let revision = self
+                .score
+                .compatible_revisions
+                .iter()
+                .find(|r| r.fingerprint == saved.fingerprint)
+                .context("存档的演出时间轴版本不同")?;
+            saved.cursor = *revision
+                .cursors
+                .get(saved.cursor)
+                .context("旧存档演出位置超出范围")?;
+            saved.fingerprint = self.fingerprint.clone();
+        }
+        Ok(saved)
+    }
+
+    fn validate_calendar(&self, calendar: &Calendar, now: u64) -> Result<()> {
+        ensure!(self.score.steps.iter().any(|s|matches!(s,Step::CalendarStart{id,label,illustration,date_resource}
+            if id==&calendar.id && label==&calendar.label && illustration==&calendar.illustration && date_resource==&calendar.date_resource)),"日期资源或文字无效");
+        ensure!(
+            calendar.started_ms <= now
+                && calendar
+                    .background_started_ms
+                    .is_none_or(|t| t >= calendar.started_ms && t <= now)
+                && calendar.parts_started_ms.is_none_or(|t| t
+                    >= calendar.background_started_ms.unwrap_or(u64::MAX)
+                    && t <= now),
+            "日期过场时钟无效"
+        );
+        Ok(())
+    }
+
     pub fn validate_snapshot(&self, saved: &PlaybackSnapshot, node: &str) -> Result<()> {
+        if let Some(c) = &saved.state.calendar {
+            self.validate_calendar(c, saved.now_ms)?;
+        }
         ensure!(
             valid_resource(&saved.state.resource)
                 && saved.state.portraits.iter().all(|r| valid_portrait(r)),
             "存档中的场景资源无效"
         );
         if let Some(t) = &saved.state.transition {
+            if let Some(c) = &t.from_calendar {
+                self.validate_calendar(c, saved.now_ms)?;
+            }
             ensure!(
                 valid_resource(&t.from)
                     && valid_resource(&t.to)
@@ -868,6 +1031,7 @@ impl Director {
     }
 
     pub fn restore(&mut self, saved: PlaybackSnapshot, node: &str) -> Result<()> {
+        let saved = self.upgrade_snapshot(saved)?;
         self.validate_snapshot(&saved, node)?;
         self.cursor = saved.cursor;
         self.now_ms = saved.now_ms;
@@ -1104,5 +1268,101 @@ mod tests {
         d.restore(choice, "chapter1.02520").unwrap();
         d.choose(0).unwrap();
         assert_eq!(d.state.message.as_deref(), Some("chapter1.02900"));
+    }
+
+    #[test]
+    fn calendars_run_original_phases_and_survive_save_restore_and_exit_wipes() {
+        for (id, node, tail) in [
+            ("0414", "chapter1.00700", 4000),
+            ("0415", "chapter2.03030", 2000),
+        ] {
+            let mut d = Director::embedded().unwrap();
+            d.seek_calendar(id).unwrap();
+            let start = d.now_ms;
+            assert_eq!(
+                d.state
+                    .calendar
+                    .as_ref()
+                    .unwrap()
+                    .background_opacity(d.now_ms),
+                0.
+            );
+            d.tick(1000);
+            assert_eq!(d.state.calendar.as_ref().unwrap().parts_started_ms, None);
+            d.tick(500);
+            assert!(
+                (d.state
+                    .calendar
+                    .as_ref()
+                    .unwrap()
+                    .background_opacity(d.now_ms)
+                    - 127. / 255.)
+                    .abs()
+                    < 0.001
+            );
+            d.tick(500);
+            let c = d.state.calendar.as_ref().unwrap();
+            assert_eq!(c.date_offset(d.now_ms), -50.);
+            assert_eq!(c.illustration_opacity(d.now_ms), 0.);
+            d.tick(500);
+            let saved = d.snapshot();
+            let previous = d.state.message.clone().unwrap();
+            assert_eq!(
+                d.state.calendar.as_ref().unwrap().date_offset(d.now_ms),
+                -12.
+            );
+            d.tick(500);
+            assert_eq!(
+                d.state
+                    .calendar
+                    .as_ref()
+                    .unwrap()
+                    .illustration_opacity(d.now_ms),
+                1.
+            );
+            d.restore(saved.clone(), &previous).unwrap();
+            assert_eq!(d.snapshot(), saved);
+            d.tick(2300);
+            assert_eq!(d.now_ms - start, 4800);
+            assert!(d.state.calendar.is_none());
+            assert_eq!(
+                d.state
+                    .transition
+                    .as_ref()
+                    .unwrap()
+                    .from_calendar
+                    .as_ref()
+                    .unwrap()
+                    .id,
+                id
+            );
+            let exiting = d.snapshot();
+            d.tick(tail);
+            assert_eq!(d.state.message.as_deref(), Some(node));
+            d.restore(exiting, &previous).unwrap();
+            d.tick(tail);
+            assert_eq!(d.state.message.as_deref(), Some(node));
+        }
+    }
+
+    #[test]
+    fn pre_calendar_revision_saves_preserve_all_positions_flags_and_live_choices() {
+        let mut old = Director::parse(include_str!("../assets/direction/opening-v5.json")).unwrap();
+        let mut new = Director::embedded().unwrap();
+        let ids: Vec<_> = old.score.review_routes.keys().cloned().collect();
+        for id in ids {
+            old.seek(&id).unwrap();
+            let before = old.snapshot();
+            new.restore(before.clone(), &id).unwrap();
+            assert_eq!(new.state, before.state);
+            assert_eq!(new.gate, before.gate);
+            assert_eq!(new.now_ms, before.now_ms);
+            assert_ne!(new.fingerprint, before.fingerprint);
+        }
+        old.seek("chapter1.02520").unwrap();
+        old.advance();
+        new.restore(old.snapshot(), "chapter1.02520").unwrap();
+        new.choose(1).unwrap();
+        assert_eq!(new.state.message.as_deref(), Some("chapter1.02610"));
     }
 }

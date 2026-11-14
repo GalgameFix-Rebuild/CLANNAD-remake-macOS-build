@@ -28,7 +28,9 @@ for file,name_ in [(base/'README.md','README.md'),(base/'assets/fonts/OFL.txt','
     if file.exists():shutil.copy2(file,output/name_)
 chapter_art=base/'assets/art/chapter-provenance.json'
 if chapter_art.exists():shutil.copy2(chapter_art,output/'CHAPTER-ART-PROVENANCE.json')
-for name_ in ['original-reference.md','opening-eight-scenes.md','title-screen.md','chapters-v5.md']:
+calendar_art=base/'assets/art/calendar-v1/provenance.json'
+if calendar_art.exists():shutil.copy2(calendar_art,output/'CALENDAR-ART-PROVENANCE.json')
+for name_ in ['original-reference.md','opening-eight-scenes.md','title-screen.md','chapters-v5.md','date-calendar.md']:
     guide=base/'docs'/name_
     if guide.exists():
         (output/'docs').mkdir(exist_ok=True)
