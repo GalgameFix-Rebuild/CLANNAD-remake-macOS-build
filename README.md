@@ -31,9 +31,9 @@
 
 ## 启动和操作
 
-已有本机程序时直接执行 `./启动重制原型.sh`，也可以打开 `dist` 中的本机运行包。
+已有本机程序时直接执行 `./launch.sh`，也可以打开 `dist` 中的本机运行包。
 
-Linux 可通过 `--wayland` 或 `--x11` 显式选择窗口后端，例如 `./启动重制原型.sh --wayland`；不传参数时自动选择。
+Linux 可通过 `--wayland` 或 `--x11` 显式选择窗口后端，例如 `./launch.sh --wayland`；不传参数时自动选择。
 
 标题页“开始故事”从雪原序章开始；“场景回看”可直接进入八个镜头。开发时也可用 `--shot snow`、`road`、`gate`、`sky`、`nagisa-a`～`nagisa-d` 直接检查指定镜头。
 
@@ -55,7 +55,7 @@ Linux：`bash tools/build.sh build --locked`。通常需要 ALSA 开发包；本
 
 Windows / macOS：`cargo build --release --locked`。
 
-测试：`bash tools/build.sh test --locked --lib`；桌面运行检查：`./启动重制原型.sh --smoke-test`。后者在独立临时目录验证真实 GPU 绘制、音频初始化、剧情推进、存档恢复与菜单，然后退出。
+测试：`bash tools/build.sh test --locked --lib`；桌面运行检查：`./launch.sh --smoke-test`。后者在独立临时目录验证真实 GPU 绘制、音频初始化、剧情推进、存档恢复与菜单，然后退出。
 
 打包：`python tools/package.py --profile release`。当前机器可使用 `--profile debug` 对已优化的开发程序去除调试符号并打包。
 

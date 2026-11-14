@@ -40,9 +40,9 @@
 ```bash
 bash tools/build.sh test --locked --all-targets
 bash tools/build.sh build --locked
-./启动重制原型.sh --x11 --smoke-test
-./启动重制原型.sh --wayland --smoke-test
-./启动重制原型.sh --shot nagisa-c
+./launch.sh --x11 --smoke-test
+./launch.sh --wayland --smoke-test
+./launch.sh --shot nagisa-c
 ```
 
 标题与暂停菜单中的“场景回看”可直接进入八个镜头。运行检查覆盖真实 GPU 绘制、全部八张图、原声播放、回退、保存恢复和回看菜单。Windows 和 macOS 的移植预留保持，当前未在这两个系统验证。

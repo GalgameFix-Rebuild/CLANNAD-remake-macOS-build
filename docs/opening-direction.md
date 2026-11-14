@@ -23,8 +23,8 @@ python3 -m unittest discover -s tools -p 'test_parse_opening_direction.py' -v
 .build-deps/media-venv/bin/python tools/parse_gan.py --verify-ssu
 bash tools/build.sh test --locked --all-targets
 bash tools/build.sh build --locked
-./启动重制原型.sh --x11 --smoke-test
-./启动重制原型.sh --wayland --smoke-test
+./launch.sh --x11 --smoke-test
+./launch.sh --wayland --smoke-test
 ```
 
 后续完整设计依据 [重制设计基准](design/reconstruction.md) 和 [原系统审计](design/original-engine.md)。
