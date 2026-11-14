@@ -497,6 +497,11 @@ impl Director {
         self.gate == Gate::Message
     }
 
+    /// Number of consumed events; identifies the source event owning the gate.
+    pub fn cursor(&self) -> usize {
+        self.cursor
+    }
+
     /// Rebuild a shot's canonical entry by replaying preceding effects without audio side effects.
     pub fn seek(&mut self, id: &str) -> Result<()> {
         ensure!(

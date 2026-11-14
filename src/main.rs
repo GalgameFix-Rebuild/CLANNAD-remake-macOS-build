@@ -15,7 +15,7 @@ use ui::{Action, Signal, Ui, View};
 use winit::{
     application::ApplicationHandler,
     dpi::LogicalSize,
-    event::{ElementState, MouseButton, MouseScrollDelta, WindowEvent},
+    event::{ElementState, MouseScrollDelta, WindowEvent},
     event_loop::{ActiveEventLoop, ControlFlow, EventLoop},
     keyboard::{Key, NamedKey},
     window::{Fullscreen, Window, WindowId},
@@ -184,17 +184,12 @@ impl ApplicationHandler for App {
             }
             WindowEvent::MouseInput {
                 state: ElementState::Released,
-                button: MouseButton::Left,
+                button,
                 ..
             } => {
-                let signal = self.ui.click();
+                let signal = self.ui.mouse_released(button);
                 self.signal(signal, events);
             }
-            WindowEvent::MouseInput {
-                state: ElementState::Released,
-                button: MouseButton::Right,
-                ..
-            } => self.ui.escape(),
             WindowEvent::MouseWheel { delta, .. } => {
                 if self.ui.view == View::History {
                     let y = match delta {

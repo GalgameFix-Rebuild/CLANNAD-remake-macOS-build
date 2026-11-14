@@ -12,6 +12,7 @@ use std::{
     time::{Duration, Instant},
 };
 use unicode_segmentation::UnicodeSegmentation;
+mod diagnostics;
 
 const INK: [u8; 4] = [35, 51, 57, 255];
 const MUTED: [u8; 4] = [95, 109, 108, 255];
@@ -28,7 +29,7 @@ pub enum View {
     Scenes,
     End,
 }
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub enum Action {
     Start(bool),
     Jump(String),
@@ -80,6 +81,7 @@ pub struct Ui {
     direction_history: Vec<PlaybackSnapshot>,
     departure: Option<PlaybackSnapshot>,
     submillis_us: u64,
+    diagnostics: diagnostics::Logger,
 }
 impl Ui {
     pub fn new(save_dir: PathBuf) -> anyhow::Result<Self> {
@@ -123,6 +125,7 @@ impl Ui {
             direction_history: Vec::new(),
             departure: None,
             submillis_us: 0,
+            diagnostics: diagnostics::Logger::new()?,
         })
     }
     fn notify(&mut self, text: impl Into<String>) {
@@ -426,20 +429,6 @@ impl Ui {
         } else if self.view != View::Title {
             self.perform(Action::Back);
         }
-    }
-    pub fn click(&mut self) -> Signal {
-        if let Some(button) = self
-            .buttons
-            .iter()
-            .rev()
-            .find(|b| contains(b.rect, self.cursor))
-        {
-            return self.perform(button.action.clone());
-        }
-        if self.view == View::Play {
-            return self.perform(Action::Advance);
-        }
-        Signal::None
     }
     pub fn update(&mut self) {
         let now = Instant::now();

@@ -11,6 +11,16 @@ pub struct Audio {
     pub music_volume: f32,
     pub voice_volume: f32,
     music_gain: f32,
+    voice_id: Option<String>,
+}
+
+pub(crate) struct TrackDiagnostics<'a> {
+    pub channel: &'static str,
+    pub id: &'a str,
+    pub asset: String,
+    pub state: &'static str,
+    pub position_ms: u128,
+    pub volume: f32,
 }
 impl Audio {
     pub fn inactive() -> Self {
@@ -23,6 +33,7 @@ impl Audio {
             music_volume: 0.28,
             voice_volume: 0.9,
             music_gain: 1.,
+            voice_id: None,
         }
     }
     pub fn new() -> Self {
@@ -87,19 +98,80 @@ impl Audio {
         }
     }
     pub fn play_voice(&mut self, id: Option<&str>) {
+        self.voice_id = None;
         if let Some(old) = self.voice.take() {
             old.stop()
         }
         let Some(bytes) = id.and_then(voice_bytes) else {
             return;
         };
+        self.voice_id = id.map(str::to_owned);
         let Some(device) = &self.device else { return };
-        if let Ok(audio) = Decoder::try_from(Cursor::new(bytes)) {
-            let player = Player::connect_new(device.mixer());
-            player.append(audio);
-            player.set_volume(self.voice_volume);
-            self.voice = Some(player);
+        match Decoder::try_from(Cursor::new(bytes)) {
+            Ok(audio) => {
+                let player = Player::connect_new(device.mixer());
+                player.append(audio);
+                player.set_volume(self.voice_volume);
+                self.voice = Some(player);
+            }
+            Err(error) => eprintln!("Voice decode failed: clip={id:?} error={error}"),
         }
+    }
+
+    pub(crate) fn diagnostics(&self) -> Vec<TrackDiagnostics<'_>> {
+        let track =
+            |channel, id, asset, player: &Option<Player>, expected_volume| TrackDiagnostics {
+                channel,
+                id,
+                asset,
+                state: if !self.available() {
+                    "unavailable"
+                } else if let Some(player) = player {
+                    if player.empty() {
+                        "finished"
+                    } else if player.is_paused() {
+                        "paused"
+                    } else {
+                        "playing"
+                    }
+                } else {
+                    "not_loaded"
+                },
+                position_ms: player.as_ref().map_or(0, |p| p.get_pos().as_millis()),
+                volume: player.as_ref().map_or(expected_volume, Player::volume),
+            };
+        let mut result = Vec::new();
+        if !self.theme.is_empty() {
+            let (resource, asset) = match self.theme {
+                "fantasy" => ("BGM26A", "assets/audio/fantasy.ogg"),
+                "town" => ("BGM01", "assets/audio/town.ogg"),
+                _ => ("BGM02A", "assets/audio/nagisa.ogg"),
+            };
+            result.push(track(
+                "bgm",
+                resource,
+                asset.into(),
+                &self.music,
+                self.music_volume * self.music_gain,
+            ));
+        }
+        if let Some(id) = self.voice_id.as_deref() {
+            result.push(track(
+                "voice",
+                id,
+                format!("assets/audio/voice-{id}.ogg"),
+                &self.voice,
+                self.voice_volume,
+            ));
+        }
+        result.push(track(
+            "ambience",
+            "SIZEN",
+            "assets/audio/nature.wav".into(),
+            &self.nature,
+            0.035,
+        ));
+        result
     }
     pub fn speaking(&self) -> bool {
         self.voice.as_ref().is_some_and(|v| !v.empty())

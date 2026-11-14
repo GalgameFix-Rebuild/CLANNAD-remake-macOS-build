@@ -1,0 +1,513 @@
+//! On-demand interaction snapshots. No per-frame logging or playback mutation.
+use super::{Action, Scene, Signal, Ui, View, contains, resource_scene};
+use clannad_remake::direction::Gate;
+use serde::Deserialize;
+use std::{collections::HashMap, fmt::Write as _, io::Write, time::Instant};
+use winit::event::MouseButton;
+
+#[derive(Deserialize)]
+struct Location {
+    file: String,
+    line: u64,
+}
+impl Location {
+    fn label(&self) -> String {
+        format!("{}:{}", self.file, self.line)
+    }
+}
+#[derive(Deserialize)]
+struct Event {
+    kind: String,
+    source: Option<Location>,
+    node_id: Option<String>,
+    text_id: Option<u64>,
+    clip_id: Option<String>,
+    voice_id: Option<String>,
+    actor_code: Option<i32>,
+    effect_id: Option<i32>,
+    engine_wipe_id: Option<i32>,
+}
+#[derive(Deserialize)]
+struct Layer {
+    object_offset: usize,
+    object_number: usize,
+    source_fields: HashMap<String, Location>,
+}
+#[derive(Deserialize)]
+struct Group {
+    index: usize,
+    layers: Vec<Layer>,
+}
+#[derive(Deserialize)]
+struct Score {
+    steps: Vec<Event>,
+    psc_definitions: Vec<Group>,
+}
+#[derive(Deserialize)]
+struct AudioAsset {
+    output: String,
+    source_audio: String,
+}
+
+pub(super) struct Logger {
+    sequence: u64,
+    started: Instant,
+    events: Vec<Event>,
+    messages: HashMap<String, usize>,
+    voices: HashMap<String, usize>,
+    layers: HashMap<(usize, usize), Layer>,
+    audio_sources: HashMap<String, String>,
+}
+impl Logger {
+    pub(super) fn new() -> anyhow::Result<Self> {
+        let score: Score =
+            serde_json::from_str(include_str!("../../assets/direction/opening.json"))?;
+        let assets: Vec<AudioAsset> =
+            serde_json::from_str(include_str!("../../assets/audio/provenance.json"))?;
+        let mut messages = HashMap::new();
+        let mut voices = HashMap::new();
+        for (i, event) in score.steps.iter().enumerate() {
+            if let Some(id) = &event.node_id {
+                messages.insert(id.clone(), i);
+            }
+            if let Some(id) = &event.clip_id {
+                voices.insert(id.clone(), i);
+            }
+        }
+        Ok(Self {
+            sequence: 0,
+            started: Instant::now(),
+            events: score.steps,
+            messages,
+            voices,
+            layers: score
+                .psc_definitions
+                .into_iter()
+                .flat_map(|g| {
+                    g.layers
+                        .into_iter()
+                        .map(move |layer| ((g.index, layer.object_offset), layer))
+                })
+                .collect(),
+            audio_sources: assets
+                .into_iter()
+                .map(|a| (a.output, a.source_audio))
+                .collect(),
+        })
+    }
+}
+
+impl Ui {
+    /// One snapshot per released mouse button, after its action has been applied.
+    pub fn mouse_released(&mut self, button: MouseButton) -> Signal {
+        self.mouse_released_into(button, &mut std::io::stdout().lock())
+    }
+
+    fn mouse_released_into(&mut self, button: MouseButton, output: &mut impl Write) -> Signal {
+        let before_view = self.view;
+        let before_node = self.engine.node().id.clone();
+        let before_cursor = self.director.cursor();
+        let before_hidden = self.hidden;
+        let before_complete = self.complete();
+        let action = match button {
+            MouseButton::Left => self
+                .buttons
+                .iter()
+                .rev()
+                .find(|b| contains(b.rect, self.cursor))
+                .map(|b| b.action.clone())
+                .or_else(|| (self.view == View::Play).then_some(Action::Advance)),
+            MouseButton::Right if self.view == View::Play => Some(Action::Open(View::Pause)),
+            MouseButton::Right if self.view != View::Title => Some(Action::Back),
+            _ => None,
+        };
+        let signal = action.clone().map_or(Signal::None, |a| self.perform(a));
+        let result = if action.is_none() {
+            "ignored"
+        } else if self.view != before_view {
+            "view_changed"
+        } else if self.engine.node().id != before_node {
+            "node_changed"
+        } else if before_hidden && !self.hidden {
+            "dialogue_shown"
+        } else if !before_complete && self.complete() {
+            "text_revealed"
+        } else if self.director.cursor() != before_cursor {
+            "timeline_advanced"
+        } else if matches!(action, Some(Action::Advance))
+            && matches!(
+                self.director.gate,
+                Gate::Time {
+                    interruptible: false,
+                    ..
+                }
+            )
+        {
+            "blocked_wait"
+        } else {
+            "handled"
+        };
+        self.diagnostics.sequence += 1;
+        let report =
+            self.interaction_report(button, action.as_ref(), result, before_view, &before_node);
+        // Diagnostics must not terminate gameplay if a pipe/terminal is closed.
+        let _ = output.write_all(report.as_bytes());
+        let _ = output.flush();
+        signal
+    }
+
+    fn interaction_report(
+        &self,
+        button: MouseButton,
+        action: Option<&Action>,
+        result: &str,
+        before_view: View,
+        before_node: &str,
+    ) -> String {
+        let logger = &self.diagnostics;
+        let node = self.engine.node();
+        let director = &self.director;
+        let now = director.now_ms;
+        let mut out = String::new();
+        let _ = writeln!(
+            out,
+            "[CLICK #{}] button={button:?} action={} result={result} pointer=({:.1},{:.1}) uptime_ms={}",
+            logger.sequence,
+            action.map_or_else(|| "none".into(), |a| format!("{a:?}")),
+            self.cursor.0,
+            self.cursor.1,
+            logger.started.elapsed().as_millis()
+        );
+        let _ = writeln!(
+            out,
+            "  view={before_view:?}->{:?} story_node={before_node:?}->{:?} story={:?}",
+            self.view, node.id, self.engine.story.id
+        );
+        if let Some(event) = logger
+            .messages
+            .get(&node.id)
+            .and_then(|i| logger.events.get(*i))
+        {
+            let _ = writeln!(
+                out,
+                "  node_source={} text_id={} node_scene={:?} speaker={:?} text={:?}",
+                location(event.source.as_ref()),
+                optional(event.text_id),
+                node.scene,
+                node.speaker,
+                node.text
+            );
+        }
+        let cursor = director.cursor();
+        let event = cursor.checked_sub(1).and_then(|i| logger.events.get(i));
+        let _ = writeln!(
+            out,
+            "  timeline={cursor}/{} time_ms={now} event={} source={} gate={:?}",
+            logger.events.len(),
+            event.map_or("not_started", |e| e.kind.as_str()),
+            location(event.and_then(|e| e.source.as_ref())),
+            director.gate
+        );
+        if let Gate::Time {
+            until_ms,
+            interruptible,
+            ..
+        } = director.gate
+        {
+            let _ = writeln!(
+                out,
+                "  wait_remaining_ms={} interruptible={interruptible}",
+                until_ms.saturating_sub(now)
+            );
+        }
+        let _ = writeln!(
+            out,
+            "  dialogue_message={:?} complete={} hidden={} auto={} window={} opacity={:.3}",
+            director.state.message.as_deref().unwrap_or("none"),
+            self.complete(),
+            self.hidden,
+            self.automatic,
+            director.state.window.style,
+            director.state.window.opacity(now)
+        );
+        if self.view == View::Title {
+            let _ = writeln!(
+                out,
+                "  render title asset={} cg=none",
+                scene_asset(Scene::Hill)
+            );
+        } else {
+            let transition = director
+                .state
+                .transition
+                .as_ref()
+                .filter(|t| t.progress(now) < 1.);
+            let base = transition.map_or(director.state.resource.as_str(), |t| t.from.as_str());
+            let _ = writeln!(out, "  render base {}", resource(base));
+            if let Some(t) = transition {
+                let _ = writeln!(
+                    out,
+                    "  transition from=[{}] to=[{}] alpha={:.3} duration_ms={} elapsed_ms={} effect={} native_wipe={}",
+                    resource(&t.from),
+                    resource(&t.to),
+                    t.progress(now),
+                    t.duration_ms,
+                    now.saturating_sub(t.started_ms),
+                    optional(event.and_then(|e| e.effect_id)),
+                    optional(event.and_then(|e| e.engine_wipe_id))
+                );
+            }
+            let mut layers = Vec::new();
+            for active in &director.state.psc {
+                if let Some(group) = director.psc_definition(active.index) {
+                    for layer in &group.layers {
+                        layers.push((active, layer));
+                    }
+                }
+            }
+            layers.sort_by_key(|(_, layer)| layer.object_offset);
+            for (active, layer) in layers {
+                let elapsed = now.saturating_sub(active.started_ms);
+                let meta = logger.layers.get(&(active.index, layer.object_offset));
+                if let Some(frame) =
+                    self.animations
+                        .sample(&layer.animation, layer.start_set, elapsed)
+                {
+                    let _ = writeln!(
+                        out,
+                        "  layer psc={} object={} resource={} binding={} gan={} set={} pattern={} elapsed_ms={} drawn={} xy_original=({},{}) tr={} z={} blend={} source={}",
+                        active.index,
+                        optional(meta.map(|m| m.object_number)),
+                        layer.resource,
+                        layer_binding(&layer.resource),
+                        layer.animation,
+                        layer.start_set,
+                        frame.pattern,
+                        elapsed,
+                        layer.visible && frame.pattern >= 0 && frame.tr_byte > 0,
+                        layer.position[0] + frame.x,
+                        layer.position[1] + frame.y,
+                        frame.tr_byte,
+                        frame.z,
+                        layer.blend_id,
+                        location(meta.and_then(|m| m.source_fields.get("resource")))
+                    );
+                } else {
+                    let _ = writeln!(
+                        out,
+                        "  layer psc={} resource={} gan={} set={} status=missing_animation_or_set",
+                        active.index, layer.resource, layer.animation, layer.start_set
+                    );
+                }
+            }
+        }
+        let _ = writeln!(
+            out,
+            "  audio device={} score_bgm={:?} score_gain={:.3}",
+            if self.audio.available() {
+                "available"
+            } else {
+                "unavailable"
+            },
+            director.state.music.resource.as_deref().unwrap_or("none"),
+            director.state.music.gain(now)
+        );
+        let tracks = self.audio.diagnostics();
+        for channel in ["bgm", "voice", "ambience"] {
+            if let Some(track) = tracks.iter().find(|t| t.channel == channel) {
+                let _ = write!(
+                    out,
+                    "  audio {channel} id={} asset={} original={} state={} position_ms={} volume={:.3}",
+                    track.id,
+                    track.asset,
+                    logger
+                        .audio_sources
+                        .get(&track.asset)
+                        .map_or("unknown", String::as_str),
+                    track.state,
+                    track.position_ms,
+                    track.volume
+                );
+                if channel == "voice" {
+                    if let Some(meta) = logger
+                        .voices
+                        .get(track.id)
+                        .and_then(|i| logger.events.get(*i))
+                    {
+                        let _ = write!(
+                            out,
+                            " voice_id={} actor={} source={}",
+                            meta.voice_id.as_deref().unwrap_or("unknown"),
+                            optional(meta.actor_code),
+                            location(meta.source.as_ref())
+                        );
+                    }
+                }
+                out.push('\n');
+            } else {
+                let _ = writeln!(out, "  audio {channel}=none");
+            }
+        }
+        let _ = writeln!(out, "  audio sfx=none");
+        if let Some((notice, _)) = &self.toast {
+            let _ = writeln!(out, "  notice={notice:?}");
+        }
+        out.push('\n');
+        out
+    }
+}
+
+fn location(source: Option<&Location>) -> String {
+    source.map_or_else(|| "none".into(), Location::label)
+}
+fn optional<T: std::fmt::Display>(value: Option<T>) -> String {
+    value.map_or_else(|| "none".into(), |v| v.to_string())
+}
+fn resource(name: &str) -> String {
+    format!(
+        "resource={name} scene={:?} cg={} asset={}",
+        resource_scene(name),
+        if name.to_ascii_uppercase().starts_with("FG") {
+            name
+        } else {
+            "none"
+        },
+        scene_asset(resource_scene(name))
+    )
+}
+fn scene_asset(scene: Scene) -> &'static str {
+    match scene {
+        Scene::Black => "procedural:black",
+        Scene::White => "procedural:white",
+        Scene::Hill => "assets/art/hill.png",
+        Scene::Snow => "assets/art/opening-v3/snow.png",
+        Scene::Road => "assets/art/opening-v3/road.png",
+        Scene::Gate => "assets/art/opening-v3/gate.png",
+        Scene::Sky => "assets/art/opening-v3/sky.png",
+        Scene::NagisaA => "assets/art/opening-v3/nagisa-a.png",
+        Scene::NagisaB => "assets/art/opening-v3/nagisa-b.png",
+        Scene::NagisaC => "assets/art/opening-v3/nagisa-c.png",
+        Scene::NagisaD => "assets/art/opening-v3/nagisa-d.png",
+    }
+}
+fn layer_binding(name: &str) -> &'static str {
+    match name.to_ascii_uppercase().as_str() {
+        "SPSCKEY00" => scene_asset(Scene::Sky),
+        "SPSCKEY20" => "procedural:sun_glow",
+        "SPSCKEY30" => "procedural:lens_ring",
+        "SPSCKEY10" => "text:presented_by_key",
+        r if r.starts_with("SPSCLT") => "procedural:glint",
+        r if r.starts_with("SPSCLN") => "procedural:credit_line",
+        _ => "text:credits",
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[derive(Default)]
+    struct Capture {
+        bytes: Vec<u8>,
+        flushed: bool,
+    }
+    impl Write for Capture {
+        fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
+            self.bytes.extend_from_slice(bytes);
+            Ok(bytes.len())
+        }
+        fn flush(&mut self) -> std::io::Result<()> {
+            self.flushed = true;
+            Ok(())
+        }
+    }
+    fn ui() -> Ui {
+        Ui::new(std::env::temp_dir().join("clannad-click-diagnostics-tests")).unwrap()
+    }
+
+    #[test]
+    fn click_reveals_text_and_reports_actual_cg_voice_sources_and_blank_line() {
+        let mut ui = ui();
+        ui.perform(Action::Jump("hill.00360".into()));
+        ui.reveal_all = false;
+        let mut output = Capture::default();
+        ui.mouse_released_into(MouseButton::Left, &mut output);
+        let text = String::from_utf8(output.bytes).unwrap();
+        assert_eq!(ui.engine.node().id, "hill.00360");
+        assert!(ui.reveal_all && output.flushed);
+        assert_eq!(text.matches("[CLICK #").count(), 1);
+        assert!(text.contains("cg=FGNG01A") && text.contains("assets/art/opening-v3/nagisa-a.png"));
+        assert!(text.contains("seen0414.ss:") && text.contains("text_id=360"));
+        assert!(text.contains("voice_id=041400020") && text.contains("assets/audio/voice-020.ogg"));
+        assert!(text.contains("result=text_revealed"));
+        assert!(text.contains("original=koe/z0414.ovk state=unavailable"));
+        assert!(text.ends_with("\n\n") && !text.ends_with("\n\n\n"));
+    }
+    #[test]
+    fn scene_wait_reports_live_event_rather_than_future_node_picture() {
+        let mut ui = ui();
+        ui.perform(Action::Start(false));
+        let before = ui.director.snapshot();
+        let mut output = Vec::new();
+        ui.mouse_released_into(MouseButton::Middle, &mut output);
+        let text = String::from_utf8(output).unwrap();
+        assert!(text.contains("event=scene source=seen6900.ss:13"));
+        assert!(text.contains("asset=procedural:white") && text.contains("duration_ms=2000"));
+        assert!(!text.contains("assets/art/opening-v3/snow.png"));
+        assert_eq!(ui.director.snapshot(), before);
+    }
+    #[test]
+    fn sky_reports_psc_bindings_and_both_mouse_buttons_log_once_without_frame_spam() {
+        let mut ui = ui();
+        ui.perform(Action::Jump("hill.sigh".into()));
+        let before = ui.director.snapshot();
+        let mut output = Vec::new();
+        ui.mouse_released_into(MouseButton::Right, &mut output);
+        let text = String::from_utf8(output).unwrap();
+        assert_eq!(ui.view, View::Pause);
+        assert!(text.contains("resource=SPSCKEY00 binding=assets/art/opening-v3/sky.png"));
+        assert!(text.contains("gan=SPSCKEY00") && !text.contains("BG080"));
+        assert_eq!(ui.director.snapshot(), before);
+        ui.update();
+        assert_eq!(ui.diagnostics.sequence, 1);
+        let mut output = Vec::new();
+        ui.mouse_released_into(MouseButton::Right, &mut output);
+        assert_eq!(ui.view, View::Play);
+        assert!(String::from_utf8(output).unwrap().starts_with("[CLICK #2]"));
+    }
+    #[test]
+    fn title_and_ignored_buttons_report_rendered_title_not_selected_story_background() {
+        let mut ui = ui();
+        let mut output = Vec::new();
+        ui.mouse_released_into(MouseButton::Middle, &mut output);
+        let text = String::from_utf8(output).unwrap();
+        assert!(
+            text.contains("action=none")
+                && text.contains("render title asset=assets/art/hill.png cg=none")
+        );
+        assert!(text.contains("audio bgm=none") && text.contains("audio voice=none"));
+        assert!(!text.contains("assets/art/opening-v3/snow.png"));
+    }
+    #[test]
+    fn narration_does_not_report_a_stopped_previous_voice() {
+        let mut ui = ui();
+        ui.perform(Action::Jump("hill.sigh".into()));
+        ui.perform(Action::Jump("hill.girl".into()));
+        let mut output = Vec::new();
+        ui.mouse_released_into(MouseButton::Middle, &mut output);
+        let text = String::from_utf8(output).unwrap();
+        assert!(text.contains("audio voice=none"));
+        assert!(!text.contains("voice_id=041400000"));
+    }
+    #[test]
+    fn missing_gan_is_reported_instead_of_silently_omitting_the_layer() {
+        let mut ui = ui();
+        ui.perform(Action::Jump("hill.sigh".into()));
+        ui.animations.animations.remove("spsckey00");
+        let mut output = Vec::new();
+        ui.mouse_released_into(MouseButton::Middle, &mut output);
+        let text = String::from_utf8(output).unwrap();
+        assert!(
+            text.contains("resource=SPSCKEY00 gan=SPSCKEY00 set=0 status=missing_animation_or_set")
+        );
+    }
+}
