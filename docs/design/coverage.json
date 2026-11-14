@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "integrity_ok": true,
   "full_faithfulness_ready": false,
   "scripts": {
@@ -26,6 +26,115 @@
       "resource_references": 173833,
       "diagnostics": 5
     },
+    "original_engine_profile": "unknown",
+    "effective_compiler_status": {
+      "preprocessor_definitions": 11,
+      "typed_ast": 228
+    },
+    "effective_counts": {
+      "lines": 314390,
+      "bytes": 11498163,
+      "labels": 1033,
+      "definitions": 1985,
+      "raw_calls": 311101,
+      "expanded_calls": 704913,
+      "expanded_control_flow": 311878,
+      "resource_references": 173833,
+      "diagnostics": 4
+    },
+    "compatibility_adapters": [
+      {
+        "file": "_system_language.ss",
+        "id": "profile0-keylist-clear-next-v1",
+        "base_const_profile": 0,
+        "aliases": [
+          {
+            "source_name": "clear",
+            "original_profile_name": "__clear",
+            "parent_form": "keylist",
+            "parent_form_code": 1511,
+            "element_type": 1,
+            "element_code": 3,
+            "owner": 0,
+            "group": 0,
+            "return_form": "void",
+            "return_form_code": 0,
+            "argument_signature_encoded": "0:;",
+            "argument_list_id": 0,
+            "argument_count": 0,
+            "matching_profiles": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "tuple": [
+              1,
+              "keylist",
+              "void",
+              "clear",
+              0,
+              0,
+              3,
+              "0:;"
+            ]
+          },
+          {
+            "source_name": "next",
+            "original_profile_name": "__next",
+            "parent_form": "keylist",
+            "parent_form_code": 1511,
+            "element_type": 1,
+            "element_code": 5,
+            "owner": 0,
+            "group": 0,
+            "return_form": "void",
+            "return_form_code": 0,
+            "argument_signature_encoded": "0:;",
+            "argument_list_id": 0,
+            "argument_count": 0,
+            "matching_profiles": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "tuple": [
+              1,
+              "keylist",
+              "void",
+              "next",
+              0,
+              0,
+              5,
+              "0:;"
+            ]
+          }
+        ],
+        "engine_profile": "unknown",
+        "scope": "Only keylist clear/next source-name aliases; all other profile constants and original source bytes are preserved.",
+        "table_before_sha256": "7e2d64e65c6bb2682f2c4703ef1f109825166d213e460f69dec1ee44e0e0e2d3",
+        "table_after_sha256": "ccc2933fe3b2efe48a049558f94b6f1a6cec6b441f474925d52fd78423dda8a4",
+        "added_element_count": 2,
+        "form_table_sha256": "b45505b9694e67485935c570bad2bedffb8365aebafe79fb914c42aef29db251",
+        "evidence_path": "reference/verification/compiler-compat/report.json",
+        "evidence_sha256": "554a6b00d4c6f1a71e7ac5832c9dd1bf3bd296286de3628936dbc2233df3d781",
+        "tool_path": "tools/resolve_compiler_compat.py",
+        "tool_sha256": "69ce9d723b7200bb8b83b91812f652b28cc834d65e54fb6113b3e2c27c68c565",
+        "affected_source_files": [
+          "_system_language.ss"
+        ],
+        "unadapted_frontend_sha256": "6f62ce4cafb9db65534ebca196e3adfbff12f18b28205151e2210ba28c3bc3de"
+      }
+    ],
     "failed_frontends": [
       {
         "file": "_system_language.ss",
@@ -105,7 +214,7 @@
         "message": "TNMSERR_MA_ELEMENT_UNKNOWN (keylist.clear)"
       }
     ],
-    "bound_element_bindings": 605
+    "bound_element_bindings": 613
   },
   "text": {
     "localization_tables": 23,
@@ -153,20 +262,28 @@
   },
   "verification_plan": {
     "source": "docs/design/verification-plan.md",
-    "sha256": "0e80a7061c3b88d54bea109783b920b5731bfe935fb4c2d2700565fbcaa7db73",
+    "sha256": "924ac1e4475349feffcaaabc032ad0921bb5c76214d290eb4ad1111f80794d30",
     "planned_cases": 44,
     "runtime_results_collected_by_this_tool": false
   },
+  "resolved_evidence": {
+    "reference/verification/compiler-compat/report.json": "554a6b00d4c6f1a71e7ac5832c9dd1bf3bd296286de3628936dbc2233df3d781",
+    "reference/model/tone-curves.json": "a8c8677e38b6c6452252ab3997edca93649dc2328850ba92bf97df8783669f16",
+    "reference/model/audio-semantics.json": "c2e8d89d45125a0b822389d8c55613fe4f65a24bd1747c5c490e2ce458cd3eb3",
+    "reference/model/audio-runtime-verification.json": "abe7ed52957139cd1d61d310dd576aee11b29b226f10b56e7f75449f33527fdd",
+    "reference/model/property-events-native.json": "8e36005c2db4d94542633ec1ce1d819287c1ffe63d2f3a220ef0246e22f72d0c",
+    "reference/model/system-routes.json": "97872a10e18561f4d4d89c3ab562d18e8edd4a87bcfff08ac1baff4ddbd0b334",
+    "reference/model/native-probes.json": "115bfa51b9d0b807b765d64146a36803bf502c569a9ad660b0892baa81c38a20"
+  },
   "pending_gates": [
-    "Compiler profile compatibility and the one unbound source file",
-    "Dynamic control-flow and state-dependent resource evaluation",
+    "Dynamic control-flow and state-dependent resource evaluation in the full remake VM",
     "Full engine command semantics, including async property events and non-crossfade wipes",
-    "TCC decoding, weather attribution and exact compositing",
-    "Audio loop units, input priority, persistence and rollback merge rules",
+    "GPU tone-curve sampling precision, weather attribution and exact compositing",
+    "Input priority, broader persistence and rollback merge rules, and audio edge cases",
     "Original-engine observation cases in docs/design/verification-plan.md",
     "16:9 per-resource adaptation specifications and full runtime VM implementation"
   ],
-  "source_model_fingerprint": "7d3015c2acd2a393c5648d6a53d6585a465dab9d4433bb2944d68786c528c4d8",
+  "source_model_fingerprint": "5871622c25171f4d836c13962a9ef5c63b0ec951aeb24601cf2478db639724d8",
   "resources": {
     "counts": {
       "g00": 2367,
@@ -198,10 +315,10 @@
       "expected_counts_match": true,
       "source_hashes_match": true,
       "content_mode": "full_rehash_and_png_validation",
-      "computed_hashes_this_run": 54373,
+      "computed_hashes_this_run": 54377,
       "voice_payloads_byte_identical_to_ovk": 42729,
       "note": "Voice table IDs and archive bounds are verified in both modes. Strict mode also compares every OGG payload to its original OVK entry.",
-      "semantic_sha256": "ca0587a1132864f0d1fb5d0f45c5b8473240340631756db114b2db191a1dfd46",
+      "semantic_sha256": "5de25c40c737e53a3a8d298fc0fc48893a1834031548c26af8dfb89ed38a5180",
       "semantic_digest_keys": [
         "source_package",
         "counts",

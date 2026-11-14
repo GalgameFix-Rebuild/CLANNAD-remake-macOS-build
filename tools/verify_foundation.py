@@ -67,6 +67,9 @@ def check_foundation():
     require(scripts['source_files'] == len(source_files), 'Script source count is stale.')
     require(scripts['source_extensions'] == {'.ss': 228, '.inc': 11}, 'Unexpected source extension counts.')
     statuses = Counter()
+    effective_statuses = Counter()
+    effective_call_count = 0
+    compatibility_adapters = []
     message_count = 0
     voice_count = 0
     noncall_parameter_references = Counter()
@@ -94,6 +97,24 @@ def check_foundation():
                                      'diagnostics': frontend['diagnostics'],
                                      'unbound_elements': len(frontend.get('unbound_elements', [])),
                                      'compatibility_probe': frontend.get('profile_compatibility_probe')})
+        effective = model.get('adapted_compiler', frontend)
+        effective_statuses[effective['status']] += 1
+        effective_call_count += len(effective['calls'])
+        require(effective['status'] == row.get('effective_compiler_status', status),
+                f'Effective compiler status mismatch: {filename}')
+        if 'adapted_compiler' in model:
+            adapter = effective['compatibility_adapter']
+            require(sha(BASE/adapter['evidence_path']) == adapter['evidence_sha256'],
+                    f'Compatibility evidence identity mismatch: {filename}')
+            require(sha(BASE/adapter['tool_path']) == adapter['tool_sha256'],
+                    f'Compatibility tool identity mismatch: {filename}')
+            primary_sha = hashlib.sha256(json.dumps(frontend, sort_keys=True, ensure_ascii=False,
+                                                    separators=(',', ':')).encode('utf-8')).hexdigest()
+            require(primary_sha == adapter['unadapted_frontend_sha256'],
+                    f'Unadapted compiler audit changed: {filename}')
+            require(adapter['engine_profile'] == 'unknown' and adapter['added_element_count'] == 2,
+                    f'Compatibility adapter exceeds the reviewed scope: {filename}')
+            compatibility_adapters.append({'file': filename, **adapter})
         raw_message_sites = Counter((c['source']['line'], c['source']['column'])
                                     for c in model['raw_source_structure']['calls']
                                     if c['canonical_callee'].replace('＠', '@') == '@mes'
@@ -122,7 +143,7 @@ def check_foundation():
                         missing_texts.append({'source': site, 'text_id': identifier})
             elif name == '@koe':
                 voice_count += 1
-        for call in frontend['calls']:
+        for call in effective['calls']:
             # Includes property/index references as well as commands. Counting
             # them as executed instructions would overstate semantic coverage.
             binding = call.get('binding') or []
@@ -142,6 +163,10 @@ def check_foundation():
         if file_index % 60 == 0 or file_index == len(source_rows):
             print(f'Cross-checked script models: {file_index}/{len(source_rows)}', flush=True)
     require(dict(statuses) == scripts['compiler_status'], 'Compiler status totals are stale.')
+    require(dict(effective_statuses) == scripts.get('effective_compiler_status', scripts['compiler_status']),
+            'Effective compiler status totals are stale.')
+    require(effective_call_count == scripts.get('effective_counts', scripts['counts'])['expanded_calls'],
+            'Effective bound element totals are stale.')
     require(not missing_texts, f'{len(missing_texts)} literal @mes IDs are absent from localization.')
     reference_statuses = Counter(row['status'] for row in references['references'])
     require(dict(reference_statuses) == references['counts'] == scripts['reference_status_counts'],
@@ -183,6 +208,31 @@ def check_foundation():
         if path.suffix in ('.ss', '.inc'):
             require(path.name in source_rows and identity['sha256'] == source_rows[path.name]['sha256'],
                     f'Resource/script source identity mismatch: {document}')
+    for item in resource['resources'].values():
+        semantics = item.get('structured_decode') if item['kind'] == 'tcc' else item.get('audio_semantics')
+        if semantics:
+            for kind in ('model', 'tool'):
+                ref = semantics[kind]
+                require(sha(BASE/ref['path']) == ref['sha256'], f'Structured resource {kind} is stale: {item["id"]}')
+    compiler_evidence = read(BASE/'reference/verification/compiler-compat/report.json')
+    require(compiler_evidence['normalized_comparisons']['scene_count'] == 228 and
+            compiler_evidence['normalized_comparisons']['status_counts'] == {'same': 228},
+            'Official/source compiler payload correspondence is incomplete.')
+    native_evidence = read(MODEL/'native-probes.json')
+    require(native_evidence['all_observation_checks_passed'] and not native_evidence['full_original_runtime_parity'],
+            'Native fixture checks failed or overstate their scope.')
+    require(sha(BASE/'tools/verify_native_probes.py') == native_evidence['tool_sha256'],
+            'Native observation verification tool changed.')
+    for entry in native_evidence['entries']:
+        if entry.get('manifest'):
+            manifest = BASE/entry['manifest']
+            require(sha(manifest) == entry['manifest_sha256'], 'Native fixture manifest changed.')
+            require(sha(manifest.parent/'result.json') == entry['result_sha256'], 'Native fixture result changed.')
+    audio_evidence = read(MODEL/'audio-runtime-verification.json')
+    require(audio_evidence['runtime_verified_for_tested_ranges'] and not audio_evidence['full_audio_runtime_parity'],
+            'Audio fixture verification failed or overstates its scope.')
+    require(sha(BASE/audio_evidence['tool']['path']) == audio_evidence['tool']['sha256'],
+            'Audio observation verification tool changed.')
 
     gan_counts = {'animation_count': len(animations['animations']),
                   'set_count': sum(len(a['sets']) for a in animations['animations'].values()),
@@ -222,14 +272,15 @@ def check_foundation():
     save(MODEL/'bound-element-inventory.json', {
         'version': 1, 'scope': 'Static typed compiler element observations across all sources; no original engine execution.',
         'profile': scripts['const_profile'], 'binding_count': len(instructions),
-        'all_sources_fully_bound': not failed_frontends,
-        'unbound_files': [f['file'] for f in failed_frontends],
+        'all_sources_fully_bound': all(s in ('typed_ast', 'preprocessor_definitions') for s in effective_statuses),
+        'unadapted_files_with_diagnostics': [f['file'] for f in failed_frontends],
+        'compatibility_adapters': compatibility_adapters,
         'elements': sorted(instructions.values(), key=lambda e: (str(e['parent_form']), e['name'], str(e['binding'])))})
     save(MODEL/'verification-case-index.json', {'version': 1, 'source': str(plan_path.relative_to(BASE)),
         'source_sha256': sha(plan_path), 'cases': cases,
         'boundary': 'Index of planned specifications only; this tool does not collect original-engine observations or certify their completion.'})
     report = {
-        'schema_version': 1,
+        'schema_version': 2,
         'integrity_ok': not errors,
         'full_faithfulness_ready': False,
         'status_meanings': {
@@ -238,6 +289,10 @@ def check_foundation():
         'scripts': {'source_files': len(source_files), 'source_extensions': scripts['source_extensions'],
                     'compiler_version': scripts['compiler_version'], 'const_profile': scripts['const_profile'],
                     'compiler_status': dict(statuses), 'counts': scripts['counts'],
+                    'original_engine_profile': 'unknown',
+                    'effective_compiler_status': dict(effective_statuses),
+                    'effective_counts': scripts.get('effective_counts', scripts['counts']),
+                    'compatibility_adapters': compatibility_adapters,
                     'failed_frontends': failed_frontends, 'transfer_observations': dict(reference_statuses),
                     'diagnostics': script_diagnostics['diagnostics'], 'bound_element_bindings': len(instructions)},
         'text': {'localization_tables': len(tables), 'global_id_entries': len(texts),
@@ -258,11 +313,14 @@ def check_foundation():
                            'original_runtime_comparison_complete': False},
         'verification_plan': {'source': str(plan_path.relative_to(BASE)), 'sha256': sha(plan_path),
                               'planned_cases': len(cases), 'runtime_results_collected_by_this_tool': False},
-        'pending_gates': ['Compiler profile compatibility and the one unbound source file',
-                          'Dynamic control-flow and state-dependent resource evaluation',
+        'resolved_evidence': {str(p.relative_to(BASE)): sha(p) for p in [
+            BASE/'reference/verification/compiler-compat/report.json', MODEL/'tone-curves.json',
+            MODEL/'audio-semantics.json', MODEL/'audio-runtime-verification.json', MODEL/'property-events-native.json',
+            MODEL/'system-routes.json', MODEL/'native-probes.json']},
+        'pending_gates': ['Dynamic control-flow and state-dependent resource evaluation in the full remake VM',
                           'Full engine command semantics, including async property events and non-crossfade wipes',
-                          'TCC decoding, weather attribution and exact compositing',
-                          'Audio loop units, input priority, persistence and rollback merge rules',
+                          'GPU tone-curve sampling precision, weather attribution and exact compositing',
+                          'Input priority, broader persistence and rollback merge rules, and audio edge cases',
                           'Original-engine observation cases in docs/design/verification-plan.md',
                           '16:9 per-resource adaptation specifications and full runtime VM implementation'],
         'source_model_fingerprint': hashlib.sha256(json.dumps(model_rows, sort_keys=True).encode('utf-8')).hexdigest(),
@@ -281,7 +339,7 @@ def main():
     save(MODEL/'foundation-status.json', report)
     if args.write_baseline and report['integrity_ok']:
         baseline = {k: report[k] for k in ('schema_version', 'integrity_ok', 'full_faithfulness_ready',
-                    'scripts', 'text', 'gan', 'opening_sample', 'verification_plan', 'pending_gates', 'source_model_fingerprint')}
+                    'scripts', 'text', 'gan', 'opening_sample', 'verification_plan', 'resolved_evidence', 'pending_gates', 'source_model_fingerprint')}
         baseline['resources'] = {k: report['resources'][k] for k in ('counts', 'reference_resolution_counts',
                                   'missing_literals', 'dynamic_expressions')}
         baseline['resources']['verification'] = report['resources']['verification']

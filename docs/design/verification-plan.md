@@ -1,10 +1,10 @@
 # 原生语义验证计划
 
-版本：1；建立日期：2026-11-14。依据：[原系统审计](original-engine.md)、[重制设计基准](reconstruction.md)。本文件只设计后续验证，不运行原游戏，不将静态参数、命令名称、解析器profile或设计建议写成已观测行为。
+版本：1；建立日期：2026-11-14。依据：[原系统审计](original-engine.md)、[重制设计基准](reconstruction.md)。本文件定义验证规格；原引擎实验由独立探针执行并关联账本，不将静态参数、命令名称、解析器profile或设计建议写成已观测行为。
 
 ## 状态、优先级与完成规则
 
-稳定用例ID使用 `VE-领域-三位编号`，后续不复用、不因更换fixture或优先级而改名。每个ID可有多个 `variant`，variant保存明确参数，不以“同类已测”代替覆盖。下列全部用例的当前状态均为 **designed**，原版运行结果与重制验收结果均为空。
+稳定用例ID使用 `VE-领域-三位编号`，后续不复用、不因更换fixture或优先级而改名。每个ID可有多个 `variant`，variant保存明确参数，不以“同类已测”代替覆盖。本文件保留完整验证规格；各子项的实际进展见 [问题处理账本](resolution-status.md)。已有有限T/H证据的variant单独验收，其余维持designed，重制实现验收仍未完成。
 
 | 优先级 | 含义 | 放行条件 |
 | --- | --- | --- |
@@ -16,7 +16,7 @@
 
 `captured` 仅表示原版样本已取得；`specified` 需要结论、适用范围、原始证据、反例/误差以及对源码矛盾的裁决；`implementation_checked` 另需在重制验证模式重放并比较。记录经独立复核后即可验收，不要求重复运行没有差异的全部样本。任何新重绘素材的审美验收不计入原生语义验收。
 
-本次计划对应的静态模型基线见`reference/model/foundation-status.json`：239文件、314,390行，227 typed_ast、11 inc定义、1 syntax_ast_unbound；1778条raw/expanded迁移引用观察均resolved，不能作为唯一运行调用数。资源另有14个缺失静态名称和166个动态表达式，不能混成“所有引用已完全解析”。精确来源指纹见[覆盖快照](coverage.json)的`source_model_fingerprint`字段；`integrity_ok=true`、`full_faithfulness_ready=false`、开场`original_runtime_comparison_complete=false`。这些静态通过项不改变本文件各用例的designed状态。
+本次计划对应的静态模型基线见`reference/model/foundation-status.json`：239文件、314,390行，227 typed_ast、11 inc定义、1 syntax_ast_unbound；1778条raw/expanded迁移引用观察均resolved，不能作为唯一运行调用数。资源另有14个缺失静态名称和166个动态表达式，不能混成“所有引用已完全解析”。精确来源指纹见[覆盖快照](coverage.json)的`source_model_fingerprint`字段；`integrity_ok=true`、`full_faithfulness_ready=false`、开场`original_runtime_comparison_complete=false`。新增证据包括双名adapter后的228SS有效绑定、全228场景DAT对应检查，以及原引擎H实验；具体范围以账本为准，不能将局部variant升级为整项完成。
 
 ## 通用执行协议
 
@@ -383,4 +383,4 @@
 3. P1按全量引用图选择最早依赖场景：特殊wipe、震动、环境、movie、鉴赏seek、窗口/语言/排版；未证明正式使用的variant先做T可达性而非盲跑。
 4. 静态矛盾由对应ID闭环：profile→BUILD-001，源码/compiled/模板→BUILD-002，loadload→CFG-001，重复配置/空hook/sp-es→CFG-002，初始化/监视→CFG-003，actionSpeed形参与实读→TIME-003，5592/5608→GFX-007，max/base→CFG-003，三循环四槽→TEXT-003，open/close暂存覆盖→TEXT-005，成就21/22→SAVE-005。
 
-全量引用索引如发现新native调用、不同option组合、不同银行保存策略或矛盾，新增variant或新增ID，不能把新情况塞进已通过的旧case而保留通过状态。覆盖账本应同时给出：case/variant状态、静态使用点数量、已绑定N fixture、H探针范围、未知项和依赖阻塞。当前本计划全部44个ID均为designed，运行覆盖为0；这不影响已有静态证据的有效性，也不表示原生算法已经恢复。
+全量引用索引如发现新native调用、不同option组合、不同银行保存策略或矛盾，新增variant或新增ID，不能把新情况塞进已通过的旧case而保留通过状态。覆盖账本应同时给出：case/variant状态、静态使用点数量、已绑定N fixture、H探针范围、未知项和依赖阻塞。本计划保留44个大用例；部分variant已有T/H证据，运行覆盖不再为0。实际已确定与剩余项见问题处理账本，原版自然路径和重制实现验收仍分别保留。

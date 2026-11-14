@@ -598,6 +598,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--self-test', action='store_true')
     parser.add_argument('--reuse-frontend', action='store_true', help='Reuse ASTs only after validating every source hash against the completed catalog.')
+    parser.add_argument('--compiler-compat', action='store_true', help='After preserving the primary audit, add the separately evidenced two-name compatibility frontend.')
     parser.add_argument('--probe-profile', type=int)
     parser.add_argument('--probe-file')
     args = parser.parse_args()
@@ -788,6 +789,9 @@ def main():
                ], 'elapsed_seconds': round(time.monotonic()-started, 2)}
     write_json(MODEL/'script-catalog.json', catalog, True)
     print(json.dumps({key: catalog[key] for key in ['source_files', 'compiler_status', 'counts', 'reference_status_counts', 'elapsed_seconds']}, ensure_ascii=False, indent=2))
+    if args.compiler_compat:
+        from resolve_compiler_compat import apply_catalog_adapter
+        apply_catalog_adapter()
 
 
 if __name__ == '__main__':

@@ -428,7 +428,7 @@ class Catalogue:
                 warnings=decoded['warnings'])
         self.add('tcc', 'tcdata', source=self.file(SOURCE/'dat/tcdata.tcc'),
                  preserved_binary=self.file(ROOT/'config/support/tcdata.tcc'),
-                 status='opaque_binary_preserved', limitation='Tone-curve data semantics have not been decoded.')
+                 status='preserved_binary_awaiting_structured_model_link')
         self.add('config', 'GameexeZH', source=self.file(SOURCE/'GameexeZH.dat'),
                  export=self.file(ROOT/'config/Gameexe.ini'), status='decoded_ini')
         for path in sorted((SOURCE/'dat').iterdir()):
@@ -597,6 +597,92 @@ class Catalogue:
         for entry in cgm.get('records', []):
             self.reference(cgm['source']['path'], entry['index']+1, 1, entry['image'],
                            'cgm_collection_record', 'g00', location_unit='record_index_plus_one')
+        self.link_semantic_models()
+
+    def link_semantic_models(self):
+        """One-way provenance: this catalogue references child semantic models.
+
+        The child models never receive a catalogue hash. Their independent
+        source, generator and data identities must agree before attachment.
+        Runtime observations belong to the separate verification ledger.
+        """
+        tone_path = MODEL/'tone-curves.json'
+        tone = load(tone_path)
+        tcc = self.resources['tcc:tcdata']
+        tone_source = tcc['source']['sha256']
+        verification = tone['verification']
+        if (tone['source']['sha256'] != tone_source or
+                tone['original_source']['sha256'] != tone_source or
+                verification['encoded_sha256'] != tone_source or
+                not all(verification[key] for key in ('all_source_bytes_round_trip',
+                    'source_offset_bounds_and_overlap_checked', 'all_1000_slots_checked',
+                    'siglus_ssu_all_fields_cross_check', 'official_copy_byte_identical')) or
+                len(tone['records']) != tone['header']['count']):
+            raise ValueError('TCC structured model source or verification differs from inventory')
+        tone_tool = self.file(BASE/tone['generator']['path'], tone['generator']['sha256'])
+        if tone_tool['sha256'] != tone['generator']['sha256']:
+            raise ValueError('TCC structured model generator has changed')
+        tcc.update(status='structured_decode',
+            structured_decode=dict(model=self.file(tone_path), tool=tone_tool,
+                source_sha256=tone_source, round_trip_sha256=verification['encoded_sha256'],
+                curve_count=len(tone['records']), curve_ids=[r['index'] for r in tone['records']],
+                decoded_fields=['1000-slot offset table', 'record type and payload size',
+                    '14 preserved signed subheader words', 'all 256-entry RGB lookup tables'],
+                native_static_evidence=tone['engine_evidence']['source'],
+                semantic_boundary=tone['semantic_boundary'],
+                runtime_pixel_verified=False),
+            limitation='Curve bytes and RGB upload order are recovered. Effective GPU sampling, interpolation precision and full pixel equivalence remain unverified.')
+
+        audio_path = MODEL/'audio-semantics.json'
+        audio = load(audio_path)
+        contract = audio['semantic_contract']
+        if (contract['status'] != 'native_static_confirmed_for_this_build' or
+                audio['summary']['bgm_count'] != EXPECTED['bgm'] or
+                not all(audio['summary'][key] for key in ('all_headers_and_lengths_match',
+                    'all_fresh_decodes_match_reference_wav', 'all_ranges_valid'))):
+            raise ValueError('Audio semantic model lacks the complete static BGM contract')
+        audio_file = self.file(audio_path)
+        audio_tool = self.file(BASE/audio['tool']['path'], audio['tool']['sha256'])
+        config = self.file(ROOT/'config/Gameexe.ini', audio['config']['sha256'])
+        if audio_tool['sha256'] != audio['tool']['sha256'] or config['sha256'] != audio['config']['sha256']:
+            raise ValueError('Audio semantic model generator or configuration has changed')
+        linked = set()
+        for track in audio['tracks']:
+            identifiers, _, _ = self.resolve(track['resource_name'], 'bgm')
+            if len(identifiers) != 1 or identifiers[0] in linked:
+                raise ValueError(f'Audio track has ambiguous or repeated inventory binding: {track["resource_name"]}')
+            identifier = identifiers[0]
+            resource = self.resources[identifier]
+            original = resource['original_bgm_config']
+            values = [value.strip() for value in original['raw_values']]
+            expected_key = f'#BGM.{track["index"]:03d}'
+            raw = track['raw']
+            if (original['key'] != expected_key or len(values) != 5 or
+                    values[:2] != [track['logical_name'], track['resource_name']] or
+                    [int(value, 10) for value in values[2:]] != [raw['start'], raw['end'], raw['loop_restart']] or
+                    resource['source']['sha256'] != track['nwa']['sha256'] or
+                    not any(export['sha256'] == track['wav']['sha256'] for export in resource['exports']) or
+                    track['verification']['native_range_contract'] != contract['status']):
+                raise ValueError(f'Audio track differs from original configuration or inventory: {identifier}')
+            config_sites = [self.references[i] for i in resource['use_sites']
+                if self.references[i].get('config_key') == expected_key]
+            if len(config_sites) != 1 or config_sites[0]['line'] != track['source']['line']:
+                raise ValueError(f'Audio track configuration use site differs: {identifier}')
+            resource['audio_semantics'] = dict(model=audio_file, tool=audio_tool,
+                source_sha256=resource['source']['sha256'], config_sha256=config['sha256'],
+                track_index=track['index'], config_key=expected_key,
+                config_reference_id=config_sites[0]['id'], config_line=track['source']['line'],
+                status=contract['status'], static_loop_contract_recovered=True,
+                position_unit=contract['position_unit'], semantic_contract=contract,
+                effective=track['effective'], source_format=track['nwa']['header'],
+                static_verification=track['verification'], native_engine=dict(
+                    path=audio['native_engine']['path'], sha256=audio['native_engine']['sha256']),
+                runtime_verified=False)
+            original['note'] = ('Numeric fields are retained verbatim; audio_semantics links the recovered static '
+                                'sample-frame loop contract. Runtime loop behavior is not verified by this catalogue.')
+            linked.add(identifier)
+        if linked != {i for i, r in self.resources.items() if r['kind'] == 'bgm'}:
+            raise ValueError('Audio semantic model does not bind every BGM resource exactly once')
 
     def finish(self):
         counts = Counter(r['kind'] for r in self.resources.values())
@@ -623,8 +709,8 @@ class Catalogue:
                 'Missing literals identify absent packaged names, not proven reachable runtime failures; language/engine filename rewriting may intervene.',
                 'A GAN default image is not necessarily the image bound to a reused runtime object.',
                 'Resources without static uses may be selected dynamically; this is not an unused-resource deletion list.',
-                'TCC tone-curve binary is preserved but its curve semantics are not decoded.',
-                'BGM configuration numeric fields are retained verbatim; their units and exact looping semantics are not inferred.'
+                'All supplied TCC curve bytes and RGB upload order are decoded; effective GPU sampling precision, colour space and full pixel equivalence remain unverified.',
+                'All 51 BGM configuration rows link the recovered static sample-frame range/loop contract; original-engine audible loop behavior and runtime playback remain unverified here.'
             ])
         archive = load(ROOT/'scripts/extraction.json')
         catalogue = dict(version=1, scope='All supplied game resources and static source dependencies; no original code is executed.',
