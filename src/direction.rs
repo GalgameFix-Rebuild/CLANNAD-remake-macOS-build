@@ -1070,6 +1070,8 @@ mod tests {
                 }
                 assert_eq!(d.gate, Gate::Finished);
                 assert!(d.state.date.contains("4月15日"));
+                assert_eq!(d.state.flags.get("@日付曜日"), Some(&2));
+                assert_eq!(d.state.flags.get("@日付表示"), Some(&1));
                 assert_eq!(
                     d.state.flags.get("@オリジナルラップを歌った"),
                     if mask & 1 == 0 { Some(&1) } else { None }

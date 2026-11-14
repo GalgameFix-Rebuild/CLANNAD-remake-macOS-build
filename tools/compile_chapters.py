@@ -56,6 +56,10 @@ class Compiler:
             (BASE/f'reference/original/scripts/dialogue-zh/{s}.json').read_text())['dialogue']}
             for s in ['seen0414', 'seen0415', 'seen3415']}
         self.translations = {}
+        self.constants = {}
+        for _, text in cleaned_lines('_CL_forCLANNAD.inc'):
+            m=re.fullmatch(r'#DEFINE\s+([@＠]\S+)\s+(-?\d+)\s*',text,re.I)
+            if m:self.constants[m[1].replace('＠','@')]=int(m[2])
         for file in sorted((BASE/'reference/original/localization').glob('text*.csv')):
             with file.open(encoding='utf-8-sig') as handle:
                 for row in csv.reader(handle):
@@ -180,7 +184,8 @@ class Compiler:
             self.emit('wait',scene,line,duration_ms=400,interruptible=False)
         elif text=='@FULLQUAKE_STOP': self.emit('shake',scene,line,pattern=0)
         elif m := re.fullmatch(r'(@[^=]+)=(@[^=]+|\d+)',text):
-            self.emit('assign',scene,line,variable=m[1],value=value(m[2]))
+            raw=m[2].strip()
+            self.emit('assign',scene,line,variable=m[1],value=value(str(self.constants.get(raw,raw))))
         elif text.startswith(('@日付データ(','@SET_TITLE(')) or text=='@カレンダー':
             self.emit('unsupported',scene,line,classification='nonvisual_metadata',command=text,
                       reason='Savepoint/date database/window title metadata; no calendar animation in macro.')

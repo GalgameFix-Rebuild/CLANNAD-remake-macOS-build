@@ -2068,7 +2068,7 @@
       "kind": "assign",
       "variable": "@日付表示",
       "value": {
-        "variable": "@する"
+        "literal": 1
       },
       "source": {
         "file": "seen0414.ss",
@@ -5092,7 +5092,7 @@
       "kind": "assign",
       "variable": "@日付表示",
       "value": {
-        "variable": "@しない"
+        "literal": 0
       },
       "source": {
         "file": "seen0414.ss",
@@ -6287,7 +6287,7 @@
       "kind": "assign",
       "variable": "@編目",
       "value": {
-        "variable": "@学園編"
+        "literal": 0
       },
       "source": {
         "file": "seen0415.ss",
@@ -6320,7 +6320,7 @@
       "kind": "assign",
       "variable": "@日付曜日",
       "value": {
-        "variable": "@火曜日"
+        "literal": 2
       },
       "source": {
         "file": "seen0415.ss",
@@ -6331,7 +6331,7 @@
       "kind": "assign",
       "variable": "@日付表示",
       "value": {
-        "variable": "@する"
+        "literal": 1
       },
       "source": {
         "file": "seen0415.ss",
