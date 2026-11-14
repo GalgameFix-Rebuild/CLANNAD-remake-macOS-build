@@ -110,6 +110,9 @@ impl Ui {
         let before_hidden = self.hidden;
         let before_complete = self.complete();
         let action = match button {
+            MouseButton::Left if self.view == View::Title && !self.title.ready() => {
+                Some(Action::SkipTitle)
+            }
             MouseButton::Left => self
                 .buttons
                 .iter()
@@ -230,11 +233,18 @@ impl Ui {
             director.state.window.style,
             director.state.window.opacity(now)
         );
-        if self.view == View::Title {
+        if self.title_background() {
             let _ = writeln!(
                 out,
                 "  render title asset={} cg=none",
-                scene_asset(Scene::Hill)
+                crate::render::TITLE_BACKGROUND_ASSET
+            );
+            let _ = writeln!(
+                out,
+                "  title original=STT_BG00 wordmark=assets/branding/clannad-wordmark.png ruby=assets/branding/clannad-ruby.png elapsed_ms={} ready={} selected={} source=_system_title.ss:728",
+                self.title.elapsed_ms,
+                self.title.ready(),
+                self.title.selection
             );
         } else {
             let transition = director
@@ -313,7 +323,7 @@ impl Ui {
             director.state.music.gain(now)
         );
         let tracks = self.audio.diagnostics();
-        for channel in ["bgm", "voice", "ambience"] {
+        for channel in ["bgm", "voice", "ambience", "sfx"] {
             if let Some(track) = tracks.iter().find(|t| t.channel == channel) {
                 let _ = write!(
                     out,
@@ -348,7 +358,6 @@ impl Ui {
                 let _ = writeln!(out, "  audio {channel}=none");
             }
         }
-        let _ = writeln!(out, "  audio sfx=none");
         if let Some((notice, _)) = &self.toast {
             let _ = writeln!(out, "  notice={notice:?}");
         }
@@ -483,7 +492,7 @@ mod tests {
         let text = String::from_utf8(output).unwrap();
         assert!(
             text.contains("action=none")
-                && text.contains("render title asset=assets/art/hill.png cg=none")
+                && text.contains("render title asset=assets/art/title-v1/grove.png cg=none")
         );
         assert!(text.contains("audio bgm=none") && text.contains("audio voice=none"));
         assert!(!text.contains("assets/art/opening-v3/snow.png"));

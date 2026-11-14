@@ -19,7 +19,7 @@ def record(source,output,role):
        'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),
        'output':str(output.relative_to(BASE)),'sha256':hashlib.sha256(output.read_bytes()).hexdigest()})
 
-for code,name in [('BGM01','town.ogg'),('BGM02A','nagisa.ogg'),('BGM26A','fantasy.ogg')]:
+for code,name in [('BGM01','town.ogg'),('BGM02A','nagisa.ogg'),('BGM26A','fantasy.ogg'),('BGM30','title.ogg')]:
     src=ORIGINAL/'bgm'/f'{code}.nwa';decode(src,WORK)
     subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(WORK/f'{code}.wav'),'-c:a','libvorbis','-q:a','5',str(OUT/name)],check=True)
     record(src,OUT/name,'original music')
@@ -30,7 +30,7 @@ for entry in range(0,241,20):
     shutil.copy2(WORK/'voice'/f'z0414_{entry}.ogg',dst)
     record(src,dst,f'original Nagisa voice, entry {entry}')
 
-for code,name in [('SIZEN','nature.wav'),('FOOTSTEP','footstep.wav')]:
+for code,name in [('SIZEN','nature.wav'),('FOOTSTEP','footstep.wav'),('TRET','title-select.wav')]:
     src=ORIGINAL/'wav'/f'{code}.nwa';decode(src,WORK)
     shutil.copy2(WORK/f'{code}.wav',OUT/name)
     record(src,OUT/name,'original sound effect')

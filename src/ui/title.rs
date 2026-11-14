@@ -1,0 +1,315 @@
+//! Initial (locked) title menu, adapted from _system_title.ss to 16:9.
+use super::*;
+use winit::keyboard::{Key, NamedKey};
+
+pub(super) const INTRO_MS: u64 = 5200;
+const MENU_X: f32 = 850.;
+const MENU_Y: f32 = 307.;
+const MENU_STEP: f32 = 54.;
+const MENU_WIDTH: f32 = 326.;
+const MENU_HEIGHT: f32 = 46.;
+
+#[derive(Default)]
+pub(super) struct TitleState {
+    pub elapsed_ms: u64,
+    pub selection: usize,
+    pub pending: Option<(usize, u64)>,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn ui(label: &str) -> (Ui, PathBuf) {
+        let path =
+            std::env::temp_dir().join(format!("clannad-title-{label}-{}", std::process::id()));
+        (Ui::new(path.clone()).unwrap(), path)
+    }
+    #[test]
+    fn intro_skip_never_starts_story_and_selection_waits_for_departure() {
+        let (mut ui, _) = ui("intro");
+        let before = ui.director.snapshot();
+        ui.frame();
+        assert!(ui.buttons.is_empty());
+        ui.perform(Action::Advance);
+        assert_eq!(ui.view, View::Title);
+        assert!(ui.title.ready());
+        assert_eq!(ui.director.snapshot(), before);
+        ui.frame();
+        assert_eq!(ui.buttons.len(), 5);
+        ui.perform(Action::Advance);
+        assert_eq!(ui.view, View::Title);
+        assert!(ui.title.pending.is_some());
+        ui.perform(Action::TitleSelect(4)); // Repeated input cannot replace a queued action.
+        ui.tick_title(999);
+        assert_eq!(ui.view, View::Title);
+        ui.tick_title(1);
+        assert_eq!(ui.view, View::Play);
+    }
+    #[test]
+    fn keyboard_routes_initial_menu_and_return_preserves_story_clock() {
+        for (index, view) in [
+            (1, View::Load),
+            (2, View::Settings),
+            (3, View::Credits),
+            (4, View::QuitConfirm),
+        ] {
+            let (mut ui, _) = ui(&format!("route-{index}"));
+            let before = ui.director.snapshot();
+            for _ in 0..index {
+                ui.menu_key(&Key::Named(NamedKey::ArrowDown));
+            }
+            ui.menu_key(&Key::Named(NamedKey::Enter));
+            ui.tick_title(1000);
+            assert_eq!(ui.view, view);
+            assert!(ui.title_background());
+            assert_eq!(ui.director.snapshot(), before);
+            let frame = ui.frame();
+            if view == View::Credits {
+                assert!(
+                    frame
+                        .text
+                        .iter()
+                        .any(|t| t.value.contains("Sekai Project, Inc."))
+                );
+                assert!(!frame.text.iter().any(|t| t.value.contains("姓名设置")));
+            }
+            ui.escape();
+            assert_eq!(ui.view, View::Title);
+            assert!(ui.title.ready());
+            assert_eq!(ui.director.snapshot(), before);
+        }
+    }
+    #[test]
+    fn title_load_exposes_and_restores_the_quick_save() {
+        let (mut ui, path) = ui("quick-load");
+        ui.perform(Action::Jump("hill.question".into()));
+        let before = ui.director.snapshot();
+        ui.save(0);
+        ui.perform(Action::Open(View::Title));
+        ui.perform(Action::TitleSelect(1));
+        ui.tick_title(1000);
+        ui.frame();
+        assert!(
+            ui.buttons
+                .iter()
+                .any(|button| matches!(button.action, Action::Continue))
+        );
+        ui.perform(Action::Continue);
+        assert_eq!(ui.view, View::Play);
+        assert_eq!(ui.engine.node().id, "hill.question");
+        assert_eq!(ui.director.snapshot(), before);
+        std::fs::remove_dir_all(path).unwrap();
+    }
+}
+impl TitleState {
+    pub fn ready(&self) -> bool {
+        self.elapsed_ms >= INTRO_MS && self.pending.is_none()
+    }
+    pub fn finish(&mut self) {
+        self.elapsed_ms = INTRO_MS;
+    }
+    fn phase(&self, start: u64, duration: u64) -> f32 {
+        (self.elapsed_ms.saturating_sub(start) as f32 / duration as f32).min(1.)
+    }
+}
+
+fn menu_items() -> [(&'static str, &'static str, Action); 5] {
+    [
+        ("new_game", "开始游戏", Action::Start(false)),
+        ("load_game", "读取存档", Action::Open(View::Load)),
+        ("configuration", "环境设置", Action::Open(View::Settings)),
+        ("credits", "制作人员", Action::Open(View::Credits)),
+        ("quit_game", "退出游戏", Action::Open(View::QuitConfirm)),
+    ]
+}
+fn menu_rect(index: usize) -> Rect {
+    [
+        MENU_X,
+        MENU_Y + index as f32 * MENU_STEP,
+        MENU_WIDTH,
+        MENU_HEIGHT,
+    ]
+}
+
+impl Ui {
+    pub(super) fn title_background(&self) -> bool {
+        self.view == View::Title
+            || (self.previous == View::Title
+                && matches!(
+                    self.view,
+                    View::Load | View::Settings | View::Credits | View::QuitConfirm
+                ))
+    }
+    pub fn pointer_moved(&mut self, pointer: (f32, f32)) {
+        self.cursor = pointer;
+        if self.view == View::Title && self.title.ready() {
+            if let Some(index) = (0..5).find(|i| contains(menu_rect(*i), pointer)) {
+                self.title.selection = index;
+            }
+        }
+    }
+    pub(super) fn activate_title(&mut self) -> Signal {
+        if !self.title.ready() {
+            self.title.finish();
+            return Signal::None;
+        }
+        self.select_title(self.title.selection);
+        Signal::None
+    }
+    pub(super) fn select_title(&mut self, index: usize) {
+        if self.title.ready() && index < 5 {
+            self.title.selection = index;
+            self.title.pending = Some((index, 0));
+            self.audio.play_title_select();
+        }
+    }
+    pub(super) fn tick_title(&mut self, delta: u64) {
+        self.title.elapsed_ms = self.title.elapsed_ms.saturating_add(delta).min(INTRO_MS);
+        if let Some((index, elapsed)) = self.title.pending.as_mut() {
+            *elapsed = elapsed.saturating_add(delta);
+            if *elapsed >= 1000 {
+                let action = menu_items()[*index].2.clone();
+                self.title.pending = None;
+                self.perform(action);
+            }
+        }
+    }
+    pub fn menu_key(&mut self, key: &Key) -> Option<Signal> {
+        if self.view != View::Title {
+            return None;
+        }
+        if self.title.pending.is_some() {
+            return Some(Signal::None);
+        }
+        match key {
+            Key::Named(NamedKey::ArrowUp | NamedKey::ArrowDown) => {
+                self.title.finish();
+                let offset = if matches!(key, Key::Named(NamedKey::ArrowUp)) {
+                    4
+                } else {
+                    1
+                };
+                self.title.selection = (self.title.selection + offset) % 5;
+                Some(Signal::None)
+            }
+            Key::Named(NamedKey::Enter | NamedKey::Space) => Some(self.activate_title()),
+            _ => None,
+        }
+    }
+    pub(super) fn draw_title_background(&self, frame: &mut Frame) {
+        // Cover the very slightly wider/taller generator output without stretching.
+        let height = 1280. * 941. / 1672.;
+        frame.image(
+            [0., (720. - height) * 0.5, 1280., height],
+            crate::render::TITLE_BACKGROUND_TEXTURE,
+            1.,
+        );
+    }
+    pub(super) fn draw_title(&mut self, frame: &mut Frame) {
+        let background = self.title.phase(1200, 1500);
+        frame.rect([0., 0., 1280., 720.], [1., 1., 1., 1. - background]);
+        let leaving = self
+            .title
+            .pending
+            .map_or(0., |(_, elapsed)| (elapsed as f32 / 1000.).min(1.).powi(2));
+        let logo = self.title.phase(2700, 1000)
+            * if self.title.pending.is_some_and(|(index, _)| index == 1) {
+                1. - leaving
+            } else {
+                1.
+            };
+        frame.image(
+            [800., 88., 400., 400. * 110. / 480.],
+            crate::render::TITLE_WORDMARK_TEXTURE,
+            logo,
+        );
+        frame.image(
+            [892., 185., 216., 42.],
+            crate::render::TITLE_RUBY_TEXTURE,
+            logo,
+        );
+        frame.rect([790., 243., 420., 1.], [0.12, 0.28, 0.28, logo * 0.35]);
+        frame.image(
+            [13., 681., 256., 32.],
+            crate::render::TITLE_COPYRIGHT_TEXTURE,
+            logo,
+        );
+        let menu = self.title.phase(3700, 1500).powi(2) * (1. - leaving);
+        // Like STT_MB00, a pale reading area sits only behind the menu.
+        frame.vertical_gradient(
+            [MENU_X - 22., 284., MENU_WIDTH + 44., 310.],
+            [1., 1., 1., menu * 0.66],
+            [1., 1., 1., 0.],
+        );
+        for (index, (id, label, _)) in menu_items().into_iter().enumerate() {
+            let rect = menu_rect(index);
+            let selected = self.title.selection == index;
+            if selected {
+                frame.rect(
+                    [rect[0] - 9., rect[1] + 15., 3., 18.],
+                    [0.08, 0.36, 0.29, menu * 0.9],
+                );
+            }
+            frame.text(
+                format!("title_{id}"),
+                label,
+                [rect[0] + 62., rect[1] + 4., rect[2] - 66., 40.],
+                26.,
+                if selected {
+                    [29, 79, 63, (255. * menu) as u8]
+                } else {
+                    [45, 61, 57, (230. * menu) as u8]
+                },
+            );
+            if self.title.ready() {
+                self.buttons.push(Button {
+                    rect,
+                    action: Action::TitleSelect(index),
+                });
+            }
+        }
+    }
+    pub(super) fn draw_title_credits(&self, frame: &mut Frame) {
+        for (index, (role, people)) in [
+            (
+                "翻译",
+                "澄空\n同话　sanpaji　Miya\n滨北诚司　suzutan　Mirau",
+            ),
+            ("翻译指导", "toku（澄空）"),
+            ("移植开发", "中岛浩平"),
+            ("程序", "tona　生波梦"),
+            ("除错", "Sekai Project, Inc.\ntoshi5　清野史康"),
+            ("外事", "彩无 鼎"),
+            ("监制", "丰泉香城"),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let (column, row) = if index < 3 {
+                (0, index)
+            } else {
+                (1, index - 3)
+            };
+            let x = 135. + column as f32 * 530.;
+            let y = if column == 0 {
+                [195., 365., 475.][row]
+            } else {
+                195. + row as f32 * 105.
+            };
+            frame.text(
+                format!("staff_role{index}"),
+                role,
+                [x, y, 460., 34.],
+                20.,
+                MUTED,
+            );
+            frame.text(
+                format!("staff_people{index}"),
+                people,
+                [x, y + 35., 470., 90.],
+                21.,
+                INK,
+            );
+        }
+    }
+}

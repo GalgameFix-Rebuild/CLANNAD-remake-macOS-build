@@ -24,9 +24,9 @@ shutil.copy2(source,binary)
 if system!='windows':binary.chmod(0o755)
 if args.profile=='debug' and system=='linux' and shutil.which('strip'):
     subprocess.run(['strip',str(binary)],check=True)
-for file,name_ in [(base/'README.md','README.md'),(base/'assets/fonts/OFL.txt','FONT-LICENSE.txt'),(base/'assets/audio/provenance.json','AUDIO-PROVENANCE.json'),(base/'art-prompts.json','ART-PROVENANCE.json'),(base/'assets/branding/provenance.json','BRAND-PROVENANCE.json')]:
+for file,name_ in [(base/'README.md','README.md'),(base/'assets/fonts/OFL.txt','FONT-LICENSE.txt'),(base/'assets/audio/provenance.json','AUDIO-PROVENANCE.json'),(base/'art-prompts.json','ART-PROVENANCE.json'),(base/'assets/branding/provenance.json','BRAND-PROVENANCE.json'),(base/'assets/art/title-v1/provenance.json','TITLE-ART-PROVENANCE.json')]:
     if file.exists():shutil.copy2(file,output/name_)
-for name_ in ['original-reference.md','opening-eight-scenes.md']:
+for name_ in ['original-reference.md','opening-eight-scenes.md','title-screen.md']:
     guide=base/'docs'/name_
     if guide.exists():
         (output/'docs').mkdir(exist_ok=True)

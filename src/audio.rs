@@ -12,6 +12,7 @@ pub struct Audio {
     pub voice_volume: f32,
     music_gain: f32,
     voice_id: Option<String>,
+    title_select: Option<Player>,
 }
 
 pub(crate) struct TrackDiagnostics<'a> {
@@ -34,6 +35,7 @@ impl Audio {
             voice_volume: 0.9,
             music_gain: 1.,
             voice_id: None,
+            title_select: None,
         }
     }
     pub fn new() -> Self {
@@ -64,6 +66,23 @@ impl Audio {
     pub fn available(&self) -> bool {
         self.device.is_some()
     }
+    pub fn play_title_select(&mut self) {
+        if let Some(old) = self.title_select.take() {
+            old.stop();
+        }
+        let Some(device) = &self.device else { return };
+        match Decoder::try_from(Cursor::new(
+            include_bytes!("../assets/audio/title-select.wav").as_slice(),
+        )) {
+            Ok(source) => {
+                let player = Player::connect_new(device.mixer());
+                player.set_volume(self.music_volume);
+                player.append(source);
+                self.title_select = Some(player);
+            }
+            Err(error) => eprintln!("Title selection sound decode failed: {error}"),
+        }
+    }
     pub fn set_theme(&mut self, theme: &'static str) {
         if self.theme != theme {
             self.restore_music(theme, 0);
@@ -72,7 +91,7 @@ impl Audio {
     pub fn restore_music(&mut self, theme: &'static str, elapsed_ms: u64) {
         self.theme = theme;
         if let Some(nature) = &self.nature {
-            if theme == "fantasy" {
+            if matches!(theme, "fantasy" | "title") {
                 nature.pause();
             } else {
                 nature.play();
@@ -145,6 +164,7 @@ impl Audio {
             let (resource, asset) = match self.theme {
                 "fantasy" => ("BGM26A", "assets/audio/fantasy.ogg"),
                 "town" => ("BGM01", "assets/audio/town.ogg"),
+                "title" => ("BGM30", "assets/audio/title.ogg"),
                 _ => ("BGM02A", "assets/audio/nagisa.ogg"),
             };
             result.push(track(
@@ -171,6 +191,15 @@ impl Audio {
             &self.nature,
             0.035,
         ));
+        if self.title_select.is_some() {
+            result.push(track(
+                "sfx",
+                "TRET",
+                "assets/audio/title-select.wav".into(),
+                &self.title_select,
+                self.music_volume,
+            ));
+        }
         result
     }
     pub fn speaking(&self) -> bool {
@@ -192,7 +221,7 @@ impl Audio {
         }
     }
     pub fn pause(&self) {
-        for player in [&self.music, &self.voice, &self.nature]
+        for player in [&self.music, &self.voice, &self.nature, &self.title_select]
             .into_iter()
             .flatten()
         {
@@ -200,10 +229,13 @@ impl Audio {
         }
     }
     pub fn resume(&self) {
-        for player in [&self.music, &self.voice].into_iter().flatten() {
+        for player in [&self.music, &self.voice, &self.title_select]
+            .into_iter()
+            .flatten()
+        {
             player.play();
         }
-        if self.theme != "fantasy" {
+        if !matches!(self.theme, "fantasy" | "title" | "") {
             if let Some(nature) = &self.nature {
                 nature.play();
             }
@@ -218,6 +250,9 @@ impl Audio {
         if let Some(player) = &self.voice {
             player.set_volume(voice)
         }
+        if let Some(player) = &self.title_select {
+            player.set_volume(music);
+        }
     }
 }
 
@@ -225,6 +260,7 @@ fn music_bytes(theme: &str) -> &'static [u8] {
     match theme {
         "fantasy" => include_bytes!("../assets/audio/fantasy.ogg"),
         "town" => include_bytes!("../assets/audio/town.ogg"),
+        "title" => include_bytes!("../assets/audio/title.ogg"),
         _ => include_bytes!("../assets/audio/nagisa.ogg"),
     }
 }
@@ -278,7 +314,7 @@ mod tests {
 
     #[test]
     fn looping_music_supports_real_seek_without_shortening_future_loops() {
-        for theme in ["fantasy", "town", "nagisa"] {
+        for theme in ["fantasy", "town", "nagisa", "title"] {
             let (mut source, duration) = music_loop(music_bytes(theme)).unwrap();
             assert!(duration > 2000);
             source

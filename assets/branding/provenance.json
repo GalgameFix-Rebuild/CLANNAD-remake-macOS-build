@@ -14,6 +14,42 @@
       ],
       "pattern": 0,
       "treatment": "Unmodified original transparent PNG; original GAN timing, aspect-preserving display around the original adapted center."
+    },
+    {
+      "path": "assets/branding/clannad-wordmark.png",
+      "role": "Original CLANNAD title branding",
+      "source_resource": "g00/STT_LB00.g00",
+      "source_sha256": "501ff503efbb51eab781918d4daf910069d0aeb0e0e3654f764c6f564fb0fc72",
+      "sha256": "bb9c60cd41b8399d23c219c918daef059a043203aa4b92d5a26c278f1b72b120",
+      "canvas": [
+        480,
+        110
+      ],
+      "treatment": "Unmodified original transparent PNG; displayed with original aspect ratio."
+    },
+    {
+      "path": "assets/branding/clannad-ruby.png",
+      "role": "Original CLANNAD title branding",
+      "source_resource": "g00/STT_LB10.g00",
+      "source_sha256": "53232cb5241a861ea59bc35640794c9d0f97d5329f4b0dfecffe8ef5dbff12e1",
+      "sha256": "8dddf86fc7ae85b7b857c59555690845ed7128afa54f25f5ecdaba2a568b9d68",
+      "canvas": [
+        288,
+        56
+      ],
+      "treatment": "Unmodified original transparent PNG; displayed with original aspect ratio."
+    },
+    {
+      "path": "assets/branding/clannad-copyright.png",
+      "role": "Original CLANNAD title branding",
+      "source_resource": "g00/STT_LB30.g00",
+      "source_sha256": "13afc35083e6abc2b7859083190d3fb719fb72522d3d437493a68d14f6d6bfb3",
+      "sha256": "c46c851e861316643ec5ed1a323eaee7497b0304541bb389cb47c3dfc9ec76cb",
+      "canvas": [
+        256,
+        32
+      ],
+      "treatment": "Unmodified original transparent PNG; displayed with original aspect ratio."
     }
   ]
 }

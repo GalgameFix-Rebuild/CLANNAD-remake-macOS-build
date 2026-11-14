@@ -14,6 +14,11 @@ pub const H: f32 = 720.;
 pub const KEY_PRESENTED_TEXTURE: usize = 10;
 pub const KEY_PRESENTED_ASSET: &str = "assets/branding/key-presented.png";
 pub const KEY_PRESENTED_SIZE: [f32; 2] = [480., 141.];
+pub const TITLE_BACKGROUND_TEXTURE: usize = 11;
+pub const TITLE_WORDMARK_TEXTURE: usize = 12;
+pub const TITLE_RUBY_TEXTURE: usize = 13;
+pub const TITLE_COPYRIGHT_TEXTURE: usize = 14;
+pub const TITLE_BACKGROUND_ASSET: &str = "assets/art/title-v1/grove.png";
 pub type Rect = [f32; 4];
 
 pub fn scene_texture(scene: Scene) -> usize {
@@ -257,6 +262,10 @@ impl Renderer {
             Some(include_bytes!("../assets/art/opening-v3/nagisa-c.png").as_slice()),
             Some(include_bytes!("../assets/art/opening-v3/nagisa-d.png").as_slice()),
             Some(include_bytes!("../assets/branding/key-presented.png").as_slice()),
+            Some(include_bytes!("../assets/art/title-v1/grove.png").as_slice()),
+            Some(include_bytes!("../assets/branding/clannad-wordmark.png").as_slice()),
+            Some(include_bytes!("../assets/branding/clannad-ruby.png").as_slice()),
+            Some(include_bytes!("../assets/branding/clannad-copyright.png").as_slice()),
         ] {
             let image = if let Some(bytes) = bytes {
                 image::load_from_memory(bytes)?.to_rgba8()

@@ -124,5 +124,21 @@
     "source_sha256": "679b19d8363ac9ea659fda5025175fcb3008dc85cd6fe3ee07a797cd2528791a",
     "output": "assets/audio/fantasy.ogg",
     "sha256": "130ff1e4cbd959ecccd91a27e9cbc0d1bcaddda512d1179d5d9cea26033363ad"
+  },
+  {
+    "role": "original title music",
+    "source_audio": "bgm/BGM30.nwa",
+    "source_sha256": "c1b9f354f1efc832515b1704e502daf2dd909f50cfb2c12652793e1beddd69ed",
+    "output": "assets/audio/title.ogg",
+    "sha256": "0f0b5c4122df413c3db61282cb15449f1a1068c79a1dd7ac2a6dcd98baa13c7c",
+    "binding_source": "_CL_sys01.inc:505 -> _system_title.ss:471"
+  },
+  {
+    "role": "original title selection sound effect",
+    "source_audio": "wav/TRET.nwa",
+    "source_sha256": "a1e7a0beb115e8b3ed2a1b687bd5f3b6b43669c6ab52720493cba61adecd8c1d",
+    "output": "assets/audio/title-select.wav",
+    "sha256": "02c0c1d878e723a6acca6afccd17b1f9b732674d4278ee280efd0bdf77bf3fe8",
+    "binding_source": "_system_title.ss:505"
   }
 ]

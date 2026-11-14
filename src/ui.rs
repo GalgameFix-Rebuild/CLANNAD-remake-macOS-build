@@ -13,6 +13,7 @@ use std::{
 };
 use unicode_segmentation::UnicodeSegmentation;
 mod diagnostics;
+mod title;
 
 const INK: [u8; 4] = [35, 51, 57, 255];
 const MUTED: [u8; 4] = [95, 109, 108, 255];
@@ -28,6 +29,8 @@ pub enum View {
     Settings,
     Scenes,
     End,
+    Credits,
+    QuitConfirm,
 }
 #[derive(Clone, Debug)]
 pub enum Action {
@@ -49,6 +52,8 @@ pub enum Action {
     Choice(usize),
     Quit,
     Fullscreen,
+    SkipTitle,
+    TitleSelect(usize),
 }
 pub enum Signal {
     None,
@@ -82,6 +87,7 @@ pub struct Ui {
     departure: Option<PlaybackSnapshot>,
     submillis_us: u64,
     diagnostics: diagnostics::Logger,
+    title: title::TitleState,
 }
 impl Ui {
     pub fn new(save_dir: PathBuf) -> anyhow::Result<Self> {
@@ -126,6 +132,7 @@ impl Ui {
             departure: None,
             submillis_us: 0,
             diagnostics: diagnostics::Logger::new()?,
+            title: title::TitleState::default(),
         })
     }
     fn notify(&mut self, text: impl Into<String>) {
@@ -138,8 +145,9 @@ impl Ui {
         if self.view == View::Play {
             self.sync_audio(true);
         } else {
-            self.audio.set_theme("nagisa");
+            self.audio.set_theme("title");
         }
+        self.last_tick = Instant::now();
     }
     pub fn complete(&self) -> bool {
         self.director.is_message()
@@ -318,7 +326,7 @@ impl Ui {
             Action::Continue => self.load(0),
             Action::Advance => {
                 if self.view == View::Title {
-                    return self.perform(Action::Start(false));
+                    return self.activate_title();
                 }
                 if self.view != View::Play {
                     return Signal::None;
@@ -368,9 +376,10 @@ impl Ui {
                 }
                 if view == View::Title {
                     self.audio.set_music_gain(1.);
-                    self.audio.set_theme("nagisa");
+                    self.audio.set_theme("title");
                     self.audio.play_voice(None);
                     self.audio.resume();
+                    self.title.finish();
                 }
                 if matches!(self.view, View::Title | View::Play | View::End) {
                     self.previous = self.view;
@@ -420,6 +429,8 @@ impl Ui {
             }
             Action::Quit => return Signal::Quit,
             Action::Fullscreen => return Signal::Fullscreen,
+            Action::SkipTitle => self.title.finish(),
+            Action::TitleSelect(index) => self.select_title(index),
         }
         Signal::None
     }
@@ -443,6 +454,9 @@ impl Ui {
         if self.view == View::Play {
             let cues = self.director.tick(delta);
             self.apply_cues(cues);
+        }
+        if self.view == View::Title {
+            self.tick_title(delta);
         }
         let count = self.engine.node().text.graphemes(true).count() as f32;
         if self.view == View::Play
@@ -611,8 +625,8 @@ impl Ui {
     pub fn frame(&mut self) -> Frame {
         let mut f = Frame::default();
         self.buttons.clear();
-        if self.view == View::Title {
-            draw_scene(&mut f, Scene::Hill, 1.);
+        if self.title_background() {
+            self.draw_title_background(&mut f);
         } else {
             let transition = self.director.state.transition.as_ref();
             if let Some(transition) = transition.filter(|t| t.progress(self.director.now_ms) < 1.) {
@@ -626,64 +640,7 @@ impl Ui {
             }
         }
         if self.view == View::Title {
-            // A quiet reading surface on the sky; the landscape remains the hero.
-            f.rect([58., 80., 470., 565.], [0.94, 0.94, 0.89, 0.91]);
-            f.text("brand", "CLANNAD", [100., 112., 390., 90.], 54., INK);
-            f.text("title", "春日坂道", [105., 205., 360., 72.], 44., INK);
-            f.text("subtitle", "重制开场", [108., 287., 300., 35.], 19., MUTED);
-            self.button(
-                &mut f,
-                "start",
-                "开始故事",
-                [100., 355., 350., 55.],
-                Action::Start(false),
-                true,
-                true,
-            );
-            self.button(
-                &mut f,
-                "preview",
-                "场景回看",
-                [100., 418., 350., 55.],
-                Action::Open(View::Scenes),
-                true,
-                true,
-            );
-            let has_save = self.slot(0).is_file();
-            self.button(
-                &mut f,
-                "continue",
-                "继续阅读",
-                [100., 481., 350., 50.],
-                Action::Continue,
-                has_save,
-                false,
-            );
-            self.button(
-                &mut f,
-                "settings",
-                "设置",
-                [100., 535., 155., 48.],
-                Action::Open(View::Settings),
-                true,
-                false,
-            );
-            self.button(
-                &mut f,
-                "exit",
-                "退出",
-                [285., 535., 155., 48.],
-                Action::Quit,
-                true,
-                false,
-            );
-            f.text(
-                "hint",
-                "沿着那条长长的坡道，再一次相遇。",
-                [105., 605., 380., 32.],
-                16.,
-                MUTED,
-            );
+            self.draw_title(&mut f);
         } else {
             if self.view == View::Play
                 && !self.hidden
@@ -788,6 +745,8 @@ impl Ui {
                     View::Settings => "按你的节奏阅读",
                     View::Scenes => "开场场景",
                     View::End => "初遇",
+                    View::Credits => "制作人员",
+                    View::QuitConfirm => "退出游戏",
                     _ => "",
                 };
                 f.text("panel_heading", heading, [110., 85., 880., 70.], 35., INK);
@@ -802,6 +761,34 @@ impl Ui {
                 );
                 f.rect([110., 160., 1050., 1.], [0.49, 0.54, 0.49, 0.3]);
                 match self.view {
+                    View::Credits => self.draw_title_credits(&mut f),
+                    View::QuitConfirm => {
+                        f.text(
+                            "quit_question",
+                            "确定退出游戏吗？",
+                            [300., 280., 700., 70.],
+                            32.,
+                            INK,
+                        );
+                        self.button(
+                            &mut f,
+                            "quit_cancel",
+                            "返回",
+                            [300., 430., 280., 60.],
+                            Action::Back,
+                            true,
+                            true,
+                        );
+                        self.button(
+                            &mut f,
+                            "quit_confirm",
+                            "退出",
+                            [700., 430., 280., 60.],
+                            Action::Quit,
+                            true,
+                            true,
+                        );
+                    }
                     View::Pause => {
                         for (i, (label, action)) in [
                             ("继续阅读", Action::Back),
@@ -879,6 +866,17 @@ impl Ui {
                                 [x + 17., y + 126., 290., 42.],
                                 action,
                                 self.view == View::Save || snap.is_some(),
+                                false,
+                            );
+                        }
+                        if self.view == View::Load {
+                            self.button(
+                                &mut f,
+                                "quick_load",
+                                "读取快速存档",
+                                [110., 590., 335., 48.],
+                                Action::Continue,
+                                self.slot(0).is_file(),
                                 false,
                             );
                         }

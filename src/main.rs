@@ -137,7 +137,7 @@ impl ApplicationHandler for App {
             return;
         }
         let attributes = Window::default_attributes()
-            .with_title("CLANNAD · 春日坂道")
+            .with_title("CLANNAD")
             .with_inner_size(LogicalSize::new(1280., 720.))
             .with_min_inner_size(LogicalSize::new(800., 450.))
             .with_visible(false);
@@ -179,7 +179,8 @@ impl ApplicationHandler for App {
             }
             WindowEvent::CursorMoved { position, .. } => {
                 if let Some(r) = &self.renderer {
-                    self.ui.cursor = r.logical_pointer(position.x as f32, position.y as f32);
+                    self.ui
+                        .pointer_moved(r.logical_pointer(position.x as f32, position.y as f32));
                 }
             }
             WindowEvent::MouseInput {
@@ -202,6 +203,10 @@ impl ApplicationHandler for App {
             WindowEvent::KeyboardInput { event, .. }
                 if event.state == ElementState::Pressed && !event.repeat =>
             {
+                if let Some(signal) = self.ui.menu_key(&event.logical_key) {
+                    self.signal(signal, events);
+                    return;
+                }
                 let action = match event.logical_key {
                     Key::Named(NamedKey::Space | NamedKey::Enter) => Some(Action::Advance),
                     Key::Named(NamedKey::ArrowLeft | NamedKey::Backspace) => Some(Action::Rollback),
