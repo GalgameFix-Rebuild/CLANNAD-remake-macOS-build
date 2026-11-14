@@ -3,7 +3,9 @@
     windows_subsystem = "windows"
 )]
 mod audio;
+mod fonts;
 mod render;
+mod settings;
 mod ui;
 use anyhow::{Context, Result};
 use clannad_remake::story::{OPENING_SHOTS, Scene};
@@ -37,15 +39,26 @@ impl App {
         match signal {
             Signal::Quit => events.exit(),
             Signal::Fullscreen => {
-                if let Some(r) = &self.renderer {
-                    r.window.set_fullscreen(if r.window.fullscreen().is_some() {
-                        None
-                    } else {
-                        Some(Fullscreen::Borderless(None))
-                    });
-                }
+                self.ui.settings.fullscreen = !self.ui.settings.fullscreen;
+                self.ui.save_settings();
+                self.apply_window_settings();
             }
+            Signal::ApplyWindowSettings => self.apply_window_settings(),
             Signal::None => {}
+        }
+    }
+    fn apply_window_settings(&self) {
+        if let Some(renderer) = &self.renderer {
+            let fullscreen = self.ui.settings.fullscreen;
+            renderer
+                .window
+                .set_fullscreen(fullscreen.then_some(Fullscreen::Borderless(None)));
+            if !fullscreen {
+                let (width, height) = settings::WINDOW_SIZES[self.ui.settings.window_size];
+                let _ = renderer
+                    .window
+                    .request_inner_size(LogicalSize::new(width, height));
+            }
         }
     }
     fn smoke_step(&mut self, events: &ActiveEventLoop) {
@@ -150,7 +163,16 @@ impl ApplicationHandler for App {
         }
         let attributes = Window::default_attributes()
             .with_title("CLANNAD")
-            .with_inner_size(LogicalSize::new(1280., 720.))
+            .with_inner_size({
+                let (width, height) = settings::WINDOW_SIZES[self.ui.settings.window_size];
+                LogicalSize::new(width, height)
+            })
+            .with_fullscreen(
+                self.ui
+                    .settings
+                    .fullscreen
+                    .then_some(Fullscreen::Borderless(None)),
+            )
             .with_min_inner_size(LogicalSize::new(800., 450.))
             .with_visible(false);
         let result = (|| -> Result<render::Renderer> {
@@ -159,6 +181,7 @@ impl ApplicationHandler for App {
         })();
         match result {
             Ok(renderer) => {
+                self.ui.set_available_fonts(renderer.font_families());
                 // Decode/upload the scene library before starting real-time audio.
                 self.ui.start_audio();
                 eprintln!("Renderer: {}", renderer.adapter_name);
@@ -189,6 +212,12 @@ impl ApplicationHandler for App {
                 self.occluded = value;
                 self.next_frame = Instant::now();
             }
+            WindowEvent::Focused(focused) => {
+                self.ui.audio.set_focused(focused);
+                if !focused {
+                    self.ui.set_skip_held(false);
+                }
+            }
             WindowEvent::CursorMoved { position, .. } => {
                 if let Some(r) = &self.renderer {
                     self.ui
@@ -205,13 +234,16 @@ impl ApplicationHandler for App {
                 self.signal(signal, events);
             }
             WindowEvent::MouseWheel { delta, .. } => {
-                if self.ui.view == View::History {
-                    let y = match delta {
-                        MouseScrollDelta::LineDelta(_, y) => y,
-                        MouseScrollDelta::PixelDelta(p) => p.y as f32,
-                    };
-                    self.ui.perform(Action::Scroll(if y > 0. { 1 } else { -1 }));
-                }
+                let y = match delta {
+                    MouseScrollDelta::LineDelta(_, y) => y,
+                    MouseScrollDelta::PixelDelta(p) => p.y as f32,
+                };
+                self.ui.wheel(y);
+            }
+            WindowEvent::KeyboardInput { event, .. }
+                if event.logical_key == Key::Named(NamedKey::Control) =>
+            {
+                self.ui.set_skip_held(event.state == ElementState::Pressed);
             }
             WindowEvent::KeyboardInput { event, .. }
                 if event.state == ElementState::Pressed && !event.repeat =>
@@ -260,7 +292,7 @@ impl ApplicationHandler for App {
                     }
                 }
                 self.smoke_step(events);
-                self.next_frame = Instant::now() + Duration::from_millis(16);
+                self.next_frame = Instant::now() + self.frame_interval();
             }
             _ => {}
         }
@@ -274,9 +306,14 @@ impl ApplicationHandler for App {
             if let Some(renderer) = &self.renderer {
                 renderer.window.request_redraw();
             }
-            self.next_frame = Instant::now() + Duration::from_millis(16);
+            self.next_frame = Instant::now() + self.frame_interval();
         }
         events.set_control_flow(ControlFlow::WaitUntil(self.next_frame));
+    }
+}
+impl App {
+    fn frame_interval(&self) -> Duration {
+        Duration::from_millis(if self.ui.settings.reduce_cpu { 33 } else { 16 })
     }
 }
 fn main() -> Result<()> {

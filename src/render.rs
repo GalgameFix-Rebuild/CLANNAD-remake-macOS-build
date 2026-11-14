@@ -1,3 +1,4 @@
+use crate::fonts::{self, FontPreferences, FontTarget};
 use anyhow::{Context, Result};
 use bytemuck::{Pod, Zeroable};
 use clannad_remake::story::Scene;
@@ -43,6 +44,7 @@ pub struct Quad {
     pub texture: usize,
     pub tint: [f32; 4],
     pub bottom_tint: [f32; 4],
+    horizontal_gradient: bool,
     pub additive: bool,
     pub shape: f32,
 }
@@ -53,6 +55,23 @@ pub struct Text {
     pub size: f32,
     pub color: [u8; 4],
     pub style: TextStyle,
+    pub font: FontTarget,
+}
+impl Text {
+    /// Resolve user typography per role without changing authored title treatments.
+    fn effective_style(&self, fonts: &FontPreferences) -> TextStyle {
+        let mut style = self.style;
+        if fonts.bold(self.font) {
+            style.weight = Weight::BOLD;
+        }
+        if fonts.outline(self.font) && style.outline.is_none() {
+            let [r, g, b, a] = self.color;
+            let brightness = u32::from(r) * 2126 + u32::from(g) * 7152 + u32::from(b) * 722;
+            let contrast = if brightness >= 128 * 10000 { 0 } else { 255 };
+            style.outline = Some(([contrast, contrast, contrast, a], 0.7));
+        }
+        style
+    }
 }
 #[derive(Clone, Copy)]
 pub struct TextStyle {
@@ -78,14 +97,28 @@ impl Default for TextStyle {
 pub struct Frame {
     pub quads: Vec<Quad>,
     pub text: Vec<Text>,
+    pub fonts: FontPreferences,
+    /// Quads and text from this point are composited above the main UI text.
+    overlay_start: Option<(usize, usize)>,
 }
 impl Frame {
+    pub fn with_fonts(fonts: FontPreferences) -> Self {
+        Self {
+            fonts,
+            ..Self::default()
+        }
+    }
+    pub fn begin_overlay(&mut self) {
+        self.overlay_start
+            .get_or_insert((self.quads.len(), self.text.len()));
+    }
     pub fn rect(&mut self, rect: Rect, tint: [f32; 4]) {
         self.quads.push(Quad {
             rect,
             texture: 0,
             tint,
             bottom_tint: tint,
+            horizontal_gradient: false,
             additive: false,
             shape: 0.,
         });
@@ -96,6 +129,7 @@ impl Frame {
             texture,
             tint: [1., 1., 1., alpha],
             bottom_tint: [1., 1., 1., alpha],
+            horizontal_gradient: false,
             additive: false,
             shape: 0.,
         });
@@ -106,6 +140,18 @@ impl Frame {
             texture: 0,
             tint: top,
             bottom_tint: bottom,
+            horizontal_gradient: false,
+            additive: false,
+            shape: 0.,
+        });
+    }
+    pub fn horizontal_gradient(&mut self, rect: Rect, left: [f32; 4], right: [f32; 4]) {
+        self.quads.push(Quad {
+            rect,
+            texture: 0,
+            tint: left,
+            bottom_tint: right,
+            horizontal_gradient: true,
             additive: false,
             shape: 0.,
         });
@@ -116,6 +162,7 @@ impl Frame {
             texture: 0,
             tint,
             bottom_tint: tint,
+            horizontal_gradient: false,
             additive: true,
             shape: if ring { 2. } else { 1. },
         });
@@ -146,7 +193,19 @@ impl Frame {
             size,
             color,
             style,
+            font: FontTarget::Ui,
         });
+    }
+    pub fn game_text(
+        &mut self,
+        id: impl Into<String>,
+        value: impl Into<String>,
+        rect: Rect,
+        size: f32,
+        color: [u8; 4],
+    ) {
+        self.text(id, value, rect, size, color);
+        self.text.last_mut().unwrap().font = FontTarget::Game;
     }
 }
 #[repr(C)]
@@ -166,6 +225,7 @@ struct CachedText {
     tracking: f32,
     centered: bool,
     weight: Weight,
+    family: String,
 }
 
 pub struct Renderer {
@@ -184,6 +244,7 @@ pub struct Renderer {
     viewport: Viewport,
     atlas: TextAtlas,
     text_renderer: TextRenderer,
+    overlay_text_renderer: TextRenderer,
     buffers: HashMap<String, CachedText>,
     pub adapter_name: String,
     pub window: Arc<Window>,
@@ -355,19 +416,13 @@ impl Renderer {
                 ],
             }));
         }
-        let mut fonts = FontSystem::new_with_fonts([
-            glyphon::fontdb::Source::Binary(Arc::new(
-                include_bytes!("../assets/fonts/NotoSerifSC.otf").to_vec(),
-            )),
-            glyphon::fontdb::Source::Binary(Arc::new(
-                include_bytes!("../assets/fonts/NotoSerifSC-SemiBold.otf").to_vec(),
-            )),
-        ]);
-        fonts.db_mut().set_serif_family("Noto Serif CJK SC");
+        let fonts = fonts::font_system();
         let cache = Cache::new(&device);
         let viewport = Viewport::new(&device, &cache);
         let mut atlas = TextAtlas::new(&device, &queue, &cache, config.format);
         let text_renderer =
+            TextRenderer::new(&mut atlas, &device, wgpu::MultisampleState::default(), None);
+        let overlay_text_renderer =
             TextRenderer::new(&mut atlas, &device, wgpu::MultisampleState::default(), None);
         let capacity = 65536;
         let vertices = device.create_buffer(&wgpu::BufferDescriptor {
@@ -392,10 +447,14 @@ impl Renderer {
             viewport,
             atlas,
             text_renderer,
+            overlay_text_renderer,
             buffers: HashMap::new(),
             adapter_name,
             window,
         })
+    }
+    pub fn font_families(&self) -> Vec<String> {
+        fonts::available_families(&self.fonts)
     }
     pub fn resize(&mut self, width: u32, height: u32) {
         if width == 0 || height == 0 {
@@ -425,6 +484,7 @@ impl Renderer {
             for (u, v) in [(0., 0.), (0., 1.), (1., 1.), (0., 0.), (1., 1.), (1., 0.)] {
                 let px = ox + (x + u * w) * scale;
                 let py = oy + (y + v * h) * scale;
+                let blend = if quad.horizontal_gradient { u } else { v };
                 vertices.push(Vertex {
                     position: [
                         px / self.config.width as f32 * 2. - 1.,
@@ -432,7 +492,7 @@ impl Renderer {
                     ],
                     uv: [u, v],
                     color: std::array::from_fn(|i| {
-                        quad.tint[i] * (1. - v) + quad.bottom_tint[i] * v
+                        quad.tint[i] * (1. - blend) + quad.bottom_tint[i] * blend
                     }),
                     shape: quad.shape,
                 });
@@ -452,6 +512,8 @@ impl Renderer {
             self.queue.write_buffer(&self.vertices, 0, bytes);
         }
         for text in &frame.text {
+            let family = frame.fonts.family(text.font);
+            let style = text.effective_style(&frame.fonts);
             let size = text.size * scale;
             let width = text.rect[2] * scale;
             let height = text.rect[3] * scale;
@@ -467,14 +529,16 @@ impl Renderer {
                     tracking: 0.,
                     centered: false,
                     weight: Weight::NORMAL,
+                    family: String::new(),
                 });
             if cached.text != text.value
                 || cached.size != size
                 || cached.width != width
                 || cached.height != height
-                || cached.tracking != text.style.tracking
-                || cached.centered != text.style.centered
-                || cached.weight != text.style.weight
+                || cached.tracking != style.tracking
+                || cached.centered != style.centered
+                || cached.weight != style.weight
+                || cached.family != family
             {
                 cached.buffer.set_metrics_and_size(
                     Metrics::new(size, size * 1.5),
@@ -484,20 +548,21 @@ impl Renderer {
                 cached.buffer.set_text(
                     &text.value,
                     &Attrs::new()
-                        .family(Family::Name("Noto Serif CJK SC"))
-                        .weight(text.style.weight)
-                        .letter_spacing(text.style.tracking),
+                        .family(Family::Name(family))
+                        .weight(style.weight)
+                        .letter_spacing(style.tracking),
                     Shaping::Advanced,
-                    text.style.centered.then_some(Align::Center),
+                    style.centered.then_some(Align::Center),
                 );
                 cached.buffer.shape_until_scroll(&mut self.fonts, false);
                 cached.text = text.value.clone();
                 cached.size = size;
                 cached.width = width;
                 cached.height = height;
-                cached.tracking = text.style.tracking;
-                cached.centered = text.style.centered;
-                cached.weight = text.style.weight;
+                cached.tracking = style.tracking;
+                cached.centered = style.centered;
+                cached.weight = style.weight;
+                cached.family = family.into();
             }
         }
         self.viewport.update(
@@ -507,50 +572,79 @@ impl Renderer {
                 height: self.config.height,
             },
         );
-        let areas = frame.text.iter().flat_map(|text| {
-            // Scale around the label's center without reshaping the font on every
-            // hover frame. The same shaped buffer serves every outline sample.
-            let text_scale = text.style.scale;
-            let x = ox + (text.rect[0] + text.rect[2] * (1. - text_scale) * 0.5) * scale;
-            let y = oy + (text.rect[1] + text.rect[3] * (1. - text_scale) * 0.5) * scale;
-            let padding = text.style.outline.map_or(0., |(_, radius)| radius * scale);
-            let area = |dx: f32, dy: f32, color: [u8; 4]| TextArea {
-                buffer: &self.buffers[&text.id].buffer,
-                left: x + dx,
-                top: y + dy,
-                scale: text_scale,
-                bounds: TextBounds {
-                    left: (x - padding).floor() as i32,
-                    top: (y - padding).floor() as i32,
-                    right: (x + text.rect[2] * scale * text_scale + padding).ceil() as i32,
-                    bottom: (y + text.rect[3] * scale * text_scale + padding).ceil() as i32,
-                },
-                default_color: Color::rgba(color[0], color[1], color[2], color[3]),
-                custom_glyphs: &[],
-            };
-            let mut layers = Vec::with_capacity(if text.style.outline.is_some() { 13 } else { 1 });
-            if let Some((color, radius)) = text.style.outline {
-                for i in 0..12 {
-                    let angle = std::f32::consts::TAU * i as f32 / 12.;
-                    layers.push(area(
-                        angle.cos() * radius * scale,
-                        angle.sin() * radius * scale,
-                        color,
-                    ));
+        let (overlay_quad, overlay_text) = frame
+            .overlay_start
+            .unwrap_or((frame.quads.len(), frame.text.len()));
+        let main_area_count: usize = frame.text[..overlay_text]
+            .iter()
+            .map(|text| {
+                if text.effective_style(&frame.fonts).outline.is_some() {
+                    13
+                } else {
+                    1
                 }
-            }
-            layers.push(area(0., 0., text.color));
-            layers
-        });
+            })
+            .sum();
+        let areas: Vec<_> = frame
+            .text
+            .iter()
+            .flat_map(|text| {
+                let style = text.effective_style(&frame.fonts);
+                // Scale around the label's center without reshaping the font on every
+                // hover frame. The same shaped buffer serves every outline sample.
+                let text_scale = style.scale;
+                let x = ox + (text.rect[0] + text.rect[2] * (1. - text_scale) * 0.5) * scale;
+                let y = oy + (text.rect[1] + text.rect[3] * (1. - text_scale) * 0.5) * scale;
+                let padding = style.outline.map_or(0., |(_, radius)| radius * scale);
+                let area = |dx: f32, dy: f32, color: [u8; 4]| TextArea {
+                    buffer: &self.buffers[&text.id].buffer,
+                    left: x + dx,
+                    top: y + dy,
+                    scale: text_scale,
+                    bounds: TextBounds {
+                        left: (x - padding).floor() as i32,
+                        top: (y - padding).floor() as i32,
+                        right: (x + text.rect[2] * scale * text_scale + padding).ceil() as i32,
+                        bottom: (y + text.rect[3] * scale * text_scale + padding).ceil() as i32,
+                    },
+                    default_color: Color::rgba(color[0], color[1], color[2], color[3]),
+                    custom_glyphs: &[],
+                };
+                let mut layers = Vec::with_capacity(if style.outline.is_some() { 13 } else { 1 });
+                if let Some((color, radius)) = style.outline {
+                    for i in 0..12 {
+                        let angle = std::f32::consts::TAU * i as f32 / 12.;
+                        layers.push(area(
+                            angle.cos() * radius * scale,
+                            angle.sin() * radius * scale,
+                            color,
+                        ));
+                    }
+                }
+                layers.push(area(0., 0., text.color));
+                layers
+            })
+            .collect();
         self.text_renderer.prepare(
             &self.device,
             &self.queue,
             &mut self.fonts,
             &mut self.atlas,
             &self.viewport,
-            areas,
+            areas[..main_area_count].iter().cloned(),
             &mut self.swash,
         )?;
+        if frame.overlay_start.is_some() {
+            self.overlay_text_renderer.prepare(
+                &self.device,
+                &self.queue,
+                &mut self.fonts,
+                &mut self.atlas,
+                &self.viewport,
+                areas[main_area_count..].iter().cloned(),
+                &mut self.swash,
+            )?;
+        }
         let output = match self.surface.get_current_texture() {
             wgpu::CurrentSurfaceTexture::Success(frame) => frame,
             wgpu::CurrentSurfaceTexture::Timeout | wgpu::CurrentSurfaceTexture::Occluded => {
@@ -594,22 +688,93 @@ impl Renderer {
                 (W * scale).floor().max(1.) as u32,
                 (H * scale).floor().max(1.) as u32,
             );
-            pass.set_vertex_buffer(0, self.vertices.slice(..));
-            for (i, quad) in frame.quads.iter().enumerate() {
-                pass.set_pipeline(if quad.additive {
-                    &self.additive_pipeline
-                } else {
-                    &self.pipeline
-                });
-                pass.set_bind_group(0, &self.textures[quad.texture], &[]);
-                pass.draw((i as u32 * 6)..(i as u32 * 6 + 6), 0..1);
+            for (layer, (start, end, text)) in [
+                (0, overlay_quad, &self.text_renderer),
+                (overlay_quad, frame.quads.len(), &self.overlay_text_renderer),
+            ]
+            .into_iter()
+            .enumerate()
+            {
+                if layer == 1 && frame.overlay_start.is_none() {
+                    break;
+                }
+                // Glyphon also binds vertex slot 0. Restore our compositor
+                // vertices before drawing the quads of the next layer.
+                pass.set_vertex_buffer(0, self.vertices.slice(..));
+                for i in start..end {
+                    let quad = &frame.quads[i];
+                    pass.set_pipeline(if quad.additive {
+                        &self.additive_pipeline
+                    } else {
+                        &self.pipeline
+                    });
+                    pass.set_bind_group(0, &self.textures[quad.texture], &[]);
+                    pass.draw((i as u32 * 6)..(i as u32 * 6 + 6), 0..1);
+                }
+                text.render(&self.atlas, &self.viewport, &mut pass)?;
             }
-            self.text_renderer
-                .render(&self.atlas, &self.viewport, &mut pass)?;
         }
         self.queue.submit(Some(encoder.finish()));
         self.queue.present(output);
         self.atlas.trim();
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn user_weight_and_outline_follow_font_roles_and_keep_text_opacity() {
+        let mut frame = Frame::default();
+        frame.game_text(
+            "dialogue",
+            "故事",
+            [0., 0., 100., 40.],
+            24.,
+            [20, 30, 40, 128],
+        );
+        frame.text("ui", "设置", [0., 0., 100., 40.], 24., [245, 245, 245, 96]);
+        frame.fonts.toggle_style(FontTarget::Game, false);
+        frame.fonts.toggle_style(FontTarget::Ui, true);
+        let game = frame.text[0].effective_style(&frame.fonts);
+        let ui = frame.text[1].effective_style(&frame.fonts);
+        assert_eq!(game.weight, Weight::BOLD);
+        assert!(game.outline.is_none());
+        assert_eq!(ui.weight, Weight::NORMAL);
+        assert_eq!(ui.outline, Some(([0, 0, 0, 96], 0.7)));
+        frame.fonts.toggle_style(FontTarget::Game, true);
+        assert_eq!(
+            frame.text[0].effective_style(&frame.fonts).outline,
+            Some(([255, 255, 255, 128], 0.7))
+        );
+    }
+
+    #[test]
+    fn existing_title_outline_and_layout_survive_user_decoration() {
+        let style = TextStyle {
+            weight: Weight::SEMIBOLD,
+            centered: true,
+            tracking: 0.1,
+            scale: 1.05,
+            outline: Some(([255, 255, 248, 190], 1.2)),
+        };
+        let mut frame = Frame::default();
+        frame.styled_text(
+            "title",
+            "开始游戏",
+            [0., 0., 300., 40.],
+            28.,
+            [30, 40, 50, 190],
+            style,
+        );
+        frame.fonts.toggle_style(FontTarget::Ui, true);
+        let effective = frame.text[0].effective_style(&frame.fonts);
+        assert_eq!(effective.outline, style.outline);
+        assert_eq!(effective.weight, style.weight);
+        assert_eq!(effective.centered, style.centered);
+        assert_eq!(effective.tracking, style.tracking);
+        assert_eq!(effective.scale, style.scale);
     }
 }

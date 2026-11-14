@@ -61,7 +61,7 @@ pub(super) fn draw(frame: &mut Frame, calendar: &Calendar, now: u64, text_visibl
         }
     }
     if text_visible {
-        frame.text(
+        frame.game_text(
             "calendar.wordmark",
             "C L A N N A D",
             [1078., 676., 182., 34.],
@@ -73,14 +73,14 @@ pub(super) fn draw(frame: &mut Frame, calendar: &Calendar, now: u64, text_visibl
     frame.image([left, top, width, height], art.texture, illustration);
     if text_visible && calendar.parts_started_ms.is_some() {
         let x = 794. + calendar.date_offset(now);
-        frame.text(
+        frame.game_text(
             "calendar.date.shadow",
             &calendar.label,
             [x + 2., 604., 480., 70.],
             40.,
             [197, 197, 197, 255],
         );
-        frame.text(
+        frame.game_text(
             "calendar.date",
             &calendar.label,
             [x, 601.5, 480., 70.],

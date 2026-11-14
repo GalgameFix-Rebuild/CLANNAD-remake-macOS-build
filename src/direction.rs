@@ -213,7 +213,11 @@ pub struct Transition {
 
 impl Transition {
     pub fn progress(&self, now: u64) -> f32 {
-        fraction(now.saturating_sub(self.started_ms), self.duration_ms)
+        if now < self.started_ms {
+            0.
+        } else {
+            fraction(now - self.started_ms, self.duration_ms)
+        }
     }
 }
 
@@ -248,13 +252,13 @@ impl Window {
         let to = if self.shown { 1. } else { 0. };
         from + (to - from) * fraction(now.saturating_sub(self.changed_ms), self.duration_ms)
     }
-    fn show(&mut self, shown: bool, now: u64) {
+    fn show(&mut self, shown: bool, now: u64, duration_ms: u64) {
         if self.shown != shown {
             self.from_opacity = self.opacity(now);
             self.was_shown = self.shown;
             self.shown = shown;
             self.changed_ms = now;
-            self.duration_ms = self.animation_ms;
+            self.duration_ms = duration_ms;
         }
     }
 }
@@ -441,6 +445,9 @@ pub struct Director {
     pub now_ms: u64,
     pub state: State,
     pub gate: Gate,
+    visual_speed: usize,
+    no_transitions: bool,
+    no_windows: bool,
 }
 
 impl Director {
@@ -488,6 +495,9 @@ impl Director {
             now_ms: 0,
             state: State::default(),
             gate: Gate::Ready,
+            visual_speed: 0,
+            no_transitions: false,
+            no_windows: false,
         })
     }
 
@@ -551,6 +561,30 @@ impl Director {
         self.pump()
     }
 
+    /// Global preferences apply when the next transition or window animation
+    /// starts. Keep active animations and restored snapshots on their saved
+    /// clock, so changing preferences never rewinds an effect or advances audio.
+    pub fn set_visual_preferences(&mut self, speed: usize, no_transitions: bool, no_windows: bool) {
+        self.visual_speed = speed.min(2);
+        self.no_transitions = no_transitions;
+        self.no_windows = no_windows;
+    }
+
+    fn visual_duration(&self, duration_ms: u64, disabled: bool) -> u64 {
+        if disabled || self.visual_speed == 2 {
+            0
+        } else if self.visual_speed == 1 {
+            duration_ms / 2
+        } else {
+            duration_ms
+        }
+    }
+
+    fn show_window(&mut self, shown: bool) {
+        let duration = self.visual_duration(self.state.window.animation_ms, self.no_windows);
+        self.state.window.show(shown, self.now_ms, duration);
+    }
+
     fn pump(&mut self) -> Vec<Cue> {
         let mut cues = Vec::new();
         let mut budget = self.score.steps.len() * 2;
@@ -561,7 +595,7 @@ impl Director {
             self.cursor += 1;
             match step {
                 Step::Message { node_id } => {
-                    self.state.window.show(true, self.now_ms);
+                    self.show_window(true);
                     self.state.message = Some(node_id.clone());
                     self.state.message_started_ms = self.now_ms;
                     self.gate = Gate::Message;
@@ -574,8 +608,9 @@ impl Director {
                     interruptible,
                     close_window,
                 } => {
+                    let duration_ms = self.visual_duration(duration_ms, self.no_transitions);
                     let close_ms = if close_window && self.state.window.shown {
-                        self.state.window.show(false, self.now_ms);
+                        self.show_window(false);
                         self.state.window.duration_ms
                     } else {
                         0
@@ -627,7 +662,7 @@ impl Director {
                     illustration,
                     date_resource,
                 } => {
-                    self.state.window.show(false, self.now_ms);
+                    self.show_window(false);
                     self.state.window.duration_ms = 0;
                     self.state.transition = None;
                     self.state.calendar = Some(Calendar {
@@ -682,8 +717,12 @@ impl Director {
                     }
                     if let Some(show) = show {
                         let changed = window.shown != show;
-                        window.show(show, self.now_ms);
-                        let duration = if changed { window.duration_ms } else { 0 };
+                        self.show_window(show);
+                        let duration = if changed {
+                            self.state.window.duration_ms
+                        } else {
+                            0
+                        };
                         self.wait(duration, true, Barrier::Window);
                     }
                 }
@@ -1124,6 +1163,173 @@ mod tests {
           {"kind":"message","node_id":"b"}]}"#,
         )
         .unwrap()
+    }
+
+    fn visual_sample() -> Director {
+        Director::parse(
+            r#"{"steps":[
+              {"kind":"message","node_id":"a"},
+              {"kind":"scene","resource":"BG300","duration_ms":1000,"close_window":true},
+              {"kind":"message","node_id":"b"},
+              {"kind":"scene","resource":"BG031","duration_ms":800,"close_window":true},
+              {"kind":"message","node_id":"c"}]}"#,
+        )
+        .unwrap()
+    }
+
+    #[test]
+    fn visual_speed_changes_only_scene_and_window_durations() {
+        for (speed, transition_ms, window_ms) in [(0, 1000, 300), (1, 500, 150), (2, 0, 0)] {
+            let mut d = visual_sample();
+            d.set_visual_preferences(speed, false, false);
+            d.reset();
+            assert_eq!(d.state.window.duration_ms, window_ms);
+            d.tick(300);
+            d.advance();
+            assert_eq!(d.now_ms, 300);
+            let transition = d.state.transition.as_ref().unwrap();
+            assert_eq!(transition.duration_ms, transition_ms);
+            assert_eq!(transition.started_ms, 300 + window_ms);
+            if speed < 2 {
+                assert_eq!(
+                    d.gate,
+                    Gate::Time {
+                        until_ms: 300 + window_ms + transition_ms,
+                        interruptible: false,
+                        barrier: Barrier::Transition,
+                    }
+                );
+                d.tick(window_ms + transition_ms);
+            }
+            assert_eq!(d.state.message.as_deref(), Some("b"));
+            assert_eq!(d.state.window.duration_ms, window_ms);
+        }
+    }
+
+    #[test]
+    fn disabling_transitions_and_windows_are_independent() {
+        let mut d = visual_sample();
+        d.set_visual_preferences(0, true, false);
+        d.reset();
+        d.tick(300);
+        d.advance();
+        assert_eq!(d.state.window.duration_ms, 300);
+        let transition = d.state.transition.as_ref().unwrap();
+        assert_eq!(transition.duration_ms, 0);
+        assert_eq!(transition.progress(d.now_ms), 0.); // Hold the old picture while closing.
+        d.tick(300);
+        assert_eq!(d.state.message.as_deref(), Some("b"));
+        assert_eq!(d.state.transition.as_ref().unwrap().progress(d.now_ms), 1.);
+
+        d.set_visual_preferences(0, false, true);
+        d.reset();
+        assert_eq!(d.state.window.opacity(d.now_ms), 1.);
+        d.advance();
+        assert_eq!(d.state.window.duration_ms, 0);
+        assert_eq!(d.state.transition.as_ref().unwrap().duration_ms, 1000);
+        assert_eq!(
+            d.gate,
+            Gate::Time {
+                until_ms: 1000,
+                interruptible: false,
+                barrier: Barrier::Transition,
+            }
+        );
+
+        let mut explicit = Director::parse(
+            r#"{"steps":[
+              {"kind":"window","show":true,"animation_ms":750},
+              {"kind":"message","node_id":"a"},
+              {"kind":"window","show":false,"animation_ms":400},
+              {"kind":"message","node_id":"b"}]}"#,
+        )
+        .unwrap();
+        explicit.set_visual_preferences(0, false, true);
+        explicit.reset();
+        assert_eq!(explicit.state.message.as_deref(), Some("a"));
+        assert_eq!(explicit.now_ms, 0);
+        explicit.advance();
+        assert_eq!(explicit.state.message.as_deref(), Some("b"));
+        assert_eq!(explicit.now_ms, 0);
+        assert_eq!(explicit.state.window.duration_ms, 0);
+        assert_eq!(explicit.state.window.animation_ms, 400); // Keep authored timing for later changes.
+    }
+
+    #[test]
+    fn visual_preferences_do_not_accelerate_waits_audio_or_parallel_animation_clocks() {
+        let mut d = Director::parse(
+            r#"{"steps":[
+              {"kind":"music","resource":"BGM01"},
+              {"kind":"psc_start","index":0},
+              {"kind":"message","node_id":"a"},
+              {"kind":"music_fade","duration_ms":2000},
+              {"kind":"wait","duration_ms":2000},
+              {"kind":"voice","clip_id":"000"},
+              {"kind":"message","node_id":"b"}]}"#,
+        )
+        .unwrap();
+        d.set_visual_preferences(2, true, true);
+        d.reset();
+        d.advance();
+        assert_eq!(
+            d.gate,
+            Gate::Time {
+                until_ms: 2000,
+                interruptible: false,
+                barrier: Barrier::Wait,
+            }
+        );
+        assert!(d.advance().is_empty());
+        assert!(d.tick(1000).is_empty());
+        assert_eq!(d.now_ms, 1000);
+        assert_eq!(d.state.psc[0].started_ms, 0);
+        assert_eq!(d.state.music.fade_duration_ms, 2000);
+        assert_eq!(d.state.music.gain(d.now_ms), 0.5);
+        assert_eq!(
+            d.tick(1000),
+            vec![Cue::Voice("000".into()), Cue::Message("b".into())]
+        );
+        assert_eq!(d.now_ms, 2000);
+        assert_eq!(d.state.music.gain(d.now_ms), 0.);
+    }
+
+    #[test]
+    fn visual_preferences_preserve_active_effects_and_saved_progress_across_setting_changes() {
+        let mut d = visual_sample();
+        d.set_visual_preferences(1, false, false);
+        d.reset();
+        d.tick(300);
+        d.advance();
+        d.tick(250);
+        let saved = d.snapshot();
+        assert_eq!(saved.state.transition.as_ref().unwrap().duration_ms, 500);
+        d.set_visual_preferences(2, true, true);
+        assert_eq!(d.snapshot(), saved); // Changing the setting does not rewrite active effects.
+        let encoded = serde_json::to_string(&saved).unwrap();
+        assert!(!encoded.contains("visual_speed") && !encoded.contains("no_windows"));
+        d.seek("c").unwrap();
+        assert_eq!(d.now_ms, 0); // seek retains the current instant preferences.
+        d.restore(serde_json::from_str(&encoded).unwrap(), "a")
+            .unwrap();
+        assert_eq!(d.snapshot(), saved); // Restore old actual timing with different global settings.
+        if let Gate::Time { until_ms, .. } = d.gate {
+            d.tick(until_ms - d.now_ms);
+        }
+        assert_eq!(d.state.message.as_deref(), Some("b"));
+        assert_eq!(d.state.window.duration_ms, 0);
+        d.advance();
+        assert_eq!(d.state.message.as_deref(), Some("c"));
+        assert_eq!(d.state.transition.as_ref().unwrap().duration_ms, 0);
+        d.reset();
+        assert_eq!(d.state.window.duration_ms, 0);
+
+        // Saves authored before visual preferences still validate and restore.
+        let mut original = visual_sample();
+        original.reset();
+        original.advance();
+        original.tick(100);
+        d.restore(original.snapshot(), "a").unwrap();
+        assert_eq!(d.snapshot(), original.snapshot());
     }
     #[test]
     fn fade_and_wait_share_one_clock_and_only_key_wait_can_be_skipped() {

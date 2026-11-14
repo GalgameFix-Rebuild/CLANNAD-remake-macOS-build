@@ -294,7 +294,7 @@ impl Ui {
                 out,
                 "  chapter={} date_badge_visible={} flags={:?} choice_count={} review_mode={} shake={:?}",
                 director.state.date,
-                director.state.date_visible(),
+                self.settings.show_date && director.state.date_visible(),
                 director.state.flags,
                 director.choice_options().len(),
                 self.review_mode,
@@ -369,7 +369,7 @@ impl Ui {
             director.state.music.gain(now)
         );
         let tracks = self.audio.diagnostics();
-        for channel in ["bgm", "voice", "ambience", "sfx"] {
+        for channel in ["bgm", "voice", "ambience", "sfx", "preview"] {
             if let Some(track) = tracks.iter().find(|t| t.channel == channel) {
                 let _ = write!(
                     out,

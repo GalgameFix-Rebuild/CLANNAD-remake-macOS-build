@@ -1,7 +1,10 @@
 use rodio::{Decoder, DeviceSinkBuilder, MixerDeviceSink, Player, Source};
 use std::io::Cursor;
 mod music;
+mod settings;
 use music::MusicSource;
+use settings::voice_actor;
+pub use settings::{AudioBus, AudioSettings, VOICE_CHARACTERS, voice_preview_id};
 include!(concat!(env!("OUT_DIR"), "/voice_assets.rs"));
 
 pub struct Audio {
@@ -12,11 +15,15 @@ pub struct Audio {
     nature: Option<Player>,
     nature_enabled: bool,
     theme: &'static str,
-    pub music_volume: f32,
-    pub voice_volume: f32,
     music_gain: f32,
     voice_id: Option<String>,
+    preview: Option<Player>,
+    preview_id: Option<String>,
     title_select: Option<Player>,
+    settings: AudioSettings,
+    focused: bool,
+    duck_gain: f32,
+    silent_stream: Option<Player>,
 }
 
 pub(crate) struct TrackDiagnostics<'a> {
@@ -37,11 +44,15 @@ impl Audio {
             nature: None,
             nature_enabled: false,
             theme: "",
-            music_volume: 0.28,
-            voice_volume: 0.9,
             music_gain: 1.,
             voice_id: None,
+            preview: None,
+            preview_id: None,
             title_select: None,
+            settings: AudioSettings::default(),
+            focused: true,
+            duck_gain: 1.,
+            silent_stream: None,
         }
     }
     pub fn new() -> Self {
@@ -62,10 +73,17 @@ impl Audio {
                 include_bytes!("../assets/audio/nature.wav").as_slice(),
             )) {
                 player.append(audio.repeat_infinite());
-                player.set_volume(0.035);
+                player.set_volume(0.035 * result.settings.bus_gain(AudioBus::Effects, true));
                 player.pause();
                 result.nature = Some(player);
             }
+            let silent = Player::connect_new(device.mixer());
+            silent.append(rodio::source::Zero::new(
+                device.config().channel_count(),
+                device.config().sample_rate(),
+            ));
+            silent.pause();
+            result.silent_stream = Some(silent);
         }
         result
     }
@@ -82,7 +100,7 @@ impl Audio {
         )) {
             Ok(source) => {
                 let player = Player::connect_new(device.mixer());
-                player.set_volume(self.music_volume);
+                player.set_volume(self.settings.bus_gain(AudioBus::System, self.focused));
                 player.append(source);
                 self.title_select = Some(player);
             }
@@ -127,7 +145,7 @@ impl Audio {
                 }
                 let player = Player::connect_new(device.mixer());
                 player.append(source);
-                player.set_volume(self.music_volume * self.music_gain);
+                player.set_volume(self.music_output_gain());
                 self.music = Some(player);
             }
             Err(error) => eprintln!("Music decode failed: {error}"),
@@ -147,11 +165,38 @@ impl Audio {
             Ok(audio) => {
                 let player = Player::connect_new(device.mixer());
                 player.append(audio);
-                player.set_volume(self.voice_volume);
+                player.set_volume(self.voice_output_gain());
                 self.voice = Some(player);
             }
             Err(error) => eprintln!("Voice decode failed: clip={id:?} error={error}"),
         }
+    }
+
+    /// Settings samples have their own player, leaving the paused story clip intact.
+    pub fn preview_voice(&mut self, group: usize) {
+        let Some(id) = voice_preview_id(group) else {
+            return;
+        };
+        let Some(bytes) = voice_bytes(id) else { return };
+        self.stop_preview();
+        self.preview_id = Some(id.into());
+        let Some(device) = &self.device else { return };
+        match Decoder::try_from(Cursor::new(bytes)) {
+            Ok(source) => {
+                let player = Player::connect_new(device.mixer());
+                player.set_volume(self.preview_output_gain());
+                player.append(source);
+                self.preview = Some(player);
+            }
+            Err(error) => eprintln!("Voice preview decode failed: clip={id} error={error}"),
+        }
+    }
+
+    pub fn stop_preview(&mut self) {
+        if let Some(player) = self.preview.take() {
+            player.stop();
+        }
+        self.preview_id = None;
     }
 
     pub(crate) fn diagnostics(&self) -> Vec<TrackDiagnostics<'_>> {
@@ -184,7 +229,7 @@ impl Audio {
                 spec.resource.as_str(),
                 spec.asset.clone(),
                 &self.music,
-                self.music_volume * self.music_gain,
+                self.music_output_gain(),
             ));
         }
         if let Some(id) = self.voice_id.as_deref() {
@@ -193,7 +238,16 @@ impl Audio {
                 id,
                 format!("assets/audio/voice-{id}.ogg"),
                 &self.voice,
-                self.voice_volume,
+                self.voice_output_gain(),
+            ));
+        }
+        if let Some(id) = self.preview_id.as_deref() {
+            result.push(track(
+                "preview",
+                id,
+                format!("assets/audio/voice-{id}.ogg"),
+                &self.preview,
+                self.preview_output_gain(),
             ));
         }
         result.push(track(
@@ -201,7 +255,7 @@ impl Audio {
             "SIZEN",
             "assets/audio/nature.wav".into(),
             &self.nature,
-            0.035,
+            0.035 * self.settings.bus_gain(AudioBus::Effects, self.focused),
         ));
         if self.title_select.is_some() {
             result.push(track(
@@ -209,13 +263,13 @@ impl Audio {
                 "TRET",
                 "assets/audio/title-select.wav".into(),
                 &self.title_select,
-                self.music_volume,
+                self.settings.bus_gain(AudioBus::System, self.focused),
             ));
         }
         result
     }
     pub fn speaking(&self) -> bool {
-        self.voice.as_ref().is_some_and(|v| !v.empty())
+        self.voice_output_gain() > 0. && self.voice.as_ref().is_some_and(|v| !v.empty())
     }
     pub fn set_outdoor_ambience(&mut self, enabled: bool) {
         self.nature_enabled = enabled;
@@ -239,10 +293,13 @@ impl Audio {
     pub fn set_music_gain(&mut self, gain: f32) {
         self.music_gain = gain.clamp(0., 1.);
         if let Some(player) = &self.music {
-            player.set_volume(self.music_volume * self.music_gain);
+            player.set_volume(self.music_output_gain());
         }
     }
     pub fn pause(&self) {
+        if let Some(player) = &self.preview {
+            player.stop();
+        }
         for player in [&self.music, &self.voice, &self.nature, &self.title_select]
             .into_iter()
             .flatten()
@@ -251,6 +308,9 @@ impl Audio {
         }
     }
     pub fn resume(&self) {
+        if let Some(player) = &self.preview {
+            player.stop();
+        }
         for player in [&self.music, &self.voice, &self.title_select]
             .into_iter()
             .flatten()
@@ -263,17 +323,90 @@ impl Audio {
             }
         }
     }
-    pub fn set_volumes(&mut self, music: f32, voice: f32) {
-        self.music_volume = music;
-        self.voice_volume = voice;
+    pub fn apply_settings(&mut self, settings: &AudioSettings) {
+        self.settings = settings.clone();
+        self.settings.normalize();
+        if let Some(player) = &self.silent_stream {
+            if self.settings.keep_device_alive {
+                player.play();
+            } else {
+                player.pause();
+            }
+        }
+        if !self.settings.bgm_ducking {
+            self.duck_gain = 1.;
+        }
+        self.refresh_mix();
+    }
+
+    pub fn set_focused(&mut self, focused: bool) {
+        self.focused = focused;
+        self.refresh_mix();
+    }
+
+    /// Recompute as clips finish; fades are deterministic and do not alter playback time.
+    pub fn update_mix(&mut self, delta_ms: u64) {
+        let voice_playing = self.speaking()
+            && self
+                .voice
+                .as_ref()
+                .is_some_and(|player| !player.is_paused())
+            || self.preview_output_gain() > 0.
+                && self
+                    .preview
+                    .as_ref()
+                    .is_some_and(|player| !player.empty() && !player.is_paused());
+        let target = if self.settings.bgm_ducking && voice_playing {
+            self.settings.bgm_duck_volume
+        } else {
+            1.
+        };
+        // The original native fade curve is unknown. Use a short 180ms linear
+        // approach in the remake, while preserving the configured target gain.
+        let step = delta_ms as f32 / 180.;
+        self.duck_gain += (target - self.duck_gain).clamp(-step, step);
+        self.refresh_mix();
+    }
+
+    pub fn stop_voice_for_advance(&mut self) {
+        if !self.settings.continue_voice {
+            self.play_voice(None);
+        }
+    }
+
+    fn music_output_gain(&self) -> f32 {
+        self.settings.bus_gain(AudioBus::Music, self.focused) * self.music_gain * self.duck_gain
+    }
+
+    fn voice_output_gain(&self) -> f32 {
+        self.settings.voice_gain(
+            self.voice_id.as_deref().map(voice_actor).unwrap_or(18),
+            self.focused,
+        )
+    }
+
+    fn preview_output_gain(&self) -> f32 {
+        self.settings.voice_gain(
+            self.preview_id.as_deref().map(voice_actor).unwrap_or(18),
+            self.focused,
+        )
+    }
+
+    fn refresh_mix(&self) {
         if let Some(player) = &self.music {
-            player.set_volume(music * self.music_gain)
+            player.set_volume(self.music_output_gain());
         }
         if let Some(player) = &self.voice {
-            player.set_volume(voice)
+            player.set_volume(self.voice_output_gain());
+        }
+        if let Some(player) = &self.preview {
+            player.set_volume(self.preview_output_gain());
+        }
+        if let Some(player) = &self.nature {
+            player.set_volume(0.035 * self.settings.bus_gain(AudioBus::Effects, self.focused));
         }
         if let Some(player) = &self.title_select {
-            player.set_volume(music);
+            player.set_volume(self.settings.bus_gain(AudioBus::System, self.focused));
         }
     }
 }
@@ -295,6 +428,53 @@ fn music_bytes(theme: &str) -> &'static [u8] {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn settings_preview_preserves_story_identity_and_uses_its_own_actor_gain() {
+        let mut audio = Audio::inactive();
+        audio.play_voice(Some("000"));
+        audio.pause();
+        let story_id = audio.voice_id.clone();
+        audio.preview_voice(6);
+        assert_eq!(audio.voice_id, story_id);
+        assert_eq!(audio.preview_id.as_deref().map(voice_actor), Some(6));
+        let mut settings = AudioSettings::default();
+        settings.character_enabled[6] = false;
+        audio.apply_settings(&settings);
+        assert_eq!(audio.preview_output_gain(), 0.);
+        assert_eq!(audio.voice_output_gain(), 0.9);
+        let previous_preview = audio.preview_id.clone();
+        audio.preview_voice(1); // No Kyou sample is retained in the authored chapters.
+        assert_eq!(audio.preview_id, previous_preview);
+        audio.stop_preview();
+        assert_eq!(audio.preview_id, None);
+        assert_eq!(audio.voice_id, story_id);
+    }
+
+    #[test]
+    fn live_settings_share_bus_levels_and_focus_mute() {
+        let mut audio = Audio::inactive();
+        let mut settings = AudioSettings::default();
+        settings.volumes[0] = 0.5;
+        settings.volumes[1] = 0.4;
+        settings.mute_unfocused = true;
+        audio.apply_settings(&settings);
+        assert_eq!(audio.settings.volumes[1], 0.4);
+        assert_eq!(audio.music_output_gain(), 0.2);
+        audio.set_focused(false);
+        assert_eq!(audio.music_output_gain(), 0.);
+        audio.set_focused(true);
+        settings.volumes[1] = 0.2;
+        settings.volumes[2] = 0.6;
+        audio.apply_settings(&settings);
+        assert_eq!(audio.settings.volumes[1], 0.2);
+        assert_eq!(audio.settings.volumes[2], 0.6);
+        assert_eq!(audio.music_output_gain(), 0.1);
+        audio.duck_gain = 0.5;
+        audio.update_mix(90);
+        assert_eq!(audio.duck_gain, 1.);
+        assert_eq!(audio.music_output_gain(), 0.1);
+    }
     #[test]
     fn every_retained_voice_clip_decodes_to_audio_samples() {
         let story =

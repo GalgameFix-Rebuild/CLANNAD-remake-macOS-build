@@ -153,6 +153,7 @@ impl Ui {
                     View::Continue
                         | View::Load
                         | View::Settings
+                        | View::Fonts
                         | View::Credits
                         | View::QuitConfirm
                 ))
@@ -204,6 +205,9 @@ impl Ui {
         }
     }
     pub fn menu_key(&mut self, key: &Key) -> Option<Signal> {
+        if self.view == View::Fonts {
+            return self.font_dropdown_key(key);
+        }
         if self.view != View::Title {
             return None;
         }

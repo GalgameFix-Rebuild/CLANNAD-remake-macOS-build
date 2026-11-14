@@ -1,21 +1,24 @@
 use crate::{
     audio::Audio,
+    fonts::{DEFAULT_FAMILY, FontPreferences, FontTarget},
     render::{Frame, Rect},
+    settings::{ReadProgress, Settings},
 };
 use clannad_remake::{
     direction::{AnimationBank, Cue, Director, PlaybackSnapshot},
     persistence,
     story::{Engine, OPENING_SHOTS, Scene},
 };
-use std::{
-    path::PathBuf,
-    time::{Duration, Instant},
-};
+use std::{path::PathBuf, time::Instant};
 use unicode_segmentation::UnicodeSegmentation;
 mod calendar;
 mod continuation;
 mod diagnostics;
+mod fonts;
+mod preferences;
+mod settings;
 mod title;
+mod toast;
 
 const INK: [u8; 4] = [35, 51, 57, 255];
 const MUTED: [u8; 4] = [95, 109, 108, 255];
@@ -29,6 +32,7 @@ pub enum View {
     Load,
     History,
     Settings,
+    Fonts,
     Scenes,
     End,
     Credits,
@@ -49,9 +53,18 @@ pub enum Action {
     Load(usize),
     Auto,
     Replay,
-    Speed(f32),
-    Music(f32),
-    Voice(f32),
+    SelectFont(FontTarget, String),
+    FontDropdown(FontTarget),
+    FontDropdownScroll(i32),
+    CloseFontDropdown,
+    ResetFonts,
+    FontStyle(FontTarget, bool),
+    SettingsTab(usize),
+    Setting(settings::SettingChange),
+    VoicePage(i32),
+    VoicePreview(usize),
+    ResetSettings,
+    Skip,
     Scroll(i32),
     Choice(usize),
     Quit,
@@ -65,6 +78,7 @@ pub enum Signal {
     None,
     Quit,
     Fullscreen,
+    ApplyWindowSettings,
 }
 #[derive(Clone)]
 pub struct Button {
@@ -83,6 +97,7 @@ pub struct Ui {
     pub hidden: bool,
     line_started: Instant,
     reveal_all: bool,
+    line_completed_ms: Option<u64>,
     history_offset: usize,
     save_dir: PathBuf,
     toast: Option<(String, Instant)>,
@@ -98,6 +113,23 @@ pub struct Ui {
     review_mode: bool,
     review_group: usize,
     review_page: usize,
+    font_preferences: FontPreferences,
+    font_preferences_path: PathBuf,
+    available_fonts: Vec<String>,
+    font_dropdown: Option<FontTarget>,
+    font_dropdown_offset: usize,
+    font_dropdown_focus: usize,
+    pub settings: Settings,
+    settings_path: PathBuf,
+    settings_tab: usize,
+    settings_voice_page: usize,
+    settings_preview_started: Instant,
+    read_progress: ReadProgress,
+    read_progress_path: PathBuf,
+    pub skipping: bool,
+    skip_held: bool,
+    skip_blocked: bool,
+    read_dirty: bool,
 }
 impl Ui {
     pub fn new(save_dir: PathBuf) -> anyhow::Result<Self> {
@@ -110,8 +142,32 @@ impl Ui {
                 );
             }
         }
+        let font_preferences_path = save_dir.join("font-settings.json");
+        let (font_preferences, font_error) = match FontPreferences::load(&font_preferences_path) {
+            Ok(preferences) => (preferences, None),
+            Err(error) => (FontPreferences::default(), Some(error.to_string())),
+        };
+        let settings_path = save_dir.join("settings.json");
+        let (settings, settings_error) = match Settings::load(&settings_path) {
+            Ok(settings) => (settings, None),
+            Err(error) => (Settings::default(), Some(error.to_string())),
+        };
         let save_dir = save_dir.join(&engine.story.id);
-        let director = Director::embedded()?;
+        let read_progress_path = save_dir.join("read-progress.json");
+        let read_progress = crate::settings::read_json(&read_progress_path)
+            .unwrap_or_else(|error| {
+                eprintln!("无法读取已读记录：{error}");
+                None
+            })
+            .unwrap_or_default();
+        let mut director = Director::embedded()?;
+        director.set_visual_preferences(
+            settings.transition_speed,
+            settings.no_transition_animation,
+            settings.no_window_animation,
+        );
+        let mut audio = Audio::inactive();
+        audio.apply_settings(&settings.audio);
         director.validate_nodes(
             &engine
                 .story
@@ -122,19 +178,22 @@ impl Ui {
         )?;
         Ok(Self {
             engine,
-            audio: Audio::inactive(),
+            audio,
             view: View::Title,
             previous: View::Play,
             buttons: Vec::new(),
             cursor: (-1., -1.),
-            speed: 27.,
+            speed: settings.text_speed,
             automatic: false,
             hidden: false,
             line_started: Instant::now(),
             reveal_all: false,
+            line_completed_ms: None,
             history_offset: 0,
             save_dir,
-            toast: None,
+            toast: font_error
+                .or(settings_error)
+                .map(|error| (format!("{error}，已使用默认设置"), Instant::now())),
             director,
             animations: AnimationBank::embedded()?,
             last_tick: Instant::now(),
@@ -147,15 +206,31 @@ impl Ui {
             review_mode: false,
             review_group: 0,
             review_page: 0,
+            font_preferences,
+            font_preferences_path,
+            available_fonts: vec![DEFAULT_FAMILY.into()],
+            font_dropdown: None,
+            font_dropdown_offset: 0,
+            font_dropdown_focus: 0,
+            settings,
+            settings_path,
+            settings_tab: 0,
+            settings_voice_page: 0,
+            settings_preview_started: Instant::now(),
+            read_progress,
+            read_progress_path,
+            skipping: false,
+            skip_held: false,
+            skip_blocked: false,
+            read_dirty: false,
         })
     }
     fn notify(&mut self, text: impl Into<String>) {
         self.toast = Some((text.into(), Instant::now()));
     }
     pub fn start_audio(&mut self) {
-        let volumes = (self.audio.music_volume, self.audio.voice_volume);
         self.audio = Audio::new();
-        self.audio.set_volumes(volumes.0, volumes.1);
+        self.audio.apply_settings(&self.settings.audio);
         if self.view == View::Play {
             self.sync_audio(true);
         } else {
@@ -167,6 +242,7 @@ impl Ui {
         (self.director.is_message()
             || self.director.gate == clannad_remake::direction::Gate::Choice)
             && (self.reveal_all
+                || self.settings.instant_text
                 || self.message_seconds() * self.speed
                     >= self.engine.node().text.graphemes(true).count() as f32)
     }
@@ -179,6 +255,7 @@ impl Ui {
     fn line_changed(&mut self) {
         self.line_started = Instant::now();
         self.reveal_all = false;
+        self.line_completed_ms = None;
         self.hidden = false;
     }
     fn sync_audio(&mut self, voice: bool) {
@@ -303,6 +380,7 @@ impl Ui {
         })();
         match restored {
             Ok(review) => {
+                self.stop_skipping();
                 self.review_mode = review;
                 self.navigation.clear();
                 self.view = if self.director.gate == clannad_remake::direction::Gate::Finished {
@@ -322,6 +400,7 @@ impl Ui {
     pub fn perform(&mut self, action: Action) -> Signal {
         match action {
             Action::Start(preview) => {
+                self.stop_skipping();
                 self.review_mode = preview;
                 self.navigation.clear();
                 self.engine.restart(preview);
@@ -346,6 +425,7 @@ impl Ui {
             }
             Action::Jump(id) => match self.engine.seek(&id) {
                 Ok(()) => {
+                    self.stop_skipping();
                     self.review_mode = true;
                     self.navigation.clear();
                     self.automatic = false;
@@ -399,18 +479,33 @@ impl Ui {
                     return Signal::None;
                 }
                 if !self.director.is_message() {
+                    if matches!(
+                        self.director.gate,
+                        clannad_remake::direction::Gate::Time {
+                            barrier: clannad_remake::direction::Barrier::Transition,
+                            ..
+                        }
+                    ) && !self.settings.click_skip_transitions
+                        && !self.skipping
+                        && !self.skip_held
+                    {
+                        return Signal::None;
+                    }
                     let cues = self.director.advance();
                     self.apply_cues(cues);
                 } else if !self.complete() {
                     self.reveal_all = true;
                 } else {
+                    self.record_read();
+                    self.flush_read_progress();
                     self.departure = Some(self.director.snapshot());
-                    self.audio.play_voice(None);
+                    self.audio.stop_voice_for_advance();
                     let cues = self.director.advance();
                     self.apply_cues(cues);
                 }
             }
             Action::Rollback => {
+                self.stop_skipping();
                 if self.view == View::Play && self.engine.rollback() {
                     let restored = self
                         .direction_history
@@ -433,6 +528,9 @@ impl Ui {
                 }
             }
             Action::Open(view) => {
+                self.stop_skipping();
+                self.flush_read_progress();
+                self.settings_preview_started = Instant::now();
                 self.last_tick = Instant::now();
                 if self.view == View::Play && view != View::Title {
                     self.audio.pause();
@@ -453,9 +551,16 @@ impl Ui {
                     self.navigation.push(self.view);
                 }
                 self.view = view;
+                if view == View::Fonts {
+                    self.show_selected_fonts();
+                }
                 self.history_offset = 0;
             }
             Action::Back => {
+                if self.view == View::Fonts && self.font_dropdown.take().is_some() {
+                    return Signal::None;
+                }
+                self.audio.stop_preview();
                 self.last_tick = Instant::now();
                 self.view = self.navigation.pop().unwrap_or(self.previous);
                 if self.view == View::Play
@@ -463,7 +568,14 @@ impl Ui {
                 {
                     self.view = View::End;
                 }
-                self.audio.resume();
+                if self.view == View::Play
+                    || self.previous == View::Title
+                    || matches!(self.view, View::Title | View::End)
+                {
+                    self.audio.resume();
+                } else {
+                    self.audio.pause();
+                }
             }
             Action::Save(slot) => self.save(slot),
             Action::Load(slot) => self.load(slot),
@@ -476,15 +588,48 @@ impl Ui {
                 });
             }
             Action::Replay => self.audio.play_voice(self.engine.node().voice.as_deref()),
-            Action::Speed(delta) => self.speed = (self.speed + delta).clamp(10., 80.),
-            Action::Music(delta) => self.audio.set_volumes(
-                (self.audio.music_volume + delta).clamp(0., 1.),
-                self.audio.voice_volume,
-            ),
-            Action::Voice(delta) => self.audio.set_volumes(
-                self.audio.music_volume,
-                (self.audio.voice_volume + delta).clamp(0., 1.),
-            ),
+            Action::SelectFont(target, family) => self.select_font(target, family),
+            Action::FontDropdown(target) => self.toggle_font_dropdown(target),
+            Action::FontDropdownScroll(delta) => self.scroll_font_dropdown(delta),
+            Action::CloseFontDropdown => self.font_dropdown = None,
+            Action::ResetFonts => {
+                self.font_preferences = FontPreferences::default();
+                self.font_dropdown = None;
+                self.save_font_preferences();
+            }
+            Action::FontStyle(target, outline) => {
+                self.font_preferences.toggle_style(target, outline);
+                self.save_font_preferences();
+            }
+            Action::SettingsTab(tab) => {
+                self.settings_tab = tab.min(4);
+                self.settings_preview_started = Instant::now();
+                self.audio.stop_preview();
+            }
+            Action::Setting(change) => return self.change_setting(change),
+            Action::VoicePage(delta) => {
+                self.settings_voice_page =
+                    (self.settings_voice_page as i32 + delta).clamp(0, 3) as usize;
+                self.audio.stop_preview();
+            }
+            Action::VoicePreview(character) => self.audio.preview_voice(character),
+            Action::ResetSettings => {
+                self.settings = Settings::default();
+                self.font_preferences = FontPreferences::default();
+                self.font_dropdown = None;
+                self.save_font_preferences();
+                self.apply_settings();
+                self.save_settings();
+                self.notify("所有设置已恢复默认");
+                return Signal::ApplyWindowSettings;
+            }
+            Action::Skip => {
+                self.skipping = !self.skipping;
+                self.skip_blocked = false;
+                if self.skipping {
+                    self.automatic = false;
+                }
+            }
             Action::Scroll(delta) => {
                 let max = self.engine.history_nodes().count().saturating_sub(5);
                 self.history_offset =
@@ -493,7 +638,7 @@ impl Ui {
             Action::Choice(i) => {
                 if self.view == View::Play {
                     if let Ok(cues) = self.director.choose(i) {
-                        self.audio.play_voice(None);
+                        self.audio.stop_voice_for_advance();
                         self.apply_cues(cues);
                     }
                 }
@@ -530,6 +675,7 @@ impl Ui {
         let delta = micros / 1000;
         self.submillis_us = micros % 1000;
         self.last_tick = now;
+        self.audio.update_mix(delta);
         if self.view == View::Play {
             let cues = self.director.tick(delta);
             self.apply_cues(cues);
@@ -537,20 +683,33 @@ impl Ui {
         if self.view == View::Title {
             self.tick_title(delta);
         }
-        let count = self.engine.node().text.graphemes(true).count() as f32;
+        if self.view == View::Play
+            && self.director.is_message()
+            && self.complete()
+            && self.line_completed_ms.is_none()
+        {
+            self.line_completed_ms = Some(self.director.now_ms);
+        }
+        if !self.skipping && !self.skip_held {
+            self.record_read();
+        }
+        self.update_skipping();
+        let count = self.engine.node().text.graphemes(true).count();
         if self.view == View::Play
             && self.automatic
             && self.director.is_message()
             && self.complete()
             && !self.audio.speaking()
-            && self.message_seconds() > count / self.speed + 1.8
+            && self.line_completed_ms.is_some_and(|completed| {
+                self.director.now_ms.saturating_sub(completed) >= self.settings.auto_wait_ms(count)
+            })
         {
             self.perform(Action::Advance);
         }
         if self
             .toast
             .as_ref()
-            .is_some_and(|(_, t)| t.elapsed() > Duration::from_secs(3))
+            .is_some_and(|(_, t)| t.elapsed() >= toast::LIFETIME)
         {
             self.toast = None;
         }
@@ -682,7 +841,7 @@ impl Ui {
                         &credit.names
                     };
                     if !light_background {
-                        f.text(
+                        f.game_text(
                             format!("{key}.shadow"),
                             text,
                             [x + 1., y + 1., 430., 160.],
@@ -690,7 +849,7 @@ impl Ui {
                             [8, 20, 37, (220. * alpha * text_fade) as u8],
                         );
                     }
-                    f.text(
+                    f.game_text(
                         key,
                         text,
                         [x, y, 430., 160.],
@@ -703,7 +862,7 @@ impl Ui {
     }
 
     pub fn frame(&mut self) -> Frame {
-        let mut f = Frame::default();
+        let mut f = Frame::with_fonts(self.font_preferences.clone());
         self.buttons.clear();
         if self.title_background() {
             self.draw_title_background(&mut f);
@@ -760,16 +919,22 @@ impl Ui {
                 f.vertical_gradient(
                     [0., 536., 1280., 36.],
                     [0.025, 0.065, 0.14, 0.],
-                    [0.025, 0.065, 0.14, 0.86],
+                    [0.025, 0.065, 0.14, self.settings.window_opacity],
                 );
-                f.rect([0., 572., 1280., 148.], [0.025, 0.065, 0.14, 0.86]);
+                f.rect(
+                    [0., 572., 1280., 148.],
+                    [0.025, 0.065, 0.14, self.settings.window_opacity],
+                );
                 f.rect([80., 572., 1120., 1.], [0.68, 0.79, 0.96, 0.28]);
                 let node = self.engine.node();
                 let has_name = !node.speaker.is_empty();
                 if has_name {
-                    f.rect([80., 530., 200., 38.], [0.04, 0.10, 0.21, 0.88]);
+                    f.rect(
+                        [80., 530., 200., 38.],
+                        [0.04, 0.10, 0.21, self.settings.window_opacity],
+                    );
                     f.rect([80., 530., 3., 38.], [0.70, 0.82, 0.97, 0.9]);
-                    f.text(
+                    f.game_text(
                         "speaker",
                         &node.speaker,
                         [101., 534., 168., 32.],
@@ -785,7 +950,7 @@ impl Ui {
                         .take((self.message_seconds() * self.speed) as usize)
                         .collect::<String>()
                 };
-                f.text(
+                f.game_text(
                     "dialogue",
                     text,
                     [100., 588., 1080., 78.],
@@ -811,6 +976,15 @@ impl Ui {
                         },
                         Action::Auto,
                     ),
+                    (
+                        "skip",
+                        if self.skipping || self.skip_held {
+                            "停止快进"
+                        } else {
+                            "快进"
+                        },
+                        Action::Skip,
+                    ),
                     ("save", "存档", Action::Open(View::Save)),
                     ("load", "读取", Action::Open(View::Load)),
                     ("preferences", "设置", Action::Open(View::Settings)),
@@ -822,12 +996,12 @@ impl Ui {
                         &mut f,
                         id,
                         label,
-                        [466. + i as f32 * 103., 678., 99., 36.],
+                        [432. + i as f32 * 96., 678., 94., 36.],
                         action,
                     );
                 }
-                if self.director.state.date_visible() {
-                    f.text(
+                if self.settings.show_date && self.director.state.date_visible() {
+                    f.game_text(
                         "chapter",
                         &self.director.state.date,
                         [100., 683., 330., 28.],
@@ -851,7 +1025,8 @@ impl Ui {
                     View::Save => "保存故事",
                     View::Load => "回到故事里",
                     View::History => "沿途的话语",
-                    View::Settings => "按你的节奏阅读",
+                    View::Settings => "环境设置",
+                    View::Fonts => "字体设置",
                     View::Scenes => "开场场景",
                     View::End => "章节结束",
                     View::Credits => "制作人员",
@@ -871,6 +1046,7 @@ impl Ui {
                 );
                 f.rect([110., 160., 1050., 1.], [0.49, 0.54, 0.49, 0.3]);
                 match self.view {
+                    View::Fonts => self.draw_font_settings(&mut f),
                     View::Continue => self.draw_continuation(&mut f),
                     View::Credits => self.draw_title_credits(&mut f),
                     View::QuitConfirm => {
@@ -907,6 +1083,7 @@ impl Ui {
                             ("读取存档", Action::Open(View::Load)),
                             ("历史记录", Action::Open(View::History)),
                             ("章节检查", Action::Open(View::Continue)),
+                            ("环境设置", Action::Open(View::Settings)),
                             ("返回标题", Action::Open(View::Title)),
                         ]
                         .into_iter()
@@ -953,7 +1130,7 @@ impl Ui {
                                 21.,
                                 INK,
                             );
-                            f.text(
+                            f.game_text(
                                 format!("slot_{slot}_body"),
                                 preview,
                                 [x + 20., y + 55., 295., 80.],
@@ -1012,7 +1189,7 @@ impl Ui {
                         }
                         for (i, node) in history.into_iter().rev().enumerate() {
                             let y = 190. + i as f32 * 81.;
-                            f.text(
+                            f.game_text(
                                 format!("history_name{i}"),
                                 if node.speaker.is_empty() {
                                     "旁白".into()
@@ -1023,7 +1200,7 @@ impl Ui {
                                 18.,
                                 ROSE,
                             );
-                            f.text(
+                            f.game_text(
                                 format!("history_text{i}"),
                                 node.text,
                                 [235., y, 900., 77.],
@@ -1084,74 +1261,7 @@ impl Ui {
                             });
                         }
                     }
-                    View::Settings => {
-                        for (i, (label, value, minus, plus)) in [
-                            (
-                                "文字速度",
-                                format!("{} 字 / 秒", self.speed as i32),
-                                Action::Speed(-5.),
-                                Action::Speed(5.),
-                            ),
-                            (
-                                "背景音乐",
-                                format!("{}%", (self.audio.music_volume * 100.).round() as i32),
-                                Action::Music(-0.1),
-                                Action::Music(0.1),
-                            ),
-                            (
-                                "角色配音",
-                                format!("{}%", (self.audio.voice_volume * 100.).round() as i32),
-                                Action::Voice(-0.1),
-                                Action::Voice(0.1),
-                            ),
-                        ]
-                        .into_iter()
-                        .enumerate()
-                        {
-                            let y = 210. + i as f32 * 115.;
-                            f.text(
-                                format!("pref_label{i}"),
-                                label,
-                                [120., y, 360., 50.],
-                                27.,
-                                INK,
-                            );
-                            f.text(
-                                format!("pref_value{i}"),
-                                value,
-                                [630., y + 4., 250., 45.],
-                                23.,
-                                MUTED,
-                            );
-                            self.button(
-                                &mut f,
-                                &format!("minus{i}"),
-                                "－",
-                                [535., y - 2., 65., 48.],
-                                minus,
-                                true,
-                                true,
-                            );
-                            self.button(
-                                &mut f,
-                                &format!("plus{i}"),
-                                "＋",
-                                [930., y - 2., 65., 48.],
-                                plus,
-                                true,
-                                true,
-                            );
-                        }
-                        self.button(
-                            &mut f,
-                            "fullscreen",
-                            "切换全屏",
-                            [115., 565., 290., 55.],
-                            Action::Fullscreen,
-                            true,
-                            false,
-                        );
-                    }
+                    View::Settings => self.draw_settings(&mut f),
                     View::End => {
                         f.text(
                             "end_note",
@@ -1197,11 +1307,8 @@ impl Ui {
                     true,
                     false,
                 );
+                f.text.last_mut().unwrap().font = FontTarget::Game;
             }
-        }
-        if let Some((message, _)) = &self.toast {
-            f.rect([350., 30., 580., 50.], [0.96, 0.95, 0.91, 0.98]);
-            f.text("toast", message, [370., 39., 540., 40.], 20., INK);
         }
         if self.view == View::Play
             && let Some(shake) = &self.director.state.shake
@@ -1215,6 +1322,10 @@ impl Ui {
                 t.rect[0] += offset[0];
                 t.rect[1] += offset[1];
             }
+        }
+        if let Some((message, started)) = &self.toast {
+            // System feedback stays above all UI text and outside scene shake.
+            toast::draw(&mut f, message, started.elapsed());
         }
         f
     }
@@ -1234,7 +1345,7 @@ fn draw_stage(f: &mut Frame, resource: &str, portraits: &[String], alpha: f32) {
             "FGMS34" => Some("这长长的，长长的坡道。"),
             _ => None,
         } {
-            f.text(
+            f.game_text(
                 format!("card.{portrait}"),
                 text,
                 [
@@ -1301,7 +1412,8 @@ fn resource_scene(resource: &str) -> Scene {
 #[cfg(test)]
 mod tests {
     use super::*;
-    fn temporary_ui(label: &str) -> (Ui, PathBuf) {
+    use std::time::Duration;
+    pub(super) fn temporary_ui(label: &str) -> (Ui, PathBuf) {
         let path =
             std::env::temp_dir().join(format!("clannad-direction-{label}-{}", std::process::id()));
         (Ui::new(path.clone()).unwrap(), path)

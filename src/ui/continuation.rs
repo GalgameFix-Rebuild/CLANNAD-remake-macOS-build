@@ -19,6 +19,8 @@ static CHECKPOINTS: LazyLock<Vec<Checkpoint>> = LazyLock::new(|| {
 impl Ui {
     /// Inspection entries must not replace the player's normal continue slot.
     pub fn autosave(&mut self) {
+        self.record_read();
+        self.flush_read_progress();
         if !self.review_mode && self.director.state.message.is_some() {
             self.save(0);
         }
