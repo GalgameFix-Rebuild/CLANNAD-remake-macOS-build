@@ -395,7 +395,7 @@ fn layer_binding(name: &str) -> &'static str {
         "SPSCKEY00" => scene_asset(Scene::Sky),
         "SPSCKEY20" => "procedural:sun_glow",
         "SPSCKEY30" => "procedural:lens_ring",
-        "SPSCKEY10" => "text:presented_by_key",
+        "SPSCKEY10" => crate::render::KEY_PRESENTED_ASSET,
         r if r.starts_with("SPSCLT") => "procedural:glint",
         r if r.starts_with("SPSCLN") => "procedural:credit_line",
         _ => "text:credits",
@@ -465,6 +465,7 @@ mod tests {
         let text = String::from_utf8(output).unwrap();
         assert_eq!(ui.view, View::Pause);
         assert!(text.contains("resource=SPSCKEY00 binding=assets/art/opening-v3/sky.png"));
+        assert!(text.contains("resource=SPSCKEY10 binding=assets/branding/key-presented.png"));
         assert!(text.contains("gan=SPSCKEY00") && !text.contains("BG080"));
         assert_eq!(ui.director.snapshot(), before);
         ui.update();

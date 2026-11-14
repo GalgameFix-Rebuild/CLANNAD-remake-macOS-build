@@ -65,7 +65,7 @@ Windows / macOS：`cargo build --release --locked`。
 
 ## 素材制作与来源
 
-美术：内置 image_gen 重绘的八张新图位于 `assets/art/opening-v3/`。环境对应 `BG300`、`BG031`、`BG033`、`BG080`，人物事件 CG 对应 `FGNG01A`～`D`。对话、姓名和制作人员署名由 Rust 绘制，未烘焙进图像。标题保留此前重绘的坂道背景 `assets/art/hill.png`。此前全身立绘保留在素材目录，八个新镜头使用完整事件 CG。早期生成记录分别保存在 `assets/art/archive/`。镜头表及美术说明见 [八个开场场景](docs/opening-eight-scenes.md)，提取工作流程见 [原素材参考说明](docs/original-reference.md)。
+美术：内置 image_gen 重绘的八张新图位于 `assets/art/opening-v3/`。环境对应 `BG300`、`BG031`、`BG033`、`BG080`，人物事件 CG 对应 `FGNG01A`～`D`。对话、姓名和制作人员署名由 Rust 绘制，未烘焙进图像。开场 Key 标识使用原版 `SPSCKEY10` 透明贴图，包含 “presented by” 和图形 Logo，按原 GAN 时序显隐并保持贴图比例；来源与哈希见 `assets/branding/provenance.json`。标题保留此前重绘的坂道背景 `assets/art/hill.png`。此前全身立绘保留在素材目录，八个新镜头使用完整事件 CG。早期生成记录分别保存在 `assets/art/archive/`。镜头表及美术说明见 [八个开场场景](docs/opening-eight-scenes.md)，提取工作流程见 [原素材参考说明](docs/original-reference.md)。
 
 字体：从 [Noto CJK 官方仓库](https://github.com/notofonts/noto-cjk)下载的独立字体文件，OFL 许可附于 `assets/fonts/OFL.txt`，未从游戏目录复制。
 

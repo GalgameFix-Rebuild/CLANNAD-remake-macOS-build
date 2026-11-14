@@ -11,6 +11,9 @@ use winit::{event_loop::ActiveEventLoop, window::Window};
 
 pub const W: f32 = 1280.;
 pub const H: f32 = 720.;
+pub const KEY_PRESENTED_TEXTURE: usize = 10;
+pub const KEY_PRESENTED_ASSET: &str = "assets/branding/key-presented.png";
+pub const KEY_PRESENTED_SIZE: [f32; 2] = [480., 141.];
 pub type Rect = [f32; 4];
 
 pub fn scene_texture(scene: Scene) -> usize {
@@ -253,6 +256,7 @@ impl Renderer {
             Some(include_bytes!("../assets/art/opening-v3/nagisa-b.png").as_slice()),
             Some(include_bytes!("../assets/art/opening-v3/nagisa-c.png").as_slice()),
             Some(include_bytes!("../assets/art/opening-v3/nagisa-d.png").as_slice()),
+            Some(include_bytes!("../assets/branding/key-presented.png").as_slice()),
         ] {
             let image = if let Some(bytes) = bytes {
                 image::load_from_memory(bytes)?.to_rgba8()

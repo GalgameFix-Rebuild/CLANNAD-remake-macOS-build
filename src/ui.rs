@@ -549,6 +549,16 @@ impl Ui {
                     crate::render::scene_texture(Scene::Sky),
                     alpha,
                 );
+            } else if resource == "SPSCKEY10" {
+                let [width, height] = crate::render::KEY_PRESENTED_SIZE;
+                // Keep the source center under 4:3 -> 16:9 adaptation without
+                // vertically squeezing the publisher's logo.
+                let top = y + height * 0.75 * 0.5 - height * 0.5;
+                f.image(
+                    [x, top, width, height],
+                    crate::render::KEY_PRESENTED_TEXTURE,
+                    alpha,
+                );
             } else if resource == "SPSCKEY20" {
                 debug_assert_eq!(layer.blend_id, 1);
                 f.glow([x, y, 850., 642.], [1., 0.97, 0.88, alpha * 0.32], false);
@@ -570,9 +580,7 @@ impl Ui {
                     [245, 249, 255, (255. * alpha * text_fade) as u8]
                 };
                 let key = format!("psc{}.{}", active.index, layer.object_offset);
-                if resource == "SPSCKEY10" {
-                    f.text(key, "presented by Key", [x, y, 480., 106.], 32., color);
-                } else if let Some(credit) = &definition.credit {
+                if let Some(credit) = &definition.credit {
                     let heading = resource.starts_with("SPSCJOB");
                     let text = if heading {
                         &credit.heading
@@ -1137,6 +1145,49 @@ mod tests {
         let path =
             std::env::temp_dir().join(format!("clannad-direction-{label}-{}", std::process::id()));
         (Ui::new(path.clone()).unwrap(), path)
+    }
+    #[test]
+    fn key_credit_uses_logo_with_source_timing_and_undistorted_proportions() {
+        let (mut ui, path) = temporary_ui("key-logo");
+        ui.perform(Action::Jump("hill.sigh".into()));
+        let started_ms = ui
+            .director
+            .state
+            .psc
+            .iter()
+            .find(|psc| psc.index == 6)
+            .unwrap()
+            .started_ms;
+
+        // Sample the renderer at the original GAN's hidden, fading, held,
+        // fading-out and finished phases without advancing the story.
+        for elapsed in [500, 1250, 2500, 5250, 6000] {
+            ui.director.now_ms = started_ms + elapsed;
+            let mut frame = Frame::default();
+            ui.draw_direction_layers(&mut frame, 1.);
+            assert!(
+                frame
+                    .text
+                    .iter()
+                    .all(|text| text.value != "presented by Key")
+            );
+            let logo = frame
+                .quads
+                .iter()
+                .find(|quad| quad.texture == crate::render::KEY_PRESENTED_TEXTURE);
+            let source = ui.animations.sample("spsckey10", 0, elapsed).unwrap();
+            if source.pattern < 0 || source.tr_byte == 0 {
+                assert!(logo.is_none(), "logo should be hidden at {elapsed}ms");
+            } else {
+                let logo = logo.expect("visible GAN frame must render the logo image");
+                assert_eq!(logo.rect, [395., 264.375, 480., 141.]);
+                assert_eq!(logo.tint[3], source.tr_byte as f32 / 255.);
+                assert!(!logo.additive);
+            }
+        }
+        if path.exists() {
+            std::fs::remove_dir_all(path).unwrap();
+        }
     }
     #[test]
     fn legacy_save_history_is_rebuilt_before_saving_again() {
