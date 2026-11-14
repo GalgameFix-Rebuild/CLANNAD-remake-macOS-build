@@ -8,8 +8,8 @@ import tempfile
 import time
 
 BASE = Path(__file__).resolve().parents[1]
-OUTPUT = BASE/'artifacts/opening-v3/screenshots'
-SHOTS = ['snow', 'road', 'gate', 'sky', 'nagisa-a', 'nagisa-b', 'nagisa-c', 'nagisa-d', 'gallery']
+OUTPUT = BASE/'artifacts/opening-v4/screenshots'
+SHOTS = ['snow', 'road', 'gate', 'sky', 'nagisa-a', 'nagisa-b', 'nagisa-c', 'nagisa-d', 'nagisa-e', 'uphill', 'gallery']
 
 
 def own_window(pid):

@@ -4,6 +4,11 @@ use anyhow::{Context, Result, bail, ensure};
 use serde::{Deserialize, Serialize};
 use std::{collections::HashMap, sync::Arc};
 
+const SCENE_RESOURCES: &[&str] = &[
+    "SIRO", "KURO", "BG300", "BG031", "BG033", "FGNG01A", "FGNG01B", "FGNG01C", "FGNG01D",
+    "FGNG01E", "BG011",
+];
+
 #[derive(Clone, Debug, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum Step {
@@ -301,11 +306,7 @@ impl Director {
                     "未绑定的配乐"
                 ),
                 Step::Scene { resource, .. } => ensure!(
-                    [
-                        "SIRO", "KURO", "BG300", "BG031", "BG033", "FGNG01A", "FGNG01B", "FGNG01C",
-                        "FGNG01D"
-                    ]
-                    .contains(&resource.to_ascii_uppercase().as_str()),
+                    SCENE_RESOURCES.contains(&resource.to_ascii_uppercase().as_str()),
                     "未绑定的场景"
                 ),
                 Step::PscStart { index } => {
@@ -543,9 +544,7 @@ impl Director {
     }
 
     pub fn validate_snapshot(&self, saved: &PlaybackSnapshot, node: &str) -> Result<()> {
-        let resources = [
-            "SIRO", "KURO", "BG300", "BG031", "BG033", "FGNG01A", "FGNG01B", "FGNG01C", "FGNG01D",
-        ];
+        let resources = SCENE_RESOURCES;
         ensure!(
             resources.contains(&saved.state.resource.to_ascii_uppercase().as_str()),
             "存档中的场景资源无效"

@@ -1,0 +1,42 @@
+{
+  "version": "opening-next-two-shots-v4",
+  "mode": "Built-in image_gen",
+  "model_snapshot": "Not exposed by the built-in tool",
+  "scope": "Consecutive FGNG01E / BG011 shots in seen0414.ss:208-218; original text IDs 650-680.",
+  "assets": [
+    {
+      "name": "nagisa-e",
+      "path": "assets/art/opening-v4/nagisa-e.png",
+      "original_reference": "reference/original/images/FGNG01E/FGNG01E.png",
+      "original_resource": "g00/FGNG01E.g00",
+      "original_resource_sha256": "a8d436f552b884f34b5211fa9a0d84b2ebbcbdf50e7d8ec21dedf426e6fd7be9",
+      "reference_image_sha256": "94407a2da3997ca7d9e80132af91e02d1d5e9904e1ca59d36acbadda08340d87",
+      "continuity_master": "assets/art/opening-v3/nagisa-d.png",
+      "continuity_master_sha256": "11fb6909a2b9290734cb04be7809ca41319069eb8c7ecd21b4a5a566888a0bb4",
+      "prompt_file": "assets/art/opening-v4/nagisa-e.prompt.txt",
+      "prompt": "Use case: identity-preserve / expression-and-wind variant for a Japanese visual novel event CG. Image 1 is the ALREADY REMADE modern Nagisa D CG and is the strict identity, style, camera, clothing, lighting and background continuity master. Image 2 is original FGNG01E and is ONLY the emotional / wind / petal reference. Create the next CG E in this same sequence. Preserve image 1's entire cherry-blossom grove, tree positions, green hedges, sunlight, right-side character placement, body scale, modern facial anatomy, chestnut shoulder-length hair, two long antenna strands, two burgundy-red hair clips, amber eyes, cream cardigan, white sailor collar with double burgundy stripes, and closed deep-navy high-neck undershirt. Keep her looking toward the viewer with the same shy, surprised, slightly open-mouthed expression; add the original E image's gentle breeze carrying several individual pale-pink petals diagonally through foreground and midground, lifting the ends of her hair toward screen right and a few loose strands. Her face has a restrained blush and gentle vulnerability. This is a subtle continuation shot, not a new portrait or a different character. Keep the background and camera as close to image 1 as possible. Preserve contemporary premium anime visual-novel illustration, refined thin linework and soft spring illumination. Keep both antenna tips inside the widescreen composition. Full 16:9 landscape at the same dimensions and framing as image 1. No text, subtitles, logos, dialogue boxes, UI, watermarks, extra people, accessories or school buildings. Do not revert to the older original's exaggerated eyes or glossy shading. Do not zoom, crop, alter the outfit, relocate the tree trunks or replace the spring scenery.",
+      "prompt_sha256": "dbdd5ab55fe9e57400f0527bae3dea769d5d3ec79f3e54d5714f2d93abef10fb",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-0eab783e-c014-45a2-a80e-9289889a751b.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "5669117753da9fa1b8f5c8babd57b549c6aa5c3ed3db07e1402ca43e4553d719"
+    },
+    {
+      "name": "uphill",
+      "path": "assets/art/opening-v4/uphill.png",
+      "original_reference": "reference/original/images/BG011/BG011.png",
+      "original_resource": "g00/BG011.g00",
+      "original_resource_sha256": "ba2da01492279effc78dc682f6a2f7fdb24441df8bdadc92c31ed83ebb8d1e86",
+      "reference_image_sha256": "bbbbfaf5fb55134e7305b068c24ff60790899b8bf4060ca4bc0252e14fa2f43f",
+      "continuity_master": null,
+      "continuity_master_sha256": null,
+      "prompt_file": "assets/art/opening-v4/uphill.prompt.txt",
+      "prompt": "Use case: style-transfer. Asset: the NEXT CLANNAD opening background BG011, a cherry-tree-lined uphill path. The provided image is the exact original composition and location reference. Redraw it in a refined contemporary premium Japanese anime visual-novel background style consistent with our remade spring opening: precise yet delicate linework, organized painterly foliage, soft natural daylight, sophisticated pastel highlights, coherent shadows and atmospheric depth. Keep the path entering broadly across the bottom foreground and receding toward the UPPER RIGHT through a long gently rising avenue. Preserve the low neatly trimmed hedges on both sides, many mature cherry-tree trunks along both edges, a pale weathered stone boundary wall behind the LEFT row, the airy pale pink/ivory blossom canopy arching overhead, warm slanting sunbeams entering from the upper left, and dappled blossom-shaped light across the grey asphalt. Preserve the source's tree arrangement and perspective, including the close large trunk partly cropped on the far left. Delicately suggest scattered petals near the margins without burying the road. Empty peaceful school approach, no people or vehicles. Adapt the original 4:3 scene into a complete 16:9 landscape, target 2048x1152 or higher, by naturally widening the composition; retain depth and the upper-right vanishing point rather than centering the road. Clean background for a separate game dialogue overlay: do not bake text or UI into the image. No logos, subtitles, credits, menu, watermark, school gate, added buildings, power poles, road markings, guardrails, extra props, photographic realism, 3D plastic shading or excessive bloom. It must remain the recognizable original BG011 sakura avenue, newly painted rather than an upscale.",
+      "prompt_sha256": "32063f372691570bd418bb5894b23d2e30166d5773b88987379736f5041588d6",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-1e65f4ab-b065-4968-9bf0-dc5d9f910a5a.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "c73b8199a95e9f6c6e5e5aa6a215ec6759dc4ed60335a599ae61fd6091190ee6"
+    }
+  ]
+}

@@ -17,6 +17,8 @@ pub enum Scene {
     NagisaB,
     NagisaC,
     NagisaD,
+    NagisaE,
+    Uphill,
 }
 
 #[derive(Debug, Clone, Copy, Default, Deserialize, PartialEq, Eq)]
@@ -46,7 +48,7 @@ pub struct Credit {
     pub right: bool,
 }
 
-pub const OPENING_SHOTS: [(&str, &str, &str); 8] = [
+pub const OPENING_SHOTS: [(&str, &str, &str); 10] = [
     ("snow", "白色世界", "prologue.1000160"),
     ("road", "上学的路", "hill.00040"),
     ("gate", "空荡的校门", "hill.00160"),
@@ -55,6 +57,8 @@ pub const OPENING_SHOTS: [(&str, &str, &str); 8] = [
     ("nagisa-b", "轻轻点头", "hill.nod"),
     ("nagisa-c", "你喜欢这所学校吗", "hill.question"),
     ("nagisa-d", "惊讶的回眸", "hill.surprised"),
+    ("nagisa-e", "风起时的渚", "hill.breeze"),
+    ("uphill", "樱花坂道", "hill.uphill"),
 ];
 
 #[derive(Debug, Clone, Deserialize)]
@@ -356,7 +360,9 @@ mod tests {
                 Scene::NagisaA,
                 Scene::NagisaB,
                 Scene::NagisaC,
-                Scene::NagisaD
+                Scene::NagisaD,
+                Scene::NagisaE,
+                Scene::Uphill
             ]
         );
         e.seek("hill.question").unwrap();

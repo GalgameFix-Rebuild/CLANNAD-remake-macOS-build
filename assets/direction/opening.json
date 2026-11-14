@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scope": "Original seen0414 Z00 calls seen6900 Z00, then continues through text 640.",
+  "scope": "Original seen0414 Z00 calls seen6900 Z00, then continues through text 680.",
   "source_canvas": [
     1280,
     960
@@ -1763,6 +1763,100 @@
       "source": {
         "file": "seen0414.ss",
         "line": 206
+      }
+    },
+    {
+      "kind": "scene",
+      "resource": "FGNG01E",
+      "effect_id": 0,
+      "engine_wipe_id": 0,
+      "duration_ms": 500,
+      "wait": true,
+      "interruptible": true,
+      "close_window": true,
+      "prepare_source": {
+        "file": "seen0414.ss",
+        "line": 208
+      },
+      "transition_source": {
+        "file": "_system_adv.ss",
+        "line": 64
+      },
+      "macro": "FG00",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 209
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.breeze",
+      "text_id": 650,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 211
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00660",
+      "text_id": 660,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 212
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.00670",
+      "text_id": 670,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 213
+      }
+    },
+    {
+      "kind": "scene",
+      "resource": "BG011",
+      "effect_id": 4,
+      "engine_wipe_id": 0,
+      "duration_ms": 2000,
+      "wait": true,
+      "interruptible": true,
+      "close_window": true,
+      "prepare_source": {
+        "file": "seen0414.ss",
+        "line": 215
+      },
+      "transition_source": {
+        "file": "_system_adv.ss",
+        "line": 68
+      },
+      "macro": "BC00",
+      "source": {
+        "file": "seen0414.ss",
+        "line": 216
+      }
+    },
+    {
+      "kind": "message",
+      "node_id": "hill.uphill",
+      "text_id": 680,
+      "scene_file": "seen0414",
+      "wait_for_input": true,
+      "opens_window": true,
+      "source": {
+        "file": "seen0414.ss",
+        "line": 218
       }
     }
   ],
@@ -4809,15 +4903,15 @@
     }
   },
   "coverage": {
-    "message_count": 85,
-    "event_count": 150,
+    "message_count": 89,
+    "event_count": 156,
     "by_kind": {
       "unsupported": 12,
       "call": 1,
       "window": 8,
-      "scene": 10,
+      "scene": 12,
       "music": 3,
-      "message": 85,
+      "message": 89,
       "psc_start": 7,
       "music_fade": 2,
       "wait": 7,
@@ -4827,8 +4921,8 @@
     },
     "by_classification": {
       "nonvisual_metadata": 12,
-      "resolved": 138,
-      "combined_into_scene": 10
+      "resolved": 144,
+      "combined_into_scene": 12
     },
     "unresolved_visual": [],
     "active_source_lines": [
@@ -6107,6 +6201,70 @@
         "source": {
           "file": "seen0414.ss",
           "line": 206
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 208
+        },
+        "classification": "combined_into_scene",
+        "emitted_steps": 0
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 209
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 211
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 212
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 213
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 215
+        },
+        "classification": "combined_into_scene",
+        "emitted_steps": 0
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 216
+        },
+        "classification": "resolved",
+        "emitted_steps": 1
+      },
+      {
+        "source": {
+          "file": "seen0414.ss",
+          "line": 218
         },
         "classification": "resolved"
       }

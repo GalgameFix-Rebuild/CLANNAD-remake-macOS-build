@@ -942,7 +942,8 @@ impl Ui {
                     View::Scenes => {
                         for (i, (_, label, id)) in OPENING_SHOTS.iter().enumerate() {
                             let x = if i % 2 == 0 { 145. } else { 670. };
-                            let y = 195. + (i / 2) as f32 * 100.;
+                            let row_spacing = 400. / OPENING_SHOTS.len().div_ceil(2) as f32;
+                            let y = 195. + (i / 2) as f32 * row_spacing;
                             let rect = [x, y, 455., 74.];
                             let hover = contains(rect, self.cursor);
                             f.rect(rect, [0.19, 0.32, 0.48, if hover { 0.16 } else { 0.07 }]);
@@ -1127,11 +1128,12 @@ fn resource_scene(resource: &str) -> Scene {
         "BG031" => Scene::Road,
         "BG033" => Scene::Gate,
         "BG080" => Scene::Sky,
-        "BG011" => Scene::Hill,
+        "BG011" => Scene::Uphill,
         "FGNG01A" => Scene::NagisaA,
         "FGNG01B" => Scene::NagisaB,
         "FGNG01C" => Scene::NagisaC,
         "FGNG01D" => Scene::NagisaD,
+        "FGNG01E" => Scene::NagisaE,
         _ => panic!("unmapped opening scene {resource}"),
     }
 }
@@ -1210,9 +1212,64 @@ mod tests {
         std::fs::remove_dir_all(path).unwrap();
     }
     #[test]
+    fn next_two_shots_continue_from_d_and_restore_mid_uphill_transition() {
+        use clannad_remake::direction::Gate;
+        fn finish_transition(ui: &mut Ui) {
+            while let Gate::Time { until_ms, .. } = ui.director.gate {
+                let cues = ui.director.tick(until_ms - ui.director.now_ms);
+                ui.apply_cues(cues);
+            }
+        }
+        let (mut ui, path) = temporary_ui("two-more-shots");
+        ui.perform(Action::Jump("hill.00640".into()));
+        ui.perform(Action::Advance);
+        assert_eq!(ui.view, View::Play);
+        assert_eq!(
+            ui.director.state.transition.as_ref().unwrap().duration_ms,
+            500
+        );
+        finish_transition(&mut ui);
+        assert_eq!(ui.engine.node().id, "hill.breeze");
+        assert_eq!(ui.director.state.resource, "FGNG01E");
+        assert_eq!(ui.engine.node().scene, Scene::NagisaE);
+        for _ in 0..2 {
+            ui.reveal_all = true;
+            ui.perform(Action::Advance);
+        }
+        assert_eq!(ui.engine.node().id, "hill.00670");
+        ui.reveal_all = true;
+        ui.perform(Action::Advance);
+        let transition = ui.director.state.transition.as_ref().unwrap();
+        assert_eq!(
+            (
+                transition.from.as_str(),
+                transition.to.as_str(),
+                transition.duration_ms
+            ),
+            ("FGNG01E", "BG011", 2000)
+        );
+        let cues = ui.director.tick(900);
+        ui.apply_cues(cues);
+        let mid = ui.director.snapshot();
+        ui.save(1);
+        finish_transition(&mut ui);
+        assert_eq!(ui.engine.node().id, "hill.uphill");
+        assert_eq!(ui.engine.node().scene, Scene::Uphill);
+        assert!(ui.engine.node().voice.is_none());
+        assert_eq!(ui.director.state.music.resource.as_deref(), Some("BGM02A"));
+        ui.load(1);
+        assert_eq!(ui.director.snapshot(), mid);
+        finish_transition(&mut ui);
+        assert_eq!(ui.engine.node().id, "hill.uphill");
+        ui.perform(Action::Rollback);
+        assert_eq!(ui.engine.node().id, "hill.00670");
+        assert_eq!(ui.director.state.resource, "FGNG01E");
+        std::fs::remove_dir_all(path).unwrap();
+    }
+    #[test]
     fn end_save_and_back_keep_the_end_view_and_pause_keeps_the_clock() {
         let (mut ui, path) = temporary_ui("end");
-        ui.perform(Action::Jump("hill.00640".into()));
+        ui.perform(Action::Jump("hill.uphill".into()));
         ui.perform(Action::Advance);
         assert_eq!(ui.view, View::End);
         ui.perform(Action::Back);

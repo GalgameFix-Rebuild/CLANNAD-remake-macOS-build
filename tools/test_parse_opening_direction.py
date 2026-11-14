@@ -22,14 +22,23 @@ class OpeningDirectionTests(unittest.TestCase):
 
     def test_farcall_returns_before_later_labels_and_exactly_covers_excerpt(self):
         messages = [step for step in self.steps if step['kind'] == 'message']
-        self.assertEqual(len(messages), 85)
+        self.assertEqual(len(messages), 89)
         self.assertEqual([step['text_id'] for step in messages[:22]], list(range(1000020, 1000240, 10)))
-        self.assertEqual([step['text_id'] for step in messages[22:]], list(range(20, 650, 10)))
+        self.assertEqual([step['text_id'] for step in messages[22:]], list(range(20, 690, 10)))
         last_child = next(i for i, step in enumerate(self.steps) if step['kind'] == 'return')
         first_hill = next(i for i, step in enumerate(self.steps) if step.get('node_id') == 'hill.00020')
         self.assertLess(last_child, first_hill)
         self.assertNotIn('BG301', [step.get('resource') for step in self.steps])
-        self.assertNotIn('FGNG01E', [step.get('resource') for step in self.steps])
+        self.assertEqual(self.steps[-1]['node_id'], 'hill.uphill')
+
+    def test_next_two_shots_keep_original_order_transitions_and_silent_lines(self):
+        tail = self.steps[next(i for i, step in enumerate(self.steps)
+                              if step.get('resource') == 'FGNG01E'):]
+        self.assertEqual([step['resource'] for step in tail if step['kind'] == 'scene'], ['FGNG01E', 'BG011'])
+        self.assertEqual([step['text_id'] for step in tail if step['kind'] == 'message'], [650, 660, 670, 680])
+        changes = [step for step in tail if step['kind'] == 'scene']
+        self.assertEqual([(s['macro'], s['effect_id'], s['duration_ms']) for s in changes], [('FG00', 0, 500), ('BC00', 4, 2000)])
+        self.assertFalse(any(step['kind'] in ['voice', 'music', 'music_fade'] for step in tail))
 
     def test_sky_is_produced_by_psc_layers_not_disabled_background_command(self):
         resources = [step['resource'] for step in self.steps if step['kind'] == 'scene']

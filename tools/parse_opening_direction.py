@@ -253,6 +253,7 @@ class Compiler:
         story = json.loads((BASE/'assets/story/opening.json').read_text())
         self.messages = {(node['source']['scene'], node['source']['text_id']): node['id']
                          for node in story['nodes']}
+        self.last_hill_text = max(ident for (scene, ident) in self.messages if scene == 'seen0414')
         self.steps, self.coverage = [], []
         self.background = None
         self.prepare_source = None
@@ -298,13 +299,13 @@ class Compiler:
                 return
             elif match := re.match(r'@mes\(\s*(\d+)\s*,', statement, re.I):
                 ident = number(match[1])
-                if scene == 'seen0414' and ident > 640: break
+                if scene == 'seen0414' and ident > self.last_hill_text: break
                 key = (scene, ident)
                 if key not in self.messages: raise ValueError(f'Message outside scope: {key}')
                 self.emit('message', filename, line, node_id=self.messages[key], text_id=ident,
                           scene_file=scene, wait_for_input='@RET' in statement.upper(),
                           opens_window=True)
-                if scene == 'seen0414' and ident == 640:
+                if scene == 'seen0414' and ident == self.last_hill_text:
                     self.coverage.append({'source': source_ref(filename, line), 'classification': 'resolved'})
                     return
             elif match := re.fullmatch(r'@HAIKEI\s*=\s*\((\w+)\)', statement, re.I):
@@ -365,16 +366,16 @@ class Compiler:
     def result(self):
         self.compile_scene('seen0414')
         messages = [step for step in self.steps if step['kind'] == 'message']
-        assert len(messages) == len(self.messages) == 85
+        assert len(messages) == len(self.messages)
         assert {step['node_id'] for step in messages} == set(self.messages.values())
         assert messages[0]['scene_file'] == 'seen6900'
-        assert messages[-1]['text_id'] == 640
+        assert messages[-1]['text_id'] == self.last_hill_text
         credits = psc_credits()
         definitions = [{**psc_definition(i), 'credit': credits[i]} for i in range(7)]
         sources = ['seen0414.ss', 'seen6900.ss', 'seen9076.ss', '_CL_forCLANNAD.ss',
                    '_CL_forCLANNAD.inc', '_system_adv.ss', '_system_adv.inc',
                    '_system_language.inc', '_CL_sys01.inc', '_system_config.ss']
-        return {'version': 1, 'scope': 'Original seen0414 Z00 calls seen6900 Z00, then continues through text 640.',
+        return {'version': 1, 'scope': f'Original seen0414 Z00 calls seen6900 Z00, then continues through text {self.last_hill_text}.',
                 'source_canvas': [1280, 960], 'entry_scene': 'seen0414', 'entry_label': '00',
                 'steps': self.steps, 'psc_definitions': definitions,
                 'psc_end_definition': {'reset_objects': [0, 1, 2, 3, 10, 11, 12, 13],

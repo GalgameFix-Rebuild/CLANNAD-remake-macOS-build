@@ -96,22 +96,34 @@ impl App {
                 assert_eq!(self.ui.engine.node().id, self.smoke_position);
             }
             9 => {
-                self.ui.perform(Action::Open(View::History));
+                self.ui.perform(Action::Jump("hill.breeze".into()));
+                assert_eq!(self.ui.engine.node().scene, Scene::NagisaE);
+                assert!(!self.ui.audio.speaking());
             }
             10 => {
+                self.ui.perform(Action::Jump("hill.uphill".into()));
+                assert_eq!(self.ui.engine.node().scene, Scene::Uphill);
+                assert_eq!(self.ui.director.state.resource, "BG011");
+            }
+            11 => {
+                self.ui.load(1);
+                assert_eq!(self.ui.engine.node().id, self.smoke_position);
+                self.ui.perform(Action::Open(View::History));
+            }
+            12 => {
                 self.ui.perform(Action::Back);
                 self.ui.perform(Action::Open(View::Settings));
             }
-            11 => {
+            13 => {
                 self.ui.perform(Action::Back);
                 self.ui.perform(Action::Rollback);
             }
-            12 => {
+            14 => {
                 self.ui.perform(Action::Open(View::Scenes));
             }
-            13 => {
+            15 => {
                 println!(
-                    "SMOKE_OK shots=8 adapter={:?} audio={} node={}",
+                    "SMOKE_OK shots=10 adapter={:?} audio={} node={}",
                     self.renderer.as_ref().unwrap().adapter_name,
                     self.ui.audio.available(),
                     self.ui.engine.node().id
@@ -120,7 +132,7 @@ impl App {
             }
             _ => {}
         }
-        if self.stage <= 8 {
+        if self.stage <= 10 {
             eprintln!(
                 "SMOKE_SHOT stage={} scene={:?}",
                 self.stage,
@@ -291,7 +303,7 @@ fn main() -> Result<()> {
             .iter()
             .find(|(name, _, _)| name == key)
             .context(
-                "未知场景，可用 snow、road、gate、sky、nagisa-a、nagisa-b、nagisa-c、nagisa-d",
+                "未知场景，可用 snow、road、gate、sky、nagisa-a、nagisa-b、nagisa-c、nagisa-d、nagisa-e、uphill",
             )?;
         ui.perform(Action::Jump((*node).into()));
     }

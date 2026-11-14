@@ -33,6 +33,8 @@ pub fn scene_texture(scene: Scene) -> usize {
         Scene::NagisaB => 7,
         Scene::NagisaC => 8,
         Scene::NagisaD => 9,
+        Scene::NagisaE => 15,
+        Scene::Uphill => 16,
     }
 }
 pub struct Quad {
@@ -266,6 +268,8 @@ impl Renderer {
             Some(include_bytes!("../assets/branding/clannad-wordmark.png").as_slice()),
             Some(include_bytes!("../assets/branding/clannad-ruby.png").as_slice()),
             Some(include_bytes!("../assets/branding/clannad-copyright.png").as_slice()),
+            Some(include_bytes!("../assets/art/opening-v4/nagisa-e.png").as_slice()),
+            Some(include_bytes!("../assets/art/opening-v4/uphill.png").as_slice()),
         ] {
             let image = if let Some(bytes) = bytes {
                 image::load_from_memory(bytes)?.to_rgba8()

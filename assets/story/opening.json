@@ -1,5 +1,5 @@
 {
-  "id": "clannad-original-opening-eight-shots-v3",
+  "id": "clannad-original-opening-ten-shots-v4",
   "title": "四月十四日 · 初遇",
   "start": "prologue.1000020",
   "preview": "hill.girl",
@@ -1449,10 +1449,70 @@
         "line": 206,
         "text_id": 640
       },
+      "next": "hill.breeze"
+    },
+    {
+      "id": "hill.breeze",
+      "speaker": "",
+      "text": "没错。",
+      "scene": "nagisa_e",
+      "music": "nagisa",
+      "credit": null,
+      "voice": null,
+      "source": {
+        "scene": "seen0414",
+        "line": 211,
+        "text_id": 650
+      },
+      "next": "hill.00660"
+    },
+    {
+      "id": "hill.00660",
+      "speaker": "",
+      "text": "对世间一无所知的懵懂时光。",
+      "scene": "nagisa_e",
+      "music": "nagisa",
+      "credit": null,
+      "voice": null,
+      "source": {
+        "scene": "seen0414",
+        "line": 212,
+        "text_id": 660
+      },
+      "next": "hill.00670"
+    },
+    {
+      "id": "hill.00670",
+      "speaker": "",
+      "text": "谁都有过。",
+      "scene": "nagisa_e",
+      "music": "nagisa",
+      "credit": null,
+      "voice": null,
+      "source": {
+        "scene": "seen0414",
+        "line": 213,
+        "text_id": 670
+      },
+      "next": "hill.uphill"
+    },
+    {
+      "id": "hill.uphill",
+      "speaker": "朋也",
+      "text": "「好了，该走了。」",
+      "scene": "uphill",
+      "music": "nagisa",
+      "credit": null,
+      "voice": null,
+      "source": {
+        "scene": "seen0414",
+        "line": 218,
+        "text_id": 680
+      },
       "next": null
     }
   ],
-  "scope": "Original prologue and hill encounter through text 640; eight remade illustrations. Later scenes are not included.",
+  "scope": "Original prologue and hill encounter through text 680; ten remade illustrations. Ends on BG011 before the following white/title-card sequence.",
   "credit_source": "reference/original/scripts/source/seen9076.ss:18",
   "source_tables": [
     {

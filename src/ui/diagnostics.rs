@@ -397,6 +397,8 @@ fn scene_asset(scene: Scene) -> &'static str {
         Scene::NagisaB => "assets/art/opening-v3/nagisa-b.png",
         Scene::NagisaC => "assets/art/opening-v3/nagisa-c.png",
         Scene::NagisaD => "assets/art/opening-v3/nagisa-d.png",
+        Scene::NagisaE => "assets/art/opening-v4/nagisa-e.png",
+        Scene::Uphill => "assets/art/opening-v4/uphill.png",
     }
 }
 fn layer_binding(name: &str) -> &'static str {
@@ -483,6 +485,29 @@ mod tests {
         ui.mouse_released_into(MouseButton::Right, &mut output);
         assert_eq!(ui.view, View::Play);
         assert!(String::from_utf8(output).unwrap().starts_with("[CLICK #2]"));
+    }
+    #[test]
+    fn new_shots_report_source_art_and_clear_the_previous_voice() {
+        let mut ui = ui();
+        for (node, resource, asset) in [
+            (
+                "hill.breeze",
+                "FGNG01E",
+                "assets/art/opening-v4/nagisa-e.png",
+            ),
+            ("hill.uphill", "BG011", "assets/art/opening-v4/uphill.png"),
+        ] {
+            ui.perform(Action::Jump("hill.00640".into()));
+            ui.perform(Action::Jump(node.into()));
+            let mut output = Vec::new();
+            ui.mouse_released_into(MouseButton::Middle, &mut output);
+            let text = String::from_utf8(output).unwrap();
+            assert!(text.contains(&format!("render base resource={resource}")));
+            assert!(text.contains(asset));
+            assert!(text.contains("score_bgm=\"BGM02A\""));
+            assert!(text.contains("audio voice=none"));
+            assert!(text.ends_with("\n\n"));
+        }
     }
     #[test]
     fn title_and_ignored_buttons_report_rendered_title_not_selected_story_background() {

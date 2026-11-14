@@ -1,6 +1,7 @@
 """Migrate the requested opening excerpt from the official text concordance.
 
-The scene assignments below are reviewed against the eight supplied screenshots.
+The first eight shots follow the supplied screenshots; the next two are reviewed
+against the consecutive FGNG01E / BG011 source commands and original images.
 This is a bounded linear excerpt, not a general Siglus interpreter.
 """
 from pathlib import Path
@@ -21,7 +22,8 @@ def credit(heading, names, right=False):
 
 
 aliases = {290: 'hill.sigh', 320: 'hill.girl', 400: 'hill.nod',
-           450: 'hill.question', 590: 'hill.surprised'}
+           450: 'hill.question', 590: 'hill.surprised',
+           650: 'hill.breeze', 680: 'hill.uphill'}
 nodes = []
 for row in read('seen6900', 1000020, 1000230):
     ident = row['text_id']
@@ -30,12 +32,13 @@ for row in read('seen6900', 1000020, 1000230):
                       credit=(credit('scenario', 'Jun Maeda\nKai\nYuuichi Suzumoto', True)
                               if ident >= 1000130 else credit('original picture', 'Itaru Hinoue')),
                       source=dict(scene='seen6900', line=row['source_line'], text_id=ident)))
-for row in read('seen0414', 20, 640):
+for row in read('seen0414', 20, 680):
     ident = row['text_id']
     scene = ('black' if ident < 40 else 'road' if ident < 160 else
              'gate' if ident < 250 else 'sky' if ident < 320 else
              'nagisa_a' if ident < 400 else 'nagisa_b' if ident < 450 else
-             'nagisa_c' if ident < 590 else 'nagisa_d')
+             'nagisa_c' if ident < 590 else 'nagisa_d' if ident < 650 else
+             'nagisa_e' if ident < 680 else 'uphill')
     credits = None
     if scene == 'road':
         credits = (credit('music', 'Sinji Orito\nMagome Togoshi\nwith Key') if ident < 100 else
@@ -51,12 +54,12 @@ for row in read('seen0414', 20, 640):
                       music='nagisa' if ident >= 320 else 'town', credit=credits,
                       voice=f"{int(voices[0]['voice_id']) % 100000:03d}" if voices else None,
                       source=dict(scene='seen0414', line=row['source_line'], text_id=ident)))
-assert len(nodes) == 85
+assert len(nodes) == 89
 for i, node in enumerate(nodes):
     node['next'] = nodes[i+1]['id'] if i+1 < len(nodes) else None
-payload = dict(id='clannad-original-opening-eight-shots-v3', title='四月十四日 · 初遇',
+payload = dict(id='clannad-original-opening-ten-shots-v4', title='四月十四日 · 初遇',
                start=nodes[0]['id'], preview='hill.girl', nodes=nodes,
-               scope='Original prologue and hill encounter through text 640; eight remade illustrations. Later scenes are not included.',
+               scope='Original prologue and hill encounter through text 680; ten remade illustrations. Ends on BG011 before the following white/title-card sequence.',
                credit_source='reference/original/scripts/source/seen9076.ss:18',
                source_tables=[dict(path=f'reference/original/scripts/dialogue-zh/{s}.json',
                                    sha256=hashlib.sha256((REFERENCE/f'{s}.json').read_bytes()).hexdigest())
