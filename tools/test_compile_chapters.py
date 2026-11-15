@@ -63,7 +63,8 @@ class ChapterCompilerTests(unittest.TestCase):
         checkpoints=json.loads((BASE/'assets/story/checkpoints.json').read_text())
         for entry in art_entries:
             self.assertIn(entry,checkpoints)
-            self.assertIn(entry['resource'],by_id[entry['node_id']]['portraits'])
+            node=by_id[entry['node_id']]
+            self.assertIn(entry['resource'],[node.get('background'),*node.get('portraits',[])])
             self.assertIn(entry['node_id'],self.score['review_routes'])
 
     def test_multiline_calendar_macro_expands_into_full_visual_sequence(self):

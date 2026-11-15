@@ -539,7 +539,8 @@ def main():
     art_entries=json.loads((BASE/'assets/story/art-review-checkpoints.json').read_text())
     by_id={n['id']:n for n in story['nodes']}
     for entry in art_entries:
-        assert entry['resource'] in by_id[entry['node_id']].get('portraits',[]),entry
+        node=by_id[entry['node_id']]
+        assert entry['resource'] in node.get('portraits',[]) or entry['resource']==node.get('background'),entry
     entries.extend(art_entries)
     ids={n['id'] for n in story['nodes']}
     assert all(e['node_id'] in ids for e in entries),[e for e in entries if e['node_id'] not in ids]

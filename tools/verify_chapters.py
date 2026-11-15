@@ -117,7 +117,12 @@ def main():
                     assert 'review_mode=true' in result
                     assert 'dynamic:chapter_asset' not in result
                     if entry.get('resource'):
-                        assert f'resource={entry["resource"]} asset=' in result,result
+                        # Sprites and full-scene CGs use different diagnostic layouts.
+                        # Match the resource and asset on one actual render-binding line.
+                        bindings=[line.strip() for line in result.splitlines()
+                                  if line.strip().startswith(('render base ','portrait layer=','performance portrait '))]
+                        assert any(f'resource={entry["resource"]} ' in line and ' asset=' in line
+                                   for line in bindings),result
                     badge_expected={
                         'prologue.1000160':False,'hill.girl':False,
                         'chapter1.00700':True,'chapter1.00990':False,

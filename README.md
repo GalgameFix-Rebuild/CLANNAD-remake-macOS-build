@@ -4,7 +4,7 @@
 
 当前开发主线是 **Linux 原生版**，重点验证 Wayland / X11、原声音频播放、窗口缩放、存档和桌面运行包。Windows 与 macOS 只保留平台适配和打包位置，最后接入。
 
-目前可以从雪原序章连续游玩4月14日至4月18日，结束于进入4月19日之前。首页“继续游戏”提供进度恢复、存档浏览和422个检查入口。范围、分支及演出适配见 [章节制作说明](docs/chapters-v5.md)。全量原作分析和后续设计见 [设计底稿入口](docs/design/README.md)。
+目前可以从雪原序章连续游玩4月14日至4月18日，结束于进入4月19日之前。首页“继续游戏”提供进度恢复、存档浏览和425个检查入口。范围、分支及演出适配见 [章节制作说明](docs/chapters-v5.md)。全量原作分析和后续设计见 [设计底稿入口](docs/design/README.md)。
 
 未来的[玩家剧情时间线](docs/timeline.md)使用精简的 `assets/story/timeline.json` 保存场景、选择和连接，供树状路线导航、分支探索和跳转重玩使用。章节编译时同步更新，玩家访问记录和界面在此基础上接入。
 
@@ -42,7 +42,7 @@
 
 Linux 可通过 `--wayland` 或 `--x11` 显式选择窗口后端，例如 `./launch.sh --wayland`；不传参数时自动选择。
 
-标题页“开始游戏”从雪原序章开始，可连续读完当前范围。“继续游戏”中的4月14日至18日、“4/14—15 分支”及“立绘检查”七组入口可以分页跳转，暂停菜单也可进入“章节检查”。“立绘检查”提供琴美14张、春原36张、风子11张新版立绘的61个原剧情镜头，保留原先四个琴美入口，覆盖普通表情、服装差分、木海星道具及春原演出小人。检查跳转和自动结束不会覆盖正常快速存档；主动按F5或保存到某个槽位仍会写入所选存档。检查存档保留其检查状态。各日列表均提供一个完整日期标题入口，详见 [日期过场](docs/date-calendar.md)。
+标题页“开始游戏”从雪原序章开始，可连续读完当前范围。“继续游戏”中的4月14日至18日、“4/14—15 分支”及“立绘检查”七组入口可以分页跳转，暂停菜单也可进入“章节检查”。“立绘检查”提供琴美14张、春原36张、风子11张新版立绘，以及琴美3张图书室事件CG，共64个原剧情镜头，保留原先四个琴美入口，覆盖普通表情、服装差分、木海星道具及春原演出小人。前三个入口可直接检查琴美剪书、便当和微笑CG。检查跳转和自动结束不会覆盖正常快速存档；主动按F5或保存到某个槽位仍会写入所选存档。检查存档保留其检查状态。各日列表均提供一个完整日期标题入口，详见 [日期过场](docs/date-calendar.md)。
 
 开发时可用 `--shot snow`、`road`、`gate`、`sky`、`nagisa-a`～`nagisa-e`、`uphill`，也可用任意剧情节点，例如 `./launch.sh --shot chapter1.02210` 或 `./launch.sh --shot chapter2.03030`。
 
@@ -72,7 +72,7 @@ Linux：`bash tools/build.sh build --locked`。通常需要 ALSA 开发包；本
 
 Windows / macOS：`cargo build --release --locked`。
 
-测试：`bash tools/build.sh test --locked`；章节编译检查：`python3 -m unittest discover -s tools -p 'test_*chapters.py'`。`python3 tools/verify_chapters.py` 使用独立Xvfb窗口和临时存档点击422个入口，检查选项存读档并保存截图。`./launch.sh --smoke-test` 验证真实GPU、音频、开场和菜单。
+测试：`bash tools/build.sh test --locked`；章节编译检查：`python3 -m unittest discover -s tools -p 'test_*chapters.py'`。`python3 tools/verify_chapters.py` 使用独立Xvfb窗口和临时存档点击425个入口，检查选项存读档并保存截图。`./launch.sh --smoke-test` 验证真实GPU、音频、开场和菜单。
 
 打包：`python tools/package.py --profile release`。当前机器可使用 `--profile debug` 对已优化的开发程序去除调试符号并打包。
 

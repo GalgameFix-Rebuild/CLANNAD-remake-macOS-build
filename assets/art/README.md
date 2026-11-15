@@ -15,7 +15,7 @@
 
 此外，`opening-v3/`、`opening-v4/`、`title-v1/` 及根目录的 `hill.png` 由 `src/render.rs` 显式嵌入；首页标识等图片位于 `assets/branding/`。未使用的早期 `nagisa.png` 已清理。
 
-当前目录按章节和制作批次划分，未按角色集中。琴美14张均在 `april16-18/`；春原36张分布为 `chapter-one/` 11张、`chapter-two/` 21张、`april16-18/` 4张。查找现用资源以清单中的 `resource` 和 `output` 为准，不根据所在章节猜测版本。
+当前目录按章节和制作批次划分，未按角色集中。琴美14张透明立绘均在 `april16-18/`，另外3张图书室事件CG `FGKT01A/B/C` 在 `chapter-two/`；两类图片需要分别更新人物画法。春原36张（含演出用 `CGSH30`）分布为 `chapter-one/` 11张、`chapter-two/` 21张、`april16-18/` 4张。查找现用资源以清单中的 `resource` 和 `output` 为准，不根据所在章节猜测版本。
 
 ## 清单与制作历史
 
