@@ -16,9 +16,12 @@ BASE=Path(__file__).resolve().parents[1]
 OUT=BASE/'artifacts/april16-18/native'
 
 def main():
+    global OUT
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--groups',type=int,nargs='+',choices=range(6),default=list(range(6)))
+    parser.add_argument('--groups',type=int,nargs='+',choices=range(7),default=list(range(7)))
+    parser.add_argument('--out',type=Path,default=OUT,help='New evidence directory for a focused check.')
     args=parser.parse_args()
+    OUT=args.out.resolve()
     OUT.mkdir(parents=True,exist_ok=True)
     display=next(':'+str(i) for i in range(94,120) if not Path('/tmp/.X11-unix/X'+str(i)).exists())
     env=dict(os.environ,DISPLAY=display)
@@ -93,7 +96,8 @@ def main():
             entries=json.loads((BASE/'assets/story/checkpoints.json').read_text())
             for group in args.groups:
                 group_entries=[e for e in entries if e['group']==group]
-                click(190+175*group,250)
+                click(182+151*group,250)
+                time.sleep(.35) # Let the selected tab and its thumbnails reach the captured frame.
                 for index,entry in enumerate(group_entries):
                     if index and index%6==0:click(1080,612)
                     if index==0:capture(f'continue-group-{group}')
@@ -112,6 +116,8 @@ def main():
                     result=click(button=2)
                     assert 'review_mode=true' in result
                     assert 'dynamic:chapter_asset' not in result
+                    if entry.get('resource'):
+                        assert f'resource={entry["resource"]} asset=' in result,result
                     badge_expected={
                         'prologue.1000160':False,'hill.girl':False,
                         'chapter1.00700':True,'chapter1.00990':False,
@@ -123,6 +129,11 @@ def main():
                     ambience=next(line for line in result.splitlines() if 'audio ambience ' in line)
                     assert 'state=playing' not in ambience,ambience
                     capture('calendar-'+entry['calendar'] if entry.get('calendar') else entry['node_id'])
+                    if entry.get('resource'):
+                        key(0x0068) # H reveals the full sprite for art review.
+                        time.sleep(.25)
+                        capture(entry['node_id']+'-art')
+                        key(0x0068)
                     if entry['node_id']=='chapter1.02520':
                         click();assert 'choice_count=2' in click(button=2)
                         key(0xffc2) # F5, explicit save at choice.

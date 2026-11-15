@@ -1,0 +1,122 @@
+[
+  {
+    "resource": "CGKT10B",
+    "prompt": "Production asset CGKT10B for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+    "reference": "reference/original/images/cgkt10b/cgkt10b.png",
+    "references": [
+      "reference/original/images/cgkt10b/cgkt10b.png",
+      "assets/art/april16-18/CGKT10A.png"
+    ],
+    "alpha": true,
+    "output": "assets/art/april16-18/CGKT10B.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-68a3f015-1782-4bc2-9954-75e90cc86bc9.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "83bc2f6a4e6554a9c6c1c8ac80d15201bf274fdc66e89da938d64bb00512987b",
+    "source_opaque_bounds": [
+      316,
+      94,
+      970,
+      960
+    ],
+    "opaque_bounds": [
+      326,
+      100,
+      1131,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKT12A",
+    "prompt": "Production asset CGKT12A for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+    "reference": "reference/original/images/cgkt12a/cgkt12a.png",
+    "references": [
+      "reference/original/images/cgkt12a/cgkt12a.png",
+      "assets/art/april16-18/CGKT10A.png"
+    ],
+    "alpha": true,
+    "output": "assets/art/april16-18/CGKT12A.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-e4ceef32-7745-4b91-a904-6c4cae61a136.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "fb5cc8f0e76aeb98083eb991e4e84b4f69b0011386e751ba7da09a95969fc985",
+    "source_opaque_bounds": [
+      316,
+      94,
+      970,
+      960
+    ],
+    "opaque_bounds": [
+      323,
+      97,
+      1127,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKT15A",
+    "prompt": "Production asset CGKT15A for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+    "reference": "reference/original/images/cgkt15a/cgkt15a.png",
+    "references": [
+      "reference/original/images/cgkt15a/cgkt15a.png",
+      "assets/art/april16-18/CGKT10A.png"
+    ],
+    "alpha": true,
+    "output": "assets/art/april16-18/CGKT15A.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-b55184d8-21a8-464b-b7c6-d40f8d1908a9.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "c6b2239fb190aa287d4697f27f2fd4b0038ed78e3cbf187a7697b5f868353e77",
+    "source_opaque_bounds": [
+      316,
+      94,
+      970,
+      960
+    ],
+    "opaque_bounds": [
+      334,
+      99,
+      1123,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKT15B",
+    "prompt": "Production asset CGKT15B for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+    "reference": "reference/original/images/cgkt15b/cgkt15b.png",
+    "references": [
+      "reference/original/images/cgkt15b/cgkt15b.png",
+      "assets/art/april16-18/CGKT10A.png"
+    ],
+    "alpha": true,
+    "output": "assets/art/april16-18/CGKT15B.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-37bf912c-2b30-4ca8-80c5-5296aca13dcd.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "09c0aa28f09506fae4733ef489d70ccb04cca01f05209037434f39c6cf977160",
+    "source_opaque_bounds": [
+      316,
+      94,
+      970,
+      960
+    ],
+    "opaque_bounds": [
+      328,
+      87,
+      1131,
+      1086
+    ]
+  }
+]

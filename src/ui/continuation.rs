@@ -2,6 +2,16 @@ use super::*;
 use serde::Deserialize;
 use std::sync::LazyLock;
 
+pub(super) const REVIEW_GROUP_LABELS: [&str; 7] = [
+    "4月14日",
+    "4月15日",
+    "4月16日",
+    "4月17日",
+    "4月18日",
+    "4/14—15 分支",
+    "立绘检查",
+];
+
 #[derive(Deserialize)]
 struct Checkpoint {
     group: usize,
@@ -60,18 +70,8 @@ impl Ui {
             17.,
             MUTED,
         );
-        for (i, label) in [
-            "4月14日",
-            "4月15日",
-            "4月16日",
-            "4月17日",
-            "4月18日",
-            "4/14—15 分支",
-        ]
-        .iter()
-        .enumerate()
-        {
-            let rect = [110. + i as f32 * 175., 235., 166., 41.];
+        for (i, label) in REVIEW_GROUP_LABELS.iter().enumerate() {
+            let rect = [110. + i as f32 * 151., 235., 144., 41.];
             if self.review_group == i {
                 f.rect(rect, [0.72, 0.80, 0.82, 0.35]);
             }

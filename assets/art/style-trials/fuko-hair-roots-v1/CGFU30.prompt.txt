@@ -1,0 +1,26 @@
+Use case: identity-preserve.
+Asset type: one transparent CLANNAD Fuko Ibuki visual-novel sprite, resource CGFU30.
+Input image 1 is the sole EDIT TARGET, the current remake of this exact sprite. Edit ONLY THE HAIR STRUCTURE where the crown connects to the fringe, with coherent related hair rendering.
+
+VARIANT-SPECIFIC PRESERVATION (HIGH PRIORITY):
+Preserve this exact THREE-QUARTER RIGHT-FACING dialogue-bust pose, visible ear, open amber-brown eyes and original gaze, eyebrows and tiny neutral CLOSED mouth. It is a regular bust, not a chibi performance sprite. Keep the shoulder angle, lavender back bow and original expression; do not add a wooden star or change the pose.
+
+PRIMARY PROBLEM:
+There is a conspicuous transverse zigzag / scalloped seam across the upper forehead hair, separating a rounded crown cap from a front sheet of bangs. The bangs look pasted onto the head. Reconstruct this region into one anatomically coherent hairstyle with believable roots, skull volume, growth direction and overlapping locks.
+
+RECONSTRUCTION:
+Use the existing approximate crown/part direction near the upper center-right as the origin of a continuous hair flow. Let naturally distributed roots and overlapping medium locks travel from the crown over the curved head and forward into the fringe. Hair should curve smoothly over the skull instead of dropping vertically from an artificial horizontal attachment edge. Connect selected crown lock contours into the corresponding fringe contours; carry consistent shading and highlight rhythm through this transition.
+REMOVE the entire transverse zigzag/scalloped boundary, the serrated shelf, dark horizontal outline and separate cap-like patch. Replace them with a few naturally staggered, irregular lock overlaps and clean tapered accents that run WITH the hair flow. Do not simply blur the seam or cover it with paint: redraw the actual root-to-fringe structure. Avoid a new straight seam, comb-like root row, fake hairpiece edge, detached front panel, a bald scalp strip or forcing every strand to originate from a single point.
+Preserve the recognizable Fuko hairstyle: muted dark gray-brown / ash-brown color, full forehead fringe with the existing overall coverage of the eyebrows and eyes, long face-framing side locks, longer back hair and the original outer volume and length. Small adjustments to upper-root lock geometry are expected to repair the junction; do not change the general cut or character design.
+Keep readable overlapping large and medium locks, selected fine tapered strand accents and restrained coherent highlights. Maintain a clean hand-drawn 2D anime finish with depth; avoid dense oily white scratch lines, hard polygonal slabs, featureless flat masses, blurry airbrush/impasto paint or metallic glare.
+
+STRICT PRESERVATION:
+Keep Fuko's exact facial geometry, eye openness, gaze, eyebrow angles, mouth shape/openness, blush, skin tone, age, head angle and ORIGINAL EMOTIONAL EXPRESSION. Follow the variant-specific lock above exactly. Do not beautify, redesign or change the facial acting.
+Keep the cream sailor uniform, white collar and burgundy stripes, dark blue high-neck, buttons, lavender bow behind the shoulder, body proportions, shoulder angle, pose, clothing drawing and crop unchanged. The head silhouette extent and position remain the same except for tiny natural changes needed to make the roots continuous.
+
+OUTPUT:
+Same 1448x1086 transparent canvas, same scale/location and framing, original large top margin and complete head. One isolated character on genuine transparent alpha PNG, clean antialiased outline, fully clear exterior. No background, checkerboard, haze, floating specks, external shadow, glow, text, UI, logo, collage or watermark.
+
+中文优先：修正风子头顶到刘海的结构衔接。现在头顶有横向锯齿接缝，像顶着一块发帽、再把刘海贴上去。请删除整条横向锯齿边与发帽分界，重建连续的发根和发束走向：从头顶顺着头骨曲面自然向前生长，连成刘海，用顺着发流的少量线条、错落遮挡和一致明暗体现结构。不能只模糊涂掉接缝，不能换成另一条横线，也不能让所有发丝挤到同一个点。灰棕发色、刘海覆盖范围、两侧长发与后发轮廓保留；线条精细但克制，发束层次清楚，不能变厚涂或硬色块。脸、眼睛开闭、眉毛、嘴形及开合程度与原有表情严格保留，衣服与蝴蝶结、身体、构图不变，透明底。
+
+VARIANT LOCK REPEATED: Preserve this exact THREE-QUARTER RIGHT-FACING dialogue-bust pose, visible ear, open amber-brown eyes and original gaze, eyebrows and tiny neutral CLOSED mouth. It is a regular bust, not a chibi performance sprite. Keep the shoulder angle, lavender back bow and original expression; do not add a wooden star or change the pose.

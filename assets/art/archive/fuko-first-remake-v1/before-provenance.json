@@ -1,0 +1,347 @@
+{
+  "archived_at_utc": "2026-11-15T06:34:12.348916+00:00",
+  "purpose": "Immutable first-remake history for Fuko review",
+  "assets": [
+    {
+      "resource": "CGFU10",
+      "prompt": "Production asset for the existing CLANNAD remake. Image 1 is the EXACT ORIGINAL scene/pose/expression/clothes reference. Image 2 is the APPROVED remake style and continuity reference. Paint a fresh image, preserve original story content and character identity; do not redesign. No UI, dialogue, captions, text, logos, watermark, montage, panels or extra people. Single isolated transparent-background character sprite, target 1448x1086. Preserve EXACT original pose, hands, facial expression, hair silhouette/accessories, eye shape and color, apparent age, costume/collar and framing. Keep original CLANNAD proportions. Image 2 sets only the approved rendering detail; do not copy the other character's identity from image 2. Whole source-visible upper body and hair must fit inside canvas with transparent margins. Crisp clean alpha; no scene, colored backing, fake checkerboard, ground shadow, frame or text. Refined restrained highlights and clear cel/painterly shadows, no excessive bloom. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。视觉冲击来自准确的明暗、线条与构图，而非夸张发光或饱和度。",
+      "reference": "reference/original/images/cgfu10/cgfu10.png",
+      "references": [
+        "reference/original/images/cgfu10/cgfu10.png",
+        "assets/art/chapter-two/CGNG30.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/fuko-first-remake-v1/CGFU10.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-0e485830-a76b-4323-8a2b-d3b8521a4d3c.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "67f8aed32c40158d1444e2192baf74a42504274bc8d24984b09de352b9df1eff",
+      "source_opaque_bounds": [
+        248,
+        246,
+        927,
+        960
+      ],
+      "opaque_bounds": [
+        257,
+        226,
+        1071,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGFU10.png"
+    },
+    {
+      "resource": "CGFU17",
+      "prompt": "Production asset CGFU17 for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgfu17/cgfu17.png",
+      "references": [
+        "reference/original/images/cgfu17/cgfu17.png",
+        "assets/art/april16-18/CGFU10.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/fuko-first-remake-v1/CGFU17.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-a677748e-622d-4c5a-b5b9-c1560c0ab641.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "93c6f567b0cd76fa56caaea5f48e2a485d4ab525bf0ed65ebd54d4b971cdc656",
+      "source_opaque_bounds": [
+        248,
+        246,
+        927,
+        960
+      ],
+      "opaque_bounds": [
+        255,
+        230,
+        1070,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGFU17.png"
+    },
+    {
+      "resource": "CGFU19",
+      "prompt": "Production asset CGFU19 for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgfu19/cgfu19.png",
+      "references": [
+        "reference/original/images/cgfu19/cgfu19.png",
+        "assets/art/april16-18/CGFU10.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/fuko-first-remake-v1/CGFU19.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-896fca2a-00ec-4fe8-a59e-d8f478409157.png",
+      "size": [
+        1450,
+        1085
+      ],
+      "sha256": "3268dac9ddb999deaaefc046593f8b53b3e69db4b76069d6b30530499afe03ce",
+      "source_opaque_bounds": [
+        248,
+        246,
+        927,
+        960
+      ],
+      "opaque_bounds": [
+        246,
+        230,
+        1077,
+        1085
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGFU19.png"
+    },
+    {
+      "resource": "CGFU20",
+      "prompt": "Production asset CGFU20 for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgfu20/cgfu20.png",
+      "references": [
+        "reference/original/images/cgfu20/cgfu20.png",
+        "assets/art/april16-18/CGFU10.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/fuko-first-remake-v1/CGFU20.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-977bcd26-a44e-45e0-8e76-64d4e344f708.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "0c348da132c7b049ab66d32995b728d5ad726a53360f3a59c116260e7be31dff",
+      "source_opaque_bounds": [
+        248,
+        246,
+        927,
+        960
+      ],
+      "opaque_bounds": [
+        258,
+        227,
+        1077,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGFU20.png"
+    },
+    {
+      "resource": "CGFU20A",
+      "prompt": "Production asset CGFU20A for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgfu20a/cgfu20a.png",
+      "references": [
+        "reference/original/images/cgfu20a/cgfu20a.png",
+        "assets/art/april16-18/CGFU10.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/fuko-first-remake-v1/CGFU20A.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-4408bf99-c244-4431-9342-1fa4dffc3875.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "2570b37b0175f45bb90c0c0a093e607d8defcaac3ccb906ed581f1e9b0bc0378",
+      "source_opaque_bounds": [
+        248,
+        246,
+        927,
+        960
+      ],
+      "opaque_bounds": [
+        259,
+        227,
+        1063,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGFU20A.png"
+    },
+    {
+      "resource": "CGFU22",
+      "prompt": "Production asset CGFU22 for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgfu22/cgfu22.png",
+      "references": [
+        "reference/original/images/cgfu22/cgfu22.png",
+        "assets/art/april16-18/CGFU10.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/fuko-first-remake-v1/CGFU22.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-82c7b775-3442-4e46-975f-fc1ad39e9922.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "f11c0835950305057f16ea90feed425a12a9f891a7d9253f49c7ccae9e43fc8b",
+      "source_opaque_bounds": [
+        248,
+        246,
+        927,
+        960
+      ],
+      "opaque_bounds": [
+        252,
+        215,
+        1076,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGFU22.png"
+    },
+    {
+      "resource": "CGFU23",
+      "prompt": "Production asset CGFU23 for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgfu23/cgfu23.png",
+      "references": [
+        "reference/original/images/cgfu23/cgfu23.png",
+        "assets/art/april16-18/CGFU10.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/fuko-first-remake-v1/CGFU23.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-85e930c6-f2f1-400c-b1fc-79f5afb4117b.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "88a1d68efa753260d174d5b0a907c9a97de0efb125e44d247544435e521540f8",
+      "source_opaque_bounds": [
+        248,
+        246,
+        927,
+        960
+      ],
+      "opaque_bounds": [
+        257,
+        226,
+        1070,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGFU23.png"
+    },
+    {
+      "resource": "CGFU31",
+      "prompt": "Production asset CGFU31 for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgfu31/cgfu31.png",
+      "references": [
+        "reference/original/images/cgfu31/cgfu31.png",
+        "assets/art/april16-18/CGFU10.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/fuko-first-remake-v1/CGFU31.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-382a2042-7ff7-48d7-adb4-8e5ce214147f.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "89954156487ad017f0d0ce0c39343f8a840733e023abc2021ac28d75e9e87f91",
+      "source_opaque_bounds": [
+        226,
+        252,
+        929,
+        960
+      ],
+      "opaque_bounds": [
+        225,
+        235,
+        1061,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGFU31.png"
+    },
+    {
+      "resource": "CGFU32",
+      "prompt": "Production asset CGFU32 for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgfu32/cgfu32.png",
+      "references": [
+        "reference/original/images/cgfu32/cgfu32.png",
+        "assets/art/april16-18/CGFU10.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/fuko-first-remake-v1/CGFU32.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-6065624a-dbfb-4e8b-a4f1-c96619ee9b4f.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "e835655d6251ed08f09745a8293adc113db0221d3724f93c11d7742ee63faab2",
+      "source_opaque_bounds": [
+        226,
+        252,
+        929,
+        960
+      ],
+      "opaque_bounds": [
+        215,
+        227,
+        1072,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGFU32.png"
+    },
+    {
+      "resource": "CGFU34A",
+      "prompt": "Production asset CGFU34A for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgfu34a/cgfu34a.png",
+      "references": [
+        "reference/original/images/cgfu34a/cgfu34a.png",
+        "assets/art/april16-18/CGFU10.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/fuko-first-remake-v1/CGFU34A.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-688774b1-5368-4e07-b785-5ed09c9df0e8.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "fbbd2b201b2e08a7a2a0e0fa6817f441bc0bceccd36640b14918c911ca0a03b9",
+      "source_opaque_bounds": [
+        226,
+        252,
+        929,
+        960
+      ],
+      "opaque_bounds": [
+        233,
+        222,
+        1056,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGFU34A.png"
+    },
+    {
+      "resource": "CGFU30",
+      "prompt": "Production asset CGFU30 for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgfu30/cgfu30.png",
+      "references": [
+        "reference/original/images/cgfu30/cgfu30.png",
+        "assets/art/april16-18/CGFU10.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/fuko-first-remake-v1/CGFU30.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-e987496e-58be-4bd2-b2b1-be9ea856f301.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "1083c0f231d02c3fc50eba9bc25232b8bf155682f876ce474e9c376003a77e39",
+      "source_opaque_bounds": [
+        226,
+        252,
+        929,
+        960
+      ],
+      "opaque_bounds": [
+        230,
+        226,
+        1070,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGFU30.png"
+    }
+  ]
+}

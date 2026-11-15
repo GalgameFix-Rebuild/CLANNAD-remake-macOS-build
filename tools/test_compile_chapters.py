@@ -58,6 +58,13 @@ class ChapterCompilerTests(unittest.TestCase):
         for step in self.score['steps']:
             for p in step.get('portraits',[]):self.assertTrue(p in assets or p.startswith('FGMS'))
             if step['kind']=='voice':self.assertTrue((BASE/f"assets/audio/voice-{step['clip_id']}.ogg").is_file())
+        by_id={n['id']:n for n in self.story['nodes']}
+        art_entries=json.loads((BASE/'assets/story/art-review-checkpoints.json').read_text())
+        checkpoints=json.loads((BASE/'assets/story/checkpoints.json').read_text())
+        for entry in art_entries:
+            self.assertIn(entry,checkpoints)
+            self.assertIn(entry['resource'],by_id[entry['node_id']]['portraits'])
+            self.assertIn(entry['node_id'],self.score['review_routes'])
 
     def test_multiline_calendar_macro_expands_into_full_visual_sequence(self):
         from parse_opening_direction import cleaned_lines

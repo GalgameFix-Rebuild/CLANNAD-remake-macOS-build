@@ -4,7 +4,7 @@
 
 当前开发主线是 **Linux 原生版**，重点验证 Wayland / X11、原声音频播放、窗口缩放、存档和桌面运行包。Windows 与 macOS 只保留平台适配和打包位置，最后接入。
 
-目前可以从雪原序章连续游玩4月14日至4月18日，结束于进入4月19日之前。首页“继续游戏”提供进度恢复、存档浏览和361个检查入口。范围、分支及演出适配见 [章节制作说明](docs/chapters-v5.md)。全量原作分析和后续设计见 [设计底稿入口](docs/design/README.md)。
+目前可以从雪原序章连续游玩4月14日至4月18日，结束于进入4月19日之前。首页“继续游戏”提供进度恢复、存档浏览和422个检查入口。范围、分支及演出适配见 [章节制作说明](docs/chapters-v5.md)。全量原作分析和后续设计见 [设计底稿入口](docs/design/README.md)。
 
 未来的[玩家剧情时间线](docs/timeline.md)使用精简的 `assets/story/timeline.json` 保存场景、选择和连接，供树状路线导航、分支探索和跳转重玩使用。章节编译时同步更新，玩家访问记录和界面在此基础上接入。
 
@@ -17,6 +17,7 @@
 - 程序、剧情执行、界面、存档与回退逻辑重新编写。
 - **以原图为重绘依据**：十张开场画面之外，章节美术共有50张16:9背景、8张事件CG与259张透明角色差分，另有5张日期过场插画。本次新增221张位于 `assets/art/april16-18/`。原始生成PNG保持不变，透明立绘通过绘制位置统一构图及角色相对身高。提示词、参考和哈希见 `assets/art/chapter-provenance.json`；早期开场记录见 `art-prompts.json`。
 - **沿用最初重制版的画风**（2026-11-14确认）：以目前已接入游戏的重制图为后续制作的风格参考，搁置进一步重新设计画风。春原的 `sunohara-modern-v1`、`v2` 仅保留为风格试验预览，不替换现用CG，也不作为后续人物制作基准。
+- **琴美的角色辨识度**（2026-11-15确认）：第4次“美化预览”已被确认失败，仅保留作比较，不作为后续底图或风格参考。本轮第5次线条试验以第1次“初次重绘”为修改底图，原版只作身份核对；保留琴美原有五官关系，并加入线条粗细、发丝层次与自然表情的要求。
 - **画面遵循实际场景**（2026-11-15确认）：按真实时间、天气和光照提高细节、清晰度与自然光影，不额外添加梦幻樱花、光斑或辉光；保留角色身份和现用画风。
 - 新程序自行实现运行逻辑。开发工具可以只读提取原图、脚本、文本、配置和音频；运行包使用已嵌入的资源，无须安装原游戏。
 
@@ -41,7 +42,7 @@
 
 Linux 可通过 `--wayland` 或 `--x11` 显式选择窗口后端，例如 `./launch.sh --wayland`；不传参数时自动选择。
 
-标题页“开始游戏”从雪原序章开始，可连续读完当前范围。“继续游戏”中的4月14日至18日及“4/14—15 分支”六组入口可以分页跳转，暂停菜单也可进入“章节检查”。检查跳转和自动结束不会覆盖正常快速存档；主动按F5或保存到某个槽位仍会写入所选存档。检查存档保留其检查状态。各日列表均提供一个完整日期标题入口，详见 [日期过场](docs/date-calendar.md)。
+标题页“开始游戏”从雪原序章开始，可连续读完当前范围。“继续游戏”中的4月14日至18日、“4/14—15 分支”及“立绘检查”七组入口可以分页跳转，暂停菜单也可进入“章节检查”。“立绘检查”提供琴美14张、春原36张、风子11张新版立绘的61个原剧情镜头，保留原先四个琴美入口，覆盖普通表情、服装差分、木海星道具及春原演出小人。检查跳转和自动结束不会覆盖正常快速存档；主动按F5或保存到某个槽位仍会写入所选存档。检查存档保留其检查状态。各日列表均提供一个完整日期标题入口，详见 [日期过场](docs/date-calendar.md)。
 
 开发时可用 `--shot snow`、`road`、`gate`、`sky`、`nagisa-a`～`nagisa-e`、`uphill`，也可用任意剧情节点，例如 `./launch.sh --shot chapter1.02210` 或 `./launch.sh --shot chapter2.03030`。
 
@@ -71,7 +72,7 @@ Linux：`bash tools/build.sh build --locked`。通常需要 ALSA 开发包；本
 
 Windows / macOS：`cargo build --release --locked`。
 
-测试：`bash tools/build.sh test --locked`；章节编译检查：`python3 -m unittest discover -s tools -p 'test_*chapters.py'`。`python3 tools/verify_chapters.py` 使用独立Xvfb窗口和临时存档点击361个入口，检查选项存读档并保存截图。`./launch.sh --smoke-test` 验证真实GPU、音频、开场和菜单。
+测试：`bash tools/build.sh test --locked`；章节编译检查：`python3 -m unittest discover -s tools -p 'test_*chapters.py'`。`python3 tools/verify_chapters.py` 使用独立Xvfb窗口和临时存档点击422个入口，检查选项存读档并保存截图。`./launch.sh --smoke-test` 验证真实GPU、音频、开场和菜单。
 
 打包：`python tools/package.py --profile release`。当前机器可使用 `--profile debug` 对已优化的开发程序去除调试符号并打包。
 
@@ -79,7 +80,15 @@ Windows / macOS：`cargo build --release --locked`。
 
 ## 素材制作与来源
 
-美术：内置 image_gen 重绘的前八张图位于 `assets/art/opening-v3/`，新增两张位于 `assets/art/opening-v4/`。环境对应 `BG300`、`BG031`、`BG033`、`BG080`、`BG011`，人物事件 CG 对应 `FGNG01A`～`E`。对话、姓名和制作人员署名由 Rust 绘制，未烘焙进图像。开场 Key 标识使用原版 `SPSCKEY10` 透明贴图，包含 “presented by” 和图形 Logo，按原 GAN 时序显隐并保持贴图比例；来源与哈希见 `assets/branding/provenance.json`。首页按原版 `STT_BG00` 重绘树林背景，位于 `assets/art/title-v1/`；字标、片假名和版权标识使用原版透明贴图，五项初始菜单由 Rust 绘制。入场、菜单操作、来源与实现范围见 [标题首页](docs/title-screen.md)。此前全身立绘保留在素材目录，人物镜头使用完整事件 CG。早期生成记录分别保存在 `assets/art/archive/`。镜头表及美术说明见 [开场场景](docs/opening-eight-scenes.md)，提取工作流程见 [原素材参考说明](docs/original-reference.md)。
+正式图片的读取范围、来源清单、试验与历史目录，以及后续超分素材的分层规划见 [美术素材目录](assets/art/README.md)。超分版本选择尚未接入程序。
+
+各角色的原版及最新重绘可直接用浏览器打开 [立绘对照页](art-review/index.html)：选角色后逐张并排查看，当前收录12个角色的259张立绘，支持选2～3张放大比较、同步缩放拖动和底色切换。被替换旧图与中间版本已清理，更新方法见 [对照页说明](art-review/README.md)。
+
+后续新增或改进琴美、春原立绘时，参阅 [琴美与春原立绘制作指导](docs/character-sprite-guide.md) 的文字画法原则、差分保持要求与提示词模板，具体绘制保留发挥空间。
+
+风子的头顶与刘海衔接修正、表情与道具保留要求，以及后续制作提示词见 [风子立绘重绘指导](docs/fuko-sprite-guide.md)。
+
+美术：内置 image_gen 重绘的前八张图位于 `assets/art/opening-v3/`，新增两张位于 `assets/art/opening-v4/`。环境对应 `BG300`、`BG031`、`BG033`、`BG080`、`BG011`，人物事件 CG 对应 `FGNG01A`～`E`。对话、姓名和制作人员署名由 Rust 绘制，未烘焙进图像。开场 Key 标识使用原版 `SPSCKEY10` 透明贴图，包含 “presented by” 和图形 Logo，按原 GAN 时序显隐并保持贴图比例；来源与哈希见 `assets/branding/provenance.json`。首页按原版 `STT_BG00` 重绘树林背景，位于 `assets/art/title-v1/`；字标、片假名和版权标识使用原版透明贴图，五项初始菜单由 Rust 绘制。入场、菜单操作、来源与实现范围见 [标题首页](docs/title-screen.md)。未使用的早期全身立绘已清理，当前人物镜头使用完整事件 CG。早期生成记录分别保存在 `assets/art/archive/`。镜头表及美术说明见 [开场场景](docs/opening-eight-scenes.md)，提取工作流程见 [原素材参考说明](docs/original-reference.md)。
 
 字体：正文 Regular 来自 [Noto CJK 官方仓库](https://github.com/notofonts/noto-cjk)的独立字体文件；首页菜单嵌入 Noto Serif CJK SC SemiBold（600 字重），从系统 `fonts-noto-cjk-extra` 字体包提取简体中文独立字面，来源及哈希见 `assets/fonts/semibold-provenance.json`。OFL 许可附于 `assets/fonts/OFL.txt`，未从游戏目录复制。
 

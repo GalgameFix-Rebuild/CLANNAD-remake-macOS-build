@@ -1,0 +1,132 @@
+# 琴美与春原立绘制作指导
+
+本文件用于后续章节新增立绘、表情与服装差分，以及已有立绘的继续改进。记录文字层面的画法原则、角色要求与制作流程，具体造型和绘制细节留给当前任务发挥。
+
+## 1. 原则与发挥空间
+
+后续制作不指定现有重绘图作为固定视觉模板，也不默认把当前版本送入模型作画风参考。以本文件的文字要求、角色辨识度及当前场景需求指导生成；具体线条组织、发束结构、衣料表现和绘制细节可以自然发挥。
+
+当前任务明确指定某张图为修改对象时，再使用那张图。需要核对原角色时，可使用对应资源的原版图；不用额外附上其他已生成立绘来限制画法。
+
+发丝采用精细而不冗杂的适中密度，保留层次与体积。不要逐轮套用历史提示词中的线条削减百分比。
+
+
+
+## 2. 每张输入图各司其职
+
+| 输入 | 用途 | 不能带入的内容 |
+|---|---|---|
+| 当前任务指定的修改图（如有） | 明确本次要改进的对象，保留指定的表情、姿势、服装与构图 | 需要改进的油亮发丝、杂乱细线与布料反光 |
+| 对应资源的原版图 | 核对身份、原有差分含义、服装细节与演出用途 | 低分辨率、旧式油亮高光与像素瑕疵 |
+
+输入按实际任务选择，不固定三图组合：
+
+- 新增立绘：以对应原版或当前场景与角色设定为依据，按文字原则绘制。
+- 重绘已有资源：使用本次指定的修改图，必要时补充原版作身份核对。
+- 局部修改：以指定图片为底图，仅修改指定问题，保留已经满意的部分。
+
+有输入图片时先实际查看，在提示词中写清图号和用途。不能根据资源名或`B`后缀猜测本张穿什么、做什么表情。原版路径从 [章节素材清单](../assets/art/chapter-provenance.json) 的对应资源记录查找；未收录资源按 [原素材参考说明](original-reference.md) 提取。
+
+## 3. 必须保持的视觉要求
+
+共同画法：
+
+- 干净、利落、有粗细变化的轮廓；内部线条精细但克制，强调人物动态与轮廓。
+- 头发以大、中发束建立体积和前后遮挡，配少量有意安排的渐细发丝。高光宽、柔和、低对比，保留层次。
+- 去掉密集平行排线、细长白亮条和油亮金属感；也不能简化成没有层次的平涂大块。
+- 眼睛精致、有表现力，表情自然且有张力；保持本张五官比例和角色辨识度，不套通用美少女或美少年模板。
+- 不把“更美型、更可爱”理解为再次放大眼睛、缩下巴或统一微笑。闭眼、瞪眼、小瞳孔、咬牙、哭泣、害羞等差分必须保留原意。
+
+
+角色与服装：
+
+| 对象 | 核对重点 |
+|---|---|
+| 琴美 | 紫色长双马尾、中分刘海与露额关系、粉色球形发饰；原有脸型、眼睛与安静神态。手势和手指数目保持正确。 |
+| 琴美现有校服 | 奶油色水手服、白领片与红／酒红边、深蓝高领内搭、袖口、纽扣与校徽；高领保留柔软层次。 |
+| 春原 | 金色、不对称侧分刘海及本张原有发型轮廓、蓝眼睛、少年男性五官；保留调皮或夸张表情，不女性化。 |
+| 春原校服 | 奶油色外套、翻领、蓝金校徽、银色纽扣、酒红领带及条纹衬衫，按本张可见内容保留。 |
+| 春原便服 | 白色开领长袖衬衫、门襟、纽扣及浅紫蓝细竖条纹；条纹是服装设计，不能当作杂线删掉，也不能额外加外套或领带。 |
+
+这些服装描述只用于对应服装。未来出现新衣服时，以那张原图为准，不能强行换成现有校服或便服。
+
+**演出立绘单独核对。**例如CGSH30是全身Q版踢腿／跌落小人，圆脸有意留白，头发短而竖起。必须保留空白脸、巨大正对镜头的鞋底、双手双脚、透视和姿势，不能补五官、改成长刘海或普通半身像。其余新演出图也按自身原图判断，不照搬这个空白脸特例。
+
+## 4. 可复用提示词
+
+将花括号内容替换为实际要求；按本次实际输入填写或删除图片说明，不自动追加现有重绘图。不要把条件选项或未经确认的服装描述原样交给生图工具。
+
+```text
+Use case: identity-preserve / style-transfer.
+Asset type: one transparent CLANNAD visual-novel sprite, {RESOURCE}, {CHARACTER}.
+
+IMAGE ROLES:
+{ACTUAL_INPUT_IMAGES_AND_THEIR_ROLES_IF_ANY}
+Use original-game images to verify character identity, expression,
+costume and intentional performance stylization. For edits, preserve
+the requested invariants of the edit target.
+Develop the rendering from the written principles below.
+
+REQUEST:
+Clean confident thick-to-thin contours, refined but uncluttered interior
+lines and coherent soft cel shading. Keep the same recognizable character.
+Layered broad and medium hair locks with clear overlap shadows, selected
+tapered strand accents and broad soft low-contrast highlights, matching
+the character and current pose. No dense parallel hatching, narrow oily white
+highlight ribbons, metallic sheen or featureless flat hair masses.
+
+IDENTITY / VARIANT LOCK:
+Preserve this variant's exact facial geometry, eye shape/size/openness,
+gaze, pupils, brows, mouth, blush/tears/sweat and expression meaning.
+Do not beautify the face again, enlarge the eyes or replace the expression
+with a generic smile. Keep the original age and character identity.
+{SPECIFIC_HAIR_IDENTITY_AND_EXPRESSION}
+
+CLOTHING / POSE:
+{EXACT_VISIBLE_OUTFIT_DETAILS_AND_FABRIC}
+Preserve head angle, body proportions, arms, hands, fingers and all visible
+accessories. Matte fabric, restrained coherent folds, clean seams and
+convincing collar thickness. No new garments, accessories or props.
+{PERFORMANCE_OR_CHIBI_REQUIREMENTS_IF_APPLICABLE}
+
+OUTPUT:
+{TARGET_CANVAS_AND_FRAMING}. Preserve the target's scale, location, crop
+and complete visible body parts, with a clear margin above the head.
+Exactly one isolated character on genuine transparent alpha PNG.
+Clean antialiased edges; no background, painted checkerboard, floating
+specks, colored matte fringe, translucent haze, external shadow, bloom,
+text, UI, logo, watermark or collage.
+```
+
+局部修改时缩小提示词范围，明确“只改什么、其余不变”，不要每次重新全面美化。批量制作先检查一个代表差分，再沿用相同画法处理其他资源；特殊姿势单独写约束。
+
+## 5. 保存、接入与审阅
+
+1. 默认使用内置 `image_gen`，每个资源单独生成，透明立绘开启透明背景。生成前查看本地输入；生成后把所选原始PNG复制进项目。工具连接失败时记录资源与失败原因，不能用旧图冒充已完成的新图。
+2. 保持生成PNG字节不变，不用本地图像脚本裁切、补色、抠图、去边或重新编码。可只读检查尺寸、RGBA、透明范围与哈希；需要修图时交给生图工具。按任务要求指定画布，工具可能返回接近的实际尺寸；如实记录，构图和身高通过布局调整，不强行缩放文件。
+3. 新资源加入本轮制作目录并追加来源记录。每张立绘保留原版对照图与最新成图；被替换成图和中间图不再留存，提示词及输入哈希等制作记录可保留。旧输入文件已清理时，记录中的路径只表示生成时来源。
+4. 每张记录 `resource`、输出路径、原始生成路径、实际尺寸、RGBA情况、SHA-256、完整提示词、各输入图的用途／路径／哈希及生成工具。区分预览和已接入游戏的状态。只保存提示词而不保存输入图版本不足以复现参考关系。
+5. 游戏素材按所属章节放置，更新 `assets/art/chapter-provenance.json`。其中 **`reference` 始终保留对应原版图**，布局工具会读取它；修改底图另存 `generation_reference`，不要把两者混为一谈。运行 `python3 tools/catalog_chapter_art.py` 更新透明边界和GPU布局；不改变PNG。
+6. 若同一资源有 `artifacts/april16-18/generated/` 元数据或 `staged/` 暂存图，同步到现用版本，避免之后运行 `tools/publish_chapter_art.py` 时覆盖回旧图。该发布脚本会读取整批缓存，不能拿旧缓存直接重放。
+7. 审阅页只保留原始图像与最新重绘，更新当前来源后运行 `python3 art-review/prepare.py`，清除被替换的旧图。未接入游戏的最新预览使用对应资源的覆盖项。具体见 [审阅页说明](../art-review/README.md)。这是个人审阅工具，不因新增图片修改HTML/CSS/JS、增加分类或发布到云端。
+8. 对新资源，在 `assets/story/art-review-checkpoints.json` 的分组6追加真实出场节点，供“继续游戏 → 立绘检查”查看。节点必须实际绑定该资源；已有资源替换时复用原入口。通过 `python3 tools/compile_chapters.py` 更新生成清单，并确认新节点有检查重放路径；编译器会校验并保留这些入口。不要只改生成的 `checkpoints.json`。
+
+## 6. 验证到实际游戏画面
+
+生图后按文字原则检查发束层次、线条和布料表现，并结合本次任务与对应原作核对身份、表情、衣服细节、手部与构图。透明PNG预览出现细小彩边时，还要查看真实背景合成；检查实际alpha，不能仅凭预览器显示就批量修改像素。
+
+接入后先运行 `bash tools/build.sh build --release --locked` 重建原生程序，再在真实剧情背景检查大小、位置、完整头顶与四肢、轮廓叠加及对话框遮挡；按H查看隐藏对话框的画面。覆盖本次新增／修改的资源，普通校服、便服和特殊演出分别核对。构建完成后，需要自动遍历当前立绘入口时使用：
+
+```bash
+python3 tools/verify_chapters.py --groups 6 --out artifacts/<本轮名称>/native
+```
+
+修改了章节素材绑定或检查入口时运行相应章节回归；替换嵌入图片后重新构建，不能仅更新磁盘PNG就认定游戏已生效。需要更新本地运行包时再执行打包：
+
+```bash
+python3 -m unittest discover -s tools -p 'test_*chapters.py'
+bash tools/build.sh build --release --locked
+python3 tools/package.py --profile release
+```
+
+检查结果、截图和哈希存入本轮独立的 `artifacts/` 目录。美术接入验证与原版复杂演出逐帧验收分开记录；本文件不代表后者已完成。

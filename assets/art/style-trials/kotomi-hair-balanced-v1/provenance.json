@@ -1,0 +1,441 @@
+{
+  "revision": "kotomi-hair-balanced-v1",
+  "status": "in-game",
+  "assets": [
+    {
+      "resource": "CGKT15B",
+      "output": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT15B.png",
+      "reference": "assets/art/style-trials/kotomi-first-base-lines-v1/CGKT15B.png",
+      "reference_sha256": "46fcec4e9c77e208b91b2a2f9dade2a4d007d386df0a322a7fa6d91415debcfd",
+      "baseline_version": "first-base-lines-preview-5",
+      "hair_detail_reference": "assets/art/archive/kotomi-cloth-matte-v1/CGKT15B.png",
+      "hair_detail_reference_sha256": "52bfa8106b78091afc4d77c4f1b4abf85380a933c93a8202cd9b493f7e4d44a3",
+      "hair_detail_reference_version": "hair-matte-2",
+      "excluded_reference_versions": [
+        "beauty-preview-4"
+      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-255234c4-ac97-4ff1-92d9-40b1aa9f13f7.png",
+      "generator": "built-in image_gen",
+      "status": "in-game",
+      "prompt": "Use case: identity-preserve / HAIR LINE DENSITY EDIT ONLY.\nAsset type: transparent CLANNAD Kotomi Ichinose sprite, same 1448x1086 canvas.\nImage 1 is the USER-APPROVED SUCCESSFUL FIFTH IMPROVEMENT and is the ONLY EDIT BASE. Image 2 is the SECOND IMPROVEMENT and is a reference ONLY for the lower end of hair-detail density. Do not transfer image 2's face, expression, hair silhouette, pose or clothing.\nRequest: Make image 1's hair-line complexity approximately halfway between image 1 and image 2. Image 1 has too many internal strokes; image 2 is too broadly simplified for this edit. Keep image 1's beautiful overlapping locks and volume, but remove roughly 40–55% of its small internal strand lines and thin elongated highlight strips. Retain more selected fine strands and tonal depth than image 2. Aim for clean, graceful, detailed-but-uncluttered anime hair.\nPreserve the EXACT fifth-version hair silhouette, characteristic center-parted fringe and exposed forehead, long twin tails, pink round ties, purple hue, large and medium lock shapes, layer overlaps and flowing tips. Simplify within those shapes. Each major lock should have a coherent purple color area, clear overlap shadow and a small number of well-placed tapered strand accents. Use broad restrained tonal transitions and selective soft highlights. Avoid repeated parallel hatching, busy small grooves, rows of narrow shiny ribbons and oily/silvery highlights. Do not reduce everything to featureless flat masses; the target is the visual midpoint between the two references.\nCRITICAL IDENTITY LOCK: The fifth version was explicitly approved. Keep its face, eye geometry and size, irises, eyebrows, facial proportions, mouth, blush, expression, skin, age and character identity EXACTLY AS THEY ARE. Do not beautify the face again. Preserve the exact hands, fingers, clasped-hand gesture, frontal pose, body, cream sailor uniform, white collar and maroon stripes, blue high-neck, cuffs, button, crest and all clothing shading. Only hair INTERNAL LINEWORK AND SMALL HIGHLIGHTS may change. Maintain the fifth version's clean thick-to-thin outer contour.\nGenuine transparent alpha, exact 1448x1086 canvas, no background, crop, text, UI, watermark, new accessories, bloom or collage.\n中文优先：以用户确认成功的第5版为唯一修改底图，图2只作为头发简洁度参照。头发内部细线与细长高光减少约一半，繁简程度介于第2版与第5版之间；保留第5版的发束层次、体积、轮廓与动态，不能像第2版一样完全大块化。第5版的脸、五官、眼神、表情、肤色、手、服装、姿势和构图严格不变。这次只调整头发内部线条密度和小高光。透明底。",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": true,
+      "sha256": "32e4d63eaa1cf8a71aabed15ccb3539c6c5837b54ee582a1e8c5c523d8b66078"
+    },
+    {
+      "resource": "CGKT10B",
+      "output": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT10B.png",
+      "reference": "assets/art/archive/kotomi-hair-matte-v1/CGKT10B.png",
+      "reference_sha256": "83bc2f6a4e6554a9c6c1c8ac80d15201bf274fdc66e89da938d64bb00512987b",
+      "baseline_version": "remake-1",
+      "style_reference": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT15B.png",
+      "style_reference_sha256": "32e4d63eaa1cf8a71aabed15ccb3539c6c5837b54ee582a1e8c5c523d8b66078",
+      "style_reference_version": "balanced-hair-preview-6",
+      "excluded_reference_versions": [
+        "beauty-preview-4"
+      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-df972f00-5790-45c1-ae97-e8a13c65038a.png",
+      "generator": "built-in image_gen",
+      "status": "in-game",
+      "prompt": "Use case: identity-preserve / consistent visual-novel sprite remake.\nAsset type: Kotomi Ichinose from CLANNAD, transparent 1448x1086 canvas.\nImage 1 is this variant's FIRST-IMPROVEMENT SPRITE: the exact reference for her facial identity, expression, pose, hands, outfit and framing. Image 2 is the accepted SIXTH-IMPROVEMENT STYLE MASTER of the same Kotomi. Recreate image 1 in the exact coherent drawing finish of image 2.\nMatch the sixth-version master: clean decisive anime linework with natural thick-to-thin outer contours; layered purple hair organized into broad and medium overlapping locks with a SELECTIVE FEW finer strands. Hair detail density must match image 2—clearly simpler and less busy than image 1's hundreds of thin shiny strokes, yet richer in lock overlap and subtle tonal depth than a flat simplified cartoon mass. Use restrained broad highlights and overlap shadows, not thin parallel silver ribbons, greasy sheen, ribbed grooves or noisy hatching. Preserve the violet hue, characteristic center-parted fringe, exposed forehead, long twin tails and pink round ties. Keep her immediately recognizable as Kotomi.\nIdentity and expression are locked to IMAGE 1: keep its distinctive large upright violet eye geometry, eye spacing, iris proportions, jaw/face length, mouth shape and emotional meaning. Do not shrink the eyes, round her face into a generic cute template, or copy image 2's eyebrows/smile into every variant. Refine eyelid and iris line quality while preserving the exact original expression. The failed fourth beauty version is excluded entirely.\nPreserve image 1's exact pose, hand/finger placement or absence, body proportions, cream sailor uniform design, white collar and maroon stripes, dark blue high-neck, cuffs, button and crest. Use the sixth master for consistent clean cloth contours and restrained soft cel shading, avoiding the first image's glossy gold bands and overly dense folds. Do not copy the master's hand pose when image 1 has lowered arms. Keep the same character placement, camera, crop and 1448x1086 canvas.\nGenuine transparent alpha; no background, text, UI, watermark, new accessories, sparkle, bloom, 3D rendering, age change or collage.\n中文：图1为该差分第1版的五官、表情和姿势基准，图2为已采用的第6版统一画风。把图1重制到第6版的线条质量、发束层次和发丝密度：保留体积与少量细节，明显减少碎线和油亮细高光。琴美的眼型、脸型与辨识度不变；每张仍保留自己原有的表情和手势，不能把图2的抱手和神态套到其他差分。透明底。\nVariant CGKT10B: Image 1 has both hands clasped at chest, with a small neutral/slightly serious mouth and a quiet gaze. Keep that exact neutral mouth and brow expression. Do NOT copy image 2's gentle smile or slightly worried eyebrows. Preserve the original clasped fingers and sleeves.",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": true,
+      "sha256": "0db0bf78a1024d358e84a40136d490cddeb8204b4e524e0aeb2614bf1f7777dc"
+    },
+    {
+      "resource": "CGKT12A",
+      "output": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT12A.png",
+      "reference": "assets/art/archive/kotomi-hair-matte-v1/CGKT12A.png",
+      "reference_sha256": "fb5cc8f0e76aeb98083eb991e4e84b4f69b0011386e751ba7da09a95969fc985",
+      "baseline_version": "remake-1",
+      "style_reference": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT15B.png",
+      "style_reference_sha256": "32e4d63eaa1cf8a71aabed15ccb3539c6c5837b54ee582a1e8c5c523d8b66078",
+      "style_reference_version": "balanced-hair-preview-6",
+      "excluded_reference_versions": [
+        "beauty-preview-4"
+      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-80a60252-5ed3-4b87-86b6-86ab3a80d8b8.png",
+      "generator": "built-in image_gen",
+      "status": "in-game",
+      "prompt": "Use case: identity-preserve / consistent visual-novel sprite remake.\nAsset type: Kotomi Ichinose from CLANNAD, transparent 1448x1086 canvas.\nImage 1 is this variant's FIRST-IMPROVEMENT SPRITE: the exact reference for her facial identity, expression, pose, hands, outfit and framing. Image 2 is the accepted SIXTH-IMPROVEMENT STYLE MASTER of the same Kotomi. Recreate image 1 in the exact coherent drawing finish of image 2.\nMatch the sixth-version master: clean decisive anime linework with natural thick-to-thin outer contours; layered purple hair organized into broad and medium overlapping locks with a SELECTIVE FEW finer strands. Hair detail density must match image 2—clearly simpler and less busy than image 1's hundreds of thin shiny strokes, yet richer in lock overlap and subtle tonal depth than a flat simplified cartoon mass. Use restrained broad highlights and overlap shadows, not thin parallel silver ribbons, greasy sheen, ribbed grooves or noisy hatching. Preserve the violet hue, characteristic center-parted fringe, exposed forehead, long twin tails and pink round ties. Keep her immediately recognizable as Kotomi.\nIdentity and expression are locked to IMAGE 1: keep its distinctive large upright violet eye geometry, eye spacing, iris proportions, jaw/face length, mouth shape and emotional meaning. Do not shrink the eyes, round her face into a generic cute template, or copy image 2's eyebrows/smile into every variant. Refine eyelid and iris line quality while preserving the exact original expression. The failed fourth beauty version is excluded entirely.\nPreserve image 1's exact pose, hand/finger placement or absence, body proportions, cream sailor uniform design, white collar and maroon stripes, dark blue high-neck, cuffs, button and crest. Use the sixth master for consistent clean cloth contours and restrained soft cel shading, avoiding the first image's glossy gold bands and overly dense folds. Do not copy the master's hand pose when image 1 has lowered arms. Keep the same character placement, camera, crop and 1448x1086 canvas.\nGenuine transparent alpha; no background, text, UI, watermark, new accessories, sparkle, bloom, 3D rendering, age change or collage.\n中文：图1为该差分第1版的五官、表情和姿势基准，图2为已采用的第6版统一画风。把图1重制到第6版的线条质量、发束层次和发丝密度：保留体积与少量细节，明显减少碎线和油亮细高光。琴美的眼型、脸型与辨识度不变；每张仍保留自己原有的表情和手势，不能把图2的抱手和神态套到其他差分。透明底。\nVariant CGKT12A: Image 1 has ARMS LOWERED, no hands visible in front of the chest, a clean unobstructed cream uniform front with button, pocket and crest, and a small neutral mouth. Preserve the exact lowered-arm pose and original neutral expression. DO NOT add clasped hands, raised cuffs or a smile from image 2.",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": true,
+      "sha256": "255162322ea0f5e1b8f424dec8321a102819e90f30c003fe0a4ebca36c340970"
+    },
+    {
+      "resource": "CGKT15A",
+      "output": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT15A.png",
+      "reference": "assets/art/archive/kotomi-hair-matte-v1/CGKT15A.png",
+      "reference_sha256": "c6b2239fb190aa287d4697f27f2fd4b0038ed78e3cbf187a7697b5f868353e77",
+      "baseline_version": "remake-1",
+      "style_reference": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT15B.png",
+      "style_reference_sha256": "32e4d63eaa1cf8a71aabed15ccb3539c6c5837b54ee582a1e8c5c523d8b66078",
+      "style_reference_version": "balanced-hair-preview-6",
+      "excluded_reference_versions": [
+        "beauty-preview-4"
+      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-faa1b27d-4a65-4f3c-b221-caaa2cdbf201.png",
+      "generator": "built-in image_gen",
+      "status": "in-game",
+      "prompt": "Use case: identity-preserve / consistent visual-novel sprite remake.\nAsset type: Kotomi Ichinose from CLANNAD, transparent 1448x1086 canvas.\nImage 1 is this variant's FIRST-IMPROVEMENT SPRITE: the exact reference for her facial identity, expression, pose, hands, outfit and framing. Image 2 is the accepted SIXTH-IMPROVEMENT STYLE MASTER of the same Kotomi. Recreate image 1 in the exact coherent drawing finish of image 2.\nMatch the sixth-version master: clean decisive anime linework with natural thick-to-thin outer contours; layered purple hair organized into broad and medium overlapping locks with a SELECTIVE FEW finer strands. Hair detail density must match image 2—clearly simpler and less busy than image 1's hundreds of thin shiny strokes, yet richer in lock overlap and subtle tonal depth than a flat simplified cartoon mass. Use restrained broad highlights and overlap shadows, not thin parallel silver ribbons, greasy sheen, ribbed grooves or noisy hatching. Preserve the violet hue, characteristic center-parted fringe, exposed forehead, long twin tails and pink round ties. Keep her immediately recognizable as Kotomi.\nIdentity and expression are locked to IMAGE 1: keep its distinctive large upright violet eye geometry, eye spacing, iris proportions, jaw/face length, mouth shape and emotional meaning. Do not shrink the eyes, round her face into a generic cute template, or copy image 2's eyebrows/smile into every variant. Refine eyelid and iris line quality while preserving the exact original expression. The failed fourth beauty version is excluded entirely.\nPreserve image 1's exact pose, hand/finger placement or absence, body proportions, cream sailor uniform design, white collar and maroon stripes, dark blue high-neck, cuffs, button and crest. Use the sixth master for consistent clean cloth contours and restrained soft cel shading, avoiding the first image's glossy gold bands and overly dense folds. Do not copy the master's hand pose when image 1 has lowered arms. Keep the same character placement, camera, crop and 1448x1086 canvas.\nGenuine transparent alpha; no background, text, UI, watermark, new accessories, sparkle, bloom, 3D rendering, age change or collage.\n中文：图1为该差分第1版的五官、表情和姿势基准，图2为已采用的第6版统一画风。把图1重制到第6版的线条质量、发束层次和发丝密度：保留体积与少量细节，明显减少碎线和油亮细高光。琴美的眼型、脸型与辨识度不变；每张仍保留自己原有的表情和手势，不能把图2的抱手和神态套到其他差分。透明底。\nVariant CGKT15A: Image 1 has ARMS LOWERED with NO hands in front of the chest, an unobstructed cream uniform front with button/pocket/crest, and a gentle small closed-mouth smile with relaxed original eyebrows. Preserve this exact soft smile, original eye shape and lowered-arm pose. Do NOT add clasped hands or raised sleeves from image 2, and do not copy its slightly worried brow expression.",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": true,
+      "sha256": "c13716633e0c3657e1222e8be2cb5afe24b31de4245f59de6636f41959d28c26"
+    },
+    {
+      "resource": "CGKT10A",
+      "output": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT10A.png",
+      "reference": "assets/art/archive/kotomi-sunohara-first-remake-v1/CGKT10A.png",
+      "reference_sha256": "cd9a1ba2fbd4fb5f9de7fd555af3f1d51a1e4a7eed6edcdf37ba7c3a34382858",
+      "baseline_version": "remake-1",
+      "original_reference": "reference/original/images/cgkt10a/cgkt10a.png",
+      "original_reference_sha256": "fca8a3a41fa3f3e2e036c737a415171206b7d7f29274ffba02b95c6d5934391d",
+      "style_reference": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT15B.png",
+      "style_reference_sha256": "32e4d63eaa1cf8a71aabed15ccb3539c6c5837b54ee582a1e8c5c523d8b66078",
+      "style_reference_version": "balanced-hair-preview-6",
+      "excluded_reference_versions": [
+        "beauty-preview-4",
+        "sunohara-modern-v1",
+        "sunohara-modern-v2"
+      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-fdee5322-61be-486f-9791-f453299348cd.png",
+      "generator": "built-in image_gen",
+      "status": "in-game",
+      "prompt": "Use case: identity-preserve / style-transfer.\nAsset type: one transparent CLANNAD character sprite, resource CGKT10A, Kotomi Ichinose.\nIMAGE ROLES: Image 1 is this exact variant's FIRST REMAKE and is the EDIT TARGET. Image 2 is the latest accepted rendering STYLE MASTER for this same character. Image 3 is the ORIGINAL GAME variant, used ONLY for identity, expression, outfit and pose verification. Keep image 1's composition and facial geometry; do not copy low resolution or oily shading from image 3. Do not transfer image 2's expression, gesture, pose, eye shape or outfit.\nREQUEST: Bring this variant into the style of image 2: clean confident thick-to-thin outlines, refined but uncluttered interior lines, coherent soft cel shading, attractive expressive drawing that remains the SAME CHARACTER.\nEXPRESSION AND IDENTITY LOCK: Keep image 1's EXACT face and facial proportions, eyes' shape/size/openness and gaze, eyebrows, irises/pupils, mouth shape, blush/tears/sweat if present, age, skin tone and expression meaning. Closed eyes stay closed; wide eyes stay wide; tiny comedy pupils remain tiny; laughter, distress, gritted teeth, anger, sadness or surprise must not turn into a generic smile. Do not beautify the face again, enlarge the eyes, feminize a male or change the character. Keep all original expressions and intentional stylization.\nHAIR: Preserve this variant's silhouette, hue, parting and long purple twin tails, center-parted fringe, exposed forehead and pink spherical hair ties. Match image 2's MEDIUM hair-detail density with overlapping broad and medium locks, clear overlap shadows and only selected fine tapered accents. Remove dense repeated parallel strand hatching and narrow oily white/silver highlight ribbons. Broad, soft low-contrast highlights, coherent color areas and layer depth. Neither featureless flat chunks nor busy tiny grooves. Preserve intentional flowing tips and all hair accessories.\nCLOTHING AND POSE: Preserve exactly this variant's cream sailor uniform, white collar with red/maroon edging, dark blue high-neck layer, cuffs, button and crest. Keep the precise arm position and hand gesture; preserve all fingers. Matte cotton/wool uniform, structured collar and restrained soft folds in the blue knit, no satin glare.\nKeep image 1's head angle, shoulder slant, body proportions, arm/hand position and precise silhouette. Preserve full-body or chibi proportions if that is what the target shows; do not replace a stylized full-body pose with the style master's bust. No new jewelry, clothing, accessories, objects or gestures.\nOUTPUT: Same 1448x1086 canvas, scale, location and crop as image 1. Complete head and every body part currently inside the frame must stay inside; keep a clear top margin. Exactly one isolated character on a genuinely transparent alpha PNG. Entire exterior area should be fully clear with clean antialiased edges; no colored matte fringe or floating specks, no translucent white/gray haze, backdrop, checkerboard, external shadow, bloom, text, UI, logo or collage.\n中文要求：以图1各自第一次重绘为底图，图2仅统一最新实践的简洁分层发束、柔和低对比高光、干净粗细线和哑光布料，图3只核对原作。严格保留本图的五官、眼睛大小与开闭、表情含义、手势、身体比例、姿势、服装款式及原有细节。不能拿风格图的微笑或衣服替换当前变体。发丝少而精，保持大中发束层次与体积，去掉油亮细丝；衣服褶皱自然克制。不要使用失败的琴美第4版或春原现代画风试验。透明底、原构图，不加物品。",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": true,
+      "opaque_bounds": [
+        322,
+        99,
+        1134,
+        1086
+      ],
+      "sha256": "5469642560f337d48005b53a61c177aebc259ea68ab3ca6991ba9db2931b1de5",
+      "canvas_note": "Original generated PNG bytes; no local pixel edits."
+    },
+    {
+      "resource": "CGKT11A",
+      "output": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT11A.png",
+      "reference": "assets/art/archive/kotomi-sunohara-first-remake-v1/CGKT11A.png",
+      "reference_sha256": "2680abb354d92320ea0b4ad01ef61f09cc970ccd56c81d07fa9e52e1b317d7b4",
+      "baseline_version": "remake-1",
+      "original_reference": "reference/original/images/cgkt11a/cgkt11a.png",
+      "original_reference_sha256": "822760b69b097fc664d2e833f95ac92c5f302969a36f8815cc476445947845ba",
+      "style_reference": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT15B.png",
+      "style_reference_sha256": "32e4d63eaa1cf8a71aabed15ccb3539c6c5837b54ee582a1e8c5c523d8b66078",
+      "style_reference_version": "balanced-hair-preview-6",
+      "excluded_reference_versions": [
+        "beauty-preview-4",
+        "sunohara-modern-v1",
+        "sunohara-modern-v2"
+      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-c5c20c3c-7b45-4c8b-9936-6e94b23f46c4.png",
+      "generator": "built-in image_gen",
+      "status": "in-game",
+      "prompt": "Use case: identity-preserve / style-transfer.\nAsset type: one transparent CLANNAD character sprite, resource CGKT11A, Kotomi Ichinose.\nIMAGE ROLES: Image 1 is this exact variant's FIRST REMAKE and is the EDIT TARGET. Image 2 is the latest accepted rendering STYLE MASTER for this same character. Image 3 is the ORIGINAL GAME variant, used ONLY for identity, expression, outfit and pose verification. Keep image 1's composition and facial geometry; do not copy low resolution or oily shading from image 3. Do not transfer image 2's expression, gesture, pose, eye shape or outfit.\nREQUEST: Bring this variant into the style of image 2: clean confident thick-to-thin outlines, refined but uncluttered interior lines, coherent soft cel shading, attractive expressive drawing that remains the SAME CHARACTER.\nEXPRESSION AND IDENTITY LOCK: Keep image 1's EXACT face and facial proportions, eyes' shape/size/openness and gaze, eyebrows, irises/pupils, mouth shape, blush/tears/sweat if present, age, skin tone and expression meaning. Closed eyes stay closed; wide eyes stay wide; tiny comedy pupils remain tiny; laughter, distress, gritted teeth, anger, sadness or surprise must not turn into a generic smile. Do not beautify the face again, enlarge the eyes, feminize a male or change the character. Keep all original expressions and intentional stylization.\nHAIR: Preserve this variant's silhouette, hue, parting and long purple twin tails, center-parted fringe, exposed forehead and pink spherical hair ties. Match image 2's MEDIUM hair-detail density with overlapping broad and medium locks, clear overlap shadows and only selected fine tapered accents. Remove dense repeated parallel strand hatching and narrow oily white/silver highlight ribbons. Broad, soft low-contrast highlights, coherent color areas and layer depth. Neither featureless flat chunks nor busy tiny grooves. Preserve intentional flowing tips and all hair accessories.\nCLOTHING AND POSE: Preserve exactly this variant's cream sailor uniform, white collar with red/maroon edging, dark blue high-neck layer, cuffs, button and crest. Keep the precise arm position and hand gesture; preserve all fingers. Matte cotton/wool uniform, structured collar and restrained soft folds in the blue knit, no satin glare.\nKeep image 1's head angle, shoulder slant, body proportions, arm/hand position and precise silhouette. Preserve full-body or chibi proportions if that is what the target shows; do not replace a stylized full-body pose with the style master's bust. No new jewelry, clothing, accessories, objects or gestures.\nOUTPUT: Same 1448x1086 canvas, scale, location and crop as image 1. Complete head and every body part currently inside the frame must stay inside; keep a clear top margin. Exactly one isolated character on a genuinely transparent alpha PNG. Entire exterior area should be fully clear with clean antialiased edges; no colored matte fringe or floating specks, no translucent white/gray haze, backdrop, checkerboard, external shadow, bloom, text, UI, logo or collage.\n中文要求：以图1各自第一次重绘为底图，图2仅统一最新实践的简洁分层发束、柔和低对比高光、干净粗细线和哑光布料，图3只核对原作。严格保留本图的五官、眼睛大小与开闭、表情含义、手势、身体比例、姿势、服装款式及原有细节。不能拿风格图的微笑或衣服替换当前变体。发丝少而精，保持大中发束层次与体积，去掉油亮细丝；衣服褶皱自然克制。不要使用失败的琴美第4版或春原现代画风试验。透明底、原构图，不加物品。",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": true,
+      "opaque_bounds": [
+        325,
+        94,
+        1125,
+        1086
+      ],
+      "sha256": "3c9a4d7d9a43f778e351e88e7867016a03e451d596b9abcc09b9a5da0dfa9130",
+      "canvas_note": "Original generated PNG bytes; no local pixel edits."
+    },
+    {
+      "resource": "CGKT11B",
+      "output": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT11B.png",
+      "reference": "assets/art/archive/kotomi-sunohara-first-remake-v1/CGKT11B.png",
+      "reference_sha256": "c00a0b776cdbc22d2b54d59456aa1bf66fb49e3d93243c6fa86c35c9e445f6ab",
+      "baseline_version": "remake-1",
+      "original_reference": "reference/original/images/cgkt11b/cgkt11b.png",
+      "original_reference_sha256": "f5401790c25d8c675a9f10ad269d7b6c00bc62d7dd8e6ba39e32be44fc78d0fc",
+      "style_reference": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT15B.png",
+      "style_reference_sha256": "32e4d63eaa1cf8a71aabed15ccb3539c6c5837b54ee582a1e8c5c523d8b66078",
+      "style_reference_version": "balanced-hair-preview-6",
+      "excluded_reference_versions": [
+        "beauty-preview-4",
+        "sunohara-modern-v1",
+        "sunohara-modern-v2"
+      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-dfe418ac-8549-49ca-9054-77b53d0742c1.png",
+      "generator": "built-in image_gen",
+      "status": "in-game",
+      "prompt": "Use case: identity-preserve / style-transfer.\nAsset type: one transparent CLANNAD character sprite, resource CGKT11B, Kotomi Ichinose.\nIMAGE ROLES: Image 1 is this exact variant's FIRST REMAKE and is the EDIT TARGET. Image 2 is the latest accepted rendering STYLE MASTER for this same character. Image 3 is the ORIGINAL GAME variant, used ONLY for identity, expression, outfit and pose verification. Keep image 1's composition and facial geometry; do not copy low resolution or oily shading from image 3. Do not transfer image 2's expression, gesture, pose, eye shape or outfit.\nREQUEST: Bring this variant into the style of image 2: clean confident thick-to-thin outlines, refined but uncluttered interior lines, coherent soft cel shading, attractive expressive drawing that remains the SAME CHARACTER.\nEXPRESSION AND IDENTITY LOCK: Keep image 1's EXACT face and facial proportions, eyes' shape/size/openness and gaze, eyebrows, irises/pupils, mouth shape, blush/tears/sweat if present, age, skin tone and expression meaning. Closed eyes stay closed; wide eyes stay wide; tiny comedy pupils remain tiny; laughter, distress, gritted teeth, anger, sadness or surprise must not turn into a generic smile. Do not beautify the face again, enlarge the eyes, feminize a male or change the character. Keep all original expressions and intentional stylization.\nHAIR: Preserve this variant's silhouette, hue, parting and long purple twin tails, center-parted fringe, exposed forehead and pink spherical hair ties. Match image 2's MEDIUM hair-detail density with overlapping broad and medium locks, clear overlap shadows and only selected fine tapered accents. Remove dense repeated parallel strand hatching and narrow oily white/silver highlight ribbons. Broad, soft low-contrast highlights, coherent color areas and layer depth. Neither featureless flat chunks nor busy tiny grooves. Preserve intentional flowing tips and all hair accessories.\nCLOTHING AND POSE: Preserve exactly this variant's cream sailor uniform, white collar with red/maroon edging, dark blue high-neck layer, cuffs, button and crest. Keep the precise arm position and hand gesture; preserve all fingers. Matte cotton/wool uniform, structured collar and restrained soft folds in the blue knit, no satin glare.\nKeep image 1's head angle, shoulder slant, body proportions, arm/hand position and precise silhouette. Preserve full-body or chibi proportions if that is what the target shows; do not replace a stylized full-body pose with the style master's bust. No new jewelry, clothing, accessories, objects or gestures.\nOUTPUT: Same 1448x1086 canvas, scale, location and crop as image 1. Complete head and every body part currently inside the frame must stay inside; keep a clear top margin. Exactly one isolated character on a genuinely transparent alpha PNG. Entire exterior area should be fully clear with clean antialiased edges; no colored matte fringe or floating specks, no translucent white/gray haze, backdrop, checkerboard, external shadow, bloom, text, UI, logo or collage.\n中文要求：以图1各自第一次重绘为底图，图2仅统一最新实践的简洁分层发束、柔和低对比高光、干净粗细线和哑光布料，图3只核对原作。严格保留本图的五官、眼睛大小与开闭、表情含义、手势、身体比例、姿势、服装款式及原有细节。不能拿风格图的微笑或衣服替换当前变体。发丝少而精，保持大中发束层次与体积，去掉油亮细丝；衣服褶皱自然克制。不要使用失败的琴美第4版或春原现代画风试验。透明底、原构图，不加物品。",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": true,
+      "opaque_bounds": [
+        322,
+        95,
+        1127,
+        1086
+      ],
+      "sha256": "a3b6755d9d036386d71132411cfb6c44b041249b06ef75b4dad10431f9d6e5b3",
+      "canvas_note": "Original generated PNG bytes; no local pixel edits."
+    },
+    {
+      "resource": "CGKT12B",
+      "output": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT12B.png",
+      "reference": "assets/art/archive/kotomi-sunohara-first-remake-v1/CGKT12B.png",
+      "reference_sha256": "90b4e79c211ad3dab508692b5cc1cb5e99242096df69100ba08d4338f10690ad",
+      "baseline_version": "remake-1",
+      "original_reference": "reference/original/images/cgkt12b/cgkt12b.png",
+      "original_reference_sha256": "a263abc3652b60aec7ab5ba801a8889cb56bf14f9cc2116354ad26dfb0936113",
+      "style_reference": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT15B.png",
+      "style_reference_sha256": "32e4d63eaa1cf8a71aabed15ccb3539c6c5837b54ee582a1e8c5c523d8b66078",
+      "style_reference_version": "balanced-hair-preview-6",
+      "excluded_reference_versions": [
+        "beauty-preview-4",
+        "sunohara-modern-v1",
+        "sunohara-modern-v2"
+      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-80e811f9-fa14-42c1-9a64-469d69acbf3f.png",
+      "generator": "built-in image_gen",
+      "status": "in-game",
+      "prompt": "Use case: identity-preserve / style-transfer.\nAsset type: one transparent CLANNAD character sprite, resource CGKT12B, Kotomi Ichinose.\nIMAGE ROLES: Image 1 is this exact variant's FIRST REMAKE and is the EDIT TARGET. Image 2 is the latest accepted rendering STYLE MASTER for this same character. Image 3 is the ORIGINAL GAME variant, used ONLY for identity, expression, outfit and pose verification. Keep image 1's composition and facial geometry; do not copy low resolution or oily shading from image 3. Do not transfer image 2's expression, gesture, pose, eye shape or outfit.\nREQUEST: Bring this variant into the style of image 2: clean confident thick-to-thin outlines, refined but uncluttered interior lines, coherent soft cel shading, attractive expressive drawing that remains the SAME CHARACTER.\nEXPRESSION AND IDENTITY LOCK: Keep image 1's EXACT face and facial proportions, eyes' shape/size/openness and gaze, eyebrows, irises/pupils, mouth shape, blush/tears/sweat if present, age, skin tone and expression meaning. Closed eyes stay closed; wide eyes stay wide; tiny comedy pupils remain tiny; laughter, distress, gritted teeth, anger, sadness or surprise must not turn into a generic smile. Do not beautify the face again, enlarge the eyes, feminize a male or change the character. Keep all original expressions and intentional stylization.\nHAIR: Preserve this variant's silhouette, hue, parting and long purple twin tails, center-parted fringe, exposed forehead and pink spherical hair ties. Match image 2's MEDIUM hair-detail density with overlapping broad and medium locks, clear overlap shadows and only selected fine tapered accents. Remove dense repeated parallel strand hatching and narrow oily white/silver highlight ribbons. Broad, soft low-contrast highlights, coherent color areas and layer depth. Neither featureless flat chunks nor busy tiny grooves. Preserve intentional flowing tips and all hair accessories.\nCLOTHING AND POSE: Preserve exactly this variant's cream sailor uniform, white collar with red/maroon edging, dark blue high-neck layer, cuffs, button and crest. Keep the precise arm position and hand gesture; preserve all fingers. Matte cotton/wool uniform, structured collar and restrained soft folds in the blue knit, no satin glare.\nKeep image 1's head angle, shoulder slant, body proportions, arm/hand position and precise silhouette. Preserve full-body or chibi proportions if that is what the target shows; do not replace a stylized full-body pose with the style master's bust. No new jewelry, clothing, accessories, objects or gestures.\nOUTPUT: Same 1448x1086 canvas, scale, location and crop as image 1. Complete head and every body part currently inside the frame must stay inside; keep a clear top margin. Exactly one isolated character on a genuinely transparent alpha PNG. Entire exterior area should be fully clear with clean antialiased edges; no colored matte fringe or floating specks, no translucent white/gray haze, backdrop, checkerboard, external shadow, bloom, text, UI, logo or collage.\n中文要求：以图1各自第一次重绘为底图，图2仅统一最新实践的简洁分层发束、柔和低对比高光、干净粗细线和哑光布料，图3只核对原作。严格保留本图的五官、眼睛大小与开闭、表情含义、手势、身体比例、姿势、服装款式及原有细节。不能拿风格图的微笑或衣服替换当前变体。发丝少而精，保持大中发束层次与体积，去掉油亮细丝；衣服褶皱自然克制。不要使用失败的琴美第4版或春原现代画风试验。透明底、原构图，不加物品。",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": true,
+      "opaque_bounds": [
+        315,
+        98,
+        1139,
+        1086
+      ],
+      "sha256": "fc137ccb650c27039177468eb450100ccfb83deb7151d56d8894255239fd7b26",
+      "canvas_note": "Original generated PNG bytes; no local pixel edits."
+    },
+    {
+      "resource": "CGKT14A",
+      "output": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT14A.png",
+      "reference": "assets/art/archive/kotomi-sunohara-first-remake-v1/CGKT14A.png",
+      "reference_sha256": "72ab05629181bccf81c4221b51506f4c8a80d62e7422b347f613f9312b0a2509",
+      "baseline_version": "remake-1",
+      "original_reference": "reference/original/images/cgkt14a/cgkt14a.png",
+      "original_reference_sha256": "9c1958ecc0534c75405161a13a737c37afd69488f18178acdd3dfb5ff2ce5a68",
+      "style_reference": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT15B.png",
+      "style_reference_sha256": "32e4d63eaa1cf8a71aabed15ccb3539c6c5837b54ee582a1e8c5c523d8b66078",
+      "style_reference_version": "balanced-hair-preview-6",
+      "excluded_reference_versions": [
+        "beauty-preview-4",
+        "sunohara-modern-v1",
+        "sunohara-modern-v2"
+      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-5b16ff7d-484d-4321-9354-73bd49ac591a.png",
+      "generator": "built-in image_gen",
+      "status": "in-game",
+      "prompt": "Use case: identity-preserve / style-transfer.\nAsset type: one transparent CLANNAD character sprite, resource CGKT14A, Kotomi Ichinose.\nIMAGE ROLES: Image 1 is this exact variant's FIRST REMAKE and is the EDIT TARGET. Image 2 is the latest accepted rendering STYLE MASTER for this same character. Image 3 is the ORIGINAL GAME variant, used ONLY for identity, expression, outfit and pose verification. Keep image 1's composition and facial geometry; do not copy low resolution or oily shading from image 3. Do not transfer image 2's expression, gesture, pose, eye shape or outfit.\nREQUEST: Bring this variant into the style of image 2: clean confident thick-to-thin outlines, refined but uncluttered interior lines, coherent soft cel shading, attractive expressive drawing that remains the SAME CHARACTER.\nEXPRESSION AND IDENTITY LOCK: Keep image 1's EXACT face and facial proportions, eyes' shape/size/openness and gaze, eyebrows, irises/pupils, mouth shape, blush/tears/sweat if present, age, skin tone and expression meaning. Closed eyes stay closed; wide eyes stay wide; tiny comedy pupils remain tiny; laughter, distress, gritted teeth, anger, sadness or surprise must not turn into a generic smile. Do not beautify the face again, enlarge the eyes, feminize a male or change the character. Keep all original expressions and intentional stylization.\nHAIR: Preserve this variant's silhouette, hue, parting and long purple twin tails, center-parted fringe, exposed forehead and pink spherical hair ties. Match image 2's MEDIUM hair-detail density with overlapping broad and medium locks, clear overlap shadows and only selected fine tapered accents. Remove dense repeated parallel strand hatching and narrow oily white/silver highlight ribbons. Broad, soft low-contrast highlights, coherent color areas and layer depth. Neither featureless flat chunks nor busy tiny grooves. Preserve intentional flowing tips and all hair accessories.\nCLOTHING AND POSE: Preserve exactly this variant's cream sailor uniform, white collar with red/maroon edging, dark blue high-neck layer, cuffs, button and crest. Keep the precise arm position and hand gesture; preserve all fingers. Matte cotton/wool uniform, structured collar and restrained soft folds in the blue knit, no satin glare.\nKeep image 1's head angle, shoulder slant, body proportions, arm/hand position and precise silhouette. Preserve full-body or chibi proportions if that is what the target shows; do not replace a stylized full-body pose with the style master's bust. No new jewelry, clothing, accessories, objects or gestures.\nOUTPUT: Same 1448x1086 canvas, scale, location and crop as image 1. Complete head and every body part currently inside the frame must stay inside; keep a clear top margin. Exactly one isolated character on a genuinely transparent alpha PNG. Entire exterior area should be fully clear with clean antialiased edges; no colored matte fringe or floating specks, no translucent white/gray haze, backdrop, checkerboard, external shadow, bloom, text, UI, logo or collage.\n中文要求：以图1各自第一次重绘为底图，图2仅统一最新实践的简洁分层发束、柔和低对比高光、干净粗细线和哑光布料，图3只核对原作。严格保留本图的五官、眼睛大小与开闭、表情含义、手势、身体比例、姿势、服装款式及原有细节。不能拿风格图的微笑或衣服替换当前变体。发丝少而精，保持大中发束层次与体积，去掉油亮细丝；衣服褶皱自然克制。不要使用失败的琴美第4版或春原现代画风试验。透明底、原构图，不加物品。",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": true,
+      "opaque_bounds": [
+        326,
+        97,
+        1133,
+        1086
+      ],
+      "sha256": "43419d74649089715160d82f74cd1b03ca2d5e92eebd8e9c91139789ea3a6d0b",
+      "canvas_note": "Original generated PNG bytes; no local pixel edits."
+    },
+    {
+      "resource": "CGKT16B",
+      "output": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT16B.png",
+      "reference": "assets/art/archive/kotomi-sunohara-first-remake-v1/CGKT16B.png",
+      "reference_sha256": "5b139e4b202bcc7a0efa56aa5f6e3e08df8a387eeaa775267fa9f14aa4479215",
+      "baseline_version": "remake-1",
+      "original_reference": "reference/original/images/cgkt16b/cgkt16b.png",
+      "original_reference_sha256": "1333a0430886ab5e58c3fe07d725eb04a888a77c3fa5ca7c7a66d5b1323f034a",
+      "style_reference": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT15B.png",
+      "style_reference_sha256": "32e4d63eaa1cf8a71aabed15ccb3539c6c5837b54ee582a1e8c5c523d8b66078",
+      "style_reference_version": "balanced-hair-preview-6",
+      "excluded_reference_versions": [
+        "beauty-preview-4",
+        "sunohara-modern-v1",
+        "sunohara-modern-v2"
+      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-2e3385d7-cc8e-4eec-8da1-5ff13365fc2f.png",
+      "generator": "built-in image_gen",
+      "status": "in-game",
+      "prompt": "Use case: identity-preserve / style-transfer.\nAsset type: one transparent CLANNAD character sprite, resource CGKT16B, Kotomi Ichinose.\nIMAGE ROLES: Image 1 is this exact variant's FIRST REMAKE and is the EDIT TARGET. Image 2 is the latest accepted rendering STYLE MASTER for this same character. Image 3 is the ORIGINAL GAME variant, used ONLY for identity, expression, outfit and pose verification. Keep image 1's composition and facial geometry; do not copy low resolution or oily shading from image 3. Do not transfer image 2's expression, gesture, pose, eye shape or outfit.\nREQUEST: Bring this variant into the style of image 2: clean confident thick-to-thin outlines, refined but uncluttered interior lines, coherent soft cel shading, attractive expressive drawing that remains the SAME CHARACTER.\nEXPRESSION AND IDENTITY LOCK: Keep image 1's EXACT face and facial proportions, eyes' shape/size/openness and gaze, eyebrows, irises/pupils, mouth shape, blush/tears/sweat if present, age, skin tone and expression meaning. Closed eyes stay closed; wide eyes stay wide; tiny comedy pupils remain tiny; laughter, distress, gritted teeth, anger, sadness or surprise must not turn into a generic smile. Do not beautify the face again, enlarge the eyes, feminize a male or change the character. Keep all original expressions and intentional stylization.\nHAIR: Preserve this variant's silhouette, hue, parting and long purple twin tails, center-parted fringe, exposed forehead and pink spherical hair ties. Match image 2's MEDIUM hair-detail density with overlapping broad and medium locks, clear overlap shadows and only selected fine tapered accents. Remove dense repeated parallel strand hatching and narrow oily white/silver highlight ribbons. Broad, soft low-contrast highlights, coherent color areas and layer depth. Neither featureless flat chunks nor busy tiny grooves. Preserve intentional flowing tips and all hair accessories.\nCLOTHING AND POSE: Preserve exactly this variant's cream sailor uniform, white collar with red/maroon edging, dark blue high-neck layer, cuffs, button and crest. Keep the precise arm position and hand gesture; preserve all fingers. Matte cotton/wool uniform, structured collar and restrained soft folds in the blue knit, no satin glare.\nKeep image 1's head angle, shoulder slant, body proportions, arm/hand position and precise silhouette. Preserve full-body or chibi proportions if that is what the target shows; do not replace a stylized full-body pose with the style master's bust. No new jewelry, clothing, accessories, objects or gestures.\nOUTPUT: Same 1448x1086 canvas, scale, location and crop as image 1. Complete head and every body part currently inside the frame must stay inside; keep a clear top margin. Exactly one isolated character on a genuinely transparent alpha PNG. Entire exterior area should be fully clear with clean antialiased edges; no colored matte fringe or floating specks, no translucent white/gray haze, backdrop, checkerboard, external shadow, bloom, text, UI, logo or collage.\n中文要求：以图1各自第一次重绘为底图，图2仅统一最新实践的简洁分层发束、柔和低对比高光、干净粗细线和哑光布料，图3只核对原作。严格保留本图的五官、眼睛大小与开闭、表情含义、手势、身体比例、姿势、服装款式及原有细节。不能拿风格图的微笑或衣服替换当前变体。发丝少而精，保持大中发束层次与体积，去掉油亮细丝；衣服褶皱自然克制。不要使用失败的琴美第4版或春原现代画风试验。透明底、原构图，不加物品。",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": true,
+      "opaque_bounds": [
+        322,
+        100,
+        1128,
+        1086
+      ],
+      "sha256": "defa944a38dbd5ab42c3e522e618fd61f0dcb87eb02880181aafca68b4fd80cf",
+      "canvas_note": "Original generated PNG bytes; no local pixel edits."
+    },
+    {
+      "resource": "CGKT18A",
+      "output": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT18A.png",
+      "reference": "assets/art/archive/kotomi-sunohara-first-remake-v1/CGKT18A.png",
+      "reference_sha256": "98bbff21e1b046fb240e3e60859a1eb529604806d281cb49866c18cd3064fcaf",
+      "baseline_version": "remake-1",
+      "original_reference": "reference/original/images/cgkt18a/cgkt18a.png",
+      "original_reference_sha256": "ea49c9ae6adfd70ccdad382c7e5b4dc14517a654675317ef47672446306b246e",
+      "style_reference": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT15B.png",
+      "style_reference_sha256": "32e4d63eaa1cf8a71aabed15ccb3539c6c5837b54ee582a1e8c5c523d8b66078",
+      "style_reference_version": "balanced-hair-preview-6",
+      "excluded_reference_versions": [
+        "beauty-preview-4",
+        "sunohara-modern-v1",
+        "sunohara-modern-v2"
+      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-a940a8a0-68be-4f60-83cf-49362cfd8d81.png",
+      "generator": "built-in image_gen",
+      "status": "in-game",
+      "prompt": "Use case: identity-preserve / style-transfer.\nAsset type: one transparent CLANNAD character sprite, resource CGKT18A, Kotomi Ichinose.\nIMAGE ROLES: Image 1 is this exact variant's FIRST REMAKE and is the EDIT TARGET. Image 2 is the latest accepted rendering STYLE MASTER for this same character. Image 3 is the ORIGINAL GAME variant, used ONLY for identity, expression, outfit and pose verification. Keep image 1's composition and facial geometry; do not copy low resolution or oily shading from image 3. Do not transfer image 2's expression, gesture, pose, eye shape or outfit.\nREQUEST: Bring this variant into the style of image 2: clean confident thick-to-thin outlines, refined but uncluttered interior lines, coherent soft cel shading, attractive expressive drawing that remains the SAME CHARACTER.\nEXPRESSION AND IDENTITY LOCK: Keep image 1's EXACT face and facial proportions, eyes' shape/size/openness and gaze, eyebrows, irises/pupils, mouth shape, blush/tears/sweat if present, age, skin tone and expression meaning. Closed eyes stay closed; wide eyes stay wide; tiny comedy pupils remain tiny; laughter, distress, gritted teeth, anger, sadness or surprise must not turn into a generic smile. Do not beautify the face again, enlarge the eyes, feminize a male or change the character. Keep all original expressions and intentional stylization.\nHAIR: Preserve this variant's silhouette, hue, parting and long purple twin tails, center-parted fringe, exposed forehead and pink spherical hair ties. Match image 2's MEDIUM hair-detail density with overlapping broad and medium locks, clear overlap shadows and only selected fine tapered accents. Remove dense repeated parallel strand hatching and narrow oily white/silver highlight ribbons. Broad, soft low-contrast highlights, coherent color areas and layer depth. Neither featureless flat chunks nor busy tiny grooves. Preserve intentional flowing tips and all hair accessories.\nCLOTHING AND POSE: Preserve exactly this variant's cream sailor uniform, white collar with red/maroon edging, dark blue high-neck layer, cuffs, button and crest. Keep the precise arm position and hand gesture; preserve all fingers. Matte cotton/wool uniform, structured collar and restrained soft folds in the blue knit, no satin glare.\nKeep image 1's head angle, shoulder slant, body proportions, arm/hand position and precise silhouette. Preserve full-body or chibi proportions if that is what the target shows; do not replace a stylized full-body pose with the style master's bust. No new jewelry, clothing, accessories, objects or gestures.\nOUTPUT: Same 1448x1086 canvas, scale, location and crop as image 1. Complete head and every body part currently inside the frame must stay inside; keep a clear top margin. Exactly one isolated character on a genuinely transparent alpha PNG. Entire exterior area should be fully clear with clean antialiased edges; no colored matte fringe or floating specks, no translucent white/gray haze, backdrop, checkerboard, external shadow, bloom, text, UI, logo or collage.\n中文要求：以图1各自第一次重绘为底图，图2仅统一最新实践的简洁分层发束、柔和低对比高光、干净粗细线和哑光布料，图3只核对原作。严格保留本图的五官、眼睛大小与开闭、表情含义、手势、身体比例、姿势、服装款式及原有细节。不能拿风格图的微笑或衣服替换当前变体。发丝少而精，保持大中发束层次与体积，去掉油亮细丝；衣服褶皱自然克制。不要使用失败的琴美第4版或春原现代画风试验。透明底、原构图，不加物品。",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": true,
+      "opaque_bounds": [
+        320,
+        97,
+        1134,
+        1086
+      ],
+      "sha256": "01c7304d5e822d06a7df0b9b050c9e633dd4f7f8a874fc8679dd443a48ef80ce",
+      "canvas_note": "Original generated PNG bytes; no local pixel edits."
+    },
+    {
+      "resource": "CGKT19A",
+      "output": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT19A.png",
+      "reference": "assets/art/archive/kotomi-sunohara-first-remake-v1/CGKT19A.png",
+      "reference_sha256": "83de654feb033ef4c8a6590ebf73af125515ce87101db9a39808198be34c8a3b",
+      "baseline_version": "remake-1",
+      "original_reference": "reference/original/images/cgkt19a/cgkt19a.png",
+      "original_reference_sha256": "498e693d1a8d4b9145929864318e32708ad2f6b8d15ced13edea422de25803d3",
+      "style_reference": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT15B.png",
+      "style_reference_sha256": "32e4d63eaa1cf8a71aabed15ccb3539c6c5837b54ee582a1e8c5c523d8b66078",
+      "style_reference_version": "balanced-hair-preview-6",
+      "excluded_reference_versions": [
+        "beauty-preview-4",
+        "sunohara-modern-v1",
+        "sunohara-modern-v2"
+      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-33107778-cc5b-45f6-988b-663829fad413.png",
+      "generator": "built-in image_gen",
+      "status": "in-game",
+      "prompt": "Use case: identity-preserve / style-transfer.\nAsset type: one transparent CLANNAD character sprite, resource CGKT19A, Kotomi Ichinose.\nIMAGE ROLES: Image 1 is this exact variant's FIRST REMAKE and is the EDIT TARGET. Image 2 is the latest accepted rendering STYLE MASTER for this same character. Image 3 is the ORIGINAL GAME variant, used ONLY for identity, expression, outfit and pose verification. Keep image 1's composition and facial geometry; do not copy low resolution or oily shading from image 3. Do not transfer image 2's expression, gesture, pose, eye shape or outfit.\nREQUEST: Bring this variant into the style of image 2: clean confident thick-to-thin outlines, refined but uncluttered interior lines, coherent soft cel shading, attractive expressive drawing that remains the SAME CHARACTER.\nEXPRESSION AND IDENTITY LOCK: Keep image 1's EXACT face and facial proportions, eyes' shape/size/openness and gaze, eyebrows, irises/pupils, mouth shape, blush/tears/sweat if present, age, skin tone and expression meaning. Closed eyes stay closed; wide eyes stay wide; tiny comedy pupils remain tiny; laughter, distress, gritted teeth, anger, sadness or surprise must not turn into a generic smile. Do not beautify the face again, enlarge the eyes, feminize a male or change the character. Keep all original expressions and intentional stylization.\nHAIR: Preserve this variant's silhouette, hue, parting and long purple twin tails, center-parted fringe, exposed forehead and pink spherical hair ties. Match image 2's MEDIUM hair-detail density with overlapping broad and medium locks, clear overlap shadows and only selected fine tapered accents. Remove dense repeated parallel strand hatching and narrow oily white/silver highlight ribbons. Broad, soft low-contrast highlights, coherent color areas and layer depth. Neither featureless flat chunks nor busy tiny grooves. Preserve intentional flowing tips and all hair accessories.\nCLOTHING AND POSE: Preserve exactly this variant's cream sailor uniform, white collar with red/maroon edging, dark blue high-neck layer, cuffs, button and crest. Keep the precise arm position and hand gesture; preserve all fingers. Matte cotton/wool uniform, structured collar and restrained soft folds in the blue knit, no satin glare.\nKeep image 1's head angle, shoulder slant, body proportions, arm/hand position and precise silhouette. Preserve full-body or chibi proportions if that is what the target shows; do not replace a stylized full-body pose with the style master's bust. No new jewelry, clothing, accessories, objects or gestures.\nOUTPUT: Same 1448x1086 canvas, scale, location and crop as image 1. Complete head and every body part currently inside the frame must stay inside; keep a clear top margin. Exactly one isolated character on a genuinely transparent alpha PNG. Entire exterior area should be fully clear with clean antialiased edges; no colored matte fringe or floating specks, no translucent white/gray haze, backdrop, checkerboard, external shadow, bloom, text, UI, logo or collage.\n中文要求：以图1各自第一次重绘为底图，图2仅统一最新实践的简洁分层发束、柔和低对比高光、干净粗细线和哑光布料，图3只核对原作。严格保留本图的五官、眼睛大小与开闭、表情含义、手势、身体比例、姿势、服装款式及原有细节。不能拿风格图的微笑或衣服替换当前变体。发丝少而精，保持大中发束层次与体积，去掉油亮细丝；衣服褶皱自然克制。不要使用失败的琴美第4版或春原现代画风试验。透明底、原构图，不加物品。",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": true,
+      "opaque_bounds": [
+        315,
+        96,
+        1139,
+        1086
+      ],
+      "sha256": "72171910989771a89614fc26fc638e2fb61d53ece0fc5b11876750786d98564a",
+      "canvas_note": "Original generated PNG bytes; no local pixel edits."
+    },
+    {
+      "resource": "CGKT19B",
+      "output": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT19B.png",
+      "reference": "assets/art/archive/kotomi-sunohara-first-remake-v1/CGKT19B.png",
+      "reference_sha256": "1b8bddd5e35eb7c4222801cea72537035560faeeabe15efdd8b197c6738dd70f",
+      "baseline_version": "remake-1",
+      "original_reference": "reference/original/images/cgkt19b/cgkt19b.png",
+      "original_reference_sha256": "4d4593a0cf07e062f2549a1bf642c01bb6051c031df6e9191aa6503ef1a5757a",
+      "style_reference": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT15B.png",
+      "style_reference_sha256": "32e4d63eaa1cf8a71aabed15ccb3539c6c5837b54ee582a1e8c5c523d8b66078",
+      "style_reference_version": "balanced-hair-preview-6",
+      "excluded_reference_versions": [
+        "beauty-preview-4",
+        "sunohara-modern-v1",
+        "sunohara-modern-v2"
+      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-66a92a47-8580-4d41-8ee6-ba3743fafe6f.png",
+      "generator": "built-in image_gen",
+      "status": "in-game",
+      "prompt": "Use case: identity-preserve / style-transfer.\nAsset type: one transparent CLANNAD character sprite, resource CGKT19B, Kotomi Ichinose.\nIMAGE ROLES: Image 1 is this exact variant's FIRST REMAKE and is the EDIT TARGET. Image 2 is the latest accepted rendering STYLE MASTER for this same character. Image 3 is the ORIGINAL GAME variant, used ONLY for identity, expression, outfit and pose verification. Keep image 1's composition and facial geometry; do not copy low resolution or oily shading from image 3. Do not transfer image 2's expression, gesture, pose, eye shape or outfit.\nREQUEST: Bring this variant into the style of image 2: clean confident thick-to-thin outlines, refined but uncluttered interior lines, coherent soft cel shading, attractive expressive drawing that remains the SAME CHARACTER.\nEXPRESSION AND IDENTITY LOCK: Keep image 1's EXACT face and facial proportions, eyes' shape/size/openness and gaze, eyebrows, irises/pupils, mouth shape, blush/tears/sweat if present, age, skin tone and expression meaning. Closed eyes stay closed; wide eyes stay wide; tiny comedy pupils remain tiny; laughter, distress, gritted teeth, anger, sadness or surprise must not turn into a generic smile. Do not beautify the face again, enlarge the eyes, feminize a male or change the character. Keep all original expressions and intentional stylization.\nHAIR: Preserve this variant's silhouette, hue, parting and long purple twin tails, center-parted fringe, exposed forehead and pink spherical hair ties. Match image 2's MEDIUM hair-detail density with overlapping broad and medium locks, clear overlap shadows and only selected fine tapered accents. Remove dense repeated parallel strand hatching and narrow oily white/silver highlight ribbons. Broad, soft low-contrast highlights, coherent color areas and layer depth. Neither featureless flat chunks nor busy tiny grooves. Preserve intentional flowing tips and all hair accessories.\nCLOTHING AND POSE: Preserve exactly this variant's cream sailor uniform, white collar with red/maroon edging, dark blue high-neck layer, cuffs, button and crest. Keep the precise arm position and hand gesture; preserve all fingers. Matte cotton/wool uniform, structured collar and restrained soft folds in the blue knit, no satin glare.\nKeep image 1's head angle, shoulder slant, body proportions, arm/hand position and precise silhouette. Preserve full-body or chibi proportions if that is what the target shows; do not replace a stylized full-body pose with the style master's bust. No new jewelry, clothing, accessories, objects or gestures.\nOUTPUT: Same 1448x1086 canvas, scale, location and crop as image 1. Complete head and every body part currently inside the frame must stay inside; keep a clear top margin. Exactly one isolated character on a genuinely transparent alpha PNG. Entire exterior area should be fully clear with clean antialiased edges; no colored matte fringe or floating specks, no translucent white/gray haze, backdrop, checkerboard, external shadow, bloom, text, UI, logo or collage.\n中文要求：以图1各自第一次重绘为底图，图2仅统一最新实践的简洁分层发束、柔和低对比高光、干净粗细线和哑光布料，图3只核对原作。严格保留本图的五官、眼睛大小与开闭、表情含义、手势、身体比例、姿势、服装款式及原有细节。不能拿风格图的微笑或衣服替换当前变体。发丝少而精，保持大中发束层次与体积，去掉油亮细丝；衣服褶皱自然克制。不要使用失败的琴美第4版或春原现代画风试验。透明底、原构图，不加物品。",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": true,
+      "opaque_bounds": [
+        312,
+        97,
+        1149,
+        1086
+      ],
+      "sha256": "057a86e8aaebff031be12b13c251d140ba9d241d33a511ef0f3138bbc01185e5",
+      "canvas_note": "Original generated PNG bytes; no local pixel edits."
+    },
+    {
+      "resource": "CGKT21B",
+      "output": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT21B.png",
+      "reference": "assets/art/archive/kotomi-sunohara-first-remake-v1/CGKT21B.png",
+      "reference_sha256": "18f54846d8d324f4ee56ef0108c7920b46dc42cca7a14daa6dfc7d14380e7a78",
+      "baseline_version": "remake-1",
+      "original_reference": "reference/original/images/cgkt21b/cgkt21b.png",
+      "original_reference_sha256": "665d8a124b06e572c297c003d9e1fbe3c75c17e209e736f4a5da8c3d817f5b89",
+      "style_reference": "assets/art/style-trials/kotomi-hair-balanced-v1/CGKT15B.png",
+      "style_reference_sha256": "32e4d63eaa1cf8a71aabed15ccb3539c6c5837b54ee582a1e8c5c523d8b66078",
+      "style_reference_version": "balanced-hair-preview-6",
+      "excluded_reference_versions": [
+        "beauty-preview-4",
+        "sunohara-modern-v1",
+        "sunohara-modern-v2"
+      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-031f4b84-16a6-463e-873d-12e2c53f7710.png",
+      "generator": "built-in image_gen",
+      "status": "in-game",
+      "prompt": "Use case: identity-preserve / style-transfer.\nAsset type: one transparent CLANNAD character sprite, resource CGKT21B, Kotomi Ichinose.\nIMAGE ROLES: Image 1 is this exact variant's FIRST REMAKE and is the EDIT TARGET. Image 2 is the latest accepted rendering STYLE MASTER for this same character. Image 3 is the ORIGINAL GAME variant, used ONLY for identity, expression, outfit and pose verification. Keep image 1's composition and facial geometry; do not copy low resolution or oily shading from image 3. Do not transfer image 2's expression, gesture, pose, eye shape or outfit.\nREQUEST: Bring this variant into the style of image 2: clean confident thick-to-thin outlines, refined but uncluttered interior lines, coherent soft cel shading, attractive expressive drawing that remains the SAME CHARACTER.\nEXPRESSION AND IDENTITY LOCK: Keep image 1's EXACT face and facial proportions, eyes' shape/size/openness and gaze, eyebrows, irises/pupils, mouth shape, blush/tears/sweat if present, age, skin tone and expression meaning. Closed eyes stay closed; wide eyes stay wide; tiny comedy pupils remain tiny; laughter, distress, gritted teeth, anger, sadness or surprise must not turn into a generic smile. Do not beautify the face again, enlarge the eyes, feminize a male or change the character. Keep all original expressions and intentional stylization.\nHAIR: Preserve this variant's silhouette, hue, parting and long purple twin tails, center-parted fringe, exposed forehead and pink spherical hair ties. Match image 2's MEDIUM hair-detail density with overlapping broad and medium locks, clear overlap shadows and only selected fine tapered accents. Remove dense repeated parallel strand hatching and narrow oily white/silver highlight ribbons. Broad, soft low-contrast highlights, coherent color areas and layer depth. Neither featureless flat chunks nor busy tiny grooves. Preserve intentional flowing tips and all hair accessories.\nCLOTHING AND POSE: Preserve exactly this variant's cream sailor uniform, white collar with red/maroon edging, dark blue high-neck layer, cuffs, button and crest. Keep the precise arm position and hand gesture; preserve all fingers. Matte cotton/wool uniform, structured collar and restrained soft folds in the blue knit, no satin glare.\nKeep image 1's head angle, shoulder slant, body proportions, arm/hand position and precise silhouette. Preserve full-body or chibi proportions if that is what the target shows; do not replace a stylized full-body pose with the style master's bust. No new jewelry, clothing, accessories, objects or gestures.\nOUTPUT: Same 1448x1086 canvas, scale, location and crop as image 1. Complete head and every body part currently inside the frame must stay inside; keep a clear top margin. Exactly one isolated character on a genuinely transparent alpha PNG. Entire exterior area should be fully clear with clean antialiased edges; no colored matte fringe or floating specks, no translucent white/gray haze, backdrop, checkerboard, external shadow, bloom, text, UI, logo or collage.\n中文要求：以图1各自第一次重绘为底图，图2仅统一最新实践的简洁分层发束、柔和低对比高光、干净粗细线和哑光布料，图3只核对原作。严格保留本图的五官、眼睛大小与开闭、表情含义、手势、身体比例、姿势、服装款式及原有细节。不能拿风格图的微笑或衣服替换当前变体。发丝少而精，保持大中发束层次与体积，去掉油亮细丝；衣服褶皱自然克制。不要使用失败的琴美第4版或春原现代画风试验。透明底、原构图，不加物品。",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": true,
+      "opaque_bounds": [
+        320,
+        100,
+        1138,
+        1086
+      ],
+      "sha256": "ac1d92d6d861ce1cf9314a56365a3dd1bf393cee32acc7fa9b0e4125015c3d98",
+      "canvas_note": "Original generated PNG bytes; no local pixel edits."
+    }
+  ],
+  "style_master": "CGKT15B",
+  "style_reference_approved": true,
+  "updated_at_utc": "2026-11-15T04:39:04.156166+00:00"
+}

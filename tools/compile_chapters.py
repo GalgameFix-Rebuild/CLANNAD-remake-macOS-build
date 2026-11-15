@@ -536,6 +536,11 @@ def main():
                     if not ident.startswith(f'chapter{day-13}.') or ident in selected:continue
                     selected.add(ident)
                     entries.append(dict(group=group,label='选项 · '+option['text'][:10],detail=f'4月{day}日 · 选择后的剧情',node_id=ident))
+    art_entries=json.loads((BASE/'assets/story/art-review-checkpoints.json').read_text())
+    by_id={n['id']:n for n in story['nodes']}
+    for entry in art_entries:
+        assert entry['resource'] in by_id[entry['node_id']].get('portraits',[]),entry
+    entries.extend(art_entries)
     ids={n['id'] for n in story['nodes']}
     assert all(e['node_id'] in ids for e in entries),[e for e in entries if e['node_id'] not in ids]
     (BASE/'assets/story/checkpoints.json').write_text(json.dumps(entries,ensure_ascii=False,indent=2)+'\n')

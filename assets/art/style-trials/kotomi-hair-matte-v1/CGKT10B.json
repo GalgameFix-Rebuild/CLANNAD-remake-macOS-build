@@ -1,0 +1,34 @@
+{
+  "resource": "CGKT10B",
+  "prompt": "Use case: style-transfer (hair rendering only).\nAsset type: transparent CLANNAD visual novel sprite, 1448x1086, same 4:3 canvas, exact same framing and sprite placement as image 1.\nImage 1 is the EDIT TARGET and exact identity, face, expression, body, pose and outfit reference. Image 2 is the approved CGKT15B MATTE HAIR STYLE MASTER, showing the SAME Kotomi Ichinose. Transfer ONLY image 2's simplified hair rendering to image 1; do not transfer its facial expression or hand pose.\nPrimary request: Repaint only the hair to MATCH image 2 closely: broad clean violet locks, large uninterrupted purple color areas, a few deliberate contour lines, one base tone plus broad soft cel-shadow shapes and at most one subdued broad highlight per large hair mass. Remove 80–90% of image 1's dense interior hair strand strokes and narrow silver streaks. No wet, greasy, metallic, ribbed, engraved or photoreal strand texture. The purple hue, broad lock design, shadow softness and amount of detail should be consistent with the approved matte hair master.\nStrict invariants: Keep image 1's EXACT face, eye size/color, mouth, expression, blush, hairstyle silhouette, center part, fringe outline, long twin-tail length and placement, pink round hair ties, dark blue turtleneck, cream sailor uniform, school badge, hands and body pose. Keep the rest of the illustration as it is; don't simplify clothes, skin or eyes. Do not crop, zoom, add margins or change character proportions. Retain natural clean alpha around the original silhouette.\nAvoid: hundreds of parallel hair lines, bright silver/white specular streaks, plastic or metal shine, rim lighting, bloom, glowing edges, new accessories, text, UI, background, checkerboard, black fill. Genuine transparent background. Preserve the same character identity and approved non-hair painting style.\n中文：只处理头发，统一为参考图2的简洁大块发束、少量柔和赛璐璐阴影和低对比高光；消除碎线与油亮质感。严格保持图1的表情、姿势、脸型和服装。透明底。\nVariant CGKT10B: Image 1 has hands clasped at chest and a neutral, slightly serious small mouth. Preserve that precise mouth and expression; do not copy the smiling mouth from image 2.",
+  "reference": "reference/original/images/cgkt10b/cgkt10b.png",
+  "references": [
+    "assets/art/archive/kotomi-hair-matte-v1/CGKT10B.png",
+    "assets/art/style-trials/kotomi-hair-matte-v1/CGKT15B.png"
+  ],
+  "alpha": true,
+  "output": "assets/art/april16-18/CGKT10B.png",
+  "generator": "built-in image_gen",
+  "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-1582ce54-dedd-4170-b197-ab91aa655725.png",
+  "size": [
+    1448,
+    1086
+  ],
+  "sha256": "06113d2051b274d4afadfe44cc6e2a542203889d02826efd3b19d8e42cf023a5",
+  "source_opaque_bounds": [
+    316,
+    94,
+    970,
+    960
+  ],
+  "opaque_bounds": [
+    323,
+    98,
+    1135,
+    1086
+  ],
+  "revision": "kotomi-hair-matte-v1",
+  "edit_of": "assets/art/archive/kotomi-hair-matte-v1/CGKT10B.png",
+  "previous_sha256": "83bc2f6a4e6554a9c6c1c8ac80d15201bf274fdc66e89da938d64bb00512987b",
+  "preview": "assets/art/style-trials/kotomi-hair-matte-v1/CGKT10B.png"
+}

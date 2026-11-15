@@ -1,0 +1,66 @@
+{
+  "revision": "kotomi-cloth-matte-v1",
+  "generator": "built-in image_gen",
+  "status": "active_verified",
+  "assets": [
+    {
+      "resource": "CGKT10B",
+      "output": "assets/art/april16-18/CGKT10B.png",
+      "preview": "assets/art/style-trials/kotomi-cloth-matte-v1/CGKT10B.png",
+      "sha256": "c228b43fd785db57d976bcbcf27026b485e1758c9f14c10abd0b12702e135863",
+      "prompt": "assets/art/style-trials/kotomi-cloth-matte-v1/CGKT10B.prompt.txt"
+    },
+    {
+      "resource": "CGKT12A",
+      "output": "assets/art/april16-18/CGKT12A.png",
+      "preview": "assets/art/style-trials/kotomi-cloth-matte-v1/CGKT12A.png",
+      "sha256": "8112ee8bf24dea508b287bcc1f4a2c8414b093c3cdbaf4566fde02f5d30260a3",
+      "prompt": "assets/art/style-trials/kotomi-cloth-matte-v1/CGKT12A.prompt.txt"
+    },
+    {
+      "resource": "CGKT15A",
+      "output": "assets/art/april16-18/CGKT15A.png",
+      "preview": "assets/art/style-trials/kotomi-cloth-matte-v1/CGKT15A.png",
+      "sha256": "224e3e2dfd76d34016245b1e06fa4b92ef220d2d25482693e37814c5160e4cc6",
+      "prompt": "assets/art/style-trials/kotomi-cloth-matte-v1/CGKT15A.prompt.txt"
+    },
+    {
+      "resource": "CGKT15B",
+      "output": "assets/art/april16-18/CGKT15B.png",
+      "preview": "assets/art/style-trials/kotomi-cloth-matte-v1/CGKT15B.png",
+      "sha256": "05f1d432f9c2b11a691fa97a5d7ec6c19693417de5034e2087377165be524206",
+      "prompt": "assets/art/style-trials/kotomi-cloth-matte-v1/CGKT15B.prompt.txt"
+    }
+  ],
+  "scenes": [
+    {
+      "group": 6,
+      "label": "走廊相遇 · 安静",
+      "detail": "4月17日 · 抱手立绘",
+      "node_id": "chapter4.kotomi.03002170",
+      "resource": "CGKT10B"
+    },
+    {
+      "group": 6,
+      "label": "图书室 · 等一会儿",
+      "detail": "4月17日 · 垂手立绘",
+      "node_id": "chapter4.kotomi.03003080",
+      "resource": "CGKT12A"
+    },
+    {
+      "group": 6,
+      "label": "图书室 · 小兔子",
+      "detail": "4月18日 · 轻轻微笑",
+      "node_id": "chapter5.kotomi.03011310",
+      "resource": "CGKT15A"
+    },
+    {
+      "group": 6,
+      "label": "图书室 · 太好了",
+      "detail": "4月18日 · 抱手微笑",
+      "node_id": "chapter5.kotomi.03010620",
+      "resource": "CGKT15B"
+    }
+  ],
+  "verification": "artifacts/kotomi-cloth-native/verification.json"
+}

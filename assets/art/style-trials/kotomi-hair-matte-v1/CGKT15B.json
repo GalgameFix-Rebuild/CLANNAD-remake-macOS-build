@@ -1,0 +1,33 @@
+{
+  "resource": "CGKT15B",
+  "prompt": "Use case: style-transfer (hair rendering only).\nAsset type: transparent anime visual novel character sprite, preview variant CGKT15B. Canvas 1448x1086, same 4:3 framing and placement as the reference.\nInput image 1 is the EDIT TARGET and exact identity/composition reference: Kotomi Ichinose from CLANNAD, front facing, violet long twin tails with pink round hair ties, violet eyes, cream sailor school uniform over dark blue turtleneck, hands clasped at chest.\nPrimary request: Repaint ONLY THE HAIR with much simpler, matte, clean anime cel shading. The existing hair looks oily and metallic because it contains hundreds of closely spaced strand lines and streaky bright specular reflections. Remove roughly 80–90% of those interior strand lines and thin highlight streaks. Group the hair into a few broad, graceful locks with uninterrupted violet color areas. Use one base color, one broad shadow tone and at most one restrained broad soft highlight area per major hair mass. Keep highlights low contrast and subdued. The viewer should first see the hairstyle silhouette and broad purple shapes, not hair texture. Retain a handful of deliberate lines for the center part, fringe divisions and major overlapping locks. Aim for a clean hand-drawn anime character sprite, matte, soft and readable, without losing the CLANNAD character identity.\nStrict invariants: EXACT SAME face, face shape, eyes, eye size and expression, blush, hair silhouette and length, center part and fringe shape, twin-tail positioning, pink hair ties, costume, hands, body proportions, pose, camera, character size and canvas placement. Do not redesign the character or change the rendering of the face, skin, hands or clothes. Maintain original hair volume and purple hue, but remove silver/white glossy streaks and overly detailed grooves. Preserve all visible content; no cropping or extra margins.\nAvoid: oily or wet hair, metallic sheen, silky photoreal strands, dense hatching, repeated thin parallel lines, ribbed or engraved hair texture, dozens of narrow shiny ribbons, rim glow, bloom, exaggerated contrast, 3D rendering, new accessories, text, UI, background, checkerboard pattern. Clean natural alpha edges with no blue or magenta fringe. Genuine transparent background, not black or white.\n中文要求：只重画头发的表现方式，明显减少碎发丝线和细碎高光，改为简洁发束、大块紫色、柔和少量赛璐璐阴影与低对比高光，消除油腻、塑料和金属反光感；脸、眼睛、神态、发型轮廓、服装、姿势和构图严格保持原样。透明底。",
+  "reference": "reference/original/images/cgkt15b/cgkt15b.png",
+  "references": [
+    "assets/art/archive/kotomi-hair-matte-v1/CGKT15B.png"
+  ],
+  "alpha": true,
+  "output": "assets/art/april16-18/CGKT15B.png",
+  "generator": "built-in image_gen",
+  "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-f9259f7d-6d1a-4bf6-8daa-17fc26ae866a.png",
+  "size": [
+    1448,
+    1086
+  ],
+  "sha256": "52bfa8106b78091afc4d77c4f1b4abf85380a933c93a8202cd9b493f7e4d44a3",
+  "source_opaque_bounds": [
+    316,
+    94,
+    970,
+    960
+  ],
+  "opaque_bounds": [
+    325,
+    86,
+    1136,
+    1086
+  ],
+  "revision": "kotomi-hair-matte-v1",
+  "edit_of": "assets/art/archive/kotomi-hair-matte-v1/CGKT15B.png",
+  "previous_sha256": "09c0aa28f09506fae4733ef489d70ccb04cca01f05209037434f39c6cf977160",
+  "preview": "assets/art/style-trials/kotomi-hair-matte-v1/CGKT15B.png"
+}

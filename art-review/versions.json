@@ -1,0 +1,109 @@
+{
+  "defaultCharacter": "CGFU",
+  "versions": [
+    {
+      "id": "original",
+      "number": 0,
+      "name": "原始图像",
+      "sourceField": "reference"
+    },
+    {
+      "id": "latest",
+      "number": 1,
+      "name": "最新重绘",
+      "sourceField": "output"
+    }
+  ],
+  "characters": [
+    {
+      "id": "CGKT",
+      "name": "琴美",
+      "fullName": "一之濑琴美",
+      "firstSprite": "CGKT15B",
+      "labels": {
+        "CGKT10B": "抱手 · 安静",
+        "CGKT12A": "垂手 · 安静",
+        "CGKT15A": "垂手 · 微笑",
+        "CGKT15B": "抱手 · 微笑"
+      }
+    },
+    {
+      "id": "CGNG",
+      "name": "渚",
+      "fullName": "古河渚"
+    },
+    {
+      "id": "CGKY",
+      "name": "杏",
+      "fullName": "藤林杏"
+    },
+    {
+      "id": "CGRY",
+      "name": "椋",
+      "fullName": "藤林椋"
+    },
+    {
+      "id": "CGTM",
+      "name": "智代",
+      "fullName": "坂上智代",
+      "firstSprite": "CGTM10",
+      "versions": [
+        {
+          "id": "original",
+          "number": 0,
+          "name": "原始图像",
+          "sourceField": "reference"
+        },
+        {
+          "id": "latest",
+          "number": 1,
+          "name": "最新重绘",
+          "sourceField": "output",
+          "overrides": {
+            "CGTM10": {
+              "source": "assets/art/style-trials/tomoyo-expression-preserved-v4/CGTM10.png",
+              "sha256": "96bbb23572b5e23f6673b366a3af3a28129c4042fe94571ac521f37952792de9"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "CGFU",
+      "name": "风子",
+      "fullName": "伊吹风子",
+      "firstSprite": "CGFU10"
+    },
+    {
+      "id": "CGSH",
+      "name": "春原",
+      "fullName": "春原阳平",
+      "firstSprite": "CGSH10B"
+    },
+    {
+      "id": "CGMS",
+      "name": "美佐枝",
+      "fullName": "相乐美佐枝"
+    },
+    {
+      "id": "CGYK",
+      "name": "有纪宁",
+      "fullName": "宫泽有纪宁"
+    },
+    {
+      "id": "CGSN",
+      "name": "早苗",
+      "fullName": "古河早苗"
+    },
+    {
+      "id": "CGAK",
+      "name": "秋生",
+      "fullName": "古河秋生"
+    },
+    {
+      "id": "CGNY",
+      "name": "直幸",
+      "fullName": "冈崎直幸"
+    }
+  ]
+}

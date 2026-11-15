@@ -35,7 +35,7 @@ if calendar_art.exists():shutil.copy2(calendar_art,output/'CALENDAR-ART-PROVENAN
 music_loops=base/'assets/audio/music-loops.json'
 if music_loops.exists():shutil.copy2(music_loops,output/'MUSIC-LOOPS.json')
 for name_ in ['settings.md','original-reference.md','opening-eight-scenes.md','title-screen.md','chapters-v5.md','date-calendar.md',
-              'music-playback.md','chapter-one-audit.md','chapter-one-observations.md']:
+              'music-playback.md','chapter-one-audit.md','chapter-one-observations.md','fuko-sprite-guide.md']:
     guide=base/'docs'/name_
     if guide.exists():
         (output/'docs').mkdir(exist_ok=True)

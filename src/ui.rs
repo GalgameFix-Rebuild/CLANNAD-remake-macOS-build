@@ -667,7 +667,7 @@ impl Ui {
                 }
             }
             Action::ReviewGroup(group) => {
-                self.review_group = group.min(5);
+                self.review_group = group.min(continuation::REVIEW_GROUP_LABELS.len() - 1);
                 self.review_page = 0;
             }
             Action::ReviewPage(delta) => {

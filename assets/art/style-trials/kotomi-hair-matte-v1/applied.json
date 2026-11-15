@@ -1,0 +1,67 @@
+{
+  "revision": "kotomi-hair-matte-v1",
+  "generator": "built-in image_gen",
+  "assets": [
+    {
+      "resource": "CGKT10B",
+      "output": "assets/art/april16-18/CGKT10B.png",
+      "preview": "assets/art/style-trials/kotomi-hair-matte-v1/CGKT10B.png",
+      "sha256": "06113d2051b274d4afadfe44cc6e2a542203889d02826efd3b19d8e42cf023a5",
+      "prompt": "assets/art/style-trials/kotomi-hair-matte-v1/CGKT10B.prompt.txt"
+    },
+    {
+      "resource": "CGKT12A",
+      "output": "assets/art/april16-18/CGKT12A.png",
+      "preview": "assets/art/style-trials/kotomi-hair-matte-v1/CGKT12A.png",
+      "sha256": "8b4a4e658b869b9b7d6d5c13d737b01e9d2e8929a29f44eda04d3de11c3c06f8",
+      "prompt": "assets/art/style-trials/kotomi-hair-matte-v1/CGKT12A.prompt.txt"
+    },
+    {
+      "resource": "CGKT15A",
+      "output": "assets/art/april16-18/CGKT15A.png",
+      "preview": "assets/art/style-trials/kotomi-hair-matte-v1/CGKT15A.png",
+      "sha256": "4b75f5086c16a25248b8dc9eb5f7d1ddcdc6197a9d04dfe3f5e9ff697aaa29d3",
+      "prompt": "assets/art/style-trials/kotomi-hair-matte-v1/CGKT15A.prompt.txt"
+    },
+    {
+      "resource": "CGKT15B",
+      "output": "assets/art/april16-18/CGKT15B.png",
+      "preview": "assets/art/style-trials/kotomi-hair-matte-v1/CGKT15B.png",
+      "sha256": "52bfa8106b78091afc4d77c4f1b4abf85380a933c93a8202cd9b493f7e4d44a3",
+      "prompt": "assets/art/style-trials/kotomi-hair-matte-v1/CGKT15B.prompt.txt"
+    }
+  ],
+  "scenes": [
+    {
+      "group": 6,
+      "label": "走廊相遇 · 安静",
+      "detail": "4月17日 · 抱手立绘",
+      "node_id": "chapter4.kotomi.03002170",
+      "resource": "CGKT10B"
+    },
+    {
+      "group": 6,
+      "label": "图书室 · 等一会儿",
+      "detail": "4月17日 · 垂手立绘",
+      "node_id": "chapter4.kotomi.03003080",
+      "resource": "CGKT12A"
+    },
+    {
+      "group": 6,
+      "label": "图书室 · 小兔子",
+      "detail": "4月18日 · 轻轻微笑",
+      "node_id": "chapter5.kotomi.03011310",
+      "resource": "CGKT15A"
+    },
+    {
+      "group": 6,
+      "label": "图书室 · 太好了",
+      "detail": "4月18日 · 抱手微笑",
+      "node_id": "chapter5.kotomi.03010620",
+      "resource": "CGKT15B"
+    }
+  ],
+  "status": "superseded_by_cloth_matte_v1",
+  "verification": "artifacts/kotomi-hair-native/verification.json",
+  "superseded_by": "assets/art/style-trials/kotomi-cloth-matte-v1/applied.json"
+}

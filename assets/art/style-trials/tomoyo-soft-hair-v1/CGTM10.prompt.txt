@@ -1,0 +1,16 @@
+Use case: identity-preserve.
+Asset type: one transparent CLANNAD visual-novel character sprite, Tomoyo Sakagami, resource CGTM10.
+Input image 1 is the sole EDIT TARGET: the current remake of this exact sprite. There is no separate style reference.
+
+PRIMARY REQUEST — HAIR ONLY:
+The current hair has too many closely spaced strand lines and overly angular, hard-edged locks. Redraw ONLY the hair with cleaner, substantially fewer interior strokes and a softer, graceful flowing construction. Organize it into overlapping broad and medium locks with a small number of selected tapered strand accents. Use long, continuous, gently curving lines; soften the rigid triangular wedges, sharp corners, faceted planes and zigzag-looking junctions, especially around the crown and fringe. Let neighboring locks connect naturally with rounded transitions and softly tapering ends. Keep convincing layered depth and volume rather than flattening the hair into solid featureless masses.
+Keep her long straight silver-gray / pale ash-gray hair, the characteristic fringe arrangement, parting, face-framing locks, overall hair length and recognizable distribution around the shoulders. Gently soften local corners and pointed lock shapes without redesigning her hairstyle or turning it into curls, a bob, bangs covering different parts of her eyes, or a different hair color. Preserve the black headband's exact placement, shape and thickness.
+Use broad, soft, low-contrast tonal transitions, restrained highlights and clear overlap shadows. Avoid dense repeated parallel hatching, narrow white glossy ribbons, metallic/oily shine, needle-like bundles and stiff geometric hair panels. Aim for soft, natural, silky-looking illustrated hair with clean varied-weight outlines, not photorealistic hair.
+
+STRICT UNCHANGED PARTS:
+Keep Tomoyo immediately recognizable. Preserve image 1's exact facial geometry, eye shape and size, blue-violet irises, gaze, eyebrows, nose, small smile, blush, skin tone, age, expression and head tilt. Do not beautify or redesign her face. Keep the entire cream sailor uniform, white collar with burgundy edging, dark blue high-neck layer, buttons, crest, clothing shading, body proportions, shoulders, posture and crop unchanged. The modification is the HAIR DRAWING only.
+
+OUTPUT:
+Same 1448x1086 transparent canvas and framing as the edit target, same head position and scale, complete head inside the frame with the original top margin. Exactly one isolated character, genuine transparent alpha PNG with clean antialiased edges. Exterior fully clear: no background, painted checkerboard, translucent white/gray haze, colored matte specks, ground shadow, glow, text, UI, logo, collage or watermark.
+
+中文重点：只改智代这张CGTM10的头发。减少密集发丝线，让刘海和长发用更自然、连贯的柔和弧线组成，弱化尖三角发束、硬折角与棱面感；保留大中发束的遮挡层次、体积和少量精细发丝，不能变成无层次的大块平涂。银灰发色、长直发造型、刘海分布和黑色发箍保留。高光柔和克制，去掉油亮细白条。脸、眼睛、表情、肤色、身体、衣服、构图严格不变。透明背景。

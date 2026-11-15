@@ -1,0 +1,22 @@
+Use case: identity-preserve / style-transfer.
+Asset type: a single transparent CLANNAD visual-novel bust sprite of Youhei Sunohara, resource CGSH10B.
+
+INPUT ROLES:
+Image 1 is the existing first-remake CGSH10B and is the EDIT TARGET and composition/identity base.
+Image 2 is the original game CGSH10B, used ONLY to verify Sunohara's identity, characteristic asymmetric bangs, expression, shirt design and pose. Do not copy its low resolution or oily highlights.
+Image 3 is the approved final Kotomi sixth-improvement sprite, used ONLY as the reference for drawing finish: clean variable-weight contours, controlled hair-line density, layered medium/large locks and restrained matte shading. Do not transfer Kotomi's face, eye proportions, purple color, hairstyle, clothing, gender or pose.
+
+PRIMARY REQUEST:
+Redraw image 1 with the same polished but uncluttered visual treatment as image 3. Keep Sunohara immediately recognizable. Maintain his youthful male face, blue eyes, brow shapes, nose, mouth, friendly slightly self-satisfied smile, subtle blush, head tilt, visible ear, angled shoulders, relaxed arm extending toward the lower left, body proportions and exact crop. Preserve the established first-remake facial geometry and expression rather than redesigning him into a generic handsome boy or feminizing him.
+
+HAIR:
+Keep the sandy golden-blond color, side-parted/asymmetric long fringe, exposed forehead area, chin-length layered silhouette, parting direction and outer flow of image 1, checked against image 2. Replace the very numerous thin parallel strands and narrow white shiny ribbons with overlapping broad and medium locks. Retain selected tapered strand accents and clear overlap shadows, approximately the MEDIUM detail density seen in image 3: refined and dimensional, neither dense line hatching nor featureless flat chunks. Highlights should be broad, soft, low-contrast golden areas, not oily metallic silver streaks. Use clean, confident thick-to-thin outer lines and fewer intentional interior lines.
+
+CLOTHING:
+Preserve his exact white long-sleeved button-up casual shirt, open pointed collar, buttons, placket, silhouette and fine lavender-blue vertical pinstripes. The pinstripes are an intentional part of the design and MUST REMAIN. Improve the fabric to matte cotton with a few coherent folds following the shoulder, chest and extended arm; restrained soft cel shading, convincing collar thickness and clean seams. Do not add satin glare, many arbitrary crease lines, a tie, jacket, jewelry, rolled sleeves, sailor collar, school crest or any new accessory.
+
+FINISH / INVARIANTS:
+A coherent hand-drawn anime/visual-novel finish matching image 3's clarity and softness. Preserve image 1's head position, scale, pose, skin tone, facial identity and composition; do not enlarge or beautify the eyes or alter the expression. Neutral soft light, no glow, rim light or scene background.
+Exact 1448x1086 canvas, centered upper-body sprite with the complete head inside the frame and the torso/left arm cropped at the same lower edges as image 1. GENUINE TRANSPARENT ALPHA BACKGROUND, clean antialiased edges. Remove floating colored specks and old matte fringe artifacts outside the silhouette; do not transfer those from any reference. No checkerboard painted into the image, no collage, text, UI, logo or watermark.
+
+中文重点：以图1春原现用的第一次重绘为底图，图2原版只核对人物辨识度、表情和衣服，图3琴美第6版只参考画法。金色头发用有层次的大中发束、少量细线和柔和低对比高光，减少油亮细丝，复杂度与琴美最终版相当；干净利落、有粗细变化的轮廓。春原的男性五官、蓝眼睛、神态、微笑、头部角度、手臂和构图不变，不能女性化或变成另一个角色。白衬衫改进哑光棉布质感与自然褶皱，必须保留原有浅紫蓝细竖条纹、开领与长袖。保持1448x1086透明背景，清除轮廓外杂色点，不附背景。

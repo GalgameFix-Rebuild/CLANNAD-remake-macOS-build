@@ -1,0 +1,577 @@
+{
+  "archived_at_utc": "2026-11-15T05:44:41.164752+00:00",
+  "purpose": "Immutable first-remake history for Tomoyo review",
+  "assets": [
+    {
+      "resource": "CGTM11",
+      "prompt": "Use case: style-transfer. Asset: CLANNAD remake CGTM11. Image 1 is the ORIGINAL exact character identity, expression, pose, costume and scene reference. Image 2 is ONLY the APPROVED remake painting style; do not copy the different person's identity. Faithfully repaint image 1 with the refined linework, shading and detail level of image 2. Keep the original CLANNAD face proportions, eyes, hair shape/color, age and identity recognizable; do NOT redesign, mature, masculinize or change the character. A single transparent character sprite, head to waist like the original, fully include hair and shoulders, generous transparent padding. Preserve EXACT original expression, gaze, mouth shape, hand position, outfit and accessories. True alpha background, no scene, no ground, no text. Match the already approved remake style; no new art-direction experiment, no UI, captions, logo, watermark or collage.",
+      "references": [
+        "reference/original/images/cgtm11/cgtm11.png",
+        "assets/art/chapter-two/CGNG30.png"
+      ],
+      "reference": "reference/original/images/cgtm11/cgtm11.png",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-3e657980-187f-4cec-bea7-45961dee5297.png",
+      "output": "assets/art/archive/tomoyo-first-remake-v1/CGTM11.png",
+      "generator": "built-in image_gen",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": true,
+      "sha256": "dbfa10fdd2d56864b8a56687b094e963b8c6419522735d72f0a3d627c473fce4",
+      "opaque_bounds": [
+        343,
+        76,
+        1230,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/chapter-two/CGTM11.png"
+    },
+    {
+      "resource": "CGTM13",
+      "prompt": "Use case: identity-preserve. Production asset CGTM13 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+      "references": [
+        "reference/original/images/cgtm13/cgtm13.png",
+        "assets/art/chapter-two/CGTM11.png"
+      ],
+      "reference": "reference/original/images/cgtm13/cgtm13.png",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-e714437a-002b-4280-9e0e-5eeb6b69e7ae.png",
+      "output": "assets/art/archive/tomoyo-first-remake-v1/CGTM13.png",
+      "generator": "built-in image_gen",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": true,
+      "sha256": "5b8b74f4715667525228f43b2b32664aa510139455413ff8fee2a506b871b69a",
+      "opaque_bounds": [
+        328,
+        73,
+        1234,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/chapter-two/CGTM13.png"
+    },
+    {
+      "resource": "CGTM18",
+      "prompt": "Use case: identity-preserve. Production asset CGTM18 for the existing CLANNAD remake. Image 1 is the exact ORIGINAL composition, expression, costume and pose reference; image 2 is the established APPROVED remake identity and painting reference. Repaint image 1 in the style of image 2. Preserve the SAME character's face shape, age, recognizable eyes, hair, accessories and proportions of the approved image. Change ONLY expression/pose/clothing to match image 1 EXACTLY. Mouth and eyelids MUST match original expression, not merely a generic smile. Do not redesign, mature or masculinize anyone. One single character, head to waist as original, include all hair, shoulders and hands visible in image 1. Generous transparent padding. TRUE alpha transparent background, no ground, no scene, no contact sheet. Preserve CLANNAD character identities and the project's current style; no art direction experiment, no UI, captions, text, watermark, panels or collage.",
+      "references": [
+        "reference/original/images/cgtm18/cgtm18.png",
+        "assets/art/chapter-two/CGTM11.png"
+      ],
+      "reference": "reference/original/images/cgtm18/cgtm18.png",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-0022146f-4782-49a6-9172-4e953b4f45e2.png",
+      "output": "assets/art/archive/tomoyo-first-remake-v1/CGTM18.png",
+      "generator": "built-in image_gen",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": true,
+      "sha256": "505a57a3d88c1beec371c5a6c25e4472c7805d8a6b0df9ca6730e75ee64a34da",
+      "opaque_bounds": [
+        338,
+        74,
+        1219,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/chapter-two/CGTM18.png"
+    },
+    {
+      "resource": "CGTM10",
+      "prompt": "Production asset CGTM10 for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgtm10/cgtm10.png",
+      "references": [
+        "reference/original/images/cgtm10/cgtm10.png",
+        "assets/art/chapter-two/CGTM11.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/tomoyo-first-remake-v1/CGTM10.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-f9f4df95-029b-4ed3-942a-a46702105751.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "936bf5a0f8d92b8a90f08da0a4cbab7f7f1ee2db65e34d0ca170fb42045bf891",
+      "source_opaque_bounds": [
+        303,
+        79,
+        1076,
+        960
+      ],
+      "opaque_bounds": [
+        337,
+        74,
+        1237,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGTM10.png"
+    },
+    {
+      "resource": "CGTM12",
+      "prompt": "Production asset CGTM12 for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgtm12/cgtm12.png",
+      "references": [
+        "reference/original/images/cgtm12/cgtm12.png",
+        "assets/art/chapter-two/CGTM11.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/tomoyo-first-remake-v1/CGTM12.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-87d294e2-2964-4451-aa40-284b6cf09ab0.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "ba89a791c5fc147823361f037bc34b39a53485c9768a0e89666249fd6330271d",
+      "source_opaque_bounds": [
+        303,
+        79,
+        1076,
+        960
+      ],
+      "opaque_bounds": [
+        334,
+        74,
+        1233,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGTM12.png"
+    },
+    {
+      "resource": "CGTM13H",
+      "prompt": "Production asset CGTM13H for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgtm13h/cgtm13h.png",
+      "references": [
+        "reference/original/images/cgtm13h/cgtm13h.png",
+        "assets/art/chapter-two/CGTM11.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/tomoyo-first-remake-v1/CGTM13H.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-7031986b-12f5-4570-9a41-d139f8196b3b.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "a43fd16ec8de18a04a14ca238325027dc2833b97b453736bebade760c93cd3ce",
+      "source_opaque_bounds": [
+        233,
+        79,
+        1076,
+        960
+      ],
+      "opaque_bounds": [
+        277,
+        76,
+        1235,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGTM13H.png"
+    },
+    {
+      "resource": "CGTM14",
+      "prompt": "Production asset CGTM14 for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgtm14/cgtm14.png",
+      "references": [
+        "reference/original/images/cgtm14/cgtm14.png",
+        "assets/art/chapter-two/CGTM11.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/tomoyo-first-remake-v1/CGTM14.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-112a49ef-6134-415e-b1d6-5cdd5a068996.png",
+      "size": [
+        1450,
+        1085
+      ],
+      "sha256": "6a84d39bdba7d94d739914e5cb6f3e885268dc132239be7113572549c4c31565",
+      "source_opaque_bounds": [
+        303,
+        79,
+        1076,
+        960
+      ],
+      "opaque_bounds": [
+        331,
+        65,
+        1217,
+        1085
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGTM14.png"
+    },
+    {
+      "resource": "CGTM15",
+      "prompt": "Production asset CGTM15 for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgtm15/cgtm15.png",
+      "references": [
+        "reference/original/images/cgtm15/cgtm15.png",
+        "assets/art/chapter-two/CGTM11.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/tomoyo-first-remake-v1/CGTM15.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-d1bdc8fa-d846-43f0-8618-7f610bcdbcb2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "de8ecc79fcd036cc59f3bfd3b2d12d7dd9bada198bfad96ecb714c3b9852fa56",
+      "source_opaque_bounds": [
+        303,
+        79,
+        1076,
+        960
+      ],
+      "opaque_bounds": [
+        332,
+        76,
+        1217,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGTM15.png"
+    },
+    {
+      "resource": "CGTM16",
+      "prompt": "Production asset CGTM16 for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgtm16/cgtm16.png",
+      "references": [
+        "reference/original/images/cgtm16/cgtm16.png",
+        "assets/art/chapter-two/CGTM11.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/tomoyo-first-remake-v1/CGTM16.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-6bf97d5b-5e02-494a-9774-d38a629815cf.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "91491c192e8790b153c081711368483ecebb40bcbca5a034577ec8d18b72300e",
+      "source_opaque_bounds": [
+        303,
+        79,
+        1076,
+        960
+      ],
+      "opaque_bounds": [
+        337,
+        77,
+        1225,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGTM16.png"
+    },
+    {
+      "resource": "CGTM16H",
+      "prompt": "Production asset CGTM16H for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgtm16h/cgtm16h.png",
+      "references": [
+        "reference/original/images/cgtm16h/cgtm16h.png",
+        "assets/art/chapter-two/CGTM11.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/tomoyo-first-remake-v1/CGTM16H.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-9abef4f0-e261-4dac-a925-18b2afd90fd2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "ecd1fec142fa1fb232e47b78d12e1779bd625b40934ee9220e60915f81c9d5e1",
+      "source_opaque_bounds": [
+        233,
+        79,
+        1076,
+        960
+      ],
+      "opaque_bounds": [
+        265,
+        65,
+        1219,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGTM16H.png"
+    },
+    {
+      "resource": "CGTM18H",
+      "prompt": "Production asset CGTM18H for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgtm18h/cgtm18h.png",
+      "references": [
+        "reference/original/images/cgtm18h/cgtm18h.png",
+        "assets/art/chapter-two/CGTM11.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/tomoyo-first-remake-v1/CGTM18H.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-bdfa75d6-65fd-434a-9d87-355daa078169.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "d6f29bfa1d4004a81d1fbb61c0d93cdd0d4cb45f9f51751e02ab2cfb71c38661",
+      "source_opaque_bounds": [
+        233,
+        79,
+        1076,
+        960
+      ],
+      "opaque_bounds": [
+        262,
+        76,
+        1238,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGTM18H.png"
+    },
+    {
+      "resource": "CGTM19",
+      "prompt": "Production asset CGTM19 for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgtm19/cgtm19.png",
+      "references": [
+        "reference/original/images/cgtm19/cgtm19.png",
+        "assets/art/chapter-two/CGTM11.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/tomoyo-first-remake-v1/CGTM19.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-f3ed9974-1846-47ff-857f-c722e9482a09.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "d0dc884765660dae035cd05c498d5bcb4460ecedf66caf8a9cd2babef433bcfd",
+      "source_opaque_bounds": [
+        303,
+        79,
+        1076,
+        960
+      ],
+      "opaque_bounds": [
+        339,
+        74,
+        1226,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGTM19.png"
+    },
+    {
+      "resource": "CGTM20",
+      "prompt": "Production asset CGTM20 for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgtm20/cgtm20.png",
+      "references": [
+        "reference/original/images/cgtm20/cgtm20.png",
+        "assets/art/chapter-two/CGTM11.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/tomoyo-first-remake-v1/CGTM20.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-45bbd9d8-6f9b-4a19-b59e-c12337f0720e.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "35b2816e68ff8df9c9c96b83ba0ecd523a9f35ca28efc4acd561015dc43efdc5",
+      "source_opaque_bounds": [
+        303,
+        79,
+        1076,
+        960
+      ],
+      "opaque_bounds": [
+        337,
+        75,
+        1238,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGTM20.png"
+    },
+    {
+      "resource": "CGTM21",
+      "prompt": "Production asset CGTM21 for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgtm21/cgtm21.png",
+      "references": [
+        "reference/original/images/cgtm21/cgtm21.png",
+        "assets/art/chapter-two/CGTM11.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/tomoyo-first-remake-v1/CGTM21.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-02398343-83f5-426c-aba8-e1398cb3b403.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "00390035e1b307272175734a70e41b0cebe1b4fa5e09289887647469d870a97a",
+      "source_opaque_bounds": [
+        303,
+        79,
+        1076,
+        960
+      ],
+      "opaque_bounds": [
+        333,
+        76,
+        1228,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGTM21.png"
+    },
+    {
+      "resource": "CGTM24",
+      "prompt": "Production asset CGTM24 for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgtm24/cgtm24.png",
+      "references": [
+        "reference/original/images/cgtm24/cgtm24.png",
+        "assets/art/chapter-two/CGTM11.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/tomoyo-first-remake-v1/CGTM24.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-ddb6e4c8-f4aa-4099-b937-0679f60aa9a3.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "972fe5accb4f19ba8ac4c55d27ba7eca10e1f2c3956a85185b9c3e889642d236",
+      "source_opaque_bounds": [
+        303,
+        79,
+        1076,
+        960
+      ],
+      "opaque_bounds": [
+        335,
+        77,
+        1227,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGTM24.png"
+    },
+    {
+      "resource": "CGTM30",
+      "prompt": "Production asset CGTM30 for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgtm30/cgtm30.png",
+      "references": [
+        "reference/original/images/cgtm30/cgtm30.png",
+        "assets/art/chapter-two/CGTM11.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/tomoyo-first-remake-v1/CGTM30.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-158af138-c099-450d-ab2c-fa7dcdbf4387.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "837399835a6a93b7dcb467da438295b25649215a60e050f49cb94dee2aca726c",
+      "source_opaque_bounds": [
+        282,
+        83,
+        1024,
+        960
+      ],
+      "opaque_bounds": [
+        295,
+        67,
+        1174,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGTM30.png"
+    },
+    {
+      "resource": "CGTM31",
+      "prompt": "Production asset CGTM31 for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgtm31/cgtm31.png",
+      "references": [
+        "reference/original/images/cgtm31/cgtm31.png",
+        "assets/art/chapter-two/CGTM11.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/tomoyo-first-remake-v1/CGTM31.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-8b452024-044a-4510-9568-ee4c8b088e4a.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "45f7131b250e1d4cbeb485a5de3104712188f0e2b59ab1e57994c6d8d4d2dad1",
+      "source_opaque_bounds": [
+        282,
+        83,
+        1024,
+        960
+      ],
+      "opaque_bounds": [
+        300,
+        87,
+        1167,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGTM31.png"
+    },
+    {
+      "resource": "CGTM31H",
+      "prompt": "Production asset CGTM31H for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgtm31h/cgtm31h.png",
+      "references": [
+        "reference/original/images/cgtm31h/cgtm31h.png",
+        "assets/art/chapter-two/CGTM11.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/tomoyo-first-remake-v1/CGTM31H.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-88364c72-c66e-47a2-ac13-df1704dfeaa9.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "74c259fe487ad5e6b311b4bfdfbd2693b49649f97f6e8128ec2cdadbefd1e88f",
+      "source_opaque_bounds": [
+        282,
+        83,
+        1024,
+        960
+      ],
+      "opaque_bounds": [
+        293,
+        68,
+        1185,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGTM31H.png"
+    },
+    {
+      "resource": "CGTM34",
+      "prompt": "Production asset CGTM34 for the existing CLANNAD remake. Image 1 is the EXACT original expression, pose, costume and composition. Image 2 is the approved painting and CHARACTER IDENTITY master. Paint a new production image with the SAME character as both references. Preserve original face proportions, age, hair silhouette and accessories, eye shape/color, unique costume details. Change expression, hands and pose to match image 1 EXACTLY. The original outfit in image 1 takes precedence if it differs from image 2. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。 Single isolated upper-body character sprite, target 1448x1086, true transparent background with clear margins, all source-visible head/hair/hands/clothes intact. NO background, baked rectangle, checkerboard, cast shadow, text, UI, logo, watermark, panels or collage. High quality crisp alpha edges.",
+      "reference": "reference/original/images/cgtm34/cgtm34.png",
+      "references": [
+        "reference/original/images/cgtm34/cgtm34.png",
+        "assets/art/chapter-two/CGTM11.png"
+      ],
+      "alpha": true,
+      "output": "assets/art/archive/tomoyo-first-remake-v1/CGTM34.png",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-71d398d1-51bf-414c-8e18-e8ca51f9fab3.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "1fb8e543c73f8da664e7bcd22cc6e50fef8106f7a5fcaa8645b4e1d794661f68",
+      "source_opaque_bounds": [
+        282,
+        83,
+        1024,
+        960
+      ],
+      "opaque_bounds": [
+        298,
+        82,
+        1186,
+        1086
+      ],
+      "runtime_output_at_archive": "assets/art/april16-18/CGTM34.png"
+    }
+  ]
+}

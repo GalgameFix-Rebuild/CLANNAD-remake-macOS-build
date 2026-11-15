@@ -1,0 +1,23 @@
+Use case: identity-preserve.
+Asset type: transparent CLANNAD Tomoyo Sakagami character sprite, CGTM10.
+Input image 1 is the sole edit target: the previous hair-softening preview. Edit HAIR ONLY. No other style-reference image is provided.
+
+PRIMARY REQUEST:
+The previous hair edit became too airbrushed and painterly, with broad blended gray masses and weak separation between locks. Make the hair read as clean, layered hand-drawn anime line art with controlled cel shading. Restore legible depth and selected elegant strand detail while retaining smooth, flowing curves and restrained line density.
+
+HAIR STRUCTURE:
+Keep the same silver-gray / pale ash-gray long straight hairstyle, fringe distribution, black headband, overall length, volume and placement. Clarify a hierarchy of overlapping large and medium locks, with a few smaller accent locks. Distinguish front fringe, face-framing side locks and the deeper long hair behind the shoulders. At actual overlaps, use a clean tapered contour and a narrow coherent occlusion shadow to show which lock lies on top. Let medium locks separate and rejoin naturally along their length. Retain some fine tapered strand strokes within selected locks to convey hair, without filling every surface with parallel lines.
+Use graceful continuous arcs and softly tapered ends. The new clarity must come from linework and overlap, not from rigid triangular slabs, sharp polygon corners, needle-like tips or faceted geometric planes. Preserve natural irregularity and variation between locks.
+
+SHADING AND HIGHLIGHTS:
+Use a deliberate base tone, readable shadow tone and selected highlight shapes. Give each major lock a coherent light-facing area and a clearly separated shadow where it turns or overlaps. Highlight bands should follow the long curved hair flow, have controlled, mostly clean edges with only slight softness, and break naturally between overlapping locks. Preserve silver-gray color with restrained tonal contrast sufficient to reveal layering.
+Avoid the current diffuse brushed streaks, blurry airbrush gradients, smeared paint texture, cloudy gray shading, plastic solid-hair masses or thick impasto look. Also avoid the original dense etched strands, oily narrow white ribbons and metallic shine. Aim for refined 2D anime hair: crisp selective drawing, readable layered cel shading, graceful flow and medium detail, never a flat simplified blob or an overdrawn strand mesh.
+
+STRICT INVARIANTS:
+Preserve the edit target's exact face, facial proportions, eyes and gaze, blue-violet irises, brows, small smile, blush, skin tone, age and expression. Keep the black headband's exact shape, thickness and placement.
+Keep all clothing and body unchanged: cream sailor uniform, white collar with burgundy edging, dark blue high-neck layer, buttons, crest, existing clothing shading, shoulders, posture and crop. Do not redesign or beautify her face, change the outfit, add objects or change the pose. Only the hair rendering and internal lock separations may be refined.
+
+OUTPUT:
+Same 1448x1086 canvas, same head size and location, same composition, complete head with the existing top margin. One isolated character on genuine transparent alpha PNG, clean antialiased edges and a fully clear exterior. No painted checkerboard, background, translucent gray/white haze, floating matte specks, external shadow, glow, text, UI, logo, watermark or collage.
+
+中文优先：上一版智代头发过于柔糊，像厚涂，缺少清楚的发束层次。这次只修正头发的画法：用清晰而有粗细变化的线稿、大中小发束的前后遮挡、适量渐细内线及干净的分层阴影，把刘海、脸旁前发和肩后长发区分开；高光跟随发束走向，以有边界的柔和亮面呈现。保留自然柔顺的弧线，不能又变成尖锐三角片或密集平行细丝。头发要有适中的精细程度、清楚的结构和体积，减少空气刷式模糊渐变与刷痕。银灰发色、发箍、脸、表情、衣服、身体和构图不变，透明底。
