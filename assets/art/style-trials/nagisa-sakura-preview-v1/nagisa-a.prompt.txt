@@ -1,0 +1,25 @@
+Use case: style-transfer.
+Asset type: one full-color CLANNAD visual-novel event CG preview of Nagisa Furukawa, April 14, "The girl under the cherry tree" (FGNG01A / hill.girl).
+
+INPUT ROLES:
+Image 1 is the current "girl under the tree" illustration and is the EDIT TARGET and composition/story authority.
+Image 2 is the user's supplied VISUAL STYLE REFERENCE. Study its luminous amber eyes, delicate expressive face rendering, warm reddish-chestnut hair, refined individual locks, rich soft light, spring color grading, subtle translucent skin and cinematic depth. The dialogue panel, nameplate, text, borders and interface in image 2 must NOT be reproduced.
+
+REQUEST:
+Newly redraw Nagisa and harmonize the existing cherry-tree setting with image 2's polished, luminous Japanese anime illustration finish. This should be a visible visual upgrade toward the supplied style, not a mere upscale, sharpening pass or color filter.
+Keep image 1's 16:9 landscape staging: Nagisa on the RIGHT half, shoulder/upper-torso portrait in left-facing three-quarter profile, quietly looking toward the upper-left distance; generous cherry-tree space on the left, large trunk and green shrubs, pink/ivory blossom canopy overhead. Maintain the original camera relationship, apparent character scale, body direction and clear full head framing, including the complete two antenna strands.
+
+NAGISA:
+Recognizable shoulder-length warm chestnut-brown hair, EXACTLY TWO long arched antenna strands and TWO small red hair clips on the visible side. Adopt image 2's graceful layered lock construction, finely controlled flowing strands and warm red-gold transmitted rim light. Hair should feel airy and softly moved by a mild spring breeze, with clear roots, volume and believable overlaps, rather than stiff segmented panels or dense identical glossy scratches.
+Use the refined, attractive, expressive face and luminous amber-brown eye treatment seen in image 2: delicate lid contours, layered irises and carefully placed catchlights, gentle blush, natural cheek and chin structure, smooth subtle skin tones. Modest refinement of facial drawing is welcome, while preserving Nagisa's identity and age.
+Keep the STORY EXPRESSION of image 1: quiet hesitation, vulnerability and a slightly lonely attentive gaze. Her small mouth stays gently CLOSED, without an open surprised "eh?" mouth, speaking, a grin, flirtation or a newly cheerful expression. Do not copy image 2's surprised facial acting or turn her into a different character.
+Preserve her cream school jacket, white sailor collar with double burgundy stripes, and closed deep navy high-neck undershirt. Soft coherent fabric folds and violet-blue shadow nuances. No added jewelry, ribbons, open neckline or changed clothing design.
+
+LIGHT / COLOR / FINISH:
+Capture the supplied style's warm spring backlighting from upper left, glowing reddish hair edges, luminous pink cherry blossoms, soft violet-blue shade and fresh green foliage. Shape light coherently across the hair, face and uniform; delicate broken sunlight can touch the cheeks and hair without obscuring the face. Keep skin and petals detailed in the highlights. Rich color depth, elegant fine linework, selective fine detail, soft painterly environmental depth and a clear, exquisitely drawn anime character.
+Use subtle depth of field and a few naturally drifting cherry petals as in the supplied spring setting. Keep the scene readable and tender, without excessive bloom, fog, star-shaped sparkles, artificial magical effects, extreme orange saturation or plastic 3D surfaces.
+
+OUTPUT:
+One complete opaque 16:9 landscape illustration, target 1920x1080 or higher. Full-bleed scene, no black/white bars or borders, no collage or before/after split. Render the lower part as real clothing and background, NOT a vacant dialogue panel. Absolutely NO UI, dialogue box, character name, text, subtitles, logos, signatures or watermark. This is an isolated preview artwork only.
+
+中文优先：图1是4月14日“树下的女孩”现有CG，是本次重绘对象；图2是用户指定画风参考。按图2的精致日系插画效果重绘古河渚：通透细腻的琥珀眼睛、柔润自然的脸部、暖红棕发色和金红逆光、轻盈有层次的发束、樱花透光和冷暖丰富的明暗。保留图1右侧人物、左侧树干与绿篱的16:9构图、头部朝向、望向左上远处的安静犹豫神态及轻闭的小嘴，不能复制参考图的张嘴惊讶表情。渚的两根呆毛、两个红发夹、白色酒红边水手领、深蓝高领和奶油色校服保持辨识度。樱花树下柔和春光，画面更精致通透，避免过曝糊光。输出完整无UI的横向CG，不要对白框、女孩姓名牌和任何文字。
