@@ -26,6 +26,7 @@ pub struct Audio {
     voice_id: Option<String>,
     preview: Option<Player>,
     preview_id: Option<String>,
+    preview_music: Option<Player>,
     title_select: Option<Player>,
     choice_hover: Option<Player>,
     settings: AudioSettings,
@@ -57,6 +58,7 @@ impl Audio {
             voice_id: None,
             preview: None,
             preview_id: None,
+            preview_music: None,
             title_select: None,
             choice_hover: None,
             settings: AudioSettings::default(),
@@ -254,7 +256,45 @@ impl Audio {
         }
     }
 
+    pub fn previewing_character(&self, group: usize) -> bool {
+        self.preview_id.as_deref() == voice_preview_id(group)
+            && self
+                .preview
+                .as_ref()
+                .is_some_and(|p| !p.empty() && !p.is_paused())
+    }
+    pub fn preview_active(&self) -> bool {
+        [&self.preview, &self.preview_music]
+            .into_iter()
+            .flatten()
+            .any(|p| !p.empty() && !p.is_paused())
+    }
+    /// A bounded settings audition never advances or replaces the story players.
+    pub fn preview_mix(&mut self, mode: usize) {
+        self.stop_preview();
+        if mode == 3 {
+            return;
+        }
+        if mode == 1 || mode == 2 {
+            self.preview_voice(0);
+        }
+        if mode == 0 || mode == 2 {
+            if let Some(device) = &self.device {
+                if let Ok(source) = Decoder::try_from(Cursor::new(music_bytes("nagisa"))) {
+                    let player = Player::connect_new(device.mixer());
+                    player.set_volume(
+                        self.settings.bus_gain(AudioBus::Music, self.focused) * self.duck_gain,
+                    );
+                    player.append(source.take_duration(std::time::Duration::from_secs(20)));
+                    self.preview_music = Some(player);
+                }
+            }
+        }
+    }
     pub fn stop_preview(&mut self) {
+        if let Some(player) = self.preview_music.take() {
+            player.stop();
+        }
         if let Some(player) = self.preview.take() {
             player.stop();
         }
@@ -312,6 +352,15 @@ impl Audio {
                 format!("assets/audio/voice-{id}.ogg"),
                 &self.voice,
                 self.voice_output_gain(),
+            ));
+        }
+        if self.preview_music.is_some() {
+            result.push(track(
+                "preview_music",
+                "BGM02A",
+                "assets/audio/nagisa.ogg".into(),
+                &self.preview_music,
+                self.settings.bus_gain(AudioBus::Music, self.focused) * self.duck_gain,
             ));
         }
         if let Some(id) = self.preview_id.as_deref() {
@@ -388,6 +437,9 @@ impl Audio {
         if let Some(player) = &self.choice_hover {
             player.stop();
         }
+        if let Some(player) = &self.preview_music {
+            player.stop();
+        }
         if let Some(player) = &self.preview {
             player.stop();
         }
@@ -403,6 +455,9 @@ impl Audio {
             if let Some(p) = &effect.player {
                 p.play();
             }
+        }
+        if let Some(player) = &self.preview_music {
+            player.stop();
         }
         if let Some(player) = &self.preview {
             player.stop();
@@ -503,6 +558,10 @@ impl Audio {
         }
         if let Some(player) = &self.voice {
             player.set_volume(self.voice_output_gain());
+        }
+        if let Some(player) = &self.preview_music {
+            player
+                .set_volume(self.settings.bus_gain(AudioBus::Music, self.focused) * self.duck_gain);
         }
         if let Some(player) = &self.preview {
             player.set_volume(self.preview_output_gain());

@@ -18,6 +18,7 @@ mod diagnostics;
 mod fonts;
 mod preferences;
 mod settings;
+mod settings_input;
 mod stage;
 mod title;
 mod toast;
@@ -66,6 +67,12 @@ pub enum Action {
     VoicePage(i32),
     VoicePreview(usize),
     ResetSettings,
+    RequestReset(settings_input::ResetScope),
+    CancelReset,
+    ConfirmReset,
+    Slider(settings_input::SliderTarget),
+    AudioPreview(usize),
+    ReplayPreview,
     Skip,
     Scroll(i32),
     Choice(usize),
@@ -127,6 +134,7 @@ pub struct Ui {
     settings_tab: usize,
     settings_voice_page: usize,
     settings_preview_started: Instant,
+    panel: settings_input::PanelState,
     read_progress: ReadProgress,
     read_progress_path: PathBuf,
     pub skipping: bool,
@@ -221,6 +229,7 @@ impl Ui {
             settings_tab: 0,
             settings_voice_page: 0,
             settings_preview_started: Instant::now(),
+            panel: settings_input::PanelState::default(),
             read_progress,
             read_progress_path,
             skipping: false,
@@ -551,11 +560,16 @@ impl Ui {
                 }
             }
             Action::Open(view) => {
+                self.finish_slider();
+                self.panel.focus = None;
+                self.audio.stop_preview();
                 self.stop_skipping();
                 self.flush_read_progress();
                 self.settings_preview_started = Instant::now();
                 self.last_tick = Instant::now();
-                if self.view == View::Play && view != View::Title {
+                if (self.view == View::Play && view != View::Title)
+                    || matches!(view, View::Settings | View::Fonts)
+                {
                     self.audio.pause();
                 }
                 if view == View::Title {
@@ -580,6 +594,12 @@ impl Ui {
                 self.history_offset = 0;
             }
             Action::Back => {
+                self.finish_slider();
+                if self.panel.reset.take().is_some() {
+                    self.panel.focus = None;
+                    return Signal::None;
+                }
+                self.panel.focus = None;
                 if self.view == View::Fonts && self.font_dropdown.take().is_some() {
                     return Signal::None;
                 }
@@ -591,9 +611,10 @@ impl Ui {
                 {
                     self.view = View::End;
                 }
-                if self.view == View::Play
-                    || self.previous == View::Title
-                    || matches!(self.view, View::Title | View::End)
+                if !matches!(self.view, View::Settings | View::Fonts)
+                    && (self.view == View::Play
+                        || self.previous == View::Title
+                        || matches!(self.view, View::Title | View::End))
                 {
                     self.audio.resume();
                 } else {
@@ -625,6 +646,10 @@ impl Ui {
                 self.save_font_preferences();
             }
             Action::SettingsTab(tab) => {
+                self.finish_slider();
+                if self.panel.focus.is_some() {
+                    self.panel.focus = Some([115. + tab.min(4) as f32 * 213., 176., 196., 42.]);
+                }
                 self.settings_tab = tab.min(4);
                 self.settings_preview_started = Instant::now();
                 self.audio.stop_preview();
@@ -635,8 +660,37 @@ impl Ui {
                     (self.settings_voice_page as i32 + delta).clamp(0, 3) as usize;
                 self.audio.stop_preview();
             }
-            Action::VoicePreview(character) => self.audio.preview_voice(character),
+            Action::VoicePreview(character) => {
+                if self.audio.previewing_character(character) {
+                    self.audio.stop_preview();
+                } else if self.audio.available() {
+                    self.audio.preview_voice(character);
+                } else {
+                    self.notify("音频设备不可用，请检查系统声音输出");
+                }
+            }
+            Action::RequestReset(scope) => {
+                self.finish_slider();
+                self.audio.stop_preview();
+                self.panel.reset = Some(scope);
+                self.panel.focus = Some(settings_input::CANCEL_RECT);
+            }
+            Action::CancelReset => {
+                self.panel.reset = None;
+                self.panel.focus = None;
+            }
+            Action::ConfirmReset => return self.confirm_settings_reset(),
+            Action::Slider(_) => {}
+            Action::ReplayPreview => self.settings_preview_started = Instant::now(),
+            Action::AudioPreview(mode) => {
+                if self.audio.available() {
+                    self.audio.preview_mix(mode);
+                } else {
+                    self.notify("音频设备不可用，请检查系统声音输出");
+                }
+            }
             Action::ResetSettings => {
+                self.reveal_all |= self.complete();
                 self.settings = Settings::default();
                 self.font_preferences = FontPreferences::default();
                 self.font_dropdown = None;
@@ -749,6 +803,21 @@ impl Ui {
         large: bool,
     ) {
         let hover = enabled && contains(rect, self.cursor);
+        let settings_surface = matches!(self.view, View::Settings | View::Fonts);
+        if settings_surface {
+            f.rect(
+                rect,
+                if enabled {
+                    [0.76, 0.82, 0.77, 0.14]
+                } else {
+                    [0.72, 0.73, 0.71, 0.1]
+                },
+            );
+            f.rect(
+                [rect[0], rect[1] + rect[3] - 1., rect[2], 1.],
+                [0.40, 0.48, 0.43, 0.30],
+            );
+        }
         if hover {
             f.rect(rect, [0.72, 0.50, 0.50, 0.20]);
             f.rect(
@@ -759,8 +828,29 @@ impl Ui {
         f.text(
             id,
             label,
-            [rect[0] + 12., rect[1] + 8., rect[2] - 18., rect[3] - 8.],
-            if large { 26. } else { 18. },
+            [
+                rect[0]
+                    + if settings_surface && rect[2] < 45. {
+                        5.
+                    } else {
+                        12.
+                    },
+                rect[1] + 8.,
+                rect[2]
+                    - if settings_surface && rect[2] < 45. {
+                        10.
+                    } else {
+                        18.
+                    },
+                rect[3] - 8.,
+            ],
+            if large {
+                26.
+            } else if settings_surface {
+                20.
+            } else {
+                18.
+            },
             if !enabled {
                 [137, 146, 143, 220]
             } else if hover {
@@ -769,6 +859,9 @@ impl Ui {
                 INK
             },
         );
+        if settings_surface {
+            f.text.last_mut().unwrap().style.weight = glyphon::Weight::MEDIUM;
+        }
         if enabled {
             self.buttons.push(Button { rect, action });
         }
@@ -888,6 +981,7 @@ impl Ui {
     pub fn frame(&mut self) -> Frame {
         let mut f = Frame::with_fonts(self.font_preferences.clone());
         self.buttons.clear();
+        self.panel.sliders.clear();
         if self.title_background() {
             self.draw_title_background(&mut f);
         } else {
@@ -1370,6 +1464,7 @@ impl Ui {
                 t.rect[1] += offset[1];
             }
         }
+        self.draw_settings_overlay(&mut f);
         if let Some((message, started)) = &self.toast {
             // System feedback stays above all UI text and outside scene shake.
             toast::draw(&mut f, message, started.elapsed());

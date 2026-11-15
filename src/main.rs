@@ -216,6 +216,8 @@ impl ApplicationHandler for App {
                 self.ui.audio.set_focused(focused);
                 if !focused {
                     self.ui.set_skip_held(false);
+                    self.ui.finish_slider();
+                    self.ui.set_settings_shift(false);
                 }
             }
             WindowEvent::CursorMoved { position, .. } => {
@@ -225,6 +227,16 @@ impl ApplicationHandler for App {
                 }
             }
             WindowEvent::CursorLeft { .. } => self.ui.pointer_moved((-1., -1.)),
+            WindowEvent::MouseInput {
+                state: ElementState::Pressed,
+                button: winit::event::MouseButton::Left,
+                ..
+            } => {
+                self.ui.slider_pressed();
+            }
+            WindowEvent::ModifiersChanged(modifiers) => {
+                self.ui.set_settings_shift(modifiers.state().shift_key())
+            }
             WindowEvent::MouseInput {
                 state: ElementState::Released,
                 button,
@@ -246,7 +258,20 @@ impl ApplicationHandler for App {
                 self.ui.set_skip_held(event.state == ElementState::Pressed);
             }
             WindowEvent::KeyboardInput { event, .. }
-                if event.state == ElementState::Pressed && !event.repeat =>
+                if event.state == ElementState::Pressed
+                    && (!event.repeat
+                        || matches!(self.ui.view, View::Settings | View::Fonts)
+                            && matches!(
+                                event.logical_key,
+                                Key::Named(
+                                    NamedKey::ArrowLeft
+                                        | NamedKey::ArrowRight
+                                        | NamedKey::ArrowUp
+                                        | NamedKey::ArrowDown
+                                        | NamedKey::Home
+                                        | NamedKey::End
+                                )
+                            )) =>
             {
                 if let Some(signal) = self.ui.menu_key(&event.logical_key) {
                     self.signal(signal, events);

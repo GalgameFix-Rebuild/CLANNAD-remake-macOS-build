@@ -12,7 +12,10 @@ impl Ui {
             TextSpeed(delta) => self.settings.text_speed += delta,
             InstantText => self.settings.instant_text = !self.settings.instant_text,
             AutoSpeed(speed) => self.settings.auto_speed = speed.min(2),
-            TransitionSpeed(speed) => self.settings.transition_speed = speed.min(2),
+            TransitionSpeed(speed) => {
+                self.settings.transition_speed = speed.min(1);
+                self.settings.no_transition_animation = speed >= 2;
+            }
             WindowOpacity(delta) => self.settings.window_opacity += delta,
             ShowDate => self.settings.show_date = !self.settings.show_date,
             SkipUnread => self.settings.skip_unread = !self.settings.skip_unread,
@@ -23,9 +26,6 @@ impl Ui {
             ReduceCpu => self.settings.reduce_cpu = !self.settings.reduce_cpu,
             NoWindowAnimation => {
                 self.settings.no_window_animation = !self.settings.no_window_animation
-            }
-            NoTransitionAnimation => {
-                self.settings.no_transition_animation = !self.settings.no_transition_animation
             }
             Fullscreen(enabled) => {
                 self.settings.fullscreen = enabled;
@@ -68,7 +68,9 @@ impl Ui {
         if keep_revealed {
             self.reveal_all = true;
         }
-        self.save_settings();
+        if self.panel.dragging.is_none() {
+            self.save_settings();
+        }
         if window_changed {
             Signal::ApplyWindowSettings
         } else {

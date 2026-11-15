@@ -1,10 +1,9 @@
-use super::{
-    Action, Button, DEFAULT_FAMILY, FontTarget, Frame, INK, MUTED, ROSE, Signal, Ui, contains,
-};
+use super::{Action, Button, DEFAULT_FAMILY, FontTarget, Frame, INK, MUTED, Signal, Ui};
 use winit::keyboard::{Key, NamedKey};
 
 const VISIBLE_FONTS: usize = 7;
 const OPTION_HEIGHT: f32 = 37.;
+const FONT_SAMPLE: &str = "一期一会 春日物语 Aa123";
 
 impl Ui {
     pub fn set_available_fonts(&mut self, mut families: Vec<String>) {
@@ -119,13 +118,13 @@ impl Ui {
             "fonts_reset",
             "恢复默认",
             [900., 88., 160., 45.],
-            Action::ResetFonts,
+            Action::RequestReset(super::settings_input::ResetScope::Fonts),
             true,
             false,
         );
         for (target, label, description) in [
             (FontTarget::Game, "游戏字体", "对话、姓名、选项与历史正文"),
-            (FontTarget::Ui, "UI 字体", "菜单、按钮与系统提示"),
+            (FontTarget::Ui, "界面字体", "菜单、按钮与系统提示"),
         ] {
             let column = target.index();
             let x = 115. + column as f32 * 535.;
@@ -140,7 +139,7 @@ impl Ui {
                 format!("font_description{column}"),
                 description,
                 [x, 224., 490., 30.],
-                17.,
+                19.,
                 MUTED,
             );
             let selector = [x, 270., 490., 46.];
@@ -155,11 +154,18 @@ impl Ui {
                 frame,
                 &format!("font_selector{column}"),
                 &family,
-                [x, 270., 444., 46.],
+                selector,
                 Action::FontDropdown(target),
                 true,
                 false,
             );
+            frame
+                .text
+                .last_mut()
+                .unwrap()
+                .append_font_sample(FONT_SAMPLE, self.font_preferences.family(target));
+            frame.text.last_mut().unwrap().rect[2] = 426.;
+            frame.text.last_mut().unwrap().size = 18.;
             frame.text(
                 format!("font_arrow{column}"),
                 if opened { "▴" } else { "▾" },
@@ -167,10 +173,7 @@ impl Ui {
                 20.,
                 INK,
             );
-            self.buttons.push(Button {
-                rect: selector,
-                action: Action::FontDropdown(target),
-            });
+
             for (outline, label) in [(false, "粗体"), (true, "描边")] {
                 let enabled = if outline {
                     self.font_preferences.outline(target)
@@ -178,21 +181,14 @@ impl Ui {
                     self.font_preferences.bold(target)
                 };
                 let rect = [x + if outline { 250. } else { 0. }, 340., 240., 36.];
-                let hover = contains(rect, self.cursor);
-                if enabled || hover {
-                    frame.rect(rect, [0.76, 0.82, 0.76, if enabled { 0.55 } else { 0.25 }]);
-                }
-                frame.text(
-                    format!("font_style{column}_{outline}"),
-                    format!("{} {label}", if enabled { "●" } else { "○" }),
-                    [rect[0] + 10., rect[1] + 6., rect[2] - 20., 27.],
-                    17.,
-                    if hover { ROSE } else { INK },
-                );
-                self.buttons.push(Button {
+                self.settings_check(
+                    frame,
+                    &format!("font_style{column}_{outline}"),
+                    label,
                     rect,
-                    action: Action::FontStyle(target, outline),
-                });
+                    enabled,
+                    Action::FontStyle(target, outline),
+                );
             }
             frame.text(
                 format!("font_preview_label{column}"),
@@ -201,25 +197,25 @@ impl Ui {
                 18.,
                 MUTED,
             );
-            frame.rect([x, 444., 490., 124.], [0.87, 0.89, 0.84, 0.65]);
-            let sample = match target {
-                FontTarget::Game => "渚「这条长长的坡道，」\n「我们一起攀登吧。」",
-                FontTarget::Ui => "开始游戏　继续游戏　环境设置\n保存故事　返回　CLANNAD 123",
-            };
-            frame.text(
-                format!("font_preview{column}"),
-                sample,
-                [x + 14., 463., 464., 85.],
-                22.,
-                INK,
-            );
-            frame.text.last_mut().unwrap().font = target;
+            if target == FontTarget::Game {
+                self.settings_preview(frame, "font", [x + 75., 432., 340., 191.], false);
+                frame.text.last_mut().unwrap().id = "font_preview0".into();
+            } else {
+                frame.rect([x, 444., 490., 150.], [0.87, 0.89, 0.84, 0.65]);
+                frame.text(
+                    "font_preview1",
+                    "开始游戏　继续游戏　环境设置\n保存故事　返回　CLANNAD 123",
+                    [x + 14., 463., 464., 110.],
+                    22.,
+                    INK,
+                );
+            }
         }
         frame.text(
             "font_help",
-            "点击下拉列表选择字体；展开后可用滚轮或方向键浏览，Esc 收起。",
-            [115., 607., 1030., 32.],
-            17.,
+            "自动保存　·　Tab 切换焦点　方向键浏览字体　Esc 收起或返回",
+            [115., 633., 1030., 30.],
+            18.,
             MUTED,
         );
         if let Some(target) = self.font_dropdown {
@@ -273,10 +269,16 @@ impl Ui {
                     display_family(&family)
                 ),
                 rect,
-                Action::SelectFont(target, family),
+                Action::SelectFont(target, family.clone()),
                 true,
                 false,
             );
+            frame
+                .text
+                .last_mut()
+                .unwrap()
+                .append_font_sample(FONT_SAMPLE, &family);
+            frame.text.last_mut().unwrap().size = 18.;
         }
         if self.available_fonts.len() > VISIBLE_FONTS {
             let track = count as f32 * OPTION_HEIGHT;

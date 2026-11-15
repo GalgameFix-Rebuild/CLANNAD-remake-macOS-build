@@ -53,6 +53,13 @@ impl Settings {
         self.window_opacity = finite_clamp(self.window_opacity, 0., 1., 0.86);
         self.auto_speed = self.auto_speed.min(2);
         self.transition_speed = self.transition_speed.min(2);
+        // Old preset 2 disabled both kinds of animation. Preserve that result
+        // while migrating to independently editable scene/window switches.
+        if self.transition_speed == 2 {
+            self.transition_speed = 0;
+            self.no_transition_animation = true;
+            self.no_window_animation = true;
+        }
         self.window_size = self.window_size.min(WINDOW_SIZES.len() - 1);
         self.audio.normalize();
     }
@@ -106,6 +113,18 @@ pub struct ReadProgress {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn legacy_instant_animation_preset_migrates_without_changing_appearance() {
+        let mut settings: Settings = serde_json::from_str(r#"{"transition_speed":2}"#).unwrap();
+        settings.normalize();
+        assert_eq!(settings.transition_speed, 0);
+        assert!(settings.no_transition_animation && settings.no_window_animation);
+        settings.no_window_animation = false;
+        settings.normalize();
+        assert!(!settings.no_window_animation);
+        assert!(settings.no_transition_animation);
+    }
+
     #[test]
     fn automatic_presets_use_the_original_maximum_wait_rule() {
         let mut settings = Settings::default();

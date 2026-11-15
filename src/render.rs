@@ -58,8 +58,15 @@ pub struct Text {
     pub color: [u8; 4],
     pub style: TextStyle,
     pub font: FontTarget,
+    /// UTF-8 byte offset and family for an inline font sample after the label.
+    font_sample: Option<(usize, String)>,
 }
 impl Text {
+    pub fn append_font_sample(&mut self, sample: &str, family: &str) {
+        self.value.push('　');
+        self.font_sample = Some((self.value.len(), family.to_owned()));
+        self.value.push_str(sample);
+    }
     /// Resolve user typography per role without changing authored title treatments.
     fn effective_style(&self, fonts: &FontPreferences) -> TextStyle {
         let mut style = self.style;
@@ -206,6 +213,7 @@ impl Frame {
             color,
             style,
             font: FontTarget::Ui,
+            font_sample: None,
         });
     }
     pub fn game_text(
@@ -238,6 +246,7 @@ struct CachedText {
     centered: bool,
     weight: Weight,
     family: String,
+    font_sample: Option<(usize, String)>,
 }
 
 pub struct Renderer {
@@ -517,6 +526,7 @@ impl Renderer {
                     centered: false,
                     weight: Weight::NORMAL,
                     family: String::new(),
+                    font_sample: None,
                 });
             if cached.text != text.value
                 || cached.size != size
@@ -526,21 +536,34 @@ impl Renderer {
                 || cached.centered != style.centered
                 || cached.weight != style.weight
                 || cached.family != family
+                || cached.font_sample != text.font_sample
             {
                 cached.buffer.set_metrics_and_size(
                     Metrics::new(size, size * 1.5),
                     Some(width),
                     Some(height),
                 );
-                cached.buffer.set_text(
-                    &text.value,
-                    &Attrs::new()
-                        .family(Family::Name(family))
-                        .weight(style.weight)
-                        .letter_spacing(style.tracking),
-                    Shaping::Advanced,
-                    style.centered.then_some(Align::Center),
-                );
+                let attrs = Attrs::new()
+                    .family(Family::Name(family))
+                    .weight(style.weight)
+                    .letter_spacing(style.tracking);
+                let alignment = style.centered.then_some(Align::Center);
+                if let Some((start, sample_family)) = &text.font_sample {
+                    let (label, sample) = text.value.split_at(*start);
+                    cached.buffer.set_rich_text(
+                        [
+                            (label, attrs.clone()),
+                            (sample, attrs.clone().family(Family::Name(sample_family))),
+                        ],
+                        &attrs,
+                        Shaping::Advanced,
+                        alignment,
+                    );
+                } else {
+                    cached
+                        .buffer
+                        .set_text(&text.value, &attrs, Shaping::Advanced, alignment);
+                }
                 cached.buffer.shape_until_scroll(&mut self.fonts, false);
                 cached.text = text.value.clone();
                 cached.size = size;
@@ -550,6 +573,7 @@ impl Renderer {
                 cached.centered = style.centered;
                 cached.weight = style.weight;
                 cached.family = family.into();
+                cached.font_sample = text.font_sample.clone();
             }
         }
         self.viewport.update(

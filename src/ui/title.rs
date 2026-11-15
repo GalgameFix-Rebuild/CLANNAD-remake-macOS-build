@@ -159,10 +159,17 @@ impl Ui {
                 ))
     }
     pub fn pointer_moved(&mut self, pointer: (f32, f32)) {
+        if pointer == (-1., -1.) && self.panel.dragging.is_some() {
+            return;
+        }
         if pointer != self.cursor {
             self.choice_pointer_moved(pointer);
+            if self.panel.reset.is_none() {
+                self.panel.focus = None;
+            }
         }
         self.cursor = pointer;
+        self.drag_slider();
         if self.view == View::Title && self.title.ready() {
             self.title.keyboard_focus = false;
             if let Some(index) = (0..5).find(|i| contains(menu_rect(*i), pointer)) {
@@ -211,8 +218,8 @@ impl Ui {
         if self.view == View::Play && !self.director.choice_options().is_empty() {
             return self.choice_key(key);
         }
-        if self.view == View::Fonts {
-            return self.font_dropdown_key(key);
+        if matches!(self.view, View::Settings | View::Fonts) {
+            return self.settings_key(key);
         }
         if self.view != View::Title {
             return None;

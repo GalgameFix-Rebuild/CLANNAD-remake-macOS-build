@@ -1,4 +1,6 @@
+use super::settings_input::{ResetScope, SliderHit, SliderTarget};
 use super::{Action, Frame, INK, MUTED, ROSE, Ui, View};
+use super::{Button, contains};
 use crate::{
     audio::{AudioBus, VOICE_CHARACTERS},
     render::Rect,
@@ -21,7 +23,6 @@ pub enum SettingChange {
     Fullscreen(bool),
     WindowSize(usize),
     NoWindowAnimation,
-    NoTransitionAnimation,
     AudioVolume(AudioBus, f32),
     AudioEnabled(AudioBus),
     BgmDucking,
@@ -34,19 +35,10 @@ pub enum SettingChange {
 }
 
 const VOICE_PAGE_SIZE: usize = 5;
-const SAMPLE: &str = "这条长长的坡道，我们一起攀登吧。";
+const SAMPLE: &str = "这条长长的坡道，\n我们一起攀登吧。";
 
 impl Ui {
     pub(super) fn draw_settings(&mut self, f: &mut Frame) {
-        self.button(
-            f,
-            "settings_reset",
-            "恢复所有设置",
-            [875., 88., 190., 45.],
-            Action::ResetSettings,
-            true,
-            false,
-        );
         for (index, label) in ["显示", "阅读", "声音", "角色语音", "系统"]
             .into_iter()
             .enumerate()
@@ -68,20 +60,24 @@ impl Ui {
             3 => self.draw_character_settings(f),
             _ => self.draw_system_settings(f),
         }
-        let note = if self.settings_tab == 3 {
-            "设置立即生效并自动保存；无样本的角色在当前章节没有已接入配音。"
-        } else {
-            "设置立即生效并自动保存"
-        };
+        f.rect([115., 614., 1045., 1.], [0.40, 0.48, 0.43, 0.25]);
         f.text(
             "settings_saved_note",
-            note,
-            [120., 635., 1040., 24.],
-            15.,
+            "自动保存　·　Tab 切换焦点　方向键调整　Esc 返回",
+            [120., 628., 790., 30.],
+            18.,
             MUTED,
         );
+        self.button(
+            f,
+            "settings_page_reset",
+            "恢复本页默认",
+            [940., 621., 220., 38.],
+            Action::RequestReset(ResetScope::Page(self.settings_tab)),
+            true,
+            false,
+        );
     }
-
     fn settings_choice(
         &mut self,
         f: &mut Frame,
@@ -93,10 +89,10 @@ impl Ui {
         enabled: bool,
     ) {
         if selected {
-            f.rect(rect, [0.72, 0.80, 0.76, 0.42]);
+            f.rect(rect, [0.70, 0.78, 0.72, 0.65]);
             f.rect(
-                [rect[0], rect[1] + rect[3] - 2., rect[2], 2.],
-                [0.45, 0.31, 0.33, 0.55],
+                [rect[0], rect[1] + rect[3] - 3., rect[2], 3.],
+                [0.30, 0.055, 0.09, 0.9],
             );
         }
         self.button(f, id, label, rect, action, enabled, false);
@@ -104,7 +100,54 @@ impl Ui {
             f.text.last_mut().unwrap().color = ROSE;
         }
     }
-
+    pub(super) fn settings_check(
+        &mut self,
+        f: &mut Frame,
+        id: &str,
+        label: &str,
+        rect: Rect,
+        value: bool,
+        action: Action,
+    ) {
+        let [x, y, w, h] = rect;
+        let hover = contains(rect, self.cursor);
+        f.rect(
+            rect,
+            if value {
+                [0.70, 0.78, 0.72, 0.50]
+            } else {
+                [0.76, 0.82, 0.77, 0.14]
+            },
+        );
+        f.rect(
+            [x + 10., y + 11., 18., 18.],
+            if value {
+                [0.30, 0.055, 0.09, 1.]
+            } else {
+                [0.43, 0.49, 0.45, 1.]
+            },
+        );
+        if !value {
+            f.rect([x + 12., y + 13., 14., 14.], [0.96, 0.95, 0.91, 1.]);
+        } else {
+            f.text(
+                format!("{id}_check"),
+                "✓",
+                [x + 10., y + 6., 22., 27.],
+                18.,
+                [255, 255, 255, 255],
+            );
+        }
+        f.text(
+            id,
+            label,
+            [x + 38., y + 6., w - 42., h - 6.],
+            20.,
+            if hover { ROSE } else { INK },
+        );
+        f.text.last_mut().unwrap().style.weight = glyphon::Weight::MEDIUM;
+        self.buttons.push(Button { rect, action });
+    }
     fn settings_toggle(
         &mut self,
         f: &mut Frame,
@@ -114,422 +157,545 @@ impl Ui {
         value: bool,
         change: SettingChange,
     ) {
-        self.settings_choice(
+        self.settings_check(
             f,
-            &format!("{id}_on"),
-            "开",
-            [x, y, 56., 36.],
-            Action::Setting(change.clone()),
+            id,
+            if value { "开启" } else { "关闭" },
+            [x, y, 108., 40.],
             value,
-            true,
-        );
-        self.settings_choice(
-            f,
-            &format!("{id}_off"),
-            "关",
-            [x + 64., y, 56., 36.],
             Action::Setting(change),
-            !value,
-            true,
         );
-        // A selected radio button is inert; both buttons share a toggle action.
-        let selected = if value { x } else { x + 64. };
-        self.buttons
-            .retain(|button| button.rect != [selected, y, 56., 36.]);
     }
-
-    fn settings_value(
+    fn settings_label(f: &mut Frame, id: &str, label: &str, y: f32) {
+        f.text(id, label, [120., y + 6., 245., 36.], 22., INK);
+    }
+    fn settings_slider(
         &mut self,
         f: &mut Frame,
         id: &str,
-        value: &str,
         rect: Rect,
-        minus: SettingChange,
-        plus: SettingChange,
+        target: SliderTarget,
         enabled: bool,
     ) {
-        let [x, y, width, height] = rect;
+        let [x, y, w, h] = rect;
+        let value = self.slider_value(target);
+        let (min, max, step) = Self::slider_range(target);
+        let ratio = (value - min) / (max - min);
         self.button(
             f,
             &format!("{id}_minus"),
-            "－",
-            [x, y, 52., height],
-            Action::Setting(minus),
-            enabled,
+            "−",
+            [x, y, 36., h],
+            Action::Setting(Self::slider_change(target, -step)),
+            enabled && value > min,
             false,
         );
+        self.button(
+            f,
+            &format!("{id}_plus"),
+            "＋",
+            [x + w - 36., y, 36., h],
+            Action::Setting(Self::slider_change(target, step)),
+            enabled && value < max,
+            false,
+        );
+        let track = [x + 44., y, w - 174., h];
+        let color = if enabled {
+            [0.30, 0.055, 0.09, 1.]
+        } else {
+            [0.57, 0.60, 0.57, 0.6]
+        };
+        f.rect(
+            [track[0] + 8., y + 18., track[2] - 16., 5.],
+            [0.40, 0.48, 0.43, 0.25],
+        );
+        f.rect(
+            [track[0] + 8., y + 18., (track[2] - 16.) * ratio, 5.],
+            color,
+        );
+        f.rect(
+            [
+                track[0] + 8. + (track[2] - 16.) * ratio - 5.,
+                y + 11.,
+                10.,
+                20.,
+            ],
+            color,
+        );
+        let label = if target == SliderTarget::TextSpeed {
+            format!("{}字/秒", value.round() as u32)
+        } else {
+            format!("{}%", (value * 100.).round() as u32)
+        };
         f.styled_text(
             format!("{id}_value"),
-            value,
-            [x + 62., y + 8., width - 124., height - 8.],
-            19.,
+            label,
+            [x + w - 123., y + 6., 82., h - 6.],
+            20.,
             if enabled { INK } else { MUTED },
             crate::render::TextStyle {
                 centered: true,
                 ..Default::default()
             },
         );
-        self.button(
-            f,
-            &format!("{id}_plus"),
-            "＋",
-            [x + width - 52., y, 52., height],
-            Action::Setting(plus),
-            enabled,
-            false,
-        );
+        if enabled {
+            self.panel.sliders.push(SliderHit {
+                rect: track,
+                target,
+            });
+            self.buttons.push(Button {
+                rect: track,
+                action: Action::Slider(target),
+            });
+        }
     }
-
-    fn settings_label(f: &mut Frame, id: &str, label: &str, y: f32) {
-        f.text(id, label, [120., y + 6., 295., 36.], 22., INK);
-    }
-
     fn draw_display_settings(&mut self, f: &mut Frame) {
-        Self::settings_label(f, "display_mode_label", "画面模式", 235.);
-        for (index, label) in ["窗口", "全屏"].into_iter().enumerate() {
+        Self::settings_label(f, "display_mode_label", "画面模式", 236.);
+        for (i, label) in ["窗口", "全屏"].into_iter().enumerate() {
             self.settings_choice(
                 f,
-                &format!("display_mode{index}"),
+                &format!("display_mode{i}"),
                 label,
-                [435. + index as f32 * 180., 235., 155., 38.],
-                Action::Setting(SettingChange::Fullscreen(index == 1)),
-                self.settings.fullscreen == (index == 1),
+                [375. + i as f32 * 150., 236., 135., 40.],
+                Action::Setting(SettingChange::Fullscreen(i == 1)),
+                self.settings.fullscreen == (i == 1),
                 true,
             );
         }
-        if self.settings.fullscreen {
-            f.text(
-                "window_size_disabled_note",
-                "切换到窗口模式后可调整窗口大小。",
-                [835., 245., 310., 28.],
-                15.,
-                MUTED,
-            );
-        }
-        Self::settings_label(f, "display_size_label", "窗口大小", 285.);
-        for (index, (width, height)) in WINDOW_SIZES.into_iter().enumerate() {
+        Self::settings_label(f, "display_size_label", "窗口大小", 286.);
+        for (i, (w, _h)) in WINDOW_SIZES.into_iter().enumerate() {
             self.settings_choice(
                 f,
-                &format!("display_size{index}"),
-                &format!("{width} × {height}"),
-                [435. + index as f32 * 178., 285., 163., 38.],
-                Action::Setting(SettingChange::WindowSize(index)),
-                self.settings.window_size == index,
+                &format!("display_size{i}"),
+                &format!("{w}"),
+                [375. + i as f32 * 105., 286., 95., 40.],
+                Action::Setting(SettingChange::WindowSize(i)),
+                self.settings.window_size == i,
                 !self.settings.fullscreen,
             );
         }
-        Self::settings_label(f, "transition_speed_label", "画面切换速度", 335.);
-        for (index, label) in ["慢 · 原速", "普通 · 加快", "快 · 立即"]
-            .into_iter()
-            .enumerate()
-        {
+        Self::settings_label(f, "transition_speed_label", "场景转场", 336.);
+        let selected = if self.settings.no_transition_animation {
+            2
+        } else {
+            self.settings.transition_speed
+        };
+        for (i, label) in ["正常", "加快", "无动画"].into_iter().enumerate() {
             self.settings_choice(
                 f,
-                &format!("transition_speed{index}"),
+                &format!("transition_speed{i}"),
                 label,
-                [435. + index as f32 * 230., 335., 207., 38.],
-                Action::Setting(SettingChange::TransitionSpeed(index)),
-                self.settings.transition_speed == index,
-                !self.settings.no_transition_animation,
+                [375. + i as f32 * 140., 336., 128., 40.],
+                Action::Setting(SettingChange::TransitionSpeed(i)),
+                selected == i,
+                true,
             );
         }
-        Self::settings_label(f, "window_opacity_label", "文本窗浓度", 385.);
-        self.settings_value(
-            f,
-            "window_opacity",
-            &format!("{}%", (self.settings.window_opacity * 100.).round() as u32),
-            [435., 385., 400., 38.],
-            SettingChange::WindowOpacity(-0.05),
-            SettingChange::WindowOpacity(0.05),
-            true,
-        );
-        if self.settings.no_transition_animation {
-            f.text(
-                "transition_speed_disabled_note",
-                "已在“系统”页关闭转场动画。",
-                [855., 396., 290., 28.],
-                15.,
-                MUTED,
-            );
-        }
-        Self::settings_label(f, "show_date_label", "剧情日期显示", 435.);
+        Self::settings_label(f, "window_animation_label", "文本窗动画", 386.);
         self.settings_toggle(
             f,
-            "show_date",
-            435.,
-            435.,
-            self.settings.show_date,
-            SettingChange::ShowDate,
+            "window_animation",
+            375.,
+            386.,
+            !self.settings.no_window_animation,
+            SettingChange::NoWindowAnimation,
+        );
+        Self::settings_label(f, "click_skip_label", "单击跳过转场", 436.);
+        self.settings_toggle(
+            f,
+            "click_skip",
+            375.,
+            436.,
+            self.settings.click_skip_transitions,
+            SettingChange::ClickSkipTransitions,
+        );
+        Self::settings_label(f, "window_opacity_label", "对话框不透明度", 486.);
+        self.settings_slider(
+            f,
+            "window_opacity",
+            [375., 486., 420., 40.],
+            SliderTarget::Opacity,
+            true,
         );
         self.button(
             f,
             "font_settings",
-            "字体设置",
-            [860., 435., 270., 40.],
+            "字体设置　›",
+            [120., 548., 235., 42.],
             Action::Open(View::Fonts),
             true,
             false,
         );
-        f.rect(
-            [120., 498., 1025., 113.],
-            [0.08, 0.15, 0.24, self.settings.window_opacity],
-        );
-        f.game_text(
-            "display_preview_speaker",
-            "渚",
-            [140., 507., 960., 31.],
+        f.text(
+            "font_entry_note",
+            "游戏与界面字体、粗体、描边",
+            [375., 556., 425., 32.],
             19.,
-            [222, 235, 252, 255],
+            MUTED,
         );
-        f.game_text(
-            "display_preview_text",
-            SAMPLE,
-            [140., 548., 980., 45.],
-            25.,
-            [242, 246, 254, 255],
+        self.settings_preview(f, "display", [835., 236., 310., 250.], false);
+        f.text(
+            "opacity_help",
+            "0% 透明　　100% 不透明",
+            [835., 444., 315., 32.],
+            18.,
+            MUTED,
+        );
+        let (w, h) = WINDOW_SIZES[self.settings.window_size];
+        f.text(
+            "window_size_note",
+            if self.settings.fullscreen {
+                "全屏时窗口大小不可调".into()
+            } else {
+                format!("窗口 {w} × {h} · 16:9")
+            },
+            [835., 494., 320., 35.],
+            18.,
+            MUTED,
         );
     }
-
     fn draw_reading_settings(&mut self, f: &mut Frame) {
-        Self::settings_label(f, "text_speed_label", "文字速度", 235.);
-        self.settings_value(
+        Self::settings_label(f, "text_speed_label", "文字速度", 236.);
+        self.settings_slider(
             f,
             "text_speed",
-            &format!("{} 字 / 秒", self.settings.text_speed.round() as u32),
-            [435., 235., 400., 38.],
-            SettingChange::TextSpeed(-5.),
-            SettingChange::TextSpeed(5.),
+            [375., 236., 420., 40.],
+            SliderTarget::TextSpeed,
             !self.settings.instant_text,
         );
-        Self::settings_label(f, "instant_text_label", "立即显示整句", 287.);
+        Self::settings_label(f, "instant_text_label", "立即显示整句", 286.);
         self.settings_toggle(
             f,
             "instant_text",
-            435.,
-            287.,
+            375.,
+            286.,
             self.settings.instant_text,
             SettingChange::InstantText,
         );
-        Self::settings_label(f, "auto_speed_label", "自动阅读速度", 339.);
-        for (index, label) in ["慢", "快", "不等待"].into_iter().enumerate() {
+        Self::settings_label(f, "auto_speed_label", "自动阅读等待", 336.);
+        for (i, label) in ["较长", "较短", "无额外等待"].into_iter().enumerate() {
             self.settings_choice(
                 f,
-                &format!("auto_speed{index}"),
+                &format!("auto_speed{i}"),
                 label,
-                [435. + index as f32 * 230., 339., 207., 38.],
-                Action::Setting(SettingChange::AutoSpeed(index)),
-                self.settings.auto_speed == index,
+                [375. + i as f32 * 140., 336., 130., 40.],
+                Action::Setting(SettingChange::AutoSpeed(i)),
+                self.settings.auto_speed == i,
                 true,
             );
         }
-        Self::settings_label(f, "skip_unread_label", "允许快进未读文字", 391.);
-        self.settings_toggle(
-            f,
-            "skip_unread",
-            435.,
-            391.,
-            self.settings.skip_unread,
-            SettingChange::SkipUnread,
-        );
+        for (row, id, label, value, change) in [
+            (
+                0,
+                "skip_unread",
+                "允许快进未读文字",
+                self.settings.skip_unread,
+                SettingChange::SkipUnread,
+            ),
+            (
+                1,
+                "wheel_advance",
+                "滚轮向下推进",
+                self.settings.wheel_advance,
+                SettingChange::WheelAdvance,
+            ),
+            (
+                2,
+                "continue_voice",
+                "换句时继续配音",
+                self.settings.audio.continue_voice,
+                SettingChange::ContinueVoice,
+            ),
+            (
+                3,
+                "show_date",
+                "剧情日期显示",
+                self.settings.show_date,
+                SettingChange::ShowDate,
+            ),
+        ] {
+            let y = 386. + row as f32 * 50.;
+            Self::settings_label(f, &format!("{id}_label"), label, y);
+            self.settings_toggle(f, id, 375., y, value, change);
+        }
         f.text(
-            "reading_skip_note",
-            "按住 Ctrl 快进；关闭未读快进时只跳过已经读完的文字。",
-            [120., 448., 1030., 30.],
-            17.,
+            "skip_help",
+            "按住 Ctrl 快进",
+            [510., 394., 280., 30.],
+            18.,
             MUTED,
         );
-        f.rect(
-            [120., 492., 1025., 119.],
-            [0.08, 0.15, 0.24, self.settings.window_opacity],
+        f.text(
+            "wheel_help",
+            "向上滚动回看上一句",
+            [510., 444., 290., 30.],
+            18.,
+            MUTED,
         );
-        let revealed = if self.settings.instant_text {
-            SAMPLE.to_owned()
+        self.settings_preview(f, "reading", [835., 236., 310., 250.], true);
+        self.button(
+            f,
+            "preview_replay",
+            "重播文字预览",
+            [835., 440., 310., 42.],
+            Action::ReplayPreview,
+            true,
+            false,
+        );
+        f.text(
+            "auto_wait_preview",
+            format!(
+                "此句等待 {:.2} 秒\n有配音时，等待配音结束",
+                self.settings
+                    .auto_wait_ms(SAMPLE.chars().filter(|c| *c != '\n').count())
+                    as f32
+                    / 1000.
+            ),
+            [835., 500., 320., 66.],
+            18.,
+            MUTED,
+        );
+    }
+    pub(super) fn settings_preview(&self, f: &mut Frame, id: &str, rect: Rect, animated: bool) {
+        let [x, y, w, _] = rect;
+        let h = w * 9. / 16.;
+        // Preserve the scene's aspect ratio; the lower reading band uses the
+        // same colors, opacity and soft edge as the actual story window.
+        let scene = if self.title_background() {
+            clannad_remake::story::Scene::Hill
         } else {
+            super::resource_scene(&self.director.state.resource)
+        };
+        let texture = if self.title_background() {
+            crate::render::scene_texture(scene)
+        } else {
+            clannad_remake::assets::art(&self.director.state.resource)
+                .map(|a| a.texture)
+                .unwrap_or_else(|| crate::render::scene_texture(scene))
+        };
+        match scene {
+            clannad_remake::story::Scene::Black => f.rect([x, y, w, h], [0., 0., 0., 1.]),
+            clannad_remake::story::Scene::White => f.rect([x, y, w, h], [1., 1., 1., 1.]),
+            _ => f.image([x, y, w, h], texture, 1.),
+        }
+        let band_y = y + h - 118.;
+        let alpha = self.settings.window_opacity;
+        f.vertical_gradient(
+            [x, band_y - 22., w, 22.],
+            [0.025, 0.065, 0.14, 0.],
+            [0.025, 0.065, 0.14, alpha],
+        );
+        f.rect([x, band_y, w, 118.], [0.025, 0.065, 0.14, alpha]);
+        f.rect([x + 12., band_y - 27., 80., 27.], [0.04, 0.10, 0.21, alpha]);
+        f.game_text(
+            format!("{id}_preview_name"),
+            "渚",
+            [x + 20., band_y - 26., 65., 28.],
+            19.,
+            [223, 235, 255, 255],
+        );
+        let text = if animated && !self.settings.instant_text {
             SAMPLE
                 .graphemes(true)
                 .take(
                     (self.settings_preview_started.elapsed().as_secs_f32()
                         * self.settings.text_speed) as usize,
                 )
-                .collect()
+                .collect::<String>()
+        } else {
+            SAMPLE.into()
         };
         f.game_text(
-            "reading_preview_text",
-            revealed,
-            [140., 506., 980., 45.],
-            25.,
+            format!("{id}_preview_text"),
+            text,
+            [x + 16., band_y + 12., w - 32., 100.],
+            22.,
             [242, 246, 254, 255],
         );
-        f.text(
-            "auto_wait_preview",
-            format!(
-                "此句自动等待：{:.2} 秒 · 配音播放完毕后推进",
-                self.settings.auto_wait_ms(SAMPLE.chars().count()) as f32 / 1000.
-            ),
-            [140., 568., 980., 29.],
-            17.,
-            [190, 209, 236, 255],
-        );
     }
-
     fn draw_audio_settings(&mut self, f: &mut Frame) {
-        for (index, bus) in AudioBus::ALL.into_iter().enumerate() {
-            let x = 120. + (index % 2) as f32 * 535.;
-            let y = 237. + (index / 2) as f32 * 87.;
-            let volume = self.settings.audio.volumes[bus.index()];
-            let enabled = self.settings.audio.enabled[bus.index()];
+        for (i, bus) in AudioBus::ALL.into_iter().enumerate() {
+            let y = if i == 0 {
+                236.
+            } else {
+                290. + (i - 1) as f32 * 46.
+            };
             f.text(
-                format!("audio_label{index}"),
+                format!("audio_label{i}"),
                 bus.label(),
-                [x, y + 4., 320., 32.],
+                [120., y + 6., 186., 32.],
                 22.,
                 INK,
             );
-            self.settings_toggle(
+            self.settings_slider(
                 f,
-                &format!("audio_enabled{index}"),
-                x + 370.,
-                y,
-                enabled,
-                SettingChange::AudioEnabled(bus),
-            );
-            self.settings_value(
-                f,
-                &format!("audio_volume{index}"),
-                &format!("{}%", (volume * 100.).round() as u32),
-                [x, y + 38., 490., 36.],
-                SettingChange::AudioVolume(bus, -0.05),
-                SettingChange::AudioVolume(bus, 0.05),
+                &format!("audio_volume{i}"),
+                [310., y, 370., 40.],
+                SliderTarget::Audio(bus),
                 true,
             );
-            f.rect([x + 130., y + 78., 230., 2.], [0.50, 0.57, 0.52, 0.18]);
-            f.rect(
-                [x + 130., y + 78., 230. * volume, 2.],
-                [0.47, 0.24, 0.30, 0.65],
+            self.settings_toggle(
+                f,
+                &format!("audio_enabled{i}"),
+                700.,
+                y,
+                self.settings.audio.enabled[i],
+                SettingChange::AudioEnabled(bus),
             );
         }
-        Self::settings_label(f, "ducking_label", "配音时降低背景音乐", 510.);
+        f.rect([120., 281., 688., 1.], [0.40, 0.48, 0.43, 0.3]);
+        f.text(
+            "ducking_label",
+            "配音时降低音乐",
+            [120., 542., 245., 34.],
+            22.,
+            INK,
+        );
         self.settings_toggle(
             f,
             "bgm_ducking",
-            435.,
-            510.,
+            355.,
+            536.,
             self.settings.audio.bgm_ducking,
             SettingChange::BgmDucking,
         );
-        if !self.settings.audio.enabled[AudioBus::Master.index()] {
-            f.text(
-                "master_disabled_note",
-                "总音量已关闭；其余音量可预先调整。",
-                [655., 519., 490., 28.],
-                16.,
-                MUTED,
-            );
-        }
-        Self::settings_label(f, "duck_volume_label", "降低后的音乐比例", 560.);
-        self.settings_value(
+        self.settings_slider(
             f,
             "duck_volume",
-            &format!(
-                "{}%",
-                (self.settings.audio.bgm_duck_volume * 100.).round() as u32
-            ),
-            [435., 560., 400., 38.],
-            SettingChange::DuckVolume(-0.05),
-            SettingChange::DuckVolume(0.05),
+            [480., 536., 328., 40.],
+            SliderTarget::Duck,
             self.settings.audio.bgm_ducking,
         );
         f.text(
-            "movie_audio_note",
-            "当前章节没有影片声轨。",
-            [855., 566., 290., 31.],
-            16.,
+            "duck_help",
+            "比例为降低后保留的音量；例如 75% 表示降低四分之一。",
+            [120., 581., 710., 28.],
+            18.,
+            MUTED,
+        );
+        f.text(
+            "audition_heading",
+            "试听与后台声音",
+            [850., 236., 300., 36.],
+            23.,
+            INK,
+        );
+        for (i, label) in ["试听音乐", "试听语音", "音乐与语音一起试听"]
+            .into_iter()
+            .enumerate()
+        {
+            self.button(
+                f,
+                &format!("audio_preview{i}"),
+                label,
+                [850., 282. + i as f32 * 46., 295., 40.],
+                Action::AudioPreview(i),
+                true,
+                false,
+            );
+        }
+        self.button(
+            f,
+            "audio_preview_stop",
+            if self.audio.preview_active() {
+                "正在试听 · 停止"
+            } else {
+                "停止试听"
+            },
+            [850., 420., 295., 40.],
+            Action::AudioPreview(3),
+            self.audio.preview_active(),
+            false,
+        );
+        self.settings_check(
+            f,
+            "mute_unfocused",
+            "切换窗口时静音",
+            [850., 480., 295., 40.],
+            self.settings.audio.mute_unfocused,
+            Action::Setting(SettingChange::MuteUnfocused),
+        );
+        let note = if !self.settings.audio.enabled[0] || self.settings.audio.volumes[0] <= 0. {
+            "总音量已静音，请先开启。"
+        } else {
+            "试听最多 20 秒，可随时停止。"
+        };
+        f.text(
+            "audio_help",
+            format!("{note}\n影片音量为后续内容预设。"),
+            [850., 539., 300., 66.],
+            18.,
             MUTED,
         );
     }
-
     fn draw_character_settings(&mut self, f: &mut Frame) {
-        f.text(
-            "character_name_heading",
-            "角色",
-            [130., 237., 240., 31.],
-            18.,
-            MUTED,
-        );
-        f.text(
-            "character_volume_heading",
-            "相对配音音量",
-            [410., 237., 350., 31.],
-            18.,
-            MUTED,
-        );
-        f.text(
-            "character_enabled_heading",
-            "配音开关",
-            [813., 237., 150., 31.],
-            18.,
-            MUTED,
-        );
+        for (id, label, x, w) in [
+            ("name", "角色", 130., 240.),
+            ("volume", "相对配音音量", 393., 350.),
+            ("enabled", "配音", 805., 150.),
+            ("preview", "试听", 995., 140.),
+        ] {
+            f.text(
+                format!("character_heading_{id}"),
+                label,
+                [x, 236., w, 31.],
+                20.,
+                MUTED,
+            );
+        }
         let pages = VOICE_CHARACTERS.len().div_ceil(VOICE_PAGE_SIZE);
         let start = self.settings_voice_page * VOICE_PAGE_SIZE;
-        for (row, character) in VOICE_CHARACTERS
+        for (row, c) in VOICE_CHARACTERS
             .iter()
             .skip(start)
             .take(VOICE_PAGE_SIZE)
             .enumerate()
         {
-            let index = usize::from(character.code);
+            let i = usize::from(c.code);
             let y = 275. + row as f32 * 58.;
             if row % 2 == 0 {
-                f.rect([120., y, 1025., 53.], [0.76, 0.82, 0.76, 0.16]);
+                f.rect([120., y, 1025., 53.], [0.76, 0.82, 0.76, 0.22]);
             }
             f.text(
-                format!("character_name{index}"),
-                character.name,
+                format!("character_name{i}"),
+                c.name,
                 [135., y + 9., 235., 35.],
                 22.,
                 INK,
             );
-            self.settings_value(
+            self.settings_slider(
                 f,
-                &format!("character_volume{index}"),
-                &format!(
-                    "{}%",
-                    (self.settings.audio.character_volumes[index] * 100.).round() as u32
-                ),
-                [393., y + 5., 350., 38.],
-                SettingChange::CharacterVolume(index, -0.05),
-                SettingChange::CharacterVolume(index, 0.05),
+                &format!("character_volume{i}"),
+                [380., y + 5., 390., 40.],
+                SliderTarget::Character(i),
                 true,
             );
             self.settings_toggle(
                 f,
-                &format!("character_enabled{index}"),
+                &format!("character_enabled{i}"),
                 805.,
                 y + 5.,
-                self.settings.audio.character_enabled[index],
-                SettingChange::CharacterEnabled(index),
+                self.settings.audio.character_enabled[i],
+                SettingChange::CharacterEnabled(i),
             );
-            let available = self.voice_preview_id(index).is_some();
-            let audible = self.settings.audio.enabled[AudioBus::Master.index()]
-                && self.settings.audio.enabled[AudioBus::Voice.index()]
-                && self.settings.audio.character_enabled[index]
-                && self.settings.audio.volumes[AudioBus::Master.index()] > 0.
-                && self.settings.audio.volumes[AudioBus::Voice.index()] > 0.
-                && self.settings.audio.character_volumes[index] > 0.;
+            let available = self.voice_preview_id(i).is_some();
+            let audible = self.settings.audio.voice_gain(i as u8, true) > 0.;
+            let playing = self.audio.previewing_character(i);
             self.button(
                 f,
-                &format!("character_preview{index}"),
-                if !available {
+                &format!("character_preview{i}"),
+                if playing {
+                    "停止"
+                } else if !available {
                     "无样本"
                 } else if audible {
                     "试听"
                 } else {
                     "已静音"
                 },
-                [995., y + 5., 130., 38.],
-                Action::VoicePreview(index),
-                available && audible,
+                [995., y + 5., 130., 40.],
+                Action::VoicePreview(i),
+                playing || available && audible,
                 false,
             );
         }
@@ -537,7 +703,7 @@ impl Ui {
             f,
             "character_previous",
             "上一页",
-            [120., 577., 160., 40.],
+            [120., 574., 160., 36.],
             Action::VoicePage(-1),
             self.settings_voice_page > 0,
             false,
@@ -545,98 +711,73 @@ impl Ui {
         f.text(
             "character_page",
             format!("{} / {pages}", self.settings_voice_page + 1),
-            [585., 589., 130., 28.],
-            18.,
+            [600., 578., 110., 30.],
+            20.,
             MUTED,
         );
         self.button(
             f,
             "character_next",
             "下一页",
-            [985., 577., 160., 40.],
+            [985., 574., 160., 36.],
             Action::VoicePage(1),
             self.settings_voice_page + 1 < pages,
             false,
         );
     }
-
     fn draw_system_settings(&mut self, f: &mut Frame) {
-        let controls = [
+        f.text(
+            "system_heading",
+            "性能与设备兼容",
+            [120., 240., 700., 40.],
+            25.,
+            INK,
+        );
+        for (row, id, label, note, value, change) in [
             (
-                "wheel_advance",
-                "滚轮向下推进",
-                "关闭后，滚轮不会推进对话。",
-                self.settings.wheel_advance,
-                SettingChange::WheelAdvance,
-            ),
-            (
-                "click_skip",
-                "单击跳过画面变暗效果",
-                "允许单击结束正在播放的转场。",
-                self.settings.click_skip_transitions,
-                SettingChange::ClickSkipTransitions,
-            ),
-            (
+                0,
                 "reduce_cpu",
-                "降低 CPU 占用",
-                "等待时让出处理器，减少资源占用。",
+                "节能模式",
+                "将绘制间隔从 16ms 调整为 33ms，降低资源占用；动画流畅度会降低。",
                 self.settings.reduce_cpu,
                 SettingChange::ReduceCpu,
             ),
             (
+                1,
                 "keep_audio_alive",
-                "保持静音音流",
-                "声卡兼容：防止音频设备空闲休眠。",
+                "保持音频设备唤醒",
+                "仅在声音开始时出现延迟或杂音时尝试开启。",
                 self.settings.audio.keep_device_alive,
                 SettingChange::KeepDeviceAlive,
             ),
-            (
-                "mute_unfocused",
-                "失去焦点时静音",
-                "切换到其他窗口时暂时静音。",
-                self.settings.audio.mute_unfocused,
-                SettingChange::MuteUnfocused,
-            ),
-            (
-                "continue_voice",
-                "换句时继续配音",
-                "下一段配音开始时替换上一句。",
-                self.settings.audio.continue_voice,
-                SettingChange::ContinueVoice,
-            ),
-            (
-                "no_window_animation",
-                "关闭文本窗动画",
-                "立即显示或隐藏文本窗。",
-                self.settings.no_window_animation,
-                SettingChange::NoWindowAnimation,
-            ),
-            (
-                "no_transition_animation",
-                "关闭画面变暗效果",
-                "场景切换时不播放转场动画。",
-                self.settings.no_transition_animation,
-                SettingChange::NoTransitionAnimation,
-            ),
-        ];
-        for (index, (id, label, note, enabled, change)) in controls.into_iter().enumerate() {
-            let x = 120. + (index % 2) as f32 * 535.;
-            let y = 240. + (index / 2) as f32 * 87.;
-            f.text(
-                format!("{id}_label"),
-                label,
-                [x, y + 7., 345., 34.],
-                20.,
-                INK,
-            );
-            self.settings_toggle(f, id, x + 370., y, enabled, change);
+        ] {
+            let y = 300. + row as f32 * 110.;
+            f.text(format!("{id}_label"), label, [120., y, 650., 38.], 23., INK);
             f.text(
                 format!("{id}_note"),
                 note,
-                [x, y + 44., 490., 28.],
-                16.,
+                [120., y + 44., 900., 32.],
+                19.,
                 MUTED,
             );
+            self.settings_toggle(f, id, 1035., y, value, change);
         }
+        f.rect([120., 527., 1025., 1.], [0.40, 0.48, 0.43, 0.3]);
+        f.text(
+            "reset_all_note",
+            "恢复全部偏好，包括窗口与字体；保留存档和已读记录。",
+            [120., 555., 780., 32.],
+            19.,
+            MUTED,
+        );
+        self.button(
+            f,
+            "settings_reset",
+            "恢复所有设置…",
+            [925., 545., 220., 44.],
+            Action::RequestReset(ResetScope::All),
+            true,
+            false,
+        );
     }
 }

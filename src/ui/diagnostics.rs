@@ -109,7 +109,10 @@ impl Ui {
         let before_cursor = self.director.cursor();
         let before_hidden = self.hidden;
         let before_complete = self.complete();
+        let slider_target = self.panel.dragging.map(|slider| slider.target);
+        let slider_released = button == MouseButton::Left && self.finish_slider();
         let action = match button {
+            MouseButton::Left if slider_released => slider_target.map(Action::Slider),
             MouseButton::Left if self.view == View::Title && !self.title.ready() => {
                 Some(Action::SkipTitle)
             }
@@ -395,7 +398,14 @@ impl Ui {
             director.state.music.gain(now)
         );
         let tracks = self.audio.diagnostics();
-        for channel in ["bgm", "voice", "ambience", "sfx", "preview"] {
+        for channel in [
+            "bgm",
+            "voice",
+            "ambience",
+            "sfx",
+            "preview",
+            "preview_music",
+        ] {
             let mut matching = tracks.iter().filter(|t| t.channel == channel).peekable();
             if matching.peek().is_none() {
                 let _ = writeln!(out, "  audio {channel}=none");
