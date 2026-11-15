@@ -1,0 +1,293 @@
+{
+  "revision": "nagisa-april15-sakura-v1",
+  "status": "in-game",
+  "generator": "built-in image_gen",
+  "scope": "April15 hill reunion: BG011 plus seven separate Nagisa sprites",
+  "assets": [
+    {
+      "resource": "BG011",
+      "kind": "background",
+      "runtime_output": "assets/art/opening-v4/uphill.png",
+      "output": "assets/art/style-trials/nagisa-april15-sakura-v1/BG011.png",
+      "reference": "reference/original/images/BG011/BG011.png",
+      "prompt_file": "assets/art/style-trials/nagisa-april15-sakura-v1/BG011.prompt.txt",
+      "prompt": "Use case: style-transfer.\nAsset: BG011, the separate opaque cherry-lined school slope background for the April15 Nagisa reunion.\nImage 1 is the CURRENT BG011 background and is the EDIT TARGET / strict camera, composition, road layout and place authority. Image 2 is the USER-APPROVED NEW Nagisa cherry-tree CG and is VISUAL STYLE / SPRING COLOR / LIGHT QUALITY reference ONLY. Do not copy its person or its close-up grove composition.\nNewly repaint image 1 in the same polished luminous Japanese anime illustration finish as image 2. Preserve the uphill asphalt avenue entering across the bottom and receding toward the UPPER RIGHT, the left weathered pale stone boundary wall, rows of mature cherry-tree trunks, clipped green hedges along BOTH sides, and the overhead pale-pink/ivory cherry canopy. Keep the distant lane, camera height, vanishing point and spatial proportions, naturally rich depth and an open foreground for a separately rendered character. No relocation of trunks/road, no centered vanishing point or new architecture.\nWarm upper-left SPRING MORNING backlight shines through luminous pink petals, with controlled golden rim highlights, fresh greens, nuanced cool violet-blue shadows and readable stone/bark/asphalt textures. Delicate scattered sunlight across the road; airy pink-white blossoms stay detailed rather than washed out. Rich warm/cool color relations, fine organized contours, painterly environmental depth and subtle atmospheric perspective. This must visibly match the new Nagisa CG's light and palette while remaining this exact BG011 place. No extreme orange sunset, fog blanket, overexposure, magical sparkles, excessive bloom, densely identical detail or photographic/3D look.\nOne complete OPAQUE PNG background, 1672x941 landscape approximately16:9, full-bleed to every edge. NO people, Nagisa, character silhouette, animals, vehicles, school buildings/gates, invented signs/road markings/poles/props. NO text, dialogue box, nameplate, UI, logo, credits, watermark, panel, collage or border. Keep the lower portion painted as real road/hedges.\n中文：单独重绘坂道背景，不画渚。图1严格保留原有BG011坂道向右上方延伸的透视、左侧石墙、两侧绿篱、樱花树列与树冠布局；图2只参考新画风的樱花透光、暖金晨光、粉白花瓣、清新绿色、紫蓝阴影及细腻环境层次。输出完整横向不透明背景，人物以后由程序另行叠加，无文字和界面。\n",
+      "status": "in-game",
+      "input_images": [
+        {
+          "path_at_generation": "assets/art/opening-v4/uphill.png",
+          "sha256": "c73b8199a95e9f6c6e5e5aa6a215ec6759dc4ed60335a599ae61fd6091190ee6"
+        },
+        {
+          "path_at_generation": "assets/art/style-trials/nagisa-sakura-preview-v1/nagisa-a.png",
+          "sha256": "3dd5de964df9b7e235e0134fd6c581a3191077d8689b082d1ce98800e40275be"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-0026f0fc-eaec-4b01-aaf5-73cd9cef644d.png",
+      "sha256": "2c096b9fe0fcb12c198213339e168303cf591024918b5731b386bdc41f0e8795",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "alpha": false,
+      "integrated_into_game": true
+    },
+    {
+      "resource": "CGNG30",
+      "kind": "sprite",
+      "runtime_output": "assets/art/chapter-two/CGNG30.png",
+      "output": "assets/art/style-trials/nagisa-april15-sakura-v1/CGNG30.png",
+      "reference": "reference/original/images/cgng30/cgng30.png",
+      "prompt_file": "assets/art/style-trials/nagisa-april15-sakura-v1/CGNG30.prompt.txt",
+      "prompt": "Use case: identity-preserve.\nAsset: CLANNAD April15 hill reunion, CGNG30, transparent character layer.\nINPUT ROLES: Image 1 is ORIGINAL CGNG30: exact pose, gaze, closed-mouth story expression and clothing authority. Image 2 is the USER-APPROVED NEW Nagisa cherry-tree CG: FACE IDENTITY, drawing finish, hair/eye rendering and lighting/color reference ONLY. Adapt its refined identity to the original standing-sprite pose. Its surprised/close-up composition and background must not be copied.\nREQUIRED ACTING: Quiet hesitant, slightly downcast gaze toward screen left in the original gentle three-quarter head/body orientation. Inner brows neutral/slightly vulnerable. Her tiny lips are CLOSED. No speaking mouth, smile, surprise or hands at chest; arms lowered beyond the bust crop.\n\nSTYLE: Match the new cherry-tree CG's luminous premium Japanese anime illustration finish: delicate expressive facial anatomy, translucent smooth skin tones, subtle blush, layered amber irises with carefully placed catchlights; warm reddish-chestnut shoulder-length hair with airy layered locks, believable roots/overlaps and fine SELECTIVE flowing strands; red-gold transmitted rim light and soft violet-blue shadows. Clean variable-weight contours and rich but controlled color depth. Avoid dense identical shiny hair scratches, stiff segmented hair panels, flat gray light, oily highlights, excessive bloom, orange saturation and plastic 3D surfaces.\nIDENTITY/CLOTHES: Recognizable Nagisa Furukawa at the same apparent age, exactly TWO long arched antenna strands and TWO red hair clips at screen right. Cream school jacket, white sailor collar with TWO burgundy stripes, closed deep navy high-neck undershirt, natural coherent cloth folds. No new jewelry, ribbon, makeup, accessories or open neckline. Keep the original acting without making every expression a smile. Match the refined approved character, not the older original's exaggerated facial proportions.\nLIGHT: Soft warm upper-left spring daylight, gentle red-gold edge light on hair, delicate warm skin highlights and cool violet-blue fabric shade. Match a cherry-lined morning slope. Preserve facial readability and cloth detail; no hard baked leaf-shaped patches, sunbeams, glow or shadows outside the silhouette.\nOUTPUT: One COMPLETE standalone upper-body character sprite from full antenna tips through lower torso, waist cropped at the bottom, no feet/full body, not an extreme close-up portrait. Portrait canvas approximately 1086x1448, centered with transparent side padding and comfortable headroom. Keep both complete antenna tips, hair ends, shoulders and any required hands inside frame. Preserve head-to-shoulder scale across variants. The final character must be fully rendered, with no missing patches, even if a source reference has transparent patch areas.\nGenuine RGBA alpha transparency outside the silhouette, clean antialiased hair and clothing edges. No scenery, trees, petals, white/black/color rectangle, checkerboard pixels, ground shadow, text, UI, nameplate, watermark, signatures or collage. Do not copy the CG's background or 16:9 composition.\n中文：按已确认的樱花画风绘制渚的透明立绘：通透琥珀眼睛、柔润自然的面部、暖红棕发色、金红边缘透光、轻盈分层发束与精细但有选择的发丝、紫蓝衣服暗部。保留原差分眼睛开闭、眉形、嘴形、头部朝向和手势，完整绘制角色，不能把所有表情改成微笑。两根呆毛、两个红发夹、白色双酒红边水手领、深蓝高领与奶油色校服保持。输出单张真正透明的上半身PNG，不带樱花背景、光斑、花瓣和任何界面文字。\n",
+      "status": "in-game",
+      "input_images": [
+        {
+          "path_at_generation": "reference/original/images/cgng30/cgng30.png",
+          "sha256": "a70f011fe132be5a3105bbdf409cd42e4c8c7e700a6f6abe3fa20a8e66f66e20"
+        },
+        {
+          "path_at_generation": "assets/art/style-trials/nagisa-sakura-preview-v1/nagisa-a.png",
+          "sha256": "3dd5de964df9b7e235e0134fd6c581a3191077d8689b082d1ce98800e40275be"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-e43e3591-d25c-417f-95ce-93e8cc0206f8.png",
+      "sha256": "375ee95816b90dfdc3839b9cf2ac89c2a307df44311ec29e68de6b33251750aa",
+      "size": [
+        1055,
+        1491
+      ],
+      "mode": "RGBA",
+      "alpha": true,
+      "opaque_bounds": [
+        140,
+        62,
+        980,
+        1491
+      ],
+      "integrated_into_game": true
+    },
+    {
+      "resource": "CGNG31",
+      "kind": "sprite",
+      "runtime_output": "assets/art/chapter-two/CGNG31.png",
+      "output": "assets/art/style-trials/nagisa-april15-sakura-v1/CGNG31.png",
+      "reference": "reference/original/images/cgng31/cgng31.png",
+      "prompt_file": "assets/art/style-trials/nagisa-april15-sakura-v1/CGNG31.prompt.txt",
+      "prompt": "Use case: identity-preserve.\nAsset: CLANNAD April15 hill reunion, CGNG31, transparent character layer.\nINPUT ROLES: Image 1 is the NEW CGNG30 transparent sprite created for this task: strict face identity, drawing style, clothes, hair color, lighting and framing continuity master. Image 2 is the ORIGINAL variant: required pose, head direction, eyes/brows/mouth and hand-gesture reference ONLY. Preserve the refined identity and rendering of image 1 when changing the acting; do not transfer the older rendering or copy missing/transparent patch regions from image 2.\nREQUIRED ACTING: Keep the exact three-quarter head angle and body pose of the new CGNG30. Raise/draw together the inner brows with worried hesitation, eyes attentive and slightly downcast, tiny CLOSED mouth. Do not change hair shape, pose, camera or make her smile.\n\nSTYLE: Match the new cherry-tree CG's luminous premium Japanese anime illustration finish: delicate expressive facial anatomy, translucent smooth skin tones, subtle blush, layered amber irises with carefully placed catchlights; warm reddish-chestnut shoulder-length hair with airy layered locks, believable roots/overlaps and fine SELECTIVE flowing strands; red-gold transmitted rim light and soft violet-blue shadows. Clean variable-weight contours and rich but controlled color depth. Avoid dense identical shiny hair scratches, stiff segmented hair panels, flat gray light, oily highlights, excessive bloom, orange saturation and plastic 3D surfaces.\nIDENTITY/CLOTHES: Recognizable Nagisa Furukawa at the same apparent age, exactly TWO long arched antenna strands and TWO red hair clips at screen right. Cream school jacket, white sailor collar with TWO burgundy stripes, closed deep navy high-neck undershirt, natural coherent cloth folds. No new jewelry, ribbon, makeup, accessories or open neckline. Keep the original acting without making every expression a smile. Match the refined approved character, not the older original's exaggerated facial proportions.\nLIGHT: Soft warm upper-left spring daylight, gentle red-gold edge light on hair, delicate warm skin highlights and cool violet-blue fabric shade. Match a cherry-lined morning slope. Preserve facial readability and cloth detail; no hard baked leaf-shaped patches, sunbeams, glow or shadows outside the silhouette.\nOUTPUT: One COMPLETE standalone upper-body character sprite from full antenna tips through lower torso, waist cropped at the bottom, no feet/full body, not an extreme close-up portrait. Portrait canvas approximately 1086x1448, centered with transparent side padding and comfortable headroom. Keep both complete antenna tips, hair ends, shoulders and any required hands inside frame. Preserve head-to-shoulder scale across variants. The final character must be fully rendered, with no missing patches, even if a source reference has transparent patch areas.\nGenuine RGBA alpha transparency outside the silhouette, clean antialiased hair and clothing edges. No scenery, trees, petals, white/black/color rectangle, checkerboard pixels, ground shadow, text, UI, nameplate, watermark, signatures or collage. Do not copy the CG's background or 16:9 composition.\n中文：按已确认的樱花画风绘制渚的透明立绘：通透琥珀眼睛、柔润自然的面部、暖红棕发色、金红边缘透光、轻盈分层发束与精细但有选择的发丝、紫蓝衣服暗部。保留原差分眼睛开闭、眉形、嘴形、头部朝向和手势，完整绘制角色，不能把所有表情改成微笑。两根呆毛、两个红发夹、白色双酒红边水手领、深蓝高领与奶油色校服保持。输出单张真正透明的上半身PNG，不带樱花背景、光斑、花瓣和任何界面文字。\n",
+      "status": "in-game",
+      "input_images": [
+        {
+          "path_at_generation": "assets/art/style-trials/nagisa-april15-sakura-v1/CGNG30.png",
+          "sha256": "375ee95816b90dfdc3839b9cf2ac89c2a307df44311ec29e68de6b33251750aa"
+        },
+        {
+          "path_at_generation": "reference/original/images/cgng31/cgng31.png",
+          "sha256": "1b47863606060f816ded7850b8d62c480892a763df747c0db4ca2d0ab0925d7f"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-f1394248-9f3e-40ec-a580-24206533ce25.png",
+      "sha256": "fd01df72ce2b9e1eb5b71cd3f840fd9e30072b3ee97877090b16ed09b6d888b9",
+      "size": [
+        1055,
+        1491
+      ],
+      "mode": "RGBA",
+      "alpha": true,
+      "opaque_bounds": [
+        137,
+        59,
+        983,
+        1491
+      ],
+      "integrated_into_game": true
+    },
+    {
+      "resource": "CGNG32",
+      "kind": "sprite",
+      "runtime_output": "assets/art/chapter-two/CGNG32.png",
+      "output": "assets/art/style-trials/nagisa-april15-sakura-v1/CGNG32.png",
+      "reference": "reference/original/images/cgng32/cgng32.png",
+      "prompt_file": "assets/art/style-trials/nagisa-april15-sakura-v1/CGNG32.prompt.txt",
+      "prompt": "Use case: identity-preserve.\nAsset: CLANNAD April15 hill reunion, CGNG32, transparent character layer.\nINPUT ROLES: Image 1 is the NEW CGNG30 transparent sprite created for this task: strict face identity, drawing style, clothes, hair color, lighting and framing continuity master. Image 2 is the ORIGINAL variant: required pose, head direction, eyes/brows/mouth and hand-gesture reference ONLY. Preserve the refined identity and rendering of image 1 when changing the acting; do not transfer the older rendering or copy missing/transparent patch regions from image 2.\nREQUIRED ACTING: Keep the exact three-quarter head angle and body pose of the new CGNG30. Worried raised inner brows and a small OPEN speaking mouth for hesitant replies. Preserve the original acting, not a happy grin or round startled mouth.\n\nSTYLE: Match the new cherry-tree CG's luminous premium Japanese anime illustration finish: delicate expressive facial anatomy, translucent smooth skin tones, subtle blush, layered amber irises with carefully placed catchlights; warm reddish-chestnut shoulder-length hair with airy layered locks, believable roots/overlaps and fine SELECTIVE flowing strands; red-gold transmitted rim light and soft violet-blue shadows. Clean variable-weight contours and rich but controlled color depth. Avoid dense identical shiny hair scratches, stiff segmented hair panels, flat gray light, oily highlights, excessive bloom, orange saturation and plastic 3D surfaces.\nIDENTITY/CLOTHES: Recognizable Nagisa Furukawa at the same apparent age, exactly TWO long arched antenna strands and TWO red hair clips at screen right. Cream school jacket, white sailor collar with TWO burgundy stripes, closed deep navy high-neck undershirt, natural coherent cloth folds. No new jewelry, ribbon, makeup, accessories or open neckline. Keep the original acting without making every expression a smile. Match the refined approved character, not the older original's exaggerated facial proportions.\nLIGHT: Soft warm upper-left spring daylight, gentle red-gold edge light on hair, delicate warm skin highlights and cool violet-blue fabric shade. Match a cherry-lined morning slope. Preserve facial readability and cloth detail; no hard baked leaf-shaped patches, sunbeams, glow or shadows outside the silhouette.\nOUTPUT: One COMPLETE standalone upper-body character sprite from full antenna tips through lower torso, waist cropped at the bottom, no feet/full body, not an extreme close-up portrait. Portrait canvas approximately 1086x1448, centered with transparent side padding and comfortable headroom. Keep both complete antenna tips, hair ends, shoulders and any required hands inside frame. Preserve head-to-shoulder scale across variants. The final character must be fully rendered, with no missing patches, even if a source reference has transparent patch areas.\nGenuine RGBA alpha transparency outside the silhouette, clean antialiased hair and clothing edges. No scenery, trees, petals, white/black/color rectangle, checkerboard pixels, ground shadow, text, UI, nameplate, watermark, signatures or collage. Do not copy the CG's background or 16:9 composition.\n中文：按已确认的樱花画风绘制渚的透明立绘：通透琥珀眼睛、柔润自然的面部、暖红棕发色、金红边缘透光、轻盈分层发束与精细但有选择的发丝、紫蓝衣服暗部。保留原差分眼睛开闭、眉形、嘴形、头部朝向和手势，完整绘制角色，不能把所有表情改成微笑。两根呆毛、两个红发夹、白色双酒红边水手领、深蓝高领与奶油色校服保持。输出单张真正透明的上半身PNG，不带樱花背景、光斑、花瓣和任何界面文字。\n",
+      "status": "in-game",
+      "input_images": [
+        {
+          "path_at_generation": "assets/art/style-trials/nagisa-april15-sakura-v1/CGNG30.png",
+          "sha256": "375ee95816b90dfdc3839b9cf2ac89c2a307df44311ec29e68de6b33251750aa"
+        },
+        {
+          "path_at_generation": "reference/original/images/cgng32/cgng32.png",
+          "sha256": "cc6d01af99bca868758633f142ce6b7e75bba511abd0268251409fadf62e609c"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-bd9a64b9-0495-4972-8fb4-3e017b28dcaf.png",
+      "sha256": "90c74b465e16275cb52dad4d60385ad1da164f281f586e34025066791d756b8f",
+      "size": [
+        1055,
+        1491
+      ],
+      "mode": "RGBA",
+      "alpha": true,
+      "opaque_bounds": [
+        138,
+        60,
+        987,
+        1491
+      ],
+      "integrated_into_game": true
+    },
+    {
+      "resource": "CGNG33",
+      "kind": "sprite",
+      "runtime_output": "assets/art/chapter-two/CGNG33.png",
+      "output": "assets/art/style-trials/nagisa-april15-sakura-v1/CGNG33.png",
+      "reference": "reference/original/images/cgng33/cgng33.png",
+      "prompt_file": "assets/art/style-trials/nagisa-april15-sakura-v1/CGNG33.prompt.txt",
+      "prompt": "Use case: identity-preserve.\nAsset: CLANNAD April15 hill reunion, CGNG33, transparent character layer.\nINPUT ROLES: Image 1 is the NEW CGNG30 transparent sprite created for this task: strict face identity, drawing style, clothes, hair color, lighting and framing continuity master. Image 2 is the ORIGINAL variant: required pose, head direction, eyes/brows/mouth and hand-gesture reference ONLY. Preserve the refined identity and rendering of image 1 when changing the acting; do not transfer the older rendering or copy missing/transparent patch regions from image 2.\nREQUIRED ACTING: Keep the exact three-quarter head angle and body pose of the new CGNG30. Eyes gently squeezed/nearly CLOSED with shy embarrassment, inner brows raised, restrained blush and small tight CLOSED lips. Preserve vulnerable embarrassment, not a broad cheerful smiling face.\n\nSTYLE: Match the new cherry-tree CG's luminous premium Japanese anime illustration finish: delicate expressive facial anatomy, translucent smooth skin tones, subtle blush, layered amber irises with carefully placed catchlights; warm reddish-chestnut shoulder-length hair with airy layered locks, believable roots/overlaps and fine SELECTIVE flowing strands; red-gold transmitted rim light and soft violet-blue shadows. Clean variable-weight contours and rich but controlled color depth. Avoid dense identical shiny hair scratches, stiff segmented hair panels, flat gray light, oily highlights, excessive bloom, orange saturation and plastic 3D surfaces.\nIDENTITY/CLOTHES: Recognizable Nagisa Furukawa at the same apparent age, exactly TWO long arched antenna strands and TWO red hair clips at screen right. Cream school jacket, white sailor collar with TWO burgundy stripes, closed deep navy high-neck undershirt, natural coherent cloth folds. No new jewelry, ribbon, makeup, accessories or open neckline. Keep the original acting without making every expression a smile. Match the refined approved character, not the older original's exaggerated facial proportions.\nLIGHT: Soft warm upper-left spring daylight, gentle red-gold edge light on hair, delicate warm skin highlights and cool violet-blue fabric shade. Match a cherry-lined morning slope. Preserve facial readability and cloth detail; no hard baked leaf-shaped patches, sunbeams, glow or shadows outside the silhouette.\nOUTPUT: One COMPLETE standalone upper-body character sprite from full antenna tips through lower torso, waist cropped at the bottom, no feet/full body, not an extreme close-up portrait. Portrait canvas approximately 1086x1448, centered with transparent side padding and comfortable headroom. Keep both complete antenna tips, hair ends, shoulders and any required hands inside frame. Preserve head-to-shoulder scale across variants. The final character must be fully rendered, with no missing patches, even if a source reference has transparent patch areas.\nGenuine RGBA alpha transparency outside the silhouette, clean antialiased hair and clothing edges. No scenery, trees, petals, white/black/color rectangle, checkerboard pixels, ground shadow, text, UI, nameplate, watermark, signatures or collage. Do not copy the CG's background or 16:9 composition.\n中文：按已确认的樱花画风绘制渚的透明立绘：通透琥珀眼睛、柔润自然的面部、暖红棕发色、金红边缘透光、轻盈分层发束与精细但有选择的发丝、紫蓝衣服暗部。保留原差分眼睛开闭、眉形、嘴形、头部朝向和手势，完整绘制角色，不能把所有表情改成微笑。两根呆毛、两个红发夹、白色双酒红边水手领、深蓝高领与奶油色校服保持。输出单张真正透明的上半身PNG，不带樱花背景、光斑、花瓣和任何界面文字。\n",
+      "status": "in-game",
+      "input_images": [
+        {
+          "path_at_generation": "assets/art/style-trials/nagisa-april15-sakura-v1/CGNG30.png",
+          "sha256": "375ee95816b90dfdc3839b9cf2ac89c2a307df44311ec29e68de6b33251750aa"
+        },
+        {
+          "path_at_generation": "reference/original/images/cgng33/cgng33.png",
+          "sha256": "3b6cdc8f938a4ccfcb0624fcf4152a287adedf8eba987918e7c55828e85e090a"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-e7d44594-6528-4859-8706-ecf265065698.png",
+      "sha256": "ade5172f35486de202e7918a5259120538bfe32156b587255024efe8239f9b90",
+      "size": [
+        1055,
+        1491
+      ],
+      "mode": "RGBA",
+      "alpha": true,
+      "opaque_bounds": [
+        136,
+        55,
+        984,
+        1491
+      ],
+      "integrated_into_game": true
+    },
+    {
+      "resource": "CGNG18",
+      "kind": "sprite",
+      "runtime_output": "assets/art/chapter-two/CGNG18.png",
+      "output": "assets/art/style-trials/nagisa-april15-sakura-v1/CGNG18.png",
+      "reference": "reference/original/images/cgng18/cgng18.png",
+      "prompt_file": "assets/art/style-trials/nagisa-april15-sakura-v1/CGNG18.prompt.txt",
+      "prompt": "Use case: identity-preserve.\nAsset: CLANNAD April15 hill reunion, CGNG18, transparent character layer.\nINPUT ROLES: Image 1 is the NEW CGNG30 transparent sprite created for this task: strict face identity, drawing style, clothes, hair color, lighting and framing continuity master. Image 2 is the ORIGINAL variant: required pose, head direction, eyes/brows/mouth and hand-gesture reference ONLY. Preserve the refined identity and rendering of image 1 when changing the acting; do not transfer the older rendering or copy missing/transparent patch regions from image 2.\nREQUIRED ACTING: Turn head and shoulders FRONT-FACING as in the original sprite, with both eyes visible and level, a slight worried frown/uncertain tiny CLOSED mouth. Arms lowered out of frame as shown in the image; do not invent a pointing hand or clasped hands. Preserve original face direction and reserved expression.\n\nSTYLE: Match the new cherry-tree CG's luminous premium Japanese anime illustration finish: delicate expressive facial anatomy, translucent smooth skin tones, subtle blush, layered amber irises with carefully placed catchlights; warm reddish-chestnut shoulder-length hair with airy layered locks, believable roots/overlaps and fine SELECTIVE flowing strands; red-gold transmitted rim light and soft violet-blue shadows. Clean variable-weight contours and rich but controlled color depth. Avoid dense identical shiny hair scratches, stiff segmented hair panels, flat gray light, oily highlights, excessive bloom, orange saturation and plastic 3D surfaces.\nIDENTITY/CLOTHES: Recognizable Nagisa Furukawa at the same apparent age, exactly TWO long arched antenna strands and TWO red hair clips at screen right. Cream school jacket, white sailor collar with TWO burgundy stripes, closed deep navy high-neck undershirt, natural coherent cloth folds. No new jewelry, ribbon, makeup, accessories or open neckline. Keep the original acting without making every expression a smile. Match the refined approved character, not the older original's exaggerated facial proportions.\nLIGHT: Soft warm upper-left spring daylight, gentle red-gold edge light on hair, delicate warm skin highlights and cool violet-blue fabric shade. Match a cherry-lined morning slope. Preserve facial readability and cloth detail; no hard baked leaf-shaped patches, sunbeams, glow or shadows outside the silhouette.\nOUTPUT: One COMPLETE standalone upper-body character sprite from full antenna tips through lower torso, waist cropped at the bottom, no feet/full body, not an extreme close-up portrait. Portrait canvas approximately 1086x1448, centered with transparent side padding and comfortable headroom. Keep both complete antenna tips, hair ends, shoulders and any required hands inside frame. Preserve head-to-shoulder scale across variants. The final character must be fully rendered, with no missing patches, even if a source reference has transparent patch areas.\nGenuine RGBA alpha transparency outside the silhouette, clean antialiased hair and clothing edges. No scenery, trees, petals, white/black/color rectangle, checkerboard pixels, ground shadow, text, UI, nameplate, watermark, signatures or collage. Do not copy the CG's background or 16:9 composition.\n中文：按已确认的樱花画风绘制渚的透明立绘：通透琥珀眼睛、柔润自然的面部、暖红棕发色、金红边缘透光、轻盈分层发束与精细但有选择的发丝、紫蓝衣服暗部。保留原差分眼睛开闭、眉形、嘴形、头部朝向和手势，完整绘制角色，不能把所有表情改成微笑。两根呆毛、两个红发夹、白色双酒红边水手领、深蓝高领与奶油色校服保持。输出单张真正透明的上半身PNG，不带樱花背景、光斑、花瓣和任何界面文字。\n",
+      "status": "in-game",
+      "input_images": [
+        {
+          "path_at_generation": "assets/art/style-trials/nagisa-april15-sakura-v1/CGNG30.png",
+          "sha256": "375ee95816b90dfdc3839b9cf2ac89c2a307df44311ec29e68de6b33251750aa"
+        },
+        {
+          "path_at_generation": "reference/original/images/cgng18/cgng18.png",
+          "sha256": "5832c682971270a421bba79d18fb962868826615aadf8712256346d79b6e66b6"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-708e401f-26be-4fab-89d4-eb2c8b9a1161.png",
+      "sha256": "3cc82cd556d83b0b18cbabde3ae1b38c5b1bcc2ca03d454ac957d6d3b31a19e5",
+      "size": [
+        1055,
+        1491
+      ],
+      "mode": "RGBA",
+      "alpha": true,
+      "opaque_bounds": [
+        134,
+        52,
+        923,
+        1491
+      ],
+      "integrated_into_game": true
+    },
+    {
+      "resource": "CGNG16Z",
+      "kind": "sprite",
+      "runtime_output": "assets/art/chapter-two/CGNG16Z.png",
+      "output": "assets/art/style-trials/nagisa-april15-sakura-v1/CGNG16Z.png",
+      "reference": "reference/original/images/cgng16z/cgng16z.png",
+      "prompt_file": "assets/art/style-trials/nagisa-april15-sakura-v1/CGNG16Z.prompt.txt",
+      "prompt": "Use case: identity-preserve.\nAsset: CLANNAD April15 hill reunion, CGNG16Z, transparent character layer.\nINPUT ROLES: Image 1 is the NEW CGNG30 transparent sprite created for this task: strict face identity, drawing style, clothes, hair color, lighting and framing continuity master. Image 2 is the ORIGINAL variant: required pose, head direction, eyes/brows/mouth and hand-gesture reference ONLY. Preserve the refined identity and rendering of image 1 when changing the acting; do not transfer the older rendering or copy missing/transparent patch regions from image 2.\nREQUIRED ACTING: Turn head and shoulders FRONT-FACING as in the original, both amber eyes visible, a small round OPEN speaking mouth and slightly raised inner brows. Reproduce the source hand/arm gesture held together at the chest with the burgundy cuffs visible; keep hands complete and natural. Not a smile or arms lowered.\n\nSTYLE: Match the new cherry-tree CG's luminous premium Japanese anime illustration finish: delicate expressive facial anatomy, translucent smooth skin tones, subtle blush, layered amber irises with carefully placed catchlights; warm reddish-chestnut shoulder-length hair with airy layered locks, believable roots/overlaps and fine SELECTIVE flowing strands; red-gold transmitted rim light and soft violet-blue shadows. Clean variable-weight contours and rich but controlled color depth. Avoid dense identical shiny hair scratches, stiff segmented hair panels, flat gray light, oily highlights, excessive bloom, orange saturation and plastic 3D surfaces.\nIDENTITY/CLOTHES: Recognizable Nagisa Furukawa at the same apparent age, exactly TWO long arched antenna strands and TWO red hair clips at screen right. Cream school jacket, white sailor collar with TWO burgundy stripes, closed deep navy high-neck undershirt, natural coherent cloth folds. No new jewelry, ribbon, makeup, accessories or open neckline. Keep the original acting without making every expression a smile. Match the refined approved character, not the older original's exaggerated facial proportions.\nLIGHT: Soft warm upper-left spring daylight, gentle red-gold edge light on hair, delicate warm skin highlights and cool violet-blue fabric shade. Match a cherry-lined morning slope. Preserve facial readability and cloth detail; no hard baked leaf-shaped patches, sunbeams, glow or shadows outside the silhouette.\nOUTPUT: One COMPLETE standalone upper-body character sprite from full antenna tips through lower torso, waist cropped at the bottom, no feet/full body, not an extreme close-up portrait. Portrait canvas approximately 1086x1448, centered with transparent side padding and comfortable headroom. Keep both complete antenna tips, hair ends, shoulders and any required hands inside frame. Preserve head-to-shoulder scale across variants. The final character must be fully rendered, with no missing patches, even if a source reference has transparent patch areas.\nGenuine RGBA alpha transparency outside the silhouette, clean antialiased hair and clothing edges. No scenery, trees, petals, white/black/color rectangle, checkerboard pixels, ground shadow, text, UI, nameplate, watermark, signatures or collage. Do not copy the CG's background or 16:9 composition.\n中文：按已确认的樱花画风绘制渚的透明立绘：通透琥珀眼睛、柔润自然的面部、暖红棕发色、金红边缘透光、轻盈分层发束与精细但有选择的发丝、紫蓝衣服暗部。保留原差分眼睛开闭、眉形、嘴形、头部朝向和手势，完整绘制角色，不能把所有表情改成微笑。两根呆毛、两个红发夹、白色双酒红边水手领、深蓝高领与奶油色校服保持。输出单张真正透明的上半身PNG，不带樱花背景、光斑、花瓣和任何界面文字。\n",
+      "status": "in-game",
+      "input_images": [
+        {
+          "path_at_generation": "assets/art/style-trials/nagisa-april15-sakura-v1/CGNG30.png",
+          "sha256": "375ee95816b90dfdc3839b9cf2ac89c2a307df44311ec29e68de6b33251750aa"
+        },
+        {
+          "path_at_generation": "reference/original/images/cgng16z/cgng16z.png",
+          "sha256": "56a9e8dcd4c6e7c904e129591cc555b0bd65956bcf84bab154b0286fa233158a"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-d070915f-2c78-4e42-a028-dd8a3d4715d5.png",
+      "sha256": "3adf0ccec6b60ab14c53e33a1b614be6383b975f8b8b6235082f38c100f91844",
+      "size": [
+        1055,
+        1491
+      ],
+      "mode": "RGBA",
+      "alpha": true,
+      "opaque_bounds": [
+        109,
+        70,
+        931,
+        1491
+      ],
+      "integrated_into_game": true
+    },
+    {
+      "resource": "CGNG10Z",
+      "kind": "sprite",
+      "runtime_output": "assets/art/chapter-two/CGNG10Z.png",
+      "output": "assets/art/style-trials/nagisa-april15-sakura-v1/CGNG10Z.png",
+      "reference": "reference/original/images/cgng10z/cgng10z.png",
+      "prompt_file": "assets/art/style-trials/nagisa-april15-sakura-v1/CGNG10Z.prompt.txt",
+      "prompt": "Use case: identity-preserve.\nAsset: CLANNAD April15 hill reunion, CGNG10Z, transparent character layer.\nINPUT ROLES: Image 1 is the NEW CGNG30 transparent sprite created for this task: strict face identity, drawing style, clothes, hair color, lighting and framing continuity master. Image 2 is the ORIGINAL variant: required pose, head direction, eyes/brows/mouth and hand-gesture reference ONLY. Preserve the refined identity and rendering of image 1 when changing the acting; do not transfer the older rendering or copy missing/transparent patch regions from image 2.\nREQUIRED ACTING: Same FRONT-FACING head, shoulders, chest-level hands and burgundy cuffs as the original; attentive amber eyes and a gentle small CLOSED-MOUTH smile. Reproduce the source chest-level hand gesture, not a three-quarter face, a wide grin or an open speaking mouth.\n\nSTYLE: Match the new cherry-tree CG's luminous premium Japanese anime illustration finish: delicate expressive facial anatomy, translucent smooth skin tones, subtle blush, layered amber irises with carefully placed catchlights; warm reddish-chestnut shoulder-length hair with airy layered locks, believable roots/overlaps and fine SELECTIVE flowing strands; red-gold transmitted rim light and soft violet-blue shadows. Clean variable-weight contours and rich but controlled color depth. Avoid dense identical shiny hair scratches, stiff segmented hair panels, flat gray light, oily highlights, excessive bloom, orange saturation and plastic 3D surfaces.\nIDENTITY/CLOTHES: Recognizable Nagisa Furukawa at the same apparent age, exactly TWO long arched antenna strands and TWO red hair clips at screen right. Cream school jacket, white sailor collar with TWO burgundy stripes, closed deep navy high-neck undershirt, natural coherent cloth folds. No new jewelry, ribbon, makeup, accessories or open neckline. Keep the original acting without making every expression a smile. Match the refined approved character, not the older original's exaggerated facial proportions.\nLIGHT: Soft warm upper-left spring daylight, gentle red-gold edge light on hair, delicate warm skin highlights and cool violet-blue fabric shade. Match a cherry-lined morning slope. Preserve facial readability and cloth detail; no hard baked leaf-shaped patches, sunbeams, glow or shadows outside the silhouette.\nOUTPUT: One COMPLETE standalone upper-body character sprite from full antenna tips through lower torso, waist cropped at the bottom, no feet/full body, not an extreme close-up portrait. Portrait canvas approximately 1086x1448, centered with transparent side padding and comfortable headroom. Keep both complete antenna tips, hair ends, shoulders and any required hands inside frame. Preserve head-to-shoulder scale across variants. The final character must be fully rendered, with no missing patches, even if a source reference has transparent patch areas.\nGenuine RGBA alpha transparency outside the silhouette, clean antialiased hair and clothing edges. No scenery, trees, petals, white/black/color rectangle, checkerboard pixels, ground shadow, text, UI, nameplate, watermark, signatures or collage. Do not copy the CG's background or 16:9 composition.\n中文：按已确认的樱花画风绘制渚的透明立绘：通透琥珀眼睛、柔润自然的面部、暖红棕发色、金红边缘透光、轻盈分层发束与精细但有选择的发丝、紫蓝衣服暗部。保留原差分眼睛开闭、眉形、嘴形、头部朝向和手势，完整绘制角色，不能把所有表情改成微笑。两根呆毛、两个红发夹、白色双酒红边水手领、深蓝高领与奶油色校服保持。输出单张真正透明的上半身PNG，不带樱花背景、光斑、花瓣和任何界面文字。\n",
+      "status": "in-game",
+      "input_images": [
+        {
+          "path_at_generation": "assets/art/style-trials/nagisa-april15-sakura-v1/CGNG30.png",
+          "sha256": "375ee95816b90dfdc3839b9cf2ac89c2a307df44311ec29e68de6b33251750aa"
+        },
+        {
+          "path_at_generation": "reference/original/images/cgng10z/cgng10z.png",
+          "sha256": "ed8850fc9a4df65fa163392311391f9ac12e86f03548c462a804eb67aa0089df"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-d1ca88ef-c19b-4480-8314-d36ef620b76a.png",
+      "sha256": "fd503d3d04fd2f6362c491571a925b23e1297041f507871ab41c8bffbe2ccbb5",
+      "size": [
+        1055,
+        1491
+      ],
+      "mode": "RGBA",
+      "alpha": true,
+      "opaque_bounds": [
+        110,
+        74,
+        964,
+        1491
+      ],
+      "integrated_into_game": true
+    }
+  ],
+  "integrated_at_utc": "2026-11-15T10:07:33.787642+00:00",
+  "postprocessing": "None: original generated PNG bytes copied unchanged",
+  "layout": "Separate opaque BG011 background and seven RGBA character layers; existing screen top/bottom preserved"
+}
