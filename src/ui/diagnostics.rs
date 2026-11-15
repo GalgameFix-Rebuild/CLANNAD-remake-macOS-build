@@ -309,6 +309,23 @@ impl Ui {
                 director.state.portrait_change,
                 director.state.return_stack
             );
+            let effects = &director.state.effects;
+            let _ = writeln!(
+                out,
+                "  prepared_background={:?} pending={} message_clear={} instant={} fantasy={:?} combo={:?}",
+                effects.background_name,
+                effects.background_changed,
+                effects.message_clear,
+                effects.message_instant,
+                effects.fantasy_title,
+                effects.combo
+            );
+            if effects.combo.visible {
+                let _ = writeln!(out, "  performance portrait {}", resource("CGSH30"));
+            }
+            if let Some(slide) = &effects.combo.slide {
+                let _ = writeln!(out, "  performance slide {}", resource(slide));
+            }
             if let Some(t) = transition {
                 let _ = writeln!(
                     out,

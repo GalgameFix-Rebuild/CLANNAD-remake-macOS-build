@@ -301,7 +301,8 @@ mod tests {
         settings.character_volumes[6] = 0.5;
         assert_eq!(settings.voice_gain(6, true), 0.45);
         assert!(voice_preview_id(6).is_some());
-        assert!(voice_preview_id(1).is_none());
+        assert!(voice_preview_id(1).is_some());
+        assert!(voice_preview_id(17).is_none());
     }
 
     #[test]

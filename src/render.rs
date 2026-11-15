@@ -1,3 +1,4 @@
+mod textures;
 use crate::fonts::{self, FontPreferences, FontTarget};
 use anyhow::{Context, Result};
 use bytemuck::{Pod, Zeroable};
@@ -8,7 +9,6 @@ use glyphon::{
     TextArea, TextAtlas, TextBounds, TextRenderer, Viewport, Weight,
 };
 use std::{collections::HashMap, sync::Arc};
-use wgpu::util::DeviceExt;
 use winit::{event_loop::ActiveEventLoop, window::Window};
 
 pub const W: f32 = 1280.;
@@ -248,7 +248,7 @@ pub struct Renderer {
     config: wgpu::SurfaceConfiguration,
     pipeline: wgpu::RenderPipeline,
     additive_pipeline: wgpu::RenderPipeline,
-    textures: Vec<wgpu::BindGroup>,
+    textures: textures::TextureCache,
     vertices: wgpu::Buffer,
     capacity: usize,
     fonts: FontSystem,
@@ -368,8 +368,7 @@ impl Renderer {
             min_filter: wgpu::FilterMode::Linear,
             ..Default::default()
         });
-        let mut textures = Vec::new();
-        for bytes in [
+        let texture_bytes = [
             None,
             Some(include_bytes!("../assets/art/hill.png").as_slice()),
             Some(include_bytes!("../assets/art/opening-v3/snow.png").as_slice()),
@@ -393,48 +392,9 @@ impl Renderer {
             clannad_remake::assets::CHAPTER_ART
                 .iter()
                 .map(|a| Some(a.bytes)),
-        ) {
-            let image = if let Some(bytes) = bytes {
-                image::load_from_memory(bytes)?.to_rgba8()
-            } else {
-                image::RgbaImage::from_pixel(1, 1, image::Rgba([255, 255, 255, 255]))
-            };
-            let (width, height) = image.dimensions();
-            let texture = device.create_texture_with_data(
-                &queue,
-                &wgpu::TextureDescriptor {
-                    label: Some("new artwork"),
-                    size: wgpu::Extent3d {
-                        width,
-                        height,
-                        depth_or_array_layers: 1,
-                    },
-                    mip_level_count: 1,
-                    sample_count: 1,
-                    dimension: wgpu::TextureDimension::D2,
-                    format: wgpu::TextureFormat::Rgba8UnormSrgb,
-                    usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
-                    view_formats: &[],
-                },
-                wgpu::util::TextureDataOrder::LayerMajor,
-                image.as_raw(),
-            );
-            let view = texture.create_view(&Default::default());
-            textures.push(device.create_bind_group(&wgpu::BindGroupDescriptor {
-                label: None,
-                layout: &layout,
-                entries: &[
-                    wgpu::BindGroupEntry {
-                        binding: 0,
-                        resource: wgpu::BindingResource::TextureView(&view),
-                    },
-                    wgpu::BindGroupEntry {
-                        binding: 1,
-                        resource: wgpu::BindingResource::Sampler(&sampler),
-                    },
-                ],
-            }));
-        }
+        )
+        .collect();
+        let textures = textures::TextureCache::new(layout, sampler, texture_bytes);
         let fonts = fonts::font_system();
         let cache = Cache::new(&device);
         let viewport = Viewport::new(&device, &cache);
@@ -496,6 +456,11 @@ impl Renderer {
         )
     }
     pub fn draw(&mut self, frame: &Frame) -> Result<()> {
+        self.textures.prepare(
+            &self.device,
+            &self.queue,
+            frame.quads.iter().map(|q| q.texture),
+        )?;
         let (scale, ox, oy) = self.geometry();
         let mut vertices = Vec::with_capacity(frame.quads.len() * 6);
         for quad in &frame.quads {
@@ -730,7 +695,7 @@ impl Renderer {
                     } else {
                         &self.pipeline
                     });
-                    pass.set_bind_group(0, &self.textures[quad.texture], &[]);
+                    pass.set_bind_group(0, self.textures.get(quad.texture), &[]);
                     pass.draw((i as u32 * 6)..(i as u32 * 6 + 6), 0..1);
                 }
                 text.render(&self.atlas, &self.viewport, &mut pass)?;

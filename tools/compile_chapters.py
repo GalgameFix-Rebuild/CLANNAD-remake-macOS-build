@@ -1,4 +1,4 @@
-"""Compile April 14 and April 15 in full, including their called events.
+"""Compile April 14 through April 18, including their called events.
 
 This is a bounded source compiler, not an arbitrary Siglus VM. Every executed
 statement is classified, and every authored branch is explored before export.
@@ -16,28 +16,46 @@ from parse_opening_direction import BASE, SOURCE, CONFIG, cleaned_lines, sha
 
 PREFIX_STORY = BASE/'assets/story/prologue.json'
 PREFIX_SCORE = BASE/'assets/direction/prologue.json'
-SCENES = ['seen0414', 'seen0415', 'seen3415', 'seen4415', 'seen2415']
+SCENES = ['seen0414', 'seen0415', 'seen3415', 'seen4415', 'seen2415',
+          'seen0416', 'seen0417', 'seen0418', 'seen6900',
+          'seen2416', 'seen3416', 'seen6416',
+          'seen1417', 'seen2417', 'seen3417', 'seen4417', 'seen6417',
+          'seen1418', 'seen2418', 'seen3418', 'seen4418', 'seen5418', 'seen6418', 'seen0001']
+
+
+def message_id(scene, ident):
+    if scene == 'seen0001': return f'performance.{ident:08d}'
+    if scene == 'seen6900': return f'fantasy.{ident:08d}'
+    chapter = int(scene[-2:]) - 13
+    if scene[4] == '0': return f'chapter{chapter}.{ident:05d}'
+    role = {'1':'fuko','2':'tomoyo','3':'ryou','4':'kotomi','5':'yukine','6':'nagisa'}[scene[4]]
+    return f'chapter{chapter}.{role}.{ident:08d}'
 
 
 def tokens(scene, first=1, last=100000):
     result = []
     for line, text in cleaned_lines(scene+'.ss'):
-        if not first <= line <= last or not text: continue
+        if not first <= line <= last or not text or text.startswith(';'): continue
         text = text.replace('＠', '@')
+        if '@mes' not in text:text=text.split(';',1)[0]
         for token in re.findall(r'[{}]|[^{}]+', text):
             token = token.strip()
+            token = re.sub(r'^(if|elseif|else|goto|return)\b', lambda m:m[0].upper(), token, flags=re.I)
             if token: result.append((line, token))
     return result
 
 
 def value(raw):
     raw = raw.strip()
+    if '+' in raw:
+        return {'sum':[value(part) for part in raw.split('+')]}
     if m := re.fullmatch(r'(@.+?)\s*([+-])\s*(\d+)', raw):
         return {'variable': m[1], 'offset': int(m[3]) * (1 if m[2] == '+' else -1)}
     return {'variable': raw} if raw.startswith('@') else {'literal': int(raw, 10)}
 
 
 def evaluate(v, flags):
+    if 'sum' in v:return sum(evaluate(part,flags) for part in v['sum'])
     return (flags.get(v['variable'], 0) if 'variable' in v else v['literal']) + v.get('offset', 0)
 
 
@@ -54,10 +72,13 @@ class Compiler:
         self.nodes = self.story['nodes']
         self.steps = self.score['steps']
         self.background, self.close, self.pending_voice = 'BG011', False, None
+        self.last_voice_id=None
         self.calendar_date = 'SDTA0414'
         self.labels, self.fixups = {}, []
         self.calls, self.functions, self.ends = [], {}, []
         self.character_tone = 0
+        self.message_nowait = False
+        self.parallel = []
         self.filter_mode, self.pending_filter = 'none', None
         self.coverage = copy.deepcopy(self.score['coverage']['active_source_lines'])
         self.rows = {s: {r['text_id']: r for r in json.loads(
@@ -88,10 +109,41 @@ class Compiler:
         self.steps.append(step)
         return step
 
-    def scene(self, scene, line, effect, portraits=(), resource=None, close=None):
+    def v(self, raw):
+        if '+' in raw:return {'sum':[self.v(part) for part in raw.split('+')]}
+        return value(str(self.constants.get(raw.strip(), raw.strip())))
+
+    def test(self, expression, scene, line):
+        """Lower compound conditions to short-circuit branches, preserving integers."""
+        expression=expression.strip()
+        while expression.startswith('('):
+            depth=0
+            for i,c in enumerate(expression):
+                depth += (c=='(')-(c==')')
+                if depth==0:break
+            if i!=len(expression)-1:break
+            expression=expression[1:-1].strip()
+        for op in ['||','&&']:
+            depth=0
+            for i,c in enumerate(expression):
+                depth+=(c=='(')-(c==')')
+                if depth==0 and expression[i:i+2]==op:
+                    yes,no=self.test(expression[:i],scene,line)
+                    for step,key in (no if op=='||' else yes):step[key]=len(self.steps)
+                    yes2,no2=self.test(expression[i+2:],scene,line)
+                    return (yes+yes2,no2) if op=='||' else (yes2,no+no2)
+        m=re.fullmatch(r'(.+?)(==|!=|>=|<=|>|<)(.+)',expression)
+        if not m:raise ValueError(expression)
+        branch=self.emit('branch',scene,line,left=self.v(m[1]),op=m[2],right=self.v(m[3]),false_target=0)
+        yes=self.emit('goto',scene,line,target=0)
+        return [(yes,'target')],[(branch,'false_target')]
+
+    def scene(self, scene, line, effect, portraits=(), resource=None, close=None, inherit_filter=False,update_background=False):
         self.emit('scene', scene, line, resource=resource or self.background,
                   portraits=list(portraits), effect_id=effect, **self.effects[effect],
                   interruptible=True, close_window=self.close if close is None else close,
+                  **({'inherit_filter':True} if inherit_filter else {}),
+                  **({'update_background':True} if update_background else {}),
                   **({'filter_mode': self.filter_mode} if self.filter_mode!='none' else {}))
         self.close = False
 
@@ -110,16 +162,21 @@ class Compiler:
                 exits = []
                 while True:
                     line, head = ts[i]
-                    branch = None
+                    false_exits = []
                     if head != 'ELSE':
-                        m = re.fullmatch(r'(?:ELSE)?IF\((.+?)(==|!=|>=|<=|>|<)(.+)\)', head)
+                        m = re.fullmatch(r'(?:ELSE)?IF\((.*)\)', head)
                         if not m: raise ValueError(head)
-                        branch = self.emit('branch', scene, line, left=value(m[1]), op=m[2],
-                                           right=value(m[3]), false_target=0)
+                        if not any(op in m[1] for op in ['&&','||']):
+                            c=re.fullmatch(r'(.+?)(==|!=|>=|<=|>|<)(.+)',m[1])
+                            branch=self.emit('branch',scene,line,left=self.v(c[1]),op=c[2],right=self.v(c[3]),false_target=0)
+                            false_exits=[(branch,'false_target')]
+                        else:
+                            true_exits,false_exits=self.test(m[1],scene,line)
+                            for step,key in true_exits:step[key]=len(self.steps)
                     assert ts[i+1][1] == '{', ts[i:i+2]
                     i = self.block(ts, i+2, scene, True)
                     exits.append(self.emit('goto', scene, line, target=0))
-                    if branch: branch['false_target'] = len(self.steps)
+                    for step,key in false_exits:step[key]=len(self.steps)
                     if i >= len(ts) or not ts[i][1].startswith('ELSE'): break
                 for jump in exits: jump['target'] = len(self.steps)
                 continue
@@ -142,18 +199,34 @@ class Compiler:
 
     def statement(self, scene, line, text):
         before = len(self.steps)
+        from chapter_commands import command
+        if command(self,scene,line,text):
+            self.coverage.append(dict(source=dict(file=scene+'.ss',line=line),emitted_steps=len(self.steps)-before))
+            return
         if text.startswith('#'):
-            if not re.fullmatch(r'#(?:IN|OUT|Z\d+)', text): self.labels[(scene,text)] = len(self.steps)
-        elif m := re.search(r'@mes\(\s*(\d+)\s*,', text):
-            ident = int(m[1]); row = self.rows[scene][ident]
-            nodeid = (f'chapter1.{ident:05d}' if scene=='seen0414' else
-                      f'chapter2.{ident:05d}' if scene=='seen0415' else
-                      f"chapter2.{dict(seen3415='ryou',seen4415='kotomi',seen2415='tomoyo')[scene]}.{ident:08d}")
+            if text not in ['#IN','#OUT']: self.labels[(scene,text)] = len(self.steps)
+        elif m := re.search(r'@mes(?:_par[012])?\(\s*(\d+)\s*,', text):
+            ident = int(m[1]); row = self.rows[scene].get(ident)
+            if row is None:
+                raw=re.search(r'@mes(?:_par[012])?\(\s*\d+\s*,([^,]*),',text)
+                row=dict(speaker_original=raw[1].strip(),chinese=self.translations[ident])
+            nodeid = message_id(scene, ident)
             speaker = row['speaker_original'].strip('【】')
             speaker = {'女の子':'女孩','女生徒':'女学生','生徒':'学生','教師':'教师','声':'声音'}.get(speaker,speaker)
-            self.nodes.append(dict(id=nodeid, text=row['chinese'], speaker=speaker, scene='chapter',
+            node=dict(id=nodeid, text=row['chinese'], speaker=speaker, scene='chapter',
                                    voice=self.pending_voice, source=dict(scene=scene,line=line,text_id=ident),
-                                   text_size=min(34.125, (int(re.search(r'@SIZE\((\d+)\)',text)[1])+5)*.75) if '@SIZE(' in text else 27))
+                                   text_size=min(34.125, (int(re.search(r'@SIZE\((\d+)\)',text)[1])+5)*.75) if '@SIZE(' in text else 27)
+            if '@mes_par' in text:
+                self.parallel.append(node)
+                if '@par_end' not in text:
+                    self.coverage.append(dict(source=dict(file=scene+'.ss',line=line),emitted_steps=0,classification='parallel_message_part'))
+                    return
+                parts=self.parallel;self.parallel=[]
+                node=copy.deepcopy(parts[0]);node['parallel']=parts
+                node['speaker']=' / '.join(p['speaker'] for p in parts)
+                node['text']='　　'.join(p['text'] for p in parts)
+                nodeid=node['id'];ident=node['source']['text_id']
+            self.nodes.append(node)
             self.pending_voice = None
             if '@SHAKE(' in text:
                 pat = int(re.search(r'@SHAKE\((\d+)\)',text)[1]);self.emit('shake',scene,line,pattern=pat)
@@ -163,39 +236,45 @@ class Compiler:
             if 'FARCALL(seen0001)' in text:
                 self.emit('portrait_motion',scene,line,motion='rotate',duration_ms=500,
                           macro_source=dict(file='seen0001.ss',line=20))
-            self.emit('message', scene,line,node_id=nodeid,text_id=ident,scene_file=scene)
+            self.emit('message', scene,line,node_id=nodeid,text_id=ident,scene_file=scene,
+                      **({'wait_for_input':False} if self.message_nowait or (scene=='seen0001' and '@RET' not in text) else {}))
         elif m := re.fullmatch(r'@HAIKEI\s*=\s*\((\w+)\)',text,re.I):
             self.background,self.close=m[1].upper(),True
             self.filter_mode,self.pending_filter=self.pending_filter or 'none',None
+            self.emit('prepare_scene',scene,line,resource=self.background,filter_mode=self.filter_mode)
         elif m := re.fullmatch(r'@(BC00|FG00)\(\s*(\d+)(.*)\)',text,re.I):
             args=m[3].strip().lstrip(',').strip()
             portraits = re.findall(r'(?:CG\w+|FGMS\d+)',args,re.I)
             if args and not portraits: raise ValueError(text)
-            self.scene(scene,line,int(m[2]),[p.upper() for p in portraits])
+            self.scene(scene,line,int(m[2]),[p.upper() for p in portraits],resource='CURRENT',close=False,inherit_filter=True)
         elif m := re.fullmatch(r'@FADE\((\d+)\)',text):
-            self.background='KURO';self.scene(scene,line,int(m[1]),close=True)
-        elif text=='@KEIKA00':
+            self.background='KURO';self.scene(scene,line,int(m[1]),close=True,update_background=True)
+        elif text in ['@KEIKA00','@KEIKA01','@KEIKA03']:
             bg=self.background
-            self.scene(scene,line,3,resource='KURO',close=True)
-            self.scene(scene,line,3,resource=bg)
+            effect={'@KEIKA00':3,'@KEIKA01':2,'@KEIKA03':7}[text]
+            self.scene(scene,line,effect,resource='KURO',close=True)
+            self.scene(scene,line,effect,resource='CURRENT',inherit_filter=True)
         elif m := re.fullmatch(r'@MPLAY\(([^,)]+)(?:,\s*(\d+))?\)',text):
             name=m[1].strip();self.emit('music',scene,line,resource=self.music.get(name,name),fade_ms=int(m[2] or 0))
         elif m := re.fullmatch(r'@MFADE\((\d+)\)',text):
             self.emit('music_fade',scene,line,duration_ms=int(m[1]))
         elif m := re.fullmatch(r'@KOE\((\d+),\s*(\d+)\)',text):
             ident=f'{int(m[1]):09d}';self.pending_voice=ident
+            self.last_voice_id=ident
             self.emit('voice',scene,line,clip_id=ident,voice_id=ident,actor_code=int(m[2]))
         elif m := re.fullmatch(r'TIMEWAIT(_KEY)?\((\d+)\)',text):
             self.emit('wait',scene,line,duration_ms=int(m[2]),interruptible=bool(m[1]))
         elif m := re.fullmatch(r'FARCALL\((seen\d+)(?:,\s*(\d+))?\)',text):
-            assert m[1] in ['seen3415','seen4415','seen2415']
-            call=self.emit('call',scene,line,scene_file=m[1])
+            assert m[1] in SCENES
+            entry=int(m[2] or 0)
+            call=self.emit('call',scene,line,scene_file=m[1],**({'entry':entry} if entry else {}))
             if m[1]=='seen3415':self.compile(m[1])  # Keep the released prefix's cursors stable.
-            else:self.calls.append((call,m[1]))
+            else:self.calls.append((call,m[1],entry))
         elif m := re.fullmatch(r'JUMP\((seen\d+)\)',text):
-            if m[1]=='seen0415':
-                self.emit('chapter',scene,line,date='4月15日 · 第二章');self.compile(m[1])
-            elif m[1]=='seen0416':self.ends.append(self.emit('goto',scene,line,target=0,next_scene='seen0416'))
+            if m[1] in ['seen0415','seen0416','seen0417','seen0418']:
+                day=int(m[1][-2:]);chapter=['一','二','三','四','五'][day-14]
+                self.emit('chapter',scene,line,date=f'4月{day}日 · 第{chapter}章');self.compile(m[1])
+            elif m[1]=='seen0419':self.ends.append(self.emit('goto',scene,line,target=0,next_scene='seen0419'))
             else:raise ValueError(text)
         elif text=='RETURN':self.emit('return',scene,line)
         elif text=='CLOSE':self.emit('window',scene,line,show=False)
@@ -216,9 +295,9 @@ class Compiler:
                       reason='Date resource name is resolved by the following calendar call.')
         elif text=='@カレンダー':
             ident=self.calendar_date[-4:]
-            assert ident in ['0414','0415'],ident
-            self.emit('calendar_start',scene,line,id=ident,illustration='SCLAP00' if ident=='0414' else 'SCLAP01',
-                      label='4月14日（周一）' if ident=='0414' else '4月15日（周二）',
+            day=int(ident[-2:]);assert day in range(14,19),ident
+            self.emit('calendar_start',scene,line,id=ident,illustration=f'SCLAP{day-14:02d}',
+                      label=f'4月{day}日（周'+['一','二','三','四','五'][day-14]+'）',
                       background='SCLAB00',date_resource='SCLA'+ident+'_ZH',creates_savepoint=True,
                       macro_source=dict(file='_CL_forCLANNAD.ss',line=600))
             for kind,fields,source_line in [
@@ -237,8 +316,8 @@ class Compiler:
             self.emit('unsupported',scene,line,classification='nonvisual_metadata',command=text,
                       reason='Filter parameters [75,30,20,255,8,64,0] bound to the next background scene.',
                       macro_source=dict(file='_CL_forCLANNAD.inc',line=96))
-        elif text in ['@キャラ色＿夕＿明','@キャラ色＿夕＿暗','@キャラ色＿基本']:
-            self.character_tone={'@キャラ色＿基本':0,'@キャラ色＿夕＿明':3,'@キャラ色＿夕＿暗':4}[text]
+        elif text in ['@キャラ色＿夕＿明','@キャラ色＿夕＿暗','@キャラ色＿基本','@キャラ色＿夕＿暗２','@キャラ色＿夕＿パン屋内','@キャラ色＿夜']:
+            self.character_tone={'@キャラ色＿基本':0,'@キャラ色＿夕＿明':3,'@キャラ色＿夕＿暗':4,'@キャラ色＿夕＿暗２':5,'@キャラ色＿夕＿パン屋内':6,'@キャラ色＿夜':9}[text]
             self.emit('assign',scene,line,variable='@キャラ色',value=dict(literal=self.character_tone))
         elif text in ['@春原連行＿準備','@春原連行＿小揺れ','@春原連行＿引きずり']:
             motion={'@春原連行＿準備':'reset','@春原連行＿小揺れ':'sway','@春原連行＿引きずり':'drag'}[text]
@@ -253,30 +332,40 @@ class Compiler:
     def result(self):
         # Prefix ends exactly at @mes(680); preserve its existing voices and IDs.
         self.compile('seen0414',first=222)
-        for scene in ['seen4415','seen2415']:
+        for scene in [s for s in SCENES if s not in ['seen0414','seen0415','seen3415','seen0416','seen0417','seen0418']]:
             self.functions[scene]=len(self.steps)
-            self.background='BG021B'  # Both calls enter from this classroom.
+            self.background='BG021B' if scene in ['seen4415','seen2415'] else 'CURRENT'
             self.filter_mode,self.pending_filter='none',None
-            self.compile(scene)
-        for call,scene in self.calls:call['target']=self.functions[scene]
+            if scene=='seen6900':self.compile(scene,first=79,last=329)
+            elif scene=='seen0001':
+                from chapter_commands import special_performances
+                special_performances(self)
+            else:self.compile(scene)
+        for call,scene,entry in self.calls:call['target']=self.labels[(scene,f'#Z{entry:02d}')]
         for step in self.ends:step['target']=len(self.steps)
         for step,label in self.fixups:step['target']=self.labels[label]
-        self.score.update(version=2,scope='Complete April 14 and April 15 until JUMP(seen0416), including seen6900, seen3415, seen4415 and seen2415.',
-                          transitions={str(k):v for k,v in self.effects.items() if k in [0,2,3,4,20]})
+        self.score.update(version=2,scope='Complete April 14–18 through JUMP(seen0419), including the called character events and fantasy world 1–2.',
+                          transitions={str(k):v for k,v in self.effects.items() if k in {s['effect_id'] for s in self.steps if s['kind']=='scene'}})
         # Explore actual choices at their gates. Memoize converged VM states;
         # a flat Cartesian product would multiply mutually exclusive menus.
         routes, edges, states, choices_at, choice_targets = {}, {}, {}, {}, {}
         self.timeline_message_links = set()
+        from chapter_flow import live_variables
+        bits,live=live_variables(self.steps)
+        from chapter_combo import apply as apply_combo
         visited=set();completed=0;max_choices=0;executed=0
-        for rap in range(8):
-            work=[dict(flags={'@ラップ回数':rap},pc=0,previous=None,selected=[],bg='KURO',portraits=[],music='BGM26A',pending_choice=None,stack=[])]
+        fixtures=[{'@ラップ回数':rap} for rap in range(8)]
+        fixtures += [dict({'@ラップ回数':0,'@智代コンボパーフェクト':1,'@トゥルーエンドを見た':1,'@春原変形レベル':level}) for level in range(3)]
+        for initial_flags in fixtures:
+            work=[dict(flags=initial_flags.copy(),pc=0,previous=None,selected=[],bg='KURO',prepared=None,portraits=[],music='BGM26A',pending_choice=None,stack=[])]
             while work:
                 state=work.pop()
-                flags,pc,previous,selected,bg,portraits,music,pending_choice,stack=(state[k] for k in ['flags','pc','previous','selected','bg','portraits','music','pending_choice','stack'])
+                flags,pc,previous,selected,bg,prepared,portraits,music,pending_choice,stack=(state[k] for k in ['flags','pc','previous','selected','bg','prepared','portraits','music','pending_choice','stack'])
                 for _ in range(len(self.steps)*2):
                     if pc>=len(self.steps):completed+=1;break
                     if self.steps[pc]['kind'] in ['branch','goto','choice','call','return']:
-                        key=(pc,tuple(sorted(flags.items())),previous,bg,tuple(portraits),music,pending_choice,tuple(stack))
+                        mask=live[pc]
+                        key=(pc,tuple(sorted((k,v) for k,v in flags.items() if bits.get(k,0)&mask)),previous,bg,prepared,tuple(portraits),music,pending_choice,tuple(stack))
                         if key in visited:break
                         visited.add(key)
                     executed+=1
@@ -285,40 +374,48 @@ class Compiler:
                         if not condition(step,flags):pc=step['false_target']
                     elif k=='goto':pc=step['target']
                     elif k=='assign':flags[step['variable']]=evaluate(step['value'],flags)
+                    elif k=='combo':apply_combo(flags,step['action'])
                     elif k=='call' and 'target' in step:stack.append(pc);pc=step['target']
                     elif k=='return' and stack:pc=stack.pop()
-                    elif k=='scene':bg=step['resource'];portraits=step.get('portraits',[])
+                    elif k=='prepare_scene':prepared=step['resource']
+                    elif k=='scene':
+                        bg=step['resource'] if step['resource']!='CURRENT' else prepared or bg
+                        if step.get('update_background'):prepared=bg
+                        portraits=step.get('portraits',[])
                     elif k=='music':music=step['resource']
                     elif k=='choice':
-                        choices_at.setdefault(previous,step['options'])
+                        choices_at.setdefault(previous,{})
+                        choices_at[previous].update({o['text_id']:o for o in step['options']})
                         for chosen in reversed(range(len(step['options']))):
                             f=flags.copy();f[step['variable']]=chosen
-                            work.append(dict(flags=f,pc=pc,previous=previous,selected=selected+[chosen],bg=bg,portraits=portraits.copy(),music=music,pending_choice=(previous,chosen),stack=stack.copy()))
+                            work.append(dict(flags=f,pc=pc,previous=previous,selected=selected+[chosen],bg=bg,prepared=prepared,portraits=portraits.copy(),music=music,pending_choice=(previous,step['options'][chosen]['text_id']),stack=stack.copy()))
                         max_choices=max(max_choices,len(selected)+1)
                         break
                     elif k=='message':
                         id=step['node_id']
-                        routes.setdefault(id,dict(initial_flags={'@ラップ回数':rap},choices=selected.copy()))
+                        routes.setdefault(id,dict(initial_flags=initial_flags.copy(),choices=selected.copy()))
                         states.setdefault(id,dict(background=bg,portraits=portraits.copy(),music=music))
                         if previous:
-                            option_id = choices_at[pending_choice[0]][pending_choice[1]]['text_id'] if pending_choice else None
+                            option_id = pending_choice[1] if pending_choice else None
                             self.timeline_message_links.add((previous,id,option_id))
                         if pending_choice:
                             choice_targets.setdefault(pending_choice,set()).add(id);pending_choice=None
                         if previous:edges.setdefault(previous,set()).add(id)
                         previous=id
                 else:raise AssertionError('Unexpected source loop')
-        assert set(routes)=={n['id'] for n in self.nodes},set(n['id'] for n in self.nodes)-set(routes)
+        from chapter_scope import remove_dormant
+        self.steps,self.nodes,excluded=remove_dormant(self.steps,self.nodes,routes)
+        self.score['steps']=self.steps
         for node in self.nodes:
             state=states[node['id']];node.update(background=state['background'],portraits=state['portraits'])
             node['music_resource']=state['music']
             node['alternatives']=sorted(edges.get(node['id'],()))
             node['next']=node['alternatives'][0] if node['alternatives'] else None
             if node['id'] in choices_at:
-                node['choices']=[dict(text=o['text'],target=sorted(choice_targets[(node['id'],i)])[0])
-                                 for i,o in enumerate(choices_at[node['id']])]
+                node['choices']=[dict(text=o['text'],target=sorted(choice_targets[(node['id'],ident)])[0])
+                                 for ident,o in choices_at[node['id']].items()]
                 node['next']=None
-        self.story.update(id='clannad-april14-and-april15-two-scenes-v5',title='四月十四日 / 四月十五日',
+        self.story.update(id='clannad-april14-and-april15-two-scenes-v5',title='四月十四日—四月十八日',
                           scope=self.score['scope'],nodes=self.nodes)
         routes['chapter1.02520']=dict(initial_flags={'@ラップ回数':1},choices=[0])
         self.score['review_routes']=routes
@@ -337,15 +434,24 @@ class Compiler:
                 assert len(indices)==len(new_indices) or (len(indices)==1 and key[1] in [16,241]),key
                 for ordinal,index in enumerate(indices):
                     cursors[index+1]=new_indices[ordinal if len(indices)==len(new_indices) else -1]+1
-            self.score['compatible_revisions'].append(dict(fingerprint=revision['fingerprint'],cursors=cursors))
+            compatible=dict(fingerprint=revision['fingerprint'],cursors=cursors)
+            # A terminal jump goes to the score's end, which may physically
+            # follow deferred functions. Resume its logical chapter boundary.
+            for step in old['steps']:
+                if step['kind']=='goto' and step.get('next_scene') and step['target']==len(old['steps']):
+                    for index in new_groups[(step['source']['file'],step['source']['line'])]:
+                        if self.steps[index]['kind']=='chapter':compatible['finished_cursor']=index+1
+            self.score['compatible_revisions'].append(compatible)
         self.score['coverage']=dict(message_count=len(self.nodes),event_count=len(self.steps),
                                    by_kind=dict(Counter(s['kind'] for s in self.steps)),
-                                   initial_flag_fixtures=8,explored_states=len(visited),executed_events=executed,completed_paths=completed,
+                                   initial_flag_fixtures=len(fixtures),explored_states=len(visited),executed_events=executed,completed_paths=completed,
                                    maximum_choices_per_path=max_choices,all_messages_reachable=True,unresolved_visual=[],
+                                   excluded_source_messages=excluded,
                                    active_source_lines=self.coverage)
-        self.score['sources'] += [dict(file=s+'.ss',sha256=sha(SOURCE/(s+'.ss'))) for s in SCENES if s!='seen0414']
+        self.score['sources'] += [dict(file=s+'.ss',sha256=sha(SOURCE/(s+'.ss'))) for s in SCENES+['seen9054','seen9071','seen9077'] if s!='seen0414']
         self.score['limitations']=['Bounded compiler for this authored scope, not a general Siglus VM.',
                                   'Native wipe 101 is a deterministic dissolve adaptation; timing and source ID retained.',
+                                  'Comedy rotation, flight and combo graphics are native adaptations of seen0001/seen9071, not asserted original-engine pixel parity.',
                                   'Quake 013 uses source wait/period/amplitudes with a deterministic native offset.']
         return self.story,self.score
 
@@ -401,11 +507,39 @@ def main():
     for i,id in enumerate([3850,3890,3940,3970,4000,4040,4090],1):
         branches.append((f'次日录音反应 · 第{i}种',f'chapter2.{id:05d}'))
     for label,id in branches:entries.append(dict(group=2,label=label,detail='按原版条件重建的检查路径',node_id=id))
+    # Keep the daily navigation compact and put the older branch-only list last.
+    for entry in entries:
+        if entry['group']==2:entry['group']=5
+    metadata=json.loads((BASE/'assets/story/timeline-scenes.json').read_text())
+    for day,first in [(16,'chapter3.13160'),(17,'chapter4.21720'),(18,'chapter5.29550')]:
+        group=day-14
+        entries.append(dict(group=group,label=f'4月{day}日 · 日期标题',detail='完整日期过场，然后继续当天剧情',node_id=first,calendar=f'04{day}'))
+        selected=set()
+        for section in sorted(metadata['scenes'],key=lambda s:0 if 'fantasy' in s['route_tags'] else 1):
+            if section['date']!=f'04{day}':continue
+            ident=section['entry_message']
+            if ident in selected:continue
+            selected.add(ident)
+            entries.append(dict(group=group,label=section['title'],detail=f'4月{day}日 · 场景检查',node_id=ident))
+        for step in score['steps']:
+            if step['kind']!='choice' or step['source']['file'][-5:-3]!=str(day):continue
+            option_ids={o['text_id'] for o in step['options']}
+            links=[r for r in compiler.timeline_message_links if r[2] in option_ids]
+            owners=sorted({r[0] for r in links})
+            for ident in owners:
+                if not ident.startswith(f'chapter{day-13}.') or ident in selected:continue
+                selected.add(ident)
+                entries.append(dict(group=group,label='选择 · '+step['options'][0]['text'][:10],detail=' / '.join(o['text'] for o in step['options'])[:24],node_id=ident))
+            for option in step['options']:
+                targets=sorted({r[1] for r in links if r[2]==option['text_id']})
+                for ident in targets:
+                    if not ident.startswith(f'chapter{day-13}.') or ident in selected:continue
+                    selected.add(ident)
+                    entries.append(dict(group=group,label='选项 · '+option['text'][:10],detail=f'4月{day}日 · 选择后的剧情',node_id=ident))
     ids={n['id'] for n in story['nodes']}
     assert all(e['node_id'] in ids for e in entries),[e for e in entries if e['node_id'] not in ids]
     (BASE/'assets/story/checkpoints.json').write_text(json.dumps(entries,ensure_ascii=False,indent=2)+'\n')
     from export_timeline import build_timeline, write_timeline
-    metadata=json.loads((BASE/'assets/story/timeline-scenes.json').read_text())
     timeline=build_timeline(story,score,metadata,compiler.timeline_message_links)
     write_timeline(timeline)
     print(json.dumps(score['coverage'] | {'active_source_lines':'retained in score'},ensure_ascii=False,indent=2))

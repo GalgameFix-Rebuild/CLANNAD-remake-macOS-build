@@ -2,18 +2,23 @@
 //! Rendering and audio consume this clock; waits never sleep the UI thread.
 use anyhow::{Context, Result, bail, ensure};
 use serde::{Deserialize, Serialize};
-use std::{collections::HashMap, sync::Arc};
+use std::{
+    collections::{HashMap, VecDeque},
+    sync::Arc,
+};
+fn default_true() -> bool {
+    true
+}
+mod effects;
+pub use effects::{Combo, FantasyTitle, Flash, StageEffects};
 
 const SCENE_RESOURCES: &[&str] = &[
     "SIRO", "KURO", "BG300", "BG031", "BG033", "FGNG01A", "FGNG01B", "FGNG01C", "FGNG01D",
     "FGNG01E", "BG011",
 ];
-const MUSIC_RESOURCES: &[&str] = &[
-    "BGM26A", "BGM01", "BGM02A", "BGM05A", "BGM06", "BGM08A", "BGM08B", "BGM08C", "BGM09A",
-    "BGM09B", "BGM10", "BGM10B", "BGM11", "BGM14", "BGM15",
-];
 fn valid_resource(resource: &str) -> bool {
-    SCENE_RESOURCES.contains(&resource.to_ascii_uppercase().as_str())
+    resource == "CURRENT"
+        || SCENE_RESOURCES.contains(&resource.to_ascii_uppercase().as_str())
         || crate::assets::art(resource).is_some()
 }
 fn valid_portrait(resource: &str) -> bool {
@@ -25,10 +30,18 @@ pub struct Value {
     variable: Option<String>,
     literal: Option<i32>,
     #[serde(default)]
+    sum: Vec<Value>,
+    #[serde(default)]
     offset: i32,
 }
 impl Value {
     fn get(&self, flags: &HashMap<String, i32>) -> i32 {
+        if !self.sum.is_empty() {
+            return self
+                .sum
+                .iter()
+                .fold(0_i32, |total, v| total.saturating_add(v.get(flags)));
+        }
         self.variable
             .as_ref()
             .map_or(self.literal.unwrap_or(0), |v| *flags.get(v).unwrap_or(&0))
@@ -50,9 +63,47 @@ struct ReviewRoute {
 pub enum Step {
     Message {
         node_id: String,
+        #[serde(default = "default_true")]
+        wait_for_input: bool,
+    },
+    MessageGate,
+    ClearMessage,
+    Sound {
+        resource: String,
+        channel: usize,
+    },
+    Combo {
+        action: String,
+        text: String,
+        resource: Option<String>,
+    },
+    Flash {
+        color: [u8; 3],
+        duration_ms: u64,
+    },
+    FantasyPhase {
+        phase: String,
+    },
+    FantasyTitle {
+        number: u32,
+        white_out: bool,
+    },
+    VoiceWait {
+        duration_ms: u64,
+    },
+    PrepareScene {
+        resource: String,
+        filter_mode: String,
+    },
+    SceneWindow {
+        close_window: bool,
     },
     Scene {
         resource: String,
+        #[serde(default)]
+        inherit_filter: bool,
+        #[serde(default)]
+        update_background: bool,
         #[serde(default)]
         portraits: Vec<String>,
         duration_ms: u64,
@@ -158,6 +209,8 @@ struct Score {
 struct CompatibleRevision {
     fingerprint: String,
     cursors: Vec<usize>,
+    #[serde(default)]
+    finished_cursor: Option<usize>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -345,6 +398,8 @@ impl MusicState {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct State {
+    #[serde(default)]
+    pub effects: StageEffects,
     pub resource: String,
     #[serde(default)]
     pub portraits: Vec<String>,
@@ -374,6 +429,7 @@ pub struct State {
 impl Default for State {
     fn default() -> Self {
         Self {
+            effects: StageEffects::default(),
             resource: "KURO".into(),
             portraits: Vec::new(),
             flags: HashMap::new(),
@@ -414,6 +470,40 @@ pub struct Shake {
 impl Shake {
     pub fn offset(&self, now: u64) -> [f32; 2] {
         let t = now.saturating_sub(self.started_ms);
+        // Gameexe.ini SHAKE.003/.006/.007/.008, held frame durations in ms.
+        let frames: &[(f32, f32, u64)] = match self.pattern {
+            3 => &[
+                (0., 10., 32),
+                (0., -10., 32),
+                (0., 10., 32),
+                (0., -10., 24),
+                (0., 10., 16),
+            ],
+            6 => &[(0., -10., 80), (0., 10., 80)],
+            7 => &[
+                (0., 160., 80),
+                (0., -80., 80),
+                (0., 40., 80),
+                (0., -20., 80),
+                (0., 10., 80),
+                (0., -5., 80),
+                (0., 2., 80),
+                (0., -1., 80),
+                (0., 1., 80),
+            ],
+            8 => &[(0., 5., 64), (0., 0., 16)],
+            _ => &[],
+        };
+        if !frames.is_empty() {
+            let mut elapsed = 0;
+            for &(x, y, duration) in frames {
+                elapsed += duration;
+                if t < elapsed {
+                    return [x, y];
+                }
+            }
+            return [0., 0.];
+        }
         match self.pattern {
             2 => {
                 let x = if t < 32 {
@@ -500,11 +590,14 @@ pub enum Cue {
     Message(String),
     Music(String),
     Voice(String),
+    Sound { resource: String, channel: usize },
     End,
 }
 
 #[derive(Clone)]
 pub struct Director {
+    seek_target: Option<String>,
+    message_snapshots: VecDeque<(String, PlaybackSnapshot)>,
     score: Arc<Score>,
     fingerprint: String,
     cursor: usize,
@@ -545,8 +638,19 @@ impl Director {
                     motion,
                     duration_ms,
                 } => ensure!(
-                    ["reset", "sway", "drag", "rotate"].contains(&motion.as_str())
-                        && *duration_ms <= 2000,
+                    [
+                        "reset",
+                        "sway",
+                        "drag",
+                        "rotate",
+                        "dropkick",
+                        "lower",
+                        "giant_swing",
+                        "fly",
+                        "bounce"
+                    ]
+                    .contains(&motion.as_str())
+                        && *duration_ms <= 3000,
                     "人物移动指令无效"
                 ),
                 Step::Scene { filter_mode, .. } => ensure!(
@@ -557,7 +661,10 @@ impl Director {
                     ensure!((2..=6).contains(&options.len()), "选择项数量无效")
                 }
                 Step::Shake { pattern } => {
-                    ensure!([0, 1, 2, 4, 13].contains(pattern), "震动模式未绑定")
+                    ensure!(
+                        [0, 1, 2, 3, 4, 6, 7, 8, 13].contains(pattern),
+                        "震动模式未绑定"
+                    )
                 }
                 Step::CalendarPhase { phase } => ensure!(
                     ["background", "parts"].contains(&phase.as_str()),
@@ -570,6 +677,8 @@ impl Director {
             (h ^ b as u64).wrapping_mul(0x100000001b3)
         });
         Ok(Self {
+            seek_target: None,
+            message_snapshots: VecDeque::new(),
             score: Arc::new(score),
             fingerprint: format!("{hash:016x}"),
             cursor: 0,
@@ -592,7 +701,7 @@ impl Director {
             .steps
             .iter()
             .filter_map(|s| match s {
-                Step::Message { node_id } => Some(node_id),
+                Step::Message { node_id, .. } => Some(node_id),
                 _ => None,
             })
             .collect();
@@ -603,7 +712,10 @@ impl Director {
         for step in &self.score.steps {
             match step {
                 Step::Music { resource, .. } => {
-                    ensure!(MUSIC_RESOURCES.contains(&resource.as_str()), "未绑定的配乐")
+                    ensure!(
+                        crate::assets::music_bytes(resource).is_some(),
+                        "未绑定的配乐"
+                    )
                 }
                 Step::Scene {
                     resource,
@@ -623,7 +735,7 @@ impl Director {
                     id, illustration, ..
                 } => {
                     ensure!(
-                        ["0414", "0415"].contains(&id.as_str())
+                        ["0414", "0415", "0416", "0417", "0418"].contains(&id.as_str())
                             && crate::assets::art(illustration).is_some(),
                         "日期图片未绑定"
                     );
@@ -638,6 +750,8 @@ impl Director {
     }
 
     pub fn reset(&mut self) -> Vec<Cue> {
+        self.message_snapshots.clear();
+        self.seek_target = None;
         self.cursor = 0;
         self.now_ms = 0;
         self.state = State::default();
@@ -678,21 +792,81 @@ impl Director {
             let step = self.score.steps[self.cursor].clone();
             self.cursor += 1;
             match step {
-                Step::Message { node_id } => {
+                Step::PrepareScene {
+                    resource,
+                    filter_mode,
+                } => {
+                    self.state.effects.background_name = Some(resource);
+                    self.state.effects.background_filter = filter_mode;
+                    self.state.effects.background_changed = true;
+                    self.state.effects.background_close_window = true;
+                }
+                Step::SceneWindow { close_window } => {
+                    self.state.effects.background_close_window = close_window
+                }
+                Step::Message {
+                    node_id,
+                    wait_for_input,
+                } => {
                     self.show_window(true);
+                    self.state.effects.message_clear = false;
+                    self.state.effects.message_instant = !wait_for_input;
                     self.state.message = Some(node_id.clone());
                     self.state.message_started_ms = self.now_ms;
-                    self.gate = Gate::Message;
+                    if wait_for_input || self.seek_target.as_ref() == Some(&node_id) {
+                        self.gate = Gate::Message;
+                    }
+                    if self.seek_target.is_none() || self.seek_target.as_ref() == Some(&node_id) {
+                        let mut bookmark = self.snapshot();
+                        bookmark.gate = Gate::Message;
+                        self.message_snapshots
+                            .push_back((node_id.clone(), bookmark));
+                        if self.message_snapshots.len() > 8 {
+                            self.message_snapshots.pop_front();
+                        }
+                    }
                     cues.push(Cue::Message(node_id));
                 }
                 Step::Scene {
                     resource,
+                    inherit_filter,
+                    update_background,
                     portraits,
                     duration_ms,
                     interruptible,
                     close_window,
                     filter_mode,
                 } => {
+                    let pending = resource == "CURRENT" && self.state.effects.background_changed;
+                    let resource = if resource == "CURRENT" {
+                        self.state
+                            .effects
+                            .background_name
+                            .clone()
+                            .unwrap_or_else(|| self.state.resource.clone())
+                    } else {
+                        resource
+                    };
+                    let filter_mode = if inherit_filter {
+                        if self.state.effects.background_name.is_some() {
+                            self.state.effects.background_filter.clone()
+                        } else {
+                            self.state.filter_mode.clone()
+                        }
+                    } else {
+                        filter_mode
+                    };
+                    let close_window =
+                        close_window || (pending && self.state.effects.background_close_window);
+                    if pending {
+                        self.state.effects.background_changed = false;
+                    }
+                    if update_background {
+                        self.state.effects.background_name = Some(resource.clone());
+                        self.state.effects.background_filter = filter_mode.clone();
+                    }
+
+                    self.state.effects.fantasy_title = None;
                     let duration_ms = self.visual_duration(duration_ms, self.no_transitions);
                     let close_ms = if close_window && self.state.window.shown {
                         self.show_window(false);
@@ -747,7 +921,10 @@ impl Director {
                     self.state.music.fade_duration_ms = duration_ms;
                     // Asynchronous, matching bgm.stop(time). A following wait owns blocking.
                 }
-                Step::Voice { clip_id } => cues.push(Cue::Voice(clip_id)),
+                Step::Voice { clip_id } => {
+                    self.state.effects.voice_started_ms = self.now_ms;
+                    cues.push(Cue::Voice(clip_id));
+                }
                 Step::CalendarStart {
                     id,
                     label,
@@ -887,6 +1064,60 @@ impl Director {
                         })
                     };
                 }
+                Step::MessageGate => {
+                    if self.state.message.is_some() {
+                        self.gate = Gate::Message;
+                    }
+                }
+                Step::ClearMessage => self.state.effects.message_clear = true,
+                Step::Sound { resource, channel } => cues.push(Cue::Sound { resource, channel }),
+                Step::Combo {
+                    action,
+                    text,
+                    resource,
+                } => self.state.effects.combo.apply(
+                    &action,
+                    text,
+                    resource,
+                    self.now_ms,
+                    &mut self.state.flags,
+                ),
+                Step::Flash { color, duration_ms } => {
+                    self.state.effects.flash = Some(Flash {
+                        color,
+                        duration_ms,
+                        started_ms: self.now_ms,
+                    })
+                }
+                Step::FantasyTitle { number, white_out } => {
+                    self.show_window(false);
+                    self.state.effects.fantasy_title = Some(FantasyTitle {
+                        number,
+                        white_out,
+                        started_ms: self.now_ms,
+                        background_started_ms: None,
+                        text_started_ms: None,
+                        white_started_ms: None,
+                    });
+                }
+                Step::FantasyPhase { phase } => {
+                    if let Some(title) = &mut self.state.effects.fantasy_title {
+                        match phase.as_str() {
+                            "background" => title.background_started_ms = Some(self.now_ms),
+                            "text" => title.text_started_ms = Some(self.now_ms),
+                            "white" => title.white_started_ms = Some(self.now_ms),
+                            _ => {}
+                        }
+                    }
+                }
+                Step::VoiceWait { duration_ms } => {
+                    let end = self
+                        .state
+                        .effects
+                        .voice_started_ms
+                        .saturating_add(duration_ms);
+                    self.wait(end.saturating_sub(self.now_ms), true, Barrier::Wait);
+                }
                 Step::Assign { variable, value } => {
                     let v = value.get(&self.state.flags);
                     self.state.flags.insert(variable, v);
@@ -926,6 +1157,17 @@ impl Director {
     pub fn tick(&mut self, delta_ms: u64) -> Vec<Cue> {
         let target = self.now_ms.saturating_add(delta_ms);
         let mut cues = Vec::new();
+        if let Some(motion) = &self.state.portrait_motion {
+            if motion.motion == "giant_swing"
+                && target.saturating_sub(motion.started_ms) / 800
+                    > self.now_ms.saturating_sub(motion.started_ms) / 800
+            {
+                cues.push(Cue::Sound {
+                    resource: "SWING".into(),
+                    channel: 0,
+                });
+            }
+        }
         loop {
             match self.gate {
                 Gate::Ready => cues.extend(self.pump()),
@@ -1013,25 +1255,41 @@ impl Director {
         self.cursor
     }
 
+    /// Entry state for a message emitted during the last frame, including
+    /// automatic lines that were followed immediately by another action.
+    pub fn take_message_snapshot(&mut self, id: &str) -> Option<PlaybackSnapshot> {
+        let index = self
+            .message_snapshots
+            .iter()
+            .position(|(node, _)| node == id)?;
+        self.message_snapshots
+            .remove(index)
+            .map(|(_, snapshot)| snapshot)
+    }
+
     /// Rebuild a shot's canonical entry by replaying preceding effects without audio side effects.
     pub fn seek(&mut self, id: &str) -> Result<()> {
         self.seek_entry(id, None)
     }
 
     pub fn seek_calendar(&mut self, id: &str) -> Result<()> {
-        let node = match id {
-            "0414" => "chapter1.00700",
-            "0415" => "chapter2.03030",
-            _ => bail!("未知日期过场"),
-        };
-        ensure!(
-            self.score
-                .steps
-                .iter()
-                .any(|s| matches!(s,Step::CalendarStart{id:date,..} if date==id)),
-            "缺少日期过场"
-        );
-        self.seek_entry(node, Some(id))
+        let index = self
+            .score
+            .steps
+            .iter()
+            .position(|s| matches!(s,Step::CalendarStart{id:date,..} if date==id))
+            .context("缺少日期过场")?;
+        let node = self.score.steps[index..]
+            .iter()
+            .find_map(|s| {
+                if let Step::Message { node_id, .. } = s {
+                    Some(node_id.clone())
+                } else {
+                    None
+                }
+            })
+            .context("日期过场之后没有剧情")?;
+        self.seek_entry(&node, Some(id))
     }
 
     fn seek_entry(&mut self, id: &str, calendar: Option<&str>) -> Result<()> {
@@ -1039,10 +1297,12 @@ impl Director {
             self.score
                 .steps
                 .iter()
-                .any(|s| matches!(s, Step::Message { node_id } if node_id == id)),
+                .any(|s| matches!(s, Step::Message { node_id, .. } if node_id == id)),
             "演出时间轴中没有该台词：{id}"
         );
         let route = self.score.review_routes.get(id).cloned();
+        self.message_snapshots.clear();
+        self.seek_target = Some(id.to_string());
         self.cursor = 0;
         self.now_ms = 0;
         self.state = State::default();
@@ -1054,10 +1314,12 @@ impl Director {
         let mut choices = route.map(|r| r.choices).unwrap_or_default().into_iter();
         for _ in 0..=self.score.steps.len() * 2 {
             if calendar.is_some_and(|id| self.state.calendar.as_ref().is_some_and(|c| c.id == id)) {
+                self.seek_target = None;
                 return Ok(());
             }
             if calendar.is_none() && self.is_message() && self.state.message.as_deref() == Some(id)
             {
+                self.seek_target = None;
                 return Ok(());
             }
             match self.gate {
@@ -1099,10 +1361,14 @@ impl Director {
                 .iter()
                 .find(|r| r.fingerprint == saved.fingerprint)
                 .context("存档的演出时间轴版本不同")?;
-            saved.cursor = *revision
-                .cursors
-                .get(saved.cursor)
-                .context("旧存档演出位置超出范围")?;
+            saved.cursor = if saved.gate == Gate::Finished && revision.finished_cursor.is_some() {
+                revision.finished_cursor.unwrap()
+            } else {
+                *revision
+                    .cursors
+                    .get(saved.cursor)
+                    .context("旧存档演出位置超出范围")?
+            };
             for cursor in &mut saved.state.return_stack {
                 *cursor = *revision
                     .cursors
@@ -1111,6 +1377,11 @@ impl Director {
             }
             // A formerly finished April-15 prefix now continues into the day.
             if saved.gate == Gate::Finished && saved.cursor < self.score.steps.len() {
+                if let Some(Step::Chapter { date }) =
+                    self.score.steps.get(saved.cursor.saturating_sub(1))
+                {
+                    saved.state.date = date.clone();
+                }
                 saved.gate = Gate::Ready;
             }
             saved.fingerprint = self.fingerprint.clone();
@@ -1163,7 +1434,7 @@ impl Director {
                 .music
                 .resource
                 .as_ref()
-                .is_none_or(|r| MUSIC_RESOURCES.contains(&r.as_str())),
+                .is_none_or(|r| crate::assets::music_bytes(r).is_some()),
             "存档中的配乐资源无效"
         );
         if let Gate::Time { until_ms, .. } = saved.gate {
@@ -1181,7 +1452,7 @@ impl Director {
             "演出位置超出范围"
         );
         let initial_node = self.score.steps.iter().find_map(|s| match s {
-            Step::Message { node_id } => Some(node_id.as_str()),
+            Step::Message { node_id, .. } => Some(node_id.as_str()),
             _ => None,
         });
         ensure!(
@@ -1195,7 +1466,8 @@ impl Director {
         );
         if saved.gate == Gate::Message {
             ensure!(
-                matches!(&self.score.steps[saved.cursor-1], Step::Message { node_id } if node_id == node),
+                matches!(&self.score.steps[saved.cursor-1], Step::Message { node_id, .. } if node_id == node)
+                    || matches!(&self.score.steps[saved.cursor - 1], Step::MessageGate),
                 "演出阻塞位置无效"
             );
         }
@@ -1238,13 +1510,19 @@ impl Director {
             "延时表情状态无效"
         );
         ensure!(
-            saved
-                .state
-                .portrait_motion
-                .as_ref()
-                .is_none_or(|m| ["sway", "drag", "rotate"].contains(&m.motion.as_str())
-                    && m.started_ms <= saved.now_ms
-                    && m.duration_ms <= 2000),
+            saved.state.portrait_motion.as_ref().is_none_or(|m| [
+                "sway",
+                "drag",
+                "rotate",
+                "dropkick",
+                "lower",
+                "giant_swing",
+                "fly",
+                "bounce"
+            ]
+            .contains(&m.motion.as_str())
+                && m.started_ms <= saved.now_ms
+                && m.duration_ms <= 3000),
             "人物移动状态无效"
         );
         ensure!(
@@ -1252,7 +1530,8 @@ impl Director {
                 .state
                 .shake
                 .as_ref()
-                .is_none_or(|s| [1, 2, 4, 13].contains(&s.pattern) && s.started_ms <= saved.now_ms),
+                .is_none_or(|s| [1, 2, 3, 4, 6, 7, 8, 13].contains(&s.pattern)
+                    && s.started_ms <= saved.now_ms),
             "震动状态无效"
         );
         ensure!(
@@ -1274,6 +1553,8 @@ impl Director {
     pub fn restore(&mut self, saved: PlaybackSnapshot, node: &str) -> Result<()> {
         let saved = self.upgrade_snapshot(saved)?;
         self.validate_snapshot(&saved, node)?;
+        self.message_snapshots.clear();
+        self.seek_target = None;
         self.cursor = saved.cursor;
         self.now_ms = saved.now_ms;
         self.state = saved.state;
@@ -1631,51 +1912,55 @@ mod tests {
     }
 
     #[test]
-    fn chapter_control_flow_covers_both_complete_days_and_all_original_paths() {
-        use std::collections::HashSet;
-        let mut d = Director::embedded().unwrap();
+    fn chapter_control_flow_covers_five_days_and_all_exported_paths() {
+        use std::collections::{BTreeMap, HashSet};
+        let base = Director::embedded().unwrap();
         let story =
             crate::story::Engine::parse(include_str!("../assets/story/opening.json")).unwrap();
         let ids: Vec<_> = story.story.nodes.iter().map(|n| n.id.clone()).collect();
-        d.validate_nodes(&ids).unwrap();
+        base.validate_nodes(&ids).unwrap();
+        let mut routes = BTreeMap::new();
+        for route in base.score.review_routes.values() {
+            let mut flags: Vec<_> = route
+                .initial_flags
+                .iter()
+                .map(|(k, v)| (k.clone(), *v))
+                .collect();
+            flags.sort();
+            routes.insert((flags, route.choices.clone()), route.clone());
+        }
         let mut seen = HashSet::new();
-        for rap in 0..8 {
-            for mask in 0..2048 {
-                d.cursor = 0;
-                d.now_ms = 0;
-                d.state = State::default();
-                d.gate = Gate::Ready;
-                d.state.flags.insert("@ラップ回数".into(), rap);
-                d.pump();
-                let mut choice = 0;
-                for _ in 0..10000 {
-                    match d.gate {
-                        Gate::Message => {
-                            seen.insert(d.state.message.clone().unwrap());
-                            d.advance();
-                        }
-                        Gate::Time { until_ms, .. } => {
-                            d.tick(until_ms - d.now_ms);
-                        }
-                        Gate::Choice => {
-                            d.choose((mask >> choice) & 1).unwrap();
-                            choice += 1;
-                        }
-                        Gate::Ready => {
-                            d.pump();
-                        }
-                        Gate::Finished => break,
+        for route in routes.values() {
+            let mut d = base.clone();
+            d.state.flags = route.initial_flags.clone();
+            let mut choices = route.choices.iter().copied();
+            let mut cues = d.pump();
+            for _ in 0..30000 {
+                for cue in cues {
+                    if let Cue::Message(id) = cue {
+                        seen.insert(id);
                     }
                 }
-                assert_eq!(d.gate, Gate::Finished);
-                assert!(d.state.date.contains("4月15日"));
-                assert_eq!(d.state.flags.get("@日付曜日"), Some(&2));
-                assert_eq!(d.state.flags.get("@日付表示"), Some(&0));
-                assert_eq!(
-                    d.state.flags.get("@オリジナルラップを歌った"),
-                    if mask & 1 == 0 { Some(&1) } else { None }
-                );
+                cues = match d.gate {
+                    Gate::Message => d.advance(),
+                    Gate::Time { until_ms, .. } => d.tick(until_ms - d.now_ms),
+                    Gate::Choice => d.choose(choices.next().unwrap_or(0)).unwrap(),
+                    Gate::Ready => d.pump(),
+                    Gate::Finished => break,
+                };
             }
+            assert_eq!(d.gate, Gate::Finished);
+            assert!(d.state.date.contains("4月18日"));
+            assert_eq!(d.state.flags.get("@日付曜日"), Some(&5));
+            assert_eq!(d.state.flags.get("@日付表示"), Some(&1));
+            assert_eq!(
+                d.state.flags.get("@オリジナルラップを歌った"),
+                if route.choices.first().copied().unwrap_or(0) == 0 {
+                    Some(&1)
+                } else {
+                    None
+                }
+            );
         }
         assert_eq!(seen, ids.into_iter().collect());
     }
@@ -1778,7 +2063,7 @@ mod tests {
             .iter()
             .rev()
             .find_map(|s| {
-                if let Step::Message { node_id } = s {
+                if let Step::Message { node_id, .. } = s {
                     Some(node_id.clone())
                 } else {
                     None
@@ -1804,14 +2089,15 @@ mod tests {
 
     #[test]
     fn every_review_route_reconstructs_and_snapshot_restores_complete_stage() {
-        let mut d = Director::embedded().unwrap();
+        let base = Director::embedded().unwrap();
+        let mut d = base.clone();
         let ids: Vec<_> = d.score.review_routes.keys().cloned().collect();
-        assert_eq!(ids.len(), 1686);
+        assert_eq!(ids.len(), 8698);
         for id in ids {
             d.seek(&id).unwrap();
             assert_eq!(d.state.message.as_deref(), Some(id.as_str()));
             let saved = d.snapshot();
-            let mut restored = Director::embedded().unwrap();
+            let mut restored = base.clone();
             restored.restore(saved.clone(), &id).unwrap();
             assert_eq!(restored.snapshot(), saved);
         }
@@ -1959,3 +2245,6 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+mod tests_april;

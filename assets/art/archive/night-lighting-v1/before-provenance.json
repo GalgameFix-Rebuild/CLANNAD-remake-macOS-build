@@ -1,0 +1,18 @@
+{
+  "resource": "BG010N1",
+  "prompt": "Production asset for the existing CLANNAD remake. Image 1 is the EXACT ORIGINAL scene/pose/expression/clothes reference. Image 2 is the APPROVED remake style and continuity reference. Paint a fresh image, preserve original story content and character identity; do not redesign. No UI, dialogue, captions, text, logos, watermark, montage, panels or extra people. Opaque 16:9 landscape, target 1672x941 or larger. Match original camera, architecture, perspective, objects, exact people if present, and TIME OF DAY. Extend sideways naturally, no stretching. Use image 2 to keep the same location when it is the same place; otherwise only transfer painting style. 沿用项目已批准的画风，提升构图清晰度、细节完成度和自然光影层次。严格符合原场景的时间、天气、空间、物理光线和剧情气氛，不做梦幻化处理，不额外添加樱花、花瓣、散景光斑或柔光滤镜。人物头发和眼睛更加细致，但严格保留原角色的脸型、眼睛比例、发型、服装与年龄，不能改成另一个人。视觉冲击来自准确的明暗、线条与构图，而非夸张发光或饱和度。",
+  "reference": "reference/original/images/BG010N1/BG010N1.png",
+  "references": [
+    "reference/original/images/BG010N1/BG010N1.png",
+    "assets/art/chapter-one/BG010Y.png"
+  ],
+  "alpha": false,
+  "output": "assets/art/april16-18/BG010N1.png",
+  "generator": "built-in image_gen",
+  "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-bfa7e40f-b684-4fd9-a859-5077b74dbda9.png",
+  "size": [
+    1672,
+    941
+  ],
+  "sha256": "8ad037f83f1fe966527d7421f441b99a1822a64c902dbac8d0bcb96687cfe86e"
+}

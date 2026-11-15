@@ -27,6 +27,9 @@ def route_events(score, route, target):
         elif kind=='call' and 'target' in step:stack.append(pc);pc=step['target']
         elif kind=='return' and stack:pc=stack.pop()
         elif kind=='assign':flags[step['variable']]=evaluate(step['value'],flags)
+        elif kind=='combo':
+            from chapter_combo import apply
+            apply(flags,step['action'])
         elif kind=='choice':
             selected=next(choices);flags[step['variable']]=selected
             yield choice_id(step), option_id(step['source']['file'].removesuffix('.ss'),step['options'][selected]['text_id'])
@@ -44,9 +47,9 @@ class TimelineTests(unittest.TestCase):
     def test_catalog_contains_only_navigation_points_and_all_choices(self):
         timeline=self.timeline
         self.assertEqual({n['kind'] for n in timeline['nodes']},{'scene','choice'})
-        self.assertEqual(sum(n['kind']=='choice' for n in timeline['nodes']),12)
-        self.assertEqual(sum(len(n.get('options',[])) for n in timeline['nodes']),24)
-        self.assertLess(len(json_text(timeline).encode()),100_000)
+        self.assertEqual(sum(n['kind']=='choice' for n in timeline['nodes']),56)
+        self.assertEqual(sum(len(n.get('options',[])) for n in timeline['nodes']),116)
+        self.assertLess(len(json_text(timeline).encode()),300_000)
         for node in timeline['nodes']:
             self.assertNotIn('operations',node)
             self.assertNotIn('condition',node)
@@ -73,11 +76,12 @@ class TimelineTests(unittest.TestCase):
         links=self.timeline['links']
         entry=next(n['id'] for n in nodes.values() if n['entry_message']=='chapter2.kotomi.03000010')
         calls=[l for l in links if l['target']==entry and 'option_id' in l]
-        self.assertEqual(len(calls),2)
+        self.assertEqual(len(calls),3)
         self.assertNotEqual(calls[0]['source'],calls[1]['source'])
         leave=next(n['id'] for n in nodes.values() if n['entry_message']=='chapter2.kotomi.03002000')
         targets={nodes[l['target']]['entry_message'] for l in links if l['source']==leave}
-        self.assertEqual(targets,{'chapter2.04890','chapter2.06400'})
+        self.assertTrue({'chapter2.04890','chapter2.06400'} <= targets)
+        self.assertTrue(any(t.startswith('chapter3.') for t in targets))
 
     def test_ids_and_links_survive_line_and_program_counter_changes(self):
         story,score=copy.deepcopy(self.story),copy.deepcopy(self.score)

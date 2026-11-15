@@ -25,7 +25,14 @@ def main():
                 # Original sprites have identical pose-family framing. Generated
                 # variants differ in canvas padding; normalize only the GPU quad.
                 top=32 if ident.startswith(('CGSH','CGMS')) else 72 if ident.startswith('CGRY') else 82 if ident.startswith('CGNG1') else 55
-                layouts.append('\t'.join(map(str,[ident,*bounds,top])))
+                bottom=720
+                if '/april16-18/' in row['output']:
+                    with Image.open(BASE/row['reference']) as original:
+                        source_bounds=original.getchannel('A').point(lambda value:255 if value>=128 else 0).getbbox()
+                    assert source_bounds
+                    top=source_bounds[1]*.75;bottom=source_bounds[3]*.75
+                    row['source_opaque_bounds']=list(source_bounds)
+                layouts.append('\t'.join(map(str,[ident,*bounds,top,bottom])))
                 row['opaque_bounds']=list(bounds)
                 master='CGSH10B' if ident.startswith('CGSH') else 'CGRY15' if ident.startswith('CGRY') else 'CGNG30'
                 folder='chapter-one' if ident.startswith('CGSH') else 'chapter-two'
@@ -33,7 +40,8 @@ def main():
                     row['references']=([f'assets/art/{folder}/{master}.png'] if ident!=master else [])+[row['reference']]
                     if ident=='CGNG30':row['references'].insert(0,'assets/art/opening-v3/nagisa-d.png')
             else:
-                assert image.width/image.height>1.77 and image.width/image.height<1.79
+                if ident.startswith('SCLAP'):assert .4<image.width/image.height<.6
+                else:assert image.width/image.height>1.77 and image.width/image.height<1.79
                 row.setdefault('references',[row['reference']])
     (BASE/'assets/art/chapter-layout.tsv').write_text('\n'.join(layouts)+'\n')
     (BASE/'assets/art/chapter-provenance.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')

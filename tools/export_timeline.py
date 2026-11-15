@@ -74,7 +74,7 @@ def build_timeline(story, score, metadata, message_links):
     for step in score['steps']:
         if step['kind'] == 'choice':
             for option in step['options']:
-                menus[(step['source']['file'].removesuffix('.ss'), option['text_id'])] = step
+                menus[option['text_id']] = step
     nodes, entry_nodes = {}, {}
     for message in story['nodes']:
         if message['id'] not in entries: continue
@@ -86,6 +86,7 @@ def build_timeline(story, score, metadata, message_links):
             title += ' · ' + message['text'][:20] + ('…' if len(message['text']) > 20 else '')
         nodes[ident] = dict(id=ident, kind='scene', title=title, date=scene['date'],
                             section_id=scene['id'], entry_message=message['id'], route_tags=scene['route_tags'])
+        if 'dates' in scene:nodes[ident]['dates']=scene['dates']
         entry_nodes[message['id']] = ident
     links = set()
     for entry, source_node in entry_nodes.items():
@@ -96,16 +97,19 @@ def build_timeline(story, score, metadata, message_links):
             visited.add(current)
             for target, selected in outgoing[current]:
                 if selected is not None:
-                    script = messages[current]['source']['scene']
-                    menu = menus[(script, selected)]
+                    menu = menus[selected]
+                    script = menu['source']['file'].removesuffix('.ss')
                     ident = choice_id(menu)
                     section = sections[membership[current]]
                     if ident not in nodes:
                         nodes[ident] = dict(id=ident, kind='choice', title=messages[current]['text'],
                             date=section['date'], entry_message=current,
                             options=[dict(id=option_id(script, o['text_id']), text=o['text']) for o in menu['options']])
+                        if 'dates' in section:nodes[ident]['dates']=section['dates']
                     else:
-                        assert nodes[ident]['entry_message'] == current
+                        if nodes[ident]['entry_message'] != current:
+                            owners=nodes[ident].setdefault('entry_messages',[nodes[ident]['entry_message']])
+                            if current not in owners:owners.append(current);owners.sort()
                     links.add((source_node, ident, None))
                     links.add((ident, entry_nodes[target], option_id(script, selected)))
                 elif target in entries:
@@ -133,6 +137,8 @@ def validate_timeline(timeline, story, score, metadata):
     for node in nodes.values():
         assert node['kind'] in ['scene', 'choice'] and node['entry_message'] in messages
         if node['kind'] == 'choice':
+            assert set(node.get('entry_messages',[node['entry_message']])) <= messages
+            assert node['entry_message'] in node.get('entry_messages',[node['entry_message']])
             menu = menus[node['id']]
             script = menu['source']['file'].removesuffix('.ss')
             assert node['options'] == [dict(id=option_id(script, o['text_id']),text=o['text']) for o in menu['options']]

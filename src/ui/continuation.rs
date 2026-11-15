@@ -60,11 +60,18 @@ impl Ui {
             17.,
             MUTED,
         );
-        for (i, label) in ["第一章 · 4月14日", "第二章 · 4月15日", "分支检查"]
-            .iter()
-            .enumerate()
+        for (i, label) in [
+            "4月14日",
+            "4月15日",
+            "4月16日",
+            "4月17日",
+            "4月18日",
+            "4/14—15 分支",
+        ]
+        .iter()
+        .enumerate()
         {
-            let rect = [110. + i as f32 * 350., 235., 330., 41.];
+            let rect = [110. + i as f32 * 175., 235., 166., 41.];
             if self.review_group == i {
                 f.rect(rect, [0.72, 0.80, 0.82, 0.35]);
             }
@@ -101,11 +108,12 @@ impl Ui {
                 f.rect([x + 8., y + 8., 112., 63.], [1., 1., 1., 1.]);
                 f.text(
                     format!("calendar_thumbnail{i}"),
-                    if entry.calendar.as_deref() == Some("0414") {
-                        "4 / 14"
-                    } else {
-                        "4 / 15"
-                    },
+                    format!(
+                        "4 / {}",
+                        entry.calendar.as_deref().unwrap_or("0414")[2..]
+                            .parse::<u32>()
+                            .unwrap_or(14)
+                    ),
                     [x + 24., y + 24., 96., 36.],
                     22.,
                     MUTED,
@@ -188,7 +196,7 @@ mod tests {
         let (mut ui, _) = ui("navigation");
         ui.perform(Action::Open(View::Continue));
         assert!(ui.title_background());
-        for group in 0..3 {
+        for group in 0..=CHECKPOINTS.iter().map(|c| c.group).max().unwrap() {
             ui.perform(Action::ReviewGroup(group));
             let mut shown = 0;
             for _ in 0..ui.review_page_count() {
@@ -253,7 +261,13 @@ mod tests {
     #[test]
     fn calendar_entries_render_dates_restore_mid_animation_and_keep_previous_progress() {
         let (mut ui, p) = ui("calendar");
-        for (id, label) in [("0414", "4月14日（周一）"), ("0415", "4月15日（周二）")] {
+        for (id, label) in [
+            ("0414", "4月14日（周一）"),
+            ("0415", "4月15日（周二）"),
+            ("0416", "4月16日（周三）"),
+            ("0417", "4月17日（周四）"),
+            ("0418", "4月18日（周五）"),
+        ] {
             ui.perform(Action::Calendar(id.into()));
             let cues = ui.director.tick(2400);
             ui.apply_cues(cues);
@@ -322,7 +336,7 @@ mod tests {
         use clannad_remake::direction::Gate;
         let (mut ui, p) = ui("whole-route-save");
         ui.perform(Action::Start(false));
-        for _ in 0..2000 {
+        for _ in 0..20000 {
             if ui.view == View::End {
                 break;
             }

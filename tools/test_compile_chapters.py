@@ -1,25 +1,32 @@
 import itertools
 import json
 import unittest
-from compile_chapters import Compiler, BASE, condition, evaluate, tokens
+from compile_chapters import Compiler, SCENES, BASE, condition, evaluate, tokens
 
 class ChapterCompilerTests(unittest.TestCase):
     @classmethod
-    def setUpClass(cls): cls.story,cls.score=Compiler().result()
+    def setUpClass(cls):
+        cls.compiler=Compiler();cls.story,cls.score=cls.compiler.result()
 
     def test_complete_source_messages_and_exact_localization(self):
-        expected=[]
         import re
-        for s,first,last in [('seen0414',222,99999),('seen0415',1,99999),('seen3415',1,99999),('seen4415',1,99999),('seen2415',1,99999)]:
-            expected += [(s,int(m[1])) for _,t in tokens(s,first,last)
-                         if (m:=re.search(r'@mes\(\s*(\d+)',t))]
-        actual=[(n['source']['scene'],n['source']['text_id']) for n in self.story['nodes'][89:]]
-        self.assertCountEqual(actual,expected)
+        from chapter_scope import EXCLUSIONS
+        expected=[]
+        for s in SCENES:
+            ranges=[(222,99999)] if s=='seen0414' else [(79,329)] if s=='seen6900' else [(38,143),(239,275),(281,375)] if s=='seen0001' else [(1,99999)]
+            for first,last in ranges:
+                for _,text in tokens(s,first,last):
+                    m=re.search(r'@mes(?:_par[012])?\(\s*(\d+)',text)
+                    if m and int(m[1]) not in EXCLUSIONS.get(s,set()):expected.append((s,int(m[1])))
+        actual=[]
         for node in self.story['nodes'][89:]:
-            table=json.loads((BASE/f"reference/original/scripts/dialogue-zh/{node['source']['scene']}.json").read_text())
-            row=next(r for r in table['dialogue'] if r['text_id']==node['source']['text_id'])
-            self.assertEqual(node['text'],row['chinese'])
-        self.assertEqual(len(self.story['nodes']),1686)
+            for part in node.get('parallel',[node]):
+                s=part['source']['scene'];ident=part['source']['text_id'];actual.append((s,ident))
+                row=self.compiler.rows[s].get(ident)
+                self.assertEqual(part['text'],row['chinese'] if row else self.compiler.translations[ident])
+        self.assertCountEqual(actual,expected)
+        self.assertEqual(len(self.story['nodes']),8698)
+        self.assertEqual(len(self.score['coverage']['excluded_source_messages']),76)
 
     def test_prefix_direction_and_dialogue_remain_reviewed(self):
         prefix=json.loads((BASE/'assets/direction/prologue.json').read_text())['steps']
@@ -47,7 +54,7 @@ class ChapterCompilerTests(unittest.TestCase):
         self.assertEqual(self.story,json.loads((BASE/'assets/story/opening.json').read_text()))
         self.assertEqual(self.score,json.loads((BASE/'assets/direction/opening.json').read_text()))
         from pathlib import Path
-        assets={p.stem for d in ['chapter-one','chapter-two'] for p in (BASE/'assets/art'/d).glob('*.png')}
+        assets={p.stem for d in ['chapter-one','chapter-two','april16-18'] for p in (BASE/'assets/art'/d).glob('*.png')}
         for step in self.score['steps']:
             for p in step.get('portraits',[]):self.assertTrue(p in assets or p.startswith('FGMS'))
             if step['kind']=='voice':self.assertTrue((BASE/f"assets/audio/voice-{step['clip_id']}.ogg").is_file())
@@ -59,8 +66,8 @@ class ChapterCompilerTests(unittest.TestCase):
         self.assertIn('savepoint',inc[index][1])
         self.assertEqual(inc[index+1][1],'$calendar')
         starts=[i for i,s in enumerate(self.score['steps']) if s['kind']=='calendar_start']
-        self.assertEqual(len(starts),2)
-        for i,ident in zip(starts,['0414','0415']):
+        self.assertEqual(len(starts),5)
+        for i,ident in zip(starts,['0414','0415','0416','0417','0418']):
             block=self.score['steps'][i:i+7]
             self.assertEqual(block[0]['id'],ident)
             self.assertEqual(block[0]['date_resource'],'SCLA'+ident+'_ZH')
@@ -75,24 +82,25 @@ class ChapterCompilerTests(unittest.TestCase):
             for i,step in enumerate(old['steps'],1):
                 cursor=revision['cursors'][i]
                 self.assertEqual(self.score['steps'][cursor-1]['source'],step['source'])
-        self.assertEqual(len(self.score['compatible_revisions']),4)
+        self.assertEqual(len(self.score['compatible_revisions']),5)
 
     def test_shared_kotomi_calls_and_early_tomoyo_returns_are_real_control_flow(self):
         steps=self.score['steps']
         calls=[s for s in steps if s['kind']=='call' and s.get('scene_file')=='seen4415']
-        self.assertEqual(len(calls),2)
+        self.assertEqual(len(calls),3)
         self.assertEqual(calls[0]['target'],calls[1]['target'])
         self.assertEqual(steps[calls[0]['target']]['source']['file'],'seen4415.ss')
         self.assertEqual(sum(s['kind']=='return' and s['source']['file']=='seen2415.ss' for s in steps),3)
-        end=next(s for s in steps if s.get('next_scene')=='seen0416')
+        end=next(s for s in steps if s.get('next_scene')=='seen0419')
         self.assertEqual(end['target'],len(steps))
-        self.assertNotIn('seen0416.ss',{s['source']['file'] for s in steps})
+        self.assertIn('seen0418.ss',{s['source']['file'] for s in steps})
+        self.assertNotIn('seen0419.ss',{s['source']['file'] for s in steps})
 
     def test_source_timed_effects_and_persistent_day_flags_are_retained(self):
         steps=self.score['steps']
         self.assertEqual([s['delay_ms'] for s in steps if s['kind']=='portrait_schedule'],[1028,2298,1660])
-        self.assertTrue(any(s['kind']=='scene' and s.get('filter_mode')=='sepia' and s['resource']=='BG046' for s in steps))
-        self.assertEqual(sum(s['kind']=='portrait_motion' and s['motion']=='drag' for s in steps),2)
+        self.assertTrue(any(s['kind']=='prepare_scene' and s.get('filter_mode')=='sepia' and s['resource']=='BG046' for s in steps))
+        self.assertEqual(sum(s['kind']=='portrait_motion' and s['motion']=='drag' and s['source']['file']=='seen0415.ss' for s in steps),2)
         self.assertTrue(any(s['kind']=='assign' and s['variable']=='@ことみ感情度フラグ' and s['value'].get('offset')==1 for s in steps))
 
     def test_full_coverage_includes_prefix_and_source_scaled_emphasis(self):

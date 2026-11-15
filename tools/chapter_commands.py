@@ -1,0 +1,114 @@
+"""Source-bound commands first used during April 16–18.
+
+The compiler retains original command locations and expands blocking times;
+the native director owns the corresponding resumable visual state.
+"""
+import re
+import subprocess
+from functools import lru_cache
+
+@lru_cache
+def voice_duration(base,ident):
+    path=base/f'reference/original/audio/voice/z{ident[:4]}_{int(ident[4:])}.ogg'
+    result=subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',str(path)],text=True)
+    return round(float(result)*1000)
+
+
+def command(c,scene,line,text):
+    def emit(kind,**kw):return c.emit(kind,scene,line,**kw)
+    def metadata(reason):emit('unsupported',classification='nonvisual_metadata',command=text,reason=reason)
+    if text in ['@名前＿秋生＿秋生','@呼称＿早苗→朋也＿岡崎さん']:
+        emit('assign',variable=text,value=dict(literal=1))
+    elif text.startswith(('@名前比較＿','@名前検索＿')):
+        # The official edition fixes the protagonist's name to 岡崎朋也.
+        # Compare the Japanese source operands, not localized display strings.
+        result=re.search(r',?(@結果[０-９]?)\)$',text)[1]
+        words=re.findall(r'@mes_str\(\d+,\s*,([^)]*)\)',text)
+        if '一文字すら' in text:
+            matched=not any(ch in '岡崎朋也' for ch in 'コスモ斉藤大宇宙太郎')
+        elif '苗字名前と' in text:matched=words==['岡崎','朋也']
+        else:
+            name='岡崎' if '苗字' in text else '朋也'
+            matched=words[0] in name if '名前検索' in text else words[0]==name
+        emit('assign',variable=result,value=dict(literal=int(matched)),macro_source=dict(file='_CL_forCLANNAD.inc',line=460))
+    elif text in ['@幻想世界ウィンドウ()','@通常ウィンドウ()']:
+        emit('window',style='fantasy' if '幻想' in text else 'normal')
+    elif m:=re.fullmatch(r'@幻想世界ＥＣ(白)?\((\d+)\)',text):
+        emit('fantasy_title',number=int(m[2]),white_out=bool(m[1]),macro_source=dict(file='seen9054.ss',line=295 if m[1] else 204))
+        emit('wait',duration_ms=1000,interruptible=True)
+        emit('fantasy_phase',phase='background')
+        emit('wait',duration_ms=1000,interruptible=True)
+        emit('fantasy_phase',phase='text')
+        emit('wait',duration_ms=800,interruptible=True)
+        emit('wait',duration_ms=2000 if m[1] else 3000,interruptible=True)
+        if m[1]:
+            emit('fantasy_phase',phase='white')
+            emit('wait',duration_ms=800,interruptible=True)
+        c.background='SIRO' if m[1] else 'KURO'
+        c.scene(scene,line,0,resource=c.background,close=True)
+    elif text in ['@MESSAGE_JUMP_START','@MESSAGE_JUMP_END']:
+        c.message_nowait=text.endswith('START')
+        metadata('Source message nowait flag is applied to the subsequent message gate.')
+    elif text in ['@WIN_ANM_OFF','@WIN_ANM_ON']:
+        emit('window',animation_mode=0 if text.endswith('OFF') else 1)
+    elif text=='@WINDOW_CLOSE_OFF':
+        c.close=False
+        emit('scene_window',close_window=False)
+        metadata('The next scene preserves the current dialogue window.')
+    elif text in ['CLEAR','CLOSE CLEAR']:
+        emit('clear_message')
+        if text.startswith('CLOSE'):emit('window',show=False)
+    elif text=='@MSTOP':emit('music_fade',duration_ms=0)
+    elif m:=re.fullmatch(r'@PCMPLAY\((\w+)\)',text,re.I):emit('sound',resource=m[1].upper(),channel=0)
+    elif text.startswith('@春原連行＿ドロップキック'):
+        emit('portrait_motion',motion='dropkick',duration_ms=280,gan='SSHREN00',gan_set=7,
+             macro_source=dict(file='seen9077.ss',line=237))
+        emit('shake',pattern=4)
+        emit('message_gate')
+    elif m:=re.fullmatch(r'@CLRMSGWAIT\((\d+)\)',text):
+        emit('clear_message');emit('wait',duration_ms=int(m[1]),interruptible=False)
+    elif text=='@KOEWAITKEY':
+        from compile_chapters import BASE
+        emit('voice_wait',duration_ms=voice_duration(BASE,c.last_voice_id))
+    elif text=='@GCLS(0,255,255,255)':c.scene(scene,line,0,resource='SIRO')
+    elif m:=re.fullmatch(r'@BOXFLUSH\((\d+),(\d+),(\d+),(\d+)\)',text):
+        emit('flash',color=list(map(int,m.groups()[:3])),duration_ms=int(m[4]))
+        emit('wait',duration_ms=int(m[4]),interruptible=True)
+    elif text.startswith('@智代コンボ'):
+        from chapter_combo import expand
+        expand(c,scene,line,text)
+    else:return False
+    return True
+
+
+def special_performances(c):
+    """Expand the two requested seen0001 entrypoints; keep their real dialogue."""
+    from compile_chapters import tokens
+    scene='seen0001'
+    for entry,start,end in [(1,38,143),(3,239,275),(4,281,375)]:
+        c.labels[(scene,f'#Z{entry:02d}')]=len(c.steps)
+        source=tokens(scene,start,end)
+        don_lines=[n for n,t in source if '@PCMPLAY(don,' in t]
+        for line,text in source:
+            if 'create(CGSH30,' in text:c.scene(scene,line,0,portraits=['CGSH30'],resource='CURRENT',close=False)
+            if 'create(CGSH23B,' in text:c.scene(scene,line,0,portraits=['CGSH23B'],resource='CURRENT',close=False)
+            if re.search(r'@mes\(|@KOE\(|@BC00\(',text):c.statement(scene,line,text)
+            if entry==1 and '@mes(16000040,' in text:
+                c.emit('portrait_motion',scene,line,motion='lower',duration_ms=243)
+                c.emit('wait',scene,line,duration_ms=743,interruptible=True)
+            if entry==1 and '@mes(16000070,' in text:
+                c.emit('portrait_motion',scene,line,motion='giant_swing',duration_ms=800)
+                c.emit('sound',scene,line,resource='SWING',channel=0)
+                c.emit('message_gate',scene,line)
+            if entry in [3,4] and '@PCMPLAY(kick' in text:
+                duration=1000 if entry==3 else 2700
+                c.emit('portrait_motion',scene,line,motion='fly' if entry==3 else 'bounce',duration_ms=duration)
+                c.emit('sound',scene,line,resource='KICK',channel=0)
+                if entry==4:
+                    for i,delay in enumerate([700,600,500,400,300,200]):
+                        if i<5:c.emit('sound',scene,don_lines[i],resource='DON',channel=i+1)
+                        c.emit('wait',scene,line,duration_ms=delay,interruptible=False)
+                else:c.emit('wait',scene,line,duration_ms=duration,interruptible=True)
+        c.emit('portrait_motion',scene,end,motion='reset',duration_ms=0)
+        c.scene(scene,end,20,portraits=[],close=False)
+        c.emit('return',scene,end)

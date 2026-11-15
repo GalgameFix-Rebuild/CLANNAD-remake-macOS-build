@@ -1,6 +1,7 @@
 """Exercise the actual chapter hub in an isolated native X11 window and saves."""
 import ctypes
 import ctypes.util
+import argparse
 import json
 import os
 from pathlib import Path
@@ -12,9 +13,12 @@ import time
 from capture_opening import own_window
 
 BASE=Path(__file__).resolve().parents[1]
-OUT=BASE/'artifacts/april15/native'
+OUT=BASE/'artifacts/april16-18/native'
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--groups',type=int,nargs='+',choices=range(6),default=list(range(6)))
+    args=parser.parse_args()
     OUT.mkdir(parents=True,exist_ok=True)
     display=next(':'+str(i) for i in range(94,120) if not Path('/tmp/.X11-unix/X'+str(i)).exists())
     env=dict(os.environ,DISPLAY=display)
@@ -87,11 +91,11 @@ def main():
             assert 'view=Continue->Continue' in click(button=2)
             capture('continue-first-chapter')
             entries=json.loads((BASE/'assets/story/checkpoints.json').read_text())
-            for group in range(3):
+            for group in args.groups:
                 group_entries=[e for e in entries if e['group']==group]
+                click(190+175*group,250)
                 for index,entry in enumerate(group_entries):
-                    click(200+350*group,250)
-                    for _ in range(index//6):click(1080,612)
+                    if index and index%6==0:click(1080,612)
                     if index==0:capture(f'continue-group-{group}')
                     pos=index%6
                     result=click(350+535*(pos%2),338+92*(pos//2))
@@ -130,15 +134,17 @@ def main():
                 print(f'CHECKPOINT_GROUP_OK group={group} count={len(group_entries)}',flush=True)
             # F5 above deliberately creates one quick save; all later review jumps
             # and return-to-title/close actions must preserve that exact position.
-            quick=list(Path(saves).rglob('slot-0.json'));assert len(quick)==1
-            saved=json.loads(quick[0].read_text())
-            assert saved['node_id']=='chapter1.02520' and saved['review'], 'Review autosave replaced explicit save'
+            if 5 in args.groups:
+                quick=list(Path(saves).rglob('slot-0.json'));assert len(quick)==1
+                saved=json.loads(quick[0].read_text())
+                assert saved['node_id']=='chapter1.02520' and saved['review'], 'Review autosave replaced explicit save'
             assert path.read_text().count('[CLICK #')==seq
             app.terminate();app.wait(timeout=5)
             with (OUT/'smoke.log').open('w') as log:
                 result=subprocess.run([str(BASE/'launch.sh'),'--x11','--smoke-test'],cwd=BASE,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=60)
             assert result.returncode==0,(OUT/'smoke.log').read_text()[-3000:]
-            print(f'CHAPTERS_NATIVE_OK checkpoints={len(entries)} choices_save_restore=true review_progress_isolated=true date_flags_and_ambience=true',flush=True)
+            checked=sum(e['group'] in args.groups for e in entries)
+            print(f'CHAPTERS_NATIVE_OK checkpoints={checked} groups={args.groups} choices_save_restore={5 in args.groups} review_progress_isolated=true date_flags_and_ambience=true',flush=True)
         finally:
             if connection:x11.XCloseDisplay(connection)
             if app and app.poll() is None:

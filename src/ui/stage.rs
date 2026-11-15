@@ -47,6 +47,9 @@ pub(super) fn draw(
             quad.shape = match effects.tone {
                 3 => 20.,
                 4 => 21.,
+                5 => 22.,
+                6 => 23.,
+                9 => 30.,
                 _ => 0.,
             };
         }
@@ -67,9 +70,54 @@ pub(super) fn draw(
                 quad.pivot = [640., 720.];
                 quad.rotation = -std::f32::consts::FRAC_PI_2
                     * (elapsed as f32 / motion.duration_ms.max(1) as f32).min(1.);
+            } else if motion.motion == "lower" {
+                quad.rect[1] += 270. * (elapsed as f32 / motion.duration_ms.max(1) as f32).min(1.);
+            } else if motion.motion == "giant_swing" {
+                quad.rect[1] += 270.;
+                quad.pivot = [640., 1020.];
+                quad.rotation = std::f32::consts::TAU * (elapsed as f32 / 800.);
+            } else if ["fly", "bounce"].contains(&motion.motion.as_str()) {
+                let time = elapsed.min(motion.duration_ms) as f32;
+                let scale = (3. * (1. - time / 3000.)).max(0.);
+                let (x, y) = if motion.motion == "fly" {
+                    (340. * time / 1000., 40. * time / 1000.)
+                } else {
+                    let mut remaining = time;
+                    let mut from = (0., 0.);
+                    let mut position = from;
+                    for (duration, to) in [
+                        (700., (436., 88.)),
+                        (600., (258., -332.)),
+                        (500., (0., 22.)),
+                        (400., (300., 176.)),
+                        (300., (400., 80.)),
+                        (200., (340., 40.)),
+                    ] {
+                        let t = (remaining / duration).clamp(0., 1.);
+                        position = (from.0 + (to.0 - from.0) * t, from.1 + (to.1 - from.1) * t);
+                        if remaining <= duration {
+                            break;
+                        }
+                        remaining -= duration;
+                        from = to;
+                    }
+                    position
+                };
+                quad.rect = [
+                    640. - quad.rect[2] * scale * 0.5 + x,
+                    360. - quad.rect[3] * scale * 0.5 + y * 0.75,
+                    quad.rect[2] * scale,
+                    quad.rect[3] * scale,
+                ];
+                quad.pivot = [640. + x, 360. + y * 0.75];
+                quad.rotation = std::f32::consts::TAU * time / 100.;
             } else if let Some(frame) = effects.animations.sample(
                 "sshren00",
-                if motion.motion == "drag" { 1 } else { 0 },
+                match motion.motion.as_str() {
+                    "drag" => 1,
+                    "dropkick" => 7,
+                    _ => 0,
+                },
                 elapsed,
             ) {
                 quad.rect[0] += frame.x as f32;
@@ -77,6 +125,99 @@ pub(super) fn draw(
                 quad.tint[3] *= frame.tr_byte as f32 / 255.;
                 quad.bottom_tint[3] *= frame.tr_byte as f32 / 255.;
             }
+        }
+    }
+}
+
+pub(super) fn overlays(f: &mut Frame, effects: &clannad_remake::direction::StageEffects, now: u64) {
+    if let Some(title) = &effects.fantasy_title {
+        let alpha = title.background_started_ms.map_or(0., |start| {
+            ((now.saturating_sub(start)) as f32 / 1000.).min(1.)
+        });
+        f.horizontal_gradient(
+            [0., 0., 1280., 720.],
+            [0.98, 1., 0.98, alpha],
+            [0.90, 0.97, 0.91, alpha],
+        );
+        let ink = (title.text_started_ms.map_or(0., |start| {
+            (now.saturating_sub(start) as f32 / 800.).min(1.)
+        }) * 255.) as u8;
+        f.game_text(
+            "fantasy.title",
+            "幻想世界",
+            [742., 610., 430., 65.],
+            38.,
+            [95, 110, 101, ink],
+        );
+        f.game_text(
+            "fantasy.number",
+            if title.number == 1 { "I" } else { "II" },
+            [1140., 610., 100., 65.],
+            38.,
+            [95, 110, 101, ink],
+        );
+        if let Some(start) = title.white_started_ms {
+            f.rect(
+                [0., 0., 1280., 720.],
+                [
+                    1.,
+                    1.,
+                    1.,
+                    (now.saturating_sub(start) as f32 / 800.).min(1.),
+                ],
+            );
+        }
+    }
+    let combo = &effects.combo;
+    let t = now.saturating_sub(combo.started_ms) as f32;
+    if combo.visible {
+        if let Some(art) = clannad_remake::assets::art("CGSH30") {
+            let bump = (1. - (t / 480.).clamp(0., 1.)) * 35.;
+            let angle = if combo.action == "weak" { -0.2 } else { 0.35 };
+            let x = 400. + bump;
+            let y = 100. + combo.height as f32 * 0.75 - bump;
+            f.image([x, y, 400., 400.], art.texture, 1.);
+            if let Some(quad) = f.quads.last_mut() {
+                quad.rotation = angle * (1. - (t / 480.).clamp(0., 1.));
+                quad.pivot = [x + 200., y + 200.];
+            }
+        }
+        if combo.counter_visible && combo.hits > 1 {
+            f.game_text(
+                "combo.hits",
+                format!("{} HITS", combo.hits),
+                [980., 54., 290., 120.],
+                54.,
+                [245, 225, 147, 255],
+            );
+        }
+        if !combo.text.is_empty() && t < 500. {
+            f.game_text(
+                "combo.text",
+                &combo.text,
+                [450., 340., 440., 90.],
+                38.,
+                [250, 246, 235, 255],
+            );
+        }
+    }
+    if let Some(art) = combo.slide.as_deref().and_then(clannad_remake::assets::art) {
+        let mut rect = art.sprite_rect;
+        rect[0] += 650. * (1. - (t / 600.).min(1.));
+        f.image(rect, art.texture, 1.);
+    }
+    if let Some(flash) = &effects.flash {
+        let t = now.saturating_sub(flash.started_ms);
+        if t < flash.duration_ms {
+            f.rect(
+                [0., 0., 1280., 720.],
+                [
+                    flash.color[0] as f32 / 255.,
+                    flash.color[1] as f32 / 255.,
+                    flash.color[2] as f32 / 255.,
+                    1. - t as f32 / flash.duration_ms.max(1) as f32,
+                ],
+            );
         }
     }
 }

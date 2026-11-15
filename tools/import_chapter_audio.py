@@ -1,5 +1,6 @@
 """Retain original scope-specific voices byte-for-byte; encode missing BGM once."""
 import hashlib
+import argparse
 import json
 import re
 import shutil
@@ -35,7 +36,10 @@ def update_loops():
     path.write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n')
 
 def main():
-    score=json.loads((BASE/'assets/direction/opening.json').read_text())
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--score',default='assets/direction/opening.json')
+    args=parser.parse_args()
+    score=json.loads((BASE/args.score).read_text())
     records=json.loads((OUT/'provenance.json').read_text())
     existing={r['output'] for r in records}
     source_hashes={}
@@ -51,6 +55,22 @@ def main():
                                 decoded_source=str(src.relative_to(BASE)),output=path,sha256=digest(dst),
                                 source_sha256=source_hashes[bank]));existing.add(path)
     old={'BGM26A','BGM01','BGM02A'}
+    raw_sfx_folder=next((p for p in ORIGINAL.iterdir() if p.is_dir() and p.name.lower()=='wav'),None)
+    raw_sfx={p.stem.upper():p for p in raw_sfx_folder.iterdir()} if raw_sfx_folder else {}
+    for resource in sorted({s['resource'] for s in score['steps'] if s['kind']=='sound'}):
+        src=BASE/f'reference/original/audio/sfx/{resource}.wav'
+        dst=OUT/f'effect-{resource}.wav'
+        shutil.copyfile(src,dst)
+        path=str(dst.relative_to(BASE))
+        raw=raw_sfx.get(resource)
+        record=dict(role='original story sound effect',resource=resource,
+                decoded_source=str(src.relative_to(BASE)),output=path,sha256=digest(dst),
+                source_audio=str(raw.relative_to(ORIGINAL)) if raw else str(src.relative_to(BASE)))
+        if raw:record['source_sha256']=digest(raw)
+        if path not in existing:
+            records.append(record)
+            existing.add(path)
+        else:next(r for r in records if r['output']==path).update(record)
     for code in sorted({s['resource'] for s in score['steps'] if s['kind']=='music'}-old):
         dst=OUT/f'{code}.ogg';src=BASE/f'reference/original/audio/bgm/{code}.wav'
         if not dst.exists():

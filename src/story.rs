@@ -302,17 +302,32 @@ mod tests {
     fn every_authored_branch_is_reachable_and_default_route_finishes() {
         let mut e = Engine::parse(DEMO).unwrap();
         assert!(e.validate_reachable());
-        let mut count = 1;
-        loop {
-            if !e.node().choices.is_empty() {
-                e.choose(0).unwrap();
-            } else if !e.advance() {
-                break;
+        // Shared scenes have multiple continuations. Execute the score's call
+        // stack and choices, then let the text engine follow its message cues.
+        use crate::direction::{Cue, Director, Gate};
+        let mut director = Director::embedded().unwrap();
+        let mut cues = director.reset();
+        let mut count = 0;
+        for _ in 0..30000 {
+            for cue in cues {
+                if let Cue::Message(id) = cue {
+                    if e.node().id != id {
+                        e.visit(&id).unwrap();
+                    }
+                    count += 1;
+                }
             }
-            count += 1;
-            assert!(count < e.story.nodes.len() * 2);
+            cues = match director.gate {
+                Gate::Message => director.advance(),
+                Gate::Choice => director.choose(0).unwrap(),
+                Gate::Time { until_ms, .. } => director.tick(until_ms - director.now_ms),
+                Gate::Ready => director.tick(0),
+                Gate::Finished => break,
+            };
         }
-        assert_eq!(e.story.nodes.len(), 1686);
+        assert_eq!(director.gate, Gate::Finished);
+        assert!(e.node().id.starts_with("chapter5."));
+        assert_eq!(e.story.nodes.len(), 8698);
         assert!(count > 350);
     }
     #[test]

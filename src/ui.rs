@@ -243,6 +243,9 @@ impl Ui {
         self.last_tick = Instant::now();
     }
     pub fn complete(&self) -> bool {
+        if self.director.state.effects.message_instant {
+            return true;
+        }
         (self.director.is_message()
             || self.director.gate == clannad_remake::direction::Gate::Choice)
             && (self.reveal_all
@@ -263,6 +266,7 @@ impl Ui {
         self.hidden = false;
     }
     fn sync_audio(&mut self, voice: bool) {
+        self.audio.stop_effects();
         self.sync_ambience();
         if let Some(resource) = self.director.state.music.resource.as_deref() {
             self.audio.restore_music(
@@ -284,9 +288,11 @@ impl Ui {
             });
     }
     fn apply_cues(&mut self, cues: Vec<Cue>) {
+        let mut message_changed = false;
         for cue in cues {
             match cue {
                 Cue::Message(id) => {
+                    let entry = self.director.take_message_snapshot(&id);
                     if self.engine.node().id != id {
                         if let Some(saved) = self.departure.take() {
                             self.direction_history.push(saved);
@@ -301,16 +307,21 @@ impl Ui {
                             .saturating_sub(self.engine.history_nodes().count());
                         self.direction_history.drain(..excess);
                     }
-                    self.line_changed();
+                    self.departure = entry;
+                    message_changed = true;
                 }
                 Cue::Music(resource) => self.audio.restore_music(music_theme(&resource), 0),
                 Cue::Voice(id) => self.audio.play_voice(Some(&id)),
+                Cue::Sound { resource, channel } => self.audio.play_effect(&resource, channel),
                 Cue::End => {
                     self.view = View::End;
                     self.audio.play_voice(None);
                     self.autosave();
                 }
             }
+        }
+        if message_changed {
+            self.line_changed();
         }
         self.audio
             .set_music_gain(self.director.state.music.gain(self.director.now_ms));
@@ -656,7 +667,7 @@ impl Ui {
                 }
             }
             Action::ReviewGroup(group) => {
-                self.review_group = group.min(2);
+                self.review_group = group.min(5);
                 self.review_page = 0;
             }
             Action::ReviewPage(delta) => {
@@ -952,6 +963,9 @@ impl Ui {
                 }
             }
         }
+        if self.view != View::Title {
+            stage::overlays(&mut f, &self.director.state.effects, self.director.now_ms);
+        }
         if self.view == View::Title {
             self.draw_title(&mut f);
         } else {
@@ -989,7 +1003,9 @@ impl Ui {
                         [223, 235, 255, 255],
                     );
                 }
-                let text = if self.complete() {
+                let text = if self.director.state.effects.message_clear {
+                    String::new()
+                } else if self.complete() {
                     node.text.clone()
                 } else {
                     node.text
@@ -1312,7 +1328,7 @@ impl Ui {
                     View::End => {
                         f.text(
                             "end_note",
-                            "已读完4月14日与4月15日的全部制作内容。",
+                            "已读完4月14日至4月18日的全部制作内容。",
                             [280., 245., 850., 80.],
                             30.,
                             INK,
@@ -1425,7 +1441,11 @@ fn music_theme(resource: &str) -> &'static str {
         "BGM09B" => "BGM09B",
         "BGM11" => "BGM11",
         "BGM15" => "BGM15",
-        _ => panic!("unmapped opening music {resource}"),
+        _ => clannad_remake::assets::MUSIC_ASSETS
+            .iter()
+            .find(|(id, _)| *id == resource)
+            .map(|(id, _)| *id)
+            .expect("unmapped music"),
     }
 }
 fn resource_scene(resource: &str) -> Scene {
@@ -1579,7 +1599,7 @@ mod tests {
     #[test]
     fn end_save_and_back_keep_the_end_view_and_pause_keeps_the_clock() {
         let (mut ui, path) = temporary_ui("end");
-        let final_node = "chapter2.13080".to_owned();
+        let final_node = "chapter5.32910".to_owned();
         ui.perform(Action::Jump(final_node));
         ui.perform(Action::Advance);
         let cues = ui.director.tick(10000);

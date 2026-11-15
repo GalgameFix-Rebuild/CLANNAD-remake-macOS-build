@@ -7,7 +7,14 @@ use settings::voice_actor;
 pub use settings::{AudioBus, AudioSettings, VOICE_CHARACTERS, voice_preview_id};
 include!(concat!(env!("OUT_DIR"), "/voice_assets.rs"));
 
+struct EffectTrack {
+    channel: usize,
+    resource: String,
+    player: Option<Player>,
+}
+
 pub struct Audio {
+    effects: Vec<EffectTrack>,
     device: Option<MixerDeviceSink>,
     music: Option<Player>,
     decoded_music: Option<(&'static str, MusicSource)>,
@@ -38,6 +45,7 @@ pub(crate) struct TrackDiagnostics<'a> {
 impl Audio {
     pub fn inactive() -> Self {
         Self {
+            effects: Vec::new(),
             device: None,
             music: None,
             decoded_music: None,
@@ -91,6 +99,41 @@ impl Audio {
     }
     pub fn available(&self) -> bool {
         self.device.is_some()
+    }
+    pub fn play_effect(&mut self, resource: &str, channel: usize) {
+        if channel >= 8 {
+            return;
+        }
+        self.effects.retain(|track| {
+            if track.channel == channel {
+                if let Some(p) = &track.player {
+                    p.stop();
+                }
+                false
+            } else {
+                true
+            }
+        });
+        let player = self.device.as_ref().and_then(|device| {
+            let bytes = effect_bytes(resource)?;
+            let decoded = Decoder::try_from(Cursor::new(bytes)).ok()?;
+            let player = Player::connect_new(device.mixer());
+            player.set_volume(self.settings.bus_gain(AudioBus::Effects, self.focused));
+            player.append(decoded);
+            Some(player)
+        });
+        self.effects.push(EffectTrack {
+            channel,
+            resource: resource.into(),
+            player,
+        });
+    }
+    pub fn stop_effects(&mut self) {
+        for track in self.effects.drain(..) {
+            if let Some(player) = track.player {
+                player.stop();
+            }
+        }
     }
     pub fn play_title_select(&mut self) {
         if let Some(old) = self.title_select.take() {
@@ -241,6 +284,17 @@ impl Audio {
                 volume: player.as_ref().map_or(expected_volume, Player::volume),
             };
         let mut result = Vec::new();
+        for effect in &self.effects {
+            result.push(track(
+                [
+                    "pcm0", "pcm1", "pcm2", "pcm3", "pcm4", "pcm5", "pcm6", "pcm7",
+                ][effect.channel],
+                &effect.resource,
+                format!("assets/audio/effect-{}.wav", effect.resource),
+                &effect.player,
+                self.settings.bus_gain(AudioBus::Effects, self.focused),
+            ));
+        }
         if !self.theme.is_empty() {
             let spec = music::specification(self.theme);
             result.push(track(
@@ -325,6 +379,11 @@ impl Audio {
         }
     }
     pub fn pause(&self) {
+        for effect in &self.effects {
+            if let Some(p) = &effect.player {
+                p.pause();
+            }
+        }
         // Hover ticks are transient feedback, never queued across a menu visit.
         if let Some(player) = &self.choice_hover {
             player.stop();
@@ -340,6 +399,11 @@ impl Audio {
         }
     }
     pub fn resume(&self) {
+        for effect in &self.effects {
+            if let Some(p) = &effect.player {
+                p.play();
+            }
+        }
         if let Some(player) = &self.preview {
             player.stop();
         }
@@ -429,6 +493,11 @@ impl Audio {
     }
 
     fn refresh_mix(&self) {
+        for effect in &self.effects {
+            if let Some(p) = &effect.player {
+                p.set_volume(self.settings.bus_gain(AudioBus::Effects, self.focused));
+            }
+        }
         if let Some(player) = &self.music {
             player.set_volume(self.music_output_gain());
         }
@@ -468,7 +537,7 @@ fn music_bytes(theme: &str) -> &'static [u8] {
         "BGM09B" => include_bytes!("../assets/audio/BGM09B.ogg"),
         "BGM11" => include_bytes!("../assets/audio/BGM11.ogg"),
         "BGM15" => include_bytes!("../assets/audio/BGM15.ogg"),
-        _ => unreachable!("unbound music theme"),
+        _ => clannad_remake::assets::music_bytes(theme).expect("unbound music theme"),
     }
 }
 #[cfg(test)]
@@ -519,7 +588,7 @@ mod tests {
         assert_eq!(audio.preview_output_gain(), 0.);
         assert_eq!(audio.voice_output_gain(), 0.9);
         let previous_preview = audio.preview_id.clone();
-        audio.preview_voice(1); // No Kyou sample is retained in the authored chapters.
+        audio.preview_voice(17); // Botan has no sample in the authored chapters.
         assert_eq!(audio.preview_id, previous_preview);
         audio.stop_preview();
         assert_eq!(audio.preview_id, None);
@@ -580,7 +649,7 @@ mod tests {
 
     #[test]
     fn every_retained_music_track_keeps_the_original_pcm_timebase_and_loop_point() {
-        assert_eq!(music::specifications().len(), 16);
+        assert_eq!(music::specifications().len(), 22);
         for spec in music::specifications() {
             // This fully decodes each OGG and rejects changed frame counts,
             // channels or sample rates before using the original NWA ranges.

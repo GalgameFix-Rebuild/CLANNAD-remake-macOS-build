@@ -1,0 +1,27 @@
+{
+  "resource": "BG010N1",
+  "status": "resolved",
+  "reason": "Nighttime room incorrectly contains diagonal sunset sunlight; use overhead indoor lighting only.",
+  "target": "assets/art/april16-18/BG010N1.png",
+  "reference": "reference/original/images/BG010N1/BG010N1.png",
+  "prompt": "Use case: lighting-weather.\nAsset type: existing CLANNAD remake BG010N1 background, full-bleed 16:9, target 1672x941.\nInput images: Image 1 is the EDIT TARGET, the currently approved remake background. Image 2 is the ORIGINAL reference for nighttime lighting only; do not transfer its 4:3 framing or lower-detail style.\nPrimary request: Change ONLY the lighting of Image 1 to a late-night interior lit by the visible ceiling fluorescent fixture. Remove EVERY diagonal golden sunlight beam, direct-sun patch, strong window reflection and sunset glow on the wall, TV, cabinet, tatami floor, table and right sliding door. Light the room with soft neutral warm-white overhead lamplight like Image 2, with plausible gentle shadows. No exterior illumination. Keep the room clearly visible; the closed right sliding door is darker and has no bright orange outdoor glow.\nConstraints: Keep exactly the same room, furniture, objects, geometry, tatami layout, materials, camera, widescreen composition and approved detailed anime illustration style of Image 1. Preserve ceiling light and pull cord, air conditioner, CRT TV and cabinet, low table and its objects, two cushions, patterned sliding doors. Do not add people, furniture, text, UI, petals, bokeh, bloom or decorative light.\n夜间室内顶灯照明，完全去掉夕阳与日照斜光束；场景清晰可见，保留现用画风与全部构图、物件。",
+  "attempts": 4,
+  "failed_attempts": 3,
+  "previous_connection_error": "image generation failed: connection failed: error sending request",
+  "resolved_at_utc": "2026-11-15T01:04:15.541628+00:00",
+  "resolved_output": "assets/art/archive/night-lighting-v1/BG010N1-overhead.png",
+  "previous_output": "assets/art/archive/night-lighting-v1/BG010N1-sunset-before.png",
+  "sha256": "5da72d366ba9828a9a25824568591968817efd1d802c06bb42c56428b542b0ad",
+  "validation": {
+    "visual_review": "Removed diagonal sunlight and sunset glow; retained room composition, objects and approved style. Soft overhead interior lighting only.",
+    "native_check": "passed",
+    "native_evidence": "artifacts/april16-18/lighting/verification.json",
+    "native_nodes": [
+      "chapter3.nagisa.18004390",
+      "chapter3.nagisa.18004550"
+    ],
+    "smoke": "shots=10 adapter=\"NVIDIA GeForce GTX 960M\" audio=true node=hill.00440",
+    "release_build": "bash tools/build.sh build --release --locked",
+    "image_catalog": "Validated 320 unmodified images; measured 259 sprite placements"
+  }
+}

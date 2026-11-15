@@ -4,19 +4,20 @@
 
 当前开发主线是 **Linux 原生版**，重点验证 Wayland / X11、原声音频播放、窗口缩放、存档和桌面运行包。Windows 与 macOS 只保留平台适配和打包位置，最后接入。
 
-目前可以连续游玩完整第一章（4月14日，含雪原序章）和完整第二章（4月15日）。首页“继续游戏”提供进度恢复、存档浏览和86个检查入口。范围、分支及演出适配见 [章节制作说明](docs/chapters-v5.md)。全量原作分析和后续设计见 [设计底稿入口](docs/design/README.md)。
+目前可以从雪原序章连续游玩4月14日至4月18日，结束于进入4月19日之前。首页“继续游戏”提供进度恢复、存档浏览和361个检查入口。范围、分支及演出适配见 [章节制作说明](docs/chapters-v5.md)。全量原作分析和后续设计见 [设计底稿入口](docs/design/README.md)。
 
 未来的[玩家剧情时间线](docs/timeline.md)使用精简的 `assets/story/timeline.json` 保存场景、选择和连接，供树状路线导航、分支探索和跳转重玩使用。章节编译时同步更新，玩家访问记录和界面在此基础上接入。
 
-当前优先完成第一章对照验收：[逐场静态核对表](docs/chapter-one-audit.md)、[原版与重制观察账本](docs/chapter-one-observations.md)。16首现用配乐已接入原循环点，日期显示、强调字号和环境声使用已按原脚本校正。
+当前优先完成第一章对照验收：[逐场静态核对表](docs/chapter-one-audit.md)、[原版与重制观察账本](docs/chapter-one-observations.md)。22首现用配乐已接入原循环点，日期显示、强调字号和环境声使用已按原脚本校正。
 
 ## 本次约定
 
-- 保留《CLANNAD》的人物与剧情。当前有 **1,686段原中文台词**：第一章299段，第二章1,387段；包括录音带及次日七种反应、椋、琴美、智代、渚和美佐枝的12处原版选择。
-- **沿用原作音频**：接入16首配乐（含首页）、609段原配音，保留原音效资源。新增语音使用完整九位编号，避免跨场景重名。来源与哈希见 `assets/audio/provenance.json`。
+- 保留《CLANNAD》的人物与剧情。当前有 **8,698条可显示消息**，包含共享子场景与并行对话；56处原选择定义、116个选项条目按条件与调用栈执行。覆盖4月14日至18日主剧情及其条件事件。
+- **沿用原作音频**：接入22首配乐（含首页）、3,163个原配音文件，保留原音效资源。新增语音使用完整九位编号，避免跨场景重名。来源与哈希见 `assets/audio/provenance.json`。
 - 程序、剧情执行、界面、存档与回退逻辑重新编写。
-- **以原图为重绘依据**：十张开场画面之外，章节美术共有24张16:9背景、3张琴美事件CG与72张透明角色差分，覆盖渚、春原、椋、智代和美佐枝。采用当代日系动画画风。原始生成PNG保持不变，透明立绘通过绘制位置统一各表情构图。另有两张日期过场插画，记录见 `assets/art/calendar-v1/`。提示词、参考和哈希见 `assets/art/chapter-provenance.json`；早期开场记录见 `art-prompts.json`。
+- **以原图为重绘依据**：十张开场画面之外，章节美术共有50张16:9背景、8张事件CG与259张透明角色差分，另有5张日期过场插画。本次新增221张位于 `assets/art/april16-18/`。原始生成PNG保持不变，透明立绘通过绘制位置统一构图及角色相对身高。提示词、参考和哈希见 `assets/art/chapter-provenance.json`；早期开场记录见 `art-prompts.json`。
 - **沿用最初重制版的画风**（2026-11-14确认）：以目前已接入游戏的重制图为后续制作的风格参考，搁置进一步重新设计画风。春原的 `sunohara-modern-v1`、`v2` 仅保留为风格试验预览，不替换现用CG，也不作为后续人物制作基准。
+- **画面遵循实际场景**（2026-11-15确认）：按真实时间、天气和光照提高细节、清晰度与自然光影，不额外添加梦幻樱花、光斑或辉光；保留角色身份和现用画风。
 - 新程序自行实现运行逻辑。开发工具可以只读提取原图、脚本、文本、配置和音频；运行包使用已嵌入的资源，无须安装原游戏。
 
 ## 技术结构
@@ -32,7 +33,7 @@
 
 `src/story.rs` 与 `src/persistence.rs` 独立于窗口和 GPU。场景引用经过启动校验，分支停留、回退与存档恢复都有测试。界面在统一逻辑坐标系中绘制，缩放与命中检测共用同一视口换算。
 
-`src/direction.rs` 执行带源位置的3,156条章节事件及GAN帧，共享逻辑时钟处理台词、等待、转场、角色差分、震动和音频包络。条件跳转、选项和变量参与执行及存档，检查跳转重放原条件路径来重建画面与声音。它是当前章节范围的编译执行器，尚非完整原引擎解释器。
+`src/direction.rs` 执行带源位置的17,272条章节事件及GAN帧，共享逻辑时钟处理台词、等待、转场、角色差分、震动和音频包络。条件跳转、选项和变量参与执行及存档，检查跳转重放原条件路径来重建画面与声音。它是当前章节范围的编译执行器，尚非完整原引擎解释器。
 
 ## 启动和操作
 
@@ -40,7 +41,7 @@
 
 Linux 可通过 `--wayland` 或 `--x11` 显式选择窗口后端，例如 `./launch.sh --wayland`；不传参数时自动选择。
 
-标题页“开始游戏”从雪原序章开始，可连续读完当前范围。“继续游戏”中的“第一章”“第二章”“分支检查”可以分页跳转，暂停菜单也可进入“章节检查”。检查跳转和自动结束不会覆盖正常快速存档；主动按F5或保存到某个槽位仍会写入所选存档。检查存档保留其检查状态。两章列表各提供一个完整日期标题入口，详见 [日期过场](docs/date-calendar.md)。
+标题页“开始游戏”从雪原序章开始，可连续读完当前范围。“继续游戏”中的4月14日至18日及“4/14—15 分支”六组入口可以分页跳转，暂停菜单也可进入“章节检查”。检查跳转和自动结束不会覆盖正常快速存档；主动按F5或保存到某个槽位仍会写入所选存档。检查存档保留其检查状态。各日列表均提供一个完整日期标题入口，详见 [日期过场](docs/date-calendar.md)。
 
 开发时可用 `--shot snow`、`road`、`gate`、`sky`、`nagisa-a`～`nagisa-e`、`uphill`，也可用任意剧情节点，例如 `./launch.sh --shot chapter1.02210` 或 `./launch.sh --shot chapter2.03030`。
 
@@ -60,7 +61,7 @@ Linux 可通过 `--wayland` 或 `--x11` 显式选择窗口后端，例如 `./lau
 
 自动阅读、存读档和错误提示统一显示在对话框右上方，紧贴游戏画面右边缘。常规提示为32px高的浅色细长条，背景从左侧透明雾白渐变至右侧淡蓝，使用深蓝文字。提示在320ms内从右边缘完整滑入，停留后260ms滑出淡隐，整体约3秒；长提示最多三行，完整错误仍写入点击日志。提示不拦截操作，也不跟随场景震动。
 
-重制程序自行管理存档，未实现原引擎存档导入。不同故事修订版使用各自的存档子目录，早期样片存档保留。当前章节采用原转场时间，接入春原拖拽GAN、三处延时表情和原黄昏RGB曲线；wipe 101、quake 013、泛黄回忆、人物转身倒下、窗口形态和光效以确定性的原生效果适配；音频设备端时序、原生fade/duck曲线和范围外章节仍需后续工作。
+重制程序自行管理存档，未实现原引擎存档导入。此前重制版的五种演出修订仍可迁移，完整4月15日结束存档可继续进入4月16日。不同故事修订版使用各自的存档子目录，早期样片存档保留。当前章节采用原转场时间，接入春原拖拽GAN、延时表情、幻想世界标题及原TCC调色数据；wipe 101、quake 013、泛黄回忆、人物旋转、飞行、弹跳、连击、窗口形态和光效以确定性的原生效果适配；音频设备端时序、原生fade/duck曲线和范围外章节仍需后续工作。
 
 ## 构建
 
@@ -70,7 +71,7 @@ Linux：`bash tools/build.sh build --locked`。通常需要 ALSA 开发包；本
 
 Windows / macOS：`cargo build --release --locked`。
 
-测试：`bash tools/build.sh test --locked`；章节编译检查：`python3 -m unittest discover -s tools -p 'test_*chapters.py'`。`python3 tools/verify_chapters.py` 使用独立Xvfb窗口和临时存档点击86个入口，检查选项存读档并保存截图。`./launch.sh --smoke-test` 验证真实GPU、音频、开场和菜单。
+测试：`bash tools/build.sh test --locked`；章节编译检查：`python3 -m unittest discover -s tools -p 'test_*chapters.py'`。`python3 tools/verify_chapters.py` 使用独立Xvfb窗口和临时存档点击361个入口，检查选项存读档并保存截图。`./launch.sh --smoke-test` 验证真实GPU、音频、开场和菜单。
 
 打包：`python tools/package.py --profile release`。当前机器可使用 `--profile debug` 对已优化的开发程序去除调试符号并打包。
 
@@ -82,6 +83,6 @@ Windows / macOS：`cargo build --release --locked`。
 
 字体：正文 Regular 来自 [Noto CJK 官方仓库](https://github.com/notofonts/noto-cjk)的独立字体文件；首页菜单嵌入 Noto Serif CJK SC SemiBold（600 字重），从系统 `fonts-noto-cjk-extra` 字体包提取简体中文独立字面，来源及哈希见 `assets/fonts/semibold-provenance.json`。OFL 许可附于 `assets/fonts/OFL.txt`，未从游戏目录复制。
 
-章节制作：`tools/compile_chapters.py` 从原脚本、官方中文表和已复核序章生成生产剧情与演出，从8种原始录音次数出发探索实际分支与调用栈，验证全部台词可达。`tools/import_chapter_audio.py` 导入新增原音频和PCM循环点，`tools/export_stage_effects.py` 导出原黄昏人物调色表，`tools/catalog_chapter_art.py` 校验生成图片及透明立绘的绘制位置。`tools/import_opening.py` 与 `tools/parse_opening_direction.py` 只重建 `prologue.json` 序章回归基线；随后运行章节编译器更新生产文件。
+章节制作：`tools/compile_chapters.py` 从原脚本、官方中文表和已复核序章生成生产剧情与演出，从8种原始录音次数及额外通关／变形级别状态共11组初始条件探索实际分支与调用栈，验证全部台词可达。`tools/import_chapter_audio.py` 导入新增原音频和PCM循环点，`tools/export_stage_effects.py` 导出原人物调色表，`tools/catalog_chapter_art.py` 校验生成图片及透明立绘的绘制位置。`tools/import_opening.py` 与 `tools/parse_opening_direction.py` 只重建 `prologue.json` 序章回归基线；随后运行章节编译器更新生产文件。
 
 原资料：`tools/extract_reference.py` 解包完整图片、原脚本与编译场景、官方中文数据库、声音、动画数据和影片；`tools/index_reference.py` 建立文本编号、原配音及图片的静态对照。分支、跳转和计时指令保留在原脚本中，对照表不等于可执行的完整新剧本。参考库不进入 Git 和运行包；详细路径、重跑命令和验证限制见 [原素材参考说明](docs/original-reference.md)。

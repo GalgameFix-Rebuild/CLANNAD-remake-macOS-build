@@ -26,6 +26,17 @@ fn main() {
         }
     }
     source.push_str("_ => None } }\n");
+    source.push_str("pub fn effect_bytes(id: &str)->Option<&'static [u8]>{match id {\n");
+    for file in &audio {
+        let name = file.file_name().unwrap().to_str().unwrap();
+        if let Some(id) = name
+            .strip_prefix("effect-")
+            .and_then(|n| n.strip_suffix(".wav"))
+        {
+            source.push_str(&format!("{id:?}=>Some(include_bytes!({file:?})),\n"));
+        }
+    }
+    source.push_str("_=>None}}\n");
     fs::write(
         PathBuf::from(env::var("OUT_DIR").unwrap()).join("voice_assets.rs"),
         source,
@@ -36,6 +47,7 @@ fn main() {
         "assets/art/chapter-one",
         "assets/art/chapter-two",
         "assets/art/calendar-v1",
+        "assets/art/april16-18",
     ] {
         println!("cargo:rerun-if-changed={folder}");
         arts.extend(
@@ -69,7 +81,7 @@ fn main() {
                 .skip(1)
                 .map(|n| n.parse().unwrap())
                 .collect();
-            let scale = (720. - n[4]) / (n[3] - n[1]);
+            let scale = (n.get(5).copied().unwrap_or(720.) - n[4]) / (n[3] - n[1]);
             [
                 640. - (n[0] + n[2]) * 0.5 * scale,
                 n[4] - n[1] * scale,
@@ -82,6 +94,23 @@ fn main() {
         source.push_str(&format!("Art {{resource:{resource:?},texture:{},path:{path:?},bytes:include_bytes!({file:?}),size:[{width}.,{height}.],sprite_rect:{rect:?}}},\n", i+17));
     }
     source.push_str("];\npub fn art(resource:&str)->Option<&'static Art>{CHAPTER_ART.iter().find(|a|a.resource.eq_ignore_ascii_case(resource))}\n");
+    source.push_str("pub static MUSIC_ASSETS: &[(&str,&[u8])] = &[\n");
+    for (resource, filename) in [
+        ("BGM26A", "fantasy.ogg"),
+        ("BGM01", "town.ogg"),
+        ("BGM02A", "nagisa.ogg"),
+    ] {
+        let file = base.join("assets/audio").join(filename);
+        source.push_str(&format!("({resource:?},include_bytes!({file:?})),\n"));
+    }
+    for file in &audio {
+        let name = file.file_name().unwrap().to_str().unwrap();
+        if name.starts_with("BGM") && name.ends_with(".ogg") {
+            let resource = name.strip_suffix(".ogg").unwrap();
+            source.push_str(&format!("({resource:?},include_bytes!({file:?})),\n"));
+        }
+    }
+    source.push_str("];\npub fn music_bytes(resource:&str)->Option<&'static [u8]>{MUSIC_ASSETS.iter().find(|(id,_)|*id==resource).map(|(_,bytes)|*bytes)}\n");
     fs::write(
         PathBuf::from(env::var("OUT_DIR").unwrap()).join("chapter_assets.rs"),
         source,
