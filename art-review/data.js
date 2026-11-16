@@ -10297,10 +10297,46 @@ window.ART_REVIEW_DATA = {
           }
         },
         {
+          "id": "before-hair-test",
+          "name": "上一次重绘",
+          "number": 1,
+          "images": {
+            "CGYS12": {
+              "src": "images/before-hair-test/CGYS12.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                287,
+                4,
+                1183,
+                1086
+              ],
+              "sha256": "750f2ee08c54d95cc53c29f296b491097a89a6a18ed6da09d12283e61b669f1c",
+              "source": "art-review/images/before-hair-test/CGYS12.png"
+            },
+            "CGYS10": null,
+            "CGYS10H": null,
+            "CGYS11": null,
+            "CGYS11H": null,
+            "CGYS12H": null,
+            "CGYS13H": null,
+            "CGYS14": null,
+            "CGYS15": null,
+            "CGYS15H": null,
+            "CGYS16": null,
+            "CGYS16H": null,
+            "CGYS17H": null,
+            "CGYS18H": null
+          }
+        },
+        {
           "id": "latest",
           "name": "最新重绘",
-          "number": 1,
+          "number": 2,
           "status": "CGYS12 hair test preview; not integrated into game",
+          "imageNames": {
+            "CGYS12": "本次头发优化"
+          },
           "images": {
             "CGYS12": {
               "src": "images/latest/CGYS12.png",

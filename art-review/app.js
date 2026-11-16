@@ -27,7 +27,7 @@
   let comparisonOpener;
   let lastOpener;
   let displayedVersions = [];
-  const title = version => version.id === 'latest' ? '最新重绘' : version.number === 0 ? '原始图像' : `第 ${version.number} 次改进`;
+  const title = (version, resource = state.variant) => version.imageNames?.[resource] || version.name || (version.number === 0 ? '原始图像' : `第 ${version.number} 次改进`);
   const availableVersions = resource => character().versions.filter(version => version.images[resource]);
 
   function element(tag, className, text) {
@@ -131,7 +131,7 @@
         const choice = element('label', 'comparison-choice');
         const input = element('input');
         input.type = 'checkbox';
-        input.setAttribute('aria-label', `选择${current.name} ${variant.id} ${title(version)}参与比较`);
+        input.setAttribute('aria-label', `选择${current.name} ${variant.id} ${title(version, variant.id)}参与比较`);
         const key = `${current.id}/${variant.id}/${version.id}`;
         input.addEventListener('change', () => {
           if (input.checked && selectedImages.size < 3) {
@@ -143,18 +143,18 @@
         });
         selectionInputs.set(key, { input, card });
         choice.append(input, document.createTextNode('比较'));
-        header.append(element('h4', 'version-title', title(version)), choice);
+        header.append(element('h4', 'version-title', title(version, variant.id)), choice);
         card.append(header);
         const stage = element('button', 'image-stage');
         stage.type = 'button';
-        stage.setAttribute('aria-label', `放大${current.name} ${variant.id} ${title(version)}`);
+        stage.setAttribute('aria-label', `放大${current.name} ${variant.id} ${title(version, variant.id)}`);
         stage.addEventListener('click', () => {
           lastOpener = stage;
           state.variant = variant.id;
           displayedVersions = versions;
           openViewer(index);
         });
-        mountImage(stage, version.images[variant.id], `${current.fullName} ${variant.id} ${title(version)}`, rowIndex > 0);
+        mountImage(stage, version.images[variant.id], `${current.fullName} ${variant.id} ${title(version, variant.id)}`, rowIndex > 0);
         card.append(stage);
         strip.append(card);
       });
@@ -269,14 +269,14 @@
     comparisonFrames = [];
     selectedImages.forEach(item => {
       const card = element('section', 'comparison-card');
-      const caption = element('h3', 'comparison-caption', title(item.version));
+      const caption = element('h3', 'comparison-caption', title(item.version, item.resource));
       caption.append(element('span', '', `${item.character} · ${item.resource}`));
       const frame = element('div', 'image-stage comparison-stage');
       frame.tabIndex = 0;
       frame.setAttribute('role', 'group');
-      frame.setAttribute('aria-label', `${item.character} ${item.resource} ${title(item.version)}`);
+      frame.setAttribute('aria-label', `${item.character} ${item.resource} ${title(item.version, item.resource)}`);
       frame.setAttribute('aria-describedby', 'comparison-help');
-      mountImage(frame, item.info, `${item.character} ${item.resource} ${title(item.version)}`, false);
+      mountImage(frame, item.info, `${item.character} ${item.resource} ${title(item.version, item.resource)}`, false);
       setupComparisonGestures(frame);
       comparisonFrames.push(frame);
       card.append(caption, frame);

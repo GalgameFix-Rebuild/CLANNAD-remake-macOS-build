@@ -45,6 +45,11 @@
       "acting": "Open eyes and crossed arms visually retained",
       "scope": "Only CGYS12 preview; no runtime replacement",
       "saturated_edge_pixels_near_hair_and_collar_max_alpha": 2
+    },
+    "retained_previous_remake": {
+      "path": "art-review/images/before-hair-test/CGYS12.png",
+      "sha256": "750f2ee08c54d95cc53c29f296b491097a89a6a18ed6da09d12283e61b669f1c",
+      "purpose": "User-requested before/after comparison; frozen pre-test remake, not an automatic generation reference"
     }
   }
 ]

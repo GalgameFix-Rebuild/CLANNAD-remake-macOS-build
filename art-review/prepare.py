@@ -81,11 +81,17 @@ def main():
                 expected = {row['resource']: row['sha256'] for row in rows}
             revision = {key: version[key] for key in ('id', 'name')}
             revision['number'] = number
-            for key in ('status', 'baseline', 'use_as_reference'):
+            for key in ('status', 'baseline', 'use_as_reference', 'imageNames'):
                 if key in version:
                     revision[key] = version[key]
             revision['images'] = {}
+            included = version.get('resources')
+            if included is not None:
+                assert included and set(included) <= set(resources), (character['id'], version['id'])
             for resource in resources:
+                if included is not None and resource not in included:
+                    revision['images'][resource] = None
+                    continue
                 row = assets[resource]
                 override = version.get('overrides', {}).get(resource)
                 field = version.get('sourceField')

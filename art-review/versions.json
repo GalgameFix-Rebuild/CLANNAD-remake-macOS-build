@@ -154,8 +154,22 @@
           "sourceField": "reference"
         },
         {
-          "id": "latest",
+          "id": "before-hair-test",
           "number": 1,
+          "name": "上一次重绘",
+          "resources": [
+            "CGYS12"
+          ],
+          "overrides": {
+            "CGYS12": {
+              "source": "art-review/images/before-hair-test/CGYS12.png",
+              "sha256": "750f2ee08c54d95cc53c29f296b491097a89a6a18ed6da09d12283e61b669f1c"
+            }
+          }
+        },
+        {
+          "id": "latest",
+          "number": 2,
           "name": "最新重绘",
           "sourceField": "output",
           "status": "CGYS12 hair test preview; not integrated into game",
@@ -164,6 +178,9 @@
               "source": "assets/art/style-trials/yoshino-hair-balanced-v1/CGYS12.png",
               "sha256": "616700db3e6e479332b8165b6f659f633eabef26c6cfb3c54b17f351b95d50c8"
             }
+          },
+          "imageNames": {
+            "CGYS12": "本次头发优化"
           }
         }
       ]
