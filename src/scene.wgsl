@@ -5,17 +5,34 @@ struct VertexOut {
     @location(0) uv: vec2<f32>,
     @location(1) tint: vec4<f32>,
     @location(2) shape: f32,
+    @location(3) local: vec2<f32>,
+    @location(4) rounding: vec4<f32>,
+    @location(5) overlay_tint: vec4<f32>,
 };
-@vertex fn vertex_main(@location(0) position: vec2<f32>, @location(1) uv: vec2<f32>, @location(2) tint: vec4<f32>, @location(3) shape:f32) -> VertexOut {
+@vertex fn vertex_main(@location(0) position: vec2<f32>, @location(1) uv: vec2<f32>, @location(2) tint: vec4<f32>, @location(3) shape:f32, @location(4) local:vec2<f32>, @location(5) rounding:vec4<f32>, @location(6) overlay_tint:vec4<f32>) -> VertexOut {
     var out: VertexOut;
     out.position=vec4<f32>(position,0.0,1.0);
     out.uv=uv;
     out.tint=tint;
     out.shape=shape;
+    out.local=local;
+    out.rounding=rounding;
+    out.overlay_tint=overlay_tint;
     return out;
 }
 @fragment fn fragment_main(in:VertexOut) -> @location(0) vec4<f32> {
     var color=textureSample(picture,picture_sampler,in.uv)*in.tint;
+    // Fade the finished surface, not its artwork and veil independently. Otherwise
+    // the thinning veil exposes a saturated copy of the scene halfway through a fade.
+    color=vec4<f32>(mix(color.rgb,in.overlay_tint.rgb,in.overlay_tint.a),color.a);
+    if(in.rounding.z > 0.0){
+        let p=(in.local-vec2<f32>(0.5))*in.rounding.xy;
+        let radius=select(3.0,in.rounding.z,p.x>0.0 && p.y>0.0);
+        let q=abs(p)-in.rounding.xy*0.5+vec2<f32>(radius);
+        let distance=length(max(q,vec2<f32>(0.0)))+min(max(q.x,q.y),0.0)-radius;
+        color.a*=1.0-smoothstep(-0.7,0.7,distance);
+        if(in.rounding.w>0.0){color.a*=smoothstep(-in.rounding.w-0.7,-in.rounding.w+0.7,distance);}
+    }
     if(in.shape==11.0){return vec4<f32>(vec3<f32>(1.0)-color.rgb,color.a);}
     if(in.shape>=10.0){
         if(in.shape>19.0){color=vec4<f32>(tone_curve(color.rgb,u32(in.shape)),color.a);}

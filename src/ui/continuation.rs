@@ -113,7 +113,10 @@ impl Ui {
             let x = 110. + (i % 2) as f32 * 535.;
             let y = 332. + (i / 2) as f32 * 82.;
             let rect = [x, y, 515., 72.];
-            let hover = contains(rect, self.cursor);
+            let hover = contains(
+                rect,
+                (self.cursor.0 - self.menu.offset(false), self.cursor.1),
+            );
             f.rect(rect, [0.17, 0.31, 0.40, if hover { 0.17 } else { 0.065 }]);
             let node = self
                 .engine

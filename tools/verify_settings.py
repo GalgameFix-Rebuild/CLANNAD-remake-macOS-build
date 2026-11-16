@@ -199,6 +199,8 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
         assert json.loads(font_path.read_text())['game_bold']
         capture('13-font-style')
         assert 'view=Settings->Play' in click(1115,111)
+        # The outgoing menu keeps game controls inactive until its 320 ms fade ends.
+        time.sleep(.4)
         open_settings()
         # Keyboard focus can reach the reading tab without a pointer click.
         key(0xff09)

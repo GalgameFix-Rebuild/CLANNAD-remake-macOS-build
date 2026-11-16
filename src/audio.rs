@@ -37,6 +37,7 @@ pub struct Audio {
     preview_music: Option<Player>,
     title_select: Option<Player>,
     choice_hover: Option<Player>,
+    hover_asset: &'static str,
     settings: AudioSettings,
     focused: bool,
     duck_gain: f32,
@@ -70,6 +71,7 @@ impl Audio {
             preview_music: None,
             title_select: None,
             choice_hover: None,
+            hover_asset: "assets/audio/choice-hover.wav",
             settings: AudioSettings::default(),
             focused: true,
             duck_gain: 1.,
@@ -241,20 +243,31 @@ impl Audio {
         }
     }
     pub fn play_choice_hover(&mut self) {
+        self.play_hover(
+            include_bytes!("../assets/audio/choice-hover.wav"),
+            "assets/audio/choice-hover.wav",
+        );
+    }
+    pub fn play_menu_hover(&mut self) {
+        self.play_hover(
+            include_bytes!("../assets/audio/menu-hover.wav"),
+            "assets/audio/menu-hover.wav",
+        );
+    }
+    fn play_hover(&mut self, bytes: &'static [u8], asset: &'static str) {
+        self.hover_asset = asset;
         if let Some(old) = self.choice_hover.take() {
             old.stop();
         }
         let Some(device) = &self.device else { return };
-        match Decoder::try_from(Cursor::new(
-            include_bytes!("../assets/audio/choice-hover.wav").as_slice(),
-        )) {
+        match Decoder::try_from(Cursor::new(bytes)) {
             Ok(source) => {
                 let player = Player::connect_new(device.mixer());
                 player.set_volume(self.choice_hover_gain());
                 player.append(source);
                 self.choice_hover = Some(player);
             }
-            Err(error) => eprintln!("Choice hover sound decode failed: {error}"),
+            Err(error) => eprintln!("UI hover sound decode failed ({asset}): {error}"),
         }
     }
     pub fn set_theme(&mut self, theme: &'static str) {
@@ -489,8 +502,12 @@ impl Audio {
         if self.choice_hover.is_some() {
             result.push(track(
                 "sfx",
-                "S00",
-                "assets/audio/choice-hover.wav".into(),
+                if self.hover_asset == "assets/audio/menu-hover.wav" {
+                    "MENU_HOVER"
+                } else {
+                    "S00"
+                },
+                self.hover_asset.into(),
                 &self.choice_hover,
                 self.choice_hover_gain(),
             ));
@@ -727,6 +744,12 @@ mod tests {
         let duration = source.total_duration().unwrap().as_millis();
         assert!((80..=110).contains(&duration));
         assert!(source.into_iter().any(|sample| sample.abs() > 0.01));
+        let menu = Decoder::try_from(Cursor::new(
+            include_bytes!("../assets/audio/menu-hover.wav").as_slice(),
+        ))
+        .unwrap();
+        assert_eq!(menu.total_duration().unwrap().as_millis(), 160);
+        assert!(menu.into_iter().any(|sample| sample.abs() > 0.01));
         let mut audio = Audio::inactive();
         let mut settings = AudioSettings::default();
         settings.volumes[0] = 0.5;

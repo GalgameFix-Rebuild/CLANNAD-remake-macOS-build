@@ -1,3 +1,4 @@
+mod frost;
 mod textures;
 use crate::fonts::{self, FontPreferences, FontTarget, TextMode};
 use anyhow::{Context, Result};
@@ -39,17 +40,24 @@ pub fn scene_texture(scene: Scene) -> usize {
         Scene::Uphill => 16,
     }
 }
+#[derive(Clone)]
 pub struct Quad {
     pub rect: Rect,
     pub texture: usize,
     pub tint: [f32; 4],
     pub bottom_tint: [f32; 4],
+    /// Mix the surface artwork with this color before applying its animated alpha.
+    pub overlay_tint: [f32; 4],
+    pub bottom_overlay_tint: [f32; 4],
     horizontal_gradient: bool,
     pub additive: bool,
     pub shape: f32,
     pub rotation: f32,
     pub pivot: [f32; 2],
+    pub uv: Rect,
+    pub rounding: [f32; 2],
 }
+#[derive(Clone)]
 pub struct Text {
     pub id: String,
     pub value: String,
@@ -99,6 +107,7 @@ impl Text {
 pub struct TextStyle {
     pub weight: Weight,
     pub centered: bool,
+    pub right_aligned: bool,
     pub tracking: f32,
     pub scale: f32,
     /// Color and radius in logical pixels. The fill is drawn after the outline.
@@ -110,6 +119,7 @@ impl Default for TextStyle {
         Self {
             weight: Weight::NORMAL,
             centered: false,
+            right_aligned: false,
             tracking: 0.,
             scale: 1.,
             outline: None,
@@ -117,14 +127,17 @@ impl Default for TextStyle {
         }
     }
 }
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub struct Frame {
     pub quads: Vec<Quad>,
     pub text: Vec<Text>,
     pub fonts: FontPreferences,
     pub text_mode: TextMode,
     /// Quads and text from this point are composited above the main UI text.
-    overlay_start: Option<(usize, usize)>,
+    pub overlay_start: Option<(usize, usize)>,
+    /// End of an outgoing menu surface, below the incoming surface and its text.
+    pub menu_underlay_end: Option<(usize, usize)>,
+    pub frost: Option<(usize, usize, f32)>,
 }
 impl Frame {
     pub fn with_fonts(fonts: FontPreferences) -> Self {
@@ -143,11 +156,15 @@ impl Frame {
             texture: 0,
             tint,
             bottom_tint: tint,
+            overlay_tint: [0.; 4],
+            bottom_overlay_tint: [0.; 4],
             horizontal_gradient: false,
             additive: false,
             shape: 0.,
             rotation: 0.,
             pivot: [0., 0.],
+            uv: [0., 0., 1., 1.],
+            rounding: [0., 0.],
         });
     }
     pub fn image(&mut self, rect: Rect, texture: usize, alpha: f32) {
@@ -156,11 +173,15 @@ impl Frame {
             texture,
             tint: [1., 1., 1., alpha],
             bottom_tint: [1., 1., 1., alpha],
+            overlay_tint: [0.; 4],
+            bottom_overlay_tint: [0.; 4],
             horizontal_gradient: false,
             additive: false,
             shape: 0.,
             rotation: 0.,
             pivot: [0., 0.],
+            uv: [0., 0., 1., 1.],
+            rounding: [0., 0.],
         });
     }
     pub fn vertical_gradient(&mut self, rect: Rect, top: [f32; 4], bottom: [f32; 4]) {
@@ -169,11 +190,15 @@ impl Frame {
             texture: 0,
             tint: top,
             bottom_tint: bottom,
+            overlay_tint: [0.; 4],
+            bottom_overlay_tint: [0.; 4],
             horizontal_gradient: false,
             additive: false,
             shape: 0.,
             rotation: 0.,
             pivot: [0., 0.],
+            uv: [0., 0., 1., 1.],
+            rounding: [0., 0.],
         });
     }
     pub fn horizontal_gradient(&mut self, rect: Rect, left: [f32; 4], right: [f32; 4]) {
@@ -182,11 +207,15 @@ impl Frame {
             texture: 0,
             tint: left,
             bottom_tint: right,
+            overlay_tint: [0.; 4],
+            bottom_overlay_tint: [0.; 4],
             horizontal_gradient: true,
             additive: false,
             shape: 0.,
             rotation: 0.,
             pivot: [0., 0.],
+            uv: [0., 0., 1., 1.],
+            rounding: [0., 0.],
         });
     }
     pub fn glow(&mut self, rect: Rect, tint: [f32; 4], ring: bool) {
@@ -195,11 +224,15 @@ impl Frame {
             texture: 0,
             tint,
             bottom_tint: tint,
+            overlay_tint: [0.; 4],
+            bottom_overlay_tint: [0.; 4],
             horizontal_gradient: false,
             additive: true,
             shape: if ring { 2. } else { 1. },
             rotation: 0.,
             pivot: [0., 0.],
+            uv: [0., 0., 1., 1.],
+            rounding: [0., 0.],
         });
     }
     pub fn text(
@@ -251,6 +284,9 @@ struct Vertex {
     uv: [f32; 2],
     color: [f32; 4],
     shape: f32,
+    local: [f32; 2],
+    rounding: [f32; 4],
+    overlay_tint: [f32; 4],
 }
 struct CachedText {
     buffer: Buffer,
@@ -260,6 +296,7 @@ struct CachedText {
     height: f32,
     tracking: f32,
     centered: bool,
+    right_aligned: bool,
     weight: Weight,
     family: String,
     font_sample: Option<(usize, String)>,
@@ -282,6 +319,9 @@ pub struct Renderer {
     atlas: TextAtlas,
     text_renderer: TextRenderer,
     overlay_text_renderer: TextRenderer,
+    scene_text_renderer: TextRenderer,
+    menu_underlay_text_renderer: TextRenderer,
+    frost: frost::Frost,
     buffers: HashMap<String, CachedText>,
     pub adapter_name: String,
     pub window: Arc<Window>,
@@ -320,8 +360,7 @@ impl Renderer {
                 .into(),
             ),
         });
-        const ATTRS: [wgpu::VertexAttribute; 4] =
-            wgpu::vertex_attr_array![0=>Float32x2,1=>Float32x2,2=>Float32x4,3=>Float32];
+        const ATTRS: [wgpu::VertexAttribute; 7] = wgpu::vertex_attr_array![0=>Float32x2,1=>Float32x2,2=>Float32x4,3=>Float32,4=>Float32x2,5=>Float32x4,6=>Float32x4];
         let layout = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
             label: Some("shared scene textures"),
             entries: &[
@@ -428,6 +467,11 @@ impl Renderer {
             TextRenderer::new(&mut atlas, &device, wgpu::MultisampleState::default(), None);
         let overlay_text_renderer =
             TextRenderer::new(&mut atlas, &device, wgpu::MultisampleState::default(), None);
+        let scene_text_renderer =
+            TextRenderer::new(&mut atlas, &device, wgpu::MultisampleState::default(), None);
+        let menu_underlay_text_renderer =
+            TextRenderer::new(&mut atlas, &device, wgpu::MultisampleState::default(), None);
+        let frost = frost::Frost::new(&device, config.format);
         let capacity = 65536;
         let vertices = device.create_buffer(&wgpu::BufferDescriptor {
             label: None,
@@ -452,6 +496,9 @@ impl Renderer {
             atlas,
             text_renderer,
             overlay_text_renderer,
+            scene_text_renderer,
+            menu_underlay_text_renderer,
+            frost,
             buffers: HashMap::new(),
             adapter_name,
             window,
@@ -502,9 +549,14 @@ impl Renderer {
                         px / self.config.width as f32 * 2. - 1.,
                         1. - py / self.config.height as f32 * 2.,
                     ],
-                    uv: [u, v],
+                    uv: [quad.uv[0] + u * quad.uv[2], quad.uv[1] + v * quad.uv[3]],
+                    local: [u, v],
+                    rounding: [w, h, quad.rounding[0], quad.rounding[1]],
                     color: std::array::from_fn(|i| {
                         quad.tint[i] * (1. - blend) + quad.bottom_tint[i] * blend
+                    }),
+                    overlay_tint: std::array::from_fn(|i| {
+                        quad.overlay_tint[i] * (1. - blend) + quad.bottom_overlay_tint[i] * blend
                     }),
                     shape: quad.shape,
                 });
@@ -540,6 +592,7 @@ impl Renderer {
                     height: 0.,
                     tracking: 0.,
                     centered: false,
+                    right_aligned: false,
                     weight: Weight::NORMAL,
                     family: String::new(),
                     font_sample: None,
@@ -550,6 +603,7 @@ impl Renderer {
                 || cached.height != height
                 || cached.tracking != style.tracking
                 || cached.centered != style.centered
+                || cached.right_aligned != style.right_aligned
                 || cached.weight != style.weight
                 || cached.family != family
                 || cached.font_sample != text.font_sample
@@ -563,7 +617,11 @@ impl Renderer {
                     .family(Family::Name(family))
                     .weight(style.weight)
                     .letter_spacing(style.tracking);
-                let alignment = style.centered.then_some(Align::Center);
+                let alignment = if style.right_aligned {
+                    Some(Align::Right)
+                } else {
+                    style.centered.then_some(Align::Center)
+                };
                 cached.buffer.set_wrap(if text.font_sample.is_some() {
                     Wrap::None
                 } else {
@@ -592,6 +650,7 @@ impl Renderer {
                 cached.height = height;
                 cached.tracking = style.tracking;
                 cached.centered = style.centered;
+                cached.right_aligned = style.right_aligned;
                 cached.weight = style.weight;
                 cached.family = family.into();
                 cached.font_sample = text.font_sample.clone();
@@ -607,6 +666,27 @@ impl Renderer {
         let (overlay_quad, overlay_text) = frame
             .overlay_start
             .unwrap_or((frame.quads.len(), frame.text.len()));
+        let (scene_quad, scene_text, frost_amount) = frame.frost.unwrap_or((0, 0, 0.));
+        let (underlay_quad, underlay_text) =
+            frame.menu_underlay_end.unwrap_or((scene_quad, scene_text));
+        let area_count = |end| {
+            frame.text[..end]
+                .iter()
+                .map(|text| {
+                    let style = text.effective_style(&frame.fonts);
+                    (if style.outline.is_some() { 13 } else { 1 })
+                        + usize::from(style.shadow.is_some())
+                })
+                .sum::<usize>()
+        };
+        let underlay_area_count = area_count(underlay_text);
+        let scene_area_count: usize = frame.text[..scene_text]
+            .iter()
+            .map(|text| {
+                let style = text.effective_style(&frame.fonts);
+                (if style.outline.is_some() { 13 } else { 1 }) + usize::from(style.shadow.is_some())
+            })
+            .sum();
         let main_area_count: usize = frame.text[..overlay_text]
             .iter()
             .map(|text| {
@@ -667,9 +747,20 @@ impl Renderer {
             &mut self.fonts,
             &mut self.atlas,
             &self.viewport,
-            areas[..main_area_count].iter().cloned(),
+            areas[underlay_area_count..main_area_count].iter().cloned(),
             &mut self.swash,
         )?;
+        if frame.menu_underlay_end.is_some() {
+            self.menu_underlay_text_renderer.prepare(
+                &self.device,
+                &self.queue,
+                &mut self.fonts,
+                &mut self.atlas,
+                &self.viewport,
+                areas[scene_area_count..underlay_area_count].iter().cloned(),
+                &mut self.swash,
+            )?;
+        }
         if frame.overlay_start.is_some() {
             self.overlay_text_renderer.prepare(
                 &self.device,
@@ -678,6 +769,17 @@ impl Renderer {
                 &mut self.atlas,
                 &self.viewport,
                 areas[main_area_count..].iter().cloned(),
+                &mut self.swash,
+            )?;
+        }
+        if frame.frost.is_some() {
+            self.scene_text_renderer.prepare(
+                &self.device,
+                &self.queue,
+                &mut self.fonts,
+                &mut self.atlas,
+                &self.viewport,
+                areas[..scene_area_count].iter().cloned(),
                 &mut self.swash,
             )?;
         }
@@ -699,6 +801,50 @@ impl Renderer {
         };
         let view = output.texture.create_view(&Default::default());
         let mut encoder = self.device.create_command_encoder(&Default::default());
+        if frame.frost.is_some() {
+            self.frost.prepare(
+                &self.device,
+                &self.queue,
+                self.config.width,
+                self.config.height,
+                5. * scale * frost_amount,
+                frost_amount,
+            );
+            {
+                let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                    label: Some("frozen game scene"),
+                    color_attachments: &[Some(wgpu::RenderPassColorAttachment {
+                        view: self.frost.scene_view(),
+                        depth_slice: None,
+                        resolve_target: None,
+                        ops: wgpu::Operations {
+                            load: wgpu::LoadOp::Clear(wgpu::Color::BLACK),
+                            store: wgpu::StoreOp::Store,
+                        },
+                    })],
+                    ..Default::default()
+                });
+                pass.set_scissor_rect(
+                    ox.max(0.) as u32,
+                    oy.max(0.) as u32,
+                    (W * scale).floor().max(1.) as u32,
+                    (H * scale).floor().max(1.) as u32,
+                );
+                pass.set_vertex_buffer(0, self.vertices.slice(..));
+                for (i, quad) in frame.quads[..scene_quad].iter().enumerate() {
+                    pass.set_pipeline(if quad.additive {
+                        &self.additive_pipeline
+                    } else {
+                        &self.pipeline
+                    });
+                    pass.set_bind_group(0, self.textures.get(quad.texture), &[]);
+                    pass.draw(i as u32 * 6..i as u32 * 6 + 6, 0..1);
+                }
+                self.scene_text_renderer
+                    .render(&self.atlas, &self.viewport, &mut pass)?;
+            }
+            self.frost.blur(&mut encoder);
+        }
         {
             let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
                 label: None,
@@ -724,14 +870,21 @@ impl Renderer {
                 (W * scale).floor().max(1.) as u32,
                 (H * scale).floor().max(1.) as u32,
             );
+            if frame.frost.is_some() {
+                self.frost.composite(&mut pass);
+            }
             for (layer, (start, end, text)) in [
-                (0, overlay_quad, &self.text_renderer),
+                (scene_quad, underlay_quad, &self.menu_underlay_text_renderer),
+                (underlay_quad, overlay_quad, &self.text_renderer),
                 (overlay_quad, frame.quads.len(), &self.overlay_text_renderer),
             ]
             .into_iter()
             .enumerate()
             {
-                if layer == 1 && frame.overlay_start.is_none() {
+                if layer == 0 && frame.menu_underlay_end.is_none() {
+                    continue;
+                }
+                if layer == 2 && frame.overlay_start.is_none() {
                     break;
                 }
                 // Glyphon also binds vertex slot 0. Restore our compositor
@@ -832,6 +985,7 @@ mod tests {
         let style = TextStyle {
             weight: Weight::SEMIBOLD,
             centered: true,
+            right_aligned: false,
             tracking: 0.1,
             scale: 1.05,
             outline: Some(([255, 255, 248, 190], 1.2)),

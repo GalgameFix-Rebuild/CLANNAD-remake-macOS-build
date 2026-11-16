@@ -163,6 +163,8 @@ impl Ui {
             return;
         }
         if pointer != self.cursor {
+            self.menu.keyboard = false;
+            self.pause_pointer_moved(pointer);
             self.choice_pointer_moved(pointer);
             if self.panel.reset.is_none() {
                 self.panel.focus = None;
@@ -215,6 +217,9 @@ impl Ui {
         }
     }
     pub fn menu_key(&mut self, key: &Key) -> Option<Signal> {
+        if let Some(signal) = self.pause_key(key) {
+            return Some(signal);
+        }
         if self.view == View::Play && !self.director.choice_options().is_empty() {
             return self.choice_key(key);
         }
@@ -306,6 +311,7 @@ impl Ui {
                 crate::render::TextStyle {
                     weight: glyphon::Weight::SEMIBOLD,
                     centered: true,
+                    right_aligned: false,
                     tracking: 0.1,
                     scale: 1. + emphasis * 0.065,
                     outline: Some(([255, 255, 248, (230. * menu) as u8], 1.1 + emphasis * 0.2)),

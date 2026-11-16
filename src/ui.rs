@@ -15,6 +15,7 @@ mod choices;
 mod continuation;
 mod diagnostics;
 mod fonts;
+mod menu;
 mod preferences;
 mod settings;
 mod settings_input;
@@ -31,6 +32,8 @@ pub enum View {
     Title,
     Play,
     Pause,
+    Help,
+    TitleConfirm,
     Save,
     Load,
     History,
@@ -125,6 +128,7 @@ pub struct Ui {
     submillis_us: u64,
     diagnostics: diagnostics::Logger,
     title: title::TitleState,
+    menu: menu::MenuState,
     choices: choices::ChoiceState,
     navigation: Vec<View>,
     review_mode: bool,
@@ -223,6 +227,7 @@ impl Ui {
             submillis_us: 0,
             diagnostics: diagnostics::Logger::new()?,
             title: title::TitleState::default(),
+            menu: menu::MenuState::default(),
             choices: choices::ChoiceState::default(),
             navigation: Vec::new(),
             review_mode: false,
@@ -446,6 +451,26 @@ impl Ui {
         }
     }
     pub fn perform(&mut self, action: Action) -> Signal {
+        if self.menu.closing()
+            && matches!(
+                action,
+                Action::Advance
+                    | Action::Rollback
+                    | Action::Choice(_)
+                    | Action::Skip
+                    | Action::Auto
+            )
+        {
+            return Signal::None;
+        }
+        let before = self.view;
+        let signal = self.perform_inner(action);
+        if before != self.view {
+            self.menu_view_changed();
+        }
+        signal
+    }
+    fn perform_inner(&mut self, action: Action) -> Signal {
         match action {
             Action::Start(preview) => {
                 self.stop_skipping();
@@ -835,8 +860,15 @@ impl Ui {
         let delta = micros / 1000;
         self.submillis_us = micros % 1000;
         self.last_tick = now;
+        if self.menu.needs_sync(self.view) {
+            self.menu_view_changed();
+        }
+        let closing = self.menu.closing();
+        if self.menu.tick(delta, !self.settings.no_window_animation) && self.view == View::Play {
+            self.audio.resume();
+        }
         self.audio.update_mix(delta);
-        if self.view == View::Play {
+        if self.view == View::Play && !closing {
             let cues = self.director.tick(delta);
             self.apply_cues(cues);
         }
@@ -854,9 +886,12 @@ impl Ui {
         if !self.skipping && !self.skip_held {
             self.record_read();
         }
-        self.update_skipping();
+        if !closing {
+            self.update_skipping();
+        }
         let count = self.displayed_character_count();
         if self.view == View::Play
+            && !closing
             && self.automatic
             && self.director.is_message()
             && self.complete()
@@ -885,13 +920,21 @@ impl Ui {
         enabled: bool,
         large: bool,
     ) {
-        let hover = enabled && contains(rect, self.cursor);
+        let pointer = if menu::is_menu(self.view) {
+            (
+                self.cursor.0 - self.menu.offset(self.view == View::Pause),
+                self.cursor.1,
+            )
+        } else {
+            self.cursor
+        };
+        let hover = enabled && contains(rect, pointer);
         let settings_surface = matches!(self.view, View::Settings | View::Fonts);
         if settings_surface {
             f.rect(
                 rect,
                 if enabled {
-                    [0.76, 0.82, 0.77, 0.14]
+                    self.menu_control(false)
                 } else {
                     [0.72, 0.73, 0.71, 0.1]
                 },
@@ -902,10 +945,10 @@ impl Ui {
             );
         }
         if hover {
-            f.rect(rect, [0.72, 0.50, 0.50, 0.20]);
+            f.rect(rect, [0.50, 0.68, 0.82, 0.20]);
             f.rect(
                 [rect[0], rect[1] + rect[3] - 2., rect[2], 2.],
-                [0.48, 0.16, 0.22, 0.8],
+                [0.48, 0.65, 0.78, 0.8],
             );
         }
         f.text(
@@ -1062,6 +1105,9 @@ impl Ui {
     }
 
     pub fn frame(&mut self) -> Frame {
+        if self.menu.needs_sync(self.view) {
+            self.menu_view_changed();
+        }
         let mut f = Frame::with_fonts(self.font_preferences.clone());
         f.text_mode = self.settings.text_mode;
         self.buttons.clear();
@@ -1172,10 +1218,19 @@ impl Ui {
                 }
             }
         }
+        if menu::is_menu(self.view) || self.menu.closing() {
+            f.frost = Some((f.quads.len(), f.text.len(), self.menu.amount));
+            f.rect(
+                [0., 0., 1280., 720.],
+                [0.04, 0.08, 0.13, 0.18 * self.menu.amount],
+            );
+        }
+        let menu_start = (f.quads.len(), f.text.len());
         if self.view == View::Title {
             self.draw_title(&mut f);
         } else {
             if self.view == View::Play
+                && !self.menu.closing()
                 && !self.hidden
                 && self.director.state.window.opacity(self.director.now_ms) > 0.
             {
@@ -1284,11 +1339,14 @@ impl Ui {
                 for text in &mut f.text[text_start..] {
                     text.color[3] = (text.color[3] as f32 * opacity) as u8;
                 }
+            } else if self.view == View::Pause {
+                self.pause_menu(&mut f);
             } else if self.view != View::Play {
-                f.rect([0., 0., 1280., 720.], [0.02, 0.045, 0.055, 0.36]);
-                f.rect([70., 55., 1140., 610.], [0.96, 0.95, 0.91, 0.98]);
+                self.menu_surface(&mut f, [70., 55., 1140., 610.]);
                 let heading = match self.view {
                     View::Pause => "暂停片刻",
+                    View::Help => "操作说明",
+                    View::TitleConfirm => "返回标题",
                     View::Save => "保存故事",
                     View::Load => "回到故事里",
                     View::History => "沿途的话语",
@@ -1343,37 +1401,79 @@ impl Ui {
                             true,
                         );
                     }
-                    View::Pause => {
-                        for (i, (label, action)) in [
-                            ("继续阅读", Action::Back),
-                            ("保存故事", Action::Open(View::Save)),
-                            ("读取存档", Action::Open(View::Load)),
-                            ("历史记录", Action::Open(View::History)),
-                            ("章节检查", Action::Open(View::Continue)),
-                            ("环境设置", Action::Open(View::Settings)),
-                            ("返回标题", Action::Open(View::Title)),
+                    View::Help => {
+                        for (i, (key, label)) in [
+                            ("Esc / 右键", "菜单 / 返回"),
+                            ("↑ / ↓ / Enter", "选择与确认"),
+                            ("空格 / 点击", "推进对话"),
+                            ("← / 退格", "回看上一句"),
+                            ("F5 / F9", "快速存档 / 读取"),
+                            ("H / F11", "隐藏对话框 / 全屏"),
                         ]
                         .into_iter()
                         .enumerate()
                         {
-                            self.button(
-                                &mut f,
-                                &format!("pause{i}"),
+                            let x = 130. + (i % 2) as f32 * 530.;
+                            let y = 210. + (i / 2) as f32 * 100.;
+                            f.text(format!("help.key{i}"), key, [x, y, 220., 45.], 21., INK);
+                            f.text(
+                                format!("help.label{i}"),
                                 label,
-                                [115., 195. + i as f32 * 65., 400., 55.],
-                                action,
-                                true,
-                                true,
+                                [x + 220., y, 290., 45.],
+                                21.,
+                                INK,
                             );
                         }
-                        f.text("keys","空格 / 点击　推进对话\n← / 退格　回看上一句\nF5 / F9　快速存档与读取\nH　隐藏对话框\nF11　切换全屏",[665.,215.,450.,340.],23.,MUTED);
+                        self.button(
+                            &mut f,
+                            "review_tools",
+                            "章节检查",
+                            [130., 560., 230., 50.],
+                            Action::Open(View::Continue),
+                            true,
+                            false,
+                        );
+                    }
+                    View::TitleConfirm => {
+                        f.text(
+                            "return_question",
+                            "返回标题画面？",
+                            [300., 260., 700., 70.],
+                            32.,
+                            INK,
+                        );
+                        f.text(
+                            "return_note",
+                            "当前阅读位置将自动保存。",
+                            [300., 340., 700., 50.],
+                            22.,
+                            MUTED,
+                        );
+                        self.button(
+                            &mut f,
+                            "return_cancel",
+                            "取消",
+                            [300., 440., 260., 60.],
+                            Action::Back,
+                            true,
+                            true,
+                        );
+                        self.button(
+                            &mut f,
+                            "return_confirm",
+                            "返回标题",
+                            [720., 440., 260., 60.],
+                            Action::Open(View::Title),
+                            true,
+                            true,
+                        );
                     }
                     View::Save | View::Load => {
                         for slot in 1..=6 {
                             let x = 110. + ((slot - 1) % 3) as f32 * 357.;
                             let y = 192. + ((slot - 1) / 3) as f32 * 196.;
                             let rect = [x, y, 335., 170.];
-                            f.rect(rect, [0.84, 0.87, 0.80, 0.65]);
+                            f.rect(rect, [0.50, 0.65, 0.75, 0.14]);
                             let snap = persistence::read_snapshot(&self.slot(slot)).ok();
                             let name = snap
                                 .as_ref()
@@ -1519,7 +1619,10 @@ impl Ui {
                             let row_spacing = 400. / OPENING_SHOTS.len().div_ceil(2) as f32;
                             let y = 195. + (i / 2) as f32 * row_spacing;
                             let rect = [x, y, 455., 74.];
-                            let hover = contains(rect, self.cursor);
+                            let hover = contains(
+                                rect,
+                                (self.cursor.0 - self.menu.offset(false), self.cursor.1),
+                            );
                             f.rect(rect, [0.19, 0.32, 0.48, if hover { 0.16 } else { 0.07 }]);
                             let scene = self
                                 .engine
@@ -1588,8 +1691,11 @@ impl Ui {
                 }
             }
         }
-        self.draw_choices(&mut f);
+        if !self.menu.closing() {
+            self.draw_choices(&mut f);
+        }
         if self.view == View::Play
+            && !self.menu.closing()
             && let Some(shake) = &self.director.state.shake
         {
             let offset = shake.offset(self.director.now_ms);
@@ -1603,6 +1709,7 @@ impl Ui {
             }
         }
         self.draw_settings_overlay(&mut f);
+        self.menu_finish_frame(&mut f, menu_start);
         if let Some((message, started)) = &self.toast {
             // System feedback stays above all UI text and outside scene shake.
             toast::draw(&mut f, message, started.elapsed());

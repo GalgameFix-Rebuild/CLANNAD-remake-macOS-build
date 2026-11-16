@@ -161,7 +161,7 @@ impl Ui {
         }
         let target = self.font_edit_target;
         let selector = [140., 326., 490., 44.];
-        frame.rect(selector, [0.84, 0.88, 0.84, 0.7]);
+        frame.rect(selector, self.menu_control(false));
         let family = display_family(self.font_preferences.family(target)).to_owned();
         self.button(
             frame,
@@ -225,7 +225,7 @@ impl Ui {
         {
             let x = 140. + index as f32 * 340.;
             let [r, g, b] = self.font_preferences.color(target, kind);
-            frame.rect([x, 382., 320., 42.], [0.85, 0.88, 0.84, 0.55]);
+            frame.rect([x, 382., 320., 42.], self.menu_control(false));
             frame.rect(
                 [x + 12., 393., 20., 20.],
                 [r as f32 / 255., g as f32 / 255., b as f32 / 255., 1.],

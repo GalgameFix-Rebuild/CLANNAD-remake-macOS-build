@@ -54276,5 +54276,13 @@
     "sha256": "6553fae51f894c90ae64b03d2a336fc4e79826de324be3ff3187a93173cd3807",
     "source_audio": "wav/TUNAMI.nwa",
     "source_sha256": "f021e30705a72cc5d8e059c9e544af6a749a75fe2ee1869f1f57f99a374c3665"
+  },
+  {
+    "role": "menu focus glass chime, selected by user",
+    "source_audio": "generated:glass-chime-sine-synthesis",
+    "output": "assets/audio/menu-hover.wav",
+    "sha256": "cf5ba7b3b534f325a4346cccf776037550a8619027874b0fe0cb681c9c2a801a",
+    "source": "Original procedural sine synthesis; no sampled recordings",
+    "treatment": "160 ms mono PCM at 48 kHz; 1568/3138/4210 Hz partials with exponential decay, 2 ms attack and 15 ms tail fade; peak 0.45. Playback uses system and master sound buses."
   }
 ]

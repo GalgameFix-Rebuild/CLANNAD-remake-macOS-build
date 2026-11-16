@@ -109,10 +109,10 @@ impl Ui {
         enabled: bool,
     ) {
         if selected {
-            f.rect(rect, [0.70, 0.78, 0.72, 0.65]);
+            f.rect(rect, self.menu_control(true));
             f.rect(
                 [rect[0], rect[1] + rect[3] - 3., rect[2], 3.],
-                [0.30, 0.055, 0.09, 0.9],
+                self.menu_accent(0.9),
             );
         }
         self.button(f, id, label, rect, action, enabled, false);
@@ -130,19 +130,22 @@ impl Ui {
         action: Action,
     ) {
         let [x, y, w, h] = rect;
-        let hover = contains(rect, self.cursor);
+        let hover = contains(
+            rect,
+            (self.cursor.0 - self.menu.offset(false), self.cursor.1),
+        );
         f.rect(
             rect,
             if value {
-                [0.70, 0.78, 0.72, 0.50]
+                self.menu_control(true)
             } else {
-                [0.76, 0.82, 0.77, 0.14]
+                self.menu_control(false)
             },
         );
         f.rect(
             [x + 10., y + 11., 18., 18.],
             if value {
-                [0.30, 0.055, 0.09, 1.]
+                [0.08, 0.23, 0.36, 1.]
             } else {
                 [0.43, 0.49, 0.45, 1.]
             },
@@ -221,7 +224,7 @@ impl Ui {
         );
         let track = [x + 44., y, w - 174., h];
         let color = if enabled {
-            [0.30, 0.055, 0.09, 1.]
+            self.menu_accent(0.9)
         } else {
             [0.57, 0.60, 0.57, 0.6]
         };
@@ -311,7 +314,7 @@ impl Ui {
                 true,
             );
         }
-        Self::settings_label(f, "window_animation_label", "文本窗动画", 386.);
+        Self::settings_label(f, "window_animation_label", "文本窗与菜单动画", 386.);
         self.settings_toggle(
             f,
             "window_animation",

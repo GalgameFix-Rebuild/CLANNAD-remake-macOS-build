@@ -33,6 +33,9 @@ pub(super) struct PanelState {
 }
 pub(super) const CANCEL_RECT: Rect = [420., 421., 190., 46.];
 const CONFIRM_RECT: Rect = [650., 421., 210., 46.];
+fn same_rect(a: Rect, b: Rect) -> bool {
+    a.iter().zip(b).all(|(a, b)| (a - b).abs() < 0.01)
+}
 
 impl Ui {
     pub fn set_settings_shift(&mut self, value: bool) {
@@ -126,6 +129,10 @@ impl Ui {
         // A fresh frame makes focus/hit targets agree even with rapid key events.
         self.frame();
         let mut controls = self.buttons.clone();
+        // Focus is stored in panel coordinates; hit targets follow the moving panel.
+        for button in &mut controls {
+            button.rect[0] -= self.menu.offset(false);
+        }
         controls.retain(|button| !matches!(button.action, Action::Ignore));
         controls.retain(|button| {
             !(matches!(button.action, Action::CloseFontColor) && button.rect[2] > 1200.)
@@ -143,7 +150,7 @@ impl Ui {
         let current = self
             .panel
             .focus
-            .and_then(|r| controls.iter().position(|b| b.rect == r));
+            .and_then(|r| controls.iter().position(|b| same_rect(b.rect, r)));
         match key {
             Key::Named(NamedKey::Tab) => {
                 if !controls.is_empty() {
@@ -265,7 +272,7 @@ impl Ui {
             );
         }
         if let Some(rect) = self.panel.focus
-            && self.buttons.iter().any(|b| b.rect == rect)
+            && self.buttons.iter().any(|b| same_rect(b.rect, rect))
         {
             let [x, y, w, h] = rect;
             for r in [
@@ -429,6 +436,7 @@ mod tests {
         let (mut ui, path) = temporary_ui("settings-keyboard");
         ui.perform(Action::Open(View::Settings));
         for _ in 0..4 {
+            ui.menu.tick(37, true);
             ui.settings_key(&Key::Named(NamedKey::Tab));
         }
         ui.settings_key(&Key::Named(NamedKey::Enter));
@@ -441,6 +449,8 @@ mod tests {
             .find(|s| s.target == SliderTarget::TextSpeed)
             .unwrap();
         ui.panel.focus = Some(slider.rect);
+        ui.panel.focus.as_mut().unwrap()[0] -= ui.menu.offset(false);
+        ui.menu.tick(55, true);
         ui.settings_key(&Key::Named(NamedKey::ArrowRight));
         assert_eq!(ui.settings.text_speed, 28.);
         ui.settings_key(&Key::Named(NamedKey::End));
@@ -457,6 +467,7 @@ mod tests {
             .unwrap()
             .rect;
         ui.panel.focus = Some(select);
+        ui.panel.focus.as_mut().unwrap()[0] -= ui.menu.offset(false);
         ui.settings_key(&Key::Named(NamedKey::Enter));
         assert_eq!(ui.font_dropdown, Some(FontTarget::Game));
         ui.settings_key(&Key::Named(NamedKey::End));
@@ -471,6 +482,7 @@ mod tests {
         let (mut ui, path) = temporary_ui("preview-and-reset");
         ui.perform(Action::Jump("hill.question".into()));
         ui.perform(Action::Open(View::Settings));
+        ui.menu.tick(440, true);
         let frame = ui.frame();
         assert!(frame.quads.iter().any(|q| q.rect[0] == 835.
             && q.texture == crate::render::scene_texture(clannad_remake::story::Scene::NagisaC)));
