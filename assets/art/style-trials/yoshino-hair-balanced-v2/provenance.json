@@ -2,8 +2,8 @@
   {
     "resource": "CGYS12",
     "revision": "yoshino-hair-balanced-v2",
-    "integration_status": "preview_only",
-    "review_status": "pending_user_review",
+    "integration_status": "integrated",
+    "review_status": "user_selected",
     "output": "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png",
     "reference": "reference/original/images/cgys12/cgys12.png",
     "generator": "built-in image_gen",
@@ -32,7 +32,7 @@
     "prompt_file": "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.prompt.txt",
     "prompt_sha256": "b10c4c484843dba68698031c7e4a03d148dbe3af8019d996e24fc012e810cd34",
     "runtime_output": "assets/art/april19-21/CGYS12.png",
-    "runtime_sha256": "750f2ee08c54d95cc53c29f296b491097a89a6a18ed6da09d12283e61b669f1c",
+    "runtime_sha256": "c56b1db36e7073b931860446313db08ca0e097a8d7416ff0240b53f83c71decc",
     "raw_generated_bytes_preserved": true,
     "retained_comparison_versions": [
       {
@@ -48,10 +48,13 @@
     ],
     "user_feedback_addressed": "First test lacks necessary hair shine and layering and looks blurry/pasted-on.",
     "checks": {
-      "acting": "Open eyes, calm mouth, crossed arms and workwear visually retained",
-      "hair": "More visible sheen, darker overlap recesses and clearer lock boundaries than v1; pending user judgment",
-      "alpha": "RGBA with transparent and opaque pixels",
-      "scope": "CGYS12 hair test only; runtime PNG unchanged"
-    }
+      "raw_png": "selected raw PNG SHA-256 verified, embedded unchanged in release binary",
+      "native_render": "passed",
+      "expression_pose_clothing": "visually checked in native screenshot",
+      "verification": "assets/art/style-trials/yoshino-hair-batch-v1/verification.json",
+      "reading_screenshot": "artifacts/yoshino-selected-v1/native/CGYS12-reading.png",
+      "hidden_dialogue_screenshot": "artifacts/yoshino-selected-v1/native/CGYS12-art.png"
+    },
+    "selected_for_runtime": true
   }
 ]

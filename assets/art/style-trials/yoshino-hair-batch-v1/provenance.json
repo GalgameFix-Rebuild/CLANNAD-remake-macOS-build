@@ -50,15 +50,16 @@
     "previous_sha256": "7490367433c80b58f0dd3a2a81d053bd6468cc39256a530d850883cba9ef7d32",
     "revision": "yoshino-hair-batch-v1",
     "generation_provenance": "assets/art/style-trials/yoshino-hair-batch-v1/provenance.json",
-    "integration_status": "preview_only",
-    "review_status": "awaiting_user_comparison",
+    "integration_status": "integrated",
+    "review_status": "applied_requested_batch",
     "retained_previous_remake": {
       "path": "art-review/images/before-hair-test/CGYS10.png",
       "sha256": "7490367433c80b58f0dd3a2a81d053bd6468cc39256a530d850883cba9ef7d32"
     },
     "raw_generated_bytes_preserved": true,
     "runtime_output": "assets/art/april19-21/CGYS10.png",
-    "runtime_sha256": "7490367433c80b58f0dd3a2a81d053bd6468cc39256a530d850883cba9ef7d32"
+    "runtime_sha256": "69ebfbd9e338a4d34f77937b35fef7ae6d0758824cfee53909591750cc850b64",
+    "selected_for_runtime": true
   },
   {
     "resource": "CGYS11",
@@ -111,15 +112,16 @@
     "previous_sha256": "f79f34403033c6f4188cac3a84af95cc706b36142e4702711fd314c182269775",
     "revision": "yoshino-hair-batch-v1",
     "generation_provenance": "assets/art/style-trials/yoshino-hair-batch-v1/provenance.json",
-    "integration_status": "preview_only",
-    "review_status": "awaiting_user_comparison",
+    "integration_status": "integrated",
+    "review_status": "applied_requested_batch",
     "retained_previous_remake": {
       "path": "art-review/images/before-hair-test/CGYS11.png",
       "sha256": "f79f34403033c6f4188cac3a84af95cc706b36142e4702711fd314c182269775"
     },
     "raw_generated_bytes_preserved": true,
     "runtime_output": "assets/art/april19-21/CGYS11.png",
-    "runtime_sha256": "f79f34403033c6f4188cac3a84af95cc706b36142e4702711fd314c182269775"
+    "runtime_sha256": "41797b7290515881146742748e660e0397b3bc8a675186ccd39a5104a26b282d",
+    "selected_for_runtime": true
   },
   {
     "resource": "CGYS12",
@@ -166,15 +168,16 @@
     "previous_sha256": "750f2ee08c54d95cc53c29f296b491097a89a6a18ed6da09d12283e61b669f1c",
     "revision": "yoshino-hair-batch-v1",
     "generation_provenance": "assets/art/style-trials/yoshino-hair-batch-v1/provenance.json",
-    "integration_status": "preview_only",
-    "review_status": "awaiting_user_comparison",
+    "integration_status": "integrated",
+    "review_status": "user_selected",
     "retained_previous_remake": {
       "path": "art-review/images/before-hair-test/CGYS12.png",
       "sha256": "750f2ee08c54d95cc53c29f296b491097a89a6a18ed6da09d12283e61b669f1c"
     },
     "raw_generated_bytes_preserved": true,
     "runtime_output": "assets/art/april19-21/CGYS12.png",
-    "runtime_sha256": "750f2ee08c54d95cc53c29f296b491097a89a6a18ed6da09d12283e61b669f1c"
+    "runtime_sha256": "c56b1db36e7073b931860446313db08ca0e097a8d7416ff0240b53f83c71decc",
+    "selected_for_runtime": true
   },
   {
     "resource": "CGYS14",
@@ -235,9 +238,10 @@
     },
     "raw_generated_bytes_preserved": true,
     "runtime_output": "assets/art/april19-21/CGYS14.png",
-    "runtime_sha256": "ea67161c59b21a735b64599ea7bde14686ec043ea0c117d17918cef8f85ad09a",
+    "runtime_sha256": "b1d30a71b83f73ca6dc3b60e6c04e7f75d60f60cf96185a3f2499b4fcb782deb",
     "user_feedback": "发顶收束位置与头骨弧面衔接生硬；保留光泽并单独修正发根结构。",
-    "next_preview": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS14.png"
+    "next_preview": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS14.png",
+    "selected_for_runtime": false
   },
   {
     "resource": "CGYS15",
@@ -290,17 +294,17 @@
     "previous_sha256": "e8f5d5a754ad775d081ec181649e3ada812065a91f815299b840bea6b832b17e",
     "revision": "yoshino-hair-batch-v1",
     "generation_provenance": "assets/art/style-trials/yoshino-hair-batch-v1/provenance.json",
-    "integration_status": "preview_only",
-    "review_status": "needs_crown_revision",
+    "integration_status": "integrated",
+    "review_status": "user_selected",
     "retained_previous_remake": {
       "path": "art-review/images/before-hair-test/CGYS15.png",
       "sha256": "e8f5d5a754ad775d081ec181649e3ada812065a91f815299b840bea6b832b17e"
     },
     "raw_generated_bytes_preserved": true,
     "runtime_output": "assets/art/april19-21/CGYS15.png",
-    "runtime_sha256": "e8f5d5a754ad775d081ec181649e3ada812065a91f815299b840bea6b832b17e",
+    "runtime_sha256": "af327ad7124f323991b6956c952f44a173d51bd23d2346b88cdefeb850158efe",
     "user_feedback": "发顶收束位置与头骨弧面衔接生硬；保留光泽并单独修正发根结构。",
-    "next_preview": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS15.png"
+    "selected_for_runtime": true
   },
   {
     "resource": "CGYS16",
@@ -353,14 +357,15 @@
     "previous_sha256": "f2d2d6de5d77af86a0c46c6d7d781c4f370d2e5adbbc4ecadf96edb0d26ad214",
     "revision": "yoshino-hair-batch-v1",
     "generation_provenance": "assets/art/style-trials/yoshino-hair-batch-v1/provenance.json",
-    "integration_status": "preview_only",
-    "review_status": "awaiting_user_comparison",
+    "integration_status": "integrated",
+    "review_status": "applied_requested_batch",
     "retained_previous_remake": {
       "path": "art-review/images/before-hair-test/CGYS16.png",
       "sha256": "f2d2d6de5d77af86a0c46c6d7d781c4f370d2e5adbbc4ecadf96edb0d26ad214"
     },
     "raw_generated_bytes_preserved": true,
     "runtime_output": "assets/art/april19-21/CGYS16.png",
-    "runtime_sha256": "f2d2d6de5d77af86a0c46c6d7d781c4f370d2e5adbbc4ecadf96edb0d26ad214"
+    "runtime_sha256": "90c1b8401ffef4b65cb8d032b74f14f7eba60795e8cc1f5a789e04ea81d9ade3",
+    "selected_for_runtime": true
   }
 ]

@@ -37,7 +37,7 @@
     "prompt_file": "assets/art/style-trials/yoshino-hair-balanced-v1/CGYS12.prompt.txt",
     "prompt_sha256": "f635617d639d29f12403877592a0537d9ecb90617e198f1771d29897b62bdb95",
     "runtime_output": "assets/art/april19-21/CGYS12.png",
-    "runtime_sha256": "750f2ee08c54d95cc53c29f296b491097a89a6a18ed6da09d12283e61b669f1c",
+    "runtime_sha256": "c56b1db36e7073b931860446313db08ca0e097a8d7416ff0240b53f83c71decc",
     "raw_generated_bytes_preserved": true,
     "checks": {
       "alpha": "RGBA with both transparent and opaque pixels",
@@ -52,6 +52,7 @@
       "purpose": "User-requested before/after comparison; frozen pre-test remake, not an automatic generation reference"
     },
     "user_feedback": "头发缺少必要的光泽与层次，像糊上去的。",
-    "next_preview": "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png"
+    "next_preview": "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png",
+    "selected_for_runtime": false
   }
 ]

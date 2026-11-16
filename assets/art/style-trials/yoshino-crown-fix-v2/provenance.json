@@ -32,13 +32,14 @@
     "prompt_file": "assets/art/style-trials/yoshino-crown-fix-v2/CGYS14.prompt.txt",
     "prompt_sha256": "c1d6c1efe8e18397f8db5969593833800ce5dee1fddc286942993743859fc6ff",
     "runtime_output": "assets/art/april19-21/CGYS14.png",
-    "runtime_sha256": "ea67161c59b21a735b64599ea7bde14686ec043ea0c117d17918cef8f85ad09a",
+    "runtime_sha256": "b1d30a71b83f73ca6dc3b60e6c04e7f75d60f60cf96185a3f2499b4fcb782deb",
     "retained_previous_remake": {
       "path": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS14.png",
       "sha256": "b1d30a71b83f73ca6dc3b60e6c04e7f75d60f60cf96185a3f2499b4fcb782deb"
     },
     "raw_generated_bytes_preserved": true,
-    "intent": "Posterior/top hair growth hidden by overlapping forward-flowing locks; remove forehead convergence; retain gloss and exact acting. User review pending."
+    "intent": "Posterior/top hair growth hidden by overlapping forward-flowing locks; remove forehead convergence; retain gloss and exact acting. User review pending.",
+    "selected_for_runtime": false
   },
   {
     "resource": "CGYS15",
@@ -73,12 +74,13 @@
     "prompt_file": "assets/art/style-trials/yoshino-crown-fix-v2/CGYS15.prompt.txt",
     "prompt_sha256": "916200ea8ac145036c730a3bda1e9d5bb04b1ba568fe357ced6a5a657182fe02",
     "runtime_output": "assets/art/april19-21/CGYS15.png",
-    "runtime_sha256": "e8f5d5a754ad775d081ec181649e3ada812065a91f815299b840bea6b832b17e",
+    "runtime_sha256": "af327ad7124f323991b6956c952f44a173d51bd23d2346b88cdefeb850158efe",
     "retained_previous_remake": {
       "path": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS15.png",
       "sha256": "e789ae63b0403aa3e0ef6c1119a7514e576714fb0f4684f4e69faf2f74fa4d7a"
     },
     "raw_generated_bytes_preserved": true,
-    "intent": "Posterior/top hair growth hidden by overlapping forward-flowing locks; remove forehead convergence; retain gloss and exact acting. User review pending."
+    "intent": "Posterior/top hair growth hidden by overlapping forward-flowing locks; remove forehead convergence; retain gloss and exact acting. User review pending.",
+    "selected_for_runtime": false
   }
 ]

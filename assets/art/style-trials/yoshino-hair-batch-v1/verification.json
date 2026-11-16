@@ -1,0 +1,295 @@
+{
+  "verified_at_utc": "2026-11-16T09:23:42.390547+00:00",
+  "status": "passed",
+  "platform": "Linux X11",
+  "scope": {
+    "integrated_bareheaded_sprites": 6,
+    "unchanged_helmeted_sprites": 8,
+    "native_scenes": 8
+  },
+  "constraints": {
+    "path": "docs/character-sprite-guide.md",
+    "sha256": "68ae8e6c62e91e62436bc6762ab9eadc45e104c93277632837a0ff64ba77a075"
+  },
+  "selected_assets": [
+    {
+      "resource": "CGYS10",
+      "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS10.png",
+      "sha256": "69ebfbd9e338a4d34f77937b35fef7ae6d0758824cfee53909591750cc850b64",
+      "previous_sha256": "7490367433c80b58f0dd3a2a81d053bd6468cc39256a530d850883cba9ef7d32",
+      "output": "assets/art/april19-21/CGYS10.png",
+      "review_name": "光泽与发束优化",
+      "size": [
+        1447,
+        1087
+      ],
+      "opaque_bounds": [
+        279,
+        0,
+        1215,
+        1087
+      ],
+      "node_id": "yoshino.14003830",
+      "native_background": "BG035Y",
+      "visual_checks": {
+        "hair": "selected gloss, layered locks and silhouette retained; no visible alpha fringe",
+        "expression": "variant eye openness, brows and mouth retained",
+        "pose_clothing": "crossed arms, workwear details and layout retained",
+        "lighting": "checked on actual BG035Y sunset street composition"
+      },
+      "screenshots": {
+        "reading": {
+          "path": "artifacts/yoshino-selected-v1/native/CGYS10-reading.png",
+          "sha256": "9e49ac9f15b8c7159c619ee1efbd5f3dc7ba3182de3e5f1345582da7b75a41cf"
+        },
+        "hidden_dialogue": {
+          "path": "artifacts/yoshino-selected-v1/native/CGYS10-art.png",
+          "sha256": "29270f9634fcb1fa1c22219645e1139e674a7476b1473cb09dcdece222b86e1a"
+        }
+      }
+    },
+    {
+      "resource": "CGYS11",
+      "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS11.png",
+      "sha256": "41797b7290515881146742748e660e0397b3bc8a675186ccd39a5104a26b282d",
+      "previous_sha256": "f79f34403033c6f4188cac3a84af95cc706b36142e4702711fd314c182269775",
+      "output": "assets/art/april19-21/CGYS11.png",
+      "review_name": "光泽与发束优化",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        282,
+        0,
+        1225,
+        1086
+      ],
+      "node_id": "yoshino.14003960",
+      "native_background": "BG035Y",
+      "visual_checks": {
+        "hair": "selected gloss, layered locks and silhouette retained; no visible alpha fringe",
+        "expression": "variant eye openness, brows and mouth retained",
+        "pose_clothing": "crossed arms, workwear details and layout retained",
+        "lighting": "checked on actual BG035Y sunset street composition"
+      },
+      "screenshots": {
+        "reading": {
+          "path": "artifacts/yoshino-selected-v1/native/CGYS11-reading.png",
+          "sha256": "0cc7d52c11b3cfa2206d9980ae6a6d343023c29f76440de69d81ed6cd17a8e95"
+        },
+        "hidden_dialogue": {
+          "path": "artifacts/yoshino-selected-v1/native/CGYS11-art.png",
+          "sha256": "6e88d0f36f1ea4efe8ada36e562016dbe389312f673bc0b7391713a477c64a76"
+        }
+      }
+    },
+    {
+      "resource": "CGYS12",
+      "source": "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png",
+      "sha256": "c56b1db36e7073b931860446313db08ca0e097a8d7416ff0240b53f83c71decc",
+      "previous_sha256": "750f2ee08c54d95cc53c29f296b491097a89a6a18ed6da09d12283e61b669f1c",
+      "output": "assets/art/april19-21/CGYS12.png",
+      "review_name": "已选用 · 光泽与发束优化",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        284,
+        2,
+        1184,
+        1086
+      ],
+      "node_id": "yoshino.14003840",
+      "native_background": "BG035Y",
+      "visual_checks": {
+        "hair": "selected gloss, layered locks and silhouette retained; no visible alpha fringe",
+        "expression": "variant eye openness, brows and mouth retained",
+        "pose_clothing": "crossed arms, workwear details and layout retained",
+        "lighting": "checked on actual BG035Y sunset street composition"
+      },
+      "screenshots": {
+        "reading": {
+          "path": "artifacts/yoshino-selected-v1/native/CGYS12-reading.png",
+          "sha256": "da13d1cc1cfcffeff8d964cc586f4a3087eb18fef68a868f11217da85f8577b8"
+        },
+        "hidden_dialogue": {
+          "path": "artifacts/yoshino-selected-v1/native/CGYS12-art.png",
+          "sha256": "062072d3a359ba4abf8cbe49643921319e2bfaf5d2dad3b106726f1ade18d21a"
+        }
+      }
+    },
+    {
+      "resource": "CGYS14",
+      "source": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS14.png",
+      "sha256": "b1d30a71b83f73ca6dc3b60e6c04e7f75d60f60cf96185a3f2499b4fcb782deb",
+      "previous_sha256": "ea67161c59b21a735b64599ea7bde14686ec043ea0c117d17918cef8f85ad09a",
+      "output": "assets/art/april19-21/CGYS14.png",
+      "review_name": "已选用 · 上一版发顶测试",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        281,
+        0,
+        1184,
+        1086
+      ],
+      "node_id": "yoshino.14004140",
+      "native_background": "BG035Y",
+      "visual_checks": {
+        "hair": "selected gloss, layered locks and silhouette retained; no visible alpha fringe",
+        "expression": "variant eye openness, brows and mouth retained",
+        "pose_clothing": "crossed arms, workwear details and layout retained",
+        "lighting": "checked on actual BG035Y sunset street composition"
+      },
+      "screenshots": {
+        "reading": {
+          "path": "artifacts/yoshino-selected-v1/native/CGYS14-reading.png",
+          "sha256": "a6c0d1ddea543ca1a39835a2a2bc56c9cb511f0870d5cc499d95fe6855bca3c8"
+        },
+        "hidden_dialogue": {
+          "path": "artifacts/yoshino-selected-v1/native/CGYS14-art.png",
+          "sha256": "36037c559bfe1c4b09a17641a20ca263e64325a06181868cdfacf3409537812b"
+        }
+      }
+    },
+    {
+      "resource": "CGYS15",
+      "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS15.png",
+      "sha256": "af327ad7124f323991b6956c952f44a173d51bd23d2346b88cdefeb850158efe",
+      "previous_sha256": "e8f5d5a754ad775d081ec181649e3ada812065a91f815299b840bea6b832b17e",
+      "output": "assets/art/april19-21/CGYS15.png",
+      "review_name": "已选用 · 发顶修正前",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        298,
+        2,
+        1185,
+        1086
+      ],
+      "node_id": "yoshino.14004200",
+      "native_background": "BG035Y",
+      "visual_checks": {
+        "hair": "selected gloss, layered locks and silhouette retained; no visible alpha fringe",
+        "expression": "variant eye openness, brows and mouth retained",
+        "pose_clothing": "crossed arms, workwear details and layout retained",
+        "lighting": "checked on actual BG035Y sunset street composition"
+      },
+      "screenshots": {
+        "reading": {
+          "path": "artifacts/yoshino-selected-v1/native/CGYS15-reading.png",
+          "sha256": "6a66b86847b3e2750b31762149a058f1525138baa24c9e784bae09e82a5514df"
+        },
+        "hidden_dialogue": {
+          "path": "artifacts/yoshino-selected-v1/native/CGYS15-art.png",
+          "sha256": "c1f338f8abcc225f87a0e19872adf22db34e4127d64b8af978cf63e4f1057007"
+        }
+      }
+    },
+    {
+      "resource": "CGYS16",
+      "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS16.png",
+      "sha256": "90c1b8401ffef4b65cb8d032b74f14f7eba60795e8cc1f5a789e04ea81d9ade3",
+      "previous_sha256": "f2d2d6de5d77af86a0c46c6d7d781c4f370d2e5adbbc4ecadf96edb0d26ad214",
+      "output": "assets/art/april19-21/CGYS16.png",
+      "review_name": "光泽与发束优化",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        300,
+        0,
+        1178,
+        1086
+      ],
+      "node_id": "yoshino.14004290",
+      "native_background": "BG035Y",
+      "visual_checks": {
+        "hair": "selected gloss, layered locks and silhouette retained; no visible alpha fringe",
+        "expression": "variant eye openness, brows and mouth retained",
+        "pose_clothing": "crossed arms, workwear details and layout retained",
+        "lighting": "checked on actual BG035Y sunset street composition"
+      },
+      "screenshots": {
+        "reading": {
+          "path": "artifacts/yoshino-selected-v1/native/CGYS16-reading.png",
+          "sha256": "b342630d220ac4aab7baf684a74951ef9017f6d68a00841ccd8bb0140bc43c76"
+        },
+        "hidden_dialogue": {
+          "path": "artifacts/yoshino-selected-v1/native/CGYS16-art.png",
+          "sha256": "0c35de681821ea06928c4694db1bcf236b5326ef1db2593a372e1fb48521e1e1"
+        }
+      }
+    }
+  ],
+  "unchanged_helmeted_sha256": {
+    "CGYS10H": "0d722a44d1ce128b26eba3c4792c4a863276932d278b9cd9085bbd61f87b8e87",
+    "CGYS11H": "181dec8f16451a83753420fcd52a6078348dbb61ff32b32a7a1ca647e8acee4c",
+    "CGYS12H": "81c30dfc25d62efe5e72906d1f80e4599f59012b9733aa336f72c5a074956509",
+    "CGYS13H": "5512b8166d20ab14b63f974295486414175f3025801bc6093f881ae3ecb8deb4",
+    "CGYS15H": "446faedb78c1230ce968180e419322d60145a68a0b9be3212ce6cb39cdc18019",
+    "CGYS16H": "3e544c4df016e526088988614503b0935381732ab0ebb483d74afbbd15510a6e",
+    "CGYS17H": "20f491d7f3ad537319da1db85808e102341131307ff8f4e9fa7ef207f5c9e016",
+    "CGYS18H": "23d04bea0682e516a4753d9e558fd0ae128b2bba1cea38c9a1be146d8fe53bf2"
+  },
+  "release_binary": {
+    "path": "target/release/clannad-remake",
+    "sha256": "742e2eb021c44b2fd724b23daacca1745562d8dc78d45f06451a450d44215022",
+    "size_bytes": 1169089240,
+    "selected_raw_pngs_embedded": true
+  },
+  "tests": {
+    "rust": {
+      "library": 32,
+      "binary": 62,
+      "total": 94,
+      "log": "artifacts/yoshino-selected-v1/tests-rust.log"
+    },
+    "catalog": {
+      "chapter_images": 452,
+      "lighting_variants": 6,
+      "sprite_placements": 343
+    },
+    "review": {
+      "images": 711,
+      "all_previous_comparisons_retained": true,
+      "latest_matches_runtime": true
+    }
+  },
+  "native": {
+    "evidence": "artifacts/yoshino-selected-v1/native/native.json",
+    "log": "artifacts/yoshino-selected-v1/native.log",
+    "scenes": 8,
+    "isolated_saves": true,
+    "save_restore": true,
+    "smoke": "SMOKE_OK",
+    "smoke_shots": 10,
+    "renderer": "NVIDIA GeForce GTX 960M",
+    "helmet_controls": [
+      "CGYS10H",
+      "CGYS18H"
+    ],
+    "checked_backgrounds": [
+      "BG035Y",
+      "BG033"
+    ],
+    "boundary": "Focused original-story checkpoints for the six replaced sprites and two unchanged helmet controls; no claim of all story routes or event CG coverage."
+  },
+  "navigation": "继续游戏 → 立绘检查：第24～26页；CGYS12、CGYS14、CGYS15在第25页。",
+  "package": {
+    "path": "dist/clannad-remake-linux-x86_64",
+    "binary_sha256": "742e2eb021c44b2fd724b23daacca1745562d8dc78d45f06451a450d44215022",
+    "archive": "dist/clannad-remake-linux-x86_64.tar.gz",
+    "archive_sha256": "59a38d6d8380a14c63af85a296a28e114e465ad55b397b6b2bc0bf5cf3b69f84",
+    "archive_binary_manifest_and_guide_verified": true,
+    "chapter_manifest_sha256": "96dc537ebd065afca6bee46f351b3192ab299a69bbc53efe9b7f6278fa0df483",
+    "verified_at_utc": "2026-11-16T09:26:08.181837+00:00"
+  }
+}

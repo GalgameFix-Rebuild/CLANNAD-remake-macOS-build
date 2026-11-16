@@ -2,8 +2,8 @@
   {
     "resource": "CGYS14",
     "revision": "yoshino-crown-fix-v1",
-    "integration_status": "preview_only",
-    "review_status": "needs_revision_forehead_convergence",
+    "integration_status": "integrated",
+    "review_status": "user_selected",
     "reference": "reference/original/images/cgys14/cgys14.png",
     "output": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS14.png",
     "generator": "built-in image_gen",
@@ -32,14 +32,14 @@
     "prompt_file": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS14.prompt.txt",
     "prompt_sha256": "f5155f85427d81ce1f2b85688b2fff6c67b225f3bb96034df0f8997a6367bd86",
     "runtime_output": "assets/art/april19-21/CGYS14.png",
-    "runtime_sha256": "ea67161c59b21a735b64599ea7bde14686ec043ea0c117d17918cef8f85ad09a",
+    "runtime_sha256": "b1d30a71b83f73ca6dc3b60e6c04e7f75d60f60cf96185a3f2499b4fcb782deb",
     "retained_previous_remake": {
       "path": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS14.png",
       "sha256": "271564a0645b386c3b631d39030859a31bab8c32fb9a081ec0481a0c78f8b05d"
     },
     "raw_generated_bytes_preserved": true,
     "user_feedback": "发顶的位置不是头顶，特别是CGYS14，修正后几乎到了前额。",
-    "next_preview": "assets/art/style-trials/yoshino-crown-fix-v2/CGYS14.png"
+    "selected_for_runtime": true
   },
   {
     "resource": "CGYS15",
@@ -74,13 +74,14 @@
     "prompt_file": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS15.prompt.txt",
     "prompt_sha256": "d47e29ffdd643df848f2eeb7589a3c607b05a0653ceede91b7205e937550c046",
     "runtime_output": "assets/art/april19-21/CGYS15.png",
-    "runtime_sha256": "e8f5d5a754ad775d081ec181649e3ada812065a91f815299b840bea6b832b17e",
+    "runtime_sha256": "af327ad7124f323991b6956c952f44a173d51bd23d2346b88cdefeb850158efe",
     "retained_previous_remake": {
       "path": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS15.png",
       "sha256": "af327ad7124f323991b6956c952f44a173d51bd23d2346b88cdefeb850158efe"
     },
     "raw_generated_bytes_preserved": true,
     "user_feedback": "发顶的位置不是头顶，特别是CGYS14，修正后几乎到了前额。",
-    "next_preview": "assets/art/style-trials/yoshino-crown-fix-v2/CGYS15.png"
+    "next_preview": "assets/art/style-trials/yoshino-crown-fix-v2/CGYS15.png",
+    "selected_for_runtime": false
   }
 ]

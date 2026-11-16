@@ -10627,7 +10627,7 @@ window.ART_REVIEW_DATA = {
           "id": "latest",
           "name": "最新重绘",
           "number": 8,
-          "status": "Review previews only; runtime replacement remains deferred by user",
+          "status": "Six bareheaded Yoshino sprites integrated into the game; all comparison versions retained",
           "imageNames": {
             "CGYS12": "已选用 · 光泽与发束优化",
             "CGYS10": "光泽与发束优化",
@@ -10648,7 +10648,7 @@ window.ART_REVIEW_DATA = {
                 1086
               ],
               "sha256": "b1d30a71b83f73ca6dc3b60e6c04e7f75d60f60cf96185a3f2499b4fcb782deb",
-              "source": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS14.png"
+              "source": "assets/art/april19-21/CGYS14.png"
             },
             "CGYS10": {
               "src": "images/latest/CGYS10.png",
@@ -10661,7 +10661,7 @@ window.ART_REVIEW_DATA = {
                 1087
               ],
               "sha256": "69ebfbd9e338a4d34f77937b35fef7ae6d0758824cfee53909591750cc850b64",
-              "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS10.png"
+              "source": "assets/art/april19-21/CGYS10.png"
             },
             "CGYS10H": {
               "src": "images/latest/CGYS10H.png",
@@ -10687,7 +10687,7 @@ window.ART_REVIEW_DATA = {
                 1086
               ],
               "sha256": "41797b7290515881146742748e660e0397b3bc8a675186ccd39a5104a26b282d",
-              "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS11.png"
+              "source": "assets/art/april19-21/CGYS11.png"
             },
             "CGYS11H": {
               "src": "images/latest/CGYS11H.png",
@@ -10713,7 +10713,7 @@ window.ART_REVIEW_DATA = {
                 1086
               ],
               "sha256": "c56b1db36e7073b931860446313db08ca0e097a8d7416ff0240b53f83c71decc",
-              "source": "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png"
+              "source": "assets/art/april19-21/CGYS12.png"
             },
             "CGYS12H": {
               "src": "images/latest/CGYS12H.png",
@@ -10752,7 +10752,7 @@ window.ART_REVIEW_DATA = {
                 1086
               ],
               "sha256": "af327ad7124f323991b6956c952f44a173d51bd23d2346b88cdefeb850158efe",
-              "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS15.png"
+              "source": "assets/art/april19-21/CGYS15.png"
             },
             "CGYS15H": {
               "src": "images/latest/CGYS15H.png",
@@ -10778,7 +10778,7 @@ window.ART_REVIEW_DATA = {
                 1086
               ],
               "sha256": "90c1b8401ffef4b65cb8d032b74f14f7eba60795e8cc1f5a789e04ea81d9ade3",
-              "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS16.png"
+              "source": "assets/art/april19-21/CGYS16.png"
             },
             "CGYS16H": {
               "src": "images/latest/CGYS16H.png",

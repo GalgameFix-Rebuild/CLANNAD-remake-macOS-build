@@ -301,33 +301,7 @@
           "number": 8,
           "name": "最新重绘",
           "sourceField": "output",
-          "status": "Review previews only; runtime replacement remains deferred by user",
-          "overrides": {
-            "CGYS12": {
-              "source": "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png",
-              "sha256": "c56b1db36e7073b931860446313db08ca0e097a8d7416ff0240b53f83c71decc"
-            },
-            "CGYS10": {
-              "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS10.png",
-              "sha256": "69ebfbd9e338a4d34f77937b35fef7ae6d0758824cfee53909591750cc850b64"
-            },
-            "CGYS11": {
-              "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS11.png",
-              "sha256": "41797b7290515881146742748e660e0397b3bc8a675186ccd39a5104a26b282d"
-            },
-            "CGYS14": {
-              "source": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS14.png",
-              "sha256": "b1d30a71b83f73ca6dc3b60e6c04e7f75d60f60cf96185a3f2499b4fcb782deb"
-            },
-            "CGYS15": {
-              "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS15.png",
-              "sha256": "af327ad7124f323991b6956c952f44a173d51bd23d2346b88cdefeb850158efe"
-            },
-            "CGYS16": {
-              "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS16.png",
-              "sha256": "90c1b8401ffef4b65cb8d032b74f14f7eba60795e8cc1f5a789e04ea81d9ade3"
-            }
-          },
+          "status": "Six bareheaded Yoshino sprites integrated into the game; all comparison versions retained",
           "imageNames": {
             "CGYS12": "已选用 · 光泽与发束优化",
             "CGYS10": "光泽与发束优化",
