@@ -377,6 +377,74 @@
       "start_frame": 0,
       "end_frame": 2689847,
       "loop_frame": 749450
+    },
+    {
+      "theme": "BGM16A",
+      "resource": "BGM16A",
+      "asset": "assets/audio/BGM16A.ogg",
+      "asset_sha256": "0bca21958a38a6d44c3005ead0aedb4e9c8d5884de8d91149a07b83425c818d8",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1299,
+        "text": "#BGM.026 = \"BGM16A\" , \"BGM16A\" , 00000000 , 99999999 , 00244580"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 3129360,
+      "start_frame": 0,
+      "end_frame": 3129360,
+      "loop_frame": 244580
+    },
+    {
+      "theme": "BGM17A",
+      "resource": "BGM17A",
+      "asset": "assets/audio/BGM17A.ogg",
+      "asset_sha256": "4e54bfe7ee0d488a88c36524d7b1122a036674fa617d68ccef33f0f023e8a0eb",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1302,
+        "text": "#BGM.029 = \"BGM17A\" , \"BGM17A\" , 00000000 , 99999999 , 00150179"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 6503684,
+      "start_frame": 0,
+      "end_frame": 6503684,
+      "loop_frame": 150179
+    },
+    {
+      "theme": "BGM18B",
+      "resource": "BGM18B",
+      "asset": "assets/audio/BGM18B.ogg",
+      "asset_sha256": "e370ad8061356146843d2842cc2c44b3485cee02271af6095f7ddc76d5c755e7",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1304,
+        "text": "#BGM.031 = \"BGM18B\" , \"BGM18B\" , 00000000 , 99999999 , 00376908"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 9784518,
+      "start_frame": 0,
+      "end_frame": 9784518,
+      "loop_frame": 376908
+    },
+    {
+      "theme": "BGM28",
+      "resource": "BGM28",
+      "asset": "assets/audio/BGM28.ogg",
+      "asset_sha256": "9e5cd9c8234b505a9e8b2b9fe60eef80401d642a2a2de122c7bb9b4b32e0f765",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1315,
+        "text": "#BGM.042 = \"BGM28\"  , \"BGM28\"  , 00000000 , 99999999 , 00627648"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 5162836,
+      "start_frame": 0,
+      "end_frame": 5162836,
+      "loop_frame": 627648
     }
   ]
 }

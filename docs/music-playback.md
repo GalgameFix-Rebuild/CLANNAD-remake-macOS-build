@@ -1,6 +1,8 @@
 # 原版配乐循环区间
 
-当前9首配乐按原 `Gameexe.ini` 的PCM frame配置播放：首次为 `[start,end)`，随后为 `[loop,end)`。`end` 不包含终点；frame是每声道各一个sample组成的一帧，双声道不能再除以2。原字段 `99999999` 按原音频长度夹取到实际结尾，语义依据见 [原版音频规格](design/audio-semantics.md)。
+当前26首配乐按原 `Gameexe.ini` 的PCM frame配置播放：首次为 `[start,end)`，随后为 `[loop,end)`。`end` 不包含终点；frame是每声道各一个sample组成的一帧，双声道不能再除以2。原字段 `99999999` 按原音频长度夹取到实际结尾，语义依据见 [原版音频规格](design/audio-semantics.md)。
+
+以下为最初9首配乐的配置摘录，完整26首以 `assets/audio/music-loops.json` 为准。
 
 | 运行主题 | 原资源 | 首次终点frame | 循环重入frame |
 |---|---|---:|---:|
@@ -14,13 +16,13 @@
 | BGM10B | BGM10B | 6,144,510 | 305,062 |
 | BGM14 | BGM14 | 4,276,296 | 393,629 |
 
-9曲均为44100Hz双声道，首次起点为0。整数区间、原配置行、音频哈希与静态语义报告哈希保存在 `assets/audio/music-loops.json`；不改变原OGG文件。
+26曲均为44100Hz双声道，首次起点为0。整数区间、原配置行、音频哈希与静态语义报告哈希保存在 `assets/audio/music-loops.json`；不改变原OGG文件。
 
 ## 播放与恢复
 
 `src/audio/music.rs` 在首次载入时把当前一曲解码为PCM，确认实际声道、采样率、完整frame数与原NWA一致。播放器按整数frame读这个缓冲区，到达exclusive end直接回到loop；不依赖编码器分包seek，也不重复播放前奏。缓存只保留当前一曲，切曲时释放上一曲；同曲读档复用PCM分配。当前最大一曲 `BGM01` 的PCM约82.6MiB。
 
-构建解码器时显式声明byte length、seekable和gapless。仅用默认 `Decoder::try_from(Cursor)` 时，当前解码器会在部分OGG结尾保留编码填充；例如BGM26A多116 frames。显式声明后，9首完整解码长度均精确等于原NWA frame数。
+构建解码器时显式声明byte length、seekable和gapless。仅用默认 `Decoder::try_from(Cursor)` 时，当前解码器会在部分OGG结尾保留编码填充；例如BGM26A多116 frames。显式声明后，现用配乐完整解码长度均精确等于原NWA frame数。
 
 存档仍记录运行时的累计毫秒。恢复时先用整数运算换算到累计frame：首次区间内取 `start+elapsed`，超出首次区间后取 `loop+(elapsed-(end-start))%(end-loop)`。不再对整曲长度取余，也不会把恢复点之后的尾段当作新的循环。若rodio在左右声道之间调用seek，保留下一sample的声道顺序。
 
@@ -30,9 +32,9 @@
 bash tools/build.sh test --locked audio:: -- --nocapture
 ```
 
-合成双声道PCM测试覆盖不同首次/循环起点、循环起点早于首次起点、多个完整循环、读档恢复、多轮seek、声道顺序和非法区间。实际9曲测试完整解码并核对原frame数、声道和采样率，再把循环后的输出与独立线性解码取得的原循环位置样本比较。元数据核对还检查原配置、OGG哈希和ffprobe的granule frame数，结果保存在 `artifacts/music-playback-verification.json`。
+合成双声道PCM测试覆盖不同首次/循环起点、循环起点早于首次起点、多个完整循环、读档恢复、多轮seek、声道顺序和非法区间。实际26曲测试完整解码并核对原frame数、声道和采样率，再把循环后的输出与独立线性解码取得的原循环位置样本比较。元数据核对还检查原配置、OGG哈希和ffprobe的granule frame数，结果保存在 `artifacts/music-playback-verification.json`。
 
-这些检查证明当前9曲的数字样本范围与恢复映射正确。OGG仍是既有有损转码，不能称为与NWA逐sample相同；音频设备延迟、停止尾部、配音duck、原生fade曲线等仍按原版音频验证计划验收。
+这些检查证明现用26曲的数字样本范围与恢复映射正确。OGG仍是既有有损转码，不能称为与NWA逐sample相同；音频设备延迟、停止尾部、配音duck、原生fade曲线等仍按原版音频验证计划验收。
 
 ## 同曲重复播放的有限原引擎验证
 

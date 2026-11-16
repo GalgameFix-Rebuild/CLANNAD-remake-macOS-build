@@ -57,8 +57,9 @@ def main():
     old={'BGM26A','BGM01','BGM02A'}
     raw_sfx_folder=next((p for p in ORIGINAL.iterdir() if p.is_dir() and p.name.lower()=='wav'),None)
     raw_sfx={p.stem.upper():p for p in raw_sfx_folder.iterdir()} if raw_sfx_folder else {}
-    for resource in sorted({s['resource'] for s in score['steps'] if s['kind']=='sound'}):
-        src=BASE/f'reference/original/audio/sfx/{resource}.wav'
+    decoded_sfx={p.stem.upper():p for p in (BASE/'reference/original/audio/sfx').glob('*.wav')}
+    for resource in sorted({s['resource'] for s in score['steps'] if s['kind'] in ['sound','ambient']}):
+        src=decoded_sfx[resource]
         dst=OUT/f'effect-{resource}.wav'
         shutil.copyfile(src,dst)
         path=str(dst.relative_to(BASE))

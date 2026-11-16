@@ -1,9 +1,9 @@
 mod textures;
-use crate::fonts::{self, FontPreferences, FontTarget};
+use crate::fonts::{self, FontPreferences, FontTarget, TextMode};
 use anyhow::{Context, Result};
 use bytemuck::{Pod, Zeroable};
 use clannad_remake::story::Scene;
-use glyphon::cosmic_text::Align;
+use glyphon::cosmic_text::{Align, Wrap};
 use glyphon::{
     Attrs, Buffer, Cache, Color, Family, FontSystem, Metrics, Resolution, Shaping, SwashCache,
     TextArea, TextAtlas, TextBounds, TextRenderer, Viewport, Weight,
@@ -62,6 +62,11 @@ pub struct Text {
     font_sample: Option<(usize, String)>,
 }
 impl Text {
+    fn effective_color(&self, fonts: &FontPreferences) -> [u8; 4] {
+        fonts
+            .text_color(self.font)
+            .map_or(self.color, |[r, g, b]| [r, g, b, self.color[3]])
+    }
     pub fn append_font_sample(&mut self, sample: &str, family: &str) {
         self.value.push('　');
         self.font_sample = Some((self.value.len(), family.to_owned()));
@@ -74,10 +79,18 @@ impl Text {
             style.weight = Weight::BOLD;
         }
         if fonts.outline(self.font) && style.outline.is_none() {
-            let [r, g, b, a] = self.color;
+            let [r, g, b, a] = self.effective_color(fonts);
             let brightness = u32::from(r) * 2126 + u32::from(g) * 7152 + u32::from(b) * 722;
             let contrast = if brightness >= 128 * 10000 { 0 } else { 255 };
-            style.outline = Some(([contrast, contrast, contrast, a], 0.7));
+            let [r, g, b] = fonts.outline_color(self.font).unwrap_or([contrast; 3]);
+            style.outline = Some(([r, g, b, a], 0.7));
+        }
+        if fonts.shadow(self.font) && style.shadow.is_none() {
+            let [r, g, b] = fonts.color(self.font, crate::fonts::FontColor::Shadow);
+            style.shadow = Some((
+                [r, g, b, (u16::from(self.color[3]) * 3 / 4) as u8],
+                [2., 2.],
+            ));
         }
         style
     }
@@ -90,6 +103,7 @@ pub struct TextStyle {
     pub scale: f32,
     /// Color and radius in logical pixels. The fill is drawn after the outline.
     pub outline: Option<([u8; 4], f32)>,
+    pub shadow: Option<([u8; 4], [f32; 2])>,
 }
 impl Default for TextStyle {
     fn default() -> Self {
@@ -99,6 +113,7 @@ impl Default for TextStyle {
             tracking: 0.,
             scale: 1.,
             outline: None,
+            shadow: None,
         }
     }
 }
@@ -107,6 +122,7 @@ pub struct Frame {
     pub quads: Vec<Quad>,
     pub text: Vec<Text>,
     pub fonts: FontPreferences,
+    pub text_mode: TextMode,
     /// Quads and text from this point are composited above the main UI text.
     overlay_start: Option<(usize, usize)>,
 }
@@ -225,7 +241,7 @@ impl Frame {
         color: [u8; 4],
     ) {
         self.text(id, value, rect, size, color);
-        self.text.last_mut().unwrap().font = FontTarget::Game;
+        self.text.last_mut().unwrap().font = self.text_mode.primary();
     }
 }
 #[repr(C)]
@@ -548,6 +564,11 @@ impl Renderer {
                     .weight(style.weight)
                     .letter_spacing(style.tracking);
                 let alignment = style.centered.then_some(Align::Center);
+                cached.buffer.set_wrap(if text.font_sample.is_some() {
+                    Wrap::None
+                } else {
+                    Wrap::WordOrGlyph
+                });
                 if let Some((start, sample_family)) = &text.font_sample {
                     let (label, sample) = text.value.split_at(*start);
                     cached.buffer.set_rich_text(
@@ -589,11 +610,8 @@ impl Renderer {
         let main_area_count: usize = frame.text[..overlay_text]
             .iter()
             .map(|text| {
-                if text.effective_style(&frame.fonts).outline.is_some() {
-                    13
-                } else {
-                    1
-                }
+                let style = text.effective_style(&frame.fonts);
+                (if style.outline.is_some() { 13 } else { 1 }) + usize::from(style.shadow.is_some())
             })
             .sum();
         let areas: Vec<_> = frame
@@ -606,7 +624,11 @@ impl Renderer {
                 let text_scale = style.scale;
                 let x = ox + (text.rect[0] + text.rect[2] * (1. - text_scale) * 0.5) * scale;
                 let y = oy + (text.rect[1] + text.rect[3] * (1. - text_scale) * 0.5) * scale;
-                let padding = style.outline.map_or(0., |(_, radius)| radius * scale);
+                let padding = style.outline.map_or(0., |(_, radius)| radius * scale).max(
+                    style
+                        .shadow
+                        .map_or(0., |(_, [dx, dy])| dx.abs().max(dy.abs()) * scale),
+                );
                 let area = |dx: f32, dy: f32, color: [u8; 4]| TextArea {
                     buffer: &self.buffers[&text.id].buffer,
                     left: x + dx,
@@ -621,7 +643,10 @@ impl Renderer {
                     default_color: Color::rgba(color[0], color[1], color[2], color[3]),
                     custom_glyphs: &[],
                 };
-                let mut layers = Vec::with_capacity(if style.outline.is_some() { 13 } else { 1 });
+                let mut layers = Vec::with_capacity(14);
+                if let Some((color, [dx, dy])) = style.shadow {
+                    layers.push(area(dx * scale, dy * scale, color));
+                }
                 if let Some((color, radius)) = style.outline {
                     for i in 0..12 {
                         let angle = std::f32::consts::TAU * i as f32 / 12.;
@@ -632,7 +657,7 @@ impl Renderer {
                         ));
                     }
                 }
-                layers.push(area(0., 0., text.color));
+                layers.push(area(0., 0., text.effective_color(&frame.fonts)));
                 layers
             })
             .collect();
@@ -735,6 +760,46 @@ impl Renderer {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn language_colors_outlines_and_shadows_keep_their_own_values_and_opacity() {
+        use crate::fonts::FontColor;
+        let mut frame = Frame::default();
+        frame.game_text("zh", "中文", [0., 0., 200., 50.], 27., [240, 240, 240, 128]);
+        frame.game_text(
+            "ja",
+            "日本語",
+            [0., 50., 200., 40.],
+            18.,
+            [240, 240, 240, 96],
+        );
+        frame.text[1].font = FontTarget::Japanese;
+        frame
+            .fonts
+            .set_color(FontTarget::Game, FontColor::Text, [255, 230, 180]);
+        frame
+            .fonts
+            .set_color(FontTarget::Japanese, FontColor::Text, [165, 215, 255]);
+        frame
+            .fonts
+            .set_color(FontTarget::Japanese, FontColor::Outline, [12, 34, 56]);
+        frame
+            .fonts
+            .set_color(FontTarget::Japanese, FontColor::Shadow, [34, 56, 78]);
+        frame.fonts.toggle_style(FontTarget::Japanese, true);
+        frame.fonts.toggle_shadow(FontTarget::Japanese);
+        assert_eq!(
+            frame.text[0].effective_color(&frame.fonts),
+            [255, 230, 180, 128]
+        );
+        assert_eq!(
+            frame.text[1].effective_color(&frame.fonts),
+            [165, 215, 255, 96]
+        );
+        let style = frame.text[1].effective_style(&frame.fonts);
+        assert_eq!(style.outline, Some(([12, 34, 56, 96], 0.7)));
+        assert_eq!(style.shadow, Some(([34, 56, 78, 72], [2., 2.])));
+        assert!(frame.text[0].effective_style(&frame.fonts).shadow.is_none());
+    }
 
     #[test]
     fn user_weight_and_outline_follow_font_roles_and_keep_text_opacity() {
@@ -770,6 +835,7 @@ mod tests {
             tracking: 0.1,
             scale: 1.05,
             outline: Some(([255, 255, 248, 190], 1.2)),
+            shadow: None,
         };
         let mut frame = Frame::default();
         frame.styled_text(

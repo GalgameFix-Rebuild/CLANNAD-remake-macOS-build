@@ -6,6 +6,7 @@ use winit::keyboard::{Key, NamedKey};
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum SliderTarget {
+    FontColor(crate::fonts::FontTarget, crate::fonts::FontColor, usize),
     TextSpeed,
     Opacity,
     Audio(AudioBus),
@@ -15,7 +16,6 @@ pub enum SliderTarget {
 #[derive(Clone, Copy, Debug)]
 pub enum ResetScope {
     Page(usize),
-    Fonts,
     All,
 }
 #[derive(Clone, Copy)]
@@ -40,6 +40,9 @@ impl Ui {
     }
     pub(super) fn slider_value(&self, target: SliderTarget) -> f32 {
         match target {
+            SliderTarget::FontColor(target, kind, channel) => {
+                self.font_preferences.color(target, kind)[channel] as f32
+            }
             SliderTarget::TextSpeed => self.settings.text_speed,
             SliderTarget::Opacity => self.settings.window_opacity,
             SliderTarget::Audio(bus) => self.settings.audio.volumes[bus.index()],
@@ -49,6 +52,9 @@ impl Ui {
     }
     pub(super) fn slider_change(target: SliderTarget, delta: f32) -> SettingChange {
         match target {
+            SliderTarget::FontColor(target, kind, channel) => {
+                SettingChange::FontColor(target, kind, channel, delta)
+            }
             SliderTarget::TextSpeed => SettingChange::TextSpeed(delta),
             SliderTarget::Opacity => SettingChange::WindowOpacity(delta),
             SliderTarget::Audio(bus) => SettingChange::AudioVolume(bus, delta),
@@ -57,7 +63,9 @@ impl Ui {
         }
     }
     pub(super) fn slider_range(target: SliderTarget) -> (f32, f32, f32) {
-        if target == SliderTarget::TextSpeed {
+        if matches!(target, SliderTarget::FontColor(..)) {
+            (0., 255., 1.)
+        } else if target == SliderTarget::TextSpeed {
             (10., 120., 1.)
         } else {
             (0., 1., 0.01)
@@ -93,13 +101,21 @@ impl Ui {
         }
     }
     pub fn finish_slider(&mut self) -> bool {
-        let dragging = self.panel.dragging.take().is_some();
-        if dragging {
+        let Some(dragging) = self.panel.dragging.take() else {
+            return false;
+        };
+        if matches!(dragging.target, SliderTarget::FontColor(..)) {
+            self.save_font_preferences();
+        } else {
             self.save_settings();
         }
-        dragging
+        true
     }
     pub(super) fn settings_key(&mut self, key: &Key) -> Option<Signal> {
+        if self.font_color_picker.is_some() && matches!(key, Key::Named(NamedKey::Escape)) {
+            self.perform(Action::CloseFontColor);
+            return Some(Signal::None);
+        }
         if self.font_dropdown.is_some() {
             if matches!(key, Key::Named(NamedKey::Tab)) {
                 self.font_dropdown = None;
@@ -110,6 +126,10 @@ impl Ui {
         // A fresh frame makes focus/hit targets agree even with rapid key events.
         self.frame();
         let mut controls = self.buttons.clone();
+        controls.retain(|button| !matches!(button.action, Action::Ignore));
+        controls.retain(|button| {
+            !(matches!(button.action, Action::CloseFontColor) && button.rect[2] > 1200.)
+        });
         controls.sort_by(|a, b| {
             a.rect[1]
                 .total_cmp(&b.rect[1])
@@ -208,11 +228,11 @@ impl Ui {
             let (heading, detail) = match scope {
                 ResetScope::All => (
                     "恢复所有设置？",
-                    "将恢复所有页面和两套字体的默认设置，\n并还原窗口模式与大小。存档和已读记录保留。",
+                    "将恢复所有页面和三套文字样式的默认设置，\n并还原窗口模式与大小。存档和已读记录保留。",
                 ),
-                ResetScope::Fonts => (
-                    "恢复字体默认设置？",
-                    "将恢复游戏与界面字体、粗体和描边。\n其他设置保持不变。",
+                ResetScope::Page(5) => (
+                    "恢复文本与字体默认设置？",
+                    "将恢复中文、日文和界面样式及仅中文模式。\n其他页面设置与游戏进度保持不变。",
                 ),
                 ResetScope::Page(0) => (
                     "恢复显示默认设置？",
@@ -266,8 +286,9 @@ impl Ui {
         let d = Settings::default();
         match scope {
             ResetScope::All => return self.perform(Action::ResetSettings),
-            ResetScope::Fonts => {
+            ResetScope::Page(5) => {
                 self.perform(Action::ResetFonts);
+                self.settings.text_mode = d.text_mode;
             }
             ResetScope::Page(0) => {
                 self.settings.fullscreen = d.fullscreen;
@@ -281,6 +302,7 @@ impl Ui {
             ResetScope::Page(1) => {
                 self.reveal_all |= self.complete();
                 self.settings.text_speed = d.text_speed;
+                self.settings.text_mode = d.text_mode;
                 self.settings.instant_text = d.instant_text;
                 self.settings.auto_speed = d.auto_speed;
                 self.settings.skip_unread = d.skip_unread;
@@ -406,7 +428,7 @@ mod tests {
     fn keyboard_reaches_tabs_sliders_fonts_and_returns_by_layer() {
         let (mut ui, path) = temporary_ui("settings-keyboard");
         ui.perform(Action::Open(View::Settings));
-        for _ in 0..3 {
+        for _ in 0..4 {
             ui.settings_key(&Key::Named(NamedKey::Tab));
         }
         ui.settings_key(&Key::Named(NamedKey::Enter));
@@ -441,7 +463,7 @@ mod tests {
         ui.settings_key(&Key::Named(NamedKey::Enter));
         assert_eq!(ui.font_preferences.game, "Alternative");
         ui.settings_key(&Key::Named(NamedKey::Escape));
-        assert_eq!(ui.view, View::Settings);
+        assert_eq!(ui.view, View::Title);
         std::fs::remove_dir_all(path).unwrap();
     }
     #[test]

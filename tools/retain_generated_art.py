@@ -13,11 +13,13 @@ def main():
     parser.add_argument('--jobs',required=True)
     parser.add_argument('--resource',required=True)
     parser.add_argument('--source',required=True)
+    parser.add_argument('--batch',default='april16-18')
     args=parser.parse_args()
     rows=json.loads((BASE/args.jobs).read_text())
     job=next(r for r in rows if r['resource']==args.resource)
     source=Path(args.source);dest=BASE/job['output']
-    staged=BASE/'artifacts/april16-18/staged'/f'{args.resource}.png'
+    batch=BASE/'artifacts'/args.batch
+    staged=batch/'staged'/f'{args.resource}.png'
     staged.parent.mkdir(parents=True,exist_ok=True)
     assert source.is_file() and not dest.exists() and not staged.exists(),dest
     with Image.open(source) as img:
@@ -30,7 +32,8 @@ def main():
     shutil.copyfile(source,staged)
     record=dict(job,generator='built-in image_gen',generated_source=str(source),size=size,
                 sha256=hashlib.sha256(staged.read_bytes()).hexdigest())
-    out=BASE/'artifacts/april16-18/generated'/f'{args.resource}.json'
+    out=batch/'generated'/f'{args.resource}.json'
+    out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')
     print(f"Retained {args.resource}: {size[0]}x{size[1]}, alpha={job['alpha']}")
 

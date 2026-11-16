@@ -56,9 +56,29 @@ def scene_membership(story, metadata):
     return membership
 
 
+def message_dates(score):
+    """Dates observed by the compiler, independent of shared script names."""
+    message_days = defaultdict(set)
+    for message, route in score.get('review_routes', {}).items():
+        if 'day' in route:message_days[message].add(f"04{route['day']:02d}")
+    for key, route in score.get('dated_review_routes', {}).items():
+        day, message = key.split(':', 1)
+        assert int(day) == route['day'], f'Inconsistent dated route: {key}'
+        message_days[message].add(f'04{int(day):02d}')
+    return message_days
+
+
 def build_timeline(story, score, metadata, message_links):
     messages = {m['id']: m for m in story['nodes']}
     sections = {s['id']: s for s in metadata['scenes']}
+    message_days = message_dates(score)
+    def dates(node, section, messages):
+        if section['date']=='prologue':return
+        actual=sorted(set().union(*(message_days[m] for m in messages)))
+        if not actual:actual=section.get('dates',[section['date']])
+        node['date']=actual[0]
+        if len(actual)>1:node['dates']=actual
+        else:node.pop('dates',None)
     membership = scene_membership(story, metadata)
     outgoing, incoming = defaultdict(list), defaultdict(set)
     entries = {s['entry_message'] for s in sections.values()} | {story['start']}
@@ -86,7 +106,7 @@ def build_timeline(story, score, metadata, message_links):
             title += ' · ' + message['text'][:20] + ('…' if len(message['text']) > 20 else '')
         nodes[ident] = dict(id=ident, kind='scene', title=title, date=scene['date'],
                             section_id=scene['id'], entry_message=message['id'], route_tags=scene['route_tags'])
-        if 'dates' in scene:nodes[ident]['dates']=scene['dates']
+        dates(nodes[ident],scene,[message['id']])
         entry_nodes[message['id']] = ident
     links = set()
     for entry, source_node in entry_nodes.items():
@@ -105,11 +125,11 @@ def build_timeline(story, score, metadata, message_links):
                         nodes[ident] = dict(id=ident, kind='choice', title=messages[current]['text'],
                             date=section['date'], entry_message=current,
                             options=[dict(id=option_id(script, o['text_id']), text=o['text']) for o in menu['options']])
-                        if 'dates' in section:nodes[ident]['dates']=section['dates']
                     else:
                         if nodes[ident]['entry_message'] != current:
                             owners=nodes[ident].setdefault('entry_messages',[nodes[ident]['entry_message']])
                             if current not in owners:owners.append(current);owners.sort()
+                    dates(nodes[ident],section,nodes[ident].get('entry_messages',[current]))
                     links.add((source_node, ident, None))
                     links.add((ident, entry_nodes[target], option_id(script, selected)))
                 elif target in entries:
@@ -133,9 +153,13 @@ def validate_timeline(timeline, story, score, metadata):
     assert len(nodes) == len(timeline['nodes']) and timeline['entry_node'] in nodes
     messages = {m['id'] for m in story['nodes']}
     menus = {choice_id(s): s for s in score['steps'] if s['kind'] == 'choice'}
+    message_days = message_dates(score)
     assert {n['id'] for n in nodes.values() if n['kind'] == 'choice'} == set(menus)
     for node in nodes.values():
         assert node['kind'] in ['scene', 'choice'] and node['entry_message'] in messages
+        if node['date'] != 'prologue':
+            actual = sorted(set().union(*(message_days[m] for m in node.get('entry_messages', [node['entry_message']]))))
+            assert actual and node.get('dates', [node['date']]) == actual and node['date'] == actual[0], f'Incorrect navigation dates: {node["id"]}'
         if node['kind'] == 'choice':
             assert set(node.get('entry_messages',[node['entry_message']])) <= messages
             assert node['entry_message'] in node.get('entry_messages',[node['entry_message']])

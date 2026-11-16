@@ -26,7 +26,7 @@ def main():
                 # variants differ in canvas padding; normalize only the GPU quad.
                 top=32 if ident.startswith(('CGSH','CGMS')) else 72 if ident.startswith('CGRY') else 82 if ident.startswith('CGNG1') else 55
                 bottom=720
-                if '/april16-18/' in row['output']:
+                if any('/'+batch+'/' in row['output'] for batch in ['april16-18','april19-21']):
                     with Image.open(BASE/row['reference']) as original:
                         source_bounds=original.getchannel('A').point(lambda value:255 if value>=128 else 0).getbbox()
                     assert source_bounds
@@ -36,7 +36,7 @@ def main():
                 row['opaque_bounds']=list(bounds)
                 master='CGSH10B' if ident.startswith('CGSH') else 'CGRY15' if ident.startswith('CGRY') else 'CGNG30'
                 folder='chapter-one' if ident.startswith('CGSH') else 'chapter-two'
-                if 'references' not in row:
+                if 'references' not in row and not ident.startswith(('CGKT','CGSH','CGFU')):
                     row['references']=([f'assets/art/{folder}/{master}.png'] if ident!=master else [])+[row['reference']]
                     if ident=='CGNG30':row['references'].insert(0,'assets/art/opening-v3/nagisa-d.png')
             else:

@@ -1,6 +1,6 @@
 use crate::{
     audio::Audio,
-    fonts::{DEFAULT_FAMILY, FontPreferences, FontTarget},
+    fonts::{DEFAULT_FAMILY, FontColor, FontPreferences, FontTarget, TextMode},
     render::{Frame, Rect},
     settings::{ReadProgress, Settings},
 };
@@ -10,7 +10,6 @@ use clannad_remake::{
     story::{Engine, OPENING_SHOTS, Scene},
 };
 use std::{path::PathBuf, time::Instant};
-use unicode_segmentation::UnicodeSegmentation;
 mod calendar;
 mod choices;
 mod continuation;
@@ -20,6 +19,7 @@ mod preferences;
 mod settings;
 mod settings_input;
 mod stage;
+mod text;
 mod title;
 mod toast;
 
@@ -62,6 +62,13 @@ pub enum Action {
     CloseFontDropdown,
     ResetFonts,
     FontStyle(FontTarget, bool),
+    TextMode(TextMode),
+    FontEditTarget(FontTarget),
+    FontShadow(FontTarget),
+    OpenFontColor(FontColor),
+    CloseFontColor,
+    FontColorPreset([u8; 3]),
+    Ignore,
     SettingsTab(usize),
     Setting(settings::SettingChange),
     VoicePage(i32),
@@ -129,6 +136,8 @@ pub struct Ui {
     font_dropdown: Option<FontTarget>,
     font_dropdown_offset: usize,
     font_dropdown_focus: usize,
+    font_edit_target: FontTarget,
+    font_color_picker: Option<FontColor>,
     pub settings: Settings,
     settings_path: PathBuf,
     settings_tab: usize,
@@ -144,7 +153,8 @@ pub struct Ui {
 }
 impl Ui {
     pub fn new(save_dir: PathBuf) -> anyhow::Result<Self> {
-        let engine = Engine::parse(include_str!("../assets/story/opening.json"))?;
+        let mut engine = Engine::parse(include_str!("../assets/story/opening.json"))?;
+        engine.attach_japanese(include_str!("../assets/story/japanese.json"))?;
         for node in &engine.story.nodes {
             if let Some(id) = &node.voice {
                 anyhow::ensure!(
@@ -224,6 +234,8 @@ impl Ui {
             font_dropdown: None,
             font_dropdown_offset: 0,
             font_dropdown_focus: 0,
+            font_edit_target: FontTarget::Game,
+            font_color_picker: None,
             settings,
             settings_path,
             settings_tab: 0,
@@ -259,8 +271,7 @@ impl Ui {
             || self.director.gate == clannad_remake::direction::Gate::Choice)
             && (self.reveal_all
                 || self.settings.instant_text
-                || self.message_seconds() * self.speed
-                    >= self.engine.node().text.graphemes(true).count() as f32)
+                || self.message_seconds() * self.speed >= self.displayed_character_count() as f32)
     }
     fn message_seconds(&self) -> f32 {
         self.director
@@ -325,6 +336,7 @@ impl Ui {
                 Cue::End => {
                     self.view = View::End;
                     self.audio.play_voice(None);
+                    self.audio.stop_ambient();
                     self.autosave();
                 }
             }
@@ -337,9 +349,13 @@ impl Ui {
         self.sync_ambience();
     }
     fn sync_ambience(&mut self) {
-        // No ambient PCM command occurs in the currently authored scope.
-        // SIZEN belongs to a later original scene, not every outdoor picture.
+        // Only original PCM loop commands start ambient tracks. SIZEN is
+        // still absent here; an outdoor picture alone never starts it.
         self.audio.set_outdoor_ambience(false);
+        if self.view != View::End {
+            self.audio
+                .sync_ambient(&self.director.state.effects.ambient, self.director.now_ms);
+        }
     }
     fn slot(&self, slot: usize) -> PathBuf {
         self.save_dir.join(format!("slot-{slot}.json"))
@@ -457,14 +473,20 @@ impl Ui {
             }
             Action::Jump(id) => match self.engine.seek(&id) {
                 Ok(()) => {
+                    let day = (self.view == View::Continue)
+                        .then(|| continuation::review_day(self.review_group))
+                        .flatten();
                     self.stop_skipping();
                     self.review_mode = true;
                     self.navigation.clear();
                     self.automatic = false;
                     self.view = View::Play;
-                    self.director
-                        .seek(&self.engine.node().id)
-                        .expect("shot direction");
+                    if let Some(day) = day {
+                        self.director.seek_on_day(&self.engine.node().id, day)
+                    } else {
+                        self.director.seek(&self.engine.node().id)
+                    }
+                    .expect("shot direction");
                     self.direction_history.clear();
                     self.departure = None;
                     self.line_changed();
@@ -560,6 +582,16 @@ impl Ui {
                 }
             }
             Action::Open(view) => {
+                let view = if view == View::Fonts {
+                    self.show_selected_fonts();
+                    if self.view == View::Settings {
+                        return self.perform(Action::SettingsTab(5));
+                    }
+                    self.settings_tab = 5;
+                    View::Settings
+                } else {
+                    view
+                };
                 self.finish_slider();
                 self.panel.focus = None;
                 self.audio.stop_preview();
@@ -574,6 +606,7 @@ impl Ui {
                 }
                 if view == View::Title {
                     self.autosave();
+                    self.audio.stop_ambient();
                     self.navigation.clear();
                     self.audio.set_music_gain(1.);
                     self.audio.set_theme("title");
@@ -595,12 +628,16 @@ impl Ui {
             }
             Action::Back => {
                 self.finish_slider();
+                if self.font_color_picker.take().is_some() {
+                    self.panel.focus = None;
+                    return Signal::None;
+                }
                 if self.panel.reset.take().is_some() {
                     self.panel.focus = None;
                     return Signal::None;
                 }
                 self.panel.focus = None;
-                if self.view == View::Fonts && self.font_dropdown.take().is_some() {
+                if self.font_dropdown.take().is_some() {
                     return Signal::None;
                 }
                 self.audio.stop_preview();
@@ -637,20 +674,61 @@ impl Ui {
             Action::FontDropdownScroll(delta) => self.scroll_font_dropdown(delta),
             Action::CloseFontDropdown => self.font_dropdown = None,
             Action::ResetFonts => {
+                self.reveal_all |= self.complete();
+                self.settings.text_mode = TextMode::Chinese;
                 self.font_preferences = FontPreferences::default();
                 self.font_dropdown = None;
+                self.font_color_picker = None;
                 self.save_font_preferences();
+                self.save_settings();
             }
             Action::FontStyle(target, outline) => {
                 self.font_preferences.toggle_style(target, outline);
                 self.save_font_preferences();
             }
+            Action::TextMode(mode) => {
+                self.reveal_all |= self.complete();
+                self.settings.text_mode = mode;
+                self.history_offset = 0;
+                self.save_settings();
+            }
+            Action::FontEditTarget(target) => {
+                self.finish_slider();
+                self.font_edit_target = target;
+                self.font_dropdown = None;
+                self.font_color_picker = None;
+                self.panel.focus = None;
+            }
+            Action::FontShadow(target) => {
+                self.font_preferences.toggle_shadow(target);
+                self.save_font_preferences();
+            }
+            Action::OpenFontColor(kind) => {
+                self.font_dropdown = None;
+                self.font_color_picker = Some(kind);
+                self.panel.focus = None;
+            }
+            Action::CloseFontColor => {
+                self.finish_slider();
+                self.font_color_picker = None;
+                self.panel.focus = None;
+            }
+            Action::FontColorPreset(color) => {
+                if let Some(kind) = self.font_color_picker {
+                    self.font_preferences
+                        .set_color(self.font_edit_target, kind, color);
+                    self.save_font_preferences();
+                }
+            }
+            Action::Ignore => {}
             Action::SettingsTab(tab) => {
                 self.finish_slider();
                 if self.panel.focus.is_some() {
-                    self.panel.focus = Some([115. + tab.min(4) as f32 * 213., 176., 196., 42.]);
+                    self.panel.focus = Some(Self::settings_tab_rect(tab.min(5)));
                 }
-                self.settings_tab = tab.min(4);
+                self.settings_tab = tab.min(5);
+                self.font_dropdown = None;
+                self.font_color_picker = None;
                 self.settings_preview_started = Instant::now();
                 self.audio.stop_preview();
             }
@@ -694,6 +772,7 @@ impl Ui {
                 self.settings = Settings::default();
                 self.font_preferences = FontPreferences::default();
                 self.font_dropdown = None;
+                self.font_color_picker = None;
                 self.save_font_preferences();
                 self.apply_settings();
                 self.save_settings();
@@ -708,7 +787,11 @@ impl Ui {
                 }
             }
             Action::Scroll(delta) => {
-                let max = self.engine.history_nodes().count().saturating_sub(5);
+                let max = self
+                    .engine
+                    .history_nodes()
+                    .count()
+                    .saturating_sub(self.history_page_size());
                 self.history_offset =
                     (self.history_offset as i32 + delta).clamp(0, max as i32) as usize;
             }
@@ -772,7 +855,7 @@ impl Ui {
             self.record_read();
         }
         self.update_skipping();
-        let count = self.engine.node().text.graphemes(true).count();
+        let count = self.displayed_character_count();
         if self.view == View::Play
             && self.automatic
             && self.director.is_message()
@@ -980,6 +1063,7 @@ impl Ui {
 
     pub fn frame(&mut self) -> Frame {
         let mut f = Frame::with_fonts(self.font_preferences.clone());
+        f.text_mode = self.settings.text_mode;
         self.buttons.clear();
         self.panel.sliders.clear();
         if self.title_background() {
@@ -1001,6 +1085,7 @@ impl Ui {
                         change: None,
                         now: self.director.now_ms,
                         animations: &self.animations,
+                        botan: None,
                     },
                 );
                 if let Some(calendar) = &transition.from_calendar {
@@ -1029,6 +1114,7 @@ impl Ui {
                         change: None,
                         now: self.director.now_ms,
                         animations: &self.animations,
+                        botan: None,
                     },
                 );
             } else {
@@ -1044,6 +1130,7 @@ impl Ui {
                         change: self.director.state.portrait_change.as_ref(),
                         now: self.director.now_ms,
                         animations: &self.animations,
+                        botan: self.director.state.effects.botan.as_ref(),
                     },
                 );
                 self.draw_direction_layers(&mut f, 1.);
@@ -1069,51 +1156,49 @@ impl Ui {
             {
                 let quad_start = f.quads.len();
                 let text_start = f.text.len();
-                // Keep the original blue dialogue motif, with a quiet wide
-                // reading band and a soft top edge instead of a solid box.
+                let blocks = self.dialogue_blocks();
+                let body_top = blocks[0].rect[1];
+                let band_top = body_top - 16.;
                 f.vertical_gradient(
-                    [0., 536., 1280., 36.],
+                    [0., band_top - 36., 1280., 36.],
                     [0.025, 0.065, 0.14, 0.],
                     [0.025, 0.065, 0.14, self.settings.window_opacity],
                 );
                 f.rect(
-                    [0., 572., 1280., 148.],
+                    [0., band_top, 1280., 720. - band_top],
                     [0.025, 0.065, 0.14, self.settings.window_opacity],
                 );
-                f.rect([80., 572., 1120., 1.], [0.68, 0.79, 0.96, 0.28]);
+                f.rect([80., band_top, 1120., 1.], [0.68, 0.79, 0.96, 0.28]);
                 let node = self.engine.node();
-                let has_name = !node.speaker.is_empty();
-                if has_name {
+                let speaker = self.dialogue_speaker(node);
+                if !speaker.is_empty() {
+                    let name_width = if self.settings.text_mode.bilingual() {
+                        330.
+                    } else {
+                        200.
+                    };
                     f.rect(
-                        [80., 530., 200., 38.],
+                        [80., band_top - 42., name_width, 38.],
                         [0.04, 0.10, 0.21, self.settings.window_opacity],
                     );
-                    f.rect([80., 530., 3., 38.], [0.70, 0.82, 0.97, 0.9]);
-                    f.game_text(
+                    f.rect([80., band_top - 42., 3., 38.], [0.70, 0.82, 0.97, 0.9]);
+                    f.text(
                         "speaker",
-                        &node.speaker,
-                        [101., 534., 168., 32.],
+                        speaker,
+                        [101., band_top - 38., name_width - 32., 32.],
                         19.,
                         [223, 235, 255, 255],
                     );
+                    f.text.last_mut().unwrap().font = self.settings.text_mode.primary();
                 }
-                let text = if self.director.state.effects.message_clear {
-                    String::new()
+                let visible = if self.director.state.effects.message_clear {
+                    Some(0)
                 } else if self.complete() {
-                    node.text.clone()
+                    None
                 } else {
-                    node.text
-                        .graphemes(true)
-                        .take((self.message_seconds() * self.speed) as usize)
-                        .collect::<String>()
+                    Some((self.message_seconds() * self.speed) as usize)
                 };
-                f.game_text(
-                    "dialogue",
-                    text,
-                    [100., 588., 1080., 78.],
-                    node.text_size,
-                    [242, 246, 254, 255],
-                );
+                text::draw_blocks(&mut f, "dialogue", &blocks, visible, [242, 246, 254, 255]);
                 f.text(
                     "continue_marker",
                     "◇",
@@ -1183,7 +1268,7 @@ impl Ui {
                     View::Load => "回到故事里",
                     View::History => "沿途的话语",
                     View::Settings => "环境设置",
-                    View::Fonts => "字体设置",
+                    View::Fonts => "文本与字体",
                     View::Scenes => "开场场景",
                     View::End => "章节结束",
                     View::Credits => "制作人员",
@@ -1274,7 +1359,7 @@ impl Ui {
                                 .and_then(|s| {
                                     self.engine.story.nodes.iter().find(|n| n.id == s.node_id)
                                 })
-                                .map(|n| n.text.as_str())
+                                .map(|n| text::source_text(n, self.settings.text_mode.primary()))
                                 .unwrap_or("这段旅程，等待你留下记录。");
                             f.text(
                                 format!("slot_{slot}_name"),
@@ -1332,7 +1417,7 @@ impl Ui {
                             .history_nodes()
                             .rev()
                             .skip(self.history_offset)
-                            .take(5)
+                            .take(self.history_page_size())
                             .cloned()
                             .collect();
                         if history.is_empty() {
@@ -1345,23 +1430,42 @@ impl Ui {
                             );
                         }
                         for (i, node) in history.into_iter().rev().enumerate() {
-                            let y = 190. + i as f32 * 81.;
-                            f.game_text(
+                            let row_height = if self.settings.text_mode.bilingual() {
+                                132.
+                            } else {
+                                81.
+                            };
+                            let y = 190. + i as f32 * row_height;
+                            let name = self.dialogue_speaker(&node);
+                            f.text(
                                 format!("history_name{i}"),
-                                if node.speaker.is_empty() {
-                                    "旁白".into()
+                                if name.is_empty() {
+                                    if self.settings.text_mode.primary() == FontTarget::Japanese {
+                                        "地の文".into()
+                                    } else {
+                                        "旁白".into()
+                                    }
                                 } else {
-                                    node.speaker
+                                    name
                                 },
-                                [115., y, 100., 40.],
+                                [115., y, 112., 72.],
                                 18.,
                                 ROSE,
                             );
-                            f.game_text(
-                                format!("history_text{i}"),
-                                node.text,
-                                [235., y, 900., 77.],
+                            f.text.last_mut().unwrap().font = self.settings.text_mode.primary();
+                            let blocks = text::language_blocks(
+                                &node.text,
+                                node.japanese(),
+                                self.settings.text_mode,
+                                [235., y, 900., row_height - 4.],
                                 20.,
+                                1,
+                            );
+                            text::draw_blocks(
+                                &mut f,
+                                &format!("history_text{i}"),
+                                &blocks,
+                                None,
                                 INK,
                             );
                         }
@@ -1370,7 +1474,7 @@ impl Ui {
                             "history_older",
                             "较早的话语",
                             [750., 610., 190., 42.],
-                            Action::Scroll(5),
+                            Action::Scroll(self.history_page_size() as i32),
                             true,
                             false,
                         );
@@ -1379,7 +1483,7 @@ impl Ui {
                             "history_newer",
                             "较近的话语",
                             [965., 610., 190., 42.],
-                            Action::Scroll(-5),
+                            Action::Scroll(-(self.history_page_size() as i32)),
                             true,
                             false,
                         );
@@ -1422,7 +1526,7 @@ impl Ui {
                     View::End => {
                         f.text(
                             "end_note",
-                            "已读完4月14日至4月18日的全部制作内容。",
+                            "已读完当前路线截至4月21日的制作内容。",
                             [280., 245., 850., 80.],
                             30.,
                             INK,
@@ -1473,7 +1577,9 @@ impl Ui {
     }
 }
 fn draw_stage(f: &mut Frame, resource: &str, portraits: &[String], alpha: f32) {
-    if let Some(art) = clannad_remake::assets::art(resource) {
+    if resource == "AKA" {
+        f.rect([0., 0., 1280., 720.], [1., 0., 0., alpha]);
+    } else if let Some(art) = clannad_remake::assets::art(resource) {
         f.image([0., 0., 1280., 720.], art.texture, alpha);
     } else {
         draw_scene(f, resource_scene(resource), alpha);
@@ -1481,24 +1587,43 @@ fn draw_stage(f: &mut Frame, resource: &str, portraits: &[String], alpha: f32) {
     for portrait in portraits {
         if let Some(art) = clannad_remake::assets::art(portrait) {
             f.image(art.sprite_rect, art.texture, alpha);
-        } else if let Some(text) = match portrait.as_str() {
-            "FGMS32" => Some("我们开始一起攀登。"),
-            "FGMS33" => Some("这长长的，"),
-            "FGMS34" => Some("这长长的，长长的坡道。"),
+        } else if let Some((chinese, japanese)) = match portrait.as_str() {
+            "FGMS32" => Some(("我们开始一起攀登。", "俺たちは登り始める。")),
+            "FGMS33" => Some(("这长长的，", "長い、")),
+            "FGMS34" => Some(("这长长的，长长的坡道。", "長い、長い坂道を。")),
             _ => None,
         } {
-            f.game_text(
-                format!("card.{portrait}"),
-                text,
-                [
-                    if portrait == "FGMS32" { 481. } else { 449. },
-                    345.,
-                    650.,
-                    62.,
-                ],
-                32.,
-                [20, 25, 30, (255. * alpha) as u8],
-            );
+            let x = if portrait == "FGMS32" { 481. } else { 449. };
+            if f.text_mode.bilingual() {
+                let blocks = text::language_blocks(
+                    chinese,
+                    japanese,
+                    f.text_mode,
+                    [x, 301., 650., 92.],
+                    32.,
+                    1,
+                );
+                text::draw_blocks(
+                    f,
+                    &format!("card.{portrait}"),
+                    &blocks,
+                    None,
+                    [20, 25, 30, (255. * alpha) as u8],
+                );
+            } else {
+                f.text(
+                    format!("card.{portrait}"),
+                    if f.text_mode.primary() == FontTarget::Japanese {
+                        japanese
+                    } else {
+                        chinese
+                    },
+                    [x, 345., 650., 62.],
+                    32.,
+                    [20, 25, 30, (255. * alpha) as u8],
+                );
+                f.text.last_mut().unwrap().font = f.text_mode.primary();
+            }
         }
     }
 }
@@ -1546,6 +1671,7 @@ fn music_theme(resource: &str) -> &'static str {
 fn resource_scene(resource: &str) -> Scene {
     match resource.to_ascii_uppercase().as_str() {
         "KURO" => Scene::Black,
+        "AKA" => Scene::Black,
         "SIRO" => Scene::White,
         "BG300" => Scene::Snow,
         "BG031" => Scene::Road,
@@ -1694,7 +1820,7 @@ mod tests {
     #[test]
     fn end_save_and_back_keep_the_end_view_and_pause_keeps_the_clock() {
         let (mut ui, path) = temporary_ui("end");
-        let final_node = "chapter5.32910".to_owned();
+        let final_node = "misae.10006200".to_owned();
         ui.perform(Action::Jump(final_node));
         ui.perform(Action::Advance);
         let cues = ui.director.tick(10000);

@@ -6,11 +6,12 @@ use glyphon::{
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeSet, fs, io::Write, path::Path, sync::Arc};
 
-pub const DEFAULT_FAMILY: &str = "Noto Serif CJK SC";
+pub const DEFAULT_FAMILY: &str = "Noto Sans CJK SC";
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum FontTarget {
     Game,
+    Japanese,
     #[default]
     Ui,
 }
@@ -18,7 +19,68 @@ impl FontTarget {
     pub fn index(self) -> usize {
         match self {
             Self::Game => 0,
-            Self::Ui => 1,
+            Self::Japanese => 1,
+            Self::Ui => 2,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum TextMode {
+    #[default]
+    Chinese,
+    Japanese,
+    BilingualChinese,
+    BilingualJapanese,
+}
+impl TextMode {
+    pub const ALL: [Self; 4] = [
+        Self::Chinese,
+        Self::Japanese,
+        Self::BilingualChinese,
+        Self::BilingualJapanese,
+    ];
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Chinese => "仅中文",
+            Self::Japanese => "仅日文",
+            Self::BilingualChinese => "双语·中文主体",
+            Self::BilingualJapanese => "双语·日文主体",
+        }
+    }
+    pub fn bilingual(self) -> bool {
+        matches!(self, Self::BilingualChinese | Self::BilingualJapanese)
+    }
+    pub fn primary(self) -> FontTarget {
+        if matches!(self, Self::Japanese | Self::BilingualJapanese) {
+            FontTarget::Japanese
+        } else {
+            FontTarget::Game
+        }
+    }
+    pub fn languages(self) -> &'static [FontTarget] {
+        match self {
+            Self::Chinese => &[FontTarget::Game],
+            Self::Japanese => &[FontTarget::Japanese],
+            Self::BilingualChinese => &[FontTarget::Japanese, FontTarget::Game],
+            Self::BilingualJapanese => &[FontTarget::Game, FontTarget::Japanese],
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum FontColor {
+    Text,
+    Outline,
+    Shadow,
+}
+impl FontColor {
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Text => "文字颜色",
+            Self::Outline => "描边颜色",
+            Self::Shadow => "阴影颜色",
         }
     }
 }
@@ -32,6 +94,21 @@ pub struct FontPreferences {
     pub ui_bold: bool,
     pub game_outline: bool,
     pub ui_outline: bool,
+    pub japanese: String,
+    pub japanese_bold: bool,
+    pub japanese_outline: bool,
+    pub game_shadow: bool,
+    pub japanese_shadow: bool,
+    pub ui_shadow: bool,
+    pub game_color: Option<[u8; 3]>,
+    pub japanese_color: Option<[u8; 3]>,
+    pub ui_color: Option<[u8; 3]>,
+    pub game_outline_color: Option<[u8; 3]>,
+    pub japanese_outline_color: Option<[u8; 3]>,
+    pub ui_outline_color: Option<[u8; 3]>,
+    pub game_shadow_color: [u8; 3],
+    pub japanese_shadow_color: [u8; 3],
+    pub ui_shadow_color: [u8; 3],
 }
 impl Default for FontPreferences {
     fn default() -> Self {
@@ -42,6 +119,21 @@ impl Default for FontPreferences {
             ui_bold: false,
             game_outline: false,
             ui_outline: false,
+            japanese: DEFAULT_FAMILY.into(),
+            japanese_bold: false,
+            japanese_outline: false,
+            game_shadow: false,
+            japanese_shadow: false,
+            ui_shadow: false,
+            game_color: None,
+            japanese_color: None,
+            ui_color: None,
+            game_outline_color: None,
+            japanese_outline_color: None,
+            ui_outline_color: None,
+            game_shadow_color: [0; 3],
+            japanese_shadow_color: [0; 3],
+            ui_shadow_color: [0; 3],
         }
     }
 }
@@ -49,35 +141,100 @@ impl FontPreferences {
     pub fn family(&self, target: FontTarget) -> &str {
         match target {
             FontTarget::Game => &self.game,
+            FontTarget::Japanese => &self.japanese,
             FontTarget::Ui => &self.ui,
         }
     }
     pub fn set(&mut self, target: FontTarget, family: String) {
         match target {
             FontTarget::Game => self.game = family,
+            FontTarget::Japanese => self.japanese = family,
             FontTarget::Ui => self.ui = family,
         }
     }
     pub fn bold(&self, target: FontTarget) -> bool {
         match target {
             FontTarget::Game => self.game_bold,
+            FontTarget::Japanese => self.japanese_bold,
             FontTarget::Ui => self.ui_bold,
         }
     }
     pub fn outline(&self, target: FontTarget) -> bool {
         match target {
             FontTarget::Game => self.game_outline,
+            FontTarget::Japanese => self.japanese_outline,
             FontTarget::Ui => self.ui_outline,
         }
     }
     pub fn toggle_style(&mut self, target: FontTarget, outline: bool) {
         let value = match (target, outline) {
             (FontTarget::Game, false) => &mut self.game_bold,
+            (FontTarget::Japanese, false) => &mut self.japanese_bold,
             (FontTarget::Ui, false) => &mut self.ui_bold,
             (FontTarget::Game, true) => &mut self.game_outline,
+            (FontTarget::Japanese, true) => &mut self.japanese_outline,
             (FontTarget::Ui, true) => &mut self.ui_outline,
         };
         *value = !*value;
+    }
+    pub fn shadow(&self, target: FontTarget) -> bool {
+        match target {
+            FontTarget::Game => self.game_shadow,
+            FontTarget::Japanese => self.japanese_shadow,
+            FontTarget::Ui => self.ui_shadow,
+        }
+    }
+    pub fn toggle_shadow(&mut self, target: FontTarget) {
+        let value = match target {
+            FontTarget::Game => &mut self.game_shadow,
+            FontTarget::Japanese => &mut self.japanese_shadow,
+            FontTarget::Ui => &mut self.ui_shadow,
+        };
+        *value = !*value;
+    }
+    pub fn text_color(&self, target: FontTarget) -> Option<[u8; 3]> {
+        match target {
+            FontTarget::Game => self.game_color,
+            FontTarget::Japanese => self.japanese_color,
+            FontTarget::Ui => self.ui_color,
+        }
+    }
+    pub fn outline_color(&self, target: FontTarget) -> Option<[u8; 3]> {
+        match target {
+            FontTarget::Game => self.game_outline_color,
+            FontTarget::Japanese => self.japanese_outline_color,
+            FontTarget::Ui => self.ui_outline_color,
+        }
+    }
+    pub fn color(&self, target: FontTarget, kind: FontColor) -> [u8; 3] {
+        match kind {
+            FontColor::Text => self
+                .text_color(target)
+                .unwrap_or(if target == FontTarget::Ui {
+                    [35, 51, 57]
+                } else {
+                    [242, 246, 254]
+                }),
+            FontColor::Outline => self.outline_color(target).unwrap_or([16, 22, 32]),
+            FontColor::Shadow => match target {
+                FontTarget::Game => self.game_shadow_color,
+                FontTarget::Japanese => self.japanese_shadow_color,
+                FontTarget::Ui => self.ui_shadow_color,
+            },
+        }
+    }
+    pub fn set_color(&mut self, target: FontTarget, kind: FontColor, color: [u8; 3]) {
+        match (target, kind) {
+            (FontTarget::Game, FontColor::Text) => self.game_color = Some(color),
+            (FontTarget::Japanese, FontColor::Text) => self.japanese_color = Some(color),
+            (FontTarget::Ui, FontColor::Text) => self.ui_color = Some(color),
+            (FontTarget::Game, FontColor::Outline) => self.game_outline_color = Some(color),
+            (FontTarget::Japanese, FontColor::Outline) => self.japanese_outline_color = Some(color),
+            (FontTarget::Ui, FontColor::Outline) => self.ui_outline_color = Some(color),
+            (FontTarget::Game, FontColor::Shadow) => self.game_shadow_color = color,
+            (FontTarget::Japanese, FontColor::Shadow) => self.japanese_shadow_color = color,
+            (FontTarget::Ui, FontColor::Shadow) => self.ui_shadow_color = color,
+        }
     }
     pub fn load(path: &Path) -> Result<Self> {
         match fs::read(path) {
@@ -100,13 +257,20 @@ impl FontPreferences {
 pub fn font_system() -> FontSystem {
     let mut fonts = FontSystem::new_with_fonts([
         glyphon::fontdb::Source::Binary(Arc::new(
+            include_bytes!("../assets/fonts/NotoSansSC-Regular.otf").to_vec(),
+        )),
+        glyphon::fontdb::Source::Binary(Arc::new(
+            include_bytes!("../assets/fonts/NotoSansSC-Bold.otf").to_vec(),
+        )),
+        glyphon::fontdb::Source::Binary(Arc::new(
             include_bytes!("../assets/fonts/NotoSerifSC.otf").to_vec(),
         )),
         glyphon::fontdb::Source::Binary(Arc::new(
             include_bytes!("../assets/fonts/NotoSerifSC-SemiBold.otf").to_vec(),
         )),
     ]);
-    fonts.db_mut().set_serif_family(DEFAULT_FAMILY);
+    fonts.db_mut().set_sans_serif_family(DEFAULT_FAMILY);
+    fonts.db_mut().set_serif_family("Noto Serif CJK SC");
     fonts
 }
 
@@ -135,9 +299,9 @@ pub fn available_families(fonts: &FontSystem) -> Vec<String> {
     }
     families.remove(DEFAULT_FAMILY);
     let mut result = vec![DEFAULT_FAMILY.into()];
-    // Keep the common sans-serif alternative near the bundled default.
-    if families.remove("Noto Sans CJK SC") {
-        result.push("Noto Sans CJK SC".into());
+    // Keep the previously bundled serif alternative near the default.
+    if families.remove("Noto Serif CJK SC") {
+        result.push("Noto Serif CJK SC".into());
     }
     result.extend(families);
     result

@@ -10,10 +10,10 @@ fn default_true() -> bool {
     true
 }
 mod effects;
-pub use effects::{Combo, FantasyTitle, Flash, StageEffects};
+pub use effects::{Botan, Combo, FantasyTitle, Flash, StageEffects};
 
 const SCENE_RESOURCES: &[&str] = &[
-    "SIRO", "KURO", "BG300", "BG031", "BG033", "FGNG01A", "FGNG01B", "FGNG01C", "FGNG01D",
+    "SIRO", "KURO", "AKA", "BG300", "BG031", "BG033", "FGNG01A", "FGNG01B", "FGNG01C", "FGNG01D",
     "FGNG01E", "BG011",
 ];
 fn valid_resource(resource: &str) -> bool {
@@ -51,6 +51,8 @@ impl Value {
 #[derive(Clone, Debug, Deserialize)]
 pub struct ChoiceOption {
     pub text: String,
+    #[serde(default)]
+    pub text_id: Option<u64>,
 }
 #[derive(Clone, Debug, Deserialize)]
 struct ReviewRoute {
@@ -72,6 +74,21 @@ pub enum Step {
         resource: String,
         channel: usize,
     },
+    Ambient {
+        resource: String,
+        channel: usize,
+        fade_ms: u64,
+    },
+    AmbientFade {
+        channel: usize,
+        duration_ms: u64,
+    },
+    Botan {
+        resource: String,
+        gan_set: usize,
+        looping: bool,
+    },
+    BotanStop,
     Combo {
         action: String,
         text: String,
@@ -202,6 +219,8 @@ struct Score {
     psc_definitions: Vec<PscDefinition>,
     #[serde(default)]
     review_routes: HashMap<String, ReviewRoute>,
+    #[serde(default)]
+    dated_review_routes: HashMap<String, ReviewRoute>,
     #[serde(default)]
     compatible_revisions: Vec<CompatibleRevision>,
 }
@@ -670,6 +689,11 @@ impl Director {
                     ["background", "parts"].contains(&phase.as_str()),
                     "日期演出阶段无效"
                 ),
+                Step::Sound { channel, .. }
+                | Step::Ambient { channel, .. }
+                | Step::AmbientFade { channel, .. } => {
+                    ensure!(*channel < 8, "声音通道无效");
+                }
                 _ => {}
             }
         }
@@ -735,13 +759,24 @@ impl Director {
                     id, illustration, ..
                 } => {
                     ensure!(
-                        ["0414", "0415", "0416", "0417", "0418"].contains(&id.as_str())
+                        [
+                            "0414", "0415", "0416", "0417", "0418", "0419", "0420", "0421"
+                        ]
+                        .contains(&id.as_str())
                             && crate::assets::art(illustration).is_some(),
                         "日期图片未绑定"
                     );
                 }
                 Step::PortraitSchedule { resource, .. } => {
                     ensure!(valid_portrait(resource), "延时人物资源未绑定")
+                }
+                Step::Botan {
+                    resource, gan_set, ..
+                } => {
+                    ensure!(
+                        valid_portrait(resource) && [0, 1, 9, 10].contains(gan_set),
+                        "牡丹动画资源未绑定"
+                    )
                 }
                 _ => {}
             }
@@ -867,6 +902,7 @@ impl Director {
                     }
 
                     self.state.effects.fantasy_title = None;
+                    self.state.effects.botan = None;
                     let duration_ms = self.visual_duration(duration_ms, self.no_transitions);
                     let close_ms = if close_window && self.state.window.shown {
                         self.show_window(false);
@@ -920,6 +956,54 @@ impl Director {
                     self.state.music.fade_started_ms = self.now_ms;
                     self.state.music.fade_duration_ms = duration_ms;
                     // Asynchronous, matching bgm.stop(time). A following wait owns blocking.
+                }
+                Step::Ambient {
+                    resource,
+                    channel,
+                    fade_ms,
+                } => {
+                    self.state.effects.ambient.insert(
+                        channel,
+                        MusicState {
+                            resource: Some(resource),
+                            started_ms: self.now_ms,
+                            fade_started_ms: self.now_ms,
+                            fade_duration_ms: fade_ms,
+                            fade_from: if fade_ms == 0 { 1. } else { 0. },
+                            fade_to: 1.,
+                        },
+                    );
+                }
+                Step::AmbientFade {
+                    channel,
+                    duration_ms,
+                } => {
+                    if let Some(track) = self.state.effects.ambient.get_mut(&channel) {
+                        track.fade_from = track.gain(self.now_ms);
+                        track.fade_to = 0.;
+                        track.fade_started_ms = self.now_ms;
+                        track.fade_duration_ms = duration_ms;
+                    }
+                }
+                Step::Botan {
+                    resource,
+                    gan_set,
+                    looping,
+                } => {
+                    self.state.portraits = vec![resource.clone()];
+                    self.state.effects.botan = Some(Botan {
+                        resource,
+                        gan_set,
+                        looping,
+                        started_ms: self.now_ms,
+                    });
+                }
+                Step::BotanStop => {
+                    if let Some(botan) = &mut self.state.effects.botan {
+                        botan.gan_set = 12;
+                        botan.looping = false;
+                        botan.started_ms = self.now_ms;
+                    }
                 }
                 Step::Voice { clip_id } => {
                     self.state.effects.voice_started_ms = self.now_ms;
@@ -1269,7 +1353,11 @@ impl Director {
 
     /// Rebuild a shot's canonical entry by replaying preceding effects without audio side effects.
     pub fn seek(&mut self, id: &str) -> Result<()> {
-        self.seek_entry(id, None)
+        self.seek_entry(id, None, None)
+    }
+
+    pub fn seek_on_day(&mut self, id: &str, day: i32) -> Result<()> {
+        self.seek_entry(id, None, Some(day))
     }
 
     pub fn seek_calendar(&mut self, id: &str) -> Result<()> {
@@ -1289,10 +1377,10 @@ impl Director {
                 }
             })
             .context("日期过场之后没有剧情")?;
-        self.seek_entry(&node, Some(id))
+        self.seek_entry(&node, Some(id), None)
     }
 
-    fn seek_entry(&mut self, id: &str, calendar: Option<&str>) -> Result<()> {
+    fn seek_entry(&mut self, id: &str, calendar: Option<&str>, day: Option<i32>) -> Result<()> {
         ensure!(
             self.score
                 .steps
@@ -1300,7 +1388,10 @@ impl Director {
                 .any(|s| matches!(s, Step::Message { node_id, .. } if node_id == id)),
             "演出时间轴中没有该台词：{id}"
         );
-        let route = self.score.review_routes.get(id).cloned();
+        let route = day
+            .and_then(|day| self.score.dated_review_routes.get(&format!("{day}:{id}")))
+            .or_else(|| self.score.review_routes.get(id))
+            .cloned();
         self.message_snapshots.clear();
         self.seek_target = Some(id.to_string());
         self.cursor = 0;
@@ -1317,7 +1408,10 @@ impl Director {
                 self.seek_target = None;
                 return Ok(());
             }
-            if calendar.is_none() && self.is_message() && self.state.message.as_deref() == Some(id)
+            if calendar.is_none()
+                && self.is_message()
+                && self.state.message.as_deref() == Some(id)
+                && day.is_none_or(|day| self.state.date.starts_with(&format!("4月{day}日")))
             {
                 self.seek_target = None;
                 return Ok(());
@@ -1478,7 +1572,7 @@ impl Director {
             );
         }
         ensure!(
-            saved.state.flags.len() <= 128
+            saved.state.flags.len() <= 256
                 && saved
                     .state
                     .flags
@@ -1546,6 +1640,35 @@ impl Director {
             saved.state.music.fade_from.is_finite()
                 && (0. ..=1.).contains(&saved.state.music.fade_from),
             "音乐包络无效"
+        );
+        ensure!(
+            saved.state.effects.ambient.len() <= 8
+                && saved
+                    .state
+                    .effects
+                    .ambient
+                    .iter()
+                    .all(|(channel, track)| *channel < 8
+                        && track.resource.as_deref() == Some("AME")
+                        && track.started_ms <= saved.now_ms
+                        && track.fade_started_ms <= saved.now_ms
+                        && track.fade_duration_ms <= 60000
+                        && track.fade_from.is_finite()
+                        && (0. ..=1.).contains(&track.fade_from)
+                        && track.fade_to.is_finite()
+                        && (0. ..=1.).contains(&track.fade_to)),
+            "环境声音状态无效"
+        );
+        ensure!(
+            saved
+                .state
+                .effects
+                .botan
+                .as_ref()
+                .is_none_or(|b| valid_portrait(&b.resource)
+                    && [0, 1, 9, 10, 12].contains(&b.gan_set)
+                    && b.started_ms <= saved.now_ms),
+            "牡丹动画状态无效"
         );
         Ok(())
     }
@@ -1912,7 +2035,7 @@ mod tests {
     }
 
     #[test]
-    fn chapter_control_flow_covers_five_days_and_all_exported_paths() {
+    fn chapter_control_flow_covers_eight_days_and_all_exported_paths() {
         use std::collections::{BTreeMap, HashSet};
         let base = Director::embedded().unwrap();
         let story =
@@ -1944,14 +2067,19 @@ mod tests {
                 cues = match d.gate {
                     Gate::Message => d.advance(),
                     Gate::Time { until_ms, .. } => d.tick(until_ms - d.now_ms),
-                    Gate::Choice => d.choose(choices.next().unwrap_or(0)).unwrap(),
+                    Gate::Choice => {
+                        let fallback = usize::from(
+                            d.choice_options().first().is_some_and(|o| o.text == "重来"),
+                        );
+                        d.choose(choices.next().unwrap_or(fallback)).unwrap()
+                    }
                     Gate::Ready => d.pump(),
                     Gate::Finished => break,
                 };
             }
             assert_eq!(d.gate, Gate::Finished);
-            assert!(d.state.date.contains("4月18日"));
-            assert_eq!(d.state.flags.get("@日付曜日"), Some(&5));
+            assert!(d.state.date.contains("4月21日"));
+            assert_eq!(d.state.flags.get("@日付曜日"), Some(&1));
             assert_eq!(d.state.flags.get("@日付表示"), Some(&1));
             assert_eq!(
                 d.state.flags.get("@オリジナルラップを歌った"),
@@ -2092,7 +2220,7 @@ mod tests {
         let base = Director::embedded().unwrap();
         let mut d = base.clone();
         let ids: Vec<_> = d.score.review_routes.keys().cloned().collect();
-        assert_eq!(ids.len(), 8698);
+        assert_eq!(ids.len(), 14429);
         for id in ids {
             d.seek(&id).unwrap();
             assert_eq!(d.state.message.as_deref(), Some(id.as_str()));

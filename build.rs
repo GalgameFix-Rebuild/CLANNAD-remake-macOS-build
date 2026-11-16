@@ -48,6 +48,7 @@ fn main() {
         "assets/art/chapter-two",
         "assets/art/calendar-v1",
         "assets/art/april16-18",
+        "assets/art/april19-21",
     ] {
         println!("cargo:rerun-if-changed={folder}");
         arts.extend(

@@ -1,4 +1,5 @@
 use crate::audio::AudioSettings;
+use crate::fonts::TextMode;
 use anyhow::{Context, Result};
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeSet, fs, io::Write, path::Path};
@@ -8,6 +9,7 @@ use std::{collections::BTreeSet, fs, io::Write, path::Path};
 pub struct Settings {
     pub text_speed: f32,
     pub instant_text: bool,
+    pub text_mode: TextMode,
     /// Original presets: 140/600 ms, 70/300 ms, 0/100 ms.
     pub auto_speed: usize,
     /// Original scene/window animation timing: normal, half, disabled.
@@ -29,6 +31,7 @@ impl Default for Settings {
         Self {
             text_speed: 27.,
             instant_text: false,
+            text_mode: TextMode::Chinese,
             auto_speed: 1,
             transition_speed: 0,
             no_transition_animation: false,

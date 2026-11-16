@@ -18,7 +18,7 @@ OUT=BASE/'artifacts/april16-18/native'
 def main():
     global OUT
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--groups',type=int,nargs='+',choices=range(7),default=list(range(7)))
+    parser.add_argument('--groups',type=int,nargs='+',choices=range(10),default=list(range(10)))
     parser.add_argument('--out',type=Path,default=OUT,help='New evidence directory for a focused check.')
     args=parser.parse_args()
     OUT=args.out.resolve()
@@ -89,23 +89,32 @@ def main():
                     assert app.poll() is None;time.sleep(.02)
                 raise RuntimeError('Missing flushed click record')
             def capture(name):
-                subprocess.run(['import','-window',window,str(OUT/(name+'.png'))],check=True,env=env,timeout=15)
+                target=OUT/(name+'.png')
+                target.parent.mkdir(parents=True,exist_ok=True)
+                subprocess.run(['import','-window',window,'-define','png:compression-level=1',str(target)],check=True,env=env,timeout=15)
             click();click(960,384);time.sleep(1.2)
             assert 'view=Continue->Continue' in click(button=2)
             capture('continue-first-chapter')
             entries=json.loads((BASE/'assets/story/checkpoints.json').read_text())
+            evidence=[]
             for group in args.groups:
                 group_entries=[e for e in entries if e['group']==group]
-                click(182+151*group,250)
+                position=[0,1,2,3,4,7,8,9,5,6].index(group)
+                click(212+212*(position%5),254+44*(position//5))
                 time.sleep(.35) # Let the selected tab and its thumbnails reach the captured frame.
                 for index,entry in enumerate(group_entries):
-                    if index and index%6==0:click(1080,612)
+                    if index and index%6==0:click(1080,626)
                     if index==0:capture(f'continue-group-{group}')
                     pos=index%6
-                    result=click(350+535*(pos%2),338+92*(pos//2))
+                    result=click(350+535*(pos%2),368+82*(pos//2))
                     if entry.get('calendar'):
                         assert f'calendar id={entry["calendar"]}' in result,result
-                        time.sleep(2.2);key(0xffc2)
+                        deadline=time.monotonic()+20
+                        while 'date_visible=true' not in result:
+                            assert time.monotonic()<deadline, result
+                            time.sleep(.15)
+                            result=click(button=2)
+                        key(0xffc2)
                         time.sleep(.8);key(0xffc6)
                         restored=click(button=2)
                         assert f'calendar id={entry["calendar"]}' in restored and 'date_visible=true' in restored,restored
@@ -115,6 +124,9 @@ def main():
                         time.sleep(.35)
                     result=click(button=2)
                     assert 'review_mode=true' in result
+                    day=14+group if group<=4 else 12+group if group>=7 else None
+                    if day is not None and not entry.get('calendar'):
+                        assert f'chapter=4月{day}日 ' in result,(entry,result)
                     assert 'dynamic:chapter_asset' not in result
                     if entry.get('resource'):
                         # Sprites and full-scene CGs use different diagnostic layouts.
@@ -133,11 +145,15 @@ def main():
                         assert f'date_badge_visible={str(badge_expected).lower()}' in result,result
                     ambience=next(line for line in result.splitlines() if 'audio ambience ' in line)
                     assert 'state=playing' not in ambience,ambience
-                    capture('calendar-'+entry['calendar'] if entry.get('calendar') else entry['node_id'])
+                    shot=f'group-{group}/'+('calendar-'+entry['calendar'] if entry.get('calendar') else entry['node_id'])
+                    capture(shot)
+                    record=dict(entry=entry,diagnostics=result,reading=shot+'.png')
+                    evidence.append(record)
                     if entry.get('resource'):
                         key(0x0068) # H reveals the full sprite for art review.
                         time.sleep(.25)
-                        capture(entry['node_id']+'-art')
+                        capture(shot+'-art')
+                        record['hidden_dialogue']=shot+'-art.png'
                         key(0x0068)
                     if entry['node_id']=='chapter1.02520':
                         click();assert 'choice_count=2' in click(button=2)
@@ -146,7 +162,15 @@ def main():
                         key(0xffc6) # F9, exact choice restored.
                         assert 'choice_count=2' in click(button=2)
                         click(600,454);assert 'chapter1.02900' in click(button=2)
-                    key(0xff1b);click(300,482)
+                    key(0xff1b)
+                    returned=click(300,482)
+                    deadline=time.monotonic()+5
+                    while 'view=Pause->Pause' in returned and 'action=none' in returned:
+                        assert time.monotonic()<deadline, returned
+                        time.sleep(.15)
+                        returned=click(300,482)
+                    assert 'view=Pause->Continue' in returned, returned
+                    (OUT/'checkpoints.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n')
                 print(f'CHECKPOINT_GROUP_OK group={group} count={len(group_entries)}',flush=True)
             # F5 above deliberately creates one quick save; all later review jumps
             # and return-to-title/close actions must preserve that exact position.
@@ -159,6 +183,7 @@ def main():
             with (OUT/'smoke.log').open('w') as log:
                 result=subprocess.run([str(BASE/'launch.sh'),'--x11','--smoke-test'],cwd=BASE,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=60)
             assert result.returncode==0,(OUT/'smoke.log').read_text()[-3000:]
+            (OUT/'checkpoints.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n')
             checked=sum(e['group'] in args.groups for e in entries)
             print(f'CHAPTERS_NATIVE_OK checkpoints={checked} groups={args.groups} choices_save_restore={5 in args.groups} review_progress_isolated=true date_flags_and_ambience=true',flush=True)
         finally:

@@ -9,6 +9,7 @@ pub(super) struct Effects<'a> {
     pub change: Option<&'a PortraitChange>,
     pub now: u64,
     pub animations: &'a AnimationBank,
+    pub botan: Option<&'a clannad_remake::direction::Botan>,
 }
 
 pub(super) fn draw(
@@ -45,6 +46,8 @@ pub(super) fn draw(
         }
         if index > 0 && effects.filter != "sepia" {
             quad.shape = match effects.tone {
+                1 => 40.,
+                2 => 41.,
                 3 => 20.,
                 4 => 21.,
                 5 => 22.,
@@ -62,6 +65,23 @@ pub(super) fn draw(
                     .and_then(|i| portraits.get(i))
                     .map(String::as_str)
             });
+        if portrait.is_some_and(|p| p.starts_with("CGBT"))
+            && let Some(botan) = effects.botan
+        {
+            let elapsed = effects.now.saturating_sub(botan.started_ms);
+            let elapsed = if botan.looping {
+                elapsed % 192
+            } else {
+                elapsed
+            };
+            if let Some(frame) = effects
+                .animations
+                .sample("sbtact00", botan.gan_set, elapsed)
+            {
+                quad.rect[0] += frame.x as f32;
+                quad.rect[1] += frame.y as f32 * 0.75;
+            }
+        }
         if portrait.is_some_and(|p| p.starts_with("CGSH"))
             && let Some(motion) = effects.motion
         {
@@ -151,7 +171,12 @@ pub(super) fn overlays(f: &mut Frame, effects: &clannad_remake::direction::Stage
         );
         f.game_text(
             "fantasy.number",
-            if title.number == 1 { "I" } else { "II" },
+            match title.number {
+                1 => "I",
+                2 => "II",
+                3 => "III",
+                _ => "",
+            },
             [1140., 610., 100., 65.],
             38.,
             [95, 110, 101, ink],

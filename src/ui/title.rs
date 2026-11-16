@@ -309,6 +309,7 @@ impl Ui {
                     tracking: 0.1,
                     scale: 1. + emphasis * 0.065,
                     outline: Some(([255, 255, 248, (230. * menu) as u8], 1.1 + emphasis * 0.2)),
+                    shadow: None,
                 },
             );
             if self.title.ready() {

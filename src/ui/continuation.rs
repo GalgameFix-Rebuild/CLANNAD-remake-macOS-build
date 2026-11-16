@@ -2,7 +2,7 @@ use super::*;
 use serde::Deserialize;
 use std::sync::LazyLock;
 
-pub(super) const REVIEW_GROUP_LABELS: [&str; 7] = [
+pub(super) const REVIEW_GROUP_LABELS: [&str; 10] = [
     "4月14日",
     "4月15日",
     "4月16日",
@@ -10,7 +10,18 @@ pub(super) const REVIEW_GROUP_LABELS: [&str; 7] = [
     "4月18日",
     "4/14—15 分支",
     "立绘检查",
+    "4月19日",
+    "4月20日",
+    "4月21日",
 ];
+
+pub(super) fn review_day(group: usize) -> Option<i32> {
+    match group {
+        0..=4 => Some(14 + group as i32),
+        7..=9 => Some(12 + group as i32),
+        _ => None,
+    }
+}
 
 #[derive(Deserialize)]
 struct Checkpoint {
@@ -70,8 +81,14 @@ impl Ui {
             17.,
             MUTED,
         );
-        for (i, label) in REVIEW_GROUP_LABELS.iter().enumerate() {
-            let rect = [110. + i as f32 * 151., 235., 144., 41.];
+        for (position, i) in [0, 1, 2, 3, 4, 7, 8, 9, 5, 6].into_iter().enumerate() {
+            let label = REVIEW_GROUP_LABELS[i];
+            let rect = [
+                110. + (position % 5) as f32 * 212.,
+                235. + (position / 5) as f32 * 44.,
+                204.,
+                39.,
+            ];
             if self.review_group == i {
                 f.rect(rect, [0.72, 0.80, 0.82, 0.35]);
             }
@@ -93,8 +110,8 @@ impl Ui {
             .collect();
         for (i, entry) in entries.iter().enumerate() {
             let x = 110. + (i % 2) as f32 * 535.;
-            let y = 298. + (i / 2) as f32 * 92.;
-            let rect = [x, y, 515., 80.];
+            let y = 332. + (i / 2) as f32 * 82.;
+            let rect = [x, y, 515., 72.];
             let hover = contains(rect, self.cursor);
             f.rect(rect, [0.17, 0.31, 0.40, if hover { 0.17 } else { 0.065 }]);
             let node = self
@@ -105,7 +122,7 @@ impl Ui {
                 .find(|n| n.id == entry.node_id)
                 .expect("checkpoint node");
             if entry.calendar.is_some() {
-                f.rect([x + 8., y + 8., 112., 63.], [1., 1., 1., 1.]);
+                f.rect([x + 8., y + 6., 112., 60.], [1., 1., 1., 1.]);
                 f.text(
                     format!("calendar_thumbnail{i}"),
                     format!(
@@ -118,8 +135,10 @@ impl Ui {
                     22.,
                     MUTED,
                 );
+            } else if node.background == "AKA" {
+                f.rect([x + 8., y + 6., 112., 60.], [1., 0., 0., 1.]);
             } else if let Some(art) = clannad_remake::assets::art(&node.background) {
-                f.image([x + 8., y + 8., 112., 63.], art.texture, 1.);
+                f.image([x + 8., y + 6., 112., 60.], art.texture, 1.);
             } else {
                 let scene = if node.background.is_empty() {
                     node.scene
@@ -127,7 +146,7 @@ impl Ui {
                     resource_scene(&node.background)
                 };
                 f.image(
-                    [x + 8., y + 8., 112., 63.],
+                    [x + 8., y + 6., 112., 60.],
                     crate::render::scene_texture(scene),
                     1.,
                 );
@@ -135,14 +154,14 @@ impl Ui {
             f.text(
                 format!("checkpoint{i}"),
                 &entry.label,
-                [x + 138., y + 10., 365., 32.],
-                23.,
+                [x + 138., y + 6., 365., 32.],
+                21.,
                 if hover { ROSE } else { INK },
             );
             f.text(
                 format!("checkpoint_detail{i}"),
                 &entry.detail,
-                [x + 138., y + 45., 365., 27.],
+                [x + 138., y + 39., 365., 27.],
                 15.,
                 MUTED,
             );
@@ -159,7 +178,7 @@ impl Ui {
             f,
             "review_prev",
             "上一页",
-            [110., 590., 160., 43.],
+            [110., 605., 160., 43.],
             Action::ReviewPage(-1),
             self.review_page > 0,
             false,
@@ -167,7 +186,7 @@ impl Ui {
         f.text(
             "review_page",
             format!("{} / {}", self.review_page + 1, pages),
-            [545., 600., 160., 30.],
+            [545., 615., 160., 30.],
             18.,
             MUTED,
         );
@@ -175,7 +194,7 @@ impl Ui {
             f,
             "review_next",
             "下一页",
-            [1000., 590., 160., 43.],
+            [1000., 605., 160., 43.],
             Action::ReviewPage(1),
             self.review_page + 1 < pages,
             false,
@@ -190,6 +209,31 @@ mod tests {
         let p =
             std::env::temp_dir().join(format!("clannad-continue-{name}-{}", std::process::id()));
         (Ui::new(p.clone()).unwrap(), p)
+    }
+    #[test]
+    fn daily_checkpoints_restore_the_selected_day_including_shared_events() {
+        let (mut ui, path) = ui("daily-routes");
+        for entry in CHECKPOINTS.iter().filter(|entry| entry.calendar.is_none()) {
+            let Some(day) = review_day(entry.group) else {
+                continue;
+            };
+            ui.view = View::Continue;
+            ui.review_group = entry.group;
+            ui.perform(Action::Jump(entry.node_id.clone()));
+            assert_eq!(ui.engine.node().id, entry.node_id);
+            assert!(
+                ui.director.state.date.starts_with(&format!("4月{day}日")),
+                "{}",
+                entry.node_id
+            );
+            let saved = ui.director.snapshot();
+            ui.director
+                .validate_snapshot(&saved, &entry.node_id)
+                .unwrap();
+        }
+        if path.exists() {
+            std::fs::remove_dir_all(path).unwrap();
+        }
     }
     #[test]
     fn continue_lists_all_checkpoints_and_nested_back_returns_to_hub() {
@@ -267,6 +311,9 @@ mod tests {
             ("0416", "4月16日（周三）"),
             ("0417", "4月17日（周四）"),
             ("0418", "4月18日（周五）"),
+            ("0419", "4月19日（周六）"),
+            ("0420", "4月20日（周日）"),
+            ("0421", "4月21日（周一）"),
         ] {
             ui.perform(Action::Calendar(id.into()));
             let cues = ui.director.tick(2400);

@@ -12,9 +12,17 @@ struct EffectTrack {
     resource: String,
     player: Option<Player>,
 }
+struct AmbientTrack {
+    channel: usize,
+    resource: String,
+    started_ms: u64,
+    gain: f32,
+    player: Option<Player>,
+}
 
 pub struct Audio {
     effects: Vec<EffectTrack>,
+    ambient: Vec<AmbientTrack>,
     device: Option<MixerDeviceSink>,
     music: Option<Player>,
     decoded_music: Option<(&'static str, MusicSource)>,
@@ -47,6 +55,7 @@ impl Audio {
     pub fn inactive() -> Self {
         Self {
             effects: Vec::new(),
+            ambient: Vec::new(),
             device: None,
             music: None,
             decoded_music: None,
@@ -134,6 +143,77 @@ impl Audio {
         for track in self.effects.drain(..) {
             if let Some(player) = track.player {
                 player.stop();
+            }
+        }
+        self.stop_ambient();
+    }
+    pub fn stop_ambient(&mut self) {
+        for track in self.ambient.drain(..) {
+            if let Some(player) = track.player {
+                player.stop();
+            }
+        }
+    }
+    pub fn sync_ambient(
+        &mut self,
+        states: &std::collections::HashMap<usize, clannad_remake::direction::MusicState>,
+        now: u64,
+    ) {
+        self.ambient.retain(|track| {
+            let keep = states.get(&track.channel).is_some_and(|state| {
+                state.resource.as_deref() == Some(&track.resource)
+                    && state.started_ms == track.started_ms
+                    && (state.gain(now) > 0. || state.fade_to > 0.)
+            });
+            if !keep && let Some(player) = &track.player {
+                player.stop();
+            }
+            keep
+        });
+        for (&channel, state) in states {
+            let Some(resource) = &state.resource else {
+                continue;
+            };
+            let gain = state.gain(now);
+            if gain == 0. && state.fade_to == 0. {
+                continue;
+            }
+            if !self.ambient.iter().any(|track| track.channel == channel) {
+                let player = self.device.as_ref().and_then(|device| {
+                    let source = Decoder::try_from(Cursor::new(effect_bytes(resource)?)).ok()?;
+                    let duration_ms = source
+                        .total_duration()
+                        .map(|d| d.as_millis() as u64)
+                        .unwrap_or(0);
+                    let elapsed = now.saturating_sub(state.started_ms);
+                    let offset = if duration_ms > 0 {
+                        elapsed % duration_ms
+                    } else {
+                        0
+                    };
+                    let mut source = source.repeat_infinite();
+                    let _ = source.try_seek(std::time::Duration::from_millis(offset));
+                    let player = Player::connect_new(device.mixer());
+                    player.set_volume(0.);
+                    player.append(source);
+                    Some(player)
+                });
+                self.ambient.push(AmbientTrack {
+                    channel,
+                    resource: resource.clone(),
+                    started_ms: state.started_ms,
+                    gain,
+                    player,
+                });
+            }
+            let track = self
+                .ambient
+                .iter_mut()
+                .find(|track| track.channel == channel)
+                .unwrap();
+            track.gain = gain;
+            if let Some(player) = &track.player {
+                player.set_volume(gain * self.settings.bus_gain(AudioBus::Effects, self.focused));
             }
         }
     }
@@ -335,6 +415,18 @@ impl Audio {
                 self.settings.bus_gain(AudioBus::Effects, self.focused),
             ));
         }
+        for ambient in &self.ambient {
+            result.push(track(
+                [
+                    "ambient0", "ambient1", "ambient2", "ambient3", "ambient4", "ambient5",
+                    "ambient6", "ambient7",
+                ][ambient.channel],
+                &ambient.resource,
+                format!("assets/audio/effect-{}.wav", ambient.resource),
+                &ambient.player,
+                ambient.gain * self.settings.bus_gain(AudioBus::Effects, self.focused),
+            ));
+        }
         if !self.theme.is_empty() {
             let spec = music::specification(self.theme);
             result.push(track(
@@ -428,6 +520,11 @@ impl Audio {
         }
     }
     pub fn pause(&self) {
+        for track in &self.ambient {
+            if let Some(player) = &track.player {
+                player.pause();
+            }
+        }
         for effect in &self.effects {
             if let Some(p) = &effect.player {
                 p.pause();
@@ -451,6 +548,11 @@ impl Audio {
         }
     }
     pub fn resume(&self) {
+        for track in &self.ambient {
+            if let Some(player) = &track.player {
+                player.play();
+            }
+        }
         for effect in &self.effects {
             if let Some(p) = &effect.player {
                 p.play();
@@ -548,6 +650,13 @@ impl Audio {
     }
 
     fn refresh_mix(&self) {
+        for track in &self.ambient {
+            if let Some(player) = &track.player {
+                player.set_volume(
+                    track.gain * self.settings.bus_gain(AudioBus::Effects, self.focused),
+                );
+            }
+        }
         for effect in &self.effects {
             if let Some(p) = &effect.player {
                 p.set_volume(self.settings.bus_gain(AudioBus::Effects, self.focused));
@@ -646,8 +755,15 @@ mod tests {
         audio.apply_settings(&settings);
         assert_eq!(audio.preview_output_gain(), 0.);
         assert_eq!(audio.voice_output_gain(), 0.9);
+        audio.preview_voice(17); // April 19 adds Botan's original voice.
+        assert_eq!(audio.preview_id.as_deref().map(voice_actor), Some(17));
+        assert_eq!(audio.voice_id, story_id);
+        assert_eq!(audio.preview_output_gain(), 0.9);
+        settings.character_enabled[17] = false;
+        audio.apply_settings(&settings);
+        assert_eq!(audio.preview_output_gain(), 0.);
         let previous_preview = audio.preview_id.clone();
-        audio.preview_voice(17); // Botan has no sample in the authored chapters.
+        audio.preview_voice(usize::MAX);
         assert_eq!(audio.preview_id, previous_preview);
         audio.stop_preview();
         assert_eq!(audio.preview_id, None);
@@ -708,7 +824,7 @@ mod tests {
 
     #[test]
     fn every_retained_music_track_keeps_the_original_pcm_timebase_and_loop_point() {
-        assert_eq!(music::specifications().len(), 22);
+        assert_eq!(music::specifications().len(), 26);
         for spec in music::specifications() {
             // This fully decodes each OGG and rejects changed frame counts,
             // channels or sample rates before using the original NWA ranges.

@@ -1,4 +1,6 @@
+use super::settings_input::{SliderHit, SliderTarget};
 use super::{Action, Button, DEFAULT_FAMILY, FontTarget, Frame, INK, MUTED, Signal, Ui};
+use crate::fonts::{FontColor, TextMode};
 use winit::keyboard::{Key, NamedKey};
 
 const VISIBLE_FONTS: usize = 7;
@@ -11,7 +13,7 @@ impl Ui {
         families.insert(0, DEFAULT_FAMILY.into());
         self.available_fonts = families;
         let mut missing = false;
-        for target in [FontTarget::Game, FontTarget::Ui] {
+        for target in [FontTarget::Game, FontTarget::Japanese, FontTarget::Ui] {
             if !self
                 .available_fonts
                 .iter()
@@ -29,6 +31,7 @@ impl Ui {
 
     pub(super) fn show_selected_fonts(&mut self) {
         self.font_dropdown = None;
+        self.font_color_picker = None;
         self.font_dropdown_offset = 0;
         self.font_dropdown_focus = 0;
     }
@@ -113,114 +116,334 @@ impl Ui {
     }
 
     pub(super) fn draw_font_settings(&mut self, frame: &mut Frame) {
+        frame.text(
+            "text_mode_label",
+            "字幕模式",
+            [140., 240., 110., 30.],
+            22.,
+            INK,
+        );
+        for (index, mode) in TextMode::ALL.into_iter().enumerate() {
+            self.settings_choice(
+                frame,
+                &format!("text_mode{index}"),
+                mode.label(),
+                [265. + index as f32 * 220., 232., 205., 40.],
+                Action::TextMode(mode),
+                self.settings.text_mode == mode,
+                true,
+            );
+        }
+        frame.text(
+            "font_target_label",
+            "字体设置",
+            [140., 286., 110., 30.],
+            22.,
+            INK,
+        );
+        for (index, (target, label)) in [
+            (FontTarget::Game, "中文"),
+            (FontTarget::Japanese, "日文"),
+            (FontTarget::Ui, "界面"),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            self.settings_choice(
+                frame,
+                &format!("font_target{index}"),
+                label,
+                [265. + index as f32 * 292., 278., 280., 38.],
+                Action::FontEditTarget(target),
+                self.font_edit_target == target,
+                true,
+            );
+        }
+        let target = self.font_edit_target;
+        let selector = [140., 326., 490., 44.];
+        frame.rect(selector, [0.84, 0.88, 0.84, 0.7]);
+        let family = display_family(self.font_preferences.family(target)).to_owned();
         self.button(
             frame,
-            "fonts_reset",
-            "恢复默认",
-            [900., 88., 160., 45.],
-            Action::RequestReset(super::settings_input::ResetScope::Fonts),
+            &format!("font_selector{}", target.index()),
+            &family,
+            selector,
+            Action::FontDropdown(target),
             true,
             false,
         );
-        for (target, label, description) in [
-            (FontTarget::Game, "游戏字体", "对话、姓名、选项与历史正文"),
-            (FontTarget::Ui, "界面字体", "菜单、按钮与系统提示"),
-        ] {
-            let column = target.index();
-            let x = 115. + column as f32 * 535.;
-            frame.text(
-                format!("font_heading{column}"),
+        frame
+            .text
+            .last_mut()
+            .unwrap()
+            .append_font_sample(font_sample(target), self.font_preferences.family(target));
+        frame.text.last_mut().unwrap().rect[2] = 426.;
+        frame.text.last_mut().unwrap().size = 18.;
+        frame.text(
+            "font_arrow",
+            if self.font_dropdown == Some(target) {
+                "▴"
+            } else {
+                "▾"
+            },
+            [591., 332., 30., 32.],
+            20.,
+            INK,
+        );
+        for (index, (label, enabled, action)) in [
+            (
+                "粗体",
+                self.font_preferences.bold(target),
+                Action::FontStyle(target, false),
+            ),
+            (
+                "描边",
+                self.font_preferences.outline(target),
+                Action::FontStyle(target, true),
+            ),
+            (
+                "阴影",
+                self.font_preferences.shadow(target),
+                Action::FontShadow(target),
+            ),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            self.settings_check(
+                frame,
+                &format!("font_effect{index}"),
                 label,
-                [x, 180., 490., 42.],
-                26.,
-                INK,
+                [675. + index as f32 * 155., 326., 145., 40.],
+                enabled,
+                action,
             );
-            frame.text(
-                format!("font_description{column}"),
-                description,
-                [x, 224., 490., 30.],
-                19.,
-                MUTED,
-            );
-            let selector = [x, 270., 490., 46.];
-            let opened = self.font_dropdown == Some(target);
-            frame.rect(selector, [0.84, 0.88, 0.84, 0.7]);
+        }
+        for (index, kind) in [FontColor::Text, FontColor::Outline, FontColor::Shadow]
+            .into_iter()
+            .enumerate()
+        {
+            let x = 140. + index as f32 * 340.;
+            let [r, g, b] = self.font_preferences.color(target, kind);
+            frame.rect([x, 382., 320., 42.], [0.85, 0.88, 0.84, 0.55]);
             frame.rect(
-                [x, 314., 490., 2.],
-                [0.48, 0.36, 0.37, if opened { 0.7 } else { 0.3 }],
+                [x + 12., 393., 20., 20.],
+                [r as f32 / 255., g as f32 / 255., b as f32 / 255., 1.],
             );
-            let family = display_family(self.font_preferences.family(target)).to_owned();
             self.button(
                 frame,
-                &format!("font_selector{column}"),
-                &family,
-                selector,
-                Action::FontDropdown(target),
+                &format!("font_color{index}"),
+                &format!("{}  #{r:02X}{g:02X}{b:02X}", kind.label()),
+                [x + 32., 382., 288., 42.],
+                Action::OpenFontColor(kind),
                 true,
                 false,
             );
-            frame
-                .text
-                .last_mut()
-                .unwrap()
-                .append_font_sample(FONT_SAMPLE, self.font_preferences.family(target));
-            frame.text.last_mut().unwrap().rect[2] = 426.;
-            frame.text.last_mut().unwrap().size = 18.;
-            frame.text(
-                format!("font_arrow{column}"),
-                if opened { "▴" } else { "▾" },
-                [x + 451., 278., 30., 32.],
-                20.,
-                INK,
-            );
-
-            for (outline, label) in [(false, "粗体"), (true, "描边")] {
-                let enabled = if outline {
-                    self.font_preferences.outline(target)
-                } else {
-                    self.font_preferences.bold(target)
-                };
-                let rect = [x + if outline { 250. } else { 0. }, 340., 240., 36.];
-                self.settings_check(
-                    frame,
-                    &format!("font_style{column}_{outline}"),
-                    label,
-                    rect,
-                    enabled,
-                    Action::FontStyle(target, outline),
-                );
-            }
-            frame.text(
-                format!("font_preview_label{column}"),
-                "预览",
-                [x, 402., 490., 30.],
-                18.,
-                MUTED,
-            );
-            if target == FontTarget::Game {
-                self.settings_preview(frame, "font", [x + 75., 432., 340., 191.], false);
-                frame.text.last_mut().unwrap().id = "font_preview0".into();
-            } else {
-                frame.rect([x, 444., 490., 150.], [0.87, 0.89, 0.84, 0.65]);
-                frame.text(
-                    "font_preview1",
-                    "开始游戏　继续游戏　环境设置\n保存故事　返回　CLANNAD 123",
-                    [x + 14., 463., 464., 110.],
-                    22.,
-                    INK,
-                );
-            }
+            self.buttons.push(Button {
+                rect: [x, 382., 320., 42.],
+                action: Action::OpenFontColor(kind),
+            });
         }
         frame.text(
-            "font_help",
-            "自动保存　·　Tab 切换焦点　方向键浏览字体　Esc 收起或返回",
-            [115., 633., 1030., 30.],
+            "font_preview_label",
+            if target == FontTarget::Ui {
+                "界面效果预览"
+            } else if self.settings.text_mode.bilingual() {
+                "文本效果预览 · 主体语言在下方"
+            } else if self.settings.text_mode == TextMode::Japanese {
+                "文本效果预览 · 仅日文"
+            } else {
+                "文本效果预览 · 仅中文"
+            },
+            [140., 438., 1000., 30.],
             18.,
             MUTED,
         );
+        if target == FontTarget::Ui {
+            frame.rect([140., 470., 1000., 136.], [0.87, 0.89, 0.84, 0.65]);
+            frame.text(
+                "font_preview1",
+                "开始游戏　继续游戏　环境设置\n保存故事　返回　CLANNAD 123",
+                [165., 490., 950., 104.],
+                26.,
+                INK,
+            );
+        } else {
+            frame.rect(
+                [140., 470., 1000., 136.],
+                [0.025, 0.065, 0.14, self.settings.window_opacity],
+            );
+            let mode = self.settings.text_mode;
+            frame.text(
+                "font_preview_speaker",
+                if mode.primary() == FontTarget::Japanese {
+                    "女の子"
+                } else {
+                    "女孩"
+                },
+                [160., 478., 960., 30.],
+                18.,
+                [223, 235, 255, 255],
+            );
+            frame.text.last_mut().unwrap().font = mode.primary();
+            let blocks = super::text::language_blocks(
+                "「你喜欢这所学校吗？」",
+                "「この学校は、好きですか」",
+                mode,
+                [160., 512., 960., 84.],
+                27.,
+                1,
+            );
+            super::text::draw_blocks(frame, "font_preview0", &blocks, None, [242, 246, 254, 255]);
+        }
         if let Some(target) = self.font_dropdown {
             self.draw_font_dropdown(frame, target);
         }
+        if let Some(kind) = self.font_color_picker {
+            self.draw_font_color_picker(frame, kind);
+        }
+    }
+
+    fn draw_font_color_picker(&mut self, frame: &mut Frame, kind: FontColor) {
+        self.buttons.clear();
+        self.panel.sliders.clear();
+        self.buttons.push(Button {
+            rect: [0., 0., 1280., 720.],
+            action: Action::CloseFontColor,
+        });
+        self.buttons.push(Button {
+            rect: [340., 220., 600., 366.],
+            action: Action::Ignore,
+        });
+        frame.begin_overlay();
+        frame.rect([0., 0., 1280., 720.], [0.02, 0.04, 0.06, 0.35]);
+        frame.rect([340., 220., 600., 366.], [0.97, 0.96, 0.92, 1.]);
+        frame.text(
+            "color_heading",
+            kind.label(),
+            [365., 234., 400., 40.],
+            26.,
+            INK,
+        );
+        self.button(
+            frame,
+            "color_done",
+            "完成",
+            [825., 235., 90., 40.],
+            Action::CloseFontColor,
+            true,
+            false,
+        );
+        let target = self.font_edit_target;
+        let color = self.font_preferences.color(target, kind);
+        frame.rect(
+            [365., 286., 75., 30.],
+            [
+                color[0] as f32 / 255.,
+                color[1] as f32 / 255.,
+                color[2] as f32 / 255.,
+                1.,
+            ],
+        );
+        frame.text(
+            "color_hex",
+            format!("#{:02X}{:02X}{:02X}", color[0], color[1], color[2]),
+            [460., 283., 400., 34.],
+            22.,
+            INK,
+        );
+        for (channel, label) in ["R", "G", "B"].into_iter().enumerate() {
+            let y = 332. + channel as f32 * 50.;
+            let slider = SliderTarget::FontColor(target, kind, channel);
+            frame.text(
+                format!("color_channel{channel}"),
+                label,
+                [365., y + 4., 38., 30.],
+                20.,
+                INK,
+            );
+            self.button(
+                frame,
+                &format!("color_minus{channel}"),
+                "－",
+                [405., y, 40., 36.],
+                Action::Setting(super::settings::SettingChange::FontColor(
+                    target, kind, channel, -1.,
+                )),
+                true,
+                false,
+            );
+            let track = [450., y, 330., 36.];
+            let fraction = color[channel] as f32 / 255.;
+            frame.rect([458., y + 16., 314., 5.], [0.45, 0.52, 0.47, 0.28]);
+            frame.rect(
+                [458., y + 16., 314. * fraction, 5.],
+                [0.40, 0.23, 0.29, 0.8],
+            );
+            frame.rect(
+                [454. + 314. * fraction, y + 10., 8., 18.],
+                [0.40, 0.23, 0.29, 1.],
+            );
+            self.panel.sliders.push(SliderHit {
+                rect: track,
+                target: slider,
+            });
+            self.buttons.push(Button {
+                rect: track,
+                action: Action::Slider(slider),
+            });
+            frame.text(
+                format!("color_value{channel}"),
+                color[channel].to_string(),
+                [787., y + 4., 55., 31.],
+                20.,
+                INK,
+            );
+            self.button(
+                frame,
+                &format!("color_plus{channel}"),
+                "＋",
+                [855., y, 40., 36.],
+                Action::Setting(super::settings::SettingChange::FontColor(
+                    target, kind, channel, 1.,
+                )),
+                true,
+                false,
+            );
+        }
+        for (index, color) in [
+            [242, 246, 254],
+            [255, 231, 168],
+            [151, 215, 255],
+            [177, 236, 186],
+            [255, 169, 187],
+            [16, 22, 32],
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let x = 365. + index as f32 * 90.;
+            frame.rect(
+                [x, 504., 70., 32.],
+                [
+                    color[0] as f32 / 255.,
+                    color[1] as f32 / 255.,
+                    color[2] as f32 / 255.,
+                    1.,
+                ],
+            );
+            self.buttons.push(Button {
+                rect: [x, 504., 70., 32.],
+                action: Action::FontColorPreset(color),
+            });
+        }
+        frame.text(
+            "color_help",
+            "拖动 RGB 滑块或选择色块 · 即时预览并自动保存",
+            [365., 549., 550., 27.],
+            17.,
+            MUTED,
+        );
     }
 
     fn draw_font_dropdown(&mut self, frame: &mut Frame, target: FontTarget) {
@@ -234,13 +457,13 @@ impl Ui {
                 action: Action::CloseFontDropdown,
             },
         );
-        let x = 115. + target.index() as f32 * 535.;
+        let x = 140.;
         let count = self.available_fonts.len().min(VISIBLE_FONTS);
         let height = count as f32 * OPTION_HEIGHT;
         frame.begin_overlay();
-        frame.rect([x + 4., 323., 490., height + 32.], [0.08, 0.15, 0.17, 0.2]);
-        frame.rect([x, 319., 490., height + 32.], [0.98, 0.98, 0.95, 1.]);
-        frame.rect([x, 319., 490., 1.], [0.56, 0.61, 0.55, 0.6]);
+        frame.rect([x + 4., 376., 490., height + 32.], [0.08, 0.15, 0.17, 0.2]);
+        frame.rect([x, 372., 490., height + 32.], [0.98, 0.98, 0.95, 1.]);
+        frame.rect([x, 372., 490., 1.], [0.56, 0.61, 0.55, 0.6]);
         let choices: Vec<_> = self
             .available_fonts
             .iter()
@@ -253,7 +476,7 @@ impl Ui {
             let selected = self.font_preferences.family(target) == family;
             let rect = [
                 x + 4.,
-                323. + row as f32 * OPTION_HEIGHT,
+                376. + row as f32 * OPTION_HEIGHT,
                 472.,
                 OPTION_HEIGHT,
             ];
@@ -277,7 +500,7 @@ impl Ui {
                 .text
                 .last_mut()
                 .unwrap()
-                .append_font_sample(FONT_SAMPLE, &family);
+                .append_font_sample(font_sample(target), &family);
             frame.text.last_mut().unwrap().size = 18.;
         }
         if self.available_fonts.len() > VISIBLE_FONTS {
@@ -286,8 +509,8 @@ impl Ui {
             let top = self.font_dropdown_offset as f32
                 / (self.available_fonts.len() - VISIBLE_FONTS) as f32
                 * (track - thumb);
-            frame.rect([x + 481., 323., 4., track], [0.69, 0.74, 0.69, 0.35]);
-            frame.rect([x + 481., 323. + top, 4., thumb], [0.38, 0.47, 0.41, 0.8]);
+            frame.rect([x + 481., 376., 4., track], [0.69, 0.74, 0.69, 0.35]);
+            frame.rect([x + 481., 376. + top, 4., thumb], [0.38, 0.47, 0.41, 0.8]);
         }
         frame.text(
             "font_dropdown_position",
@@ -297,18 +520,28 @@ impl Ui {
                 self.font_dropdown_offset + count,
                 self.available_fonts.len()
             ),
-            [x + 14., 325. + height, 460., 25.],
+            [x + 14., 378. + height, 460., 25.],
             14.,
             MUTED,
         );
     }
 }
 
+fn font_sample(target: FontTarget) -> &'static str {
+    if target == FontTarget::Japanese {
+        "一期一会 春日物語 Aa123"
+    } else {
+        FONT_SAMPLE
+    }
+}
+
 fn display_family(family: &str) -> &str {
     if family == DEFAULT_FAMILY {
-        "默认 · 思源宋体"
+        "默认 · 思源黑体"
     } else {
         family
+            .strip_suffix(" (Authorization Required)")
+            .unwrap_or(family)
     }
 }
 
@@ -317,6 +550,48 @@ mod tests {
     use super::super::{View, tests::temporary_ui};
     use super::*;
     use crate::fonts::FontPreferences;
+
+    #[test]
+    fn story_preview_follows_display_mode_for_either_language_editor() {
+        let (mut ui, path) = temporary_ui("font-preview-language");
+        ui.perform(Action::Open(View::Fonts));
+        for mode in TextMode::ALL {
+            ui.perform(Action::TextMode(mode));
+            for target in [FontTarget::Game, FontTarget::Japanese] {
+                ui.perform(Action::FontEditTarget(target));
+                let frame = ui.frame();
+                let primary = frame.text.iter().find(|t| t.id == "font_preview0").unwrap();
+                let speaker = frame
+                    .text
+                    .iter()
+                    .find(|t| t.id == "font_preview_speaker")
+                    .unwrap();
+                let japanese = mode.primary() == FontTarget::Japanese;
+                assert_eq!(primary.font, mode.primary());
+                assert_eq!(
+                    primary.value,
+                    if japanese {
+                        "「この学校は、好きですか」"
+                    } else {
+                        "「你喜欢这所学校吗？」"
+                    }
+                );
+                assert_eq!(speaker.value, if japanese { "女の子" } else { "女孩" });
+                assert_eq!(speaker.font, mode.primary());
+                let secondary = frame
+                    .text
+                    .iter()
+                    .find(|t| t.id == "font_preview0.secondary");
+                assert_eq!(secondary.is_some(), mode.bilingual());
+                if let Some(secondary) = secondary {
+                    assert_ne!(primary.font, secondary.font);
+                    assert!(primary.rect[1] >= secondary.rect[1] + secondary.rect[3]);
+                    assert!(primary.size > secondary.size);
+                }
+            }
+        }
+        std::fs::remove_dir_all(path).unwrap();
+    }
 
     #[test]
     fn fonts_apply_independently_to_story_and_ui_and_survive_restart() {
@@ -377,6 +652,8 @@ mod tests {
                 .font,
             FontTarget::Game
         );
+        reopened.perform(Action::FontEditTarget(FontTarget::Ui));
+        let preview = reopened.frame();
         assert_eq!(
             preview
                 .text
@@ -420,10 +697,10 @@ mod tests {
             Action::FontDropdown(_) | Action::CloseFontDropdown | Action::SelectFont(_, _)
         )));
         ui.perform(Action::Back);
-        assert_eq!(ui.view, View::Fonts);
+        assert_eq!(ui.view, View::Settings);
         assert_eq!(ui.font_dropdown, None);
         ui.perform(Action::Back);
-        assert_eq!(ui.view, View::Settings);
+        assert_eq!(ui.view, View::Title);
         std::fs::remove_dir_all(path).unwrap();
     }
 }

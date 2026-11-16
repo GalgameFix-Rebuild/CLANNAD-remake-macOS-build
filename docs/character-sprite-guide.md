@@ -1,6 +1,6 @@
-# 琴美与春原立绘制作指导
+# 角色立绘制作指导
 
-本文件用于后续章节新增立绘、表情与服装差分，以及已有立绘的继续改进。记录文字层面的画法原则、角色要求与制作流程，具体造型和绘制细节留给当前任务发挥。
+本文件统一记录琴美（`CGKT`）、春原（`CGSH`）与风子（`CGFU`）的绘制要求，用于后续章节新增立绘、表情与服装差分，以及已有角色素材的继续改进。事件CG中的人物也需单独核对覆盖情况。记录文字层面的画法原则、角色要求与制作流程，具体造型和绘制细节留给当前任务发挥。
 
 ## 1. 原则与发挥空间
 
@@ -9,8 +9,6 @@
 当前任务明确指定某张图为修改对象时，再使用那张图。需要核对原角色时，可使用对应资源的原版图；不用额外附上其他已生成立绘来限制画法。
 
 发丝采用精细而不冗杂的适中密度，保留层次与体积。不要逐轮套用历史提示词中的线条削减百分比。
-
-
 
 ## 2. 每张输入图各司其职
 
@@ -47,8 +45,28 @@
 | 春原 | 金色、不对称侧分刘海及本张原有发型轮廓、蓝眼睛、少年男性五官；保留调皮或夸张表情，不女性化。 |
 | 春原校服 | 奶油色外套、翻领、蓝金校徽、银色纽扣、酒红领带及条纹衬衫，按本张可见内容保留。 |
 | 春原便服 | 白色开领长袖衬衫、门襟、纽扣及浅紫蓝细竖条纹；条纹是服装设计，不能当作杂线删掉，也不能额外加外套或领带。 |
+| 风子 | 灰棕发色、原有刘海覆盖范围、两侧长发、后发长度和轮廓；保留原有脸型、年龄感、琥珀棕眼睛与角色辨识度。 |
+| 风子现有校服 | 奶油色水手服、白领片与酒红边、深蓝高领、纽扣、袖口，以及本张可见的淡紫色背后蝴蝶结。 |
 
 这些服装描述只用于对应服装。未来出现新衣服时，以那张原图为准，不能强行换成现有校服或便服。
+
+### 风子：头顶与刘海的衔接
+
+- 先按当前头部角度判断头骨体积、发旋和分缝，建立合理的发根分布。发束沿头部曲面自然向前进入刘海，前额头发与头顶属于同一个连续发型。
+- 去掉把两者截开的横向锯齿边、扇贝状接缝、横线和发帽状补片。不要仅模糊分界线；需要重建该处的发束走向、遮挡与明暗。
+- 让部分头顶发束的轮廓自然延续到刘海，用错落的交叠和顺着发流的渐细线条表现前后关系。避免整排发根同时从一条边落下，也不要把全部发丝挤到单一交点。
+- 高光和阴影随发束曲面连续变化，衔接处不能突然换方向或明度，形成另一块贴片。
+- 保留清楚的大、中发束层次及适量精细发丝。避免密集油亮白线、僵硬棱面、没有细节的平涂大块，以及模糊厚涂。
+- 保持风子的灰棕发色、刘海覆盖范围、两侧长发、后发长度及整体轮廓。允许局部调整发根几何以修复结构，不借此重新设计发型。
+
+### 风子：各差分需要保留的内容
+
+- 脸型、五官关系、年龄感、琥珀棕眼睛、肤色、腮红和角色辨识度。
+- 本张眼睛的开闭、视线、眉形和情绪，以及嘴的形状、大小和开合。闭眼不变睁眼，小嘴不改大笑，惊讶或担忧不统一成微笑。“更生动”默认只细化表现；改变表情须有明确要求。
+- 喜剧差分中有意使用的网纹闭眼、特殊高光及夸张嘴形，保留其原有演出含义，不能当成画错而改掉。
+- 头部角度、露出的耳朵、身体比例、肩线、手势及构图。不同资源按自己的姿势处理，不能从资源名或后缀猜测内容。
+- 服装、袖口及背后蝴蝶结按本张可见内容保留；新增服装以该张原图为准。
+- 持木海星的差分保留完整五角形、木纹、大小、朝向、双手握法、可见手指及遮挡关系。原图没有道具时不添加道具。
 
 **演出立绘单独核对。**例如CGSH30是全身Q版踢腿／跌落小人，圆脸有意留白，头发短而竖起。必须保留空白脸、巨大正对镜头的鞋底、双手双脚、透视和姿势，不能补五官、改成长刘海或普通半身像。其余新演出图也按自身原图判断，不照搬这个空白脸特例。
 
@@ -102,10 +120,34 @@ text, UI, logo, watermark or collage.
 
 局部修改时缩小提示词范围，明确“只改什么、其余不变”，不要每次重新全面美化。批量制作先检查一个代表差分，再沿用相同画法处理其他资源；特殊姿势单独写约束。
 
+### 风子发根修复的补充提示词
+
+修复风子发根时，将下段并入通用模板的绘制要求，并按本张填写差分内容；输入图用途、画布和输出要求沿用通用模板。
+
+```text
+Edit the crown-to-fringe hair structure of this exact Fuko Ibuki variant.
+Reconstruct continuous hair growth from naturally distributed roots over
+the curved skull into the bangs. Remove the transverse zigzag/scalloped
+attachment seam and cap-like patch. Use staggered overlapping locks,
+tapered contours following the hair flow, and coherent highlights/shadows.
+Redraw the underlying structure; do not merely blur the seam, replace it
+with another horizontal boundary, or force every strand into one point.
+Keep gray-brown color, recognizable fringe coverage, side locks, back-hair
+length and silhouette. Clear large/medium lock depth, selected fine strands,
+restrained highlights; no oily scratch lines, rigid facets or blurry paint.
+
+VARIANT LOCK: {EXACT_EYE_BROW_MOUTH_EXPRESSION_POSE_AND_PROPS}
+Preserve this variant's facial geometry, age, eye openness, gaze, eyebrow
+angles, mouth shape/size/openness and emotional meaning. Preserve intentional
+comedy marks. Keep all clothing, bows, hands, fingers and any wooden star,
+including its wood grain, orientation, grip and overlaps, as supplied.
+Only the hair-root structure and related hair rendering change.
+```
+
 ## 5. 保存、接入与审阅
 
 1. 默认使用内置 `image_gen`，每个资源单独生成，透明立绘开启透明背景。生成前查看本地输入；生成后把所选原始PNG复制进项目。工具连接失败时记录资源与失败原因，不能用旧图冒充已完成的新图。
-2. 保持生成PNG字节不变，不用本地图像脚本裁切、补色、抠图、去边或重新编码。可只读检查尺寸、RGBA、透明范围与哈希；需要修图时交给生图工具。按任务要求指定画布，工具可能返回接近的实际尺寸；如实记录，构图和身高通过布局调整，不强行缩放文件。
+2. 保持生成PNG字节不变，不用本地图像脚本裁切、补色、抠图、去边或重新编码。可只读检查尺寸、RGBA、透明范围与哈希；需要修图时交给生图工具。按任务要求指定画布，工具可能返回接近的实际尺寸；如实记录，构图和身高通过布局调整，不强行缩放文件。超分输出按[素材目录说明](../assets/art/README.md)另存独立层，不覆盖当前成图。
 3. 新资源加入本轮制作目录并追加来源记录。每张立绘保留原版对照图与最新成图；被替换成图和中间图不再留存，提示词及输入哈希等制作记录可保留。旧输入文件已清理时，记录中的路径只表示生成时来源。
 4. 每张记录 `resource`、输出路径、原始生成路径、实际尺寸、RGBA情况、SHA-256、完整提示词、各输入图的用途／路径／哈希及生成工具。区分预览和已接入游戏的状态。只保存提示词而不保存输入图版本不足以复现参考关系。
 5. 游戏素材按所属章节放置，更新 `assets/art/chapter-provenance.json`。其中 **`reference` 始终保留对应原版图**，布局工具会读取它；修改底图另存 `generation_reference`，不要把两者混为一谈。运行 `python3 tools/catalog_chapter_art.py` 更新透明边界和GPU布局；不改变PNG。
@@ -116,6 +158,8 @@ text, UI, logo, watermark or collage.
 ## 6. 验证到实际游戏画面
 
 生图后按文字原则检查发束层次、线条和布料表现，并结合本次任务与对应原作核对身份、表情、衣服细节、手部与构图。透明PNG预览出现细小彩边时，还要查看真实背景合成；检查实际alpha，不能仅凭预览器显示就批量修改像素。
+
+风子还需逐张核对头顶至刘海的发根连续性、喜剧眼型，以及木海星的五角形、木纹、朝向和握法，再接入游戏。局部问题只做针对性修改，保留已经满意的部分。
 
 接入后先运行 `bash tools/build.sh build --release --locked` 重建原生程序，再在真实剧情背景检查大小、位置、完整头顶与四肢、轮廓叠加及对话框遮挡；按H查看隐藏对话框的画面。覆盖本次新增／修改的资源，普通校服、便服和特殊演出分别核对。构建完成后，需要自动遍历当前立绘入口时使用：
 

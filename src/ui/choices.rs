@@ -1,6 +1,6 @@
 //! Story choices share typography with dialogue, with their own visual treatment.
-use super::{Action, Button, FontTarget, Frame, Rect, Signal, Ui, View, contains};
-use crate::render::TextStyle;
+use super::{Action, Button, Frame, Rect, Signal, Ui, View, contains};
+
 use winit::keyboard::{Key, NamedKey};
 
 const WIDTH: f32 = 560.;
@@ -18,6 +18,8 @@ pub(super) struct ChoiceState {
     keyboard_focus: bool,
     emphasis: Vec<f32>,
     last_focus: Option<usize>,
+    bilingual: bool,
+    bottom: f32,
 }
 impl ChoiceState {
     fn sync(&mut self, event: usize, count: usize) {
@@ -35,8 +37,12 @@ impl ChoiceState {
         if self.keyboard_focus {
             self.selection
         } else {
-            (0..self.emphasis.len())
-                .find(|&i| contains(choice_rect(i, self.emphasis.len()), pointer))
+            (0..self.emphasis.len()).find(|&i| {
+                contains(
+                    choice_rect_mode(i, self.emphasis.len(), self.bilingual, self.bottom),
+                    pointer,
+                )
+            })
         }
     }
     fn focus_changed(&mut self, pointer: (f32, f32)) -> bool {
@@ -47,13 +53,25 @@ impl ChoiceState {
     }
 }
 
+#[cfg(test)]
 fn choice_rect(index: usize, count: usize) -> Rect {
-    let total = count as f32 * HEIGHT + count.saturating_sub(1) as f32 * GAP;
+    choice_rect_mode(index, count, false, BOTTOM)
+}
+
+fn choice_rect_mode(index: usize, count: usize, bilingual: bool, bottom: f32) -> Rect {
+    let bottom = if bottom > 0. { bottom } else { BOTTOM };
+    let height = if bilingual {
+        if count >= 5 { 64. } else { 72. }
+    } else {
+        HEIGHT
+    };
+    let width = if bilingual { 760. } else { WIDTH };
+    let total = count as f32 * height + count.saturating_sub(1) as f32 * GAP;
     [
-        (1280. - WIDTH) * 0.5,
-        BOTTOM - total + index as f32 * (HEIGHT + GAP),
-        WIDTH,
-        HEIGHT,
+        (1280. - width) * 0.5,
+        bottom - total + index as f32 * (height + GAP),
+        width,
+        height,
     ]
 }
 
@@ -61,6 +79,12 @@ impl Ui {
     pub(super) fn choice_pointer_moved(&mut self, pointer: (f32, f32)) {
         self.choices
             .sync(self.director.cursor(), self.director.choice_options().len());
+        self.choices.bilingual = self.settings.text_mode.bilingual();
+        self.choices.bottom = if self.choices.bilingual {
+            (self.dialogue_blocks()[0].rect[1] - 70.).min(BOTTOM)
+        } else {
+            BOTTOM
+        };
         self.choices.keyboard_focus = false;
         if self.view != View::Play {
             self.choices.last_focus = None;
@@ -78,6 +102,12 @@ impl Ui {
     pub(super) fn tick_choices(&mut self, delta: u64) {
         let count = self.director.choice_options().len();
         self.choices.sync(self.director.cursor(), count);
+        self.choices.bilingual = self.settings.text_mode.bilingual();
+        self.choices.bottom = if self.choices.bilingual {
+            (self.dialogue_blocks()[0].rect[1] - 70.).min(BOTTOM)
+        } else {
+            BOTTOM
+        };
         if self.view != View::Play || count == 0 {
             return;
         }
@@ -99,6 +129,12 @@ impl Ui {
             return None;
         }
         self.choices.sync(self.director.cursor(), count);
+        self.choices.bilingual = self.settings.text_mode.bilingual();
+        self.choices.bottom = if self.choices.bilingual {
+            (self.dialogue_blocks()[0].rect[1] - 70.).min(BOTTOM)
+        } else {
+            BOTTOM
+        };
         match key {
             Key::Named(NamedKey::ArrowUp | NamedKey::ArrowDown) => {
                 let down = matches!(key, Key::Named(NamedKey::ArrowDown));
@@ -134,6 +170,12 @@ impl Ui {
             return;
         }
         self.choices.sync(self.director.cursor(), count);
+        self.choices.bilingual = self.settings.text_mode.bilingual();
+        self.choices.bottom = if self.choices.bilingual {
+            (self.dialogue_blocks()[0].rect[1] - 70.).min(BOTTOM)
+        } else {
+            BOTTOM
+        };
         let progress = if self.settings.no_window_animation {
             1.
         } else {
@@ -141,7 +183,7 @@ impl Ui {
         };
         let alpha = 1. - (1. - progress).powi(3);
         for (index, option) in options.iter().enumerate() {
-            let rect = choice_rect(index, count);
+            let rect = choice_rect_mode(index, count, self.choices.bilingual, self.choices.bottom);
             let [x, top, w, h] = rect;
             let y = top + (1. - alpha) * 6.;
             let active = self.choices.emphasis[index];
@@ -186,29 +228,35 @@ impl Ui {
                 15.,
                 [40, 101, 130, (255. * active * alpha) as u8],
             );
-            frame.styled_text(
-                format!("choice{index}"),
+            let japanese = self
+                .engine
+                .japanese_choice(option.text_id)
+                .unwrap_or(&option.text);
+            let blocks = super::text::language_blocks(
                 &option.text,
-                [
-                    x + TEXT_INSET,
-                    y + (h - FONT_SIZE * 1.5) * 0.5,
-                    w - TEXT_INSET * 2.,
-                    FONT_SIZE * 1.5,
-                ],
+                japanese,
+                self.settings.text_mode,
+                [x + TEXT_INSET, y + 1., w - TEXT_INSET * 2., h],
                 FONT_SIZE,
+                1,
+            );
+            let text_start = frame.text.len();
+            super::text::draw_blocks(
+                frame,
+                &format!("choice{index}"),
+                &blocks,
+                None,
                 [
                     42 - (active * 20.) as u8,
                     66 + (active * 12.) as u8,
                     84 + (active * 25.) as u8,
                     (255. * alpha) as u8,
                 ],
-                TextStyle {
-                    centered: true,
-                    tracking: 0.04,
-                    ..TextStyle::default()
-                },
             );
-            frame.text.last_mut().unwrap().font = FontTarget::Game;
+            for text in &mut frame.text[text_start..] {
+                text.style.centered = true;
+                text.style.tracking = 0.04;
+            }
             // Geometry is stable throughout the entrance and hover transition.
             self.buttons.push(Button {
                 rect,
@@ -221,6 +269,7 @@ impl Ui {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::fonts::FontTarget;
 
     #[test]
     fn focus_sound_fires_on_entry_or_change_but_not_motion_or_exit() {

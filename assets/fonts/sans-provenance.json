@@ -1,0 +1,39 @@
+{
+  "family": "Noto Sans CJK SC",
+  "fonts": [
+    {
+      "file": "NotoSansSC-Regular.otf",
+      "sha256": "fb3b8d574150df2fb21d13554d20aae3dc316062e24d34fe3d1ae136d7b4f71f",
+      "family": "Noto Sans CJK SC",
+      "style": "Regular",
+      "weight": 400,
+      "version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+      "postscript_name": "NotoSansCJKsc-Regular",
+      "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+      "license": "SIL Open Font License 1.1; see OFL.txt",
+      "source": "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+      "source_package": "fonts-noto-cjk",
+      "source_sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+      "collection_face_index": 2,
+      "extraction": "fontTools TTFont, standalone SC face; no glyph subset or outline changes; cmap mappings and all tables except head/cmap verified unchanged",
+      "use": "Default game and UI font; Bold also matches the title menu weight request"
+    },
+    {
+      "file": "NotoSansSC-Bold.otf",
+      "sha256": "9023d55873ce84a6fcbc8d5ade547ab571563091654a5e854c64e04e0a44f8c5",
+      "family": "Noto Sans CJK SC",
+      "style": "Bold",
+      "weight": 700,
+      "version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+      "postscript_name": "NotoSansCJKsc-Bold",
+      "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+      "license": "SIL Open Font License 1.1; see OFL.txt",
+      "source": "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+      "source_package": "fonts-noto-cjk",
+      "source_sha256": "faa5f3656a78b2e2d450d27fe8382c778bc2b6bb5ea29c986664a6a435056ceb",
+      "collection_face_index": 2,
+      "extraction": "fontTools TTFont, standalone SC face; no glyph subset or outline changes; cmap mappings and all tables except head/cmap verified unchanged",
+      "use": "Default game and UI font; Bold also matches the title menu weight request"
+    }
+  ]
+}

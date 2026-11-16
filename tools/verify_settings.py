@@ -103,7 +103,7 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
             assert 'view=Play->Settings' in click(1030, 696)
 
         def tab(index):
-            click(210 + 213 * index, 197)
+            click(195 + 175 * [0,5,1,2,3,4].index(index), 197)
 
         def prefs():
             paths = list(Path(data).rglob('settings.json'))
@@ -188,21 +188,20 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
         capture('10-reset-all')
         key(0xff1b)
         assert prefs()==before
-        tab(0)
-        click(220,568)
+        tab(5)
         capture('11-fonts')
-        click(300,293)
+        click(300,348)
         capture('12-font-list')
         key(0xff54)
         key(0xff0d)
-        click(170,358)
+        click(710,345)
         font_path=next(Path(data).rglob('font-settings.json'))
         assert json.loads(font_path.read_text())['game_bold']
         capture('13-font-style')
-        key(0xff1b)
         assert 'view=Settings->Play' in click(1115,111)
         open_settings()
         # Keyboard focus can reach the reading tab without a pointer click.
+        key(0xff09)
         key(0xff09)
         key(0xff09)
         key(0xff09)
@@ -224,7 +223,7 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
         start('small-window')
         assert scale==.75
         open_settings()
-        for i,name in enumerate(['display','reading','sound','characters','system']):
+        for i,name in [(0,'display'),(5,'text-fonts'),(1,'reading'),(2,'sound'),(3,'characters'),(4,'system')]:
             tab(i)
             capture('small-'+name)
         print('SETTINGS_REDESIGN_OK drag=true reset_scoped=true reset_cancel=true keyboard=true fonts=true audition_isolated=true restart=true small_window=true',flush=True)

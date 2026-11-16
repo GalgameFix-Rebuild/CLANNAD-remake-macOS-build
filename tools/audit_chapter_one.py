@@ -53,6 +53,7 @@ def audit(score=None, story=None):
     rows, errors, message_ids, scene_rows = [], [], [], []
     background, selected_options = 'KURO', []
     for file, line, text in original_lines():
+        staged_background = file == 'seen0414.ss' and line >= 222
         events = by_source[(file, line)]
         kinds = [e['kind'] for _, e in events]
         row = dict(file=file, line=line, event_indices=[i for i, _ in events],
@@ -79,12 +80,15 @@ def audit(score=None, story=None):
                 require('shake', pattern=int(match[1]))
         elif match := re.fullmatch(r'@HAIKEI\s*=\s*\((\w+)\)', text, re.I):
             background = match[1].upper()
+            if staged_background:
+                require('prepare_scene', resource=background)
             row.update(classification='staged_background', detail=background)
         elif match := re.fullmatch(r'@(BC00|FG00)\(\s*(\d+)(.*)\)', text, re.I):
             effect = int(match[2])
             portraits = [p.upper() for p in re.findall(r'CG\w+|FGMS\d+', match[3], re.I)]
             native, duration = effects[effect]
-            event = require('scene', resource=background, effect_id=effect,
+            binding = dict(resource='CURRENT', inherit_filter=True) if staged_background else dict(resource=background)
+            event = require('scene', **binding, effect_id=effect,
                             engine_wipe_id=native, duration_ms=duration)
             if event.get('portraits',[]) != portraits:
                 errors.append(f'{file}:{line}: portrait composition differs: expected {portraits}')
@@ -116,7 +120,7 @@ def audit(score=None, story=None):
             scene_rows.append(row)
         elif text == '@KEIKA00':
             scenes = [e for _, e in events if e['kind']=='scene']
-            if [(e['resource'],e['duration_ms'],e.get('portraits',[])) for e in scenes] != [('KURO',1000,[]),(background,1000,[])]:
+            if [(e['resource'],e['duration_ms'],e.get('portraits',[])) for e in scenes] != [('KURO',1000,[]),('CURRENT',1000,[])] or not scenes[-1].get('inherit_filter'):
                 errors.append(f'{file}:{line}: elapsed-time macro must clear portraits and fade black/back')
             row.update(classification='mapped', detail=f'{background} → KURO → {background}; 1000+1000ms; portraits cleared')
             scene_rows.append(row)
@@ -164,11 +168,18 @@ def audit(score=None, story=None):
             errors.append(f'{file}:{line}: active source line has no mapping')
         rows.append(row)
 
-    actual = [s for s in score['steps'] if s['kind']=='message' and s['source']['file'] in ['seen0414.ss','seen6900.ss']]
+    # Later days call other entries of seen6900. Audit only Z00's natural
+    # source range, while still rejecting injected events on inactive lines
+    # inside that range.
+    source_keys={(r['file'],r['line']) for r in rows}
+    limits={file:max(r['line'] for r in rows if r['file']==file) for file in {r['file'] for r in rows}}
+    def in_scope(event):
+        source=event['source']
+        return source['file'] in limits and source['line']<=limits[source['file']]
+    actual = [s for s in score['steps'] if s['kind']=='message' and in_scope(s)]
     if len(message_ids)!=len(actual) or len(message_ids)!=299:
         errors.append(f'First chapter message coverage mismatch: source={len(message_ids)}, exported={len(actual)}')
-    source_keys={(r['file'],r['line']) for r in rows}
-    orphaned=[i for i,s in enumerate(score['steps']) if s['source']['file'] in ['seen0414.ss','seen6900.ss'] and (s['source']['file'],s['source']['line']) not in source_keys]
+    orphaned=[i for i,s in enumerate(score['steps']) if in_scope(s) and (s['source']['file'],s['source']['line']) not in source_keys]
     if orphaned:errors.append(f'Exported events outside natural first-chapter source scope: {orphaned}')
     counts=Counter(s['kind'] for s in score['steps'] if (s['source']['file'],s['source']['line']) in source_keys)
     return dict(evidence_mode='T',native_playthrough_verified=False,

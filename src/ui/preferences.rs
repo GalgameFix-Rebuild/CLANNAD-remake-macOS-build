@@ -6,9 +6,17 @@ use std::time::Instant;
 impl Ui {
     pub(super) fn change_setting(&mut self, change: SettingChange) -> Signal {
         use SettingChange::*;
+        let font_color = matches!(change, FontColor(..));
         let keep_revealed = matches!(change, TextSpeed(_) | InstantText) && self.complete();
         let mut window_changed = false;
         match change {
+            FontColor(target, kind, channel, delta) => {
+                let mut color = self.font_preferences.color(target, kind);
+                if let Some(value) = color.get_mut(channel) {
+                    *value = (f32::from(*value) + delta).round().clamp(0., 255.) as u8;
+                }
+                self.font_preferences.set_color(target, kind, color);
+            }
             TextSpeed(delta) => self.settings.text_speed += delta,
             InstantText => self.settings.instant_text = !self.settings.instant_text,
             AutoSpeed(speed) => self.settings.auto_speed = speed.min(2),
@@ -64,6 +72,12 @@ impl Ui {
         }
         self.settings_preview_started = Instant::now();
         self.settings.normalize();
+        if font_color {
+            if self.panel.dragging.is_none() {
+                self.save_font_preferences();
+            }
+            return Signal::None;
+        }
         self.apply_settings();
         if keep_revealed {
             self.reveal_all = true;
@@ -172,7 +186,7 @@ impl Ui {
         if y == 0. {
             return;
         }
-        if self.view == View::Fonts && self.font_dropdown.is_some() {
+        if matches!(self.view, View::Fonts | View::Settings) && self.font_dropdown.is_some() {
             self.perform(Action::FontDropdownScroll(if y > 0. { -1 } else { 1 }));
         } else if self.view == View::History {
             self.perform(Action::Scroll(if y > 0. { 1 } else { -1 }));

@@ -532,6 +532,30 @@
   },
   {
     "group": 2,
+    "label": "旧校舍·翘课",
+    "detail": "4月16日 · 场景检查",
+    "node_id": "chapter2.kotomi.03000010"
+  },
+  {
+    "group": 2,
+    "label": "空教室的午睡",
+    "detail": "4月16日 · 场景检查",
+    "node_id": "chapter2.kotomi.03000060"
+  },
+  {
+    "group": 2,
+    "label": "图书室·一之濑琴美",
+    "detail": "4月16日 · 场景检查",
+    "node_id": "chapter2.kotomi.03000490"
+  },
+  {
+    "group": 2,
+    "label": "告别琴美",
+    "detail": "4月16日 · 场景检查",
+    "node_id": "chapter2.kotomi.03002000"
+  },
+  {
+    "group": 2,
     "label": "迟到后的第二节课",
     "detail": "4月16日 · 场景检查",
     "node_id": "chapter3.13160"
@@ -835,6 +859,24 @@
     "label": "选项 · 让她自己解决",
     "detail": "4月16日 · 选择后的剧情",
     "node_id": "chapter3.17900"
+  },
+  {
+    "group": 2,
+    "label": "选择 · 吃",
+    "detail": "吃 / 拒绝",
+    "node_id": "chapter2.kotomi.03001260"
+  },
+  {
+    "group": 2,
+    "label": "选项 · 吃",
+    "detail": "4月16日 · 选择后的剧情",
+    "node_id": "chapter2.kotomi.03001310"
+  },
+  {
+    "group": 2,
+    "label": "选项 · 拒绝",
+    "detail": "4月16日 · 选择后的剧情",
+    "node_id": "chapter2.kotomi.03001600"
   },
   {
     "group": 2,
@@ -2171,6 +2213,2247 @@
     "node_id": "chapter5.nagisa.18017410"
   },
   {
+    "group": 7,
+    "label": "4月19日 · 日期标题",
+    "detail": "完整日期过场，然后继续当天剧情",
+    "node_id": "chapter6.32980",
+    "calendar": "0419"
+  },
+  {
+    "group": 7,
+    "label": "旧图书室",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter5.yukine.08000010"
+  },
+  {
+    "group": 7,
+    "label": "资料室",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter5.yukine.08000070"
+  },
+  {
+    "group": 7,
+    "label": "离开资料室",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter5.yukine.08001450"
+  },
+  {
+    "group": 7,
+    "label": "周六校园与宿舍",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.32980"
+  },
+  {
+    "group": 7,
+    "label": "周六校园与宿舍 · 春原不知所踪",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.33000"
+  },
+  {
+    "group": 7,
+    "label": "周六校园与宿舍 · ",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.33080"
+  },
+  {
+    "group": 7,
+    "label": "周六校园与宿舍 · 第一节课结束后，双眼充血的春…",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.33120"
+  },
+  {
+    "group": 7,
+    "label": "周六校园与宿舍 · 回教室拿书包的时候，春原独自…",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.33390"
+  },
+  {
+    "group": 7,
+    "label": "周六校园与宿舍 · 我要回家了",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.33750"
+  },
+  {
+    "group": 7,
+    "label": "周六校园与宿舍 · 唉…下午没什么事，而且春原也…",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.33810"
+  },
+  {
+    "group": 7,
+    "label": "周六校园与宿舍 · 要说旧教学楼有什么，也就特别…",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.33910"
+  },
+  {
+    "group": 7,
+    "label": "周六校园与宿舍 · 回家放好东西，换上衣服，趁着…",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.34720"
+  },
+  {
+    "group": 7,
+    "label": "周六校园与宿舍 · 房间里空无一人",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.34730"
+  },
+  {
+    "group": 7,
+    "label": "周六校园与宿舍 · 嘎吱，门被打开了",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.34780"
+  },
+  {
+    "group": 7,
+    "label": "周六校园与宿舍 · 咚咚",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.35390"
+  },
+  {
+    "group": 7,
+    "label": "周六校园与宿舍 · 冈崎，你这人啊",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.36010"
+  },
+  {
+    "group": 7,
+    "label": "智代与春原的挑战",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.tomoyo.05012880"
+  },
+  {
+    "group": 7,
+    "label": "智代与春原的挑战 · 喂",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.tomoyo.05013690"
+  },
+  {
+    "group": 7,
+    "label": "杏、椋与牡丹",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.ryou.02013010"
+  },
+  {
+    "group": 7,
+    "label": "杏、椋与牡丹 · 叮咚叮咚",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.ryou.02013140"
+  },
+  {
+    "group": 7,
+    "label": "杏、椋与牡丹 · 冈崎，你去哪啊",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.ryou.02013150"
+  },
+  {
+    "group": 7,
+    "label": "杏、椋与牡丹 · 我想想…应该就在这附近",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.ryou.02013240"
+  },
+  {
+    "group": 7,
+    "label": "杏、椋与牡丹 · 跑了几分钟，我就完美地把小野…",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.ryou.02014700"
+  },
+  {
+    "group": 7,
+    "label": "杏、椋与牡丹 · 第四节课和班会都已经结束，除…",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.ryou.02014780"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03011910"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美 · 笨蛋，快住手啊",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03012230"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美 · 朋也君，午安",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03012350"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美 · ",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03012390"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美 · 晚上好",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03012430"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美 · ",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03012470"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美 · 会有一点占到便宜的感觉",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03012590"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美 · ",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03012640"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美 · 咔嚓咔嚓",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03012810"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美 · 我刚才只是装作要剪的样子",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03012830"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美 · 咦",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03012890"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美 · 她很听话地依言照做",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03013020"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美 · 朋也君，就是朋也君",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03013150"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美 · ",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03013170"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美 · 嗯，太好了",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03013270"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美 · 嗯",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03013320"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美 · 呃",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03013590"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美 · 因为这里最大，所以留到最后了",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03013640"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美 · 我差不多要走了",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03013670"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美 · 还想看看别的书架",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03013690"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美 · 雨下大了",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03013970"
+  },
+  {
+    "group": 7,
+    "label": "雨中的琴美 · 透明的雨点从昏暗的天上不断落…",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.kotomi.03014110"
+  },
+  {
+    "group": 7,
+    "label": "资料室再会",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.yukine.08002660"
+  },
+  {
+    "group": 7,
+    "label": "资料室再会 · 来一杯咖啡是吧",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.yukine.08002710"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18018560"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 背后传来有人小跑过来的脚步声",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18018590"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 冈崎同学，我有一个提议",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18018650"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 透过窗户抬头看向阴郁的天空",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18018980"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 看见古河了",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18019490"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 嘎吱，门被打开了",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18019560"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · ",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18020190"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · ",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18020370"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 呼哧…呼哧",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18020380"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 古河",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18020390"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 古河将球抱在胸口，一动不动地…",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18020400"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 将球塞进了我的怀里",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18020640"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · ",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18020780"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 我知道在她转身离去的瞬间，眼…",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18020970"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 哇，你这不是湿了个透了吗",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18021050"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 面包吗",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18021190"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 哦，这不是Bigbang山本…",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18021260"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 啊",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18021890"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 一把小小的伞，在道路的尽头晃…",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18022120"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · ",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18022160"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 冷清极了",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18022170"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 我有气无力地走着",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18022190"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 不知过了多久",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18022700"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 喂ー，有人吗ー",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18023030"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 顾不上那么多，打算让她躺下的…",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18023070"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 我从走廊走出来",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18023180"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · ",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18023360"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 走进演剧部的活动室",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18023430"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 啊，冈崎同学",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18023440"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 马上就要下雨了",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18023550"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 脸上绽放出笑容，朝我走了过来",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18023900"
+  },
+  {
+    "group": 7,
+    "label": "渚与雨天的约定 · 说起文化系的社团活动…我就想…",
+    "detail": "4月19日 · 场景检查",
+    "node_id": "chapter6.nagisa.18024450"
+  },
+  {
+    "group": 7,
+    "label": "选择 · 去旧教学楼",
+    "detail": "去旧教学楼 / 直接回家",
+    "node_id": "chapter6.33820"
+  },
+  {
+    "group": 7,
+    "label": "选项 · 去旧教学楼",
+    "detail": "4月19日 · 选择后的剧情",
+    "node_id": "chapter6.33930"
+  },
+  {
+    "group": 7,
+    "label": "选项 · 去旧教学楼",
+    "detail": "4月19日 · 选择后的剧情",
+    "node_id": "chapter6.34080"
+  },
+  {
+    "group": 7,
+    "label": "选项 · 直接回家",
+    "detail": "4月19日 · 选择后的剧情",
+    "node_id": "chapter6.33880"
+  },
+  {
+    "group": 7,
+    "label": "选项 · 去图书室",
+    "detail": "4月19日 · 选择后的剧情",
+    "node_id": "chapter6.34140"
+  },
+  {
+    "group": 7,
+    "label": "选项 · 去活动室",
+    "detail": "4月19日 · 选择后的剧情",
+    "node_id": "chapter6.34390"
+  },
+  {
+    "group": 7,
+    "label": "选项 · 去活动室",
+    "detail": "4月19日 · 选择后的剧情",
+    "node_id": "chapter6.34510"
+  },
+  {
+    "group": 7,
+    "label": "选项 · 去活动室",
+    "detail": "4月19日 · 选择后的剧情",
+    "node_id": "chapter6.nagisa.18023700"
+  },
+  {
+    "group": 7,
+    "label": "选项 · 回家",
+    "detail": "4月19日 · 选择后的剧情",
+    "node_id": "chapter6.34580"
+  },
+  {
+    "group": 7,
+    "label": "选择 · 转身离开",
+    "detail": "转身离开 / 再聊一会儿",
+    "node_id": "chapter5.yukine.08001260"
+  },
+  {
+    "group": 7,
+    "label": "选项 · 转身离开",
+    "detail": "4月19日 · 选择后的剧情",
+    "node_id": "chapter5.yukine.08001310"
+  },
+  {
+    "group": 7,
+    "label": "选项 · 再聊一会儿",
+    "detail": "4月19日 · 选择后的剧情",
+    "node_id": "chapter5.yukine.08001480"
+  },
+  {
+    "group": 7,
+    "label": "选择 · 劝他收手",
+    "detail": "劝他收手 / 随他去吧",
+    "node_id": "chapter6.tomoyo.05013260"
+  },
+  {
+    "group": 7,
+    "label": "选项 · 劝他收手",
+    "detail": "4月19日 · 选择后的剧情",
+    "node_id": "chapter6.tomoyo.05013320"
+  },
+  {
+    "group": 7,
+    "label": "选项 · 随他去吧",
+    "detail": "4月19日 · 选择后的剧情",
+    "node_id": "chapter6.tomoyo.05013530"
+  },
+  {
+    "group": 7,
+    "label": "选择 · 跟着她进书店",
+    "detail": "跟着她进书店 / 还是算了",
+    "node_id": "chapter6.kotomi.03012010"
+  },
+  {
+    "group": 7,
+    "label": "选项 · 跟着她进书店",
+    "detail": "4月19日 · 选择后的剧情",
+    "node_id": "chapter6.kotomi.03012070"
+  },
+  {
+    "group": 7,
+    "label": "选项 · 还是算了",
+    "detail": "4月19日 · 选择后的剧情",
+    "node_id": "chapter6.kotomi.03014020"
+  },
+  {
+    "group": 7,
+    "label": "选择 · 就此分别",
+    "detail": "就此分别 / 提出送她回家",
+    "node_id": "chapter6.kotomi.03014330"
+  },
+  {
+    "group": 7,
+    "label": "选项 · 就此分别",
+    "detail": "4月19日 · 选择后的剧情",
+    "node_id": "chapter6.kotomi.03014380"
+  },
+  {
+    "group": 7,
+    "label": "选项 · 提出送她回家",
+    "detail": "4月19日 · 选择后的剧情",
+    "node_id": "chapter6.kotomi.03014440"
+  },
+  {
+    "group": 7,
+    "label": "选择 · 去看看情况",
+    "detail": "去看看情况 / 不去理会",
+    "node_id": "chapter6.nagisa.18020030"
+  },
+  {
+    "group": 7,
+    "label": "选项 · 去看看情况",
+    "detail": "4月19日 · 选择后的剧情",
+    "node_id": "chapter6.nagisa.18020080"
+  },
+  {
+    "group": 7,
+    "label": "选项 · 不去理会",
+    "detail": "4月19日 · 选择后的剧情",
+    "node_id": "chapter6.nagisa.18020150"
+  },
+  {
+    "group": 8,
+    "label": "4月20日 · 日期标题",
+    "detail": "完整日期过场，然后继续当天剧情",
+    "node_id": "chapter7.36390",
+    "calendar": "0420"
+  },
+  {
+    "group": 8,
+    "label": "幻想世界Ⅲ · 光与影",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "fantasy.01001810"
+  },
+  {
+    "group": 8,
+    "label": "幻想世界Ⅲ · 光与影 · 我追寻记忆的深处",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "fantasy.01002260"
+  },
+  {
+    "group": 8,
+    "label": "星期日",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "chapter7.36390"
+  },
+  {
+    "group": 8,
+    "label": "星期日 · 周日",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "chapter7.36420"
+  },
+  {
+    "group": 8,
+    "label": "星期日 · 昨天的雨在夜里就停了，现在地…",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "chapter7.36450"
+  },
+  {
+    "group": 8,
+    "label": "星期日 · 在去宿舍的路上",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "chapter7.36580"
+  },
+  {
+    "group": 8,
+    "label": "星期日 · ",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "chapter7.36740"
+  },
+  {
+    "group": 8,
+    "label": "星期日 · 进房间后，春原正裹着被子睡觉",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "chapter7.36780"
+  },
+  {
+    "group": 8,
+    "label": "星期日 · 正好隔壁房的一名橄榄球部成员…",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "chapter7.36890"
+  },
+  {
+    "group": 8,
+    "label": "星期日 · 差点被你整死了",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "chapter7.37100"
+  },
+  {
+    "group": 8,
+    "label": "琴美的星期日",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "chapter7.kotomi.03015360"
+  },
+  {
+    "group": 8,
+    "label": "琴美的星期日 · 余光刚瞟了一眼宿舍，脚步已经…",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "chapter7.kotomi.03015380"
+  },
+  {
+    "group": 8,
+    "label": "琴美的星期日 · 学校并不如我预想的那么安静",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "chapter7.kotomi.03015450"
+  },
+  {
+    "group": 8,
+    "label": "琴美的星期日 · 我踏入走廊",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "chapter7.kotomi.03015490"
+  },
+  {
+    "group": 8,
+    "label": "琴美的星期日 · 就在差不多可以看到图书室窗户…",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "chapter7.kotomi.03016280"
+  },
+  {
+    "group": 8,
+    "label": "琴美的星期日 · 呼",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "chapter7.kotomi.03016720"
+  },
+  {
+    "group": 8,
+    "label": "琴美的星期日 · ",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "chapter7.kotomi.03019090"
+  },
+  {
+    "group": 8,
+    "label": "琴美的星期日 · 在街角停下了脚步",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "chapter7.kotomi.03019440"
+  },
+  {
+    "group": 8,
+    "label": "古河面包店探望",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "chapter7.nagisa.18024650"
+  },
+  {
+    "group": 8,
+    "label": "古河面包店探望 · 欢迎",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "chapter7.nagisa.18024670"
+  },
+  {
+    "group": 8,
+    "label": "游戏书 · 心跳学园",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "gamebook.15000010"
+  },
+  {
+    "group": 8,
+    "label": "游戏书 · 心跳学园 · 已经够了",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "gamebook.15001170"
+  },
+  {
+    "group": 8,
+    "label": "游戏书 · 心跳学园 · 去找别的书吧",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "gamebook.15001310"
+  },
+  {
+    "group": 8,
+    "label": "芳野初遇",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "yoshino.14000010"
+  },
+  {
+    "group": 8,
+    "label": "芳野初遇 · 我肯定在哪儿听到过这人的名字",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "yoshino.14002070"
+  },
+  {
+    "group": 8,
+    "label": "芳野初遇 · 我想起一件事",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "yoshino.14003080"
+  },
+  {
+    "group": 8,
+    "label": "芳野初遇 · 刚才我是在这里碰到他的",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "yoshino.14003580"
+  },
+  {
+    "group": 8,
+    "label": "芳野初遇 · 不在了啊",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "yoshino.14003630"
+  },
+  {
+    "group": 8,
+    "label": "芳野初遇 · 这已经是第三次经过车站口了",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "yoshino.14003690"
+  },
+  {
+    "group": 8,
+    "label": "美佐枝与猫",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "misae.10000010"
+  },
+  {
+    "group": 8,
+    "label": "美佐枝与猫 · 噢，冈崎，你快看",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "misae.10000530"
+  },
+  {
+    "group": 8,
+    "label": "美佐枝与猫 · 我离开沦为战场的房间，来到走…",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "misae.10000680"
+  },
+  {
+    "group": 8,
+    "label": "美佐枝与猫 · 打扰了",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "misae.10000840"
+  },
+  {
+    "group": 8,
+    "label": "美佐枝与猫 · 哟，还好吗",
+    "detail": "4月20日 · 场景检查",
+    "node_id": "misae.10002490"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 跟过去",
+    "detail": "跟过去 / 无视",
+    "node_id": "chapter7.36640"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 无视",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "chapter7.36730"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 找漫画看",
+    "detail": "找漫画看 / 试着玩玩",
+    "node_id": "chapter7.37390"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 找漫画看",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "chapter7.37440"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 试着玩玩",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "chapter7.37470"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 离开图书室",
+    "detail": "离开图书室 / 询问她自己能不能留下",
+    "node_id": "chapter7.kotomi.03017220"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 离开图书室",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "chapter7.kotomi.03017270"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 询问她自己能不能留下",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "chapter7.kotomi.03017530"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 要看",
+    "detail": "要看 / 不看",
+    "node_id": "chapter7.kotomi.03017870"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 要看",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "chapter7.kotomi.03017920"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 不看",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "chapter7.kotomi.03018850"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 古河怎么样了？",
+    "detail": "古河怎么样了？ / 早苗阿姨呢？",
+    "node_id": "chapter7.nagisa.18024760"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 古河怎么样了？",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "chapter7.nagisa.18024810"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 早苗阿姨呢？",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "chapter7.nagisa.18025190"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 去告白",
+    "detail": "去告白 / 任由她走开",
+    "node_id": "gamebook.15000040"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 去告白",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "gamebook.15000090"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 任由她走开",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "gamebook.15000120"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 去告白",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "gamebook.15000170"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 观察一下",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "gamebook.15000200"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 去告白",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "gamebook.15000310"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 任由她走开",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "gamebook.15000260"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 甩开",
+    "detail": "甩开 / 紧紧抱住",
+    "node_id": "gamebook.15000322"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 甩开",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "gamebook.15000400"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 紧紧抱住",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "gamebook.15000380"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 和史蒂夫一起行动",
+    "detail": "和史蒂夫一起行动 / 单独行动",
+    "node_id": "gamebook.15000430"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 和史蒂夫一起行动",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "gamebook.15000510"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 单独行动",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "gamebook.15000490"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 交给史蒂夫",
+    "detail": "交给史蒂夫 / 自己来应战",
+    "node_id": "gamebook.15000530"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 交给史蒂夫",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "gamebook.15000580"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 自己来应战",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "gamebook.15000620"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 打开",
+    "detail": "打开 / 无视",
+    "node_id": "gamebook.15000670"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 打开",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "gamebook.15000890"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 无视",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "gamebook.15000730"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 走中间",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "gamebook.15000790"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 走左边",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "gamebook.15000820"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 走右边",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "gamebook.15000870"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 紧紧抱住",
+    "detail": "紧紧抱住 / 甩开",
+    "node_id": "gamebook.15000931"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 紧紧抱住",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "gamebook.15000980"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 甩开",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "gamebook.15001010"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 一起行动",
+    "detail": "一起行动 / 甩开",
+    "node_id": "gamebook.15001040"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 一起行动",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "gamebook.15001090"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 甩开",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "gamebook.15001130"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 重来",
+    "detail": "重来 / 放弃",
+    "node_id": "gamebook.15000092"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 重来",
+    "detail": "重来 / 放弃",
+    "node_id": "gamebook.15000172"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 重来",
+    "detail": "重来 / 放弃",
+    "node_id": "gamebook.15000291"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 重来",
+    "detail": "重来 / 放弃",
+    "node_id": "gamebook.15000381"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 重来",
+    "detail": "重来 / 放弃",
+    "node_id": "gamebook.15000491"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 重来",
+    "detail": "重来 / 放弃",
+    "node_id": "gamebook.15000591"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 重来",
+    "detail": "重来 / 放弃",
+    "node_id": "gamebook.15000791"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 重来",
+    "detail": "重来 / 放弃",
+    "node_id": "gamebook.15000841"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 重来",
+    "detail": "重来 / 放弃",
+    "node_id": "gamebook.15000871"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 重来",
+    "detail": "重来 / 放弃",
+    "node_id": "gamebook.15000982"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 重来",
+    "detail": "重来 / 放弃",
+    "node_id": "gamebook.15001102"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 转身离开",
+    "detail": "转身离开 / 再看看事情发展",
+    "node_id": "yoshino.14000250"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 转身离开",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "yoshino.14000300"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 再看看事情发展",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "yoshino.14000340"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 帮忙",
+    "detail": "帮忙 / 拒绝",
+    "node_id": "yoshino.14000980"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 帮忙",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "yoshino.14001140"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 拒绝",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "yoshino.14001040"
+  },
+  {
+    "group": 8,
+    "label": "选择 · 询问是否能再来这里",
+    "detail": "询问是否能再来这里 / 再也不来了",
+    "node_id": "misae.10002280"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 询问是否能再来这里",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "misae.10002330"
+  },
+  {
+    "group": 8,
+    "label": "选项 · 再也不来了",
+    "detail": "4月20日 · 选择后的剧情",
+    "node_id": "misae.10002470"
+  },
+  {
+    "group": 9,
+    "label": "4月21日 · 日期标题",
+    "detail": "完整日期过场，然后继续当天剧情",
+    "node_id": "chapter8.37550",
+    "calendar": "0421"
+  },
+  {
+    "group": 9,
+    "label": "周一校园与放学",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.37550"
+  },
+  {
+    "group": 9,
+    "label": "周一校园与放学 · 周一",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.37570"
+  },
+  {
+    "group": 9,
+    "label": "周一校园与放学 · ",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.37850"
+  },
+  {
+    "group": 9,
+    "label": "周一校园与放学 · 我忽然才注意到",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.37880"
+  },
+  {
+    "group": 9,
+    "label": "周一校园与放学 · 第三节课结束了，春原依然没有…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.38000"
+  },
+  {
+    "group": 9,
+    "label": "周一校园与放学 · 买个饮料喝喝吧",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.38040"
+  },
+  {
+    "group": 9,
+    "label": "周一校园与放学 · 冷清的食堂",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.38050"
+  },
+  {
+    "group": 9,
+    "label": "周一校园与放学 · 回到了教室",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.38100"
+  },
+  {
+    "group": 9,
+    "label": "周一校园与放学 · 回到教室的时候正好喝完，我把…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.38120"
+  },
+  {
+    "group": 9,
+    "label": "周一校园与放学 · ",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.38290"
+  },
+  {
+    "group": 9,
+    "label": "周一校园与放学 · 到了午休，依然不见春原的踪影",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.38300"
+  },
+  {
+    "group": 9,
+    "label": "周一校园与放学 · ",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.38390"
+  },
+  {
+    "group": 9,
+    "label": "周一校园与放学 · 第五节课结束的时候",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.38410"
+  },
+  {
+    "group": 9,
+    "label": "周一校园与放学 · 第六节是体育课，今天是踢足球",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.38500"
+  },
+  {
+    "group": 9,
+    "label": "周一校园与放学 · 与其说是上课，不如说是学习中…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.38700"
+  },
+  {
+    "group": 9,
+    "label": "周一校园与放学 · 回去啦",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.38780"
+  },
+  {
+    "group": 9,
+    "label": "周一校园与放学 · 喂，你不一起去吗",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.38900"
+  },
+  {
+    "group": 9,
+    "label": "周一校园与放学 · 嘿嘿，认真过头了",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.39370"
+  },
+  {
+    "group": 9,
+    "label": "周一校园与放学 · 嘿，你就睁大眼睛看好我帅气的…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.39540"
+  },
+  {
+    "group": 9,
+    "label": "风子的木海星",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.fuko.04022150"
+  },
+  {
+    "group": 9,
+    "label": "与智代同行",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.tomoyo.05014150"
+  },
+  {
+    "group": 9,
+    "label": "与智代同行 · 来得及吗",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.tomoyo.05014650"
+  },
+  {
+    "group": 9,
+    "label": "与智代同行 · 居然赶上了",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.tomoyo.05014750"
+  },
+  {
+    "group": 9,
+    "label": "与智代同行 · 一个人来到学校食堂",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.tomoyo.05014880"
+  },
+  {
+    "group": 9,
+    "label": "与智代同行 · 先到办公室去一趟，拿到外出的…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.tomoyo.05015830"
+  },
+  {
+    "group": 9,
+    "label": "与智代同行 · 智代在为了申请许可和老师说话…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.tomoyo.05016200"
+  },
+  {
+    "group": 9,
+    "label": "与智代同行 · 久等了。没想到外出许可居然要…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.tomoyo.05016340"
+  },
+  {
+    "group": 9,
+    "label": "与智代同行 · 哈哈哈",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.tomoyo.05016810"
+  },
+  {
+    "group": 9,
+    "label": "与智代同行 · 正准备边走边吃面包的时候，发…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.tomoyo.05016970"
+  },
+  {
+    "group": 9,
+    "label": "与智代同行 · 来，你的茶。还很烫当心点",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.tomoyo.05017600"
+  },
+  {
+    "group": 9,
+    "label": "与智代同行 · 在上课铃声响起的时候，我们也…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.tomoyo.05018240"
+  },
+  {
+    "group": 9,
+    "label": "迟到与藤林姐妹",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.ryou.02014970"
+  },
+  {
+    "group": 9,
+    "label": "迟到与藤林姐妹 · 哎呀呀～，朋也～对不起啊～",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.ryou.02015280"
+  },
+  {
+    "group": 9,
+    "label": "迟到与藤林姐妹 · 这个…朋也",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.ryou.02015360"
+  },
+  {
+    "group": 9,
+    "label": "迟到与藤林姐妹 · ",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.ryou.02015400"
+  },
+  {
+    "group": 9,
+    "label": "迟到与藤林姐妹 · 呜噜…嘟嘟ー嘟",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.ryou.02015410"
+  },
+  {
+    "group": 9,
+    "label": "迟到与藤林姐妹 · 哦，你没事啊",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.ryou.02015430"
+  },
+  {
+    "group": 9,
+    "label": "迟到与藤林姐妹 · 你别说得那么难听嘛。说的我好…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.ryou.02015660"
+  },
+  {
+    "group": 9,
+    "label": "迟到与藤林姐妹 · 哟，起来了起来了，看起来还行…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.ryou.02015760"
+  },
+  {
+    "group": 9,
+    "label": "迟到与藤林姐妹 · 怎么说话的？我两眼视力都是１…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.ryou.02015850"
+  },
+  {
+    "group": 9,
+    "label": "迟到与藤林姐妹 · 啊ー啊，你怎么这么不争气",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.ryou.02015950"
+  },
+  {
+    "group": 9,
+    "label": "迟到与藤林姐妹 · 咔吱",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.ryou.02015980"
+  },
+  {
+    "group": 9,
+    "label": "迟到与藤林姐妹 · 说着说着，我们就来到校门前的…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.ryou.02016810"
+  },
+  {
+    "group": 9,
+    "label": "琴美与小提琴",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.kotomi.03020090"
+  },
+  {
+    "group": 9,
+    "label": "琴美与小提琴 · 我不经意地从他们班敞开的门外…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.kotomi.03020190"
+  },
+  {
+    "group": 9,
+    "label": "琴美与小提琴 · 吓了一跳…你怎么会知道我的名…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.kotomi.03020290"
+  },
+  {
+    "group": 9,
+    "label": "琴美与小提琴 · 留下云里雾里的古河，我离开了…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.kotomi.03020760"
+  },
+  {
+    "group": 9,
+    "label": "琴美与小提琴 · 听到声响，我猛地抬起头来",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.kotomi.03020890"
+  },
+  {
+    "group": 9,
+    "label": "琴美与小提琴 · 朋也君，午安",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.kotomi.03020980"
+  },
+  {
+    "group": 9,
+    "label": "琴美与小提琴 · 我们约在楼梯口集合",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.kotomi.03022530"
+  },
+  {
+    "group": 9,
+    "label": "琴美与小提琴 · 你在这边等一下",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.kotomi.03022600"
+  },
+  {
+    "group": 9,
+    "label": "琴美与小提琴 · 哟",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.kotomi.03022650"
+  },
+  {
+    "group": 9,
+    "label": "琴美与小提琴 · 当我走出教学楼的时候，已经夕…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.kotomi.03024670"
+  },
+  {
+    "group": 9,
+    "label": "琴美与小提琴 · 在坡道的半路，我回头看了眼行…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.kotomi.03024740"
+  },
+  {
+    "group": 9,
+    "label": "琴美与小提琴 · 我们不约而同地停下了脚步",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.kotomi.03024920"
+  },
+  {
+    "group": 9,
+    "label": "琴美与小提琴 · 我配合着琴美的步子，在晚霞中…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.kotomi.03025060"
+  },
+  {
+    "group": 9,
+    "label": "春原与有纪宁",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.yukine.08003230"
+  },
+  {
+    "group": 9,
+    "label": "春原与有纪宁 · 顺便说就算有妹子，也不是我的…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.yukine.08003490"
+  },
+  {
+    "group": 9,
+    "label": "春原与有纪宁 · 进到里面",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.yukine.08003560"
+  },
+  {
+    "group": 9,
+    "label": "春原与有纪宁 · 唉呀，真是个好孩子",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.yukine.08005110"
+  },
+  {
+    "group": 9,
+    "label": "春原与有纪宁 · 那么，接下来去打街机吗",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.yukine.08005210"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18026000"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部 · 差不多到午休的时间，我离开了…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18026160"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部 · 冈崎",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18026170"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部 · 樱花，全都凋谢了呢",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18026330"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部 · 午饭",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18026370"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部 · 总觉得我们很久没一起去食堂了",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18026470"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部 · 我忽然看向窗外",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18026910"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部 · 春原，这个，麻烦你了",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18027250"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部 · 古河开始继续吃东西",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18027280"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部 · 事情发生在放学后",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18027670"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部 · 冈崎同学",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18027690"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部 · 红豆面包吗",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18028320"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部 · 差不多过了１０分钟，古河回来…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18028480"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部 · 学生会活动室。我站在了挂着这…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18028710"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部 · 开会用的长桌呈方形摆设",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18028780"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部 · 下楼来到中庭，古河小跑过来",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18029360"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部 · 还是不行",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18029690"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部 · 过了很长时间还是没有回来",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18029930"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部 · 古河一个人孤零零的，站在学生…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18029980"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部 · 我们并肩走下坡道。迎面是一个…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18030190"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部 · 晚上我和往常一样，来到了春原…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18030640"
+  },
+  {
+    "group": 9,
+    "label": "渚与演剧部 · 唉…今天真累啊",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "chapter8.nagisa.18030650"
+  },
+  {
+    "group": 9,
+    "label": "风子 · 鼻子喝果汁",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "fuko-prank.04000050"
+  },
+  {
+    "group": 9,
+    "label": "春原的吉他练习 · 必杀技…吉他滑雪",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "yoshino.14004620"
+  },
+  {
+    "group": 9,
+    "label": "美佐枝 · 再次登门 · 美佐枝小姐",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "misae.10002870"
+  },
+  {
+    "group": 9,
+    "label": "美佐枝 · 再次登门 · 唉",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "misae.10002890"
+  },
+  {
+    "group": 9,
+    "label": "杏的摩托与胜平",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "kappei.11000010"
+  },
+  {
+    "group": 9,
+    "label": "杏的摩托与胜平 · 嘭",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "kappei.11000020"
+  },
+  {
+    "group": 9,
+    "label": "杏的摩托与胜平 · 真的假的",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "kappei.11000040"
+  },
+  {
+    "group": 9,
+    "label": "杏的摩托与胜平 · 到学校的时候，刚好第二节课的…",
+    "detail": "4月21日 · 场景检查",
+    "node_id": "kappei.11001240"
+  },
+  {
+    "group": 9,
+    "label": "选择 · 老老实实起来去上课",
+    "detail": "老老实实起来去上课 / 晚点再去上课",
+    "node_id": "chapter8.37690"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 老老实实起来去上课",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "chapter8.37780"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 晚点再去上课",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "chapter8.37740"
+  },
+  {
+    "group": 9,
+    "label": "选择 · 算了",
+    "detail": "算了 / 去美佐枝小姐的房间",
+    "node_id": "chapter8.39120"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 算了",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "chapter8.39170"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 去美佐枝小姐的房间",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "chapter8.39190"
+  },
+  {
+    "group": 9,
+    "label": "选择 · 算了",
+    "detail": "算了 / 去美佐枝小姐的房间",
+    "node_id": "chapter8.39240"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 算了",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "chapter8.39290"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 去美佐枝小姐的房间",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "chapter8.39310"
+  },
+  {
+    "group": 9,
+    "label": "选择 · 上前搭话",
+    "detail": "上前搭话 / 无视",
+    "node_id": "chapter8.tomoyo.05014220"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 上前搭话",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "chapter8.tomoyo.05014330"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 无视",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "chapter8.tomoyo.05014300"
+  },
+  {
+    "group": 9,
+    "label": "选择 · 确实是",
+    "detail": "确实是 / 是吗？",
+    "node_id": "chapter8.tomoyo.05015450"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 确实是",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "chapter8.tomoyo.05015730"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 是吗？",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "chapter8.tomoyo.05015510"
+  },
+  {
+    "group": 9,
+    "label": "选择 · 忍耐一下",
+    "detail": "忍耐一下 / 坚持要吃",
+    "node_id": "chapter8.tomoyo.05017110"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 忍耐一下",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "chapter8.tomoyo.05017160"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 坚持要吃",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "chapter8.tomoyo.05017300"
+  },
+  {
+    "group": 9,
+    "label": "选择 · 向右跳",
+    "detail": "向右跳 / 摆架势迎击 / 向左跳",
+    "node_id": "chapter8.ryou.02015040"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 向右跳",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "chapter8.ryou.02015100"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 摆架势迎击",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "chapter8.ryou.02015180"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 向左跳",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "chapter8.ryou.02015230"
+  },
+  {
+    "group": 9,
+    "label": "选择 · 告诉她『不是』",
+    "detail": "告诉她『不是』 / 稍微逗她一下",
+    "node_id": "chapter8.kotomi.03025320"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 告诉她『不是』",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "chapter8.kotomi.03025500"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 稍微逗她一下",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "chapter8.kotomi.03025370"
+  },
+  {
+    "group": 9,
+    "label": "选择 · 抓紧去食堂",
+    "detail": "抓紧去食堂 / 看一下窗外",
+    "node_id": "chapter8.nagisa.18026410"
+  },
+  {
+    "group": 9,
+    "label": "选择 · 代替古河去谈判",
+    "detail": "代替古河去谈判 / 让古河再去一次",
+    "node_id": "chapter8.nagisa.18028600"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 代替古河去谈判",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "chapter8.nagisa.18028650"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 让古河再去一次",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "chapter8.nagisa.18029560"
+  },
+  {
+    "group": 9,
+    "label": "选择 · 让她再努力下",
+    "detail": "让她再努力下 / 代替她去",
+    "node_id": "chapter8.nagisa.18029740"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 让她再努力下",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "chapter8.nagisa.18029790"
+  },
+  {
+    "group": 9,
+    "label": "选择 · 闲着没事，让她用鼻子",
+    "detail": "闲着没事，让她用鼻子喝饮料 / 继续等待",
+    "node_id": "chapter8.fuko.04022760"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 继续等待",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "fuko-prank.04000190"
+  },
+  {
+    "group": 9,
+    "label": "选择 · 喜欢你会训斥别人",
+    "detail": "喜欢你会训斥别人 / 喜欢你的温柔 / 喜欢你战",
+    "node_id": "misae.10004070"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你会训斥别人",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10004130"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你的温柔",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10004730"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你战斗力强",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10005330"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你会关心别人",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10004190"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你的温柔",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10004370"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你战斗力强",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10004550"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你被子的香味",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10004250"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你的温柔",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10004290"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你战斗力强",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10004330"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你会关心别人",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10004430"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你被子的香味",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10004470"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你战斗力强",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10004510"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你会关心别人",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10004610"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你的温柔",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10004650"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你被子的香味",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10004690"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你会关心别人",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10004790"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你会训斥别人",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10004970"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你战斗力强",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10005150"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你被子的香味",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10004850"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你会训斥别人",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10004890"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你战斗力强",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10004930"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你会关心别人",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10005030"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你被子的香味",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10005070"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你战斗力强",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10005110"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你会关心别人",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10005210"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你会训斥别人",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10005250"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你被子的香味",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10005290"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你会训斥别人",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10005390"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你的温柔",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10005570"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你会关心别人",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10005750"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你被子的香味",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10005450"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你的温柔",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10005490"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你会关心别人",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10005530"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你会训斥别人",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10005630"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你被子的香味",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10005670"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你会关心别人",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10005710"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你会训斥别人",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10005810"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你的温柔",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10005850"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 喜欢你被子的香味",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "misae.10005890"
+  },
+  {
+    "group": 9,
+    "label": "选择 · 跑路",
+    "detail": "跑路 / 摇他几下",
+    "node_id": "kappei.11000210"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 跑路",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "kappei.11000260"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 摇他几下",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "kappei.11000330"
+  },
+  {
+    "group": 9,
+    "label": "选择 · 看看他住哪送过去",
+    "detail": "看看他住哪送过去 / 撕了扔掉",
+    "node_id": "kappei.11000880"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 看看他住哪送过去",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "kappei.11000930"
+  },
+  {
+    "group": 9,
+    "label": "选项 · 撕了扔掉",
+    "detail": "4月21日 · 选择后的剧情",
+    "node_id": "kappei.11001200"
+  },
+  {
     "group": 6,
     "label": "琴美CG · 剪书",
     "detail": "图书室事件CG · 最新人物画法",
@@ -2617,5 +4900,600 @@
     "detail": "发根与刘海衔接 · 原剧情场景",
     "node_id": "chapter4.fuko.04018740",
     "resource": "CGFU34A"
+  },
+  {
+    "group": 6,
+    "label": "秋生 · CGAK16E",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter6.nagisa.18021800",
+    "resource": "CGAK16E"
+  },
+  {
+    "group": 6,
+    "label": "秋生 · CGAK25E",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter7.nagisa.18025240",
+    "resource": "CGAK25E"
+  },
+  {
+    "group": 6,
+    "label": "牡丹 · CGBT10",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter6.ryou.02013320",
+    "resource": "CGBT10"
+  },
+  {
+    "group": 6,
+    "label": "牡丹 · CGBT11",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter6.ryou.02013740",
+    "resource": "CGBT11"
+  },
+  {
+    "group": 6,
+    "label": "牡丹 · CGBT13",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter6.ryou.02013480",
+    "resource": "CGBT13"
+  },
+  {
+    "group": 6,
+    "label": "牡丹 · CGBT15",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter6.ryou.02013920",
+    "resource": "CGBT15"
+  },
+  {
+    "group": 6,
+    "label": "风子 · CGFU12",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter8.fuko.04022790",
+    "resource": "CGFU12"
+  },
+  {
+    "group": 6,
+    "label": "风子 · CGFU13",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter8.fuko.04022850",
+    "resource": "CGFU13"
+  },
+  {
+    "group": 6,
+    "label": "风子 · CGFU15",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter8.fuko.04022170",
+    "resource": "CGFU15"
+  },
+  {
+    "group": 6,
+    "label": "风子 · CGFU21",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter8.fuko.04022700",
+    "resource": "CGFU21"
+  },
+  {
+    "group": 6,
+    "label": "风子 · CGFU34",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter8.fuko.04022710",
+    "resource": "CGFU34"
+  },
+  {
+    "group": 6,
+    "label": "胜平 · CGKP10",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "kappei.11000640",
+    "resource": "CGKP10"
+  },
+  {
+    "group": 6,
+    "label": "胜平 · CGKP11",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "kappei.11000590",
+    "resource": "CGKP11"
+  },
+  {
+    "group": 6,
+    "label": "胜平 · CGKP12",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "kappei.11000560",
+    "resource": "CGKP12"
+  },
+  {
+    "group": 6,
+    "label": "胜平 · CGKP14",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "kappei.11000450",
+    "resource": "CGKP14"
+  },
+  {
+    "group": 6,
+    "label": "胜平 · CGKP17",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "kappei.11000520",
+    "resource": "CGKP17"
+  },
+  {
+    "group": 6,
+    "label": "胜平 · CGKP18",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "kappei.11000550",
+    "resource": "CGKP18"
+  },
+  {
+    "group": 6,
+    "label": "琴美 · CGKT16A",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter6.kotomi.03014730",
+    "resource": "CGKT16A"
+  },
+  {
+    "group": 6,
+    "label": "琴美 · CGKT20A",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter8.kotomi.03021940",
+    "resource": "CGKT20A"
+  },
+  {
+    "group": 6,
+    "label": "琴美 · CGKT20B",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter7.kotomi.03017380",
+    "resource": "CGKT20B"
+  },
+  {
+    "group": 6,
+    "label": "琴美 · CGKT21A",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter6.kotomi.03014750",
+    "resource": "CGKT21A"
+  },
+  {
+    "group": 6,
+    "label": "琴美 · CGKT22A",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter7.kotomi.03015720",
+    "resource": "CGKT22A"
+  },
+  {
+    "group": 6,
+    "label": "琴美 · CGKT23A",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter8.kotomi.03023830",
+    "resource": "CGKT23A"
+  },
+  {
+    "group": 6,
+    "label": "琴美 · CGKT23B",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter8.kotomi.03023260",
+    "resource": "CGKT23B"
+  },
+  {
+    "group": 6,
+    "label": "琴美 · CGKT31A",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter8.kotomi.03025430",
+    "resource": "CGKT31A"
+  },
+  {
+    "group": 6,
+    "label": "琴美 · CGKT32A",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter8.kotomi.03025440",
+    "resource": "CGKT32A"
+  },
+  {
+    "group": 6,
+    "label": "琴美 · CGKT32B",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter8.kotomi.03025460",
+    "resource": "CGKT32B"
+  },
+  {
+    "group": 6,
+    "label": "杏 · CGKY23",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter8.ryou.02016340",
+    "resource": "CGKY23"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS10E",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10000940",
+    "resource": "CGMS10E"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS10EH",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10001090",
+    "resource": "CGMS10EH"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS10H",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter6.35530",
+    "resource": "CGMS10H"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS11",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10000510",
+    "resource": "CGMS11"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS11E",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10001060",
+    "resource": "CGMS11E"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS12EH",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10001040",
+    "resource": "CGMS12EH"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS12H",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10000190",
+    "resource": "CGMS12H"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS13E",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10002410",
+    "resource": "CGMS13E"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS13EH",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10001120",
+    "resource": "CGMS13EH"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS14EH",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10003000",
+    "resource": "CGMS14EH"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS15E",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10000920",
+    "resource": "CGMS15E"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS15EH",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10001010",
+    "resource": "CGMS15EH"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS16E",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10001240",
+    "resource": "CGMS16E"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS16EH",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10001380",
+    "resource": "CGMS16EH"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS17E",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10001300",
+    "resource": "CGMS17E"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS17EH",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10000990",
+    "resource": "CGMS17EH"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS17H",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10000490",
+    "resource": "CGMS17H"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS18E",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10006160",
+    "resource": "CGMS18E"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS18EH",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10001360",
+    "resource": "CGMS18EH"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS19E",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10002910",
+    "resource": "CGMS19E"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS19EH",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10001340",
+    "resource": "CGMS19EH"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS19H",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter6.35490",
+    "resource": "CGMS19H"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS20E",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10003290",
+    "resource": "CGMS20E"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS20EH",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10001880",
+    "resource": "CGMS20EH"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS20H",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter6.35580",
+    "resource": "CGMS20H"
+  },
+  {
+    "group": 6,
+    "label": "美佐枝 · CGMS21E",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "misae.10003100",
+    "resource": "CGMS21E"
+  },
+  {
+    "group": 6,
+    "label": "渚 · CGNG35",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter8.nagisa.18027470",
+    "resource": "CGNG35"
+  },
+  {
+    "group": 6,
+    "label": "春原 · CGSH19B",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter6.nagisa.18020100",
+    "resource": "CGSH19B"
+  },
+  {
+    "group": 6,
+    "label": "春原 · CGSH28B",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter8.tomoyo.05017640",
+    "resource": "CGSH28B"
+  },
+  {
+    "group": 6,
+    "label": "早苗 · CGSN18",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter7.nagisa.18025540",
+    "resource": "CGSN18"
+  },
+  {
+    "group": 6,
+    "label": "早苗 · CGSN19E",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter6.nagisa.18023130",
+    "resource": "CGSN19E"
+  },
+  {
+    "group": 6,
+    "label": "早苗 · CGSN20",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter7.nagisa.18025500",
+    "resource": "CGSN20"
+  },
+  {
+    "group": 6,
+    "label": "智代 · CGTM22",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter6.tomoyo.05013780",
+    "resource": "CGTM22"
+  },
+  {
+    "group": 6,
+    "label": "智代 · CGTM23",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter8.tomoyo.05015780",
+    "resource": "CGTM23"
+  },
+  {
+    "group": 6,
+    "label": "有纪宁 · CGYK14A",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter8.yukine.08004540",
+    "resource": "CGYK14A"
+  },
+  {
+    "group": 6,
+    "label": "有纪宁 · CGYK20",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter8.yukine.08004730",
+    "resource": "CGYK20"
+  },
+  {
+    "group": 6,
+    "label": "芳野 · CGYS10",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "yoshino.14003830",
+    "resource": "CGYS10"
+  },
+  {
+    "group": 6,
+    "label": "芳野 · CGYS10H",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "yoshino.14000340",
+    "resource": "CGYS10H"
+  },
+  {
+    "group": 6,
+    "label": "芳野 · CGYS11",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "yoshino.14003960",
+    "resource": "CGYS11"
+  },
+  {
+    "group": 6,
+    "label": "芳野 · CGYS11H",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "yoshino.14000110",
+    "resource": "CGYS11H"
+  },
+  {
+    "group": 6,
+    "label": "芳野 · CGYS12",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "yoshino.14003840",
+    "resource": "CGYS12"
+  },
+  {
+    "group": 6,
+    "label": "芳野 · CGYS12H",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "yoshino.14001370",
+    "resource": "CGYS12H"
+  },
+  {
+    "group": 6,
+    "label": "芳野 · CGYS13H",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "yoshino.14000530",
+    "resource": "CGYS13H"
+  },
+  {
+    "group": 6,
+    "label": "芳野 · CGYS14",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "yoshino.14004140",
+    "resource": "CGYS14"
+  },
+  {
+    "group": 6,
+    "label": "芳野 · CGYS15",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "yoshino.14004200",
+    "resource": "CGYS15"
+  },
+  {
+    "group": 6,
+    "label": "芳野 · CGYS15H",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "yoshino.14000650",
+    "resource": "CGYS15H"
+  },
+  {
+    "group": 6,
+    "label": "芳野 · CGYS16",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "yoshino.14004290",
+    "resource": "CGYS16"
+  },
+  {
+    "group": 6,
+    "label": "芳野 · CGYS16H",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "yoshino.14000630",
+    "resource": "CGYS16H"
+  },
+  {
+    "group": 6,
+    "label": "芳野 · CGYS17H",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "yoshino.14000380",
+    "resource": "CGYS17H"
+  },
+  {
+    "group": 6,
+    "label": "芳野 · CGYS18H",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "yoshino.14000560",
+    "resource": "CGYS18H"
+  },
+  {
+    "group": 6,
+    "label": "琴美事件CG · FGKT02A",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter6.kotomi.03012230",
+    "resource": "FGKT02A"
+  },
+  {
+    "group": 6,
+    "label": "琴美事件CG · FGKT02B",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter6.kotomi.03012350",
+    "resource": "FGKT02B"
+  },
+  {
+    "group": 6,
+    "label": "琴美事件CG · FGKT02C",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter6.kotomi.03012430",
+    "resource": "FGKT02C"
+  },
+  {
+    "group": 6,
+    "label": "琴美事件CG · FGKT02D",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter6.kotomi.03013020",
+    "resource": "FGKT02D"
+  },
+  {
+    "group": 6,
+    "label": "琴美事件CG · FGKT02E",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter6.kotomi.03013150",
+    "resource": "FGKT02E"
+  },
+  {
+    "group": 6,
+    "label": "琴美事件CG · FGKT02F",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter6.kotomi.03013270",
+    "resource": "FGKT02F"
+  },
+  {
+    "group": 6,
+    "label": "渚事件CG · FGNG03",
+    "detail": "4月19—21日新增素材 · 原剧情镜头",
+    "node_id": "chapter6.nagisa.18020400",
+    "resource": "FGNG03"
   }
 ]

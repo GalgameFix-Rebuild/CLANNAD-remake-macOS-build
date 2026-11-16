@@ -28,6 +28,11 @@ class ChapterAuditTests(unittest.TestCase):
         score['steps']=[s for s in score['steps'] if s['kind']!='calendar_start']
         self.assertTrue(audit(score,self.story)['errors'])
 
+    def test_missing_background_preparation_is_rejected(self):
+        score,event=self.changed('prepare_scene')
+        event['resource']='AKA'
+        self.assertTrue(audit(score,self.story)['errors'])
+
     def test_wrong_wipe_or_extra_portrait_is_rejected(self):
         for field,value in [('duration_ms',123),('portraits',['CGSH10B'])]:
             score,event=self.changed('scene')

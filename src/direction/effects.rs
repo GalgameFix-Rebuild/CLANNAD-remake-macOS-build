@@ -15,6 +15,16 @@ pub struct StageEffects {
     pub message_clear: bool,
     pub message_instant: bool,
     pub voice_started_ms: u64,
+    pub ambient: HashMap<usize, super::MusicState>,
+    pub botan: Option<Botan>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Botan {
+    pub resource: String,
+    pub gan_set: usize,
+    pub looping: bool,
+    pub started_ms: u64,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]

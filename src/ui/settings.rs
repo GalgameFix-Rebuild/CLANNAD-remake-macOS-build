@@ -1,15 +1,20 @@
 use super::settings_input::{ResetScope, SliderHit, SliderTarget};
-use super::{Action, Frame, INK, MUTED, ROSE, Ui, View};
+use super::{Action, Frame, INK, MUTED, ROSE, Ui};
 use super::{Button, contains};
 use crate::{
     audio::{AudioBus, VOICE_CHARACTERS},
     render::Rect,
     settings::WINDOW_SIZES,
 };
-use unicode_segmentation::UnicodeSegmentation;
 
 #[derive(Clone, Debug)]
 pub enum SettingChange {
+    FontColor(
+        crate::fonts::FontTarget,
+        crate::fonts::FontColor,
+        usize,
+        f32,
+    ),
     TextSpeed(f32),
     InstantText,
     AutoSpeed(usize),
@@ -39,26 +44,26 @@ const SAMPLE: &str = "这条长长的坡道，\n我们一起攀登吧。";
 
 impl Ui {
     pub(super) fn draw_settings(&mut self, f: &mut Frame) {
-        for (index, label) in ["显示", "阅读", "声音", "角色语音", "系统"]
-            .into_iter()
-            .enumerate()
+        for (position, (index, label)) in [
+            (0, "显示"),
+            (5, "文本与字体"),
+            (1, "阅读"),
+            (2, "声音"),
+            (3, "角色语音"),
+            (4, "系统"),
+        ]
+        .into_iter()
+        .enumerate()
         {
             self.settings_choice(
                 f,
                 &format!("settings_tab{index}"),
                 label,
-                [115. + index as f32 * 213., 176., 196., 42.],
+                [115. + position as f32 * 175., 176., 160., 42.],
                 Action::SettingsTab(index),
                 self.settings_tab == index,
                 true,
             );
-        }
-        match self.settings_tab {
-            0 => self.draw_display_settings(f),
-            1 => self.draw_reading_settings(f),
-            2 => self.draw_audio_settings(f),
-            3 => self.draw_character_settings(f),
-            _ => self.draw_system_settings(f),
         }
         f.rect([115., 614., 1045., 1.], [0.40, 0.48, 0.43, 0.25]);
         f.text(
@@ -77,8 +82,23 @@ impl Ui {
             true,
             false,
         );
+        match self.settings_tab {
+            0 => self.draw_display_settings(f),
+            1 => self.draw_reading_settings(f),
+            2 => self.draw_audio_settings(f),
+            3 => self.draw_character_settings(f),
+            5 => self.draw_font_settings(f),
+            _ => self.draw_system_settings(f),
+        }
     }
-    fn settings_choice(
+    pub(super) fn settings_tab_rect(tab: usize) -> Rect {
+        let position = [0, 5, 1, 2, 3, 4]
+            .iter()
+            .position(|&id| id == tab)
+            .unwrap_or(0);
+        [115. + position as f32 * 175., 176., 160., 42.]
+    }
+    pub(super) fn settings_choice(
         &mut self,
         f: &mut Frame,
         id: &str,
@@ -317,22 +337,6 @@ impl Ui {
             SliderTarget::Opacity,
             true,
         );
-        self.button(
-            f,
-            "font_settings",
-            "字体设置　›",
-            [120., 548., 235., 42.],
-            Action::Open(View::Fonts),
-            true,
-            false,
-        );
-        f.text(
-            "font_entry_note",
-            "游戏与界面字体、粗体、描边",
-            [375., 556., 425., 32.],
-            19.,
-            MUTED,
-        );
         self.settings_preview(f, "display", [835., 236., 310., 250.], false);
         f.text(
             "opacity_help",
@@ -494,22 +498,23 @@ impl Ui {
             19.,
             [223, 235, 255, 255],
         );
-        let text = if animated && !self.settings.instant_text {
-            SAMPLE
-                .graphemes(true)
-                .take(
-                    (self.settings_preview_started.elapsed().as_secs_f32()
-                        * self.settings.text_speed) as usize,
-                )
-                .collect::<String>()
-        } else {
-            SAMPLE.into()
-        };
-        f.game_text(
-            format!("{id}_preview_text"),
-            text,
-            [x + 16., band_y + 12., w - 32., 100.],
+        let blocks = super::text::language_blocks(
+            SAMPLE,
+            "この長い坂道を、\n一緒に登っていこう。",
+            self.settings.text_mode,
+            [x + 16., band_y + 8., w - 32., 102.],
             22.,
+            1,
+        );
+        let visible = (animated && !self.settings.instant_text).then_some(
+            (self.settings_preview_started.elapsed().as_secs_f32() * self.settings.text_speed)
+                as usize,
+        );
+        super::text::draw_blocks(
+            f,
+            &format!("{id}_preview_text"),
+            &blocks,
+            visible,
             [242, 246, 254, 255],
         );
     }

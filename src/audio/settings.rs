@@ -302,7 +302,8 @@ mod tests {
         assert_eq!(settings.voice_gain(6, true), 0.45);
         assert!(voice_preview_id(6).is_some());
         assert!(voice_preview_id(1).is_some());
-        assert!(voice_preview_id(17).is_none());
+        assert_eq!(voice_preview_id(17).map(voice_actor), Some(17));
+        assert!(voice_preview_id(usize::MAX).is_none());
     }
 
     #[test]

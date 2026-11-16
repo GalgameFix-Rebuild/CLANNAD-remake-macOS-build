@@ -1,6 +1,6 @@
 # 美术素材目录
 
-本文件说明游戏现用图片、制作历史与后续超分素材的存放边界。记录日期：2026-11-15。
+本文件说明游戏现用图片、制作历史与后续超分素材的存放边界。记录日期：2026-11-16。
 
 ## 当前正式读取范围
 
@@ -11,16 +11,17 @@
 | `chapter-one/` | 21 | 早期章节背景及春原差分 |
 | `chapter-two/` | 78 | 早期章节背景、角色差分及事件CG |
 | `april16-18/` | 221 | 4月16日至18日新增背景、差分、事件CG及日期插画 |
+| `april19-21/` | 132 | 4月19日至21日新增44张背景、7张事件CG、78张透明差分及3张日期插画 |
 | `calendar-v1/` | 2 | 4月14日、15日日期插画 |
 
 此外，`opening-v3/`、`opening-v4/`、`title-v1/` 及根目录的 `hill.png` 由 `src/render.rs` 显式嵌入；首页标识等图片位于 `assets/branding/`。未使用的早期 `nagisa.png` 已清理。
 
-当前目录按章节和制作批次划分，未按角色集中。琴美14张透明立绘均在 `april16-18/`，另外3张图书室事件CG `FGKT01A/B/C` 在 `chapter-two/`；两类图片需要分别更新人物画法。春原36张（含演出用 `CGSH30`）分布为 `chapter-one/` 11张、`chapter-two/` 21张、`april16-18/` 4张。查找现用资源以清单中的 `resource` 和 `output` 为准，不根据所在章节猜测版本。
+当前目录按章节和制作批次划分，未按角色集中。琴美24张透明立绘分布在 `april16-18/` 与 `april19-21/`，另外9张事件CG `FGKT01A/B/C`、`FGKT02A`～`F` 分布在 `chapter-two/` 与 `april19-21/`；两类图片需要分别更新人物画法。春原38张（含演出用 `CGSH30`）分布为 `chapter-one/` 11张、`chapter-two/` 21张、`april16-18/` 4张、`april19-21/` 2张。查找现用资源以清单中的 `resource` 和 `output` 为准，不根据所在章节猜测版本。
 
 ## 清单与制作历史
 
-- [chapter-provenance.json](chapter-provenance.json)：320张章节素材的现用路径、尺寸、哈希与来源。包括259张角色差分、50张背景、8张事件CG及3张日期插画。
-- [calendar-v1/provenance.json](calendar-v1/provenance.json)：另外2张日期插画的来源与哈希。它们已进入构建，但不在上述320张清单中。
+- [chapter-provenance.json](chapter-provenance.json)：452张章节素材的现用路径、尺寸、哈希与来源。包括337张角色差分、94张背景、15张事件CG及6张日期插画。
+- [calendar-v1/provenance.json](calendar-v1/provenance.json)：另外2张日期插画的来源与哈希。它们已进入构建，但不在上述452张清单中。
 - [chapter-layout.tsv](chapter-layout.tsv)：角色透明边界及屏幕布局。图像大小与角色在屏幕中的大小分开管理。
 - `style-trials/`：保留当前成图、最新预览及生成记录；被替换的试验图片清理掉。这里不直接参与游戏构建，也不自动作为生图参考。
 - `archive/`：仅保留历史文字来源记录，旧PNG已清理，不参与游戏构建。记录中的旧路径与输入哈希表示生成时来源。

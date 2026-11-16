@@ -14,13 +14,14 @@ from export_timeline import build_timeline, choice_id, option_id, json_text, val
 def route_events(score, route, target):
     """Walk the production score; the timeline itself does not execute it."""
     flags, choices = route['initial_flags'].copy(), iter(route['choices'])
-    pc, stack = 0, []
+    pc, stack, day = 0, [], 14
     for _ in range(len(score['steps'])*2):
         if pc == len(score['steps']): return
         step=score['steps'][pc];pc+=1;kind=step['kind']
         if kind=='message':
             yield step['node_id'], None
-            if step['node_id']==target:return
+            if step['node_id']==target and day==route['day']:return
+        elif kind=='chapter':day=int(step['date'].split('月')[1].split('日')[0])
         elif kind=='branch':
             if not condition(step,flags):pc=step['false_target']
         elif kind=='goto':pc=step['target']
@@ -47,9 +48,9 @@ class TimelineTests(unittest.TestCase):
     def test_catalog_contains_only_navigation_points_and_all_choices(self):
         timeline=self.timeline
         self.assertEqual({n['kind'] for n in timeline['nodes']},{'scene','choice'})
-        self.assertEqual(sum(n['kind']=='choice' for n in timeline['nodes']),56)
-        self.assertEqual(sum(len(n.get('options',[])) for n in timeline['nodes']),116)
-        self.assertLess(len(json_text(timeline).encode()),300_000)
+        self.assertEqual(sum(n['kind']=='choice' for n in timeline['nodes']),109)
+        self.assertEqual(sum(len(n.get('options',[])) for n in timeline['nodes']),239)
+        self.assertLess(len(json_text(timeline).encode()),len(timeline['nodes'])*800)
         for node in timeline['nodes']:
             self.assertNotIn('operations',node)
             self.assertNotIn('condition',node)
@@ -61,7 +62,9 @@ class TimelineTests(unittest.TestCase):
         entries={n['entry_message']:n['id'] for n in self.timeline['nodes'] if n['kind']=='scene'}
         choices={n['id'] for n in self.timeline['nodes'] if n['kind']=='choice'}
         links={(l['source'],l['target'],l.get('option_id')) for l in self.timeline['links']}
-        for target,route in self.score['review_routes'].items():
+        routes=list(self.score['review_routes'].items())
+        routes += [(key.split(':',1)[1],route) for key,route in self.score['dated_review_routes'].items()]
+        for target,route in routes:
             current,pending=None,None
             with self.subTest(target=target):
                 for ident,selected in route_events(self.score,route,target):
@@ -70,6 +73,19 @@ class TimelineTests(unittest.TestCase):
                     if current is not None:self.assertIn((current,node,pending),links)
                     else:self.assertEqual(node,self.timeline['entry_node'])
                     current,pending=node,selected
+
+    def test_shared_yukine_navigation_uses_each_entrys_executed_dates(self):
+        nodes={n['entry_message']:n for n in self.timeline['nodes'] if n['kind']=='scene'}
+        shared=nodes['chapter5.yukine.08000010']
+        self.assertEqual(shared['date'],'0418')
+        self.assertEqual(shared['dates'],['0418','0419'])
+        for ident in ['chapter5.yukine.08000240','chapter5.yukine.08002150']:
+            self.assertEqual(nodes[ident]['date'],'0418')
+            self.assertNotIn('dates',nodes[ident])
+        changed=copy.deepcopy(self.timeline)
+        next(n for n in changed['nodes'] if n['entry_message']=='chapter5.yukine.08002150')['dates']=['0418','0419']
+        with self.assertRaisesRegex(AssertionError,'Incorrect navigation dates'):
+            validate_timeline(changed,self.story,self.score,self.metadata)
 
     def test_shared_kotomi_event_keeps_both_real_continuations(self):
         nodes={n['id']:n for n in self.timeline['nodes']}

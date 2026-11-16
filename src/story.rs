@@ -78,6 +78,10 @@ pub struct Node {
     pub speaker: String,
     pub text: String,
     #[serde(default)]
+    pub japanese_text: String,
+    #[serde(default)]
+    pub japanese_speaker: String,
+    #[serde(default)]
     pub scene: Scene,
     #[serde(default)]
     pub music: Music,
@@ -97,6 +101,22 @@ pub struct Node {
 }
 fn default_text_size() -> f32 {
     27.
+}
+impl Node {
+    pub fn japanese(&self) -> &str {
+        if self.japanese_text.is_empty() {
+            &self.text
+        } else {
+            &self.japanese_text
+        }
+    }
+    pub fn speaker_japanese(&self) -> &str {
+        if self.japanese_speaker.is_empty() {
+            &self.speaker
+        } else {
+            &self.japanese_speaker
+        }
+    }
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -126,9 +146,46 @@ pub struct Engine {
     index: HashMap<String, usize>,
     current: usize,
     history: Vec<String>,
+    japanese_choices: HashMap<u64, String>,
 }
 
 impl Engine {
+    pub fn attach_japanese(&mut self, json: &str) -> Result<()> {
+        #[derive(Deserialize)]
+        struct Message {
+            text: String,
+            speaker: String,
+        }
+        #[derive(Deserialize)]
+        struct Catalogue {
+            story_id: String,
+            messages: HashMap<String, Message>,
+            choices: HashMap<u64, String>,
+        }
+        let catalogue: Catalogue = serde_json::from_str(json).context("日文文本目录无效")?;
+        if catalogue.story_id != self.story.id {
+            bail!("日文文本与当前剧情不匹配");
+        }
+        for node in &self.story.nodes {
+            if !catalogue
+                .messages
+                .get(&node.id)
+                .is_some_and(|m| !m.text.is_empty())
+            {
+                bail!("缺少日文文本：{}", node.id);
+            }
+        }
+        for node in &mut self.story.nodes {
+            let message = &catalogue.messages[&node.id];
+            node.japanese_text = message.text.clone();
+            node.japanese_speaker = message.speaker.clone();
+        }
+        self.japanese_choices = catalogue.choices;
+        Ok(())
+    }
+    pub fn japanese_choice(&self, id: Option<u64>) -> Option<&str> {
+        self.japanese_choices.get(&id?).map(String::as_str)
+    }
     pub fn parse(json: &str) -> Result<Self> {
         let story: Story = serde_json::from_str(json).context("剧情文件格式不正确")?;
         let mut index = HashMap::new();
@@ -161,6 +218,7 @@ impl Engine {
             index,
             current,
             history: Vec::new(),
+            japanese_choices: HashMap::new(),
         })
     }
 
@@ -326,8 +384,12 @@ mod tests {
             };
         }
         assert_eq!(director.gate, Gate::Finished);
-        assert!(e.node().id.starts_with("chapter5."));
-        assert_eq!(e.story.nodes.len(), 8698);
+        // Choosing the first option follows Misae's April 21 shared event;
+        // its message IDs deliberately retain their own scene prefix.
+        assert_eq!(e.node().id, "misae.10006200");
+        assert_eq!(director.state.flags.get("@日付日"), Some(&21));
+        assert_eq!(director.state.flags.get("@日付曜日"), Some(&1));
+        assert_eq!(e.story.nodes.len(), 14429);
         assert!(count > 350);
     }
     #[test]

@@ -315,6 +315,11 @@ impl Ui {
             let effects = &director.state.effects;
             let _ = writeln!(
                 out,
+                "  ambient_envelopes={:?} botan_gan={:?}",
+                effects.ambient, effects.botan
+            );
+            let _ = writeln!(
+                out,
                 "  prepared_background={:?} pending={} message_clear={} instant={} fantasy={:?} combo={:?}",
                 effects.background_name,
                 effects.background_changed,
@@ -457,6 +462,9 @@ fn optional<T: std::fmt::Display>(value: Option<T>) -> String {
     value.map_or_else(|| "none".into(), |v| v.to_string())
 }
 fn resource(name: &str) -> String {
+    if name == "AKA" {
+        return "resource=AKA scene=SolidRed cg=none asset=procedural:red".into();
+    }
     format!(
         "resource={name} scene={:?} cg={} asset={}",
         resource_scene(name),

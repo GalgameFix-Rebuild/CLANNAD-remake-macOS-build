@@ -60,6 +60,17 @@ def command(c,scene,line,text):
         if text.startswith('CLOSE'):emit('window',show=False)
     elif text=='@MSTOP':emit('music_fade',duration_ms=0)
     elif m:=re.fullmatch(r'@PCMPLAY\((\w+)\)',text,re.I):emit('sound',resource=m[1].upper(),channel=0)
+    elif m:=re.fullmatch(r'@PCMPLAYLOOP\((\w+),(\d+),(\d+)\)',text,re.I):
+        emit('ambient',resource=m[1].upper(),channel=int(m[2]),fade_ms=int(m[3]))
+    elif m:=re.fullmatch(r'@PCMFADE\((\d+),(\d+)\)',text,re.I):
+        emit('ambient_fade',channel=int(m[1]),duration_ms=int(m[2]))
+    elif m:=re.fullmatch(r'@ボタン＿(ぴょん１回|ぴょん２回|痙攣ループ|トテテテ)\((\w+)\)',text):
+        group={'ぴょん１回':0,'ぴょん２回':1,'痙攣ループ':9,'トテテテ':10}[m[1]]
+        emit('botan',resource=m[2].upper(),gan_set=group,looping=group==9,
+             macro_source=dict(file='seen9078.ss',entry={'ぴょん１回':0,'ぴょん２回':1,'痙攣ループ':6,'トテテテ':7}[m[1]]))
+    elif text=='@ボタン＿止まる':emit('botan_stop')
+    elif text.startswith('steam.set_achievement(') or text=='@アチーブメント(020)':
+        metadata('Original platform achievement notification; no Steam dependency in the native remake.')
     elif text.startswith('@春原連行＿ドロップキック'):
         emit('portrait_motion',motion='dropkick',duration_ms=280,gan='SSHREN00',gan_set=7,
              macro_source=dict(file='seen9077.ss',line=237))
