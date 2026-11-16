@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f4fa">
-  <meta name="description" content="选择角色，逐张对照原始立绘和最新重绘。">
-  <title>CLANNAD 立绘对照</title>
+  <meta name="description" content="对照原版与最新重绘，单独审查琴美、春原、风子的已制作事件 CG。">
+  <title>CLANNAD 立绘与事件 CG 对照</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
   <script src="data.js" defer></script>
@@ -15,13 +15,13 @@
   <main class="page">
     <header class="page-header">
       <div>
-        <h1>立绘对照</h1>
-        <p class="intro">选一个角色，向下看原图和最新重绘。</p>
+        <h1>立绘与事件 CG 对照</h1>
+        <p class="intro">选“事件 CG”或一个角色，向下看原图和最新重绘。</p>
       </div>
     </header>
 
-    <section class="controls" aria-label="选择角色和图片底色">
-      <nav class="character-buttons" id="characters" aria-label="角色"></nav>
+    <section class="controls" aria-label="选择分类和图片底色">
+      <nav class="character-buttons" id="characters" aria-label="角色与事件 CG"></nav>
       <div class="display-line">
         <div class="backdrop-controls" role="group" aria-label="图片底色">
           <span class="control-label">底色</span>
@@ -42,10 +42,11 @@
         <h2 id="selected-character" aria-live="polite"></h2>
         <span class="gallery-hint">点击单图放大，勾选2～3张并排比较</span>
       </div>
+      <p id="gallery-description" class="gallery-description" hidden></p>
       <div id="gallery"></div>
     </section>
 
-    <noscript><p class="empty-message">请启用 JavaScript，以切换角色并查看立绘。</p></noscript>
+    <noscript><p class="empty-message">请启用 JavaScript，以切换分类并查看图片。</p></noscript>
   </main>
 
   <dialog id="viewer" class="viewer" aria-labelledby="viewer-title">

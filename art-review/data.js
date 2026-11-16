@@ -1,6 +1,383 @@
 window.ART_REVIEW_DATA = {
-  "defaultCharacter": "CGFU",
+  "defaultCharacter": "event-cgs",
   "characters": [
+    {
+      "id": "event-cgs",
+      "name": "事件 CG",
+      "fullName": "琴美、春原、风子",
+      "kind": "scene",
+      "description": "已制作事件 CG：琴美 9 张、风子 2 张；当前已制作的其他事件 CG 中未见春原。春原演出小人 CGSH30 仍在“春原”立绘中。",
+      "variants": [
+        {
+          "id": "FGKT02E",
+          "label": "琴美 · 书店 · 回望（问题截图）"
+        },
+        {
+          "id": "FGKT02A",
+          "label": "琴美 · 书店 · 剪刀差分 A"
+        },
+        {
+          "id": "FGKT02B",
+          "label": "琴美 · 书店 · 剪刀差分 B"
+        },
+        {
+          "id": "FGKT02C",
+          "label": "琴美 · 书店 · 剪刀差分 C"
+        },
+        {
+          "id": "FGKT02D",
+          "label": "琴美 · 书店 · 书页差分 D"
+        },
+        {
+          "id": "FGKT02F",
+          "label": "琴美 · 书店 · 书页差分 F"
+        },
+        {
+          "id": "FGKT01A",
+          "label": "琴美 · 图书室 · 剪书"
+        },
+        {
+          "id": "FGKT01B",
+          "label": "琴美 · 图书室 · 便当"
+        },
+        {
+          "id": "FGKT01C",
+          "label": "琴美 · 图书室 · 微笑"
+        },
+        {
+          "id": "FGFU01A",
+          "label": "风子 · 空教室 · 差分 A"
+        },
+        {
+          "id": "FGFU01B",
+          "label": "风子 · 空教室 · 差分 B"
+        }
+      ],
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始图像",
+          "number": 0,
+          "images": {
+            "FGKT02E": {
+              "src": "images/original/FGKT02E.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "dbb87cc8fc91a9d7ec9f6d7bd2fe3472ccce31495e6fc5dd6db428ba551274b1",
+              "source": "reference/original/images/FGKT02E/FGKT02E.png",
+              "presentation": "scene"
+            },
+            "FGKT02A": {
+              "src": "images/original/FGKT02A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "78bca881e487cb69eec8eecef6a5fb1d479c5fd7e7883897999a0abb064f617a",
+              "source": "reference/original/images/FGKT02A/FGKT02A.png",
+              "presentation": "scene"
+            },
+            "FGKT02B": {
+              "src": "images/original/FGKT02B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "098168a60b95a2380866506970d359c7c388371e9ed6cb4c152634d1fd7cfc48",
+              "source": "reference/original/images/FGKT02B/FGKT02B.png",
+              "presentation": "scene"
+            },
+            "FGKT02C": {
+              "src": "images/original/FGKT02C.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "4c80a16f96f46272cc6b2abbf9c51dc91cf8509a13dde285810ec4589d2d5eba",
+              "source": "reference/original/images/FGKT02C/FGKT02C.png",
+              "presentation": "scene"
+            },
+            "FGKT02D": {
+              "src": "images/original/FGKT02D.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "7bfc20b00e2b5b51a869ae96a3442e0481ff136e6765e392b5bbc5bfbbe5380e",
+              "source": "reference/original/images/FGKT02D/FGKT02D.png",
+              "presentation": "scene"
+            },
+            "FGKT02F": {
+              "src": "images/original/FGKT02F.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "cc574dba78c16b938ba2d7e316323850569e35c5d3b19309951a0ef683024942",
+              "source": "reference/original/images/FGKT02F/FGKT02F.png",
+              "presentation": "scene"
+            },
+            "FGKT01A": {
+              "src": "images/original/FGKT01A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "7e92093296f23aeba3753f8d6de9b8a84d38d4c660259babb6c01a8fc16a55a9",
+              "source": "reference/original/images/FGKT01A/FGKT01A.png",
+              "presentation": "scene"
+            },
+            "FGKT01B": {
+              "src": "images/original/FGKT01B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "93ac1355f5a8b4a25e01f0287d1cd2e865f41dcb7c5d56f7d3340d7672a2c8c7",
+              "source": "reference/original/images/FGKT01B/FGKT01B.png",
+              "presentation": "scene"
+            },
+            "FGKT01C": {
+              "src": "images/original/FGKT01C.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "caaede714c8826ddc01e3dc6d4ae213f7f4ed97bb5e5757375b4e4110b797bf4",
+              "source": "reference/original/images/FGKT01C/FGKT01C.png",
+              "presentation": "scene"
+            },
+            "FGFU01A": {
+              "src": "images/original/FGFU01A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "ff59e5331abe36d6b3d6c458f75fb1bd335a247472c50365faa515972f111bc3",
+              "source": "reference/original/images/FGFU01A/FGFU01A.png",
+              "presentation": "scene"
+            },
+            "FGFU01B": {
+              "src": "images/original/FGFU01B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "b1ad8f5cc8b5282d7de960e5ca907cc04e7f236934e1056a695f378ef019de92",
+              "source": "reference/original/images/FGFU01B/FGFU01B.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "latest",
+          "name": "最新重绘",
+          "number": 1,
+          "images": {
+            "FGKT02E": {
+              "src": "images/latest/FGKT02E.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "9ff327fd6d7e978b9d44757df7db6e3da8f00b911aad958fc9d1102aa9a4d8d2",
+              "source": "assets/art/april19-21/FGKT02E.png",
+              "presentation": "scene"
+            },
+            "FGKT02A": {
+              "src": "images/latest/FGKT02A.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "d13b09a36e438d74bef253456c69feccc11325c1388d56ddf3bdb0aea10dbd63",
+              "source": "assets/art/april19-21/FGKT02A.png",
+              "presentation": "scene"
+            },
+            "FGKT02B": {
+              "src": "images/latest/FGKT02B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "eccada582c16ae46e4352e5d0db60e13c8ad6aa1a66f1a0955214cd23b0e068b",
+              "source": "assets/art/april19-21/FGKT02B.png",
+              "presentation": "scene"
+            },
+            "FGKT02C": {
+              "src": "images/latest/FGKT02C.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "bcd98519c02e5d3144c8bb51d7fa1c0ff9a3ef9e17a9ab6a6b1a26c01212409b",
+              "source": "assets/art/april19-21/FGKT02C.png",
+              "presentation": "scene"
+            },
+            "FGKT02D": {
+              "src": "images/latest/FGKT02D.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "08f67280298eef1869f42166c30639c45fa106a1d194c9acf2144bf611b602b7",
+              "source": "assets/art/april19-21/FGKT02D.png",
+              "presentation": "scene"
+            },
+            "FGKT02F": {
+              "src": "images/latest/FGKT02F.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "aaec00a85e94f9bed17f24a9be87e6c9aadfb91c2bea5ceb16c9a1d21d256eac",
+              "source": "assets/art/april19-21/FGKT02F.png",
+              "presentation": "scene"
+            },
+            "FGKT01A": {
+              "src": "images/latest/FGKT01A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "f3ec426ac90ad1008a971326337e1878e778e7bb76e97002095d9c3299863626",
+              "source": "assets/art/chapter-two/FGKT01A.png",
+              "presentation": "scene"
+            },
+            "FGKT01B": {
+              "src": "images/latest/FGKT01B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "f3dcc30c80c4fb11388229653ae21eeb24434e2ef6c54e76b7a19c8800c0f18c",
+              "source": "assets/art/chapter-two/FGKT01B.png",
+              "presentation": "scene"
+            },
+            "FGKT01C": {
+              "src": "images/latest/FGKT01C.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "00d3f99ec50cf7966cdd29768ed4c1f8b47f8d396a604743dc886f4ebc51e696",
+              "source": "assets/art/chapter-two/FGKT01C.png",
+              "presentation": "scene"
+            },
+            "FGFU01A": {
+              "src": "images/latest/FGFU01A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "a1e215767ba7de0ba294262d1ab73cac6edaa93fe7c11bfce7d3e62d74955ea8",
+              "source": "assets/art/april16-18/FGFU01A.png",
+              "presentation": "scene"
+            },
+            "FGFU01B": {
+              "src": "images/latest/FGFU01B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "9216df309238c3c292c62ee538a14e1a6a9f6fa4a7e4aa6e96d4c76ccd6020e8",
+              "source": "assets/art/april16-18/FGFU01B.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
     {
       "id": "CGKT",
       "name": "琴美",

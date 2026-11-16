@@ -44,10 +44,12 @@ h1 { margin: 0; font: 600 28px/1.4 "Noto Serif CJK SC", "Songti SC", "SimSun", s
 .gallery-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 22px 0 5px; }
 .gallery-heading h2 { margin: 0; font-size: 17px; font-weight: 500; }
 .gallery-hint { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.gallery-description { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
 .sprite-row { padding: 19px 0 23px; border-bottom: 1px solid var(--line); }
 .sprite-heading { margin: 0 0 13px; font-size: 14px; font-weight: 500; scroll-margin-top: 125px; }
 .resource-id { margin-left: 12px; color: var(--muted); font-size: 12px; font-weight: 400; }
 .version-strip { display: grid; grid-template-columns: repeat(var(--version-count), minmax(220px, 420px)); gap: 12px; overflow-x: auto; padding: 0 3px 8px; }
+.scene-gallery .version-strip { grid-template-columns: repeat(var(--version-count), minmax(280px, 1fr)); }
 .version-card { min-width: 0; }
 .version-card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
 .version-title { font-size: 13px; font-weight: 500; margin: 0; }
@@ -58,6 +60,7 @@ h1 { margin: 0; font: 600 28px/1.4 "Noto Serif CJK SC", "Songti SC", "SimSun", s
 .version-card.is-selected button.image-stage { border-color: var(--accent); box-shadow: 0 0 0 2px #735b9430; }
 .image-stage { position: relative; display: block; overflow: hidden; isolation: isolate; background: repeating-conic-gradient(#efedf3 0% 25%, #faf9fc 0% 50%) 0 0 / 22px 22px; }
 button.image-stage { width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 3px; aspect-ratio: 7 / 8; cursor: zoom-in; }
+button.image-stage.scene-stage { aspect-ratio: 16 / 9; }
 .image-stage > img { position: absolute; display: block; max-width: none; user-select: none; -webkit-user-drag: none; }
 :root[data-backdrop="light"] .image-stage { background: #e9edf4; }
 :root[data-backdrop="dark"] .image-stage { background: #393544; }

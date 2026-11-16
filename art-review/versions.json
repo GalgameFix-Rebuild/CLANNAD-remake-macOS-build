@@ -1,5 +1,5 @@
 {
-  "defaultCharacter": "CGFU",
+  "defaultCharacter": "event-cgs",
   "versions": [
     {
       "id": "original",
@@ -15,6 +15,39 @@
     }
   ],
   "characters": [
+    {
+      "id": "event-cgs",
+      "name": "事件 CG",
+      "fullName": "琴美、春原、风子",
+      "kind": "scene",
+      "description": "已制作事件 CG：琴美 9 张、风子 2 张；当前已制作的其他事件 CG 中未见春原。春原演出小人 CGSH30 仍在“春原”立绘中。",
+      "resources": [
+        "FGKT02E",
+        "FGKT02A",
+        "FGKT02B",
+        "FGKT02C",
+        "FGKT02D",
+        "FGKT02F",
+        "FGKT01A",
+        "FGKT01B",
+        "FGKT01C",
+        "FGFU01A",
+        "FGFU01B"
+      ],
+      "labels": {
+        "FGKT02E": "琴美 · 书店 · 回望（问题截图）",
+        "FGKT02A": "琴美 · 书店 · 剪刀差分 A",
+        "FGKT02B": "琴美 · 书店 · 剪刀差分 B",
+        "FGKT02C": "琴美 · 书店 · 剪刀差分 C",
+        "FGKT02D": "琴美 · 书店 · 书页差分 D",
+        "FGKT02F": "琴美 · 书店 · 书页差分 F",
+        "FGKT01A": "琴美 · 图书室 · 剪书",
+        "FGKT01B": "琴美 · 图书室 · 便当",
+        "FGKT01C": "琴美 · 图书室 · 微笑",
+        "FGFU01A": "风子 · 空教室 · 差分 A",
+        "FGFU01B": "风子 · 空教室 · 差分 B"
+      }
+    },
     {
       "id": "CGKT",
       "name": "琴美",

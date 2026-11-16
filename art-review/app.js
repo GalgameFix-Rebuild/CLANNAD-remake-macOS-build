@@ -3,7 +3,7 @@
   const data = window.ART_REVIEW_DATA;
   const gallery = document.getElementById('gallery');
   if (!data?.characters?.length) {
-    gallery.textContent = '没有找到立绘，请重新准备网页素材。';
+    gallery.textContent = '没有找到图片，请重新准备网页素材。';
     return;
   }
   const state = { character: data.defaultCharacter, variant: null, modalIndex: 0 };
@@ -41,11 +41,13 @@
     if (!image || !info || !frame.clientWidth || !frame.clientHeight) return;
     const width = frame.clientWidth, height = frame.clientHeight;
     const [left, upper, right, bottom] = info.bounds;
-    const scale = Math.min(height * .94 / (bottom - upper), width * .94 / (right - left));
+    const scene = info.presentation === 'scene';
+    const padding = scene ? 1 : .94;
+    const scale = Math.min(height * padding / (bottom - upper), width * padding / (right - left));
     const comparing = frame.classList.contains('comparison-stage');
     const zoom = comparing ? comparisonView.zoom : 1;
     const x = width / 2 - (left + right) / 2 * scale;
-    const y = height * .03 - upper * scale;
+    const y = scene ? (height - info.height * scale) / 2 : height * .03 - upper * scale;
     Object.assign(image.style, {
       width: `${info.width * scale * zoom}px`, height: `${info.height * scale * zoom}px`,
       left: `${width / 2 + (x - width / 2) * zoom + (comparing ? comparisonView.x * width : 0)}px`,
@@ -57,6 +59,7 @@
   function mountImage(frame, info, label, lazy = true) {
     frame.replaceChildren();
     frame.assetInfo = info;
+    frame.classList.toggle('scene-stage', info.presentation === 'scene');
     const image = element('img');
     image.alt = label;
     image.draggable = false;
@@ -103,7 +106,12 @@
     selectionInputs.clear();
     gallery.replaceChildren();
     const current = character();
-    document.getElementById('selected-character').textContent = `${current.fullName} · ${current.variants.length} 张立绘`;
+    gallery.classList.toggle('scene-gallery', current.kind === 'scene');
+    const imageType = current.kind === 'scene' ? '事件 CG' : '立绘';
+    document.getElementById('selected-character').textContent = `${current.fullName} · ${current.variants.length} 张${imageType}`;
+    const description = document.getElementById('gallery-description');
+    description.textContent = current.description || '';
+    description.hidden = !current.description;
     document.querySelectorAll('.character-button').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.character === state.character));
     });
@@ -324,6 +332,8 @@
     const savedCharacter = localStorage.getItem('art-review-character');
     if (data.characters.some(item => item.id === savedCharacter)) state.character = savedCharacter;
   } catch { /* Use the defaults for file previews without storage. */ }
+  const requestedGroup = location.hash.slice(1);
+  if (data.characters.some(item => item.id === requestedGroup)) state.character = requestedGroup;
   setBackdrop(savedBackdrop);
   document.getElementById('close-viewer').addEventListener('click', () => viewer.close());
   viewer.addEventListener('close', () => {

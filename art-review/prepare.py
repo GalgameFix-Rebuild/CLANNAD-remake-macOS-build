@@ -1,4 +1,4 @@
-"""Prepare original sprites and their latest redraws for local review."""
+"""Prepare original sprites, selected event CGs and latest redraws for local review."""
 from pathlib import Path
 import hashlib
 import json
@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 GAME = HERE.parent
 
 
-def prepare_image(source, relative, expected=None):
+def prepare_image(source, relative, expected=None, kind='sprite'):
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
     if expected is not None:
         assert digest == expected, source
@@ -18,32 +18,50 @@ def prepare_image(source, relative, expected=None):
     if source.resolve() != destination.resolve():
         shutil.copyfile(source, destination)
     with Image.open(source) as image:
-        assert image.mode == 'RGBA', source
-        bounds = image.getchannel('A').point(lambda value: 255 if value >= 128 else 0).getbbox()
+        if kind == 'scene':
+            assert image.mode in ('RGB', 'RGBA'), source
+            bounds = (0, 0, image.width, image.height)
+        else:
+            assert image.mode == 'RGBA', source
+            bounds = image.getchannel('A').point(lambda value: 255 if value >= 128 else 0).getbbox()
         assert bounds, source
         return dict(src=relative.as_posix(), width=image.width, height=image.height,
-                    bounds=list(bounds), sha256=digest, source=source.relative_to(GAME).as_posix())
+                    bounds=list(bounds), sha256=digest, source=source.relative_to(GAME).as_posix(),
+                    **({'presentation': 'scene'} if kind == 'scene' else {}))
 
 
 def main():
     config = json.loads((HERE / 'versions.json').read_text())
     catalog = json.loads((GAME / 'assets/art/chapter-provenance.json').read_text())
-    sprites = {row['resource']: row for row in catalog if row['resource'].startswith('CG')}
+    assets = {row['resource']: row for row in catalog}
+    assert len(assets) == len(catalog), 'Duplicate catalog resources'
+    sprites = {resource: row for resource, row in assets.items() if resource.startswith('CG')}
     result = dict(defaultCharacter=config['defaultCharacter'], characters=[])
     character_ids = [character['id'] for character in config['characters']]
     assert len(character_ids) == len(set(character_ids))
     assert result['defaultCharacter'] in character_ids
     covered = set()
     for character in config['characters']:
-        resources = sorted(resource for resource in sprites if resource.startswith(character['id']))
+        kind = character.get('kind', 'sprite')
+        assert kind in ('sprite', 'scene'), character['id']
+        resources = character.get('resources')
+        if resources is None:
+            resources = sorted(resource for resource in sprites if resource.startswith(character['id']))
+        else:
+            resources = list(resources)
+            assert len(resources) == len(set(resources)), character['id']
+            assert all(resource in assets for resource in resources), character['id']
         assert resources, character['id']
         first = character.get('firstSprite')
         if first:
             assert first in resources
             resources.remove(first)
             resources.insert(0, first)
-        covered.update(resources)
+        covered.update(resource for resource in resources if resource in sprites)
         entry = {key: character[key] for key in ('id', 'name', 'fullName')}
+        for key in ('kind', 'description'):
+            if key in character:
+                entry[key] = character[key]
         labels = character.get('labels', {})
         entry['variants'] = [dict(id=resource, label=labels.get(resource, '')) for resource in resources]
         entry['versions'] = []
@@ -68,7 +86,7 @@ def main():
                     revision[key] = version[key]
             revision['images'] = {}
             for resource in resources:
-                row = sprites[resource]
+                row = assets[resource]
                 override = version.get('overrides', {}).get(resource)
                 field = version.get('sourceField')
                 if override:
@@ -99,7 +117,7 @@ def main():
                     if expected:
                         assert digest, (version['id'], resource)
                 relative = Path('images') / version['id'] / (resource + '.png')
-                revision['images'][resource] = prepare_image(source, relative, digest)
+                revision['images'][resource] = prepare_image(source, relative, digest, kind)
             assert any(revision['images'].values()), ('No images in version', character['id'], version['id'])
             entry['versions'].append(revision)
         for resource in resources:
@@ -119,7 +137,8 @@ def main():
         if path.is_dir() and not any(path.iterdir()):
             path.rmdir()
     count = sum(bool(image) for character in result['characters'] for version in character['versions'] for image in version['images'].values())
-    print(f"Prepared {len(result['characters'])} characters, {len(covered)} sprites, {count} images; all PNG bytes preserved; removed {removed} obsolete review images.")
+    scenes = sum(len(group['variants']) for group in result['characters'] if group.get('kind') == 'scene')
+    print(f"Prepared {len(result['characters'])} groups, {len(covered)} sprites, {scenes} event CGs, {count} images; all PNG bytes preserved; removed {removed} obsolete review images.")
 
 
 if __name__ == '__main__':
