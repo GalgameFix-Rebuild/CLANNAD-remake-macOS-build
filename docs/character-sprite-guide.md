@@ -71,6 +71,18 @@
 
 这些服装描述只用于对应服装。未来出现新衣服时，以那张原图为准，不能强行换成现有校服或便服。
 
+### 通用立绘的光照与场景版本
+
+本节适用于所有角色的立绘，包括渚。目标是在制作时减少受光冲突和后续返工，按本轮剧情实际使用的光照组合检查。
+
+- **通用立绘优先采用柔和、较中性的光照。**保留头发、脸部和衣料的体积，避免把强烈夕阳金边、单侧窗光或彩色主光固定画进跨场景共用的PNG。明确为特定镜头制作的图片按该镜头的实际光源绘制。
+- **按光照类型选择代表镜头。**从本轮剧情引用中归纳室内日光、室外日光、阴天、夜晚、夕阳等实际出现的类型；同类中若左右窗光或主光方向明显不同，应分开核对。无需逐句检查，也不遍历“所有立绘 × 所有背景”。
+- **同一姿势的表情差分复用场景检查。**每组选择能看清脸、头发和衣料的代表表情核对背景受光，其余表情逐张查看是否出现异常高光或偏色。转身、明显改变姿势、服装材质或受光方向时另选代表，不直接沿用原结论。
+- **发现明显冲突时再制作场景光照版本。**不为每张立绘预制完整的天气、时间及左右光照套图。需要时在 `assets/art/scene-lighting/` 保存变体，按实际背景选择，并保留对应表情、姿势、服装和道具；共用基础图继续服务其他适合的场景。
+- **复用已有检查记录，只复核受影响的组合。**在本轮现有记录中说明覆盖的立绘、背景／光照类型和代表镜头，关联所用图片哈希。新增组合，或图片、背景光源、姿势及资源绑定发生变化时，补查受影响的部分；未变化的组合沿用已有证据。
+
+上述抽查只减少共用立绘与不同背景之间的重复光照检查。每张成图的身份、表情、发束、布料、手部及道具仍须核对；完整事件CG有自己的镜头、姿势和遮挡，仍按每张实际画面检查人物与环境受光，不能用立绘代表镜头代替。
+
 ### 风子：头顶与刘海的衔接
 
 - 先按当前头部角度判断头骨体积、发旋和分缝，建立合理的发根分布。发束沿头部曲面自然向前进入刘海，前额头发与头顶属于同一个连续发型。
@@ -129,6 +141,12 @@ Preserve head angle, body proportions, arms, hands, fingers and all visible
 accessories. Matte fabric, restrained coherent folds, clean seams and
 convincing collar thickness. No new garments, accessories or props.
 {PERFORMANCE_OR_CHIBI_REQUIREMENTS_IF_APPLICABLE}
+
+LIGHTING:
+For a reusable sprite, use soft restrained broadly neutral illumination
+with clear form; avoid strong baked sunset rims or one-sided window light.
+For a scene-specific variant, match {ACTUAL_SCENE_LIGHT_SOURCES_AND_DIRECTION}
+and preserve this variant's identity, acting, costume, pose and props.
 
 OUTPUT:
 {TARGET_CANVAS_AND_FRAMING}. Preserve the target's scale, location, crop
@@ -222,7 +240,7 @@ Only the hair-root structure and related hair rendering change.
 
 风子还需逐张核对头顶至刘海的发根连续性、喜剧眼型，以及木海星的五角形、木纹、朝向和握法，再接入游戏。局部问题只做针对性修改，保留已经满意的部分。
 
-接入后先运行 `bash tools/build.sh build --release --locked` 重建原生程序，再在真实剧情背景检查大小、位置、完整头顶与四肢、轮廓叠加及对话框遮挡；按H查看隐藏对话框的画面。覆盖本次新增／修改的资源，普通校服、便服和特殊演出分别核对。构建完成后，需要自动遍历当前立绘入口时使用：
+接入后先运行 `bash tools/build.sh build --release --locked` 重建原生程序，再在真实剧情背景检查大小、位置、完整头顶与四肢、轮廓叠加及对话框遮挡；按H查看隐藏对话框的画面。覆盖本次新增／修改的资源，普通校服、便服和特殊演出分别核对；跨背景的受光适配按第3节的实际光照类型和代表镜头检查，避免重复检查未变化的组合。构建完成后，需要自动遍历当前立绘入口时使用：
 
 ```bash
 python3 tools/verify_chapters.py --groups 6 --out artifacts/<本轮名称>/native
