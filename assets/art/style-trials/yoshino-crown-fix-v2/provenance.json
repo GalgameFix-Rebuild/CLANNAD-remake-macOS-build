@@ -1,0 +1,84 @@
+[
+  {
+    "resource": "CGYS14",
+    "revision": "yoshino-crown-fix-v2",
+    "integration_status": "preview_only",
+    "review_status": "awaiting_user_anatomy_review",
+    "reference": "reference/original/images/cgys14/cgys14.png",
+    "output": "assets/art/style-trials/yoshino-crown-fix-v2/CGYS14.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e330-7a42-7b42-8ad2-2c24a3eae09e/exec-e0cf4de0-40c6-4d0a-b1bc-d187bf1faba9.png",
+    "sha256": "e997db6badcc7da3502fe212efc3a912183673377754d840b0699cacc75ab28c",
+    "size": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alpha": true,
+    "opaque_bounds": [
+      285,
+      1,
+      1183,
+      1086
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target: retained pre-optimization remake; restart from earlier geometry instead of the rejected forehead-whorl edit",
+        "path": "art-review/images/before-hair-test/CGYS14.png",
+        "sha256": "ea67161c59b21a735b64599ea7bde14686ec043ea0c117d17918cef8f85ad09a"
+      }
+    ],
+    "prompt": "Edit ONLY the hair on this exact Yoshino CGYS14 sprite. Preserve the complete face, closed-eye gentle smile, head angle, neck, clothes, crossed arms, hands, body scale and existing canvas/crop exactly.\n\nVISIBLE HAIR ANATOMY:\nThe true hair whorl is on the UNSEEN TOP-BACK surface of the skull and is hidden behind the foreground hair in this frontal view. The visible frontal hair surface contains only the flowing middle sections of overlapping locks. There is NO visible whirl, parting endpoint, radial knot or origin point anywhere on the forehead-facing surface.\nRedraw the visible hair as layered broad/medium locks sweeping continuously down and forward from the upper/rear skull into the fringe. Their roots are hidden behind the top-back hair mass. Stagger overlapping locks across the crown so their visible edges pass smoothly through the upper-right scalp; they do not all meet or turn inward at a point. Keep the recognizable asymmetric swept short hairstyle, blue-black/slate-blue color and forehead coverage.\nKeep the existing rounded head outline and top crop. Do not inflate the head or lower the hair to hide the problem. Instead, conceal the true posterior root area by natural overlaps while keeping all front-facing locks continuous.\n\nDRAWING FINISH:\nCrisp selected lock boundaries and overlap shadows, a moderate amount of fine tapered accents, broad coherent blue sheen with a few clean brighter accents, clear highlights/midtones/dark recesses. Smooth shading within each lock, distinct separation between locks. Healthy lustre, not dull blurry paste or metallic repeated thin white wires.\nNo changes below the hair. Same source canvas about 1448x1086. One isolated character on genuine transparent RGBA alpha, clean antialiasing. No background, checkerboard, colored fringe, haze, text, annotations, arrows, watermark or collage.\n中文：仅重绘CGYS14的头发，其他全部保持。真正的发旋位于看不见的顶后侧，被前方发束自然遮住；正面看见的是发束的中段和末端，不应看见任何朝前额的发旋、收束交点或分缝终点。头顶前面的可见发束连续向前向下梳入刘海，错落交叠，不在前额右上方扎成一个点，也不把这个点再平移。保留整体头型、原有裁切和蓝黑短发辨识度，保留清楚发束与健康光泽。保持本图闭眼小微笑、脸、衣服、抱臂与构图。",
+    "prompt_file": "assets/art/style-trials/yoshino-crown-fix-v2/CGYS14.prompt.txt",
+    "prompt_sha256": "c1d6c1efe8e18397f8db5969593833800ce5dee1fddc286942993743859fc6ff",
+    "runtime_output": "assets/art/april19-21/CGYS14.png",
+    "runtime_sha256": "ea67161c59b21a735b64599ea7bde14686ec043ea0c117d17918cef8f85ad09a",
+    "retained_previous_remake": {
+      "path": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS14.png",
+      "sha256": "b1d30a71b83f73ca6dc3b60e6c04e7f75d60f60cf96185a3f2499b4fcb782deb"
+    },
+    "raw_generated_bytes_preserved": true,
+    "intent": "Posterior/top hair growth hidden by overlapping forward-flowing locks; remove forehead convergence; retain gloss and exact acting. User review pending."
+  },
+  {
+    "resource": "CGYS15",
+    "revision": "yoshino-crown-fix-v2",
+    "integration_status": "preview_only",
+    "review_status": "awaiting_user_anatomy_review",
+    "reference": "reference/original/images/cgys15/cgys15.png",
+    "output": "assets/art/style-trials/yoshino-crown-fix-v2/CGYS15.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e330-7a42-7b42-8ad2-2c24a3eae09e/exec-97afb4ff-e287-48fd-ae20-e98a89bfea0c.png",
+    "sha256": "90ee80b0c522f52cbd727630881562f53a3885b28a6e2e1a3a8310c413569aa5",
+    "size": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alpha": true,
+    "opaque_bounds": [
+      300,
+      1,
+      1184,
+      1086
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target: retained pre-optimization remake; restart from earlier geometry instead of the rejected forehead-whorl edit",
+        "path": "art-review/images/before-hair-test/CGYS15.png",
+        "sha256": "e8f5d5a754ad775d081ec181649e3ada812065a91f815299b840bea6b832b17e"
+      }
+    ],
+    "prompt": "Edit ONLY the hair on this exact Yoshino CGYS15 sprite. Preserve the complete face, open-eyed worried expression with raised inner eyebrows and a small closed downturned mouth, head angle, neck, clothes, crossed arms, hands, body scale and existing canvas/crop exactly.\n\nVISIBLE HAIR ANATOMY:\nThe true hair whorl is on the UNSEEN TOP-BACK surface of the skull and is hidden behind the foreground hair in this frontal view. The visible frontal hair surface contains only the flowing middle sections of overlapping locks. There is NO visible whirl, parting endpoint, radial knot or origin point anywhere on the forehead-facing surface.\nRedraw the visible hair as layered broad/medium locks sweeping continuously down and forward from the upper/rear skull into the fringe. Their roots are hidden behind the top-back hair mass. Stagger overlapping locks across the crown so their visible edges pass smoothly through the upper-right scalp; they do not all meet or turn inward at a point. Keep the recognizable asymmetric swept short hairstyle, blue-black/slate-blue color and forehead coverage.\nKeep the existing rounded head outline and top crop. Do not inflate the head or lower the hair to hide the problem. Instead, conceal the true posterior root area by natural overlaps while keeping all front-facing locks continuous.\n\nDRAWING FINISH:\nCrisp selected lock boundaries and overlap shadows, a moderate amount of fine tapered accents, broad coherent blue sheen with a few clean brighter accents, clear highlights/midtones/dark recesses. Smooth shading within each lock, distinct separation between locks. Healthy lustre, not dull blurry paste or metallic repeated thin white wires.\nNo changes below the hair. Same source canvas about 1448x1086. One isolated character on genuine transparent RGBA alpha, clean antialiasing. No background, checkerboard, colored fringe, haze, text, annotations, arrows, watermark or collage.\n中文：仅重绘CGYS15的头发，其他全部保持。真正的发旋位于看不见的顶后侧，被前方发束自然遮住；正面看见的是发束的中段和末端，不应看见任何朝前额的发旋、收束交点或分缝终点。头顶前面的可见发束连续向前向下梳入刘海，错落交叠，不在前额右上方扎成一个点，也不把这个点再平移。保留整体头型、原有裁切和蓝黑短发辨识度，保留清楚发束与健康光泽。保持本图睁眼担忧、眉头内侧抬起和小幅闭嘴下垂嘴角、脸、衣服、抱臂与构图。\nEXACT CGYS15 ACTING: BOTH blue eyes OPEN, same original gaze, worried inner eyebrows, small CLOSED downturned mouth. Preserve these exactly; do not copy the smiling CGYS14 face.",
+    "prompt_file": "assets/art/style-trials/yoshino-crown-fix-v2/CGYS15.prompt.txt",
+    "prompt_sha256": "916200ea8ac145036c730a3bda1e9d5bb04b1ba568fe357ced6a5a657182fe02",
+    "runtime_output": "assets/art/april19-21/CGYS15.png",
+    "runtime_sha256": "e8f5d5a754ad775d081ec181649e3ada812065a91f815299b840bea6b832b17e",
+    "retained_previous_remake": {
+      "path": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS15.png",
+      "sha256": "e789ae63b0403aa3e0ef6c1119a7514e576714fb0f4684f4e69faf2f74fa4d7a"
+    },
+    "raw_generated_bytes_preserved": true,
+    "intent": "Posterior/top hair growth hidden by overlapping forward-flowing locks; remove forehead convergence; retain gloss and exact acting. User review pending."
+  }
+]

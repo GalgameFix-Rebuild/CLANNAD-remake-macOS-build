@@ -3,7 +3,7 @@
     "resource": "CGYS14",
     "revision": "yoshino-crown-fix-v1",
     "integration_status": "preview_only",
-    "review_status": "awaiting_user_comparison",
+    "review_status": "needs_revision_forehead_convergence",
     "reference": "reference/original/images/cgys14/cgys14.png",
     "output": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS14.png",
     "generator": "built-in image_gen",
@@ -37,13 +37,15 @@
       "path": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS14.png",
       "sha256": "271564a0645b386c3b631d39030859a31bab8c32fb9a081ec0481a0c78f8b05d"
     },
-    "raw_generated_bytes_preserved": true
+    "raw_generated_bytes_preserved": true,
+    "user_feedback": "发顶的位置不是头顶，特别是CGYS14，修正后几乎到了前额。",
+    "next_preview": "assets/art/style-trials/yoshino-crown-fix-v2/CGYS14.png"
   },
   {
     "resource": "CGYS15",
     "revision": "yoshino-crown-fix-v1",
     "integration_status": "preview_only",
-    "review_status": "awaiting_user_comparison",
+    "review_status": "needs_revision_forehead_convergence",
     "reference": "reference/original/images/cgys15/cgys15.png",
     "output": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS15.png",
     "generator": "built-in image_gen",
@@ -77,6 +79,8 @@
       "path": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS15.png",
       "sha256": "af327ad7124f323991b6956c952f44a173d51bd23d2346b88cdefeb850158efe"
     },
-    "raw_generated_bytes_preserved": true
+    "raw_generated_bytes_preserved": true,
+    "user_feedback": "发顶的位置不是头顶，特别是CGYS14，修正后几乎到了前额。",
+    "next_preview": "assets/art/style-trials/yoshino-crown-fix-v2/CGYS15.png"
   }
 ]
