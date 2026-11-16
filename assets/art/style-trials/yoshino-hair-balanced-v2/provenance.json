@@ -1,0 +1,57 @@
+[
+  {
+    "resource": "CGYS12",
+    "revision": "yoshino-hair-balanced-v2",
+    "integration_status": "preview_only",
+    "review_status": "pending_user_review",
+    "output": "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png",
+    "reference": "reference/original/images/cgys12/cgys12.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e330-7a42-7b42-8ad2-2c24a3eae09e/exec-6e2ab022-bbd7-4888-9753-e92ea4d59cee.png",
+    "sha256": "c56b1db36e7073b931860446313db08ca0e097a8d7416ff0240b53f83c71decc",
+    "size": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alpha": true,
+    "opaque_bounds": [
+      284,
+      2,
+      1184,
+      1086
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target: first CGYS12 hair test; restore visible lustre and separated locks while retaining acting, clothing and framing",
+        "path": "assets/art/style-trials/yoshino-hair-balanced-v1/CGYS12.png",
+        "sha256": "616700db3e6e479332b8165b6f659f633eabef26c6cfb3c54b17f351b95d50c8"
+      }
+    ],
+    "prompt": "Use case: identity-preserve.\nAsset: CGYS12, Yusuke Yoshino, adult male, transparent visual-novel sprite.\nImage 1 is the exact EDIT TARGET: the first hair test. Its hair has become dull, blurry and pasted-on. Correct ONLY the hair rendering. Preserve the same recognizable swept short hairstyle and dark slate-blue base color.\n\nHAIR REVISION 2 — CLEAR STRUCTURE AND NATURAL LUSTRE:\nMake the large and medium locks individually readable through confident thin-to-thick contours, crisp selected overlap edges and deeper localized occlusion shadows. Distinguish crown, side hair and fringe as overlapping volumes. Keep natural continuous roots and an asymmetrical flow around the skull. Fine tapered strand accents should clarify selected edges and interior transitions; retain a moderate amount of precise detail.\nRestore healthy, clearly visible hair shine. Hair is a lustrous material, not matte cloth. Use a coherent broad curved sheen following the head and lock curvature, nuanced blue reflections, and a few narrower clean bright accents within that broad sheen. Give highlights enough contrast against the midtones to read at game display size. Retain deep blue-black recesses between overlapping locks. Use both controlled sharper accents and softer falloff; do not soften every edge equally.\nKeep smooth gradients WITHIN each lock while preserving the separation BETWEEN locks. No gray haze, muddy smearing, blurry airbrushing across the whole head, flat pasted-on masses, or low-detail plastic panels. Also avoid a return to dense parallel white streaks, metallic bands, repetitive comb teeth or hair made entirely of thin shiny wires. The goal is precise layered anime hair with natural lustre, depth and selective fine detail.\nSoft neutral reusable-sprite illumination; do not introduce hard side lighting or a dramatic rim light.\n\nLOCK EVERYTHING ELSE:\nThe face, apparent age, jaw, nose, ears, BOTH OPEN blue eyes, eyebrows, gaze and calm closed mouth stay as supplied. Same head angle, silhouette, body proportions, crossed arms and hands.\nKeep the light blue-gray work jacket, collar, black undershirt, chest flap pockets, gold-toned buttons, left-sleeve zipper pocket, seams, existing fabric shading and all clothing details as supplied. No clothes repaint or expression change.\nSame 1448x1086 canvas, placement, source scale and crop, complete currently visible hair and body. Genuine transparent RGBA PNG, clean antialiased edges, no painted background/checkerboard, floating specks, colored fringe, haze, external shadow, text, UI or watermark.\n\n中文：修正第一版头发过哑、发糊、像贴上去的问题。恢复清楚的大中发束边界和前后遮挡，局部叠压阴影要明确；发束内部渐变柔和，但不同发束之间不能糊成一片。头发需要健康、可见的光泽：顺着头骨和发束曲率的连贯宽高光，少量较清楚的亮部点缀，亮部、中间色、暗部层次分明，保留适量精细发丝。不是继续压暗、去光泽，也不是恢复成密集油亮白条。仅调整头发，保持睁眼、原脸型、抱臂、工作服与构图。",
+    "prompt_file": "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.prompt.txt",
+    "prompt_sha256": "b10c4c484843dba68698031c7e4a03d148dbe3af8019d996e24fc012e810cd34",
+    "runtime_output": "assets/art/april19-21/CGYS12.png",
+    "runtime_sha256": "750f2ee08c54d95cc53c29f296b491097a89a6a18ed6da09d12283e61b669f1c",
+    "raw_generated_bytes_preserved": true,
+    "retained_comparison_versions": [
+      {
+        "path": "art-review/images/before-hair-test/CGYS12.png",
+        "sha256": "750f2ee08c54d95cc53c29f296b491097a89a6a18ed6da09d12283e61b669f1c",
+        "purpose": "User-requested before/after comparison; frozen pre-test remake, not an automatic generation reference"
+      },
+      {
+        "path": "assets/art/style-trials/yoshino-hair-balanced-v1/CGYS12.png",
+        "sha256": "616700db3e6e479332b8165b6f659f633eabef26c6cfb3c54b17f351b95d50c8",
+        "purpose": "Retained v1 for direct user comparison"
+      }
+    ],
+    "user_feedback_addressed": "First test lacks necessary hair shine and layering and looks blurry/pasted-on.",
+    "checks": {
+      "acting": "Open eyes, calm mouth, crossed arms and workwear visually retained",
+      "hair": "More visible sheen, darker overlap recesses and clearer lock boundaries than v1; pending user judgment",
+      "alpha": "RGBA with transparent and opaque pixels",
+      "scope": "CGYS12 hair test only; runtime PNG unchanged"
+    }
+  }
+]

@@ -10298,7 +10298,7 @@ window.ART_REVIEW_DATA = {
         },
         {
           "id": "before-hair-test",
-          "name": "上一次重绘",
+          "name": "优化前重绘",
           "number": 1,
           "images": {
             "CGYS12": {
@@ -10330,16 +10330,12 @@ window.ART_REVIEW_DATA = {
           }
         },
         {
-          "id": "latest",
-          "name": "最新重绘",
+          "id": "hair-test-v1",
+          "name": "优化测试1 · 偏哑光",
           "number": 2,
-          "status": "CGYS12 hair test preview; not integrated into game",
-          "imageNames": {
-            "CGYS12": "本次头发优化"
-          },
           "images": {
             "CGYS12": {
-              "src": "images/latest/CGYS12.png",
+              "src": "images/hair-test-v1/CGYS12.png",
               "width": 1448,
               "height": 1086,
               "bounds": [
@@ -10350,6 +10346,43 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "616700db3e6e479332b8165b6f659f633eabef26c6cfb3c54b17f351b95d50c8",
               "source": "assets/art/style-trials/yoshino-hair-balanced-v1/CGYS12.png"
+            },
+            "CGYS10": null,
+            "CGYS10H": null,
+            "CGYS11": null,
+            "CGYS11H": null,
+            "CGYS12H": null,
+            "CGYS13H": null,
+            "CGYS14": null,
+            "CGYS15": null,
+            "CGYS15H": null,
+            "CGYS16": null,
+            "CGYS16H": null,
+            "CGYS17H": null,
+            "CGYS18H": null
+          }
+        },
+        {
+          "id": "latest",
+          "name": "最新重绘",
+          "number": 3,
+          "status": "CGYS12 hair test v2 preview; not integrated into game",
+          "imageNames": {
+            "CGYS12": "优化测试2 · 光泽与层次"
+          },
+          "images": {
+            "CGYS12": {
+              "src": "images/latest/CGYS12.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                284,
+                2,
+                1184,
+                1086
+              ],
+              "sha256": "c56b1db36e7073b931860446313db08ca0e097a8d7416ff0240b53f83c71decc",
+              "source": "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png"
             },
             "CGYS10": {
               "src": "images/latest/CGYS10.png",

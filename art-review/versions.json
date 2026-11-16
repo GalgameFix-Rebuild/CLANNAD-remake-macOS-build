@@ -156,7 +156,7 @@
         {
           "id": "before-hair-test",
           "number": 1,
-          "name": "上一次重绘",
+          "name": "优化前重绘",
           "resources": [
             "CGYS12"
           ],
@@ -168,19 +168,33 @@
           }
         },
         {
-          "id": "latest",
+          "id": "hair-test-v1",
           "number": 2,
-          "name": "最新重绘",
-          "sourceField": "output",
-          "status": "CGYS12 hair test preview; not integrated into game",
+          "name": "优化测试1 · 偏哑光",
+          "resources": [
+            "CGYS12"
+          ],
           "overrides": {
             "CGYS12": {
               "source": "assets/art/style-trials/yoshino-hair-balanced-v1/CGYS12.png",
               "sha256": "616700db3e6e479332b8165b6f659f633eabef26c6cfb3c54b17f351b95d50c8"
             }
+          }
+        },
+        {
+          "id": "latest",
+          "number": 3,
+          "name": "最新重绘",
+          "sourceField": "output",
+          "status": "CGYS12 hair test v2 preview; not integrated into game",
+          "overrides": {
+            "CGYS12": {
+              "source": "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png",
+              "sha256": "c56b1db36e7073b931860446313db08ca0e097a8d7416ff0240b53f83c71decc"
+            }
           },
           "imageNames": {
-            "CGYS12": "本次头发优化"
+            "CGYS12": "优化测试2 · 光泽与层次"
           }
         }
       ]

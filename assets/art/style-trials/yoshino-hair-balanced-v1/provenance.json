@@ -3,7 +3,7 @@
     "resource": "CGYS12",
     "revision": "yoshino-hair-balanced-v1",
     "integration_status": "preview_only",
-    "review_status": "pending_user_review",
+    "review_status": "needs_revision",
     "output": "assets/art/style-trials/yoshino-hair-balanced-v1/CGYS12.png",
     "reference": "reference/original/images/cgys12/cgys12.png",
     "generator": "built-in image_gen",
@@ -50,6 +50,8 @@
       "path": "art-review/images/before-hair-test/CGYS12.png",
       "sha256": "750f2ee08c54d95cc53c29f296b491097a89a6a18ed6da09d12283e61b669f1c",
       "purpose": "User-requested before/after comparison; frozen pre-test remake, not an automatic generation reference"
-    }
+    },
+    "user_feedback": "头发缺少必要的光泽与层次，像糊上去的。",
+    "next_preview": "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png"
   }
 ]
