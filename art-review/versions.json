@@ -144,7 +144,12 @@
       "fullName": "芳野祐介",
       "firstSprite": "CGYS12",
       "labels": {
-        "CGYS12": "头发优化测试 · 睁眼抱臂"
+        "CGYS12": "平静 · 睁眼",
+        "CGYS10": "严肃 · 睁眼",
+        "CGYS11": "沉静 · 闭眼",
+        "CGYS14": "微笑 · 闭眼",
+        "CGYS15": "担忧 · 睁眼",
+        "CGYS16": "说话 · 闭眼"
       },
       "versions": [
         {
@@ -158,12 +163,37 @@
           "number": 1,
           "name": "优化前重绘",
           "resources": [
-            "CGYS12"
+            "CGYS12",
+            "CGYS10",
+            "CGYS11",
+            "CGYS14",
+            "CGYS15",
+            "CGYS16"
           ],
           "overrides": {
             "CGYS12": {
               "source": "art-review/images/before-hair-test/CGYS12.png",
               "sha256": "750f2ee08c54d95cc53c29f296b491097a89a6a18ed6da09d12283e61b669f1c"
+            },
+            "CGYS10": {
+              "source": "art-review/images/before-hair-test/CGYS10.png",
+              "sha256": "7490367433c80b58f0dd3a2a81d053bd6468cc39256a530d850883cba9ef7d32"
+            },
+            "CGYS11": {
+              "source": "art-review/images/before-hair-test/CGYS11.png",
+              "sha256": "f79f34403033c6f4188cac3a84af95cc706b36142e4702711fd314c182269775"
+            },
+            "CGYS14": {
+              "source": "art-review/images/before-hair-test/CGYS14.png",
+              "sha256": "ea67161c59b21a735b64599ea7bde14686ec043ea0c117d17918cef8f85ad09a"
+            },
+            "CGYS15": {
+              "source": "art-review/images/before-hair-test/CGYS15.png",
+              "sha256": "e8f5d5a754ad775d081ec181649e3ada812065a91f815299b840bea6b832b17e"
+            },
+            "CGYS16": {
+              "source": "art-review/images/before-hair-test/CGYS16.png",
+              "sha256": "f2d2d6de5d77af86a0c46c6d7d781c4f370d2e5adbbc4ecadf96edb0d26ad214"
             }
           }
         },
@@ -182,19 +212,63 @@
           }
         },
         {
-          "id": "latest",
+          "id": "before-crown-fix",
           "number": 3,
+          "name": "发顶修正前",
+          "resources": [
+            "CGYS14",
+            "CGYS15"
+          ],
+          "overrides": {
+            "CGYS14": {
+              "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS14.png",
+              "sha256": "271564a0645b386c3b631d39030859a31bab8c32fb9a081ec0481a0c78f8b05d"
+            },
+            "CGYS15": {
+              "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS15.png",
+              "sha256": "af327ad7124f323991b6956c952f44a173d51bd23d2346b88cdefeb850158efe"
+            }
+          }
+        },
+        {
+          "id": "latest",
+          "number": 4,
           "name": "最新重绘",
           "sourceField": "output",
-          "status": "CGYS12 hair test v2 preview; not integrated into game",
+          "status": "Review previews only; game replacement deferred by user",
           "overrides": {
             "CGYS12": {
               "source": "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png",
               "sha256": "c56b1db36e7073b931860446313db08ca0e097a8d7416ff0240b53f83c71decc"
+            },
+            "CGYS10": {
+              "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS10.png",
+              "sha256": "69ebfbd9e338a4d34f77937b35fef7ae6d0758824cfee53909591750cc850b64"
+            },
+            "CGYS11": {
+              "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS11.png",
+              "sha256": "41797b7290515881146742748e660e0397b3bc8a675186ccd39a5104a26b282d"
+            },
+            "CGYS14": {
+              "source": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS14.png",
+              "sha256": "b1d30a71b83f73ca6dc3b60e6c04e7f75d60f60cf96185a3f2499b4fcb782deb"
+            },
+            "CGYS15": {
+              "source": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS15.png",
+              "sha256": "e789ae63b0403aa3e0ef6c1119a7514e576714fb0f4684f4e69faf2f74fa4d7a"
+            },
+            "CGYS16": {
+              "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS16.png",
+              "sha256": "90c1b8401ffef4b65cb8d032b74f14f7eba60795e8cc1f5a789e04ea81d9ade3"
             }
           },
           "imageNames": {
-            "CGYS12": "优化测试2 · 光泽与层次"
+            "CGYS12": "光泽与发束优化",
+            "CGYS10": "光泽与发束优化",
+            "CGYS11": "光泽与发束优化",
+            "CGYS14": "发顶结构修正测试",
+            "CGYS15": "发顶结构修正测试",
+            "CGYS16": "光泽与发束优化"
           }
         }
       ]

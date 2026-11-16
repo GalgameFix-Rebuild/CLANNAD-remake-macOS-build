@@ -10051,11 +10051,11 @@ window.ART_REVIEW_DATA = {
       "variants": [
         {
           "id": "CGYS12",
-          "label": "头发优化测试 · 睁眼抱臂"
+          "label": "平静 · 睁眼"
         },
         {
           "id": "CGYS10",
-          "label": ""
+          "label": "严肃 · 睁眼"
         },
         {
           "id": "CGYS10H",
@@ -10063,7 +10063,7 @@ window.ART_REVIEW_DATA = {
         },
         {
           "id": "CGYS11",
-          "label": ""
+          "label": "沉静 · 闭眼"
         },
         {
           "id": "CGYS11H",
@@ -10079,11 +10079,11 @@ window.ART_REVIEW_DATA = {
         },
         {
           "id": "CGYS14",
-          "label": ""
+          "label": "微笑 · 闭眼"
         },
         {
           "id": "CGYS15",
-          "label": ""
+          "label": "担忧 · 睁眼"
         },
         {
           "id": "CGYS15H",
@@ -10091,7 +10091,7 @@ window.ART_REVIEW_DATA = {
         },
         {
           "id": "CGYS16",
-          "label": ""
+          "label": "说话 · 闭眼"
         },
         {
           "id": "CGYS16H",
@@ -10314,16 +10314,76 @@ window.ART_REVIEW_DATA = {
               "sha256": "750f2ee08c54d95cc53c29f296b491097a89a6a18ed6da09d12283e61b669f1c",
               "source": "art-review/images/before-hair-test/CGYS12.png"
             },
-            "CGYS10": null,
+            "CGYS10": {
+              "src": "images/before-hair-test/CGYS10.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                280,
+                0,
+                1214,
+                1086
+              ],
+              "sha256": "7490367433c80b58f0dd3a2a81d053bd6468cc39256a530d850883cba9ef7d32",
+              "source": "art-review/images/before-hair-test/CGYS10.png"
+            },
             "CGYS10H": null,
-            "CGYS11": null,
+            "CGYS11": {
+              "src": "images/before-hair-test/CGYS11.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                282,
+                0,
+                1227,
+                1086
+              ],
+              "sha256": "f79f34403033c6f4188cac3a84af95cc706b36142e4702711fd314c182269775",
+              "source": "art-review/images/before-hair-test/CGYS11.png"
+            },
             "CGYS11H": null,
             "CGYS12H": null,
             "CGYS13H": null,
-            "CGYS14": null,
-            "CGYS15": null,
+            "CGYS14": {
+              "src": "images/before-hair-test/CGYS14.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                285,
+                3,
+                1183,
+                1086
+              ],
+              "sha256": "ea67161c59b21a735b64599ea7bde14686ec043ea0c117d17918cef8f85ad09a",
+              "source": "art-review/images/before-hair-test/CGYS14.png"
+            },
+            "CGYS15": {
+              "src": "images/before-hair-test/CGYS15.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                300,
+                4,
+                1184,
+                1086
+              ],
+              "sha256": "e8f5d5a754ad775d081ec181649e3ada812065a91f815299b840bea6b832b17e",
+              "source": "art-review/images/before-hair-test/CGYS15.png"
+            },
             "CGYS15H": null,
-            "CGYS16": null,
+            "CGYS16": {
+              "src": "images/before-hair-test/CGYS16.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                299,
+                3,
+                1177,
+                1086
+              ],
+              "sha256": "f2d2d6de5d77af86a0c46c6d7d781c4f370d2e5adbbc4ecadf96edb0d26ad214",
+              "source": "art-review/images/before-hair-test/CGYS16.png"
+            },
             "CGYS16H": null,
             "CGYS17H": null,
             "CGYS18H": null
@@ -10363,12 +10423,62 @@ window.ART_REVIEW_DATA = {
           }
         },
         {
+          "id": "before-crown-fix",
+          "name": "发顶修正前",
+          "number": 3,
+          "images": {
+            "CGYS12": null,
+            "CGYS10": null,
+            "CGYS10H": null,
+            "CGYS11": null,
+            "CGYS11H": null,
+            "CGYS12H": null,
+            "CGYS13H": null,
+            "CGYS14": {
+              "src": "images/before-crown-fix/CGYS14.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                281,
+                3,
+                1184,
+                1086
+              ],
+              "sha256": "271564a0645b386c3b631d39030859a31bab8c32fb9a081ec0481a0c78f8b05d",
+              "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS14.png"
+            },
+            "CGYS15": {
+              "src": "images/before-crown-fix/CGYS15.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                298,
+                2,
+                1185,
+                1086
+              ],
+              "sha256": "af327ad7124f323991b6956c952f44a173d51bd23d2346b88cdefeb850158efe",
+              "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS15.png"
+            },
+            "CGYS15H": null,
+            "CGYS16": null,
+            "CGYS16H": null,
+            "CGYS17H": null,
+            "CGYS18H": null
+          }
+        },
+        {
           "id": "latest",
           "name": "最新重绘",
-          "number": 3,
-          "status": "CGYS12 hair test v2 preview; not integrated into game",
+          "number": 4,
+          "status": "Review previews only; game replacement deferred by user",
           "imageNames": {
-            "CGYS12": "优化测试2 · 光泽与层次"
+            "CGYS12": "光泽与发束优化",
+            "CGYS10": "光泽与发束优化",
+            "CGYS11": "光泽与发束优化",
+            "CGYS14": "发顶结构修正测试",
+            "CGYS15": "发顶结构修正测试",
+            "CGYS16": "光泽与发束优化"
           },
           "images": {
             "CGYS12": {
@@ -10386,16 +10496,16 @@ window.ART_REVIEW_DATA = {
             },
             "CGYS10": {
               "src": "images/latest/CGYS10.png",
-              "width": 1448,
-              "height": 1086,
+              "width": 1447,
+              "height": 1087,
               "bounds": [
-                280,
+                279,
                 0,
-                1214,
-                1086
+                1215,
+                1087
               ],
-              "sha256": "7490367433c80b58f0dd3a2a81d053bd6468cc39256a530d850883cba9ef7d32",
-              "source": "assets/art/april19-21/CGYS10.png"
+              "sha256": "69ebfbd9e338a4d34f77937b35fef7ae6d0758824cfee53909591750cc850b64",
+              "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS10.png"
             },
             "CGYS10H": {
               "src": "images/latest/CGYS10H.png",
@@ -10417,11 +10527,11 @@ window.ART_REVIEW_DATA = {
               "bounds": [
                 282,
                 0,
-                1227,
+                1225,
                 1086
               ],
-              "sha256": "f79f34403033c6f4188cac3a84af95cc706b36142e4702711fd314c182269775",
-              "source": "assets/art/april19-21/CGYS11.png"
+              "sha256": "41797b7290515881146742748e660e0397b3bc8a675186ccd39a5104a26b282d",
+              "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS11.png"
             },
             "CGYS11H": {
               "src": "images/latest/CGYS11H.png",
@@ -10467,26 +10577,26 @@ window.ART_REVIEW_DATA = {
               "width": 1448,
               "height": 1086,
               "bounds": [
-                285,
-                3,
-                1183,
+                281,
+                0,
+                1184,
                 1086
               ],
-              "sha256": "ea67161c59b21a735b64599ea7bde14686ec043ea0c117d17918cef8f85ad09a",
-              "source": "assets/art/april19-21/CGYS14.png"
+              "sha256": "b1d30a71b83f73ca6dc3b60e6c04e7f75d60f60cf96185a3f2499b4fcb782deb",
+              "source": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS14.png"
             },
             "CGYS15": {
               "src": "images/latest/CGYS15.png",
               "width": 1448,
               "height": 1086,
               "bounds": [
-                300,
-                4,
+                297,
+                0,
                 1184,
                 1086
               ],
-              "sha256": "e8f5d5a754ad775d081ec181649e3ada812065a91f815299b840bea6b832b17e",
-              "source": "assets/art/april19-21/CGYS15.png"
+              "sha256": "e789ae63b0403aa3e0ef6c1119a7514e576714fb0f4684f4e69faf2f74fa4d7a",
+              "source": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS15.png"
             },
             "CGYS15H": {
               "src": "images/latest/CGYS15H.png",
@@ -10506,13 +10616,13 @@ window.ART_REVIEW_DATA = {
               "width": 1448,
               "height": 1086,
               "bounds": [
-                299,
-                3,
-                1177,
+                300,
+                0,
+                1178,
                 1086
               ],
-              "sha256": "f2d2d6de5d77af86a0c46c6d7d781c4f370d2e5adbbc4ecadf96edb0d26ad214",
-              "source": "assets/art/april19-21/CGYS16.png"
+              "sha256": "90c1b8401ffef4b65cb8d032b74f14f7eba60795e8cc1f5a789e04ea81d9ade3",
+              "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS16.png"
             },
             "CGYS16H": {
               "src": "images/latest/CGYS16H.png",

@@ -1,0 +1,21 @@
+Use case: identity-preserve / targeted hair rendering.
+Character: Yusuke Yoshino (芳野祐介), adult male, CLANNAD remake.
+Image 1 is the EXACT EDIT TARGET for this resource. It locks face, acting, costume, pose, scale and composition.
+Image 2 is the user-selected CGYS12 second hair test. Use Image 2 ONLY for the approved HAIR DRAWING FINISH: coherent large/medium locks, clear overlapping depth, visible natural lustre and selected fine accents. Do not copy Image 2's facial expression, eye openness, gaze, mouth, head angle, pose or clothing onto Image 1.
+
+REQUEST — CHANGE ONLY IMAGE 1'S HAIR:
+Apply the same design balance as Image 2 to this exact variant's own hair. Coherent swept short dark slate-blue/blue-black hair, natural roots and flow around the skull, clear crown/side/fringe overlap. Keep Image 1's recognizable silhouette, fringe coverage, length, part position and head angle.
+Make large and medium locks readable through confident variable-weight contours, selected crisp overlap edges and darker localized occlusion shadows. Retain a moderate amount of precise tapered fine strands. Preserve distinct locks instead of smearing the entire head or replacing it with flat blobs.
+Match Image 2's healthy visible lustre: a coherent broad curved blue sheen following head and lock curvature, a few clean brighter accents, clear highlight/midtone/shadow separation, deeper blue-black recesses. Smooth gradients inside locks, clear separation between locks. Do not make matte, gray-hazy, dull or blurry hair; also avoid dense parallel white scratches, metallic bands, repetitive comb teeth or a mass of identical shiny wires.
+Soft neutral reusable-sprite illumination. No new dramatic rim light, colored lighting or hard window-side illumination.
+
+LOCK ALL NON-HAIR CONTENT TO IMAGE 1:
+Exact adult male face shape, age, blue eyes when visible, eye size/openness, gaze, eyebrows, nose, jaw, ears, skin and mouth. Do not beautify the face again or standardize expressions.
+Exact crossed arms, hands, body proportions, head/body angle and framing. Preserve the light blue-gray work jacket, upright folded collar, black crew-neck undershirt, chest flap pockets with gold-toned buttons, left-sleeve zip pocket and zipper pull, seams, cuffs and existing fabric shading. Do not repaint clothes or change folds, pose or props.
+
+OUTPUT:
+Same 1448x1086 canvas, character scale, placement and crop as Image 1, with all currently visible hair and body preserved. One isolated character on genuine transparent RGBA PNG. Clean antialiased alpha, no painted backdrop/checkerboard, specks, colored matte fringe, external shadow, haze, text, UI or watermark.
+中文：以图1为本张唯一的人物、表情、动作和服装依据；图2仅采用用户选择的头发设计，即清楚的大中发束、叠压层次、必要光泽与适量精细发丝。只调整头发，不能把图2的睁眼表情复制给闭眼差分。不要再次过度哑光和模糊，也不要恢复成密集油亮亮条。保持图1的五官、嘴形、双臂交抱、工作服细节与构图。
+
+RESOURCE: CGYS10
+EXACT ACTING LOCK FOR IMAGE 1: BOTH eyes OPEN, serious composed expression, slightly stern eyebrows and a tiny nearly horizontal CLOSED mouth. Preserve the exact gaze and brow angles; do not copy the reference's calmer mouth or softer expression.

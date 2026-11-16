@@ -1,0 +1,366 @@
+[
+  {
+    "resource": "CGYS10",
+    "reference": "reference/original/images/cgys10/cgys10.png",
+    "references": [
+      "assets/art/april19-21/CGYS10.png",
+      "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target; preserve this variant acting, pose and clothing",
+        "path_at_generation": "assets/art/april19-21/CGYS10.png",
+        "sha256": "7490367433c80b58f0dd3a2a81d053bd6468cc39256a530d850883cba9ef7d32",
+        "retained_copy": "art-review/images/before-hair-test/CGYS10.png"
+      },
+      {
+        "role": "user-selected hair design reference only; never transfer face/expression or clothes",
+        "path": "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png",
+        "sha256": "c56b1db36e7073b931860446313db08ca0e097a8d7416ff0240b53f83c71decc"
+      }
+    ],
+    "prompt": "Use case: identity-preserve / targeted hair rendering.\nCharacter: Yusuke Yoshino (芳野祐介), adult male, CLANNAD remake.\nImage 1 is the EXACT EDIT TARGET for this resource. It locks face, acting, costume, pose, scale and composition.\nImage 2 is the user-selected CGYS12 second hair test. Use Image 2 ONLY for the approved HAIR DRAWING FINISH: coherent large/medium locks, clear overlapping depth, visible natural lustre and selected fine accents. Do not copy Image 2's facial expression, eye openness, gaze, mouth, head angle, pose or clothing onto Image 1.\n\nREQUEST — CHANGE ONLY IMAGE 1'S HAIR:\nApply the same design balance as Image 2 to this exact variant's own hair. Coherent swept short dark slate-blue/blue-black hair, natural roots and flow around the skull, clear crown/side/fringe overlap. Keep Image 1's recognizable silhouette, fringe coverage, length, part position and head angle.\nMake large and medium locks readable through confident variable-weight contours, selected crisp overlap edges and darker localized occlusion shadows. Retain a moderate amount of precise tapered fine strands. Preserve distinct locks instead of smearing the entire head or replacing it with flat blobs.\nMatch Image 2's healthy visible lustre: a coherent broad curved blue sheen following head and lock curvature, a few clean brighter accents, clear highlight/midtone/shadow separation, deeper blue-black recesses. Smooth gradients inside locks, clear separation between locks. Do not make matte, gray-hazy, dull or blurry hair; also avoid dense parallel white scratches, metallic bands, repetitive comb teeth or a mass of identical shiny wires.\nSoft neutral reusable-sprite illumination. No new dramatic rim light, colored lighting or hard window-side illumination.\n\nLOCK ALL NON-HAIR CONTENT TO IMAGE 1:\nExact adult male face shape, age, blue eyes when visible, eye size/openness, gaze, eyebrows, nose, jaw, ears, skin and mouth. Do not beautify the face again or standardize expressions.\nExact crossed arms, hands, body proportions, head/body angle and framing. Preserve the light blue-gray work jacket, upright folded collar, black crew-neck undershirt, chest flap pockets with gold-toned buttons, left-sleeve zip pocket and zipper pull, seams, cuffs and existing fabric shading. Do not repaint clothes or change folds, pose or props.\n\nOUTPUT:\nSame 1448x1086 canvas, character scale, placement and crop as Image 1, with all currently visible hair and body preserved. One isolated character on genuine transparent RGBA PNG. Clean antialiased alpha, no painted backdrop/checkerboard, specks, colored matte fringe, external shadow, haze, text, UI or watermark.\n中文：以图1为本张唯一的人物、表情、动作和服装依据；图2仅采用用户选择的头发设计，即清楚的大中发束、叠压层次、必要光泽与适量精细发丝。只调整头发，不能把图2的睁眼表情复制给闭眼差分。不要再次过度哑光和模糊，也不要恢复成密集油亮亮条。保持图1的五官、嘴形、双臂交抱、工作服细节与构图。\n\nRESOURCE: CGYS10\nEXACT ACTING LOCK FOR IMAGE 1: BOTH eyes OPEN, serious composed expression, slightly stern eyebrows and a tiny nearly horizontal CLOSED mouth. Preserve the exact gaze and brow angles; do not copy the reference's calmer mouth or softer expression.",
+    "alpha": true,
+    "output": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS10.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e330-7a42-7b42-8ad2-2c24a3eae09e/exec-011a9515-d3e8-45ef-9388-20fecda2fb5a.png",
+    "size": [
+      1447,
+      1087
+    ],
+    "sha256": "69ebfbd9e338a4d34f77937b35fef7ae6d0758824cfee53909591750cc850b64",
+    "mode": "RGBA",
+    "source_opaque_bounds": [
+      245,
+      0,
+      1096,
+      960
+    ],
+    "opaque_bounds": [
+      279,
+      0,
+      1215,
+      1087
+    ],
+    "prompt_file": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS10.prompt.txt",
+    "prompt_sha256": "6c4276725e307096ee7b968b88215ac23115f1181a3702f5fc20cbbe9afaa19d",
+    "generation_reference": "assets/art/april19-21/CGYS10.png",
+    "generation_reference_sha256": "7490367433c80b58f0dd3a2a81d053bd6468cc39256a530d850883cba9ef7d32",
+    "selected_generated_copy": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS10.png",
+    "previous_sha256": "7490367433c80b58f0dd3a2a81d053bd6468cc39256a530d850883cba9ef7d32",
+    "revision": "yoshino-hair-batch-v1",
+    "generation_provenance": "assets/art/style-trials/yoshino-hair-batch-v1/provenance.json",
+    "integration_status": "preview_only",
+    "review_status": "awaiting_user_comparison",
+    "retained_previous_remake": {
+      "path": "art-review/images/before-hair-test/CGYS10.png",
+      "sha256": "7490367433c80b58f0dd3a2a81d053bd6468cc39256a530d850883cba9ef7d32"
+    },
+    "raw_generated_bytes_preserved": true,
+    "runtime_output": "assets/art/april19-21/CGYS10.png",
+    "runtime_sha256": "7490367433c80b58f0dd3a2a81d053bd6468cc39256a530d850883cba9ef7d32"
+  },
+  {
+    "resource": "CGYS11",
+    "reference": "reference/original/images/cgys11/cgys11.png",
+    "references": [
+      "assets/art/april19-21/CGYS11.png",
+      "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target; preserve this variant acting, pose and clothing",
+        "path_at_generation": "assets/art/april19-21/CGYS11.png",
+        "sha256": "f79f34403033c6f4188cac3a84af95cc706b36142e4702711fd314c182269775",
+        "retained_copy": "art-review/images/before-hair-test/CGYS11.png"
+      },
+      {
+        "role": "user-selected hair design reference only; never transfer face/expression or clothes",
+        "path": "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png",
+        "sha256": "c56b1db36e7073b931860446313db08ca0e097a8d7416ff0240b53f83c71decc"
+      }
+    ],
+    "prompt": "Use case: identity-preserve / targeted hair rendering.\nCharacter: Yusuke Yoshino (芳野祐介), adult male, CLANNAD remake.\nImage 1 is the EXACT EDIT TARGET for this resource. It locks face, acting, costume, pose, scale and composition.\nImage 2 is the user-selected CGYS12 second hair test. Use Image 2 ONLY for the approved HAIR DRAWING FINISH: coherent large/medium locks, clear overlapping depth, visible natural lustre and selected fine accents. Do not copy Image 2's facial expression, eye openness, gaze, mouth, head angle, pose or clothing onto Image 1.\n\nREQUEST — CHANGE ONLY IMAGE 1'S HAIR:\nApply the same design balance as Image 2 to this exact variant's own hair. Coherent swept short dark slate-blue/blue-black hair, natural roots and flow around the skull, clear crown/side/fringe overlap. Keep Image 1's recognizable silhouette, fringe coverage, length, part position and head angle.\nMake large and medium locks readable through confident variable-weight contours, selected crisp overlap edges and darker localized occlusion shadows. Retain a moderate amount of precise tapered fine strands. Preserve distinct locks instead of smearing the entire head or replacing it with flat blobs.\nMatch Image 2's healthy visible lustre: a coherent broad curved blue sheen following head and lock curvature, a few clean brighter accents, clear highlight/midtone/shadow separation, deeper blue-black recesses. Smooth gradients inside locks, clear separation between locks. Do not make matte, gray-hazy, dull or blurry hair; also avoid dense parallel white scratches, metallic bands, repetitive comb teeth or a mass of identical shiny wires.\nSoft neutral reusable-sprite illumination. No new dramatic rim light, colored lighting or hard window-side illumination.\n\nLOCK ALL NON-HAIR CONTENT TO IMAGE 1:\nExact adult male face shape, age, blue eyes when visible, eye size/openness, gaze, eyebrows, nose, jaw, ears, skin and mouth. Do not beautify the face again or standardize expressions.\nExact crossed arms, hands, body proportions, head/body angle and framing. Preserve the light blue-gray work jacket, upright folded collar, black crew-neck undershirt, chest flap pockets with gold-toned buttons, left-sleeve zip pocket and zipper pull, seams, cuffs and existing fabric shading. Do not repaint clothes or change folds, pose or props.\n\nOUTPUT:\nSame 1448x1086 canvas, character scale, placement and crop as Image 1, with all currently visible hair and body preserved. One isolated character on genuine transparent RGBA PNG. Clean antialiased alpha, no painted backdrop/checkerboard, specks, colored matte fringe, external shadow, haze, text, UI or watermark.\n中文：以图1为本张唯一的人物、表情、动作和服装依据；图2仅采用用户选择的头发设计，即清楚的大中发束、叠压层次、必要光泽与适量精细发丝。只调整头发，不能把图2的睁眼表情复制给闭眼差分。不要再次过度哑光和模糊，也不要恢复成密集油亮亮条。保持图1的五官、嘴形、双臂交抱、工作服细节与构图。\n\nRESOURCE: CGYS11\nEXACT ACTING LOCK FOR IMAGE 1: BOTH eyes fully CLOSED with their existing gently downward eyelid lines, reserved neutral expression, small CLOSED nearly horizontal mouth. Keep the original eyebrow angles. DO NOT OPEN THE EYES or turn this into a smile.",
+    "alpha": true,
+    "output": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS11.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e330-7a42-7b42-8ad2-2c24a3eae09e/exec-b998f8d2-4aee-4c98-9a15-1ae5c85d7dcc.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "41797b7290515881146742748e660e0397b3bc8a675186ccd39a5104a26b282d",
+    "mode": "RGBA",
+    "source_opaque_bounds": [
+      245,
+      0,
+      1096,
+      960
+    ],
+    "opaque_bounds": [
+      282,
+      0,
+      1225,
+      1086
+    ],
+    "prompt_file": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS11.prompt.txt",
+    "prompt_sha256": "60e678e72282150f9f93982b268eb28a35ca95751177a381409829d6303ef285",
+    "generation_reference": "assets/art/april19-21/CGYS11.png",
+    "generation_reference_sha256": "f79f34403033c6f4188cac3a84af95cc706b36142e4702711fd314c182269775",
+    "selected_generated_copy": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS11.png",
+    "previous_sha256": "f79f34403033c6f4188cac3a84af95cc706b36142e4702711fd314c182269775",
+    "revision": "yoshino-hair-batch-v1",
+    "generation_provenance": "assets/art/style-trials/yoshino-hair-batch-v1/provenance.json",
+    "integration_status": "preview_only",
+    "review_status": "awaiting_user_comparison",
+    "retained_previous_remake": {
+      "path": "art-review/images/before-hair-test/CGYS11.png",
+      "sha256": "f79f34403033c6f4188cac3a84af95cc706b36142e4702711fd314c182269775"
+    },
+    "raw_generated_bytes_preserved": true,
+    "runtime_output": "assets/art/april19-21/CGYS11.png",
+    "runtime_sha256": "f79f34403033c6f4188cac3a84af95cc706b36142e4702711fd314c182269775"
+  },
+  {
+    "resource": "CGYS12",
+    "reference": "reference/original/images/cgys12/cgys12.png",
+    "references": [
+      "assets/art/style-trials/yoshino-hair-balanced-v1/CGYS12.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target: first CGYS12 hair test; restore visible lustre and separated locks while retaining acting, clothing and framing",
+        "path": "assets/art/style-trials/yoshino-hair-balanced-v1/CGYS12.png",
+        "sha256": "616700db3e6e479332b8165b6f659f633eabef26c6cfb3c54b17f351b95d50c8"
+      }
+    ],
+    "prompt": "Use case: identity-preserve.\nAsset: CGYS12, Yusuke Yoshino, adult male, transparent visual-novel sprite.\nImage 1 is the exact EDIT TARGET: the first hair test. Its hair has become dull, blurry and pasted-on. Correct ONLY the hair rendering. Preserve the same recognizable swept short hairstyle and dark slate-blue base color.\n\nHAIR REVISION 2 — CLEAR STRUCTURE AND NATURAL LUSTRE:\nMake the large and medium locks individually readable through confident thin-to-thick contours, crisp selected overlap edges and deeper localized occlusion shadows. Distinguish crown, side hair and fringe as overlapping volumes. Keep natural continuous roots and an asymmetrical flow around the skull. Fine tapered strand accents should clarify selected edges and interior transitions; retain a moderate amount of precise detail.\nRestore healthy, clearly visible hair shine. Hair is a lustrous material, not matte cloth. Use a coherent broad curved sheen following the head and lock curvature, nuanced blue reflections, and a few narrower clean bright accents within that broad sheen. Give highlights enough contrast against the midtones to read at game display size. Retain deep blue-black recesses between overlapping locks. Use both controlled sharper accents and softer falloff; do not soften every edge equally.\nKeep smooth gradients WITHIN each lock while preserving the separation BETWEEN locks. No gray haze, muddy smearing, blurry airbrushing across the whole head, flat pasted-on masses, or low-detail plastic panels. Also avoid a return to dense parallel white streaks, metallic bands, repetitive comb teeth or hair made entirely of thin shiny wires. The goal is precise layered anime hair with natural lustre, depth and selective fine detail.\nSoft neutral reusable-sprite illumination; do not introduce hard side lighting or a dramatic rim light.\n\nLOCK EVERYTHING ELSE:\nThe face, apparent age, jaw, nose, ears, BOTH OPEN blue eyes, eyebrows, gaze and calm closed mouth stay as supplied. Same head angle, silhouette, body proportions, crossed arms and hands.\nKeep the light blue-gray work jacket, collar, black undershirt, chest flap pockets, gold-toned buttons, left-sleeve zipper pocket, seams, existing fabric shading and all clothing details as supplied. No clothes repaint or expression change.\nSame 1448x1086 canvas, placement, source scale and crop, complete currently visible hair and body. Genuine transparent RGBA PNG, clean antialiased edges, no painted background/checkerboard, floating specks, colored fringe, haze, external shadow, text, UI or watermark.\n\n中文：修正第一版头发过哑、发糊、像贴上去的问题。恢复清楚的大中发束边界和前后遮挡，局部叠压阴影要明确；发束内部渐变柔和，但不同发束之间不能糊成一片。头发需要健康、可见的光泽：顺着头骨和发束曲率的连贯宽高光，少量较清楚的亮部点缀，亮部、中间色、暗部层次分明，保留适量精细发丝。不是继续压暗、去光泽，也不是恢复成密集油亮白条。仅调整头发，保持睁眼、原脸型、抱臂、工作服与构图。",
+    "alpha": true,
+    "output": "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e330-7a42-7b42-8ad2-2c24a3eae09e/exec-6e2ab022-bbd7-4888-9753-e92ea4d59cee.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "c56b1db36e7073b931860446313db08ca0e097a8d7416ff0240b53f83c71decc",
+    "mode": "RGBA",
+    "source_opaque_bounds": [
+      245,
+      0,
+      1096,
+      960
+    ],
+    "opaque_bounds": [
+      284,
+      2,
+      1184,
+      1086
+    ],
+    "prompt_file": "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.prompt.txt",
+    "prompt_sha256": "b10c4c484843dba68698031c7e4a03d148dbe3af8019d996e24fc012e810cd34",
+    "reused_existing_preview": true,
+    "generation_reference": "assets/art/style-trials/yoshino-hair-balanced-v1/CGYS12.png",
+    "generation_reference_sha256": "616700db3e6e479332b8165b6f659f633eabef26c6cfb3c54b17f351b95d50c8",
+    "selected_generated_copy": "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png",
+    "previous_sha256": "750f2ee08c54d95cc53c29f296b491097a89a6a18ed6da09d12283e61b669f1c",
+    "revision": "yoshino-hair-batch-v1",
+    "generation_provenance": "assets/art/style-trials/yoshino-hair-batch-v1/provenance.json",
+    "integration_status": "preview_only",
+    "review_status": "awaiting_user_comparison",
+    "retained_previous_remake": {
+      "path": "art-review/images/before-hair-test/CGYS12.png",
+      "sha256": "750f2ee08c54d95cc53c29f296b491097a89a6a18ed6da09d12283e61b669f1c"
+    },
+    "raw_generated_bytes_preserved": true,
+    "runtime_output": "assets/art/april19-21/CGYS12.png",
+    "runtime_sha256": "750f2ee08c54d95cc53c29f296b491097a89a6a18ed6da09d12283e61b669f1c"
+  },
+  {
+    "resource": "CGYS14",
+    "reference": "reference/original/images/cgys14/cgys14.png",
+    "references": [
+      "assets/art/april19-21/CGYS14.png",
+      "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target; preserve this variant acting, pose and clothing",
+        "path_at_generation": "assets/art/april19-21/CGYS14.png",
+        "sha256": "ea67161c59b21a735b64599ea7bde14686ec043ea0c117d17918cef8f85ad09a",
+        "retained_copy": "art-review/images/before-hair-test/CGYS14.png"
+      },
+      {
+        "role": "user-selected hair design reference only; never transfer face/expression or clothes",
+        "path": "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png",
+        "sha256": "c56b1db36e7073b931860446313db08ca0e097a8d7416ff0240b53f83c71decc"
+      }
+    ],
+    "prompt": "Use case: identity-preserve / targeted hair rendering.\nCharacter: Yusuke Yoshino (芳野祐介), adult male, CLANNAD remake.\nImage 1 is the EXACT EDIT TARGET for this resource. It locks face, acting, costume, pose, scale and composition.\nImage 2 is the user-selected CGYS12 second hair test. Use Image 2 ONLY for the approved HAIR DRAWING FINISH: coherent large/medium locks, clear overlapping depth, visible natural lustre and selected fine accents. Do not copy Image 2's facial expression, eye openness, gaze, mouth, head angle, pose or clothing onto Image 1.\n\nREQUEST — CHANGE ONLY IMAGE 1'S HAIR:\nApply the same design balance as Image 2 to this exact variant's own hair. Coherent swept short dark slate-blue/blue-black hair, natural roots and flow around the skull, clear crown/side/fringe overlap. Keep Image 1's recognizable silhouette, fringe coverage, length, part position and head angle.\nMake large and medium locks readable through confident variable-weight contours, selected crisp overlap edges and darker localized occlusion shadows. Retain a moderate amount of precise tapered fine strands. Preserve distinct locks instead of smearing the entire head or replacing it with flat blobs.\nMatch Image 2's healthy visible lustre: a coherent broad curved blue sheen following head and lock curvature, a few clean brighter accents, clear highlight/midtone/shadow separation, deeper blue-black recesses. Smooth gradients inside locks, clear separation between locks. Do not make matte, gray-hazy, dull or blurry hair; also avoid dense parallel white scratches, metallic bands, repetitive comb teeth or a mass of identical shiny wires.\nSoft neutral reusable-sprite illumination. No new dramatic rim light, colored lighting or hard window-side illumination.\n\nLOCK ALL NON-HAIR CONTENT TO IMAGE 1:\nExact adult male face shape, age, blue eyes when visible, eye size/openness, gaze, eyebrows, nose, jaw, ears, skin and mouth. Do not beautify the face again or standardize expressions.\nExact crossed arms, hands, body proportions, head/body angle and framing. Preserve the light blue-gray work jacket, upright folded collar, black crew-neck undershirt, chest flap pockets with gold-toned buttons, left-sleeve zip pocket and zipper pull, seams, cuffs and existing fabric shading. Do not repaint clothes or change folds, pose or props.\n\nOUTPUT:\nSame 1448x1086 canvas, character scale, placement and crop as Image 1, with all currently visible hair and body preserved. One isolated character on genuine transparent RGBA PNG. Clean antialiased alpha, no painted backdrop/checkerboard, specks, colored matte fringe, external shadow, haze, text, UI or watermark.\n中文：以图1为本张唯一的人物、表情、动作和服装依据；图2仅采用用户选择的头发设计，即清楚的大中发束、叠压层次、必要光泽与适量精细发丝。只调整头发，不能把图2的睁眼表情复制给闭眼差分。不要再次过度哑光和模糊，也不要恢复成密集油亮亮条。保持图1的五官、嘴形、双臂交抱、工作服细节与构图。\n\nRESOURCE: CGYS14\nEXACT ACTING LOCK FOR IMAGE 1: BOTH eyes fully CLOSED in the original relaxed upward smiling arcs, gentle warm small CLOSED smile, relaxed eyebrows. Preserve the exact closed-eye smile. DO NOT OPEN THE EYES or enlarge the smile.",
+    "alpha": true,
+    "output": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS14.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e330-7a42-7b42-8ad2-2c24a3eae09e/exec-8bc9220e-26d5-4790-b029-bf37815a6764.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "271564a0645b386c3b631d39030859a31bab8c32fb9a081ec0481a0c78f8b05d",
+    "mode": "RGBA",
+    "source_opaque_bounds": [
+      245,
+      0,
+      1096,
+      960
+    ],
+    "opaque_bounds": [
+      281,
+      3,
+      1184,
+      1086
+    ],
+    "prompt_file": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS14.prompt.txt",
+    "prompt_sha256": "8efb3cb620f315a7bc56c736c6b11681c4c9c638f8db985dce3d0cfe088b5658",
+    "generation_reference": "assets/art/april19-21/CGYS14.png",
+    "generation_reference_sha256": "ea67161c59b21a735b64599ea7bde14686ec043ea0c117d17918cef8f85ad09a",
+    "selected_generated_copy": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS14.png",
+    "previous_sha256": "ea67161c59b21a735b64599ea7bde14686ec043ea0c117d17918cef8f85ad09a",
+    "revision": "yoshino-hair-batch-v1",
+    "generation_provenance": "assets/art/style-trials/yoshino-hair-batch-v1/provenance.json",
+    "integration_status": "preview_only",
+    "review_status": "needs_crown_revision",
+    "retained_previous_remake": {
+      "path": "art-review/images/before-hair-test/CGYS14.png",
+      "sha256": "ea67161c59b21a735b64599ea7bde14686ec043ea0c117d17918cef8f85ad09a"
+    },
+    "raw_generated_bytes_preserved": true,
+    "runtime_output": "assets/art/april19-21/CGYS14.png",
+    "runtime_sha256": "ea67161c59b21a735b64599ea7bde14686ec043ea0c117d17918cef8f85ad09a",
+    "user_feedback": "发顶收束位置与头骨弧面衔接生硬；保留光泽并单独修正发根结构。",
+    "next_preview": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS14.png"
+  },
+  {
+    "resource": "CGYS15",
+    "reference": "reference/original/images/cgys15/cgys15.png",
+    "references": [
+      "assets/art/april19-21/CGYS15.png",
+      "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target; preserve this variant acting, pose and clothing",
+        "path_at_generation": "assets/art/april19-21/CGYS15.png",
+        "sha256": "e8f5d5a754ad775d081ec181649e3ada812065a91f815299b840bea6b832b17e",
+        "retained_copy": "art-review/images/before-hair-test/CGYS15.png"
+      },
+      {
+        "role": "user-selected hair design reference only; never transfer face/expression or clothes",
+        "path": "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png",
+        "sha256": "c56b1db36e7073b931860446313db08ca0e097a8d7416ff0240b53f83c71decc"
+      }
+    ],
+    "prompt": "Use case: identity-preserve / targeted hair rendering.\nCharacter: Yusuke Yoshino (芳野祐介), adult male, CLANNAD remake.\nImage 1 is the EXACT EDIT TARGET for this resource. It locks face, acting, costume, pose, scale and composition.\nImage 2 is the user-selected CGYS12 second hair test. Use Image 2 ONLY for the approved HAIR DRAWING FINISH: coherent large/medium locks, clear overlapping depth, visible natural lustre and selected fine accents. Do not copy Image 2's facial expression, eye openness, gaze, mouth, head angle, pose or clothing onto Image 1.\n\nREQUEST — CHANGE ONLY IMAGE 1'S HAIR:\nApply the same design balance as Image 2 to this exact variant's own hair. Coherent swept short dark slate-blue/blue-black hair, natural roots and flow around the skull, clear crown/side/fringe overlap. Keep Image 1's recognizable silhouette, fringe coverage, length, part position and head angle.\nMake large and medium locks readable through confident variable-weight contours, selected crisp overlap edges and darker localized occlusion shadows. Retain a moderate amount of precise tapered fine strands. Preserve distinct locks instead of smearing the entire head or replacing it with flat blobs.\nMatch Image 2's healthy visible lustre: a coherent broad curved blue sheen following head and lock curvature, a few clean brighter accents, clear highlight/midtone/shadow separation, deeper blue-black recesses. Smooth gradients inside locks, clear separation between locks. Do not make matte, gray-hazy, dull or blurry hair; also avoid dense parallel white scratches, metallic bands, repetitive comb teeth or a mass of identical shiny wires.\nSoft neutral reusable-sprite illumination. No new dramatic rim light, colored lighting or hard window-side illumination.\n\nLOCK ALL NON-HAIR CONTENT TO IMAGE 1:\nExact adult male face shape, age, blue eyes when visible, eye size/openness, gaze, eyebrows, nose, jaw, ears, skin and mouth. Do not beautify the face again or standardize expressions.\nExact crossed arms, hands, body proportions, head/body angle and framing. Preserve the light blue-gray work jacket, upright folded collar, black crew-neck undershirt, chest flap pockets with gold-toned buttons, left-sleeve zip pocket and zipper pull, seams, cuffs and existing fabric shading. Do not repaint clothes or change folds, pose or props.\n\nOUTPUT:\nSame 1448x1086 canvas, character scale, placement and crop as Image 1, with all currently visible hair and body preserved. One isolated character on genuine transparent RGBA PNG. Clean antialiased alpha, no painted backdrop/checkerboard, specks, colored matte fringe, external shadow, haze, text, UI or watermark.\n中文：以图1为本张唯一的人物、表情、动作和服装依据；图2仅采用用户选择的头发设计，即清楚的大中发束、叠压层次、必要光泽与适量精细发丝。只调整头发，不能把图2的睁眼表情复制给闭眼差分。不要再次过度哑光和模糊，也不要恢复成密集油亮亮条。保持图1的五官、嘴形、双臂交抱、工作服细节与构图。\n\nRESOURCE: CGYS15\nEXACT ACTING LOCK FOR IMAGE 1: BOTH eyes OPEN, raised inner brows and worried/somewhat unhappy expression, small CLOSED downturned mouth. Preserve the worry and existing gaze; do not turn this into a calm smile.",
+    "alpha": true,
+    "output": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS15.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e330-7a42-7b42-8ad2-2c24a3eae09e/exec-c00b4518-0aa7-4d36-873c-e91696228e47.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "af327ad7124f323991b6956c952f44a173d51bd23d2346b88cdefeb850158efe",
+    "mode": "RGBA",
+    "source_opaque_bounds": [
+      245,
+      0,
+      1096,
+      960
+    ],
+    "opaque_bounds": [
+      298,
+      2,
+      1185,
+      1086
+    ],
+    "prompt_file": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS15.prompt.txt",
+    "prompt_sha256": "dc32a30df46c081253c75784b2af7ed630dc4214353e692676e0fdf60324d979",
+    "generation_reference": "assets/art/april19-21/CGYS15.png",
+    "generation_reference_sha256": "e8f5d5a754ad775d081ec181649e3ada812065a91f815299b840bea6b832b17e",
+    "selected_generated_copy": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS15.png",
+    "previous_sha256": "e8f5d5a754ad775d081ec181649e3ada812065a91f815299b840bea6b832b17e",
+    "revision": "yoshino-hair-batch-v1",
+    "generation_provenance": "assets/art/style-trials/yoshino-hair-batch-v1/provenance.json",
+    "integration_status": "preview_only",
+    "review_status": "needs_crown_revision",
+    "retained_previous_remake": {
+      "path": "art-review/images/before-hair-test/CGYS15.png",
+      "sha256": "e8f5d5a754ad775d081ec181649e3ada812065a91f815299b840bea6b832b17e"
+    },
+    "raw_generated_bytes_preserved": true,
+    "runtime_output": "assets/art/april19-21/CGYS15.png",
+    "runtime_sha256": "e8f5d5a754ad775d081ec181649e3ada812065a91f815299b840bea6b832b17e",
+    "user_feedback": "发顶收束位置与头骨弧面衔接生硬；保留光泽并单独修正发根结构。",
+    "next_preview": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS15.png"
+  },
+  {
+    "resource": "CGYS16",
+    "reference": "reference/original/images/cgys16/cgys16.png",
+    "references": [
+      "assets/art/april19-21/CGYS16.png",
+      "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target; preserve this variant acting, pose and clothing",
+        "path_at_generation": "assets/art/april19-21/CGYS16.png",
+        "sha256": "f2d2d6de5d77af86a0c46c6d7d781c4f370d2e5adbbc4ecadf96edb0d26ad214",
+        "retained_copy": "art-review/images/before-hair-test/CGYS16.png"
+      },
+      {
+        "role": "user-selected hair design reference only; never transfer face/expression or clothes",
+        "path": "assets/art/style-trials/yoshino-hair-balanced-v2/CGYS12.png",
+        "sha256": "c56b1db36e7073b931860446313db08ca0e097a8d7416ff0240b53f83c71decc"
+      }
+    ],
+    "prompt": "Use case: identity-preserve / targeted hair rendering.\nCharacter: Yusuke Yoshino (芳野祐介), adult male, CLANNAD remake.\nImage 1 is the EXACT EDIT TARGET for this resource. It locks face, acting, costume, pose, scale and composition.\nImage 2 is the user-selected CGYS12 second hair test. Use Image 2 ONLY for the approved HAIR DRAWING FINISH: coherent large/medium locks, clear overlapping depth, visible natural lustre and selected fine accents. Do not copy Image 2's facial expression, eye openness, gaze, mouth, head angle, pose or clothing onto Image 1.\n\nREQUEST — CHANGE ONLY IMAGE 1'S HAIR:\nApply the same design balance as Image 2 to this exact variant's own hair. Coherent swept short dark slate-blue/blue-black hair, natural roots and flow around the skull, clear crown/side/fringe overlap. Keep Image 1's recognizable silhouette, fringe coverage, length, part position and head angle.\nMake large and medium locks readable through confident variable-weight contours, selected crisp overlap edges and darker localized occlusion shadows. Retain a moderate amount of precise tapered fine strands. Preserve distinct locks instead of smearing the entire head or replacing it with flat blobs.\nMatch Image 2's healthy visible lustre: a coherent broad curved blue sheen following head and lock curvature, a few clean brighter accents, clear highlight/midtone/shadow separation, deeper blue-black recesses. Smooth gradients inside locks, clear separation between locks. Do not make matte, gray-hazy, dull or blurry hair; also avoid dense parallel white scratches, metallic bands, repetitive comb teeth or a mass of identical shiny wires.\nSoft neutral reusable-sprite illumination. No new dramatic rim light, colored lighting or hard window-side illumination.\n\nLOCK ALL NON-HAIR CONTENT TO IMAGE 1:\nExact adult male face shape, age, blue eyes when visible, eye size/openness, gaze, eyebrows, nose, jaw, ears, skin and mouth. Do not beautify the face again or standardize expressions.\nExact crossed arms, hands, body proportions, head/body angle and framing. Preserve the light blue-gray work jacket, upright folded collar, black crew-neck undershirt, chest flap pockets with gold-toned buttons, left-sleeve zip pocket and zipper pull, seams, cuffs and existing fabric shading. Do not repaint clothes or change folds, pose or props.\n\nOUTPUT:\nSame 1448x1086 canvas, character scale, placement and crop as Image 1, with all currently visible hair and body preserved. One isolated character on genuine transparent RGBA PNG. Clean antialiased alpha, no painted backdrop/checkerboard, specks, colored matte fringe, external shadow, haze, text, UI or watermark.\n中文：以图1为本张唯一的人物、表情、动作和服装依据；图2仅采用用户选择的头发设计，即清楚的大中发束、叠压层次、必要光泽与适量精细发丝。只调整头发，不能把图2的睁眼表情复制给闭眼差分。不要再次过度哑光和模糊，也不要恢复成密集油亮亮条。保持图1的五官、嘴形、双臂交抱、工作服细节与构图。\n\nRESOURCE: CGYS16\nEXACT ACTING LOCK FOR IMAGE 1: BOTH eyes fully CLOSED, serious speaking expression, small PARTED/OPEN mouth showing its narrow pale interior and original corners, same eyebrow angles. Preserve the mouth's exact opening; do not close it, smile or open the eyes.",
+    "alpha": true,
+    "output": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS16.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e330-7a42-7b42-8ad2-2c24a3eae09e/exec-c9706bde-4dcc-46af-913b-b1c3783493fc.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "90c1b8401ffef4b65cb8d032b74f14f7eba60795e8cc1f5a789e04ea81d9ade3",
+    "mode": "RGBA",
+    "source_opaque_bounds": [
+      245,
+      0,
+      1096,
+      960
+    ],
+    "opaque_bounds": [
+      300,
+      0,
+      1178,
+      1086
+    ],
+    "prompt_file": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS16.prompt.txt",
+    "prompt_sha256": "0fe469d8394c8afaed0478690b4183c1d2ffe8962060557e161db5c6e375a13f",
+    "generation_reference": "assets/art/april19-21/CGYS16.png",
+    "generation_reference_sha256": "f2d2d6de5d77af86a0c46c6d7d781c4f370d2e5adbbc4ecadf96edb0d26ad214",
+    "selected_generated_copy": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS16.png",
+    "previous_sha256": "f2d2d6de5d77af86a0c46c6d7d781c4f370d2e5adbbc4ecadf96edb0d26ad214",
+    "revision": "yoshino-hair-batch-v1",
+    "generation_provenance": "assets/art/style-trials/yoshino-hair-batch-v1/provenance.json",
+    "integration_status": "preview_only",
+    "review_status": "awaiting_user_comparison",
+    "retained_previous_remake": {
+      "path": "art-review/images/before-hair-test/CGYS16.png",
+      "sha256": "f2d2d6de5d77af86a0c46c6d7d781c4f370d2e5adbbc4ecadf96edb0d26ad214"
+    },
+    "raw_generated_bytes_preserved": true,
+    "runtime_output": "assets/art/april19-21/CGYS16.png",
+    "runtime_sha256": "f2d2d6de5d77af86a0c46c6d7d781c4f370d2e5adbbc4ecadf96edb0d26ad214"
+  }
+]
