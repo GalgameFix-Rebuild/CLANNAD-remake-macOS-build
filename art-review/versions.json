@@ -121,7 +121,41 @@
     {
       "id": "CGYK",
       "name": "有纪宁",
-      "fullName": "宫泽有纪宁"
+      "fullName": "宫泽有纪宁",
+      "description": "CGYK10 可对比原图、内置工具重绘和 MOSS SFT 1.0 首张测试。MOSS 按原图的文字描述生成，保留白底原始输出并按完整画面显示；内置重绘使用图片参考且为透明底，两者输入条件不同。",
+      "versions": [
+        {
+          "id": "original",
+          "number": 0,
+          "name": "原始图像",
+          "sourceField": "reference"
+        },
+        {
+          "id": "latest",
+          "number": 1,
+          "name": "最新重绘",
+          "sourceField": "output",
+          "imageNames": {
+            "CGYK10": "内置工具 · 现用重绘"
+          }
+        },
+        {
+          "id": "moss-sft-v1",
+          "number": 2,
+          "name": "MOSS SFT 1.0 · 文生图首测",
+          "resources": [
+            "CGYK10"
+          ],
+          "presentation": "scene",
+          "status": "Preview only; text-to-image; seed 42; opaque original PNG; not integrated into game",
+          "overrides": {
+            "CGYK10": {
+              "source": "assets/art/style-trials/yukine-moss-sft-v1/CGYK10.png",
+              "sha256": "e5e143a3ae1bc2bd4560257a57a81286a7cc6fae29099e3b0b18a989118e1631"
+            }
+          }
+        }
+      ]
     },
     {
       "id": "CGSN",
