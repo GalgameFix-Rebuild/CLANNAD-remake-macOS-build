@@ -6,6 +6,7 @@
     gallery.textContent = '没有找到图片，请重新准备网页素材。';
     return;
   }
+  data.characters = data.characters.filter(item => item.id !== 'CGBT');
   const state = { character: data.defaultCharacter, variant: null, modalIndex: 0 };
   const character = () => data.characters.find(item => item.id === state.character);
   if (!character()) state.character = data.characters[0].id;
