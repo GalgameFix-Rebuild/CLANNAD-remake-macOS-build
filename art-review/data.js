@@ -8036,7 +8036,6 @@ window.ART_REVIEW_DATA = {
       "id": "CGYK",
       "name": "有纪宁",
       "fullName": "宫泽有纪宁",
-      "description": "CGYK10 可对比原图、内置工具重绘和 MOSS SFT 1.0 首张测试。MOSS 按原图的文字描述生成，保留白底原始输出并按完整画面显示；内置重绘使用图片参考且为透明底，两者输入条件不同。",
       "variants": [
         {
           "id": "CGYK10",
@@ -8255,9 +8254,6 @@ window.ART_REVIEW_DATA = {
           "id": "latest",
           "name": "最新重绘",
           "number": 1,
-          "imageNames": {
-            "CGYK10": "内置工具 · 现用重绘"
-          },
           "images": {
             "CGYK10": {
               "src": "images/latest/CGYK10.png",
@@ -8415,39 +8411,6 @@ window.ART_REVIEW_DATA = {
               "sha256": "538700b03447a6fe043058ac614fbecac920390998c6a2086f3ad5a8973b005e",
               "source": "assets/art/april16-18/CGYK20A.png"
             }
-          }
-        },
-        {
-          "id": "moss-sft-v1",
-          "name": "MOSS SFT 1.0 · 文生图首测",
-          "number": 2,
-          "status": "Preview only; text-to-image; seed 42; opaque original PNG; not integrated into game",
-          "images": {
-            "CGYK10": {
-              "src": "images/moss-sft-v1/CGYK10.png",
-              "width": 1456,
-              "height": 1088,
-              "bounds": [
-                0,
-                0,
-                1456,
-                1088
-              ],
-              "sha256": "e5e143a3ae1bc2bd4560257a57a81286a7cc6fae29099e3b0b18a989118e1631",
-              "source": "assets/art/style-trials/yukine-moss-sft-v1/CGYK10.png",
-              "presentation": "scene"
-            },
-            "CGYK10A": null,
-            "CGYK11": null,
-            "CGYK11A": null,
-            "CGYK12": null,
-            "CGYK12A": null,
-            "CGYK14A": null,
-            "CGYK15": null,
-            "CGYK15A": null,
-            "CGYK16": null,
-            "CGYK20": null,
-            "CGYK20A": null
           }
         }
       ]

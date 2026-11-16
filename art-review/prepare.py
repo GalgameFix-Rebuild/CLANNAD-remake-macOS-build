@@ -70,8 +70,6 @@ def main():
         assert len(identifiers) == len(set(identifiers)), character['id']
         last_number = -1
         for version in versions:
-            presentation = version.get('presentation', kind)
-            assert presentation in ('sprite', 'scene'), (character['id'], version['id'])
             number = version.get('number', last_number + 1)
             assert number > last_number, (character['id'], number)
             last_number = number
@@ -125,7 +123,7 @@ def main():
                     if expected:
                         assert digest, (version['id'], resource)
                 relative = Path('images') / version['id'] / (resource + '.png')
-                revision['images'][resource] = prepare_image(source, relative, digest, presentation)
+                revision['images'][resource] = prepare_image(source, relative, digest, kind)
             assert any(revision['images'].values()), ('No images in version', character['id'], version['id'])
             entry['versions'].append(revision)
         for resource in resources:
