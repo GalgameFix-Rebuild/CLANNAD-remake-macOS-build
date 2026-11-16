@@ -250,8 +250,36 @@
           }
         },
         {
-          "id": "latest",
+          "id": "crown-fix-v2",
           "number": 5,
+          "name": "发顶测试2 · 发流重做",
+          "resources": [
+            "CGYS14"
+          ],
+          "overrides": {
+            "CGYS14": {
+              "source": "assets/art/style-trials/yoshino-crown-fix-v2/CGYS14.png",
+              "sha256": "e997db6badcc7da3502fe212efc3a912183673377754d840b0699cacc75ab28c"
+            }
+          }
+        },
+        {
+          "id": "crown-position-fix",
+          "number": 6,
+          "name": "发顶位置修正 · 连续高光",
+          "resources": [
+            "CGYS14"
+          ],
+          "overrides": {
+            "CGYS14": {
+              "source": "art-review/images/crown-position-fix/CGYS14.png",
+              "sha256": "9340fdf686be85b73c8f55c0d39ce865819a35edc8d3174c03026ded20062b4f"
+            }
+          }
+        },
+        {
+          "id": "latest",
+          "number": 7,
           "name": "最新重绘",
           "sourceField": "output",
           "status": "Review previews only; runtime replacement remains deferred by user",
@@ -269,8 +297,8 @@
               "sha256": "41797b7290515881146742748e660e0397b3bc8a675186ccd39a5104a26b282d"
             },
             "CGYS14": {
-              "source": "assets/art/style-trials/yoshino-crown-fix-v2/CGYS14.png",
-              "sha256": "e997db6badcc7da3502fe212efc3a912183673377754d840b0699cacc75ab28c"
+              "source": "art-review/images/latest/CGYS14.png",
+              "sha256": "be6a4b21ff7584d43c17e0f8b55ed4e0ac671d726efddd6d12fe376bd6f82799"
             },
             "CGYS15": {
               "source": "assets/art/style-trials/yoshino-crown-fix-v2/CGYS15.png",
@@ -285,7 +313,7 @@
             "CGYS12": "光泽与发束优化",
             "CGYS10": "光泽与发束优化",
             "CGYS11": "光泽与发束优化",
-            "CGYS14": "发顶测试2 · 发流重做",
+            "CGYS14": "高光打散 · 最新预览",
             "CGYS15": "发顶测试2 · 发流重做",
             "CGYS16": "光泽与发束优化"
           }

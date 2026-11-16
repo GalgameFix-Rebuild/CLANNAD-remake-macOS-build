@@ -10513,21 +10513,12 @@ window.ART_REVIEW_DATA = {
           }
         },
         {
-          "id": "latest",
-          "name": "最新重绘",
+          "id": "crown-fix-v2",
+          "name": "发顶测试2 · 发流重做",
           "number": 5,
-          "status": "Review previews only; runtime replacement remains deferred by user",
-          "imageNames": {
-            "CGYS12": "光泽与发束优化",
-            "CGYS10": "光泽与发束优化",
-            "CGYS11": "光泽与发束优化",
-            "CGYS14": "发顶测试2 · 发流重做",
-            "CGYS15": "发顶测试2 · 发流重做",
-            "CGYS16": "光泽与发束优化"
-          },
           "images": {
             "CGYS14": {
-              "src": "images/latest/CGYS14.png",
+              "src": "images/crown-fix-v2/CGYS14.png",
               "width": 1448,
               "height": 1086,
               "bounds": [
@@ -10538,6 +10529,81 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "e997db6badcc7da3502fe212efc3a912183673377754d840b0699cacc75ab28c",
               "source": "assets/art/style-trials/yoshino-crown-fix-v2/CGYS14.png"
+            },
+            "CGYS10": null,
+            "CGYS10H": null,
+            "CGYS11": null,
+            "CGYS11H": null,
+            "CGYS12": null,
+            "CGYS12H": null,
+            "CGYS13H": null,
+            "CGYS15": null,
+            "CGYS15H": null,
+            "CGYS16": null,
+            "CGYS16H": null,
+            "CGYS17H": null,
+            "CGYS18H": null
+          }
+        },
+        {
+          "id": "crown-position-fix",
+          "name": "发顶位置修正 · 连续高光",
+          "number": 6,
+          "images": {
+            "CGYS14": {
+              "src": "images/crown-position-fix/CGYS14.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                280,
+                2,
+                1190,
+                1086
+              ],
+              "sha256": "9340fdf686be85b73c8f55c0d39ce865819a35edc8d3174c03026ded20062b4f",
+              "source": "art-review/images/crown-position-fix/CGYS14.png"
+            },
+            "CGYS10": null,
+            "CGYS10H": null,
+            "CGYS11": null,
+            "CGYS11H": null,
+            "CGYS12": null,
+            "CGYS12H": null,
+            "CGYS13H": null,
+            "CGYS15": null,
+            "CGYS15H": null,
+            "CGYS16": null,
+            "CGYS16H": null,
+            "CGYS17H": null,
+            "CGYS18H": null
+          }
+        },
+        {
+          "id": "latest",
+          "name": "最新重绘",
+          "number": 7,
+          "status": "Review previews only; runtime replacement remains deferred by user",
+          "imageNames": {
+            "CGYS12": "光泽与发束优化",
+            "CGYS10": "光泽与发束优化",
+            "CGYS11": "光泽与发束优化",
+            "CGYS14": "高光打散 · 最新预览",
+            "CGYS15": "发顶测试2 · 发流重做",
+            "CGYS16": "光泽与发束优化"
+          },
+          "images": {
+            "CGYS14": {
+              "src": "images/latest/CGYS14.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                280,
+                2,
+                1190,
+                1086
+              ],
+              "sha256": "be6a4b21ff7584d43c17e0f8b55ed4e0ac671d726efddd6d12fe376bd6f82799",
+              "source": "art-review/images/latest/CGYS14.png"
             },
             "CGYS10": {
               "src": "images/latest/CGYS10.png",
