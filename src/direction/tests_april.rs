@@ -189,3 +189,188 @@ fn the_completed_april18_save_continues_into_april19() {
     assert_eq!(current.gate, Gate::Ready);
     assert!(current.state.date.contains("4月19日"));
 }
+
+#[test]
+fn the_completed_april21_save_continues_into_fantasy_four_and_april22() {
+    let mut current = Director::embedded().unwrap();
+    let route = current.score.review_routes["chapter9.39910"].clone();
+    let mut old = Director::parse(include_str!(
+        "../../assets/direction/opening-april21-complete-v5.json"
+    ))
+    .unwrap();
+    old.state.flags = route.initial_flags;
+    let mut choices = route.choices.into_iter();
+    old.pump();
+    for _ in 0..40000 {
+        match old.gate {
+            Gate::Message => {
+                old.advance();
+            }
+            Gate::Time { until_ms, .. } => {
+                old.tick(until_ms - old.now_ms);
+            }
+            Gate::Choice => {
+                old.choose(choices.next().unwrap()).unwrap();
+            }
+            Gate::Ready => {
+                old.pump();
+            }
+            Gate::Finished => break,
+        }
+    }
+    assert_eq!(old.gate, Gate::Finished);
+    assert_eq!(old.state.flags.get("@日付日"), Some(&21));
+    let flags = old.state.flags.clone();
+    let node = old.state.message.clone().unwrap();
+    current.restore(old.snapshot(), &node).unwrap();
+    assert_eq!(current.state.flags, flags);
+    for _ in 0..1000 {
+        if current.state.message.as_deref() == Some("chapter9.39910") {
+            break;
+        }
+        match current.gate {
+            Gate::Message => {
+                current.advance();
+            }
+            Gate::Time { until_ms, .. } => {
+                current.tick(until_ms - current.now_ms);
+            }
+            Gate::Ready => {
+                current.pump();
+            }
+            other => panic!("Unexpected continuation gate: {other:?}"),
+        }
+    }
+    assert_eq!(current.state.message.as_deref(), Some("chapter9.39910"));
+    assert_eq!(current.state.flags.get("@日付日"), Some(&22));
+    assert_eq!(current.state.flags.get("@日付曜日"), Some(&2));
+}
+
+#[test]
+fn skill_levels_and_new_effects_survive_snapshot_restore() {
+    let json = r#"{"steps":[
+        {"kind":"assign","variable":"nose","value":{"literal":1}},
+        {"kind":"choice","variable":"pick","options":[
+            {"text":"nose","level_variable":"nose"},{"text":"leave","level_variable":"leave"}]},
+        {"kind":"screen_negative"},
+        {"kind":"horizontal_beam","duration_ms":352},
+        {"kind":"skill_master","text":"习得","text_id":4000640,"japanese":"習得"},
+        {"kind":"wait","duration_ms":1000,"interruptible":true},
+        {"kind":"skill_master_end"},{"kind":"message","node_id":"a"}
+    ]}"#;
+    let mut d = Director::parse(json).unwrap();
+    d.pump();
+    assert_eq!(d.choice_options()[0].level_suffix(&d.state.flags), " Lv2");
+    assert_eq!(d.choice_options()[1].level_suffix(&d.state.flags), " Lv1");
+    let saved = d.snapshot();
+    d.choose(0).unwrap();
+    d.tick(400);
+    let active = d.snapshot();
+    assert_eq!(d.state.filter_mode, "negative");
+    assert!(d.state.effects.skill_master.is_some());
+    let mut restored = Director::parse(json).unwrap();
+    restored.restore(active.clone(), "a").unwrap();
+    assert_eq!(restored.snapshot(), active);
+    d.tick(600);
+    assert!(d.state.effects.skill_master.is_none());
+    restored.restore(saved, "a").unwrap();
+    assert_eq!(
+        restored.choice_options()[0].level_suffix(&restored.state.flags),
+        " Lv2"
+    );
+}
+
+#[test]
+fn waiting_with_nagisa_reaches_the_sunset_cafeteria_through_real_choices() {
+    let mut d = Director::embedded().unwrap();
+    let route = d.score.review_routes["chapter9.nagisa.18040810"].clone();
+    d.state.flags = route.initial_flags;
+    let mut choices = route.choices.into_iter();
+    d.pump();
+    for _ in 0..40000 {
+        if d.state.message.as_deref() == Some("fuko-prank2.04001270") {
+            break;
+        }
+        match d.gate {
+            Gate::Message => {
+                d.advance();
+            }
+            Gate::Time { until_ms, .. } => {
+                d.tick(until_ms - d.now_ms);
+            }
+            Gate::Choice => {
+                let planned = choices.next().unwrap_or(1);
+                let id = d.choice_options()[0].text_id;
+                d.choose(if id == Some(4000020) || id == Some(4000380) {
+                    1
+                } else {
+                    planned
+                })
+                .unwrap();
+            }
+            Gate::Ready => {
+                d.pump();
+            }
+            Gate::Finished => panic!("Sunset waiting route ended early"),
+        }
+    }
+    assert_eq!(d.state.message.as_deref(), Some("fuko-prank2.04001270"));
+    assert_eq!(d.state.resource, "BG025BY");
+    assert_eq!(d.state.flags.get("@２１日渚の涙パン食べた"), Some(&1));
+    let saved = d.snapshot();
+    d.restore(saved.clone(), "fuko-prank2.04001270").unwrap();
+    assert_eq!(d.snapshot(), saved);
+    if let Ok(path) = std::env::var("CLANNAD_APRIL22_SHOT") {
+        let mut engine =
+            crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+        engine.visit("fuko-prank2.04001270").unwrap();
+        let mut snapshot = engine.snapshot();
+        snapshot.history.clear();
+        snapshot.review = true;
+        snapshot.direction = Some(saved);
+        crate::persistence::write_snapshot(std::path::Path::new(&path), &snapshot).unwrap();
+    }
+}
+
+#[test]
+fn april22_teacher_shake_uses_all_six_original_held_frames() {
+    let s = Shake {
+        pattern: 5,
+        started_ms: 100,
+    };
+    for (elapsed, y) in [
+        (0, 10.),
+        (31, 10.),
+        (32, -10.),
+        (64, 10.),
+        (96, -10.),
+        (128, 10.),
+        (152, -10.),
+        (168, 0.),
+    ] {
+        assert_eq!(s.offset(100 + elapsed), [0., y]);
+    }
+}
+
+#[test]
+fn wave_sound_is_a_nonlooping_channel_with_a_three_second_saved_fade() {
+    let mut d = Director::parse(
+        r#"{"steps":[
+      {"kind":"sound","resource":"TUNAMI","channel":0},
+      {"kind":"message","node_id":"a"},
+      {"kind":"ambient_fade","channel":0,"duration_ms":3000},
+      {"kind":"wait","duration_ms":3000},
+      {"kind":"message","node_id":"b"}]}"#,
+    )
+    .unwrap();
+    d.reset();
+    assert!(!d.state.effects.ambient[&0].looping);
+    d.advance();
+    d.tick(1500);
+    assert_eq!(d.state.effects.ambient[&0].gain(d.now_ms), 0.5);
+    let saved = d.snapshot();
+    d.restore(saved.clone(), "a").unwrap();
+    assert_eq!(d.snapshot(), saved);
+    d.tick(1500);
+    assert_eq!(d.state.effects.ambient[&0].gain(d.now_ms), 0.);
+}

@@ -32,6 +32,8 @@ if sans_provenance.exists():shutil.copy2(sans_provenance,output/'FONT-SANS-PROVE
 font_provenance=base/'assets/fonts/semibold-provenance.json'
 if font_provenance.exists():shutil.copy2(font_provenance,output/'FONT-SEMIBOLD-PROVENANCE.json')
 if chapter_art.exists():shutil.copy2(chapter_art,output/'CHAPTER-ART-PROVENANCE.json')
+chapter_verification=base/'assets/art/april22-verification.json'
+if chapter_verification.exists():shutil.copy2(chapter_verification,output/'APRIL22-VERIFICATION.json')
 lighting_art=base/'assets/art/scene-lighting/provenance.json'
 if lighting_art.exists():shutil.copy2(lighting_art,output/'SCENE-LIGHTING-PROVENANCE.json')
 calendar_art=base/'assets/art/calendar-v1/provenance.json'
@@ -48,7 +50,8 @@ for name_ in ['settings.md','original-reference.md','opening-eight-scenes.md','t
         shutil.copy2(guide,output/'docs'/name_)
 if system=='linux':
     archive=output.with_suffix('.tar.gz')
-    with tarfile.open(archive,'w:gz') as f:f.add(output,arcname=output.name)
+    # Most of the embedded PNG/OGG data is already compressed.
+    with tarfile.open(archive,'w:gz',compresslevel=1) as f:f.add(output,arcname=output.name)
 else:
     archive=output.with_suffix('.zip')
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as f:

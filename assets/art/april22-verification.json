@@ -1,0 +1,1077 @@
+{
+  "date": "2026-11-16",
+  "scope": "4月22日；正常流程结束于进入4月23日前，美佐枝既有分支仍止于21日不定日期回忆前",
+  "counts": {
+    "messages": 17759,
+    "events": 35102,
+    "choices": 126,
+    "new_messages": 3330,
+    "new_choices": 17,
+    "new_images": 44,
+    "new_voice_files": 1451,
+    "day22_checkpoints": 149,
+    "all_checkpoints": 1077
+  },
+  "tests": {
+    "python": 24,
+    "rust": 99,
+    "native_checkpoints": {
+      "april22": 149,
+      "art": 187,
+      "april14": 24,
+      "legacy_branch_choices": 3
+    },
+    "additional_saved_scenes": [
+      "sunset cafeteria reached by real wait choices",
+      "skill master banner",
+      "fantasy IV through April21 legacy save",
+      "Jet Saito hallway full composition",
+      "Jet Saito classroom full composition"
+    ],
+    "calendar_save_restore": true,
+    "choice_save_restore": true,
+    "review_progress_isolated": true,
+    "smoke": true,
+    "platform": "Linux X11",
+    "adapter": "NVIDIA GeForce GTX 960M"
+  },
+  "binary": {
+    "path": "target/release/clannad-remake",
+    "sha256": "553d5abcb3def94f600cf12a1b11fed0f939b779cbfa931f769226d058d5e972"
+  },
+  "proof": "artifacts/april22/new-art-render-proof.json",
+  "visual_review": "artifacts/april22/visual-final/",
+  "artwork_and_game_review": {
+    "assets": [
+      {
+        "resource": "BG016Y",
+        "sha256": "40a25778b06ad97460d48bb5a6a4157185d875710343ce61d0e1d5427242b3a8",
+        "reference": "reference/original/images/BG016Y/BG016Y.png",
+        "actual_characters": [],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原图镜头、透视、时间与光源、主要物件；无人背景未添加角色、花瓣或光效。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.fuko.04023880",
+            "screenshot": "artifacts/april22/native/group-10/chapter9.fuko.04023880.png",
+            "screenshot_sha256": "e99fdef35d0625221970c1dcf8356d3dd586ec3cac69b427d3e7894ddf64464d",
+            "binding": "render base resource=BG016Y scene=Chapter cg=none asset=assets/art/april22/BG016Y.png",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "BG017Y",
+        "sha256": "bed49e4a27aa964f3512d87f0e296aee75c33e0824312b34cfaccb36430ebaf1",
+        "reference": "reference/original/images/BG017Y/BG017Y.png",
+        "actual_characters": [],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原图镜头、透视、时间与光源、主要物件；无人背景未添加角色、花瓣或光效。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.fuko.04023420",
+            "screenshot": "artifacts/april22/native/group-10/chapter9.fuko.04023420.png",
+            "screenshot_sha256": "63c4ebcf1aa7e02b0269943660942cb5e085c9e99ec6f9a9a57515f54073d482",
+            "binding": "render base resource=BG017Y scene=Chapter cg=none asset=assets/art/april22/BG017Y.png",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          },
+          {
+            "node_id": "chapter9.nagisa.18040070",
+            "screenshot": "artifacts/april22/native/group-10/chapter9.nagisa.18040070.png",
+            "screenshot_sha256": "38111749bdf6be59fab004cbbf4418e0b50be64fd63d9082dfd606a3d87ecab5",
+            "binding": "render base resource=BG017Y scene=Chapter cg=none asset=assets/art/april22/BG017Y.png",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          },
+          {
+            "node_id": "chapter9.nagisa.18040460",
+            "screenshot": "artifacts/april22/native/group-10/chapter9.nagisa.18040460.png",
+            "screenshot_sha256": "91be1c51de87fb98b74691e9d7a1ce448d195d0f5566053e66af0489e1e721eb",
+            "binding": "render base resource=BG017Y scene=Chapter cg=none asset=assets/art/april22/BG017Y.png",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "BG018W",
+        "sha256": "c783020b6808b14bdaf64ec558786787bec9832a230085a954dc27546a9e2b46",
+        "reference": "reference/original/images/BG018W/BG018W.png",
+        "actual_characters": [
+          "Jet Saito"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "背景和人物分别核对：保持走廊／教室区别、左右构图、喷气滑水艇与浪花；Jet Saito保持蓝格全盔、救生衣、裸露手臂及握把动作。无琴美、春原、风子或芳野。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.42940",
+            "screenshot": "artifacts/april22/native/group-10/chapter9.42940.png",
+            "screenshot_sha256": "38945cfd73f32d658bf863389497c05edcdba1b47dcc9ef2268cec3c819e9663",
+            "binding": "render base resource=BG018W scene=Chapter cg=none asset=assets/art/april22/BG018W.png",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          },
+          {
+            "node_id": "chapter9.42940",
+            "screenshot": "artifacts/april22/native-jet/saved-scenes/jet-saito-hall-save-art.png",
+            "screenshot_sha256": "7c38ee408fc5d6dafd17e4dcefa65b0904629ede5ec5d52d7101b5c9e264b48c",
+            "binding": "render base resource=BG018W scene=Chapter cg=none asset=assets/art/april22/BG018W.png",
+            "diagnostics_file": "artifacts/april22/native-jet/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "BG021W",
+        "sha256": "d92b4d7240bf7aaf1fe07f7bc689d86301c69ecd974560e7c1f924e987ed84f3",
+        "reference": "reference/original/images/BG021W/BG021W.png",
+        "actual_characters": [
+          "Jet Saito"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "背景和人物分别核对：保持走廊／教室区别、左右构图、喷气滑水艇与浪花；Jet Saito保持蓝格全盔、救生衣、裸露手臂及握把动作。无琴美、春原、风子或芳野。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.42960",
+            "screenshot": "artifacts/april22/native/group-10/chapter9.42960.png",
+            "screenshot_sha256": "03713ceacbf90e5957ba04fe0c7fbd2e076c2ed01cfe79d616567509dd66172d",
+            "binding": "render base resource=BG021W scene=Chapter cg=none asset=assets/art/april22/BG021W.png",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          },
+          {
+            "node_id": "chapter9.42960",
+            "screenshot": "artifacts/april22/native-jet/saved-scenes/jet-saito-class-save-art.png",
+            "screenshot_sha256": "56427612c20ba2e5c1f6f67edf49b2d0d71982f65d44276a32f369f9cf283f84",
+            "binding": "render base resource=BG021W scene=Chapter cg=none asset=assets/art/april22/BG021W.png",
+            "diagnostics_file": "artifacts/april22/native-jet/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "BG021Y",
+        "sha256": "3be3ba4d068f411eb1dba14651a008efc348f8f3ce460ba57b1c02553b711a48",
+        "reference": "reference/original/images/BG021Y/BG021Y.png",
+        "actual_characters": [],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原图镜头、透视、时间与光源、主要物件；无人背景未添加角色、花瓣或光效。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.nagisa.18040120",
+            "screenshot": "artifacts/april22/native/group-10/chapter9.nagisa.18040120.png",
+            "screenshot_sha256": "e7774d35c91dcc7c427aa61f118159d233b83331c5c7e3f51e819ddd53b6d4e3",
+            "binding": "render base resource=BG021Y scene=Chapter cg=none asset=assets/art/april22/BG021Y.png",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "BG025BY",
+        "sha256": "5743e3b45099e72f060e89fcceb4e10841951bce5b48fdf2687fa41021e4962c",
+        "reference": "reference/original/images/BG025BY/BG025BY.png",
+        "actual_characters": [],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原图镜头、透视、时间与光源、主要物件；无人背景未添加角色、花瓣或光效。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "fuko-prank2.04001270",
+            "screenshot": "artifacts/april22/native/saved-scenes/sunset-cafeteria-save-art.png",
+            "screenshot_sha256": "b4f7b85fe7940a7dd43dd5251aa6546472e85bf11f5746d7790140cdff57d4c5",
+            "binding": "render base resource=BG025BY scene=Chapter cg=none asset=assets/art/april22/BG025BY.png",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "BG046NT",
+        "sha256": "f4b95e3099ec884644734e1a591113f9753e6a082b1465cf09b8be2fa01c8535",
+        "reference": "reference/original/images/BG046NT/BG046NT.png",
+        "actual_characters": [],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原图镜头、透视、时间与光源、主要物件；无人背景未添加角色、花瓣或光效。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.43180",
+            "screenshot": "artifacts/april22/native/group-10/chapter9.43180.png",
+            "screenshot_sha256": "cb0a4a14a828aa5fb4bd0d28367c929c227b737e6a77db932a631a15c33a28af",
+            "binding": "render base resource=BG046NT scene=Chapter cg=none asset=assets/art/april22/BG046NT.png",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "BG046Y",
+        "sha256": "a3fb22223d9115e2e1632a502d4c872f0eb846b12764dc78d61fccb8edf04107",
+        "reference": "reference/original/images/BG046Y/BG046Y.png",
+        "actual_characters": [],
+        "artwork_review": "passed",
+        "notes": [
+          "对照原版确认此差分没有电视；修正初版误加的CRT，保留暖色窗光和原房间布局。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.43680",
+            "screenshot": "artifacts/april22/native/group-10/chapter9.43680.png",
+            "screenshot_sha256": "0bfa7973ead908346f3978563375071469ba35e686a68361e9ac03400249a08a",
+            "binding": "render base resource=BG046Y scene=Chapter cg=none asset=assets/art/april22/BG046Y.png",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "BG046YT",
+        "sha256": "a05ad34e8f7fa2807b5bbb08e22595a35c3f6211dfeec0e103f2998b24a37cb2",
+        "reference": "reference/original/images/BG046YT/BG046YT.png",
+        "actual_characters": [],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原图镜头、透视、时间与光源、主要物件；无人背景未添加角色、花瓣或光效。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.43780",
+            "screenshot": "artifacts/april22/native/group-10/chapter9.43780.png",
+            "screenshot_sha256": "3a6b27f1fa6b2045c258107eebfd8b53a2772b14c240c87da510bd1c079386a9",
+            "binding": "render base resource=BG046YT scene=Chapter cg=none asset=assets/art/april22/BG046YT.png",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "BG049A",
+        "sha256": "dd0a7f84d9cb8228b3a426a29d5e08f43d2934c1256fb72607b5d627bce0a58c",
+        "reference": "reference/original/images/BG049A/BG049A.png",
+        "actual_characters": [],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原图镜头、透视、时间与光源、主要物件；无人背景未添加角色、花瓣或光效。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.tomoyo.05023120",
+            "screenshot": "artifacts/april22/native/group-10/chapter9.tomoyo.05023120.png",
+            "screenshot_sha256": "6284516d4ddc70a687924c83c9e898672acd1dccdcb5be807b29971c3200f8da",
+            "binding": "render base resource=BG049A scene=Chapter cg=none asset=assets/art/april22/BG049A.png",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          },
+          {
+            "node_id": "chapter9.tomoyo.05023520",
+            "screenshot": "artifacts/april22/native/group-10/chapter9.tomoyo.05023520.png",
+            "screenshot_sha256": "4f92ad6344fe91f82da874464df819f50ab33487fb68870323a81c8e056b4b6b",
+            "binding": "render base resource=BG049A scene=Chapter cg=none asset=assets/art/april22/BG049A.png",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          },
+          {
+            "node_id": "chapter9.tomoyo.05024280",
+            "screenshot": "artifacts/april22/native/group-10/chapter9.tomoyo.05024280.png",
+            "screenshot_sha256": "09368dfc50c348ce818199f1ab0c051d1cee1259a9eb488f1a1f2fbc58bcb6f0",
+            "binding": "render base resource=BG049A scene=Chapter cg=none asset=assets/art/april22/BG049A.png",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          },
+          {
+            "node_id": "chapter9.tomoyo.05023580",
+            "screenshot": "artifacts/april22/native/group-10/chapter9.tomoyo.05023580.png",
+            "screenshot_sha256": "40e952b4028fdc70f959563a0c75d58833f3f1e01c529a6f0ba50bd345e8fc8b",
+            "binding": "render base resource=BG049A scene=Chapter cg=none asset=assets/art/april22/BG049A.png",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          },
+          {
+            "node_id": "chapter9.tomoyo.05023120",
+            "screenshot": "artifacts/april22/native/group-6/chapter9.tomoyo.05023120-art.png",
+            "screenshot_sha256": "979041e51649ca8da6dd8fcde85b7ab637a1cb64c7bd84614e21ac0771ce1d37",
+            "binding": "render base resource=BG049A scene=Chapter cg=none asset=assets/art/april22/BG049A.png",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "BG057",
+        "sha256": "95aed0dc621a86bf04360916f96c3adc99b8d222b9ee90de2433420a31982535",
+        "reference": "reference/original/images/BG057/BG057.png",
+        "actual_characters": [],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原图镜头、透视、时间与光源、主要物件；无人背景未添加角色、花瓣或光效。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.ryou.02020690",
+            "screenshot": "artifacts/april22/native/group-10/chapter9.ryou.02020690.png",
+            "screenshot_sha256": "59a7d200d7f1d8fffbf800316c41f4ef4a117d67cd49102d39b962b38b5cafd0",
+            "binding": "render base resource=BG057 scene=Chapter cg=none asset=assets/art/april22/BG057.png",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "BG305",
+        "sha256": "0a1df2905e990f7aa01bc86ea3df3e85a9e26f66414c0911f2219128c4ba07b5",
+        "reference": "reference/original/images/BG305/BG305.png",
+        "actual_characters": [],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原图镜头、透视、时间与光源、主要物件；无人背景未添加角色、花瓣或光效。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "fantasy.01002850",
+            "screenshot": "artifacts/april22/native/group-10/fantasy.01002850.png",
+            "screenshot_sha256": "4699bf59018f42751ae7f83cc22e73abde45fa2988b200a3c5df5cc4ed7bf3c6",
+            "binding": "render base resource=BG305 scene=Chapter cg=none asset=assets/art/april22/BG305.png",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGBT14",
+        "sha256": "31876518a31c059c56b0e8d88859b11230ea1a3ee123a0a5269848d094ad2165",
+        "reference": "reference/original/images/cgbt14/cgbt14_cut000.png",
+        "actual_characters": [
+          "Botan, the small round brown baby boar"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.ryou.02017780",
+            "screenshot": "artifacts/april22/native/group-6/chapter9.ryou.02017780-art.png",
+            "screenshot_sha256": "5520e4cbef7c0cf5228a6f6b987b21d9ad84d11f453f0d473ae95b9c8a9aef5b",
+            "binding": "portrait layer=0 resource=CGBT14 asset=assets/art/april22/CGBT14.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGBT16",
+        "sha256": "26393a41eb614148aae29c168280a77140d3d682f0afcb5865e67263666e5f05",
+        "reference": "reference/original/images/cgbt16/cgbt16_cut000.png",
+        "actual_characters": [
+          "Botan, the small round brown baby boar"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.ryou.02018220",
+            "screenshot": "artifacts/april22/native/group-6/chapter9.ryou.02018220-art.png",
+            "screenshot_sha256": "20ecd8e4b7a640ca3d44c6b9b9da33a7339670d4f3b823357b9c5ad8b15129e9",
+            "binding": "portrait layer=0 resource=CGBT16 asset=assets/art/april22/CGBT16.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGBT17",
+        "sha256": "c360aef37b6e2df50035840b339996af6855f8cf3a46c4af28f32b1614d1b72a",
+        "reference": "reference/original/images/cgbt17/cgbt17_cut000.png",
+        "actual_characters": [
+          "Botan, the small round brown baby boar"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.ryou.02019410",
+            "screenshot": "artifacts/april22/native/group-6/chapter9.ryou.02019410-art.png",
+            "screenshot_sha256": "7475cb80b381d8ad38a61ce1a8056057dd0ff8942bf11cd9bfb17551649279e7",
+            "binding": "portrait layer=0 resource=CGBT17 asset=assets/art/april22/CGBT17.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGFU16",
+        "sha256": "c6bc89b5b784e0bcc9d9e23eb32ff4a769c87d158e4962f39be853d957a35be5",
+        "reference": "reference/original/images/cgfu16/cgfu16.png",
+        "actual_characters": [
+          "Fuko Ibuki"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "逐张核对连续发根、灰棕发色和本张眉眼嘴形；持海星差分保留五角形、木纹、手指及握法。",
+          "首版头顶接缝已通过局部编辑移除；闭眼差分保持原意。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "fuko-prank2.04000900",
+            "screenshot": "artifacts/april22/native/group-6/fuko-prank2.04000900-art.png",
+            "screenshot_sha256": "c2443a3ccb12e7160513c2376c9e07ea2889f0f1af14efcce4ec1f2ba838ba4c",
+            "binding": "portrait layer=0 resource=CGFU16 asset=assets/art/april22/CGFU16.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGFU17A",
+        "sha256": "1d347883971f9d038a5a3a492107db971203236e1af9c5175f1fbf4d920e8e11",
+        "reference": "reference/original/images/cgfu17a/cgfu17a.png",
+        "actual_characters": [
+          "Fuko Ibuki"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "逐张核对连续发根、灰棕发色和本张眉眼嘴形；持海星差分保留五角形、木纹、手指及握法。",
+          "首版头顶接缝已通过局部编辑移除；闭眼差分保持原意。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.fuko.04023780",
+            "screenshot": "artifacts/april22/native/group-6/chapter9.fuko.04023780-art.png",
+            "screenshot_sha256": "bfeae9debb21915a419ef8277ef768bfdd3eff480169ae8904efa5fefd53a96c",
+            "binding": "portrait layer=0 resource=CGFU17A asset=assets/art/april22/CGFU17A.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGFU19A",
+        "sha256": "81cc74ef81b0a8a9c72d5ed34b6ae0e6a9ddc535673ba255400d125cd47811b9",
+        "reference": "reference/original/images/cgfu19a/cgfu19a.png",
+        "actual_characters": [
+          "Fuko Ibuki"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "逐张核对连续发根、灰棕发色和本张眉眼嘴形；持海星差分保留五角形、木纹、手指及握法。",
+          "首版头顶接缝已通过局部编辑移除；闭眼差分保持原意。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.tomoyo.05022470",
+            "screenshot": "artifacts/april22/native/group-6/chapter9.tomoyo.05022470-art.png",
+            "screenshot_sha256": "91ed43bbd80351639a84385015e9c067be18aa6611fd2c8cb2aeae85fe77041f",
+            "binding": "portrait layer=0 resource=CGFU19A asset=assets/art/april22/CGFU19A.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGFU30A",
+        "sha256": "5743b785b6745857e0dec51e1ec76d768234cd3dda39e4561989a738b789ed08",
+        "reference": "reference/original/images/cgfu30a/cgfu30a.png",
+        "actual_characters": [
+          "Fuko Ibuki"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "逐张核对连续发根、灰棕发色和本张眉眼嘴形；持海星差分保留五角形、木纹、手指及握法。",
+          "首版头顶接缝已通过局部编辑移除；闭眼差分保持原意。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.tomoyo.05022520",
+            "screenshot": "artifacts/april22/native/group-6/chapter9.tomoyo.05022520-art.png",
+            "screenshot_sha256": "373cf37bf008bb0459c7399af25ef26f747a30ea222dc6194bca304c22e02448",
+            "binding": "portrait layer=0 resource=CGFU30A asset=assets/art/april22/CGFU30A.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGFU31A",
+        "sha256": "93f6762c90626eb7f2bc23dfc2c5b9e1bbb8227786eb75b322f0860fe6c5abad",
+        "reference": "reference/original/images/cgfu31a/cgfu31a.png",
+        "actual_characters": [
+          "Fuko Ibuki"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "逐张核对连续发根、灰棕发色和本张眉眼嘴形；持海星差分保留五角形、木纹、手指及握法。",
+          "首版头顶接缝已通过局部编辑移除；闭眼差分保持原意。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.fuko.04023750",
+            "screenshot": "artifacts/april22/native/group-6/chapter9.fuko.04023750-art.png",
+            "screenshot_sha256": "6a5941731bd711e77c5db3a4153fb85726bed60595b642fa1c734a2f3c014f3d",
+            "binding": "portrait layer=0 resource=CGFU31A asset=assets/art/april22/CGFU31A.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGKP10A",
+        "sha256": "0e63514e49349df1d05489233ff69a190baf5b5434d442bb14f54befe3b063c4",
+        "reference": "reference/original/images/cgkp10a/cgkp10a.png",
+        "actual_characters": [
+          "Kappei Hiiragi, a slim teenage boy"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "kappei.11001630",
+            "screenshot": "artifacts/april22/native/group-6/kappei.11001630-art.png",
+            "screenshot_sha256": "d83b13d6a913ce2772317d4751abdad53be9c5cd26d0b626784c1c78e6558d5b",
+            "binding": "portrait layer=0 resource=CGKP10A asset=assets/art/april22/CGKP10A.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGKP11A",
+        "sha256": "bc1709f5a1dc48ae7dbd77703157d1c34d7e8e742a42a84e020a68ba0e5ae440",
+        "reference": "reference/original/images/cgkp11a/cgkp11a.png",
+        "actual_characters": [
+          "Kappei Hiiragi, a slim teenage boy"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "kappei.11001930",
+            "screenshot": "artifacts/april22/native/group-6/kappei.11001930-art.png",
+            "screenshot_sha256": "570ea745f3a2e675f2b18b02735a43e2549e45ab6f57b32b7f33040675175e20",
+            "binding": "portrait layer=0 resource=CGKP11A asset=assets/art/april22/CGKP11A.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGKP12A",
+        "sha256": "8a9a6177c3aee046f80d61f95bbed0846065095c608dd006a1cc05172de33a59",
+        "reference": "reference/original/images/cgkp12a/cgkp12a.png",
+        "actual_characters": [
+          "Kappei Hiiragi, a slim teenage boy"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "kappei.11001640",
+            "screenshot": "artifacts/april22/native/group-6/kappei.11001640-art.png",
+            "screenshot_sha256": "a456fb17b72d07d561b83a508c601ddaf05f034205ac13a29ba59a897327afa4",
+            "binding": "portrait layer=0 resource=CGKP12A asset=assets/art/april22/CGKP12A.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGKP13A",
+        "sha256": "2e1b6e24b9e4444321aa21b55017e7ecaea8903c8c4d49783d703cb94b7ab6b3",
+        "reference": "reference/original/images/cgkp13a/cgkp13a.png",
+        "actual_characters": [
+          "Kappei Hiiragi, a slim teenage boy"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "kappei.11002090",
+            "screenshot": "artifacts/april22/native/group-6/kappei.11002090-art.png",
+            "screenshot_sha256": "71aecae328eda164bd5ca18b2b9eb8eb75a825b72b164a911931e58c8c47319c",
+            "binding": "portrait layer=0 resource=CGKP13A asset=assets/art/april22/CGKP13A.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGKP14A",
+        "sha256": "d19eef4c40393afc94d6e3495c56df50a3a804e76ea753493b0ee00a073134fc",
+        "reference": "reference/original/images/cgkp14a/cgkp14a.png",
+        "actual_characters": [
+          "Kappei Hiiragi, a slim teenage boy"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "kappei.11001700",
+            "screenshot": "artifacts/april22/native/group-6/kappei.11001700-art.png",
+            "screenshot_sha256": "35ce8002970a618e52cbc60ae979a82c79c88cc770f8504e7b02b6a856a9d471",
+            "binding": "portrait layer=0 resource=CGKP14A asset=assets/art/april22/CGKP14A.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGKP15A",
+        "sha256": "517184af32eaaff940caffa3d2abc5cee1d153806c00fb24415b19ba44295113",
+        "reference": "reference/original/images/cgkp15a/cgkp15a.png",
+        "actual_characters": [
+          "Kappei Hiiragi, a slim teenage boy"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "kappei.11001660",
+            "screenshot": "artifacts/april22/native/group-6/kappei.11001660-art.png",
+            "screenshot_sha256": "13ee79455a5aa03ddd76af338c9be3c0436762ed8127a9123abfd5141f228302",
+            "binding": "portrait layer=0 resource=CGKP15A asset=assets/art/april22/CGKP15A.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGKP17A",
+        "sha256": "070f1d78408eddbc107b2ca24cb4feb174bba9e94aa50acb62f6f205c0cc3942",
+        "reference": "reference/original/images/cgkp17a/cgkp17a.png",
+        "actual_characters": [
+          "Kappei Hiiragi, a slim teenage boy"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "kappei.11001720",
+            "screenshot": "artifacts/april22/native/group-6/kappei.11001720-art.png",
+            "screenshot_sha256": "a9eefbed82fe107eeaa7898f9e0a33e96935e277faac5a3b719abda88d321842",
+            "binding": "portrait layer=0 resource=CGKP17A asset=assets/art/april22/CGKP17A.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGKP18A",
+        "sha256": "82b95d082fefaa82372b26d7da4018bd8a9696f891ab5574da74e469598e78ab",
+        "reference": "reference/original/images/cgkp18a/cgkp18a.png",
+        "actual_characters": [
+          "Kappei Hiiragi, a slim teenage boy"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "kappei.11001590",
+            "screenshot": "artifacts/april22/native/group-6/kappei.11001590-art.png",
+            "screenshot_sha256": "59f3533af932ddd2d64b96ddcc72add935d08f99753fa769a97a86116ec72833",
+            "binding": "portrait layer=0 resource=CGKP18A asset=assets/art/april22/CGKP18A.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGKP19A",
+        "sha256": "1b070713256f70c7a06e0c66f6ca24933f6c117da90e97f4496b2126a0cf4e43",
+        "reference": "reference/original/images/cgkp19a/cgkp19a.png",
+        "actual_characters": [
+          "Kappei Hiiragi, a slim teenage boy"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "kappei.11002560",
+            "screenshot": "artifacts/april22/native/group-6/kappei.11002560-art.png",
+            "screenshot_sha256": "823041ed5a9f7aa9baa7b2382678f39193744e8a3089962c59af964b89546adb",
+            "binding": "portrait layer=0 resource=CGKP19A asset=assets/art/april22/CGKP19A.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGKP20A",
+        "sha256": "582a7c4fd6863f96366f59bd50a80c46d112bf2450d5542a339ec45576991d11",
+        "reference": "reference/original/images/cgkp20a/cgkp20a.png",
+        "actual_characters": [
+          "Kappei Hiiragi, a slim teenage boy"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "kappei.11001520",
+            "screenshot": "artifacts/april22/native/group-6/kappei.11001520-art.png",
+            "screenshot_sha256": "b7dd0d6dd26c6598a779480eae1abb60059c03bb2c7306ff963964b8f5e38c05",
+            "binding": "portrait layer=0 resource=CGKP20A asset=assets/art/april22/CGKP20A.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGKP21A",
+        "sha256": "1c1693dbbfb0842f0f070553bb0933f9f15ed05a1b67648767402956022c9e40",
+        "reference": "reference/original/images/cgkp21a/cgkp21a.png",
+        "actual_characters": [
+          "Kappei Hiiragi, a slim teenage boy"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "kappei.11001550",
+            "screenshot": "artifacts/april22/native/group-6/kappei.11001550-art.png",
+            "screenshot_sha256": "32035be8508def5f6169e832ec6fcfa4b5a18845be8d91f0755f7d153da4edc0",
+            "binding": "portrait layer=0 resource=CGKP21A asset=assets/art/april22/CGKP21A.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGKT13A",
+        "sha256": "cf0e4131a4ce25402dc51208c08acd8f7b12f58b5e776b7d9dd48c61c51b38f9",
+        "reference": "reference/original/images/cgkt13a/cgkt13a.png",
+        "actual_characters": [
+          "Kotomi Ichinose"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "逐张查看头部大中发束、适量内线、柔和低对比高光及哑光制服；保留紫色双马尾、粉色球饰和本张脸与手势。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.kotomi.03027020",
+            "screenshot": "artifacts/april22/native/group-6/chapter9.kotomi.03027020-art.png",
+            "screenshot_sha256": "1056241aeb5dc3a09542485f5325bb2e79c42d9bb42f6d0af4d5f3c13fa61e24",
+            "binding": "portrait layer=0 resource=CGKT13A asset=assets/art/april22/CGKT13A.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGKT22B",
+        "sha256": "3d9bda1724c2575bf7d555c1abe555ce109d835ae201d12cee1004f5afbd0b7d",
+        "reference": "reference/original/images/cgkt22b/cgkt22b.png",
+        "actual_characters": [
+          "Kotomi Ichinose"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "逐张查看头部大中发束、适量内线、柔和低对比高光及哑光制服；保留紫色双马尾、粉色球饰和本张脸与手势。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.kotomi.03027740",
+            "screenshot": "artifacts/april22/native/group-6/chapter9.kotomi.03027740-art.png",
+            "screenshot_sha256": "3558cb848878d17b1cdba31ecca09beeffca7727d8eb3b8ae01f2b69879c3887",
+            "binding": "portrait layer=0 resource=CGKT22B asset=assets/art/april22/CGKT22B.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGKT30A",
+        "sha256": "48ab11cf7f233f3a4598848047b16a985600570b85ba1a3888c13e985ca17b65",
+        "reference": "reference/original/images/cgkt30a/cgkt30a.png",
+        "actual_characters": [
+          "Kotomi Ichinose"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "逐张查看头部大中发束、适量内线、柔和低对比高光及哑光制服；保留紫色双马尾、粉色球饰和本张脸与手势。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.kotomi.03028570",
+            "screenshot": "artifacts/april22/native/group-6/chapter9.kotomi.03028570-art.png",
+            "screenshot_sha256": "904d012f617fa6079d1bf524eba3c45d5e4fbe45d140627fc0af8885394b77bf",
+            "binding": "portrait layer=0 resource=CGKT30A asset=assets/art/april22/CGKT30A.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGKY10B",
+        "sha256": "e09cb75191caa97bda14091e9fe9ef7d47fa4db351b9bde748b307e0552ddd7c",
+        "reference": "reference/original/images/cgky10b/cgky10b.png",
+        "actual_characters": [
+          "Kyou Fujibayashi"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.nagisa.18037940",
+            "screenshot": "artifacts/april22/native/group-6/chapter9.nagisa.18037940-art.png",
+            "screenshot_sha256": "cc686bdf158ffe061a3adafb2dcd1add3f204b6cd3f391df4740c12fe33642eb",
+            "binding": "portrait layer=0 resource=CGKY10B asset=assets/art/april22/CGKY10B.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGKY13A",
+        "sha256": "4ee535fc4419b737aea8e1e7408245d636beb530cba22408a534dab43287720a",
+        "reference": "reference/original/images/cgky13a/cgky13a.png",
+        "actual_characters": [
+          "Kyou Fujibayashi"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.nagisa.18037980",
+            "screenshot": "artifacts/april22/native/group-6/chapter9.nagisa.18037980-art.png",
+            "screenshot_sha256": "9f6666f82bc0374e769be9c94abdff7058d1a438704c6ac74a1b7d48f0969adf",
+            "binding": "portrait layer=0 resource=CGKY13A asset=assets/art/april22/CGKY13A.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGKY17A",
+        "sha256": "530be229d4fc4a89bef4a501a614b48b9e2342583e77c864dbe942dfd3daa0a0",
+        "reference": "reference/original/images/cgky17a/cgky17a.png",
+        "actual_characters": [
+          "Kyou Fujibayashi"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.kotomi.03028200",
+            "screenshot": "artifacts/april22/native/group-6/chapter9.kotomi.03028200-art.png",
+            "screenshot_sha256": "bab39448b849fff788194551650b833d12fd90dcd7431b97fc90a922ec8d1e59",
+            "binding": "portrait layer=0 resource=CGKY17A asset=assets/art/april22/CGKY17A.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGRY24A",
+        "sha256": "51411906960839ee90faa4654e5d66f6b252d67ad5f9d1497e057bbd19059906",
+        "reference": "reference/original/images/cgry24a/cgry24a.png",
+        "actual_characters": [
+          "Ryou Fujibayashi"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.ryou.02018530",
+            "screenshot": "artifacts/april22/native/group-6/chapter9.ryou.02018530-art.png",
+            "screenshot_sha256": "65e4f776394cd1c121a5f133b6cc4e04750e20460497e81faa4baae2fbeb0edc",
+            "binding": "portrait layer=0 resource=CGRY24A asset=assets/art/april22/CGRY24A.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGTM25",
+        "sha256": "d9d90b6e800dd136e4aaceafc67a419dd5f1d9f08b1ee05898e925028a84c322",
+        "reference": "reference/original/images/cgtm25/cgtm25.png",
+        "actual_characters": [
+          "Tomoyo Sakagami"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.nagisa.18032710",
+            "screenshot": "artifacts/april22/native/group-6/chapter9.nagisa.18032710-art.png",
+            "screenshot_sha256": "c24e9fbe0b070208f63e32531cd2b9d76d988048520daad9a89d58e8672a194b",
+            "binding": "portrait layer=0 resource=CGTM25 asset=assets/art/april22/CGTM25.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGTM32",
+        "sha256": "44135ca8a659c7c419df0ae16084e1539c9dc48d3c7e0308172a8a55a72a343e",
+        "reference": "reference/original/images/cgtm32/cgtm32.png",
+        "actual_characters": [
+          "Tomoyo Sakagami"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.tomoyo.05023120",
+            "screenshot": "artifacts/april22/native/group-10/chapter9.tomoyo.05023120.png",
+            "screenshot_sha256": "6284516d4ddc70a687924c83c9e898672acd1dccdcb5be807b29971c3200f8da",
+            "binding": "portrait layer=0 resource=CGTM32 asset=assets/art/april22/CGTM32.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          },
+          {
+            "node_id": "chapter9.tomoyo.05023120",
+            "screenshot": "artifacts/april22/native/group-6/chapter9.tomoyo.05023120-art.png",
+            "screenshot_sha256": "979041e51649ca8da6dd8fcde85b7ab637a1cb64c7bd84614e21ac0771ce1d37",
+            "binding": "portrait layer=0 resource=CGTM32 asset=assets/art/april22/CGTM32.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGTM32H",
+        "sha256": "f6d6743769fd4049b8e795e95221bad213391483c18bc6f86b647b1bd9937070",
+        "reference": "reference/original/images/cgtm32h/cgtm32h.png",
+        "actual_characters": [
+          "Tomoyo Sakagami"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.tomoyo.05024670",
+            "screenshot": "artifacts/april22/native/group-6/chapter9.tomoyo.05024670-art.png",
+            "screenshot_sha256": "cee4be9c2db88caf29f1d29e5a2dfec766f9ad7c4221149bca2fd4efd583afa9",
+            "binding": "portrait layer=0 resource=CGTM32H asset=assets/art/april22/CGTM32H.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGTM33",
+        "sha256": "15b26073f57d2c229c2aa04d3f39f79ae913b87eb07a86affa2fbd49dd9df756",
+        "reference": "reference/original/images/cgtm33/cgtm33.png",
+        "actual_characters": [
+          "Tomoyo Sakagami"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.tomoyo.05020070",
+            "screenshot": "artifacts/april22/native/group-6/chapter9.tomoyo.05020070-art.png",
+            "screenshot_sha256": "72ae73e7ee94327ce4d0c5c8b5ebfd32ed887beae79ee5cd6e58ed59ba06c894",
+            "binding": "portrait layer=0 resource=CGTM33 asset=assets/art/april22/CGTM33.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGTS10",
+        "sha256": "87413c37c8317122b9e1f3e648ec3291fac5f72e32ae2135565fbe4283db5293",
+        "reference": "reference/original/images/cgts10/cgts10.png",
+        "actual_characters": [
+          "Toshio Koumura, the elderly male teacher"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.41520",
+            "screenshot": "artifacts/april22/native/group-6/chapter9.41520-art.png",
+            "screenshot_sha256": "5cc59ca7c8c1ddf93c97fc3a07c30252af2db6a90b4ae8253b312d9d6925e239",
+            "binding": "portrait layer=0 resource=CGTS10 asset=assets/art/april22/CGTS10.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      },
+      {
+        "resource": "CGYK14",
+        "sha256": "4f3e14663a72ae1fd15dd44b30075470043d775580849763e7bb44b2a963cc02",
+        "reference": "reference/original/images/cgyk14/cgyk14.png",
+        "actual_characters": [
+          "Yukine Miyazawa"
+        ],
+        "artwork_review": "passed",
+        "notes": [
+          "核对原角色身份、头部角度、本张眼睛开闭与嘴形、服装、手部和道具；透明合成初查未见可见杂点。"
+        ],
+        "game_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter9.yukine.08006240",
+            "screenshot": "artifacts/april22/native/group-6/chapter9.yukine.08006240-art.png",
+            "screenshot_sha256": "3b45e4c0c204e7942e9417957b2d5039b428c635131ba24add025b80d252e9ce",
+            "binding": "portrait layer=0 resource=CGYK14 asset=assets/art/april22/CGYK14.png position=center",
+            "diagnostics_file": "artifacts/april22/native/checkpoints.json"
+          }
+        ]
+      }
+    ],
+    "scope": "New April 22 assets; existing approved art retained without replacement.",
+    "native_review": "44张现用PNG均有关联哈希与实际渲染绑定；逐张查看原生合成总览，另放大风子发根、琴美嘴形、胜平与幸村、电视差分及冲浪幻想。新立绘覆盖室内日光、室外日光与夕阳；未变化组合沿用既有记录。"
+  },
+  "compiler": {
+    "initial_flag_fixtures": 11,
+    "explored_states": 15249523,
+    "executed_events": 243868092,
+    "all_messages_reachable": true,
+    "unresolved_visual": []
+  },
+  "limitations": [
+    "原生横向光带与技能提示是16:9适配，未宣称原引擎图块逐帧相同。",
+    "本轮未完成原作连续录屏与逐场自然播放对照；原音频设备端fade/duck曲线及Windows/macOS验证保留后续工作。"
+  ]
+}

@@ -16,6 +16,7 @@ struct VertexOut {
 }
 @fragment fn fragment_main(in:VertexOut) -> @location(0) vec4<f32> {
     var color=textureSample(picture,picture_sampler,in.uv)*in.tint;
+    if(in.shape==11.0){return vec4<f32>(vec3<f32>(1.0)-color.rgb,color.a);}
     if(in.shape>=10.0){
         if(in.shape>19.0){color=vec4<f32>(tone_curve(color.rgb,u32(in.shape)),color.a);}
         else{

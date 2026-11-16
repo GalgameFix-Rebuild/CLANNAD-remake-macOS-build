@@ -10,14 +10,14 @@ class ChapterCompilerTests(unittest.TestCase):
 
     def test_complete_source_messages_and_exact_localization(self):
         import re
-        from chapter_scope import EXCLUSIONS
+        excluded={(r['source']['scene'],r['source']['text_id']) for r in self.score['coverage']['excluded_source_messages']}
         expected=[]
         for s in SCENES:
             ranges=[(222,99999)] if s=='seen0414' else [(38,143),(239,275),(281,375)] if s=='seen0001' else SOURCE_RANGES.get(s,[(1,99999)])
             for first,last in ranges:
                 for _,text in tokens(s,first,last):
                     m=re.search(r'@mes(?:_par[0-3])?\(\s*(\d+)',text)
-                    if m and int(m[1]) not in EXCLUSIONS.get(s,set()):expected.append((s,int(m[1])))
+                    if m and (s,int(m[1])) not in excluded:expected.append((s,int(m[1])))
         actual=[]
         for node in self.story['nodes'][89:]:
             for part in node.get('parallel',[node]):
@@ -25,8 +25,8 @@ class ChapterCompilerTests(unittest.TestCase):
                 row=self.compiler.rows[s].get(ident)
                 self.assertEqual(part['text'],row['chinese'] if row else self.compiler.translations[ident])
         self.assertCountEqual(actual,expected)
-        self.assertEqual(len(self.story['nodes']),14429)
-        self.assertEqual(len(self.score['coverage']['excluded_source_messages']),65)
+        self.assertEqual(len(self.story['nodes']),17759)
+        self.assertEqual(len(self.score['coverage']['excluded_source_messages']),63)
 
     def test_prefix_direction_and_dialogue_remain_reviewed(self):
         prefix=json.loads((BASE/'assets/direction/prologue.json').read_text())['steps']
@@ -54,7 +54,7 @@ class ChapterCompilerTests(unittest.TestCase):
         self.assertEqual(self.story,json.loads((BASE/'assets/story/opening.json').read_text()))
         self.assertEqual(self.score,json.loads((BASE/'assets/direction/opening.json').read_text()))
         from pathlib import Path
-        assets={p.stem for d in ['chapter-one','chapter-two','april16-18','april19-21'] for p in (BASE/'assets/art'/d).glob('*.png')}
+        assets={p.stem for d in ['chapter-one','chapter-two','april16-18','april19-21','april22'] for p in (BASE/'assets/art'/d).glob('*.png')}
         for step in self.score['steps']:
             for p in step.get('portraits',[]):self.assertTrue(p in assets or p.startswith('FGMS'))
             if step['kind']=='voice':self.assertTrue((BASE/f"assets/audio/voice-{step['clip_id']}.ogg").is_file())
@@ -74,8 +74,8 @@ class ChapterCompilerTests(unittest.TestCase):
         self.assertIn('savepoint',inc[index][1])
         self.assertEqual(inc[index+1][1],'$calendar')
         starts=[i for i,s in enumerate(self.score['steps']) if s['kind']=='calendar_start']
-        self.assertEqual(len(starts),8)
-        for i,ident in zip(starts,[f'04{day}' for day in range(14,22)]):
+        self.assertEqual(len(starts),9)
+        for i,ident in zip(starts,[f'04{day}' for day in range(14,23)]):
             block=self.score['steps'][i:i+7]
             self.assertEqual(block[0]['id'],ident)
             self.assertEqual(block[0]['date_resource'],'SCLA'+ident+'_ZH')
@@ -104,7 +104,7 @@ class ChapterCompilerTests(unittest.TestCase):
             for i,step in enumerate(old['steps'],1):
                 cursor=revision['cursors'][i]
                 self.assertEqual(self.score['steps'][cursor-1]['source'],step['source'])
-        self.assertEqual(len(self.score['compatible_revisions']),6)
+        self.assertEqual(len(self.score['compatible_revisions']),7)
 
     def test_shared_kotomi_calls_and_early_tomoyo_returns_are_real_control_flow(self):
         steps=self.score['steps']
@@ -113,20 +113,20 @@ class ChapterCompilerTests(unittest.TestCase):
         self.assertEqual(calls[0]['target'],calls[1]['target'])
         self.assertEqual(steps[calls[0]['target']]['source']['file'],'seen4415.ss')
         self.assertEqual(sum(s['kind']=='return' and s['source']['file']=='seen2415.ss' for s in steps),3)
-        end=next(s for s in steps if s.get('next_scene')=='seen0422')
+        end=next(s for s in steps if s.get('next_scene')=='seen0423')
         self.assertEqual(end['target'],len(steps))
         self.assertIn('seen0418.ss',{s['source']['file'] for s in steps})
         self.assertIn('seen0421.ss',{s['source']['file'] for s in steps})
-        self.assertNotIn('seen0422.ss',{s['source']['file'] for s in steps})
+        self.assertNotIn('seen0423.ss',{s['source']['file'] for s in steps})
 
     def test_new_shared_routes_keep_source_day_boundaries_and_rain_commands(self):
         steps=self.score['steps']
-        for script,last in [('seen6900',440),('seen7100',1595),('seen7500',1661),('seen7600',369)]:
+        for script,last in [('seen6900',570),('seen7100',1595),('seen7500',1661),('seen7600',788)]:
             self.assertLessEqual(max(s['source']['line'] for s in steps if s['source']['file']==script+'.ss'),last)
         self.assertTrue(any(s.get('next_scene')=='seen7500:after-April21' and s['target']==len(steps) for s in steps))
         self.assertEqual(sum(s['kind']=='ambient' and s['resource']=='AME' for s in steps),5)
-        self.assertEqual(sum(s['kind']=='ambient_fade' for s in steps),5)
-        self.assertEqual({s['gan_set'] for s in steps if s['kind']=='botan'},{0,1,9,10})
+        self.assertEqual(sum(s['kind']=='ambient_fade' for s in steps),7)
+        self.assertEqual({s['gan_set'] for s in steps if s['kind']=='botan'},{0,1,6,7,8,9,10,11})
         self.assertTrue(any(s['kind']=='fantasy_title' and s['number']==3 for s in steps))
         self.assertTrue(any(s['kind']=='sound' and s['resource']=='BUNG' for s in steps))
 

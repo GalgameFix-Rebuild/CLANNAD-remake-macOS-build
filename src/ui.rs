@@ -1146,6 +1146,31 @@ impl Ui {
         }
         if self.view != View::Title {
             stage::overlays(&mut f, &self.director.state.effects, self.director.now_ms);
+            if let Some(skill) = &self.director.state.effects.skill_master {
+                let t =
+                    (self.director.now_ms.saturating_sub(skill.started_ms) as f32 / 1000.).min(1.);
+                let y = 260. + 38. * (1. - t);
+                f.rect([240., y, 800., 88.], [0.93, 0.96, 1., t * 0.93]);
+                let blocks = text::language_blocks(
+                    &skill.text,
+                    &skill.japanese,
+                    self.settings.text_mode,
+                    [260., y + 12., 760., 72.],
+                    28.,
+                    2,
+                );
+                let start = f.text.len();
+                text::draw_blocks(
+                    &mut f,
+                    "skill.master",
+                    &blocks,
+                    None,
+                    [38, 66, 92, (255. * t) as u8],
+                );
+                for line in &mut f.text[start..] {
+                    line.style.centered = true;
+                }
+            }
         }
         if self.view == View::Title {
             self.draw_title(&mut f);
@@ -1526,7 +1551,16 @@ impl Ui {
                     View::End => {
                         f.text(
                             "end_note",
-                            "已读完当前路线截至4月21日的制作内容。",
+                            format!(
+                                "已读完当前路线截至{}的制作内容。",
+                                self.director
+                                    .state
+                                    .date
+                                    .split('·')
+                                    .next()
+                                    .unwrap_or("4月22日")
+                                    .trim()
+                            ),
                             [280., 245., 850., 80.],
                             30.,
                             INK,

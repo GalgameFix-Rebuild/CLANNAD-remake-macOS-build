@@ -18,9 +18,10 @@ OUT=BASE/'artifacts/april16-18/native'
 def main():
     global OUT
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--groups',type=int,nargs='+',choices=range(10),default=list(range(10)))
+    parser.add_argument('--groups',type=int,nargs='+',choices=range(11),default=list(range(11)))
     parser.add_argument('--out',type=Path,default=OUT,help='New evidence directory for a focused check.')
     parser.add_argument('--max-per-group',type=int,help='Check only the first N entries in each selected group.')
+    parser.add_argument('--saved-scene',type=Path,action='append',default=[],help='Also load and capture a snapshot reached through a tested choice path.')
     args=parser.parse_args()
     if args.max_per_group is not None and args.max_per_group<1:parser.error('--max-per-group must be positive')
     OUT=args.out.resolve()
@@ -103,8 +104,8 @@ def main():
             for group in args.groups:
                 group_entries=[e for e in entries if e['group']==group]
                 if args.max_per_group is not None:group_entries=group_entries[:args.max_per_group]
-                position=[0,1,2,3,4,7,8,9,5,6].index(group)
-                click(212+212*(position%5),254+44*(position//5))
+                position=[0,1,2,3,4,7,8,9,10,5,6].index(group)
+                click(194+176*(position%6),254+44*(position//6))
                 time.sleep(.35) # Let the selected tab and its thumbnails reach the captured frame.
                 for index,entry in enumerate(group_entries):
                     if index and index%6==0:
@@ -187,6 +188,22 @@ def main():
                 saved=json.loads(quick[0].read_text())
                 assert saved['node_id']=='chapter1.02520' and saved['review'], 'Review autosave replaced explicit save'
             assert path.read_text().count('[CLICK #')==seq
+            for fixture in args.saved_scene:
+                saved=json.loads(fixture.read_text())
+                target=Path(saves)/'clannad-remake/saves'/saved['story_id']/'slot-0.json'
+                target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(fixture,target)
+                key(0xffc6)
+                time.sleep(.6)
+                result=click(button=2)
+                assert f'->"{saved["node_id"]}"' in result,result
+                resource=saved['direction']['state']['resource']
+                assert f'resource={resource} ' in result,result
+                shot='saved-scenes/'+fixture.stem
+                capture(shot)
+                key(0x0068);time.sleep(.25);capture(shot+'-art');key(0x0068)
+                evidence.append(dict(entry=dict(node_id=saved['node_id'],resource=resource,fixture=str(fixture)),diagnostics=result,reading=shot+'.png',hidden_dialogue=shot+'-art.png'))
+                print(f'SAVED_SCENE_OK {fixture.stem} resource={resource}',flush=True)
             app.terminate();app.wait(timeout=5)
             with (OUT/'smoke.log').open('w') as log:
                 result=subprocess.run([str(BASE/'launch.sh'),'--x11','--smoke-test'],cwd=BASE,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=60)

@@ -232,9 +232,12 @@ impl Ui {
                 .engine
                 .japanese_choice(option.text_id)
                 .unwrap_or(&option.text);
+            let suffix = option.level_suffix(&self.director.state.flags);
+            let chinese = format!("{}{suffix}", option.text);
+            let japanese = format!("{japanese}{suffix}");
             let blocks = super::text::language_blocks(
-                &option.text,
-                japanese,
+                &chinese,
+                &japanese,
                 self.settings.text_mode,
                 [x + TEXT_INSET, y + 1., w - TEXT_INSET * 2., h],
                 FONT_SIZE,

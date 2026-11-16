@@ -2,7 +2,7 @@ use super::*;
 use serde::Deserialize;
 use std::sync::LazyLock;
 
-pub(super) const REVIEW_GROUP_LABELS: [&str; 10] = [
+pub(super) const REVIEW_GROUP_LABELS: [&str; 11] = [
     "4月14日",
     "4月15日",
     "4月16日",
@@ -13,12 +13,13 @@ pub(super) const REVIEW_GROUP_LABELS: [&str; 10] = [
     "4月19日",
     "4月20日",
     "4月21日",
+    "4月22日",
 ];
 
 pub(super) fn review_day(group: usize) -> Option<i32> {
     match group {
         0..=4 => Some(14 + group as i32),
-        7..=9 => Some(12 + group as i32),
+        7..=10 => Some(12 + group as i32),
         _ => None,
     }
 }
@@ -81,12 +82,12 @@ impl Ui {
             17.,
             MUTED,
         );
-        for (position, i) in [0, 1, 2, 3, 4, 7, 8, 9, 5, 6].into_iter().enumerate() {
+        for (position, i) in [0, 1, 2, 3, 4, 7, 8, 9, 10, 5, 6].into_iter().enumerate() {
             let label = REVIEW_GROUP_LABELS[i];
             let rect = [
-                110. + (position % 5) as f32 * 212.,
-                235. + (position / 5) as f32 * 44.,
-                204.,
+                110. + (position % 6) as f32 * 176.,
+                235. + (position / 6) as f32 * 44.,
+                168.,
                 39.,
             ];
             if self.review_group == i {
@@ -314,6 +315,7 @@ mod tests {
             ("0419", "4月19日（周六）"),
             ("0420", "4月20日（周日）"),
             ("0421", "4月21日（周一）"),
+            ("0422", "4月22日（周二）"),
         ] {
             ui.perform(Action::Calendar(id.into()));
             let cues = ui.director.tick(2400);

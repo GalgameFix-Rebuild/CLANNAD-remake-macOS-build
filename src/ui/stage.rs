@@ -41,10 +41,14 @@ pub(super) fn draw(
         }
     }
     for (index, quad) in f.quads[start..].iter_mut().enumerate() {
-        if effects.filter == "sepia" {
-            quad.shape = 10.;
+        if effects.filter == "sepia" || effects.filter == "negative" {
+            quad.shape = if effects.filter == "negative" {
+                11.
+            } else {
+                10.
+            };
         }
-        if index > 0 && effects.filter != "sepia" {
+        if index > 0 && effects.filter != "sepia" && effects.filter != "negative" {
             quad.shape = match effects.tone {
                 1 => 40.,
                 2 => 41.,
@@ -175,6 +179,7 @@ pub(super) fn overlays(f: &mut Frame, effects: &clannad_remake::direction::Stage
                 1 => "I",
                 2 => "II",
                 3 => "III",
+                4 => "IV",
                 _ => "",
             },
             [1140., 610., 100., 65.],
@@ -243,6 +248,15 @@ pub(super) fn overlays(f: &mut Frame, effects: &clannad_remake::direction::Stage
                     1. - t as f32 / flash.duration_ms.max(1) as f32,
                 ],
             );
+        }
+    }
+    if let Some((started, duration)) = effects.horizontal_beam {
+        let elapsed = now.saturating_sub(started);
+        if elapsed < duration {
+            let t = elapsed as f32 / duration.max(1) as f32;
+            let x = -1280. + t * 2560.;
+            f.rect([x, 196., 1280., 22.], [0.75, 0.9, 1., (1. - t) * 0.9]);
+            f.rect([x, 204., 1280., 4.], [1., 1., 1., 1. - t]);
         }
     }
 }

@@ -48,8 +48,8 @@ class TimelineTests(unittest.TestCase):
     def test_catalog_contains_only_navigation_points_and_all_choices(self):
         timeline=self.timeline
         self.assertEqual({n['kind'] for n in timeline['nodes']},{'scene','choice'})
-        self.assertEqual(sum(n['kind']=='choice' for n in timeline['nodes']),109)
-        self.assertEqual(sum(len(n.get('options',[])) for n in timeline['nodes']),239)
+        self.assertEqual(sum(n['kind']=='choice' for n in timeline['nodes']),126)
+        self.assertEqual(sum(len(n.get('options',[])) for n in timeline['nodes']),276)
         self.assertLess(len(json_text(timeline).encode()),len(timeline['nodes'])*800)
         for node in timeline['nodes']:
             self.assertNotIn('operations',node)

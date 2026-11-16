@@ -14237,5 +14237,1645 @@
     ],
     "sha256": "2438b28d7aeadc79e6b6aa3ab924afecc18fcc4f8b8b2b743e71a67b34b1e387",
     "mode": "RGB"
+  },
+  {
+    "resource": "BG016Y",
+    "output": "assets/art/april22/BG016Y.png",
+    "reference": "reference/original/images/BG016Y/BG016Y.png",
+    "references": [
+      "reference/original/images/BG016Y/BG016Y.png"
+    ],
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Production CLANNAD remake full opaque background BG016Y. Input role: supplied original is the exact camera, place, content and lighting reference. Newly redraw in established polished Japanese anime visual-novel art, fine confident linework, coherent painterly detail and spatial perspective, restrained natural highlights, no 3D or photorealism. Extend the original 4:3 composition naturally to 16:9 landscape, target 1672x941 or larger exact 16:9. School hallway at sunset, doors and noticeboards along the left, potted plants on a low metal rack in the near left, large windows on the right throwing long golden rectangles across the polished floor, ceiling lights receding toward the far glass doors. No people. Retain all story objects and the people actually present, without inventing others. No dreamy sakura, petals, bokeh, artificial glow, captions, dialogue, UI, frame, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-6a993c04-759a-4576-995b-efa787fa8270.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "40a25778b06ad97460d48bb5a6a4157185d875710343ce61d0e1d5427242b3a8",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG016Y/BG016Y.png",
+        "sha256": "5e388500ff7f6dc0c5824a266f368243809b17fe20998b925fdc0732a48195fc",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "characters": []
+  },
+  {
+    "resource": "BG017Y",
+    "output": "assets/art/april22/BG017Y.png",
+    "reference": "reference/original/images/BG017Y/BG017Y.png",
+    "references": [
+      "reference/original/images/BG017Y/BG017Y.png"
+    ],
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Production CLANNAD remake full opaque background BG017Y. Input role: supplied original is the exact camera, place, content and lighting reference. Newly redraw in established polished Japanese anime visual-novel art, fine confident linework, coherent painterly detail and spatial perspective, restrained natural highlights, no 3D or photorealism. Extend the original 4:3 composition naturally to 16:9 landscape, target 1672x941 or larger exact 16:9. School corridor at sunset, sliding classroom windows and doors line the left, bright exterior windows on the right, small red fire-hose fixture on the right wall, strong low sunlight crosses the polished floor. Preserve the exact camera and vanishing point. No people. Retain all story objects and the people actually present, without inventing others. No dreamy sakura, petals, bokeh, artificial glow, captions, dialogue, UI, frame, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-da4cc99f-40ef-46a1-95f2-5d29a7d5df59.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "bed49e4a27aa964f3512d87f0e296aee75c33e0824312b34cfaccb36430ebaf1",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG017Y/BG017Y.png",
+        "sha256": "b0897dce3ed2ac36b4f5b5a2dd1bc89e298e6b75ac8b7c305583d0dff1ce4554",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "characters": []
+  },
+  {
+    "resource": "BG018W",
+    "output": "assets/art/april22/BG018W.png",
+    "reference": "reference/original/images/BG018W/BG018W.png",
+    "references": [
+      "reference/original/images/BG018W/BG018W.png"
+    ],
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Production opaque CLANNAD comedy daydream BG018W, naturally extend the supplied original to 16:9 landscape, target 1672x941. Input role: exact staging, character costume, vehicle and setting reference. Polished contemporary Japanese anime illustration with crisp lines and clean dimensional cel shading. CHARACTERS: one adult male jet-ski rider, muscular bare arms and bare hands gripping black handlebars, checked blue full-face helmet with a blue visor edged in magenta, black sleeveless garment and blue/cyan life vest. Preserve his exact leaned-over pose and arm placement, on the left half, vehicle nose extending toward the lower right. Not a science-fiction armored suit. VEHICLE AND BACKGROUND: white-blue JET SKI with broad angular white fairing and dark center, splashing ocean water impossibly flooding the school hallway, tall windows along the left. Match the reference wave flow and foam, vanishing point, helmet and vehicle proportions. One complete scene, coherent daylight, intentional comedy and movement, no extra riders, no surfboard, no invented students, no dreamy particles or sakura, no UI, captions, watermark, border or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-cd704e86-69a5-445d-b669-47c98545f4f6.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "c783020b6808b14bdaf64ec558786787bec9832a230085a954dc27546a9e2b46",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG018W/BG018W.png",
+        "sha256": "275c9b7108547b1b36e55c7a374191f5a5d58fceb2eb87c8480a556f2f8c5f60",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "characters": [
+      "Jet Saito"
+    ]
+  },
+  {
+    "resource": "BG021W",
+    "output": "assets/art/april22/BG021W.png",
+    "reference": "reference/original/images/BG021W/BG021W.png",
+    "references": [
+      "reference/original/images/BG021W/BG021W.png"
+    ],
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Production opaque CLANNAD comedy daydream BG021W, naturally extend the supplied original to 16:9 landscape, target 1672x941. Input role: exact staging, character costume, vehicle and setting reference. Polished contemporary Japanese anime illustration with crisp lines and clean dimensional cel shading. CHARACTERS: one adult male jet-ski rider, muscular bare arms and bare hands gripping black handlebars, checked blue full-face helmet with a blue visor edged in magenta, black sleeveless garment and blue/cyan life vest. Preserve his exact leaned-over pose and arm placement, on the right half, vehicle nose extending toward the lower left. Not a science-fiction armored suit. VEHICLE AND BACKGROUND: white-blue JET SKI with broad angular white fairing and dark center, splashing ocean water impossibly flooding the school classroom, chalkboard and blurred desks behind. Match the reference wave flow and foam, vanishing point, helmet and vehicle proportions. One complete scene, coherent daylight, intentional comedy and movement, no extra riders, no surfboard, no invented students, no dreamy particles or sakura, no UI, captions, watermark, border or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-4759628e-7d58-42f7-a1d6-d88455c5e114.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "d92b4d7240bf7aaf1fe07f7bc689d86301c69ecd974560e7c1f924e987ed84f3",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG021W/BG021W.png",
+        "sha256": "a5599c7c55a7f8e806365b4176a30e4d039f42d7f166234e0a40773938dbf653",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "characters": [
+      "Jet Saito"
+    ]
+  },
+  {
+    "resource": "BG021Y",
+    "output": "assets/art/april22/BG021Y.png",
+    "reference": "reference/original/images/BG021Y/BG021Y.png",
+    "references": [
+      "reference/original/images/BG021Y/BG021Y.png"
+    ],
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Production CLANNAD remake full opaque background BG021Y. Input role: supplied original is the exact camera, place, content and lighting reference. Newly redraw in established polished Japanese anime visual-novel art, fine confident linework, coherent painterly detail and spatial perspective, restrained natural highlights, no 3D or photorealism. Extend the original 4:3 composition naturally to 16:9 landscape, target 1672x941 or larger exact 16:9. Empty classroom viewed obliquely from the rear toward a green chalkboard at left and windows at right. Rows of wooden student desks and metal chairs, teachers podium, orange sunlight with long natural shadows, no invented chalk writing. No people. Retain all story objects and the people actually present, without inventing others. No dreamy sakura, petals, bokeh, artificial glow, captions, dialogue, UI, frame, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-6f878edb-f36b-486e-945a-4188fd923f13.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "3be3ba4d068f411eb1dba14651a008efc348f8f3ce460ba57b1c02553b711a48",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG021Y/BG021Y.png",
+        "sha256": "c1a0e9310af8d2462a02b429ec29e99c3bc85c596e6db1553c2ee06e85740bb1",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "characters": []
+  },
+  {
+    "resource": "BG025BY",
+    "output": "assets/art/april22/BG025BY.png",
+    "reference": "reference/original/images/BG025BY/BG025BY.png",
+    "references": [
+      "reference/original/images/BG025BY/BG025BY.png"
+    ],
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Production CLANNAD remake full opaque background BG025BY. Input role: supplied original is the exact camera, place, content and lighting reference. Newly redraw in established polished Japanese anime visual-novel art, fine confident linework, coherent painterly detail and spatial perspective, restrained natural highlights, no 3D or photorealism. Extend the original 4:3 composition naturally to 16:9 landscape, target 1672x941 or larger exact 16:9. Empty school cafeteria at sunset: long pale tables with brown folding chairs in parallel diagonal rows in the foreground, broad windows to the left, food serving counter with dark rectangular openings on the right. Natural warm low sunlight, no people. Retain all story objects and the people actually present, without inventing others. No dreamy sakura, petals, bokeh, artificial glow, captions, dialogue, UI, frame, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-552376d5-8f9f-44dd-8a61-ff03f1bb51c4.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "5743e3b45099e72f060e89fcceb4e10841951bce5b48fdf2687fa41021e4962c",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG025BY/BG025BY.png",
+        "sha256": "ef6e1b5e846f69180ddbd37f0f01d419b205d3bedc02fc07c7194094677cd865",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "characters": []
+  },
+  {
+    "resource": "BG046NT",
+    "output": "assets/art/april22/BG046NT.png",
+    "reference": "reference/original/images/BG046NT/BG046NT.png",
+    "references": [
+      "reference/original/images/BG046NT/BG046NT.png"
+    ],
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Production CLANNAD remake full opaque background BG046NT. Input role: supplied original is the exact camera, place, content and lighting reference. Newly redraw in established polished Japanese anime visual-novel art, fine confident linework, coherent painterly detail and spatial perspective, restrained natural highlights, no 3D or photorealism. Extend the original 4:3 composition naturally to 16:9 landscape, target 1672x941 or larger exact 16:9. Sunohara student dorm room at NIGHT under restrained indoor ceiling light. Left window completely covered by blue curtains. Messy bedding by the left wall, small CRT television on a dark drawer cabinet, tall black open bookshelf with books and stereo on the right, blue plaid kotatsu table in foreground. Keep the reference tabletop clutter, tissues, cups and plastic bottle in exactly their original locations. Cool neutral interior, no sunset or sunlight. Retain all story objects and the people actually present, without inventing others. No dreamy sakura, petals, bokeh, artificial glow, captions, dialogue, UI, frame, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-edec8f83-9d59-41f3-9a61-8c91b5df8946.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "f4b95e3099ec884644734e1a591113f9753e6a082b1465cf09b8be2fa01c8535",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG046NT/BG046NT.png",
+        "sha256": "e6e8365e00a0ac4009b34a19f3e6102cef60c609958a450874e1cd89966ed23c",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "characters": []
+  },
+  {
+    "resource": "BG046Y",
+    "output": "assets/art/april22/BG046Y.png",
+    "reference": "reference/original/images/BG046Y/BG046Y.png",
+    "references": [
+      "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-9d43f01d-be14-41a0-b824-3cb693f75dbe.png",
+      "reference/original/images/BG046Y/BG046Y.png"
+    ],
+    "alpha": false,
+    "prompt": "Use case: precise-object-edit. EDIT TARGET: image 1 is the current opaque CLANNAD remake BG046Y sunset dorm-room background. Image 2 is the original BG046Y for the precise story prop state. Correct ONLY ONE error: REMOVE THE CRT TELEVISION from the top of the dark drawer cabinet near the center-left, to the right of the pile of clothes. In this BG046Y variant the television has been carried away; the distinct BG046YT variant has it. Reconstruct the now empty cabinet top and the warm plain wall behind the removed TV, matching image 2. Keep the existing pile of clothes in place, keep the drawer cabinet, kotatsu table, bedding, window, blue curtains, bookshelf, stereo, books, every remaining object, perspective, framing, 16:9 canvas and all sunset light exactly as in image 1. Do not replace the TV with another appliance, box, plant or object. No other changes, no text, UI, watermark or new characters. Output same 1672x941 opaque PNG.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-4bf5e06d-92e4-41c8-9d9e-d5812de37cef.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "a3fb22223d9115e2e1632a502d4c872f0eb846b12764dc78d61fccb8edf04107",
+    "reference_inputs": [
+      {
+        "path": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-9d43f01d-be14-41a0-b824-3cb693f75dbe.png",
+        "sha256": "6b6e3f9c77a82ec335fe784d8e62b655a3a05ad9d88fa22a1f2e75bd1016f2b4",
+        "role": "edit target"
+      },
+      {
+        "path": "reference/original/images/BG046Y/BG046Y.png",
+        "sha256": "5ae77bee3056377b841b70a0eee15835a9255cc6c7eca37f2239700cdface351",
+        "role": "original prop-state reference"
+      }
+    ],
+    "characters": [],
+    "revisions": [
+      {
+        "sha256": "6b6e3f9c77a82ec335fe784d8e62b655a3a05ad9d88fa22a1f2e75bd1016f2b4",
+        "prompt": "Use case: illustration-story. Production CLANNAD remake full opaque background BG046Y. Input role: supplied original is the exact camera, place, content and lighting reference. Newly redraw in established polished Japanese anime visual-novel art, fine confident linework, coherent painterly detail and spatial perspective, restrained natural highlights, no 3D or photorealism. Extend the original 4:3 composition naturally to 16:9 landscape, target 1672x941 or larger exact 16:9. Sunohara dorm room at SUNSET: left window with blue curtains pulled to the sides, messy bedding under it, small CRT television on a dark drawer cabinet, tall black bookshelf and stereo on right, blue plaid kotatsu in foreground. Keep this specific variant of tabletop drinks and objects, no added tissue box. Strong natural orange light comes only from left window. Retain all story objects and the people actually present, without inventing others. No dreamy sakura, petals, bokeh, artificial glow, captions, dialogue, UI, frame, logos, watermark or collage.",
+        "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-9d43f01d-be14-41a0-b824-3cb693f75dbe.png"
+      }
+    ],
+    "variant_notes": "BG046Y is the sunset room after the TV has been carried away; BG046YT retains the TV."
+  },
+  {
+    "resource": "BG046YT",
+    "output": "assets/art/april22/BG046YT.png",
+    "reference": "reference/original/images/BG046YT/BG046YT.png",
+    "references": [
+      "reference/original/images/BG046YT/BG046YT.png"
+    ],
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Production CLANNAD remake full opaque background BG046YT. Input role: supplied original is the exact camera, place, content and lighting reference. Newly redraw in established polished Japanese anime visual-novel art, fine confident linework, coherent painterly detail and spatial perspective, restrained natural highlights, no 3D or photorealism. Extend the original 4:3 composition naturally to 16:9 landscape, target 1672x941 or larger exact 16:9. Sunohara dorm room at SUNSET: left window with blue curtains pulled to the sides, messy bedding under it, small CRT television on a dark drawer cabinet, tall black bookshelf and stereo on right, blue plaid kotatsu in foreground. Preserve the T variant tabletop tissue box, drinks, bottle and other visible objects precisely. Orange sunset from left window. Retain all story objects and the people actually present, without inventing others. No dreamy sakura, petals, bokeh, artificial glow, captions, dialogue, UI, frame, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-c81ff65b-008f-4006-a080-fcde3d727b41.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "a05ad34e8f7fa2807b5bbb08e22595a35c3f6211dfeec0e103f2998b24a37cb2",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG046YT/BG046YT.png",
+        "sha256": "a5247e80164fd2d5a7a3ceb7e90f7aa4bac8df01a655d131350d5471aa35fdf3",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "characters": []
+  },
+  {
+    "resource": "BG049A",
+    "output": "assets/art/april22/BG049A.png",
+    "reference": "reference/original/images/BG049A/BG049A.png",
+    "references": [
+      "reference/original/images/BG049A/BG049A.png"
+    ],
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Production CLANNAD remake full opaque background BG049A. Input role: supplied original is the exact camera, place, content and lighting reference. Newly redraw in established polished Japanese anime visual-novel art, fine confident linework, coherent painterly detail and spatial perspective, restrained natural highlights, no 3D or photorealism. Extend the original 4:3 composition naturally to 16:9 landscape, target 1672x941 or larger exact 16:9. Quiet older Japanese shopping street in clear daytime. Narrow asphalt road recedes to center-right, white edge lines, low older wood and stucco shops and houses both sides, parked pale delivery truck and blue car at left, utility poles and overhead wires, distant hills. Retain the original building and road geometry. Shop sign shapes without new legible lettering. No added people. Retain all story objects and the people actually present, without inventing others. No dreamy sakura, petals, bokeh, artificial glow, captions, dialogue, UI, frame, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-d277bf0e-c639-4ea8-8715-228a75dbc548.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "dd0a7f84d9cb8228b3a426a29d5e08f43d2934c1256fb72607b5d627bce0a58c",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG049A/BG049A.png",
+        "sha256": "fee89d0e576228fcfceb6f3afaba5b25a9e12774a67dd4c28d38e9b0b5e4169c",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "characters": []
+  },
+  {
+    "resource": "BG057",
+    "output": "assets/art/april22/BG057.png",
+    "reference": "reference/original/images/BG057/BG057.png",
+    "references": [
+      "reference/original/images/BG057/BG057.png"
+    ],
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Repaint the supplied original CLANNAD BG057 as a polished Japanese anime visual-novel background in the established remake style. IMAGE ROLE: original is for exact location, camera, layout, and daylight, not a pixel texture to upscale. 16:9 landscape, 1672x941 or a larger exact 16:9 canvas. Empty school courtyard in clear daytime, leafy green tree canopies overhead, large dark tree trunk at right, a raised island of shrubs and three rugged landscape rocks edged with low rounded stone masonry in the foreground right, school building windows along the left, a curving pale path into the center background, partial wooden bench at right edge. Retain the original perspective and all architectural relationships while naturally extending horizontally. Refined thin linework, coherent painterly detail, realistic soft green leaf shadows and natural sunlight, restrained highlights, crisp geometry. No people, no invented characters, no added flowers, falling petals, magical particles, bloom, text, logos, UI or watermark; no 3D or photorealism.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-e913e44f-0603-4d4f-abc3-01b007393524.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "95aed0dc621a86bf04360916f96c3adc99b8d222b9ee90de2433420a31982535",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG057/BG057.png",
+        "sha256": "23f2a21bbe92c455569c3f4c63e32c3af73bf153dd1d4d5e3adee528cf21828a",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "characters": []
+  },
+  {
+    "resource": "BG305",
+    "output": "assets/art/april22/BG305.png",
+    "reference": "reference/original/images/BG305/BG305.png",
+    "references": [
+      "reference/original/images/BG305/BG305.png"
+    ],
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Production CLANNAD remake full opaque background BG305. Input role: supplied original is the exact camera, place, content and lighting reference. Newly redraw in established polished Japanese anime visual-novel art, fine confident linework, coherent painterly detail and spatial perspective, restrained natural highlights, no 3D or photorealism. Extend the original 4:3 composition naturally to 16:9 landscape, target 1672x941 or larger exact 16:9. Fantasy world landscape from a small hill, dry green-gold grasses in the foreground and a wide rugged stony ravine with eroded gray-purple plateaus fading to a pale luminous horizon. Empty, lonely natural world. Keep low camera viewpoint, distant sunlight and the actual terrain, with controlled sky highlights and crisp atmospheric perspective. No people, animals, buildings, magic particles or added flowers. Retain all story objects and the people actually present, without inventing others. No dreamy sakura, petals, bokeh, artificial glow, captions, dialogue, UI, frame, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-b02cfe29-e485-4162-a1bd-3f8f8e8664c6.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "0a1df2905e990f7aa01bc86ea3df3e85a9e26f66414c0911f2219128c4ba07b5",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG305/BG305.png",
+        "sha256": "22be11fb17a8c54091ad79b47eda2aca18519170ffacadf59f7e15eb98d3ad13",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "characters": []
+  },
+  {
+    "resource": "CGBT14",
+    "output": "assets/art/april22/CGBT14.png",
+    "reference": "reference/original/images/cgbt14/cgbt14_cut000.png",
+    "references": [
+      "reference/original/images/cgbt14/cgbt14_cut000.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Botan, the small round brown baby boar"
+    ],
+    "variant": "Tiny round body, short triangular ears, blunt oval snout with nostrils, small dark mane with sparse golden stripes; X-shaped shut comedy eyes, furrowed brow, four tiny hooves, entire body. Remove the source white card and its rectangular border; keep only the animal on alpha. No external cast shadow.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGBT14, Botan, the small round brown baby boar. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Tiny round body, short triangular ears, blunt oval snout with nostrils, small dark mane with sparse golden stripes; X-shaped shut comedy eyes, furrowed brow, four tiny hooves, entire body. Remove the source white card and its rectangular border; keep only the animal on alpha. No external cast shadow. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-4e4f00c3-ec96-49cb-88fa-c5bd8c9f8416.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "31876518a31c059c56b0e8d88859b11230ea1a3ee123a0a5269848d094ad2165",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgbt14/cgbt14_cut000.png",
+        "sha256": "c20dd4bacf8efeefab8ebb2af97655c0821ad0b89eaf820d6e9ef790c7a65a45",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      356,
+      160,
+      932,
+      638
+    ],
+    "opaque_bounds": [
+      301,
+      172,
+      1129,
+      892
+    ]
+  },
+  {
+    "resource": "CGBT16",
+    "output": "assets/art/april22/CGBT16.png",
+    "reference": "reference/original/images/cgbt16/cgbt16_cut000.png",
+    "references": [
+      "reference/original/images/cgbt16/cgbt16_cut000.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Botan, the small round brown baby boar"
+    ],
+    "variant": "Tiny round body, short ears, blunt snout, sparse golden fur stripes; eyes squeezed into happy upward arcs, four tiny hooves, full body. Remove white source card, border and external shadow; isolate only the animal on alpha.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGBT16, Botan, the small round brown baby boar. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Tiny round body, short ears, blunt snout, sparse golden fur stripes; eyes squeezed into happy upward arcs, four tiny hooves, full body. Remove white source card, border and external shadow; isolate only the animal on alpha. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-4f7a43f1-4f27-4700-8bfe-63c78f201627.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "26393a41eb614148aae29c168280a77140d3d682f0afcb5865e67263666e5f05",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgbt16/cgbt16_cut000.png",
+        "sha256": "3209181b22a443a146d96027f505ec42d4c138402109899430f3b9c80d1efb98",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      356,
+      160,
+      932,
+      638
+    ],
+    "opaque_bounds": [
+      299,
+      200,
+      1140,
+      891
+    ]
+  },
+  {
+    "resource": "CGBT17",
+    "output": "assets/art/april22/CGBT17.png",
+    "reference": "reference/original/images/cgbt17/cgbt17_cut000.png",
+    "references": [
+      "reference/original/images/cgbt17/cgbt17_cut000.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Botan, the small round brown baby boar"
+    ],
+    "variant": "Tiny round body, short ears, blunt snout, sparse golden stripes, alert simple dark vertical eyes and little raised brows, four tiny hooves, full body. Remove white source card and border, no external cast shadow.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGBT17, Botan, the small round brown baby boar. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Tiny round body, short ears, blunt snout, sparse golden stripes, alert simple dark vertical eyes and little raised brows, four tiny hooves, full body. Remove white source card and border, no external cast shadow. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-329d694c-32c7-4a11-8f22-acd7e5a80350.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "c360aef37b6e2df50035840b339996af6855f8cf3a46c4af28f32b1614d1b72a",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgbt17/cgbt17_cut000.png",
+        "sha256": "4e1263ca623f6e51a413627bc82233ed6e33eb568cbf77e46da1660df70d69a1",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      356,
+      160,
+      932,
+      638
+    ],
+    "opaque_bounds": [
+      284,
+      156,
+      1163,
+      905
+    ]
+  },
+  {
+    "resource": "CGFU16",
+    "output": "assets/art/april22/CGFU16.png",
+    "reference": "reference/original/images/cgfu16/cgfu16.png",
+    "references": [
+      "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-2f7d7974-6acd-4082-b02c-e5bb50601e1d.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Fuko Ibuki"
+    ],
+    "variant": "No star prop in this variant. Keep her eyes tightly squeezed shut with the original upset/comic brow and small open mouth. Preserve the gray-brown hair silhouette, cream sailor school uniform, navy turtleneck and lilac back bow.",
+    "prompt": "Use case: precise-object-edit. EDIT TARGET: the supplied current remake sprite CGFU16, Fuko Ibuki, not a new identity or new pose. Make a targeted correction only to the crown-to-bangs hair structure. The current top has a separate cap-like patch ending in a wavy/scalloped transverse zigzag seam above the fringe. REMOVE that entire cap border, and reconstruct naturally continuous hair growth: long overlapping broad and medium locks should start at distributed roots over the curved upper skull and continue uninterrupted toward the forehead and into the bangs. No horizontal attachment line, repeated scallops, zigzag join, patch edge or starburst root knot; do not just blur the seam. Keep gray-brown hair color, original outer silhouette, moderate selected strand accents, layered volume and broad soft low-contrast highlights; no oily scratchy white ribbons or dense parallel hatching. Everything outside this local hair-root correction must be preserved: exact head angle, face, eye openness, gaze, eyebrows, mouth shape, blush, lower hair length, body proportions, lilac back bow, matte cream sailor uniform, white/burgundy collar, navy knit neck, hands and the existing wooden five-point star if present. Do not add a star if absent. Preserve the exact image framing and complete visible body parts. One isolated sprite, 1448x1086, preserve genuine transparent alpha and clean edges, no background, haze, external shadow, text, UI or watermark. Variant invariants: No star prop in this variant. Keep her eyes tightly squeezed shut with the original upset/comic brow and small open mouth. Preserve the gray-brown hair silhouette, cream sailor school uniform, navy turtleneck and lilac back bow.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-aa7c2a4d-94e3-4a71-90c1-bfcc30d75650.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "c6bc89b5b784e0bcc9d9e23eb32ff4a769c87d158e4962f39be853d957a35be5",
+    "revisions": [
+      {
+        "sha256": "e0f336f07bda948eff49dbce73c0d159fd5c8cdf7fdfd8dee737be8ffd0d998f",
+        "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGFU16, Fuko Ibuki. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. No star prop in this variant. Keep her eyes tightly squeezed shut with the original upset/comic brow and small open mouth. Preserve the gray-brown hair silhouette, cream sailor school uniform, navy turtleneck and lilac back bow. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. FUKO HAIR: gray-brown color, continuous naturally distributed roots over the curved skull flowing into bangs, staggered overlapping large/medium locks. No transverse zigzag/scalloped seam, cap patch, horizontal line between crown and fringe, or single-point starburst. Preserve original full fringe, hair length and every intentional expression. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+        "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-2f7d7974-6acd-4082-b02c-e5bb50601e1d.png"
+      }
+    ],
+    "reference_inputs": [
+      {
+        "path": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-2f7d7974-6acd-4082-b02c-e5bb50601e1d.png",
+        "sha256": "e0f336f07bda948eff49dbce73c0d159fd5c8cdf7fdfd8dee737be8ffd0d998f",
+        "role": "edit target"
+      }
+    ],
+    "source_opaque_bounds": [
+      248,
+      246,
+      927,
+      960
+    ],
+    "opaque_bounds": [
+      267,
+      275,
+      1042,
+      1086
+    ]
+  },
+  {
+    "resource": "CGFU17A",
+    "output": "assets/art/april22/CGFU17A.png",
+    "reference": "reference/original/images/cgfu17a/cgfu17a.png",
+    "references": [
+      "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-4ef27277-52ec-48ba-87fc-7073828ac4a9.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Fuko Ibuki"
+    ],
+    "variant": "Front-facing surprised/worried wide amber eyes, raised eyebrows, tiny parted mouth, both hands holding the large wooden five-point star against her chest. Keep all star points, wood grain, finger grip and overlap; cream uniform with white/burgundy sailor collar, navy turtleneck, lilac back bow.",
+    "prompt": "Use case: precise-object-edit. EDIT TARGET: the supplied current remake sprite CGFU17A, Fuko Ibuki, not a new identity or new pose. Make a targeted correction only to the crown-to-bangs hair structure. The current top has a separate cap-like patch ending in a wavy/scalloped transverse zigzag seam above the fringe. REMOVE that entire cap border, and reconstruct naturally continuous hair growth: long overlapping broad and medium locks should start at distributed roots over the curved upper skull and continue uninterrupted toward the forehead and into the bangs. No horizontal attachment line, repeated scallops, zigzag join, patch edge or starburst root knot; do not just blur the seam. Keep gray-brown hair color, original outer silhouette, moderate selected strand accents, layered volume and broad soft low-contrast highlights; no oily scratchy white ribbons or dense parallel hatching. Everything outside this local hair-root correction must be preserved: exact head angle, face, eye openness, gaze, eyebrows, mouth shape, blush, lower hair length, body proportions, lilac back bow, matte cream sailor uniform, white/burgundy collar, navy knit neck, hands and the existing wooden five-point star if present. Do not add a star if absent. Preserve the exact image framing and complete visible body parts. One isolated sprite, 1448x1086, preserve genuine transparent alpha and clean edges, no background, haze, external shadow, text, UI or watermark. Variant invariants: Front-facing surprised/worried wide amber eyes, raised eyebrows, tiny parted mouth, both hands holding the large wooden five-point star against her chest. Keep all star points, wood grain, finger grip and overlap; cream uniform with white/burgundy sailor collar, navy turtleneck, lilac back bow.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-be02fb03-24bf-4d0f-aa9f-8756ba3411b8.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "1d347883971f9d038a5a3a492107db971203236e1af9c5175f1fbf4d920e8e11",
+    "revisions": [
+      {
+        "sha256": "73d1a3e5ab70417801792671c16d3f3e6628ac350062a1bfa4f6ca71d0c25ae4",
+        "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGFU17A, Fuko Ibuki. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Front-facing surprised/worried wide amber eyes, raised eyebrows, tiny parted mouth, both hands holding the large wooden five-point star against her chest. Keep all star points, wood grain, finger grip and overlap; cream uniform with white/burgundy sailor collar, navy turtleneck, lilac back bow. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. FUKO HAIR: gray-brown color, continuous naturally distributed roots over the curved skull flowing into bangs, staggered overlapping large/medium locks. No transverse zigzag/scalloped seam, cap patch, horizontal line between crown and fringe, or single-point starburst. Preserve original full fringe, hair length and every intentional expression. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+        "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-4ef27277-52ec-48ba-87fc-7073828ac4a9.png"
+      }
+    ],
+    "reference_inputs": [
+      {
+        "path": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-4ef27277-52ec-48ba-87fc-7073828ac4a9.png",
+        "sha256": "73d1a3e5ab70417801792671c16d3f3e6628ac350062a1bfa4f6ca71d0c25ae4",
+        "role": "edit target"
+      }
+    ],
+    "source_opaque_bounds": [
+      248,
+      246,
+      927,
+      960
+    ],
+    "opaque_bounds": [
+      273,
+      273,
+      1053,
+      1086
+    ]
+  },
+  {
+    "resource": "CGFU19A",
+    "output": "assets/art/april22/CGFU19A.png",
+    "reference": "reference/original/images/cgfu19a/cgfu19a.png",
+    "references": [
+      "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-a30db44f-8552-45c5-841f-f62740168d36.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Fuko Ibuki"
+    ],
+    "variant": "Front-facing thoughtful/questioning amber gaze, original tiny round open mouth and brow; both hands holding the wooden five-point star against chest. Keep all star points, wood grain, finger grip and overlap. Original cream uniform and lilac bow.",
+    "prompt": "Use case: precise-object-edit. EDIT TARGET: the supplied current remake sprite CGFU19A, Fuko Ibuki, not a new identity or new pose. Make a targeted correction only to the crown-to-bangs hair structure. The current top has a separate cap-like patch ending in a wavy/scalloped transverse zigzag seam above the fringe. REMOVE that entire cap border, and reconstruct naturally continuous hair growth: long overlapping broad and medium locks should start at distributed roots over the curved upper skull and continue uninterrupted toward the forehead and into the bangs. No horizontal attachment line, repeated scallops, zigzag join, patch edge or starburst root knot; do not just blur the seam. Keep gray-brown hair color, original outer silhouette, moderate selected strand accents, layered volume and broad soft low-contrast highlights; no oily scratchy white ribbons or dense parallel hatching. Everything outside this local hair-root correction must be preserved: exact head angle, face, eye openness, gaze, eyebrows, mouth shape, blush, lower hair length, body proportions, lilac back bow, matte cream sailor uniform, white/burgundy collar, navy knit neck, hands and the existing wooden five-point star if present. Do not add a star if absent. Preserve the exact image framing and complete visible body parts. One isolated sprite, 1448x1086, preserve genuine transparent alpha and clean edges, no background, haze, external shadow, text, UI or watermark. Variant invariants: Front-facing thoughtful/questioning amber gaze, original tiny round open mouth and brow; both hands holding the wooden five-point star against chest. Keep all star points, wood grain, finger grip and overlap. Original cream uniform and lilac bow.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-4ce91edc-087c-4796-894c-c9997c8f23c3.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "81cc74ef81b0a8a9c72d5ed34b6ae0e6a9ddc535673ba255400d125cd47811b9",
+    "revisions": [
+      {
+        "sha256": "7881b3ccb20373c7920bd46b789b9bf5ae09b3e30f9e91f36649a4654f1962fb",
+        "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGFU19A, Fuko Ibuki. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Front-facing thoughtful/questioning amber gaze, original tiny round open mouth and brow; both hands holding the wooden five-point star against chest. Keep all star points, wood grain, finger grip and overlap. Original cream uniform and lilac bow. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. FUKO HAIR: gray-brown color, continuous naturally distributed roots over the curved skull flowing into bangs, staggered overlapping large/medium locks. No transverse zigzag/scalloped seam, cap patch, horizontal line between crown and fringe, or single-point starburst. Preserve original full fringe, hair length and every intentional expression. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+        "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-a30db44f-8552-45c5-841f-f62740168d36.png"
+      }
+    ],
+    "reference_inputs": [
+      {
+        "path": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-a30db44f-8552-45c5-841f-f62740168d36.png",
+        "sha256": "7881b3ccb20373c7920bd46b789b9bf5ae09b3e30f9e91f36649a4654f1962fb",
+        "role": "edit target"
+      }
+    ],
+    "source_opaque_bounds": [
+      248,
+      246,
+      927,
+      960
+    ],
+    "opaque_bounds": [
+      263,
+      273,
+      1047,
+      1086
+    ]
+  },
+  {
+    "resource": "CGFU30A",
+    "output": "assets/art/april22/CGFU30A.png",
+    "reference": "reference/original/images/cgfu30a/cgfu30a.png",
+    "references": [
+      "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-b9af8ca0-2520-4ebe-8e2b-b8bb8de535a1.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Fuko Ibuki"
+    ],
+    "variant": "Three-quarter head turned toward screen-right, serious amber sideward gaze and original small mouth. Both hands hold wooden five-point star against chest, preserve fingers and every star point; original cream sailor uniform, navy neck and lilac back bow.",
+    "prompt": "Use case: precise-object-edit. EDIT TARGET: the supplied current remake sprite CGFU30A, Fuko Ibuki, not a new identity or new pose. Make a targeted correction only to the crown-to-bangs hair structure. The current top has a separate cap-like patch ending in a wavy/scalloped transverse zigzag seam above the fringe. REMOVE that entire cap border, and reconstruct naturally continuous hair growth: long overlapping broad and medium locks should start at distributed roots over the curved upper skull and continue uninterrupted toward the forehead and into the bangs. No horizontal attachment line, repeated scallops, zigzag join, patch edge or starburst root knot; do not just blur the seam. Keep gray-brown hair color, original outer silhouette, moderate selected strand accents, layered volume and broad soft low-contrast highlights; no oily scratchy white ribbons or dense parallel hatching. Everything outside this local hair-root correction must be preserved: exact head angle, face, eye openness, gaze, eyebrows, mouth shape, blush, lower hair length, body proportions, lilac back bow, matte cream sailor uniform, white/burgundy collar, navy knit neck, hands and the existing wooden five-point star if present. Do not add a star if absent. Preserve the exact image framing and complete visible body parts. One isolated sprite, 1448x1086, preserve genuine transparent alpha and clean edges, no background, haze, external shadow, text, UI or watermark. Variant invariants: Three-quarter head turned toward screen-right, serious amber sideward gaze and original small mouth. Both hands hold wooden five-point star against chest, preserve fingers and every star point; original cream sailor uniform, navy neck and lilac back bow.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-6d4066c8-2695-4f5c-bda3-48e22acbf2f1.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "5743b785b6745857e0dec51e1ec76d768234cd3dda39e4561989a738b789ed08",
+    "revisions": [
+      {
+        "sha256": "031a93b678fc5c5799db0a62baec306c010c3de1bc8745168396fb8fe1e37ac9",
+        "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGFU30A, Fuko Ibuki. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Three-quarter head turned toward screen-right, serious amber sideward gaze and original small mouth. Both hands hold wooden five-point star against chest, preserve fingers and every star point; original cream sailor uniform, navy neck and lilac back bow. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. FUKO HAIR: gray-brown color, continuous naturally distributed roots over the curved skull flowing into bangs, staggered overlapping large/medium locks. No transverse zigzag/scalloped seam, cap patch, horizontal line between crown and fringe, or single-point starburst. Preserve original full fringe, hair length and every intentional expression. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+        "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-b9af8ca0-2520-4ebe-8e2b-b8bb8de535a1.png"
+      }
+    ],
+    "reference_inputs": [
+      {
+        "path": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-b9af8ca0-2520-4ebe-8e2b-b8bb8de535a1.png",
+        "sha256": "031a93b678fc5c5799db0a62baec306c010c3de1bc8745168396fb8fe1e37ac9",
+        "role": "edit target"
+      }
+    ],
+    "source_opaque_bounds": [
+      226,
+      252,
+      929,
+      960
+    ],
+    "opaque_bounds": [
+      250,
+      280,
+      1051,
+      1086
+    ]
+  },
+  {
+    "resource": "CGFU31A",
+    "output": "assets/art/april22/CGFU31A.png",
+    "reference": "reference/original/images/cgfu31a/cgfu31a.png",
+    "references": [
+      "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-5e4a3bf2-4eb3-4519-b105-f9b641b7e2b2.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Fuko Ibuki"
+    ],
+    "variant": "Head turned toward screen-right in three-quarter view, closed eyes, original tiny pursed closed mouth. Both hands hold the wooden five-point star against her chest. Keep each point, wood grain and grip; original cream sailor school uniform and lilac back bow.",
+    "prompt": "Use case: precise-object-edit. EDIT TARGET: the supplied current remake sprite CGFU31A, Fuko Ibuki, not a new identity or new pose. Make a targeted correction only to the crown-to-bangs hair structure. The current top has a separate cap-like patch ending in a wavy/scalloped transverse zigzag seam above the fringe. REMOVE that entire cap border, and reconstruct naturally continuous hair growth: long overlapping broad and medium locks should start at distributed roots over the curved upper skull and continue uninterrupted toward the forehead and into the bangs. No horizontal attachment line, repeated scallops, zigzag join, patch edge or starburst root knot; do not just blur the seam. Keep gray-brown hair color, original outer silhouette, moderate selected strand accents, layered volume and broad soft low-contrast highlights; no oily scratchy white ribbons or dense parallel hatching. Everything outside this local hair-root correction must be preserved: exact head angle, face, eye openness, gaze, eyebrows, mouth shape, blush, lower hair length, body proportions, lilac back bow, matte cream sailor uniform, white/burgundy collar, navy knit neck, hands and the existing wooden five-point star if present. Do not add a star if absent. Preserve the exact image framing and complete visible body parts. One isolated sprite, 1448x1086, preserve genuine transparent alpha and clean edges, no background, haze, external shadow, text, UI or watermark. Variant invariants: Head turned toward screen-right in three-quarter view, closed eyes, original tiny pursed closed mouth. Both hands hold the wooden five-point star against her chest. Keep each point, wood grain and grip; original cream sailor school uniform and lilac back bow.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-31f19bf5-43da-4633-befa-94a4f9917305.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "93f6762c90626eb7f2bc23dfc2c5b9e1bbb8227786eb75b322f0860fe6c5abad",
+    "revisions": [
+      {
+        "sha256": "83785016fd608b448f787e64db1429675215ade8a25741e7429e7882f540a1cf",
+        "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGFU31A, Fuko Ibuki. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Head turned toward screen-right in three-quarter view, closed eyes, original tiny pursed closed mouth. Both hands hold the wooden five-point star against her chest. Keep each point, wood grain and grip; original cream sailor school uniform and lilac back bow. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. FUKO HAIR: gray-brown color, continuous naturally distributed roots over the curved skull flowing into bangs, staggered overlapping large/medium locks. No transverse zigzag/scalloped seam, cap patch, horizontal line between crown and fringe, or single-point starburst. Preserve original full fringe, hair length and every intentional expression. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+        "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-5e4a3bf2-4eb3-4519-b105-f9b641b7e2b2.png"
+      }
+    ],
+    "reference_inputs": [
+      {
+        "path": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-5e4a3bf2-4eb3-4519-b105-f9b641b7e2b2.png",
+        "sha256": "83785016fd608b448f787e64db1429675215ade8a25741e7429e7882f540a1cf",
+        "role": "edit target"
+      }
+    ],
+    "source_opaque_bounds": [
+      226,
+      252,
+      929,
+      960
+    ],
+    "opaque_bounds": [
+      240,
+      280,
+      1056,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKP10A",
+    "output": "assets/art/april22/CGKP10A.png",
+    "reference": "reference/original/images/cgkp10a/cgkp10a.png",
+    "references": [
+      "reference/original/images/cgkp10a/cgkp10a.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Kappei Hiiragi, a slim teenage boy"
+    ],
+    "variant": "Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, large open brown eyes, tiny closed gently smiling mouth. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGKP10A, Kappei Hiiragi, a slim teenage boy. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, large open brown eyes, tiny closed gently smiling mouth. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-911c0813-cf08-4096-911e-f825a950fe01.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "0e63514e49349df1d05489233ff69a190baf5b5434d442bb14f54befe3b063c4",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgkp10a/cgkp10a.png",
+        "sha256": "d317a03a056e744628913aae9b020570aeab9ab5f405098f85343a207a8db902",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      306,
+      31,
+      1010,
+      960
+    ],
+    "opaque_bounds": [
+      340,
+      27,
+      1143,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKP11A",
+    "output": "assets/art/april22/CGKP11A.png",
+    "reference": "reference/original/images/cgkp11a/cgkp11a.png",
+    "references": [
+      "reference/original/images/cgkp11a/cgkp11a.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Kappei Hiiragi, a slim teenage boy"
+    ],
+    "variant": "Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, eyes closed in a warm smile, small smiling mouth. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGKP11A, Kappei Hiiragi, a slim teenage boy. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, eyes closed in a warm smile, small smiling mouth. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-78a465a7-4ffc-43a3-9d52-eb58ac6c6ef3.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "bc1709f5a1dc48ae7dbd77703157d1c34d7e8e742a42a84e020a68ba0e5ae440",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgkp11a/cgkp11a.png",
+        "sha256": "87c303783df2b6dd65c0672e5d8b7f771f61e6907eafcffec7e566cc51aa0348",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      306,
+      31,
+      1010,
+      960
+    ],
+    "opaque_bounds": [
+      339,
+      30,
+      1143,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKP12A",
+    "output": "assets/art/april22/CGKP12A.png",
+    "reference": "reference/original/images/cgkp12a/cgkp12a.png",
+    "references": [
+      "reference/original/images/cgkp12a/cgkp12a.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Kappei Hiiragi, a slim teenage boy"
+    ],
+    "variant": "Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, eyes closed with large joyful open mouth. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGKP12A, Kappei Hiiragi, a slim teenage boy. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, eyes closed with large joyful open mouth. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-10b5f671-f139-475d-a6ad-a06bfa6abacb.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "8a9a6177c3aee046f80d61f95bbed0846065095c608dd006a1cc05172de33a59",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgkp12a/cgkp12a.png",
+        "sha256": "8cffdf3a868589cbb6e934dfdc45b18ffbe0500fd32d85c3595d9d35db3884ec",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      306,
+      31,
+      1010,
+      960
+    ],
+    "opaque_bounds": [
+      337,
+      33,
+      1147,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKP13A",
+    "output": "assets/art/april22/CGKP13A.png",
+    "reference": "reference/original/images/cgkp13a/cgkp13a.png",
+    "references": [
+      "reference/original/images/cgkp13a/cgkp13a.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Kappei Hiiragi, a slim teenage boy"
+    ],
+    "variant": "Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, large open eyes, serious/small pursed mouth and original low brow. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGKP13A, Kappei Hiiragi, a slim teenage boy. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, large open eyes, serious/small pursed mouth and original low brow. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-9c09382c-26d3-4304-a62b-1f5270908d6e.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "2e1b6e24b9e4444321aa21b55017e7ecaea8903c8c4d49783d703cb94b7ab6b3",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgkp13a/cgkp13a.png",
+        "sha256": "8a91e1608ace3844c58be4864bb17103dfec4295dad950079a678aac63845e16",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      306,
+      31,
+      1010,
+      960
+    ],
+    "opaque_bounds": [
+      339,
+      26,
+      1157,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKP14A",
+    "output": "assets/art/april22/CGKP14A.png",
+    "reference": "reference/original/images/cgkp14a/cgkp14a.png",
+    "references": [
+      "reference/original/images/cgkp14a/cgkp14a.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Kappei Hiiragi, a slim teenage boy"
+    ],
+    "variant": "Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, closed happy eyes, broad open laughing mouth. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGKP14A, Kappei Hiiragi, a slim teenage boy. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, closed happy eyes, broad open laughing mouth. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-14f6ebdc-2d0d-40a5-99bb-0472a7c205e3.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "d19eef4c40393afc94d6e3495c56df50a3a804e76ea753493b0ee00a073134fc",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgkp14a/cgkp14a.png",
+        "sha256": "1dd2f45c45824b5ffdc4013b499c85012ea26845880f07cf2902a568f02063d3",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      306,
+      31,
+      1010,
+      960
+    ],
+    "opaque_bounds": [
+      341,
+      26,
+      1156,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKP15A",
+    "output": "assets/art/april22/CGKP15A.png",
+    "reference": "reference/original/images/cgkp15a/cgkp15a.png",
+    "references": [
+      "reference/original/images/cgkp15a/cgkp15a.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Kappei Hiiragi, a slim teenage boy"
+    ],
+    "variant": "Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, open eyes, small open speaking mouth. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGKP15A, Kappei Hiiragi, a slim teenage boy. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, open eyes, small open speaking mouth. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-f2aebe2d-1be5-48ed-99d8-f2aa7b2c7d2a.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "517184af32eaaff940caffa3d2abc5cee1d153806c00fb24415b19ba44295113",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgkp15a/cgkp15a.png",
+        "sha256": "b6818a866f7f08804061b540a40422b2b8b1e7eb648c2ddf41ad927b706d98c5",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      306,
+      31,
+      1010,
+      960
+    ],
+    "opaque_bounds": [
+      338,
+      34,
+      1157,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKP17A",
+    "output": "assets/art/april22/CGKP17A.png",
+    "reference": "reference/original/images/cgkp17a/cgkp17a.png",
+    "references": [
+      "reference/original/images/cgkp17a/cgkp17a.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Kappei Hiiragi, a slim teenage boy"
+    ],
+    "variant": "Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, half-lidded eyes and unimpressed small closed mouth. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGKP17A, Kappei Hiiragi, a slim teenage boy. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, half-lidded eyes and unimpressed small closed mouth. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-22ee67df-fa7d-4909-b1f4-e404cb7179c9.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "070f1d78408eddbc107b2ca24cb4feb174bba9e94aa50acb62f6f205c0cc3942",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgkp17a/cgkp17a.png",
+        "sha256": "57f89439484fa90c0c84a42d3c85363c7488785a7642fc4bba1785144bbf191c",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      306,
+      31,
+      1010,
+      960
+    ],
+    "opaque_bounds": [
+      342,
+      21,
+      1145,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKP18A",
+    "output": "assets/art/april22/CGKP18A.png",
+    "reference": "reference/original/images/cgkp18a/cgkp18a.png",
+    "references": [
+      "reference/original/images/cgkp18a/cgkp18a.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Kappei Hiiragi, a slim teenage boy"
+    ],
+    "variant": "Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, open questioning eyes and small parted mouth. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGKP18A, Kappei Hiiragi, a slim teenage boy. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, open questioning eyes and small parted mouth. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-e1300311-bad6-4c93-8aa0-6c6d7d0c34a2.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "82b95d082fefaa82372b26d7da4018bd8a9696f891ab5574da74e469598e78ab",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgkp18a/cgkp18a.png",
+        "sha256": "10c253c032f73288991ae3664ec098f31b52196d350b27b2e9c00931cee37fc9",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      306,
+      31,
+      1010,
+      960
+    ],
+    "opaque_bounds": [
+      337,
+      28,
+      1146,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKP19A",
+    "output": "assets/art/april22/CGKP19A.png",
+    "reference": "reference/original/images/cgkp19a/cgkp19a.png",
+    "references": [
+      "reference/original/images/cgkp19a/cgkp19a.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Kappei Hiiragi, a slim teenage boy"
+    ],
+    "variant": "Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, wide open eyes and small closed neutral mouth. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGKP19A, Kappei Hiiragi, a slim teenage boy. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, wide open eyes and small closed neutral mouth. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-56be2cbc-b8ff-4115-8293-334db63616b1.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "1b070713256f70c7a06e0c66f6ca24933f6c117da90e97f4496b2126a0cf4e43",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgkp19a/cgkp19a.png",
+        "sha256": "02f96f714ec70b5b997f83da49a5265b10afd31e10f3f1a966a5a343d557c08a",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      306,
+      31,
+      1010,
+      960
+    ],
+    "opaque_bounds": [
+      337,
+      23,
+      1156,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKP20A",
+    "output": "assets/art/april22/CGKP20A.png",
+    "reference": "reference/original/images/cgkp20a/cgkp20a.png",
+    "references": [
+      "reference/original/images/cgkp20a/cgkp20a.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Kappei Hiiragi, a slim teenage boy"
+    ],
+    "variant": "Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, drooping half-lidded eyes and original small open tired speaking mouth. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGKP20A, Kappei Hiiragi, a slim teenage boy. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, drooping half-lidded eyes and original small open tired speaking mouth. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-e0257163-75b0-4622-8d19-fdbb521726de.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "582a7c4fd6863f96366f59bd50a80c46d112bf2450d5542a339ec45576991d11",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgkp20a/cgkp20a.png",
+        "sha256": "66c64b723f21b9bf040ec137b9ec1d1db6d883cd8c382e1b96709d3e8934d7a3",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      306,
+      31,
+      1010,
+      960
+    ],
+    "opaque_bounds": [
+      339,
+      30,
+      1149,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKP21A",
+    "output": "assets/art/april22/CGKP21A.png",
+    "reference": "reference/original/images/cgkp21a/cgkp21a.png",
+    "references": [
+      "reference/original/images/cgkp21a/cgkp21a.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Kappei Hiiragi, a slim teenage boy"
+    ],
+    "variant": "Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, eyes closed and small open gentle laughing mouth. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGKP21A, Kappei Hiiragi, a slim teenage boy. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Light sandy-brown short layered hair with center-parted bangs, youthful masculine face, eyes closed and small open gentle laughing mouth. Preserve original head angle, gaze, brows and precise mouth shape rather than unifying expressions. Seafoam green high-zipped short-sleeve jacket over dark slate long sleeves, front silver zipper to the throat and small chest zipper, cream cross-body bag strap grasped in one raised hand near shoulder. Keep original fingers, strap hardware and jacket seams; do not feminize him or replace his clothing. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-d17858a2-d7cd-41c3-b1b6-ec9fac93c65a.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "1c1693dbbfb0842f0f070553bb0933f9f15ed05a1b67648767402956022c9e40",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgkp21a/cgkp21a.png",
+        "sha256": "f0e81e97efc44e52ca0082a9c3128bc8cb19d0d3b203b48c03d34360f5031543",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      306,
+      31,
+      1010,
+      960
+    ],
+    "opaque_bounds": [
+      333,
+      29,
+      1150,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKT13A",
+    "output": "assets/art/april22/CGKT13A.png",
+    "reference": "reference/original/images/cgkt13a/cgkt13a.png",
+    "references": [
+      "reference/original/images/cgkt13a/cgkt13a.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Kotomi Ichinose"
+    ],
+    "variant": "Front-facing, open deep violet eyes, small pursed/pouting closed mouth and concerned brow, arms in the original lowered pose. Deep purple long twin-tails, pink spherical ties, parted bangs and visible forehead, cream school sailor uniform with white burgundy-trimmed collar, navy soft knit turtleneck.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGKT13A, Kotomi Ichinose. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Front-facing, open deep violet eyes, small pursed/pouting closed mouth and concerned brow, arms in the original lowered pose. Deep purple long twin-tails, pink spherical ties, parted bangs and visible forehead, cream school sailor uniform with white burgundy-trimmed collar, navy soft knit turtleneck. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. KOTOMI HAIR/CLOTH: clear large and medium purple locks with moderate selected strand detail, soft broad low-contrast sheen, continuous roots, no dense bright stripes. Cream uniform is matte cotton-wool, white collar has thickness and burgundy piping, navy high neck is soft knit; no plastic/satin highlights or random vertical chest creases. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-363c5f16-8e31-4bc6-a94b-ffbd96859a15.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "cf0e4131a4ce25402dc51208c08acd8f7b12f58b5e776b7d9dd48c61c51b38f9",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgkt13a/cgkt13a.png",
+        "sha256": "ca6ea1c7e1400a0edbd64797942d9769a2515135cc8f858a90a79ecd72c986ce",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      316,
+      94,
+      970,
+      960
+    ],
+    "opaque_bounds": [
+      342,
+      104,
+      1116,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKT22B",
+    "output": "assets/art/april22/CGKT22B.png",
+    "reference": "reference/original/images/cgkt22b/cgkt22b.png",
+    "references": [
+      "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-61460402-9a5a-490f-b2cc-45e92c35fd8a.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Kotomi Ichinose"
+    ],
+    "variant": "Front-facing open violet eyes and quiet tiny smile, hands together held against chest, retain exactly the fingers and gesture. Purple twin-tails with pink spherical ties, cream sailor uniform, white burgundy-trimmed collar and navy knit turtleneck.",
+    "prompt": "Use case: precise-object-edit. EDIT TARGET: the supplied current Kotomi Ichinose CGKT22B remake transparent sprite. Change ONLY her mouth: replace the tiny closed smiling line with the original tiny slightly open oval speaking mouth, just a very small opening with a subtle dark inner edge. Preserve the original quiet, mildly concerned expression and absolutely everything else: head and face proportions, open violet eyes, gaze, brows, cheeks, purple layered twin-tail hair and pink sphere ties, exact pose and overlapping hands at chest, every visible finger, matte cream school uniform, white burgundy-trimmed collar, navy knit neck, framing, size and transparent alpha. No re-beautification, enlarged smile, hair changes, costume changes or new props. Output same 1448x1086 transparent PNG, one character, no background or text.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-715fc8bd-3783-4d17-964a-b0fd4b693d5d.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "3d9bda1724c2575bf7d555c1abe555ce109d835ae201d12cee1004f5afbd0b7d",
+    "revisions": [
+      {
+        "sha256": "1a29e8839d1d9eaf2508dd5c895c32e6f38ca802e5c8590c69c51775b91eef7e",
+        "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGKT22B, Kotomi Ichinose. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Front-facing open violet eyes and quiet tiny smile, hands together held against chest, retain exactly the fingers and gesture. Purple twin-tails with pink spherical ties, cream sailor uniform, white burgundy-trimmed collar and navy knit turtleneck. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. KOTOMI HAIR/CLOTH: clear large and medium purple locks with moderate selected strand detail, soft broad low-contrast sheen, continuous roots, no dense bright stripes. Cream uniform is matte cotton-wool, white collar has thickness and burgundy piping, navy high neck is soft knit; no plastic/satin highlights or random vertical chest creases. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+        "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-61460402-9a5a-490f-b2cc-45e92c35fd8a.png"
+      }
+    ],
+    "reference_inputs": [
+      {
+        "path": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-61460402-9a5a-490f-b2cc-45e92c35fd8a.png",
+        "sha256": "1a29e8839d1d9eaf2508dd5c895c32e6f38ca802e5c8590c69c51775b91eef7e",
+        "role": "edit target"
+      }
+    ],
+    "source_opaque_bounds": [
+      316,
+      94,
+      970,
+      960
+    ],
+    "opaque_bounds": [
+      336,
+      102,
+      1114,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKT30A",
+    "output": "assets/art/april22/CGKT30A.png",
+    "reference": "reference/original/images/cgkt30a/cgkt30a.png",
+    "references": [
+      "reference/original/images/cgkt30a/cgkt30a.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Kotomi Ichinose"
+    ],
+    "variant": "Three-quarter turned head, tilted toward screen-left, violet open eyes and original subdued expression, body and arms in the original pose, not a generic front-facing portrait. Purple twin-tails and pink spheres; exact cream school uniform, white collar burgundy trim, navy knit turtleneck.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGKT30A, Kotomi Ichinose. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Three-quarter turned head, tilted toward screen-left, violet open eyes and original subdued expression, body and arms in the original pose, not a generic front-facing portrait. Purple twin-tails and pink spheres; exact cream school uniform, white collar burgundy trim, navy knit turtleneck. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. KOTOMI HAIR/CLOTH: clear large and medium purple locks with moderate selected strand detail, soft broad low-contrast sheen, continuous roots, no dense bright stripes. Cream uniform is matte cotton-wool, white collar has thickness and burgundy piping, navy high neck is soft knit; no plastic/satin highlights or random vertical chest creases. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-7b9ab224-5563-423c-9b6d-f3005b9782fb.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "48ab11cf7f233f3a4598848047b16a985600570b85ba1a3888c13e985ca17b65",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgkt30a/cgkt30a.png",
+        "sha256": "e22a6e0f737d5a7128b5c62343536ea6983f6edbb364f31f8368f2ab296b22f7",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      239,
+      101,
+      924,
+      960
+    ],
+    "opaque_bounds": [
+      257,
+      103,
+      1051,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKY10B",
+    "output": "assets/art/april22/CGKY10B.png",
+    "reference": "reference/original/images/cgky10b/cgky10b.png",
+    "references": [
+      "reference/original/images/cgky10b/cgky10b.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Kyou Fujibayashi"
+    ],
+    "variant": "Long violet hair and very large white patterned ribbon at screen-right, violet open eyes, hand touching her lips/chin, opposite arm across body. Preserve thoughtful expression, head angle and visible fingers. Cream sailor school uniform with white/red collar and navy neck.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGKY10B, Kyou Fujibayashi. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Long violet hair and very large white patterned ribbon at screen-right, violet open eyes, hand touching her lips/chin, opposite arm across body. Preserve thoughtful expression, head angle and visible fingers. Cream sailor school uniform with white/red collar and navy neck. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-c2219b91-4472-40e9-a826-dbd594e99294.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "e09cb75191caa97bda14091e9fe9ef7d47fa4db351b9bde748b307e0552ddd7c",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgky10b/cgky10b.png",
+        "sha256": "f9453879713f7a23a814006278f604e5f7468696dcf344729d1d6df27dfeeb3f",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      251,
+      71,
+      1100,
+      960
+    ],
+    "opaque_bounds": [
+      265,
+      71,
+      1251,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKY13A",
+    "output": "assets/art/april22/CGKY13A.png",
+    "reference": "reference/original/images/cgky13a/cgky13a.png",
+    "references": [
+      "reference/original/images/cgky13a/cgky13a.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Kyou Fujibayashi"
+    ],
+    "variant": "Long violet hair, large white ribbon at screen-right, violet open eyes, serious tiny slightly open mouth, arms crossed holding opposite upper arm. Exact cream sailor uniform, navy turtleneck, collar and cuffs.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGKY13A, Kyou Fujibayashi. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Long violet hair, large white ribbon at screen-right, violet open eyes, serious tiny slightly open mouth, arms crossed holding opposite upper arm. Exact cream sailor uniform, navy turtleneck, collar and cuffs. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-b176ed73-f870-469d-b430-0f73fbf632b2.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "4ee535fc4419b737aea8e1e7408245d636beb530cba22408a534dab43287720a",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgky13a/cgky13a.png",
+        "sha256": "58a38b2cb46f2effca9131c6a86254b655880c0ec6b20b3538b4e80169356d3e",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      251,
+      71,
+      1100,
+      960
+    ],
+    "opaque_bounds": [
+      258,
+      69,
+      1265,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKY17A",
+    "output": "assets/art/april22/CGKY17A.png",
+    "reference": "reference/original/images/cgky17a/cgky17a.png",
+    "references": [
+      "reference/original/images/cgky17a/cgky17a.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Kyou Fujibayashi"
+    ],
+    "variant": "Long violet hair, large white ribbon, eyes closed and original small downturned/pursed mouth, head tilted down, crossed arms. Keep her original thoughtful/unimpressed demeanor, not a smile; exact cream sailor uniform and navy neck.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGKY17A, Kyou Fujibayashi. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Long violet hair, large white ribbon, eyes closed and original small downturned/pursed mouth, head tilted down, crossed arms. Keep her original thoughtful/unimpressed demeanor, not a smile; exact cream sailor uniform and navy neck. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-27958412-42c1-4414-b97f-5b5b62dfd13d.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "530be229d4fc4a89bef4a501a614b48b9e2342583e77c864dbe942dfd3daa0a0",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgky17a/cgky17a.png",
+        "sha256": "dd29dc85672e10932d02d70e5071cf52b33ffbb41e4f89d1eef8651a1461b521",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      251,
+      71,
+      1100,
+      960
+    ],
+    "opaque_bounds": [
+      264,
+      77,
+      1256,
+      1086
+    ]
+  },
+  {
+    "resource": "CGRY24A",
+    "output": "assets/art/april22/CGRY24A.png",
+    "reference": "reference/original/images/cgry24a/cgry24a.png",
+    "references": [
+      "reference/original/images/cgry24a/cgry24a.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Ryou Fujibayashi"
+    ],
+    "variant": "Short violet bob, patterned pale ribbon at screen-left, large open blue eyes, fingertips raised thoughtfully to mouth and original small mouth. Preserve shy/questioning face and exact cream sailor uniform with navy turtleneck.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGRY24A, Ryou Fujibayashi. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Short violet bob, patterned pale ribbon at screen-left, large open blue eyes, fingertips raised thoughtfully to mouth and original small mouth. Preserve shy/questioning face and exact cream sailor uniform with navy turtleneck. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-164074a2-a5c6-41e6-b313-dce98f47d5c5.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "51411906960839ee90faa4654e5d66f6b252d67ad5f9d1497e057bbd19059906",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgry24a/cgry24a.png",
+        "sha256": "d18727ac78614caf27531f71549b4dcf74ee0a7b8884b67e316d5697c74e6bca",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      358,
+      97,
+      914,
+      960
+    ],
+    "opaque_bounds": [
+      399,
+      107,
+      1040,
+      1086
+    ]
+  },
+  {
+    "resource": "CGTM25",
+    "output": "assets/art/april22/CGTM25.png",
+    "reference": "reference/original/images/cgtm25/cgtm25.png",
+    "references": [
+      "reference/original/images/cgtm25/cgtm25.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Tomoyo Sakagami"
+    ],
+    "variant": "Long silver-gray hair and black headband, eyes gently closed, small warm smile, original standing posture. Cream sailor uniform with white burgundy-trimmed collar, blue knit turtleneck and red shield badge.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGTM25, Tomoyo Sakagami. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Long silver-gray hair and black headband, eyes gently closed, small warm smile and the visible single sweat drop on her cheek, original standing posture. Cream sailor uniform with white burgundy-trimmed collar, blue knit turtleneck and red shield badge. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-ad0a5a89-0b07-47c2-a097-cdecfe2bb064.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "d9d90b6e800dd136e4aaceafc67a419dd5f1d9f08b1ee05898e925028a84c322",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgtm25/cgtm25.png",
+        "sha256": "f6927be2170a62bae0f11fd6960a746eb6d22b9b70fa1b744fbbf7e2f87a8251",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      303,
+      79,
+      1076,
+      960
+    ],
+    "opaque_bounds": [
+      332,
+      82,
+      1236,
+      1086
+    ]
+  },
+  {
+    "resource": "CGTM32",
+    "output": "assets/art/april22/CGTM32.png",
+    "reference": "reference/original/images/cgtm32/cgtm32.png",
+    "references": [
+      "reference/original/images/cgtm32/cgtm32.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Tomoyo Sakagami"
+    ],
+    "variant": "Long silver-gray hair, black headband, open blue eyes looking toward screen-left, small serious slightly open mouth, original three-quarter head and body pose. Cream sailor uniform, navy neck, red shield badge.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGTM32, Tomoyo Sakagami. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Long silver-gray hair, black headband, open blue eyes looking toward screen-left, small serious slightly open mouth, original three-quarter head and body pose. Cream sailor uniform, navy neck, red shield badge. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-a8ca8f0c-56e3-4a29-b34f-71f5c6c82b95.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "44135ca8a659c7c419df0ae16084e1539c9dc48d3c7e0308172a8a55a72a343e",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgtm32/cgtm32.png",
+        "sha256": "b6bdbc204019be856cd7cc040f6a0798dee796e27e71fc9cd39a1cdafb1d421d",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      282,
+      83,
+      1024,
+      960
+    ],
+    "opaque_bounds": [
+      308,
+      90,
+      1183,
+      1086
+    ]
+  },
+  {
+    "resource": "CGTM32H",
+    "output": "assets/art/april22/CGTM32H.png",
+    "reference": "reference/original/images/cgtm32h/cgtm32h.png",
+    "references": [
+      "reference/original/images/cgtm32h/cgtm32h.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Tomoyo Sakagami"
+    ],
+    "variant": "Open blue eyes, original stern/intent look and small mouth, long silver-gray hair and black headband. One hand is raised and lightly clenched at her chest. Retain each finger, this exact gesture, cream school uniform and shield badge.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGTM32H, Tomoyo Sakagami. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Open blue eyes, original stern/intent look and small mouth, long silver-gray hair and black headband. One hand is raised and lightly clenched at her chest. Retain each finger, this exact gesture, cream school uniform and shield badge. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-6a9a8b8e-1337-422b-851a-6c189f78d319.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "f6d6743769fd4049b8e795e95221bad213391483c18bc6f86b647b1bd9937070",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgtm32h/cgtm32h.png",
+        "sha256": "0aa914c971ae66c9a982b9966ed25ce408f24ceeec9f7dff13b7155529a37db1",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      282,
+      83,
+      1024,
+      960
+    ],
+    "opaque_bounds": [
+      310,
+      86,
+      1201,
+      1086
+    ]
+  },
+  {
+    "resource": "CGTM33",
+    "output": "assets/art/april22/CGTM33.png",
+    "reference": "reference/original/images/cgtm33/cgtm33.png",
+    "references": [
+      "reference/original/images/cgtm33/cgtm33.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Tomoyo Sakagami"
+    ],
+    "variant": "Long silver-gray hair and black headband, open blue eyes, original tiny slightly open mouth, three-quarter head angled toward screen-left, original arms-lowered pose. Preserve her face, cream uniform and shield badge.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGTM33, Tomoyo Sakagami. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Long silver-gray hair and black headband, open blue eyes, original tiny slightly open mouth, three-quarter head angled toward screen-left, original arms-lowered pose. Preserve her face, cream uniform and shield badge. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-4b851267-584b-4e09-bce6-a588524bb7e3.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "15b26073f57d2c229c2aa04d3f39f79ae913b87eb07a86affa2fbd49dd9df756",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgtm33/cgtm33.png",
+        "sha256": "89d6a46f1420e06f9da0707a3f57996a8d43cb7831c6e086072c1fbb9af09c07",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      282,
+      83,
+      1024,
+      960
+    ],
+    "opaque_bounds": [
+      315,
+      93,
+      1170,
+      1086
+    ]
+  },
+  {
+    "resource": "CGTS10",
+    "output": "assets/art/april22/CGTS10.png",
+    "reference": "reference/original/images/cgts10/cgts10.png",
+    "references": [
+      "reference/original/images/cgts10/cgts10.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Toshio Koumura, the elderly male teacher"
+    ],
+    "variant": "Elderly man with neat side-parted silver hair, white moustache, smiling closed eyes, age lines and warm masculine features. Keep green cardigan over white collared shirt with dark blue tie, his slight forward lean and original visible torso. No schoolgirl features.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGTS10, Toshio Koumura, the elderly male teacher. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Elderly man with neat side-parted silver hair, white moustache, smiling closed eyes, age lines and warm masculine features. Keep green cardigan over white collared shirt with dark blue tie, his slight forward lean and original visible torso. No schoolgirl features. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-4149f324-5018-4167-a64c-1aa3adb559be.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "87413c37c8317122b9e1f3e648ec3291fac5f72e32ae2135565fbe4283db5293",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgts10/cgts10.png",
+        "sha256": "b0c73214f637b77d6bba0a0f3c49038d7691e29decc3c90795e3bf0921853b3b",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      308,
+      109,
+      1167,
+      960
+    ],
+    "opaque_bounds": [
+      341,
+      111,
+      1318,
+      1086
+    ]
+  },
+  {
+    "resource": "CGYK14",
+    "output": "assets/art/april22/CGYK14.png",
+    "reference": "reference/original/images/cgyk14/cgyk14.png",
+    "references": [
+      "reference/original/images/cgyk14/cgyk14.png"
+    ],
+    "alpha": true,
+    "characters": [
+      "Yukine Miyazawa"
+    ],
+    "variant": "Medium-long brown hair with tiny upward cowlick, eyes closed in the original soft smile and small open speaking mouth, relaxed shoulders and original torso pose. Cream school sailor uniform, white burgundy trim and navy turtleneck.",
+    "prompt": "Use case: identity-preserve. Production transparent CLANNAD sprite CGYK14, Yukine Miyazawa. IMAGE ROLE: supplied original is for this exact character identity, pose, expression, costume and prop; freshly redraw in established polished Japanese anime remake art, not an upscale and not a new character. Medium-long brown hair with tiny upward cowlick, eyes closed in the original soft smile and small open speaking mouth, relaxed shoulders and original torso pose. Cream school sailor uniform, white burgundy trim and navy turtleneck. Clean confident thick-to-thin contours, refined uncluttered internal lines, layered broad and medium hair locks with selected fine tapered accents, balanced hair detail and soft low-contrast highlights following the hair volume. No dense parallel scratches, narrow oily white highlight ribbons, metallic shine, rigid plastic hair or flat featureless hair mass. Matte cloth appropriate to each garment with restrained coherent folds and collar thickness. Preserve the exact face, age, eye openness, gaze, brows, mouth, comedy marks, pose, hands, costume and props of this individual variant; no extra smile, no enlarged eyes or smaller chin. Soft restrained broadly neutral illumination for reuse across backgrounds, no baked sunset rim or directional colored light. OUTPUT: one isolated character on genuinely transparent alpha PNG, target 1448x1086 landscape 4:3 canvas, preserve reference framing and complete visible body parts with clear margin above head. No background, white card, painted checkerboard, colored matte fringe, floating specks, haze, external shadow, bloom, text, UI, logos, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-0806a647-25a8-4a73-af6f-7c4d1c5aad79.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "4f3e14663a72ae1fd15dd44b30075470043d775580849763e7bb44b2a963cc02",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgyk14/cgyk14.png",
+        "sha256": "2bcd70edd1e520807286686ef131509274a2663e5fe65071fffb59fc73ad3ebc",
+        "role": "original identity, variant and scene reference"
+      }
+    ],
+    "source_opaque_bounds": [
+      363,
+      114,
+      926,
+      960
+    ],
+    "opaque_bounds": [
+      401,
+      114,
+      1059,
+      1086
+    ]
   }
 ]

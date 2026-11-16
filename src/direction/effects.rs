@@ -17,6 +17,15 @@ pub struct StageEffects {
     pub voice_started_ms: u64,
     pub ambient: HashMap<usize, super::MusicState>,
     pub botan: Option<Botan>,
+    pub horizontal_beam: Option<(u64, u64)>,
+    pub skill_master: Option<SkillMaster>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct SkillMaster {
+    pub text: String,
+    pub japanese: String,
+    pub started_ms: u64,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

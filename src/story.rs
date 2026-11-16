@@ -389,7 +389,7 @@ mod tests {
         assert_eq!(e.node().id, "misae.10006200");
         assert_eq!(director.state.flags.get("@日付日"), Some(&21));
         assert_eq!(director.state.flags.get("@日付曜日"), Some(&1));
-        assert_eq!(e.story.nodes.len(), 14429);
+        assert_eq!(e.story.nodes.len(), 17759);
         assert!(count > 350);
     }
     #[test]

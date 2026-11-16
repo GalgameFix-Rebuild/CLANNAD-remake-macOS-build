@@ -53,6 +53,22 @@ pub struct ChoiceOption {
     pub text: String,
     #[serde(default)]
     pub text_id: Option<u64>,
+    #[serde(default)]
+    pub level_variable: Option<String>,
+}
+impl ChoiceOption {
+    pub fn level_suffix(&self, flags: &HashMap<String, i32>) -> &'static str {
+        match self
+            .level_variable
+            .as_ref()
+            .map(|v| *flags.get(v).unwrap_or(&0))
+        {
+            None => "",
+            Some(0) => " Lv1",
+            Some(1) => " Lv2",
+            Some(_) => " Master",
+        }
+    }
 }
 #[derive(Clone, Debug, Deserialize)]
 struct ReviewRoute {
@@ -70,6 +86,16 @@ pub enum Step {
     },
     MessageGate,
     ClearMessage,
+    ScreenNegative,
+    HorizontalBeam {
+        duration_ms: u64,
+    },
+    SkillMaster {
+        text: String,
+        text_id: u64,
+        japanese: String,
+    },
+    SkillMasterEnd,
     Sound {
         resource: String,
         channel: usize,
@@ -386,6 +412,8 @@ pub struct ActivePsc {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct MusicState {
     pub resource: Option<String>,
+    #[serde(default = "default_true")]
+    pub looping: bool,
     pub started_ms: u64,
     pub fade_started_ms: u64,
     pub fade_duration_ms: u64,
@@ -396,6 +424,7 @@ impl Default for MusicState {
     fn default() -> Self {
         Self {
             resource: None,
+            looping: true,
             started_ms: 0,
             fade_started_ms: 0,
             fade_duration_ms: 0,
@@ -499,6 +528,15 @@ impl Shake {
                 (0., 10., 16),
             ],
             6 => &[(0., -10., 80), (0., 10., 80)],
+            // Gameexe.ini SHAKE.005, first used by the April-22 teacher.
+            5 => &[
+                (0., 10., 32),
+                (0., -10., 32),
+                (0., 10., 32),
+                (0., -10., 32),
+                (0., 10., 24),
+                (0., -10., 16),
+            ],
             7 => &[
                 (0., 160., 80),
                 (0., -80., 80),
@@ -673,7 +711,7 @@ impl Director {
                     "人物移动指令无效"
                 ),
                 Step::Scene { filter_mode, .. } => ensure!(
-                    ["", "none", "sepia"].contains(&filter_mode.as_str()),
+                    ["", "none", "sepia", "negative"].contains(&filter_mode.as_str()),
                     "画面滤镜无效"
                 ),
                 Step::Choice { options, .. } => {
@@ -681,7 +719,7 @@ impl Director {
                 }
                 Step::Shake { pattern } => {
                     ensure!(
-                        [0, 1, 2, 3, 4, 6, 7, 8, 13].contains(pattern),
+                        [0, 1, 2, 3, 4, 5, 6, 7, 8, 13].contains(pattern),
                         "震动模式未绑定"
                     )
                 }
@@ -760,7 +798,7 @@ impl Director {
                 } => {
                     ensure!(
                         [
-                            "0414", "0415", "0416", "0417", "0418", "0419", "0420", "0421"
+                            "0414", "0415", "0416", "0417", "0418", "0419", "0420", "0421", "0422"
                         ]
                         .contains(&id.as_str())
                             && crate::assets::art(illustration).is_some(),
@@ -774,7 +812,7 @@ impl Director {
                     resource, gan_set, ..
                 } => {
                     ensure!(
-                        valid_portrait(resource) && [0, 1, 9, 10].contains(gan_set),
+                        valid_portrait(resource) && [0, 1, 6, 7, 8, 9, 10, 11].contains(gan_set),
                         "牡丹动画资源未绑定"
                     )
                 }
@@ -946,6 +984,7 @@ impl Director {
                         fade_duration_ms: fade_ms,
                         fade_from: if fade_ms == 0 { 1. } else { 0. },
                         fade_to: 1.,
+                        looping: true,
                     };
                     cues.push(Cue::Music(resource));
                 }
@@ -971,6 +1010,7 @@ impl Director {
                             fade_duration_ms: fade_ms,
                             fade_from: if fade_ms == 0 { 1. } else { 0. },
                             fade_to: 1.,
+                            looping: true,
                         },
                     );
                 }
@@ -1154,7 +1194,43 @@ impl Director {
                     }
                 }
                 Step::ClearMessage => self.state.effects.message_clear = true,
-                Step::Sound { resource, channel } => cues.push(Cue::Sound { resource, channel }),
+                Step::ScreenNegative => self.state.filter_mode = "negative".into(),
+                Step::HorizontalBeam { duration_ms } => {
+                    self.state.effects.horizontal_beam = Some((self.now_ms, duration_ms));
+                }
+                Step::SkillMaster {
+                    text,
+                    text_id: _,
+                    japanese,
+                } => {
+                    self.state.effects.skill_master = Some(effects::SkillMaster {
+                        text,
+                        japanese,
+                        started_ms: self.now_ms,
+                    });
+                }
+                Step::SkillMasterEnd => self.state.effects.skill_master = None,
+                Step::Sound { resource, channel } => {
+                    // The authored Jet Saito wave uses PCMPLAY(TUNAMI,0)
+                    // followed by PCMFADE(0,3000). Keep this non-repeating
+                    // channel on the resumable envelope clock, like rain.
+                    if resource == "TUNAMI" {
+                        self.state.effects.ambient.insert(
+                            channel,
+                            MusicState {
+                                resource: Some(resource),
+                                looping: false,
+                                started_ms: self.now_ms,
+                                fade_started_ms: self.now_ms,
+                                fade_from: 1.,
+                                fade_to: 1.,
+                                ..MusicState::default()
+                            },
+                        );
+                    } else {
+                        cues.push(Cue::Sound { resource, channel });
+                    }
+                }
                 Step::Combo {
                     action,
                     text,
@@ -1590,7 +1666,7 @@ impl Director {
             "存档调用栈无效"
         );
         ensure!(
-            ["", "none", "sepia"].contains(&saved.state.filter_mode.as_str()),
+            ["", "none", "sepia", "negative"].contains(&saved.state.filter_mode.as_str()),
             "存档滤镜无效"
         );
         ensure!(
@@ -1624,7 +1700,7 @@ impl Director {
                 .state
                 .shake
                 .as_ref()
-                .is_none_or(|s| [1, 2, 3, 4, 6, 7, 8, 13].contains(&s.pattern)
+                .is_none_or(|s| [1, 2, 3, 4, 5, 6, 7, 8, 13].contains(&s.pattern)
                     && s.started_ms <= saved.now_ms),
             "震动状态无效"
         );
@@ -1649,7 +1725,8 @@ impl Director {
                     .ambient
                     .iter()
                     .all(|(channel, track)| *channel < 8
-                        && track.resource.as_deref() == Some("AME")
+                        && matches!(track.resource.as_deref(), Some("AME" | "TUNAMI"))
+                        && (track.looping == (track.resource.as_deref() == Some("AME")))
                         && track.started_ms <= saved.now_ms
                         && track.fade_started_ms <= saved.now_ms
                         && track.fade_duration_ms <= 60000
@@ -1666,7 +1743,7 @@ impl Director {
                 .botan
                 .as_ref()
                 .is_none_or(|b| valid_portrait(&b.resource)
-                    && [0, 1, 9, 10, 12].contains(&b.gan_set)
+                    && [0, 1, 6, 7, 8, 9, 10, 11, 12].contains(&b.gan_set)
                     && b.started_ms <= saved.now_ms),
             "牡丹动画状态无效"
         );
@@ -2035,7 +2112,7 @@ mod tests {
     }
 
     #[test]
-    fn chapter_control_flow_covers_eight_days_and_all_exported_paths() {
+    fn chapter_control_flow_covers_nine_days_and_all_exported_paths() {
         use std::collections::{BTreeMap, HashSet};
         let base = Director::embedded().unwrap();
         let story =
@@ -2078,9 +2155,30 @@ mod tests {
                 };
             }
             assert_eq!(d.gate, Gate::Finished);
-            assert!(d.state.date.contains("4月21日"));
-            assert_eq!(d.state.flags.get("@日付曜日"), Some(&1));
-            assert_eq!(d.state.flags.get("@日付表示"), Some(&1));
+            let misae = d
+                .state
+                .message
+                .as_deref()
+                .is_some_and(|id| id.starts_with("misae."));
+            assert!(
+                d.state
+                    .date
+                    .contains(if misae { "4月21日" } else { "4月22日" })
+            );
+            assert_eq!(
+                d.state.flags.get("@日付曜日"),
+                Some(&(if misae { 1 } else { 2 }))
+            );
+            assert_eq!(
+                d.state.flags.get("@日付表示"),
+                Some(
+                    &(if !misae && d.state.flags.get("@ヒトデ持って帰った") == Some(&1) {
+                        0
+                    } else {
+                        1
+                    })
+                )
+            );
             assert_eq!(
                 d.state.flags.get("@オリジナルラップを歌った"),
                 if route.choices.first().copied().unwrap_or(0) == 0 {
@@ -2220,7 +2318,7 @@ mod tests {
         let base = Director::embedded().unwrap();
         let mut d = base.clone();
         let ids: Vec<_> = d.score.review_routes.keys().cloned().collect();
-        assert_eq!(ids.len(), 14429);
+        assert_eq!(ids.len(), 17759);
         for id in ids {
             d.seek(&id).unwrap();
             assert_eq!(d.state.message.as_deref(), Some(id.as_str()));

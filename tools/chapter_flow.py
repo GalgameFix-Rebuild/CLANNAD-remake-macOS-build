@@ -14,6 +14,7 @@ def live_variables(steps):
     variables=set()
     for s in steps:
         if s['kind'] in ['assign','choice']:variables.add(s['variable'])
+        if s['kind']=='choice':variables.update(o['level_variable'] for o in s['options'] if o.get('level_variable'))
         for key in ['value','left','right']:
             if isinstance(s.get(key),dict):variables.update(reads(s[key]))
     variables.update(['@智代コンボヒット数','@智代コンボ高さ現在','@智代コンボ高さ限界',
@@ -38,6 +39,9 @@ def live_variables(steps):
             if isinstance(v,dict):
                 for variable in reads(v):use |= bits[variable]
         if k in ['assign','choice']:kill=bits[s['variable']]
+        if k=='choice':
+            for option in s['options']:
+                if option.get('level_variable'):use |= bits[option['level_variable']]
         if k=='combo':
             for v in variables:
                 if v.startswith('@智代コンボ'):use |= bits[v]

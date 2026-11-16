@@ -186,16 +186,22 @@ impl Audio {
                         .map(|d| d.as_millis() as u64)
                         .unwrap_or(0);
                     let elapsed = now.saturating_sub(state.started_ms);
-                    let offset = if duration_ms > 0 {
+                    let offset = if state.looping && duration_ms > 0 {
                         elapsed % duration_ms
                     } else {
-                        0
+                        elapsed
                     };
-                    let mut source = source.repeat_infinite();
-                    let _ = source.try_seek(std::time::Duration::from_millis(offset));
                     let player = Player::connect_new(device.mixer());
                     player.set_volume(0.);
-                    player.append(source);
+                    if state.looping {
+                        let mut source = source.repeat_infinite();
+                        let _ = source.try_seek(std::time::Duration::from_millis(offset));
+                        player.append(source);
+                    } else if duration_ms == 0 || offset < duration_ms {
+                        let mut source = source;
+                        let _ = source.try_seek(std::time::Duration::from_millis(offset));
+                        player.append(source);
+                    }
                     Some(player)
                 });
                 self.ambient.push(AmbientTrack {
