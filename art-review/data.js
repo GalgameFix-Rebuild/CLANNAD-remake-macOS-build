@@ -10537,7 +10537,19 @@ window.ART_REVIEW_DATA = {
             "CGYS12": null,
             "CGYS12H": null,
             "CGYS13H": null,
-            "CGYS15": null,
+            "CGYS15": {
+              "src": "images/crown-fix-v2/CGYS15.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                300,
+                1,
+                1184,
+                1086
+              ],
+              "sha256": "90ee80b0c522f52cbd727630881562f53a3885b28a6e2e1a3a8310c413569aa5",
+              "source": "assets/art/style-trials/yoshino-crown-fix-v2/CGYS15.png"
+            },
             "CGYS15H": null,
             "CGYS16": null,
             "CGYS16H": null,
@@ -10579,21 +10591,12 @@ window.ART_REVIEW_DATA = {
           }
         },
         {
-          "id": "latest",
-          "name": "最新重绘",
+          "id": "highlight-scatter-v1",
+          "name": "高光打散测试",
           "number": 7,
-          "status": "Review previews only; runtime replacement remains deferred by user",
-          "imageNames": {
-            "CGYS12": "光泽与发束优化",
-            "CGYS10": "光泽与发束优化",
-            "CGYS11": "光泽与发束优化",
-            "CGYS14": "高光打散 · 最新预览",
-            "CGYS15": "发顶测试2 · 发流重做",
-            "CGYS16": "光泽与发束优化"
-          },
           "images": {
             "CGYS14": {
-              "src": "images/latest/CGYS14.png",
+              "src": "images/highlight-scatter-v1/CGYS14.png",
               "width": 1448,
               "height": 1086,
               "bounds": [
@@ -10603,7 +10606,49 @@ window.ART_REVIEW_DATA = {
                 1086
               ],
               "sha256": "be6a4b21ff7584d43c17e0f8b55ed4e0ac671d726efddd6d12fe376bd6f82799",
-              "source": "art-review/images/latest/CGYS14.png"
+              "source": "art-review/images/highlight-scatter-v1/CGYS14.png"
+            },
+            "CGYS10": null,
+            "CGYS10H": null,
+            "CGYS11": null,
+            "CGYS11H": null,
+            "CGYS12": null,
+            "CGYS12H": null,
+            "CGYS13H": null,
+            "CGYS15": null,
+            "CGYS15H": null,
+            "CGYS16": null,
+            "CGYS16H": null,
+            "CGYS17H": null,
+            "CGYS18H": null
+          }
+        },
+        {
+          "id": "latest",
+          "name": "最新重绘",
+          "number": 8,
+          "status": "Review previews only; runtime replacement remains deferred by user",
+          "imageNames": {
+            "CGYS12": "已选用 · 光泽与发束优化",
+            "CGYS10": "光泽与发束优化",
+            "CGYS11": "光泽与发束优化",
+            "CGYS14": "已选用 · 上一版发顶测试",
+            "CGYS15": "已选用 · 发顶修正前",
+            "CGYS16": "光泽与发束优化"
+          },
+          "images": {
+            "CGYS14": {
+              "src": "images/latest/CGYS14.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                281,
+                0,
+                1184,
+                1086
+              ],
+              "sha256": "b1d30a71b83f73ca6dc3b60e6c04e7f75d60f60cf96185a3f2499b4fcb782deb",
+              "source": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS14.png"
             },
             "CGYS10": {
               "src": "images/latest/CGYS10.png",
@@ -10701,13 +10746,13 @@ window.ART_REVIEW_DATA = {
               "width": 1448,
               "height": 1086,
               "bounds": [
-                300,
-                1,
-                1184,
+                298,
+                2,
+                1185,
                 1086
               ],
-              "sha256": "90ee80b0c522f52cbd727630881562f53a3885b28a6e2e1a3a8310c413569aa5",
-              "source": "assets/art/style-trials/yoshino-crown-fix-v2/CGYS15.png"
+              "sha256": "af327ad7124f323991b6956c952f44a173d51bd23d2346b88cdefeb850158efe",
+              "source": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS15.png"
             },
             "CGYS15H": {
               "src": "images/latest/CGYS15H.png",
