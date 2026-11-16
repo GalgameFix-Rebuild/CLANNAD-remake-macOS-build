@@ -11,8 +11,11 @@ BASE=Path(__file__).resolve().parents[1]
 
 def main():
     manifest=json.loads((BASE/'assets/art/chapter-provenance.json').read_text())
+    lighting_path=BASE/'assets/art/scene-lighting/provenance.json'
+    lighting=json.loads(lighting_path.read_text())
     layouts=[]
-    for row in manifest:
+    placements={}
+    for row in manifest+lighting:
         path=BASE/row['output'];ident=row['resource']
         assert hashlib.sha256(path.read_bytes()).hexdigest()==row['sha256']
         with Image.open(path) as image:
@@ -32,6 +35,9 @@ def main():
                     assert source_bounds
                     top=source_bounds[1]*.75;bottom=source_bounds[3]*.75
                     row['source_opaque_bounds']=list(source_bounds)
+                if row.get('layout_reference'):
+                    top,bottom=placements[row['layout_reference']]
+                placements[ident]=(top,bottom)
                 layouts.append('\t'.join(map(str,[ident,*bounds,top,bottom])))
                 row['opaque_bounds']=list(bounds)
                 master='CGSH10B' if ident.startswith('CGSH') else 'CGRY15' if ident.startswith('CGRY') else 'CGNG30'
@@ -45,6 +51,7 @@ def main():
                 row.setdefault('references',[row['reference']])
     (BASE/'assets/art/chapter-layout.tsv').write_text('\n'.join(layouts)+'\n')
     (BASE/'assets/art/chapter-provenance.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
-    print(f'Validated {len(manifest)} unmodified images; measured {len(layouts)} sprite placements')
+    lighting_path.write_text(json.dumps(lighting,ensure_ascii=False,indent=2)+'\n')
+    print(f'Validated {len(manifest)} chapter images and {len(lighting)} lighting variants; measured {len(layouts)} sprite placements')
 
 if __name__=='__main__':main()

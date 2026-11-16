@@ -1,0 +1,278 @@
+[
+  {
+    "resource": "CGNG13Z_WINDOW_RIGHT",
+    "canonical_resource": "CGNG13Z",
+    "backgrounds": [
+      "BG018"
+    ],
+    "layout_reference": "CGNG13Z",
+    "output": "assets/art/scene-lighting/CGNG13Z_WINDOW_RIGHT.png",
+    "reference": "reference/original/images/cgng13z/cgng13z.png",
+    "generation_reference": "assets/art/chapter-two/CGNG13Z.png",
+    "references": [
+      "assets/art/chapter-two/CGNG13Z.png",
+      "assets/art/chapter-two/BG018.png"
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-ae2a822a-e569-4907-8832-a699847707aa.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alpha": true,
+    "sha256": "3fd8babeddce870341f40c3afea8b527799ee3d52db2b98983794f455bc273bb",
+    "prompt_file": "assets/art/scene-lighting/CGNG13Z_WINDOW_RIGHT.prompt.txt",
+    "prompt_sha256": "54f645455c528d80246264d0de28c613fdfc225c95b16ab4927b28346ae95ea3",
+    "prompt": "Use case: lighting-weather / identity-preserve edit.\nAsset: transparent CLANNAD Nagisa Furukawa sprite CGNG13Z, scene-specific right-window lighting variant.\nImage 1 is the exact edit target: preserve its character, current drawing style, linework, facial proportions, pose, expression, costume, framing and silhouette. Image 2 BG018 is LIGHTING CONTEXT ONLY: exterior corridor windows are on SCREEN RIGHT; the classroom wall/glazing on SCREEN LEFT is not an exterior light source. Do not include the background in the output.\nCHANGE ONLY LIGHTING. Move the dominant natural daylight to SCREEN RIGHT / upper right. Brighten the screen-right hair masses and edges, right-facing collar, shoulder and face planes with soft neutral daylight. Keep broad natural highlights following the existing hair volume. Remove the dominant warm golden/white upper-LEFT hair stripe, blown white left face/nose edge and left shoulder glow. Screen-left hair, cheek contour, collar and sleeve should have gentle cool blue-violet ambient fill and coherent soft shade. Subtle ceiling fill is weaker than the right-window key. No orange sunset, metallic white scratches, hard leaf-shaped light patches, bloom or glowing halo. Preserve overall readability, depth and texture; do not merely tint the whole sprite.\nACTING LOCK: Preserve the exact slight curious head tilt, open amber eyes, mildly raised brows, tiny round OPEN mouth and clasped hands/sleeves at her chest.\nKeep exactly two complete arched antenna strands, two red clips at screen right, the same red-brown hair, apparent age and exact facial geometry. Same cream sailor uniform, white collar with two burgundy stripes, deep navy closed high-neck undershirt, button, seams, folds, sleeves and visible hands. Do not beautify or redesign, change expression, eye openness, mouth opening, pose, hands or hairstyle. Do not mirror the character.\nOUTPUT: one standalone character, same 1448x1086 canvas, same placement, scale, crop and transparent margins as image 1. Preserve complete antenna tips and every visible body part. Genuine transparent RGBA alpha; no scenery, background rectangle, painted checkerboard, external shadow, light particles, text, watermark, UI or collage.\n中文：只改受光方向，主光来自画面右侧走廊外窗，左侧原先的强金色发光和脸部白边改为柔和偏冷阴影，保留这张图原有表情、眼睛开闭、嘴形、姿势、双手和服装。保持画风与构图，只输出透明立绘，不带背景。\n",
+    "input_images": [
+      {
+        "role": "edit target: preserve this variant acting, pose, costume and framing",
+        "path": "assets/art/chapter-two/CGNG13Z.png",
+        "sha256": "082445d5a3f9733cae9d0a21d11b49aa3ef4aa491ef8e5df82f93f684f0f29db"
+      },
+      {
+        "role": "lighting context only: exterior windows at screen right",
+        "path": "assets/art/chapter-two/BG018.png",
+        "sha256": "425deca98f11310462aab952b0ce9a1d5071aa39a9e25f39b99f1d8dfc630924"
+      }
+    ],
+    "revision": "nagisa-corridor-window-right-v1",
+    "opaque_bounds": [
+      406,
+      10,
+      1079,
+      1086
+    ]
+  },
+  {
+    "resource": "CGNG16Z_WINDOW_RIGHT",
+    "canonical_resource": "CGNG16Z",
+    "backgrounds": [
+      "BG018"
+    ],
+    "layout_reference": "CGNG16Z",
+    "output": "assets/art/scene-lighting/CGNG16Z_WINDOW_RIGHT.png",
+    "reference": "reference/original/images/cgng16z/cgng16z.png",
+    "generation_reference": "assets/art/chapter-two/CGNG16Z.png",
+    "references": [
+      "assets/art/chapter-two/CGNG16Z.png",
+      "assets/art/chapter-two/BG018.png"
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-bd06c94d-8f21-4c05-8e9e-9faf0fb26ca2.png",
+    "size": [
+      1055,
+      1491
+    ],
+    "mode": "RGBA",
+    "alpha": true,
+    "sha256": "0fe221b4449ff274e35ba0b329f69cbd1c7a11c5d6617bcf81339bde31939fb6",
+    "prompt_file": "assets/art/scene-lighting/CGNG16Z_WINDOW_RIGHT.prompt.txt",
+    "prompt_sha256": "35055af61ffe262edc1b67665557be5d3995010103cdf7a2793fdb6f5c8de431",
+    "prompt": "Use case: lighting-weather / identity-preserve edit.\nAsset: transparent CLANNAD Nagisa Furukawa sprite CGNG16Z, scene-specific right-window lighting variant.\nImage 1 is the exact edit target: preserve its character, current drawing style, linework, facial proportions, pose, expression, costume, framing and silhouette. Image 2 BG018 is LIGHTING CONTEXT ONLY: exterior corridor windows are on SCREEN RIGHT; the classroom wall/glazing on SCREEN LEFT is not an exterior light source. Do not include the background in the output.\nCHANGE ONLY LIGHTING. Move the dominant natural daylight to SCREEN RIGHT / upper right. Brighten the screen-right hair masses and edges, right-facing collar, shoulder and face planes with soft neutral daylight. Keep broad natural highlights following the existing hair volume. Remove the dominant warm golden/white upper-LEFT hair stripe, blown white left face/nose edge and left shoulder glow. Screen-left hair, cheek contour, collar and sleeve should have gentle cool blue-violet ambient fill and coherent soft shade. Subtle ceiling fill is weaker than the right-window key. No orange sunset, metallic white scratches, hard leaf-shaped light patches, bloom or glowing halo. Preserve overall readability, depth and texture; do not merely tint the whole sprite.\nACTING LOCK: Frontal head angle, wide open amber eyes with worried raised brows, small round OPEN mouth, both hands clasped in front of the chest; preserve every visible finger and sleeve.\nKeep exactly two complete arched antenna strands, two red clips at screen right, the same red-brown hair, apparent age and exact facial geometry. Same cream sailor uniform, white collar with two burgundy stripes, deep navy closed high-neck undershirt, button, seams, folds, sleeves and visible hands. Do not beautify or redesign, change expression, eye openness, mouth opening, pose, hands or hairstyle. Do not mirror the character.\nOUTPUT: one standalone character, same 1055x1491 canvas, same placement, scale, crop and transparent margins as image 1. Preserve complete antenna tips and every visible body part. Genuine transparent RGBA alpha; no scenery, background rectangle, painted checkerboard, external shadow, light particles, text, watermark, UI or collage.\n中文：只改受光方向，主光来自画面右侧走廊外窗，左侧原先的强金色发光和脸部白边改为柔和偏冷阴影，保留这张图原有表情、眼睛开闭、嘴形、姿势、双手和服装。保持画风与构图，只输出透明立绘，不带背景。\n",
+    "input_images": [
+      {
+        "role": "edit target: preserve this variant acting, pose, costume and framing",
+        "path": "assets/art/chapter-two/CGNG16Z.png",
+        "sha256": "3adf0ccec6b60ab14c53e33a1b614be6383b975f8b8b6235082f38c100f91844"
+      },
+      {
+        "role": "lighting context only: exterior windows at screen right",
+        "path": "assets/art/chapter-two/BG018.png",
+        "sha256": "425deca98f11310462aab952b0ce9a1d5071aa39a9e25f39b99f1d8dfc630924"
+      }
+    ],
+    "revision": "nagisa-corridor-window-right-v1",
+    "opaque_bounds": [
+      110,
+      68,
+      934,
+      1491
+    ]
+  },
+  {
+    "resource": "CGNG16_WINDOW_RIGHT",
+    "canonical_resource": "CGNG16",
+    "backgrounds": [
+      "BG018"
+    ],
+    "layout_reference": "CGNG16",
+    "output": "assets/art/scene-lighting/CGNG16_WINDOW_RIGHT.png",
+    "reference": "reference/original/images/cgng16/cgng16.png",
+    "generation_reference": "assets/art/april16-18/CGNG16.png",
+    "references": [
+      "assets/art/april16-18/CGNG16.png",
+      "assets/art/chapter-two/BG018.png"
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-e722727f-6cf2-45e7-ac53-836453f795eb.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alpha": true,
+    "sha256": "5434e04131a019e77761178d10d3f0670cc23b65f7550b65a788f7037786f5a8",
+    "prompt_file": "assets/art/scene-lighting/CGNG16_WINDOW_RIGHT.prompt.txt",
+    "prompt_sha256": "066d2ab7c4ed8304ac93b421c4747279aa1db2db799dd6a7a9d730f5a5c472b6",
+    "prompt": "Use case: lighting-weather / identity-preserve edit.\nAsset: transparent CLANNAD Nagisa Furukawa sprite CGNG16, scene-specific right-window lighting variant.\nImage 1 is the exact edit target: preserve its character, current drawing style, linework, facial proportions, pose, expression, costume, framing and silhouette. Image 2 BG018 is LIGHTING CONTEXT ONLY: exterior corridor windows are on SCREEN RIGHT; the classroom wall/glazing on SCREEN LEFT is not an exterior light source. Do not include the background in the output.\nCHANGE ONLY LIGHTING. Move the dominant natural daylight to SCREEN RIGHT / upper right. Brighten the screen-right hair masses and edges, right-facing collar, shoulder and face planes with soft neutral daylight. Keep broad natural highlights following the existing hair volume. Remove the dominant warm golden/white upper-LEFT hair stripe, blown white left face/nose edge and left shoulder glow. Screen-left hair, cheek contour, collar and sleeve should have gentle cool blue-violet ambient fill and coherent soft shade. Subtle ceiling fill is weaker than the right-window key. No orange sunset, metallic white scratches, hard leaf-shaped light patches, bloom or glowing halo. Preserve overall readability, depth and texture; do not merely tint the whole sprite.\nACTING LOCK: Frontal head angle, wide open amber eyes and slightly parted tiny oval mouth, mild surprise; arms lowered out of view. Preserve the exact eye size and mouth opening.\nKeep exactly two complete arched antenna strands, two red clips at screen right, the same red-brown hair, apparent age and exact facial geometry. Same cream sailor uniform, white collar with two burgundy stripes, deep navy closed high-neck undershirt, button, seams, folds, sleeves and visible hands. Do not beautify or redesign, change expression, eye openness, mouth opening, pose, hands or hairstyle. Do not mirror the character.\nOUTPUT: one standalone character, same 1448x1086 canvas, same placement, scale, crop and transparent margins as image 1. Preserve complete antenna tips and every visible body part. Genuine transparent RGBA alpha; no scenery, background rectangle, painted checkerboard, external shadow, light particles, text, watermark, UI or collage.\n中文：只改受光方向，主光来自画面右侧走廊外窗，左侧原先的强金色发光和脸部白边改为柔和偏冷阴影，保留这张图原有表情、眼睛开闭、嘴形、姿势、双手和服装。保持画风与构图，只输出透明立绘，不带背景。\n",
+    "input_images": [
+      {
+        "role": "edit target: preserve this variant acting, pose, costume and framing",
+        "path": "assets/art/april16-18/CGNG16.png",
+        "sha256": "1136ba4225f840432ad5accfc39e4758a7fc1c8c8136eff435467a580c236714"
+      },
+      {
+        "role": "lighting context only: exterior windows at screen right",
+        "path": "assets/art/chapter-two/BG018.png",
+        "sha256": "425deca98f11310462aab952b0ce9a1d5071aa39a9e25f39b99f1d8dfc630924"
+      }
+    ],
+    "revision": "nagisa-corridor-window-right-v1",
+    "opaque_bounds": [
+      416,
+      58,
+      1058,
+      1086
+    ]
+  },
+  {
+    "resource": "CGNG17Z_WINDOW_RIGHT",
+    "canonical_resource": "CGNG17Z",
+    "backgrounds": [
+      "BG018"
+    ],
+    "layout_reference": "CGNG17Z",
+    "output": "assets/art/scene-lighting/CGNG17Z_WINDOW_RIGHT.png",
+    "reference": "reference/original/images/cgng17z/cgng17z.png",
+    "generation_reference": "assets/art/chapter-two/CGNG17Z.png",
+    "references": [
+      "assets/art/chapter-two/CGNG17Z.png",
+      "assets/art/chapter-two/BG018.png"
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-2badec96-4fbc-4f0b-bb9c-930b5f2c0d99.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alpha": true,
+    "sha256": "fee9e28b05a927f616b09dbfcd82c43add7a03017afdf5803e806ab08071425c",
+    "prompt_file": "assets/art/scene-lighting/CGNG17Z_WINDOW_RIGHT.prompt.txt",
+    "prompt_sha256": "f0376102ecfaf038e958c0160db79128bfcfa10c915e4fa46497b92d5e313a1b",
+    "prompt": "Use case: lighting-weather / identity-preserve edit.\nAsset: transparent CLANNAD Nagisa Furukawa sprite CGNG17Z, scene-specific right-window lighting variant.\nImage 1 is the exact edit target: preserve its character, current drawing style, linework, facial proportions, pose, expression, costume, framing and silhouette. Image 2 BG018 is LIGHTING CONTEXT ONLY: exterior corridor windows are on SCREEN RIGHT; the classroom wall/glazing on SCREEN LEFT is not an exterior light source. Do not include the background in the output.\nCHANGE ONLY LIGHTING. Move the dominant natural daylight to SCREEN RIGHT / upper right. Brighten the screen-right hair masses and edges, right-facing collar, shoulder and face planes with soft neutral daylight. Keep broad natural highlights following the existing hair volume. Remove the dominant warm golden/white upper-LEFT hair stripe, blown white left face/nose edge and left shoulder glow. Screen-left hair, cheek contour, collar and sleeve should have gentle cool blue-violet ambient fill and coherent soft shade. Subtle ceiling fill is weaker than the right-window key. No orange sunset, metallic white scratches, hard leaf-shaped light patches, bloom or glowing halo. Preserve overall readability, depth and texture; do not merely tint the whole sprite.\nACTING LOCK: Frontal head angle and this exact earnest concerned expression, open amber eyes, tiny round open mouth, hands/sleeves held at the chest. Preserve brow angles, all fingers and the exact gesture.\nKeep exactly two complete arched antenna strands, two red clips at screen right, the same red-brown hair, apparent age and exact facial geometry. Same cream sailor uniform, white collar with two burgundy stripes, deep navy closed high-neck undershirt, button, seams, folds, sleeves and visible hands. Do not beautify or redesign, change expression, eye openness, mouth opening, pose, hands or hairstyle. Do not mirror the character.\nOUTPUT: one standalone character, same 1448x1086 canvas, same placement, scale, crop and transparent margins as image 1. Preserve complete antenna tips and every visible body part. Genuine transparent RGBA alpha; no scenery, background rectangle, painted checkerboard, external shadow, light particles, text, watermark, UI or collage.\n中文：只改受光方向，主光来自画面右侧走廊外窗，左侧原先的强金色发光和脸部白边改为柔和偏冷阴影，保留这张图原有表情、眼睛开闭、嘴形、姿势、双手和服装。保持画风与构图，只输出透明立绘，不带背景。\n",
+    "input_images": [
+      {
+        "role": "edit target: preserve this variant acting, pose, costume and framing",
+        "path": "assets/art/chapter-two/CGNG17Z.png",
+        "sha256": "f8c1e5b626465037fc8ef4e71deaca8819330387680c69e687a5b5a187e704cb"
+      },
+      {
+        "role": "lighting context only: exterior windows at screen right",
+        "path": "assets/art/chapter-two/BG018.png",
+        "sha256": "425deca98f11310462aab952b0ce9a1d5071aa39a9e25f39b99f1d8dfc630924"
+      }
+    ],
+    "revision": "nagisa-corridor-window-right-v1",
+    "opaque_bounds": [
+      417,
+      51,
+      1057,
+      1086
+    ]
+  },
+  {
+    "resource": "CGNG31_WINDOW_RIGHT",
+    "canonical_resource": "CGNG31",
+    "backgrounds": [
+      "BG018"
+    ],
+    "layout_reference": "CGNG31",
+    "output": "assets/art/scene-lighting/CGNG31_WINDOW_RIGHT.png",
+    "reference": "reference/original/images/cgng31/cgng31.png",
+    "generation_reference": "assets/art/chapter-two/CGNG31.png",
+    "references": [
+      "assets/art/chapter-two/CGNG31.png",
+      "assets/art/chapter-two/BG018.png"
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-acef1719-e3b2-46a7-9833-fb75ccd489ca.png",
+    "size": [
+      1055,
+      1491
+    ],
+    "mode": "RGBA",
+    "alpha": true,
+    "sha256": "2beb1f6fa5952d51f051ed5a3e29ebd241b1b19aad45ade0f85f946f62963627",
+    "prompt_file": "assets/art/scene-lighting/CGNG31_WINDOW_RIGHT.prompt.txt",
+    "prompt_sha256": "3fd51623a42c5603e8fb945271ff484872e26666c6f9515b372e8da3b1a2a6b7",
+    "prompt": "Use case: lighting-weather / identity-preserve edit.\nAsset: transparent CLANNAD Nagisa Furukawa sprite CGNG31, scene-specific right-window lighting variant.\nImage 1 is the exact edit target: preserve its character, current drawing style, linework, facial proportions, pose, expression, costume, framing and silhouette. Image 2 BG018 is LIGHTING CONTEXT ONLY: exterior corridor windows are on SCREEN RIGHT; the classroom wall/glazing on SCREEN LEFT is not an exterior light source. Do not include the background in the output.\nCHANGE ONLY LIGHTING. Move the dominant natural daylight to SCREEN RIGHT / upper right. Brighten the screen-right hair masses and edges, right-facing collar, shoulder and face planes with soft neutral daylight. Keep broad natural highlights following the existing hair volume. Remove the dominant warm golden/white upper-LEFT hair stripe, blown white left face/nose edge and left shoulder glow. Screen-left hair, cheek contour, collar and sleeve should have gentle cool blue-violet ambient fill and coherent soft shade. Subtle ceiling fill is weaker than the right-window key. No orange sunset, metallic white scratches, hard leaf-shaped light patches, bloom or glowing halo. Preserve overall readability, depth and texture; do not merely tint the whole sprite.\nACTING LOCK: Three-quarter head facing screen left and slightly downward, OPEN sad amber eyes, raised inner eyebrows, tiny closed lips. Preserve her downcast look and the exact acting.\nKeep exactly two complete arched antenna strands, two red clips at screen right, the same red-brown hair, apparent age and exact facial geometry. Same cream sailor uniform, white collar with two burgundy stripes, deep navy closed high-neck undershirt, button, seams, folds, sleeves and visible hands. Do not beautify or redesign, change expression, eye openness, mouth opening, pose, hands or hairstyle. Do not mirror the character.\nOUTPUT: one standalone character, same 1055x1491 canvas, same placement, scale, crop and transparent margins as image 1. Preserve complete antenna tips and every visible body part. Genuine transparent RGBA alpha; no scenery, background rectangle, painted checkerboard, external shadow, light particles, text, watermark, UI or collage.\n中文：只改受光方向，主光来自画面右侧走廊外窗，左侧原先的强金色发光和脸部白边改为柔和偏冷阴影，保留这张图原有表情、眼睛开闭、嘴形、姿势、双手和服装。保持画风与构图，只输出透明立绘，不带背景。\n",
+    "input_images": [
+      {
+        "role": "edit target: preserve this variant acting, pose, costume and framing",
+        "path": "assets/art/chapter-two/CGNG31.png",
+        "sha256": "fd01df72ce2b9e1eb5b71cd3f840fd9e30072b3ee97877090b16ed09b6d888b9"
+      },
+      {
+        "role": "lighting context only: exterior windows at screen right",
+        "path": "assets/art/chapter-two/BG018.png",
+        "sha256": "425deca98f11310462aab952b0ce9a1d5071aa39a9e25f39b99f1d8dfc630924"
+      }
+    ],
+    "revision": "nagisa-corridor-window-right-v1",
+    "opaque_bounds": [
+      133,
+      54,
+      985,
+      1491
+    ]
+  },
+  {
+    "resource": "CGNG33_WINDOW_RIGHT",
+    "canonical_resource": "CGNG33",
+    "backgrounds": [
+      "BG018"
+    ],
+    "output": "assets/art/scene-lighting/CGNG33_WINDOW_RIGHT.png",
+    "reference": "reference/original/images/cgng33/cgng33.png",
+    "generation_reference": "assets/art/chapter-two/CGNG33.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-5e789d48-0a5a-4082-ada2-5a430f5f77e9.png",
+    "size": [
+      1055,
+      1491
+    ],
+    "mode": "RGBA",
+    "alpha": true,
+    "sha256": "743cfb66f0e940aae3d4e1bf8224f5b763e8c6d89fe5d5baf65b5f5e925a4992",
+    "prompt_file": "assets/art/scene-lighting/CGNG33_WINDOW_RIGHT.prompt.txt",
+    "prompt_sha256": "1846ac77bb95638f5c7b5ebe6c71939c472319ba5db52db53bfc47d20c202f75",
+    "prompt": "Use case: lighting-weather, identity-preserve edit.\nAsset type: one transparent Nagisa Furukawa sprite for the existing CLANNAD remake.\n\nIMAGE ROLES:\nImage 1 (CGNG33.png) is the exact edit target. Preserve its recognizable face, current refined anime rendering, expression, head angle, pose, two complete antenna strands, two red clips at screen right, hair silhouette, costume, framing, scale and transparent padding.\nImage 2 (BG018.png) is LIGHTING CONTEXT ONLY. It is a school hallway with the exterior windows on SCREEN RIGHT, interior classroom glazing/walls on SCREEN LEFT, cool blue-gray ambient light, soft natural daylight entering from the right. Do not put this background into the output.\n\nCHANGE ONLY THE BAKED CHARACTER LIGHTING:\nCorrect the key light to come from SCREEN RIGHT / upper right toward the character's left-facing front. The screen-right hair masses and antenna edges, ear-side hair, right shoulder and right-facing collar surfaces receive the soft clean daylight. Keep broad, natural highlights following the existing hair volume; moderate bright right rim light is appropriate, without bloom. The screen-left hair, face contour and shoulder are softly shaded with restrained cool blue-violet corridor bounce fill. Remove the current dominant bright warm orange/golden highlight on SCREEN LEFT and the blown white left facial edge. A small secondary ceiling fill is allowed but must not compete with the right-window key. Maintain readable skin, hair and uniform texture, avoiding a flat global tint or hard cut through the face. Neutral spring daylight rather than orange sunset.\n\nEXACT INVARIANTS:\nKeep her same gentle tightly CLOSED eyes, raised shy eyebrows, modest blush, tiny CLOSED lips and vulnerable embarrassed expression. Do not turn this into a cheerful smile, open the eyes, change the mouth or beautify the facial proportions again. Same warm red-brown shoulder-length hair, exactly two long arched ahoge strands and exactly two red hair clips on screen right. Same cream sailor uniform, white collar with exactly two burgundy stripes, deep navy closed high-neck layer, seams, button and cloth folds. No redesign, no accessories, no body or image mirroring.\nPreserve the existing silhouette, head-to-shoulder proportions, complete antenna tips and upper body crop through lower torso. Target same 1055x1491 portrait canvas and identical placement if possible; maintain all visible parts and transparent side margins.\nReturn ONE isolated character with genuine transparent RGBA alpha. No hallway or any background, checkerboard pixels, scenery, external drop shadow, floating light particles, halo, UI, text, watermark or collage.\n中文：仅修正渚CGNG33的受光方向。走廊外窗在画面右边，人物右侧头发、发梢、肩领应受窗光，左侧亮金高光和鼻脸边缘的过曝光应减弱，转为柔和偏冷的阴影。脸、闭眼害羞表情、小闭嘴、姿势、两根完整呆毛、右侧双红发夹、衣服和构图全部保持，不翻转人物。只输出透明立绘，不带背景。\n",
+    "input_images": [
+      {
+        "role": "edit target: preserve identity, expression, pose, costume and framing",
+        "path": "assets/art/chapter-two/CGNG33.png",
+        "sha256": "ade5172f35486de202e7918a5259120538bfe32156b587255024efe8239f9b90"
+      },
+      {
+        "role": "lighting context only: exterior windows at screen right",
+        "path": "assets/art/chapter-two/BG018.png",
+        "sha256": "425deca98f11310462aab952b0ce9a1d5071aa39a9e25f39b99f1d8dfc630924"
+      }
+    ],
+    "revision": "nagisa-corridor-window-right-v1",
+    "opaque_bounds": [
+      133,
+      53,
+      988,
+      1491
+    ],
+    "references": [
+      "assets/art/chapter-two/CGNG33.png",
+      "assets/art/chapter-two/BG018.png"
+    ],
+    "layout_reference": "CGNG33"
+  }
+]

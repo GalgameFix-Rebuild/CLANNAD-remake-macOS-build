@@ -34,7 +34,7 @@ pub(super) fn draw(
                 quad.tint[3] *= 1. - t;
                 quad.bottom_tint[3] *= 1. - t;
             }
-            if let Some(art) = clannad_remake::assets::art(&change.resource) {
+            if let Some(art) = clannad_remake::assets::portrait_art(&change.resource, resource) {
                 changed_start = Some((f.quads.len(), change.resource.as_str()));
                 f.image(art.sprite_rect, art.texture, alpha * t);
             }

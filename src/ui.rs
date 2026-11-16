@@ -1585,7 +1585,7 @@ fn draw_stage(f: &mut Frame, resource: &str, portraits: &[String], alpha: f32) {
         draw_scene(f, resource_scene(resource), alpha);
     }
     for portrait in portraits {
-        if let Some(art) = clannad_remake::assets::art(portrait) {
+        if let Some(art) = clannad_remake::assets::portrait_art(portrait, resource) {
             f.image(art.sprite_rect, art.texture, alpha);
         } else if let Some((chinese, japanese)) = match portrait.as_str() {
             "FGMS32" => Some(("我们开始一起攀登。", "俺たちは登り始める。")),
@@ -1696,6 +1696,54 @@ mod tests {
         let path =
             std::env::temp_dir().join(format!("clannad-direction-{label}-{}", std::process::id()));
         (Ui::new(path.clone()).unwrap(), path)
+    }
+    #[test]
+    fn nagisa_corridor_lighting_follows_the_scene_and_restores_from_a_save() {
+        let (mut ui, path) = temporary_ui("nagisa-window-light");
+        let window = clannad_remake::assets::art("CGNG33_WINDOW_RIGHT")
+            .unwrap()
+            .texture;
+        let slope = clannad_remake::assets::art("CGNG33").unwrap().texture;
+        ui.perform(Action::Jump("chapter8.nagisa.18027870".into()));
+        assert_eq!(ui.director.state.portraits, ["CGNG33"]);
+        let frame = ui.frame();
+        assert!(frame.quads.iter().any(|q| q.texture == window));
+        assert!(!frame.quads.iter().any(|q| q.texture == slope));
+        ui.perform(Action::Save(1));
+
+        ui.perform(Action::Jump("chapter2.03290".into()));
+        let frame = ui.frame();
+        assert!(frame.quads.iter().any(|q| q.texture == slope));
+        assert!(!frame.quads.iter().any(|q| q.texture == window));
+
+        ui.perform(Action::Load(1));
+        assert_eq!(ui.engine.node().id, "chapter8.nagisa.18027870");
+        assert!(ui.frame().quads.iter().any(|q| q.texture == window));
+        for resource in ["CGNG13Z", "CGNG16", "CGNG16Z", "CGNG17Z", "CGNG31"] {
+            let id = ui
+                .engine
+                .story
+                .nodes
+                .iter()
+                .find(|n| {
+                    n.id.starts_with("chapter8.nagisa.")
+                        && n.background == "BG018"
+                        && n.portraits.iter().any(|p| p == resource)
+                })
+                .unwrap()
+                .id
+                .clone();
+            ui.perform(Action::Jump(id));
+            let variant = clannad_remake::assets::art(&format!("{resource}_WINDOW_RIGHT")).unwrap();
+            assert!(
+                ui.frame()
+                    .quads
+                    .iter()
+                    .any(|q| q.texture == variant.texture),
+                "{resource}"
+            );
+        }
+        std::fs::remove_dir_all(path).unwrap();
     }
     #[test]
     fn key_credit_uses_logo_with_source_timing_and_undistorted_proportions() {

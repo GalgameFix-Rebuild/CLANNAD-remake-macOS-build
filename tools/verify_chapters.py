@@ -20,7 +20,9 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--groups',type=int,nargs='+',choices=range(10),default=list(range(10)))
     parser.add_argument('--out',type=Path,default=OUT,help='New evidence directory for a focused check.')
+    parser.add_argument('--max-per-group',type=int,help='Check only the first N entries in each selected group.')
     args=parser.parse_args()
+    if args.max_per_group is not None and args.max_per_group<1:parser.error('--max-per-group must be positive')
     OUT=args.out.resolve()
     OUT.mkdir(parents=True,exist_ok=True)
     display=next(':'+str(i) for i in range(94,120) if not Path('/tmp/.X11-unix/X'+str(i)).exists())
@@ -97,13 +99,18 @@ def main():
             capture('continue-first-chapter')
             entries=json.loads((BASE/'assets/story/checkpoints.json').read_text())
             evidence=[]
+            choices_verified=False
             for group in args.groups:
                 group_entries=[e for e in entries if e['group']==group]
+                if args.max_per_group is not None:group_entries=group_entries[:args.max_per_group]
                 position=[0,1,2,3,4,7,8,9,5,6].index(group)
                 click(212+212*(position%5),254+44*(position//5))
                 time.sleep(.35) # Let the selected tab and its thumbnails reach the captured frame.
                 for index,entry in enumerate(group_entries):
-                    if index and index%6==0:click(1080,626)
+                    if index and index%6==0:
+                        click(1080,626)
+                        time.sleep(.35)
+                        capture(f'continue-group-{group}-page-{index//6+1}')
                     if index==0:capture(f'continue-group-{group}')
                     pos=index%6
                     result=click(350+535*(pos%2),368+82*(pos//2))
@@ -162,6 +169,7 @@ def main():
                         key(0xffc6) # F9, exact choice restored.
                         assert 'choice_count=2' in click(button=2)
                         click(600,454);assert 'chapter1.02900' in click(button=2)
+                        choices_verified=True
                     key(0xff1b)
                     returned=click(300,482)
                     deadline=time.monotonic()+5
@@ -174,7 +182,7 @@ def main():
                 print(f'CHECKPOINT_GROUP_OK group={group} count={len(group_entries)}',flush=True)
             # F5 above deliberately creates one quick save; all later review jumps
             # and return-to-title/close actions must preserve that exact position.
-            if 5 in args.groups:
+            if choices_verified:
                 quick=list(Path(saves).rglob('slot-0.json'));assert len(quick)==1
                 saved=json.loads(quick[0].read_text())
                 assert saved['node_id']=='chapter1.02520' and saved['review'], 'Review autosave replaced explicit save'
@@ -184,8 +192,8 @@ def main():
                 result=subprocess.run([str(BASE/'launch.sh'),'--x11','--smoke-test'],cwd=BASE,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=60)
             assert result.returncode==0,(OUT/'smoke.log').read_text()[-3000:]
             (OUT/'checkpoints.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n')
-            checked=sum(e['group'] in args.groups for e in entries)
-            print(f'CHAPTERS_NATIVE_OK checkpoints={checked} groups={args.groups} choices_save_restore={5 in args.groups} review_progress_isolated=true date_flags_and_ambience=true',flush=True)
+            checked=len(evidence)
+            print(f'CHAPTERS_NATIVE_OK checkpoints={checked} groups={args.groups} choices_save_restore={choices_verified} review_progress_isolated=true date_flags_and_ambience=true',flush=True)
         finally:
             if connection:x11.XCloseDisplay(connection)
             if app and app.poll() is None:

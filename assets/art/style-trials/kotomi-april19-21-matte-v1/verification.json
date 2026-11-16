@@ -1,0 +1,306 @@
+{
+  "verified_at_utc": "2026-11-16T04:39:38.734871+00:00",
+  "status": "passed",
+  "platform": "Linux X11",
+  "scope": {
+    "kotomi_sprites": 10,
+    "kotomi_bookshop_cgs": 6,
+    "nagisa_corridor_review_entries": 6
+  },
+  "generator": "built-in image_gen",
+  "release_binary": {
+    "path": "target/release/clannad-remake",
+    "sha256": "05e34f28f69207e7db2f6238897c08d6dbb4fb7f8965d92e008d8073fa5391c9",
+    "size_bytes": 1168821080
+  },
+  "tests": {
+    "rust": {
+      "library": 32,
+      "binary": 62,
+      "total": 94,
+      "log": "artifacts/kotomi-april19-21-matte/tests-rust.log"
+    },
+    "python": {
+      "chapter_reproducible_export": 1,
+      "log": "artifacts/kotomi-april19-21-matte/tests-chapter-export.log"
+    },
+    "format": "passed",
+    "diff_whitespace": "passed",
+    "timeline": {
+      "scene_points": 771,
+      "choices": 109,
+      "links": 1214,
+      "status": "passed"
+    }
+  },
+  "checkpoints": {
+    "total": 896,
+    "art_review": 155,
+    "by_group": {
+      "0": 24,
+      "1": 26,
+      "2": 69,
+      "3": 105,
+      "4": 108,
+      "5": 36,
+      "6": 155,
+      "7": 105,
+      "8": 97,
+      "9": 171
+    },
+    "navigation": "继续游戏 → 立绘检查：第1页渚六种走廊窗光；第2页琴美书店CG，FGKT02E为首项；第3、4页新增琴美立绘。"
+  },
+  "native": {
+    "checkpoints": 22,
+    "reading_screenshots": 22,
+    "hidden_dialogue_screenshots": 22,
+    "menu_pages": 4,
+    "isolated_saves": true,
+    "review_progress_isolated": true,
+    "smoke": "SMOKE_OK",
+    "log": "artifacts/kotomi-april19-21-matte/native.log",
+    "evidence": "artifacts/kotomi-april19-21-matte/native/checkpoints.json",
+    "contact_sheets": [
+      {
+        "path": "artifacts/kotomi-april19-21-matte/native/contact-sprites.jpg",
+        "sha256": "f5e6c8f38a0545484bef18f6b5f4056433dba77ff12a83435eaef77c3453852b",
+        "size_bytes": 1049825
+      },
+      {
+        "path": "artifacts/kotomi-april19-21-matte/native/contact-bookshop.jpg",
+        "sha256": "8dfd11cb3bc535115a1a8ef29198b7d1cfea5a842b47784e6b97a2c650222579",
+        "size_bytes": 730778
+      },
+      {
+        "path": "artifacts/kotomi-april19-21-matte/native/contact-nagisa.jpg",
+        "sha256": "495399d335156d2a08860c75c957d58011343a9bd98cf53edf55b1cc21da8973",
+        "size_bytes": 498564
+      }
+    ],
+    "menu_screenshots": [
+      {
+        "path": "artifacts/kotomi-april19-21-matte/native/continue-group-6.png",
+        "sha256": "f483c63aa1b832c087d85371bfc0bc0b084648eb1aef309c35bff6285d1976b4",
+        "size_bytes": 673549
+      },
+      {
+        "path": "artifacts/kotomi-april19-21-matte/native/continue-group-6-page-2.png",
+        "sha256": "4355e28ee655f85b32bec0f73f6e82bbd76d4f10d1a7641ec51915793a360211",
+        "size_bytes": 571094
+      },
+      {
+        "path": "artifacts/kotomi-april19-21-matte/native/continue-group-6-page-3.png",
+        "sha256": "cd3c80c515b6cc7f5f12fd47a993129af253ad5f6ba3b748d0b57f07b9aa111f",
+        "size_bytes": 722825
+      },
+      {
+        "path": "artifacts/kotomi-april19-21-matte/native/continue-group-6-page-4.png",
+        "sha256": "fd515ee928918bbcea3847986084a9cff5f50c337d7b902fe38572889a1ab26c",
+        "size_bytes": 597293
+      }
+    ]
+  },
+  "art_validation": {
+    "chapter_images": 452,
+    "scene_lighting_variants": 6,
+    "sprite_placements": 343,
+    "publish_cache": "16 PNGs and metadata synchronized",
+    "review_images": "10 sprite PNGs synchronized; existing review UI preserved"
+  },
+  "package_sha256": "4ea46130c9533794b4fc4dc650f48a4b3cb60be4e0c6726b68f4fa9c0e3f7201",
+  "local_full_record": "artifacts/kotomi-april19-21-matte/verification.json",
+  "resources": [
+    {
+      "resource": "CGKT16A",
+      "image": {
+        "path": "assets/art/april19-21/CGKT16A.png",
+        "sha256": "aef2a8a34636b07e88cedf8235f3aa880ce160465288851903d22267eccd3e7d",
+        "size_bytes": 1087954
+      },
+      "previous_sha256": "a6ad09643c7f0728ae736150795217c5484ddfaf848a22136791747f247b30dc",
+      "raw_generated_bytes_preserved": true,
+      "preserved_variant": "Exact frontal gentle expression, open purple eyes and faint tiny closed smile; arms lowered.",
+      "visual_review": "passed"
+    },
+    {
+      "resource": "CGKT20A",
+      "image": {
+        "path": "assets/art/april19-21/CGKT20A.png",
+        "sha256": "ef3df07d825a92f2b8741063127830c44aecc2eb737f528978ef4688a87d9da8",
+        "size_bytes": 1174155
+      },
+      "previous_sha256": "d6742359db04abbc2bd959e22869fbdc9d2639b54b3b4ee193199ad787c333ae",
+      "raw_generated_bytes_preserved": true,
+      "preserved_variant": "Frontal worried/hesitant look, OPEN purple eyes, gently raised inner eyebrows, tiny CLOSED downturned lips and arms lowered. No new gesture or smile.",
+      "visual_review": "passed"
+    },
+    {
+      "resource": "CGKT20B",
+      "image": {
+        "path": "assets/art/april19-21/CGKT20B.png",
+        "sha256": "8d9eb12e416af76212de870e29d13039f7f0500268f353844d18d8501bfff3e7",
+        "size_bytes": 1138070
+      },
+      "previous_sha256": "891e5a9b6b6cb10e8ba93e24ee604ca74ed3de6cc5e7bdda1036565425b581bf",
+      "raw_generated_bytes_preserved": true,
+      "preserved_variant": "Exact frontal hesitant/worried expression, open purple eyes, small closed downturned lips, hands clasped at chest; preserve all fingers.",
+      "visual_review": "passed"
+    },
+    {
+      "resource": "CGKT21A",
+      "image": {
+        "path": "assets/art/april19-21/CGKT21A.png",
+        "sha256": "ff694cd2be581c24dcbfea9a57ac3f2bafc6f3cfe625c200a2295d172ec438cf",
+        "size_bytes": 1143472
+      },
+      "previous_sha256": "fd27ea3a0bb1baa9b115913f43c5eaf90872555eed6497ebc816afe82449fccb",
+      "raw_generated_bytes_preserved": true,
+      "preserved_variant": "Exact frontal tired/sad expression, partially lowered OPEN eyes, tiny OPEN mouth; arms lowered.",
+      "visual_review": "passed"
+    },
+    {
+      "resource": "CGKT22A",
+      "image": {
+        "path": "assets/art/april19-21/CGKT22A.png",
+        "sha256": "645ab72f6cc4d1d50f288ff7bc849127191eda45906f94c44de4e6b52f96273b",
+        "size_bytes": 1108799
+      },
+      "previous_sha256": "ae267549dd10ca9ac788caec1b4e58583c9dff241750e8f7552450e2e92f4b91",
+      "raw_generated_bytes_preserved": true,
+      "preserved_variant": "Exact frontal worried expression, inner eyebrows raised, OPEN eyes, tiny CLOSED lips; arms lowered.",
+      "visual_review": "passed"
+    },
+    {
+      "resource": "CGKT23A",
+      "image": {
+        "path": "assets/art/april19-21/CGKT23A.png",
+        "sha256": "e8403c635176fc64ff0674182180f4ee3dd8bff6341834780d11c6524b7b5ff1",
+        "size_bytes": 1136907
+      },
+      "previous_sha256": "12b6192944f35b526744ce67d5f0268fc91ca834f2d65b05b3397c31c4705263",
+      "raw_generated_bytes_preserved": true,
+      "preserved_variant": "Preserve the tearful crying expression, visible tears in BOTH OPEN eyes, raised worried eyebrows and wavy trembling CLOSED mouth; arms lowered. Do not erase tears or replace this with a smile.",
+      "visual_review": "passed"
+    },
+    {
+      "resource": "CGKT23B",
+      "image": {
+        "path": "assets/art/april19-21/CGKT23B.png",
+        "sha256": "07f8cf4aff06edddd1b146aee790d0a12788c4204b90c4cf056faa7eef8b6d0d",
+        "size_bytes": 1137671
+      },
+      "previous_sha256": "e2221f918a41d4377485e7de687d0fcf638d5572b61f5ff9a99dbcd42ccf6978",
+      "raw_generated_bytes_preserved": true,
+      "preserved_variant": "Preserve the tearful crying expression, visible tears in BOTH OPEN eyes, raised worried eyebrows, wavy trembling CLOSED mouth and both hands clasped at chest. Keep all fingers and tears.",
+      "visual_review": "passed"
+    },
+    {
+      "resource": "CGKT31A",
+      "image": {
+        "path": "assets/art/april19-21/CGKT31A.png",
+        "sha256": "c222cdf175676577e230b0d7a5a0a4a51ec8daa611fc350747350d2170ff7d67",
+        "size_bytes": 1098607
+      },
+      "previous_sha256": "39989c84639e24344241f741f1ea06dbcbc525d1e2c9fc5c4d0991c06cc48513",
+      "raw_generated_bytes_preserved": true,
+      "preserved_variant": "Exact three-quarter head angle and body pose, OPEN eyes, calm downcast gaze and tiny CLOSED lips; arms lowered. Keep the original direction and geometry.",
+      "visual_review": "passed"
+    },
+    {
+      "resource": "CGKT32A",
+      "image": {
+        "path": "assets/art/april19-21/CGKT32A.png",
+        "sha256": "8cf60bf266d67703268291362f7cba7526908ab0d86da9536ac05431891c65f1",
+        "size_bytes": 1124688
+      },
+      "previous_sha256": "0ff14579c9b60faa415812af64fe8e8a9db3efb64359868ff60aea350cdd2558",
+      "raw_generated_bytes_preserved": true,
+      "preserved_variant": "Exact three-quarter head angle and body pose with BOTH eyes CLOSED, original lashes, quiet sad brows and tiny CLOSED lips; arms lowered. Never open the eyes.",
+      "visual_review": "passed"
+    },
+    {
+      "resource": "CGKT32B",
+      "image": {
+        "path": "assets/art/april19-21/CGKT32B.png",
+        "sha256": "dc0b04f9e500b452c3dbdb2abb6edae0c6b76f7f94144813757955ea1358ec46",
+        "size_bytes": 1148905
+      },
+      "previous_sha256": "97e8721e7ec617d7927a8e74fb414e0dc9bbec7cf2ac707165fc7ce4cc487f2c",
+      "raw_generated_bytes_preserved": true,
+      "preserved_variant": "Exact three-quarter head angle and body pose with BOTH eyes CLOSED, original lashes, quiet sad brows and tiny CLOSED lips, hands clasped at chest. Never open eyes or alter the fingers.",
+      "visual_review": "passed"
+    },
+    {
+      "resource": "FGKT02A",
+      "image": {
+        "path": "assets/art/april19-21/FGKT02A.png",
+        "sha256": "d13b09a36e438d74bef253456c69feccc11325c1388d56ddf3bdb0aea10dbd63",
+        "size_bytes": 2778641
+      },
+      "previous_sha256": "522ed7f5910e90d4ecddfb8c7c1da6b63bfc47e9d9525ca81e64fdc16aea103f",
+      "raw_generated_bytes_preserved": true,
+      "preserved_variant": "Preserve the exact Dutch-tilted bookshop composition, original eyes, brows and mouth form. Kotomi holds the OPEN teal-handled SCISSORS raised at screen right and an OPEN book; retain the entire scissors shape, blades, grip and page action.",
+      "visual_review": "passed"
+    },
+    {
+      "resource": "FGKT02B",
+      "image": {
+        "path": "assets/art/april19-21/FGKT02B.png",
+        "sha256": "eccada582c16ae46e4352e5d0db60e13c8ad6aa1a66f1a0955214cd23b0e068b",
+        "size_bytes": 2684304
+      },
+      "previous_sha256": "e318c4d602564682f5a21ea6a5b6da50157f765777d0edc25699d2452bd8bd81",
+      "raw_generated_bytes_preserved": true,
+      "preserved_variant": "Preserve this variant's exact Dutch-tilted bookshop composition, gaze, brows and mouth form. Kotomi holds the OPEN teal-handled SCISSORS raised at screen right and an OPEN book; keep scissors, blade angle, grip and page action.",
+      "visual_review": "passed"
+    },
+    {
+      "resource": "FGKT02C",
+      "image": {
+        "path": "assets/art/april19-21/FGKT02C.png",
+        "sha256": "bcd98519c02e5d3144c8bb51d7fa1c0ff9a3ef9e17a9ab6a6b1a26c01212409b",
+        "size_bytes": 2840315
+      },
+      "previous_sha256": "5f35cd522d48bbd319ed9969ffe0909eb39439c8c074bf50017c0cdbde076ca9",
+      "raw_generated_bytes_preserved": true,
+      "preserved_variant": "Preserve this variant's exact Dutch-tilted bookshop composition, gaze, brows and mouth opening. Keep the OPEN teal-handled SCISSORS raised at screen right, OPEN book, all fingers and the original action.",
+      "visual_review": "passed"
+    },
+    {
+      "resource": "FGKT02D",
+      "image": {
+        "path": "assets/art/april19-21/FGKT02D.png",
+        "sha256": "08f67280298eef1869f42166c30639c45fa106a1d194c9acf2144bf611b602b7",
+        "size_bytes": 2587799
+      },
+      "previous_sha256": "cb6c1312bc4424d7afb087509b3c77d5131a42b0175b83aa7105bbbc8425fdb0",
+      "raw_generated_bytes_preserved": true,
+      "preserved_variant": "Preserve the exact Dutch-tilted bookshop composition, original eyes, brows and mouth form. Kotomi holds an OPEN book with her raised hand against its pages; there are NO scissors. Keep both hands and the exact page action.",
+      "visual_review": "passed"
+    },
+    {
+      "resource": "FGKT02E",
+      "image": {
+        "path": "assets/art/april19-21/FGKT02E.png",
+        "sha256": "9ff327fd6d7e978b9d44757df7db6e3da8f00b911aad958fc9d1102aa9a4d8d2",
+        "size_bytes": 2720386
+      },
+      "previous_sha256": "66059665031298681fdcab7441ffdf283bd77e9ededd32c05ded6136dfd36f13",
+      "raw_generated_bytes_preserved": true,
+      "preserved_variant": "Exact Dutch-tilted bookshop camera; Kotomi looks back while holding the OPEN book with her raised hand against its pages. Small OPEN round mouth. There are NO scissors in this variant. Keep both hands and all page/book overlaps.",
+      "visual_review": "passed"
+    },
+    {
+      "resource": "FGKT02F",
+      "image": {
+        "path": "assets/art/april19-21/FGKT02F.png",
+        "sha256": "aaec00a85e94f9bed17f24a9be87e6c9aadfb91c2bea5ceb16c9a1d21d256eac",
+        "size_bytes": 2752755
+      },
+      "previous_sha256": "a50e6dc7a3d0093450dd6f15c966fee1ef92cc3d4012e5ea0657e215875f6f53",
+      "raw_generated_bytes_preserved": true,
+      "preserved_variant": "Preserve the exact Dutch-tilted bookshop composition, original eyes, brows and small OPEN round mouth. Kotomi holds an OPEN book with her raised hand against its pages; NO scissors. Preserve both hands and all book/page overlaps.",
+      "visual_review": "passed"
+    }
+  ]
+}

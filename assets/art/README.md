@@ -13,6 +13,7 @@
 | `april16-18/` | 221 | 4月16日至18日新增背景、差分、事件CG及日期插画 |
 | `april19-21/` | 132 | 4月19日至21日新增44张背景、7张事件CG、78张透明差分及3张日期插画 |
 | `calendar-v1/` | 2 | 4月14日、15日日期插画 |
+| `scene-lighting/` | 6 | 按背景选择的场景光照变体：渚在明亮走廊中的六张右侧窗光差分 |
 
 此外，`opening-v3/`、`opening-v4/`、`title-v1/` 及根目录的 `hill.png` 由 `src/render.rs` 显式嵌入；首页标识等图片位于 `assets/branding/`。未使用的早期 `nagisa.png` 已清理。
 
@@ -22,8 +23,10 @@
 
 - [chapter-provenance.json](chapter-provenance.json)：452张章节素材的现用路径、尺寸、哈希与来源。包括337张角色差分、94张背景、15张事件CG及6张日期插画。
 - [calendar-v1/provenance.json](calendar-v1/provenance.json)：另外2张日期插画的来源与哈希。它们已进入构建，但不在上述452张清单中。
+- [scene-lighting/provenance.json](scene-lighting/provenance.json)：独立的场景光照变体及其适用背景、生成输入与哈希。目前六张 `CGNG*_WINDOW_RIGHT` 仅在明亮走廊 `BG018` 中替代对应的渚 `CGNG13Z/16/16Z/17Z/31/33` 绘制；剧情、存档仍使用原资源编号。坂道及其他场景继续使用各自原图。此清单与章节素材分开，基础立绘审阅页仍对应原337张差分。
 - [chapter-layout.tsv](chapter-layout.tsv)：角色透明边界及屏幕布局。图像大小与角色在屏幕中的大小分开管理。
 - `style-trials/`：保留当前成图、最新预览及生成记录；被替换的试验图片清理掉。这里不直接参与游戏构建，也不自动作为生图参考。
+- [琴美新增素材修正记录](style-trials/kotomi-april19-21-matte-v1/provenance.json)：4月19日至21日新增的10张透明立绘与6张书店事件CG，修正杂乱发丝、硬质高光及衣料塑料感；现用PNG仍位于 `april19-21/`，生成原始字节和逐张提示词保存在该修订目录。[最终验证记录](style-trials/kotomi-april19-21-matte-v1/verification.json)记录本轮测试、22个原生入口及运行包哈希。
 - `archive/`：仅保留历史文字来源记录，旧PNG已清理，不参与游戏构建。记录中的旧路径与输入哈希表示生成时来源。
 - `reference/original/` 位于工程根目录：原作提取资料，不是当前重绘成图目录，也不进入运行包。
 - `art-review/images/` 位于工程根目录：个人审阅页使用的图像副本，不是游戏素材来源。

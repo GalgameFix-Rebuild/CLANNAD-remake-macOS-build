@@ -32,6 +32,8 @@ if sans_provenance.exists():shutil.copy2(sans_provenance,output/'FONT-SANS-PROVE
 font_provenance=base/'assets/fonts/semibold-provenance.json'
 if font_provenance.exists():shutil.copy2(font_provenance,output/'FONT-SEMIBOLD-PROVENANCE.json')
 if chapter_art.exists():shutil.copy2(chapter_art,output/'CHAPTER-ART-PROVENANCE.json')
+lighting_art=base/'assets/art/scene-lighting/provenance.json'
+if lighting_art.exists():shutil.copy2(lighting_art,output/'SCENE-LIGHTING-PROVENANCE.json')
 calendar_art=base/'assets/art/calendar-v1/provenance.json'
 if calendar_art.exists():shutil.copy2(calendar_art,output/'CALENDAR-ART-PROVENANCE.json')
 music_loops=base/'assets/audio/music-loops.json'

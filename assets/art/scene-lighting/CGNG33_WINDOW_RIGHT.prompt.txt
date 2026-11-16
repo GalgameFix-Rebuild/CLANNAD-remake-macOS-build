@@ -1,0 +1,15 @@
+Use case: lighting-weather, identity-preserve edit.
+Asset type: one transparent Nagisa Furukawa sprite for the existing CLANNAD remake.
+
+IMAGE ROLES:
+Image 1 (CGNG33.png) is the exact edit target. Preserve its recognizable face, current refined anime rendering, expression, head angle, pose, two complete antenna strands, two red clips at screen right, hair silhouette, costume, framing, scale and transparent padding.
+Image 2 (BG018.png) is LIGHTING CONTEXT ONLY. It is a school hallway with the exterior windows on SCREEN RIGHT, interior classroom glazing/walls on SCREEN LEFT, cool blue-gray ambient light, soft natural daylight entering from the right. Do not put this background into the output.
+
+CHANGE ONLY THE BAKED CHARACTER LIGHTING:
+Correct the key light to come from SCREEN RIGHT / upper right toward the character's left-facing front. The screen-right hair masses and antenna edges, ear-side hair, right shoulder and right-facing collar surfaces receive the soft clean daylight. Keep broad, natural highlights following the existing hair volume; moderate bright right rim light is appropriate, without bloom. The screen-left hair, face contour and shoulder are softly shaded with restrained cool blue-violet corridor bounce fill. Remove the current dominant bright warm orange/golden highlight on SCREEN LEFT and the blown white left facial edge. A small secondary ceiling fill is allowed but must not compete with the right-window key. Maintain readable skin, hair and uniform texture, avoiding a flat global tint or hard cut through the face. Neutral spring daylight rather than orange sunset.
+
+EXACT INVARIANTS:
+Keep her same gentle tightly CLOSED eyes, raised shy eyebrows, modest blush, tiny CLOSED lips and vulnerable embarrassed expression. Do not turn this into a cheerful smile, open the eyes, change the mouth or beautify the facial proportions again. Same warm red-brown shoulder-length hair, exactly two long arched ahoge strands and exactly two red hair clips on screen right. Same cream sailor uniform, white collar with exactly two burgundy stripes, deep navy closed high-neck layer, seams, button and cloth folds. No redesign, no accessories, no body or image mirroring.
+Preserve the existing silhouette, head-to-shoulder proportions, complete antenna tips and upper body crop through lower torso. Target same 1055x1491 portrait canvas and identical placement if possible; maintain all visible parts and transparent side margins.
+Return ONE isolated character with genuine transparent RGBA alpha. No hallway or any background, checkerboard pixels, scenery, external drop shadow, floating light particles, halo, UI, text, watermark or collage.
+中文：仅修正渚CGNG33的受光方向。走廊外窗在画面右边，人物右侧头发、发梢、肩领应受窗光，左侧亮金高光和鼻脸边缘的过曝光应减弱，转为柔和偏冷的阴影。脸、闭眼害羞表情、小闭嘴、姿势、两根完整呆毛、右侧双红发夹、衣服和构图全部保持，不翻转人物。只输出透明立绘，不带背景。

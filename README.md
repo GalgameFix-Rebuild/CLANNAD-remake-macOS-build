@@ -4,7 +4,7 @@
 
 当前开发主线是 **Linux 原生版**，重点验证 Wayland / X11、原声音频播放、窗口缩放、存档和桌面运行包。Windows 与 macOS 只保留平台适配和打包位置，最后接入。
 
-目前可以从雪原序章连续游玩4月14日至4月21日，结束于进入4月22日之前。首页“继续游戏”提供进度恢复、存档浏览和890个检查入口。范围、分支及演出适配见 [章节制作说明](docs/chapters-v5.md)。全量原作分析和后续设计见 [设计底稿入口](docs/design/README.md)。
+目前可以从雪原序章连续游玩4月14日至4月21日，结束于进入4月22日之前。首页“继续游戏”提供进度恢复、存档浏览和896个检查入口。范围、分支及演出适配见 [章节制作说明](docs/chapters-v5.md)。全量原作分析和后续设计见 [设计底稿入口](docs/design/README.md)。
 
 未来的[玩家剧情时间线](docs/timeline.md)使用精简的 `assets/story/timeline.json` 保存场景、选择和连接，供树状路线导航、分支探索和跳转重玩使用。章节编译时同步更新，玩家访问记录和界面在此基础上接入。
 
@@ -42,7 +42,7 @@
 
 Linux 可通过 `--wayland` 或 `--x11` 显式选择窗口后端，例如 `./launch.sh --wayland`；不传参数时自动选择。
 
-标题页“开始游戏”从雪原序章开始，可连续读完当前范围。“继续游戏”中的4月14日至21日、“4/14—15 分支”及“立绘检查”十组入口可以分页跳转，暂停菜单也可进入“章节检查”。“立绘检查”提供149个原剧情镜头，覆盖琴美24张、春原38张、风子16张等人物差分，以及琴美9张、渚1张事件CG；本轮新增芳野、胜平和牡丹的检查入口，保留原先四个琴美入口，覆盖普通表情、服装差分、木海星道具及春原演出小人。前三个入口可直接检查琴美剪书、便当和微笑CG。检查跳转和自动结束不会覆盖正常快速存档；主动按F5或保存到某个槽位仍会写入所选存档。检查存档保留其检查状态。各日列表均提供一个完整日期标题入口，详见 [日期过场](docs/date-calendar.md)。
+标题页“开始游戏”从雪原序章开始，可连续读完当前范围。“继续游戏”中的4月14日至21日、“4/14—15 分支”及“立绘检查”十组入口可以分页跳转，暂停菜单也可进入“章节检查”。“立绘检查”提供155个原剧情镜头，覆盖琴美24张、春原38张、风子16张等人物差分，以及琴美9张、渚1张事件CG；本轮新增芳野、胜平和牡丹的检查入口，保留原先四个琴美入口，覆盖普通表情、服装差分、木海星道具及春原演出小人。第一页为渚走廊右侧窗光的六种表情，第一项可直达截图中的闭眼镜头；第二页为琴美书店六张事件CG，随后为新增琴美立绘。琴美图书室剪书、便当、微笑CG及原有入口继续保留。检查跳转和自动结束不会覆盖正常快速存档；主动按F5或保存到某个槽位仍会写入所选存档。检查存档保留其检查状态。各日列表均提供一个完整日期标题入口，详见 [日期过场](docs/date-calendar.md)。
 
 开发时可用 `--shot snow`、`road`、`gate`、`sky`、`nagisa-a`～`nagisa-e`、`uphill`，也可用任意剧情节点，例如 `./launch.sh --shot chapter1.02210` 或 `./launch.sh --shot chapter2.03030`。
 
@@ -72,7 +72,7 @@ Linux：`bash tools/build.sh build --locked`。通常需要 ALSA 开发包；本
 
 Windows / macOS：`cargo build --release --locked`。
 
-测试：`bash tools/build.sh test --locked`；章节编译检查：`python3 -m unittest discover -s tools -p 'test_*chapters.py'`。`python3 tools/verify_chapters.py` 使用独立Xvfb窗口和临时存档点击890个入口，检查选项存读档并保存截图。`./launch.sh --smoke-test` 验证真实GPU、音频、开场和菜单。
+测试：`bash tools/build.sh test --locked`；章节编译检查：`python3 -m unittest discover -s tools -p 'test_*chapters.py'`。`python3 tools/verify_chapters.py` 使用独立Xvfb窗口和临时存档点击896个入口，检查选项存读档并保存截图。`./launch.sh --smoke-test` 验证真实GPU、音频、开场和菜单。
 
 打包：`python tools/package.py --profile release`。当前机器可使用 `--profile debug` 对已优化的开发程序去除调试符号并打包。
 

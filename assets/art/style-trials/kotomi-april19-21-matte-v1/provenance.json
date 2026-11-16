@@ -1,0 +1,682 @@
+[
+  {
+    "resource": "CGKT16A",
+    "reference": "reference/original/images/cgkt16a/cgkt16a.png",
+    "references": [
+      "assets/art/april19-21/CGKT16A.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target: acting/identity/pose/costume and composition",
+        "path_at_generation": "assets/art/april19-21/CGKT16A.png",
+        "sha256": "a6ad09643c7f0728ae736150795217c5484ddfaf848a22136791747f247b30dc",
+        "previous_generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-b856d595-a825-4f9a-ae74-913113be0be3.png"
+      }
+    ],
+    "prompt": "Use case: identity-preserve / targeted style correction.\nCharacter: Kotomi Ichinose, CLANNAD remake. Image 1 is the EXACT EDIT TARGET. Use it to lock identity, anatomy, acting, costume, pose and composition; correct the faulty rendering according to these written requirements, not another character design.\nCORRECT HAIR STRUCTURE AND MATERIAL:\nRebuild continuous natural roots from the crown and center part into the bangs, preserving Kotomi's recognizable exposed-forehead shape, long purple twin tails and pink spherical ties. Eliminate the helmet-like scalloped/transverse seam and stiff extruded strip pattern. Arrange clear large and medium overlapping locks following skull curvature and gravity, with coherent overlap shadows and only selected fine tapered strand accents. Interior lines are refined but uncluttered, with moderate intentional detail. Remove dense parallel hatching, repeated hair scratches, narrow lavender/white highlight ribbons, jagged plastic-looking panels and oily/metallic specular bands. Highlights must be broad, soft, low-contrast and matte, integrated across curved locks. Keep dimensional hair depth and selected delicate line work; do not replace it with featureless flat blobs, blurry painting or a low-detail cartoon.\nCLOTH:\nMake the cream uniform read as matte cotton/wool, the white sailor collar as structured cloth, and the navy high-neck as soft knit with a few coherent folds. Retain the exact collar silhouette, two burgundy stripes, cuffs, button, emblem if visible, sleeves and garment construction. Remove satin/plastic sheen and excessive razor-sharp glossy fold bands. Do not change the costume, body or pose.\nIDENTITY / ACTING LOCK:\nPreserve this exact face shape, apparent age, eye size and openness, pupils and gaze, eyebrow angles, mouth shape/opening, blush and any tears. Do not beautify the face again, enlarge eyes, narrow the chin, replace the acting with a generic smile, or change the head angle. Preserve all visible hands, fingers, gestures and props exactly. Keep refined clean thick-to-thin contours and natural soft cel shading. Same purple hue and recognizable character.\n\nEXACT VARIANT: Exact frontal gentle expression, open purple eyes and faint tiny closed smile; arms lowered.\nASSET/OUTPUT: One isolated transparent upper-body sprite CGKT16A, same 1448x1086 canvas, exact existing placement, body scale, crop, full hair silhouette, ties, shoulders and margins. Genuine transparent RGBA alpha, clean antialiased edges; no background, checkerboard pixels, floating specks, haze, drop shadow, glow, text, UI or watermark. Keep soft restrained neutral daylight; no new dramatic baked rim light.\n中文：只按角色制作指导纠正这张琴美的发丝杂乱和塑料感。连续自然发根、大中发束、少量精细内线、宽柔低对比高光；去掉密集平行亮线、发帽接缝和塑料条状反光，保留体积与适中细节。衣服为哑光棉毛布料。脸型、眼睛开闭、眉形、嘴形、泪水、双手、动作、服装、道具和构图保持本图原样。\n",
+    "alpha": true,
+    "output": "assets/art/april19-21/CGKT16A.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-50ff65b0-9494-4459-9b98-cd7dba780b9c.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "aef2a8a34636b07e88cedf8235f3aa880ce160465288851903d22267eccd3e7d",
+    "mode": "RGBA",
+    "source_opaque_bounds": [
+      316,
+      94,
+      970,
+      960
+    ],
+    "opaque_bounds": [
+      336,
+      104,
+      1119,
+      1086
+    ],
+    "selected_generated_copy": "assets/art/style-trials/kotomi-april19-21-matte-v1/CGKT16A.png",
+    "revision": "kotomi-april19-21-matte-v1",
+    "previous_sha256": "a6ad09643c7f0728ae736150795217c5484ddfaf848a22136791747f247b30dc",
+    "generation_reference": "assets/art/april19-21/CGKT16A.png",
+    "generation_reference_sha256": "a6ad09643c7f0728ae736150795217c5484ddfaf848a22136791747f247b30dc",
+    "prompt_file": "assets/art/style-trials/kotomi-april19-21-matte-v1/CGKT16A.prompt.txt",
+    "generation_provenance": "assets/art/style-trials/kotomi-april19-21-matte-v1/provenance.json",
+    "integration_status": "integrated",
+    "prompt_sha256": "8e1745f2c5bd7e9ef9afb9f95253a2057478a0b38276aa28bbfb503d36ac4fe3"
+  },
+  {
+    "resource": "CGKT20A",
+    "reference": "reference/original/images/cgkt20a/cgkt20a.png",
+    "references": [
+      "assets/art/april19-21/CGKT20A.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target: acting/identity/pose/costume and composition",
+        "path_at_generation": "assets/art/april19-21/CGKT20A.png",
+        "sha256": "d6742359db04abbc2bd959e22869fbdc9d2639b54b3b4ee193199ad787c333ae",
+        "previous_generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-bd547c9b-dff4-4378-8aef-192922a6669f.png"
+      }
+    ],
+    "prompt": "Use case: identity-preserve / targeted style correction.\nCharacter: Kotomi Ichinose, CLANNAD remake. Image 1 is the EXACT EDIT TARGET. Use it to lock identity, anatomy, acting, costume, pose and composition; correct the faulty rendering according to these written requirements, not another character design.\nCORRECT HAIR STRUCTURE AND MATERIAL:\nRebuild continuous natural roots from the crown and center part into the bangs, preserving Kotomi's recognizable exposed-forehead shape, long purple twin tails and pink spherical ties. Eliminate the helmet-like scalloped/transverse seam and stiff extruded strip pattern. Arrange clear large and medium overlapping locks following skull curvature and gravity, with coherent overlap shadows and only selected fine tapered strand accents. Interior lines are refined but uncluttered, with moderate intentional detail. Remove dense parallel hatching, repeated hair scratches, narrow lavender/white highlight ribbons, jagged plastic-looking panels and oily/metallic specular bands. Highlights must be broad, soft, low-contrast and matte, integrated across curved locks. Keep dimensional hair depth and selected delicate line work; do not replace it with featureless flat blobs, blurry painting or a low-detail cartoon.\nCLOTH:\nMake the cream uniform read as matte cotton/wool, the white sailor collar as structured cloth, and the navy high-neck as soft knit with a few coherent folds. Retain the exact collar silhouette, two burgundy stripes, cuffs, button, emblem if visible, sleeves and garment construction. Remove satin/plastic sheen and excessive razor-sharp glossy fold bands. Do not change the costume, body or pose.\nIDENTITY / ACTING LOCK:\nPreserve this exact face shape, apparent age, eye size and openness, pupils and gaze, eyebrow angles, mouth shape/opening, blush and any tears. Do not beautify the face again, enlarge eyes, narrow the chin, replace the acting with a generic smile, or change the head angle. Preserve all visible hands, fingers, gestures and props exactly. Keep refined clean thick-to-thin contours and natural soft cel shading. Same purple hue and recognizable character.\n\nEXACT VARIANT: Frontal worried/hesitant look, OPEN purple eyes, gently raised inner eyebrows, tiny CLOSED downturned lips and arms lowered. No new gesture or smile.\nASSET/OUTPUT: One isolated transparent upper-body sprite CGKT20A, same 1448x1086 canvas, exact existing placement, body scale, crop, full hair silhouette, ties, shoulders and margins. Genuine transparent RGBA alpha, clean antialiased edges; no background, checkerboard pixels, floating specks, haze, drop shadow, glow, text, UI or watermark.\n中文：按角色制作指导纠正琴美的发丝杂乱和塑料感。头发用连续发根和大中发束建立体积，少量有意安排的精细内线，宽柔低对比高光；去掉密集平行亮线、发帽接缝和塑料条状反光，但不能平涂成无细节大块。奶油色校服表现为哑光棉毛布料。脸、表情、眼睛开闭、嘴形、双手、姿势、服装和本张道具动作全部保留。\n",
+    "alpha": true,
+    "output": "assets/art/april19-21/CGKT20A.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-53f47083-0d33-483d-a08d-613e8078b617.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "ef3df07d825a92f2b8741063127830c44aecc2eb737f528978ef4688a87d9da8",
+    "mode": "RGBA",
+    "source_opaque_bounds": [
+      316,
+      94,
+      970,
+      960
+    ],
+    "opaque_bounds": [
+      339,
+      102,
+      1123,
+      1086
+    ],
+    "selected_generated_copy": "assets/art/style-trials/kotomi-april19-21-matte-v1/CGKT20A.png",
+    "revision": "kotomi-april19-21-matte-v1",
+    "previous_sha256": "d6742359db04abbc2bd959e22869fbdc9d2639b54b3b4ee193199ad787c333ae",
+    "generation_reference": "assets/art/april19-21/CGKT20A.png",
+    "generation_reference_sha256": "d6742359db04abbc2bd959e22869fbdc9d2639b54b3b4ee193199ad787c333ae",
+    "prompt_file": "assets/art/style-trials/kotomi-april19-21-matte-v1/CGKT20A.prompt.txt",
+    "generation_provenance": "assets/art/style-trials/kotomi-april19-21-matte-v1/provenance.json",
+    "integration_status": "integrated",
+    "prompt_sha256": "0998fa8960a43504fa1c242891014ae76c829381c2cf154d4fb56b1a6e9ddc28"
+  },
+  {
+    "resource": "CGKT20B",
+    "reference": "reference/original/images/cgkt20b/cgkt20b.png",
+    "references": [
+      "assets/art/april19-21/CGKT20B.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target: acting/identity/pose/costume and composition",
+        "path_at_generation": "assets/art/april19-21/CGKT20B.png",
+        "sha256": "891e5a9b6b6cb10e8ba93e24ee604ca74ed3de6cc5e7bdda1036565425b581bf",
+        "previous_generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-6753e501-bca8-4f81-8bc2-f8b7343f8223.png"
+      }
+    ],
+    "prompt": "Use case: identity-preserve / targeted style correction.\nCharacter: Kotomi Ichinose, CLANNAD remake. Image 1 is the EXACT EDIT TARGET. Use it to lock identity, anatomy, acting, costume, pose and composition; correct the faulty rendering according to these written requirements, not another character design.\nCORRECT HAIR STRUCTURE AND MATERIAL:\nRebuild continuous natural roots from the crown and center part into the bangs, preserving Kotomi's recognizable exposed-forehead shape, long purple twin tails and pink spherical ties. Eliminate the helmet-like scalloped/transverse seam and stiff extruded strip pattern. Arrange clear large and medium overlapping locks following skull curvature and gravity, with coherent overlap shadows and only selected fine tapered strand accents. Interior lines are refined but uncluttered, with moderate intentional detail. Remove dense parallel hatching, repeated hair scratches, narrow lavender/white highlight ribbons, jagged plastic-looking panels and oily/metallic specular bands. Highlights must be broad, soft, low-contrast and matte, integrated across curved locks. Keep dimensional hair depth and selected delicate line work; do not replace it with featureless flat blobs, blurry painting or a low-detail cartoon.\nCLOTH:\nMake the cream uniform read as matte cotton/wool, the white sailor collar as structured cloth, and the navy high-neck as soft knit with a few coherent folds. Retain the exact collar silhouette, two burgundy stripes, cuffs, button, emblem if visible, sleeves and garment construction. Remove satin/plastic sheen and excessive razor-sharp glossy fold bands. Do not change the costume, body or pose.\nIDENTITY / ACTING LOCK:\nPreserve this exact face shape, apparent age, eye size and openness, pupils and gaze, eyebrow angles, mouth shape/opening, blush and any tears. Do not beautify the face again, enlarge eyes, narrow the chin, replace the acting with a generic smile, or change the head angle. Preserve all visible hands, fingers, gestures and props exactly. Keep refined clean thick-to-thin contours and natural soft cel shading. Same purple hue and recognizable character.\n\nEXACT VARIANT: Exact frontal hesitant/worried expression, open purple eyes, small closed downturned lips, hands clasped at chest; preserve all fingers.\nASSET/OUTPUT: One isolated transparent upper-body sprite CGKT20B, same 1448x1086 canvas, exact existing placement, body scale, crop, full hair silhouette, ties, shoulders and margins. Genuine transparent RGBA alpha, clean antialiased edges; no background, checkerboard pixels, floating specks, haze, drop shadow, glow, text, UI or watermark. Keep soft restrained neutral daylight; no new dramatic baked rim light.\n中文：只按角色制作指导纠正这张琴美的发丝杂乱和塑料感。连续自然发根、大中发束、少量精细内线、宽柔低对比高光；去掉密集平行亮线、发帽接缝和塑料条状反光，保留体积与适中细节。衣服为哑光棉毛布料。脸型、眼睛开闭、眉形、嘴形、泪水、双手、动作、服装、道具和构图保持本图原样。\n",
+    "alpha": true,
+    "output": "assets/art/april19-21/CGKT20B.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-db2b687d-b05f-4366-abf5-82428f32fd9e.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "8d9eb12e416af76212de870e29d13039f7f0500268f353844d18d8501bfff3e7",
+    "mode": "RGBA",
+    "source_opaque_bounds": [
+      316,
+      94,
+      970,
+      960
+    ],
+    "opaque_bounds": [
+      344,
+      104,
+      1111,
+      1086
+    ],
+    "selected_generated_copy": "assets/art/style-trials/kotomi-april19-21-matte-v1/CGKT20B.png",
+    "revision": "kotomi-april19-21-matte-v1",
+    "previous_sha256": "891e5a9b6b6cb10e8ba93e24ee604ca74ed3de6cc5e7bdda1036565425b581bf",
+    "generation_reference": "assets/art/april19-21/CGKT20B.png",
+    "generation_reference_sha256": "891e5a9b6b6cb10e8ba93e24ee604ca74ed3de6cc5e7bdda1036565425b581bf",
+    "prompt_file": "assets/art/style-trials/kotomi-april19-21-matte-v1/CGKT20B.prompt.txt",
+    "generation_provenance": "assets/art/style-trials/kotomi-april19-21-matte-v1/provenance.json",
+    "integration_status": "integrated",
+    "prompt_sha256": "33c5c1a8d72c9536ca503443c694472de88d41a4c0a33dadb0b3b22e399f5c0a"
+  },
+  {
+    "resource": "CGKT21A",
+    "reference": "reference/original/images/cgkt21a/cgkt21a.png",
+    "references": [
+      "assets/art/april19-21/CGKT21A.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target: acting/identity/pose/costume and composition",
+        "path_at_generation": "assets/art/april19-21/CGKT21A.png",
+        "sha256": "fd27ea3a0bb1baa9b115913f43c5eaf90872555eed6497ebc816afe82449fccb",
+        "previous_generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-abecabe9-ebe3-4fb0-836a-a5f23a628902.png"
+      }
+    ],
+    "prompt": "Use case: identity-preserve / targeted style correction.\nCharacter: Kotomi Ichinose, CLANNAD remake. Image 1 is the EXACT EDIT TARGET. Use it to lock identity, anatomy, acting, costume, pose and composition; correct the faulty rendering according to these written requirements, not another character design.\nCORRECT HAIR STRUCTURE AND MATERIAL:\nRebuild continuous natural roots from the crown and center part into the bangs, preserving Kotomi's recognizable exposed-forehead shape, long purple twin tails and pink spherical ties. Eliminate the helmet-like scalloped/transverse seam and stiff extruded strip pattern. Arrange clear large and medium overlapping locks following skull curvature and gravity, with coherent overlap shadows and only selected fine tapered strand accents. Interior lines are refined but uncluttered, with moderate intentional detail. Remove dense parallel hatching, repeated hair scratches, narrow lavender/white highlight ribbons, jagged plastic-looking panels and oily/metallic specular bands. Highlights must be broad, soft, low-contrast and matte, integrated across curved locks. Keep dimensional hair depth and selected delicate line work; do not replace it with featureless flat blobs, blurry painting or a low-detail cartoon.\nCLOTH:\nMake the cream uniform read as matte cotton/wool, the white sailor collar as structured cloth, and the navy high-neck as soft knit with a few coherent folds. Retain the exact collar silhouette, two burgundy stripes, cuffs, button, emblem if visible, sleeves and garment construction. Remove satin/plastic sheen and excessive razor-sharp glossy fold bands. Do not change the costume, body or pose.\nIDENTITY / ACTING LOCK:\nPreserve this exact face shape, apparent age, eye size and openness, pupils and gaze, eyebrow angles, mouth shape/opening, blush and any tears. Do not beautify the face again, enlarge eyes, narrow the chin, replace the acting with a generic smile, or change the head angle. Preserve all visible hands, fingers, gestures and props exactly. Keep refined clean thick-to-thin contours and natural soft cel shading. Same purple hue and recognizable character.\n\nEXACT VARIANT: Exact frontal tired/sad expression, partially lowered OPEN eyes, tiny OPEN mouth; arms lowered.\nASSET/OUTPUT: One isolated transparent upper-body sprite CGKT21A, same 1448x1086 canvas, exact existing placement, body scale, crop, full hair silhouette, ties, shoulders and margins. Genuine transparent RGBA alpha, clean antialiased edges; no background, checkerboard pixels, floating specks, haze, drop shadow, glow, text, UI or watermark. Keep soft restrained neutral daylight; no new dramatic baked rim light.\n中文：只按角色制作指导纠正这张琴美的发丝杂乱和塑料感。连续自然发根、大中发束、少量精细内线、宽柔低对比高光；去掉密集平行亮线、发帽接缝和塑料条状反光，保留体积与适中细节。衣服为哑光棉毛布料。脸型、眼睛开闭、眉形、嘴形、泪水、双手、动作、服装、道具和构图保持本图原样。\n",
+    "alpha": true,
+    "output": "assets/art/april19-21/CGKT21A.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-bd599e11-e4f1-46b1-94a4-59f2da2c1fc6.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "ff694cd2be581c24dcbfea9a57ac3f2bafc6f3cfe625c200a2295d172ec438cf",
+    "mode": "RGBA",
+    "source_opaque_bounds": [
+      316,
+      94,
+      970,
+      960
+    ],
+    "opaque_bounds": [
+      333,
+      101,
+      1126,
+      1086
+    ],
+    "selected_generated_copy": "assets/art/style-trials/kotomi-april19-21-matte-v1/CGKT21A.png",
+    "revision": "kotomi-april19-21-matte-v1",
+    "previous_sha256": "fd27ea3a0bb1baa9b115913f43c5eaf90872555eed6497ebc816afe82449fccb",
+    "generation_reference": "assets/art/april19-21/CGKT21A.png",
+    "generation_reference_sha256": "fd27ea3a0bb1baa9b115913f43c5eaf90872555eed6497ebc816afe82449fccb",
+    "prompt_file": "assets/art/style-trials/kotomi-april19-21-matte-v1/CGKT21A.prompt.txt",
+    "generation_provenance": "assets/art/style-trials/kotomi-april19-21-matte-v1/provenance.json",
+    "integration_status": "integrated",
+    "prompt_sha256": "37b44d056fed2a461853dcf2a5efa40944b3c53883d0199d93ac65f57a5ba6ee"
+  },
+  {
+    "resource": "CGKT22A",
+    "reference": "reference/original/images/cgkt22a/cgkt22a.png",
+    "references": [
+      "assets/art/april19-21/CGKT22A.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target: acting/identity/pose/costume and composition",
+        "path_at_generation": "assets/art/april19-21/CGKT22A.png",
+        "sha256": "ae267549dd10ca9ac788caec1b4e58583c9dff241750e8f7552450e2e92f4b91",
+        "previous_generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-8c2f2864-4e37-4e31-8a25-7171d35b2a23.png"
+      }
+    ],
+    "prompt": "Use case: identity-preserve / targeted style correction.\nCharacter: Kotomi Ichinose, CLANNAD remake. Image 1 is the EXACT EDIT TARGET. Use it to lock identity, anatomy, acting, costume, pose and composition; correct the faulty rendering according to these written requirements, not another character design.\nCORRECT HAIR STRUCTURE AND MATERIAL:\nRebuild continuous natural roots from the crown and center part into the bangs, preserving Kotomi's recognizable exposed-forehead shape, long purple twin tails and pink spherical ties. Eliminate the helmet-like scalloped/transverse seam and stiff extruded strip pattern. Arrange clear large and medium overlapping locks following skull curvature and gravity, with coherent overlap shadows and only selected fine tapered strand accents. Interior lines are refined but uncluttered, with moderate intentional detail. Remove dense parallel hatching, repeated hair scratches, narrow lavender/white highlight ribbons, jagged plastic-looking panels and oily/metallic specular bands. Highlights must be broad, soft, low-contrast and matte, integrated across curved locks. Keep dimensional hair depth and selected delicate line work; do not replace it with featureless flat blobs, blurry painting or a low-detail cartoon.\nCLOTH:\nMake the cream uniform read as matte cotton/wool, the white sailor collar as structured cloth, and the navy high-neck as soft knit with a few coherent folds. Retain the exact collar silhouette, two burgundy stripes, cuffs, button, emblem if visible, sleeves and garment construction. Remove satin/plastic sheen and excessive razor-sharp glossy fold bands. Do not change the costume, body or pose.\nIDENTITY / ACTING LOCK:\nPreserve this exact face shape, apparent age, eye size and openness, pupils and gaze, eyebrow angles, mouth shape/opening, blush and any tears. Do not beautify the face again, enlarge eyes, narrow the chin, replace the acting with a generic smile, or change the head angle. Preserve all visible hands, fingers, gestures and props exactly. Keep refined clean thick-to-thin contours and natural soft cel shading. Same purple hue and recognizable character.\n\nEXACT VARIANT: Exact frontal worried expression, inner eyebrows raised, OPEN eyes, tiny CLOSED lips; arms lowered.\nASSET/OUTPUT: One isolated transparent upper-body sprite CGKT22A, same 1448x1086 canvas, exact existing placement, body scale, crop, full hair silhouette, ties, shoulders and margins. Genuine transparent RGBA alpha, clean antialiased edges; no background, checkerboard pixels, floating specks, haze, drop shadow, glow, text, UI or watermark. Keep soft restrained neutral daylight; no new dramatic baked rim light.\n中文：只按角色制作指导纠正这张琴美的发丝杂乱和塑料感。连续自然发根、大中发束、少量精细内线、宽柔低对比高光；去掉密集平行亮线、发帽接缝和塑料条状反光，保留体积与适中细节。衣服为哑光棉毛布料。脸型、眼睛开闭、眉形、嘴形、泪水、双手、动作、服装、道具和构图保持本图原样。\n",
+    "alpha": true,
+    "output": "assets/art/april19-21/CGKT22A.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-fd552fa1-b0e0-4275-ae4d-a7e6f8367eff.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "645ab72f6cc4d1d50f288ff7bc849127191eda45906f94c44de4e6b52f96273b",
+    "mode": "RGBA",
+    "source_opaque_bounds": [
+      316,
+      94,
+      970,
+      960
+    ],
+    "opaque_bounds": [
+      340,
+      103,
+      1112,
+      1086
+    ],
+    "selected_generated_copy": "assets/art/style-trials/kotomi-april19-21-matte-v1/CGKT22A.png",
+    "revision": "kotomi-april19-21-matte-v1",
+    "previous_sha256": "ae267549dd10ca9ac788caec1b4e58583c9dff241750e8f7552450e2e92f4b91",
+    "generation_reference": "assets/art/april19-21/CGKT22A.png",
+    "generation_reference_sha256": "ae267549dd10ca9ac788caec1b4e58583c9dff241750e8f7552450e2e92f4b91",
+    "prompt_file": "assets/art/style-trials/kotomi-april19-21-matte-v1/CGKT22A.prompt.txt",
+    "generation_provenance": "assets/art/style-trials/kotomi-april19-21-matte-v1/provenance.json",
+    "integration_status": "integrated",
+    "prompt_sha256": "7d6653e47ad73831254ce2c51a8c90f1447a04ad023d355ae9d9780b9948bbc0"
+  },
+  {
+    "resource": "CGKT23A",
+    "reference": "reference/original/images/cgkt23a/cgkt23a.png",
+    "references": [
+      "assets/art/april19-21/CGKT23A.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target: acting/identity/pose/costume and composition",
+        "path_at_generation": "assets/art/april19-21/CGKT23A.png",
+        "sha256": "12b6192944f35b526744ce67d5f0268fc91ca834f2d65b05b3397c31c4705263",
+        "previous_generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-cf71b833-b3b4-4be1-b4a6-bc44b8893dea.png"
+      }
+    ],
+    "prompt": "Use case: identity-preserve / targeted style correction.\nCharacter: Kotomi Ichinose, CLANNAD remake. Image 1 is the EXACT EDIT TARGET. Use it to lock identity, anatomy, acting, costume, pose and composition; correct the faulty rendering according to these written requirements, not another character design.\nCORRECT HAIR STRUCTURE AND MATERIAL:\nRebuild continuous natural roots from the crown and center part into the bangs, preserving Kotomi's recognizable exposed-forehead shape, long purple twin tails and pink spherical ties. Eliminate the helmet-like scalloped/transverse seam and stiff extruded strip pattern. Arrange clear large and medium overlapping locks following skull curvature and gravity, with coherent overlap shadows and only selected fine tapered strand accents. Interior lines are refined but uncluttered, with moderate intentional detail. Remove dense parallel hatching, repeated hair scratches, narrow lavender/white highlight ribbons, jagged plastic-looking panels and oily/metallic specular bands. Highlights must be broad, soft, low-contrast and matte, integrated across curved locks. Keep dimensional hair depth and selected delicate line work; do not replace it with featureless flat blobs, blurry painting or a low-detail cartoon.\nCLOTH:\nMake the cream uniform read as matte cotton/wool, the white sailor collar as structured cloth, and the navy high-neck as soft knit with a few coherent folds. Retain the exact collar silhouette, two burgundy stripes, cuffs, button, emblem if visible, sleeves and garment construction. Remove satin/plastic sheen and excessive razor-sharp glossy fold bands. Do not change the costume, body or pose.\nIDENTITY / ACTING LOCK:\nPreserve this exact face shape, apparent age, eye size and openness, pupils and gaze, eyebrow angles, mouth shape/opening, blush and any tears. Do not beautify the face again, enlarge eyes, narrow the chin, replace the acting with a generic smile, or change the head angle. Preserve all visible hands, fingers, gestures and props exactly. Keep refined clean thick-to-thin contours and natural soft cel shading. Same purple hue and recognizable character.\n\nEXACT VARIANT: Preserve the tearful crying expression, visible tears in BOTH OPEN eyes, raised worried eyebrows and wavy trembling CLOSED mouth; arms lowered. Do not erase tears or replace this with a smile.\nASSET/OUTPUT: One isolated transparent upper-body sprite CGKT23A, same 1448x1086 canvas, exact existing placement, body scale, crop, full hair silhouette, ties, shoulders and margins. Genuine transparent RGBA alpha, clean antialiased edges; no background, checkerboard pixels, floating specks, haze, drop shadow, glow, text, UI or watermark. Keep soft restrained neutral daylight; no new dramatic baked rim light.\n中文：只按角色制作指导纠正这张琴美的发丝杂乱和塑料感。连续自然发根、大中发束、少量精细内线、宽柔低对比高光；去掉密集平行亮线、发帽接缝和塑料条状反光，保留体积与适中细节。衣服为哑光棉毛布料。脸型、眼睛开闭、眉形、嘴形、泪水、双手、动作、服装、道具和构图保持本图原样。\n",
+    "alpha": true,
+    "output": "assets/art/april19-21/CGKT23A.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-dbf783d0-f211-4269-a45b-82cae29889e1.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "e8403c635176fc64ff0674182180f4ee3dd8bff6341834780d11c6524b7b5ff1",
+    "mode": "RGBA",
+    "source_opaque_bounds": [
+      316,
+      94,
+      970,
+      960
+    ],
+    "opaque_bounds": [
+      337,
+      103,
+      1117,
+      1086
+    ],
+    "selected_generated_copy": "assets/art/style-trials/kotomi-april19-21-matte-v1/CGKT23A.png",
+    "revision": "kotomi-april19-21-matte-v1",
+    "previous_sha256": "12b6192944f35b526744ce67d5f0268fc91ca834f2d65b05b3397c31c4705263",
+    "generation_reference": "assets/art/april19-21/CGKT23A.png",
+    "generation_reference_sha256": "12b6192944f35b526744ce67d5f0268fc91ca834f2d65b05b3397c31c4705263",
+    "prompt_file": "assets/art/style-trials/kotomi-april19-21-matte-v1/CGKT23A.prompt.txt",
+    "generation_provenance": "assets/art/style-trials/kotomi-april19-21-matte-v1/provenance.json",
+    "integration_status": "integrated",
+    "prompt_sha256": "380f6c2089c941326154fd85dc227e3ca39c02f17d147b8127cea58d6166e81c"
+  },
+  {
+    "resource": "CGKT23B",
+    "reference": "reference/original/images/cgkt23b/cgkt23b.png",
+    "references": [
+      "assets/art/april19-21/CGKT23B.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target: acting/identity/pose/costume and composition",
+        "path_at_generation": "assets/art/april19-21/CGKT23B.png",
+        "sha256": "e2221f918a41d4377485e7de687d0fcf638d5572b61f5ff9a99dbcd42ccf6978",
+        "previous_generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-9d4b1a87-d512-4311-84b1-d1a3524f24cc.png"
+      }
+    ],
+    "prompt": "Use case: identity-preserve / targeted style correction.\nCharacter: Kotomi Ichinose, CLANNAD remake. Image 1 is the EXACT EDIT TARGET. Use it to lock identity, anatomy, acting, costume, pose and composition; correct the faulty rendering according to these written requirements, not another character design.\nCORRECT HAIR STRUCTURE AND MATERIAL:\nRebuild continuous natural roots from the crown and center part into the bangs, preserving Kotomi's recognizable exposed-forehead shape, long purple twin tails and pink spherical ties. Eliminate the helmet-like scalloped/transverse seam and stiff extruded strip pattern. Arrange clear large and medium overlapping locks following skull curvature and gravity, with coherent overlap shadows and only selected fine tapered strand accents. Interior lines are refined but uncluttered, with moderate intentional detail. Remove dense parallel hatching, repeated hair scratches, narrow lavender/white highlight ribbons, jagged plastic-looking panels and oily/metallic specular bands. Highlights must be broad, soft, low-contrast and matte, integrated across curved locks. Keep dimensional hair depth and selected delicate line work; do not replace it with featureless flat blobs, blurry painting or a low-detail cartoon.\nCLOTH:\nMake the cream uniform read as matte cotton/wool, the white sailor collar as structured cloth, and the navy high-neck as soft knit with a few coherent folds. Retain the exact collar silhouette, two burgundy stripes, cuffs, button, emblem if visible, sleeves and garment construction. Remove satin/plastic sheen and excessive razor-sharp glossy fold bands. Do not change the costume, body or pose.\nIDENTITY / ACTING LOCK:\nPreserve this exact face shape, apparent age, eye size and openness, pupils and gaze, eyebrow angles, mouth shape/opening, blush and any tears. Do not beautify the face again, enlarge eyes, narrow the chin, replace the acting with a generic smile, or change the head angle. Preserve all visible hands, fingers, gestures and props exactly. Keep refined clean thick-to-thin contours and natural soft cel shading. Same purple hue and recognizable character.\n\nEXACT VARIANT: Preserve the tearful crying expression, visible tears in BOTH OPEN eyes, raised worried eyebrows, wavy trembling CLOSED mouth and both hands clasped at chest. Keep all fingers and tears.\nASSET/OUTPUT: One isolated transparent upper-body sprite CGKT23B, same 1448x1086 canvas, exact existing placement, body scale, crop, full hair silhouette, ties, shoulders and margins. Genuine transparent RGBA alpha, clean antialiased edges; no background, checkerboard pixels, floating specks, haze, drop shadow, glow, text, UI or watermark. Keep soft restrained neutral daylight; no new dramatic baked rim light.\n中文：只按角色制作指导纠正这张琴美的发丝杂乱和塑料感。连续自然发根、大中发束、少量精细内线、宽柔低对比高光；去掉密集平行亮线、发帽接缝和塑料条状反光，保留体积与适中细节。衣服为哑光棉毛布料。脸型、眼睛开闭、眉形、嘴形、泪水、双手、动作、服装、道具和构图保持本图原样。\n",
+    "alpha": true,
+    "output": "assets/art/april19-21/CGKT23B.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-76d147cf-ec38-4da9-a951-44d387ebf2c1.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "07f8cf4aff06edddd1b146aee790d0a12788c4204b90c4cf056faa7eef8b6d0d",
+    "mode": "RGBA",
+    "source_opaque_bounds": [
+      316,
+      94,
+      970,
+      960
+    ],
+    "opaque_bounds": [
+      321,
+      96,
+      1122,
+      1086
+    ],
+    "selected_generated_copy": "assets/art/style-trials/kotomi-april19-21-matte-v1/CGKT23B.png",
+    "revision": "kotomi-april19-21-matte-v1",
+    "previous_sha256": "e2221f918a41d4377485e7de687d0fcf638d5572b61f5ff9a99dbcd42ccf6978",
+    "generation_reference": "assets/art/april19-21/CGKT23B.png",
+    "generation_reference_sha256": "e2221f918a41d4377485e7de687d0fcf638d5572b61f5ff9a99dbcd42ccf6978",
+    "prompt_file": "assets/art/style-trials/kotomi-april19-21-matte-v1/CGKT23B.prompt.txt",
+    "generation_provenance": "assets/art/style-trials/kotomi-april19-21-matte-v1/provenance.json",
+    "integration_status": "integrated",
+    "prompt_sha256": "a69b3d02da3503eb2fe0f1586cc72f29b32c00746575c8fe1e981da7defd83aa"
+  },
+  {
+    "resource": "CGKT31A",
+    "reference": "reference/original/images/cgkt31a/cgkt31a.png",
+    "references": [
+      "assets/art/april19-21/CGKT31A.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target: acting/identity/pose/costume and composition",
+        "path_at_generation": "assets/art/april19-21/CGKT31A.png",
+        "sha256": "39989c84639e24344241f741f1ea06dbcbc525d1e2c9fc5c4d0991c06cc48513",
+        "previous_generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-64ae81ce-0651-4585-82bf-3e387e6967f3.png"
+      }
+    ],
+    "prompt": "Use case: identity-preserve / targeted style correction.\nCharacter: Kotomi Ichinose, CLANNAD remake. Image 1 is the EXACT EDIT TARGET. Use it to lock identity, anatomy, acting, costume, pose and composition; correct the faulty rendering according to these written requirements, not another character design.\nCORRECT HAIR STRUCTURE AND MATERIAL:\nRebuild continuous natural roots from the crown and center part into the bangs, preserving Kotomi's recognizable exposed-forehead shape, long purple twin tails and pink spherical ties. Eliminate the helmet-like scalloped/transverse seam and stiff extruded strip pattern. Arrange clear large and medium overlapping locks following skull curvature and gravity, with coherent overlap shadows and only selected fine tapered strand accents. Interior lines are refined but uncluttered, with moderate intentional detail. Remove dense parallel hatching, repeated hair scratches, narrow lavender/white highlight ribbons, jagged plastic-looking panels and oily/metallic specular bands. Highlights must be broad, soft, low-contrast and matte, integrated across curved locks. Keep dimensional hair depth and selected delicate line work; do not replace it with featureless flat blobs, blurry painting or a low-detail cartoon.\nCLOTH:\nMake the cream uniform read as matte cotton/wool, the white sailor collar as structured cloth, and the navy high-neck as soft knit with a few coherent folds. Retain the exact collar silhouette, two burgundy stripes, cuffs, button, emblem if visible, sleeves and garment construction. Remove satin/plastic sheen and excessive razor-sharp glossy fold bands. Do not change the costume, body or pose.\nIDENTITY / ACTING LOCK:\nPreserve this exact face shape, apparent age, eye size and openness, pupils and gaze, eyebrow angles, mouth shape/opening, blush and any tears. Do not beautify the face again, enlarge eyes, narrow the chin, replace the acting with a generic smile, or change the head angle. Preserve all visible hands, fingers, gestures and props exactly. Keep refined clean thick-to-thin contours and natural soft cel shading. Same purple hue and recognizable character.\n\nEXACT VARIANT: Exact three-quarter head angle and body pose, OPEN eyes, calm downcast gaze and tiny CLOSED lips; arms lowered. Keep the original direction and geometry.\nASSET/OUTPUT: One isolated transparent upper-body sprite CGKT31A, same 1448x1086 canvas, exact existing placement, body scale, crop, full hair silhouette, ties, shoulders and margins. Genuine transparent RGBA alpha, clean antialiased edges; no background, checkerboard pixels, floating specks, haze, drop shadow, glow, text, UI or watermark. Keep soft restrained neutral daylight; no new dramatic baked rim light.\n中文：只按角色制作指导纠正这张琴美的发丝杂乱和塑料感。连续自然发根、大中发束、少量精细内线、宽柔低对比高光；去掉密集平行亮线、发帽接缝和塑料条状反光，保留体积与适中细节。衣服为哑光棉毛布料。脸型、眼睛开闭、眉形、嘴形、泪水、双手、动作、服装、道具和构图保持本图原样。\n",
+    "alpha": true,
+    "output": "assets/art/april19-21/CGKT31A.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-7067899a-c94e-48fc-9d80-6b7264139d86.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "c222cdf175676577e230b0d7a5a0a4a51ec8daa611fc350747350d2170ff7d67",
+    "mode": "RGBA",
+    "source_opaque_bounds": [
+      239,
+      101,
+      924,
+      960
+    ],
+    "opaque_bounds": [
+      269,
+      103,
+      1044,
+      1086
+    ],
+    "selected_generated_copy": "assets/art/style-trials/kotomi-april19-21-matte-v1/CGKT31A.png",
+    "revision": "kotomi-april19-21-matte-v1",
+    "previous_sha256": "39989c84639e24344241f741f1ea06dbcbc525d1e2c9fc5c4d0991c06cc48513",
+    "generation_reference": "assets/art/april19-21/CGKT31A.png",
+    "generation_reference_sha256": "39989c84639e24344241f741f1ea06dbcbc525d1e2c9fc5c4d0991c06cc48513",
+    "prompt_file": "assets/art/style-trials/kotomi-april19-21-matte-v1/CGKT31A.prompt.txt",
+    "generation_provenance": "assets/art/style-trials/kotomi-april19-21-matte-v1/provenance.json",
+    "integration_status": "integrated",
+    "prompt_sha256": "2ef297273a465a9d179e1e3d83610b71c4193bdf86a1dc48809dadebd1703e5e"
+  },
+  {
+    "resource": "CGKT32A",
+    "reference": "reference/original/images/cgkt32a/cgkt32a.png",
+    "references": [
+      "assets/art/april19-21/CGKT32A.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target: acting/identity/pose/costume and composition",
+        "path_at_generation": "assets/art/april19-21/CGKT32A.png",
+        "sha256": "0ff14579c9b60faa415812af64fe8e8a9db3efb64359868ff60aea350cdd2558",
+        "previous_generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-3785fd94-97ac-4e5a-b747-a7dbb4e0b6e0.png"
+      }
+    ],
+    "prompt": "Use case: identity-preserve / targeted style correction.\nCharacter: Kotomi Ichinose, CLANNAD remake. Image 1 is the EXACT EDIT TARGET. Use it to lock identity, anatomy, acting, costume, pose and composition; correct the faulty rendering according to these written requirements, not another character design.\nCORRECT HAIR STRUCTURE AND MATERIAL:\nRebuild continuous natural roots from the crown and center part into the bangs, preserving Kotomi's recognizable exposed-forehead shape, long purple twin tails and pink spherical ties. Eliminate the helmet-like scalloped/transverse seam and stiff extruded strip pattern. Arrange clear large and medium overlapping locks following skull curvature and gravity, with coherent overlap shadows and only selected fine tapered strand accents. Interior lines are refined but uncluttered, with moderate intentional detail. Remove dense parallel hatching, repeated hair scratches, narrow lavender/white highlight ribbons, jagged plastic-looking panels and oily/metallic specular bands. Highlights must be broad, soft, low-contrast and matte, integrated across curved locks. Keep dimensional hair depth and selected delicate line work; do not replace it with featureless flat blobs, blurry painting or a low-detail cartoon.\nCLOTH:\nMake the cream uniform read as matte cotton/wool, the white sailor collar as structured cloth, and the navy high-neck as soft knit with a few coherent folds. Retain the exact collar silhouette, two burgundy stripes, cuffs, button, emblem if visible, sleeves and garment construction. Remove satin/plastic sheen and excessive razor-sharp glossy fold bands. Do not change the costume, body or pose.\nIDENTITY / ACTING LOCK:\nPreserve this exact face shape, apparent age, eye size and openness, pupils and gaze, eyebrow angles, mouth shape/opening, blush and any tears. Do not beautify the face again, enlarge eyes, narrow the chin, replace the acting with a generic smile, or change the head angle. Preserve all visible hands, fingers, gestures and props exactly. Keep refined clean thick-to-thin contours and natural soft cel shading. Same purple hue and recognizable character.\n\nEXACT VARIANT: Exact three-quarter head angle and body pose with BOTH eyes CLOSED, original lashes, quiet sad brows and tiny CLOSED lips; arms lowered. Never open the eyes.\nASSET/OUTPUT: One isolated transparent upper-body sprite CGKT32A, same 1448x1086 canvas, exact existing placement, body scale, crop, full hair silhouette, ties, shoulders and margins. Genuine transparent RGBA alpha, clean antialiased edges; no background, checkerboard pixels, floating specks, haze, drop shadow, glow, text, UI or watermark. Keep soft restrained neutral daylight; no new dramatic baked rim light.\n中文：只按角色制作指导纠正这张琴美的发丝杂乱和塑料感。连续自然发根、大中发束、少量精细内线、宽柔低对比高光；去掉密集平行亮线、发帽接缝和塑料条状反光，保留体积与适中细节。衣服为哑光棉毛布料。脸型、眼睛开闭、眉形、嘴形、泪水、双手、动作、服装、道具和构图保持本图原样。\n",
+    "alpha": true,
+    "output": "assets/art/april19-21/CGKT32A.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-fdbe139e-0843-4556-9c91-81109978d7fb.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "8cf60bf266d67703268291362f7cba7526908ab0d86da9536ac05431891c65f1",
+    "mode": "RGBA",
+    "source_opaque_bounds": [
+      239,
+      101,
+      924,
+      960
+    ],
+    "opaque_bounds": [
+      262,
+      108,
+      1052,
+      1086
+    ],
+    "selected_generated_copy": "assets/art/style-trials/kotomi-april19-21-matte-v1/CGKT32A.png",
+    "revision": "kotomi-april19-21-matte-v1",
+    "previous_sha256": "0ff14579c9b60faa415812af64fe8e8a9db3efb64359868ff60aea350cdd2558",
+    "generation_reference": "assets/art/april19-21/CGKT32A.png",
+    "generation_reference_sha256": "0ff14579c9b60faa415812af64fe8e8a9db3efb64359868ff60aea350cdd2558",
+    "prompt_file": "assets/art/style-trials/kotomi-april19-21-matte-v1/CGKT32A.prompt.txt",
+    "generation_provenance": "assets/art/style-trials/kotomi-april19-21-matte-v1/provenance.json",
+    "integration_status": "integrated",
+    "prompt_sha256": "ed046869169be82c39307e07bb495493eedc31b0e6d014e64e3f4312a40896f2"
+  },
+  {
+    "resource": "CGKT32B",
+    "reference": "reference/original/images/cgkt32b/cgkt32b.png",
+    "references": [
+      "assets/art/april19-21/CGKT32B.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target: acting/identity/pose/costume and composition",
+        "path_at_generation": "assets/art/april19-21/CGKT32B.png",
+        "sha256": "97e8721e7ec617d7927a8e74fb414e0dc9bbec7cf2ac707165fc7ce4cc487f2c",
+        "previous_generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-637b1197-3234-4d8a-87c8-3733be7e1ff0.png"
+      }
+    ],
+    "prompt": "Use case: identity-preserve / targeted style correction.\nCharacter: Kotomi Ichinose, CLANNAD remake. Image 1 is the EXACT EDIT TARGET. Use it to lock identity, anatomy, acting, costume, pose and composition; correct the faulty rendering according to these written requirements, not another character design.\nCORRECT HAIR STRUCTURE AND MATERIAL:\nRebuild continuous natural roots from the crown and center part into the bangs, preserving Kotomi's recognizable exposed-forehead shape, long purple twin tails and pink spherical ties. Eliminate the helmet-like scalloped/transverse seam and stiff extruded strip pattern. Arrange clear large and medium overlapping locks following skull curvature and gravity, with coherent overlap shadows and only selected fine tapered strand accents. Interior lines are refined but uncluttered, with moderate intentional detail. Remove dense parallel hatching, repeated hair scratches, narrow lavender/white highlight ribbons, jagged plastic-looking panels and oily/metallic specular bands. Highlights must be broad, soft, low-contrast and matte, integrated across curved locks. Keep dimensional hair depth and selected delicate line work; do not replace it with featureless flat blobs, blurry painting or a low-detail cartoon.\nCLOTH:\nMake the cream uniform read as matte cotton/wool, the white sailor collar as structured cloth, and the navy high-neck as soft knit with a few coherent folds. Retain the exact collar silhouette, two burgundy stripes, cuffs, button, emblem if visible, sleeves and garment construction. Remove satin/plastic sheen and excessive razor-sharp glossy fold bands. Do not change the costume, body or pose.\nIDENTITY / ACTING LOCK:\nPreserve this exact face shape, apparent age, eye size and openness, pupils and gaze, eyebrow angles, mouth shape/opening, blush and any tears. Do not beautify the face again, enlarge eyes, narrow the chin, replace the acting with a generic smile, or change the head angle. Preserve all visible hands, fingers, gestures and props exactly. Keep refined clean thick-to-thin contours and natural soft cel shading. Same purple hue and recognizable character.\n\nEXACT VARIANT: Exact three-quarter head angle and body pose with BOTH eyes CLOSED, original lashes, quiet sad brows and tiny CLOSED lips, hands clasped at chest. Never open eyes or alter the fingers.\nASSET/OUTPUT: One isolated transparent upper-body sprite CGKT32B, same 1448x1086 canvas, exact existing placement, body scale, crop, full hair silhouette, ties, shoulders and margins. Genuine transparent RGBA alpha, clean antialiased edges; no background, checkerboard pixels, floating specks, haze, drop shadow, glow, text, UI or watermark. Keep soft restrained neutral daylight; no new dramatic baked rim light.\n中文：只按角色制作指导纠正这张琴美的发丝杂乱和塑料感。连续自然发根、大中发束、少量精细内线、宽柔低对比高光；去掉密集平行亮线、发帽接缝和塑料条状反光，保留体积与适中细节。衣服为哑光棉毛布料。脸型、眼睛开闭、眉形、嘴形、泪水、双手、动作、服装、道具和构图保持本图原样。\n",
+    "alpha": true,
+    "output": "assets/art/april19-21/CGKT32B.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-bca24a30-3f5a-4750-b8d9-e8cd777b57bd.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "dc0b04f9e500b452c3dbdb2abb6edae0c6b76f7f94144813757955ea1358ec46",
+    "mode": "RGBA",
+    "source_opaque_bounds": [
+      239,
+      101,
+      924,
+      960
+    ],
+    "opaque_bounds": [
+      261,
+      110,
+      1044,
+      1086
+    ],
+    "selected_generated_copy": "assets/art/style-trials/kotomi-april19-21-matte-v1/CGKT32B.png",
+    "revision": "kotomi-april19-21-matte-v1",
+    "previous_sha256": "97e8721e7ec617d7927a8e74fb414e0dc9bbec7cf2ac707165fc7ce4cc487f2c",
+    "generation_reference": "assets/art/april19-21/CGKT32B.png",
+    "generation_reference_sha256": "97e8721e7ec617d7927a8e74fb414e0dc9bbec7cf2ac707165fc7ce4cc487f2c",
+    "prompt_file": "assets/art/style-trials/kotomi-april19-21-matte-v1/CGKT32B.prompt.txt",
+    "generation_provenance": "assets/art/style-trials/kotomi-april19-21-matte-v1/provenance.json",
+    "integration_status": "integrated",
+    "prompt_sha256": "8111db8055ad705498c6a7e4df2351e996fa26e2f75d0775011eac2a6f63eac2"
+  },
+  {
+    "resource": "FGKT02A",
+    "reference": "reference/original/images/FGKT02A/FGKT02A.png",
+    "references": [
+      "assets/art/april19-21/FGKT02A.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target: acting/identity/pose/costume and composition",
+        "path_at_generation": "assets/art/april19-21/FGKT02A.png",
+        "sha256": "522ed7f5910e90d4ecddfb8c7c1da6b63bfc47e9d9525ca81e64fdc16aea103f",
+        "previous_generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-79fce11c-ec9d-40aa-9448-30a8bad090ee.png"
+      }
+    ],
+    "prompt": "Use case: identity-preserve / targeted style correction.\nCharacter: Kotomi Ichinose, CLANNAD remake. Image 1 is the EXACT EDIT TARGET. Use it to lock identity, anatomy, acting, costume, pose and composition; correct the faulty rendering according to these written requirements, not another character design.\nCORRECT HAIR STRUCTURE AND MATERIAL:\nRebuild continuous natural roots from the crown and center part into the bangs, preserving Kotomi's recognizable exposed-forehead shape, long purple twin tails and pink spherical ties. Eliminate the helmet-like scalloped/transverse seam and stiff extruded strip pattern. Arrange clear large and medium overlapping locks following skull curvature and gravity, with coherent overlap shadows and only selected fine tapered strand accents. Interior lines are refined but uncluttered, with moderate intentional detail. Remove dense parallel hatching, repeated hair scratches, narrow lavender/white highlight ribbons, jagged plastic-looking panels and oily/metallic specular bands. Highlights must be broad, soft, low-contrast and matte, integrated across curved locks. Keep dimensional hair depth and selected delicate line work; do not replace it with featureless flat blobs, blurry painting or a low-detail cartoon.\nCLOTH:\nMake the cream uniform read as matte cotton/wool, the white sailor collar as structured cloth, and the navy high-neck as soft knit with a few coherent folds. Retain the exact collar silhouette, two burgundy stripes, cuffs, button, emblem if visible, sleeves and garment construction. Remove satin/plastic sheen and excessive razor-sharp glossy fold bands. Do not change the costume, body or pose.\nIDENTITY / ACTING LOCK:\nPreserve this exact face shape, apparent age, eye size and openness, pupils and gaze, eyebrow angles, mouth shape/opening, blush and any tears. Do not beautify the face again, enlarge eyes, narrow the chin, replace the acting with a generic smile, or change the head angle. Preserve all visible hands, fingers, gestures and props exactly. Keep refined clean thick-to-thin contours and natural soft cel shading. Same purple hue and recognizable character.\n\nEXACT VARIANT: Preserve the exact Dutch-tilted bookshop composition, original eyes, brows and mouth form. Kotomi holds the OPEN teal-handled SCISSORS raised at screen right and an OPEN book; retain the entire scissors shape, blades, grip and page action.\nASSET/OUTPUT: Full opaque bookshop event CG FGKT02A, same 1672x941 16:9 canvas. Change only the character's hair rendering and uniform material. Preserve the background bookshelves, all books, book/page actions, Dutch camera angle, perspective, lighting direction, character placement and crop. Do not add/remove scissors or props, rearrange shelves, repaint book titles, shift the camera or change the scene. No UI, captions, logos or watermark.\n中文：只按角色制作指导纠正这张琴美的发丝杂乱和塑料感。连续自然发根、大中发束、少量精细内线、宽柔低对比高光；去掉密集平行亮线、发帽接缝和塑料条状反光，保留体积与适中细节。衣服为哑光棉毛布料。脸型、眼睛开闭、眉形、嘴形、泪水、双手、动作、服装、道具和构图保持本图原样。\n",
+    "alpha": false,
+    "output": "assets/art/april19-21/FGKT02A.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-272bbb13-22b5-43e8-96ad-3ee3a71210b2.png",
+    "size": [
+      1671,
+      941
+    ],
+    "sha256": "d13b09a36e438d74bef253456c69feccc11325c1388d56ddf3bdb0aea10dbd63",
+    "mode": "RGB",
+    "selected_generated_copy": "assets/art/style-trials/kotomi-april19-21-matte-v1/FGKT02A.png",
+    "revision": "kotomi-april19-21-matte-v1",
+    "previous_sha256": "522ed7f5910e90d4ecddfb8c7c1da6b63bfc47e9d9525ca81e64fdc16aea103f",
+    "generation_reference": "assets/art/april19-21/FGKT02A.png",
+    "generation_reference_sha256": "522ed7f5910e90d4ecddfb8c7c1da6b63bfc47e9d9525ca81e64fdc16aea103f",
+    "prompt_file": "assets/art/style-trials/kotomi-april19-21-matte-v1/FGKT02A.prompt.txt",
+    "generation_provenance": "assets/art/style-trials/kotomi-april19-21-matte-v1/provenance.json",
+    "integration_status": "integrated",
+    "prompt_sha256": "9eefacf08f870e88dc1885db479e8101149f5bc29c0779304928bfe9b27ac431"
+  },
+  {
+    "resource": "FGKT02B",
+    "reference": "reference/original/images/FGKT02B/FGKT02B.png",
+    "references": [
+      "assets/art/april19-21/FGKT02B.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target: acting/identity/pose/costume and composition",
+        "path_at_generation": "assets/art/april19-21/FGKT02B.png",
+        "sha256": "e318c4d602564682f5a21ea6a5b6da50157f765777d0edc25699d2452bd8bd81",
+        "previous_generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-f0771bd4-5998-4c7e-b983-1ec5bc614761.png"
+      }
+    ],
+    "prompt": "Use case: identity-preserve / targeted style correction.\nCharacter: Kotomi Ichinose, CLANNAD remake. Image 1 is the EXACT EDIT TARGET. Use it to lock identity, anatomy, acting, costume, pose and composition; correct the faulty rendering according to these written requirements, not another character design.\nCORRECT HAIR STRUCTURE AND MATERIAL:\nRebuild continuous natural roots from the crown and center part into the bangs, preserving Kotomi's recognizable exposed-forehead shape, long purple twin tails and pink spherical ties. Eliminate the helmet-like scalloped/transverse seam and stiff extruded strip pattern. Arrange clear large and medium overlapping locks following skull curvature and gravity, with coherent overlap shadows and only selected fine tapered strand accents. Interior lines are refined but uncluttered, with moderate intentional detail. Remove dense parallel hatching, repeated hair scratches, narrow lavender/white highlight ribbons, jagged plastic-looking panels and oily/metallic specular bands. Highlights must be broad, soft, low-contrast and matte, integrated across curved locks. Keep dimensional hair depth and selected delicate line work; do not replace it with featureless flat blobs, blurry painting or a low-detail cartoon.\nCLOTH:\nMake the cream uniform read as matte cotton/wool, the white sailor collar as structured cloth, and the navy high-neck as soft knit with a few coherent folds. Retain the exact collar silhouette, two burgundy stripes, cuffs, button, emblem if visible, sleeves and garment construction. Remove satin/plastic sheen and excessive razor-sharp glossy fold bands. Do not change the costume, body or pose.\nIDENTITY / ACTING LOCK:\nPreserve this exact face shape, apparent age, eye size and openness, pupils and gaze, eyebrow angles, mouth shape/opening, blush and any tears. Do not beautify the face again, enlarge eyes, narrow the chin, replace the acting with a generic smile, or change the head angle. Preserve all visible hands, fingers, gestures and props exactly. Keep refined clean thick-to-thin contours and natural soft cel shading. Same purple hue and recognizable character.\n\nEXACT VARIANT: Preserve this variant's exact Dutch-tilted bookshop composition, gaze, brows and mouth form. Kotomi holds the OPEN teal-handled SCISSORS raised at screen right and an OPEN book; keep scissors, blade angle, grip and page action.\nASSET/OUTPUT: Full opaque bookshop event CG FGKT02B, same 1672x941 16:9 canvas. Change only the character's hair rendering and uniform material. Preserve the background bookshelves, all books, book/page actions, Dutch camera angle, perspective, lighting direction, character placement and crop. Do not add/remove scissors or props, rearrange shelves, repaint book titles, shift the camera or change the scene. No UI, captions, logos or watermark.\n中文：只按角色制作指导纠正这张琴美的发丝杂乱和塑料感。连续自然发根、大中发束、少量精细内线、宽柔低对比高光；去掉密集平行亮线、发帽接缝和塑料条状反光，保留体积与适中细节。衣服为哑光棉毛布料。脸型、眼睛开闭、眉形、嘴形、泪水、双手、动作、服装、道具和构图保持本图原样。\n",
+    "alpha": false,
+    "output": "assets/art/april19-21/FGKT02B.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-62f4492a-5fc1-47cd-b859-bbec052efaca.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "eccada582c16ae46e4352e5d0db60e13c8ad6aa1a66f1a0955214cd23b0e068b",
+    "mode": "RGB",
+    "selected_generated_copy": "assets/art/style-trials/kotomi-april19-21-matte-v1/FGKT02B.png",
+    "revision": "kotomi-april19-21-matte-v1",
+    "previous_sha256": "e318c4d602564682f5a21ea6a5b6da50157f765777d0edc25699d2452bd8bd81",
+    "generation_reference": "assets/art/april19-21/FGKT02B.png",
+    "generation_reference_sha256": "e318c4d602564682f5a21ea6a5b6da50157f765777d0edc25699d2452bd8bd81",
+    "prompt_file": "assets/art/style-trials/kotomi-april19-21-matte-v1/FGKT02B.prompt.txt",
+    "generation_provenance": "assets/art/style-trials/kotomi-april19-21-matte-v1/provenance.json",
+    "integration_status": "integrated",
+    "prompt_sha256": "2c97e464f18ee2b54d451e77e96d7441c8c4315ee7f16b0c5208a6bf8bd88d30"
+  },
+  {
+    "resource": "FGKT02C",
+    "reference": "reference/original/images/FGKT02C/FGKT02C.png",
+    "references": [
+      "assets/art/april19-21/FGKT02C.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target: acting/identity/pose/costume and composition",
+        "path_at_generation": "assets/art/april19-21/FGKT02C.png",
+        "sha256": "5f35cd522d48bbd319ed9969ffe0909eb39439c8c074bf50017c0cdbde076ca9",
+        "previous_generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-9fd6d433-dc7e-4e43-8c15-18d679369f72.png"
+      }
+    ],
+    "prompt": "Use case: identity-preserve / targeted style correction.\nCharacter: Kotomi Ichinose, CLANNAD remake. Image 1 is the EXACT EDIT TARGET. Use it to lock identity, anatomy, acting, costume, pose and composition; correct the faulty rendering according to these written requirements, not another character design.\nCORRECT HAIR STRUCTURE AND MATERIAL:\nRebuild continuous natural roots from the crown and center part into the bangs, preserving Kotomi's recognizable exposed-forehead shape, long purple twin tails and pink spherical ties. Eliminate the helmet-like scalloped/transverse seam and stiff extruded strip pattern. Arrange clear large and medium overlapping locks following skull curvature and gravity, with coherent overlap shadows and only selected fine tapered strand accents. Interior lines are refined but uncluttered, with moderate intentional detail. Remove dense parallel hatching, repeated hair scratches, narrow lavender/white highlight ribbons, jagged plastic-looking panels and oily/metallic specular bands. Highlights must be broad, soft, low-contrast and matte, integrated across curved locks. Keep dimensional hair depth and selected delicate line work; do not replace it with featureless flat blobs, blurry painting or a low-detail cartoon.\nCLOTH:\nMake the cream uniform read as matte cotton/wool, the white sailor collar as structured cloth, and the navy high-neck as soft knit with a few coherent folds. Retain the exact collar silhouette, two burgundy stripes, cuffs, button, emblem if visible, sleeves and garment construction. Remove satin/plastic sheen and excessive razor-sharp glossy fold bands. Do not change the costume, body or pose.\nIDENTITY / ACTING LOCK:\nPreserve this exact face shape, apparent age, eye size and openness, pupils and gaze, eyebrow angles, mouth shape/opening, blush and any tears. Do not beautify the face again, enlarge eyes, narrow the chin, replace the acting with a generic smile, or change the head angle. Preserve all visible hands, fingers, gestures and props exactly. Keep refined clean thick-to-thin contours and natural soft cel shading. Same purple hue and recognizable character.\n\nEXACT VARIANT: Preserve this variant's exact Dutch-tilted bookshop composition, gaze, brows and mouth opening. Keep the OPEN teal-handled SCISSORS raised at screen right, OPEN book, all fingers and the original action.\nASSET/OUTPUT: Full opaque bookshop event CG FGKT02C, same 1672x941 16:9 canvas. Change only the character's hair rendering and uniform material. Preserve the background bookshelves, all books, book/page actions, Dutch camera angle, perspective, lighting direction, character placement and crop. Do not add/remove scissors or props, rearrange shelves, repaint book titles, shift the camera or change the scene. No UI, captions, logos or watermark.\n中文：只按角色制作指导纠正这张琴美的发丝杂乱和塑料感。连续自然发根、大中发束、少量精细内线、宽柔低对比高光；去掉密集平行亮线、发帽接缝和塑料条状反光，保留体积与适中细节。衣服为哑光棉毛布料。脸型、眼睛开闭、眉形、嘴形、泪水、双手、动作、服装、道具和构图保持本图原样。\n",
+    "alpha": false,
+    "output": "assets/art/april19-21/FGKT02C.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-81aebac2-3285-4e40-9ea7-e3ca25b91628.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "bcd98519c02e5d3144c8bb51d7fa1c0ff9a3ef9e17a9ab6a6b1a26c01212409b",
+    "mode": "RGB",
+    "selected_generated_copy": "assets/art/style-trials/kotomi-april19-21-matte-v1/FGKT02C.png",
+    "revision": "kotomi-april19-21-matte-v1",
+    "previous_sha256": "5f35cd522d48bbd319ed9969ffe0909eb39439c8c074bf50017c0cdbde076ca9",
+    "generation_reference": "assets/art/april19-21/FGKT02C.png",
+    "generation_reference_sha256": "5f35cd522d48bbd319ed9969ffe0909eb39439c8c074bf50017c0cdbde076ca9",
+    "prompt_file": "assets/art/style-trials/kotomi-april19-21-matte-v1/FGKT02C.prompt.txt",
+    "generation_provenance": "assets/art/style-trials/kotomi-april19-21-matte-v1/provenance.json",
+    "integration_status": "integrated",
+    "prompt_sha256": "5819b31f58391d4e4cc90ba6e882a5d992928b83041946287f808e9444be6282"
+  },
+  {
+    "resource": "FGKT02D",
+    "reference": "reference/original/images/FGKT02D/FGKT02D.png",
+    "references": [
+      "assets/art/april19-21/FGKT02D.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target: acting/identity/pose/costume and composition",
+        "path_at_generation": "assets/art/april19-21/FGKT02D.png",
+        "sha256": "cb6c1312bc4424d7afb087509b3c77d5131a42b0175b83aa7105bbbc8425fdb0",
+        "previous_generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-a98e8c2d-59f8-4533-a90a-754c08dc1e2d.png"
+      }
+    ],
+    "prompt": "Use case: identity-preserve / targeted style correction.\nCharacter: Kotomi Ichinose, CLANNAD remake. Image 1 is the EXACT EDIT TARGET. Use it to lock identity, anatomy, acting, costume, pose and composition; correct the faulty rendering according to these written requirements, not another character design.\nCORRECT HAIR STRUCTURE AND MATERIAL:\nRebuild continuous natural roots from the crown and center part into the bangs, preserving Kotomi's recognizable exposed-forehead shape, long purple twin tails and pink spherical ties. Eliminate the helmet-like scalloped/transverse seam and stiff extruded strip pattern. Arrange clear large and medium overlapping locks following skull curvature and gravity, with coherent overlap shadows and only selected fine tapered strand accents. Interior lines are refined but uncluttered, with moderate intentional detail. Remove dense parallel hatching, repeated hair scratches, narrow lavender/white highlight ribbons, jagged plastic-looking panels and oily/metallic specular bands. Highlights must be broad, soft, low-contrast and matte, integrated across curved locks. Keep dimensional hair depth and selected delicate line work; do not replace it with featureless flat blobs, blurry painting or a low-detail cartoon.\nCLOTH:\nMake the cream uniform read as matte cotton/wool, the white sailor collar as structured cloth, and the navy high-neck as soft knit with a few coherent folds. Retain the exact collar silhouette, two burgundy stripes, cuffs, button, emblem if visible, sleeves and garment construction. Remove satin/plastic sheen and excessive razor-sharp glossy fold bands. Do not change the costume, body or pose.\nIDENTITY / ACTING LOCK:\nPreserve this exact face shape, apparent age, eye size and openness, pupils and gaze, eyebrow angles, mouth shape/opening, blush and any tears. Do not beautify the face again, enlarge eyes, narrow the chin, replace the acting with a generic smile, or change the head angle. Preserve all visible hands, fingers, gestures and props exactly. Keep refined clean thick-to-thin contours and natural soft cel shading. Same purple hue and recognizable character.\n\nEXACT VARIANT: Preserve the exact Dutch-tilted bookshop composition, original eyes, brows and mouth form. Kotomi holds an OPEN book with her raised hand against its pages; there are NO scissors. Keep both hands and the exact page action.\nASSET/OUTPUT: Full opaque bookshop event CG FGKT02D, same 1672x941 16:9 canvas. Change only the character's hair rendering and uniform material. Preserve the background bookshelves, all books, book/page actions, Dutch camera angle, perspective, lighting direction, character placement and crop. Do not add/remove scissors or props, rearrange shelves, repaint book titles, shift the camera or change the scene. No UI, captions, logos or watermark.\n中文：只按角色制作指导纠正这张琴美的发丝杂乱和塑料感。连续自然发根、大中发束、少量精细内线、宽柔低对比高光；去掉密集平行亮线、发帽接缝和塑料条状反光，保留体积与适中细节。衣服为哑光棉毛布料。脸型、眼睛开闭、眉形、嘴形、泪水、双手、动作、服装、道具和构图保持本图原样。\n",
+    "alpha": false,
+    "output": "assets/art/april19-21/FGKT02D.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-41bdc99c-032f-45c6-9ac7-6c2343235071.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "08f67280298eef1869f42166c30639c45fa106a1d194c9acf2144bf611b602b7",
+    "mode": "RGB",
+    "selected_generated_copy": "assets/art/style-trials/kotomi-april19-21-matte-v1/FGKT02D.png",
+    "revision": "kotomi-april19-21-matte-v1",
+    "previous_sha256": "cb6c1312bc4424d7afb087509b3c77d5131a42b0175b83aa7105bbbc8425fdb0",
+    "generation_reference": "assets/art/april19-21/FGKT02D.png",
+    "generation_reference_sha256": "cb6c1312bc4424d7afb087509b3c77d5131a42b0175b83aa7105bbbc8425fdb0",
+    "prompt_file": "assets/art/style-trials/kotomi-april19-21-matte-v1/FGKT02D.prompt.txt",
+    "generation_provenance": "assets/art/style-trials/kotomi-april19-21-matte-v1/provenance.json",
+    "integration_status": "integrated",
+    "prompt_sha256": "05376d603ccfe3da129f81fe46ae19c098c3eb23936227613e11f46a3094418c"
+  },
+  {
+    "resource": "FGKT02E",
+    "reference": "reference/original/images/FGKT02E/FGKT02E.png",
+    "references": [
+      "assets/art/april19-21/FGKT02E.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target: acting/identity/pose/costume and composition",
+        "path_at_generation": "assets/art/april19-21/FGKT02E.png",
+        "sha256": "66059665031298681fdcab7441ffdf283bd77e9ededd32c05ded6136dfd36f13",
+        "previous_generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-77baa914-bc81-450e-a495-06273ca9bdb7.png"
+      }
+    ],
+    "prompt": "Use case: identity-preserve / targeted style correction.\nCharacter: Kotomi Ichinose, CLANNAD remake. Image 1 is the EXACT EDIT TARGET. Use it to lock identity, anatomy, acting, costume, pose and composition; correct the faulty rendering according to these written requirements, not another character design.\nCORRECT HAIR STRUCTURE AND MATERIAL:\nRebuild continuous natural roots from the crown and center part into the bangs, preserving Kotomi's recognizable exposed-forehead shape, long purple twin tails and pink spherical ties. Eliminate the helmet-like scalloped/transverse seam and stiff extruded strip pattern. Arrange clear large and medium overlapping locks following skull curvature and gravity, with coherent overlap shadows and only selected fine tapered strand accents. Interior lines are refined but uncluttered, with moderate intentional detail. Remove dense parallel hatching, repeated hair scratches, narrow lavender/white highlight ribbons, jagged plastic-looking panels and oily/metallic specular bands. Highlights must be broad, soft, low-contrast and matte, integrated across curved locks. Keep dimensional hair depth and selected delicate line work; do not replace it with featureless flat blobs, blurry painting or a low-detail cartoon.\nCLOTH:\nMake the cream uniform read as matte cotton/wool, the white sailor collar as structured cloth, and the navy high-neck as soft knit with a few coherent folds. Retain the exact collar silhouette, two burgundy stripes, cuffs, button, emblem if visible, sleeves and garment construction. Remove satin/plastic sheen and excessive razor-sharp glossy fold bands. Do not change the costume, body or pose.\nIDENTITY / ACTING LOCK:\nPreserve this exact face shape, apparent age, eye size and openness, pupils and gaze, eyebrow angles, mouth shape/opening, blush and any tears. Do not beautify the face again, enlarge eyes, narrow the chin, replace the acting with a generic smile, or change the head angle. Preserve all visible hands, fingers, gestures and props exactly. Keep refined clean thick-to-thin contours and natural soft cel shading. Same purple hue and recognizable character.\n\nEXACT VARIANT: Exact Dutch-tilted bookshop camera; Kotomi looks back while holding the OPEN book with her raised hand against its pages. Small OPEN round mouth. There are NO scissors in this variant. Keep both hands and all page/book overlaps.\nASSET/OUTPUT: Full opaque bookshop event CG FGKT02E, same 1672x941 16:9 canvas. Change only the character's hair rendering and uniform material. Preserve the complete background, bookshelves, all books, open book, page actions, Dutch camera angle, perspective, lighting direction, character placement and crop. Do not add/remove scissors or props, rearrange shelves, repaint book titles, shift the camera or change the scene. No UI, captions, logos or watermark.\n中文：按角色制作指导纠正琴美的发丝杂乱和塑料感。头发用连续发根和大中发束建立体积，少量有意安排的精细内线，宽柔低对比高光；去掉密集平行亮线、发帽接缝和塑料条状反光，但不能平涂成无细节大块。奶油色校服表现为哑光棉毛布料。脸、表情、眼睛开闭、嘴形、双手、姿势、服装和本张道具动作全部保留。\n",
+    "alpha": false,
+    "output": "assets/art/april19-21/FGKT02E.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-0bbd2829-b680-4eb3-8607-d68a2b4b5476.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "9ff327fd6d7e978b9d44757df7db6e3da8f00b911aad958fc9d1102aa9a4d8d2",
+    "mode": "RGB",
+    "selected_generated_copy": "assets/art/style-trials/kotomi-april19-21-matte-v1/FGKT02E.png",
+    "revision": "kotomi-april19-21-matte-v1",
+    "previous_sha256": "66059665031298681fdcab7441ffdf283bd77e9ededd32c05ded6136dfd36f13",
+    "generation_reference": "assets/art/april19-21/FGKT02E.png",
+    "generation_reference_sha256": "66059665031298681fdcab7441ffdf283bd77e9ededd32c05ded6136dfd36f13",
+    "prompt_file": "assets/art/style-trials/kotomi-april19-21-matte-v1/FGKT02E.prompt.txt",
+    "generation_provenance": "assets/art/style-trials/kotomi-april19-21-matte-v1/provenance.json",
+    "integration_status": "integrated",
+    "prompt_sha256": "587b248d78c2e0afc0a9a961a663cf435b46e445017693d8956ea1b894bb5a15"
+  },
+  {
+    "resource": "FGKT02F",
+    "reference": "reference/original/images/FGKT02F/FGKT02F.png",
+    "references": [
+      "assets/art/april19-21/FGKT02F.png"
+    ],
+    "input_images": [
+      {
+        "role": "exact edit target: acting/identity/pose/costume and composition",
+        "path_at_generation": "assets/art/april19-21/FGKT02F.png",
+        "sha256": "a50e6dc7a3d0093450dd6f15c966fee1ef92cc3d4012e5ea0657e215875f6f53",
+        "previous_generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-cd56389c-4548-409c-8ccb-d6d120e67faf.png"
+      }
+    ],
+    "prompt": "Use case: identity-preserve / targeted style correction.\nCharacter: Kotomi Ichinose, CLANNAD remake. Image 1 is the EXACT EDIT TARGET. Use it to lock identity, anatomy, acting, costume, pose and composition; correct the faulty rendering according to these written requirements, not another character design.\nCORRECT HAIR STRUCTURE AND MATERIAL:\nRebuild continuous natural roots from the crown and center part into the bangs, preserving Kotomi's recognizable exposed-forehead shape, long purple twin tails and pink spherical ties. Eliminate the helmet-like scalloped/transverse seam and stiff extruded strip pattern. Arrange clear large and medium overlapping locks following skull curvature and gravity, with coherent overlap shadows and only selected fine tapered strand accents. Interior lines are refined but uncluttered, with moderate intentional detail. Remove dense parallel hatching, repeated hair scratches, narrow lavender/white highlight ribbons, jagged plastic-looking panels and oily/metallic specular bands. Highlights must be broad, soft, low-contrast and matte, integrated across curved locks. Keep dimensional hair depth and selected delicate line work; do not replace it with featureless flat blobs, blurry painting or a low-detail cartoon.\nCLOTH:\nMake the cream uniform read as matte cotton/wool, the white sailor collar as structured cloth, and the navy high-neck as soft knit with a few coherent folds. Retain the exact collar silhouette, two burgundy stripes, cuffs, button, emblem if visible, sleeves and garment construction. Remove satin/plastic sheen and excessive razor-sharp glossy fold bands. Do not change the costume, body or pose.\nIDENTITY / ACTING LOCK:\nPreserve this exact face shape, apparent age, eye size and openness, pupils and gaze, eyebrow angles, mouth shape/opening, blush and any tears. Do not beautify the face again, enlarge eyes, narrow the chin, replace the acting with a generic smile, or change the head angle. Preserve all visible hands, fingers, gestures and props exactly. Keep refined clean thick-to-thin contours and natural soft cel shading. Same purple hue and recognizable character.\n\nEXACT VARIANT: Preserve the exact Dutch-tilted bookshop composition, original eyes, brows and small OPEN round mouth. Kotomi holds an OPEN book with her raised hand against its pages; NO scissors. Preserve both hands and all book/page overlaps.\nASSET/OUTPUT: Full opaque bookshop event CG FGKT02F, same 1672x941 16:9 canvas. Change only the character's hair rendering and uniform material. Preserve the background bookshelves, all books, book/page actions, Dutch camera angle, perspective, lighting direction, character placement and crop. Do not add/remove scissors or props, rearrange shelves, repaint book titles, shift the camera or change the scene. No UI, captions, logos or watermark.\n中文：只按角色制作指导纠正这张琴美的发丝杂乱和塑料感。连续自然发根、大中发束、少量精细内线、宽柔低对比高光；去掉密集平行亮线、发帽接缝和塑料条状反光，保留体积与适中细节。衣服为哑光棉毛布料。脸型、眼睛开闭、眉形、嘴形、泪水、双手、动作、服装、道具和构图保持本图原样。\n",
+    "alpha": false,
+    "output": "assets/art/april19-21/FGKT02F.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1e1fb-a460-7222-86c6-f66c86b904ac/exec-812bb113-da7c-4fa5-b4b3-e7b053162108.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "aaec00a85e94f9bed17f24a9be87e6c9aadfb91c2bea5ceb16c9a1d21d256eac",
+    "mode": "RGB",
+    "selected_generated_copy": "assets/art/style-trials/kotomi-april19-21-matte-v1/FGKT02F.png",
+    "revision": "kotomi-april19-21-matte-v1",
+    "previous_sha256": "a50e6dc7a3d0093450dd6f15c966fee1ef92cc3d4012e5ea0657e215875f6f53",
+    "generation_reference": "assets/art/april19-21/FGKT02F.png",
+    "generation_reference_sha256": "a50e6dc7a3d0093450dd6f15c966fee1ef92cc3d4012e5ea0657e215875f6f53",
+    "prompt_file": "assets/art/style-trials/kotomi-april19-21-matte-v1/FGKT02F.prompt.txt",
+    "generation_provenance": "assets/art/style-trials/kotomi-april19-21-matte-v1/provenance.json",
+    "integration_status": "integrated",
+    "prompt_sha256": "2f55adc0be3763d2ccf9d87eba21b93ebd57b6735bd4e49ec1ea8cb1b330dd4b"
+  }
+]

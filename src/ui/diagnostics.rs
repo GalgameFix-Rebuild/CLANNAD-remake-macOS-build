@@ -285,8 +285,9 @@ impl Ui {
                 );
             }
             for (i, portrait) in director.state.portraits.iter().enumerate() {
-                let binding = clannad_remake::assets::art(portrait)
-                    .map_or("text:source_title_card", |a| a.path);
+                let binding =
+                    clannad_remake::assets::portrait_art(portrait, &director.state.resource)
+                        .map_or("text:source_title_card", |a| a.path);
                 let _ = writeln!(
                     out,
                     "  portrait layer={} resource={} asset={} position=center",
