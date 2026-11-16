@@ -1,0 +1,16 @@
+Use case: identity-preserve.
+Asset type: one transparent CLANNAD visual-novel sprite, CGYS12, Yusuke Yoshino (芳野祐介), adult male.
+INPUT: Image 1 is the EXACT EDIT TARGET, the current CGYS12 remake. Use only this target to preserve identity, acting, costume, pose and framing. This is a targeted HAIR-ONLY rendering test.
+
+PRIMARY CORRECTION:
+Reconstruct natural continuous roots and a coherent asymmetrical swept hair flow over the curved skull. Remove the pinched artificial convergence at the crown; roots should be distributed naturally rather than every lock radiating from a single rigid attachment point. Keep Yoshino's recognizable dark blue-black short hairstyle, swept fringe coverage, length, head angle and approximately the same outer silhouette.
+Establish a few clear large and medium overlapping locks, with coherent front-to-back depth between crown, side hair and fringe. Use selected fine tapered interior accents following those locks. Make spacing, thickness and endings varied and intentional, not repeated parallel comb teeth. Keep refined detail and convincing hair volume; do not blur it, replace it with flat featureless blobs, or redesign the haircut.
+Replace the many sharp pale-blue/white highlight strips with broad, soft, low-contrast restrained highlights integrated across curved locks. Eliminate oily/plastic/metallic bands, scratched hatching and rigid ribbon-like panels. Maintain the target's blue-black base color rather than turning the hair silver, purple or bright blue. Soft neutral reusable-sprite illumination, without a new dramatic rim light or a hard directional source.
+
+INVARIANTS:
+Keep this exact mature male face and facial proportions, BOTH OPEN eyes, blue eyes, original gaze, eyebrows, calm closed mouth and reserved expression. Do NOT use the closed-eye smiling expression from another variant. Preserve facial geometry, age, nose, jaw, ears, skin, head tilt and body proportions.
+Keep the light blue-gray work jacket/shirt COMPLETELY as supplied: upright folded collar, black crew-neck undershirt, chest flap pockets and their gold-toned buttons, left-sleeve zip pocket with zipper pull, seam details, fabric shading, crossed arms and visible hands. Do not repaint clothes, soften their folds, add props, change the pose or beautify the face.
+
+OUTPUT:
+Same 1448x1086 canvas, source body scale, placement and crop; preserve the complete currently visible hair and body. One isolated character on genuine transparent RGBA alpha PNG with clean antialiased edges. The preview's black surrounding area is transparency, not a black background to paint. No solid background, checkerboard pixels, haze, external shadow, glow, extra objects, text, UI, logo, watermark or collage.
+中文：仅优化本张 CGYS12 的头发。重建自然连续的发根与顺着头骨的发流，清楚的大中发束和前后遮挡，少量精细内线，宽柔低对比高光；消除僵硬汇聚点、密集亮条、梳齿状刘海及塑料感，仍保持适中的细节和体积。保持芳野原有短发轮廓、蓝黑发色，以及本图睁眼的表情、脸型、头部角度、双臂交抱、工作服和所有服装细节。不要改成上一张闭眼微笑。透明底。

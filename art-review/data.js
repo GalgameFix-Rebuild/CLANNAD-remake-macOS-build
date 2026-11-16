@@ -10050,6 +10050,10 @@ window.ART_REVIEW_DATA = {
       "fullName": "芳野祐介",
       "variants": [
         {
+          "id": "CGYS12",
+          "label": "头发优化测试 · 睁眼抱臂"
+        },
+        {
           "id": "CGYS10",
           "label": ""
         },
@@ -10063,10 +10067,6 @@ window.ART_REVIEW_DATA = {
         },
         {
           "id": "CGYS11H",
-          "label": ""
-        },
-        {
-          "id": "CGYS12",
           "label": ""
         },
         {
@@ -10112,6 +10112,19 @@ window.ART_REVIEW_DATA = {
           "name": "原始图像",
           "number": 0,
           "images": {
+            "CGYS12": {
+              "src": "images/original/CGYS12.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                245,
+                0,
+                1096,
+                960
+              ],
+              "sha256": "bd5bb578feec520678ecdb789822b96f7c9fe5d4ffa31ab0966a2788d7061e2c",
+              "source": "reference/original/images/cgys12/cgys12.png"
+            },
             "CGYS10": {
               "src": "images/original/CGYS10.png",
               "width": 1280,
@@ -10163,19 +10176,6 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "a833846b420a913479794096bfa1726b32a776e0a0f4e013cb4e48b5778bd535",
               "source": "reference/original/images/cgys11h/cgys11h.png"
-            },
-            "CGYS12": {
-              "src": "images/original/CGYS12.png",
-              "width": 1280,
-              "height": 960,
-              "bounds": [
-                245,
-                0,
-                1096,
-                960
-              ],
-              "sha256": "bd5bb578feec520678ecdb789822b96f7c9fe5d4ffa31ab0966a2788d7061e2c",
-              "source": "reference/original/images/cgys12/cgys12.png"
             },
             "CGYS12H": {
               "src": "images/original/CGYS12H.png",
@@ -10300,7 +10300,21 @@ window.ART_REVIEW_DATA = {
           "id": "latest",
           "name": "最新重绘",
           "number": 1,
+          "status": "CGYS12 hair test preview; not integrated into game",
           "images": {
+            "CGYS12": {
+              "src": "images/latest/CGYS12.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                286,
+                2,
+                1184,
+                1086
+              ],
+              "sha256": "616700db3e6e479332b8165b6f659f633eabef26c6cfb3c54b17f351b95d50c8",
+              "source": "assets/art/style-trials/yoshino-hair-balanced-v1/CGYS12.png"
+            },
             "CGYS10": {
               "src": "images/latest/CGYS10.png",
               "width": 1448,
@@ -10352,19 +10366,6 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "181dec8f16451a83753420fcd52a6078348dbb61ff32b32a7a1ca647e8acee4c",
               "source": "assets/art/april19-21/CGYS11H.png"
-            },
-            "CGYS12": {
-              "src": "images/latest/CGYS12.png",
-              "width": 1448,
-              "height": 1086,
-              "bounds": [
-                287,
-                4,
-                1183,
-                1086
-              ],
-              "sha256": "750f2ee08c54d95cc53c29f296b491097a89a6a18ed6da09d12283e61b669f1c",
-              "source": "assets/art/april19-21/CGYS12.png"
             },
             "CGYS12H": {
               "src": "images/latest/CGYS12H.png",

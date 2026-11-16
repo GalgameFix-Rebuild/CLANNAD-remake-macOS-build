@@ -141,7 +141,32 @@
     {
       "id": "CGYS",
       "name": "芳野",
-      "fullName": "芳野祐介"
+      "fullName": "芳野祐介",
+      "firstSprite": "CGYS12",
+      "labels": {
+        "CGYS12": "头发优化测试 · 睁眼抱臂"
+      },
+      "versions": [
+        {
+          "id": "original",
+          "number": 0,
+          "name": "原始图像",
+          "sourceField": "reference"
+        },
+        {
+          "id": "latest",
+          "number": 1,
+          "name": "最新重绘",
+          "sourceField": "output",
+          "status": "CGYS12 hair test preview; not integrated into game",
+          "overrides": {
+            "CGYS12": {
+              "source": "assets/art/style-trials/yoshino-hair-balanced-v1/CGYS12.png",
+              "sha256": "616700db3e6e479332b8165b6f659f633eabef26c6cfb3c54b17f351b95d50c8"
+            }
+          }
+        }
+      ]
     },
     {
       "id": "CGKP",
