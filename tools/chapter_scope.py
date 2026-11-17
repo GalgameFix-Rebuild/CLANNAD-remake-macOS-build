@@ -1,4 +1,4 @@
-"""Dormant original text outside the current official-name April 14–21 scope.
+"""Dormant original text outside the current official-name April 14–25 scope.
 
 seen5421 also serves April 22; those conditional messages return automatically
 when that day is compiled. The official edition fixes 岡崎朋也, so custom-name
@@ -14,15 +14,22 @@ EXCLUSIONS = {
     'seen5421': {8003260, 8003270},
 }
 
+LATER_ROUTE_MESSAGES={
+    'seen0444':{90470,90480,90700,90710,90780,90790,90800,90850},
+}
+
 def reason(node):
     source=node['source']
+    if source['text_id'] in LATER_ROUTE_MESSAGES.get(source['scene'],set()):
+        return 'Later Yukine/Kappei route ending variants; flags are first set in seen5430.ss or seen7600.ss after the April-25 boundary'
     if source['text_id'] not in EXCLUSIONS.get(source['scene'],set()):return None
     return 'April 22 conditional content' if source['scene']=='seen5421' else 'Custom protagonist name disabled in the official edition'
 
 
 def remove_dormant(steps,nodes,routes):
     excluded=[n for n in nodes if n['id'] not in routes]
-    for node in excluded:assert reason(node),('Unexpected unreachable source message',node['id'],node['source'])
+    unexpected=[dict(id=n['id'],source=n['source'],text=n['text']) for n in excluded if not reason(n)]
+    assert not unexpected,('Unexpected unreachable source messages',unexpected)
     removed={n['id'] for n in excluded};mapping=[];retained=[]
     for step in steps:
         mapping.append(len(retained))

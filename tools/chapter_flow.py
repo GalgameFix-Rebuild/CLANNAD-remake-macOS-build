@@ -7,7 +7,7 @@ caller continuation, so values needed after a subroutine are never discarded.
 from collections import deque
 import bisect
 
-def live_variables(steps):
+def flow_inputs(steps):
     def reads(value):
         if 'sum' in value:return set().union(*(reads(v) for v in value['sum']))
         return {value['variable']} if 'variable' in value else set()
@@ -46,7 +46,12 @@ def live_variables(steps):
             for v in variables:
                 if v.startswith('@智代コンボ'):use |= bits[v]
         successors.append(succ);uses.append(use);kills.append(kill)
-    predecessors=[[] for _ in steps]
+    return bits,successors,uses,kills
+
+
+def solve(successors,uses,kills):
+    count=len(successors)
+    predecessors=[[] for _ in successors]
     for i,rows in enumerate(successors):
         for target in rows:predecessors[target].append(i)
     live=[0]*count;work=deque(range(count-1,-1,-1));queued=set(work)
@@ -58,4 +63,53 @@ def live_variables(steps):
             live[i]=value
             for p in predecessors[i]:
                 if p not in queued:work.append(p);queued.add(p)
-    return bits,live
+    return live
+
+
+def live_variables(steps):
+    bits,successors,uses,kills=flow_inputs(steps)
+    return bits,solve(successors,uses,kills)
+
+
+class ConditionalLiveness:
+    """Specialize only on selectors which cannot be assigned again.
+
+    The future-write union includes both branch arms and all possible call
+    returns. A selector outside this union is immutable for the whole suffix.
+    Its observed value can therefore safely eliminate impossible CFG edges.
+    Branch reads are retained, and callers encode the resulting mask in their
+    memo key. This is lossless; it does not sample or cap concrete paths.
+    """
+    SELECTORS=(
+        '@１６日演劇部を手伝う約束をした','@１５日放課後、渚と会った',
+        '@２０日ことみルート確定','@２２日智代シナリオ離脱しなかった',
+        '@風子と知り合った','@２１日渚の涙パン食べた',
+        '@１８日朋也がバスケ部だったことを知る','@秋生早苗に会った',
+    )
+    def __init__(self,steps,condition,selectors=None):
+        self.steps,self.condition=steps,condition
+        self.bits,self.successors,self.uses,self.kills=flow_inputs(steps)
+        self.base=solve(self.successors,self.uses,self.kills)
+        definitions=[self.kills[i] | (self.uses[i] if s['kind']=='combo' else 0)
+                     for i,s in enumerate(steps)]
+        writes=solve(self.successors,definitions,[0]*len(steps))
+        self.selectors=tuple(v for v in (selectors if selectors is not None else self.SELECTORS) if v in self.bits)
+        selector_mask=sum(self.bits[v] for v in self.selectors)
+        self.frozen=[selector_mask & ~mask for mask in writes]
+        self.names={mask:tuple(v for v in self.selectors if mask & self.bits[v]) for mask in set(self.frozen)}
+        self.tables={}
+
+    def mask(self,pc,flags):
+        frozen=self.frozen[pc]
+        if not frozen:return self.base[pc]
+        names=self.names[frozen]
+        values=tuple(flags.get(v,0) for v in names)
+        key=(frozen,values)
+        if key not in self.tables:
+            known=dict(zip(names,values,strict=True));successors=list(self.successors)
+            for i,s in enumerate(self.steps):
+                if s['kind']=='branch' and not (self.uses[i] & ~frozen):
+                    target=i+1 if self.condition(s,known) else s['false_target']
+                    successors[i]=[target] if target<len(self.steps) else []
+            self.tables[key]=solve(successors,self.uses,self.kills)
+        return self.tables[key][pc]

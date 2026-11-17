@@ -1,8 +1,8 @@
 # 原版配乐循环区间
 
-当前26首配乐按原 `Gameexe.ini` 的PCM frame配置播放：首次为 `[start,end)`，随后为 `[loop,end)`。`end` 不包含终点；frame是每声道各一个sample组成的一帧，双声道不能再除以2。原字段 `99999999` 按原音频长度夹取到实际结尾，语义依据见 [原版音频规格](design/audio-semantics.md)。
+当前28首配乐按原 `Gameexe.ini` 的PCM frame配置播放：首次为 `[start,end)`，随后为 `[loop,end)`。`end` 不包含终点；frame是每声道各一个sample组成的一帧，双声道不能再除以2。原字段 `99999999` 按原音频长度夹取到实际结尾，语义依据见 [原版音频规格](design/audio-semantics.md)。
 
-以下为最初9首配乐的配置摘录，完整26首以 `assets/audio/music-loops.json` 为准。
+以下为最初9首配乐的配置摘录，完整28首以 `assets/audio/music-loops.json` 为准。
 
 | 运行主题 | 原资源 | 首次终点frame | 循环重入frame |
 |---|---|---:|---:|

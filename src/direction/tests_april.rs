@@ -1,6 +1,263 @@
 use super::*;
 
 #[test]
+fn conditional_voice_selection_is_bound_to_the_message_and_its_saved_snapshot() {
+    let json = r#"{"steps":[
+      {"kind":"branch","left":{"variable":"named"},"op":"==","right":{"literal":0},"false_target":3},
+      {"kind":"voice","clip_id":"041400080"},{"kind":"goto","target":4},
+      {"kind":"voice","clip_id":"041400100"},
+      {"kind":"message","node_id":"spoken"},
+      {"kind":"message","node_id":"narration"}
+    ]}"#;
+    for (named, expected) in [(0, "041400080"), (1, "041400100")] {
+        let mut d = Director::parse(json).unwrap();
+        d.state.flags.insert("named".into(), named);
+        d.pump();
+        assert_eq!(d.state.effects.message_voice.as_deref(), Some(expected));
+        assert!(d.state.effects.message_voice_bound);
+        assert!(d.state.effects.pending_voice.is_none());
+        let saved = d.snapshot();
+        d.advance();
+        assert!(d.state.effects.message_voice.is_none());
+        d.restore(saved.clone(), "spoken").unwrap();
+        assert_eq!(d.snapshot(), saved);
+        assert_eq!(d.state.effects.message_voice.as_deref(), Some(expected));
+    }
+    let mut d = Director::parse(
+        r#"{"steps":[
+      {"kind":"voice","clip_id":"241801560","source":{"file":"seen9071.ss","line":599}},
+      {"kind":"message","node_id":"narration"}
+    ]}"#,
+    )
+    .unwrap();
+    let cues = d.pump();
+    assert!(
+        cues.iter()
+            .any(|c| matches!(c,Cue::Voice(id) if id=="241801560"))
+    );
+    assert!(d.state.effects.message_voice_bound);
+    assert!(d.state.effects.message_voice.is_none());
+}
+
+#[test]
+fn a_route_calendar_advances_the_date_without_a_main_script_chapter() {
+    let mut d=Director::parse(r#"{"steps":[
+      {"kind":"chapter","date":"4月24日 · 第十一章"},
+      {"kind":"calendar_start","id":"0425","label":"4月25日（周五）","illustration":"SCLAP04","date_resource":"SCLA0425_ZH"},
+      {"kind":"message","node_id":"a"}
+    ]}"#).unwrap();
+    d.reset();
+    assert_eq!(d.state.date, "4月25日 · 第十二章");
+    let saved = d.snapshot();
+    d.restore(saved.clone(), "a").unwrap();
+    assert_eq!(d.snapshot(), saved);
+}
+
+fn finish_with_choices(d: &mut Director, choices: &mut impl Iterator<Item = usize>) {
+    for _ in 0..100000 {
+        match d.gate {
+            Gate::Message => {
+                d.advance();
+            }
+            Gate::Time { until_ms, .. } => {
+                d.tick(until_ms - d.now_ms);
+            }
+            Gate::Choice => {
+                d.choose(choices.next().unwrap_or(0)).unwrap();
+            }
+            Gate::Ready => {
+                d.pump();
+            }
+            Gate::Finished => return,
+        }
+    }
+    panic!("Route failed to terminate");
+}
+
+#[test]
+fn completed_april22_saves_resume_their_own_main_or_misae_route() {
+    let mut current = Director::embedded().unwrap();
+    let route = current.score.review_routes["chapter10.45060"].clone();
+    let mut old = Director::parse(include_str!(
+        "../../assets/direction/opening-april22-complete-v5.json"
+    ))
+    .unwrap();
+    old.state.flags = route.initial_flags;
+    let mut choices = route.choices.into_iter();
+    finish_with_choices(&mut old, &mut choices);
+    assert_eq!(old.state.flags.get("@日付日"), Some(&22));
+    let before = old.snapshot();
+    let node = before.state.message.clone().unwrap();
+    current.restore(before.clone(), &node).unwrap();
+    assert_eq!(current.state.flags, before.state.flags);
+    assert_eq!(current.gate, Gate::Ready);
+    for _ in 0..2000 {
+        if current.state.message.as_deref() == Some("chapter10.45060") {
+            break;
+        }
+        match current.gate {
+            Gate::Message => {
+                current.advance();
+            }
+            Gate::Time { until_ms, .. } => {
+                current.tick(until_ms - current.now_ms);
+            }
+            Gate::Choice => {
+                current.choose(choices.next().unwrap()).unwrap();
+            }
+            Gate::Ready => {
+                current.pump();
+            }
+            gate => panic!("Unexpected continuation gate: {gate:?}"),
+        }
+    }
+    assert_eq!(current.state.message.as_deref(), Some("chapter10.45060"));
+    assert_eq!(current.state.flags.get("@日付日"), Some(&23));
+
+    let last = old
+        .score
+        .steps
+        .iter()
+        .rev()
+        .find_map(|step| match step {
+            Step::Message { node_id, .. } if node_id.starts_with("misae.") => Some(node_id.clone()),
+            _ => None,
+        })
+        .unwrap();
+    old.seek(&last).unwrap();
+    finish_with_choices(&mut old, &mut std::iter::empty());
+    current.restore(old.snapshot(), &last).unwrap();
+    assert_eq!(current.gate, Gate::Ready);
+    assert_eq!(current.state.flags.get("@日付日"), Some(&21));
+    reach_misae_april22(&mut current);
+}
+
+fn reach_misae_april22(d: &mut Director) {
+    for _ in 0..100 {
+        if d.state.message.as_deref() == Some("misae.10006220") {
+            assert_eq!(d.state.flags.get("@日付日"), Some(&22));
+            assert_eq!(d.state.flags.get("@日付曜日"), Some(&2));
+            assert!(d.state.date.starts_with("4月22日"));
+            assert_eq!(d.state.resource, "BG043");
+            return;
+        }
+        match d.gate.clone() {
+            Gate::Message => { d.advance(); }
+            Gate::Time { until_ms, .. } => { d.tick(until_ms - d.now_ms); }
+            Gate::Ready => { d.pump(); }
+            gate => panic!("Misae continuation took another route: {gate:?}"),
+        }
+    }
+    panic!("Misae April 22 continuation was not reached");
+}
+
+#[test]
+fn released_misae_end_and_transition_saves_continue_without_resetting_live_state() {
+    let mut old = Director::parse(include_str!(
+        "../../assets/direction/opening-april25-before-misae-v5.json"
+    )).unwrap();
+    old.seek("misae.10006200").unwrap();
+    old.state.flags.insert("preserved-player-state".into(), 93);
+    old.advance();
+    assert!(matches!(old.gate, Gate::Time { .. }));
+    let transition = old.snapshot();
+    let mut current = Director::embedded().unwrap();
+    current.restore(transition.clone(), "misae.10006200").unwrap();
+    assert_eq!(current.state, transition.state);
+    assert_eq!(current.gate, transition.gate);
+    assert_eq!(current.now_ms, transition.now_ms);
+    reach_misae_april22(&mut current);
+    assert_eq!(current.state.flags.get("preserved-player-state"), Some(&93));
+
+    finish_with_choices(&mut old, &mut std::iter::empty());
+    let finished = old.snapshot();
+    assert_eq!(finished.gate, Gate::Finished);
+    current.restore(finished.clone(), "misae.10006200").unwrap();
+    assert_eq!(current.gate, Gate::Ready);
+    assert_eq!(current.state, finished.state);
+    assert_eq!(current.now_ms, finished.now_ms);
+    reach_misae_april22(&mut current);
+
+    // The source's real bad end and the new date-bounded end remain terminal.
+    for id in ["misae.10014620", "misae.10014760"] {
+        current.seek_on_day(id, 25).unwrap();
+        finish_with_choices(&mut current, &mut std::iter::empty());
+        let saved = current.snapshot();
+        assert_eq!(saved.gate, Gate::Finished);
+        current.restore(saved.clone(), id).unwrap();
+        assert_eq!(current.snapshot(), saved);
+        assert_eq!(current.state.flags.get("@日付日"), Some(&25));
+    }
+    old.seek_on_day("sunohara-ending.06001960", 23).unwrap();
+    finish_with_choices(&mut old, &mut std::iter::empty());
+    let short_end = old.snapshot();
+    current.restore(short_end.clone(), "sunohara-ending.06001960").unwrap();
+    assert_eq!(current.gate, Gate::Finished);
+    assert_eq!(current.state, short_end.state);
+    assert_eq!(current.now_ms, short_end.now_ms);
+}
+
+#[test]
+fn april25_stage_effects_restore_their_clocks_and_voice_policy_stack() {
+    let mut d = Director::parse(r#"{"steps":[
+      {"kind":"voice_scene_policy","action":"push"},
+      {"kind":"voice_scene_policy","action":"preserve"},
+      {"kind":"transfer_student","show":true,"text":"神秘的转校生","japanese":"謎の転校生","duration_ms":4544},
+      {"kind":"diagonal_beam","direction":-1,"duration_ms":352},
+      {"kind":"continuous_shake","amplitude":10,"period_ms":100},
+      {"kind":"message","node_id":"a"},
+      {"kind":"continuous_shake","amplitude":0,"period_ms":100},
+      {"kind":"transfer_student","show":false,"text":"","japanese":"","duration_ms":4544},
+      {"kind":"voice_scene_policy","action":"pop"},
+      {"kind":"message","node_id":"b"}
+    ]}"#).unwrap();
+    d.reset();
+    d.tick(175);
+    let saved = d.snapshot();
+    assert!(saved.state.effects.preserve_scene_voice);
+    assert_eq!(saved.state.effects.voice_scene_policy_stack, vec![false]);
+    assert_eq!(saved.state.effects.diagonal_beam, Some((0, 352, -1)));
+    d.advance();
+    assert!(d.state.effects.continuous_shake.is_none());
+    assert!(d.state.effects.transfer_student.is_none());
+    assert!(!d.state.effects.preserve_scene_voice);
+    assert!(d.state.effects.voice_scene_policy_stack.is_empty());
+    d.restore(saved.clone(), "a").unwrap();
+    assert_eq!(d.snapshot(), saved);
+}
+
+#[test]
+fn april24_cupboard_crash_keeps_all_fifteen_held_shake_frames() {
+    let shake = Shake {
+        pattern: 9,
+        started_ms: 250,
+    };
+    let frames = [
+        (120., 160.),
+        (-80., -120.),
+        (-100., 80.),
+        (80., -60.),
+        (-60., 40.),
+        (40., -30.),
+        (20., 20.),
+        (-15., -15.),
+        (-5., 10.),
+        (10., -7.),
+        (-2., 5.),
+        (7., -3.),
+        (2., 2.),
+        (-2., -1.),
+        (1., 1.),
+    ];
+    for (i, (x, y)) in frames.into_iter().enumerate() {
+        for within in [0, 79] {
+            assert_eq!(shake.offset(250 + i as u64 * 80 + within), [x, y]);
+        }
+    }
+    assert_eq!(shake.offset(1450), [0., 0.]);
+}
+
+#[test]
 fn shared_review_routes_restore_the_requested_day_and_complete_snapshot() {
     let mut d = Director::embedded().unwrap();
     let routes: Vec<_> = d.score.dated_review_routes.keys().cloned().collect();

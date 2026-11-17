@@ -384,12 +384,11 @@ mod tests {
             };
         }
         assert_eq!(director.gate, Gate::Finished);
-        // Choosing the first option follows Misae's April 21 shared event;
-        // its message IDs deliberately retain their own scene prefix.
-        assert_eq!(e.node().id, "misae.10006200");
-        assert_eq!(director.state.flags.get("@日付日"), Some(&21));
-        assert_eq!(director.state.flags.get("@日付曜日"), Some(&1));
-        assert_eq!(e.story.nodes.len(), 17759);
+        // Misae's shared route continues through the authored April 25 end.
+        assert!(["misae.10014620", "misae.10014760"].contains(&e.node().id.as_str()));
+        assert_eq!(director.state.flags.get("@日付日"), Some(&25));
+        assert_eq!(director.state.flags.get("@日付曜日"), Some(&5));
+        assert_eq!(e.story.nodes.len(), 30390);
         assert!(count > 350);
     }
     #[test]

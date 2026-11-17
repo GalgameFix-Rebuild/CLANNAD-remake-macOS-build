@@ -2,24 +2,27 @@ use super::*;
 use serde::Deserialize;
 use std::sync::LazyLock;
 
-pub(super) const REVIEW_GROUP_LABELS: [&str; 11] = [
+pub(super) const REVIEW_GROUP_LABELS: [&str; 14] = [
     "4月14日",
     "4月15日",
     "4月16日",
     "4月17日",
     "4月18日",
-    "4/14—15 分支",
+    "早期分支",
     "立绘检查",
     "4月19日",
     "4月20日",
     "4月21日",
     "4月22日",
+    "4月23日",
+    "4月24日",
+    "4月25日",
 ];
 
 pub(super) fn review_day(group: usize) -> Option<i32> {
     match group {
         0..=4 => Some(14 + group as i32),
-        7..=10 => Some(12 + group as i32),
+        7..=13 => Some(12 + group as i32),
         _ => None,
     }
 }
@@ -82,12 +85,15 @@ impl Ui {
             17.,
             MUTED,
         );
-        for (position, i) in [0, 1, 2, 3, 4, 7, 8, 9, 10, 5, 6].into_iter().enumerate() {
+        for (position, i) in [0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 5, 6]
+            .into_iter()
+            .enumerate()
+        {
             let label = REVIEW_GROUP_LABELS[i];
             let rect = [
-                110. + (position % 6) as f32 * 176.,
-                235. + (position / 6) as f32 * 44.,
-                168.,
+                110. + (position % 7) as f32 * 152.,
+                235. + (position / 7) as f32 * 44.,
+                144.,
                 39.,
             ];
             if self.review_group == i {
@@ -113,10 +119,7 @@ impl Ui {
             let x = 110. + (i % 2) as f32 * 535.;
             let y = 332. + (i / 2) as f32 * 82.;
             let rect = [x, y, 515., 72.];
-            let hover = contains(
-                rect,
-                (self.cursor.0 - self.menu.offset(false), self.cursor.1),
-            );
+            let hover = contains(rect, self.menu.local_point(false, self.cursor));
             f.rect(rect, [0.17, 0.31, 0.40, if hover { 0.17 } else { 0.065 }]);
             let node = self
                 .engine
@@ -319,6 +322,9 @@ mod tests {
             ("0420", "4月20日（周日）"),
             ("0421", "4月21日（周一）"),
             ("0422", "4月22日（周二）"),
+            ("0423", "4月23日（周三）"),
+            ("0424", "4月24日（周四）"),
+            ("0425", "4月25日（周五）"),
         ] {
             ui.perform(Action::Calendar(id.into()));
             let cues = ui.director.tick(2400);
@@ -417,5 +423,70 @@ mod tests {
         assert_eq!(ui.engine.node().id, saved.node_id);
         assert_eq!(ui.direction_history.len(), saved.history.len());
         std::fs::remove_dir_all(p).unwrap();
+    }
+
+    #[test]
+    fn april25_route_with_a_full_rollback_history_fits_and_restores_the_save() {
+        use clannad_remake::direction::Gate;
+        let score: serde_json::Value =
+            serde_json::from_str(include_str!("../../assets/direction/opening.json")).unwrap();
+        let route = score["review_routes"]
+            .as_object()
+            .unwrap()
+            .values()
+            .filter(|r| r["day"] == 25)
+            .max_by_key(|r| r["choices"].as_array().unwrap().len())
+            .unwrap();
+        let mut choices = serde_json::from_value::<Vec<usize>>(route["choices"].clone())
+            .unwrap()
+            .into_iter();
+        let (mut ui, path) = ui("april25-history");
+        ui.view = View::Play;
+        ui.director.state.flags = serde_json::from_value(route["initial_flags"].clone()).unwrap();
+        let cues = ui.director.tick(0);
+        ui.apply_cues(cues);
+        for _ in 0..40000 {
+            if ui.view == View::End {
+                break;
+            }
+            match ui.director.gate {
+                Gate::Message => {
+                    ui.reveal_all = true;
+                    ui.perform(Action::Advance);
+                }
+                Gate::Choice => {
+                    let fallback = ui
+                        .director
+                        .choice_options()
+                        .iter()
+                        .position(|o| {
+                            o.level_variable
+                                .as_ref()
+                                .is_some_and(|v| *ui.director.state.flags.get(v).unwrap_or(&0) < 2)
+                        })
+                        .unwrap_or(0);
+                    ui.perform(Action::Choice(choices.next().unwrap_or(fallback)));
+                }
+                Gate::Time { until_ms, .. } => {
+                    let cues = ui.director.tick(until_ms - ui.director.now_ms);
+                    ui.apply_cues(cues);
+                }
+                _ => panic!("unexpected April-25 gate"),
+            }
+        }
+        assert_eq!(ui.view, View::End);
+        assert_eq!(ui.director.state.flags.get("@日付日"), Some(&25));
+        assert!(std::fs::metadata(ui.slot(0)).unwrap().len() <= persistence::MAX_SAVE_BYTES);
+        let saved = persistence::read_snapshot(&ui.slot(0)).unwrap();
+        assert_eq!(saved.history.len(), 1000);
+        assert_eq!(saved.node_id, ui.engine.node().id);
+        assert_eq!(saved.direction.as_ref(), Some(&ui.director.snapshot()));
+        ui.perform(Action::Start(false));
+        ui.load(0);
+        assert_eq!(ui.view, View::End);
+        assert_eq!(ui.engine.node().id, saved.node_id);
+        assert_eq!(ui.direction_history.len(), saved.history.len());
+        assert_eq!(ui.director.snapshot(), saved.direction.unwrap());
+        std::fs::remove_dir_all(path).unwrap();
     }
 }

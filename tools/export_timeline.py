@@ -94,8 +94,21 @@ def build_timeline(story, score, metadata, message_links):
     for step in score['steps']:
         if step['kind'] == 'choice':
             for option in step['options']:
-                menus[option['text_id']] = step
+                menus.setdefault(option['text_id'],[]).append(step)
+    def menu_for(owner,option):
+        candidates=menus[option]
+        if len(candidates)==1:return candidates[0]
+        # Fuko's daily skill menus deliberately reuse the same localized
+        # labels. The owning dialogue identifies the actual source menu;
+        # a text ID alone would replace every earlier menu with day five.
+        script=messages[owner]['source']['scene']+'.ss'
+        local=[s for s in candidates if s['source']['file']==script]
+        assert len(local)==1,('Ambiguous choice owner',owner,option)
+        return local[0]
     nodes, entry_nodes = {}, {}
+    menus_by_id={choice_id(s):s for s in score['steps'] if s['kind']=='choice'}
+    menu_entries={(row['owner'],row['menu_id'])
+                  for row in score.get('menu_entries',[])}
     for message in story['nodes']:
         if message['id'] not in entries: continue
         scene = sections[membership[message['id']]]
@@ -117,7 +130,7 @@ def build_timeline(story, score, metadata, message_links):
             visited.add(current)
             for target, selected in outgoing[current]:
                 if selected is not None:
-                    menu = menus[selected]
+                    menu = menu_for(current,selected)
                     script = menu['source']['file'].removesuffix('.ss')
                     ident = choice_id(menu)
                     section = sections[membership[current]]
@@ -130,12 +143,18 @@ def build_timeline(story, score, metadata, message_links):
                             owners=nodes[ident].setdefault('entry_messages',[nodes[ident]['entry_message']])
                             if current not in owners:owners.append(current);owners.sort()
                     dates(nodes[ident],section,nodes[ident].get('entry_messages',[current]))
-                    links.add((source_node, ident, None))
+                    if 'menu_entries' not in score or (current,ident) in menu_entries:
+                        links.add((source_node, ident, None))
                     links.add((ident, entry_nodes[target], option_id(script, selected)))
                 elif target in entries:
                     links.add((source_node, entry_nodes[target], None))
                 else:
                     work.append(target)
+    for row in score.get('menu_links',[]):
+        owner=row['owner'];source=menu_for(owner,row['option_id'])
+        target=menus_by_id[row['next_menu_id']]
+        script=source['source']['file'].removesuffix('.ss')
+        links.add((choice_id(source),choice_id(target),option_id(script,row['option_id'])))
     timeline = dict(schema_version=2, story_id=story['id'], entry_node=entry_nodes[story['start']],
         inputs={role: digest(data) for role, data in [('story', story), ('score', score), ('scenes', metadata)]},
         nodes=list(nodes.values()), links=[dict(source=a, target=b, **({'option_id': o} if o else {}))

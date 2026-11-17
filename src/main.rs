@@ -278,7 +278,7 @@ impl ApplicationHandler for App {
                     return;
                 }
                 let action = match event.logical_key {
-                    Key::Named(NamedKey::Space | NamedKey::Enter) => Some(Action::Advance),
+                    Key::Named(NamedKey::Enter) => Some(Action::Advance),
                     Key::Named(NamedKey::ArrowLeft | NamedKey::Backspace) => Some(Action::Rollback),
                     Key::Named(NamedKey::Escape) => {
                         self.ui.escape();
@@ -293,12 +293,6 @@ impl ApplicationHandler for App {
                     }
                     Key::Named(NamedKey::F9) => Some(Action::Load(0)),
                     Key::Named(NamedKey::F11) => Some(Action::Fullscreen),
-                    Key::Character(ref k) if k.eq_ignore_ascii_case("h") => {
-                        if self.ui.view == View::Play {
-                            self.ui.hidden = !self.ui.hidden;
-                        }
-                        None
-                    }
                     _ => None,
                 };
                 if let Some(action) = action {

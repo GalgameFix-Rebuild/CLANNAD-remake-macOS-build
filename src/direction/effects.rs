@@ -15,10 +15,26 @@ pub struct StageEffects {
     pub message_clear: bool,
     pub message_instant: bool,
     pub voice_started_ms: u64,
+    pub pending_voice: Option<String>,
+    pub message_voice: Option<String>,
+    pub message_voice_bound: bool,
     pub ambient: HashMap<usize, super::MusicState>,
     pub botan: Option<Botan>,
     pub horizontal_beam: Option<(u64, u64)>,
     pub skill_master: Option<SkillMaster>,
+    pub diagonal_beam: Option<(u64, u64, i32)>,
+    pub transfer_student: Option<TransferStudent>,
+    pub continuous_shake: Option<(u64, u32, u64)>,
+    pub preserve_scene_voice: bool,
+    pub voice_scene_policy_stack: Vec<bool>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct TransferStudent {
+    pub text: String,
+    pub japanese: String,
+    pub started_ms: u64,
+    pub duration_ms: u64,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -102,7 +118,7 @@ impl Combo {
                     flags.insert(key.into(), value);
                 }
             }
-            "weak" | "medium" | "special_a" | "special_b" => {
+            "weak" | "medium" | "special_a" | "special_b" | "special_b_silent" => {
                 *flags.entry(hits.into()).or_default() += 1;
                 let next = (flags.get(height).copied().unwrap_or(0) - 20)
                     .max(flags.get(limit).copied().unwrap_or(-140));
@@ -129,6 +145,7 @@ impl Combo {
             }
             "slide_start" => self.slide = resource,
             "slide_end" => self.slide = None,
+            "vanish" => self.visible = false,
             _ => {}
         }
         self.hits = flags.get(hits).copied().unwrap_or(0);

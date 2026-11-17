@@ -307,7 +307,11 @@ impl Ui {
             .set_music_gain(self.director.state.music.gain(self.director.now_ms));
         self.audio
             .play_voice(if voice && self.director.is_message() {
-                self.engine.node().voice.as_deref()
+                if self.director.state.effects.message_voice_bound {
+                    self.director.state.effects.message_voice.as_deref()
+                } else {
+                    self.engine.node().voice.as_deref()
+                }
             } else {
                 None
             });
@@ -578,7 +582,9 @@ impl Ui {
                     self.record_read();
                     self.flush_read_progress();
                     self.departure = Some(self.director.snapshot());
-                    self.audio.stop_voice_for_advance();
+                    if !self.director.state.effects.preserve_scene_voice {
+                        self.audio.stop_voice_for_advance();
+                    }
                     let cues = self.director.advance();
                     self.apply_cues(cues);
                 }
@@ -693,7 +699,14 @@ impl Ui {
                     "自动阅读已关闭"
                 });
             }
-            Action::Replay => self.audio.play_voice(self.engine.node().voice.as_deref()),
+            Action::Replay => {
+                self.audio
+                    .play_voice(if self.director.state.effects.message_voice_bound {
+                        self.director.state.effects.message_voice.as_deref()
+                    } else {
+                        self.engine.node().voice.as_deref()
+                    })
+            }
             Action::SelectFont(target, family) => self.select_font(target, family),
             Action::FontDropdown(target) => self.toggle_font_dropdown(target),
             Action::FontDropdownScroll(delta) => self.scroll_font_dropdown(delta),
@@ -823,7 +836,9 @@ impl Ui {
             Action::Choice(i) => {
                 if self.view == View::Play {
                     if let Ok(cues) = self.director.choose(i) {
-                        self.audio.stop_voice_for_advance();
+                        if !self.director.state.effects.preserve_scene_voice {
+                            self.audio.stop_voice_for_advance();
+                        }
                         self.apply_cues(cues);
                     }
                 }
@@ -921,10 +936,7 @@ impl Ui {
         large: bool,
     ) {
         let pointer = if menu::is_menu(self.view) {
-            (
-                self.cursor.0 - self.menu.offset(self.view == View::Pause),
-                self.cursor.1,
-            )
+            self.menu.local_point(self.view == View::Pause, self.cursor)
         } else {
             self.cursor
         };
@@ -1000,7 +1012,7 @@ impl Ui {
         f.text(
             id,
             label,
-            [rect[0] + 10., rect[1] + 5., rect[2] - 14., 29.],
+            [rect[0] + 10., rect[1] + 2., rect[2] - 14., 29.],
             16.,
             if hover {
                 [255, 255, 255, 255]
@@ -1191,7 +1203,12 @@ impl Ui {
             }
         }
         if self.view != View::Title {
-            stage::overlays(&mut f, &self.director.state.effects, self.director.now_ms);
+            stage::overlays(
+                &mut f,
+                &self.director.state.effects,
+                self.director.now_ms,
+                self.settings.text_mode.primary() == FontTarget::Japanese,
+            );
             if let Some(skill) = &self.director.state.effects.skill_master {
                 let t =
                     (self.director.now_ms.saturating_sub(skill.started_ms) as f32 / 1000.).min(1.);
@@ -1312,13 +1329,13 @@ impl Ui {
                     ("preferences", "设置", Action::Open(View::Settings)),
                     ("menu", "菜单", Action::Open(View::Pause)),
                 ];
-                f.rect([80., 671., 1120., 1.], [0.68, 0.79, 0.96, 0.15]);
+                f.rect([80., 688., 1120., 1.], [0.68, 0.79, 0.96, 0.15]);
                 for (i, (id, label, action)) in labels.into_iter().enumerate() {
                     self.reading_button(
                         &mut f,
                         id,
                         label,
-                        [432. + i as f32 * 96., 678., 94., 36.],
+                        [432. + i as f32 * 96., 689., 94., 31.],
                         action,
                     );
                 }
@@ -1326,7 +1343,7 @@ impl Ui {
                     f.game_text(
                         "chapter",
                         &self.director.state.date,
-                        [100., 683., 330., 28.],
+                        [100., 691., 330., 28.],
                         15.,
                         [158, 184, 220, 255],
                     );
@@ -1405,10 +1422,10 @@ impl Ui {
                         for (i, (key, label)) in [
                             ("Esc / 右键", "菜单 / 返回"),
                             ("↑ / ↓ / Enter", "选择与确认"),
-                            ("空格 / 点击", "推进对话"),
+                            ("回车 / 点击", "推进对话"),
                             ("← / 退格", "回看上一句"),
                             ("F5 / F9", "快速存档 / 读取"),
-                            ("H / F11", "隐藏对话框 / 全屏"),
+                            ("空格 / H / F11", "隐藏对话框 / 全屏"),
                         ]
                         .into_iter()
                         .enumerate()
@@ -1484,8 +1501,19 @@ impl Ui {
                                 .and_then(|s| {
                                     self.engine.story.nodes.iter().find(|n| n.id == s.node_id)
                                 })
-                                .map(|n| text::source_text(n, self.settings.text_mode.primary()))
-                                .unwrap_or("这段旅程，等待你留下记录。");
+                                .map(|n| {
+                                    let flags = snap
+                                        .as_ref()
+                                        .and_then(|s| s.direction.as_ref())
+                                        .map(|s| &s.state.flags)
+                                        .unwrap_or(&self.director.state.flags);
+                                    text::resolve_names(
+                                        text::source_text(n, self.settings.text_mode.primary()),
+                                        self.settings.text_mode.primary() == FontTarget::Japanese,
+                                        flags,
+                                    )
+                                })
+                                .unwrap_or_else(|| "这段旅程，等待你留下记录。".to_owned());
                             f.text(
                                 format!("slot_{slot}_name"),
                                 if snap.is_some() {
@@ -1579,8 +1607,8 @@ impl Ui {
                             );
                             f.text.last_mut().unwrap().font = self.settings.text_mode.primary();
                             let blocks = text::language_blocks(
-                                &node.text,
-                                node.japanese(),
+                                &self.resolve_node_names(&node, &node.text, false),
+                                &self.resolve_node_names(&node, node.japanese(), true),
                                 self.settings.text_mode,
                                 [235., y, 900., row_height - 4.],
                                 20.,
@@ -1619,10 +1647,7 @@ impl Ui {
                             let row_spacing = 400. / OPENING_SHOTS.len().div_ceil(2) as f32;
                             let y = 195. + (i / 2) as f32 * row_spacing;
                             let rect = [x, y, 455., 74.];
-                            let hover = contains(
-                                rect,
-                                (self.cursor.0 - self.menu.offset(false), self.cursor.1),
-                            );
+                            let hover = contains(rect, self.menu.local_point(false, self.cursor));
                             f.rect(rect, [0.19, 0.32, 0.48, if hover { 0.16 } else { 0.07 }]);
                             let scene = self
                                 .engine
@@ -1661,7 +1686,7 @@ impl Ui {
                                     .date
                                     .split('·')
                                     .next()
-                                    .unwrap_or("4月22日")
+                                    .unwrap_or("4月25日")
                                     .trim()
                             ),
                             [280., 245., 850., 80.],
@@ -1706,6 +1731,20 @@ impl Ui {
             for t in &mut f.text {
                 t.rect[0] += offset[0];
                 t.rect[1] += offset[1];
+            }
+        }
+        if self.view == View::Play
+            && !self.menu.closing()
+            && let Some((started, amplitude, period)) = self.director.state.effects.continuous_shake
+        {
+            let phase = self.director.now_ms.saturating_sub(started) as f32 / period.max(1) as f32
+                * std::f32::consts::TAU;
+            let offset = phase.sin() * amplitude as f32;
+            for q in &mut f.quads {
+                q.rect[0] += offset;
+            }
+            for text in &mut f.text {
+                text.rect[0] += offset;
             }
         }
         self.draw_settings_overlay(&mut f);
@@ -1837,6 +1876,43 @@ mod tests {
         let path =
             std::env::temp_dir().join(format!("clannad-direction-{label}-{}", std::process::id()));
         (Ui::new(path.clone()).unwrap(), path)
+    }
+    #[test]
+    fn scripted_voice_continuation_overrides_advance_and_restores_the_user_setting() {
+        let (mut ui, path) = temporary_ui("scripted-voice");
+        ui.view = View::Play;
+        ui.director = Director::parse(
+            r#"{"steps":[
+            {"kind":"voice_scene_policy","action":"push"},
+            {"kind":"voice_scene_policy","action":"preserve"},
+            {"kind":"voice","clip_id":"041400820"},
+            {"kind":"message","node_id":"chapter1.00700"},
+            {"kind":"message","node_id":"chapter1.00810"},
+            {"kind":"voice_scene_policy","action":"pop"},
+            {"kind":"message","node_id":"chapter1.00860"},
+            {"kind":"message","node_id":"chapter1.00920"}
+        ]}"#,
+        )
+        .unwrap();
+        let cues = ui.director.tick(0);
+        ui.apply_cues(cues);
+        for expected in ["chapter1.00810", "chapter1.00860"] {
+            ui.reveal_all = true;
+            ui.perform(Action::Advance);
+            assert_eq!(ui.engine.node().id, expected);
+            assert!(
+                ui.audio
+                    .diagnostics()
+                    .iter()
+                    .any(|t| t.channel == "voice" && t.id == "041400820")
+            );
+        }
+        assert!(!ui.director.state.effects.preserve_scene_voice);
+        ui.reveal_all = true;
+        ui.perform(Action::Advance);
+        assert_eq!(ui.engine.node().id, "chapter1.00920");
+        assert!(ui.audio.diagnostics().iter().all(|t| t.channel != "voice"));
+        std::fs::remove_dir_all(path).unwrap();
     }
     #[test]
     fn nagisa_corridor_lighting_follows_the_scene_and_restores_from_a_save() {
@@ -2009,7 +2085,7 @@ mod tests {
     #[test]
     fn end_save_and_back_keep_the_end_view_and_pause_keeps_the_clock() {
         let (mut ui, path) = temporary_ui("end");
-        let final_node = "misae.10006200".to_owned();
+        let final_node = "misae.10014760".to_owned();
         ui.perform(Action::Jump(final_node));
         ui.perform(Action::Advance);
         let cues = ui.director.tick(10000);

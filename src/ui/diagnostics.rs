@@ -116,6 +116,7 @@ impl Ui {
             MouseButton::Left if self.view == View::Title && !self.title.ready() => {
                 Some(Action::SkipTitle)
             }
+            MouseButton::Left if !self.menu.pointer_ready() => None,
             MouseButton::Left => self
                 .buttons
                 .iter()

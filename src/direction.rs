@@ -90,6 +90,23 @@ pub enum Step {
     HorizontalBeam {
         duration_ms: u64,
     },
+    DiagonalBeam {
+        direction: i32,
+        duration_ms: u64,
+    },
+    TransferStudent {
+        show: bool,
+        text: String,
+        japanese: String,
+        duration_ms: u64,
+    },
+    ContinuousShake {
+        amplitude: u32,
+        period_ms: u64,
+    },
+    VoiceScenePolicy {
+        action: String,
+    },
     SkillMaster {
         text: String,
         text_id: u64,
@@ -167,6 +184,8 @@ pub enum Step {
     },
     Voice {
         clip_id: String,
+        #[serde(default)]
+        source: Option<VoiceSource>,
     },
     Wait {
         duration_ms: u64,
@@ -238,6 +257,11 @@ pub enum Step {
     },
 }
 
+#[derive(Clone, Debug, Deserialize)]
+pub struct VoiceSource {
+    pub file: String,
+}
+
 #[derive(Debug, Deserialize)]
 struct Score {
     steps: Vec<Step>,
@@ -249,6 +273,8 @@ struct Score {
     dated_review_routes: HashMap<String, ReviewRoute>,
     #[serde(default)]
     compatible_revisions: Vec<CompatibleRevision>,
+    #[serde(default)]
+    terminal_messages: Vec<String>,
 }
 #[derive(Debug, Deserialize)]
 struct CompatibleRevision {
@@ -256,6 +282,8 @@ struct CompatibleRevision {
     cursors: Vec<usize>,
     #[serde(default)]
     finished_cursor: Option<usize>,
+    #[serde(default)]
+    finished_cursors: HashMap<String, usize>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -549,6 +577,24 @@ impl Shake {
                 (0., 1., 80),
             ],
             8 => &[(0., 5., 64), (0., 0., 16)],
+            // Gameexe.ini SHAKE.009: the April-24 cupboard crash.
+            9 => &[
+                (120., 160., 80),
+                (-80., -120., 80),
+                (-100., 80., 80),
+                (80., -60., 80),
+                (-60., 40., 80),
+                (40., -30., 80),
+                (20., 20., 80),
+                (-15., -15., 80),
+                (-5., 10., 80),
+                (10., -7., 80),
+                (-2., 5., 80),
+                (7., -3., 80),
+                (2., 2., 80),
+                (-2., -1., 80),
+                (1., 1., 80),
+            ],
             _ => &[],
         };
         if !frames.is_empty() {
@@ -714,12 +760,33 @@ impl Director {
                     ["", "none", "sepia", "negative"].contains(&filter_mode.as_str()),
                     "画面滤镜无效"
                 ),
+                Step::DiagonalBeam {
+                    direction,
+                    duration_ms,
+                } => ensure!(
+                    (-1..=1).contains(direction) && *duration_ms <= 3000,
+                    "光带参数无效"
+                ),
+                Step::TransferStudent { duration_ms, .. } => {
+                    ensure!(*duration_ms <= 10000, "标题时长无效")
+                }
+                Step::ContinuousShake {
+                    amplitude,
+                    period_ms,
+                } => ensure!(
+                    *amplitude <= 100 && (1..=10000).contains(period_ms),
+                    "持续震动参数无效"
+                ),
+                Step::VoiceScenePolicy { action } => ensure!(
+                    ["push", "preserve", "pop"].contains(&action.as_str()),
+                    "语音策略无效"
+                ),
                 Step::Choice { options, .. } => {
                     ensure!((2..=6).contains(&options.len()), "选择项数量无效")
                 }
                 Step::Shake { pattern } => {
                     ensure!(
-                        [0, 1, 2, 3, 4, 5, 6, 7, 8, 13].contains(pattern),
+                        [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13].contains(pattern),
                         "震动模式未绑定"
                     )
                 }
@@ -798,7 +865,8 @@ impl Director {
                 } => {
                     ensure!(
                         [
-                            "0414", "0415", "0416", "0417", "0418", "0419", "0420", "0421", "0422"
+                            "0414", "0415", "0416", "0417", "0418", "0419", "0420", "0421", "0422",
+                            "0423", "0424", "0425"
                         ]
                         .contains(&id.as_str())
                             && crate::assets::art(illustration).is_some(),
@@ -884,6 +952,8 @@ impl Director {
                     self.show_window(true);
                     self.state.effects.message_clear = false;
                     self.state.effects.message_instant = !wait_for_input;
+                    self.state.effects.message_voice = self.state.effects.pending_voice.take();
+                    self.state.effects.message_voice_bound = true;
                     self.state.message = Some(node_id.clone());
                     self.state.message_started_ms = self.now_ms;
                     if wait_for_input || self.seek_target.as_ref() == Some(&node_id) {
@@ -1045,8 +1115,13 @@ impl Director {
                         botan.started_ms = self.now_ms;
                     }
                 }
-                Step::Voice { clip_id } => {
+                Step::Voice { clip_id, source } => {
                     self.state.effects.voice_started_ms = self.now_ms;
+                    // seen9071's hit vocalization is an effect, rather than
+                    // the next narrative message's recorded dialogue voice.
+                    if source.as_ref().is_none_or(|s| s.file != "seen9071.ss") {
+                        self.state.effects.pending_voice = Some(clip_id.clone());
+                    }
                     cues.push(Cue::Voice(clip_id));
                 }
                 Step::CalendarStart {
@@ -1055,6 +1130,13 @@ impl Director {
                     illustration,
                     date_resource,
                 } => {
+                    // Route-specific files can jump directly to their next
+                    // day's calendar without passing a main-script Chapter.
+                    let day: usize = id[2..].parse().expect("validated calendar date");
+                    let numerals = [
+                        "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二",
+                    ];
+                    self.state.date = format!("4月{day}日 · 第{}章", numerals[day - 14]);
                     self.show_window(false);
                     self.state.window.duration_ms = 0;
                     self.state.transition = None;
@@ -1197,6 +1279,47 @@ impl Director {
                 Step::ScreenNegative => self.state.filter_mode = "negative".into(),
                 Step::HorizontalBeam { duration_ms } => {
                     self.state.effects.horizontal_beam = Some((self.now_ms, duration_ms));
+                }
+                Step::DiagonalBeam {
+                    direction,
+                    duration_ms,
+                } => {
+                    self.state.effects.diagonal_beam = Some((self.now_ms, duration_ms, direction));
+                }
+                Step::TransferStudent {
+                    show,
+                    text,
+                    japanese,
+                    duration_ms,
+                } => {
+                    self.state.effects.transfer_student =
+                        show.then_some(effects::TransferStudent {
+                            text,
+                            japanese,
+                            started_ms: self.now_ms,
+                            duration_ms,
+                        });
+                }
+                Step::ContinuousShake {
+                    amplitude,
+                    period_ms,
+                } => {
+                    self.state.effects.continuous_shake =
+                        (amplitude > 0).then_some((self.now_ms, amplitude, period_ms));
+                }
+                Step::VoiceScenePolicy { action } => {
+                    let effects = &mut self.state.effects;
+                    match action.as_str() {
+                        "push" => effects
+                            .voice_scene_policy_stack
+                            .push(effects.preserve_scene_voice),
+                        "preserve" => effects.preserve_scene_voice = true,
+                        "pop" => {
+                            effects.preserve_scene_voice =
+                                effects.voice_scene_policy_stack.pop().unwrap_or(false)
+                        }
+                        _ => unreachable!("validated voice policy"),
+                    }
                 }
                 Step::SkillMaster {
                     text,
@@ -1531,7 +1654,19 @@ impl Director {
                 .iter()
                 .find(|r| r.fingerprint == saved.fingerprint)
                 .context("存档的演出时间轴版本不同")?;
-            saved.cursor = if saved.gate == Gate::Finished && revision.finished_cursor.is_some() {
+            saved.cursor = if saved.gate == Gate::Finished
+                && saved
+                    .state
+                    .message
+                    .as_ref()
+                    .is_some_and(|id| self.score.terminal_messages.contains(id))
+            {
+                self.score.steps.len()
+            } else if saved.gate == Gate::Finished
+                && let Some(cursor) = saved.state.message.as_ref().and_then(|id| revision.finished_cursors.get(id))
+            {
+                *cursor
+            } else if saved.gate == Gate::Finished && revision.finished_cursor.is_some() {
                 revision.finished_cursor.unwrap()
             } else {
                 *revision
@@ -1700,7 +1835,7 @@ impl Director {
                 .state
                 .shake
                 .as_ref()
-                .is_none_or(|s| [1, 2, 3, 4, 5, 6, 7, 8, 13].contains(&s.pattern)
+                .is_none_or(|s| [1, 2, 3, 4, 5, 6, 7, 8, 9, 13].contains(&s.pattern)
                     && s.started_ms <= saved.now_ms),
             "震动状态无效"
         );
@@ -1735,6 +1870,33 @@ impl Director {
                         && track.fade_to.is_finite()
                         && (0. ..=1.).contains(&track.fade_to)),
             "环境声音状态无效"
+        );
+        ensure!(
+            saved
+                .state
+                .effects
+                .diagonal_beam
+                .is_none_or(|(start, duration, direction)| start <= saved.now_ms
+                    && duration <= 3000
+                    && (-1..=1).contains(&direction))
+                && saved
+                    .state
+                    .effects
+                    .continuous_shake
+                    .is_none_or(|(start, amplitude, period)| start <= saved.now_ms
+                        && amplitude <= 100
+                        && (1..=10000).contains(&period))
+                && saved
+                    .state
+                    .effects
+                    .transfer_student
+                    .as_ref()
+                    .is_none_or(|title| title.started_ms <= saved.now_ms
+                        && title.duration_ms <= 10000
+                        && title.text.len() <= 512
+                        && title.japanese.len() <= 512)
+                && saved.state.effects.voice_scene_policy_stack.len() <= 8,
+            "章节演出状态无效"
         );
         ensure!(
             saved
@@ -2112,7 +2274,7 @@ mod tests {
     }
 
     #[test]
-    fn chapter_control_flow_covers_nine_days_and_all_exported_paths() {
+    fn chapter_control_flow_covers_twelve_days_and_all_exported_paths() {
         use std::collections::{BTreeMap, HashSet};
         let base = Director::embedded().unwrap();
         let story =
@@ -2145,40 +2307,48 @@ mod tests {
                     Gate::Message => d.advance(),
                     Gate::Time { until_ms, .. } => d.tick(until_ms - d.now_ms),
                     Gate::Choice => {
-                        let fallback = usize::from(
-                            d.choice_options().first().is_some_and(|o| o.text == "重来"),
-                        );
+                        // Mastered Fuko skills deliberately return to this
+                        // menu. Finish a witness by training another skill.
+                        let fallback = d
+                            .choice_options()
+                            .iter()
+                            .position(|o| {
+                                o.level_variable
+                                    .as_ref()
+                                    .is_some_and(|v| *d.state.flags.get(v).unwrap_or(&0) < 2)
+                            })
+                            .unwrap_or_else(|| {
+                                usize::from(
+                                    d.choice_options().first().is_some_and(|o| o.text == "重来"),
+                                )
+                            });
                         d.choose(choices.next().unwrap_or(fallback)).unwrap()
                     }
                     Gate::Ready => d.pump(),
                     Gate::Finished => break,
                 };
             }
-            assert_eq!(d.gate, Gate::Finished);
-            let misae = d
-                .state
-                .message
-                .as_deref()
-                .is_some_and(|id| id.starts_with("misae."));
+            assert_eq!(
+                d.gate,
+                Gate::Finished,
+                "Unfinished witness: {route:?}; last={:?}",
+                d.state.message
+            );
+            let last = d.state.message.as_ref().unwrap();
             assert!(
-                d.state
-                    .date
-                    .contains(if misae { "4月21日" } else { "4月22日" })
+                base.score.terminal_messages.contains(last),
+                "Unexpected ending: {last}"
             );
-            assert_eq!(
-                d.state.flags.get("@日付曜日"),
-                Some(&(if misae { 1 } else { 2 }))
+            let day = *d.state.flags.get("@日付日").unwrap();
+            assert!(
+                [23, 25].contains(&day),
+                "Unexpected ending date: {day}: {last}"
             );
-            assert_eq!(
-                d.state.flags.get("@日付表示"),
-                Some(
-                    &(if !misae && d.state.flags.get("@ヒトデ持って帰った") == Some(&1) {
-                        0
-                    } else {
-                        1
-                    })
-                )
-            );
+            assert!(d.state.date.starts_with(&format!("4月{day}日")));
+            assert_eq!(d.state.flags.get("@日付曜日"), Some(&((day - 14) % 7 + 1)));
+            if last.starts_with("school-ending.") {
+                assert_eq!(d.state.flags.get("@日付表示"), Some(&0));
+            }
             assert_eq!(
                 d.state.flags.get("@オリジナルラップを歌った"),
                 if route.choices.first().copied().unwrap_or(0) == 0 {
@@ -2318,7 +2488,14 @@ mod tests {
         let base = Director::embedded().unwrap();
         let mut d = base.clone();
         let ids: Vec<_> = d.score.review_routes.keys().cloned().collect();
-        assert_eq!(ids.len(), 17759);
+        assert_eq!(
+            ids.len(),
+            base.score
+                .steps
+                .iter()
+                .filter(|s| matches!(s, Step::Message { .. }))
+                .count()
+        );
         for id in ids {
             d.seek(&id).unwrap();
             assert_eq!(d.state.message.as_deref(), Some(id.as_str()));

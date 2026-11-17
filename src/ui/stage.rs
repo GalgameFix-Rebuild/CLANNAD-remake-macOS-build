@@ -153,7 +153,12 @@ pub(super) fn draw(
     }
 }
 
-pub(super) fn overlays(f: &mut Frame, effects: &clannad_remake::direction::StageEffects, now: u64) {
+pub(super) fn overlays(
+    f: &mut Frame,
+    effects: &clannad_remake::direction::StageEffects,
+    now: u64,
+    japanese: bool,
+) {
     if let Some(title) = &effects.fantasy_title {
         let alpha = title.background_started_ms.map_or(0., |start| {
             ((now.saturating_sub(start)) as f32 / 1000.).min(1.)
@@ -180,6 +185,7 @@ pub(super) fn overlays(f: &mut Frame, effects: &clannad_remake::direction::Stage
                 2 => "II",
                 3 => "III",
                 4 => "IV",
+                5 => "V",
                 _ => "",
             },
             [1140., 610., 100., 65.],
@@ -258,5 +264,64 @@ pub(super) fn overlays(f: &mut Frame, effects: &clannad_remake::direction::Stage
             f.rect([x, 196., 1280., 22.], [0.75, 0.9, 1., (1. - t) * 0.9]);
             f.rect([x, 204., 1280., 4.], [1., 1., 1., 1. - t]);
         }
+    }
+    if let Some((started, duration, direction)) = effects.diagonal_beam {
+        let elapsed = now.saturating_sub(started);
+        if elapsed < duration {
+            let t = elapsed as f32 / duration.max(1) as f32;
+            for side in [-1, 1] {
+                if direction != 0 && side != direction {
+                    continue;
+                }
+                f.rect(
+                    [-640. + t * 1920., 350. - t * 260., 1600., 10.],
+                    [0.85, 0.94, 1., 1. - t],
+                );
+                if let Some(q) = f.quads.last_mut() {
+                    q.rotation = side as f32 * -0.38;
+                    q.pivot = [640., 360.];
+                }
+            }
+        }
+    }
+    if let Some(title) = &effects.transfer_student {
+        let t = now.saturating_sub(title.started_ms).min(title.duration_ms) as f32
+            / title.duration_ms.max(1) as f32;
+        let alpha = (255. * (t * 45.).min(1.)) as u8;
+        let x = 350. + (1. - t) * 160.;
+        f.game_text(
+            "transfer.title",
+            if japanese {
+                &title.japanese
+            } else {
+                &title.text
+            },
+            [x, 530., 560., 55.],
+            30.,
+            [245, 247, 255, alpha],
+        );
+        f.text.last_mut().unwrap().font = if japanese {
+            FontTarget::Japanese
+        } else {
+            FontTarget::Game
+        };
+        f.text.last_mut().unwrap().style.outline = Some(([24, 36, 52, alpha], 1.2));
+        f.game_text(
+            "transfer.name",
+            if japanese {
+                "春原陽平"
+            } else {
+                "春原阳平"
+            },
+            [x + 130., 580., 700., 100.],
+            64.,
+            [245, 247, 255, alpha],
+        );
+        f.text.last_mut().unwrap().font = if japanese {
+            FontTarget::Japanese
+        } else {
+            FontTarget::Game
+        };
+        f.text.last_mut().unwrap().style.outline = Some(([24, 36, 52, alpha], 1.2));
     }
 }

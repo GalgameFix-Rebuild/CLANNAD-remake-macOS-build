@@ -27,6 +27,36 @@ mod tests {
         (Ui::new(path.clone()).unwrap(), path)
     }
     #[test]
+    fn space_and_h_toggle_dialogue_without_revealing_or_advancing() {
+        let (mut ui, path) = super::super::tests::temporary_ui("space-hide");
+        ui.perform(Action::Jump("hill.question".into()));
+        ui.director.tick(500); // Let the dialogue window finish opening.
+        ui.reveal_all = false;
+        let before = ui.director.snapshot();
+        let node = ui.engine.node().id.clone();
+        for (key, hidden) in [
+            (Key::Named(NamedKey::Space), true),
+            (Key::Character("H".into()), false),
+            (Key::Character("h".into()), true),
+            (Key::Named(NamedKey::Space), false),
+        ] {
+            assert!(ui.menu_key(&key).is_some());
+            assert_eq!(ui.hidden, hidden);
+            assert_eq!(ui.director.snapshot(), before);
+            assert_eq!(ui.engine.node().id, node);
+            assert!(!ui.reveal_all);
+            assert_eq!(
+                ui.frame().text.iter().any(|t| t.id.starts_with("dialogue")),
+                !hidden
+            );
+        }
+        ui.perform(Action::Open(View::Pause));
+        ui.menu_key(&Key::Named(NamedKey::Space));
+        assert_eq!(ui.view, View::Play);
+        assert!(!ui.hidden);
+        std::fs::remove_dir_all(path).ok();
+    }
+    #[test]
     fn intro_skip_never_starts_story_and_selection_waits_for_departure() {
         let (mut ui, _) = ui("intro");
         let before = ui.director.snapshot();
@@ -219,6 +249,13 @@ impl Ui {
     pub fn menu_key(&mut self, key: &Key) -> Option<Signal> {
         if let Some(signal) = self.pause_key(key) {
             return Some(signal);
+        }
+        if self.view == View::Play
+            && (matches!(key, Key::Named(NamedKey::Space))
+                || matches!(key, Key::Character(k) if k.eq_ignore_ascii_case("h")))
+        {
+            self.hidden = !self.hidden;
+            return Some(Signal::None);
         }
         if self.view == View::Play && !self.director.choice_options().is_empty() {
             return self.choice_key(key);

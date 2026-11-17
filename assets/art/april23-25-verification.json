@@ -1,0 +1,2610 @@
+{
+  "date": "2026-11-17",
+  "scope": "补全前的4月23日至25日制作与验收留档；随后美佐枝22—25日缺口已修复，当前结果见 misae-april22-25-verification.json。",
+  "counts": {
+    "messages": 29546,
+    "events": 59532,
+    "choices": 179,
+    "options": 396,
+    "new_messages": 11787,
+    "new_images": 80,
+    "new_voice_files": 5296,
+    "new_music": 2,
+    "all_checkpoints": 1655,
+    "day23_checkpoints": 155,
+    "day24_checkpoints": 168,
+    "day25_checkpoints": 175
+  },
+  "tests": {
+    "python": 65,
+    "rust": 117,
+    "native_checkpoints": {
+      "new_art": 80,
+      "day23": 155,
+      "day24": 168,
+      "day25": 175,
+      "legacy": 6,
+      "playback_snapshots": 4
+    },
+    "choice_and_calendar_save_restore": true,
+    "old_april22_save_continues_to23": true,
+    "april25_full_1000_line_history_save_round_trip": true,
+    "smoke": true,
+    "adapter": "NVIDIA GeForce GTX 960M",
+    "platform": "Linux X11",
+    "caption_focused_rust": 1,
+    "final_caption_native_incremental": 2,
+    "final_caption_outline_verified": true
+  },
+  "exploration": {
+    "explorer_backend": "rust",
+    "explorer_batches": 2,
+    "initial_flag_fixtures": 14,
+    "explored_states": 527806497,
+    "executed_events": 8404084887,
+    "maximum_choices_per_path": 78,
+    "all_messages_reachable": true
+  },
+  "timeline": {
+    "scene_anchors": 811,
+    "scene_points": 1502,
+    "choices": 179,
+    "links": 2260,
+    "menu_only_links": 6,
+    "stable_menu_identifiers": true
+  },
+  "source_assets": {
+    "generated_png_bytes_retained": true,
+    "all_generation_reference_hashes_checked": true,
+    "audio_output_hashes_checked": 12087,
+    "chapter_images": 576,
+    "lighting_variants": 6
+  },
+  "artwork_and_game_review": {
+    "assets": [
+      {
+        "resource": "BG001N1",
+        "sha256": "ec733d059cc7c8e18b5cf27daaae7c104d7fa3aa0edc513a3822e612b2dcb040",
+        "reference": "reference/original/images/BG001N1/BG001N1.png",
+        "actual_characters": [],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.64490",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.64490-art.png",
+            "screenshot_sha256": "169c820fe69fdec2aed4ae036abd9bd7ff6206861401548fea7c1ffbec0e963a",
+            "binding": "render base resource=BG001N1 scene=Chapter cg=none asset=assets/art/april23-25/BG001N1.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.64490",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.64490.png",
+            "screenshot_sha256": "85435e9a66024b48adf8d346a41dd4a1a26a2651ffc1a28981f8dd9df507836b",
+            "binding": "render base resource=BG001N1 scene=Chapter cg=none asset=assets/art/april23-25/BG001N1.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          }
+        ],
+        "variant": "Small Japanese bakery storefront at NIGHT. Blue striped awning, open brightly lit glass sliding door on the right, bread shelves and hanging signs, empty cool blue pavement, warm shop light. No sunset.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "核对时间、天气、建筑透视与故事物件；场景中的匿名学生按原背景用途保留，没有将其认作具名角色。"
+        ]
+      },
+      {
+        "resource": "BG024Y",
+        "sha256": "7f97f78b40a04ef6da505ffdb7414a5b9ff8a705f1c7e095756e0244fb8e6cb3",
+        "reference": "reference/original/images/BG024Y/BG024Y.png",
+        "actual_characters": [],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.nagisa.18047160",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.nagisa.18047160-art.png",
+            "screenshot_sha256": "89c7c7a66f1fe9df12543fccd8275bd8258f9adbf4a127c3b6e7c6fedfeab1d0",
+            "binding": "render base resource=BG024Y scene=Chapter cg=none asset=assets/art/april23-25/BG024Y.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02031820",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.ryou.02031820.png",
+            "screenshot_sha256": "44b4540be80d83799cb1058053a9bd11714ffb719e61aec62a48f687b64effa5",
+            "binding": "render base resource=BG024Y scene=Chapter cg=none asset=assets/art/april23-25/BG024Y.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.nagisa.18047160",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.nagisa.18047160.png",
+            "screenshot_sha256": "d9a4eac21c91ae4020c3c8b6b2c569c6610e337914257433eda2cbc23e56fd96",
+            "binding": "render base resource=BG024Y scene=Chapter cg=none asset=assets/art/april23-25/BG024Y.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.nagisa.18047660",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.nagisa.18047660.png",
+            "screenshot_sha256": "0eed322a96b0e47eb21c9cf1cf3fe1cf2488ea4f1f24cedac32e8a85bca68bfb",
+            "binding": "render base resource=BG024Y scene=Chapter cg=none asset=assets/art/april23-25/BG024Y.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02032120",
+            "screenshot": "artifacts/april23-25/native-regression/saved-scenes/fortune-shake-save-art.png",
+            "screenshot_sha256": "aab957875450a9455e0f625dc12c295ee30ab6a7cbd21ea9ac9e31d93b5d1b5f",
+            "binding": "render base resource=BG024Y scene=Chapter cg=none asset=assets/art/april23-25/BG024Y.png",
+            "diagnostics_file": "artifacts/april23-25/native-regression/checkpoints.json"
+          }
+        ],
+        "variant": "School courtyard at sunset with large leafy tree on right, bush island, school facade behind, path in foreground. No people.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "核对时间、天气、建筑透视与故事物件；场景中的匿名学生按原背景用途保留，没有将其认作具名角色。"
+        ]
+      },
+      {
+        "resource": "BG029A",
+        "sha256": "186315f8fe86d9e2fec326ab4abdbc197dcba8df837fbfa06f4a7cb90b6f04e4",
+        "reference": "reference/original/images/BG029A/BG029A.png",
+        "actual_characters": [],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.62550",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.62550-art.png",
+            "screenshot_sha256": "fda84920ec9710a116add1a874adedfe35eaeb6b601e8e9545fe66ef4088bb38",
+            "binding": "render base resource=BG029A scene=Chapter cg=none asset=assets/art/april23-25/BG029A.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.62550",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.62550.png",
+            "screenshot_sha256": "a9804bcbfe6b815eccea6383c88211f4e0445cfb2c99401b8cc4bf17c3e111f9",
+            "binding": "render base resource=BG029A scene=Chapter cg=none asset=assets/art/april23-25/BG029A.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.62990",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.62990.png",
+            "screenshot_sha256": "6769715b8ed7bfb4210eb9179ccd56db2cde47d2ef1d0176a2ea291650dc1455",
+            "binding": "render base resource=BG029A scene=Chapter cg=none asset=assets/art/april23-25/BG029A.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.62630",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.62630.png",
+            "screenshot_sha256": "6554377c0d79adfc49dbefd1937417327db9eae7b21b9544e62db4a239b476b8",
+            "binding": "render base resource=BG029A scene=Chapter cg=none asset=assets/art/april23-25/BG029A.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          }
+        ],
+        "variant": "School gymnasium during daytime basketball practice. Polished wooden court, pale green steel roof trusses, basketball hoops, distant students in red and blue athletic uniforms, foreground right older gray-haired man in maroon sportswear viewed from behind. Preserve these anonymous figures and their positions.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "核对时间、天气、建筑透视与故事物件；场景中的匿名学生按原背景用途保留，没有将其认作具名角色。"
+        ]
+      },
+      {
+        "resource": "BG030AY",
+        "sha256": "2351d3707ba5560d5a9ddecc8f99ea39c5529e98a10fcd3f8b473b055ecae4d8",
+        "reference": "reference/original/images/BG030AY/BG030AY.png",
+        "actual_characters": [],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.yukine.08013080",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.yukine.08013080-art.png",
+            "screenshot_sha256": "5ed77c24c940cb6a2f1adc35907ed68ecbcbac3d56df459cbb3b99e67331aa5a",
+            "binding": "render base resource=BG030AY scene=Chapter cg=none asset=assets/art/april23-25/BG030AY.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.yukine.08013080",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.yukine.08013080.png",
+            "screenshot_sha256": "405897b709d5a8c070f443b71f97ec8a14900ab635ae412426d87bc7e58f9e5d",
+            "binding": "render base resource=BG030AY scene=Chapter cg=none asset=assets/art/april23-25/BG030AY.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.yukine.08015610",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.yukine.08015610.png",
+            "screenshot_sha256": "d01a0bafa9afa24e708e778e0658bfb11bfb8f187f5ecc2d3c8dc6553620b45f",
+            "binding": "render base resource=BG030AY scene=Chapter cg=none asset=assets/art/april23-25/BG030AY.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.yukine.08016170",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.yukine.08016170.png",
+            "screenshot_sha256": "74e700260030cb116312e8d3cb2cee1a55439fefed5d9ee14880b4794c35b0cd",
+            "binding": "render base resource=BG030AY scene=Chapter cg=none asset=assets/art/april23-25/BG030AY.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.yukine.08017450",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.yukine.08017450.png",
+            "screenshot_sha256": "60aa0c6a25e5cce3a86044ea98c1f2e0be31e224711a39932f4009dfcd2f1072",
+            "binding": "render base resource=BG030AY scene=Chapter cg=none asset=assets/art/april23-25/BG030AY.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          }
+        ],
+        "variant": "School dirt sports ground at sunset with distant sports club students playing baseball, school building and trees behind, long shadows on orange soil.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "核对时间、天气、建筑透视与故事物件；场景中的匿名学生按原背景用途保留，没有将其认作具名角色。"
+        ]
+      },
+      {
+        "resource": "BG030Y",
+        "sha256": "a179c0cf4508a9a274039c6a643a1e9b765904f2310e777d86f9055b1cd51c67",
+        "reference": "reference/original/images/BG030Y/BG030Y.png",
+        "actual_characters": [],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.yukine.08019180",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.yukine.08019180-art.png",
+            "screenshot_sha256": "eed13579ee9d0dead3e254bd1f19f6329f6fc60b7cdbd2ff7a7842f9e9155b37",
+            "binding": "render base resource=BG030Y scene=Chapter cg=none asset=assets/art/april23-25/BG030Y.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.nagisa.18055310",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.nagisa.18055310.png",
+            "screenshot_sha256": "dd3041b6e222f842de9f0c42105075734f6b157ad83c7ecaec3e49860d354104",
+            "binding": "render base resource=BG030Y scene=Chapter cg=none asset=assets/art/april23-25/BG030Y.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.yukine.08019180",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.yukine.08019180.png",
+            "screenshot_sha256": "9184c5dabd41b869ac31431467dfe6998ae09cc4b26c4854f3e1b79187730d11",
+            "binding": "render base resource=BG030Y scene=Chapter cg=none asset=assets/art/april23-25/BG030Y.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.yukine.08020260",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.yukine.08020260.png",
+            "screenshot_sha256": "4bed16f5e56bb3305f1efebc08fa4b12255110eecaad86f329054fdbe2d04581",
+            "binding": "render base resource=BG030Y scene=Chapter cg=none asset=assets/art/april23-25/BG030Y.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          }
+        ],
+        "variant": "Same empty school dirt sports ground at sunset, school facade and green trees in background, long shadows. NO people.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "核对时间、天气、建筑透视与故事物件；场景中的匿名学生按原背景用途保留，没有将其认作具名角色。"
+        ]
+      },
+      {
+        "resource": "BG045Y",
+        "sha256": "0991378f287374e7fb77b0dc511c9b83494b9eec6e08f9e52c318386c97528ff",
+        "reference": "reference/original/images/BG045Y/BG045Y.png",
+        "actual_characters": [],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.56800",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.56800-art.png",
+            "screenshot_sha256": "4a2e62789a4dc8ed9a484caff695473b00c005eff238dbeea517ad2b0dcc90a4",
+            "binding": "render base resource=BG045Y scene=Chapter cg=none asset=assets/art/april23-25/BG045Y.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.56800",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.56800.png",
+            "screenshot_sha256": "7cc52002f5d7692f26e3db2fccb574c4b3e247a40891d7069f62a5033f3f750c",
+            "binding": "render base resource=BG045Y scene=Chapter cg=none asset=assets/art/april23-25/BG045Y.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          }
+        ],
+        "variant": "Empty student dorm corridor at sunset, wooden reddish floor, cream walls and dark red doors, noticeboards at right, ceiling lights receding in deep perspective. No people.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "核对时间、天气、建筑透视与故事物件；场景中的匿名学生按原背景用途保留，没有将其认作具名角色。"
+        ]
+      },
+      {
+        "resource": "BG057E",
+        "sha256": "457b3d660301f76647e210960dd39cde95e2f7391853bc8444045de4526893d0",
+        "reference": "reference/original/images/BG057E/BG057E.png",
+        "actual_characters": [],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.ryou.02025930",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.ryou.02025930-art.png",
+            "screenshot_sha256": "eadeb96cf08dadb7959cbd6d798daa3c39aeafc409952875b113ed84bfad8b39",
+            "binding": "render base resource=BG057E scene=Chapter cg=none asset=assets/art/april23-25/BG057E.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.ryou.02029020",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.ryou.02029020-art.png",
+            "screenshot_sha256": "653a08872b6cfa22115733816b1469a1030dd3673d4e33a590bd579bb526edaf",
+            "binding": "render base resource=BG057E scene=Chapter cg=none asset=assets/art/april23-25/BG057E.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.ryou.02028980",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.ryou.02028980-art.png",
+            "screenshot_sha256": "b507189244add01201f623bc8f3b92a84e2e8eace29235151180aa453fd074fa",
+            "binding": "render base resource=BG057E scene=Chapter cg=none asset=assets/art/april23-25/BG057E.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.ryou.02026340",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.ryou.02026340-art.png",
+            "screenshot_sha256": "ba86d201f7fb7e1d6a5941afb0d91c0da37427ca40c43a67ef42511b2e959ea1",
+            "binding": "render base resource=BG057E scene=Chapter cg=none asset=assets/art/april23-25/BG057E.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.ryou.02025930",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.ryou.02025930.png",
+            "screenshot_sha256": "23a22d9f50a49fc084468ff9585b39429d761d01b6f22ce151048af285dccadf",
+            "binding": "render base resource=BG057E scene=Chapter cg=none asset=assets/art/april23-25/BG057E.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.ryou.02026500",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.ryou.02026500.png",
+            "screenshot_sha256": "1c1e86d2ec3b8cb8098e8145e122ec8e8f229e0e8c8268e7da7ce50d3004a660",
+            "binding": "render base resource=BG057E scene=Chapter cg=none asset=assets/art/april23-25/BG057E.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.ryou.02029360",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.ryou.02029360.png",
+            "screenshot_sha256": "3fa180c7cb023d49c9b91dc346d93b1a8115ea7583adedd26c97ea78a2f35528",
+            "binding": "render base resource=BG057E scene=Chapter cg=none asset=assets/art/april23-25/BG057E.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.ryou.02029410",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.ryou.02029410.png",
+            "screenshot_sha256": "88c33a477b83fc60ee87657f986d9c1ddcabaa66386a923151a22618edbf0b50",
+            "binding": "render base resource=BG057E scene=Chapter cg=none asset=assets/art/april23-25/BG057E.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.ryou.02029520",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.ryou.02029520.png",
+            "screenshot_sha256": "d049ceb9958138305cb691fb49026bab9c590ac62558f6b16e12a103233c5da7",
+            "binding": "render base resource=BG057E scene=Chapter cg=none asset=assets/art/april23-25/BG057E.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          }
+        ],
+        "variant": "Leafy school courtyard in daytime, school facade at left, massive tree and raised shrub island right, several anonymous uniformed students sitting on benches and walking. Keep their original positions; no named protagonists.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "核对时间、天气、建筑透视与故事物件；场景中的匿名学生按原背景用途保留，没有将其认作具名角色。"
+        ]
+      },
+      {
+        "resource": "BG057Y",
+        "sha256": "75a49d529b63704cca35ef1edf3bb2daedbb73bc19e78c99b53ad0329ab374c7",
+        "reference": "reference/original/images/BG057Y/BG057Y.png",
+        "actual_characters": [],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.yukine.08017800",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.yukine.08017800-art.png",
+            "screenshot_sha256": "8f04cb1f211beef09f9cac6d7a2fc24c3c2d8b6bba549a85cfccd267006dd3e4",
+            "binding": "render base resource=BG057Y scene=Chapter cg=none asset=assets/art/april23-25/BG057Y.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.yukine.08017800",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.yukine.08017800.png",
+            "screenshot_sha256": "34d2ab78dd65e1706862408d063b1786057a55e7021ee863aa76bdd8e8b78fbe",
+            "binding": "render base resource=BG057Y scene=Chapter cg=none asset=assets/art/april23-25/BG057Y.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          }
+        ],
+        "variant": "Empty school courtyard in strong low sunset sunlight through large leafy tree canopy, broad trunk at right, landscaped rock island, path and school windows left. No people.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "核对时间、天气、建筑透视与故事物件；场景中的匿名学生按原背景用途保留，没有将其认作具名角色。"
+        ]
+      },
+      {
+        "resource": "BG084",
+        "sha256": "e36cefa5eb62d36e7f19231f85fae4b0b97c9a2f29dd6f890ac6a734f263f704",
+        "reference": "reference/original/images/BG084/BG084.png",
+        "actual_characters": [],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.ryou.02031810",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.ryou.02031810-art.png",
+            "screenshot_sha256": "2315ccda239b39cf1fadb78ca2210d7ae71a50a1c7808ac3a0b93298ec457c94",
+            "binding": "render base resource=BG084 scene=Chapter cg=none asset=assets/art/april23-25/BG084.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02031810",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.ryou.02031810.png",
+            "screenshot_sha256": "edc59f084f2760f3f2a913f0a09fa4680b6f5ae4733699d00c527a7a30f38800",
+            "binding": "render base resource=BG084 scene=Chapter cg=none asset=assets/art/april23-25/BG084.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          }
+        ],
+        "variant": "Cloudy sunset sky only, glowing orange low horizon, purple gray clouds sweeping diagonally above. No ground, buildings or people.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "核对时间、天气、建筑透视与故事物件；场景中的匿名学生按原背景用途保留，没有将其认作具名角色。"
+        ]
+      },
+      {
+        "resource": "CGAK11H",
+        "sha256": "d65ec8ddac60aa46c86401610cde571b762fd220e68b60c625f937afeca1ff84",
+        "reference": "reference/original/images/cgak11h/cgak11h.png",
+        "actual_characters": [
+          "Akio Furukawa"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.63820",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.63820-art.png",
+            "screenshot_sha256": "be352b4b184856068bb7486e288e1119c8dea3ab2fe67457b4cdddd25fc6abc8",
+            "binding": "portrait layer=0 resource=CGAK11H asset=assets/art/april23-25/CGAK11H.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "open mouth shout",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGAK13H",
+        "sha256": "f5302b3161f029812585f0dde7defd8178fe418205c4ba110c8a45e388e024a4",
+        "reference": "reference/original/images/cgak13h/cgak13h.png",
+        "actual_characters": [
+          "Akio Furukawa"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.yukine.08015000",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.yukine.08015000-art.png",
+            "screenshot_sha256": "dd42cdebac907662ea78cd519de98f7a6e7cb9b31b2b1f7fcb1c7aaaf28c2519",
+            "binding": "portrait layer=0 resource=CGAK13H asset=assets/art/april23-25/CGAK13H.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "closed mouth slight confident smirk",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGAK14H",
+        "sha256": "68e6ae5551e263088c242a2696a873021b2379d48e4e4ea31d063211dd1b5903",
+        "reference": "reference/original/images/cgak14h/cgak14h.png",
+        "actual_characters": [
+          "Akio Furukawa"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.yukine.08014760",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.yukine.08014760-art.png",
+            "screenshot_sha256": "4dad42e321386ff830dea4a6d41b37c1338eca3ef333f53b95dad2aa87395023",
+            "binding": "portrait layer=0 resource=CGAK14H asset=assets/art/april23-25/CGAK14H.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "closed mouth stern expression",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGAK19H",
+        "sha256": "d5cc3626a4a9a17fd8927cd52fda2ddd8b556a8956ab169343054d7f5f38fb22",
+        "reference": "reference/original/images/cgak19h/cgak19h.png",
+        "actual_characters": [
+          "Akio Furukawa"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.64070",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.64070-art.png",
+            "screenshot_sha256": "86982bc9accfd7aa57e11f86ea91d15e690fdea2277ea568d35a65a6eadd029a",
+            "binding": "portrait layer=0 resource=CGAK19H asset=assets/art/april23-25/CGAK19H.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "teeth visible tense grimace",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGAK20H",
+        "sha256": "179406d78c08309e70191d7a3ad697145ef002769547b0b8823705afd4b7e33a",
+        "reference": "reference/original/images/cgak20h/cgak20h.png",
+        "actual_characters": [
+          "Akio Furukawa"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.64200",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.64200-art.png",
+            "screenshot_sha256": "847d0f95203772f0c4cc0bac7b63683bf5b7d247791952cd75546632efb87ba6",
+            "binding": "portrait layer=0 resource=CGAK20H asset=assets/art/april23-25/CGAK20H.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "level mouth neutral",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGAK22H",
+        "sha256": "8ded75d2e69934000f339699f741168e3bdb01220fbe62cd3c077be59c2db835",
+        "reference": "reference/original/images/cgak22h/cgak22h.png",
+        "actual_characters": [
+          "Akio Furukawa"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.63130",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.63130-art.png",
+            "screenshot_sha256": "493598793eedd9dc0a951405f745c8061d968fa8d32b65d7c2332b08f1369312",
+            "binding": "portrait layer=0 resource=CGAK22H asset=assets/art/april23-25/CGAK22H.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "blushing uneasy small mouth",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGAK23H",
+        "sha256": "0f57dd0c0fdab5cb3b01cf959e35b10852b9edc397354932776b010dac00d87b",
+        "reference": "reference/original/images/cgak23h/cgak23h.png",
+        "actual_characters": [
+          "Akio Furukawa"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.yukine.08015330",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.yukine.08015330-art.png",
+            "screenshot_sha256": "a7eb978cfaa4bf7ba2944d5c94a65851a76c9829febf5e19555a4afbbcae85b4",
+            "binding": "portrait layer=0 resource=CGAK23H asset=assets/art/april23-25/CGAK23H.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "small open speaking mouth",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGAK24H",
+        "sha256": "86167f36bd66b9a59448b04412a38a27cf3728ec7133d2b01ee9ef526992fd3c",
+        "reference": "reference/original/images/cgak24h/cgak24h.png",
+        "actual_characters": [
+          "Akio Furukawa"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.yukine.08015140",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.yukine.08015140-art.png",
+            "screenshot_sha256": "ab864b69b7f2ad7ace6b9d3bedb71bb109b9c488f3c5b5ff9e932ea50fffb745",
+            "binding": "portrait layer=0 resource=CGAK24H asset=assets/art/april23-25/CGAK24H.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "tight mouth serious",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGAK26H",
+        "sha256": "8d8e866ba0f96b86329e71c4cc34ce3cbc3ba69a89ff1cae6f99c54db36cb7b7",
+        "reference": "reference/original/images/cgak26h/cgak26h.png",
+        "actual_characters": [
+          "Akio Furukawa"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.yukine.08015110",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.yukine.08015110-art.png",
+            "screenshot_sha256": "8ac8f6973ede56e12de143f6b956971f3a4d54cdebfa21087c2be74e8e154314",
+            "binding": "portrait layer=0 resource=CGAK26H asset=assets/art/april23-25/CGAK26H.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "small round surprised mouth",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGFU10A",
+        "sha256": "1d42fb3c1207aa093be800d0210a30686c9cf9c2f6d9c59475f7d5af3f26519e",
+        "reference": "reference/original/images/cgfu10a/cgfu10a.png",
+        "actual_characters": [
+          "Fuko Ibuki"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter10.yukine.08009430",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.yukine.08009430-art.png",
+            "screenshot_sha256": "b9f71401f7535d4b73750e07f55f06bc609c4762587d6dee8bede4ea67167198",
+            "binding": "portrait layer=0 resource=CGFU10A asset=assets/art/april23-25/CGFU10A.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front open eyes neutral small mouth, wooden star at chest",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对连续发根、大中发束、原眼型／嘴形、校服及木海星的木纹、朝向和握法；背面CGFU40单独核对发型、背后蝴蝶结与背向姿势。"
+        ]
+      },
+      {
+        "resource": "CGFU12A",
+        "sha256": "adc40798885ff9e10a2326e72ae21bbc6d596833ded68234aadf923afd989ad2",
+        "reference": "reference/original/images/cgfu12a/cgfu12a.png",
+        "actual_characters": [
+          "Fuko Ibuki"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "fuko-prank4.04006960",
+            "screenshot": "artifacts/april23-25/native-art/group-6/fuko-prank4.04006960-art.png",
+            "screenshot_sha256": "22f214338c3538dfbe8b104d639b6584265056342eac73b3d46a893494717f0b",
+            "binding": "portrait layer=0 resource=CGFU12A asset=assets/art/april23-25/CGFU12A.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front open eyes very small speaking mouth, star at chest",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对连续发根、大中发束、原眼型／嘴形、校服及木海星的木纹、朝向和握法；背面CGFU40单独核对发型、背后蝴蝶结与背向姿势。"
+        ]
+      },
+      {
+        "resource": "CGFU13A",
+        "sha256": "270f9cddb00a163423637a10052dc0cf6a110563dffb8d815e51df19fffea226",
+        "reference": "reference/original/images/cgfu13a/cgfu13a.png",
+        "actual_characters": [
+          "Fuko Ibuki"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter10.yukine.08009470",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.yukine.08009470-art.png",
+            "screenshot_sha256": "9cedaf91c5ab970f30a09b7e93acea2f1ea36b54ae216cc7a43339b0356dd7cc",
+            "binding": "portrait layer=0 resource=CGFU13A asset=assets/art/april23-25/CGFU13A.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front open eyes slightly worried, star at chest",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对连续发根、大中发束、原眼型／嘴形、校服及木海星的木纹、朝向和握法；背面CGFU40单独核对发型、背后蝴蝶结与背向姿势。"
+        ]
+      },
+      {
+        "resource": "CGFU15A",
+        "sha256": "edf70d27ca85c32d28f6ec8d7fbf9a6014e85132ff02861c2a7dd2be23e94d5e",
+        "reference": "reference/original/images/cgfu15a/cgfu15a.png",
+        "actual_characters": [
+          "Fuko Ibuki"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter10.yukine.08009500",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.yukine.08009500-art.png",
+            "screenshot_sha256": "88a4985a81766b14e6317699486abff05225b1e8b0b61b3e18f8a09bb80db90b",
+            "binding": "portrait layer=0 resource=CGFU15A asset=assets/art/april23-25/CGFU15A.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front open eyes pout, star at chest",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对连续发根、大中发束、原眼型／嘴形、校服及木海星的木纹、朝向和握法；背面CGFU40单独核对发型、背后蝴蝶结与背向姿势。"
+        ]
+      },
+      {
+        "resource": "CGFU16A",
+        "sha256": "d3d674bcd84f05f00e0f3128c069c2b2bb6d6967a2c2debabe0ad249c558b7e8",
+        "reference": "reference/original/images/cgfu16a/cgfu16a.png",
+        "actual_characters": [
+          "Fuko Ibuki"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "fuko-prank3.04002190",
+            "screenshot": "artifacts/april23-25/native-art/group-6/fuko-prank3.04002190-art.png",
+            "screenshot_sha256": "7641d12efcd68f44058b94c4e59a2eb387888a3b95039c0ac94264705fd8a239",
+            "binding": "portrait layer=0 resource=CGFU16A asset=assets/art/april23-25/CGFU16A.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front squeezed closed comedic grid eyes, small open mouth, star",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对连续发根、大中发束、原眼型／嘴形、校服及木海星的木纹、朝向和握法；背面CGFU40单独核对发型、背后蝴蝶结与背向姿势。"
+        ]
+      },
+      {
+        "resource": "CGFU18",
+        "sha256": "2fa16fd6880f9dbbc1ba7c26402d89c626128dde66764f0cd6c6dbd72968fc4e",
+        "reference": "reference/original/images/cgfu18/cgfu18.png",
+        "actual_characters": [
+          "Fuko Ibuki"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter10.fuko.04024560",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.fuko.04024560-art.png",
+            "screenshot_sha256": "1fb86526ebbf70dba4130ed8a4d9168211ccd42c703e0ca933d69adb8758cc10",
+            "binding": "portrait layer=0 resource=CGFU18 asset=assets/art/april23-25/CGFU18.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front eyes closed, small round speaking mouth, empty hands below crop, NO star",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对连续发根、大中发束、原眼型／嘴形、校服及木海星的木纹、朝向和握法；背面CGFU40单独核对发型、背后蝴蝶结与背向姿势。"
+        ]
+      },
+      {
+        "resource": "CGFU18A",
+        "sha256": "5393a54b6a0d53b0daa2d5614438003ed5395b35036365af582b66b2c8977522",
+        "reference": "reference/original/images/cgfu18a/cgfu18a.png",
+        "actual_characters": [
+          "Fuko Ibuki"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "fuko-prank4.04003850",
+            "screenshot": "artifacts/april23-25/native-art/group-6/fuko-prank4.04003850-art.png",
+            "screenshot_sha256": "82d936a089f675adadd0e9cbcf2036fd6ec9216312d03aacc8a3b4f885aa8435",
+            "binding": "portrait layer=0 resource=CGFU18A asset=assets/art/april23-25/CGFU18A.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front eyes closed, small round speaking mouth, wooden star at chest",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对连续发根、大中发束、原眼型／嘴形、校服及木海星的木纹、朝向和握法；背面CGFU40单独核对发型、背后蝴蝶结与背向姿势。"
+        ]
+      },
+      {
+        "resource": "CGFU21A",
+        "sha256": "5c55a16b370f99d0c74a88fb8bce2df046dec041cd8ef0d874e46cbcdb92175c",
+        "reference": "reference/original/images/cgfu21a/cgfu21a.png",
+        "actual_characters": [
+          "Fuko Ibuki"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter10.fuko.04026610",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.fuko.04026610-art.png",
+            "screenshot_sha256": "d2b93e547a43477cc380d37a554404460c0a21b4e44382195ad417dea8362d88",
+            "binding": "portrait layer=0 resource=CGFU21A asset=assets/art/april23-25/CGFU21A.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front eyes closed smiling widely open mouth, star at chest",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对连续发根、大中发束、原眼型／嘴形、校服及木海星的木纹、朝向和握法；背面CGFU40单独核对发型、背后蝴蝶结与背向姿势。"
+        ]
+      },
+      {
+        "resource": "CGFU22A",
+        "sha256": "a51a3a4b2de91c73c9ec2a86b234a048db5a2831a0694cae3ecf3ee45db1deae",
+        "reference": "reference/original/images/cgfu22a/cgfu22a.png",
+        "actual_characters": [
+          "Fuko Ibuki"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter10.yukine.08009570",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.yukine.08009570-art.png",
+            "screenshot_sha256": "fa0a9a56a17e3eb211268130b319f2b0094f9c9264d450570a119eebd6f417d0",
+            "binding": "portrait layer=0 resource=CGFU22A asset=assets/art/april23-25/CGFU22A.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front open eyes surprised round mouth, star at chest",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对连续发根、大中发束、原眼型／嘴形、校服及木海星的木纹、朝向和握法；背面CGFU40单独核对发型、背后蝴蝶结与背向姿势。"
+        ]
+      },
+      {
+        "resource": "CGFU23A",
+        "sha256": "8cf270273c3c2fbaa92a604a547e9cc8bebf1b330afb76fe5ea93eacaca85439",
+        "reference": "reference/original/images/cgfu23a/cgfu23a.png",
+        "actual_characters": [
+          "Fuko Ibuki"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter10.yukine.08009580",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.yukine.08009580-art.png",
+            "screenshot_sha256": "7094d6834454871bace825caf645c0f26fc4a97608702d2f9af4d01e064eb3b7",
+            "binding": "portrait layer=0 resource=CGFU23A asset=assets/art/april23-25/CGFU23A.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front open eyes cheerful open mouth, star at chest",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对连续发根、大中发束、原眼型／嘴形、校服及木海星的木纹、朝向和握法；背面CGFU40单独核对发型、背后蝴蝶结与背向姿势。"
+        ]
+      },
+      {
+        "resource": "CGFU24A",
+        "sha256": "391eb4bc4349f527ec7b6e47da6e3a6ed77f78a845bdc0e7dfeec8401730c3c7",
+        "reference": "reference/original/images/cgfu24a/cgfu24a.png",
+        "actual_characters": [
+          "Fuko Ibuki"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "fuko-prank5.04009330",
+            "screenshot": "artifacts/april23-25/native-art/group-6/fuko-prank5.04009330-art.png",
+            "screenshot_sha256": "45ccba90a07223544b4b69097f61eb927e1f10e2ca4a4484fa70d7bb9a8fe533",
+            "binding": "portrait layer=0 resource=CGFU24A asset=assets/art/april23-25/CGFU24A.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front open eyes slight concerned speaking mouth, star at chest",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对连续发根、大中发束、原眼型／嘴形、校服及木海星的木纹、朝向和握法；背面CGFU40单独核对发型、背后蝴蝶结与背向姿势。"
+        ]
+      },
+      {
+        "resource": "CGFU32A",
+        "sha256": "25b6c2ea74d4337dbb63367336375aefeda364e8b93e1f9d37b39957450d4479",
+        "reference": "reference/original/images/cgfu32a/cgfu32a.png",
+        "actual_characters": [
+          "Fuko Ibuki"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter10.fuko.04025640",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.fuko.04025640-art.png",
+            "screenshot_sha256": "7c3ed605280e87ff19442de4d7595aa743143e6431a0fa5d7380156ad4f2bfe4",
+            "binding": "portrait layer=0 resource=CGFU32A asset=assets/art/april23-25/CGFU32A.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "head turned sideways and tilted downward, open eyes looking sideways, star",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对连续发根、大中发束、原眼型／嘴形、校服及木海星的木纹、朝向和握法；背面CGFU40单独核对发型、背后蝴蝶结与背向姿势。"
+        ]
+      },
+      {
+        "resource": "CGFU33",
+        "sha256": "aea3beeccb4a05a8777238db828d4c05c7bb871af0b18a758f107033a9248519",
+        "reference": "reference/original/images/cgfu33/cgfu33.png",
+        "actual_characters": [
+          "Fuko Ibuki"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter10.fuko.04024700",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.fuko.04024700-art.png",
+            "screenshot_sha256": "1fe7610a2366eb6c3d13acf923bf3d6828d244580b2ba346ebaf9aaf04165047",
+            "binding": "portrait layer=0 resource=CGFU33 asset=assets/art/april23-25/CGFU33.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "head turned sideways and down, eyes closed, NO star",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对连续发根、大中发束、原眼型／嘴形、校服及木海星的木纹、朝向和握法；背面CGFU40单独核对发型、背后蝴蝶结与背向姿势。"
+        ]
+      },
+      {
+        "resource": "CGFU33A",
+        "sha256": "fcc7bc2cb57bc6e6e245c1a05088fa991206f2dbee97e902a96bc68d872ae373",
+        "reference": "reference/original/images/cgfu33a/cgfu33a.png",
+        "actual_characters": [
+          "Fuko Ibuki"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "mei.07004860",
+            "screenshot": "artifacts/april23-25/native-art/group-6/mei.07004860-art.png",
+            "screenshot_sha256": "7d0be2ba1eabdcaa3480633c24fe6cdda6763d78ec19cc2be25f6280444b1415",
+            "binding": "portrait layer=0 resource=CGFU33A asset=assets/art/april23-25/CGFU33A.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "head turned sideways and down, eyes closed, wooden star",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对连续发根、大中发束、原眼型／嘴形、校服及木海星的木纹、朝向和握法；背面CGFU40单独核对发型、背后蝴蝶结与背向姿势。"
+        ]
+      },
+      {
+        "resource": "CGFU40",
+        "sha256": "6f24125c31623894edb8a2c09f8d9b615f6b750ed66028bed19a5f86e1ddc5ec",
+        "reference": "reference/original/images/cgfu40/cgfu40.png",
+        "actual_characters": [
+          "Fuko Ibuki"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter10.fuko.04024370",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.fuko.04024370-art.png",
+            "screenshot_sha256": "ce2a3af1963ada3f39d62e855db101d682597347679b1df1b26e60e1ecde0fac",
+            "binding": "portrait layer=0 resource=CGFU40 asset=assets/art/april23-25/CGFU40.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter10.fuko.04024370",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-11/chapter10.fuko.04024370.png",
+            "screenshot_sha256": "c7eea261b920c629400c8108b3b57e0df16082a1319ca6f559b1092e62faf765",
+            "binding": "portrait layer=0 resource=CGFU40 asset=assets/art/april23-25/CGFU40.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          }
+        ],
+        "variant": "full body viewed entirely from behind, long hair and large purple bow, navy skirt/legs. NO face visible, no added star.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对连续发根、大中发束、原眼型／嘴形、校服及木海星的木纹、朝向和握法；背面CGFU40单独核对发型、背后蝴蝶结与背向姿势。"
+        ]
+      },
+      {
+        "resource": "CGKP13",
+        "sha256": "8f18a6e6122e012d1f5c5f49d44ca5675effcedb02762c0bdac74e39b0d4e9a9",
+        "reference": "reference/original/images/cgkp13/cgkp13.png",
+        "actual_characters": [
+          "Kappei Hiiragi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "kappei.11006290",
+            "screenshot": "artifacts/april23-25/native-art/group-6/kappei.11006290-art.png",
+            "screenshot_sha256": "6eba22f5d4afa836d67b7e590f1db074f45538e98671a178b93e7f5cc84b7584",
+            "binding": "portrait layer=0 resource=CGKP13 asset=assets/art/april23-25/CGKP13.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "open eyes neutral mouth, arms below crop",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGKP16",
+        "sha256": "e39398331cb7493c2b49a0de85ff46c58d7188cc64080d163d0aff68f6480a54",
+        "reference": "reference/original/images/cgkp16/cgkp16.png",
+        "actual_characters": [
+          "Kappei Hiiragi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "kappei.11006490",
+            "screenshot": "artifacts/april23-25/native-art/group-6/kappei.11006490-art.png",
+            "screenshot_sha256": "33074ea0f020e5a79e93272339a3da2f68f2da1ff6dbb14d5e3a166584b867af",
+            "binding": "portrait layer=0 resource=CGKP16 asset=assets/art/april23-25/CGKP16.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "closed smiling eyes, happy talking mouth, arms below crop",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGKP16A",
+        "sha256": "c44df6526d3106d92f7952cb74e2939f9d7db155ad9870991d758b4f046d4d94",
+        "reference": "reference/original/images/cgkp16a/cgkp16a.png",
+        "actual_characters": [
+          "Kappei Hiiragi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "kappei.11004120",
+            "screenshot": "artifacts/april23-25/native-art/group-6/kappei.11004120-art.png",
+            "screenshot_sha256": "dfad5d3038eeb482fe417b4351363c48ca0e0f44fed756b997ba0fcb86da8320",
+            "binding": "portrait layer=0 resource=CGKP16A asset=assets/art/april23-25/CGKP16A.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "closed smiling eyes, happy talking mouth, raised hand holding tan shoulder strap at viewer left",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGKP21",
+        "sha256": "f163485290fd230993f60464b22b59b468fd189dde0c5c916ae09748d40681f4",
+        "reference": "reference/original/images/cgkp21/cgkp21.png",
+        "actual_characters": [
+          "Kappei Hiiragi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "kappei.11006200",
+            "screenshot": "artifacts/april23-25/native-art/group-6/kappei.11006200-art.png",
+            "screenshot_sha256": "66239cf1410e08e26e9738bac345cb5abc8bd5cf61b26a99b977075c6d7030c9",
+            "binding": "portrait layer=0 resource=CGKP21 asset=assets/art/april23-25/CGKP21.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "eyes closed and head tilted slightly down, tiny talking mouth",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGKT14B",
+        "sha256": "902e4c604b13ba54312c0951ce2a1c79e537defa0311c13e801af29bbd4b6942",
+        "reference": "reference/original/images/cgkt14b/cgkt14b.png",
+        "actual_characters": [
+          "Kotomi Ichinose"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter10.kotomi.03030410",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.kotomi.03030410-art.png",
+            "screenshot_sha256": "3499431facd74783b935f419afb9bb492228069b6448d804f3c1a294a637ed50",
+            "binding": "portrait layer=0 resource=CGKT14B asset=assets/art/april23-25/CGKT14B.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front open eyes tiny speaking mouth, hands clasped at chest",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张查看头部细节及1280×720游戏画面：大中发束连续、少量克制内线、低对比高光与哑光校服；分别保留闭眼、睁眼、侧身和双手姿势。"
+        ]
+      },
+      {
+        "resource": "CGKT17A",
+        "sha256": "d2bb01f73e468f5dff297c4378a134a65b630a842636e72afcb5eec3b06c5c7e",
+        "reference": "reference/original/images/cgkt17a/cgkt17a.png",
+        "actual_characters": [
+          "Kotomi Ichinose"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.kotomi.03034920",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.kotomi.03034920-art.png",
+            "screenshot_sha256": "2b6e36f81adf830a9ce7e4cb0666777061e6d25b3c47defc4ef5203a6ce326f9",
+            "binding": "portrait layer=0 resource=CGKT17A asset=assets/art/april23-25/CGKT17A.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front eyes closed happy smile, arms below crop",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张查看头部细节及1280×720游戏画面：大中发束连续、少量克制内线、低对比高光与哑光校服；分别保留闭眼、睁眼、侧身和双手姿势。"
+        ]
+      },
+      {
+        "resource": "CGKT18B",
+        "sha256": "443b759b1534c93daf157d544d7da37cc74137adc97786c223231211775c710f",
+        "reference": "reference/original/images/cgkt18b/cgkt18b.png",
+        "actual_characters": [
+          "Kotomi Ichinose"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.kotomi.03033480",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.kotomi.03033480-art.png",
+            "screenshot_sha256": "94d5290922de608cd476ea643bb1284a9cb784a6d75638170795b47a11264aba",
+            "binding": "portrait layer=0 resource=CGKT18B asset=assets/art/april23-25/CGKT18B.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front open eyes soft uncertain look, hands clasped at chest",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张查看头部细节及1280×720游戏画面：大中发束连续、少量克制内线、低对比高光与哑光校服；分别保留闭眼、睁眼、侧身和双手姿势。"
+        ]
+      },
+      {
+        "resource": "CGKT31B",
+        "sha256": "36854dc9e525a903df0b893a2414d8442b9abba0709c47ceb2ebcb6e5b426009",
+        "reference": "reference/original/images/cgkt31b/cgkt31b.png",
+        "actual_characters": [
+          "Kotomi Ichinose"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter10.kotomi.03029610",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.kotomi.03029610-art.png",
+            "screenshot_sha256": "80c6d50cd0fc999b95c4f46048d987c80813b53cea495c6dcc2d24c5b8098147",
+            "binding": "portrait layer=0 resource=CGKT31B asset=assets/art/april23-25/CGKT31B.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "turned three quarter sideways, open eyes looking left, tiny mouth, hands at chest",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张查看头部细节及1280×720游戏画面：大中发束连续、少量克制内线、低对比高光与哑光校服；分别保留闭眼、睁眼、侧身和双手姿势。"
+        ]
+      },
+      {
+        "resource": "CGKT34A",
+        "sha256": "437f0f361e0862856d21d09ede296854e4dd034192751230ceec4063ffdc0f7b",
+        "reference": "reference/original/images/cgkt34a/cgkt34a.png",
+        "actual_characters": [
+          "Kotomi Ichinose"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.kotomi.03034890",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.kotomi.03034890-art.png",
+            "screenshot_sha256": "cf8312dde2e3f6e49a661011dc4ab91020b96d45cafd699ccdbaf1daee23a864",
+            "binding": "portrait layer=0 resource=CGKT34A asset=assets/art/april23-25/CGKT34A.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "three quarter sideways/down tilted head, open eyes and tiny round mouth, arms below crop",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张查看头部细节及1280×720游戏画面：大中发束连续、少量克制内线、低对比高光与哑光校服；分别保留闭眼、睁眼、侧身和双手姿势。"
+        ]
+      },
+      {
+        "resource": "CGKT34B",
+        "sha256": "2a2e799ade870b99fcde0d81add203411ed87ff7bd720dfa15156270e65a4009",
+        "reference": "reference/original/images/cgkt34b/cgkt34b.png",
+        "actual_characters": [
+          "Kotomi Ichinose"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.kotomi.03036250",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.kotomi.03036250-art.png",
+            "screenshot_sha256": "03e36b5143eb0b5cbccc456b679d5b812c222f22da9ccd9a7c72a77cafcedd50",
+            "binding": "portrait layer=0 resource=CGKT34B asset=assets/art/april23-25/CGKT34B.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "three quarter sideways/down tilted head, open eyes and tiny round mouth, hands clasped at chest",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张查看头部细节及1280×720游戏画面：大中发束连续、少量克制内线、低对比高光与哑光校服；分别保留闭眼、睁眼、侧身和双手姿势。"
+        ]
+      },
+      {
+        "resource": "CGKY14A",
+        "sha256": "24879fdb37a167508d96aa060917da247ac6c88345c8d205df136abec3b24a3d",
+        "reference": "reference/original/images/cgky14a/cgky14a.png",
+        "actual_characters": [
+          "Kyou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter10.ryou.02023430",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.ryou.02023430-art.png",
+            "screenshot_sha256": "d2b9ea60e5cd59d367cc5d385613c352c5dddc9f317079366375d9eb7291e9f3",
+            "binding": "portrait layer=0 resource=CGKY14A asset=assets/art/april23-25/CGKY14A.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front arms crossed, comically squeezed tight eyes, big shouting mouth",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGKY16A",
+        "sha256": "a44f77f4e0d2f33613e289ceff3872e9fcff05bed866c425e492837c55406ece",
+        "reference": "reference/original/images/cgky16a/cgky16a.png",
+        "actual_characters": [
+          "Kyou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.60700",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.60700-art.png",
+            "screenshot_sha256": "ae0c3ede32004804fa0cdb419162e6a6f342b718a6b5e031af4b92fdbb69c381",
+            "binding": "portrait layer=0 resource=CGKY16A asset=assets/art/april23-25/CGKY16A.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front open eyes downcast uneasy look, arms below crop",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGKY16B",
+        "sha256": "c317eaa77a9e5ef72353fc550db112ef00d9aba18355cb3f83de41e7c9fc7cc9",
+        "reference": "reference/original/images/cgky16b/cgky16b.png",
+        "actual_characters": [
+          "Kyou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.ryou.02029020",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.ryou.02029020-art.png",
+            "screenshot_sha256": "653a08872b6cfa22115733816b1469a1030dd3673d4e33a590bd579bb526edaf",
+            "binding": "portrait layer=0 resource=CGKY16B asset=assets/art/april23-25/CGKY16B.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front open eyes downcast uneasy look, one hand at mouth/chin",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGKY19",
+        "sha256": "b7a8494587971060fa3f1ad11ac32d778ebe4540aa80ed6f9af932fd671026a5",
+        "reference": "reference/original/images/cgky19/cgky19.png",
+        "actual_characters": [
+          "Kyou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.yukine.08018440",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.yukine.08018440-art.png",
+            "screenshot_sha256": "eafa0b91e869a79db283ec68d01875c3220df5753ee71a4612b9bd34f57a61ea",
+            "binding": "portrait layer=0 resource=CGKY19 asset=assets/art/april23-25/CGKY19.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front open eyes, small round surprised mouth, arms below crop",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGKY19A",
+        "sha256": "77e73dbebbe8815a7e4d3ceebcfd60c239f5bb5e63a9c9e2a22e907143ec3f66",
+        "reference": "reference/original/images/cgky19a/cgky19a.png",
+        "actual_characters": [
+          "Kyou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.ryou.02028980",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.ryou.02028980-art.png",
+            "screenshot_sha256": "b507189244add01201f623bc8f3b92a84e2e8eace29235151180aa453fd074fa",
+            "binding": "portrait layer=0 resource=CGKY19A asset=assets/art/april23-25/CGKY19A.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front open eyes, small round surprised mouth, arms crossed",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGKY19B",
+        "sha256": "86643afc6bbd445049601b3bfc7fc1fc46d6edb275b01e350f5b3a38a3e54533",
+        "reference": "reference/original/images/cgky19b/cgky19b.png",
+        "actual_characters": [
+          "Kyou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.yukine.08018550",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.yukine.08018550-art.png",
+            "screenshot_sha256": "6b76ed1082988e9027cf97f4e424fb37ae2a3d7a6d8025928d2b772f7e78b553",
+            "binding": "portrait layer=0 resource=CGKY19B asset=assets/art/april23-25/CGKY19B.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front open eyes, small round surprised mouth, one hand at mouth",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGKY21B",
+        "sha256": "565c417784c0c0ce67076042e947e92dabac1bbc70a13103643accfccb0610b0",
+        "reference": "reference/original/images/cgky21b/cgky21b.png",
+        "actual_characters": [
+          "Kyou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "mei.07009390",
+            "screenshot": "artifacts/april23-25/native-art/group-6/mei.07009390-art.png",
+            "screenshot_sha256": "a8e4fed5e00a1f98177ae344c75717c83eca9172c32e3794df2a4b8b637805dc",
+            "binding": "portrait layer=0 resource=CGKY21B asset=assets/art/april23-25/CGKY21B.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front eyes closed cheerful wide laughing mouth, hand at chin",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGKY22",
+        "sha256": "3d97dd59b30cf4fb3b07092c87cfebdc13e706e09a59c4f9a24047d8c5018488",
+        "reference": "reference/original/images/cgky22/cgky22.png",
+        "actual_characters": [
+          "Kyou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.57550",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.57550-art.png",
+            "screenshot_sha256": "2ea4a95763e5926ff8d622aa5b87c098ff178ee94482014029af1d40381f78f8",
+            "binding": "portrait layer=0 resource=CGKY22 asset=assets/art/april23-25/CGKY22.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front open eyes composed closed mouth, arms below crop",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGKY24B",
+        "sha256": "65b9a2a7744487afcfd440e1cafe58aff48b96a0468ce1cd4ce66ca2f1c80d81",
+        "reference": "reference/original/images/cgky24b/cgky24b.png",
+        "actual_characters": [
+          "Kyou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.kotomi.03037900",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.kotomi.03037900-art.png",
+            "screenshot_sha256": "afdad924a20393d46922ef8df2d57847f58ac7f75e360b0ec0b8e8065499e86d",
+            "binding": "portrait layer=0 resource=CGKY24B asset=assets/art/april23-25/CGKY24B.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front open eyes angry tight mouth, hand covering chin",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGKY31A",
+        "sha256": "18469d226d59ccabcef0dde61dcdfb6e40786e758c5aacd6fccfe479f03379e4",
+        "reference": "reference/original/images/cgky31a/cgky31a.png",
+        "actual_characters": [
+          "Kyou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.ryou.02025710",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.ryou.02025710-art.png",
+            "screenshot_sha256": "0532e3ae9efefd2fc268498502fda41bda50c26879e7ca00bc27d07f6111b83a",
+            "binding": "portrait layer=0 resource=CGKY31A asset=assets/art/april23-25/CGKY31A.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "head tilted three quarter sideways/down, open eyes slightly sad, arms crossed",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGKY31B",
+        "sha256": "ebca0716fc2d68019f6c596e1aa9a696ee19308384a67fee5c0140bb265fc5df",
+        "reference": "reference/original/images/cgky31b/cgky31b.png",
+        "actual_characters": [
+          "Kyou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.ryou.02025720",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.ryou.02025720-art.png",
+            "screenshot_sha256": "3e2dabcafd48868bc51b113fdd41aded8011460a4f95982d5939eea1f8dbe1a8",
+            "binding": "portrait layer=0 resource=CGKY31B asset=assets/art/april23-25/CGKY31B.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "head tilted three quarter sideways/down, open eyes slightly sad, hand at chin",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGKY33B",
+        "sha256": "0d5a982f55e86b5a595227b15c87cc223c90b2489117a60b7d9fd23e03dd6181",
+        "reference": "reference/original/images/cgky33b/cgky33b.png",
+        "actual_characters": [
+          "Kyou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.60640",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.60640-art.png",
+            "screenshot_sha256": "64e6d47f81a189d535a62be82d4a2c258bea8e47ec79ed783bbeb4050ba1545f",
+            "binding": "portrait layer=0 resource=CGKY33B asset=assets/art/april23-25/CGKY33B.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "head tilted three quarter sideways/down, open eyes blushing and tiny speaking mouth, hand at chin",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGMS11H",
+        "sha256": "c9e1502a92da282b26231b41e0ebce508eb6ba3aca74d58a6fcdece34be7d95a",
+        "reference": "reference/original/images/cgms11h/cgms11h.png",
+        "actual_characters": [
+          "Misae Sagara"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter10.yukine.08010410",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.yukine.08010410-art.png",
+            "screenshot_sha256": "5e30753e6d31a32fc1f831f2a50316c6aec0989986962b32c6c565af66a934aa",
+            "binding": "portrait layer=0 resource=CGMS11H asset=assets/art/april23-25/CGMS11H.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "eyes closed smiling, finger resting on chin",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGMS14H",
+        "sha256": "5798c1edd5736ae10779c365e134d294383f21875604e9351f9d603c8db9a42c",
+        "reference": "reference/original/images/cgms14h/cgms14h.png",
+        "actual_characters": [
+          "Misae Sagara"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter10.49330",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.49330-art.png",
+            "screenshot_sha256": "aded9de1f3740d6a55aaa4daa172af2b117564f76e3026474d5d2c575dc53687",
+            "binding": "portrait layer=0 resource=CGMS14H asset=assets/art/april23-25/CGMS14H.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "open eyes calm, finger resting on chin",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGRY10",
+        "sha256": "9557c080a9b314fcc3c81445add6ac39bfd31f88421eb71fa9b5a0333f2cc9fd",
+        "reference": "reference/original/images/cgry10/cgry10.png",
+        "actual_characters": [
+          "Ryou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.kotomi.03033290",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.kotomi.03033290-art.png",
+            "screenshot_sha256": "1f0718336366188456491aa9f2ca566899166dadacfe4b6c490b94e28affd7cf",
+            "binding": "portrait layer=0 resource=CGRY10 asset=assets/art/april23-25/CGRY10.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front open blue eyes, shy small closed mouth, arms below crop",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGRY11B",
+        "sha256": "d66b78ccb54887602e111a92f9d7a30fa77eb250c0643cef070dd25f82c9c522",
+        "reference": "reference/original/images/cgry11b/cgry11b.png",
+        "actual_characters": [
+          "Ryou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.ryou.02037280",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.ryou.02037280-art.png",
+            "screenshot_sha256": "666862f3566d6d81deacaf1edb55966eea18fa1b6fc3b56b311c11c2c3dcc520",
+            "binding": "portrait layer=0 resource=CGRY11B asset=assets/art/april23-25/CGRY11B.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front open blue eyes, speaking smile, both hands together up at chest",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGRY12",
+        "sha256": "90d2244344c927b88a0a94e64840ce2c352ba9b7aa2aea20be7ef8bf47810370",
+        "reference": "reference/original/images/cgry12/cgry12.png",
+        "actual_characters": [
+          "Ryou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.ryou.02033220",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.ryou.02033220-art.png",
+            "screenshot_sha256": "9707bd19f6184c6d402cb02ce65ac5351065e8afacf256f2071e8bc1df5f7d0a",
+            "binding": "portrait layer=0 resource=CGRY12 asset=assets/art/april23-25/CGRY12.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front closed smiling eyes, small round open mouth, arms below crop",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGRY12A",
+        "sha256": "e612d59bfb2954649e5b1534fb4bdcf6b089cff5f822203f4f97e265054a163a",
+        "reference": "reference/original/images/cgry12a/cgry12a.png",
+        "actual_characters": [
+          "Ryou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.ryou.02033290",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.ryou.02033290-art.png",
+            "screenshot_sha256": "52196b4caa650312ee17c468ea16b4a3b5b2f7c64c4477e47a83b6056c3cbaaf",
+            "binding": "portrait layer=0 resource=CGRY12A asset=assets/art/april23-25/CGRY12A.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front closed smiling eyes, small round open mouth, one finger at chin",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGRY20A",
+        "sha256": "fc5a3f5beb9da9d871511ac85948e1458259bd926246f4c9de159b9a600299fd",
+        "reference": "reference/original/images/cgry20a/cgry20a.png",
+        "actual_characters": [
+          "Ryou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.ryou.02026340",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.ryou.02026340-art.png",
+            "screenshot_sha256": "ba86d201f7fb7e1d6a5941afb0d91c0da37427ca40c43a67ef42511b2e959ea1",
+            "binding": "portrait layer=0 resource=CGRY20A asset=assets/art/april23-25/CGRY20A.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front wide blue eyes, surprised round mouth, one hand at chin",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGRY26",
+        "sha256": "991d46f0c47022d087d5730479d70710eb17d01bdc62aa64902b62893bde2d6c",
+        "reference": "reference/original/images/cgry26/cgry26.png",
+        "actual_characters": [
+          "Ryou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter10.tomoyo.05028690",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.tomoyo.05028690-art.png",
+            "screenshot_sha256": "17182feb4b801aa6c560d2e3f73dfdbff6738a04953f292372881b85e0714040",
+            "binding": "portrait layer=0 resource=CGRY26 asset=assets/art/april23-25/CGRY26.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front wide blue eyes and tight anxious mouth, arms below crop",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGSH28",
+        "sha256": "9d0cc43740727843483e0a70576e7e51c382c4339c7c97aad7bd85b907a24c68",
+        "reference": "reference/original/images/cgsh28/cgsh28.png",
+        "actual_characters": [
+          "Youhei Sunohara"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.53290",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.53290-art.png",
+            "screenshot_sha256": "79b7f83dcfe85fe2f15b0ee3b85477175256c121f452de199be09dde928725ee",
+            "binding": "portrait layer=0 resource=CGSH28 asset=assets/art/april23-25/CGSH28.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "distressed watery eyes with visible tears at corners, brows raised in middle and mouth half-open, masculine face, one arm pointing out at viewer left",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGSN13H",
+        "sha256": "0b5f440952e85701569af609092f746fc9f0229fce05187574f50d4eea2d558c",
+        "reference": "reference/original/images/cgsn13h/cgsn13h.png",
+        "actual_characters": [
+          "Sanae Furukawa"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "mei.07012690",
+            "screenshot": "artifacts/april23-25/native-art/group-6/mei.07012690-art.png",
+            "screenshot_sha256": "b7b73bcabf446f00a558e490e3833473b562ba734b49c773042856fe87c6db52",
+            "binding": "portrait layer=0 resource=CGSN13H asset=assets/art/april23-25/CGSN13H.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "eyes squeezed closed smiling warmly, hands clasped up at chest",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGSN22",
+        "sha256": "42b8107465eea25a4fe9a5e7e1319b0ae9eaa68c36593254e8665d971a968fd5",
+        "reference": "reference/original/images/cgsn22/cgsn22.png",
+        "actual_characters": [
+          "Sanae Furukawa"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "mei.07012660",
+            "screenshot": "artifacts/april23-25/native-art/group-6/mei.07012660-art.png",
+            "screenshot_sha256": "56656bb9659db72e7cc80773f92cef04464eaada28dae5894dc79d6304eb90c8",
+            "binding": "portrait layer=0 resource=CGSN22 asset=assets/art/april23-25/CGSN22.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "eyes open and small bright talking mouth, arms below crop",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGTM30H",
+        "sha256": "054a8a01548312a6ac7dee581c5cf05d04aa1c3bfd5565c36df0aca88465ca02",
+        "reference": "reference/original/images/cgtm30h/cgtm30h.png",
+        "actual_characters": [
+          "Tomoyo Sakagami"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.tomoyo.05035270",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.tomoyo.05035270-art.png",
+            "screenshot_sha256": "8725ea8a0790f8808c635914dea4997859dba24d6d1e03785f0c026d497eb2d9",
+            "binding": "portrait layer=0 resource=CGTM30H asset=assets/art/april23-25/CGTM30H.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "three quarter head turned sideways/down, eyes open sad and composed, arms crossed",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "CGYK13",
+        "sha256": "2a270773b74d884dfb08bd495e78e94cd8eb535b08630f437d6355dce8fe9d60",
+        "reference": "reference/original/images/cgyk13/cgyk13.png",
+        "actual_characters": [
+          "Yukine Miyazawa"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.yukine.08021170",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.yukine.08021170-art.png",
+            "screenshot_sha256": "3eca044573e7b2b78ff926d1adfa2d2f78f982f795c346e1ebd39eccc51f07c1",
+            "binding": "portrait layer=0 resource=CGYK13 asset=assets/art/april23-25/CGYK13.png position=center",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "front both eyes closed, quiet tiny speaking mouth, no generic big smile",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张核对身份、表情、姿势、服装和可见手部；普通立绘保留柔和受光，并在实际场景中检查大小与轮廓叠加。"
+        ]
+      },
+      {
+        "resource": "FGKY02D",
+        "sha256": "e5f4535a12c8dca651ffb282024dae63e13d4d9afe8ba098625e021eef68da7c",
+        "reference": "reference/original/images/FGKY02D/FGKY02D.png",
+        "actual_characters": [
+          "Ryou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.ryou.02036300",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.ryou.02036300-art.png",
+            "screenshot_sha256": "4dce22087ae273055e2e10d2b2b6b1f1e29ad568b9c149896d44bcc52083f81b",
+            "binding": "render base resource=FGKY02D scene=Chapter cg=FGKY02D asset=assets/art/april23-25/FGKY02D.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02036300",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.ryou.02036300.png",
+            "screenshot_sha256": "0482da5e8818d3be2d9b834ef4aaf18b8deeb9c62c5e2359d98f37030b5434d6",
+            "binding": "render base resource=FGKY02D scene=Chapter cg=FGKY02D asset=assets/art/april23-25/FGKY02D.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02036550",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.ryou.02036550.png",
+            "screenshot_sha256": "1db59b20677e4051d3bf22d0c309ca3608bf56b08f70b38d81be2a8762ad4ddf",
+            "binding": "render base resource=FGKY02D scene=Chapter cg=FGKY02D asset=assets/art/april23-25/FGKY02D.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02036720",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.ryou.02036720.png",
+            "screenshot_sha256": "aca7c5d9033e13b0a1a9da3071e28dca14c5cdd23562d9ac65949799a73cbe33",
+            "binding": "render base resource=FGKY02D scene=Chapter cg=FGKY02D asset=assets/art/april23-25/FGKY02D.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          }
+        ],
+        "variant": "Ryou Fujibayashi in the horoscope fortune-telling arcade booth. Exact individual reference eyes, mouth, hands and blush; navy star-pattern vinyl curtain, blue light from monitor at left; cream prize-out panel at lower right. No school sports storage or daylight.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "本组人物为椋。逐张核对眼睛、嘴形、脸红与手势；背景为游戏中心占卜机的深蓝星纹帘幕、屏幕蓝光和出奖口，不含学校体育器材或日光窗。"
+        ]
+      },
+      {
+        "resource": "FGKY02E",
+        "sha256": "59a2d959a01c71c816951123f7c740f7103e57cc1838bcdc4791934ef318581d",
+        "reference": "reference/original/images/FGKY02E/FGKY02E.png",
+        "actual_characters": [
+          "Ryou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.ryou.02036410",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.ryou.02036410-art.png",
+            "screenshot_sha256": "9619f1523d1ad164bc270e6c41c8078865fbe2d0f495e5c80a00a05fd8c7601f",
+            "binding": "render base resource=FGKY02E scene=Chapter cg=FGKY02E asset=assets/art/april23-25/FGKY02E.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02036410",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.ryou.02036410.png",
+            "screenshot_sha256": "4f766921d6f68ae27b51e1d87e288a91c24ac808ccd17fd871bda915cb574e51",
+            "binding": "render base resource=FGKY02E scene=Chapter cg=FGKY02E asset=assets/art/april23-25/FGKY02E.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          }
+        ],
+        "variant": "Ryou Fujibayashi in the horoscope fortune-telling arcade booth. Exact individual reference eyes, mouth, hands and blush; navy star-pattern vinyl curtain, blue light from monitor at left; cream prize-out panel at lower right. No school sports storage or daylight.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "本组人物为椋。逐张核对眼睛、嘴形、脸红与手势；背景为游戏中心占卜机的深蓝星纹帘幕、屏幕蓝光和出奖口，不含学校体育器材或日光窗。"
+        ]
+      },
+      {
+        "resource": "FGKY02F",
+        "sha256": "08f3a1e497f31a11cf6c5c804c9d763ab1b80a4726b8475bd303b502652dcfb8",
+        "reference": "reference/original/images/FGKY02F/FGKY02F.png",
+        "actual_characters": [
+          "Ryou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.ryou.02036660",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.ryou.02036660-art.png",
+            "screenshot_sha256": "326d37a5723bef2da6673510f53854edc0172ad74e81b5473e20733410c4138a",
+            "binding": "render base resource=FGKY02F scene=Chapter cg=FGKY02F asset=assets/art/april23-25/FGKY02F.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02036850",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.ryou.02036850.png",
+            "screenshot_sha256": "16ba68118a69dfb151041c29277720fc835bbdb01ed6d5bf36e92ef1831102ce",
+            "binding": "render base resource=FGKY02F scene=Chapter cg=FGKY02F asset=assets/art/april23-25/FGKY02F.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          }
+        ],
+        "variant": "Ryou Fujibayashi in the horoscope fortune-telling arcade booth. Exact individual reference eyes, mouth, hands and blush; navy star-pattern vinyl curtain, blue light from monitor at left; cream prize-out panel at lower right. No school sports storage or daylight.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "本组人物为椋。逐张核对眼睛、嘴形、脸红与手势；背景为游戏中心占卜机的深蓝星纹帘幕、屏幕蓝光和出奖口，不含学校体育器材或日光窗。"
+        ]
+      },
+      {
+        "resource": "FGKY02J",
+        "sha256": "74bcf98e0f78a93ba18b0e8824ee7227f499cbcf56618800c44b4c62e74b1a1c",
+        "reference": "reference/original/images/FGKY02J/FGKY02J.png",
+        "actual_characters": [
+          "Ryou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.ryou.02034670",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.ryou.02034670-art.png",
+            "screenshot_sha256": "aa47e8edec660e2b887580cedb441db041d5f7ca34c9e52d06444bb09651f130",
+            "binding": "render base resource=FGKY02J scene=Chapter cg=FGKY02J asset=assets/art/april23-25/FGKY02J.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02034670",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.ryou.02034670.png",
+            "screenshot_sha256": "3a3408c9e6fd41705c23e717e42d6d23dde0afaebdb147dddec8f0e2c8813477",
+            "binding": "render base resource=FGKY02J scene=Chapter cg=FGKY02J asset=assets/art/april23-25/FGKY02J.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02034980",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.ryou.02034980.png",
+            "screenshot_sha256": "60e9b88a8bc2bb921521225ee855bf3da302e85e1131741435bd7126b5e52f34",
+            "binding": "render base resource=FGKY02J scene=Chapter cg=FGKY02J asset=assets/art/april23-25/FGKY02J.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02035420",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.ryou.02035420.png",
+            "screenshot_sha256": "8104ca5bf876a7f94e753138a7dc2f223f85f12d873ad7e93ce783b40566f9f1",
+            "binding": "render base resource=FGKY02J scene=Chapter cg=FGKY02J asset=assets/art/april23-25/FGKY02J.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02035600",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.ryou.02035600.png",
+            "screenshot_sha256": "a1e56a316260df2526cdf4b9b46c4d3bc5e56706405379b43ffc20145520c57d",
+            "binding": "render base resource=FGKY02J scene=Chapter cg=FGKY02J asset=assets/art/april23-25/FGKY02J.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02036190",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.ryou.02036190.png",
+            "screenshot_sha256": "b431d0c81f5619f02f1c29c161e57a2ade784a6a49096b6d1ae910c5315e7be3",
+            "binding": "render base resource=FGKY02J scene=Chapter cg=FGKY02J asset=assets/art/april23-25/FGKY02J.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02036280",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.ryou.02036280.png",
+            "screenshot_sha256": "42139d3bab159091d51d1ece090f9ad37ba465f710d4931bfae65a9290d40b3a",
+            "binding": "render base resource=FGKY02J scene=Chapter cg=FGKY02J asset=assets/art/april23-25/FGKY02J.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02035650",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.ryou.02035650.png",
+            "screenshot_sha256": "67fce7495c8ed819d55ba4f6d7c87e34a8eaf0583d582cdfea3d356ab1621d13",
+            "binding": "render base resource=FGKY02J scene=Chapter cg=FGKY02J asset=assets/art/april23-25/FGKY02J.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02035710",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.ryou.02035710.png",
+            "screenshot_sha256": "7d50094f8259284448092bf48fb4027e7123e3dda9dc65e89cab7ac3093e169a",
+            "binding": "render base resource=FGKY02J scene=Chapter cg=FGKY02J asset=assets/art/april23-25/FGKY02J.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02035770",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.ryou.02035770.png",
+            "screenshot_sha256": "95df319a438d610ba2f93fbe1811fde73150c3874a82470925af579b0fbef5a9",
+            "binding": "render base resource=FGKY02J scene=Chapter cg=FGKY02J asset=assets/art/april23-25/FGKY02J.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02035960",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.ryou.02035960.png",
+            "screenshot_sha256": "5989f3d51bed71a59a86248b37c4e98c224d667053620f9ebfa6d5eb6582adbd",
+            "binding": "render base resource=FGKY02J scene=Chapter cg=FGKY02J asset=assets/art/april23-25/FGKY02J.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          }
+        ],
+        "variant": "Ryou Fujibayashi in the horoscope fortune-telling arcade booth. Exact individual reference eyes, mouth, hands and blush; navy star-pattern vinyl curtain, blue light from monitor at left; cream prize-out panel at lower right. No school sports storage or daylight.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "本组人物为椋。逐张核对眼睛、嘴形、脸红与手势；背景为游戏中心占卜机的深蓝星纹帘幕、屏幕蓝光和出奖口，不含学校体育器材或日光窗。"
+        ]
+      },
+      {
+        "resource": "FGKY02K",
+        "sha256": "feebd8add2ac12250c44c27c56f21c9761f77c3a74e4e9c3c05e8d1d248fda27",
+        "reference": "reference/original/images/FGKY02K/FGKY02K.png",
+        "actual_characters": [
+          "Ryou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.ryou.02035090",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.ryou.02035090-art.png",
+            "screenshot_sha256": "bfbb24717af2d6be1ef1ddf7be3a83ea7143492f692c3b87467bb2e0bb6e79e5",
+            "binding": "render base resource=FGKY02K scene=Chapter cg=FGKY02K asset=assets/art/april23-25/FGKY02K.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          }
+        ],
+        "variant": "Ryou Fujibayashi in the horoscope fortune-telling arcade booth. Exact individual reference eyes, mouth, hands and blush; navy star-pattern vinyl curtain, blue light from monitor at left; cream prize-out panel at lower right. No school sports storage or daylight.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "本组人物为椋。逐张核对眼睛、嘴形、脸红与手势；背景为游戏中心占卜机的深蓝星纹帘幕、屏幕蓝光和出奖口，不含学校体育器材或日光窗。"
+        ]
+      },
+      {
+        "resource": "FGKY02L",
+        "sha256": "3c1851cbec687253cab46ad13d44684930631f572a82df123450fba84adb5e4f",
+        "reference": "reference/original/images/FGKY02L/FGKY02L.png",
+        "actual_characters": [
+          "Ryou Fujibayashi"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter12.ryou.02034810",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.ryou.02034810-art.png",
+            "screenshot_sha256": "98507c6b4d412eecd35edee261c86e387588507adef33ba5104ae6596dea9ecc",
+            "binding": "render base resource=FGKY02L scene=Chapter cg=FGKY02L asset=assets/art/april23-25/FGKY02L.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02034810",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.ryou.02034810.png",
+            "screenshot_sha256": "30962ecf59a5cebb297f725b9e15211b730dad7cc8a6b75abd069da307379d6d",
+            "binding": "render base resource=FGKY02L scene=Chapter cg=FGKY02L asset=assets/art/april23-25/FGKY02L.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02035250",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.ryou.02035250.png",
+            "screenshot_sha256": "d2d4ed25cee294cf7f220f271e255d0043b09f2757af8aee06416600d0732ed1",
+            "binding": "render base resource=FGKY02L scene=Chapter cg=FGKY02L asset=assets/art/april23-25/FGKY02L.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02035730",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.ryou.02035730.png",
+            "screenshot_sha256": "460a3077a44c3abec0bfccf7e3e7f301f8dc616fb083fba18e8df7fd4ad994bc",
+            "binding": "render base resource=FGKY02L scene=Chapter cg=FGKY02L asset=assets/art/april23-25/FGKY02L.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          },
+          {
+            "node_id": "chapter12.ryou.02036080",
+            "screenshot": "artifacts/april23-25/native-day25/group-13/chapter12.ryou.02036080.png",
+            "screenshot_sha256": "cd853fa4c1df9ea24b4669d6893a8d3df51539eacae5ae437619ce1a58100511",
+            "binding": "render base resource=FGKY02L scene=Chapter cg=FGKY02L asset=assets/art/april23-25/FGKY02L.png",
+            "diagnostics_file": "artifacts/april23-25/native-day25/checkpoints.json"
+          }
+        ],
+        "variant": "Ryou Fujibayashi in the horoscope fortune-telling arcade booth. Exact individual reference eyes, mouth, hands and blush; navy star-pattern vinyl curtain, blue light from monitor at left; cream prize-out panel at lower right. No school sports storage or daylight.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "本组人物为椋。逐张核对眼睛、嘴形、脸红与手势；背景为游戏中心占卜机的深蓝星纹帘幕、屏幕蓝光和出奖口，不含学校体育器材或日光窗。"
+        ]
+      },
+      {
+        "resource": "FGNG02A",
+        "sha256": "68ee0481f3fde78cd8226bf010cb964ba3d9ac3943573144a7d6ca49dbcfb5aa",
+        "reference": "reference/original/images/FGNG02A/FGNG02A.png",
+        "actual_characters": [
+          "Nagisa Furukawa"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.nagisa.18047430",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.nagisa.18047430-art.png",
+            "screenshot_sha256": "33f9a0cf5660193d2b70914df742e86a1d709e739900cdd5ace85dae08b9fc94",
+            "binding": "render base resource=FGNG02A scene=Chapter cg=FGNG02A asset=assets/art/april23-25/FGNG02A.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.nagisa.18047430",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.nagisa.18047430.png",
+            "screenshot_sha256": "e6759d52767506f632752cf45cee366c2e5837caa14208c64399c9800522f3f6",
+            "binding": "render base resource=FGNG02A scene=Chapter cg=FGNG02A asset=assets/art/april23-25/FGNG02A.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          }
+        ],
+        "variant": "Nagisa alone, open watery eyes with pooled tears, no running cheek trails, arms below crop.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张区分单人／背后拥抱、睁眼／闭眼、泪痕／泪止及胸前握衣；A/B/C不出现朋也，D/E/F保留朋也的拥抱与原有上缘裁切。分别核对人物与树下环境光。"
+        ]
+      },
+      {
+        "resource": "FGNG02B",
+        "sha256": "22999a1fb6fb58bf066cb340024411d0453194d4baf5e64b07ca58b5ee84b102",
+        "reference": "reference/original/images/FGNG02B/FGNG02B.png",
+        "actual_characters": [
+          "Nagisa Furukawa"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.nagisa.18047450",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.nagisa.18047450-art.png",
+            "screenshot_sha256": "fc0071e22131039ea7cd929065bda2f7316b74049f92fac133f03ccaa8819c77",
+            "binding": "render base resource=FGNG02B scene=Chapter cg=FGNG02B asset=assets/art/april23-25/FGNG02B.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.nagisa.18047450",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.nagisa.18047450.png",
+            "screenshot_sha256": "9d251dee71aae7cc98ff5b1034802b0aa8335a984746c422231d4b53c0b5c7e1",
+            "binding": "render base resource=FGNG02B scene=Chapter cg=FGNG02B asset=assets/art/april23-25/FGNG02B.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          }
+        ],
+        "variant": "Nagisa alone, open sad eyes and visible tear trails down both cheeks, arms below crop.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张区分单人／背后拥抱、睁眼／闭眼、泪痕／泪止及胸前握衣；A/B/C不出现朋也，D/E/F保留朋也的拥抱与原有上缘裁切。分别核对人物与树下环境光。"
+        ]
+      },
+      {
+        "resource": "FGNG02C",
+        "sha256": "578080dec55879bd2bed5b4ebf0800784e1d2475f5dddb585d0448560605d175",
+        "reference": "reference/original/images/FGNG02C/FGNG02C.png",
+        "actual_characters": [
+          "Nagisa Furukawa"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.nagisa.18047500",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.nagisa.18047500-art.png",
+            "screenshot_sha256": "e8bdd52804cf098f38d3fc41d185820b04281a75eb6a1d8d0f6b96d1391d3a57",
+            "binding": "render base resource=FGNG02C scene=Chapter cg=FGNG02C asset=assets/art/april23-25/FGNG02C.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.nagisa.18047500",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.nagisa.18047500.png",
+            "screenshot_sha256": "fe784e4043709e60e824040e37ec0716e62e05d3e65c1e6155945c0301bc436a",
+            "binding": "render base resource=FGNG02C scene=Chapter cg=FGNG02C asset=assets/art/april23-25/FGNG02C.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.nagisa.18047550",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.nagisa.18047550.png",
+            "screenshot_sha256": "804cb4c80c0d8e8b01dbbba94ba350ff05b5816843253e5aa622cda598be302f",
+            "binding": "render base resource=FGNG02C scene=Chapter cg=FGNG02C asset=assets/art/april23-25/FGNG02C.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.nagisa.18047600",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.nagisa.18047600.png",
+            "screenshot_sha256": "d5d63ed1cb798163b319f890804ca4495234c91ca9ee47c40cd9ac8ec918e9de",
+            "binding": "render base resource=FGNG02C scene=Chapter cg=FGNG02C asset=assets/art/april23-25/FGNG02C.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          }
+        ],
+        "variant": "Nagisa alone, squeezed closed crying eyes, running tears, hands clutching her own uniform at chest.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张区分单人／背后拥抱、睁眼／闭眼、泪痕／泪止及胸前握衣；A/B/C不出现朋也，D/E/F保留朋也的拥抱与原有上缘裁切。分别核对人物与树下环境光。"
+        ]
+      },
+      {
+        "resource": "FGNG02D",
+        "sha256": "bcf50676fc2a5635528047b5b4669f3343050037e232909ff85fb12a20451a1a",
+        "reference": "reference/original/images/FGNG02D/FGNG02D.png",
+        "actual_characters": [
+          "Nagisa Furukawa",
+          "Tomoya Okazaki"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.nagisa.18047720",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.nagisa.18047720-art.png",
+            "screenshot_sha256": "aa740c56fc8927b6576833994da5a330107c392d7a570b856e4a3281ae4feb1a",
+            "binding": "render base resource=FGNG02D scene=Chapter cg=FGNG02D asset=assets/art/april23-25/FGNG02D.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.nagisa.18047720",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.nagisa.18047720.png",
+            "screenshot_sha256": "b1bf215b0e0bd5f8d31861a5b6c9f1570f04edd6cd07364b55961f6084ec8e77",
+            "binding": "render base resource=FGNG02D scene=Chapter cg=FGNG02D asset=assets/art/april23-25/FGNG02D.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          }
+        ],
+        "variant": "Nagisa crying with closed eyes and tear trails, hands clutching uniform at chest; Tomoya behind in embrace, upper head mostly cropped.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张区分单人／背后拥抱、睁眼／闭眼、泪痕／泪止及胸前握衣；A/B/C不出现朋也，D/E/F保留朋也的拥抱与原有上缘裁切。分别核对人物与树下环境光。"
+        ]
+      },
+      {
+        "resource": "FGNG02E",
+        "sha256": "4f4412c1609a24b27f506288d7dfe1669842f53ee1b81d86acdd625177b88164",
+        "reference": "reference/original/images/FGNG02E/FGNG02E.png",
+        "actual_characters": [
+          "Nagisa Furukawa",
+          "Tomoya Okazaki"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.nagisa.18047790",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.nagisa.18047790-art.png",
+            "screenshot_sha256": "196c7c080e9e3b4f8fde74c456a80f5a7c226fd66111b85448e9fffacf041213",
+            "binding": "render base resource=FGNG02E scene=Chapter cg=FGNG02E asset=assets/art/april23-25/FGNG02E.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.nagisa.18047790",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.nagisa.18047790.png",
+            "screenshot_sha256": "cfee87435b401bbdadc34cd777df0aa120f635edc78b8ce6cd8713d6799c8012",
+            "binding": "render base resource=FGNG02E scene=Chapter cg=FGNG02E asset=assets/art/april23-25/FGNG02E.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          }
+        ],
+        "variant": "Nagisa eyes closed after crying, tear trails stopped, arms below crop; Tomoya behind in embrace with upper head mostly cropped.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张区分单人／背后拥抱、睁眼／闭眼、泪痕／泪止及胸前握衣；A/B/C不出现朋也，D/E/F保留朋也的拥抱与原有上缘裁切。分别核对人物与树下环境光。"
+        ]
+      },
+      {
+        "resource": "FGNG02F",
+        "sha256": "528f4cb265594b7695e70fe612af900f9f3b797926f4a56cbe39e59737b01229",
+        "reference": "reference/original/images/FGNG02F/FGNG02F.png",
+        "actual_characters": [
+          "Nagisa Furukawa",
+          "Tomoya Okazaki"
+        ],
+        "native_evidence": [
+          {
+            "node_id": "chapter11.nagisa.18047990",
+            "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.nagisa.18047990-art.png",
+            "screenshot_sha256": "fad1d35268321bd5cbbaa552a085031bd4a8b004df04d0494f64305b1e23a400",
+            "binding": "render base resource=FGNG02F scene=Chapter cg=FGNG02F asset=assets/art/april23-25/FGNG02F.png",
+            "diagnostics_file": "artifacts/april23-25/native-art/checkpoints.json"
+          },
+          {
+            "node_id": "chapter11.nagisa.18047990",
+            "screenshot": "artifacts/april23-25/native-days23-24/group-12/chapter11.nagisa.18047990.png",
+            "screenshot_sha256": "1d57fcc613ae0533ee04ff0f11640e3c7f6578490561c5854a2b780370f9cbd6",
+            "binding": "render base resource=FGNG02F scene=Chapter cg=FGNG02F asset=assets/art/april23-25/FGNG02F.png",
+            "diagnostics_file": "artifacts/april23-25/native-days23-24/checkpoints.json"
+          }
+        ],
+        "variant": "Nagisa half-open watery eyes with pooled lower-lid tears, no long cheek trails, arms below crop; Tomoya behind with upper head mostly cropped.",
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": [
+          "已逐张核对对应原图与现用成图，并查看正常阅读及隐藏对话框的原生合成画面；资源绑定、尺寸、裁切与遮挡符合当前镜头。",
+          "逐张区分单人／背后拥抱、睁眼／闭眼、泪痕／泪止及胸前握衣；A/B/C不出现朋也，D/E/F保留朋也的拥抱与原有上缘裁切。分别核对人物与树下环境光。"
+        ]
+      }
+    ],
+    "lighting_representatives": [
+      {
+        "family": "CGAK",
+        "background": "BG030",
+        "representative_resource": "CGAK11H",
+        "sha256": "d65ec8ddac60aa46c86401610cde571b762fd220e68b60c625f937afeca1ff84",
+        "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.63820-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGAK",
+        "background": "KURO",
+        "representative_resource": "CGAK13H",
+        "sha256": "f5302b3161f029812585f0dde7defd8178fe418205c4ba110c8a45e388e024a4",
+        "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.yukine.08015000-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGFU",
+        "background": "BG019",
+        "representative_resource": "CGFU10A",
+        "sha256": "1d42fb3c1207aa093be800d0210a30686c9cf9c2f6d9c59475f7d5af3f26519e",
+        "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.yukine.08009430-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGFU",
+        "background": "BG018",
+        "representative_resource": "CGFU12A",
+        "sha256": "adc40798885ff9e10a2326e72ae21bbc6d596833ded68234aadf923afd989ad2",
+        "screenshot": "artifacts/april23-25/native-art/group-6/fuko-prank4.04006960-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGKP",
+        "background": "BG034Y",
+        "representative_resource": "CGKP13",
+        "sha256": "8f18a6e6122e012d1f5c5f49d44ca5675effcedb02762c0bdac74e39b0d4e9a9",
+        "screenshot": "artifacts/april23-25/native-art/group-6/kappei.11006290-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGKP",
+        "background": "BG031",
+        "representative_resource": "CGKP16A",
+        "sha256": "c44df6526d3106d92f7952cb74e2939f9d7db155ad9870991d758b4f046d4d94",
+        "screenshot": "artifacts/april23-25/native-art/group-6/kappei.11004120-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGKT",
+        "background": "BG027",
+        "representative_resource": "CGKT14B",
+        "sha256": "902e4c604b13ba54312c0951ce2a1c79e537defa0311c13e801af29bbd4b6942",
+        "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.kotomi.03030410-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGKT",
+        "background": "BG018",
+        "representative_resource": "CGKT18B",
+        "sha256": "443b759b1534c93daf157d544d7da37cc74137adc97786c223231211775c710f",
+        "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.kotomi.03033480-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGKY",
+        "background": "BG024",
+        "representative_resource": "CGKY14A",
+        "sha256": "24879fdb37a167508d96aa060917da247ac6c88345c8d205df136abec3b24a3d",
+        "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.ryou.02023430-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGKY",
+        "background": "BG018",
+        "representative_resource": "CGKY16A",
+        "sha256": "a44f77f4e0d2f33613e289ceff3872e9fcff05bed866c425e492837c55406ece",
+        "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.60700-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGKY",
+        "background": "BG057E",
+        "representative_resource": "CGKY16B",
+        "sha256": "c317eaa77a9e5ef72353fc550db112ef00d9aba18355cb3f83de41e7c9fc7cc9",
+        "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.ryou.02029020-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGKY",
+        "background": "KURO",
+        "representative_resource": "CGKY19",
+        "sha256": "b7a8494587971060fa3f1ad11ac32d778ebe4540aa80ed6f9af932fd671026a5",
+        "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.yukine.08018440-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGKY",
+        "background": "BG035Y",
+        "representative_resource": "CGKY21B",
+        "sha256": "565c417784c0c0ce67076042e947e92dabac1bbc70a13103643accfccb0610b0",
+        "screenshot": "artifacts/april23-25/native-art/group-6/mei.07009390-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGKY",
+        "background": "BG021B",
+        "representative_resource": "CGKY22",
+        "sha256": "3d97dd59b30cf4fb3b07092c87cfebdc13e706e09a59c4f9a24047d8c5018488",
+        "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.57550-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGKY",
+        "background": "BG017",
+        "representative_resource": "CGKY24B",
+        "sha256": "65b9a2a7744487afcfd440e1cafe58aff48b96a0468ce1cd4ce66ca2f1c80d81",
+        "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.kotomi.03037900-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGMS",
+        "background": "BG018",
+        "representative_resource": "CGMS11H",
+        "sha256": "c9e1502a92da282b26231b41e0ebce508eb6ba3aca74d58a6fcdece34be7d95a",
+        "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.yukine.08010410-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGMS",
+        "background": "BG046NT",
+        "representative_resource": "CGMS14H",
+        "sha256": "5798c1edd5736ae10779c365e134d294383f21875604e9351f9d603c8db9a42c",
+        "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.49330-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGRY",
+        "background": "BG018",
+        "representative_resource": "CGRY10",
+        "sha256": "9557c080a9b314fcc3c81445add6ac39bfd31f88421eb71fa9b5a0333f2cc9fd",
+        "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.kotomi.03033290-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGRY",
+        "background": "BG033Y",
+        "representative_resource": "CGRY11B",
+        "sha256": "d66b78ccb54887602e111a92f9d7a30fa77eb250c0643cef070dd25f82c9c522",
+        "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.ryou.02037280-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGRY",
+        "background": "BG034Y",
+        "representative_resource": "CGRY12",
+        "sha256": "90d2244344c927b88a0a94e64840ce2c352ba9b7aa2aea20be7ef8bf47810370",
+        "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.ryou.02033220-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGRY",
+        "background": "BG057E",
+        "representative_resource": "CGRY20A",
+        "sha256": "fc5a3f5beb9da9d871511ac85948e1458259bd926246f4c9de159b9a600299fd",
+        "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.ryou.02026340-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGRY",
+        "background": "BG021E",
+        "representative_resource": "CGRY26",
+        "sha256": "991d46f0c47022d087d5730479d70710eb17d01bdc62aa64902b62893bde2d6c",
+        "screenshot": "artifacts/april23-25/native-art/group-6/chapter10.tomoyo.05028690-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGSH",
+        "background": "BG021B",
+        "representative_resource": "CGSH28",
+        "sha256": "9d0cc43740727843483e0a70576e7e51c382c4339c7c97aad7bd85b907a24c68",
+        "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.53290-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGSN",
+        "background": "BG035Y",
+        "representative_resource": "CGSN13H",
+        "sha256": "0b5f440952e85701569af609092f746fc9f0229fce05187574f50d4eea2d558c",
+        "screenshot": "artifacts/april23-25/native-art/group-6/mei.07012690-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGTM",
+        "background": "BG018",
+        "representative_resource": "CGTM30H",
+        "sha256": "054a8a01548312a6ac7dee581c5cf05d04aa1c3bfd5565c36df0aca88465ca02",
+        "screenshot": "artifacts/april23-25/native-art/group-6/chapter11.tomoyo.05035270-art.png",
+        "result": "passed"
+      },
+      {
+        "family": "CGYK",
+        "background": "BG028",
+        "representative_resource": "CGYK13",
+        "sha256": "2a270773b74d884dfb08bd495e78e94cd8eb535b08630f437d6355dce8fe9d60",
+        "screenshot": "artifacts/april23-25/native-art/group-6/chapter12.yukine.08021170-art.png",
+        "result": "passed"
+      }
+    ],
+    "unchanged_combinations": "Reuse assets/art/april22-verification.json and existing scene-lighting provenance; unchanged PNGs were not regenerated",
+    "contact_sheets": "artifacts/april23-25/visual-final/"
+  },
+  "builds": {
+    "art_and_day_checks": {
+      "binary_sha256": "2a6ab2039f447ee5bfb2ea22502f81b742078b8d41fe9ed6f016756cf16a9a16",
+      "bytes": 1671111832,
+      "scope": "80 new art resources, 498 day checkpoints, 6 legacy checkpoints and 4 playback snapshots; before caption outline-only visual refinement"
+    },
+    "final_binary_sha256": "13388a6da77235525eb6e1ca8937a0b135cd5f409a66c67f35b9f40ff3094f2b",
+    "final_binary_bytes": 1671112088,
+    "score_sha256": "b8e861b5b4a2592b4e9aa0c5fd58d3ef4c9f5d52e691b862fc7c9db34abc14f4",
+    "story_sha256": "c79658c79090cfc76b9298da04b77da92906c0735d47efe14fb4fc6e5339760f",
+    "score_fingerprint": "03e21f6c10bf3316",
+    "final_caption_evidence": "artifacts/april23-25/native-caption-final/"
+  },
+  "evidence": "artifacts/april23-25/",
+  "limitations": [
+    "Titles, beams and comedy graphics are native 16:9 adaptations, not original-engine pixel-parity claims.",
+    "This records remake execution and art integration; original continuous capture comparisons and device-side fade/duck curves remain outside this verification.",
+    "Windows and macOS are not verified."
+  ],
+  "integration_review": {
+    "date": "2026-11-17",
+    "source_scope_complete": true,
+    "expanded_voice_decode_test_files": 12040,
+    "expanded_voice_decode_result": "passed",
+    "evidence": "artifacts/april23-25-review/",
+    "rust_tests": 118,
+    "python_tests": 16,
+    "original_voice_files_byte_identical": 12040,
+    "conditions_checked": 1222,
+    "integer_truth_cases": 18995,
+    "historical_finding": {
+      "missing_route": "Misae / seen7500.ss:1662–4385",
+      "missing_messages_by_day": {
+        "22": 151,
+        "23": 437,
+        "24": 158,
+        "25": 98
+      },
+      "missing_images": [
+        "CGTM17",
+        "CGMS11EH",
+        "CGNG19",
+        "CGRY13"
+      ]
+    },
+    "status": "resolved",
+    "resolution_record": "assets/art/misae-april22-25-verification.json"
+  }
+}

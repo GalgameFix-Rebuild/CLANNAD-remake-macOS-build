@@ -66,6 +66,8 @@ pub struct Text {
     pub color: [u8; 4],
     pub style: TextStyle,
     pub font: FontTarget,
+    /// Whole-surface animation scale, applied after shaping around the text origin.
+    pub presentation_scale: f32,
     /// UTF-8 byte offset and family for an inline font sample after the label.
     font_sample: Option<(usize, String)>,
 }
@@ -262,6 +264,7 @@ impl Frame {
             color,
             style,
             font: FontTarget::Ui,
+            presentation_scale: 1.,
             font_sample: None,
         });
     }
@@ -701,14 +704,22 @@ impl Renderer {
                 let style = text.effective_style(&frame.fonts);
                 // Scale around the label's center without reshaping the font on every
                 // hover frame. The same shaped buffer serves every outline sample.
-                let text_scale = style.scale;
-                let x = ox + (text.rect[0] + text.rect[2] * (1. - text_scale) * 0.5) * scale;
-                let y = oy + (text.rect[1] + text.rect[3] * (1. - text_scale) * 0.5) * scale;
-                let padding = style.outline.map_or(0., |(_, radius)| radius * scale).max(
-                    style
-                        .shadow
-                        .map_or(0., |(_, [dx, dy])| dx.abs().max(dy.abs()) * scale),
-                );
+                let text_scale = style.scale * text.presentation_scale;
+                let x = ox
+                    + (text.rect[0]
+                        + text.rect[2] * text.presentation_scale * (1. - style.scale) * 0.5)
+                        * scale;
+                let y = oy
+                    + (text.rect[1]
+                        + text.rect[3] * text.presentation_scale * (1. - style.scale) * 0.5)
+                        * scale;
+                let decoration_scale = scale * text.presentation_scale;
+                let padding = style
+                    .outline
+                    .map_or(0., |(_, radius)| radius * decoration_scale)
+                    .max(style.shadow.map_or(0., |(_, [dx, dy])| {
+                        dx.abs().max(dy.abs()) * decoration_scale
+                    }));
                 let area = |dx: f32, dy: f32, color: [u8; 4]| TextArea {
                     buffer: &self.buffers[&text.id].buffer,
                     left: x + dx,
@@ -725,14 +736,14 @@ impl Renderer {
                 };
                 let mut layers = Vec::with_capacity(14);
                 if let Some((color, [dx, dy])) = style.shadow {
-                    layers.push(area(dx * scale, dy * scale, color));
+                    layers.push(area(dx * decoration_scale, dy * decoration_scale, color));
                 }
                 if let Some((color, radius)) = style.outline {
                     for i in 0..12 {
                         let angle = std::f32::consts::TAU * i as f32 / 12.;
                         layers.push(area(
-                            angle.cos() * radius * scale,
-                            angle.sin() * radius * scale,
+                            angle.cos() * radius * decoration_scale,
+                            angle.sin() * radius * decoration_scale,
                             color,
                         ));
                     }

@@ -25,8 +25,8 @@ class ChapterCompilerTests(unittest.TestCase):
                 row=self.compiler.rows[s].get(ident)
                 self.assertEqual(part['text'],row['chinese'] if row else self.compiler.translations[ident])
         self.assertCountEqual(actual,expected)
-        self.assertEqual(len(self.story['nodes']),17759)
-        self.assertEqual(len(self.score['coverage']['excluded_source_messages']),63)
+        self.assertEqual(len(self.story['nodes']),30390)
+        self.assertEqual(len(self.score['coverage']['excluded_source_messages']),71)
 
     def test_prefix_direction_and_dialogue_remain_reviewed(self):
         prefix=json.loads((BASE/'assets/direction/prologue.json').read_text())['steps']
@@ -54,7 +54,7 @@ class ChapterCompilerTests(unittest.TestCase):
         self.assertEqual(self.story,json.loads((BASE/'assets/story/opening.json').read_text()))
         self.assertEqual(self.score,json.loads((BASE/'assets/direction/opening.json').read_text()))
         from pathlib import Path
-        assets={p.stem for d in ['chapter-one','chapter-two','april16-18','april19-21','april22'] for p in (BASE/'assets/art'/d).glob('*.png')}
+        assets={p.stem for d in ['chapter-one','chapter-two','april16-18','april19-21','april22','april23-25'] for p in (BASE/'assets/art'/d).glob('*.png')}
         for step in self.score['steps']:
             for p in step.get('portraits',[]):self.assertTrue(p in assets or p.startswith('FGMS'))
             if step['kind']=='voice':self.assertTrue((BASE/f"assets/audio/voice-{step['clip_id']}.ogg").is_file())
@@ -74,8 +74,10 @@ class ChapterCompilerTests(unittest.TestCase):
         self.assertIn('savepoint',inc[index][1])
         self.assertEqual(inc[index+1][1],'$calendar')
         starts=[i for i,s in enumerate(self.score['steps']) if s['kind']=='calendar_start']
-        self.assertEqual(len(starts),9)
-        for i,ident in zip(starts,[f'04{day}' for day in range(14,23)]):
+        self.assertEqual(len(starts),18)
+        self.assertEqual({self.score['steps'][i]['id'] for i in starts},{f'04{day}' for day in range(14,26)})
+        for i in starts:
+            ident=self.score['steps'][i]['id']
             block=self.score['steps'][i:i+7]
             self.assertEqual(block[0]['id'],ident)
             self.assertEqual(block[0]['date_resource'],'SCLA'+ident+'_ZH')
@@ -104,7 +106,7 @@ class ChapterCompilerTests(unittest.TestCase):
             for i,step in enumerate(old['steps'],1):
                 cursor=revision['cursors'][i]
                 self.assertEqual(self.score['steps'][cursor-1]['source'],step['source'])
-        self.assertEqual(len(self.score['compatible_revisions']),7)
+        self.assertEqual(len(self.score['compatible_revisions']),9)
 
     def test_shared_kotomi_calls_and_early_tomoyo_returns_are_real_control_flow(self):
         steps=self.score['steps']
@@ -113,17 +115,17 @@ class ChapterCompilerTests(unittest.TestCase):
         self.assertEqual(calls[0]['target'],calls[1]['target'])
         self.assertEqual(steps[calls[0]['target']]['source']['file'],'seen4415.ss')
         self.assertEqual(sum(s['kind']=='return' and s['source']['file']=='seen2415.ss' for s in steps),3)
-        end=next(s for s in steps if s.get('next_scene')=='seen0423')
+        end=next(s for s in steps if s.get('next_scene')=='seen0426')
         self.assertEqual(end['target'],len(steps))
         self.assertIn('seen0418.ss',{s['source']['file'] for s in steps})
         self.assertIn('seen0421.ss',{s['source']['file'] for s in steps})
-        self.assertNotIn('seen0423.ss',{s['source']['file'] for s in steps})
+        self.assertNotIn('seen0426.ss',{s['source']['file'] for s in steps})
 
     def test_new_shared_routes_keep_source_day_boundaries_and_rain_commands(self):
         steps=self.score['steps']
-        for script,last in [('seen6900',570),('seen7100',1595),('seen7500',1661),('seen7600',788)]:
+        for script,last in [('seen6900',640),('seen7100',1595),('seen7500',4385),('seen7600',1787),('seen7400',3934)]:
             self.assertLessEqual(max(s['source']['line'] for s in steps if s['source']['file']==script+'.ss'),last)
-        self.assertTrue(any(s.get('next_scene')=='seen7500:after-April21' and s['target']==len(steps) for s in steps))
+        self.assertTrue(any(s.get('next_scene')=='seen7500:bounded-end' and s['target']==len(steps) for s in steps))
         self.assertEqual(sum(s['kind']=='ambient' and s['resource']=='AME' for s in steps),5)
         self.assertEqual(sum(s['kind']=='ambient_fade' for s in steps),7)
         self.assertEqual({s['gan_set'] for s in steps if s['kind']=='botan'},{0,1,6,7,8,9,10,11})
@@ -132,7 +134,7 @@ class ChapterCompilerTests(unittest.TestCase):
 
     def test_source_timed_effects_and_persistent_day_flags_are_retained(self):
         steps=self.score['steps']
-        self.assertEqual([s['delay_ms'] for s in steps if s['kind']=='portrait_schedule'],[1028,2298,1660])
+        self.assertEqual([s['delay_ms'] for s in steps if s['kind']=='portrait_schedule'],[1028,2298,1660,700,4232,655,1400,524,2310])
         self.assertTrue(any(s['kind']=='prepare_scene' and s.get('filter_mode')=='sepia' and s['resource']=='BG046' for s in steps))
         self.assertEqual(sum(s['kind']=='portrait_motion' and s['motion']=='drag' and s['source']['file']=='seen0415.ss' for s in steps),2)
         self.assertTrue(any(s['kind']=='assign' and s['variable']=='@ことみ感情度フラグ' and s['value'].get('offset')==1 for s in steps))

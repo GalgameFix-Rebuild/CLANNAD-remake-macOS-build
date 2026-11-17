@@ -130,10 +130,7 @@ impl Ui {
         action: Action,
     ) {
         let [x, y, w, h] = rect;
-        let hover = contains(
-            rect,
-            (self.cursor.0 - self.menu.offset(false), self.cursor.1),
-        );
+        let hover = contains(rect, self.menu.local_point(false, self.cursor));
         f.rect(
             rect,
             if value {

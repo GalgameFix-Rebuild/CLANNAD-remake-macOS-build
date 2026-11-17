@@ -34,6 +34,10 @@ if font_provenance.exists():shutil.copy2(font_provenance,output/'FONT-SEMIBOLD-P
 if chapter_art.exists():shutil.copy2(chapter_art,output/'CHAPTER-ART-PROVENANCE.json')
 chapter_verification=base/'assets/art/april22-verification.json'
 if chapter_verification.exists():shutil.copy2(chapter_verification,output/'APRIL22-VERIFICATION.json')
+new_verification=base/'assets/art/april23-25-verification.json'
+if new_verification.exists():shutil.copy2(new_verification,output/'APRIL23-25-VERIFICATION.json')
+misae_verification=base/'assets/art/misae-april22-25-verification.json'
+if misae_verification.exists():shutil.copy2(misae_verification,output/'MISAE-APRIL22-25-VERIFICATION.json')
 lighting_art=base/'assets/art/scene-lighting/provenance.json'
 if lighting_art.exists():shutil.copy2(lighting_art,output/'SCENE-LIGHTING-PROVENANCE.json')
 calendar_art=base/'assets/art/calendar-v1/provenance.json'
@@ -43,7 +47,7 @@ if music_loops.exists():shutil.copy2(music_loops,output/'MUSIC-LOOPS.json')
 legacy_guide=output/'docs/fuko-sprite-guide.md'
 if legacy_guide.exists():legacy_guide.unlink()
 for name_ in ['settings.md','original-reference.md','opening-eight-scenes.md','title-screen.md','chapters-v5.md','date-calendar.md',
-              'music-playback.md','chapter-one-audit.md','chapter-one-observations.md','character-sprite-guide.md']:
+              'music-playback.md','timeline.md','chapter-one-audit.md','chapter-one-observations.md','character-sprite-guide.md']:
     guide=base/'docs'/name_
     if guide.exists():
         (output/'docs').mkdir(exist_ok=True)

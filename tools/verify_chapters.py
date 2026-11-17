@@ -18,12 +18,15 @@ OUT=BASE/'artifacts/april16-18/native'
 def main():
     global OUT
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--groups',type=int,nargs='+',choices=range(11),default=list(range(11)))
+    parser.add_argument('--groups',type=int,nargs='+',choices=range(14),default=list(range(14)))
     parser.add_argument('--out',type=Path,default=OUT,help='New evidence directory for a focused check.')
     parser.add_argument('--max-per-group',type=int,help='Check only the first N entries in each selected group.')
+    parser.add_argument('--start-at',type=int,default=0,help='Start at this zero-based entry within each group, retaining page positions.')
+    parser.add_argument('--nodes',nargs='+',help='Check only these message IDs, retaining their actual hub page positions.')
     parser.add_argument('--saved-scene',type=Path,action='append',default=[],help='Also load and capture a snapshot reached through a tested choice path.')
     args=parser.parse_args()
     if args.max_per_group is not None and args.max_per_group<1:parser.error('--max-per-group must be positive')
+    if args.start_at<0:parser.error('--start-at must not be negative')
     OUT=args.out.resolve()
     OUT.mkdir(parents=True,exist_ok=True)
     display=next(':'+str(i) for i in range(94,120) if not Path('/tmp/.X11-unix/X'+str(i)).exists())
@@ -103,16 +106,22 @@ def main():
             choices_verified=False
             for group in args.groups:
                 group_entries=[e for e in entries if e['group']==group]
+                group_entries=list(enumerate(group_entries))[args.start_at:]
+                if args.nodes:group_entries=[(i,e) for i,e in group_entries if e['node_id'] in args.nodes]
                 if args.max_per_group is not None:group_entries=group_entries[:args.max_per_group]
-                position=[0,1,2,3,4,7,8,9,10,5,6].index(group)
-                click(194+176*(position%6),254+44*(position//6))
+                position=[0,1,2,3,4,7,8,9,10,11,12,13,5,6].index(group)
+                click(182+152*(position%7),254+44*(position//7))
                 time.sleep(.35) # Let the selected tab and its thumbnails reach the captured frame.
-                for index,entry in enumerate(group_entries):
-                    if index and index%6==0:
+                page=0
+                for ordinal,(index,entry) in enumerate(group_entries):
+                    while page<index//6:
                         click(1080,626)
-                        time.sleep(.35)
-                        capture(f'continue-group-{group}-page-{index//6+1}')
-                    if index==0:capture(f'continue-group-{group}')
+                        page+=1
+                        time.sleep(.15)
+                    if ordinal and index//6!=group_entries[ordinal-1][0]//6:
+                        time.sleep(.2)
+                        capture(f'continue-group-{group}-page-{page+1}')
+                    if ordinal==0:capture(f'continue-group-{group}')
                     pos=index%6
                     result=click(350+535*(pos%2),368+82*(pos//2))
                     if entry.get('calendar'):
@@ -172,15 +181,27 @@ def main():
                         click(600,454);assert 'chapter1.02900' in click(button=2)
                         choices_verified=True
                     key(0xff1b)
-                    returned=click(300,482)
+                    time.sleep(.3)
+                    returned=click(105,650) # Current pause drawer: Help opens the inspection tools.
                     deadline=time.monotonic()+5
                     while 'view=Pause->Pause' in returned and 'action=none' in returned:
                         assert time.monotonic()<deadline, returned
                         time.sleep(.15)
-                        returned=click(300,482)
-                    assert 'view=Pause->Continue' in returned, returned
+                        returned=click(105,650)
+                    assert 'view=Pause->Help' in returned, returned
+                    time.sleep(.3)
+                    returned=click(245,585)
+                    deadline=time.monotonic()+5
+                    while 'view=Help->Help' in returned and 'action=none' in returned:
+                        assert time.monotonic()<deadline, returned
+                        time.sleep(.15)
+                        returned=click(245,585)
+                    assert 'view=Help->Continue' in returned, returned
                     (OUT/'checkpoints.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n')
                 print(f'CHECKPOINT_GROUP_OK group={group} count={len(group_entries)}',flush=True)
+            if args.nodes:
+                missing=set(args.nodes)-{r['entry']['node_id'] for r in evidence}
+                assert not missing, f'Requested checkpoint messages were not checked: {sorted(missing)}'
             # F5 above deliberately creates one quick save; all later review jumps
             # and return-to-title/close actions must preserve that exact position.
             if choices_verified:

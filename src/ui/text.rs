@@ -127,34 +127,85 @@ pub(super) fn draw_blocks(
     }
 }
 
+pub(super) fn resolve_names(
+    value: &str,
+    japanese: bool,
+    flags: &std::collections::HashMap<String, i32>,
+) -> String {
+    let named = |flag: &str| flags.get(flag).copied().unwrap_or(0) == 1;
+    let nagisa = if named("@名前＿渚＿渚") {
+        "渚"
+    } else {
+        "古河"
+    };
+    let address_nagisa = if named("@呼称＿朋也→渚＿渚") {
+        "渚"
+    } else {
+        "古河"
+    };
+    let address_tomoya = match (named("@呼称＿渚→朋也＿朋也くん"), japanese) {
+        (true, true) => "朋也くん",
+        (true, false) => "朋也君",
+        (false, true) => "岡崎さん",
+        (false, false) => "冈崎同学",
+    };
+    value
+        .replace("《＄呼称＿朋也→渚》", address_nagisa)
+        .replace("《＄呼称＿渚→朋也》", address_tomoya)
+        .replace("＄名前＿渚", nagisa)
+        .replace(
+            "＄名前＿秋生",
+            if named("@名前＿秋生＿秋生") {
+                "秋生"
+            } else if japanese {
+                "男"
+            } else {
+                "男人"
+            },
+        )
+}
+
 impl Ui {
+    pub(super) fn resolve_node_names(&self, node: &Node, value: &str, japanese: bool) -> String {
+        let flags = if self.director.state.message.as_deref() == Some(node.id.as_str()) {
+            &self.director.state.flags
+        } else {
+            self.direction_history
+                .iter()
+                .rev()
+                .find(|s| s.state.message.as_deref() == Some(node.id.as_str()))
+                .map(|s| &s.state.flags)
+                .unwrap_or(&self.director.state.flags)
+        };
+        resolve_names(value, japanese, flags)
+    }
+
     pub(super) fn displayed_character_count(&self) -> usize {
         self.settings
             .text_mode
             .languages()
             .iter()
             .map(|&target| {
-                source_text(self.engine.node(), target)
-                    .graphemes(true)
-                    .count()
+                self.resolve_node_names(
+                    self.engine.node(),
+                    source_text(self.engine.node(), target),
+                    target == FontTarget::Japanese,
+                )
+                .graphemes(true)
+                .count()
             })
             .max()
             .unwrap_or(0)
     }
     pub(super) fn dialogue_blocks(&self) -> Vec<LanguageBlock> {
         let node = self.engine.node();
-        let height = text_height(
-            &node.text,
-            node.japanese(),
-            self.settings.text_mode,
-            1080.,
-            node.text_size,
-            2,
-        )
-        .min(360.);
+        let zh = self.resolve_node_names(node, &node.text, false);
+        let ja = self.resolve_node_names(node, node.japanese(), true);
+        let height =
+            text_height(&zh, &ja, self.settings.text_mode, 1080., node.text_size, 2).min(360.);
         language_blocks(
-            &node.text,
-            node.japanese(),
+            &zh,
+            &ja,
             self.settings.text_mode,
             [100., 669. - height, 1080., height],
             node.text_size,
@@ -162,20 +213,22 @@ impl Ui {
         )
     }
     pub(super) fn dialogue_speaker(&self, node: &Node) -> String {
+        let zh = self.resolve_node_names(node, &node.speaker, false);
+        let ja = self.resolve_node_names(node, node.speaker_japanese(), true);
         let main = if self.settings.text_mode.primary() == FontTarget::Japanese {
-            node.speaker_japanese()
+            &ja
         } else {
-            &node.speaker
+            &zh
         };
         let secondary = if self.settings.text_mode.primary() == FontTarget::Japanese {
-            &node.speaker
+            &zh
         } else {
-            node.speaker_japanese()
+            &ja
         };
         if self.settings.text_mode.bilingual() && secondary != main && !secondary.is_empty() {
             format!("{secondary} / {main}")
         } else {
-            main.to_owned()
+            main.to_string()
         }
     }
     pub(super) fn history_page_size(&self) -> usize {
@@ -189,6 +242,79 @@ impl Ui {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn transfer_caption_keeps_the_name_and_language_font_and_beams_keep_direction() {
+        let (mut ui, path) = temporary_ui("transfer-caption");
+        ui.perform(Action::Jump("chapter1.00700".into()));
+        for (mode, expected, font, direction) in [
+            (
+                crate::fonts::TextMode::Chinese,
+                "春原阳平",
+                crate::fonts::FontTarget::Game,
+                -1,
+            ),
+            (
+                crate::fonts::TextMode::Japanese,
+                "春原陽平",
+                crate::fonts::FontTarget::Japanese,
+                1,
+            ),
+        ] {
+            ui.settings.text_mode = mode;
+            let now = ui.director.now_ms;
+            ui.director.state.effects=serde_json::from_value(serde_json::json!({
+                "transfer_student":{"text":"神秘的转校生","japanese":"謎の転校生","started_ms":now,"duration_ms":4544},
+                "diagonal_beam":[now,352,direction]
+            })).unwrap();
+            let frame = ui.frame();
+            let name = frame.text.iter().find(|t| t.id == "transfer.name").unwrap();
+            assert_eq!(name.value, expected);
+            assert_eq!(name.font, font);
+            assert!(
+                frame
+                    .quads
+                    .iter()
+                    .any(|q| (q.rotation - direction as f32 * -0.38).abs() < 0.001)
+            );
+        }
+        if path.exists() {
+            std::fs::remove_dir_all(path).unwrap();
+        }
+    }
+
+    #[test]
+    fn route_names_use_each_lines_saved_flags_in_both_languages() {
+        let (mut ui, path) = temporary_ui("route-names");
+        let mut node = ui.engine.node().clone();
+        node.id = "old-name".into();
+        let mut old = ui.director.snapshot();
+        old.state.message = Some(node.id.clone());
+        old.state.flags.clear();
+        ui.direction_history.push(old);
+        for flag in [
+            "@名前＿渚＿渚",
+            "@呼称＿朋也→渚＿渚",
+            "@呼称＿渚→朋也＿朋也くん",
+        ] {
+            ui.director.state.flags.insert(flag.into(), 1);
+        }
+        ui.director.state.message = Some("current-name".into());
+        let text = "＄名前＿渚:《＄呼称＿朋也→渚》/《＄呼称＿渚→朋也》";
+        assert_eq!(
+            ui.resolve_node_names(&node, text, false),
+            "古河:古河/冈崎同学"
+        );
+        assert_eq!(
+            ui.resolve_node_names(&node, text, true),
+            "古河:古河/岡崎さん"
+        );
+        node.id = "current-name".into();
+        assert_eq!(ui.resolve_node_names(&node, text, false), "渚:渚/朋也君");
+        assert_eq!(ui.resolve_node_names(&node, text, true), "渚:渚/朋也くん");
+        if path.exists() {
+            std::fs::remove_dir_all(path).unwrap();
+        }
+    }
     use super::*;
     use crate::fonts::{FontColor, FontPreferences};
     use crate::ui::{Action, View, tests::temporary_ui};

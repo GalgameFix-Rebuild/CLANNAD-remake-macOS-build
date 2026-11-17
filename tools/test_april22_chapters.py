@@ -17,13 +17,14 @@ class April22Tests(unittest.TestCase):
             self.assertEqual(self.score['review_routes'][ident]['day'],22)
         self.assertIn('fantasy.01002510',nodes)
         self.assertIn('kappei.11001500',nodes)
-        self.assertNotIn('kappei.11003060',nodes)
+        self.assertIn('kappei.11006580',nodes)
         files={s['source']['file'] for s in self.score['steps']}
-        self.assertNotIn('seen0423.ss',files)
-        self.assertTrue(any(s.get('next_scene')=='seen0423' and s['target']==len(self.score['steps']) for s in self.score['steps']))
+        self.assertIn('seen0423.ss',files)
+        self.assertNotIn('seen0426.ss',files)
+        self.assertTrue(any(s.get('next_scene')=='seen0426' and s['target']==len(self.score['steps']) for s in self.score['steps']))
         for s in self.score['steps']:
-            if s['source']['file']=='seen6900.ss':self.assertLessEqual(s['source']['line'],570)
-            if s['source']['file']=='seen7600.ss':self.assertLessEqual(s['source']['line'],788)
+            if s['source']['file']=='seen6900.ss':self.assertLessEqual(s['source']['line'],640)
+            if s['source']['file']=='seen7600.ss':self.assertLessEqual(s['source']['line'],1787)
 
     def test_tuesday_calendar_reuses_the_original_weekday_picture(self):
         calendar=next(s for s in self.score['steps'] if s['kind']=='calendar_start' and s['id']=='0422')
@@ -52,7 +53,7 @@ class April22Tests(unittest.TestCase):
             self.assertTrue((BASE/row['output']).is_file())
             self.assertTrue(row['reference_inputs'])
         entries=json.loads((BASE/'assets/story/checkpoints.json').read_text())
-        self.assertEqual(sum(e['group']==10 for e in entries),149)
+        self.assertEqual(sum(e['group']==10 for e in entries),153)
         art={e['resource'] for e in entries if e['group']==6}
         self.assertTrue({r['resource'] for r in records if r['alpha']}<=art)
 

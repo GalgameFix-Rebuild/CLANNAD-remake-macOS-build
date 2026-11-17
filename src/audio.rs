@@ -828,7 +828,26 @@ mod tests {
         let story =
             clannad_remake::story::Engine::parse(include_str!("../assets/story/opening.json"))
                 .unwrap();
-        for id in story.story.nodes.iter().filter_map(|n| n.voice.as_ref()) {
+        let score: serde_json::Value =
+            serde_json::from_str(include_str!("../assets/direction/opening.json")).unwrap();
+        // A message can have different voices in conditional branches. Its
+        // static text entry retains only one; execution uses the score's clip.
+        let mut clips: std::collections::HashSet<&str> = story
+            .story
+            .nodes
+            .iter()
+            .filter_map(|n| n.voice.as_deref())
+            .collect();
+        clips.extend(
+            score["steps"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .filter(|s| s["kind"] == "voice")
+                .map(|s| s["clip_id"].as_str().unwrap()),
+        );
+        assert_eq!(clips.len(), 12607);
+        for id in clips {
             let data = voice_bytes(id).expect("required original voice asset");
             let mut decoder = Decoder::try_from(Cursor::new(data)).unwrap();
             assert!(decoder.next().is_some(), "empty voice {id}");
@@ -853,7 +872,7 @@ mod tests {
 
     #[test]
     fn every_retained_music_track_keeps_the_original_pcm_timebase_and_loop_point() {
-        assert_eq!(music::specifications().len(), 26);
+        assert_eq!(music::specifications().len(), 28);
         for spec in music::specifications() {
             // This fully decodes each OGG and rejects changed frame counts,
             // channels or sample rates before using the original NWA ranges.

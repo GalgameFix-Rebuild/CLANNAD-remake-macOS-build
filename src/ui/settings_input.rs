@@ -76,6 +76,7 @@ impl Ui {
     }
     pub fn slider_pressed(&mut self) {
         if !matches!(self.view, View::Settings | View::Fonts)
+            || !self.menu.pointer_ready()
             || self.panel.reset.is_some()
             || self.font_dropdown.is_some()
         {
@@ -131,7 +132,7 @@ impl Ui {
         let mut controls = self.buttons.clone();
         // Focus is stored in panel coordinates; hit targets follow the moving panel.
         for button in &mut controls {
-            button.rect[0] -= self.menu.offset(false);
+            button.rect = self.menu.local_rect(false, button.rect);
         }
         controls.retain(|button| !matches!(button.action, Action::Ignore));
         controls.retain(|button| {
@@ -448,8 +449,7 @@ mod tests {
             .iter()
             .find(|s| s.target == SliderTarget::TextSpeed)
             .unwrap();
-        ui.panel.focus = Some(slider.rect);
-        ui.panel.focus.as_mut().unwrap()[0] -= ui.menu.offset(false);
+        ui.panel.focus = Some(ui.menu.local_rect(false, slider.rect));
         ui.menu.tick(55, true);
         ui.settings_key(&Key::Named(NamedKey::ArrowRight));
         assert_eq!(ui.settings.text_speed, 28.);
@@ -466,8 +466,7 @@ mod tests {
             .find(|b| matches!(b.action, Action::FontDropdown(FontTarget::Game)))
             .unwrap()
             .rect;
-        ui.panel.focus = Some(select);
-        ui.panel.focus.as_mut().unwrap()[0] -= ui.menu.offset(false);
+        ui.panel.focus = Some(ui.menu.local_rect(false, select));
         ui.settings_key(&Key::Named(NamedKey::Enter));
         assert_eq!(ui.font_dropdown, Some(FontTarget::Game));
         ui.settings_key(&Key::Named(NamedKey::End));

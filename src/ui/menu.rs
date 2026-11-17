@@ -9,6 +9,7 @@ pub(super) fn is_menu(view: View) -> bool {
     !matches!(view, View::Play | View::Title)
 }
 const PANEL: Rect = [26., 30., 330., 660.];
+const SHEET: Rect = [70., 55., 1140., 610.];
 const ROWS: [f32; 6] = [218., 286., 341., 396., 471., 526.];
 
 #[derive(Clone, Copy, Debug)]
@@ -104,42 +105,97 @@ struct Layer {
     pause: bool,
     stationary: Option<(usize, usize)>,
 }
-#[derive(Default)]
+#[derive(Clone, Copy)]
+struct SurfaceTransform {
+    center: [f32; 2],
+    dx: f32,
+    scale: f32,
+}
+impl SurfaceTransform {
+    fn point(self, point: [f32; 2]) -> [f32; 2] {
+        [
+            self.center[0] + (point[0] - self.center[0]) * self.scale + self.dx,
+            self.center[1] + (point[1] - self.center[1]) * self.scale,
+        ]
+    }
+    fn rect(self, rect: Rect) -> Rect {
+        let [x, y] = self.point([rect[0], rect[1]]);
+        [x, y, rect[2] * self.scale, rect[3] * self.scale]
+    }
+    fn inverse_point(self, point: (f32, f32)) -> (f32, f32) {
+        (
+            self.center[0] + (point.0 - self.center[0] - self.dx) / self.scale,
+            self.center[1] + (point.1 - self.center[1]) / self.scale,
+        )
+    }
+}
 struct SurfaceMotion {
     amount: f32,
     target: f32,
     from: f32,
     elapsed: f32,
+    scale: f32,
+    from_scale: f32,
+}
+impl Default for SurfaceMotion {
+    fn default() -> Self {
+        Self {
+            amount: 0.,
+            target: 0.,
+            from: 0.,
+            elapsed: 0.,
+            scale: 1.,
+            from_scale: 1.,
+        }
+    }
 }
 impl SurfaceMotion {
-    fn change(&mut self, visible: bool, animate: bool) {
+    fn change(&mut self, visible: bool, animate: bool, pause: bool) {
         let target = if visible { 1. } else { 0. };
         if target != self.target {
             self.from = self.amount;
             self.target = target;
             self.elapsed = 0.;
+            if visible && self.amount == 0. {
+                self.scale = if pause { 0.94 } else { 0.92 };
+            }
+            self.from_scale = self.scale;
         }
         if !animate {
             self.amount = target;
+            self.scale = 1.;
         }
     }
-    fn tick(&mut self, delta: u64, animate: bool) {
+    /// Return unused time so the next surface can start in the same frame.
+    fn tick(&mut self, delta: f32, animate: bool, pause: bool) -> f32 {
         if !animate {
             self.amount = self.target;
-            return;
+            self.scale = 1.;
+            return delta;
         }
-        if self.amount == self.target {
-            return;
+        if self.amount == self.target && (self.target == 0. || self.scale == 1.) {
+            return delta;
         }
-        self.elapsed += delta as f32;
-        let entering = self.target > self.from;
-        let t = (self.elapsed / if entering { 440. } else { 320. }).min(1.);
-        let ease = if entering {
-            1. - (1. - t).powi(3)
+        let entering = self.target > 0.;
+        let duration = if entering {
+            if pause { 340. } else { 300. }
         } else {
-            t * t * (3. - 2. * t)
+            320.
         };
-        self.amount = self.from + (self.target - self.from) * ease;
+        let used = delta.min((duration - self.elapsed).max(0.));
+        self.elapsed += used;
+        if entering {
+            let t = (self.elapsed / duration).min(1.);
+            let ease = 1. - (1. - t).powi(3);
+            self.amount = self.from + (self.target - self.from) * ease;
+            self.scale = self.from_scale + (1. - self.from_scale) * ease;
+        } else {
+            let shrink = (self.elapsed / 110.).min(1.);
+            self.scale = self.from_scale + (0.94 - self.from_scale) * (1. - (1. - shrink).powi(3));
+            let t = ((self.elapsed - 110.) / 210.).clamp(0., 1.);
+            self.amount = self.from * (1. - t * t * (3. - 2. * t));
+        }
+        delta - used
     }
     fn hidden(&self) -> bool {
         self.amount == 0. && self.target == 0.
@@ -198,9 +254,9 @@ impl MenuState {
         let target = if is_menu(view) { 1. } else { 0. };
         let fresh_pause = view == View::Pause && self.target == 0. && self.amount == 0.;
         self.view = view;
-        self.drawer.change(view == View::Pause, animate);
+        self.drawer.change(view == View::Pause, animate, true);
         self.sheet
-            .change(is_menu(view) && view != View::Pause, animate);
+            .change(is_menu(view) && view != View::Pause, animate, false);
         if view == View::Title {
             self.amount = 0.;
             self.target = 0.;
@@ -235,8 +291,22 @@ impl MenuState {
     }
     pub fn tick(&mut self, delta: u64, animate: bool) -> bool {
         let closing = self.closing();
-        self.drawer.tick(delta, animate);
-        self.sheet.tick(delta, animate);
+        // Complete the departure before revealing the destination. On reversal,
+        // the visible surface keeps its current position and scale.
+        if self.view == View::Pause {
+            let remaining = self.sheet.tick(delta as f32, animate, false);
+            if self.sheet.hidden() {
+                self.drawer.tick(remaining, animate, true);
+            }
+        } else if is_menu(self.view) {
+            let remaining = self.drawer.tick(delta as f32, animate, true);
+            if self.drawer.hidden() {
+                self.sheet.tick(remaining, animate, false);
+            }
+        } else {
+            self.drawer.tick(delta as f32, animate, true);
+            self.sheet.tick(delta as f32, animate, false);
+        }
         if self.drawer.hidden() {
             self.drawer_layer = None;
         }
@@ -278,8 +348,33 @@ impl MenuState {
         if pause {
             -(PANEL[0] + PANEL[2] + 20.) * (1. - self.drawer.amount)
         } else {
-            70. * (1. - self.sheet.amount)
+            24. * (1. - self.sheet.amount)
         }
+    }
+    fn transform(&self, pause: bool) -> SurfaceTransform {
+        let motion = if pause { &self.drawer } else { &self.sheet };
+        let [x, y, w, h] = if pause { PANEL } else { SHEET };
+        SurfaceTransform {
+            center: [x + w * 0.5, y + h * 0.5],
+            dx: self.offset(pause),
+            scale: motion.scale,
+        }
+    }
+    pub fn local_point(&self, pause: bool, point: (f32, f32)) -> (f32, f32) {
+        self.transform(pause).inverse_point(point)
+    }
+    pub fn local_rect(&self, pause: bool, rect: Rect) -> Rect {
+        let transform = self.transform(pause);
+        let (x, y) = transform.inverse_point((rect[0], rect[1]));
+        [x, y, rect[2] / transform.scale, rect[3] / transform.scale]
+    }
+    pub fn pointer_ready(&self) -> bool {
+        !is_menu(self.view)
+            || if self.view == View::Pause {
+                self.sheet.hidden()
+            } else {
+                self.drawer.hidden()
+            }
     }
     fn palette(&mut self, texture: usize, bytes: Option<&[u8]>, fallback: [u8; 3]) -> Palette {
         if let Some(bytes) = bytes {
@@ -620,10 +715,10 @@ impl Ui {
         );
     }
     pub(super) fn pause_pointer_moved(&mut self, pointer: (f32, f32)) {
-        if self.view != View::Pause {
+        if self.view != View::Pause || !self.menu.pointer_ready() {
             return;
         }
-        let local = (pointer.0 - self.menu.offset(true), pointer.1);
+        let local = self.menu.local_point(true, pointer);
         if let Some(index) = ROWS
             .iter()
             .position(|y| contains([48., *y, 286., 53.], local))
@@ -707,8 +802,8 @@ impl Ui {
         } else if !self.menu.closing() {
             return;
         }
-        // Match the prototype's stacking: the detail sheet stays above the drawer,
-        // including while reversing a partially completed transition.
+        // The destination waits for the outgoing surface to finish. Keep the
+        // same stacking while either clock is being reversed.
         let mut painted = false;
         for (layer, motion, current) in [
             (
@@ -726,16 +821,16 @@ impl Ui {
                 if painted {
                     f.menu_underlay_end = Some((f.quads.len(), f.text.len()));
                 }
-                layer.paint(f, motion.amount, self.menu.offset(layer.pause), !current);
+                layer.paint(f, motion.amount, self.menu.transform(layer.pause), !current);
                 painted = true;
             }
         }
-        let dx = self.menu.offset(self.view == View::Pause);
+        let transform = self.menu.transform(self.view == View::Pause);
         for b in &mut self.buttons {
-            b.rect[0] += dx;
+            b.rect = transform.rect(b.rect);
         }
         for s in &mut self.panel.sliders {
-            s.rect[0] += dx;
+            s.rect = transform.rect(s.rect);
         }
         if let Some(dragging) = &mut self.panel.dragging {
             if let Some(slider) = self
@@ -754,7 +849,7 @@ impl Ui {
     }
 }
 impl Layer {
-    fn paint(&self, f: &mut Frame, amount: f32, dx: f32, outgoing: bool) {
+    fn paint(&self, f: &mut Frame, amount: f32, transform: SurfaceTransform, outgoing: bool) {
         let start = (f.quads.len(), f.text.len());
         if let Some((q, t)) = self.overlay {
             f.overlay_start = Some((start.0 + q, start.1 + t));
@@ -768,10 +863,12 @@ impl Layer {
         for (index, original) in self.quads.iter().enumerate() {
             let mut q = original.clone();
             let fixed = index >= stationary.0;
-            let offset = if fixed { 0. } else { dx };
             let opacity = if fixed { amount } else { alpha };
-            q.rect[0] += offset;
-            q.pivot[0] += offset;
+            if !fixed {
+                q.rect = transform.rect(q.rect);
+                q.pivot = transform.point(q.pivot);
+                q.rounding = q.rounding.map(|value| value * transform.scale);
+            }
             q.tint[3] *= opacity;
             q.bottom_tint[3] *= opacity;
             f.quads.push(q);
@@ -780,7 +877,12 @@ impl Layer {
             let mut t = original.clone();
             let fixed = index >= stationary.1;
             let opacity = if fixed { amount } else { alpha };
-            t.rect[0] += if fixed { 0. } else { dx };
+            if !fixed {
+                let [x, y] = transform.point([t.rect[0], t.rect[1]]);
+                t.rect[0] = x;
+                t.rect[1] = y;
+                t.presentation_scale *= transform.scale;
+            }
             t.color[3] = (t.color[3] as f32 * opacity) as u8;
             if let Some((color, _)) = &mut t.style.shadow {
                 color[3] = (color[3] as f32 * opacity) as u8;
@@ -936,7 +1038,7 @@ mod tests {
         assert!(chapter.style.right_aligned);
         assert_eq!(chapter.rect[0], 810.);
         ui.perform(Action::Back);
-        ui.menu.tick(100, true);
+        ui.menu.tick(180, true); // Fade follows the initial 110 ms shrink.
         let closing = ui.frame();
         let fading = closing
             .text
@@ -956,7 +1058,7 @@ mod tests {
     }
 
     #[test]
-    fn pause_subpages_slide_independently_and_reverse_without_unblurring_scene() {
+    fn pause_subpages_shrink_then_depart_before_the_next_surface_grows() {
         let (mut ui, path) = super::super::tests::temporary_ui("menu-subpages");
         ui.perform(Action::Jump("hill.question".into()));
         ui.perform(Action::Open(View::Pause));
@@ -972,54 +1074,101 @@ mod tests {
             View::TitleConfirm,
         ] {
             ui.perform(Action::Open(view));
-            let entering = ui.frame();
-            assert!(entering.menu_underlay_end.is_some());
-            let heading = entering
-                .text
-                .iter()
-                .find(|t| t.id == "panel_heading")
-                .unwrap();
-            assert_eq!(heading.color[3], 0);
+            ui.menu.tick(80, true);
+            let shrinking = ui.frame();
+            assert_eq!(ui.menu.drawer.amount, 1.); // Shrink before travelling.
+            assert!(ui.menu.drawer.scale < 1. && ui.menu.drawer.scale > 0.94);
+            assert_eq!(ui.menu.sheet.amount, 0.);
+            assert!(!ui.menu.pointer_ready());
+            assert_eq!(
+                shrinking
+                    .text
+                    .iter()
+                    .find(|t| t.id == "panel_heading")
+                    .unwrap()
+                    .color[3],
+                0
+            );
+            assert_eq!(shrinking.frost.unwrap().2, 1.);
+            ui.menu.tick(200, true);
+            ui.frame();
+            assert!(ui.menu.drawer.amount < 1. && ui.menu.drawer.amount > 0.);
+            assert_eq!(ui.menu.sheet.amount, 0.);
             ui.menu.tick(120, true);
-            let moving = ui.frame();
-            assert_eq!(moving.frost.unwrap().2, 1.);
-            let moving_heading = moving
+            let growing = ui.frame();
+            assert!(ui.menu.drawer.hidden());
+            assert!(ui.menu.sheet.scale > 0.92 && ui.menu.sheet.scale < 1.);
+            let heading = growing
                 .text
                 .iter()
                 .find(|t| t.id == "panel_heading")
                 .unwrap();
-            assert!(moving_heading.color[3] > 0 && moving_heading.color[3] < 255);
-            assert!(moving_heading.rect[0] < heading.rect[0]);
+            assert!(heading.color[3] > 0 && heading.color[3] < 255);
+            assert_eq!(heading.presentation_scale, ui.menu.sheet.scale);
             assert!(
-                moving
+                !growing
                     .text
                     .iter()
                     .any(|t| t.id.starts_with("menu_outgoing_drawer:"))
             );
-            let ids: std::collections::HashSet<_> = moving.text.iter().map(|t| &t.id).collect();
-            assert_eq!(ids.len(), moving.text.len());
-            let offsets = (ui.menu.offset(true), ui.menu.offset(false));
-            ui.perform(Action::Back);
-            assert_eq!((ui.menu.offset(true), ui.menu.offset(false)), offsets);
-            let reversed = ui.frame();
-            assert!(reversed.menu_underlay_end.is_some());
-            ui.menu.tick(440, true);
-            let settled = ui.frame();
-            assert!(settled.menu_underlay_end.is_none());
-            assert!(
-                !settled
-                    .text
-                    .iter()
-                    .any(|t| t.id.starts_with("menu_outgoing_"))
+            let ids: std::collections::HashSet<_> = growing.text.iter().map(|t| &t.id).collect();
+            assert_eq!(ids.len(), growing.text.len());
+            // Pointer regions and text use the very same surface transform.
+            let back = ui
+                .buttons
+                .iter()
+                .find(|b| matches!(b.action, Action::Back))
+                .unwrap();
+            let local = ui.menu.local_rect(false, back.rect);
+            let screen = ui.menu.transform(false).rect(local);
+            for (a, b) in screen.into_iter().zip(back.rect) {
+                assert!((a - b).abs() < 0.01);
+            }
+            let poses = (
+                ui.menu.drawer.amount,
+                ui.menu.drawer.scale,
+                ui.menu.sheet.amount,
+                ui.menu.sheet.scale,
             );
+            ui.perform(Action::Back);
+            assert_eq!(
+                (
+                    ui.menu.drawer.amount,
+                    ui.menu.drawer.scale,
+                    ui.menu.sheet.amount,
+                    ui.menu.sheet.scale
+                ),
+                poses
+            );
+            for _ in 0..45 {
+                ui.menu.tick(16, true);
+                ui.frame();
+                assert!(ui.menu.drawer.amount == 0. || ui.menu.sheet.amount == 0.);
+                assert_eq!(ui.menu.amount, 1.);
+            }
+            assert_eq!(ui.menu.drawer.amount, 1.);
+            assert_eq!(ui.menu.drawer.scale, 1.);
+            assert!(ui.menu.sheet.hidden());
             assert_eq!(ui.director.snapshot(), story);
         }
+        // Reversing during the shrink also restores scale, even before sliding begins.
+        ui.perform(Action::Open(View::Save));
+        ui.menu.tick(70, true);
+        let scale = ui.menu.drawer.scale;
+        ui.perform(Action::Back);
+        ui.menu.tick(40, true);
+        assert!(ui.menu.drawer.scale > scale && ui.menu.drawer.scale < 1.);
+        assert_eq!(ui.menu.sheet.amount, 0.);
+        ui.menu.tick(440, true);
+        assert_eq!(ui.menu.drawer.scale, 1.);
         ui.settings.no_window_animation = true;
         ui.perform(Action::Open(View::Settings));
         assert_eq!(ui.menu.offset(false), 0.);
+        assert_eq!(ui.menu.sheet.scale, 1.);
         assert!(ui.frame().menu_underlay_end.is_none());
         ui.perform(Action::Back);
         assert_eq!(ui.menu.offset(true), 0.);
+        assert_eq!(ui.menu.drawer.scale, 1.);
         assert!(ui.frame().menu_underlay_end.is_none());
         std::fs::remove_dir_all(path).ok();
     }
@@ -1053,7 +1202,7 @@ mod tests {
                 ui.pointer_moved((button.rect[0] + 40., button.rect[1] + 20.));
                 ui.mouse_released(winit::event::MouseButton::Left);
                 assert_eq!(ui.view, view);
-                let mut previous_x = PANEL[0];
+                let mut previous_right = PANEL[0] + PANEL[2];
                 let mut previous_alpha = 1.;
                 let mut disappeared = false;
                 for _ in 0..35 {
@@ -1063,15 +1212,18 @@ mod tests {
                     let drawer = frame
                         .quads
                         .iter()
-                        .find(|q| q.rect[2] == PANEL[2] && q.overlay_tint[3] > 0.);
+                        .find(|q| q.rect[2] <= PANEL[2] && q.overlay_tint[3] > 0.);
                     if let Some(drawer) = drawer {
                         assert!(!disappeared, "drawer reappeared in {view:?}");
-                        assert!(drawer.rect[0] <= previous_x, "drawer reversed in {view:?}");
+                        assert!(
+                            drawer.rect[0] + drawer.rect[2] <= previous_right + 0.01,
+                            "drawer reversed in {view:?}"
+                        );
                         assert!(drawer.tint[3] <= previous_alpha);
                         // Fading must never thin the veil and expose the raw scene.
                         assert_eq!(drawer.overlay_tint, original.overlay_tint);
                         assert_eq!(drawer.bottom_overlay_tint, original.bottom_overlay_tint);
-                        previous_x = drawer.rect[0];
+                        previous_right = drawer.rect[0] + drawer.rect[2];
                         previous_alpha = drawer.tint[3];
                     } else {
                         disappeared = true;
@@ -1079,7 +1231,7 @@ mod tests {
                 }
                 assert!(disappeared);
                 ui.perform(Action::Back);
-                ui.menu.tick(440, true);
+                ui.menu.tick(700, true);
             }
         }
         std::fs::remove_dir_all(path).ok();

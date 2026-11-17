@@ -149,7 +149,7 @@ impl Ui {
                 self.sound_choice_focus(self.cursor);
                 Some(Signal::None)
             }
-            Key::Named(NamedKey::Enter | NamedKey::Space) => {
+            Key::Named(NamedKey::Enter) => {
                 // A continuation key cannot accidentally accept a new choice.
                 if let Some(index) = self.choices.focused(self.cursor) {
                     return Some(self.perform(Action::Choice(index)));
@@ -307,6 +307,12 @@ mod tests {
         assert_eq!(ui.choices.selection, Some(1));
         ui.menu_key(&Key::Named(NamedKey::ArrowDown));
         assert_eq!(ui.choices.selection, Some(0));
+        ui.menu_key(&Key::Named(NamedKey::Space));
+        assert!(ui.hidden);
+        assert_eq!(ui.director.snapshot(), saved);
+        ui.menu_key(&Key::Named(NamedKey::Space));
+        assert!(!ui.hidden);
+        assert_eq!(ui.director.snapshot(), saved);
         ui.menu_key(&Key::Named(NamedKey::Enter));
         assert_eq!(ui.engine.node().id, "chapter1.02900");
         if path.exists() {

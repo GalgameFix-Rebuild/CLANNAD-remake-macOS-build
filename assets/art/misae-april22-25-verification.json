@@ -1,0 +1,212 @@
+{
+  "date": "2026-11-17",
+  "status": "passed",
+  "scope": "美佐枝 seen7500.ss:1662–4385，原脚本22至25日；4386行长梦入口不纳入。",
+  "added": {
+    "messages": 844,
+    "voice_files": 567,
+    "transparent_sprites": 4,
+    "timeline_anchors": 16,
+    "day_checkpoints": 16,
+    "art_checkpoints": 4
+  },
+  "counts": {
+    "messages": 30390,
+    "events": 61412,
+    "choices": 179,
+    "unique_voice_files": 12607,
+    "audio_outputs": 12654,
+    "chapter_images": 580,
+    "all_checkpoints": 1675,
+    "checkpoint_groups": {
+      "0": 24,
+      "1": 26,
+      "5": 36,
+      "2": 69,
+      "3": 105,
+      "4": 108,
+      "7": 105,
+      "8": 97,
+      "9": 171,
+      "10": 153,
+      "11": 161,
+      "12": 170,
+      "13": 179,
+      "6": 271
+    }
+  },
+  "dates": {
+    "source_headings": [
+      1664,
+      2132,
+      3621,
+      4106
+    ],
+    "calendar_animation_added": false,
+    "source_date_badge_hidden": true
+  },
+  "saves": {
+    "legacy_revisions": 9,
+    "old_finished_misae_continues_to22": true,
+    "old_mid_transition_preserves_state_and_clock": true,
+    "ordinary22_continues_to23": true,
+    "original_short_ends_remain_finished": true
+  },
+  "tests": {
+    "python": 69,
+    "rust": 119,
+    "native_checkpoints": 20,
+    "loaded_playback_snapshots": 4,
+    "smoke": true,
+    "original_voice_bytes_compared": 12607,
+    "conditions": {
+      "conditions": 1232,
+      "integer_truth_cases": 19229,
+      "independent_python_ast_matches_lowered_short_circuit_graph": true
+    },
+    "final_navigation_label_native": 1
+  },
+  "exploration": {
+    "explorer_backend": "rust",
+    "explorer_batches": 2,
+    "initial_flag_fixtures": 14,
+    "explored_states": 527808623,
+    "executed_events": 8404110681,
+    "maximum_choices_per_path": 78,
+    "all_messages_reachable": true
+  },
+  "timeline": {
+    "scene_anchors": 827,
+    "scene_points": 1523,
+    "choices": 179,
+    "links": 2282,
+    "all_previous_node_ids_preserved": true
+  },
+  "art_review": {
+    "generated_png_bytes_unchanged": true,
+    "resources": [
+      {
+        "resource": "CGTM17",
+        "sha256": "2939c6fc6310ea58e86ba0e7ba642194cccc3161b2a9b9aa1f7ab3e7fbfffa1c",
+        "reference": "reference/original/images/cgtm17/cgtm17.png",
+        "native_evidence": [
+          {
+            "node_id": "misae.10007350",
+            "screenshot": "artifacts/misae-april22-25/native/group-10/misae.10007350.png",
+            "screenshot_sha256": "5ce79c8a69106c9214b72dea816b427f2835bcb3e04fc3846c25b7fc5559bf4f",
+            "bindings": [
+              "portrait layer=0 resource=CGTM17 asset=assets/art/april23-25/CGTM17.png position=center"
+            ]
+          },
+          {
+            "node_id": "misae.10007350",
+            "screenshot": "artifacts/misae-april22-25/native/group-6/misae.10007350-art.png",
+            "screenshot_sha256": "06461d86bb21395533e48baa479bc4f95980f9ef42f76cf196d0b2f9c30b5896",
+            "bindings": [
+              "portrait layer=0 resource=CGTM17 asset=assets/art/april23-25/CGTM17.png position=center"
+            ]
+          }
+        ],
+        "backgrounds": [
+          "BG043"
+        ],
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": "银灰长发、黑发带、闭眼微低头及柔和表情与原图对应；制服领口与透明发缘正常。"
+      },
+      {
+        "resource": "CGMS11EH",
+        "sha256": "723d6e777cc8f0c221befc5d1fab4ea52ef764aa87bcdadece817a94e93d6adb",
+        "reference": "reference/original/images/cgms11eh/cgms11eh.png",
+        "native_evidence": [
+          {
+            "node_id": "misae.10008630",
+            "screenshot": "artifacts/misae-april22-25/native/group-6/misae.10008630-art.png",
+            "screenshot_sha256": "f1dac9850d0345da0326006deea791b27f5562665f74051128edf49ae5b37243",
+            "bindings": [
+              "portrait layer=0 resource=CGMS11EH asset=assets/art/april23-25/CGMS11EH.png position=center"
+            ]
+          }
+        ],
+        "backgrounds": [
+          "BG043"
+        ],
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": "成年美佐枝盘发、闭眼托腮笑与另一手扶肘的动作保留；浅色衬衫、手指及透明边缘正常。"
+      },
+      {
+        "resource": "CGNG19",
+        "sha256": "3ada876d576782ba487500265552fbf2c82c584f19b6ee693044a4c485120cd6",
+        "reference": "reference/original/images/cgng19/cgng19.png",
+        "native_evidence": [
+          {
+            "node_id": "misae.10009060",
+            "screenshot": "artifacts/misae-april22-25/native/group-11/misae.10009060.png",
+            "screenshot_sha256": "274ae88620bfbd29feb5ecc711c0f1224534450c4900b61b79b2094262ba664f",
+            "bindings": [
+              "portrait layer=0 resource=CGNG19 asset=assets/art/april23-25/CGNG19.png position=center"
+            ]
+          },
+          {
+            "node_id": "misae.10009060",
+            "screenshot": "artifacts/misae-april22-25/native/group-6/misae.10009060-art.png",
+            "screenshot_sha256": "d445564c55b868f1164dd4b539338285c961c71134f449cdf90caf184b0b28f1",
+            "bindings": [
+              "portrait layer=0 resource=CGNG19 asset=assets/art/april23-25/CGNG19.png position=center"
+            ]
+          }
+        ],
+        "backgrounds": [
+          "BG043"
+        ],
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": "渚的棕红短发、两根呆毛、大眼与惊讶小圆嘴保留；制服和轮廓正常。"
+      },
+      {
+        "resource": "CGRY13",
+        "sha256": "53c1509109a21368db7e7c215fda7c5a5ec7d844306253f88dab9a71132d76e5",
+        "reference": "reference/original/images/cgry13/cgry13.png",
+        "native_evidence": [
+          {
+            "node_id": "misae.10011670",
+            "screenshot": "artifacts/misae-april22-25/native/group-11/misae.10011670.png",
+            "screenshot_sha256": "7823391a239594e957739f5836436dcfb7bbcec1ad846196a46312ad7853958a",
+            "bindings": [
+              "portrait layer=0 resource=CGRY13 asset=assets/art/april23-25/CGRY13.png position=center"
+            ]
+          },
+          {
+            "node_id": "misae.10011670",
+            "screenshot": "artifacts/misae-april22-25/native/group-6/misae.10011670-art.png",
+            "screenshot_sha256": "8a7071438d6cbf77558190a1a21ff0a57af9ebe067b8ae4d139f747d4fae2f06",
+            "bindings": [
+              "portrait layer=0 resource=CGRY13 asset=assets/art/april23-25/CGRY13.png position=center"
+            ]
+          }
+        ],
+        "backgrounds": [
+          "BG043"
+        ],
+        "artwork_review": "passed",
+        "game_review": "passed",
+        "notes": "椋的紫色短发、白蝴蝶结、侧身安静表情与原图对应；头发、领口和透明边缘正常。"
+      }
+    ],
+    "lighting": "逐张核对成图及原生画面；按各图实际出现的背景验收，未变化组合沿用既有记录。"
+  },
+  "build": {
+    "binary_sha256": "b40e1557b30255cfc2a89002d6042b18c85d58ecd7cbbd34cf793000388b2368",
+    "binary_bytes": 1701701016,
+    "score_sha256": "47cd5f6fc50cb7244bef02c9c78d2cbed3d01a9b3b08cf2b126e45a4d2ffee28",
+    "story_sha256": "0d4e5c07a222897b511b893e82b3a922e303aa13e259513e4bc837d72f816304",
+    "main_native_before_label": {
+      "sha256": "681bde10cb21a26c9a19c2359d47c0b1d643acf0df738e2d9d7491d0432c874c",
+      "bytes": 1701701016,
+      "scope": "24 native checkpoints before navigation-label-only correction"
+    },
+    "score_fingerprint": "77fe77fd48f97c00"
+  },
+  "evidence": "artifacts/misae-april22-25/"
+}

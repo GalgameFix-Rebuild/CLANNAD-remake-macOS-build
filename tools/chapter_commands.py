@@ -17,7 +17,23 @@ def voice_duration(base,ident):
 def command(c,scene,line,text):
     def emit(kind,**kw):return c.emit(kind,scene,line,**kw)
     def metadata(reason):emit('unsupported',classification='nonvisual_metadata',command=text,reason=reason)
-    if text in ['@名前＿秋生＿秋生','@呼称＿早苗→朋也＿岡崎さん']:
+    if text=='@RETURNMENU_NOFADEOUT':
+        c.ends.append(emit('goto',target=0,next_scene=scene+':ending'))
+    elif text=='@@勝平の名前判明' or text in ['@名前＿渚＿渚','@呼称＿朋也→渚＿渚','@呼称＿渚→朋也＿朋也くん']:
+        emit('assign',variable=text,value=dict(literal=1))
+    elif text in ['@PUSH_GF_SV_KOEDONTSTOP','@POP_GF_SV_KOEDONTSTOP','@SET_CFET_MOD_KOEDONTSTOP(@ON)']:
+        emit('voice_scene_policy',action={'@PUSH_GF_SV_KOEDONTSTOP':'push','@POP_GF_SV_KOEDONTSTOP':'pop','@SET_CFET_MOD_KOEDONTSTOP(@ON)':'preserve'}[text])
+    elif text in ['@謎の転校生開始','@謎の転校生終了']:
+        emit('transfer_student',show=text.endswith('開始'),text='神秘的转校生',japanese='謎の転校生',duration_ms=4544,
+             macro_source=dict(file='seen9073.ss',entry=0 if text.endswith('開始') else 1))
+    elif text.startswith('@QUAKE_LR('):
+        emit('continuous_shake',amplitude=10,period_ms=100)
+    elif text=='@QUAKE_STOP':emit('continuous_shake',amplitude=0,period_ms=100)
+    elif text in ['@ゾリオン左上','@ゾリオン右上','@ゾリオン交差']:
+        emit('diagonal_beam',direction={'@ゾリオン左上':-1,'@ゾリオン右上':1,'@ゾリオン交差':0}[text],duration_ms=352,
+             macro_source=dict(file='seen9072.ss',entry={'@ゾリオン左上':2,'@ゾリオン右上':1,'@ゾリオン交差':3}[text]))
+        emit('wait',duration_ms=352,interruptible=True)
+    elif text in ['@名前＿秋生＿秋生','@呼称＿早苗→朋也＿岡崎さん']:
         emit('assign',variable=text,value=dict(literal=1))
     elif text.startswith(('@名前比較＿','@名前検索＿')):
         # The official edition fixes the protagonist's name to 岡崎朋也.
