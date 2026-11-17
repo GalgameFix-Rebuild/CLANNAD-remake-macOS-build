@@ -135,19 +135,14 @@ pub(super) fn draw(
                 ];
                 quad.pivot = [640. + x, 360. + y * 0.75];
                 quad.rotation = std::f32::consts::TAU * time / 100.;
-            } else if let Some(frame) = effects.animations.sample(
-                "sshren00",
-                match motion.motion.as_str() {
-                    "drag" => 1,
-                    "dropkick" => 7,
-                    _ => 0,
-                },
-                elapsed,
-            ) {
-                quad.rect[0] += frame.x as f32;
-                quad.rect[1] += frame.y as f32 * 0.75;
-                quad.tint[3] *= frame.tr_byte as f32 / 255.;
-                quad.bottom_tint[3] *= frame.tr_byte as f32 / 255.;
+            } else {
+                let (set, time) = motion.gan_sample(elapsed);
+                if let Some(frame) = effects.animations.sample("sshren00", set, time) {
+                    quad.rect[0] += frame.x as f32;
+                    quad.rect[1] += frame.y as f32 * 0.75;
+                    quad.tint[3] *= frame.tr_byte as f32 / 255.;
+                    quad.bottom_tint[3] *= frame.tr_byte as f32 / 255.;
+                }
             }
         }
     }
@@ -186,6 +181,7 @@ pub(super) fn overlays(
                 3 => "III",
                 4 => "IV",
                 5 => "V",
+                6 => "VI",
                 _ => "",
             },
             [1140., 610., 100., 65.],

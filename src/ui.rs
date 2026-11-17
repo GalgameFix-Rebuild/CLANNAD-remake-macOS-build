@@ -1269,11 +1269,17 @@ impl Ui {
                 let node = self.engine.node();
                 let speaker = self.dialogue_speaker(node);
                 if !speaker.is_empty() {
-                    let name_width = if self.settings.text_mode.bilingual() {
+                    let name_size = 25.;
+                    let name_width: f32 = if self.settings.text_mode.bilingual() {
                         330.
                     } else {
                         200.
                     };
+                    let name_units: f32 = speaker
+                        .chars()
+                        .map(|ch| if ch.is_ascii() { 0.65 } else { 1. })
+                        .sum();
+                    let name_width = name_width.max(name_units * name_size / 0.92 + 23.);
                     f.rect(
                         [80., band_top - 42., name_width, 38.],
                         [0.04, 0.10, 0.21, self.settings.window_opacity],
@@ -1282,8 +1288,8 @@ impl Ui {
                     f.text(
                         "speaker",
                         speaker,
-                        [101., band_top - 38., name_width - 32., 32.],
-                        19.,
+                        [92., band_top - 42., name_width - 23., 38.],
+                        name_size,
                         [223, 235, 255, 255],
                     );
                     f.text.last_mut().unwrap().font = self.settings.text_mode.primary();
@@ -1686,7 +1692,7 @@ impl Ui {
                                     .date
                                     .split('·')
                                     .next()
-                                    .unwrap_or("4月25日")
+                                    .unwrap_or("4月26日")
                                     .trim()
                             ),
                             [280., 245., 850., 80.],

@@ -1,0 +1,1901 @@
+{
+  "date": "2026-11-17",
+  "status": "passed",
+  "chapter": "第十三章 · 4月26日（周六）",
+  "scope": {
+    "new_scripts": [
+      "seen0426",
+      "seen1426",
+      "seen2426",
+      "seen3426",
+      "seen4426",
+      "seen5426",
+      "seen6426",
+      "seen6726",
+      "seen6444",
+      "seen1006"
+    ],
+    "shared_source_ranges": {
+      "seen6900": "79–735",
+      "seen7400": "1–5487",
+      "seen7600": "1–2146",
+      "seen6444": "1–528"
+    },
+    "future_boundaries": [
+      "seen0428",
+      "seen1427",
+      "seen2428",
+      "seen3428",
+      "seen4427",
+      "seen5428",
+      "seen6427",
+      "seen6727"
+    ],
+    "misae_long_dream_included": false
+  },
+  "added": {
+    "messages": 4917,
+    "choices": 12,
+    "option_entries": 27,
+    "voice_files": 2407,
+    "transparent_sprites": 48,
+    "backgrounds": 8,
+    "timeline_anchors": 128,
+    "day_checkpoints": 171,
+    "art_checkpoints": 56
+  },
+  "counts": {
+    "messages": 35307,
+    "events": 71515,
+    "choices": 191,
+    "options": 423,
+    "voice_commands": 15046,
+    "unique_voice_files": 15014,
+    "audio_outputs": 15061,
+    "chapter_images": 636,
+    "checkpoints": 1902,
+    "checkpoint_groups": {
+      "0": 24,
+      "1": 26,
+      "5": 36,
+      "2": 69,
+      "3": 105,
+      "4": 108,
+      "7": 105,
+      "8": 97,
+      "9": 171,
+      "10": 153,
+      "11": 161,
+      "12": 170,
+      "13": 179,
+      "14": 171,
+      "6": 327
+    }
+  },
+  "timeline": {
+    "anchors": 955,
+    "scenes": 1701,
+    "choices": 191,
+    "links": 2514,
+    "all_previous_ids_retained": true,
+    "old_checkpoint_relative_order_retained": true,
+    "fantasy_vi_all_entries_day26": true
+  },
+  "saves": {
+    "previous_complete25_fingerprint": "77fe77fd48f97c00",
+    "legacy_revisions": 10,
+    "former_normal_endings_resumed": 12,
+    "original_short_and_misae_endings_retained": 4,
+    "flags_and_clocks_preserved": true
+  },
+  "source_exclusions": {
+    "total": 95,
+    "new_later_nagisa_montage_messages": 7,
+    "new_later_dating_morning_messages": 17,
+    "reason": "26日未交往入口进入晨间；已交往入口直接跳至#FUUKO。已交往晨间及默认零标志的日常蒙太奇仅供后续 seen6445 等复用。"
+  },
+  "tests": {
+    "python": 75,
+    "rust": 121,
+    "native_day_entries": 171,
+    "native_art_entries": 56,
+    "native_loaded_snapshots": 19,
+    "native_base_total": 246,
+    "native_final_name_entries": 12,
+    "native_final_art_entries": 56,
+    "native_final_loaded_snapshots": 23,
+    "native_final_total": 91,
+    "native_total": 337,
+    "native_batches": [
+      {
+        "folder": "native-day26",
+        "binary_sha256": "506de0edb76e6f580f5f36c136068361b058af27e01d136a14a69c46ef7f77a0",
+        "checks": 190,
+        "smoke": true
+      },
+      {
+        "folder": "native-art",
+        "binary_sha256": "506de0edb76e6f580f5f36c136068361b058af27e01d136a14a69c46ef7f77a0",
+        "checks": 56,
+        "smoke": true
+      },
+      {
+        "folder": "native-final-names",
+        "binary_sha256": "6456d5471c3551b27edbca945072e34e02105b2d2eca04554c69973b415ef85d",
+        "checks": 35,
+        "smoke": true
+      },
+      {
+        "folder": "native-final-art",
+        "binary_sha256": "6456d5471c3551b27edbca945072e34e02105b2d2eca04554c69973b415ef85d",
+        "checks": 56,
+        "smoke": true
+      }
+    ],
+    "smoke": true,
+    "conditions": {
+      "conditions": 1333,
+      "integer_truth_cases": 23500,
+      "independent_python_ast_matches_lowered_short_circuit_graph": true
+    },
+    "bindings": {
+      "source_records": 104,
+      "chapter_images": 636,
+      "new_images": 56,
+      "audio_outputs": 15061,
+      "all_recorded_hashes_match": true,
+      "original_voice_byte_comparison": {
+        "unique_voice_files": 15014,
+        "full_nine_digit_ids": 15001,
+        "reviewed_prologue_aliases": 13,
+        "byte_identical_to_extracted_original_ogg": true
+      }
+    }
+  },
+  "exploration": {
+    "explorer_backend": "rust",
+    "explorer_batches": 2,
+    "initial_flag_fixtures": 14,
+    "explored_states": 584441188,
+    "executed_events": 9301431768,
+    "maximum_choices_per_path": 78,
+    "all_messages_reachable": true,
+    "metric_note": "Counts measure the offline verifier work, not authored content. explored_states is the sum of per-batch memoized control-state counts without cross-batch deduplication; executed_events counts repeated instruction executions. Reachability is scoped to the 14 specified initial-flag fixtures."
+  },
+  "art": {
+    "generation_mode": "built-in image_gen; one request per resource, targeted corrections for four variants",
+    "prompts": "assets/art/chapter-provenance.json",
+    "png_bytes_unchanged": true,
+    "new_backgrounds": 8,
+    "new_event_cgs": 0,
+    "new_calendar_images": 0,
+    "resources": [
+      {
+        "resource": "CGAK14",
+        "characters": [
+          "Akio Furukawa"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgak14/cgak14.png",
+        "output": "assets/art/april26/CGAK14.png",
+        "sha256": "09c96ae93b7951e510a6219558907bdfc8cb722487aa3f8331fd087e50fb9175",
+        "variant": "narrow open amber eyes with the original stern brow angle; mouth slightly open around the cigarette with a small white tooth line; original adult face, head angle, cream pullover and blue stand collar",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.66920",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.66920-art.png",
+            "sha256": "5acbcfd20cff75cd94030fa001f752d20c6fea0df7bd9c490324c2461acb8ab5",
+            "bindings": [
+              "portrait layer=0 resource=CGAK14 asset=assets/art/april26/CGAK14.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG033"
+        ]
+      },
+      {
+        "resource": "CGAK17E",
+        "characters": [
+          "Akio Furukawa"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgak17e/cgak17e.png",
+        "output": "assets/art/april26/CGAK17E.png",
+        "sha256": "b36a3739a3edf388d06e34188c0275318d8250f7cca3dce6fa0aa778bb8f85e6",
+        "variant": "both eyes joyfully closed, eyebrows raised, mouth wide open laughing with visible teeth; green white striped bakery apron with its small chest flower motif",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.fuko.04034720",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04034720-art.png",
+            "sha256": "f9417fb884c78af762ad62f76fa331f1b0026360826f1063abccc04360849b1f",
+            "bindings": [
+              "portrait layer=0 resource=CGAK17E asset=assets/art/april26/CGAK17E.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG007Y"
+        ]
+      },
+      {
+        "resource": "CGAK20",
+        "characters": [
+          "Akio Furukawa"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgak20/cgak20.png",
+        "output": "assets/art/april26/CGAK20.png",
+        "sha256": "e65c5499fe77b3c15119e434867f51f55f302ed08a2721cc9fb1003eb5875b9c",
+        "variant": "brows slightly drawn down, narrowed open amber eyes and a firm straight closed mouth",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.66860",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.66860-art.png",
+            "sha256": "242d69378b21f3ebe2ba93695d00262d1ef6ffedede1d18340eef5b399f82c4f",
+            "bindings": [
+              "portrait layer=0 resource=CGAK20 asset=assets/art/april26/CGAK20.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG033"
+        ]
+      },
+      {
+        "resource": "CGAK22E",
+        "characters": [
+          "Akio Furukawa"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgak22e/cgak22e.png",
+        "output": "assets/art/april26/CGAK22E.png",
+        "sha256": "1ab051daf0c57b7d25f59ef636b04ae71bc40b7736e3ad9867c41bb81b2bde3a",
+        "variant": "open eyes with confident sly brow, subtle one-sided grin; green white striped bakery apron with its small chest flower motif",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "nagisa-mei.18154180",
+            "path": "artifacts/april26/native-final-art/group-6/nagisa-mei.18154180-art.png",
+            "sha256": "9b1c911979fcf0c61b330ce192019d1a6b2e621e545036206af6c39c81f70b1b",
+            "bindings": [
+              "portrait layer=0 resource=CGAK22E asset=assets/art/april26/CGAK22E.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG007Y"
+        ]
+      },
+      {
+        "resource": "CGAK23E",
+        "characters": [
+          "Akio Furukawa"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgak23e/cgak23e.png",
+        "output": "assets/art/april26/CGAK23E.png",
+        "sha256": "0ee86bd2a79e6051ddd6a32cb28da743b9e34e6c843bc68f5dbde810f4278bd8",
+        "variant": "looking straight ahead with open amber eyes, calm attentive expression and a tiny closed mouth; green white striped bakery apron with its small chest flower motif",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.fuko.04034640",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04034640-art.png",
+            "sha256": "985d0cf50d751f3aad4c1de9c629c8aba4ad3f4fd8aa45c77a35514bcd3fd9e3",
+            "bindings": [
+              "portrait layer=0 resource=CGAK23E asset=assets/art/april26/CGAK23E.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG007Y"
+        ]
+      },
+      {
+        "resource": "CGAK24",
+        "characters": [
+          "Akio Furukawa"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgak24/cgak24.png",
+        "output": "assets/art/april26/CGAK24.png",
+        "sha256": "b7d91832b22a6e14dbfeafcbf85d823dcb9a0564e099a82c86f1f088ab0e41e7",
+        "variant": "both eyes closed, self-satisfied slight closed-mouth smile",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.67700",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.67700-art.png",
+            "sha256": "3ca5cb04df9c2b63e2587ac926a55051c3e91a0a85810b533c7819d442d92936",
+            "bindings": [
+              "portrait layer=0 resource=CGAK24 asset=assets/art/april26/CGAK24.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG033"
+        ]
+      },
+      {
+        "resource": "CGAK24E",
+        "characters": [
+          "Akio Furukawa"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgak24e/cgak24e.png",
+        "output": "assets/art/april26/CGAK24E.png",
+        "sha256": "3171dde3d78aba1c6c710069f1a6b7bb0f7d5da9f3d5595d665986c7b173ad77",
+        "variant": "both eyes closed, self-satisfied slight closed-mouth smile; green white striped bakery apron with its small chest flower motif",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.fuko.04034780",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04034780-art.png",
+            "sha256": "6d908fa996cc1a6c830691dcd5c5d5989d511201998474f7fba81791e43e96ea",
+            "bindings": [
+              "portrait layer=0 resource=CGAK24E asset=assets/art/april26/CGAK24E.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG007Y"
+        ]
+      },
+      {
+        "resource": "CGAK25",
+        "characters": [
+          "Akio Furukawa"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgak25/cgak25.png",
+        "output": "assets/art/april26/CGAK25.png",
+        "sha256": "3f3ac776f08dd38bc05a27e65d878e3373afcd30434e3db62d7c1f5abb4c7d4f",
+        "variant": "furrowed eyebrows, eyes open and forceful wide-open shouting mouth, visible teeth",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.67430",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.67430-art.png",
+            "sha256": "81f60a552ccd4fbfffef08f753489db0e3214ca134404ef85e396b9a24d76907",
+            "bindings": [
+              "portrait layer=0 resource=CGAK25 asset=assets/art/april26/CGAK25.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG033"
+        ]
+      },
+      {
+        "resource": "CGAK26",
+        "characters": [
+          "Akio Furukawa"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgak26/cgak26.png",
+        "output": "assets/art/april26/CGAK26.png",
+        "sha256": "7cc7007a7c170ceb34863b69961544fd9e47a2a4239ebce69fdde2f5fcd634d6",
+        "variant": "open eyes, modest confident smile, same slight forward head angle",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.67460",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.67460-art.png",
+            "sha256": "6e200d845fd5dd3d782ae724633a621db705df63aae64f2edb2bffc8a70b74d3",
+            "bindings": [
+              "portrait layer=0 resource=CGAK26 asset=assets/art/april26/CGAK26.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG033"
+        ]
+      },
+      {
+        "resource": "CGFU24",
+        "characters": [
+          "Fuko Ibuki"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgfu24/cgfu24.png",
+        "output": "assets/art/april26/CGFU24.png",
+        "sha256": "3c61c7241abc17e72aa8f5baa52912698bab3a41e9481784166d14b75b571a08",
+        "variant": "head tilted slightly toward her left shoulder, open amber eyes looking toward viewer, tiny uncertain gently open mouth, faint blush; no prop or hand gesture; preserve the purple back bow visible behind left shoulder",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.fuko.04036090",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04036090-art.png",
+            "sha256": "887dc090d407900690485ad65ca27a670da754283c51581da39981b1683992b7",
+            "bindings": [
+              "portrait layer=0 resource=CGFU24 asset=assets/art/april26/CGFU24.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG007Y"
+        ]
+      },
+      {
+        "resource": "CGKO10",
+        "characters": [
+          "Kouko Ibuki"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgko10/cgko10.png",
+        "output": "assets/art/april26/CGKO10.png",
+        "sha256": "cee3063e26abda5d3c4444ae0e29ecdd25b2443d09e32e3430af01019754e5f7",
+        "variant": "open warm brown eyes and tiny gentle closed-mouth smile, arms lowered below crop",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.fuko.04029140",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04029140-art.png",
+            "sha256": "1e18a872b10dbb82bd221957f4b802ea08b9ddb9b598c90f9fa56ed61a5bcebe",
+            "bindings": [
+              "portrait layer=0 resource=CGKO10 asset=assets/art/april26/CGKO10.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG042"
+        ]
+      },
+      {
+        "resource": "CGKO11",
+        "characters": [
+          "Kouko Ibuki"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgko11/cgko11.png",
+        "output": "assets/art/april26/CGKO11.png",
+        "sha256": "d5652aab09a1c83eeaaa19043b2258182f924a20a38abc0fa1535b1d5025fe83",
+        "variant": "both eyes completely closed in a serene smile, mouth closed, arms lowered",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.fuko.04029160",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04029160-art.png",
+            "sha256": "f107a880b8b1f353b593e0bbb62cc599ded33fc95c7c7c3e892e375cd81be770",
+            "bindings": [
+              "portrait layer=0 resource=CGKO11 asset=assets/art/april26/CGKO11.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG042"
+        ]
+      },
+      {
+        "resource": "CGKO11H",
+        "characters": [
+          "Kouko Ibuki"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgko11h/cgko11h.png",
+        "output": "assets/art/april26/CGKO11H.png",
+        "sha256": "b97ea3d86ad39c8b2a59e7447b4f6aee44a2f6bfb76e1297e2b7f59e55f1230d",
+        "variant": "both eyes completely closed in a serene smile, mouth closed, both hands raised near upper chest, two loosely curled fists; visible white turn-back cuffs with dark piping",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.fuko.04029970",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04029970-art.png",
+            "sha256": "bfe9e5b6f3516aea8dc38b6d6d92731d03b40f03d1c2854036465f14413104c7",
+            "bindings": [
+              "portrait layer=0 resource=CGKO11H asset=assets/art/april26/CGKO11H.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG042"
+        ]
+      },
+      {
+        "resource": "CGKO12",
+        "characters": [
+          "Kouko Ibuki"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgko12/cgko12.png",
+        "output": "assets/art/april26/CGKO12.png",
+        "sha256": "5d4cbbc1f38764c8a29a19cb2643fdfca9c69b713f6606799fc44ad99c166e39",
+        "variant": "eyes completely closed in a cheerful smile, small round open speaking mouth, arms lowered",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.fuko.04029180",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04029180-art.png",
+            "sha256": "0eaf08ca147ebd8aa0f04fe9bda39827563563dacd1a9c5c7f0a52fc4995c6db",
+            "bindings": [
+              "portrait layer=0 resource=CGKO12 asset=assets/art/april26/CGKO12.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG042"
+        ]
+      },
+      {
+        "resource": "CGKO12H",
+        "characters": [
+          "Kouko Ibuki"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgko12h/cgko12h.png",
+        "output": "assets/art/april26/CGKO12H.png",
+        "sha256": "221641da22cdde865cf2e8e17ce25bdc385df6f8662d6b87ffcc2c746a6c4def",
+        "variant": "eyes completely closed in a cheerful smile, small round open speaking mouth, both hands raised near upper chest, two loosely curled fists; visible white turn-back cuffs with dark piping",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.fuko.04029400",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04029400-art.png",
+            "sha256": "572bdf260bb001f435e1644be9ba03f5d5177a5c25ad70700e377188d5c5f76c",
+            "bindings": [
+              "portrait layer=0 resource=CGKO12H asset=assets/art/april26/CGKO12H.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG042"
+        ]
+      },
+      {
+        "resource": "CGKO13",
+        "characters": [
+          "Kouko Ibuki"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgko13/cgko13.png",
+        "output": "assets/art/april26/CGKO13.png",
+        "sha256": "190ebf0d19fcbab2f9303c81d0f24023d66d2cbdcf2927b942fce0fa064db4c6",
+        "variant": "eyes open in surprise, tiny round open mouth, arms lowered",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.fuko.04029770",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04029770-art.png",
+            "sha256": "da6e7d17ce635c2c0e2e3d929ce83313bcc3ab2f0c743f27bb768659b9393af8",
+            "bindings": [
+              "portrait layer=0 resource=CGKO13 asset=assets/art/april26/CGKO13.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG042"
+        ]
+      },
+      {
+        "resource": "CGKO14",
+        "characters": [
+          "Kouko Ibuki"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgko14/cgko14.png",
+        "output": "assets/art/april26/CGKO14.png",
+        "sha256": "c5db6828ee577b4c63d6a9a051079a92601b815580bd237931adabac345603ef",
+        "variant": "downcast head, eyes fully closed with subtly worried brow and small sad closed mouth, arms lowered",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.fuko.04030600",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04030600-art.png",
+            "sha256": "2922fd3cea0f30584d726d1c29befa099e17603cd755e2670c9407edaa65d383",
+            "bindings": [
+              "portrait layer=0 resource=CGKO14 asset=assets/art/april26/CGKO14.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG042"
+        ]
+      },
+      {
+        "resource": "CGKO18",
+        "characters": [
+          "Kouko Ibuki"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgko18/cgko18.png",
+        "output": "assets/art/april26/CGKO18.png",
+        "sha256": "4afd238eec0838439001ac5d8d4bf45f051f01f22152e4102123ec5852cfa89b",
+        "variant": "eyes open with worried raised inner eyebrows and small downturned closed mouth, arms lowered",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.fuko.04030740",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04030740-art.png",
+            "sha256": "229930d2163e70b99bfbefb28c006d9c7ebbed41c16bf23d7d08670725f30036",
+            "bindings": [
+              "portrait layer=0 resource=CGKO18 asset=assets/art/april26/CGKO18.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG042"
+        ]
+      },
+      {
+        "resource": "CGKP20",
+        "characters": [
+          "Kappei Hiiragi"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgkp20/cgkp20.png",
+        "output": "assets/art/april26/CGKP20.png",
+        "sha256": "72576d860b58d09f0fb624f124e80da2aeeeb12df0aa2be13fe8b11611004db0",
+        "variant": "slightly lowered tilted head, half-lidded brown eyes and a weary small open mouth; mint green high-collared short sleeve zip top over black long sleeve layer, white cross-shaped zipper pull and small chest seam detail",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "kappei.11007110",
+            "path": "artifacts/april26/native-final-art/group-6/kappei.11007110-art.png",
+            "sha256": "ffd115bb6041a489e0304422c7c60c05c629fe034e750b06cf482332fc25f6e8",
+            "bindings": [
+              "portrait layer=0 resource=CGKP20 asset=assets/art/april26/CGKP20.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG033"
+        ]
+      },
+      {
+        "resource": "CGKT13B",
+        "characters": [
+          "Kotomi Ichinose"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgkt13b/cgkt13b.png",
+        "output": "assets/art/april26/CGKT13B.png",
+        "sha256": "675ce8a6f0057b5e913b27459d7c350c80a31e720c3907421b04f782187e5823",
+        "variant": "straight-on head, open large dark violet eyes, small soft closed-mouth smile, both hands gently clasped together at chest with interlaced fingers, fingers anatomically coherent",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.kotomi.03044470",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.kotomi.03044470-art.png",
+            "sha256": "479bab2d9373925f3e2fef409b29bd4e10b0db2bcae8a853848820336c1de77e",
+            "bindings": [
+              "portrait layer=0 resource=CGKT13B asset=assets/art/april26/CGKT13B.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG034"
+        ]
+      },
+      {
+        "resource": "CGME10",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgme10/cgme10.png",
+        "output": "assets/art/april26/CGME10.png",
+        "sha256": "b050d0e211668be8162c887679d62345c682b5729722fdf81df254a53a3657bf",
+        "variant": "open reddish brown eyes, a small cheerful closed-mouth smile, elbows extended outward with hands on hips below crop",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "mei.07015460",
+            "path": "artifacts/april26/native-final-art/group-6/mei.07015460-art.png",
+            "sha256": "1d5ef878d0dbbb249ffcf596430f1d49e3798717d07629244824635f07c2f9da",
+            "bindings": [
+              "portrait layer=0 resource=CGME10 asset=assets/art/april26/CGME10.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG007Y",
+          "BG034N",
+          "BG034Y",
+          "BG045Y",
+          "BG046",
+          "BG046A",
+          "BG046AY",
+          "BG046Y"
+        ]
+      },
+      {
+        "resource": "CGME10H",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgme10h/cgme10h.png",
+        "output": "assets/art/april26/CGME10H.png",
+        "sha256": "9ab9ea52cf9b794e0beb090d8499d7d2b702df92ccc69917856e41536fc10182",
+        "variant": "open reddish brown eyes, a small cheerful closed-mouth smile, arms lowered straight in front below crop",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "mei.07015500",
+            "path": "artifacts/april26/native-final-art/group-6/mei.07015500-art.png",
+            "sha256": "775a6a144b34f160b3ba616e4dbd9294c73ab7af51348640db6b8497c27f2362",
+            "bindings": [
+              "portrait layer=0 resource=CGME10H asset=assets/art/april26/CGME10H.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG007Y",
+          "BG045Y",
+          "BG046"
+        ]
+      },
+      {
+        "resource": "CGME11",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgme11/cgme11.png",
+        "output": "assets/art/april26/CGME11.png",
+        "sha256": "bc4ce01b537ae0bda7963a7939bfe665e97fec809a196c49bec684d9bd4009df",
+        "variant": "eyes fully closed in a cheerful smile, small closed-mouth smile, elbows extended outward with hands on hips below crop",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "mei.07015980",
+            "path": "artifacts/april26/native-final-art/group-6/mei.07015980-art.png",
+            "sha256": "410840160aeec4903625c75694984c41f65dbe551a37c4b69a48c5288f6f8272",
+            "bindings": [
+              "portrait layer=0 resource=CGME11 asset=assets/art/april26/CGME11.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG034N",
+          "BG034Y",
+          "BG045Y",
+          "BG046",
+          "BG046AY"
+        ]
+      },
+      {
+        "resource": "CGME11H",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgme11h/cgme11h.png",
+        "output": "assets/art/april26/CGME11H.png",
+        "sha256": "d4d4c9b85f48ff6f955d69af4552624a07c8ca0759cd2b58b29c88077d907ec2",
+        "variant": "eyes fully closed in a cheerful smile, small closed-mouth smile, arms lowered straight in front below crop",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "mei.07015130",
+            "path": "artifacts/april26/native-final-art/group-6/mei.07015130-art.png",
+            "sha256": "77d6908c2cb7db9edef4b5395d6c7aeb31962a7467a3af2248f61a548cc14065",
+            "bindings": [
+              "portrait layer=0 resource=CGME11H asset=assets/art/april26/CGME11H.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG007Y",
+          "BG034Y",
+          "BG045Y",
+          "BG046",
+          "BG046AY"
+        ]
+      },
+      {
+        "resource": "CGME12",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgme12/cgme12.png",
+        "output": "assets/art/april26/CGME12.png",
+        "sha256": "fe23d32c4d4daa06afe4377f2f4ec20a466a42ce93a6d7d57603c8a676f43d69",
+        "variant": "eyes fully closed happily, a wide-open cheerful laughing mouth, elbows extended outward with hands on hips below crop",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "mei.07017030",
+            "path": "artifacts/april26/native-final-art/group-6/mei.07017030-art.png",
+            "sha256": "8d98a63c6340216cd6e0b66f829a22c3ab6770ea6296439cc5ba563ceedab9e7",
+            "bindings": [
+              "portrait layer=0 resource=CGME12 asset=assets/art/april26/CGME12.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG034N",
+          "BG045Y",
+          "BG046",
+          "BG046AY"
+        ]
+      },
+      {
+        "resource": "CGME13",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgme13/cgme13.png",
+        "output": "assets/art/april26/CGME13.png",
+        "sha256": "eb635b1e494b44e581a11370737eed85bf5188a17ba8ac1f62e1388de5e760bc",
+        "variant": "eyes fully closed gently, tiny restrained soft closed-mouth smile, head slightly inclined to the side, elbows extended outward with hands on hips below crop",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "mei.07015550",
+            "path": "artifacts/april26/native-final-art/group-6/mei.07015550-art.png",
+            "sha256": "3435f4fa29d8079016c7fc25a15eb16b4d2f5b1f7066b18d55d9b25ea88a4137",
+            "bindings": [
+              "portrait layer=0 resource=CGME13 asset=assets/art/april26/CGME13.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG007Y",
+          "BG034N",
+          "BG034Y",
+          "BG045Y",
+          "BG046",
+          "BG046A",
+          "BG046AY",
+          "BG046Y"
+        ]
+      },
+      {
+        "resource": "CGME13H",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgme13h/cgme13h.png",
+        "output": "assets/art/april26/CGME13H.png",
+        "sha256": "4a837d7d5b6d7440dbd9566d0289bea0f5ef957c33b15243ae8098fe6d44e1a4",
+        "variant": "eyes fully closed gently, tiny restrained soft closed-mouth smile, head slightly inclined to the side, arms lowered straight in front below crop",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "mei.07015280",
+            "path": "artifacts/april26/native-final-art/group-6/mei.07015280-art.png",
+            "sha256": "03337c5350953466f717a53cb33bde7614b5c4506f7cc410b9d11b6089a73615",
+            "bindings": [
+              "portrait layer=0 resource=CGME13H asset=assets/art/april26/CGME13H.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG007Y",
+          "BG046"
+        ]
+      },
+      {
+        "resource": "CGME14",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgme14/cgme14.png",
+        "output": "assets/art/april26/CGME14.png",
+        "sha256": "2c8dcf3ec2beb5d777d21e4f4cb858752a2629ca13f8c8ed61d6bb9017496951",
+        "variant": "open reddish brown eyes, a tiny surprised round mouth, elbows extended outward with hands on hips below crop",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "mei.07015380",
+            "path": "artifacts/april26/native-final-art/group-6/mei.07015380-art.png",
+            "sha256": "fe7e9b6877e12770af8fde7c8b6d0a6dcff3c7762e9ad691e6ee4901c70d4efb",
+            "bindings": [
+              "portrait layer=0 resource=CGME14 asset=assets/art/april26/CGME14.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG034N",
+          "BG034Y",
+          "BG045Y",
+          "BG046",
+          "BG046A",
+          "BG046AY",
+          "BG046Y"
+        ]
+      },
+      {
+        "resource": "CGME14H",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgme14h/cgme14h.png",
+        "output": "assets/art/april26/CGME14H.png",
+        "sha256": "fcac0ff8b2bdb5050f704118f70b4f2f4e1fe26cc28241460bfd323ff6870e8b",
+        "variant": "open reddish brown eyes, a tiny surprised round mouth, arms lowered straight in front below crop",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "mei.07018250",
+            "path": "artifacts/april26/native-final-art/group-6/mei.07018250-art.png",
+            "sha256": "7187def1b33d2b44cf955c2f213d8e34fb2c044f30dd3d6afbecc5407ecfc325",
+            "bindings": [
+              "portrait layer=0 resource=CGME14H asset=assets/art/april26/CGME14H.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG007Y",
+          "BG034N"
+        ]
+      },
+      {
+        "resource": "CGME15",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgme15/cgme15.png",
+        "output": "assets/art/april26/CGME15.png",
+        "sha256": "ee7d530761641ee325fc6c248bb2bf239dd39405d7cad42eb46effcab0f8b0cc",
+        "variant": "open eyes and a wider open surprised speaking mouth, raised eyebrows, elbows extended outward with hands on hips below crop",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "mei.07015530",
+            "path": "artifacts/april26/native-final-art/group-6/mei.07015530-art.png",
+            "sha256": "a216050ce7aeec6c46d583d1bb8c5efd99bd6af940d180bf61656676ad02c8cd",
+            "bindings": [
+              "portrait layer=0 resource=CGME15 asset=assets/art/april26/CGME15.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG007Y",
+          "BG046",
+          "BG046AY",
+          "BG046Y"
+        ]
+      },
+      {
+        "resource": "CGME16",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgme16/cgme16.png",
+        "output": "assets/art/april26/CGME16.png",
+        "sha256": "0c3851453b904ee14b3c897210b8797929b0f685c4e44d3b97e8f47cefe9fe28",
+        "variant": "open eyes with serious lowered brow, tiny firmly closed mouth, elbows extended outward with hands on hips below crop",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "mei.07015750",
+            "path": "artifacts/april26/native-final-art/group-6/mei.07015750-art.png",
+            "sha256": "59795fd576c591acadfa2aac3d4ffee9911a033c09a8cc2271af6f4ddcd3fa01",
+            "bindings": [
+              "portrait layer=0 resource=CGME16 asset=assets/art/april26/CGME16.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG034N",
+          "BG034Y",
+          "BG046",
+          "BG046A",
+          "BG046Y"
+        ]
+      },
+      {
+        "resource": "CGME17",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgme17/cgme17.png",
+        "output": "assets/art/april26/CGME17.png",
+        "sha256": "e7a3422a2bb5555b345a9c83a527d16df0f590e4d22df16327bc2efbbe085b6e",
+        "variant": "eyes completely closed and small slightly puckered open speaking mouth, displeased eyebrows, elbows extended outward with hands on hips below crop",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "mei.07015740",
+            "path": "artifacts/april26/native-final-art/group-6/mei.07015740-art.png",
+            "sha256": "a37a44c57d00ea04d4b57da13196033dc1f137c5fa6b481f3a36935321c56296",
+            "bindings": [
+              "portrait layer=0 resource=CGME17 asset=assets/art/april26/CGME17.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG034N",
+          "BG034Y",
+          "BG046",
+          "BG046A",
+          "BG046Y"
+        ]
+      },
+      {
+        "resource": "CGME17H",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgme17h/cgme17h.png",
+        "output": "assets/art/april26/CGME17H.png",
+        "sha256": "5385a3280f36653e71c3a6b97f3cd10e2867d225131c2b361dc63c5ba10ec754",
+        "variant": "eyes completely closed and small slightly puckered open speaking mouth, displeased eyebrows, arms lowered straight in front below crop",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "mei.07015840",
+            "path": "artifacts/april26/native-final-art/group-6/mei.07015840-art.png",
+            "sha256": "1078106203127d01efac8bd0f869dffd3b3dc2e72a7f6d89bcabfae9e8d92d74",
+            "bindings": [
+              "portrait layer=0 resource=CGME17H asset=assets/art/april26/CGME17H.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG034N",
+          "BG034Y",
+          "BG045Y",
+          "BG046",
+          "BG046Y"
+        ]
+      },
+      {
+        "resource": "CGME18",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgme18/cgme18.png",
+        "output": "assets/art/april26/CGME18.png",
+        "sha256": "22e350018ad618edebf73d7476f0b77bf057616a9c944154c367f511d9878319",
+        "variant": "open eyes with worried raised inner brows and tiny closed hesitant mouth, elbows extended outward with hands on hips below crop",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "mei.07017540",
+            "path": "artifacts/april26/native-final-art/group-6/mei.07017540-art.png",
+            "sha256": "345d2769e16af40c83428eff139dada9ab59da0c690a098d2f86a532b5e03bef",
+            "bindings": [
+              "portrait layer=0 resource=CGME18 asset=assets/art/april26/CGME18.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG034N",
+          "BG046A"
+        ]
+      },
+      {
+        "resource": "CGME18H",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgme18h/cgme18h.png",
+        "output": "assets/art/april26/CGME18H.png",
+        "sha256": "26c11cc8c2b179876a99c2c5b4359c455def2a699fd53590e2f2bd0fa31d6324",
+        "variant": "open eyes with worried raised inner brows and tiny closed hesitant mouth, arms lowered straight in front below crop",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "nagisa-mei.18152060",
+            "path": "artifacts/april26/native-final-art/group-6/nagisa-mei.18152060-art.png",
+            "sha256": "6819e90b38c7a0feb92ab08dc917c871dc0502d696c6f2fb689fa12d509bf8e6",
+            "bindings": [
+              "portrait layer=0 resource=CGME18H asset=assets/art/april26/CGME18H.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG046AY"
+        ]
+      },
+      {
+        "resource": "CGME19",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgme19/cgme19.png",
+        "output": "assets/art/april26/CGME19.png",
+        "sha256": "0da18e1a21076b2f8da68b431aca957f7aae2103a7e13d1ea035a5d5349c0b8a",
+        "variant": "slightly downcast open eyes with sad worried eyebrows and tiny downturned closed mouth, elbows extended outward with hands on hips below crop",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "mei.07016770",
+            "path": "artifacts/april26/native-final-art/group-6/mei.07016770-art.png",
+            "sha256": "cfd6a69e073989f14fe7e0844286dbee4fa0193a44d0e43676acffca6d865ecb",
+            "bindings": [
+              "portrait layer=0 resource=CGME19 asset=assets/art/april26/CGME19.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG034Y",
+          "BG045Y",
+          "BG046",
+          "BG046A",
+          "BG046AY",
+          "BG046Y"
+        ]
+      },
+      {
+        "resource": "CGME19H",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgme19h/cgme19h.png",
+        "output": "assets/art/april26/CGME19H.png",
+        "sha256": "63246f9e08c718b0593ba7adc6da2b70ac825c7608407086173e185ffb1fa78f",
+        "variant": "slightly downcast open eyes with sad worried eyebrows and tiny downturned closed mouth, arms lowered straight in front below crop",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "nagisa-mei.18151940",
+            "path": "artifacts/april26/native-final-art/group-6/nagisa-mei.18151940-art.png",
+            "sha256": "9148884a2a10c32fe72eaeeafb5ef6984e003981a693fbed9b551e425ff2d846",
+            "bindings": [
+              "portrait layer=0 resource=CGME19H asset=assets/art/april26/CGME19H.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG007Y",
+          "BG046AY"
+        ]
+      },
+      {
+        "resource": "CGME22",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgme22/cgme22.png",
+        "output": "assets/art/april26/CGME22.png",
+        "sha256": "25d24552ce8a77659bb0993d923eeb4076443a752b1b38f93208a64c5da5c19c",
+        "variant": "angry open eyes with eyebrows sharply lowered, wide-open yelling mouth and small fang, elbows extended outward with hands on hips below crop",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "mei.07016660",
+            "path": "artifacts/april26/native-final-art/group-6/mei.07016660-art.png",
+            "sha256": "a185709d8446151bc5ece7eb4cc415bf441467fe5083277eb251f4850290f60b",
+            "bindings": [
+              "portrait layer=0 resource=CGME22 asset=assets/art/april26/CGME22.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG046"
+        ]
+      },
+      {
+        "resource": "CGNG10Y",
+        "characters": [
+          "Nagisa Furukawa"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgng10y/cgng10y.png",
+        "output": "assets/art/april26/CGNG10Y.png",
+        "sha256": "36563a72f2ca9c270fcfdad47e0a4886f28163918852001d4bcaa1269eab15c4",
+        "variant": "open warm amber eyes, gentle tiny closed-mouth smile and light blush; both hands raised as loose fists close to upper chest, separated on either side of the neck; retain both hands and fingers",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.fuko.04029410",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04029410-art.png",
+            "sha256": "b65c7e254677f5c9650ed70c4c211f3cba9ab51a43bd768c5125a3470a0c0b33",
+            "bindings": [
+              "portrait layer=0 resource=CGNG10Y asset=assets/art/april26/CGNG10Y.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG042"
+        ]
+      },
+      {
+        "resource": "CGNG20",
+        "characters": [
+          "Nagisa Furukawa"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgng20/cgng20.png",
+        "output": "assets/art/april26/CGNG20.png",
+        "sha256": "b0141103aed11c0606cc53d38a88164070b0ee1cb0e8e917eef925f832d6322d",
+        "variant": "eyes fully closed, small rounded pursed mouth and gently concerned brow, no raised hands",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.fuko.04032830",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04032830-art.png",
+            "sha256": "7b019b87293b5c34b14d98104292176c21f702a9afe61ddc988710e4bd3e2513",
+            "bindings": [
+              "portrait layer=0 resource=CGNG20 asset=assets/art/april26/CGNG20.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG020Y"
+        ]
+      },
+      {
+        "resource": "CGNG26",
+        "characters": [
+          "Nagisa Furukawa"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgng26/cgng26.png",
+        "output": "assets/art/april26/CGNG26.png",
+        "sha256": "057b9f2f60bddf3f19aa3d98a7f41c3ec885e969d60b79a6b5f8c62156f63e24",
+        "variant": "eyes fully closed joyfully, tiny warm closed-mouth smile, light blush, no raised hands",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "nagisa-mei.18150960",
+            "path": "artifacts/april26/native-final-art/group-6/nagisa-mei.18150960-art.png",
+            "sha256": "ad0f969514f68c5f6b84863c770275852cb00266d73db863fd89399e23ee81dc",
+            "bindings": [
+              "portrait layer=0 resource=CGNG26 asset=assets/art/april26/CGNG26.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG046Y"
+        ]
+      },
+      {
+        "resource": "CGRY11A",
+        "characters": [
+          "Ryou Fujibayashi"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgry11a/cgry11a.png",
+        "output": "assets/art/april26/CGRY11A.png",
+        "sha256": "e9d81a1182aebeb4f05faef6ac8f45cf524f2d06f54ffaada6c88cdd90706fde",
+        "variant": "body turned three-quarters toward her right, head turned toward viewer, open blue eyes, small quiet closed mouth, one hand gently held at her chin, white-purple fabric ribbon with tiny blue dotted design beside her bob on viewer left",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.kotomi.03042510",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.kotomi.03042510-art.png",
+            "sha256": "1cc5e40a3df98ee709705b08be70f4272b72410804470fc17a2b3cf47d23266b",
+            "bindings": [
+              "portrait layer=0 resource=CGRY11A asset=assets/art/april26/CGRY11A.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG022"
+        ]
+      },
+      {
+        "resource": "CGSN10HE",
+        "characters": [
+          "Sanae Furukawa"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgsn10he/cgsn10he.png",
+        "output": "assets/art/april26/CGSN10HE.png",
+        "sha256": "457317cb4398bfd6d2a8871d94c29ff3a7e5906e9b9c164862b6e44f0df0b0b9",
+        "variant": "open warm amber eyes and tiny soft closed smile, both hands delicately clasped over upper chest with matching original finger overlap",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "nagisa-mei.18154600",
+            "path": "artifacts/april26/native-final-art/group-6/nagisa-mei.18154600-art.png",
+            "sha256": "6f2f08ba495b8d70ceb94ccc52895f9de173a8a09bde6af3ad5aa757114ca36d",
+            "bindings": [
+              "portrait layer=0 resource=CGSN10HE asset=assets/art/april26/CGSN10HE.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG007Y"
+        ]
+      },
+      {
+        "resource": "CGSN15E",
+        "characters": [
+          "Sanae Furukawa"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgsn15e/cgsn15e.png",
+        "output": "assets/art/april26/CGSN15E.png",
+        "sha256": "dd1c034e4c9e05b099ca2ac5b684655d1369b63a81de15d36aafe64fe4b5ebbd",
+        "variant": "open amber eyes, small rounded open mouth and worried raised inner brows; arms lowered below crop",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.fuko.04034740",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04034740-art.png",
+            "sha256": "8b9ab68044fce91d7a18ca7cb30c386fd8f48a696ebbb0f4b86a4d8264b5c80b",
+            "bindings": [
+              "portrait layer=0 resource=CGSN15E asset=assets/art/april26/CGSN15E.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG007Y"
+        ]
+      },
+      {
+        "resource": "CGSN16E",
+        "characters": [
+          "Sanae Furukawa"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgsn16e/cgsn16e.png",
+        "output": "assets/art/april26/CGSN16E.png",
+        "sha256": "4116ba520ffdb9ff55b4701d42a3a6678e2e86dd2480b917670d7f4c96fd2af1",
+        "variant": "open amber eyes, slight head tilt and a tiny serious closed mouth; arms lowered below crop",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.fuko.04035390",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04035390-art.png",
+            "sha256": "f451e4ee4b585017dcc28ac57ea428d4d48f93831a72001c2b200431500f4eaa",
+            "bindings": [
+              "portrait layer=0 resource=CGSN16E asset=assets/art/april26/CGSN16E.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG007Y"
+        ]
+      },
+      {
+        "resource": "CGYK13A",
+        "characters": [
+          "Yukine Miyazawa"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgyk13a/cgyk13a.png",
+        "output": "assets/art/april26/CGYK13A.png",
+        "sha256": "2c1412f0e87ab0a0f0f3289e517aad2343c407ff42cb994184fd9156458a55a7",
+        "variant": "both eyes fully closed, calm gentle closed-mouth smile, both hands loosely clasped over chest; preserve fingers and red cuff trim",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.yukine.08022340",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.yukine.08022340-art.png",
+            "sha256": "9361e861e4a8e5cf3b9306d714f53817c576b9785b6852569d0d9d0e9404ba25",
+            "bindings": [
+              "portrait layer=0 resource=CGYK13A asset=assets/art/april26/CGYK13A.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG028"
+        ]
+      },
+      {
+        "resource": "CGYK17",
+        "characters": [
+          "Yukine Miyazawa"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgyk17/cgyk17.png",
+        "output": "assets/art/april26/CGYK17.png",
+        "sha256": "154af5758cb52b08c143a491da5a50fd59fe391a11bd78001f1b2e4b6161c885",
+        "variant": "both eyes fully closed, slightly worried inward eyebrows, tiny rounded open speaking mouth, arms lowered",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.yukine.08022380",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.yukine.08022380-art.png",
+            "sha256": "d0df56683f9973d8787a82ecb97b09a7c6c9d978899a09f293a73d83c968a21a",
+            "bindings": [
+              "portrait layer=0 resource=CGYK17 asset=assets/art/april26/CGYK17.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG028"
+        ]
+      },
+      {
+        "resource": "CGYK21",
+        "characters": [
+          "Yukine Miyazawa"
+        ],
+        "form": "transparent character portrait",
+        "original": "reference/original/images/cgyk21/cgyk21.png",
+        "output": "assets/art/april26/CGYK21.png",
+        "sha256": "8a1b353ea9f009db00c9060085ff202cfac9fb40e70cc3f98861eb9126eaa898",
+        "variant": "open blue-purple eyes with sad slightly raised inner brows, tiny pensive closed mouth, arms lowered",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.yukine.08022140",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.yukine.08022140-art.png",
+            "sha256": "5f5fee6d41065322dbdea7926f9689bce2f8ee0e1acb249498dfbd517af36d60",
+            "bindings": [
+              "portrait layer=0 resource=CGYK21 asset=assets/art/april26/CGYK21.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG028"
+        ]
+      },
+      {
+        "resource": "BG020Y",
+        "characters": [],
+        "form": "opaque background",
+        "original": "reference/original/images/BG020Y/BG020Y.png",
+        "output": "assets/art/april26/BG020Y.png",
+        "sha256": "e4ff7e92d94e72909884fd34f70e411ceae2473313812091af3fec7623b5e7b6",
+        "variant": "Long empty school corridor at sunset, vanishing point deep toward center-right: large west-facing windows on left, warm orange-gold sunlight and strong long window-frame light bands crossing the shiny greenish corridor floor and cream wall columns, classroom sliding wooden/glass doors and dark transoms on right, fluorescent ceiling fixtures receding into distance. Keep the exact architectural perspective and quiet after-school emptiness. Warm sun originates at the left windows; no fluorescent light flooding it with cool white. No people, writing or extra objects.",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.fuko.04032830",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04032830-art.png",
+            "sha256": "7b019b87293b5c34b14d98104292176c21f702a9afe61ddc988710e4bd3e2513",
+            "bindings": [
+              "render base resource=BG020Y scene=Chapter cg=none asset=assets/art/april26/BG020Y.png"
+            ]
+          },
+          {
+            "node_id": "chapter13.fuko.04031340",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04031340-art.png",
+            "sha256": "c723bad234aa80545a3001c7676b5707d1aae0e004dd62cd8cde348974ae44f4",
+            "bindings": [
+              "render base resource=BG020Y scene=Chapter cg=none asset=assets/art/april26/BG020Y.png"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG020Y"
+        ]
+      },
+      {
+        "resource": "BG021D",
+        "characters": [],
+        "form": "opaque background",
+        "original": "reference/original/images/BG021D/BG021D.png",
+        "output": "assets/art/april26/BG021D.png",
+        "sha256": "1406f47d6742cf85c7bd00b5968a026d80f161e67f515fea61cd619b7c598567",
+        "variant": "Empty classroom front seen diagonally from among desks in soft clear daytime: large green chalkboard across rear wall, pale teacher's podium left of center, neat repeated wooden student desks and silver tubular chairs in foreground, bright corridor window and glass/wood door at rear right. Preserve the exact camera position and furniture geometry; cool-neutral daylight gives pale blue soft highlights and restrained shadows. No teacher or students, no invented chalk writing or extra objects. This is the empty classroom variant, not an occupied lesson.",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.tomoyo.05039560",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.tomoyo.05039560-art.png",
+            "sha256": "ee4952790e02739cb4d86df27801b18edec777ad6953d81433b661fda3cb9d9a",
+            "bindings": [
+              "render base resource=BG021D scene=Chapter cg=none asset=assets/art/april26/BG021D.png"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG021D"
+        ]
+      },
+      {
+        "resource": "BG023Y",
+        "characters": [],
+        "form": "opaque background",
+        "original": "reference/original/images/BG023Y/BG023Y.png",
+        "output": "assets/art/april26/BG023Y.png",
+        "sha256": "b94bef2ee3ebbebe3e25a098744280f7f27abe8e9e8c651a3ec9c8125ed1b7f0",
+        "variant": "Empty classroom front seen diagonally from among desks during sunset: broad green chalkboard across rear wall, pale teacher's podium slightly left of center, repeated wooden student desks and silver tubular chairs in foreground, closed wood/glass door at rear right. Low golden sunlight enters from windows outside the left edge, casting coherent long oblique light and shadow across desks, chairs, walls and chalkboard. Preserve desk positions and room perspective, with no teacher or students. Do not invent chalkboard text, props, sakura, dust sparkles or lens flare.",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.fuko.04033290",
+            "path": "artifacts/april26/native-final-names/group-14/chapter13.fuko.04033290.png",
+            "sha256": "98e67d0c9ab8d4198fae0461fb4ec7c99fad9960bebec5f5bc10425dff413147",
+            "bindings": [
+              "render base resource=BG023Y scene=Chapter cg=none asset=assets/art/april26/BG023Y.png"
+            ]
+          },
+          {
+            "node_id": "fuko-prank6.04013200",
+            "path": "artifacts/april26/native-final-names/group-14/fuko-prank6.04013200.png",
+            "sha256": "7ccdaccf17e83f85b50988bc2615f5f110ff481665b2251fbd1d12aef51a147e",
+            "bindings": [
+              "render base resource=BG023Y scene=Chapter cg=none asset=assets/art/april26/BG023Y.png"
+            ]
+          },
+          {
+            "node_id": "fuko-prank6.04014840",
+            "path": "artifacts/april26/native-final-names/group-14/fuko-prank6.04014840.png",
+            "sha256": "1e9e6bd5f1fb74d671e727bd0bfeab7d163eed0b5e258e82eea4178faa1dbf24",
+            "bindings": [
+              "render base resource=BG023Y scene=Chapter cg=none asset=assets/art/april26/BG023Y.png"
+            ]
+          },
+          {
+            "node_id": "fuko-prank6.04014960",
+            "path": "artifacts/april26/native-final-names/group-14/fuko-prank6.04014960.png",
+            "sha256": "7ccdaccf17e83f85b50988bc2615f5f110ff481665b2251fbd1d12aef51a147e",
+            "bindings": [
+              "render base resource=BG023Y scene=Chapter cg=none asset=assets/art/april26/BG023Y.png"
+            ]
+          },
+          {
+            "node_id": "chapter13.fuko.04031740",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04031740-art.png",
+            "sha256": "430ee14177509faafee640b21685b3a55251e69115579b5d468a6bd47d0fca7b",
+            "bindings": [
+              "render base resource=BG023Y scene=Chapter cg=none asset=assets/art/april26/BG023Y.png"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG023Y"
+        ]
+      },
+      {
+        "resource": "BG037",
+        "characters": [],
+        "form": "opaque background",
+        "original": "reference/original/images/BG037/BG037.png",
+        "output": "assets/art/april26/BG037.png",
+        "sha256": "35e2e2a330919945cb51dedecc77f745c6c290ee3a616f6d8b48f48a64d69afc",
+        "variant": "An empty ordinary Japanese neighborhood playground in clear natural daytime light. Wide sandy gravel ground, low blue tubular climbing rails and swing frame on left, dense green trees and hedge across the back, brown wooden open pergola along the rear right, residential roofs and utility pole/wires visible beyond trees. Preserve placements, perspective, open foreground and believable play equipment. No people, fantasy flowers, petals or lens effects.",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "mei.07013290",
+            "path": "artifacts/april26/native-final-art/group-6/mei.07013290-art.png",
+            "sha256": "66d42bc06538c0528e5abffa62069c99b3278b41ae9d3826d02c183ada6d6f43",
+            "bindings": [
+              "render base resource=BG037 scene=Chapter cg=none asset=assets/art/april26/BG037.png"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG037"
+        ]
+      },
+      {
+        "resource": "BG042",
+        "characters": [],
+        "form": "opaque background",
+        "original": "reference/original/images/BG042/BG042.png",
+        "output": "assets/art/april26/BG042.png",
+        "sha256": "824718128cb37f9c2aa12dd11502c883d29203a747efa6f53d20091c481a5275",
+        "variant": "Street-side view of Kouko Ibuki's house in clear daytime: cream two-storey residence at left with muted green trim, upper windows and a projecting dark balcony, well-kept tall rectangular hedge at the street edge, low black rail fence and clipped plants, narrow flower bed with small purple/pink flowers at the front, neighboring pale house with gray tiled roof at right and brick gate post/black mesh gate, quiet narrow paved street with white painted edge. Keep the house, hedge, gate, building scale and original perspective. Nobody is painted into the background; Kouko is a separate sprite. No watering-can woman, other characters, text or invented lush flower fantasy.",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "chapter13.fuko.04029140",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04029140-art.png",
+            "sha256": "1e18a872b10dbb82bd221957f4b802ea08b9ddb9b598c90f9fa56ed61a5bcebe",
+            "bindings": [
+              "render base resource=BG042 scene=Chapter cg=none asset=assets/art/april26/BG042.png"
+            ]
+          },
+          {
+            "node_id": "chapter13.fuko.04029160",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04029160-art.png",
+            "sha256": "f107a880b8b1f353b593e0bbb62cc599ded33fc95c7c7c3e892e375cd81be770",
+            "bindings": [
+              "render base resource=BG042 scene=Chapter cg=none asset=assets/art/april26/BG042.png"
+            ]
+          },
+          {
+            "node_id": "chapter13.fuko.04029970",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04029970-art.png",
+            "sha256": "bfe9e5b6f3516aea8dc38b6d6d92731d03b40f03d1c2854036465f14413104c7",
+            "bindings": [
+              "render base resource=BG042 scene=Chapter cg=none asset=assets/art/april26/BG042.png"
+            ]
+          },
+          {
+            "node_id": "chapter13.fuko.04029180",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04029180-art.png",
+            "sha256": "0eaf08ca147ebd8aa0f04fe9bda39827563563dacd1a9c5c7f0a52fc4995c6db",
+            "bindings": [
+              "render base resource=BG042 scene=Chapter cg=none asset=assets/art/april26/BG042.png"
+            ]
+          },
+          {
+            "node_id": "chapter13.fuko.04029400",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04029400-art.png",
+            "sha256": "572bdf260bb001f435e1644be9ba03f5d5177a5c25ad70700e377188d5c5f76c",
+            "bindings": [
+              "render base resource=BG042 scene=Chapter cg=none asset=assets/art/april26/BG042.png"
+            ]
+          },
+          {
+            "node_id": "chapter13.fuko.04029770",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04029770-art.png",
+            "sha256": "da6e7d17ce635c2c0e2e3d929ce83313bcc3ab2f0c743f27bb768659b9393af8",
+            "bindings": [
+              "render base resource=BG042 scene=Chapter cg=none asset=assets/art/april26/BG042.png"
+            ]
+          },
+          {
+            "node_id": "chapter13.fuko.04030600",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04030600-art.png",
+            "sha256": "2922fd3cea0f30584d726d1c29befa099e17603cd755e2670c9407edaa65d383",
+            "bindings": [
+              "render base resource=BG042 scene=Chapter cg=none asset=assets/art/april26/BG042.png"
+            ]
+          },
+          {
+            "node_id": "chapter13.fuko.04030740",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04030740-art.png",
+            "sha256": "229930d2163e70b99bfbefb28c006d9c7ebbed41c16bf23d7d08670725f30036",
+            "bindings": [
+              "render base resource=BG042 scene=Chapter cg=none asset=assets/art/april26/BG042.png"
+            ]
+          },
+          {
+            "node_id": "chapter13.fuko.04029410",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04029410-art.png",
+            "sha256": "b65c7e254677f5c9650ed70c4c211f3cba9ab51a43bd768c5125a3470a0c0b33",
+            "bindings": [
+              "render base resource=BG042 scene=Chapter cg=none asset=assets/art/april26/BG042.png"
+            ]
+          },
+          {
+            "node_id": "chapter13.fuko.04029060",
+            "path": "artifacts/april26/native-final-art/group-6/chapter13.fuko.04029060-art.png",
+            "sha256": "0d206ddc2e08aa0ceee125aa8c001c406b2e2df62c64d78a45ec59bfc8966f8a",
+            "bindings": [
+              "render base resource=BG042 scene=Chapter cg=none asset=assets/art/april26/BG042.png"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG042"
+        ]
+      },
+      {
+        "resource": "BG046A",
+        "characters": [],
+        "form": "opaque background",
+        "original": "reference/original/images/BG046A/BG046A.png",
+        "output": "assets/art/april26/BG046A.png",
+        "sha256": "07850a5a61102fac1204c898142be395c6ac6caacc43a6966845652f92dd816f",
+        "variant": "The newly cleaned version of Sunohara's small student dorm room in neutral daylight: large bright left window with blue curtains, low bed with gray patterned cover underneath, translucent plastic drawer chest just right of the bed, low kotatsu table with white square tabletop and gray plaid quilt in foreground, two black metal book/storage racks at right full of neatly arranged books, small boxes and black/silver cassette stereo, dark green storage box, blue dumbbells and partly hidden wall calendar. Beige walls and ordinary dark wood floor. Match the cleaned orderly state, not the cluttered version. Preserve each pictured appliance but do not invent a TV, clothes piles or litter. No people or characters.",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "mei.07017540",
+            "path": "artifacts/april26/native-final-art/group-6/mei.07017540-art.png",
+            "sha256": "345d2769e16af40c83428eff139dada9ab59da0c690a098d2f86a532b5e03bef",
+            "bindings": [
+              "render base resource=BG046A scene=Chapter cg=none asset=assets/art/april26/BG046A.png"
+            ]
+          },
+          {
+            "node_id": "mei.07017100",
+            "path": "artifacts/april26/native-final-art/group-6/mei.07017100-art.png",
+            "sha256": "8809cf7de74a1f1a77a6169e1ccac6f76287d90f9467cd57a7fa900488b7c70d",
+            "bindings": [
+              "render base resource=BG046A scene=Chapter cg=none asset=assets/art/april26/BG046A.png"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG046A"
+        ]
+      },
+      {
+        "resource": "BG046AY",
+        "characters": [],
+        "form": "opaque background",
+        "original": "reference/original/images/BG046AY/BG046AY.png",
+        "output": "assets/art/april26/BG046AY.png",
+        "sha256": "00fa943c7f0fd72c8bf68fcbd8a154c2bcadbd7cac6b9a1870f589e50a4e5423",
+        "variant": "Exactly the same cleaned student dorm room, furniture, bedding, gray plaid kotatsu, translucent drawer chest, black shelving, books and stereo equipment as the corresponding daytime reference, in late-afternoon sunset. Warm yellow-orange sunlight enters only from the left window and casts coherent long shadows and warm reflected light into the room; the outside window is bright warm gold, the shelves remain legible. Preserve the original warm-versus-shadow distinction, avoid a uniform orange filter and do not change any furnishings. No people, TV additions or litter.",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "nagisa-mei.18152060",
+            "path": "artifacts/april26/native-final-art/group-6/nagisa-mei.18152060-art.png",
+            "sha256": "6819e90b38c7a0feb92ab08dc917c871dc0502d696c6f2fb689fa12d509bf8e6",
+            "bindings": [
+              "render base resource=BG046AY scene=Chapter cg=none asset=assets/art/april26/BG046AY.png"
+            ]
+          },
+          {
+            "node_id": "nagisa-mei.18151940",
+            "path": "artifacts/april26/native-final-art/group-6/nagisa-mei.18151940-art.png",
+            "sha256": "9148884a2a10c32fe72eaeeafb5ef6984e003981a693fbed9b551e425ff2d846",
+            "bindings": [
+              "render base resource=BG046AY scene=Chapter cg=none asset=assets/art/april26/BG046AY.png"
+            ]
+          },
+          {
+            "node_id": "mei.07017590",
+            "path": "artifacts/april26/native-final-art/group-6/mei.07017590-art.png",
+            "sha256": "a7766902dccd3a0fb7d8f06ef8f5454e121057c7b8dff95e2b7bfcab0c9bdf8d",
+            "bindings": [
+              "render base resource=BG046AY scene=Chapter cg=none asset=assets/art/april26/BG046AY.png"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG046AY"
+        ]
+      },
+      {
+        "resource": "BG306",
+        "characters": [],
+        "form": "opaque background",
+        "original": "reference/original/images/BG306/BG306.png",
+        "output": "assets/art/april26/BG306.png",
+        "sha256": "b515e366c7f2c288920fc9aa7e7c4893abce984bea8ea62dd34e2808de3bed9c",
+        "variant": "Fantasy-world sky seen from very low angle: saturated clear blue sky under broad lavender-pink white cumulus clouds, several tall bare leafless tree trunks and wiry dead branches rising from below, central slim dead trunk slightly left of center, a closer cropped trunk and branches along the far left. Preserve this distinctive blue/lavender fantasy color design and sparse dead-tree silhouette. No ground, hut, girl, robot, animals, new sun, moon or stars. It is an upward sky composition, not a grassland.",
+        "artwork_review": "passed",
+        "native_review": "passed",
+        "native_evidence": [
+          {
+            "node_id": "fantasy.01004060",
+            "path": "artifacts/april26/native-final-art/group-6/fantasy.01004060-art.png",
+            "sha256": "d75a9c62639b1380d9970ef086bca54f08a247023badf52c6f96b689bc841965",
+            "bindings": [
+              "render base resource=BG306 scene=Chapter cg=none asset=assets/art/april26/BG306.png"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG306"
+        ]
+      }
+    ],
+    "lighting_review": "逐张核对原图与成图，在本章真实入口核对人物、透明边缘和背景受光；按姿势及光照类型选择代表镜头，未变化组合沿用已有验证。"
+  },
+  "build": {
+    "binary_sha256": "6456d5471c3551b27edbca945072e34e02105b2d2eca04554c69973b415ef85d",
+    "binary_bytes": 1878177816,
+    "story_sha256": "94791f7e1490d44324f0bd34603c6c5eef95252f3b77350aa0b8d1c49f138aa9",
+    "score_sha256": "b147de967fa625ef160ee6fecc0d090c6f19410265302827d3d84d1a8e2a2bd5"
+  },
+  "evidence": "artifacts/april26/",
+  "package": {
+    "status": "passed",
+    "binary_sha256": "6456d5471c3551b27edbca945072e34e02105b2d2eca04554c69973b415ef85d",
+    "binary_bytes": 1878177816,
+    "smoke": "SMOKE_OK",
+    "working_directory": "isolated empty temporary directory",
+    "embedded_assets": true,
+    "archive": "dist/clannad-remake-linux-x86_64.tar.gz",
+    "checksum": "dist/clannad-remake-linux-x86_64.tar.gz.sha256",
+    "archive_removed_by_user_request": true,
+    "checksum_removed_by_user_request": true,
+    "archive_present": false,
+    "note": "Historical standalone-package validation. The archive and checksum were later deleted at the user’s request; runnable binaries were retained and updated by the following fixes."
+  },
+  "name_aliases": {
+    "aliases": [
+      "＄渚",
+      "＄朋也君",
+      "＄朋也くん"
+    ],
+    "original_macro": "reference/original/scripts/source/_CL_forCLANNAD.inc:434–450",
+    "unit_test": "ui::text::tests::route_names_use_each_lines_saved_flags_in_both_languages",
+    "unit_languages": [
+      "Chinese",
+      "Japanese"
+    ],
+    "current_and_historical_flags": true,
+    "native_name_snapshots": 4
+  },
+  "followup_fixes": {
+    "status": "passed",
+    "name_size": {
+      "before": 19,
+      "after": 25
+    },
+    "nameplate_inner_gap": {
+      "before": 18,
+      "after": 9
+    },
+    "chinese_kotomi_speakers_localized": 754,
+    "japanese_catalogue_unchanged": true,
+    "direction_and_save_fingerprint_unchanged": true,
+    "tests": {
+      "speaker_regression": 1,
+      "bilingual_catalogue": 2,
+      "native_views": 5
+    },
+    "native_cases": [
+      {
+        "name": "kyo-spacing",
+        "node": "chapter13.kotomi.03043720",
+        "mode": "chinese",
+        "screenshot": "artifacts/name-language-spacing/kyo-spacing.png"
+      },
+      {
+        "name": "kotomi-zh",
+        "node": "chapter13.kotomi.03043730",
+        "mode": "chinese",
+        "screenshot": "artifacts/name-language-spacing/kotomi-zh.png"
+      },
+      {
+        "name": "kotomi-ja",
+        "node": "chapter13.kotomi.03043730",
+        "mode": "japanese",
+        "screenshot": "artifacts/name-language-spacing/kotomi-ja.png"
+      },
+      {
+        "name": "kotomi-bi-zh",
+        "node": "chapter13.kotomi.03043730",
+        "mode": "bilingual_chinese",
+        "screenshot": "artifacts/name-language-spacing/kotomi-bi-zh.png"
+      },
+      {
+        "name": "kotomi-bi-ja",
+        "node": "chapter13.kotomi.03043730",
+        "mode": "bilingual_japanese",
+        "screenshot": "artifacts/name-language-spacing/kotomi-bi-ja.png"
+      }
+    ],
+    "binary_sha256": "05b22ef2867cfcacf0f5287aa38ec57ff15b9e618fe55ee4aa8e20a0c9c59fc3",
+    "story_sha256": "52e04fd272c3509cc1ad8a310397fe7a61dc85027e45c29551905ccd46ca7f53",
+    "score_sha256": "b147de967fa625ef160ee6fecc0d090c6f19410265302827d3d84d1a8e2a2bd5",
+    "build_command": "bash tools/build.sh rustc --release --locked --bin clannad-remake -- -C lto=off",
+    "archive_created": false
+  }
+}

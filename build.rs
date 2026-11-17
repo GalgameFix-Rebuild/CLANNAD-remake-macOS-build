@@ -51,6 +51,7 @@ fn main() {
         "assets/art/april19-21",
         "assets/art/april22",
         "assets/art/april23-25",
+        "assets/art/april26",
         "assets/art/scene-lighting",
     ] {
         println!("cargo:rerun-if-changed={folder}");

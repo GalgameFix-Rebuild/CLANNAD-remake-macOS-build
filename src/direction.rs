@@ -379,6 +379,18 @@ pub struct PortraitMotion {
     pub duration_ms: u64,
 }
 
+impl PortraitMotion {
+    pub fn gan_sample(&self, elapsed: u64) -> (usize, u64) {
+        match self.motion.as_str() {
+            "drag" => (1, elapsed),
+            "dropkick" => (7, elapsed),
+            "tremble1" => (3, elapsed % 512),
+            "tremble2" => (4, elapsed % 384),
+            _ => (0, elapsed),
+        }
+    }
+}
+
 impl Transition {
     pub fn progress(&self, now: u64) -> f32 {
         if now < self.started_ms {
@@ -744,6 +756,8 @@ impl Director {
                     [
                         "reset",
                         "sway",
+                        "tremble1",
+                        "tremble2",
                         "drag",
                         "rotate",
                         "dropkick",
@@ -866,7 +880,7 @@ impl Director {
                     ensure!(
                         [
                             "0414", "0415", "0416", "0417", "0418", "0419", "0420", "0421", "0422",
-                            "0423", "0424", "0425"
+                            "0423", "0424", "0425", "0426"
                         ]
                         .contains(&id.as_str())
                             && crate::assets::art(illustration).is_some(),
@@ -1134,7 +1148,7 @@ impl Director {
                     // day's calendar without passing a main-script Chapter.
                     let day: usize = id[2..].parse().expect("validated calendar date");
                     let numerals = [
-                        "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二",
+                        "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三",
                     ];
                     self.state.date = format!("4月{day}日 · 第{}章", numerals[day - 14]);
                     self.show_window(false);
@@ -1817,6 +1831,8 @@ impl Director {
         ensure!(
             saved.state.portrait_motion.as_ref().is_none_or(|m| [
                 "sway",
+                "tremble1",
+                "tremble2",
                 "drag",
                 "rotate",
                 "dropkick",
@@ -2274,7 +2290,7 @@ mod tests {
     }
 
     #[test]
-    fn chapter_control_flow_covers_twelve_days_and_all_exported_paths() {
+    fn chapter_control_flow_covers_thirteen_days_and_all_exported_paths() {
         use std::collections::{BTreeMap, HashSet};
         let base = Director::embedded().unwrap();
         let story =
@@ -2307,16 +2323,18 @@ mod tests {
                     Gate::Message => d.advance(),
                     Gate::Time { until_ms, .. } => d.tick(until_ms - d.now_ms),
                     Gate::Choice => {
-                        // Mastered Fuko skills deliberately return to this
-                        // menu. Finish a witness by training another skill.
+                        // Complete the recorded witness, then leave the sixth
+                        // prank through its authored cancel option. Earlier
+                        // menus finish by training an unmastered skill.
                         let fallback = d
                             .choice_options()
                             .iter()
-                            .position(|o| {
+                            .position(|o| o.text_id == Some(4013310))
+                            .or_else(|| d.choice_options().iter().position(|o| {
                                 o.level_variable
                                     .as_ref()
                                     .is_some_and(|v| *d.state.flags.get(v).unwrap_or(&0) < 2)
-                            })
+                            }))
                             .unwrap_or_else(|| {
                                 usize::from(
                                     d.choice_options().first().is_some_and(|o| o.text == "重来"),
@@ -2341,7 +2359,7 @@ mod tests {
             );
             let day = *d.state.flags.get("@日付日").unwrap();
             assert!(
-                [23, 25].contains(&day),
+                [23, 25, 26].contains(&day),
                 "Unexpected ending date: {day}: {last}"
             );
             assert!(d.state.date.starts_with(&format!("4月{day}日")));

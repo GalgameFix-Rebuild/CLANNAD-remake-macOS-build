@@ -20,11 +20,11 @@ class April22Tests(unittest.TestCase):
         self.assertIn('kappei.11006580',nodes)
         files={s['source']['file'] for s in self.score['steps']}
         self.assertIn('seen0423.ss',files)
-        self.assertNotIn('seen0426.ss',files)
-        self.assertTrue(any(s.get('next_scene')=='seen0426' and s['target']==len(self.score['steps']) for s in self.score['steps']))
+        self.assertNotIn('seen0427.ss',files)
+        self.assertTrue(any(s.get('next_scene')=='seen0428' and s['target']==len(self.score['steps']) for s in self.score['steps']))
         for s in self.score['steps']:
-            if s['source']['file']=='seen6900.ss':self.assertLessEqual(s['source']['line'],640)
-            if s['source']['file']=='seen7600.ss':self.assertLessEqual(s['source']['line'],1787)
+            if s['source']['file']=='seen6900.ss':self.assertLessEqual(s['source']['line'],735)
+            if s['source']['file']=='seen7600.ss':self.assertLessEqual(s['source']['line'],2146)
 
     def test_tuesday_calendar_reuses_the_original_weekday_picture(self):
         calendar=next(s for s in self.score['steps'] if s['kind']=='calendar_start' and s['id']=='0422')

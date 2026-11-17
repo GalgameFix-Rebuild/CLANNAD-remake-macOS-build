@@ -38,6 +38,8 @@ new_verification=base/'assets/art/april23-25-verification.json'
 if new_verification.exists():shutil.copy2(new_verification,output/'APRIL23-25-VERIFICATION.json')
 misae_verification=base/'assets/art/misae-april22-25-verification.json'
 if misae_verification.exists():shutil.copy2(misae_verification,output/'MISAE-APRIL22-25-VERIFICATION.json')
+april26_verification=base/'assets/art/april26-verification.json'
+if april26_verification.exists():shutil.copy2(april26_verification,output/'APRIL26-VERIFICATION.json')
 lighting_art=base/'assets/art/scene-lighting/provenance.json'
 if lighting_art.exists():shutil.copy2(lighting_art,output/'SCENE-LIGHTING-PROVENANCE.json')
 calendar_art=base/'assets/art/calendar-v1/provenance.json'

@@ -2,7 +2,7 @@ use super::*;
 use serde::Deserialize;
 use std::sync::LazyLock;
 
-pub(super) const REVIEW_GROUP_LABELS: [&str; 14] = [
+pub(super) const REVIEW_GROUP_LABELS: [&str; 15] = [
     "4月14日",
     "4月15日",
     "4月16日",
@@ -17,12 +17,13 @@ pub(super) const REVIEW_GROUP_LABELS: [&str; 14] = [
     "4月23日",
     "4月24日",
     "4月25日",
+    "4月26日",
 ];
 
 pub(super) fn review_day(group: usize) -> Option<i32> {
     match group {
         0..=4 => Some(14 + group as i32),
-        7..=13 => Some(12 + group as i32),
+        7..=14 => Some(12 + group as i32),
         _ => None,
     }
 }
@@ -85,15 +86,15 @@ impl Ui {
             17.,
             MUTED,
         );
-        for (position, i) in [0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 5, 6]
+        for (position, i) in [0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 5, 6]
             .into_iter()
             .enumerate()
         {
             let label = REVIEW_GROUP_LABELS[i];
             let rect = [
-                110. + (position % 7) as f32 * 152.,
-                235. + (position / 7) as f32 * 44.,
-                144.,
+                110. + (position % 8) as f32 * 133.,
+                235. + (position / 8) as f32 * 44.,
+                125.,
                 39.,
             ];
             if self.review_group == i {
@@ -325,6 +326,7 @@ mod tests {
             ("0423", "4月23日（周三）"),
             ("0424", "4月24日（周四）"),
             ("0425", "4月25日（周五）"),
+            ("0426", "4月26日（周六）"),
         ] {
             ui.perform(Action::Calendar(id.into()));
             let cues = ui.director.tick(2400);
@@ -426,7 +428,7 @@ mod tests {
     }
 
     #[test]
-    fn april25_route_with_a_full_rollback_history_fits_and_restores_the_save() {
+    fn april26_route_with_a_full_rollback_history_fits_and_restores_the_save() {
         use clannad_remake::direction::Gate;
         let score: serde_json::Value =
             serde_json::from_str(include_str!("../../assets/direction/opening.json")).unwrap();
@@ -434,13 +436,13 @@ mod tests {
             .as_object()
             .unwrap()
             .values()
-            .filter(|r| r["day"] == 25)
+            .filter(|r| r["day"] == 26)
             .max_by_key(|r| r["choices"].as_array().unwrap().len())
             .unwrap();
         let mut choices = serde_json::from_value::<Vec<usize>>(route["choices"].clone())
             .unwrap()
             .into_iter();
-        let (mut ui, path) = ui("april25-history");
+        let (mut ui, path) = ui("april26-history");
         ui.view = View::Play;
         ui.director.state.flags = serde_json::from_value(route["initial_flags"].clone()).unwrap();
         let cues = ui.director.tick(0);
@@ -459,11 +461,12 @@ mod tests {
                         .director
                         .choice_options()
                         .iter()
-                        .position(|o| {
+                        .position(|o| o.text_id == Some(4013310))
+                        .or_else(|| ui.director.choice_options().iter().position(|o| {
                             o.level_variable
                                 .as_ref()
                                 .is_some_and(|v| *ui.director.state.flags.get(v).unwrap_or(&0) < 2)
-                        })
+                        }))
                         .unwrap_or(0);
                     ui.perform(Action::Choice(choices.next().unwrap_or(fallback)));
                 }
@@ -471,11 +474,11 @@ mod tests {
                     let cues = ui.director.tick(until_ms - ui.director.now_ms);
                     ui.apply_cues(cues);
                 }
-                _ => panic!("unexpected April-25 gate"),
+                _ => panic!("unexpected April-26 gate"),
             }
         }
         assert_eq!(ui.view, View::End);
-        assert_eq!(ui.director.state.flags.get("@日付日"), Some(&25));
+        assert_eq!(ui.director.state.flags.get("@日付日"), Some(&26));
         assert!(std::fs::metadata(ui.slot(0)).unwrap().len() <= persistence::MAX_SAVE_BYTES);
         let saved = persistence::read_snapshot(&ui.slot(0)).unwrap();
         assert_eq!(saved.history.len(), 1000);

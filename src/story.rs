@@ -388,7 +388,7 @@ mod tests {
         assert!(["misae.10014620", "misae.10014760"].contains(&e.node().id.as_str()));
         assert_eq!(director.state.flags.get("@日付日"), Some(&25));
         assert_eq!(director.state.flags.get("@日付曜日"), Some(&5));
-        assert_eq!(e.story.nodes.len(), 30390);
+        assert_eq!(e.story.nodes.len(), 35307);
         assert!(count > 350);
     }
     #[test]

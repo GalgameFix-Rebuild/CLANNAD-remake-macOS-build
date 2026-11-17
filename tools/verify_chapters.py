@@ -18,7 +18,7 @@ OUT=BASE/'artifacts/april16-18/native'
 def main():
     global OUT
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--groups',type=int,nargs='+',choices=range(14),default=list(range(14)))
+    parser.add_argument('--groups',type=int,nargs='+',choices=range(15),default=list(range(15)))
     parser.add_argument('--out',type=Path,default=OUT,help='New evidence directory for a focused check.')
     parser.add_argument('--max-per-group',type=int,help='Check only the first N entries in each selected group.')
     parser.add_argument('--start-at',type=int,default=0,help='Start at this zero-based entry within each group, retaining page positions.')
@@ -97,6 +97,9 @@ def main():
             def capture(name):
                 target=OUT/(name+'.png')
                 target.parent.mkdir(parents=True,exist_ok=True)
+                # Input diagnostics precede presentation; allow the native frame
+                # to finish uploading a newly restored scene before capturing it.
+                time.sleep(.35)
                 subprocess.run(['import','-window',window,'-define','png:compression-level=1',str(target)],check=True,env=env,timeout=15)
             click();click(960,384);time.sleep(1.2)
             assert 'view=Continue->Continue' in click(button=2)
@@ -109,8 +112,8 @@ def main():
                 group_entries=list(enumerate(group_entries))[args.start_at:]
                 if args.nodes:group_entries=[(i,e) for i,e in group_entries if e['node_id'] in args.nodes]
                 if args.max_per_group is not None:group_entries=group_entries[:args.max_per_group]
-                position=[0,1,2,3,4,7,8,9,10,11,12,13,5,6].index(group)
-                click(182+152*(position%7),254+44*(position//7))
+                position=[0,1,2,3,4,7,8,9,10,11,12,13,14,5,6].index(group)
+                click(172+133*(position%8),254+44*(position//8))
                 time.sleep(.35) # Let the selected tab and its thumbnails reach the captured frame.
                 page=0
                 for ordinal,(index,entry) in enumerate(group_entries):
@@ -215,9 +218,11 @@ def main():
                 target.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(fixture,target)
                 key(0xffc6)
-                time.sleep(.6)
+                time.sleep(1.5)
                 result=click(button=2)
                 assert f'->"{saved["node_id"]}"' in result,result
+                view='End' if saved['direction']['gate']['kind']=='finished' else 'Play'
+                assert f'view={view}->{view}' in result,result
                 resource=saved['direction']['state']['resource']
                 assert f'resource={resource} ' in result,result
                 shot='saved-scenes/'+fixture.stem

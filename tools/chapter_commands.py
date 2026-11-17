@@ -74,6 +74,7 @@ def command(c,scene,line,text):
     elif text in ['CLEAR','CLOSE CLEAR']:
         emit('clear_message')
         if text.startswith('CLOSE'):emit('window',show=False)
+    elif text=='SIZE':metadata('Reset original message font size to its default; this source span has no preceding size override and the native text is already at its configured default.')
     elif text=='@MSTOP':emit('music_fade',duration_ms=0)
     elif m:=re.fullmatch(r'@PCMPLAY\((\w+)(?:,\s*(\d+))?\)',text,re.I):emit('sound',resource=m[1].upper(),channel=int(m[2] or 0))
     elif m:=re.fullmatch(r'@PCMPLAYLOOP\((\w+),(\d+),(\d+)\)',text,re.I):
@@ -105,6 +106,12 @@ def command(c,scene,line,text):
     elif text=='@ゾリオン水平':
         emit('horizontal_beam',duration_ms=352,macro_source=dict(file='seen9072.ss',entry=0))
         emit('wait',duration_ms=352,interruptible=True)
+    elif text in ['@春原連行＿震える＿１段階','@春原連行＿震える＿２段階','@春原連行＿震え止まる']:
+        variant={'@春原連行＿震える＿１段階':('tremble1',512,3,76),
+                 '@春原連行＿震える＿２段階':('tremble2',384,4,89),
+                 '@春原連行＿震え止まる':('reset',16,6,113)}[text]
+        emit('portrait_motion',motion=variant[0],duration_ms=variant[1],gan='SSHREN00',gan_set=variant[2],
+             macro_source=dict(file='seen9077.ss',line=variant[3]))
     elif text.startswith('@春原連行＿ドロップキック'):
         emit('portrait_motion',motion='dropkick',duration_ms=280,gan='SSHREN00',gan_set=7,
              macro_source=dict(file='seen9077.ss',line=237))

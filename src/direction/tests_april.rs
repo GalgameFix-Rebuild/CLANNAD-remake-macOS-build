@@ -631,3 +631,121 @@ fn wave_sound_is_a_nonlooping_channel_with_a_three_second_saved_fade() {
     d.tick(1500);
     assert_eq!(d.state.effects.ambient[&0].gain(d.now_ms), 0.);
 }
+
+#[test]
+fn every_april25_release_ending_resumes_its_own_route_or_stays_a_real_ending() {
+    let old_base = Director::parse(include_str!(
+        "../../assets/direction/opening-april25-complete-v5.json"
+    ))
+    .unwrap();
+    let current_base = Director::embedded().unwrap();
+    for id in &old_base.score.terminal_messages {
+        let mut old = old_base.clone();
+        old.seek(id).unwrap();
+        old.state.flags.insert("preserved-april25-save".into(), 826);
+        finish_with_choices(&mut old, &mut std::iter::empty());
+        assert_eq!(old.gate, Gate::Finished, "{id}");
+        let saved = old.snapshot();
+        let mut current = current_base.clone();
+        current.restore(saved.clone(), id).unwrap();
+        assert_eq!(current.now_ms, saved.now_ms);
+        assert_eq!(current.state.flags, saved.state.flags);
+        assert_eq!(current.state.music, saved.state.music);
+        if current.score.terminal_messages.contains(id) {
+            assert_eq!(current.gate, Gate::Finished, "{id}");
+            assert_eq!(current.state, saved.state);
+            continue;
+        }
+        assert_eq!(current.gate, Gate::Ready, "{id}");
+        for _ in 0..100 {
+            if current.state.message.as_deref() != Some(id.as_str()) {
+                break;
+            }
+            match current.gate.clone() {
+                Gate::Ready => {
+                    current.pump();
+                }
+                Gate::Time { until_ms, .. } => {
+                    current.tick(until_ms - current.now_ms);
+                }
+                Gate::Message => {
+                    current.advance();
+                }
+                gate => panic!("Route continuation ended early: {id}: {gate:?}"),
+            }
+        }
+        let next = current.state.message.clone().unwrap();
+        assert_ne!(&next, id, "{id}");
+        assert!(
+            current.state.date.starts_with("4月26日"),
+            "{id}: {next}: {}",
+            current.state.date
+        );
+        let expected = if id.starts_with("chapter12.tomoyo.") {
+            "chapter13.tomoyo."
+        } else if id.starts_with("chapter12.ryou.") {
+            "chapter13.ryou."
+        } else if id.starts_with("chapter12.kotomi.") {
+            "chapter13.kotomi."
+        } else if id.starts_with("chapter12.yukine.") {
+            "chapter13.yukine."
+        } else if id.starts_with("kappei.") {
+            "kappei.11006600"
+        } else if id.starts_with("mei.") {
+            "mei.07012810"
+        } else {
+            "fantasy.01003740"
+        };
+        assert!(
+            next.starts_with(expected),
+            "{id}: expected {expected}, got {next}"
+        );
+        assert_eq!(
+            current.state.flags.get("preserved-april25-save"),
+            Some(&826)
+        );
+        let round_trip = current.snapshot();
+        current.restore(round_trip.clone(), &next).unwrap();
+        assert_eq!(current.snapshot(), round_trip);
+    }
+}
+
+#[test]
+fn sunohara_tremble_levels_loop_the_original_gan_and_round_trip_their_clocks() {
+    let bank = AnimationBank::embedded().unwrap();
+    for (name, set, period, amplitude) in [("tremble1", 3, 512, 6), ("tremble2", 4, 384, 10)] {
+        let json = format!(
+            r#"{{"steps":[{{"kind":"portrait_motion","motion":"{name}","duration_ms":{period}}},{{"kind":"message","node_id":"shaking"}}]}}"#
+        );
+        let mut d = Director::parse(&json).unwrap();
+        d.reset();
+        for time in [
+            0,
+            31,
+            32,
+            63,
+            64,
+            period - 1,
+            period,
+            period + 32,
+            period * 7 + 32,
+        ] {
+            d.tick(time - d.now_ms);
+            let motion = d.state.portrait_motion.as_ref().unwrap();
+            let (actual_set, elapsed) = motion.gan_sample(d.now_ms - motion.started_ms);
+            assert_eq!((actual_set, elapsed), (set, time % period));
+            let frame = bank.sample("sshren00", actual_set, elapsed).unwrap();
+            assert_eq!(
+                frame.x,
+                if (time / 32) % 2 == 0 {
+                    -amplitude
+                } else {
+                    amplitude
+                }
+            );
+            let saved = d.snapshot();
+            d.restore(saved.clone(), "shaking").unwrap();
+            assert_eq!(d.snapshot(), saved);
+        }
+    }
+}

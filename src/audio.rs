@@ -846,7 +846,7 @@ mod tests {
                 .filter(|s| s["kind"] == "voice")
                 .map(|s| s["clip_id"].as_str().unwrap()),
         );
-        assert_eq!(clips.len(), 12607);
+        assert_eq!(clips.len(), 15014);
         for id in clips {
             let data = voice_bytes(id).expect("required original voice asset");
             let mut decoder = Decoder::try_from(Cursor::new(data)).unwrap();

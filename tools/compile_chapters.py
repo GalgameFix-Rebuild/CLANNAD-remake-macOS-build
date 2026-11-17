@@ -1,4 +1,4 @@
-"""Compile April 14 through April 25, including their called events.
+"""Compile April 14 through April 26, including their called events.
 
 This is a bounded source compiler, not an arbitrary Siglus VM. Every executed
 statement is classified, and every authored branch is explored before export.
@@ -30,22 +30,25 @@ SCENES = ['seen0414', 'seen0415', 'seen3415', 'seen4415', 'seen2415',
           'seen0423', 'seen1423', 'seen2423', 'seen3423', 'seen4423', 'seen5423', 'seen6423',
           'seen0424', 'seen2424', 'seen3424', 'seen4424', 'seen5424', 'seen6424',
           'seen0425', 'seen2425', 'seen3425', 'seen4425', 'seen5425', 'seen6425',
-          'seen1003', 'seen1004', 'seen1005', 'seen0666', 'seen7400', 'seen0444']
+          'seen1003', 'seen1004', 'seen1005', 'seen0666', 'seen7400', 'seen0444',
+          'seen0426', 'seen1426', 'seen2426', 'seen3426', 'seen4426', 'seen5426', 'seen6426',
+          'seen6726', 'seen6444', 'seen1006']
 
 # Shared route files also contain later days. Compile only source-bounded
 # entrypoints used by April 19–21; never run into a future route by fallthrough.
-SOURCE_RANGES = {'seen6900': [(79, 640)], 'seen7100': [(1, 1595)],
-                 'seen7500': [(1, 4385)], 'seen7600': [(1, 1787)], 'seen7400': [(1, 3934)]}
-MAIN_DAYS = {f'seen04{day}': day for day in range(14, 26)}
-DAY_NAMES = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二']
+SOURCE_RANGES = {'seen6900': [(79, 735)], 'seen7100': [(1, 1595)],
+                 'seen7500': [(1, 4385)], 'seen7600': [(1, 1787), (1788, 2146)], 'seen7400': [(1, 3934), (3935, 5487)],
+                 'seen6444': [(1, 528)]}
+MAIN_DAYS = {f'seen04{day}': day for day in range(14, 27)}
+DAY_NAMES = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三']
 
 
 def message_id(scene, ident):
     if scene == 'seen0001': return f'performance.{ident:08d}'
     if scene == 'seen6900': return f'fantasy.{ident:08d}'
     special = {'seen0555': 'gamebook', 'seen1001': 'fuko-prank', 'seen1002': 'fuko-prank2',
-               'seen1003': 'fuko-prank3', 'seen1004': 'fuko-prank4', 'seen1005': 'fuko-prank5',
-               'seen0666': 'sunohara-ending', 'seen7400': 'mei', 'seen0444': 'school-ending',
+               'seen1003': 'fuko-prank3', 'seen1004': 'fuko-prank4', 'seen1005': 'fuko-prank5', 'seen1006': 'fuko-prank6',
+               'seen0666': 'sunohara-ending', 'seen7400': 'mei', 'seen0444': 'school-ending', 'seen6444': 'nagisa-departure', 'seen6726': 'nagisa-mei',
                'seen7100': 'yoshino', 'seen7500': 'misae', 'seen7600': 'kappei'}
     if scene in special: return f'{special[scene]}.{ident:08d}'
     chapter = int(scene[-2:]) - 13
@@ -222,7 +225,7 @@ class Compiler:
                     i += 1
                     n, t = ts[i]
                     if t == ')': break
-                    if skill_menu:
+                    if skill_menu and not t.startswith('@mes_sel('):
                         skills = {'@風子スキル選択文字列『鼻からジュースを飲ませる』': (17001020, '@鼻からジュースを飲ませたＬＶ'),
                                   '@風子スキル選択文字列『どこかに置いてくる』': (17001030, '@どこかに置いてきたＬＶ'),
                                   '@風子スキル選択文字列『話している相手をすり替える』': (17001040, '@話している相手をすり替えたＬＶ'),
@@ -257,6 +260,8 @@ class Compiler:
             return
         if text.startswith('#'):
             if text not in ['#IN','#OUT']: self.labels[(scene,text)] = len(self.steps)
+            if scene=='seen6426' and text=='#Z00':
+                self.emit('chapter',scene,line,date='4月26日 · 第十三章')
         elif m := re.search(r'@mes(?:_par[0-3])?\(\s*(\d+)\s*,', text):
             ident = int(m[1]); row = self.rows[scene].get(ident)
             if row is None:
@@ -264,7 +269,8 @@ class Compiler:
                 row=dict(speaker_original=raw[1].strip(),chinese=self.translations[ident])
             nodeid = message_id(scene, ident)
             speaker = row['speaker_original'].strip('【】')
-            speaker = {'女の子':'女孩','女生徒':'女学生','生徒':'学生','教師':'教师','声':'声音'}.get(speaker,speaker)
+            speaker = {'女の子':'女孩','女生徒':'女学生','生徒':'学生','教師':'教师','声':'声音',
+                       'ことみ':'琴美'}.get(speaker,speaker)
             node=dict(id=nodeid, text=row['chinese'], speaker=speaker, scene='chapter',
                                    voice=self.pending_voice, source=dict(scene=scene,line=line,text_id=ident),
                                    text_size=min(34.125, (int(re.search(r'@SIZE\((\d+)\)',text)[1])+5)*.75) if '@SIZE(' in text else 27)
@@ -333,10 +339,10 @@ class Compiler:
                 self.emit('chapter',scene,line,date=f'4月{day}日 · 第{chapter}章');self.compile(m[1])
             elif m[1] in SCENES:
                 self.fixups.append((self.emit('goto',scene,line,target=0),(m[1],f'#Z{int(m[2] or 0):02d}')))
-            elif re.fullmatch(r'seen[0-6]426',m[1]):self.ends.append(self.emit('goto',scene,line,target=0,next_scene=m[1]))
+            elif re.fullmatch(r'seen(?:[0-6]4(?:27|28)|6727)',m[1]):self.ends.append(self.emit('goto',scene,line,target=0,next_scene=m[1]))
             else:raise ValueError(text)
         elif text=='RETURN':self.emit('return',scene,line)
-        elif text=='CLOSE':self.emit('window',scene,line,show=False)
+        elif text.upper()=='CLOSE':self.emit('window',scene,line,show=False)
         elif m := re.fullmatch(r'GOTO\s+(#\w+)',text):
             self.fixups.append((self.emit('goto',scene,line,target=0),(scene,m[1])))
         elif m := re.fullmatch(r'@FULLQUAKE_PAT\((\d+),(\d+),(\d+)\)',text):
@@ -354,7 +360,7 @@ class Compiler:
                       reason='Date resource name is resolved by the following calendar call.')
         elif text=='@カレンダー':
             ident=self.calendar_date[-4:]
-            day=int(ident[-2:]);assert day in range(14,26),ident
+            day=int(ident[-2:]);assert day in range(14,27),ident
             illustration=day-14 if day<=21 else (day-14)%7
             self.emit('calendar_start',scene,line,id=ident,illustration=f'SCLAP{illustration:02d}',
                       label=f'4月{day}日（周'+['一','二','三','四','五','六','日'][(day-14)%7]+'）',
@@ -434,8 +440,11 @@ class Compiler:
             self.background='BG021B' if scene in ['seen4415','seen2415'] else 'CURRENT'
             self.filter_mode,self.pending_filter='none',None
             if scene in SOURCE_RANGES:
-                for first,last in SOURCE_RANGES[scene]:self.compile(scene,first=first,last=last)
-                if scene in ['seen7500','seen7400','seen7600']:
+                for first,last in SOURCE_RANGES[scene]:
+                    self.compile(scene,first=first,last=last)
+                    if (scene,last) in [('seen7400',3934),('seen7600',1787)]:
+                        self.emit('goto',scene,last,target=len(self.steps)+1)
+                if scene in ['seen7500','seen7400','seen7600','seen6444']:
                     last=SOURCE_RANGES[scene][-1][1]
                     self.ends.append(self.emit('goto',scene,last,target=0,next_scene=scene+':bounded-end'))
             elif scene=='seen0001':
@@ -445,7 +454,7 @@ class Compiler:
         for call,scene,entry in self.calls:call['target']=self.labels[(scene,f'#Z{entry:02d}')]
         for step in self.ends:step['target']=len(self.steps)
         for step,label in self.fixups:step['target']=self.labels[label]
-        self.score.update(version=2,scope='Complete April 14–25 with route-specific April 26 boundaries, called character events, fantasy world 1–5, five Fuko pranks and date-bounded Mei/Kappei entries.',
+        self.score.update(version=2,scope='Complete April 14–26 with route-specific April 27/28 boundaries, called character events, fantasy world 1–6, six Fuko pranks and date-bounded Mei/Kappei/Nagisa departure entries.',
                           transitions={str(k):v for k,v in self.effects.items() if k in {s['effect_id'] for s in self.steps if s['kind']=='scene'}})
         # Explore actual choices at their gates. Memoize converged VM states;
         # a flat Cartesian product would multiply mutually exclusive menus.
@@ -481,7 +490,7 @@ class Compiler:
                 node['choices']=[dict(text=o['text'],target=sorted(choice_targets.get((node['id'],ident),{node['id']}))[0])
                                  for ident,o in choices_at[node['id']].items()]
                 node['next']=None
-        self.story.update(id='clannad-april14-and-april15-two-scenes-v5',title='四月十四日—四月二十五日',
+        self.story.update(id='clannad-april14-and-april15-two-scenes-v5',title='四月十四日—四月二十六日',
                           scope=self.score['scope'],nodes=self.nodes)
         routes['chapter1.02520']=dict(initial_flags={'@ラップ回数':1},choices=[0],day=14)
         self.score['review_routes']=routes
@@ -511,6 +520,9 @@ class Compiler:
                 if step['kind']=='goto' and step.get('next_scene') and step['target']==len(old['steps']):
                     for index in new_groups[(step['source']['file'],step['source']['line'])]:
                         if self.steps[index]['kind']=='chapter':compatible['finished_cursor']=index+1
+            from chapter_compat import finished_continuations
+            continuations=finished_continuations(old,self.steps,new_groups,terminal_messages)
+            if continuations:compatible.setdefault('finished_cursors',{}).update(continuations)
             self.score['compatible_revisions'].append(compatible)
         self.score['coverage']=dict(message_count=len(self.nodes),event_count=len(self.steps),
                                    by_kind=dict(Counter(s['kind'] for s in self.steps)),
@@ -589,7 +601,8 @@ def main():
                       (19,'chapter6.32980'),(20,'chapter7.36390'),(21,'chapter8.37550'),(22,'chapter9.39910'),
                       (23,'chapter10.45060'),
                       (24,'chapter11.51560'),
-                      (25,'chapter12.57130')]:
+                      (25,'chapter12.57130'),
+                      (26,'chapter13.64820')]:
         group=day-14 if day<=18 else day-12
         entries.append(dict(group=group,label=f'4月{day}日 · 日期标题',detail='完整日期过场，然后继续当天剧情',node_id=first,calendar=f'04{day}'))
         selected=set()

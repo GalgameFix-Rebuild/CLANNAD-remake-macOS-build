@@ -153,6 +153,10 @@ pub(super) fn resolve_names(
         .replace("《＄呼称＿朋也→渚》", address_nagisa)
         .replace("《＄呼称＿渚→朋也》", address_tomoya)
         .replace("＄名前＿渚", nagisa)
+        // The Fuko scripts use short aliases for the same saved name slots.
+        .replace("＄渚", nagisa)
+        .replace("＄朋也くん", address_tomoya)
+        .replace("＄朋也君", address_tomoya)
         .replace(
             "＄名前＿秋生",
             if named("@名前＿秋生＿秋生") {
@@ -300,6 +304,8 @@ mod tests {
         }
         ui.director.state.message = Some("current-name".into());
         let text = "＄名前＿渚:《＄呼称＿朋也→渚》/《＄呼称＿渚→朋也》";
+        let fuko_zh = "＄渚:「＄朋也君，＄渚也会来。」";
+        let fuko_ja = "＄渚:「＄朋也くん、＄渚も来ます」";
         assert_eq!(
             ui.resolve_node_names(&node, text, false),
             "古河:古河/冈崎同学"
@@ -308,9 +314,25 @@ mod tests {
             ui.resolve_node_names(&node, text, true),
             "古河:古河/岡崎さん"
         );
+        assert_eq!(
+            ui.resolve_node_names(&node, fuko_zh, false),
+            "古河:「冈崎同学，古河也会来。」"
+        );
+        assert_eq!(
+            ui.resolve_node_names(&node, fuko_ja, true),
+            "古河:「岡崎さん、古河も来ます」"
+        );
         node.id = "current-name".into();
         assert_eq!(ui.resolve_node_names(&node, text, false), "渚:渚/朋也君");
         assert_eq!(ui.resolve_node_names(&node, text, true), "渚:渚/朋也くん");
+        assert_eq!(
+            ui.resolve_node_names(&node, fuko_zh, false),
+            "渚:「朋也君，渚也会来。」"
+        );
+        assert_eq!(
+            ui.resolve_node_names(&node, fuko_ja, true),
+            "渚:「朋也くん、渚も来ます」"
+        );
         if path.exists() {
             std::fs::remove_dir_all(path).unwrap();
         }

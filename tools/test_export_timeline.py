@@ -49,8 +49,8 @@ class TimelineTests(unittest.TestCase):
     def test_catalog_contains_only_navigation_points_and_all_choices(self):
         timeline=self.timeline
         self.assertEqual({n['kind'] for n in timeline['nodes']},{'scene','choice'})
-        self.assertEqual(sum(n['kind']=='choice' for n in timeline['nodes']),179)
-        self.assertEqual(sum(len(n.get('options',[])) for n in timeline['nodes']),396)
+        self.assertEqual(sum(n['kind']=='choice' for n in timeline['nodes']),191)
+        self.assertEqual(sum(len(n.get('options',[])) for n in timeline['nodes']),423)
         self.assertLess(len(json_text(timeline).encode()),len(timeline['nodes'])*800)
         for node in timeline['nodes']:
             self.assertNotIn('operations',node)
@@ -61,7 +61,7 @@ class TimelineTests(unittest.TestCase):
 
     def test_fuko_daily_skill_menus_keep_distinct_source_owners_with_shared_text_ids(self):
         menus=[s for s in self.score['steps'] if s['kind']=='choice' and any(o.get('level_variable') for o in s['options'])]
-        self.assertEqual({s['source']['file'] for s in menus},{f'seen100{n}.ss' for n in range(2,6)})
+        self.assertEqual({s['source']['file'] for s in menus},{f'seen100{n}.ss' for n in range(2,7)})
         exported={n['id']:n for n in self.timeline['nodes'] if n['kind']=='choice'}
         messages={n['id']:n for n in self.story['nodes']}
         for menu in menus:
