@@ -68,6 +68,8 @@ pub struct Text {
     pub font: FontTarget,
     /// Whole-surface animation scale, applied after shaping around the text origin.
     pub presentation_scale: f32,
+    /// Logical viewport, transformed together with the containing menu.
+    pub clip: Option<Rect>,
     /// UTF-8 byte offset and family for an inline font sample after the label.
     font_sample: Option<(usize, String)>,
 }
@@ -265,6 +267,7 @@ impl Frame {
             style,
             font: FontTarget::Ui,
             presentation_scale: 1.,
+            clip: None,
             font_sample: None,
         });
     }
@@ -720,16 +723,32 @@ impl Renderer {
                     .max(style.shadow.map_or(0., |(_, [dx, dy])| {
                         dx.abs().max(dy.abs()) * decoration_scale
                     }));
+                let clip = text.clip.map(|[cx, cy, cw, ch]| {
+                    [
+                        ox + cx * scale,
+                        oy + cy * scale,
+                        ox + (cx + cw) * scale,
+                        oy + (cy + ch) * scale,
+                    ]
+                });
                 let area = |dx: f32, dy: f32, color: [u8; 4]| TextArea {
                     buffer: &self.buffers[&text.id].buffer,
                     left: x + dx,
                     top: y + dy,
                     scale: text_scale,
                     bounds: TextBounds {
-                        left: (x - padding).floor() as i32,
-                        top: (y - padding).floor() as i32,
-                        right: (x + text.rect[2] * scale * text_scale + padding).ceil() as i32,
-                        bottom: (y + text.rect[3] * scale * text_scale + padding).ceil() as i32,
+                        left: (x - padding)
+                            .max(clip.map_or(f32::NEG_INFINITY, |c| c[0]))
+                            .floor() as i32,
+                        top: (y - padding)
+                            .max(clip.map_or(f32::NEG_INFINITY, |c| c[1]))
+                            .floor() as i32,
+                        right: (x + text.rect[2] * scale * text_scale + padding)
+                            .min(clip.map_or(f32::INFINITY, |c| c[2]))
+                            .ceil() as i32,
+                        bottom: (y + text.rect[3] * scale * text_scale + padding)
+                            .min(clip.map_or(f32::INFINITY, |c| c[3]))
+                            .ceil() as i32,
                     },
                     default_color: Color::rgba(color[0], color[1], color[2], color[3]),
                     custom_glyphs: &[],

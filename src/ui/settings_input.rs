@@ -16,6 +16,7 @@ pub enum SliderTarget {
 #[derive(Clone, Copy, Debug)]
 pub enum ResetScope {
     Page(usize),
+    Character(usize),
     All,
 }
 #[derive(Clone, Copy)]
@@ -68,6 +69,8 @@ impl Ui {
     pub(super) fn slider_range(target: SliderTarget) -> (f32, f32, f32) {
         if matches!(target, SliderTarget::FontColor(..)) {
             (0., 255., 1.)
+        } else if matches!(target, SliderTarget::Character(_)) {
+            (0., 2., 0.01)
         } else if target == SliderTarget::TextSpeed {
             (10., 120., 1.)
         } else {
@@ -125,6 +128,18 @@ impl Ui {
                 self.font_dropdown = None;
             } else {
                 return self.font_dropdown_key(key).or(Some(Signal::None));
+            }
+        }
+        if self.view == View::Settings && self.settings_tab == 3 && self.panel.reset.is_none() {
+            if matches!(key, Key::Named(NamedKey::PageUp | NamedKey::PageDown)) {
+                self.perform(Action::ScrollVoice(
+                    if matches!(key, Key::Named(NamedKey::PageUp)) {
+                        -38.
+                    } else {
+                        38.
+                    },
+                ));
+                return Some(Signal::None);
             }
         }
         // A fresh frame makes focus/hit targets agree even with rapid key events.
@@ -232,11 +247,18 @@ impl Ui {
             self.panel.sliders.clear();
             f.begin_overlay();
             f.rect([0., 0., 1280., 720.], [0.06, 0.10, 0.12, 0.65]);
-            f.rect([340., 228., 600., 270.], [0.97, 0.96, 0.93, 1.]);
+            f.rect(
+                [340., 228., 600., 270.],
+                super::settings_design::color([225, 243, 226], 1.),
+            );
             let (heading, detail) = match scope {
+                ResetScope::Character(_) => (
+                    "恢复该角色的语音设置？",
+                    "将开启该角色的配音，并恢复 100% 相对音量。\n其他角色的语音设置保持不变。",
+                ),
                 ResetScope::All => (
                     "恢复所有设置？",
-                    "将恢复所有页面和三套文字样式的默认设置，\n并还原窗口模式与大小。存档和已读记录保留。",
+                    "将恢复所有页面和三套文字样式的默认设置，\n并还原窗口模式。存档和已读记录保留。",
                 ),
                 ResetScope::Page(5) => (
                     "恢复文本与字体默认设置？",
@@ -244,7 +266,7 @@ impl Ui {
                 ),
                 ResetScope::Page(0) => (
                     "恢复显示默认设置？",
-                    "将恢复窗口模式、大小、动画和不透明度。\n字体、声音与阅读偏好保持不变。",
+                    "将恢复窗口模式、动画和不透明度。\n字体、声音与阅读偏好保持不变。",
                 ),
                 ResetScope::Page(_) => (
                     "恢复本页默认设置？",
@@ -294,6 +316,10 @@ impl Ui {
         let d = Settings::default();
         match scope {
             ResetScope::All => return self.perform(Action::ResetSettings),
+            ResetScope::Character(i) => {
+                self.settings.audio.character_volumes[i] = 1.;
+                self.settings.audio.character_enabled[i] = true;
+            }
             ResetScope::Page(5) => {
                 self.perform(Action::ResetFonts);
                 self.settings.text_mode = d.text_mode;
@@ -405,6 +431,7 @@ mod tests {
         let (mut ui, path) = temporary_ui("slider-capture");
         ui.perform(Action::Open(View::Settings));
         ui.perform(Action::SettingsTab(2));
+        ui.settings_design.tick(400, true);
         ui.save_settings();
         let disk = std::fs::read(&ui.settings_path).unwrap();
         ui.frame();
@@ -436,12 +463,13 @@ mod tests {
     fn keyboard_reaches_tabs_sliders_fonts_and_returns_by_layer() {
         let (mut ui, path) = temporary_ui("settings-keyboard");
         ui.perform(Action::Open(View::Settings));
-        for _ in 0..4 {
+        for _ in 0..5 {
             ui.menu.tick(37, true);
             ui.settings_key(&Key::Named(NamedKey::Tab));
         }
         ui.settings_key(&Key::Named(NamedKey::Enter));
         assert_eq!(ui.settings_tab, 1);
+        ui.settings_design.tick(400, true);
         ui.frame();
         let slider = *ui
             .panel
@@ -459,6 +487,7 @@ mod tests {
         assert_eq!(ui.settings.text_speed, 10.);
         ui.perform(Action::Open(View::Fonts));
         ui.set_available_fonts(vec!["Alternative".into()]);
+        ui.settings_design.tick(400, true);
         ui.frame();
         let select = ui
             .buttons

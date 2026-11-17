@@ -528,6 +528,9 @@ fn icon(f: &mut Frame, index: usize, x: f32, y: f32, color: [f32; 4]) {
 
 impl Ui {
     pub(super) fn menu_control(&self, selected: bool) -> [f32; 4] {
+        if matches!(self.view, View::Settings | View::Fonts) {
+            return super::settings_design::control(selected);
+        }
         if self.menu.palette.dark {
             [0.025, 0.055, 0.08, if selected { 0.92 } else { 0.55 }]
         } else {
@@ -535,6 +538,9 @@ impl Ui {
         }
     }
     pub(super) fn menu_accent(&self, alpha: f32) -> [f32; 4] {
+        if matches!(self.view, View::Settings | View::Fonts) {
+            return super::settings_design::color([11, 101, 83], alpha);
+        }
         self.menu.palette.line(alpha)
     }
     pub(super) fn menu_view_changed(&mut self) {
@@ -546,6 +552,10 @@ impl Ui {
     }
     pub(super) fn menu_surface(&mut self, f: &mut Frame, rect: Rect) {
         self.menu.stationary_start = None;
+        if matches!(self.view, View::Settings | View::Fonts) {
+            self.settings_surface(f, rect);
+            return;
+        }
         let (texture, bytes, size, fallback) = source(self);
         let palette = self.menu.palette(texture, bytes, fallback);
         self.menu.palette = palette;
@@ -667,18 +677,6 @@ impl Ui {
             });
         }
         f.rect([48., 455., 286., 1.], p.line(0.22));
-        f.text("pause_help", "操作说明", [59., 640., 105., 28.], 12., p.ink);
-        self.buttons.push(Button {
-            rect: [48., 630., 120., 43.],
-            action: Action::Open(View::Help),
-        });
-        f.text(
-            "pause_shortcut",
-            "Esc / 右键返回",
-            [210., 640., 125., 28.],
-            11.,
-            p.ink,
-        );
         self.menu.stationary_start = Some((f.quads.len(), f.text.len()));
         self.pause_scene_details(f);
     }
@@ -770,6 +768,17 @@ impl Ui {
                         text.color = p.ink;
                         text.color[3] = alpha;
                     }
+                    continue;
+                }
+                if matches!(self.view, View::Settings | View::Fonts) {
+                    let [r, g, b, alpha] = text.color;
+                    let rgb = match [r, g, b] {
+                        [35, 51, 57] => super::settings_design::INK,
+                        [95, 109, 108] => super::settings_design::MUTED,
+                        [151, 65, 84] => super::settings_design::ACCENT,
+                        _ => text.color,
+                    };
+                    text.color = [rgb[0], rgb[1], rgb[2], alpha];
                     continue;
                 }
                 if start.1 + index < overlay_text && !text.id.starts_with("calendar_thumbnail") {
@@ -882,6 +891,7 @@ impl Layer {
                 t.rect[0] = x;
                 t.rect[1] = y;
                 t.presentation_scale *= transform.scale;
+                t.clip = t.clip.map(|rect| transform.rect(rect));
             }
             t.color[3] = (t.color[3] as f32 * opacity) as u8;
             if let Some((color, _)) = &mut t.style.shadow {
@@ -1070,7 +1080,6 @@ mod tests {
             View::Load,
             View::History,
             View::Settings,
-            View::Help,
             View::TitleConfirm,
         ] {
             ui.perform(Action::Open(view));
@@ -1185,7 +1194,6 @@ mod tests {
                 View::Load,
                 View::History,
                 View::Settings,
-                View::Help,
                 View::TitleConfirm,
             ] {
                 let paused = ui.frame();

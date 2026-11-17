@@ -1,5 +1,5 @@
 use super::{Action, Signal, Ui, View, settings::SettingChange};
-use crate::settings::{self, WINDOW_SIZES};
+use crate::settings;
 use clannad_remake::direction::Gate;
 use std::time::Instant;
 
@@ -37,10 +37,6 @@ impl Ui {
             }
             Fullscreen(enabled) => {
                 self.settings.fullscreen = enabled;
-                window_changed = true;
-            }
-            WindowSize(size) => {
-                self.settings.window_size = size.min(WINDOW_SIZES.len() - 1);
                 window_changed = true;
             }
             AudioVolume(bus, delta) => self.settings.audio.volumes[bus.index()] += delta,
@@ -188,6 +184,12 @@ impl Ui {
         }
         if matches!(self.view, View::Fonts | View::Settings) && self.font_dropdown.is_some() {
             self.perform(Action::FontDropdownScroll(if y > 0. { -1 } else { 1 }));
+        } else if self.view == View::Settings
+            && self.settings_tab == 3
+            && self.panel.reset.is_none()
+            && self.menu.pointer_ready()
+        {
+            self.perform(Action::ScrollVoice(if y > 0. { -38. } else { 38. }));
         } else if self.view == View::History {
             self.perform(Action::Scroll(if y > 0. { 1 } else { -1 }));
         } else if self.view == View::Play {

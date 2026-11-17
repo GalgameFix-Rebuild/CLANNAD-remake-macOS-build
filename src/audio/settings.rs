@@ -168,7 +168,7 @@ impl AudioSettings {
             *value = finite_unit(*value, default);
         }
         for value in &mut self.character_volumes {
-            *value = finite_unit(*value, 1.);
+            *value = crate::settings::finite_clamp(*value, 0., 2., 1.);
         }
         self.bgm_duck_volume = finite_unit(self.bgm_duck_volume, defaults.bgm_duck_volume);
     }
@@ -192,7 +192,8 @@ impl AudioSettings {
     pub fn voice_gain(&self, actor: u8, focused: bool) -> f32 {
         let group = actor_group(actor);
         if self.character_enabled[group] {
-            self.bus_gain(AudioBus::Voice, focused) * finite_unit(self.character_volumes[group], 1.)
+            self.bus_gain(AudioBus::Voice, focused)
+                * crate::settings::finite_clamp(self.character_volumes[group], 0., 2., 1.)
         } else {
             0.
         }

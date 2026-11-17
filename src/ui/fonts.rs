@@ -4,7 +4,12 @@ use crate::fonts::{FontColor, TextMode};
 use winit::keyboard::{Key, NamedKey};
 
 const VISIBLE_FONTS: usize = 7;
-const OPTION_HEIGHT: f32 = 37.;
+const OPTION_HEIGHT: f32 = 33.;
+const FONT_SELECTOR: super::Rect = [140., 350., 490., 44.];
+
+fn font_color_rect(index: usize) -> super::Rect {
+    [140. + index as f32 * 340., 414., 320., 42.]
+}
 const FONT_SAMPLE: &str = "一期一会 春日物语 Aa123";
 
 impl Ui {
@@ -137,7 +142,7 @@ impl Ui {
         frame.text(
             "font_target_label",
             "字体设置",
-            [140., 286., 110., 30.],
+            [140., 300., 110., 30.],
             22.,
             INK,
         );
@@ -153,14 +158,14 @@ impl Ui {
                 frame,
                 &format!("font_target{index}"),
                 label,
-                [265. + index as f32 * 292., 278., 280., 38.],
+                [265. + index as f32 * 292., 292., 280., 38.],
                 Action::FontEditTarget(target),
                 self.font_edit_target == target,
                 true,
             );
         }
         let target = self.font_edit_target;
-        let selector = [140., 326., 490., 44.];
+        let selector = FONT_SELECTOR;
         frame.rect(selector, self.menu_control(false));
         let family = display_family(self.font_preferences.family(target)).to_owned();
         self.button(
@@ -186,7 +191,7 @@ impl Ui {
             } else {
                 "▾"
             },
-            [591., 332., 30., 32.],
+            [591., 356., 30., 32.],
             20.,
             INK,
         );
@@ -214,7 +219,7 @@ impl Ui {
                 frame,
                 &format!("font_effect{index}"),
                 label,
-                [675. + index as f32 * 155., 326., 145., 40.],
+                [675. + index as f32 * 155., 352., 145., 40.],
                 enabled,
                 action,
             );
@@ -223,26 +228,7 @@ impl Ui {
             .into_iter()
             .enumerate()
         {
-            let x = 140. + index as f32 * 340.;
-            let [r, g, b] = self.font_preferences.color(target, kind);
-            frame.rect([x, 382., 320., 42.], self.menu_control(false));
-            frame.rect(
-                [x + 12., 393., 20., 20.],
-                [r as f32 / 255., g as f32 / 255., b as f32 / 255., 1.],
-            );
-            self.button(
-                frame,
-                &format!("font_color{index}"),
-                &format!("{}  #{r:02X}{g:02X}{b:02X}", kind.label()),
-                [x + 32., 382., 288., 42.],
-                Action::OpenFontColor(kind),
-                true,
-                false,
-            );
-            self.buttons.push(Button {
-                rect: [x, 382., 320., 42.],
-                action: Action::OpenFontColor(kind),
-            });
+            self.draw_font_color_control(frame, index, target, kind);
         }
         frame.text(
             "font_preview_label",
@@ -255,25 +241,40 @@ impl Ui {
             } else {
                 "文本效果预览 · 仅中文"
             },
-            [140., 438., 1000., 30.],
+            [140., 474., 1000., 27.],
             18.,
             MUTED,
         );
         if target == FontTarget::Ui {
-            frame.rect([140., 470., 1000., 136.], [0.87, 0.89, 0.84, 0.65]);
+            frame.rect([140., 506., 1000., 100.], [0.87, 0.89, 0.84, 0.65]);
             frame.text(
                 "font_preview1",
                 "开始游戏　继续游戏　环境设置\n保存故事　返回　CLANNAD 123",
-                [165., 490., 950., 104.],
+                [160., 517., 960., 78.],
                 26.,
                 INK,
             );
         } else {
             frame.rect(
-                [140., 470., 1000., 136.],
+                [140., 506., 1000., 100.],
                 [0.025, 0.065, 0.14, self.settings.window_opacity],
             );
             let mode = self.settings.text_mode;
+            let mut blocks = super::text::language_blocks(
+                "「你喜欢这所学校吗？」",
+                "「この学校は、好きですか」",
+                mode,
+                [160., 0., 960., 62.],
+                27.,
+                1,
+            );
+            let first_y = blocks[0].rect[1];
+            let last = blocks.last().unwrap();
+            let text_height = last.rect[1] + last.rect[3] - first_y;
+            let speaker_y = 506. + (100. - 31. - text_height) * 0.5;
+            for block in &mut blocks {
+                block.rect[1] += speaker_y + 31. - first_y;
+            }
             frame.text(
                 "font_preview_speaker",
                 if mode.primary() == FontTarget::Japanese {
@@ -281,19 +282,11 @@ impl Ui {
                 } else {
                     "女孩"
                 },
-                [160., 478., 960., 30.],
+                [160., speaker_y, 960., 27.],
                 18.,
                 [223, 235, 255, 255],
             );
             frame.text.last_mut().unwrap().font = mode.primary();
-            let blocks = super::text::language_blocks(
-                "「你喜欢这所学校吗？」",
-                "「この学校は、好きですか」",
-                mode,
-                [160., 512., 960., 84.],
-                27.,
-                1,
-            );
             super::text::draw_blocks(frame, "font_preview0", &blocks, None, [242, 246, 254, 255]);
         }
         if let Some(target) = self.font_dropdown {
@@ -302,6 +295,102 @@ impl Ui {
         if let Some(kind) = self.font_color_picker {
             self.draw_font_color_picker(frame, kind);
         }
+    }
+
+    pub(super) fn tick_font_color_hover(&mut self, delta: u64) {
+        let active = matches!(self.view, super::View::Settings | super::View::Fonts)
+            && self.settings_tab == 5
+            && self.font_color_picker.is_none()
+            && self.font_dropdown.is_none()
+            && self.menu.pointer_ready();
+        let cursor = self.menu.local_point(false, self.cursor);
+        let step = if self.settings.no_window_animation {
+            1.
+        } else {
+            1. - (-(delta as f32) / 55.).exp()
+        };
+        for (index, amount) in self.font_color_hover.iter_mut().enumerate() {
+            let target = if active && super::contains(font_color_rect(index), cursor) {
+                1.
+            } else {
+                0.
+            };
+            *amount += (target - *amount) * step;
+            if (target - *amount).abs() < 0.001 {
+                *amount = target;
+            }
+        }
+    }
+
+    fn draw_font_color_control(
+        &mut self,
+        frame: &mut Frame,
+        index: usize,
+        target: FontTarget,
+        kind: FontColor,
+    ) {
+        let hit = font_color_rect(index);
+        let amount = self.font_color_hover[index];
+        let [x, y, w, h] = [
+            hit[0],
+            hit[1]
+                - if self.settings.no_window_animation {
+                    0.
+                } else {
+                    2. * amount
+                },
+            hit[2],
+            hit[3],
+        ];
+        let base = super::settings_design::control(false);
+        let hover = super::settings_design::color([253, 255, 247], 0.7);
+        frame.rect(
+            [x, y, w, h],
+            std::array::from_fn(|i| base[i] + (hover[i] - base[i]) * amount),
+        );
+        frame.quads.last_mut().unwrap().rounding = [5., 0.];
+        frame.rect(
+            [x, y, w, h],
+            super::settings_design::color([32, 105, 81], 0.2 + 0.3 * amount),
+        );
+        frame.quads.last_mut().unwrap().rounding = [5., 0.8];
+        let [r, g, b] = self.font_preferences.color(target, kind);
+        frame.rect(
+            [x + 12., y + 11., 20., 20.],
+            super::settings_design::color([r, g, b], 1.),
+        );
+        for edge in [
+            [x + 12., y + 11., 20., 1.],
+            [x + 12., y + 30., 20., 1.],
+            [x + 12., y + 11., 1., 20.],
+            [x + 31., y + 11., 1., 20.],
+        ] {
+            frame.rect(
+                edge,
+                super::settings_design::color([32, 105, 81], 0.2 + 0.2 * amount),
+            );
+        }
+        let ink = super::settings_design::INK;
+        let accent = super::settings_design::ACCENT;
+        let color = std::array::from_fn(|i| {
+            (ink[i] as f32 + (accent[i] as f32 - ink[i] as f32) * amount).round() as u8
+        });
+        frame.styled_text(
+            format!("font_color{index}"),
+            format!("{}  #{r:02X}{g:02X}{b:02X}", kind.label()),
+            [x + 44., y + 7., w - 52., h - 7.],
+            19.,
+            color,
+            crate::render::TextStyle {
+                weight: glyphon::Weight::MEDIUM,
+                centered: true,
+                ..Default::default()
+            },
+        );
+        self.buttons.push(Button {
+            rect: hit,
+            action: Action::OpenFontColor(kind),
+        });
     }
 
     fn draw_font_color_picker(&mut self, frame: &mut Frame, kind: FontColor) {
@@ -457,13 +546,17 @@ impl Ui {
                 action: Action::CloseFontDropdown,
             },
         );
-        let x = 140.;
+        let x = FONT_SELECTOR[0];
+        let y = FONT_SELECTOR[1] + FONT_SELECTOR[3] + 2.;
         let count = self.available_fonts.len().min(VISIBLE_FONTS);
         let height = count as f32 * OPTION_HEIGHT;
         frame.begin_overlay();
-        frame.rect([x + 4., 376., 490., height + 32.], [0.08, 0.15, 0.17, 0.2]);
-        frame.rect([x, 372., 490., height + 32.], [0.98, 0.98, 0.95, 1.]);
-        frame.rect([x, 372., 490., 1.], [0.56, 0.61, 0.55, 0.6]);
+        frame.rect(
+            [x + 4., y + 4., 490., height + 32.],
+            [0.08, 0.15, 0.17, 0.2],
+        );
+        frame.rect([x, y, 490., height + 32.], [0.98, 0.98, 0.95, 1.]);
+        frame.rect([x, y, 490., 1.], [0.56, 0.61, 0.55, 0.6]);
         let choices: Vec<_> = self
             .available_fonts
             .iter()
@@ -476,7 +569,7 @@ impl Ui {
             let selected = self.font_preferences.family(target) == family;
             let rect = [
                 x + 4.,
-                376. + row as f32 * OPTION_HEIGHT,
+                y + 4. + row as f32 * OPTION_HEIGHT,
                 472.,
                 OPTION_HEIGHT,
             ];
@@ -509,8 +602,8 @@ impl Ui {
             let top = self.font_dropdown_offset as f32
                 / (self.available_fonts.len() - VISIBLE_FONTS) as f32
                 * (track - thumb);
-            frame.rect([x + 481., 376., 4., track], [0.69, 0.74, 0.69, 0.35]);
-            frame.rect([x + 481., 376. + top, 4., thumb], [0.38, 0.47, 0.41, 0.8]);
+            frame.rect([x + 481., y + 4., 4., track], [0.69, 0.74, 0.69, 0.35]);
+            frame.rect([x + 481., y + 4. + top, 4., thumb], [0.38, 0.47, 0.41, 0.8]);
         }
         frame.text(
             "font_dropdown_position",
@@ -520,7 +613,7 @@ impl Ui {
                 self.font_dropdown_offset + count,
                 self.available_fonts.len()
             ),
-            [x + 14., 378. + height, 460., 25.],
+            [x + 14., y + 6. + height, 460., 25.],
             14.,
             MUTED,
         );

@@ -53,12 +53,6 @@ impl App {
             renderer
                 .window
                 .set_fullscreen(fullscreen.then_some(Fullscreen::Borderless(None)));
-            if !fullscreen {
-                let (width, height) = settings::WINDOW_SIZES[self.ui.settings.window_size];
-                let _ = renderer
-                    .window
-                    .request_inner_size(LogicalSize::new(width, height));
-            }
         }
     }
     fn smoke_step(&mut self, events: &ActiveEventLoop) {
@@ -229,10 +223,10 @@ impl ApplicationHandler for App {
             WindowEvent::CursorLeft { .. } => self.ui.pointer_moved((-1., -1.)),
             WindowEvent::MouseInput {
                 state: ElementState::Pressed,
-                button: winit::event::MouseButton::Left,
+                button,
                 ..
             } => {
-                self.ui.slider_pressed();
+                self.ui.mouse_pressed(button);
             }
             WindowEvent::ModifiersChanged(modifiers) => {
                 self.ui.set_settings_shift(modifiers.state().shift_key())

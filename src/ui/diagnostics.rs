@@ -98,7 +98,15 @@ impl Logger {
 }
 
 impl Ui {
-    /// One snapshot per released mouse button, after its action has been applied.
+    pub fn mouse_pressed(&mut self, button: MouseButton) {
+        match button {
+            MouseButton::Left => self.slider_pressed(),
+            MouseButton::Middle => self.toggle_dialogue(),
+            _ => {}
+        }
+    }
+
+    /// One snapshot per release, including actions already handled on press.
     pub fn mouse_released(&mut self, button: MouseButton) -> Signal {
         self.mouse_released_into(button, &mut std::io::stdout().lock())
     }
@@ -529,6 +537,41 @@ mod tests {
     }
     fn ui() -> Ui {
         Ui::new(std::env::temp_dir().join("clannad-click-diagnostics-tests")).unwrap()
+    }
+
+    #[test]
+    fn middle_press_toggles_dialogue_once_without_advancing_or_revealing_text() {
+        let (mut ui, path) = super::super::tests::temporary_ui("middle-hide-dialogue");
+        ui.perform(Action::Jump("hill.question".into()));
+        ui.director.tick(500);
+        ui.reveal_all = false;
+        let before = ui.director.snapshot();
+        let node = ui.engine.node().id.clone();
+        ui.mouse_pressed(MouseButton::Middle);
+        assert!(ui.hidden && !ui.reveal_all);
+        assert!(!ui.frame().text.iter().any(|t| t.id.starts_with("dialogue")));
+        let mut output = Vec::new();
+        ui.mouse_released_into(MouseButton::Middle, &mut output);
+        assert!(ui.hidden); // A physical click must toggle on press only.
+        ui.menu_key(&winit::keyboard::Key::Character("h".into()));
+        assert!(!ui.hidden);
+        ui.mouse_pressed(MouseButton::Middle);
+        assert!(ui.hidden);
+        ui.mouse_pressed(MouseButton::Middle);
+        assert!(!ui.hidden && !ui.reveal_all);
+        assert!(ui.frame().text.iter().any(|t| t.id.starts_with("dialogue")));
+        assert_eq!(ui.director.snapshot(), before);
+        assert_eq!(ui.engine.node().id, node);
+        for view in [View::Pause, View::Settings, View::Title] {
+            ui.perform(Action::Open(view));
+            let before = ui.director.snapshot();
+            let hidden = ui.hidden;
+            ui.mouse_pressed(MouseButton::Middle);
+            assert_eq!(ui.hidden, hidden);
+            assert_eq!(ui.view, view);
+            assert_eq!(ui.director.snapshot(), before);
+        }
+        std::fs::remove_dir_all(path).ok();
     }
 
     #[test]

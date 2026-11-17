@@ -254,7 +254,7 @@ impl Ui {
             && (matches!(key, Key::Named(NamedKey::Space))
                 || matches!(key, Key::Character(k) if k.eq_ignore_ascii_case("h")))
         {
-            self.hidden = !self.hidden;
+            self.toggle_dialogue();
             return Some(Signal::None);
         }
         if self.view == View::Play && !self.director.choice_options().is_empty() {

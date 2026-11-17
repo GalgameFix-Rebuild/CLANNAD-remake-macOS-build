@@ -104,6 +104,7 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
 
         def tab(index):
             click(195 + 175 * [0,5,1,2,3,4].index(index), 197)
+            time.sleep(.45)
 
         def prefs():
             paths = list(Path(data).rglob('settings.json'))
@@ -137,22 +138,35 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
             clicks += 1
             time.sleep(.3)
 
+        def record_transitions():
+            progress=OUT/'page-transitions.progress'
+            progress.unlink(missing_ok=True)
+            with (OUT/'page-transitions-ffmpeg.log').open('w') as video_log:
+                recorder=subprocess.Popen(['ffmpeg','-y','-hide_banner','-loglevel','warning','-f','x11grab','-framerate','30','-video_size','1280x720','-i',display+'+'+str(x)+','+str(y),'-t','3.0','-progress',str(progress),'-stats_period','0.05','-an','-c:v','libx264','-preset','ultrafast','-crf','22','-pix_fmt','yuv420p',str(OUT/'page-transitions.mp4')],stdout=video_log,stderr=subprocess.STDOUT)
+                deadline=time.monotonic()+10
+                while not (progress.exists() and re.search(r'frame=[1-9]',progress.read_text())):
+                    assert recorder.poll() is None and time.monotonic()<deadline
+                    time.sleep(.02)
+                for index in [1,2,3,0]:
+                    click(195+175*[0,5,1,2,3,4].index(index),197)
+                recorder.wait(timeout=15)
+                assert recorder.returncode==0
+            time.sleep(.5)
+
         start('native')
         open_settings()
         capture('01-display')
-        click(704,355)
+        record_transitions()
+        click(704,316)
         assert prefs()['no_transition_animation']
-        click(415,404)
-        assert prefs()['no_window_animation']
-        drag(560,506,437,506)
+        drag(560,496,437,496)
         assert prefs()['window_opacity'] < .1
         capture('02-display-transparent')
-        click(1050,640)
+        click(430,643)
         capture('03-reset-confirm')
+        key(0xff0d)  # Default focus is Cancel.
         assert prefs()['no_transition_animation']
-        key(0xff0d) # Default focus is Cancel.
-        assert prefs()['no_transition_animation']
-        click(1050,640)
+        click(430,643)
         click(740,444)
         assert not prefs()['no_transition_animation']
         tab(1)
@@ -174,39 +188,44 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
         assert 'audio preview=none' in stopped and 'audio preview_music=none' in stopped
         tab(3)
         capture('07-characters')
-        click(850,300)
+        click(680,502)
         assert not prefs()['audio']['character_enabled'][0]
-        click(1060,592)
-        capture('08-characters-page2')
+        click(712,297)  # Select Kyou, independently from Nagisa.
+        time.sleep(.4)
+        drag(750,550,930,550)
+        assert prefs()['audio']['character_volumes'][1] > 1.
+        assert not prefs()['audio']['character_enabled'][0]
+        capture('08-character-selected')
+        key(0xff56)  # PageDown scrolls the name list, never changes pages.
+        capture('08-characters-scrolled')
+        click(1040,409)  # Final row: Ushio has a deliberate empty-avatar state.
+        time.sleep(.4)
+        capture('08-character-placeholder')
         tab(4)
         capture('09-system')
-        click(1080,320)
-        click(1080,430)
+        click(465,571)
+        click(915,571)
         assert prefs()['reduce_cpu'] and prefs()['audio']['keep_device_alive']
         before=prefs()
-        click(1030,565)
+        click(1070,572)
         capture('10-reset-all')
         key(0xff1b)
         assert prefs()==before
         tab(5)
         capture('11-fonts')
-        click(300,348)
+        click(300,372)
         capture('12-font-list')
         key(0xff54)
         key(0xff0d)
-        click(710,345)
+        click(710,371)
         font_path=next(Path(data).rglob('font-settings.json'))
         assert json.loads(font_path.read_text())['game_bold']
         capture('13-font-style')
-        assert 'view=Settings->Play' in click(1115,111)
-        # The outgoing menu keeps game controls inactive until its 320 ms fade ends.
+        assert 'view=Settings->Play' in click(1050,643)
         time.sleep(.4)
         open_settings()
-        # Keyboard focus can reach the reading tab without a pointer click.
-        key(0xff09)
-        key(0xff09)
-        key(0xff09)
-        key(0xff09)
+        time.sleep(.6)
+        for _ in range(5): key(0xff09)
         key(0xff0d)
         capture('14-keyboard-focus')
         stop()
@@ -215,16 +234,16 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
         assert json.loads(font_path.read_text())['game_bold']
         open_settings()
         tab(4)
-        click(1030,565)
+        click(1070,572)
         click(740,444)
         assert prefs()['audio']['character_enabled']==[True]*20
         assert not json.loads(font_path.read_text())['game_bold']
-        tab(0)
-        click(420,306)
-        stop()
-        start('small-window')
-        assert scale==.75
-        open_settings()
+        # Resize the actual game window; there is no preset size setting anymore.
+        x11.XResizeWindow.argtypes=[ctypes.c_void_p,ctypes.c_ulong,ctypes.c_uint,ctypes.c_uint]
+        x11.XResizeWindow(connection,int(window,16),960,540)
+        x11.XFlush(connection)
+        time.sleep(.5)
+        scale=.75
         for i,name in [(0,'display'),(5,'text-fonts'),(1,'reading'),(2,'sound'),(3,'characters'),(4,'system')]:
             tab(i)
             capture('small-'+name)

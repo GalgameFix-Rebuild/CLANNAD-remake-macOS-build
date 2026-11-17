@@ -1,11 +1,7 @@
-use super::settings_input::{ResetScope, SliderHit, SliderTarget};
-use super::{Action, Frame, INK, MUTED, ROSE, Ui};
+use super::settings_input::{SliderHit, SliderTarget};
+use super::{Action, Frame, INK, MUTED, Ui};
 use super::{Button, contains};
-use crate::{
-    audio::{AudioBus, VOICE_CHARACTERS},
-    render::Rect,
-    settings::WINDOW_SIZES,
-};
+use crate::{audio::AudioBus, render::Rect};
 
 #[derive(Clone, Debug)]
 pub enum SettingChange {
@@ -26,7 +22,6 @@ pub enum SettingChange {
     ClickSkipTransitions,
     ReduceCpu,
     Fullscreen(bool),
-    WindowSize(usize),
     NoWindowAnimation,
     AudioVolume(AudioBus, f32),
     AudioEnabled(AudioBus),
@@ -39,15 +34,22 @@ pub enum SettingChange {
     CharacterEnabled(usize),
 }
 
-const VOICE_PAGE_SIZE: usize = 5;
 const SAMPLE: &str = "这条长长的坡道，\n我们一起攀登吧。";
 
 impl Ui {
     pub(super) fn draw_settings(&mut self, f: &mut Frame) {
+        f.rect(
+            [71., 174., 1138., 45.],
+            super::settings_design::color([245, 250, 244], 0.18),
+        );
+        f.rect(
+            [71., 219., 1138., 1.],
+            super::settings_design::color([32, 105, 81], 0.22),
+        );
         for (position, (index, label)) in [
-            (0, "显示"),
+            (0, "显示与画面"),
             (5, "文本与字体"),
-            (1, "阅读"),
+            (1, "阅读与操作"),
             (2, "声音"),
             (3, "角色语音"),
             (4, "系统"),
@@ -65,31 +67,20 @@ impl Ui {
                 true,
             );
         }
-        f.rect([115., 614., 1045., 1.], [0.40, 0.48, 0.43, 0.25]);
-        f.text(
-            "settings_saved_note",
-            "自动保存　·　Tab 切换焦点　方向键调整　Esc 返回",
-            [120., 628., 790., 30.],
-            18.,
-            MUTED,
-        );
-        self.button(
-            f,
-            "settings_page_reset",
-            "恢复本页默认",
-            [940., 621., 220., 38.],
-            Action::RequestReset(ResetScope::Page(self.settings_tab)),
-            true,
-            false,
-        );
+        self.settings_footer(f);
+        let start = self.settings_content_start(f);
+        if self.paint_settings_outgoing(f) {
+            return;
+        }
         match self.settings_tab {
             0 => self.draw_display_settings(f),
             1 => self.draw_reading_settings(f),
             2 => self.draw_audio_settings(f),
-            3 => self.draw_character_settings(f),
+            3 => self.draw_character_designer(f),
             5 => self.draw_font_settings(f),
-            _ => self.draw_system_settings(f),
+            _ => self.draw_system_designer(f),
         }
+        self.finish_settings_content(f, start);
     }
     pub(super) fn settings_tab_rect(tab: usize) -> Rect {
         let position = [0, 5, 1, 2, 3, 4]
@@ -108,16 +99,18 @@ impl Ui {
         selected: bool,
         enabled: bool,
     ) {
+        self.button(f, id, label, rect, action, enabled, false);
         if selected {
             f.rect(rect, self.menu_control(true));
             f.rect(
                 [rect[0], rect[1] + rect[3] - 3., rect[2], 3.],
                 self.menu_accent(0.9),
             );
-        }
-        self.button(f, id, label, rect, action, enabled, false);
-        if selected && enabled {
-            f.text.last_mut().unwrap().color = ROSE;
+            if enabled {
+                let text = f.text.last_mut().unwrap();
+                text.color = super::settings_design::ACCENT;
+                text.style.weight = glyphon::Weight::BOLD;
+            }
         }
     }
     pub(super) fn settings_check(
@@ -142,9 +135,9 @@ impl Ui {
         f.rect(
             [x + 10., y + 11., 18., 18.],
             if value {
-                [0.08, 0.23, 0.36, 1.]
+                super::settings_design::color([40, 119, 91], 1.)
             } else {
-                [0.43, 0.49, 0.45, 1.]
+                super::settings_design::color([100, 147, 126], 1.)
             },
         );
         if !value {
@@ -163,12 +156,16 @@ impl Ui {
             label,
             [x + 38., y + 6., w - 42., h - 6.],
             20.,
-            if hover { ROSE } else { INK },
+            if hover {
+                super::settings_design::ACCENT
+            } else {
+                INK
+            },
         );
         f.text.last_mut().unwrap().style.weight = glyphon::Weight::MEDIUM;
         self.buttons.push(Button { rect, action });
     }
-    fn settings_toggle(
+    pub(super) fn settings_toggle(
         &mut self,
         f: &mut Frame,
         id: &str,
@@ -177,19 +174,50 @@ impl Ui {
         value: bool,
         change: SettingChange,
     ) {
-        self.settings_check(
-            f,
+        let rect = [x, y, 108., 40.];
+        let hover = contains(rect, self.menu.local_point(false, self.cursor));
+        if hover {
+            f.rect(rect, super::settings_design::control(false));
+        }
+        f.rect(
+            [x + 3., y + 10., 36., 20.],
+            super::settings_design::color(
+                if value {
+                    [64, 140, 115]
+                } else {
+                    [119, 160, 139]
+                },
+                if value { 1. } else { 0.5 },
+            ),
+        );
+        let q = f.quads.last_mut().unwrap();
+        q.rounding = [10., 0.];
+        q.shape = 4.;
+        f.rect(
+            [x + 6. + if value { 16. } else { 0. }, y + 13., 14., 14.],
+            super::settings_design::color([255, 252, 233], 1.),
+        );
+        let q = f.quads.last_mut().unwrap();
+        q.rounding = [7., 0.];
+        q.shape = 4.;
+        f.text(
             id,
             if value { "开启" } else { "关闭" },
-            [x, y, 108., 40.],
-            value,
-            Action::Setting(change),
+            [x + 50., y + 9., 58., 30.],
+            17.,
+            super::settings_design::INK,
         );
+        self.buttons.push(Button {
+            rect,
+            action: Action::Setting(change),
+        });
     }
+
     fn settings_label(f: &mut Frame, id: &str, label: &str, y: f32) {
-        f.text(id, label, [120., y + 6., 245., 36.], 22., INK);
+        f.text(id, label, [120., y + 6., 245., 36.], 21., INK);
+        f.text.last_mut().unwrap().style.weight = glyphon::Weight::SEMIBOLD;
     }
-    fn settings_slider(
+    pub(super) fn settings_slider(
         &mut self,
         f: &mut Frame,
         id: &str,
@@ -197,10 +225,23 @@ impl Ui {
         target: SliderTarget,
         enabled: bool,
     ) {
+        let value = self.slider_value(target);
+        self.settings_slider_presented(f, id, rect, target, enabled, value);
+    }
+    pub(super) fn settings_slider_presented(
+        &mut self,
+        f: &mut Frame,
+        id: &str,
+        rect: Rect,
+        target: SliderTarget,
+        enabled: bool,
+        displayed: f32,
+    ) {
         let [x, y, w, h] = rect;
         let value = self.slider_value(target);
         let (min, max, step) = Self::slider_range(target);
-        let ratio = (value - min) / (max - min);
+        let displayed = displayed.clamp(min, max);
+        let ratio = (displayed - min) / (max - min);
         self.button(
             f,
             &format!("{id}_minus"),
@@ -243,9 +284,9 @@ impl Ui {
             color,
         );
         let label = if target == SliderTarget::TextSpeed {
-            format!("{}字/秒", value.round() as u32)
+            format!("{}字/秒", displayed.round() as u32)
         } else {
-            format!("{}%", (value * 100.).round() as u32)
+            format!("{}%", (displayed * 100.).round() as u32)
         };
         f.styled_text(
             format!("{id}_value"),
@@ -282,19 +323,7 @@ impl Ui {
                 true,
             );
         }
-        Self::settings_label(f, "display_size_label", "窗口大小", 286.);
-        for (i, (w, _h)) in WINDOW_SIZES.into_iter().enumerate() {
-            self.settings_choice(
-                f,
-                &format!("display_size{i}"),
-                &format!("{w}"),
-                [375. + i as f32 * 105., 286., 95., 40.],
-                Action::Setting(SettingChange::WindowSize(i)),
-                self.settings.window_size == i,
-                !self.settings.fullscreen,
-            );
-        }
-        Self::settings_label(f, "transition_speed_label", "场景转场", 336.);
+        Self::settings_label(f, "transition_speed_label", "场景转场", 296.);
         let selected = if self.settings.no_transition_animation {
             2
         } else {
@@ -305,58 +334,49 @@ impl Ui {
                 f,
                 &format!("transition_speed{i}"),
                 label,
-                [375. + i as f32 * 140., 336., 128., 40.],
+                [375. + i as f32 * 140., 296., 128., 40.],
                 Action::Setting(SettingChange::TransitionSpeed(i)),
                 selected == i,
                 true,
             );
         }
-        Self::settings_label(f, "window_animation_label", "文本窗与菜单动画", 386.);
+        Self::settings_label(f, "window_animation_label", "文本窗与菜单动画", 356.);
         self.settings_toggle(
             f,
             "window_animation",
             375.,
-            386.,
+            356.,
             !self.settings.no_window_animation,
             SettingChange::NoWindowAnimation,
         );
-        Self::settings_label(f, "click_skip_label", "单击跳过转场", 436.);
+        Self::settings_label(f, "click_skip_label", "单击跳过转场", 416.);
         self.settings_toggle(
             f,
             "click_skip",
             375.,
-            436.,
+            416.,
             self.settings.click_skip_transitions,
             SettingChange::ClickSkipTransitions,
         );
-        Self::settings_label(f, "window_opacity_label", "对话框不透明度", 486.);
+        Self::settings_label(f, "window_opacity_label", "对话框不透明度", 476.);
         self.settings_slider(
             f,
             "window_opacity",
-            [375., 486., 420., 40.],
+            [375., 476., 420., 40.],
             SliderTarget::Opacity,
             true,
         );
-        self.settings_preview(f, "display", [835., 236., 310., 250.], false);
-        f.text(
-            "opacity_help",
-            "0% 透明　　100% 不透明",
-            [835., 444., 315., 32.],
-            18.,
-            MUTED,
-        );
-        let (w, h) = WINDOW_SIZES[self.settings.window_size];
-        f.text(
-            "window_size_note",
-            if self.settings.fullscreen {
-                "全屏时窗口大小不可调".into()
-            } else {
-                format!("窗口 {w} × {h} · 16:9")
-            },
-            [835., 494., 320., 35.],
-            18.,
-            MUTED,
-        );
+        let preview = [835., 236., 310., 310. * 9. / 16.];
+        self.settings_preview(f, "display", preview, false);
+        if !self.settings.fullscreen {
+            f.text(
+                "window_drag_note",
+                "拖动窗口边缘即可调整大小",
+                [preview[0], preview[1] + preview[3] + 12., preview[2], 30.],
+                16.,
+                MUTED,
+            );
+        }
     }
     fn draw_reading_settings(&mut self, f: &mut Frame) {
         Self::settings_label(f, "text_speed_label", "文字速度", 236.);
@@ -482,29 +502,42 @@ impl Ui {
             clannad_remake::story::Scene::White => f.rect([x, y, w, h], [1., 1., 1., 1.]),
             _ => f.image([x, y, w, h], texture, 1.),
         }
-        let band_y = y + h - 118.;
-        let alpha = self.settings.window_opacity;
-        f.vertical_gradient(
-            [x, band_y - 22., w, 22.],
-            [0.025, 0.065, 0.14, 0.],
-            [0.025, 0.065, 0.14, alpha],
-        );
-        f.rect([x, band_y, w, 118.], [0.025, 0.065, 0.14, alpha]);
-        f.rect([x + 12., band_y - 27., 80., 27.], [0.04, 0.10, 0.21, alpha]);
-        f.game_text(
-            format!("{id}_preview_name"),
-            "渚",
-            [x + 20., band_y - 26., 65., 28.],
-            19.,
-            [223, 235, 255, 255],
-        );
         let blocks = super::text::language_blocks(
             SAMPLE,
             "この長い坂道を、\n一緒に登っていこう。",
             self.settings.text_mode,
-            [x + 16., band_y + 8., w - 32., 102.],
+            [x + 16., y + 46., w - 32., h - 56.],
             22.,
             1,
+        );
+        // Anchor the speaker badge to the actual text, including bilingual
+        // layouts, instead of leaving it at a fixed height over a short line.
+        let text_y = blocks[0].rect[1];
+        let name_y = text_y - 31.;
+        let band_y = text_y - 7.;
+        let alpha = self.settings.window_opacity;
+        f.vertical_gradient(
+            [x, band_y - 16., w, 16.],
+            [0.025, 0.065, 0.14, 0.],
+            [0.025, 0.065, 0.14, alpha],
+        );
+        f.rect([x, band_y, w, y + h - band_y], [0.025, 0.065, 0.14, alpha]);
+        f.rect([x + 10., name_y - 1., 48., 28.], [0.04, 0.10, 0.21, alpha]);
+        let border = self.menu_accent(0.3);
+        for edge in [
+            [x, y, w, 1.],
+            [x, y + h - 1., w, 1.],
+            [x, y, 1., h],
+            [x + w - 1., y, 1., h],
+        ] {
+            f.rect(edge, border);
+        }
+        f.game_text(
+            format!("{id}_preview_name"),
+            "渚",
+            [x + 16., name_y, 36., 27.],
+            18.,
+            [223, 235, 255, 255],
         );
         let visible = (animated && !self.settings.instant_text).then_some(
             (self.settings_preview_started.elapsed().as_secs_f32() * self.settings.text_speed)
@@ -631,158 +664,6 @@ impl Ui {
             [850., 539., 300., 66.],
             18.,
             MUTED,
-        );
-    }
-    fn draw_character_settings(&mut self, f: &mut Frame) {
-        for (id, label, x, w) in [
-            ("name", "角色", 130., 240.),
-            ("volume", "相对配音音量", 393., 350.),
-            ("enabled", "配音", 805., 150.),
-            ("preview", "试听", 995., 140.),
-        ] {
-            f.text(
-                format!("character_heading_{id}"),
-                label,
-                [x, 236., w, 31.],
-                20.,
-                MUTED,
-            );
-        }
-        let pages = VOICE_CHARACTERS.len().div_ceil(VOICE_PAGE_SIZE);
-        let start = self.settings_voice_page * VOICE_PAGE_SIZE;
-        for (row, c) in VOICE_CHARACTERS
-            .iter()
-            .skip(start)
-            .take(VOICE_PAGE_SIZE)
-            .enumerate()
-        {
-            let i = usize::from(c.code);
-            let y = 275. + row as f32 * 58.;
-            if row % 2 == 0 {
-                f.rect([120., y, 1025., 53.], [0.76, 0.82, 0.76, 0.22]);
-            }
-            f.text(
-                format!("character_name{i}"),
-                c.name,
-                [135., y + 9., 235., 35.],
-                22.,
-                INK,
-            );
-            self.settings_slider(
-                f,
-                &format!("character_volume{i}"),
-                [380., y + 5., 390., 40.],
-                SliderTarget::Character(i),
-                true,
-            );
-            self.settings_toggle(
-                f,
-                &format!("character_enabled{i}"),
-                805.,
-                y + 5.,
-                self.settings.audio.character_enabled[i],
-                SettingChange::CharacterEnabled(i),
-            );
-            let available = self.voice_preview_id(i).is_some();
-            let audible = self.settings.audio.voice_gain(i as u8, true) > 0.;
-            let playing = self.audio.previewing_character(i);
-            self.button(
-                f,
-                &format!("character_preview{i}"),
-                if playing {
-                    "停止"
-                } else if !available {
-                    "无样本"
-                } else if audible {
-                    "试听"
-                } else {
-                    "已静音"
-                },
-                [995., y + 5., 130., 40.],
-                Action::VoicePreview(i),
-                playing || available && audible,
-                false,
-            );
-        }
-        self.button(
-            f,
-            "character_previous",
-            "上一页",
-            [120., 574., 160., 36.],
-            Action::VoicePage(-1),
-            self.settings_voice_page > 0,
-            false,
-        );
-        f.text(
-            "character_page",
-            format!("{} / {pages}", self.settings_voice_page + 1),
-            [600., 578., 110., 30.],
-            20.,
-            MUTED,
-        );
-        self.button(
-            f,
-            "character_next",
-            "下一页",
-            [985., 574., 160., 36.],
-            Action::VoicePage(1),
-            self.settings_voice_page + 1 < pages,
-            false,
-        );
-    }
-    fn draw_system_settings(&mut self, f: &mut Frame) {
-        f.text(
-            "system_heading",
-            "性能与设备兼容",
-            [120., 240., 700., 40.],
-            25.,
-            INK,
-        );
-        for (row, id, label, note, value, change) in [
-            (
-                0,
-                "reduce_cpu",
-                "节能模式",
-                "将绘制间隔从 16ms 调整为 33ms，降低资源占用；动画流畅度会降低。",
-                self.settings.reduce_cpu,
-                SettingChange::ReduceCpu,
-            ),
-            (
-                1,
-                "keep_audio_alive",
-                "保持音频设备唤醒",
-                "仅在声音开始时出现延迟或杂音时尝试开启。",
-                self.settings.audio.keep_device_alive,
-                SettingChange::KeepDeviceAlive,
-            ),
-        ] {
-            let y = 300. + row as f32 * 110.;
-            f.text(format!("{id}_label"), label, [120., y, 650., 38.], 23., INK);
-            f.text(
-                format!("{id}_note"),
-                note,
-                [120., y + 44., 900., 32.],
-                19.,
-                MUTED,
-            );
-            self.settings_toggle(f, id, 1035., y, value, change);
-        }
-        f.rect([120., 527., 1025., 1.], [0.40, 0.48, 0.43, 0.3]);
-        f.text(
-            "reset_all_note",
-            "恢复全部偏好，包括窗口与字体；保留存档和已读记录。",
-            [120., 555., 780., 32.],
-            19.,
-            MUTED,
-        );
-        self.button(
-            f,
-            "settings_reset",
-            "恢复所有设置…",
-            [925., 545., 220., 44.],
-            Action::RequestReset(ResetScope::All),
-            true,
-            false,
         );
     }
 }

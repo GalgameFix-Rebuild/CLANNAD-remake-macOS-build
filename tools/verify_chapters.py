@@ -80,6 +80,7 @@ def main():
                 code=x11.XKeysymToKeycode(connection,sym)
                 xt.XTestFakeKeyEvent(connection,code,1,0);xt.XTestFakeKeyEvent(connection,code,0,0)
                 x11.XFlush(connection);time.sleep(.12)
+            # Button 8 is an unbound side-button probe; middle press toggles dialogue.
             def click(px=640,py=280,button=1):
                 nonlocal seq
                 seq+=1
@@ -102,7 +103,7 @@ def main():
                 time.sleep(.35)
                 subprocess.run(['import','-window',window,'-define','png:compression-level=1',str(target)],check=True,env=env,timeout=15)
             click();click(960,384);time.sleep(1.2)
-            assert 'view=Continue->Continue' in click(button=2)
+            assert 'view=Continue->Continue' in click(button=8)
             capture('continue-first-chapter')
             entries=json.loads((BASE/'assets/story/checkpoints.json').read_text())
             evidence=[]
@@ -133,16 +134,16 @@ def main():
                         while 'date_visible=true' not in result:
                             assert time.monotonic()<deadline, result
                             time.sleep(.15)
-                            result=click(button=2)
+                            result=click(button=8)
                         key(0xffc2)
                         time.sleep(.8);key(0xffc6)
-                        restored=click(button=2)
+                        restored=click(button=8)
                         assert f'calendar id={entry["calendar"]}' in restored and 'date_visible=true' in restored,restored
                         time.sleep(1.0)
                     else:
                         assert f'->"{entry["node_id"]}"' in result,(entry,result)
                         time.sleep(.35)
-                    result=click(button=2)
+                    result=click(button=8)
                     assert 'review_mode=true' in result
                     day=14+group if group<=4 else 12+group if group>=7 else None
                     if day is not None and not entry.get('calendar'):
@@ -176,30 +177,32 @@ def main():
                         record['hidden_dialogue']=shot+'-art.png'
                         key(0x0068)
                     if entry['node_id']=='chapter1.02520':
-                        click();assert 'choice_count=2' in click(button=2)
+                        click();assert 'choice_count=2' in click(button=8)
                         key(0xffc2) # F5, explicit save at choice.
-                        click(600,502);assert 'chapter1.02610' in click(button=2)
+                        click(600,502);assert 'chapter1.02610' in click(button=8)
                         key(0xffc6) # F9, exact choice restored.
-                        assert 'choice_count=2' in click(button=2)
-                        click(600,454);assert 'chapter1.02900' in click(button=2)
+                        assert 'choice_count=2' in click(button=8)
+                        click(600,454);assert 'chapter1.02900' in click(button=8)
                         choices_verified=True
                     key(0xff1b)
                     time.sleep(.3)
-                    returned=click(105,650) # Current pause drawer: Help opens the inspection tools.
+                    # The inspection hub is available through Continue on the title screen.
+                    returned=click(150,550)
                     deadline=time.monotonic()+5
                     while 'view=Pause->Pause' in returned and 'action=none' in returned:
                         assert time.monotonic()<deadline, returned
                         time.sleep(.15)
-                        returned=click(105,650)
-                    assert 'view=Pause->Help' in returned, returned
-                    time.sleep(.3)
-                    returned=click(245,585)
-                    deadline=time.monotonic()+5
-                    while 'view=Help->Help' in returned and 'action=none' in returned:
-                        assert time.monotonic()<deadline, returned
-                        time.sleep(.15)
-                        returned=click(245,585)
-                    assert 'view=Help->Continue' in returned, returned
+                        returned=click(150,550)
+                    assert 'view=Pause->TitleConfirm' in returned, returned
+                    time.sleep(.75)
+                    returned=click(850,470)
+                    assert 'view=TitleConfirm->Title' in returned, returned
+                    time.sleep(.25)
+                    returned=click(960,384)
+                    assert 'action=TitleSelect(1)' in returned, returned
+                    time.sleep(1.2)
+                    returned=click(button=8)
+                    assert 'view=Continue->Continue' in returned, returned
                     (OUT/'checkpoints.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n')
                 print(f'CHECKPOINT_GROUP_OK group={group} count={len(group_entries)}',flush=True)
             if args.nodes:
@@ -219,7 +222,7 @@ def main():
                 shutil.copyfile(fixture,target)
                 key(0xffc6)
                 time.sleep(1.5)
-                result=click(button=2)
+                result=click(button=8)
                 assert f'->"{saved["node_id"]}"' in result,result
                 view='End' if saved['direction']['gate']['kind']=='finished' else 'Play'
                 assert f'view={view}->{view}' in result,result

@@ -18,6 +18,7 @@ mod fonts;
 mod menu;
 mod preferences;
 mod settings;
+mod settings_design;
 mod settings_input;
 mod stage;
 mod text;
@@ -32,7 +33,6 @@ pub enum View {
     Title,
     Play,
     Pause,
-    Help,
     TitleConfirm,
     Save,
     Load,
@@ -74,7 +74,10 @@ pub enum Action {
     Ignore,
     SettingsTab(usize),
     Setting(settings::SettingChange),
-    VoicePage(i32),
+    SelectVoice(usize),
+    ScrollVoice(f32),
+    SettingsShortcut(usize),
+    ReturnFromSettings,
     VoicePreview(usize),
     ResetSettings,
     RequestReset(settings_input::ResetScope),
@@ -142,10 +145,11 @@ pub struct Ui {
     font_dropdown_focus: usize,
     font_edit_target: FontTarget,
     font_color_picker: Option<FontColor>,
+    font_color_hover: [f32; 3],
     pub settings: Settings,
     settings_path: PathBuf,
     settings_tab: usize,
-    settings_voice_page: usize,
+    settings_design: settings_design::State,
     settings_preview_started: Instant,
     panel: settings_input::PanelState,
     read_progress: ReadProgress,
@@ -241,10 +245,11 @@ impl Ui {
             font_dropdown_focus: 0,
             font_edit_target: FontTarget::Game,
             font_color_picker: None,
+            font_color_hover: [0.; 3],
             settings,
             settings_path,
             settings_tab: 0,
-            settings_voice_page: 0,
+            settings_design: settings_design::State::default(),
             settings_preview_started: Instant::now(),
             panel: settings_input::PanelState::default(),
             read_progress,
@@ -624,6 +629,7 @@ impl Ui {
                     view
                 };
                 self.finish_slider();
+                self.settings_design.tick(0, false);
                 self.panel.focus = None;
                 self.audio.stop_preview();
                 self.stop_skipping();
@@ -708,7 +714,10 @@ impl Ui {
                     })
             }
             Action::SelectFont(target, family) => self.select_font(target, family),
-            Action::FontDropdown(target) => self.toggle_font_dropdown(target),
+            Action::FontDropdown(target) => {
+                self.settings_design.tick(0, false);
+                self.toggle_font_dropdown(target);
+            }
             Action::FontDropdownScroll(delta) => self.scroll_font_dropdown(delta),
             Action::CloseFontDropdown => self.font_dropdown = None,
             Action::ResetFonts => {
@@ -742,6 +751,7 @@ impl Ui {
                 self.save_font_preferences();
             }
             Action::OpenFontColor(kind) => {
+                self.settings_design.tick(0, false);
                 self.font_dropdown = None;
                 self.font_color_picker = Some(kind);
                 self.panel.focus = None;
@@ -764,6 +774,9 @@ impl Ui {
                 if self.panel.focus.is_some() {
                     self.panel.focus = Some(Self::settings_tab_rect(tab.min(5)));
                 }
+                if self.settings_tab != tab.min(5) {
+                    self.settings_design.page.begin();
+                }
                 self.settings_tab = tab.min(5);
                 self.font_dropdown = None;
                 self.font_color_picker = None;
@@ -771,10 +784,28 @@ impl Ui {
                 self.audio.stop_preview();
             }
             Action::Setting(change) => return self.change_setting(change),
-            Action::VoicePage(delta) => {
-                self.settings_voice_page =
-                    (self.settings_voice_page as i32 + delta).clamp(0, 3) as usize;
-                self.audio.stop_preview();
+            Action::ScrollVoice(delta) => self.settings_design.scroll_voices(delta),
+            Action::SelectVoice(character) => {
+                if character < crate::audio::VOICE_CHARACTERS.len()
+                    && character != self.settings_design.character
+                {
+                    self.finish_slider();
+                    self.audio.stop_preview();
+                    self.settings_design.voice.begin();
+                    self.settings_design.volume.select(
+                        self.settings.audio.character_volumes[self.settings_design.character],
+                        self.settings.audio.character_volumes[character],
+                    );
+                    self.settings_design.character = character;
+                }
+            }
+            Action::SettingsShortcut(index) => self.settings_design.select_shortcut(index),
+            Action::ReturnFromSettings => {
+                self.font_dropdown = None;
+                self.font_color_picker = None;
+                self.navigation
+                    .retain(|view| !matches!(view, View::Pause | View::Settings | View::Fonts));
+                return self.perform(Action::Back);
             }
             Action::VoicePreview(character) => {
                 if self.audio.previewing_character(character) {
@@ -858,6 +889,11 @@ impl Ui {
         }
         Signal::None
     }
+    pub(super) fn toggle_dialogue(&mut self) {
+        if self.view == View::Play {
+            self.hidden = !self.hidden;
+        }
+    }
     pub fn escape(&mut self) {
         if self.view == View::Play {
             self.perform(Action::Open(View::Pause));
@@ -882,6 +918,9 @@ impl Ui {
         if self.menu.tick(delta, !self.settings.no_window_animation) && self.view == View::Play {
             self.audio.resume();
         }
+        self.settings_design
+            .tick(delta, !self.settings.no_window_animation);
+        self.tick_font_color_hover(delta);
         self.audio.update_mix(delta);
         if self.view == View::Play && !closing {
             let cues = self.director.tick(delta);
@@ -935,6 +974,10 @@ impl Ui {
         enabled: bool,
         large: bool,
     ) {
+        if matches!(self.view, View::Settings | View::Fonts) {
+            self.settings_button(f, id, label, rect, action, enabled, large);
+            return;
+        }
         let pointer = if menu::is_menu(self.view) {
             self.menu.local_point(self.view == View::Pause, self.cursor)
         } else {
@@ -1368,7 +1411,6 @@ impl Ui {
                 self.menu_surface(&mut f, [70., 55., 1140., 610.]);
                 let heading = match self.view {
                     View::Pause => "暂停片刻",
-                    View::Help => "操作说明",
                     View::TitleConfirm => "返回标题",
                     View::Save => "保存故事",
                     View::Load => "回到故事里",
@@ -1382,17 +1424,21 @@ impl Ui {
                     View::Continue => "继续游戏",
                     _ => "",
                 };
-                f.text("panel_heading", heading, [110., 85., 880., 70.], 35., INK);
-                self.button(
-                    &mut f,
-                    "back",
-                    "返回",
-                    [1075., 88., 95., 45.],
-                    Action::Back,
-                    true,
-                    false,
-                );
-                f.rect([110., 160., 1050., 1.], [0.49, 0.54, 0.49, 0.3]);
+                if matches!(self.view, View::Settings | View::Fonts) {
+                    self.settings_header(&mut f);
+                } else {
+                    f.text("panel_heading", heading, [110., 85., 880., 70.], 35., INK);
+                    self.button(
+                        &mut f,
+                        "back",
+                        "返回",
+                        [1075., 88., 95., 45.],
+                        Action::Back,
+                        true,
+                        false,
+                    );
+                    f.rect([110., 160., 1050., 1.], [0.49, 0.54, 0.49, 0.3]);
+                }
                 match self.view {
                     View::Fonts => self.draw_font_settings(&mut f),
                     View::Continue => self.draw_continuation(&mut f),
@@ -1422,39 +1468,6 @@ impl Ui {
                             Action::Quit,
                             true,
                             true,
-                        );
-                    }
-                    View::Help => {
-                        for (i, (key, label)) in [
-                            ("Esc / 右键", "菜单 / 返回"),
-                            ("↑ / ↓ / Enter", "选择与确认"),
-                            ("回车 / 点击", "推进对话"),
-                            ("← / 退格", "回看上一句"),
-                            ("F5 / F9", "快速存档 / 读取"),
-                            ("空格 / H / F11", "隐藏对话框 / 全屏"),
-                        ]
-                        .into_iter()
-                        .enumerate()
-                        {
-                            let x = 130. + (i % 2) as f32 * 530.;
-                            let y = 210. + (i / 2) as f32 * 100.;
-                            f.text(format!("help.key{i}"), key, [x, y, 220., 45.], 21., INK);
-                            f.text(
-                                format!("help.label{i}"),
-                                label,
-                                [x + 220., y, 290., 45.],
-                                21.,
-                                INK,
-                            );
-                        }
-                        self.button(
-                            &mut f,
-                            "review_tools",
-                            "章节检查",
-                            [130., 560., 230., 50.],
-                            Action::Open(View::Continue),
-                            true,
-                            false,
                         );
                     }
                     View::TitleConfirm => {
