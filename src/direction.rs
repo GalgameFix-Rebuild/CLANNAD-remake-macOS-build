@@ -880,7 +880,7 @@ impl Director {
                     ensure!(
                         [
                             "0414", "0415", "0416", "0417", "0418", "0419", "0420", "0421", "0422",
-                            "0423", "0424", "0425", "0426"
+                            "0423", "0424", "0425", "0426", "0427"
                         ]
                         .contains(&id.as_str())
                             && crate::assets::art(illustration).is_some(),
@@ -1148,7 +1148,8 @@ impl Director {
                     // day's calendar without passing a main-script Chapter.
                     let day: usize = id[2..].parse().expect("validated calendar date");
                     let numerals = [
-                        "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三",
+                        "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二",
+                        "十三", "十四",
                     ];
                     self.state.date = format!("4月{day}日 · 第{}章", numerals[day - 14]);
                     self.show_window(false);
@@ -1677,7 +1678,11 @@ impl Director {
             {
                 self.score.steps.len()
             } else if saved.gate == Gate::Finished
-                && let Some(cursor) = saved.state.message.as_ref().and_then(|id| revision.finished_cursors.get(id))
+                && let Some(cursor) = saved
+                    .state
+                    .message
+                    .as_ref()
+                    .and_then(|id| revision.finished_cursors.get(id))
             {
                 *cursor
             } else if saved.gate == Gate::Finished && revision.finished_cursor.is_some() {
@@ -2290,7 +2295,7 @@ mod tests {
     }
 
     #[test]
-    fn chapter_control_flow_covers_thirteen_days_and_all_exported_paths() {
+    fn chapter_control_flow_covers_fourteen_days_and_all_exported_paths() {
         use std::collections::{BTreeMap, HashSet};
         let base = Director::embedded().unwrap();
         let story =
@@ -2330,11 +2335,13 @@ mod tests {
                             .choice_options()
                             .iter()
                             .position(|o| o.text_id == Some(4013310))
-                            .or_else(|| d.choice_options().iter().position(|o| {
-                                o.level_variable
-                                    .as_ref()
-                                    .is_some_and(|v| *d.state.flags.get(v).unwrap_or(&0) < 2)
-                            }))
+                            .or_else(|| {
+                                d.choice_options().iter().position(|o| {
+                                    o.level_variable
+                                        .as_ref()
+                                        .is_some_and(|v| *d.state.flags.get(v).unwrap_or(&0) < 2)
+                                })
+                            })
                             .unwrap_or_else(|| {
                                 usize::from(
                                     d.choice_options().first().is_some_and(|o| o.text == "重来"),
@@ -2359,11 +2366,11 @@ mod tests {
             );
             let day = *d.state.flags.get("@日付日").unwrap();
             assert!(
-                [23, 25, 26].contains(&day),
+                [23, 25, 26, 27].contains(&day),
                 "Unexpected ending date: {day}: {last}"
             );
             assert!(d.state.date.starts_with(&format!("4月{day}日")));
-            assert_eq!(d.state.flags.get("@日付曜日"), Some(&((day - 14) % 7 + 1)));
+            assert_eq!(d.state.flags.get("@日付曜日"), Some(&((day - 13) % 7)));
             if last.starts_with("school-ending.") {
                 assert_eq!(d.state.flags.get("@日付表示"), Some(&0));
             }

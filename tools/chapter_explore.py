@@ -5,7 +5,7 @@ import os
 import struct
 from pathlib import Path
 import subprocess
-from chapter_flow import live_variables
+from chapter_flow import ConditionalLiveness, solve
 
 BASE=Path(__file__).resolve().parents[1]
 TOOL=BASE/'tools/chapter-explorer/Cargo.toml'
@@ -133,10 +133,55 @@ def explore_python(steps,fixtures,conditional=False):
                 executed_events=executed,explored_states=len(visited),conditional_liveness_tables=len(liveness.tables))
 
 
-def request_data(steps,fixtures):
-    bits,live=live_variables(steps)
+_FLOW_CACHE={}
+
+def flow_data(steps):
+    """Precompute the reference VM's immutable-selector masks for native use.
+
+    Boolean cases accelerate the authored route flags. Any other observed
+    integer falls back to conservative base liveness in the native VM.
+    """
+    name=hashlib.sha256(json.dumps(steps,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+    if name in _FLOW_CACHE:return _FLOW_CACHE[name]
+    from compile_chapters import condition
+    flow=ConditionalLiveness(steps,condition)
+    bits,live=flow.bits,flow.base
     names=sorted(bits,key=bits.get)
     variables={v:i for i,v in enumerate(names)}
+    masks=sorted(set(live));indices={m:i for i,m in enumerate(masks)}
+    live_sets=[[variables[v] for v,b in bits.items() if b&m] for m in masks]
+    def mask_id(mask):
+        if mask not in indices:
+            indices[mask]=len(live_sets)
+            live_sets.append([variables[v] for v,b in bits.items() if b&mask])
+        return indices[mask]
+    pcs={}
+    for pc,s in enumerate(steps):
+        if s['kind'] in ['branch','goto','choice','call','return'] and flow.frozen[pc]:
+            pcs.setdefault(flow.frozen[pc],[]).append(pc)
+    conditional=[None]*len(steps);groups=[]
+    for frozen,positions in sorted(pcs.items()):
+        selectors=flow.names[frozen];group=len(groups)
+        groups.append([variables[v] for v in selectors])
+        for pc in positions:conditional[pc]=dict(group=group,cases=[0]*(1<<len(selectors)))
+        for case in range(1<<len(selectors)):
+            known={v:(case>>i)&1 for i,v in enumerate(selectors)}
+            successors=list(flow.successors)
+            for pc,s in enumerate(steps):
+                if s['kind']=='branch' and not (flow.uses[pc]&~frozen):
+                    target=pc+1 if condition(s,known) else s['false_target']
+                    successors[pc]=[target] if target<len(steps) else []
+            specialized=solve(successors,flow.uses,flow.kills)
+            for pc in positions:conditional[pc]['cases'][case]=mask_id(specialized[pc])
+    data=dict(variables=names,live=[indices[m] for m in live],live_sets=live_sets,
+              conditional_groups=groups,conditional_live=conditional)
+    _FLOW_CACHE.clear();_FLOW_CACHE[name]=data
+    return data
+
+
+def request_data(steps,fixtures):
+    data=flow_data(steps)
+    names=data['variables'].copy();variables={v:i for i,v in enumerate(names)}
     for f in fixtures:
         for v in f:
             if v not in variables:variables[v]=len(names);names.append(v)
@@ -144,9 +189,7 @@ def request_data(steps,fixtures):
           (set(s['value'])!={'literal'} or not 0<=s['value']['literal']<=255)}
     wide.update(v for v in names if v.startswith('@智代コンボ'))
     wide.update(v for f in fixtures for v,n in f.items() if not 0<=n<=255)
-    masks=sorted(set(live));indices={m:i for i,m in enumerate(masks)}
-    return dict(steps=steps,fixtures=fixtures,variables=names,wide=[v in wide for v in names],
-                live=[indices[m] for m in live],live_sets=[[variables[v] for v,b in bits.items() if b&m] for m in masks])
+    return dict(data,steps=steps,fixtures=fixtures,variables=names,wide=[v in wide for v in names])
 
 
 def native_binary():
@@ -188,7 +231,11 @@ def explore(steps,fixtures):
     # Keep completed fixture batches reusable when a new persistent profile
     # flag is added. Each batch is exhaustively explored; union their observed
     # edges and retain the earliest real witness for each message/date.
-    results=[backend(steps,fixtures[i:i+11]) for i in range(0,len(fixtures),11)]
+    # A longer date suffix can keep more earlier flags live. Bound the number
+    # of initial profiles sharing one visited table, then union every complete
+    # result. This limits memory without dropping any fixture or path.
+    batch_size=4
+    results=[backend(steps,fixtures[i:i+batch_size]) for i in range(0,len(fixtures),batch_size)]
     result=results[0]
     for extra in results[1:]:
         for ident,route in extra['routes'].items():

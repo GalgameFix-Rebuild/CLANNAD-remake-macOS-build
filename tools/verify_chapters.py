@@ -18,7 +18,7 @@ OUT=BASE/'artifacts/april16-18/native'
 def main():
     global OUT
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--groups',type=int,nargs='+',choices=range(15),default=list(range(15)))
+    parser.add_argument('--groups',type=int,nargs='+',choices=range(16),default=list(range(16)))
     parser.add_argument('--out',type=Path,default=OUT,help='New evidence directory for a focused check.')
     parser.add_argument('--max-per-group',type=int,help='Check only the first N entries in each selected group.')
     parser.add_argument('--start-at',type=int,default=0,help='Start at this zero-based entry within each group, retaining page positions.')
@@ -112,12 +112,13 @@ def main():
             entries=json.loads((BASE/'assets/story/checkpoints.json').read_text())
             evidence=[]
             choices_verified=False
+            quick_choice_owner=None
             for group in args.groups:
                 group_entries=[e for e in entries if e['group']==group]
                 group_entries=list(enumerate(group_entries))[args.start_at:]
                 if args.nodes:group_entries=[(i,e) for i,e in group_entries if e['node_id'] in args.nodes]
                 if args.max_per_group is not None:group_entries=group_entries[:args.max_per_group]
-                position=[0,1,2,3,4,7,8,9,10,11,12,13,14,5,6].index(group)
+                position=[0,1,2,3,4,7,8,9,10,11,12,13,14,15,5,6].index(group)
                 click(172+133*(position%8),254+44*(position//8))
                 time.sleep(.35) # Let the selected tab and its thumbnails reach the captured frame.
                 page=0
@@ -180,14 +181,19 @@ def main():
                         capture(shot+'-art')
                         record['hidden_dialogue']=shot+'-art.png'
                         key(0x0068)
-                    if entry['node_id']=='chapter1.02520':
+                    choice_targets={
+                        'chapter1.02520':('chapter1.02610','chapter1.02900'),
+                        'chapter14.nagisa.18063710':('chapter14.nagisa.18064110','chapter14.nagisa.18063760'),
+                    }.get(entry['node_id'])
+                    if choice_targets:
                         click();assert 'choice_count=2' in click(button=8)
                         key(0xffc2) # F5, explicit save at choice.
-                        click(600,502);assert 'chapter1.02610' in click(button=8)
+                        click(600,502);assert choice_targets[0] in click(button=8)
                         key(0xffc6) # F9, exact choice restored.
                         assert 'choice_count=2' in click(button=8)
-                        click(600,454);assert 'chapter1.02900' in click(button=8)
+                        click(600,454);assert choice_targets[1] in click(button=8)
                         choices_verified=True
+                        quick_choice_owner=entry['node_id']
                     key(0xff1b)
                     time.sleep(.3)
                     # The inspection hub is available through Continue on the title screen.
@@ -199,8 +205,10 @@ def main():
                         returned=click(150,550)
                     assert 'view=Pause->TitleConfirm' in returned, returned
                     time.sleep(.75)
-                    returned=click(850,470)
-                    assert 'view=TitleConfirm->Title' in returned, returned
+                    key(0xff53) # Right selects the shared confirmation's accept button.
+                    key(0xff0d)
+                    returned=click(button=8)
+                    assert 'view=Title->Title' in returned, returned
                     time.sleep(.25)
                     returned=click(960,384)
                     assert 'action=TitleSelect(1)' in returned, returned
@@ -217,7 +225,7 @@ def main():
             if choices_verified:
                 quick=list(Path(saves).rglob('slot-0.json'));assert len(quick)==1
                 saved=json.loads(quick[0].read_text())
-                assert saved['node_id']=='chapter1.02520' and saved['review'], 'Review autosave replaced explicit save'
+                assert saved['node_id']==quick_choice_owner and saved['review'], 'Review autosave replaced explicit save'
             assert path.read_text().count('[CLICK #')==seq
             for fixture in args.saved_scene:
                 saved=json.loads(fixture.read_text())

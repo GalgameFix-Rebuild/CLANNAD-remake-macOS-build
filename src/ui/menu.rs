@@ -212,7 +212,7 @@ pub(super) struct MenuState {
     sheet: SurfaceMotion,
     drawer_layer: Option<Layer>,
     sheet_layer: Option<Layer>,
-    palette: Palette,
+    pub(super) palette: Palette,
     themes: HashMap<usize, Palette>,
     pub selection: usize,
     pub keyboard: bool,
@@ -543,7 +543,18 @@ impl Ui {
         }
         self.menu.palette.line(alpha)
     }
+    pub(super) fn menu_scene_is_dark(&mut self) -> bool {
+        let (texture, bytes, _, fallback) = source(self);
+        self.menu.palette(texture, bytes, fallback).dark
+    }
     pub(super) fn menu_view_changed(&mut self) {
+        if matches!(self.view, View::TitleConfirm | View::QuitConfirm) {
+            self.menu.stationary_start = None;
+            self.open_navigation_confirmation();
+        }
+        if matches!(self.view, View::Save | View::Load) {
+            self.refresh_archive();
+        }
         self.menu
             .change(self.view, !self.settings.no_window_animation);
         if self.menu.closing() {
@@ -758,6 +769,15 @@ impl Ui {
             let overlay = f.overlay_start.map(|(q, t)| (q - start.0, t - start.1));
             let overlay_text = f.overlay_start.map(|(_, t)| t).unwrap_or(usize::MAX);
             for (index, text) in f.text[start.1..].iter_mut().enumerate() {
+                if matches!(
+                    self.view,
+                    View::Save | View::Load | View::TitleConfirm | View::QuitConfirm
+                ) || text.id.starts_with("confirm_")
+                    || (self.panel.reset.is_some() && start.1 + index >= overlay_text)
+                {
+                    // The archive and confirmation panels supply their own colors.
+                    continue;
+                }
                 // Preserve language/font-setting samples and their user controls.
                 if text.id.contains("preview") || text.id.contains("sample") {
                     continue;

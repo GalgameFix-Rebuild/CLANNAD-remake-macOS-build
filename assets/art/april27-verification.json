@@ -1,0 +1,859 @@
+{
+  "date": "2026-11-18",
+  "status": "passed",
+  "chapter": "第十四章 · 4月27日（周日）",
+  "scope": {
+    "new_scripts": [
+      "seen1427",
+      "seen4427",
+      "seen6427",
+      "seen6727"
+    ],
+    "shared_mei_new_range": [
+      5488,
+      8116
+    ],
+    "shared_mei_last_line": 8116,
+    "future_boundary": "4月28日入口之前",
+    "main_route": "原作没有通用27日脚本，通用主线从26日直接跳转28日",
+    "fantasy_vii_included": false,
+    "misae_long_dream_included": false
+  },
+  "added": {
+    "messages": 2125,
+    "choices": 6,
+    "options": 12,
+    "voice_files": 1135,
+    "transparent_sprites": 17,
+    "backgrounds": 2,
+    "timeline_anchors": 67,
+    "day_checkpoints": 87,
+    "art_checkpoints": 19
+  },
+  "counts": {
+    "messages": 37432,
+    "events": 75963,
+    "choices": 197,
+    "options": 435,
+    "voice_files": 16149,
+    "chapter_images": 655,
+    "checkpoints": 2008,
+    "checkpoint_groups": {
+      "0": 24,
+      "1": 26,
+      "5": 36,
+      "2": 69,
+      "3": 105,
+      "4": 108,
+      "7": 105,
+      "8": 97,
+      "9": 171,
+      "10": 153,
+      "11": 161,
+      "12": 170,
+      "13": 179,
+      "14": 171,
+      "15": 87,
+      "6": 346
+    }
+  },
+  "exploration": {
+    "evidence_reused": "四批全分支遍历在用户明确增量复查范围前已完成；本轮复用完成的编译缓存，不再启动全量遍历。",
+    "explorer_backend": "rust",
+    "explorer_batches": 4,
+    "initial_flag_fixtures": 14,
+    "explored_states": 681584402,
+    "executed_events": 12411492498,
+    "conditional_liveness_tables": 240,
+    "maximum_choices_per_path": 79,
+    "all_messages_reachable": true
+  },
+  "timeline": {
+    "anchors": 1022,
+    "scenes": 1785,
+    "links": 2608,
+    "old_ids_and_checkpoint_order_retained": true
+  },
+  "saves": {
+    "previous_fingerprint": "b19aa43b024cb295",
+    "compatible_revisions": 11,
+    "continuing_terminal_messages": [
+      "chapter13.fuko.04036220",
+      "chapter13.kotomi.03044600",
+      "chapter13.nagisa.18063280",
+      "mei.07018660",
+      "nagisa-mei.18154770"
+    ],
+    "retained_terminal_messages": [
+      "chapter13.68070",
+      "chapter13.ryou.02042810",
+      "chapter13.tomoyo.05041680",
+      "chapter13.yukine.08025470",
+      "chapter13.yukine.08025580",
+      "kappei.11007750",
+      "misae.10014620",
+      "misae.10014760",
+      "nagisa-departure.18109270",
+      "school-ending.00091040",
+      "sunohara-ending.06001960"
+    ],
+    "native_restored_snapshots": 5,
+    "clocks_flags_and_route_identity_tested": true
+  },
+  "tests": {
+    "scope": "新增4月27日剧情、条件、配音、美术和受影响的26日续接、日期、导航、存读档接口；旧章节复用既有证据。",
+    "python": 7,
+    "python_test_executions": 8,
+    "python_followup": "三张早苗图修正后，仅重跑新增素材完整性一项检查。",
+    "rust": 6,
+    "native_checks": 114,
+    "native_batches": [
+      {
+        "folder": "native-day27",
+        "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+        "checks": 92,
+        "smoke": true
+      },
+      {
+        "folder": "native-art",
+        "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+        "checks": 19,
+        "smoke": true
+      },
+      {
+        "folder": "native-sanae-final",
+        "binary_sha256": "d8e8563943b96e60ca7f44aa4d73052b118ba3c6f8865ad7ca3df95fe7c518a4",
+        "checks": 3,
+        "smoke": true
+      }
+    ],
+    "all_smoke_passed": true,
+    "conditions": {
+      "conditions": 28,
+      "integer_truth_cases": 600,
+      "independent_python_ast_matches_lowered_short_circuit_graph": true
+    },
+    "bindings": {
+      "review_scope": "incremental April 27 and affected continuation interfaces",
+      "source_records": 5,
+      "new_images": 19,
+      "new_voice_files": 1135,
+      "all_added_asset_hashes_match": true,
+      "all_added_voice_bytes_match_original": true,
+      "earlier_assets_reuse_existing_verification": true,
+      "followup_image_hashes": {
+        "CGSN15H": "ef55ba201752102413c4445f07e2a36b238834cff8ffbda93ed2ae412c774cbd",
+        "CGSN16": "68d74d2579cc7e8b44d473190de81ab19c9a5629ff36a4e64be46defd8e2414a",
+        "CGSN19": "be29b2f1c35424d39ba6854047206428524a3780cac2294bd0a612b294410675"
+      },
+      "unchanged_voice_evidence_reused": true
+    }
+  },
+  "art": {
+    "generation_mode": "built-in image_gen; one request per resource; targeted Fuko crown, Akio framing, six Mei crop and three Sanae costume/expression corrections",
+    "png_bytes_unchanged": true,
+    "resources": [
+      {
+        "resource": "BG002",
+        "sha256": "ca92668aa68013cdf343dfce01244059231ed97171ce472f2e56a10b68fcc27e",
+        "form": "opaque background",
+        "characters": [],
+        "notes": "客厅、榻榻米、电视、电话及厨房通路保持；延展两侧，日光方向自然，无人物。",
+        "artwork_review": "checked",
+        "native_review": "checked",
+        "native_evidence": [
+          {
+            "node_id": "chapter14.fuko.04036360",
+            "path": "artifacts/april27/native-art/group-6/chapter14.fuko.04036360.png",
+            "sha256": "cecc159ce1fb827b6ecd8d862d5ced36f46e57aee4a3b3e0e18eca13765e2c2e",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "ca92668aa68013cdf343dfce01244059231ed97171ce472f2e56a10b68fcc27e",
+            "bindings": [
+              "render base resource=BG002 scene=Chapter cg=none asset=assets/art/april27/BG002.png"
+            ]
+          },
+          {
+            "node_id": "chapter14.fuko.04036360",
+            "path": "artifacts/april27/native-art/group-6/chapter14.fuko.04036360-art.png",
+            "sha256": "d9a33391a35e3376df9befd747068b8bb78dfaeb0584a1ea55d3056060f2e734",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "ca92668aa68013cdf343dfce01244059231ed97171ce472f2e56a10b68fcc27e",
+            "bindings": [
+              "render base resource=BG002 scene=Chapter cg=none asset=assets/art/april27/BG002.png"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG002"
+        ]
+      },
+      {
+        "resource": "BG035",
+        "sha256": "5d19c6a73053918f1122de36bd1fa463de0d89ae73ae438d2ea7e540121f2bdd",
+        "form": "opaque background",
+        "characters": [],
+        "notes": "商店街拱架、时钟、店面及道路透视保持，日间天空与树荫一致，无人物。",
+        "artwork_review": "checked",
+        "native_review": "checked",
+        "native_evidence": [
+          {
+            "node_id": "mei.07023980",
+            "path": "artifacts/april27/native-art/group-6/mei.07023980.png",
+            "sha256": "fe4bd6916ecbac30db5408fd4194e7dae5ccd16555db2db80ee7e4e01f12aec4",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "5d19c6a73053918f1122de36bd1fa463de0d89ae73ae438d2ea7e540121f2bdd",
+            "bindings": [
+              "render base resource=BG035 scene=Chapter cg=none asset=assets/art/april27/BG035.png"
+            ]
+          },
+          {
+            "node_id": "mei.07023980",
+            "path": "artifacts/april27/native-art/group-6/mei.07023980-art.png",
+            "sha256": "b8dae7edfb4ba813dfd236c623b9b6a9af9881184bdfb6a967a12b644ea1e5eb",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "5d19c6a73053918f1122de36bd1fa463de0d89ae73ae438d2ea7e540121f2bdd",
+            "bindings": [
+              "render base resource=BG035 scene=Chapter cg=none asset=assets/art/april27/BG035.png"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG035"
+        ]
+      },
+      {
+        "resource": "CGAK11",
+        "sha256": "edf748332327d82f7c7a7114ecd80fe71b07b7d5766abc8b1456d0ab4936297f",
+        "form": "transparent sprite",
+        "characters": [
+          "Akio Furukawa"
+        ],
+        "notes": "修正发顶裁切后完整；窄眼、张口与香烟保持，成年脸型和奶油色上衣正确。",
+        "artwork_review": "checked",
+        "native_review": "checked",
+        "native_evidence": [
+          {
+            "node_id": "chapter14.nagisa.18064470",
+            "path": "artifacts/april27/native-art/group-6/chapter14.nagisa.18064470.png",
+            "sha256": "81e40384b4cb12ca91b8dac4d01bd58d372ac0ba77ffb9b1fded51b2ee60ad29",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "edf748332327d82f7c7a7114ecd80fe71b07b7d5766abc8b1456d0ab4936297f",
+            "bindings": [
+              "portrait layer=0 resource=CGAK11 asset=assets/art/april27/CGAK11.png position=center"
+            ]
+          },
+          {
+            "node_id": "chapter14.nagisa.18064470",
+            "path": "artifacts/april27/native-art/group-6/chapter14.nagisa.18064470-art.png",
+            "sha256": "0155fe44ff8957fc973bfd334757eba1c672d9f0b1c9fd30ec9185eb4f36bad7",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "edf748332327d82f7c7a7114ecd80fe71b07b7d5766abc8b1456d0ab4936297f",
+            "bindings": [
+              "portrait layer=0 resource=CGAK11 asset=assets/art/april27/CGAK11.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG007",
+          "BG007Y"
+        ]
+      },
+      {
+        "resource": "CGFU11",
+        "sha256": "8bcafab812b6736e4b2ba378344db8478669e1538b0dc7a50511b1f62974d36f",
+        "form": "transparent sprite",
+        "characters": [
+          "Fuko Ibuki"
+        ],
+        "notes": "首稿横向锯齿发帽接缝已重建为连续发根；灰棕大中发束、睁眼小嘴、头倾、校服及背后紫结保持，无额外道具。",
+        "artwork_review": "checked",
+        "native_review": "checked",
+        "native_evidence": [
+          {
+            "node_id": "chapter14.fuko.04038510",
+            "path": "artifacts/april27/native-art/group-6/chapter14.fuko.04038510.png",
+            "sha256": "71b4e21617c7c95b29fce58127e6293db7c5f2a042ed9428c43d0ca5f1820863",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "8bcafab812b6736e4b2ba378344db8478669e1538b0dc7a50511b1f62974d36f",
+            "bindings": [
+              "portrait layer=0 resource=CGFU11 asset=assets/art/april27/CGFU11.png position=center"
+            ]
+          },
+          {
+            "node_id": "chapter14.fuko.04038510",
+            "path": "artifacts/april27/native-art/group-6/chapter14.fuko.04038510-art.png",
+            "sha256": "84940854e87d877c8e8e9abcaa50fad41cbcee3b52eca2fca9af761ea6b4cc7c",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "8bcafab812b6736e4b2ba378344db8478669e1538b0dc7a50511b1f62974d36f",
+            "bindings": [
+              "portrait layer=0 resource=CGFU11 asset=assets/art/april27/CGFU11.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG002"
+        ]
+      },
+      {
+        "resource": "CGME12H",
+        "sha256": "dd2f1f2ad043ff59c2855b03e520c11098ebbb12d4b9c9f5d8291c8ae648c300",
+        "form": "transparent sprite",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "notes": "闭眼圆口笑与前垂手臂保持，深蓝双马尾、黄结与蓝裙正确。 已按对应原版修正上胸裁切，移除多余下半身及可见手指，保持原手臂方向；头身比例与脸部差分重新核对。",
+        "artwork_review": "checked",
+        "native_review": "checked",
+        "native_evidence": [
+          {
+            "node_id": "nagisa-mei27.18156030",
+            "path": "artifacts/april27/native-art/group-6/nagisa-mei27.18156030.png",
+            "sha256": "17734d74d31e634198d55bdc917ff3abe13d89d3eff5a878651ff8b434961815",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "dd2f1f2ad043ff59c2855b03e520c11098ebbb12d4b9c9f5d8291c8ae648c300",
+            "bindings": [
+              "portrait layer=0 resource=CGME12H asset=assets/art/april27/CGME12H.png position=center"
+            ]
+          },
+          {
+            "node_id": "nagisa-mei27.18156030",
+            "path": "artifacts/april27/native-art/group-6/nagisa-mei27.18156030-art.png",
+            "sha256": "f3201b26ef421ca9d6ba76844ec99faa05bbb72d782d253376306b974a7c63b4",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "dd2f1f2ad043ff59c2855b03e520c11098ebbb12d4b9c9f5d8291c8ae648c300",
+            "bindings": [
+              "portrait layer=0 resource=CGME12H asset=assets/art/april27/CGME12H.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG001",
+          "BG007"
+        ]
+      },
+      {
+        "resource": "CGME20",
+        "sha256": "f44c9ed235dea4f45933da22d644da7c0e4f7adb38cfa9802b45f2ba67bbacce",
+        "form": "transparent sprite",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "notes": "闭眼大笑与叉腰肩臂保持。 已按对应原版修正上胸裁切，移除多余下半身及可见手指，保持原手臂方向；头身比例与脸部差分重新核对。",
+        "artwork_review": "checked",
+        "native_review": "checked",
+        "native_evidence": [
+          {
+            "node_id": "mei.07022970",
+            "path": "artifacts/april27/native-art/group-6/mei.07022970.png",
+            "sha256": "cd88c60e21c476b05fd5c4c9871d018d502d49e9663b8b3a9f97d50ad04c7307",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "f44c9ed235dea4f45933da22d644da7c0e4f7adb38cfa9802b45f2ba67bbacce",
+            "bindings": [
+              "portrait layer=0 resource=CGME20 asset=assets/art/april27/CGME20.png position=center"
+            ]
+          },
+          {
+            "node_id": "mei.07022970",
+            "path": "artifacts/april27/native-art/group-6/mei.07022970-art.png",
+            "sha256": "57449d5326e4b344c6de002a26892eddc19013449d2a21fbf777fe704b14c754",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "f44c9ed235dea4f45933da22d644da7c0e4f7adb38cfa9802b45f2ba67bbacce",
+            "bindings": [
+              "portrait layer=0 resource=CGME20 asset=assets/art/april27/CGME20.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG046A"
+        ]
+      },
+      {
+        "resource": "CGME21",
+        "sha256": "06f55f0160eaf1f39b1c883f8c0cea6d0fae0450067355bc8f8a38d189654184",
+        "form": "transparent sprite",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "notes": "睁眼、内眉上扬、担忧小嘴与叉腰姿势保持。 已按对应原版修正上胸裁切，移除多余下半身及可见手指，保持原手臂方向；头身比例与脸部差分重新核对。",
+        "artwork_review": "checked",
+        "native_review": "checked",
+        "native_evidence": [
+          {
+            "node_id": "mei.07024470",
+            "path": "artifacts/april27/native-art/group-6/mei.07024470.png",
+            "sha256": "26a8d77e400ab12582c5096b6494d661a3023e5f321953f642695c7c9a5230d1",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "06f55f0160eaf1f39b1c883f8c0cea6d0fae0450067355bc8f8a38d189654184",
+            "bindings": [
+              "portrait layer=0 resource=CGME21 asset=assets/art/april27/CGME21.png position=center"
+            ]
+          },
+          {
+            "node_id": "mei.07024470",
+            "path": "artifacts/april27/native-art/group-6/mei.07024470-art.png",
+            "sha256": "709ea49b8cbc57ae118231ca143469d13705560d589b68dde99e97486c600df4",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "06f55f0160eaf1f39b1c883f8c0cea6d0fae0450067355bc8f8a38d189654184",
+            "bindings": [
+              "portrait layer=0 resource=CGME21 asset=assets/art/april27/CGME21.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG035"
+        ]
+      },
+      {
+        "resource": "CGME23",
+        "sha256": "fad562685c48cc99afc86f859fafbb055749754ac30bb6decbeae76b990a7239",
+        "form": "transparent sprite",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "notes": "低垂视线、担忧眉嘴与叉腰保持，发饰完整。 已按对应原版修正上胸裁切，移除多余下半身及可见手指，保持原手臂方向；头身比例与脸部差分重新核对。",
+        "artwork_review": "checked",
+        "native_review": "checked",
+        "native_evidence": [
+          {
+            "node_id": "mei.07020500",
+            "path": "artifacts/april27/native-art/group-6/mei.07020500.png",
+            "sha256": "fa8fb070e74aba101c9876bf86361a02d18506c9e061f4b04ab14e979c7328f1",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "fad562685c48cc99afc86f859fafbb055749754ac30bb6decbeae76b990a7239",
+            "bindings": [
+              "portrait layer=0 resource=CGME23 asset=assets/art/april27/CGME23.png position=center"
+            ]
+          },
+          {
+            "node_id": "mei.07020500",
+            "path": "artifacts/april27/native-art/group-6/mei.07020500-art.png",
+            "sha256": "3cc5f3c86b5b4cc06eae04e4122019a9e2f1153403c5f54dee91fd5acbb555ab",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "fad562685c48cc99afc86f859fafbb055749754ac30bb6decbeae76b990a7239",
+            "bindings": [
+              "portrait layer=0 resource=CGME23 asset=assets/art/april27/CGME23.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG035",
+          "BG037",
+          "BG046A"
+        ]
+      },
+      {
+        "resource": "CGME23H",
+        "sha256": "ebfb8a9127cbaea7b7e54778016a07b82007fc9f9f09936f29d82d39504bd64c",
+        "form": "transparent sprite",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "notes": "担忧睁眼差分和前垂手臂保持。 已按对应原版修正上胸裁切，移除多余下半身及可见手指，保持原手臂方向；头身比例与脸部差分重新核对。",
+        "artwork_review": "checked",
+        "native_review": "checked",
+        "native_evidence": [
+          {
+            "node_id": "mei.07025250",
+            "path": "artifacts/april27/native-art/group-6/mei.07025250.png",
+            "sha256": "4991d856e2761ba75ff9fd7fa5796608589f6f4e52e1cd61f5e43681b3680cb6",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "ebfb8a9127cbaea7b7e54778016a07b82007fc9f9f09936f29d82d39504bd64c",
+            "bindings": [
+              "portrait layer=0 resource=CGME23H asset=assets/art/april27/CGME23H.png position=center"
+            ]
+          },
+          {
+            "node_id": "mei.07025250",
+            "path": "artifacts/april27/native-art/group-6/mei.07025250-art.png",
+            "sha256": "f7263587e91bd22d98950da826e30ab7af914203f282d4a0529e1d250b5a638e",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "ebfb8a9127cbaea7b7e54778016a07b82007fc9f9f09936f29d82d39504bd64c",
+            "bindings": [
+              "portrait layer=0 resource=CGME23H asset=assets/art/april27/CGME23H.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG033Y"
+        ]
+      },
+      {
+        "resource": "CGME24",
+        "sha256": "c05374059e4242495362a6bbdbb67f204379dd8619873625af5850e6bc0df527",
+        "form": "transparent sprite",
+        "characters": [
+          "Mei Sunohara"
+        ],
+        "notes": "闭眼及露齿紧咬喜剧表情保持，没有替换为普通笑口。 已按对应原版修正上胸裁切，移除多余下半身及可见手指，保持原手臂方向；头身比例与脸部差分重新核对。",
+        "artwork_review": "checked",
+        "native_review": "checked",
+        "native_evidence": [
+          {
+            "node_id": "nagisa-mei27.18157600",
+            "path": "artifacts/april27/native-art/group-6/nagisa-mei27.18157600.png",
+            "sha256": "627694bd81f805bc4810571722eb75c62ff1c26e84e470c3aa5aeab11749d7ac",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "c05374059e4242495362a6bbdbb67f204379dd8619873625af5850e6bc0df527",
+            "bindings": [
+              "portrait layer=0 resource=CGME24 asset=assets/art/april27/CGME24.png position=center"
+            ]
+          },
+          {
+            "node_id": "nagisa-mei27.18157600",
+            "path": "artifacts/april27/native-art/group-6/nagisa-mei27.18157600-art.png",
+            "sha256": "9c7691e86ac844a3f97df96b57776489025ecd3341966325e7b8249af7eaadcf",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "c05374059e4242495362a6bbdbb67f204379dd8619873625af5850e6bc0df527",
+            "bindings": [
+              "portrait layer=0 resource=CGME24 asset=assets/art/april27/CGME24.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG001"
+        ]
+      },
+      {
+        "resource": "CGNG12AZ",
+        "sha256": "d373b4991c9493950548e8160a86099cc98a5399e7d28db0725ea2563c2ccb4e",
+        "form": "transparent sprite",
+        "characters": [
+          "Nagisa Furukawa"
+        ],
+        "notes": "睁眼微闭小嘴与胸前交握双手保持；米色高领针织与深灰双肩带便服正确。",
+        "artwork_review": "checked",
+        "native_review": "checked",
+        "native_evidence": [
+          {
+            "node_id": "chapter14.fuko.04038630",
+            "path": "artifacts/april27/native-art/group-6/chapter14.fuko.04038630.png",
+            "sha256": "96e03c94d352081ae193ffbcd6846476f6a676fd0cd5b54b9ec2a727c41f9e08",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "d373b4991c9493950548e8160a86099cc98a5399e7d28db0725ea2563c2ccb4e",
+            "bindings": [
+              "portrait layer=0 resource=CGNG12AZ asset=assets/art/april27/CGNG12AZ.png position=center"
+            ]
+          },
+          {
+            "node_id": "chapter14.fuko.04038630",
+            "path": "artifacts/april27/native-art/group-6/chapter14.fuko.04038630-art.png",
+            "sha256": "a89728414b47d022650ef1ad0c534dd365dcde044d7085cae24088cfebb9dbf1",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "d373b4991c9493950548e8160a86099cc98a5399e7d28db0725ea2563c2ccb4e",
+            "bindings": [
+              "portrait layer=0 resource=CGNG12AZ asset=assets/art/april27/CGNG12AZ.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG002"
+        ]
+      },
+      {
+        "resource": "CGNG14AZ",
+        "sha256": "29df87c90b2d664e0e931c5e335eb4a126dd88152fa8b52c7da303811b5af5b2",
+        "form": "transparent sprite",
+        "characters": [
+          "Nagisa Furukawa"
+        ],
+        "notes": "惊讶睁眼、圆形微张小嘴与交握双手保持。",
+        "artwork_review": "checked",
+        "native_review": "checked",
+        "native_evidence": [
+          {
+            "node_id": "nagisa-mei27.18155910",
+            "path": "artifacts/april27/native-art/group-6/nagisa-mei27.18155910.png",
+            "sha256": "890e56fd408daa036b08f314a80ca20d232c2ad446db2dc69fc06f49fdd57e41",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "29df87c90b2d664e0e931c5e335eb4a126dd88152fa8b52c7da303811b5af5b2",
+            "bindings": [
+              "portrait layer=0 resource=CGNG14AZ asset=assets/art/april27/CGNG14AZ.png position=center"
+            ]
+          },
+          {
+            "node_id": "nagisa-mei27.18155910",
+            "path": "artifacts/april27/native-art/group-6/nagisa-mei27.18155910-art.png",
+            "sha256": "37cdd9b4af91e3818f827c13f4ab3d822ecc56511697019c287b8d8e5dc0f059",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "29df87c90b2d664e0e931c5e335eb4a126dd88152fa8b52c7da303811b5af5b2",
+            "bindings": [
+              "portrait layer=0 resource=CGNG14AZ asset=assets/art/april27/CGNG14AZ.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG007"
+        ]
+      },
+      {
+        "resource": "CGNG15AZ",
+        "sha256": "53f4f50ff4fca3da5dcd67eaf424b126f37d8260e83adc56664fde51701217d0",
+        "form": "transparent sprite",
+        "characters": [
+          "Nagisa Furukawa"
+        ],
+        "notes": "担忧眉、横向张口说话及交握双手保持。",
+        "artwork_review": "checked",
+        "native_review": "checked",
+        "native_evidence": [
+          {
+            "node_id": "nagisa-mei27.18155180",
+            "path": "artifacts/april27/native-art/group-6/nagisa-mei27.18155180.png",
+            "sha256": "61c00cc024d52a0afb9f46d6b1cbdfb0e6540084b169a641c64d835b1234beb6",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "53f4f50ff4fca3da5dcd67eaf424b126f37d8260e83adc56664fde51701217d0",
+            "bindings": [
+              "portrait layer=0 resource=CGNG15AZ asset=assets/art/april27/CGNG15AZ.png position=center"
+            ]
+          },
+          {
+            "node_id": "nagisa-mei27.18155180",
+            "path": "artifacts/april27/native-art/group-6/nagisa-mei27.18155180-art.png",
+            "sha256": "782236ceb1d3c3112e687b568ffe7e8c10b8e4101bcd151657f0fcb356659fa4",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "53f4f50ff4fca3da5dcd67eaf424b126f37d8260e83adc56664fde51701217d0",
+            "bindings": [
+              "portrait layer=0 resource=CGNG15AZ asset=assets/art/april27/CGNG15AZ.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG007"
+        ]
+      },
+      {
+        "resource": "CGNG17AY",
+        "sha256": "b27acc754d9d08ea6a19a723aa059ee139aaa569af819a00fff7f57aba29e9f0",
+        "form": "transparent sprite",
+        "characters": [
+          "Nagisa Furukawa"
+        ],
+        "notes": "担忧睁眼、圆口与两侧独立握拳／抓肩带的手势保持，未替换成交握双手。",
+        "artwork_review": "checked",
+        "native_review": "checked",
+        "native_evidence": [
+          {
+            "node_id": "chapter14.nagisa.18064890",
+            "path": "artifacts/april27/native-art/group-6/chapter14.nagisa.18064890.png",
+            "sha256": "4fc8ea16698b378dadd85fcf5025f148da5760e75e4b1b89f4f60ce510242223",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "b27acc754d9d08ea6a19a723aa059ee139aaa569af819a00fff7f57aba29e9f0",
+            "bindings": [
+              "portrait layer=0 resource=CGNG17AY asset=assets/art/april27/CGNG17AY.png position=center"
+            ]
+          },
+          {
+            "node_id": "chapter14.nagisa.18064890",
+            "path": "artifacts/april27/native-art/group-6/chapter14.nagisa.18064890-art.png",
+            "sha256": "f5059ae8afe744ce61d0fe74b06ab9406f520b3a4742fbcfcea24801e15a0990",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "b27acc754d9d08ea6a19a723aa059ee139aaa569af819a00fff7f57aba29e9f0",
+            "bindings": [
+              "portrait layer=0 resource=CGNG17AY asset=assets/art/april27/CGNG17AY.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG007"
+        ]
+      },
+      {
+        "resource": "CGNG17AZ",
+        "sha256": "e3d9fced18305f5f35ca90972219cd396acc95f2c9563770619d24cbacb0b35c",
+        "form": "transparent sprite",
+        "characters": [
+          "Nagisa Furukawa"
+        ],
+        "notes": "担忧睁眼、圆口与胸前交握双手保持。",
+        "artwork_review": "checked",
+        "native_review": "checked",
+        "native_evidence": [
+          {
+            "node_id": "chapter14.fuko.04039790",
+            "path": "artifacts/april27/native-art/group-6/chapter14.fuko.04039790.png",
+            "sha256": "4227f490bde33d3deba9d6bd983bddaba0afc52b0b6043cea996bbc46bd671b9",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "e3d9fced18305f5f35ca90972219cd396acc95f2c9563770619d24cbacb0b35c",
+            "bindings": [
+              "portrait layer=0 resource=CGNG17AZ asset=assets/art/april27/CGNG17AZ.png position=center"
+            ]
+          },
+          {
+            "node_id": "chapter14.fuko.04039790",
+            "path": "artifacts/april27/native-art/group-6/chapter14.fuko.04039790-art.png",
+            "sha256": "582504bcee90b387efd29015a8bb6829e19378efb83887d541669c4a0660a958",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "e3d9fced18305f5f35ca90972219cd396acc95f2c9563770619d24cbacb0b35c",
+            "bindings": [
+              "portrait layer=0 resource=CGNG17AZ asset=assets/art/april27/CGNG17AZ.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG002",
+          "BG007"
+        ]
+      },
+      {
+        "resource": "CGNG22A",
+        "sha256": "e796c9eef628f91d840c3836b8fc19fd6d5659ce59afe87ab1b37308e15c477c",
+        "form": "transparent sprite",
+        "characters": [
+          "Nagisa Furukawa"
+        ],
+        "notes": "闭眼微笑、轻微头倾与垂臂保持。",
+        "artwork_review": "checked",
+        "native_review": "checked",
+        "native_evidence": [
+          {
+            "node_id": "chapter14.nagisa.18064180",
+            "path": "artifacts/april27/native-art/group-6/chapter14.nagisa.18064180.png",
+            "sha256": "07da253841567d75a717fee4ff38d4244f080e58cdca87085198308d8d34fae8",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "e796c9eef628f91d840c3836b8fc19fd6d5659ce59afe87ab1b37308e15c477c",
+            "bindings": [
+              "portrait layer=0 resource=CGNG22A asset=assets/art/april27/CGNG22A.png position=center"
+            ]
+          },
+          {
+            "node_id": "chapter14.nagisa.18064180",
+            "path": "artifacts/april27/native-art/group-6/chapter14.nagisa.18064180-art.png",
+            "sha256": "60951d96b4028f1dcdfad10d70cbe0b986cf7007ccd483c8aba4aaa0988a32bf",
+            "binary_sha256": "8e3c1e909a0c8b65759b55737664d9fba3d9ff3aef1bcca49566bd0ec715e65e",
+            "asset_sha256": "e796c9eef628f91d840c3836b8fc19fd6d5659ce59afe87ab1b37308e15c477c",
+            "bindings": [
+              "portrait layer=0 resource=CGNG22A asset=assets/art/april27/CGNG22A.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG007"
+        ]
+      },
+      {
+        "resource": "CGSN15H",
+        "sha256": "ef55ba201752102413c4445f07e2a36b238834cff8ffbda93ed2ae412c774cbd",
+        "form": "transparent sprite",
+        "characters": [
+          "Sanae Furukawa"
+        ],
+        "notes": "保留原版服装、紫色蝴蝶结、头倾与手势；已移除额外项链。原有眼睛、嘴形与手势保持。",
+        "artwork_review": "checked",
+        "native_review": "checked",
+        "native_evidence": [
+          {
+            "node_id": "mei.07021940",
+            "path": "artifacts/april27/native-sanae-final/group-6/mei.07021940.png",
+            "sha256": "0629635a59d6f9c1dfa77f16b2aff394a3435e098b2fee4616633a6b241d4fdf",
+            "binary_sha256": "d8e8563943b96e60ca7f44aa4d73052b118ba3c6f8865ad7ca3df95fe7c518a4",
+            "asset_sha256": "ef55ba201752102413c4445f07e2a36b238834cff8ffbda93ed2ae412c774cbd",
+            "bindings": [
+              "portrait layer=0 resource=CGSN15H asset=assets/art/april27/CGSN15H.png position=center"
+            ]
+          },
+          {
+            "node_id": "mei.07021940",
+            "path": "artifacts/april27/native-sanae-final/group-6/mei.07021940-art.png",
+            "sha256": "9c4cc7e37db03e39b892762d4ab8415bcc5109b09516a7a020a47b6f08973c39",
+            "binary_sha256": "d8e8563943b96e60ca7f44aa4d73052b118ba3c6f8865ad7ca3df95fe7c518a4",
+            "asset_sha256": "ef55ba201752102413c4445f07e2a36b238834cff8ffbda93ed2ae412c774cbd",
+            "bindings": [
+              "portrait layer=0 resource=CGSN15H asset=assets/art/april27/CGSN15H.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG033",
+          "BG037N"
+        ]
+      },
+      {
+        "resource": "CGSN16",
+        "sha256": "68d74d2579cc7e8b44d473190de81ab19c9a5629ff36a4e64be46defd8e2414a",
+        "form": "transparent sprite",
+        "characters": [
+          "Sanae Furukawa"
+        ],
+        "notes": "保留原版服装、紫色蝴蝶结、头倾与手势；已移除额外项链。原有眼睛、嘴形与手势保持。",
+        "artwork_review": "checked",
+        "native_review": "checked",
+        "native_evidence": [
+          {
+            "node_id": "mei.07023040",
+            "path": "artifacts/april27/native-sanae-final/group-6/mei.07023040.png",
+            "sha256": "de619445ef31a24f3f44ece8c0d152238eef76364cbe4eb888be404a0e562ed7",
+            "binary_sha256": "d8e8563943b96e60ca7f44aa4d73052b118ba3c6f8865ad7ca3df95fe7c518a4",
+            "asset_sha256": "68d74d2579cc7e8b44d473190de81ab19c9a5629ff36a4e64be46defd8e2414a",
+            "bindings": [
+              "portrait layer=0 resource=CGSN16 asset=assets/art/april27/CGSN16.png position=center"
+            ]
+          },
+          {
+            "node_id": "mei.07023040",
+            "path": "artifacts/april27/native-sanae-final/group-6/mei.07023040-art.png",
+            "sha256": "7314df3712e2bdc08b3cb83ee79364eeaaeea9f93f56e1a1b56aaa32f82f249e",
+            "binary_sha256": "d8e8563943b96e60ca7f44aa4d73052b118ba3c6f8865ad7ca3df95fe7c518a4",
+            "asset_sha256": "68d74d2579cc7e8b44d473190de81ab19c9a5629ff36a4e64be46defd8e2414a",
+            "bindings": [
+              "portrait layer=0 resource=CGSN16 asset=assets/art/april27/CGSN16.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG046A"
+        ]
+      },
+      {
+        "resource": "CGSN19",
+        "sha256": "be29b2f1c35424d39ba6854047206428524a3780cac2294bd0a612b294410675",
+        "form": "transparent sprite",
+        "characters": [
+          "Sanae Furukawa"
+        ],
+        "notes": "保留原版服装、紫色蝴蝶结、头倾与手势；已移除额外项链。恢复睁大圆眼、小圆口的疑问／惊讶表情。",
+        "artwork_review": "checked",
+        "native_review": "checked",
+        "native_evidence": [
+          {
+            "node_id": "mei.07025640",
+            "path": "artifacts/april27/native-sanae-final/group-6/mei.07025640.png",
+            "sha256": "137a8c321a9ec2af022f8b172f16a455df5e6b98942c64d1a58d36fa6c111429",
+            "binary_sha256": "d8e8563943b96e60ca7f44aa4d73052b118ba3c6f8865ad7ca3df95fe7c518a4",
+            "asset_sha256": "be29b2f1c35424d39ba6854047206428524a3780cac2294bd0a612b294410675",
+            "bindings": [
+              "portrait layer=0 resource=CGSN19 asset=assets/art/april27/CGSN19.png position=center"
+            ]
+          },
+          {
+            "node_id": "mei.07025640",
+            "path": "artifacts/april27/native-sanae-final/group-6/mei.07025640-art.png",
+            "sha256": "bb08e67d848707a4c10ffaa992cfaedcd64d33d58d22211ecca162b8b060e12e",
+            "binary_sha256": "d8e8563943b96e60ca7f44aa4d73052b118ba3c6f8865ad7ca3df95fe7c518a4",
+            "asset_sha256": "be29b2f1c35424d39ba6854047206428524a3780cac2294bd0a612b294410675",
+            "bindings": [
+              "portrait layer=0 resource=CGSN19 asset=assets/art/april27/CGSN19.png position=center"
+            ]
+          }
+        ],
+        "story_backgrounds": [
+          "BG033Y"
+        ]
+      }
+    ],
+    "lighting_review": "在真实剧情背景逐张核对新增资源；通用图以柔和中性光照接入，既有未变组合沿用原记录。",
+    "followup": "原生对照发现CGSN19误画成低落闭嘴，三张早苗新图额外带项链；仅修正这三图并在最终构建补查，其他画面复用初版记录。"
+  },
+  "build": {
+    "binary": "target/release/clannad-remake",
+    "binary_sha256": "d8e8563943b96e60ca7f44aa4d73052b118ba3c6f8865ad7ca3df95fe7c518a4",
+    "story_sha256": "15d6b5133abe6777ff6ff6cadf4012b6b232a397cd170c748dbbc3d43258b62a",
+    "score_sha256": "6ca7c2cb7d3c3809a2fbb8ae3de5d9b3b6fd3adc150e6399d490bcd8aed230dc"
+  },
+  "counts_are_cumulative_across_batches": true,
+  "limitations": [
+    "原生16:9适配，不宣称与原引擎逐像素或音频设备端逐帧一致。",
+    "本轮原生验证平台为Linux X11，未进行Windows/macOS验证。",
+    "未生成新的压缩发行包。"
+  ],
+  "evidence": "artifacts/april27/"
+}

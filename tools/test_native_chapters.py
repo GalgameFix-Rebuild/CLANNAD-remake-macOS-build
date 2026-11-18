@@ -23,7 +23,7 @@ class NativeExplorerTests(unittest.TestCase):
         self.assertEqual(actual['menu_links'],{('owner',12,4)})
 
     def compare(self,steps,fixtures):
-        expected=explore_python(steps,fixtures)
+        expected=explore_python(steps,fixtures,conditional=True)
         actual=explore_native(steps,fixtures)
         self.assertEqual(actual,expected)
 
@@ -42,7 +42,7 @@ class NativeExplorerTests(unittest.TestCase):
         expected=explore_python(steps,fixtures);actual=explore(steps,fixtures)
         for field in ['routes','dated_routes','states','edges','choices_at','choice_targets','message_links','menu_links','menu_entries','terminal_messages']:
             self.assertEqual(actual[field],expected[field],field)
-        self.assertEqual(actual['batches'],2)
+        self.assertEqual(actual['batches'],4)
         self.assertEqual(list(actual['routes']),sorted(actual['routes']))
         self.assertIn('19:shared',actual['dated_routes'])
         self.compare(steps,[dict(a=i) for i in [-2**31,-140,-1,0,1,2,255,256,2**31-1]])
@@ -88,5 +88,65 @@ class NativeExplorerTests(unittest.TestCase):
         ]
         for i,s in enumerate(steps):s['source']=dict(file='fixture.ss',line=i+1)
         self.compare(steps,[{}])
+
+    def test_native_immutable_selectors_preserve_all_observations_and_reduce_states(self):
+        selector='@２０日ことみルート確定'
+        steps=[
+            dict(kind='message',node_id='start'),
+            dict(kind='choice',variable=selector,options=[dict(text='left',text_id=11),dict(text='right',text_id=12)]),
+            dict(kind='message',node_id='profile'),
+            dict(kind='choice',variable='a',options=[dict(text='zero',text_id=21),dict(text='one',text_id=22)]),
+            dict(kind='message',node_id='joined'),
+            dict(kind='branch',left=dict(variable=selector),op='==',right=dict(literal=0),false_target=8),
+            dict(kind='message',node_id='left'),dict(kind='goto',target=12),
+            dict(kind='branch',left=dict(variable='a'),op='==',right=dict(literal=0),false_target=11),
+            dict(kind='message',node_id='right0'),dict(kind='goto',target=12),
+            dict(kind='message',node_id='right1'),
+        ]
+        for i,s in enumerate(steps):s['source']=dict(file='fixture.ss',line=i+1)
+        self.compare(steps,[{}])
+        actual=explore_native(steps,[{}]);baseline=explore_python(steps,[{}])
+        for field in ['routes','dated_routes','states','edges','choices_at','choice_targets','message_links','menu_links','menu_entries','terminal_messages']:
+            self.assertEqual(actual[field],baseline[field],field)
+        self.assertLess(actual['explored_states'],baseline['explored_states'])
+        self.assertGreater(actual['conditional_liveness_tables'],0)
+
+    def test_future_selector_writes_and_non_boolean_values_keep_all_paths(self):
+        selector='@風子と知り合った'
+        steps=[
+            dict(kind='call',target=5),
+            dict(kind='branch',left=dict(variable=selector),op='==',right=dict(literal=2),false_target=4),
+            dict(kind='message',node_id='two'),dict(kind='goto',target=7),
+            dict(kind='message',node_id='other'),
+            dict(kind='assign',variable=selector,value=dict(variable=selector,offset=1)),dict(kind='return'),
+        ]
+        for i,s in enumerate(steps):s['source']=dict(file='fixture.ss',line=i+1)
+        fixtures=[{selector:n} for n in [-3,0,1,2]]
+        actual=explore_native(steps,fixtures);baseline=explore_python(steps,fixtures)
+        for field in ['routes','dated_routes','states','edges','choices_at','choice_targets','message_links','menu_links','menu_entries','terminal_messages']:
+            self.assertEqual(actual[field],baseline[field],field)
+
+    def test_combined_native_selectors_match_both_reference_models_on_random_graphs(self):
+        selectors=['@２０日ことみルート確定','@風子と知り合った']
+        for seed in range(12):
+            rng=random.Random(100+seed);steps=[dict(kind='message',node_id='start')]
+            for i in range(1,30):
+                kind=rng.choice(['message','assign','branch','choice','scene','music'])
+                variable=rng.choice(selectors+['a','b'])
+                if kind=='message':s=dict(kind=kind,node_id=f'm{i}')
+                elif kind=='assign':s=dict(kind=kind,variable=variable,value=dict(literal=rng.randrange(2)))
+                elif kind=='branch':s=dict(kind=kind,left=dict(variable=variable),op=rng.choice(['==','!=','>=','<=']),right=dict(literal=rng.randrange(2)),false_target=rng.randrange(i+1,31))
+                elif kind=='choice':s=dict(kind=kind,variable=variable,options=[dict(text=str(n),text_id=200000+seed*1000+i*10+n) for n in range(2)])
+                elif kind=='scene':s=dict(kind=kind,resource=rng.choice(['CURRENT','BG011','KURO']),portraits=rng.choice([[],['CGFU10']]),update_background=bool(rng.randrange(2)))
+                else:s=dict(kind=kind,resource=rng.choice(['BGM01','BGM26A']))
+                steps.append(s)
+            steps.append(dict(kind='message',node_id='last'))
+            for i,s in enumerate(steps):s['source']=dict(file='fixture.ss',line=i+1)
+            fixtures=[{},dict(zip(selectors,[1,0])),dict(zip(selectors,[0,1])),dict(zip(selectors,[1,1]))]
+            with self.subTest(seed=seed):
+                self.compare(steps,fixtures)
+                actual=explore_native(steps,fixtures);baseline=explore_python(steps,fixtures)
+                for field in ['routes','dated_routes','states','edges','choices_at','choice_targets','message_links','menu_links','menu_entries','terminal_messages']:
+                    self.assertEqual(actual[field],baseline[field],field)
 
 if __name__=='__main__':unittest.main()

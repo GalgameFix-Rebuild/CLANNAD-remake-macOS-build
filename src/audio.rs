@@ -3,8 +3,9 @@ use std::io::Cursor;
 mod music;
 mod settings;
 use music::MusicSource;
-use settings::voice_actor;
-pub use settings::{AudioBus, AudioSettings, VOICE_CHARACTERS, voice_preview_id};
+pub use settings::{
+    AudioBus, AudioSettings, VOICE_CHARACTERS, actor_group, voice_actor, voice_preview_id,
+};
 include!(concat!(env!("OUT_DIR"), "/voice_assets.rs"));
 
 struct EffectTrack {
@@ -824,6 +825,31 @@ mod tests {
         assert_eq!(audio.music_output_gain(), 0.1);
     }
     #[test]
+    fn april27_added_voice_clips_decode_to_audio_samples() {
+        let score: serde_json::Value =
+            serde_json::from_str(include_str!("../assets/direction/opening.json")).unwrap();
+        let clips: std::collections::HashSet<_> = score["steps"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|s| {
+                let file = s["source"]["file"].as_str().unwrap();
+                s["kind"] == "voice"
+                    && (["seen1427.ss", "seen4427.ss", "seen6427.ss", "seen6727.ss"]
+                        .contains(&file)
+                        || (file == "seen7400.ss" && s["source"]["line"].as_u64().unwrap() >= 5488))
+            })
+            .map(|s| s["clip_id"].as_str().unwrap())
+            .collect();
+        assert_eq!(clips.len(), 1135);
+        for id in clips {
+            let bytes = voice_bytes(id).expect("required April 27 original voice");
+            let mut decoder = Decoder::try_from(Cursor::new(bytes)).unwrap();
+            assert!(decoder.next().is_some(), "empty voice {id}");
+        }
+    }
+
+    #[test]
     fn every_retained_voice_clip_decodes_to_audio_samples() {
         let story =
             clannad_remake::story::Engine::parse(include_str!("../assets/story/opening.json"))
@@ -846,7 +872,7 @@ mod tests {
                 .filter(|s| s["kind"] == "voice")
                 .map(|s| s["clip_id"].as_str().unwrap()),
         );
-        assert_eq!(clips.len(), 15014);
+        assert_eq!(clips.len(), 16149);
         for id in clips {
             let data = voice_bytes(id).expect("required original voice asset");
             let mut decoder = Decoder::try_from(Cursor::new(data)).unwrap();

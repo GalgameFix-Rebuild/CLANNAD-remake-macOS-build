@@ -25,7 +25,7 @@ class ChapterCompilerTests(unittest.TestCase):
                 row=self.compiler.rows[s].get(ident)
                 self.assertEqual(part['text'],row['chinese'] if row else self.compiler.translations[ident])
         self.assertCountEqual(actual,expected)
-        self.assertEqual(len(self.story['nodes']),35307)
+        self.assertEqual(len(self.story['nodes']),37432)
         self.assertEqual(len(self.score['coverage']['excluded_source_messages']),95)
 
     def test_prefix_direction_and_dialogue_remain_reviewed(self):
@@ -54,7 +54,7 @@ class ChapterCompilerTests(unittest.TestCase):
         self.assertEqual(self.story,json.loads((BASE/'assets/story/opening.json').read_text()))
         self.assertEqual(self.score,json.loads((BASE/'assets/direction/opening.json').read_text()))
         from pathlib import Path
-        assets={p.stem for d in ['chapter-one','chapter-two','april16-18','april19-21','april22','april23-25','april26'] for p in (BASE/'assets/art'/d).glob('*.png')}
+        assets={p.stem for d in ['chapter-one','chapter-two','april16-18','april19-21','april22','april23-25','april26','april27'] for p in (BASE/'assets/art'/d).glob('*.png')}
         import re
         declared=re.search(r'const SCENE_RESOURCES:.*?= &\[(.*?)\];',(BASE/'src/direction.rs').read_text(),re.S)[1]
         builtins=set(re.findall(r'"([^"]+)"',declared))|{'CURRENT'}
@@ -81,8 +81,8 @@ class ChapterCompilerTests(unittest.TestCase):
         self.assertIn('savepoint',inc[index][1])
         self.assertEqual(inc[index+1][1],'$calendar')
         starts=[i for i,s in enumerate(self.score['steps']) if s['kind']=='calendar_start']
-        self.assertEqual(len(starts),26)
-        self.assertEqual({self.score['steps'][i]['id'] for i in starts},{f'04{day}' for day in range(14,27)})
+        self.assertEqual(len(starts),31)
+        self.assertEqual({self.score['steps'][i]['id'] for i in starts},{f'04{day}' for day in range(14,28)})
         for i in starts:
             ident=self.score['steps'][i]['id']
             block=self.score['steps'][i:i+7]
@@ -113,7 +113,7 @@ class ChapterCompilerTests(unittest.TestCase):
             for i,step in enumerate(old['steps'],1):
                 cursor=revision['cursors'][i]
                 self.assertEqual(self.score['steps'][cursor-1]['source'],step['source'])
-        self.assertEqual(len(self.score['compatible_revisions']),10)
+        self.assertEqual(len(self.score['compatible_revisions']),11)
 
     def test_shared_kotomi_calls_and_early_tomoyo_returns_are_real_control_flow(self):
         steps=self.score['steps']
@@ -130,7 +130,7 @@ class ChapterCompilerTests(unittest.TestCase):
 
     def test_new_shared_routes_keep_source_day_boundaries_and_rain_commands(self):
         steps=self.score['steps']
-        for script,last in [('seen6900',735),('seen7100',1595),('seen7500',4385),('seen7600',2146),('seen7400',5487)]:
+        for script,last in [('seen6900',735),('seen7100',1595),('seen7500',4385),('seen7600',2146),('seen7400',8116)]:
             self.assertLessEqual(max(s['source']['line'] for s in steps if s['source']['file']==script+'.ss'),last)
         self.assertTrue(any(s.get('next_scene')=='seen7500:bounded-end' and s['target']==len(steps) for s in steps))
         self.assertEqual(sum(s['kind']=='ambient' and s['resource']=='AME' for s in steps),5)

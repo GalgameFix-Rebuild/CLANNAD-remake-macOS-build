@@ -142,9 +142,15 @@ fn reach_misae_april22(d: &mut Director) {
             return;
         }
         match d.gate.clone() {
-            Gate::Message => { d.advance(); }
-            Gate::Time { until_ms, .. } => { d.tick(until_ms - d.now_ms); }
-            Gate::Ready => { d.pump(); }
+            Gate::Message => {
+                d.advance();
+            }
+            Gate::Time { until_ms, .. } => {
+                d.tick(until_ms - d.now_ms);
+            }
+            Gate::Ready => {
+                d.pump();
+            }
             gate => panic!("Misae continuation took another route: {gate:?}"),
         }
     }
@@ -155,14 +161,17 @@ fn reach_misae_april22(d: &mut Director) {
 fn released_misae_end_and_transition_saves_continue_without_resetting_live_state() {
     let mut old = Director::parse(include_str!(
         "../../assets/direction/opening-april25-before-misae-v5.json"
-    )).unwrap();
+    ))
+    .unwrap();
     old.seek("misae.10006200").unwrap();
     old.state.flags.insert("preserved-player-state".into(), 93);
     old.advance();
     assert!(matches!(old.gate, Gate::Time { .. }));
     let transition = old.snapshot();
     let mut current = Director::embedded().unwrap();
-    current.restore(transition.clone(), "misae.10006200").unwrap();
+    current
+        .restore(transition.clone(), "misae.10006200")
+        .unwrap();
     assert_eq!(current.state, transition.state);
     assert_eq!(current.gate, transition.gate);
     assert_eq!(current.now_ms, transition.now_ms);
@@ -191,7 +200,9 @@ fn released_misae_end_and_transition_saves_continue_without_resetting_live_state
     old.seek_on_day("sunohara-ending.06001960", 23).unwrap();
     finish_with_choices(&mut old, &mut std::iter::empty());
     let short_end = old.snapshot();
-    current.restore(short_end.clone(), "sunohara-ending.06001960").unwrap();
+    current
+        .restore(short_end.clone(), "sunohara-ending.06001960")
+        .unwrap();
     assert_eq!(current.gate, Gate::Finished);
     assert_eq!(current.state, short_end.state);
     assert_eq!(current.now_ms, short_end.now_ms);
@@ -748,4 +759,138 @@ fn sunohara_tremble_levels_loop_the_original_gan_and_round_trip_their_clocks() {
             assert_eq!(d.snapshot(), saved);
         }
     }
+}
+
+#[test]
+fn april27_continuations_restore_the_five_affected_april26_saves() {
+    let old_base = Director::parse(include_str!(
+        "../../assets/direction/opening-april26-complete-v5.json"
+    ))
+    .unwrap();
+    let current_base = Director::embedded().unwrap();
+    let mut resumed = 0;
+    for id in &old_base.score.terminal_messages {
+        if current_base.score.terminal_messages.contains(id) {
+            continue;
+        }
+        let mut old = old_base.clone();
+        old.seek(id).unwrap();
+        old.state.flags.insert("preserved-april26-save".into(), 827);
+        finish_with_choices(&mut old, &mut std::iter::empty());
+        let saved = old.snapshot();
+        let mut current = current_base.clone();
+        current.restore(saved.clone(), id).unwrap();
+        assert_eq!(current.now_ms, saved.now_ms, "{id}");
+        assert_eq!(current.state.flags, saved.state.flags, "{id}");
+        assert_eq!(current.state.music, saved.state.music, "{id}");
+        resumed += 1;
+        for _ in 0..100 {
+            if current.state.message.as_deref() != Some(id.as_str()) {
+                break;
+            }
+            match current.gate.clone() {
+                Gate::Ready => {
+                    current.pump();
+                }
+                Gate::Time { until_ms, .. } => {
+                    current.tick(until_ms - current.now_ms);
+                }
+                Gate::Message => {
+                    current.advance();
+                }
+                gate => panic!("April 27 continuation ended early: {id}: {gate:?}"),
+            }
+        }
+        let next = current.state.message.clone().unwrap();
+        let expected = if id.starts_with("chapter13.kotomi.") {
+            "chapter14.kotomi."
+        } else if id.starts_with("chapter13.fuko.") {
+            "chapter14.fuko."
+        } else if id.starts_with("nagisa-mei.") {
+            "nagisa-mei27."
+        } else if id.starts_with("mei.") {
+            "mei.07018670"
+        } else {
+            "chapter14.nagisa."
+        };
+        assert!(
+            next.starts_with(expected),
+            "{id}: expected {expected}, got {next}"
+        );
+        assert_eq!(current.state.date, "4月27日 · 第十四章");
+        assert_eq!(current.state.flags.get("@日付日"), Some(&27));
+        assert_eq!(current.state.flags.get("@日付曜日"), Some(&0));
+        assert_eq!(
+            current.state.flags.get("preserved-april26-save"),
+            Some(&827)
+        );
+        let round_trip = current.snapshot();
+        current.restore(round_trip.clone(), &next).unwrap();
+        assert_eq!(current.snapshot(), round_trip);
+    }
+    assert_eq!(resumed, 5);
+}
+
+#[test]
+fn april27_witness_paths_cover_every_added_message_and_restore_new_choices() {
+    use std::collections::{BTreeMap, HashSet};
+    let base = Director::embedded().unwrap();
+    let mut paths = BTreeMap::new();
+    let catalogue: serde_json::Value =
+        serde_json::from_str(include_str!("../../assets/direction/opening.json")).unwrap();
+    let needed: HashSet<_> = catalogue["review_routes"]
+        .as_object()
+        .unwrap()
+        .iter()
+        .filter(|(_, route)| route["day"] == 27)
+        .map(|(id, _)| id.clone())
+        .collect();
+    assert_eq!(needed.len(), 2125);
+    for (id, route) in &base.score.review_routes {
+        if !needed.contains(id) {
+            continue;
+        }
+        let mut flags: Vec<_> = route
+            .initial_flags
+            .iter()
+            .map(|(k, v)| (k.clone(), *v))
+            .collect();
+        flags.sort();
+        paths.insert((flags, route.choices.clone()), route.clone());
+    }
+    let mut seen = HashSet::new();
+    for route in paths.values() {
+        let mut d = base.clone();
+        d.state.flags = route.initial_flags.clone();
+        let mut choices = route.choices.iter().copied();
+        let mut cues = d.pump();
+        for _ in 0..40000 {
+            for cue in cues {
+                if let Cue::Message(id) = cue {
+                    if needed.contains(&id) {
+                        assert_eq!(d.state.flags.get("@日付日"), Some(&27));
+                        seen.insert(id);
+                    }
+                }
+            }
+            cues = match d.gate {
+                Gate::Message => d.advance(),
+                Gate::Time { until_ms, .. } => d.tick(until_ms - d.now_ms),
+                Gate::Choice => {
+                    if d.state.flags.get("@日付日") == Some(&27) {
+                        let saved = d.snapshot();
+                        let id = d.state.message.clone().unwrap();
+                        d.restore(saved.clone(), &id).unwrap();
+                        assert_eq!(d.snapshot(), saved);
+                    }
+                    d.choose(choices.next().unwrap_or(0)).unwrap()
+                }
+                Gate::Ready => d.pump(),
+                Gate::Finished => break,
+            };
+        }
+        assert_eq!(d.gate, Gate::Finished);
+        assert_eq!(d.state.flags.get("@日付日"), Some(&27));
+    }
+    assert_eq!(seen, needed);
 }

@@ -10,8 +10,10 @@ use clannad_remake::{
     story::{Engine, OPENING_SHOTS, Scene},
 };
 use std::{path::PathBuf, time::Instant};
+mod archive;
 mod calendar;
 mod choices;
+mod confirm;
 mod continuation;
 mod diagnostics;
 mod fonts;
@@ -57,6 +59,8 @@ pub enum Action {
     Back,
     Save(usize),
     Load(usize),
+    ArchivePage(usize),
+    PickArchive(usize),
     Auto,
     Replay,
     SelectFont(FontTarget, String),
@@ -122,6 +126,7 @@ pub struct Ui {
     line_completed_ms: Option<u64>,
     history_offset: usize,
     save_dir: PathBuf,
+    archive: archive::Archive,
     toast: Option<(String, Instant)>,
     pub director: Director,
     animations: AnimationBank,
@@ -133,6 +138,7 @@ pub struct Ui {
     title: title::TitleState,
     menu: menu::MenuState,
     choices: choices::ChoiceState,
+    confirmation: confirm::State,
     navigation: Vec<View>,
     review_mode: bool,
     review_group: usize,
@@ -205,7 +211,9 @@ impl Ui {
                 .map(|n| n.id.clone())
                 .collect::<Vec<_>>(),
         )?;
+        let archive = archive::Archive::new(&engine)?;
         Ok(Self {
+            archive,
             engine,
             audio,
             view: View::Title,
@@ -233,6 +241,7 @@ impl Ui {
             title: title::TitleState::default(),
             menu: menu::MenuState::default(),
             choices: choices::ChoiceState::default(),
+            confirmation: confirm::State::default(),
             navigation: Vec::new(),
             review_mode: false,
             review_group: 0,
@@ -385,11 +394,16 @@ impl Ui {
         snapshot.direction_history = self.direction_history.clone();
         snapshot.direction_pending = self.departure.clone();
         match persistence::write_snapshot(&self.slot(slot), &snapshot) {
-            Ok(()) => self.notify(if slot == 0 {
-                "快速存档已保存"
-            } else {
-                "存档已保存"
-            }),
+            Ok(()) => {
+                if slot == 0 {
+                    self.notify("快速存档已保存");
+                } else {
+                    if self.view == View::Save {
+                        self.update_archive_slot(slot);
+                    }
+                    self.notify(format!("已保存到存档 {slot:02}"));
+                }
+            }
             Err(error) => self.notify(format!("保存失败：{error}")),
         }
     }
@@ -475,6 +489,15 @@ impl Ui {
         let before = self.view;
         let signal = self.perform_inner(action);
         if before != self.view {
+            if matches!(
+                before,
+                View::Save | View::Load | View::TitleConfirm | View::QuitConfirm
+            ) || matches!(
+                self.view,
+                View::Save | View::Load | View::TitleConfirm | View::QuitConfirm
+            ) {
+                self.buttons.clear();
+            }
             self.menu_view_changed();
         }
         signal
@@ -695,6 +718,8 @@ impl Ui {
                     self.audio.pause();
                 }
             }
+            Action::ArchivePage(page) => self.set_archive_page(page),
+            Action::PickArchive(slot) => self.pick_archive(slot),
             Action::Save(slot) => self.save(slot),
             Action::Load(slot) => self.load(slot),
             Action::Auto => {
@@ -819,8 +844,8 @@ impl Ui {
             Action::RequestReset(scope) => {
                 self.finish_slider();
                 self.audio.stop_preview();
-                self.panel.reset = Some(scope);
-                self.panel.focus = Some(settings_input::CANCEL_RECT);
+                self.buttons.clear();
+                self.open_reset_confirmation(scope);
             }
             Action::CancelReset => {
                 self.panel.reset = None;
@@ -1034,6 +1059,8 @@ impl Ui {
             },
             if !enabled {
                 [137, 146, 143, 220]
+            } else if matches!(self.view, View::Save | View::Load) {
+                self.menu.palette.ink
             } else if hover {
                 ROSE
             } else {
@@ -1170,6 +1197,7 @@ impl Ui {
         if self.title_background() {
             self.draw_title_background(&mut f);
         } else {
+            let hide_portraits = self.confirmation_replaces_stage_portraits();
             let transition = self.director.state.transition.as_ref();
             if let Some(transition) = transition.filter(|t| t.progress(self.director.now_ms) < 1.) {
                 let fade = transition.progress(self.director.now_ms);
@@ -1177,7 +1205,11 @@ impl Ui {
                 stage::draw(
                     &mut f,
                     &transition.from,
-                    &transition.from_portraits,
+                    if hide_portraits {
+                        &[]
+                    } else {
+                        &transition.from_portraits
+                    },
                     1.,
                     stage::Effects {
                         filter: &transition.from_filter,
@@ -1206,7 +1238,11 @@ impl Ui {
                 stage::draw(
                     &mut f,
                     &transition.to,
-                    &transition.to_portraits,
+                    if hide_portraits {
+                        &[]
+                    } else {
+                        &transition.to_portraits
+                    },
                     fade,
                     stage::Effects {
                         filter: &transition.to_filter,
@@ -1222,13 +1258,21 @@ impl Ui {
                 stage::draw(
                     &mut f,
                     &self.director.state.resource,
-                    &self.director.state.portraits,
+                    if hide_portraits {
+                        &[]
+                    } else {
+                        &self.director.state.portraits
+                    },
                     1.,
                     stage::Effects {
                         filter: &self.director.state.filter_mode,
                         tone: *self.director.state.flags.get("@キャラ色").unwrap_or(&0),
                         motion: self.director.state.portrait_motion.as_ref(),
-                        change: self.director.state.portrait_change.as_ref(),
+                        change: if hide_portraits {
+                            None
+                        } else {
+                            self.director.state.portrait_change.as_ref()
+                        },
                         now: self.director.now_ms,
                         animations: &self.animations,
                         botan: self.director.state.effects.botan.as_ref(),
@@ -1407,20 +1451,20 @@ impl Ui {
                 }
             } else if self.view == View::Pause {
                 self.pause_menu(&mut f);
+            } else if matches!(self.view, View::Save | View::Load) {
+                self.draw_archive(&mut f);
+            } else if matches!(self.view, View::QuitConfirm | View::TitleConfirm) {
+                self.draw_navigation_confirmation(&mut f);
             } else if self.view != View::Play {
                 self.menu_surface(&mut f, [70., 55., 1140., 610.]);
                 let heading = match self.view {
                     View::Pause => "暂停片刻",
-                    View::TitleConfirm => "返回标题",
-                    View::Save => "保存故事",
-                    View::Load => "回到故事里",
                     View::History => "沿途的话语",
                     View::Settings => "环境设置",
                     View::Fonts => "文本与字体",
                     View::Scenes => "开场场景",
                     View::End => "章节结束",
                     View::Credits => "制作人员",
-                    View::QuitConfirm => "退出游戏",
                     View::Continue => "继续游戏",
                     _ => "",
                 };
@@ -1443,146 +1487,6 @@ impl Ui {
                     View::Fonts => self.draw_font_settings(&mut f),
                     View::Continue => self.draw_continuation(&mut f),
                     View::Credits => self.draw_title_credits(&mut f),
-                    View::QuitConfirm => {
-                        f.text(
-                            "quit_question",
-                            "确定退出游戏吗？",
-                            [300., 280., 700., 70.],
-                            32.,
-                            INK,
-                        );
-                        self.button(
-                            &mut f,
-                            "quit_cancel",
-                            "返回",
-                            [300., 430., 280., 60.],
-                            Action::Back,
-                            true,
-                            true,
-                        );
-                        self.button(
-                            &mut f,
-                            "quit_confirm",
-                            "退出",
-                            [700., 430., 280., 60.],
-                            Action::Quit,
-                            true,
-                            true,
-                        );
-                    }
-                    View::TitleConfirm => {
-                        f.text(
-                            "return_question",
-                            "返回标题画面？",
-                            [300., 260., 700., 70.],
-                            32.,
-                            INK,
-                        );
-                        f.text(
-                            "return_note",
-                            "当前阅读位置将自动保存。",
-                            [300., 340., 700., 50.],
-                            22.,
-                            MUTED,
-                        );
-                        self.button(
-                            &mut f,
-                            "return_cancel",
-                            "取消",
-                            [300., 440., 260., 60.],
-                            Action::Back,
-                            true,
-                            true,
-                        );
-                        self.button(
-                            &mut f,
-                            "return_confirm",
-                            "返回标题",
-                            [720., 440., 260., 60.],
-                            Action::Open(View::Title),
-                            true,
-                            true,
-                        );
-                    }
-                    View::Save | View::Load => {
-                        for slot in 1..=6 {
-                            let x = 110. + ((slot - 1) % 3) as f32 * 357.;
-                            let y = 192. + ((slot - 1) / 3) as f32 * 196.;
-                            let rect = [x, y, 335., 170.];
-                            f.rect(rect, [0.50, 0.65, 0.75, 0.14]);
-                            let snap = persistence::read_snapshot(&self.slot(slot)).ok();
-                            let name = snap
-                                .as_ref()
-                                .map(|s| s.node_id.as_str())
-                                .unwrap_or("空白存档");
-                            let preview = snap
-                                .as_ref()
-                                .and_then(|s| {
-                                    self.engine.story.nodes.iter().find(|n| n.id == s.node_id)
-                                })
-                                .map(|n| {
-                                    let flags = snap
-                                        .as_ref()
-                                        .and_then(|s| s.direction.as_ref())
-                                        .map(|s| &s.state.flags)
-                                        .unwrap_or(&self.director.state.flags);
-                                    text::resolve_names(
-                                        text::source_text(n, self.settings.text_mode.primary()),
-                                        self.settings.text_mode.primary() == FontTarget::Japanese,
-                                        flags,
-                                    )
-                                })
-                                .unwrap_or_else(|| "这段旅程，等待你留下记录。".to_owned());
-                            f.text(
-                                format!("slot_{slot}_name"),
-                                if snap.is_some() {
-                                    format!("存档 {slot}")
-                                } else {
-                                    format!("空白 {slot}")
-                                },
-                                [x + 20., y + 12., 295., 35.],
-                                21.,
-                                INK,
-                            );
-                            f.game_text(
-                                format!("slot_{slot}_body"),
-                                preview,
-                                [x + 20., y + 55., 295., 80.],
-                                18.,
-                                MUTED,
-                            );
-                            let _ = name;
-                            let action = if self.view == View::Save {
-                                Action::Save(slot)
-                            } else {
-                                Action::Load(slot)
-                            };
-                            self.button(
-                                &mut f,
-                                &format!("slot_{slot}_action"),
-                                if self.view == View::Save {
-                                    "保存到这里"
-                                } else {
-                                    "读取"
-                                },
-                                [x + 17., y + 126., 290., 42.],
-                                action,
-                                self.view == View::Save || snap.is_some(),
-                                false,
-                            );
-                        }
-                        if self.view == View::Load {
-                            self.button(
-                                &mut f,
-                                "quick_load",
-                                "读取快速存档",
-                                [110., 590., 335., 48.],
-                                Action::Continue,
-                                self.slot(0).is_file(),
-                                false,
-                            );
-                        }
-                    }
                     View::History => {
                         let history: Vec<_> = self
                             .engine
@@ -1705,7 +1609,7 @@ impl Ui {
                                     .date
                                     .split('·')
                                     .next()
-                                    .unwrap_or("4月26日")
+                                    .unwrap_or("4月27日")
                                     .trim()
                             ),
                             [280., 245., 850., 80.],

@@ -247,6 +247,12 @@ impl Ui {
         }
     }
     pub fn menu_key(&mut self, key: &Key) -> Option<Signal> {
+        if matches!(self.view, View::TitleConfirm | View::QuitConfirm) {
+            return self.navigation_confirmation_key(key);
+        }
+        if matches!(self.view, View::Save | View::Load) {
+            return self.archive_key(key);
+        }
         if let Some(signal) = self.pause_key(key) {
             return Some(signal);
         }

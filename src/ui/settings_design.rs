@@ -1276,7 +1276,7 @@ fn key_mapping(key: &str) -> Option<usize> {
     })
 }
 // Approved canonical sprites, cropped in UV space without modifying artwork.
-const PORTRAITS: [(&str, [f32; 4]); 18] = [
+pub(super) const PORTRAITS: [(&str, [f32; 4]); 18] = [
     ("CGNG10", [306.0, 45.0, 850.0, 850.0]),
     ("CGKY10", [338.0, 37.0, 850.0, 850.0]),
     ("CGKT15B", [299.0, 53.0, 850.0, 850.0]),

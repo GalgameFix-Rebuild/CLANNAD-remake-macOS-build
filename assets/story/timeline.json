@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "52e04fd272c3509cc1ad8a310397fe7a61dc85027e45c29551905ccd46ca7f53",
-    "score": "b147de967fa625ef160ee6fecc0d090c6f19410265302827d3d84d1a8e2a2bd5",
-    "scenes": "b566d091aedb9f41c190be54a7d7d852480316aa9529fd9ebd2f75e4ee874b2a"
+    "story": "15d6b5133abe6777ff6ff6cadf4012b6b232a397cd170c748dbbc3d43258b62a",
+    "score": "6ca7c2cb7d3c3809a2fbb8ae3de5d9b3b6fd3adc150e6399d490bcd8aed230dc",
+    "scenes": "10ccd884c58e67083bd7365f2766873cfc4e244247f1fe9024218bcc4e7a31de"
   },
   "nodes": [
     {
@@ -17411,6 +17411,357 @@
       ]
     },
     {
+      "id": "scene.apr27.mei.07018670",
+      "kind": "scene",
+      "title": "被吸尘器叫醒",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07018670",
+      "entry_message": "mei.07018670",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07019020",
+      "kind": "scene",
+      "title": "早晨的被子",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07019020",
+      "entry_message": "mei.07019020",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07019370",
+      "kind": "scene",
+      "title": "芽衣的请求",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07019370",
+      "entry_message": "mei.07019370",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07019720",
+      "kind": "scene",
+      "title": "妹妹的早餐",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07019720",
+      "entry_message": "mei.07019720",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07020070",
+      "kind": "scene",
+      "title": "哥哥房间里的饮料",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07020070",
+      "entry_message": "mei.07020070",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07020420",
+      "kind": "scene",
+      "title": "公园里的四个人",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07020420",
+      "entry_message": "mei.07020420",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07020770",
+      "kind": "scene",
+      "title": "约会正式开始",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07020770",
+      "entry_message": "mei.07020770",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07021120",
+      "kind": "scene",
+      "title": "通学路上的谈话",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07021120",
+      "entry_message": "mei.07021120",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07021470",
+      "kind": "scene",
+      "title": "春原的展示",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07021470",
+      "entry_message": "mei.07021470",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07021820",
+      "kind": "scene",
+      "title": "芽衣的提醒",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07021820",
+      "entry_message": "mei.07021820",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07022170",
+      "kind": "scene",
+      "title": "午餐吃什么",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07022170",
+      "entry_message": "mei.07022170",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07022520",
+      "kind": "scene",
+      "title": "午餐的约定",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07022520",
+      "entry_message": "mei.07022520",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07022870",
+      "kind": "scene",
+      "title": "芽衣准备的晚饭",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07022870",
+      "entry_message": "mei.07022870",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07023230",
+      "kind": "scene",
+      "title": "妹妹的午餐",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07023230",
+      "entry_message": "mei.07023230",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.at.mei.07023460",
+      "kind": "scene",
+      "title": "妹妹的午餐 · 「真是太美味了。」",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07023230",
+      "entry_message": "mei.07023460",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07023580",
+      "kind": "scene",
+      "title": "下午的约会安排",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07023580",
+      "entry_message": "mei.07023580",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07023930",
+      "kind": "scene",
+      "title": "街机厅的提议",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07023930",
+      "entry_message": "mei.07023930",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07024280",
+      "kind": "scene",
+      "title": "前往唱片店",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07024280",
+      "entry_message": "mei.07024280",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07024630",
+      "kind": "scene",
+      "title": "喜欢的音乐",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07024630",
+      "entry_message": "mei.07024630",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.at.mei.07024780",
+      "kind": "scene",
+      "title": "喜欢的音乐 · 「啊，哥哥出来了。」",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07024630",
+      "entry_message": "mei.07024780",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07024990",
+      "kind": "scene",
+      "title": "足球与孩子们",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07024990",
+      "entry_message": "mei.07024990",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07025340",
+      "kind": "scene",
+      "title": "站在球场之外",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07025340",
+      "entry_message": "mei.07025340",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07025690",
+      "kind": "scene",
+      "title": "早苗与孩子们",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07025690",
+      "entry_message": "mei.07025690",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07026050",
+      "kind": "scene",
+      "title": "两个人的争执",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07026050",
+      "entry_message": "mei.07026050",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07026410",
+      "kind": "scene",
+      "title": "早苗的倾听",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07026410",
+      "entry_message": "mei.07026410",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07026760",
+      "kind": "scene",
+      "title": "难得的约会",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07026760",
+      "entry_message": "mei.07026760",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.mei.07027050",
+      "kind": "scene",
+      "title": "春原的笑容",
+      "date": "0427",
+      "section_id": "scene.apr27.mei.07027050",
+      "entry_message": "mei.07027050",
+      "route_tags": [
+        "mei",
+        "sunohara",
+        "sanae"
+      ]
+    },
+    {
       "id": "scene.apr23-25.seen0444.00090500",
       "kind": "scene",
       "title": "学园结局 · 回到家中",
@@ -19062,6 +19413,723 @@
       "route_tags": [
         "fuko",
         "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr27.fuko.04036260",
+      "kind": "scene",
+      "title": "周日来到古河家",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04036260",
+      "entry_message": "chapter14.fuko.04036260",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr27.fuko.04036630",
+      "kind": "scene",
+      "title": "风子与古河一家",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04036630",
+      "entry_message": "chapter14.fuko.04036630",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr27.fuko.04036980",
+      "kind": "scene",
+      "title": "木海星与演剧部",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04036980",
+      "entry_message": "chapter14.fuko.04036980",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr27.fuko.04037330",
+      "kind": "scene",
+      "title": "专心雕刻的风子",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04037330",
+      "entry_message": "chapter14.fuko.04037330",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.at.chapter14.fuko.04037610",
+      "kind": "scene",
+      "title": "专心雕刻的风子 · 「抱歉…」",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04037330",
+      "entry_message": "chapter14.fuko.04037610",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.at.chapter14.fuko.04037680",
+      "kind": "scene",
+      "title": "专心雕刻的风子 · 「什么送人了？」",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04037330",
+      "entry_message": "chapter14.fuko.04037680",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr27.fuko.04037760",
+      "kind": "scene",
+      "title": "风子的坚持",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04037760",
+      "entry_message": "chapter14.fuko.04037760",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.at.chapter14.fuko.04037800",
+      "kind": "scene",
+      "title": "风子的坚持 · 「………」",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04037760",
+      "entry_message": "chapter14.fuko.04037800",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.at.chapter14.fuko.04037980",
+      "kind": "scene",
+      "title": "风子的坚持 · 「哎…」",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04037760",
+      "entry_message": "chapter14.fuko.04037980",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.at.chapter14.fuko.04038100",
+      "kind": "scene",
+      "title": "风子的坚持 · 我缓缓捏住风子的鼻子。",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04037760",
+      "entry_message": "chapter14.fuko.04038100",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.at.chapter14.fuko.04038180",
+      "kind": "scene",
+      "title": "风子的坚持 · 还是别做那些会惹毛她的行为了。",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04037760",
+      "entry_message": "chapter14.fuko.04038180",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr27.fuko.04038190",
+      "kind": "scene",
+      "title": "留在这里的约定",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04038190",
+      "entry_message": "chapter14.fuko.04038190",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr27.fuko.04038560",
+      "kind": "scene",
+      "title": "海星与最喜欢的事情",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04038560",
+      "entry_message": "chapter14.fuko.04038560",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr27.fuko.04038960",
+      "kind": "scene",
+      "title": "渚与风子的姐姐",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04038960",
+      "entry_message": "chapter14.fuko.04038960",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr27.fuko.04039310",
+      "kind": "scene",
+      "title": "为了姐姐的婚礼",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04039310",
+      "entry_message": "chapter14.fuko.04039310",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.at.chapter14.fuko.04039450",
+      "kind": "scene",
+      "title": "为了姐姐的婚礼 · 「不…」",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04039310",
+      "entry_message": "chapter14.fuko.04039450",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr27.fuko.04039680",
+      "kind": "scene",
+      "title": "不愿离开的理由",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04039680",
+      "entry_message": "chapter14.fuko.04039680",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.at.chapter14.fuko.04040020",
+      "kind": "scene",
+      "title": "不愿离开的理由 · 这家伙究竟是怎样一个存在。",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04039680",
+      "entry_message": "chapter14.fuko.04040020",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr27.fuko.04040030",
+      "kind": "scene",
+      "title": "尚未了解的心情",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04040030",
+      "entry_message": "chapter14.fuko.04040030",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr27.fuko.04040380",
+      "kind": "scene",
+      "title": "两个人的交谈",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04040380",
+      "entry_message": "chapter14.fuko.04040380",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr27.fuko.04040730",
+      "kind": "scene",
+      "title": "矶贝小姐的名字",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04040730",
+      "entry_message": "chapter14.fuko.04040730",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr27.fuko.04040890",
+      "kind": "scene",
+      "title": "风子并不孤单",
+      "date": "0427",
+      "section_id": "scene.apr27.fuko.04040890",
+      "entry_message": "chapter14.fuko.04040890",
+      "route_tags": [
+        "fuko",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.apr27.kotomi.03044640",
+      "kind": "scene",
+      "title": "留在家里的周日",
+      "date": "0427",
+      "section_id": "scene.apr27.kotomi.03044640",
+      "entry_message": "chapter14.kotomi.03044640",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa.18063320",
+      "kind": "scene",
+      "title": "面包店的周日",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18063320",
+      "entry_message": "chapter14.nagisa.18063320",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa.18063670",
+      "kind": "scene",
+      "title": "换上便服的渚",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18063670",
+      "entry_message": "chapter14.nagisa.18063670",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.at.chapter14.nagisa.18063760",
+      "kind": "scene",
+      "title": "换上便服的渚 · 「没错，来当顾客。」",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18063670",
+      "entry_message": "chapter14.nagisa.18063760",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa.18064070",
+      "kind": "scene",
+      "title": "独自离开的分支",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18064070",
+      "entry_message": "chapter14.nagisa.18064070",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.at.chapter14.nagisa.18064090",
+      "kind": "scene",
+      "title": "独自离开的分支 · 我转去春原房间。",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18064070",
+      "entry_message": "chapter14.nagisa.18064090",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.at.chapter14.nagisa.18064110",
+      "kind": "scene",
+      "title": "独自离开的分支 · 「我是来帮忙的。」",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18064070",
+      "entry_message": "chapter14.nagisa.18064110",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa.18064440",
+      "kind": "scene",
+      "title": "受托帮忙看店",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18064440",
+      "entry_message": "chapter14.nagisa.18064440",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa.18064790",
+      "kind": "scene",
+      "title": "面包店的工作",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18064790",
+      "entry_message": "chapter14.nagisa.18064790",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa.18065140",
+      "kind": "scene",
+      "title": "面包的标价",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18065140",
+      "entry_message": "chapter14.nagisa.18065140",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa.18065490",
+      "kind": "scene",
+      "title": "收银台前",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18065490",
+      "entry_message": "chapter14.nagisa.18065490",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.at.chapter14.nagisa.18065730",
+      "kind": "scene",
+      "title": "收银台前 · 我伸开手臂，绕过渚的背后。",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18065490",
+      "entry_message": "chapter14.nagisa.18065730",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa.18065880",
+      "kind": "scene",
+      "title": "两个人的距离",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18065880",
+      "entry_message": "chapter14.nagisa.18065880",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa.18066230",
+      "kind": "scene",
+      "title": "轮流照看店面",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18066230",
+      "entry_message": "chapter14.nagisa.18066230",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa.18066580",
+      "kind": "scene",
+      "title": "早苗来到收银台",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18066580",
+      "entry_message": "chapter14.nagisa.18066580",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa.18066930",
+      "kind": "scene",
+      "title": "早苗的询问",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18066930",
+      "entry_message": "chapter14.nagisa.18066930",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa.18067280",
+      "kind": "scene",
+      "title": "与渚一起看店",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18067280",
+      "entry_message": "chapter14.nagisa.18067280",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa.18067630",
+      "kind": "scene",
+      "title": "向早苗请教",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18067630",
+      "entry_message": "chapter14.nagisa.18067630",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.at.chapter14.nagisa.18067750",
+      "kind": "scene",
+      "title": "向早苗请教 · 忍住。毕竟是在工作。",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18067630",
+      "entry_message": "chapter14.nagisa.18067750",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa.18067990",
+      "kind": "scene",
+      "title": "帮忙的一天",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18067990",
+      "entry_message": "chapter14.nagisa.18067990",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa.18068340",
+      "kind": "scene",
+      "title": "大家一起的努力",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18068340",
+      "entry_message": "chapter14.nagisa.18068340",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa.18068690",
+      "kind": "scene",
+      "title": "渚的感谢",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18068690",
+      "entry_message": "chapter14.nagisa.18068690",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa.18068800",
+      "kind": "scene",
+      "title": "古河家的晚饭",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa.18068800",
+      "entry_message": "chapter14.nagisa.18068800",
+      "route_tags": [
+        "nagisa",
+        "akio",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa-mei.18154810",
+      "kind": "scene",
+      "title": "芽衣来访的周日",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa-mei.18154810",
+      "entry_message": "nagisa-mei27.18154810",
+      "route_tags": [
+        "nagisa",
+        "mei",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.at.nagisa-mei27.18155140",
+      "kind": "scene",
+      "title": "芽衣来访的周日 · 「不可以。」",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa-mei.18154810",
+      "entry_message": "nagisa-mei27.18155140",
+      "route_tags": [
+        "nagisa",
+        "mei",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa-mei.18155210",
+      "kind": "scene",
+      "title": "离开面包店",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa-mei.18155210",
+      "entry_message": "nagisa-mei27.18155210",
+      "route_tags": [
+        "nagisa",
+        "mei",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.at.nagisa-mei27.18155430",
+      "kind": "scene",
+      "title": "离开面包店 · 除了可以我还能说什么呢…。",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa-mei.18155210",
+      "entry_message": "nagisa-mei27.18155430",
+      "route_tags": [
+        "nagisa",
+        "mei",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa-mei.18155570",
+      "kind": "scene",
+      "title": "秋生的宝贵时间",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa-mei.18155570",
+      "entry_message": "nagisa-mei27.18155570",
+      "route_tags": [
+        "nagisa",
+        "mei",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa-mei.18155920",
+      "kind": "scene",
+      "title": "谈起早苗",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa-mei.18155920",
+      "entry_message": "nagisa-mei27.18155920",
+      "route_tags": [
+        "nagisa",
+        "mei",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa-mei.18156270",
+      "kind": "scene",
+      "title": "刚出炉的面包",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa-mei.18156270",
+      "entry_message": "nagisa-mei27.18156270",
+      "route_tags": [
+        "nagisa",
+        "mei",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa-mei.18156620",
+      "kind": "scene",
+      "title": "照看面包店",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa-mei.18156620",
+      "entry_message": "nagisa-mei27.18156620",
+      "route_tags": [
+        "nagisa",
+        "mei",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa-mei.18156970",
+      "kind": "scene",
+      "title": "收银台的帮忙",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa-mei.18156970",
+      "entry_message": "nagisa-mei27.18156970",
+      "route_tags": [
+        "nagisa",
+        "mei",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa-mei.18157320",
+      "kind": "scene",
+      "title": "店外的芽衣",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa-mei.18157320",
+      "entry_message": "nagisa-mei27.18157320",
+      "route_tags": [
+        "nagisa",
+        "mei",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa-mei.18157670",
+      "kind": "scene",
+      "title": "向渚道歉",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa-mei.18157670",
+      "entry_message": "nagisa-mei27.18157670",
+      "route_tags": [
+        "nagisa",
+        "mei",
+        "sanae"
+      ]
+    },
+    {
+      "id": "scene.apr27.nagisa-mei.18157940",
+      "kind": "scene",
+      "title": "充实的一天",
+      "date": "0427",
+      "section_id": "scene.apr27.nagisa-mei.18157940",
+      "entry_message": "nagisa-mei27.18157940",
+      "route_tags": [
+        "nagisa",
+        "mei",
+        "sanae"
       ]
     },
     {
@@ -22535,6 +23603,116 @@
         "fuko-prank6.04014910",
         "fuko-prank6.04014930"
       ]
+    },
+    {
+      "id": "choice.seen1427.04037580.04037590",
+      "kind": "choice",
+      "title": "就算想还，也已经送人了啊…。",
+      "date": "0427",
+      "entry_message": "chapter14.fuko.04037560",
+      "options": [
+        {
+          "id": "option.seen1427.04037580",
+          "text": "老实告诉她"
+        },
+        {
+          "id": "option.seen1427.04037590",
+          "text": "瞒过去"
+        }
+      ],
+      "entry_messages": [
+        "chapter14.fuko.04037540",
+        "chapter14.fuko.04037560"
+      ]
+    },
+    {
+      "id": "choice.seen1427.04038070.04038080",
+      "kind": "choice",
+      "title": "似乎被骂了呢。",
+      "date": "0427",
+      "entry_message": "chapter14.fuko.04037780",
+      "options": [
+        {
+          "id": "option.seen1427.04038070",
+          "text": "缓缓捏住她的鼻子"
+        },
+        {
+          "id": "option.seen1427.04038080",
+          "text": "老实一会儿吧"
+        }
+      ],
+      "entry_messages": [
+        "chapter14.fuko.04037780",
+        "chapter14.fuko.04038050"
+      ]
+    },
+    {
+      "id": "choice.seen1427.04038930.04038940",
+      "kind": "choice",
+      "title": "「小风，也能向老师送出祝福。」",
+      "date": "0427",
+      "entry_message": "chapter14.fuko.04038910",
+      "options": [
+        {
+          "id": "option.seen1427.04038930",
+          "text": "也是…"
+        },
+        {
+          "id": "option.seen1427.04038940",
+          "text": "不…"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen6427.18063730.18063740",
+      "kind": "choice",
+      "title": "「那么，你今天是来当顾客的？」",
+      "date": "0427",
+      "entry_message": "chapter14.nagisa.18063710",
+      "options": [
+        {
+          "id": "option.seen6427.18063730",
+          "text": "来当顾客"
+        },
+        {
+          "id": "option.seen6427.18063740",
+          "text": "来帮忙的"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen6427.18065700.18065710",
+      "kind": "choice",
+      "title": "（现在应该堂堂正正地…）",
+      "date": "0427",
+      "entry_message": "chapter14.nagisa.18065680",
+      "options": [
+        {
+          "id": "option.seen6427.18065700",
+          "text": "搂住渚的肩"
+        },
+        {
+          "id": "option.seen6427.18065710",
+          "text": "忍住"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen6727.18155100.18155110",
+      "kind": "choice",
+      "title": "「那个…可以吗。」",
+      "date": "0427",
+      "entry_message": "nagisa-mei27.18155080",
+      "options": [
+        {
+          "id": "option.seen6727.18155100",
+          "text": "可以"
+        },
+        {
+          "id": "option.seen6727.18155110",
+          "text": "不可以"
+        }
+      ]
     }
   ],
   "links": [
@@ -23749,6 +24927,36 @@
       "option_id": "option.seen1426.04032280"
     },
     {
+      "source": "choice.seen1427.04037580.04037590",
+      "target": "scene.at.chapter14.fuko.04037610",
+      "option_id": "option.seen1427.04037580"
+    },
+    {
+      "source": "choice.seen1427.04037580.04037590",
+      "target": "scene.at.chapter14.fuko.04037800",
+      "option_id": "option.seen1427.04037590"
+    },
+    {
+      "source": "choice.seen1427.04038070.04038080",
+      "target": "scene.at.chapter14.fuko.04038100",
+      "option_id": "option.seen1427.04038070"
+    },
+    {
+      "source": "choice.seen1427.04038070.04038080",
+      "target": "scene.at.chapter14.fuko.04038180",
+      "option_id": "option.seen1427.04038080"
+    },
+    {
+      "source": "choice.seen1427.04038930.04038940",
+      "target": "scene.apr27.fuko.04038960",
+      "option_id": "option.seen1427.04038930"
+    },
+    {
+      "source": "choice.seen1427.04038930.04038940",
+      "target": "scene.at.chapter14.fuko.04039450",
+      "option_id": "option.seen1427.04038940"
+    },
+    {
       "source": "choice.seen2415.05000170.05000180",
       "target": "scene.apr15.tomoyo-incident",
       "option_id": "option.seen2415.05000180"
@@ -24639,6 +25847,26 @@
       "option_id": "option.seen6426.18062250"
     },
     {
+      "source": "choice.seen6427.18063730.18063740",
+      "target": "scene.at.chapter14.nagisa.18063760",
+      "option_id": "option.seen6427.18063730"
+    },
+    {
+      "source": "choice.seen6427.18063730.18063740",
+      "target": "scene.at.chapter14.nagisa.18064110",
+      "option_id": "option.seen6427.18063740"
+    },
+    {
+      "source": "choice.seen6427.18065700.18065710",
+      "target": "scene.at.chapter14.nagisa.18065730",
+      "option_id": "option.seen6427.18065700"
+    },
+    {
+      "source": "choice.seen6427.18065700.18065710",
+      "target": "scene.at.chapter14.nagisa.18067750",
+      "option_id": "option.seen6427.18065710"
+    },
+    {
       "source": "choice.seen6444.18108800.18108810",
       "target": "scene.apr26.nagisa-departure.18108830",
       "option_id": "option.seen6444.18108800"
@@ -24647,6 +25875,16 @@
       "source": "choice.seen6444.18108800.18108810",
       "target": "scene.at.nagisa-departure.18109130",
       "option_id": "option.seen6444.18108810"
+    },
+    {
+      "source": "choice.seen6727.18155100.18155110",
+      "target": "scene.at.nagisa-mei27.18155140",
+      "option_id": "option.seen6727.18155110"
+    },
+    {
+      "source": "choice.seen6727.18155100.18155110",
+      "target": "scene.at.nagisa-mei27.18155430",
+      "option_id": "option.seen6727.18155100"
     },
     {
       "source": "choice.seen7100.14000270.14000280",
@@ -28955,6 +30193,10 @@
       "target": "scene.apr26.fuko.04035960"
     },
     {
+      "source": "scene.apr26.fuko.04035960",
+      "target": "scene.apr27.fuko.04036260"
+    },
+    {
       "source": "scene.apr26.kappei.11006600",
       "target": "scene.apr26.kappei.11006900"
     },
@@ -29005,6 +30247,10 @@
     {
       "source": "scene.apr26.kotomi.03044230",
       "target": "scene.apr26.kotomi.03044530"
+    },
+    {
+      "source": "scene.apr26.kotomi.03044530",
+      "target": "scene.apr27.kotomi.03044640"
     },
     {
       "source": "scene.apr26.main.00064820",
@@ -29111,6 +30357,10 @@
       "target": "scene.apr26.mei.07018510"
     },
     {
+      "source": "scene.apr26.mei.07018510",
+      "target": "scene.apr27.mei.07018670"
+    },
+    {
       "source": "scene.apr26.nagisa-departure.18107390",
       "target": "scene.apr26.nagisa-departure.18108260"
     },
@@ -29169,6 +30419,10 @@
     {
       "source": "scene.apr26.nagisa-mei.18153910",
       "target": "scene.apr26.nagisa-mei.18154510"
+    },
+    {
+      "source": "scene.apr26.nagisa-mei.18154510",
+      "target": "scene.apr27.nagisa-mei.18154810"
     },
     {
       "source": "scene.apr26.nagisa.18055720",
@@ -29241,6 +30495,10 @@
     {
       "source": "scene.apr26.nagisa.18062480",
       "target": "scene.at.chapter13.nagisa.18062510"
+    },
+    {
+      "source": "scene.apr26.nagisa.18062890",
+      "target": "scene.apr27.nagisa.18063320"
     },
     {
       "source": "scene.apr26.prank6.04013200",
@@ -29381,6 +30639,246 @@
     {
       "source": "scene.apr26.yukine.08025070",
       "target": "scene.apr26.yukine.08025120"
+    },
+    {
+      "source": "scene.apr27.fuko.04036260",
+      "target": "scene.apr27.fuko.04036630"
+    },
+    {
+      "source": "scene.apr27.fuko.04036630",
+      "target": "scene.apr27.fuko.04036980"
+    },
+    {
+      "source": "scene.apr27.fuko.04036980",
+      "target": "scene.apr27.fuko.04037330"
+    },
+    {
+      "source": "scene.apr27.fuko.04037330",
+      "target": "choice.seen1427.04037580.04037590"
+    },
+    {
+      "source": "scene.apr27.fuko.04037760",
+      "target": "choice.seen1427.04038070.04038080"
+    },
+    {
+      "source": "scene.apr27.fuko.04038190",
+      "target": "scene.apr27.fuko.04038560"
+    },
+    {
+      "source": "scene.apr27.fuko.04038560",
+      "target": "choice.seen1427.04038930.04038940"
+    },
+    {
+      "source": "scene.apr27.fuko.04038960",
+      "target": "scene.apr27.fuko.04039310"
+    },
+    {
+      "source": "scene.apr27.fuko.04039310",
+      "target": "scene.at.chapter14.fuko.04040020"
+    },
+    {
+      "source": "scene.apr27.fuko.04039680",
+      "target": "scene.at.chapter14.fuko.04040020"
+    },
+    {
+      "source": "scene.apr27.fuko.04040030",
+      "target": "scene.apr27.fuko.04040380"
+    },
+    {
+      "source": "scene.apr27.fuko.04040380",
+      "target": "scene.apr27.fuko.04040730"
+    },
+    {
+      "source": "scene.apr27.fuko.04040730",
+      "target": "scene.apr27.fuko.04040890"
+    },
+    {
+      "source": "scene.apr27.mei.07018670",
+      "target": "scene.apr27.mei.07019020"
+    },
+    {
+      "source": "scene.apr27.mei.07019020",
+      "target": "scene.apr27.mei.07019370"
+    },
+    {
+      "source": "scene.apr27.mei.07019370",
+      "target": "scene.apr27.mei.07019720"
+    },
+    {
+      "source": "scene.apr27.mei.07019720",
+      "target": "scene.apr27.mei.07020070"
+    },
+    {
+      "source": "scene.apr27.mei.07020070",
+      "target": "scene.apr27.mei.07020420"
+    },
+    {
+      "source": "scene.apr27.mei.07020420",
+      "target": "scene.apr27.mei.07020770"
+    },
+    {
+      "source": "scene.apr27.mei.07020770",
+      "target": "scene.apr27.mei.07021120"
+    },
+    {
+      "source": "scene.apr27.mei.07021120",
+      "target": "scene.apr27.mei.07021470"
+    },
+    {
+      "source": "scene.apr27.mei.07021470",
+      "target": "scene.apr27.mei.07021820"
+    },
+    {
+      "source": "scene.apr27.mei.07021820",
+      "target": "scene.apr27.mei.07022170"
+    },
+    {
+      "source": "scene.apr27.mei.07022170",
+      "target": "scene.apr27.mei.07022520"
+    },
+    {
+      "source": "scene.apr27.mei.07022520",
+      "target": "scene.apr27.mei.07022870"
+    },
+    {
+      "source": "scene.apr27.mei.07022870",
+      "target": "scene.apr27.mei.07023230"
+    },
+    {
+      "source": "scene.apr27.mei.07022870",
+      "target": "scene.at.mei.07023460"
+    },
+    {
+      "source": "scene.apr27.mei.07023230",
+      "target": "scene.at.mei.07023460"
+    },
+    {
+      "source": "scene.apr27.mei.07023580",
+      "target": "scene.apr27.mei.07023930"
+    },
+    {
+      "source": "scene.apr27.mei.07023930",
+      "target": "scene.apr27.mei.07024280"
+    },
+    {
+      "source": "scene.apr27.mei.07024280",
+      "target": "scene.apr27.mei.07024630"
+    },
+    {
+      "source": "scene.apr27.mei.07024630",
+      "target": "scene.at.mei.07024780"
+    },
+    {
+      "source": "scene.apr27.mei.07024990",
+      "target": "scene.apr27.mei.07025340"
+    },
+    {
+      "source": "scene.apr27.mei.07025340",
+      "target": "scene.apr27.mei.07025690"
+    },
+    {
+      "source": "scene.apr27.mei.07025690",
+      "target": "scene.apr27.mei.07026050"
+    },
+    {
+      "source": "scene.apr27.mei.07026050",
+      "target": "scene.apr27.mei.07026410"
+    },
+    {
+      "source": "scene.apr27.mei.07026410",
+      "target": "scene.apr27.mei.07026760"
+    },
+    {
+      "source": "scene.apr27.mei.07026760",
+      "target": "scene.apr27.mei.07027050"
+    },
+    {
+      "source": "scene.apr27.nagisa-mei.18154810",
+      "target": "choice.seen6727.18155100.18155110"
+    },
+    {
+      "source": "scene.apr27.nagisa-mei.18155570",
+      "target": "scene.apr27.nagisa-mei.18155920"
+    },
+    {
+      "source": "scene.apr27.nagisa-mei.18155920",
+      "target": "scene.apr27.nagisa-mei.18156270"
+    },
+    {
+      "source": "scene.apr27.nagisa-mei.18156270",
+      "target": "scene.apr27.nagisa-mei.18156620"
+    },
+    {
+      "source": "scene.apr27.nagisa-mei.18156620",
+      "target": "scene.apr27.nagisa-mei.18156970"
+    },
+    {
+      "source": "scene.apr27.nagisa-mei.18156970",
+      "target": "scene.apr27.nagisa-mei.18157320"
+    },
+    {
+      "source": "scene.apr27.nagisa-mei.18157320",
+      "target": "scene.apr27.nagisa-mei.18157670"
+    },
+    {
+      "source": "scene.apr27.nagisa-mei.18157670",
+      "target": "scene.apr27.nagisa-mei.18157940"
+    },
+    {
+      "source": "scene.apr27.nagisa.18063320",
+      "target": "scene.apr27.nagisa.18063670"
+    },
+    {
+      "source": "scene.apr27.nagisa.18063670",
+      "target": "choice.seen6427.18063730.18063740"
+    },
+    {
+      "source": "scene.apr27.nagisa.18064440",
+      "target": "scene.apr27.nagisa.18064790"
+    },
+    {
+      "source": "scene.apr27.nagisa.18064790",
+      "target": "scene.apr27.nagisa.18065140"
+    },
+    {
+      "source": "scene.apr27.nagisa.18065140",
+      "target": "scene.apr27.nagisa.18065490"
+    },
+    {
+      "source": "scene.apr27.nagisa.18065490",
+      "target": "choice.seen6427.18065700.18065710"
+    },
+    {
+      "source": "scene.apr27.nagisa.18065880",
+      "target": "scene.apr27.nagisa.18066230"
+    },
+    {
+      "source": "scene.apr27.nagisa.18066230",
+      "target": "scene.apr27.nagisa.18066580"
+    },
+    {
+      "source": "scene.apr27.nagisa.18066580",
+      "target": "scene.apr27.nagisa.18066930"
+    },
+    {
+      "source": "scene.apr27.nagisa.18066930",
+      "target": "scene.apr27.nagisa.18067280"
+    },
+    {
+      "source": "scene.apr27.nagisa.18067280",
+      "target": "scene.apr27.nagisa.18067630"
+    },
+    {
+      "source": "scene.apr27.nagisa.18067990",
+      "target": "scene.apr27.nagisa.18068340"
+    },
+    {
+      "source": "scene.apr27.nagisa.18068340",
+      "target": "scene.apr27.nagisa.18068690"
+    },
+    {
+      "source": "scene.apr27.nagisa.18068690",
+      "target": "scene.apr27.nagisa.18068800"
     },
     {
       "source": "scene.at.chapter1.02440",
@@ -30429,6 +31927,58 @@
     {
       "source": "scene.at.chapter13.tomoyo.05040300",
       "target": "scene.apr26.tomoyo.05040390"
+    },
+    {
+      "source": "scene.at.chapter14.fuko.04037610",
+      "target": "scene.at.chapter14.fuko.04037680"
+    },
+    {
+      "source": "scene.at.chapter14.fuko.04037680",
+      "target": "scene.apr27.fuko.04037760"
+    },
+    {
+      "source": "scene.at.chapter14.fuko.04037800",
+      "target": "scene.at.chapter14.fuko.04037980"
+    },
+    {
+      "source": "scene.at.chapter14.fuko.04037980",
+      "target": "choice.seen1427.04038070.04038080"
+    },
+    {
+      "source": "scene.at.chapter14.fuko.04038100",
+      "target": "scene.apr27.fuko.04038190"
+    },
+    {
+      "source": "scene.at.chapter14.fuko.04038180",
+      "target": "scene.apr27.fuko.04038190"
+    },
+    {
+      "source": "scene.at.chapter14.fuko.04039450",
+      "target": "scene.apr27.fuko.04039680"
+    },
+    {
+      "source": "scene.at.chapter14.fuko.04040020",
+      "target": "scene.apr27.fuko.04040030"
+    },
+    {
+      "source": "scene.at.chapter14.nagisa.18063760",
+      "target": "scene.apr27.nagisa.18064070"
+    },
+    {
+      "source": "scene.at.chapter14.nagisa.18063760",
+      "target": "scene.at.chapter14.nagisa.18064090"
+    },
+    {
+      "source": "scene.at.chapter14.nagisa.18064110",
+      "target": "scene.apr27.nagisa.18064440"
+    },
+    {
+      "source": "scene.at.chapter14.nagisa.18065730",
+      "target": "scene.apr27.nagisa.18065880"
+    },
+    {
+      "source": "scene.at.chapter14.nagisa.18067750",
+      "target": "scene.apr27.nagisa.18067990"
     },
     {
       "source": "scene.at.chapter2.04110",
@@ -32827,6 +34377,14 @@
       "target": "scene.apr26.mei.07012810"
     },
     {
+      "source": "scene.at.mei.07023460",
+      "target": "scene.apr27.mei.07023580"
+    },
+    {
+      "source": "scene.at.mei.07024780",
+      "target": "scene.apr27.mei.07024990"
+    },
+    {
       "source": "scene.at.misae.10002330",
       "target": "scene.apr20.misae.10002490"
     },
@@ -33025,6 +34583,14 @@
     {
       "source": "scene.at.nagisa-departure.18109130",
       "target": "scene.apr26.nagisa-departure.18109250"
+    },
+    {
+      "source": "scene.at.nagisa-mei27.18155140",
+      "target": "scene.apr27.nagisa-mei.18155210"
+    },
+    {
+      "source": "scene.at.nagisa-mei27.18155430",
+      "target": "scene.apr27.nagisa-mei.18155570"
     },
     {
       "source": "scene.at.school-ending.00090810",

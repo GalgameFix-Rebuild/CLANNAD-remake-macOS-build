@@ -1,4 +1,4 @@
-"""Compile April 14 through April 26, including their called events.
+"""Compile April 14 through April 27, including their called events.
 
 This is a bounded source compiler, not an arbitrary Siglus VM. Every executed
 statement is classified, and every authored branch is explored before export.
@@ -32,15 +32,16 @@ SCENES = ['seen0414', 'seen0415', 'seen3415', 'seen4415', 'seen2415',
           'seen0425', 'seen2425', 'seen3425', 'seen4425', 'seen5425', 'seen6425',
           'seen1003', 'seen1004', 'seen1005', 'seen0666', 'seen7400', 'seen0444',
           'seen0426', 'seen1426', 'seen2426', 'seen3426', 'seen4426', 'seen5426', 'seen6426',
-          'seen6726', 'seen6444', 'seen1006']
+          'seen6726', 'seen6444', 'seen1006',
+          'seen1427', 'seen4427', 'seen6427', 'seen6727']
 
 # Shared route files also contain later days. Compile only source-bounded
-# entrypoints used by April 19–21; never run into a future route by fallthrough.
+# entrypoints used by April 14–27; never run into a future route by fallthrough.
 SOURCE_RANGES = {'seen6900': [(79, 735)], 'seen7100': [(1, 1595)],
-                 'seen7500': [(1, 4385)], 'seen7600': [(1, 1787), (1788, 2146)], 'seen7400': [(1, 3934), (3935, 5487)],
+                 'seen7500': [(1, 4385)], 'seen7600': [(1, 1787), (1788, 2146)], 'seen7400': [(1, 3934), (3935, 5487), (5488, 8116)],
                  'seen6444': [(1, 528)]}
 MAIN_DAYS = {f'seen04{day}': day for day in range(14, 27)}
-DAY_NAMES = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三']
+DAY_NAMES = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四']
 
 
 def message_id(scene, ident):
@@ -49,6 +50,7 @@ def message_id(scene, ident):
     special = {'seen0555': 'gamebook', 'seen1001': 'fuko-prank', 'seen1002': 'fuko-prank2',
                'seen1003': 'fuko-prank3', 'seen1004': 'fuko-prank4', 'seen1005': 'fuko-prank5', 'seen1006': 'fuko-prank6',
                'seen0666': 'sunohara-ending', 'seen7400': 'mei', 'seen0444': 'school-ending', 'seen6444': 'nagisa-departure', 'seen6726': 'nagisa-mei',
+               'seen6727': 'nagisa-mei27',
                'seen7100': 'yoshino', 'seen7500': 'misae', 'seen7600': 'kappei'}
     if scene in special: return f'{special[scene]}.{ident:08d}'
     chapter = int(scene[-2:]) - 13
@@ -360,7 +362,7 @@ class Compiler:
                       reason='Date resource name is resolved by the following calendar call.')
         elif text=='@カレンダー':
             ident=self.calendar_date[-4:]
-            day=int(ident[-2:]);assert day in range(14,27),ident
+            day=int(ident[-2:]);assert day in range(14,28),ident
             illustration=day-14 if day<=21 else (day-14)%7
             self.emit('calendar_start',scene,line,id=ident,illustration=f'SCLAP{illustration:02d}',
                       label=f'4月{day}日（周'+['一','二','三','四','五','六','日'][(day-14)%7]+'）',
@@ -442,7 +444,7 @@ class Compiler:
             if scene in SOURCE_RANGES:
                 for first,last in SOURCE_RANGES[scene]:
                     self.compile(scene,first=first,last=last)
-                    if (scene,last) in [('seen7400',3934),('seen7600',1787)]:
+                    if (scene,last) in [('seen7400',3934),('seen7400',5487),('seen7600',1787)]:
                         self.emit('goto',scene,last,target=len(self.steps)+1)
                 if scene in ['seen7500','seen7400','seen7600','seen6444']:
                     last=SOURCE_RANGES[scene][-1][1]
@@ -454,7 +456,7 @@ class Compiler:
         for call,scene,entry in self.calls:call['target']=self.labels[(scene,f'#Z{entry:02d}')]
         for step in self.ends:step['target']=len(self.steps)
         for step,label in self.fixups:step['target']=self.labels[label]
-        self.score.update(version=2,scope='Complete April 14–26 with route-specific April 27/28 boundaries, called character events, fantasy world 1–6, six Fuko pranks and date-bounded Mei/Kappei/Nagisa departure entries.',
+        self.score.update(version=2,scope='Complete April 14–27 with April 28 route boundaries, called character events, fantasy world 1–6, six Fuko pranks and date-bounded Mei/Kappei/Nagisa departure entries.',
                           transitions={str(k):v for k,v in self.effects.items() if k in {s['effect_id'] for s in self.steps if s['kind']=='scene'}})
         # Explore actual choices at their gates. Memoize converged VM states;
         # a flat Cartesian product would multiply mutually exclusive menus.
@@ -490,7 +492,7 @@ class Compiler:
                 node['choices']=[dict(text=o['text'],target=sorted(choice_targets.get((node['id'],ident),{node['id']}))[0])
                                  for ident,o in choices_at[node['id']].items()]
                 node['next']=None
-        self.story.update(id='clannad-april14-and-april15-two-scenes-v5',title='四月十四日—四月二十六日',
+        self.story.update(id='clannad-april14-and-april15-two-scenes-v5',title='四月十四日—四月二十七日',
                           scope=self.score['scope'],nodes=self.nodes)
         routes['chapter1.02520']=dict(initial_flags={'@ラップ回数':1},choices=[0],day=14)
         self.score['review_routes']=routes
@@ -602,7 +604,8 @@ def main():
                       (23,'chapter10.45060'),
                       (24,'chapter11.51560'),
                       (25,'chapter12.57130'),
-                      (26,'chapter13.64820')]:
+                      (26,'chapter13.64820'),
+                      (27,'mei.07018670')]:
         group=day-14 if day<=18 else day-12
         entries.append(dict(group=group,label=f'4月{day}日 · 日期标题',detail='完整日期过场，然后继续当天剧情',node_id=first,calendar=f'04{day}'))
         selected=set()

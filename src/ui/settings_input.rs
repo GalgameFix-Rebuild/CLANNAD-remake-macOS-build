@@ -1,6 +1,6 @@
 //! Pointer capture, keyboard focus and scoped resets for settings surfaces.
 use super::settings::SettingChange;
-use super::{Action, Button, Frame, INK, Rect, Signal, Ui, View, contains};
+use super::{Action, Button, Frame, Rect, Signal, Ui, View, contains};
 use crate::{audio::AudioBus, settings::Settings};
 use winit::keyboard::{Key, NamedKey};
 
@@ -32,8 +32,6 @@ pub(super) struct PanelState {
     pub reset: Option<ResetScope>,
     shift: bool,
 }
-pub(super) const CANCEL_RECT: Rect = [420., 421., 190., 46.];
-const CONFIRM_RECT: Rect = [650., 421., 210., 46.];
 fn same_rect(a: Rect, b: Rect) -> bool {
     a.iter().zip(b).all(|(a, b)| (a - b).abs() < 0.01)
 }
@@ -243,56 +241,8 @@ impl Ui {
             return;
         }
         if let Some(scope) = self.panel.reset {
-            self.buttons.clear();
-            self.panel.sliders.clear();
-            f.begin_overlay();
-            f.rect([0., 0., 1280., 720.], [0.06, 0.10, 0.12, 0.65]);
-            f.rect(
-                [340., 228., 600., 270.],
-                super::settings_design::color([225, 243, 226], 1.),
-            );
-            let (heading, detail) = match scope {
-                ResetScope::Character(_) => (
-                    "恢复该角色的语音设置？",
-                    "将开启该角色的配音，并恢复 100% 相对音量。\n其他角色的语音设置保持不变。",
-                ),
-                ResetScope::All => (
-                    "恢复所有设置？",
-                    "将恢复所有页面和三套文字样式的默认设置，\n并还原窗口模式。存档和已读记录保留。",
-                ),
-                ResetScope::Page(5) => (
-                    "恢复文本与字体默认设置？",
-                    "将恢复中文、日文和界面样式及仅中文模式。\n其他页面设置与游戏进度保持不变。",
-                ),
-                ResetScope::Page(0) => (
-                    "恢复显示默认设置？",
-                    "将恢复窗口模式、动画和不透明度。\n字体、声音与阅读偏好保持不变。",
-                ),
-                ResetScope::Page(_) => (
-                    "恢复本页默认设置？",
-                    "仅恢复当前页面的选项。\n其他页面、字体与游戏进度保持不变。",
-                ),
-            };
-            f.text("reset_heading", heading, [380., 253., 520., 48.], 28., INK);
-            f.text("reset_detail", detail, [380., 315., 525., 90.], 20., INK);
-            self.button(
-                f,
-                "reset_cancel",
-                "取消",
-                CANCEL_RECT,
-                Action::CancelReset,
-                true,
-                false,
-            );
-            self.button(
-                f,
-                "reset_confirm",
-                "确认恢复",
-                CONFIRM_RECT,
-                Action::ConfirmReset,
-                true,
-                false,
-            );
+            self.draw_reset_confirmation(f, scope);
+            return;
         }
         if let Some(rect) = self.panel.focus
             && self.buttons.iter().any(|b| same_rect(b.rect, rect))

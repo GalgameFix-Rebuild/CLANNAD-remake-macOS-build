@@ -76,6 +76,18 @@ fn mouse_shell(uv:vec2<f32>,size:vec2<f32>,part:f32,selection_tint:vec4<f32>,str
 
 @fragment fn fragment_main(in:VertexOut) -> @location(0) vec4<f32> {
     if(in.shape>=5.0 && in.shape<=7.0){return mouse_shell(in.local,in.rounding.xy,in.shape,in.tint,in.rounding.z);}
+    // The archive uses dashed empty frames and a notched slot-number ribbon.
+    if(in.shape==8.0){
+        let pixel=in.local*in.rounding.xy;
+        let edge=min(pixel,in.rounding.xy-pixel);
+        let along=select(pixel.y,pixel.x,edge.y<edge.x);
+        let dash=1.0-smoothstep(0.57,0.75,fract(along/7.0));
+        return vec4<f32>(in.tint.rgb,in.tint.a*dash*(1.0-smoothstep(0.55,1.55,min(edge.x,edge.y))));
+    }
+    if(in.shape==9.0){
+        let notch=1.0-0.18*(1.0-abs(2.0*in.local.x-1.0));
+        return vec4<f32>(in.tint.rgb,in.tint.a*(1.0-smoothstep(notch-0.02,notch+0.02,in.local.y)));
+    }
     var color=textureSample(picture,picture_sampler,in.uv)*in.tint;
     // Fade the finished surface, not its artwork and veil independently. Otherwise
     // the thinning veil exposes a saturated copy of the scene halfway through a fade.

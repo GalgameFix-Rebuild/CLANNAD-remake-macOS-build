@@ -151,12 +151,6 @@ fn combo(f: &mut [i32], action: &str, v: &HashMap<String, usize>) {
     }
 }
 #[derive(Hash, Eq, PartialEq)]
-struct MemoKey {
-    pc: u32,
-    flags: u32,
-    context: u32,
-}
-#[derive(Hash, Eq, PartialEq)]
 struct ContextKey {
     previous: u32,
     pending_owner: u32,
@@ -220,6 +214,44 @@ fn main() {
         .iter()
         .map(|v| v.as_u64().unwrap() as usize)
         .collect();
+    let conditional_groups: Vec<Vec<usize>> = request["conditional_groups"]
+        .as_array()
+        .map(|groups| {
+            groups
+                .iter()
+                .map(|g| {
+                    g.as_array()
+                        .unwrap()
+                        .iter()
+                        .map(|v| v.as_u64().unwrap() as usize)
+                        .collect()
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    let conditional_live: Vec<Option<(usize, Vec<usize>)>> = request["conditional_live"]
+        .as_array()
+        .map(|rows| {
+            rows.iter()
+                .map(|row| {
+                    if row.is_null() {
+                        None
+                    } else {
+                        Some((
+                            row["group"].as_u64().unwrap() as usize,
+                            row["cases"]
+                                .as_array()
+                                .unwrap()
+                                .iter()
+                                .map(|v| v.as_u64().unwrap() as usize)
+                                .collect(),
+                        ))
+                    }
+                })
+                .collect()
+        })
+        .unwrap_or_else(|| vec![None; live.len()]);
+    assert_eq!(conditional_live.len(), live.len());
     let fixtures = request["fixtures"].as_array().unwrap();
     let mut resources = Names::default();
     let black = resources.id("KURO");
@@ -310,7 +342,11 @@ fn main() {
     let mut menu_links: HashSet<(u32, u64, usize)> = HashSet::new();
     let mut menu_entries: HashSet<(u32, usize)> = HashSet::new();
     let mut terminals = BTreeSet::new();
-    let mut visited: Vec<HashSet<MemoKey>> = (0..128).map(|_| HashSet::new()).collect();
+    // The table index already identifies the exact program counter. Retain
+    // both interned IDs losslessly in a u64 instead of storing the same PC
+    // again in every visited key. Each ID still refers to a full-equality
+    // interner; this is reversible encoding, never a hash-only state test.
+    let mut visited: Vec<HashSet<u64>> = (0..steps.len()).map(|_| HashSet::new()).collect();
     let mut visited_count = 0usize;
     let mut flag_states: HashMap<Box<[u8]>, u32> = HashMap::new();
     let mut contexts: HashMap<ContextKey, u32> = HashMap::new();
@@ -319,6 +355,7 @@ fn main() {
     let mut completed = 0u64;
     let mut maximum = 0;
     let mut executed = 0u64;
+    let mut used_specializations = HashSet::new();
     let mut key = Vec::new();
     for (fixture, initial) in fixtures.iter().enumerate() {
         let mut flags = vec![0; variable_names.len()];
@@ -349,12 +386,31 @@ fn main() {
                     continue 'work;
                 }
                 if steps[s.pc].control() {
+                    let mut live_id = live[s.pc];
+                    if let Some((group, cases)) = &conditional_live[s.pc] {
+                        let mut case = 0usize;
+                        let mut boolean = true;
+                        for (bit, variable) in conditional_groups[*group].iter().enumerate() {
+                            match s.flags[*variable] {
+                                0 => {}
+                                1 => case |= 1 << bit,
+                                _ => {
+                                    boolean = false;
+                                    break;
+                                }
+                            }
+                        }
+                        if boolean {
+                            live_id = cases[case];
+                            used_specializations.insert((*group, case));
+                        }
+                    }
                     // Intern exact vectors: bools use a bit plane and all
                     // remaining i32 values use reversible index/value varints.
                     // Hash collisions still compare the complete stored key.
                     key.clear();
-                    key.extend_from_slice(&(live[s.pc] as u32).to_le_bytes());
-                    let vars = &live_sets[live[s.pc]];
+                    key.extend_from_slice(&(live_id as u32).to_le_bytes());
+                    let vars = &live_sets[live_id];
                     let boolean_bytes = vars.len().div_ceil(8);
                     key.resize(4 + boolean_bytes, 0);
                     for (position, &i) in vars.iter().enumerate() {
@@ -387,14 +443,8 @@ fn main() {
                     };
                     let next_context = u32::try_from(contexts.len()).unwrap();
                     let context = *contexts.entry(context_key).or_insert(next_context);
-                    let memo = MemoKey {
-                        pc: s.pc as u32,
-                        flags: flag_id,
-                        context,
-                    };
-                    let shard =
-                        (memo.pc as usize ^ (memo.flags as usize).wrapping_mul(2654435761)) & 127;
-                    if !visited[shard].insert(memo) {
+                    let memo = (u64::from(flag_id) << 32) | u64::from(context);
+                    if !visited[s.pc].insert(memo) {
                         continue 'work;
                     }
                     visited_count += 1;
@@ -530,10 +580,16 @@ fn main() {
         .into_iter()
         .map(|(a, b, o)| json!([messages.name(a), messages.name(b), o]))
         .collect();
-    let menu_output: Vec<_> = menu_links.into_iter().map(|(owner, option, pc)| json!([messages.name(owner), option, pc])).collect();
-    let menu_entry_output: Vec<_> = menu_entries.into_iter().map(|(owner, pc)| json!([messages.name(owner), pc])).collect();
+    let menu_output: Vec<_> = menu_links
+        .into_iter()
+        .map(|(owner, option, pc)| json!([messages.name(owner), option, pc]))
+        .collect();
+    let menu_entry_output: Vec<_> = menu_entries
+        .into_iter()
+        .map(|(owner, pc)| json!([messages.name(owner), pc]))
+        .collect();
     let output = json!({"routes":route_output,"dated_routes":dated,"states":state_output,"edges":edge_output,"choices_at":choice_output,"choice_targets":target_output,"message_links":link_output,"menu_links":menu_output,"menu_entries":menu_entry_output,
-        "terminal_messages":terminals.into_iter().map(|i|messages.name(i).unwrap()).collect::<Vec<_>>(),"completed":completed,"maximum_choices":maximum,"executed_events":executed,"explored_states":visited_count,"conditional_liveness_tables":0});
+        "terminal_messages":terminals.into_iter().map(|i|messages.name(i).unwrap()).collect::<Vec<_>>(),"completed":completed,"maximum_choices":maximum,"executed_events":executed,"explored_states":visited_count,"conditional_liveness_tables":used_specializations.len()});
     let mut file = fs::File::create(&args[2]).unwrap();
     serde_json::to_writer(&mut file, &output).unwrap();
     file.write_all(b"\n").unwrap();

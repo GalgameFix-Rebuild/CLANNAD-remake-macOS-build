@@ -30,14 +30,14 @@ class April26Tests(unittest.TestCase):
 
     def test_shared_dates_are_complete_and_do_not_enter_later_sections(self):
         steps=self.score['steps'];nodes={n['id']:n for n in self.story['nodes']}
-        for scene,last in [('seen6900',735),('seen7400',5487),('seen7600',2146),('seen6444',528),('seen7500',4385)]:
+        for scene,last in [('seen6900',735),('seen7400',8116),('seen7600',2146),('seen6444',528),('seen7500',4385)]:
             local=[s for s in steps if s['source']['file']==scene+'.ss']
             self.assertLessEqual(max(s['source']['line'] for s in local),last)
         for ident in ['mei.07012810','mei.07018660','kappei.11006600','kappei.11007750','nagisa-mei.18154770']:
             self.assertEqual(self.score['review_routes'][ident]['day'],26)
-        for ident in ['mei.07018670','kappei.11007770','misae.10014770']:
+        for ident in ['mei.07027060','kappei.11007770','misae.10014770']:
             self.assertNotIn(ident,nodes)
-        self.assertFalse(any(re.fullmatch(r'seen[0-6]4(?:27|28)\.ss',s['source']['file']) for s in steps))
+        self.assertFalse(any(re.fullmatch(r'seen[0-6]428\.ss',s['source']['file']) for s in steps))
         self.assertTrue(any(s.get('next_scene')=='seen0428' and s['target']==len(steps) for s in steps))
 
     def test_nagisa_fantasy_interlude_belongs_to26_before_its_calendar(self):

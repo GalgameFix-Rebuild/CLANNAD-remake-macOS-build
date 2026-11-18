@@ -168,7 +168,8 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
         key(0xff0d)  # Default focus is Cancel.
         assert prefs()['no_transition_animation']
         click(430,643)
-        click(740,444)
+        key(0xff53)
+        key(0xff0d)
         assert not prefs()['no_transition_animation']
         tab(1)
         capture('04-reading')
@@ -236,7 +237,8 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
         open_settings()
         tab(4)
         click(1070,572)
-        click(740,444)
+        key(0xff53)
+        key(0xff0d)
         assert prefs()['audio']['character_enabled']==[True]*20
         assert not json.loads(font_path.read_text())['game_bold']
         # Resize the actual game window; there is no preset size setting anymore.

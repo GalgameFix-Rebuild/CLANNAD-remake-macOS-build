@@ -21207,5 +21207,862 @@
       941
     ],
     "sha256": "b515e366c7f2c288920fc9aa7e7c4893abce984bea8ea62dd34e2808de3bed9c"
+  },
+  {
+    "resource": "BG002",
+    "reference": "reference/original/images/BG002/BG002.png",
+    "asset_type": "background",
+    "characters_present": [],
+    "variant": "Furukawa family living room in soft natural daytime: tatami flooring, low rectangular wood table in foreground, wood-framed shoji windows on left, small CRT television on black audio/video stand left of central doorway, open sliding doorway to bright dining/kitchen with wood dining chairs and a rear window, golden-brown drawer cabinets on right topped by a white landline telephone and a small potted plant. Preserve precise original furniture and perspective. Empty room, no people.",
+    "alpha": false,
+    "prompt": "Use case: environment illustration redraw. One production CLANNAD remake opaque background BG002.\nIMAGE 1 ROLE: this original-game location, composition, perspective, furniture, objects, daylight and colors; redraw with new clean detail, do not stretch the old source.\nSCENE: Furukawa family living room in soft natural daytime: tatami flooring, low rectangular wood table in foreground, wood-framed shoji windows on left, small CRT television on black audio/video stand left of central doorway, open sliding doorway to bright dining/kitchen with wood dining chairs and a rear window, golden-brown drawer cabinets on right topped by a white landline telephone and a small potted plant. Preserve precise original furniture and perspective. Empty room, no people.\nRENDERING: polished contemporary Japanese anime visual-novel background, refined thin linework, controlled painterly detail, clean architectural geometry, believable matte materials, rich restrained color and coherent natural daylight. Target 16:9 landscape PNG 1672x941 or 2048x1152. Extend original 4:3 naturally at the sides, retain camera and key objects.\nCHARACTERS: none. Add no people, named characters, silhouettes or sprites.\nNo dreamlike sakura, floating petals, bokeh, glowing motes, bloom, magical light shafts, photorealism, 3D render, added story objects, UI, captions, logos, watermark, collage or transparent margins.",
+    "output": "assets/art/april27/BG002.png",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG002/BG002.png",
+        "role": "original environment layout and daylight",
+        "sha256": "f5f1e561208e6a608fe3b1faafc33073d558448811e3f571f19fbe5913b1ccd1"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8a16a107-662b-472f-8e2f-c078009eb447.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "ca92668aa68013cdf343dfce01244059231ed97171ce472f2e56a10b68fcc27e",
+    "references": [
+      "reference/original/images/BG002/BG002.png"
+    ],
+    "generation_inputs": [
+      "reference/original/images/BG002/BG002.png"
+    ]
+  },
+  {
+    "resource": "BG035",
+    "reference": "reference/original/images/BG035/BG035.png",
+    "asset_type": "background",
+    "characters_present": [],
+    "variant": "Ordinary Japanese local shopping street entrance in clear daytime. Paved plaza foreground with yellow tactile paving line, branching narrow road, compact low-rise shop buildings ahead, a corner liquor shop beneath an overhead yellow-orange metal shopping street arch with green sign panels and a round analog clock, white buildings extending to the left and along the lane to right. Utility poles and wires, green tree at left and upper right, blue sky and scattered white clouds. Preserve architecture, street perspective, arch and clock; readable text is not necessary, avoid invented conspicuous lettering. Empty scene, no people.",
+    "alpha": false,
+    "prompt": "Use case: environment illustration redraw. One production CLANNAD remake opaque background BG035.\nIMAGE 1 ROLE: this original-game location, composition, perspective, furniture, objects, daylight and colors; redraw with new clean detail, do not stretch the old source.\nSCENE: Ordinary Japanese local shopping street entrance in clear daytime. Paved plaza foreground with yellow tactile paving line, branching narrow road, compact low-rise shop buildings ahead, a corner liquor shop beneath an overhead yellow-orange metal shopping street arch with green sign panels and a round analog clock, white buildings extending to the left and along the lane to right. Utility poles and wires, green tree at left and upper right, blue sky and scattered white clouds. Preserve architecture, street perspective, arch and clock; readable text is not necessary, avoid invented conspicuous lettering. Empty scene, no people.\nRENDERING: polished contemporary Japanese anime visual-novel background, refined thin linework, controlled painterly detail, clean architectural geometry, believable matte materials, rich restrained color and coherent natural daylight. Target 16:9 landscape PNG 1672x941 or 2048x1152. Extend original 4:3 naturally at the sides, retain camera and key objects.\nCHARACTERS: none. Add no people, named characters, silhouettes or sprites.\nNo dreamlike sakura, floating petals, bokeh, glowing motes, bloom, magical light shafts, photorealism, 3D render, added story objects, UI, captions, logos, watermark, collage or transparent margins.",
+    "output": "assets/art/april27/BG035.png",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG035/BG035.png",
+        "role": "original environment layout and daylight",
+        "sha256": "bfabdf40df1c496919430e29b7c044831d9098694b59a77e4fd98bae0e1f209d"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e487a93b-ecf3-4233-8218-cd6ee1ae4401.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "5d19c6a73053918f1122de36bd1fa463de0d89ae73ae438d2ea7e540121f2bdd",
+    "references": [
+      "reference/original/images/BG035/BG035.png"
+    ],
+    "generation_inputs": [
+      "reference/original/images/BG035/BG035.png"
+    ]
+  },
+  {
+    "resource": "CGAK11",
+    "reference": "reference/original/images/cgak11/cgak11.png",
+    "character": "Akio Furukawa",
+    "variant": "open narrowed eyes, brows lowered, wide open angular speaking/shouting mouth, visible teeth and cigarette, arms lowered",
+    "alpha": true,
+    "prompt": "Fix ONLY the framing of this Akio Furukawa transparent sprite. The top of his hair is clipped. Repaint the complete missing natural hair silhouette above his head and scale the same whole portrait slightly smaller inside a 1448x1086 transparent landscape canvas, with at least 70 pixels of transparent air ABOVE the highest hair strand and adequate side padding. Keep all existing face geometry, burgundy hair, narrowed eyes, angry open mouth and cigarette, cream pullover and blue collar, original visible body crop, colors and drawing. Do not change the expression or add objects or background. Entire hair silhouette within canvas, no clipped hair. Genuine alpha transparency.",
+    "output": "assets/art/april27/CGAK11.png",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgak11/cgak11.png",
+        "role": "original identity and exact variant",
+        "sha256": "d85e6f153bad2a53596678829e37eb36e97ec6e88e8db40ccf6523b418eabfdc"
+      },
+      {
+        "path": "artifacts/april27/inputs/CGAK11-edit-target.png",
+        "role": "edit target for unclipped framing",
+        "sha256": "55f9e9e984a02223d96ab37ed188c522b5bc4ae3adf7d2666266706776948fbf",
+        "source_path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e6306dba-8c67-4628-9fba-a32891567104.png"
+      }
+    ],
+    "generation_reference": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/april27/inputs/CGAK11-edit-target.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e2083f31-eee0-4f6a-915d-73e808ebad0c.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "edf748332327d82f7c7a7114ecd80fe71b07b7d5766abc8b1456d0ab4936297f",
+    "source_opaque_bounds": [
+      197,
+      0,
+      1088,
+      960
+    ],
+    "opaque_bounds": [
+      331,
+      59,
+      1137,
+      1046
+    ],
+    "references": [
+      "reference/original/images/cgak11/cgak11.png",
+      "artifacts/april27/inputs/CGAK11-edit-target.png"
+    ],
+    "generation_inputs": [
+      "artifacts/april27/inputs/CGAK11-edit-target.png"
+    ]
+  },
+  {
+    "resource": "CGFU11",
+    "reference": "reference/original/images/cgfu11/cgfu11.png",
+    "character": "Fuko Ibuki",
+    "variant": "slight head tilt, both eyes open and tiny neutral slightly parted mouth, neutral attentive face, arms lowered, no wooden star or other prop",
+    "alpha": true,
+    "prompt": "Edit only this Fuko sprite hair structure. The current crown is a disconnected cap: a visible zigzag boundary crosses the upper head from left to right. Completely rebuild that boundary into naturally overlapping broad and medium hair locks which flow continuously from the curved skull toward the bangs. Do not retain ANY transverse scalloped or zigzag seam, cap patch or ring. Reconstruct roots at distributed positions; use long tapered continuous contour lines following forward growth and coherent volume shading. Keep gray brown color and moderate fine detail, no dense oily white lines, no flat blurred helmet. Preserve face, open amber eyes, tiny slightly parted neutral mouth, head tilt, cream sailor uniform, navy knit and purple back bow, original body crop and original transparency. Single isolated sprite 1448x1086 transparent PNG. All hair must be within canvas with generous upper margin.",
+    "output": "assets/art/april27/CGFU11.png",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgfu11/cgfu11.png",
+        "role": "original identity and exact variant",
+        "sha256": "638984fc39738ff815364fe3d8c40b39b64835d0ed1cca66a5303ec0afae76b5"
+      },
+      {
+        "path": "artifacts/april27/inputs/CGFU11-edit-target.png",
+        "role": "edit target for crown continuity",
+        "sha256": "a61d4d199208d85c4274c89c0979efe8d23066535ad75b08c6b8c99881827972",
+        "source_path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7e221729-682d-46b0-b996-86ce9212e5ff.png"
+      }
+    ],
+    "generation_reference": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/april27/inputs/CGFU11-edit-target.png",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-92734baa-6150-45d6-97a3-80f0cf11ed96.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "8bcafab812b6736e4b2ba378344db8478669e1538b0dc7a50511b1f62974d36f",
+    "source_opaque_bounds": [
+      248,
+      246,
+      927,
+      960
+    ],
+    "opaque_bounds": [
+      273,
+      275,
+      1050,
+      1086
+    ],
+    "references": [
+      "reference/original/images/cgfu11/cgfu11.png",
+      "artifacts/april27/inputs/CGFU11-edit-target.png"
+    ],
+    "generation_inputs": [
+      "artifacts/april27/inputs/CGFU11-edit-target.png"
+    ]
+  },
+  {
+    "resource": "CGME12H",
+    "reference": "reference/original/images/cgme12h/cgme12h.png",
+    "character": "Mei Sunohara",
+    "variant": "both eyes completely closed happily, open round laughing mouth, arms lowered straight in front, keep original young face and shoulders",
+    "alpha": true,
+    "prompt": "Edit one transparent CLANNAD sprite, CGME12H, Mei Sunohara.\nIMAGE ROLES: IMAGE 1 is the current remake sprite to correct; preserve its drawing, identity, dark navy hair, yellow bows, face proportions, exact expression and blue dress design. IMAGE 2 is the corresponding original-game sprite for the precise UPPER-CHEST CROP, pose, character-to-canvas proportions and placement. Do not copy image 2's oily hair rendering.\nFRAMING CORRECTION: match image 2's original upper-chest portrait, not an extended waist-up figure. On a 1448x1086 transparent canvas the highest hair should begin around y=242, chin around y=735, white collar around y=860, upper gold button row around y=942, with the next button row cut by the bottom edge. Keep the complete head, pigtails and ribbon tips with the original generous transparent area above. The lower torso, wrists, hands and fingers are OUTSIDE THE BOTTOM CROP, just as in image 2. No visible hands or fingers anywhere inside the canvas. Do not shrink the head in order to show more of the dress. Keep the original shoulder span and posture. Arms are lowered in front below the crop.\nEXACT EXPRESSION: both eyes completely closed happily, open round laughing mouth, arms lowered straight in front, keep original young face and shoulders. Preserve eye openness, pupils, eyebrow geometry, mouth shape/opening and teeth, head tilt, blush, young age, facial outline and hair silhouette. Do not replace the expression with a generic smile or enlarge eyes.\nRENDERING LOCK: retain the current clean contemporary anime linework, layered broad and medium hair locks, restrained internal strands and soft low-contrast highlights. Matte blue fabric with correct white collar, seams, four gold buttons as allowed by the crop. Soft neutral reusable light. No oily white streaks, plastic sheen or new accessories.\nOUTPUT: 1448x1086 genuine transparent alpha PNG, one isolated upper-chest sprite. Crisp antialiased silhouette without colored fringe, specks, haze, solid backdrop, checkerboard, captions, logo or watermark. Preserve original-game framing rather than extending the body.",
+    "output": "assets/art/april27/CGME12H.png",
+    "reference_inputs": [
+      {
+        "path": "artifacts/april27/inputs/CGME12H-edit-target.png",
+        "role": "edit target: preserve current rendering and exact expression",
+        "sha256": "a60ccbc73f91ffe41796d8367f032f52187c0bf06041fbbe1c2d9961805e7bf4",
+        "source_path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a7b55a52-d6b6-4508-ba93-9037b14256c4.png"
+      },
+      {
+        "path": "reference/original/images/cgme12h/cgme12h.png",
+        "role": "original exact crop, proportions, pose and placement",
+        "sha256": "87f0acc928838630141a2aa83fdc82140a68f02e97466972669d49643ccaa457"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-50f81c80-bddb-4c87-aed2-cb655b2fb8e4.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "dd2f1f2ad043ff59c2855b03e520c11098ebbb12d4b9c9f5d8291c8ae648c300",
+    "source_opaque_bounds": [
+      247,
+      214,
+      1029,
+      960
+    ],
+    "opaque_bounds": [
+      246,
+      281,
+      1200,
+      1086
+    ],
+    "references": [
+      "artifacts/april27/inputs/CGME12H-edit-target.png",
+      "reference/original/images/cgme12h/cgme12h.png"
+    ],
+    "generation_reference": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/april27/inputs/CGME12H-edit-target.png",
+    "generation_inputs": [
+      "artifacts/april27/inputs/CGME12H-edit-target.png",
+      "reference/original/images/cgme12h/cgme12h.png"
+    ]
+  },
+  {
+    "resource": "CGME20",
+    "reference": "reference/original/images/cgme20/cgme20.png",
+    "character": "Mei Sunohara",
+    "variant": "both eyes fully closed, broad open laughing mouth, arms angled outward with hands on hips below crop",
+    "alpha": true,
+    "prompt": "Edit one transparent CLANNAD sprite, CGME20, Mei Sunohara.\nIMAGE ROLES: IMAGE 1 is the current remake sprite to correct; preserve its drawing, identity, dark navy hair, yellow bows, face proportions, exact expression and blue dress design. IMAGE 2 is the corresponding original-game sprite for the precise UPPER-CHEST CROP, pose, character-to-canvas proportions and placement. Do not copy image 2's oily hair rendering.\nFRAMING CORRECTION: match image 2's original upper-chest portrait, not an extended waist-up figure. On a 1448x1086 transparent canvas the highest hair should begin around y=242, chin around y=735, white collar around y=860, upper gold button row around y=942, with the next button row cut by the bottom edge. Keep the complete head, pigtails and ribbon tips with the original generous transparent area above. The lower torso, wrists, hands and fingers are OUTSIDE THE BOTTOM CROP, just as in image 2. No visible hands or fingers anywhere inside the canvas. Do not shrink the head in order to show more of the dress. Keep the original shoulder span and posture. Arms are angled outward in the original hands-on-hips stance, with the hands themselves outside the crop.\nEXACT EXPRESSION: both eyes fully closed, broad open laughing mouth, arms angled outward with hands on hips below crop. Preserve eye openness, pupils, eyebrow geometry, mouth shape/opening and teeth, head tilt, blush, young age, facial outline and hair silhouette. Do not replace the expression with a generic smile or enlarge eyes.\nRENDERING LOCK: retain the current clean contemporary anime linework, layered broad and medium hair locks, restrained internal strands and soft low-contrast highlights. Matte blue fabric with correct white collar, seams, four gold buttons as allowed by the crop. Soft neutral reusable light. No oily white streaks, plastic sheen or new accessories.\nOUTPUT: 1448x1086 genuine transparent alpha PNG, one isolated upper-chest sprite. Crisp antialiased silhouette without colored fringe, specks, haze, solid backdrop, checkerboard, captions, logo or watermark. Preserve original-game framing rather than extending the body.",
+    "output": "assets/art/april27/CGME20.png",
+    "reference_inputs": [
+      {
+        "path": "artifacts/april27/inputs/CGME20-edit-target.png",
+        "role": "edit target: preserve current rendering and exact expression",
+        "sha256": "4bd6379248cce2e440fbe8c71242534d12fd6b5cfe2cb9dd01855bfcb1cb6172",
+        "source_path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ae60b5e3-995f-4ad5-b919-c48209142552.png"
+      },
+      {
+        "path": "reference/original/images/cgme20/cgme20.png",
+        "role": "original exact crop, proportions, pose and placement",
+        "sha256": "e88cdc87ea297813bc5bbc3a78752669e0bbc0ecdddd86ac99b9c3a7129efdcb"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-979177db-bfbd-4b88-8372-73483b1d9f86.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "f44c9ed235dea4f45933da22d644da7c0e4f7adb38cfa9802b45f2ba67bbacce",
+    "source_opaque_bounds": [
+      247,
+      214,
+      1099,
+      960
+    ],
+    "opaque_bounds": [
+      233,
+      257,
+      1233,
+      1086
+    ],
+    "references": [
+      "artifacts/april27/inputs/CGME20-edit-target.png",
+      "reference/original/images/cgme20/cgme20.png"
+    ],
+    "generation_reference": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/april27/inputs/CGME20-edit-target.png",
+    "generation_inputs": [
+      "artifacts/april27/inputs/CGME20-edit-target.png",
+      "reference/original/images/cgme20/cgme20.png"
+    ]
+  },
+  {
+    "resource": "CGME21",
+    "reference": "reference/original/images/cgme21/cgme21.png",
+    "character": "Mei Sunohara",
+    "variant": "head slightly inclined, open eyes with worried raised inner eyebrows, small subtly downturned closed mouth, arms angled outward with hands on hips below crop",
+    "alpha": true,
+    "prompt": "Edit one transparent CLANNAD sprite, CGME21, Mei Sunohara.\nIMAGE ROLES: IMAGE 1 is the current remake sprite to correct; preserve its drawing, identity, dark navy hair, yellow bows, face proportions, exact expression and blue dress design. IMAGE 2 is the corresponding original-game sprite for the precise UPPER-CHEST CROP, pose, character-to-canvas proportions and placement. Do not copy image 2's oily hair rendering.\nFRAMING CORRECTION: match image 2's original upper-chest portrait, not an extended waist-up figure. On a 1448x1086 transparent canvas the highest hair should begin around y=242, chin around y=735, white collar around y=860, upper gold button row around y=942, with the next button row cut by the bottom edge. Keep the complete head, pigtails and ribbon tips with the original generous transparent area above. The lower torso, wrists, hands and fingers are OUTSIDE THE BOTTOM CROP, just as in image 2. No visible hands or fingers anywhere inside the canvas. Do not shrink the head in order to show more of the dress. Keep the original shoulder span and posture. Arms are angled outward in the original hands-on-hips stance, with the hands themselves outside the crop.\nEXACT EXPRESSION: head slightly inclined, open eyes with worried raised inner eyebrows, small subtly downturned closed mouth, arms angled outward with hands on hips below crop. Preserve eye openness, pupils, eyebrow geometry, mouth shape/opening and teeth, head tilt, blush, young age, facial outline and hair silhouette. Do not replace the expression with a generic smile or enlarge eyes.\nRENDERING LOCK: retain the current clean contemporary anime linework, layered broad and medium hair locks, restrained internal strands and soft low-contrast highlights. Matte blue fabric with correct white collar, seams, four gold buttons as allowed by the crop. Soft neutral reusable light. No oily white streaks, plastic sheen or new accessories.\nOUTPUT: 1448x1086 genuine transparent alpha PNG, one isolated upper-chest sprite. Crisp antialiased silhouette without colored fringe, specks, haze, solid backdrop, checkerboard, captions, logo or watermark. Preserve original-game framing rather than extending the body.",
+    "output": "assets/art/april27/CGME21.png",
+    "reference_inputs": [
+      {
+        "path": "artifacts/april27/inputs/CGME21-edit-target.png",
+        "role": "edit target: preserve current rendering and exact expression",
+        "sha256": "49b11e98bbd223e688a1666ef0bbaff2bc7134c3fe9380f34e287db1208b3a7d",
+        "source_path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e64204a1-631f-4927-9d48-f41b103f211c.png"
+      },
+      {
+        "path": "reference/original/images/cgme21/cgme21.png",
+        "role": "original exact crop, proportions, pose and placement",
+        "sha256": "e5b3b99e60fdddbc4dcf72a5536a1ee06f6c26cfaf792724da93a0b4634a41aa"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d1d63198-1556-4abe-aac2-f22507035445.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "06f55f0160eaf1f39b1c883f8c0cea6d0fae0450067355bc8f8a38d189654184",
+    "source_opaque_bounds": [
+      247,
+      214,
+      1099,
+      960
+    ],
+    "opaque_bounds": [
+      255,
+      267,
+      1211,
+      1086
+    ],
+    "references": [
+      "artifacts/april27/inputs/CGME21-edit-target.png",
+      "reference/original/images/cgme21/cgme21.png"
+    ],
+    "generation_reference": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/april27/inputs/CGME21-edit-target.png",
+    "generation_inputs": [
+      "artifacts/april27/inputs/CGME21-edit-target.png",
+      "reference/original/images/cgme21/cgme21.png"
+    ]
+  },
+  {
+    "resource": "CGME23",
+    "reference": "reference/original/images/cgme23/cgme23.png",
+    "character": "Mei Sunohara",
+    "variant": "open eyes, worried sad raised inner brows, tiny closed mouth, subtle downcast head, arms angled outward with hands on hips below crop",
+    "alpha": true,
+    "prompt": "Edit one transparent CLANNAD sprite, CGME23, Mei Sunohara.\nIMAGE ROLES: IMAGE 1 is the current remake sprite to correct; preserve its drawing, identity, dark navy hair, yellow bows, face proportions, exact expression and blue dress design. IMAGE 2 is the corresponding original-game sprite for the precise UPPER-CHEST CROP, pose, character-to-canvas proportions and placement. Do not copy image 2's oily hair rendering.\nFRAMING CORRECTION: match image 2's original upper-chest portrait, not an extended waist-up figure. On a 1448x1086 transparent canvas the highest hair should begin around y=242, chin around y=735, white collar around y=860, upper gold button row around y=942, with the next button row cut by the bottom edge. Keep the complete head, pigtails and ribbon tips with the original generous transparent area above. The lower torso, wrists, hands and fingers are OUTSIDE THE BOTTOM CROP, just as in image 2. No visible hands or fingers anywhere inside the canvas. Do not shrink the head in order to show more of the dress. Keep the original shoulder span and posture. Arms are angled outward in the original hands-on-hips stance, with the hands themselves outside the crop.\nEXACT EXPRESSION: open eyes, worried sad raised inner brows, tiny closed mouth, subtle downcast head, arms angled outward with hands on hips below crop. Preserve eye openness, pupils, eyebrow geometry, mouth shape/opening and teeth, head tilt, blush, young age, facial outline and hair silhouette. Do not replace the expression with a generic smile or enlarge eyes.\nRENDERING LOCK: retain the current clean contemporary anime linework, layered broad and medium hair locks, restrained internal strands and soft low-contrast highlights. Matte blue fabric with correct white collar, seams, four gold buttons as allowed by the crop. Soft neutral reusable light. No oily white streaks, plastic sheen or new accessories.\nOUTPUT: 1448x1086 genuine transparent alpha PNG, one isolated upper-chest sprite. Crisp antialiased silhouette without colored fringe, specks, haze, solid backdrop, checkerboard, captions, logo or watermark. Preserve original-game framing rather than extending the body.",
+    "output": "assets/art/april27/CGME23.png",
+    "reference_inputs": [
+      {
+        "path": "artifacts/april27/inputs/CGME23-edit-target.png",
+        "role": "edit target: preserve current rendering and exact expression",
+        "sha256": "4915d8ab351453a8203e3b6a3bbb36d8fe5ccaa92b4a6fcf5b4c68d7b821b52e",
+        "source_path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-29871c52-f352-44c8-8d45-4588c1f0d623.png"
+      },
+      {
+        "path": "reference/original/images/cgme23/cgme23.png",
+        "role": "original exact crop, proportions, pose and placement",
+        "sha256": "f620bc397db9566c08f62c25cd5a85039a6e3a7e9afb732529ba239862a5c542"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-3cf0cbde-f770-4e26-b9b7-a32e50e14e8b.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "fad562685c48cc99afc86f859fafbb055749754ac30bb6decbeae76b990a7239",
+    "source_opaque_bounds": [
+      247,
+      214,
+      1099,
+      960
+    ],
+    "opaque_bounds": [
+      254,
+      261,
+      1211,
+      1086
+    ],
+    "references": [
+      "artifacts/april27/inputs/CGME23-edit-target.png",
+      "reference/original/images/cgme23/cgme23.png"
+    ],
+    "generation_reference": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/april27/inputs/CGME23-edit-target.png",
+    "generation_inputs": [
+      "artifacts/april27/inputs/CGME23-edit-target.png",
+      "reference/original/images/cgme23/cgme23.png"
+    ]
+  },
+  {
+    "resource": "CGME23H",
+    "reference": "reference/original/images/cgme23h/cgme23h.png",
+    "character": "Mei Sunohara",
+    "variant": "open eyes, worried sad raised inner brows, tiny closed mouth, subtle downcast head, arms lowered straight in front",
+    "alpha": true,
+    "prompt": "Edit one transparent CLANNAD sprite, CGME23H, Mei Sunohara.\nIMAGE ROLES: IMAGE 1 is the current remake sprite to correct; preserve its drawing, identity, dark navy hair, yellow bows, face proportions, exact expression and blue dress design. IMAGE 2 is the corresponding original-game sprite for the precise UPPER-CHEST CROP, pose, character-to-canvas proportions and placement. Do not copy image 2's oily hair rendering.\nFRAMING CORRECTION: match image 2's original upper-chest portrait, not an extended waist-up figure. On a 1448x1086 transparent canvas the highest hair should begin around y=242, chin around y=735, white collar around y=860, upper gold button row around y=942, with the next button row cut by the bottom edge. Keep the complete head, pigtails and ribbon tips with the original generous transparent area above. The lower torso, wrists, hands and fingers are OUTSIDE THE BOTTOM CROP, just as in image 2. No visible hands or fingers anywhere inside the canvas. Do not shrink the head in order to show more of the dress. Keep the original shoulder span and posture. Arms are lowered in front below the crop.\nEXACT EXPRESSION: open eyes, worried sad raised inner brows, tiny closed mouth, subtle downcast head, arms lowered straight in front. Preserve eye openness, pupils, eyebrow geometry, mouth shape/opening and teeth, head tilt, blush, young age, facial outline and hair silhouette. Do not replace the expression with a generic smile or enlarge eyes.\nRENDERING LOCK: retain the current clean contemporary anime linework, layered broad and medium hair locks, restrained internal strands and soft low-contrast highlights. Matte blue fabric with correct white collar, seams, four gold buttons as allowed by the crop. Soft neutral reusable light. No oily white streaks, plastic sheen or new accessories.\nOUTPUT: 1448x1086 genuine transparent alpha PNG, one isolated upper-chest sprite. Crisp antialiased silhouette without colored fringe, specks, haze, solid backdrop, checkerboard, captions, logo or watermark. Preserve original-game framing rather than extending the body.",
+    "output": "assets/art/april27/CGME23H.png",
+    "reference_inputs": [
+      {
+        "path": "artifacts/april27/inputs/CGME23H-edit-target.png",
+        "role": "edit target: preserve current rendering and exact expression",
+        "sha256": "729e54fded919cc16251f3bde4bf9d7859f1e3d48f5e87cc889b21ad61a4a2bd",
+        "source_path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-94352884-1bc9-4552-b0bf-1879d337ad95.png"
+      },
+      {
+        "path": "reference/original/images/cgme23h/cgme23h.png",
+        "role": "original exact crop, proportions, pose and placement",
+        "sha256": "1c0ff257885f7f6cbf7ba4642da213d2d4d9db3c14fc951f4ed22ee3f7f80d1d"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d0c09bad-10c0-49b9-a17b-5f565ce57137.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "ebfb8a9127cbaea7b7e54778016a07b82007fc9f9f09936f29d82d39504bd64c",
+    "source_opaque_bounds": [
+      247,
+      214,
+      1029,
+      960
+    ],
+    "opaque_bounds": [
+      280,
+      256,
+      1189,
+      1086
+    ],
+    "references": [
+      "artifacts/april27/inputs/CGME23H-edit-target.png",
+      "reference/original/images/cgme23h/cgme23h.png"
+    ],
+    "generation_reference": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/april27/inputs/CGME23H-edit-target.png",
+    "generation_inputs": [
+      "artifacts/april27/inputs/CGME23H-edit-target.png",
+      "reference/original/images/cgme23h/cgme23h.png"
+    ]
+  },
+  {
+    "resource": "CGME24",
+    "reference": "reference/original/images/cgme24/cgme24.png",
+    "character": "Mei Sunohara",
+    "variant": "both eyes squeezed closed, clenched gritted visible white teeth in a rectangular tense smile, embarrassed distressed comic face, arms angled outward with hands on hips below crop",
+    "alpha": true,
+    "prompt": "Edit one transparent CLANNAD sprite, CGME24, Mei Sunohara.\nIMAGE ROLES: IMAGE 1 is the current remake sprite to correct; preserve its drawing, identity, dark navy hair, yellow bows, face proportions, exact expression and blue dress design. IMAGE 2 is the corresponding original-game sprite for the precise UPPER-CHEST CROP, pose, character-to-canvas proportions and placement. Do not copy image 2's oily hair rendering.\nFRAMING CORRECTION: match image 2's original upper-chest portrait, not an extended waist-up figure. On a 1448x1086 transparent canvas the highest hair should begin around y=242, chin around y=735, white collar around y=860, upper gold button row around y=942, with the next button row cut by the bottom edge. Keep the complete head, pigtails and ribbon tips with the original generous transparent area above. The lower torso, wrists, hands and fingers are OUTSIDE THE BOTTOM CROP, just as in image 2. No visible hands or fingers anywhere inside the canvas. Do not shrink the head in order to show more of the dress. Keep the original shoulder span and posture. Arms are angled outward in the original hands-on-hips stance, with the hands themselves outside the crop.\nEXACT EXPRESSION: both eyes squeezed closed, clenched gritted visible white teeth in a rectangular tense smile, embarrassed distressed comic face, arms angled outward with hands on hips below crop. Preserve eye openness, pupils, eyebrow geometry, mouth shape/opening and teeth, head tilt, blush, young age, facial outline and hair silhouette. Do not replace the expression with a generic smile or enlarge eyes.\nRENDERING LOCK: retain the current clean contemporary anime linework, layered broad and medium hair locks, restrained internal strands and soft low-contrast highlights. Matte blue fabric with correct white collar, seams, four gold buttons as allowed by the crop. Soft neutral reusable light. No oily white streaks, plastic sheen or new accessories.\nOUTPUT: 1448x1086 genuine transparent alpha PNG, one isolated upper-chest sprite. Crisp antialiased silhouette without colored fringe, specks, haze, solid backdrop, checkerboard, captions, logo or watermark. Preserve original-game framing rather than extending the body.",
+    "output": "assets/art/april27/CGME24.png",
+    "reference_inputs": [
+      {
+        "path": "artifacts/april27/inputs/CGME24-edit-target.png",
+        "role": "edit target: preserve current rendering and exact expression",
+        "sha256": "a9668c5bf4a78c34f4cadc2b926c6f673855a019b4f09d7683cb0bc0a6d996b6",
+        "source_path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-82dbf0c4-885e-4a14-9393-3cc84965231f.png"
+      },
+      {
+        "path": "reference/original/images/cgme24/cgme24.png",
+        "role": "original exact crop, proportions, pose and placement",
+        "sha256": "7711528c4b67fb2c51e8c5274fe34ea1e6b30819343f28fe1e08e04155c13fa6"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-464d1ad3-47d0-460c-bb61-896a08338ffc.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "c05374059e4242495362a6bbdbb67f204379dd8619873625af5850e6bc0df527",
+    "source_opaque_bounds": [
+      247,
+      214,
+      1099,
+      960
+    ],
+    "opaque_bounds": [
+      243,
+      260,
+      1202,
+      1086
+    ],
+    "references": [
+      "artifacts/april27/inputs/CGME24-edit-target.png",
+      "reference/original/images/cgme24/cgme24.png"
+    ],
+    "generation_reference": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/april27/inputs/CGME24-edit-target.png",
+    "generation_inputs": [
+      "artifacts/april27/inputs/CGME24-edit-target.png",
+      "reference/original/images/cgme24/cgme24.png"
+    ]
+  },
+  {
+    "resource": "CGNG12AZ",
+    "reference": "reference/original/images/cgng12az/cgng12az.png",
+    "character": "Nagisa Furukawa",
+    "variant": "open eyes, small quiet closed mouth, both hands gently clasped at upper chest with original finger overlap",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve / illustration-story redraw. One production CLANNAD remake transparent visual-novel sprite CGNG12AZ, Nagisa Furukawa.\nIMAGE 1 ROLE: ONLY this exact original-game resource, for identity, facial proportions, expression, pose, clothing, props and framing. Do not inherit old low resolution, oily hair or shiny cloth. No other style reference.\nIDENTITY / COSTUME: teenage girl, chestnut bob with two long antenna tufts and small side clips, amber eyes, cream ribbed turtleneck sweater under charcoal dark gray pinafore dress with two narrow straps over each shoulder.\nEXACT VARIANT: open eyes, small quiet closed mouth, both hands gently clasped at upper chest with original finger overlap. Match the original eye openness, gaze, brow shape, mouth opening, blush, head tilt, shoulders, arms and visible hands. Keep original age and face geometry, no eye enlargement, generic smile replacement, new costume or props.\nDRAWING: refined contemporary Japanese anime visual novel illustration, clean confident thick-to-thin contours, restrained fine internal lines, coherent soft cel shading. Layered broad and medium hair locks, overlap shadows, selected tapered fine strands, soft broad low-contrast highlights. Natural continuous crown roots flow into fringe, no horizontal zigzag seam, scalloped cap patch, single-point whorl, dense parallel scratches, bright oily ribbons, metallic sheen, featureless flat mass or blurry paint. Matte fabric, exact collar/seams/buttons and restrained folds, no satin/plastic gloss. Fuko crown and bangs are one continuous naturally growing hairstyle.\nLIGHT: soft neutral reusable illumination, clear volume without baked sunset rim or strong one-sided window lighting.\nOUTPUT: one centered isolated character on genuine transparent alpha PNG, landscape 1448x1086. Retain the reference's visible body crop, entire head/hair/ribbons with clear upper margin, all original visible arms/hands/fingers. No added body parts below original crop. No solid backdrop, checkerboard, haze, glow, specks, external shadow, UI, text, logo, watermark, collage or multiple figures.",
+    "output": "assets/art/april27/CGNG12AZ.png",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgng12az/cgng12az.png",
+        "role": "original identity and exact variant",
+        "sha256": "4a664ccd79a35018deb30c544c5c3333dea1c9bb1dd587b9db8585608b374aa0"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-77076bdf-3da7-4c2b-8373-485077bdd30b.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "d373b4991c9493950548e8160a86099cc98a5399e7d28db0725ea2563c2ccb4e",
+    "source_opaque_bounds": [
+      381,
+      113,
+      923,
+      960
+    ],
+    "opaque_bounds": [
+      420,
+      125,
+      1045,
+      1086
+    ],
+    "references": [
+      "reference/original/images/cgng12az/cgng12az.png"
+    ],
+    "generation_inputs": [
+      "reference/original/images/cgng12az/cgng12az.png"
+    ]
+  },
+  {
+    "resource": "CGNG14AZ",
+    "reference": "reference/original/images/cgng14az/cgng14az.png",
+    "character": "Nagisa Furukawa",
+    "variant": "open eyes, eyebrows gently raised in surprise, tiny rounded slightly open mouth, both hands gently clasped at upper chest with original finger overlap",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve / illustration-story redraw. One production CLANNAD remake transparent visual-novel sprite CGNG14AZ, Nagisa Furukawa.\nIMAGE 1 ROLE: ONLY this exact original-game resource, for identity, facial proportions, expression, pose, clothing, props and framing. Do not inherit old low resolution, oily hair or shiny cloth. No other style reference.\nIDENTITY / COSTUME: teenage girl, chestnut bob with two long antenna tufts and small side clips, amber eyes, cream ribbed turtleneck sweater under charcoal dark gray pinafore dress with two narrow straps over each shoulder.\nEXACT VARIANT: open eyes, eyebrows gently raised in surprise, tiny rounded slightly open mouth, both hands gently clasped at upper chest with original finger overlap. Match the original eye openness, gaze, brow shape, mouth opening, blush, head tilt, shoulders, arms and visible hands. Keep original age and face geometry, no eye enlargement, generic smile replacement, new costume or props.\nDRAWING: refined contemporary Japanese anime visual novel illustration, clean confident thick-to-thin contours, restrained fine internal lines, coherent soft cel shading. Layered broad and medium hair locks, overlap shadows, selected tapered fine strands, soft broad low-contrast highlights. Natural continuous crown roots flow into fringe, no horizontal zigzag seam, scalloped cap patch, single-point whorl, dense parallel scratches, bright oily ribbons, metallic sheen, featureless flat mass or blurry paint. Matte fabric, exact collar/seams/buttons and restrained folds, no satin/plastic gloss. Fuko crown and bangs are one continuous naturally growing hairstyle.\nLIGHT: soft neutral reusable illumination, clear volume without baked sunset rim or strong one-sided window lighting.\nOUTPUT: one centered isolated character on genuine transparent alpha PNG, landscape 1448x1086. Retain the reference's visible body crop, entire head/hair/ribbons with clear upper margin, all original visible arms/hands/fingers. No added body parts below original crop. No solid backdrop, checkerboard, haze, glow, specks, external shadow, UI, text, logo, watermark, collage or multiple figures.",
+    "output": "assets/art/april27/CGNG14AZ.png",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgng14az/cgng14az.png",
+        "role": "original identity and exact variant",
+        "sha256": "b6c04335199912fc830ca2031adc1ea9ec8bf0bc7481e5e5ad8fe5a4ed3d1b60"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-19eef0aa-2e1b-4db6-853f-01f2f2053234.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "29df87c90b2d664e0e931c5e335eb4a126dd88152fa8b52c7da303811b5af5b2",
+    "source_opaque_bounds": [
+      381,
+      113,
+      923,
+      960
+    ],
+    "opaque_bounds": [
+      421,
+      125,
+      1044,
+      1086
+    ],
+    "references": [
+      "reference/original/images/cgng14az/cgng14az.png"
+    ],
+    "generation_inputs": [
+      "reference/original/images/cgng14az/cgng14az.png"
+    ]
+  },
+  {
+    "resource": "CGNG15AZ",
+    "reference": "reference/original/images/cgng15az/cgng15az.png",
+    "character": "Nagisa Furukawa",
+    "variant": "open eyes and concerned raised inner eyebrows, visibly open small horizontal speaking mouth, both hands gently clasped at upper chest with original finger overlap",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve / illustration-story redraw. One production CLANNAD remake transparent visual-novel sprite CGNG15AZ, Nagisa Furukawa.\nIMAGE 1 ROLE: ONLY this exact original-game resource, for identity, facial proportions, expression, pose, clothing, props and framing. Do not inherit old low resolution, oily hair or shiny cloth. No other style reference.\nIDENTITY / COSTUME: teenage girl, chestnut bob with two long antenna tufts and small side clips, amber eyes, cream ribbed turtleneck sweater under charcoal dark gray pinafore dress with two narrow straps over each shoulder.\nEXACT VARIANT: open eyes and concerned raised inner eyebrows, visibly open small horizontal speaking mouth, both hands gently clasped at upper chest with original finger overlap. Match the original eye openness, gaze, brow shape, mouth opening, blush, head tilt, shoulders, arms and visible hands. Keep original age and face geometry, no eye enlargement, generic smile replacement, new costume or props.\nDRAWING: refined contemporary Japanese anime visual novel illustration, clean confident thick-to-thin contours, restrained fine internal lines, coherent soft cel shading. Layered broad and medium hair locks, overlap shadows, selected tapered fine strands, soft broad low-contrast highlights. Natural continuous crown roots flow into fringe, no horizontal zigzag seam, scalloped cap patch, single-point whorl, dense parallel scratches, bright oily ribbons, metallic sheen, featureless flat mass or blurry paint. Matte fabric, exact collar/seams/buttons and restrained folds, no satin/plastic gloss. Fuko crown and bangs are one continuous naturally growing hairstyle.\nLIGHT: soft neutral reusable illumination, clear volume without baked sunset rim or strong one-sided window lighting.\nOUTPUT: one centered isolated character on genuine transparent alpha PNG, landscape 1448x1086. Retain the reference's visible body crop, entire head/hair/ribbons with clear upper margin, all original visible arms/hands/fingers. No added body parts below original crop. No solid backdrop, checkerboard, haze, glow, specks, external shadow, UI, text, logo, watermark, collage or multiple figures.",
+    "output": "assets/art/april27/CGNG15AZ.png",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgng15az/cgng15az.png",
+        "role": "original identity and exact variant",
+        "sha256": "073ad3aeebea563fe909526f338d8d90d5e8ee7f325910fab8cf191b3d3c7708"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-35465d0f-5e30-4b1b-990f-a12aa6bad094.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "53f4f50ff4fca3da5dcd67eaf424b126f37d8260e83adc56664fde51701217d0",
+    "source_opaque_bounds": [
+      381,
+      113,
+      923,
+      960
+    ],
+    "opaque_bounds": [
+      418,
+      101,
+      1046,
+      1086
+    ],
+    "references": [
+      "reference/original/images/cgng15az/cgng15az.png"
+    ],
+    "generation_inputs": [
+      "reference/original/images/cgng15az/cgng15az.png"
+    ]
+  },
+  {
+    "resource": "CGNG17AY",
+    "reference": "reference/original/images/cgng17ay/cgng17ay.png",
+    "character": "Nagisa Furukawa",
+    "variant": "open eyes with worried raised inner eyebrows, tiny rounded open mouth, both separate loosely curled fists raised beside upper chest gripping her dress straps; preserve both hands and thumbs",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve / illustration-story redraw. One production CLANNAD remake transparent visual-novel sprite CGNG17AY, Nagisa Furukawa.\nIMAGE 1 ROLE: ONLY this exact original-game resource, for identity, facial proportions, expression, pose, clothing, props and framing. Do not inherit old low resolution, oily hair or shiny cloth. No other style reference.\nIDENTITY / COSTUME: teenage girl, chestnut bob with two long antenna tufts and small side clips, amber eyes, cream ribbed turtleneck sweater under charcoal dark gray pinafore dress with two narrow straps over each shoulder.\nEXACT VARIANT: open eyes with worried raised inner eyebrows, tiny rounded open mouth, both separate loosely curled fists raised beside upper chest gripping her dress straps; preserve both hands and thumbs. Match the original eye openness, gaze, brow shape, mouth opening, blush, head tilt, shoulders, arms and visible hands. Keep original age and face geometry, no eye enlargement, generic smile replacement, new costume or props.\nDRAWING: refined contemporary Japanese anime visual novel illustration, clean confident thick-to-thin contours, restrained fine internal lines, coherent soft cel shading. Layered broad and medium hair locks, overlap shadows, selected tapered fine strands, soft broad low-contrast highlights. Natural continuous crown roots flow into fringe, no horizontal zigzag seam, scalloped cap patch, single-point whorl, dense parallel scratches, bright oily ribbons, metallic sheen, featureless flat mass or blurry paint. Matte fabric, exact collar/seams/buttons and restrained folds, no satin/plastic gloss. Fuko crown and bangs are one continuous naturally growing hairstyle.\nLIGHT: soft neutral reusable illumination, clear volume without baked sunset rim or strong one-sided window lighting.\nOUTPUT: one centered isolated character on genuine transparent alpha PNG, landscape 1448x1086. Retain the reference's visible body crop, entire head/hair/ribbons with clear upper margin, all original visible arms/hands/fingers. No added body parts below original crop. No solid backdrop, checkerboard, haze, glow, specks, external shadow, UI, text, logo, watermark, collage or multiple figures.",
+    "output": "assets/art/april27/CGNG17AY.png",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgng17ay/cgng17ay.png",
+        "role": "original identity and exact variant",
+        "sha256": "98923cddfdd90b10345ba0ec95e85403cecaa330a2ae20950474581fa14ac652"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-51bb339a-0431-4b91-9018-7c6d8ca5ff18.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "b27acc754d9d08ea6a19a723aa059ee139aaa569af819a00fff7f57aba29e9f0",
+    "source_opaque_bounds": [
+      381,
+      113,
+      923,
+      960
+    ],
+    "opaque_bounds": [
+      417,
+      121,
+      1044,
+      1086
+    ],
+    "references": [
+      "reference/original/images/cgng17ay/cgng17ay.png"
+    ],
+    "generation_inputs": [
+      "reference/original/images/cgng17ay/cgng17ay.png"
+    ]
+  },
+  {
+    "resource": "CGNG17AZ",
+    "reference": "reference/original/images/cgng17az/cgng17az.png",
+    "character": "Nagisa Furukawa",
+    "variant": "open eyes with worried raised inner eyebrows, tiny rounded open mouth, both hands gently clasped at upper chest with original finger overlap",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve / illustration-story redraw. One production CLANNAD remake transparent visual-novel sprite CGNG17AZ, Nagisa Furukawa.\nIMAGE 1 ROLE: ONLY this exact original-game resource, for identity, facial proportions, expression, pose, clothing, props and framing. Do not inherit old low resolution, oily hair or shiny cloth. No other style reference.\nIDENTITY / COSTUME: teenage girl, chestnut bob with two long antenna tufts and small side clips, amber eyes, cream ribbed turtleneck sweater under charcoal dark gray pinafore dress with two narrow straps over each shoulder.\nEXACT VARIANT: open eyes with worried raised inner eyebrows, tiny rounded open mouth, both hands gently clasped at upper chest with original finger overlap. Match the original eye openness, gaze, brow shape, mouth opening, blush, head tilt, shoulders, arms and visible hands. Keep original age and face geometry, no eye enlargement, generic smile replacement, new costume or props.\nDRAWING: refined contemporary Japanese anime visual novel illustration, clean confident thick-to-thin contours, restrained fine internal lines, coherent soft cel shading. Layered broad and medium hair locks, overlap shadows, selected tapered fine strands, soft broad low-contrast highlights. Natural continuous crown roots flow into fringe, no horizontal zigzag seam, scalloped cap patch, single-point whorl, dense parallel scratches, bright oily ribbons, metallic sheen, featureless flat mass or blurry paint. Matte fabric, exact collar/seams/buttons and restrained folds, no satin/plastic gloss. Fuko crown and bangs are one continuous naturally growing hairstyle.\nLIGHT: soft neutral reusable illumination, clear volume without baked sunset rim or strong one-sided window lighting.\nOUTPUT: one centered isolated character on genuine transparent alpha PNG, landscape 1448x1086. Retain the reference's visible body crop, entire head/hair/ribbons with clear upper margin, all original visible arms/hands/fingers. No added body parts below original crop. No solid backdrop, checkerboard, haze, glow, specks, external shadow, UI, text, logo, watermark, collage or multiple figures.",
+    "output": "assets/art/april27/CGNG17AZ.png",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgng17az/cgng17az.png",
+        "role": "original identity and exact variant",
+        "sha256": "57e69409014567c61a77f940001c643b71bb172a3187337a6a2fb10088363e1b"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-bb8b0e71-5681-49e1-8310-d7649d2b2da7.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "e3d9fced18305f5f35ca90972219cd396acc95f2c9563770619d24cbacb0b35c",
+    "source_opaque_bounds": [
+      381,
+      113,
+      923,
+      960
+    ],
+    "opaque_bounds": [
+      422,
+      120,
+      1045,
+      1086
+    ],
+    "references": [
+      "reference/original/images/cgng17az/cgng17az.png"
+    ],
+    "generation_inputs": [
+      "reference/original/images/cgng17az/cgng17az.png"
+    ]
+  },
+  {
+    "resource": "CGNG22A",
+    "reference": "reference/original/images/cgng22a/cgng22a.png",
+    "character": "Nagisa Furukawa",
+    "variant": "both eyes completely closed happily, tiny open smiling mouth, subtle blush, head tilted slightly sideways, arms lowered",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve / illustration-story redraw. One production CLANNAD remake transparent visual-novel sprite CGNG22A, Nagisa Furukawa.\nIMAGE 1 ROLE: ONLY this exact original-game resource, for identity, facial proportions, expression, pose, clothing, props and framing. Do not inherit old low resolution, oily hair or shiny cloth. No other style reference.\nIDENTITY / COSTUME: teenage girl, chestnut bob with two long antenna tufts and small side clips, cream ribbed turtleneck sweater under charcoal dark gray pinafore dress with two narrow straps over each shoulder.\nEXACT VARIANT: both eyes completely closed happily, tiny open smiling mouth, subtle blush, head tilted slightly sideways, arms lowered. Match the original eye openness, gaze, brow shape, mouth opening, blush, head tilt, shoulders, arms and visible hands. Keep original age and face geometry, no eye enlargement, generic smile replacement, new costume or props.\nDRAWING: refined contemporary Japanese anime visual novel illustration, clean confident thick-to-thin contours, restrained fine internal lines, coherent soft cel shading. Layered broad and medium hair locks, overlap shadows, selected tapered fine strands, soft broad low-contrast highlights. Natural continuous crown roots flow into fringe, no horizontal zigzag seam, scalloped cap patch, single-point whorl, dense parallel scratches, bright oily ribbons, metallic sheen, featureless flat mass or blurry paint. Matte fabric, exact collar/seams/buttons and restrained folds, no satin/plastic gloss. Fuko crown and bangs are one continuous naturally growing hairstyle.\nLIGHT: soft neutral reusable illumination, clear volume without baked sunset rim or strong one-sided window lighting.\nOUTPUT: one centered isolated character on genuine transparent alpha PNG, landscape 1448x1086. Retain the reference's visible body crop, entire head/hair/ribbons with clear upper margin, all original visible arms/hands/fingers. No added body parts below original crop. No solid backdrop, checkerboard, haze, glow, specks, external shadow, UI, text, logo, watermark, collage or multiple figures.",
+    "output": "assets/art/april27/CGNG22A.png",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgng22a/cgng22a.png",
+        "role": "original identity and exact variant",
+        "sha256": "56092531eef2100ea50ee0be25e9af7afa0e59b88781d37d0f77ac288e2e1767"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-83abb10f-10c0-4bdb-925f-bd32408974f4.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "e796c9eef628f91d840c3836b8fc19fd6d5659ce59afe87ab1b37308e15c477c",
+    "source_opaque_bounds": [
+      381,
+      113,
+      923,
+      960
+    ],
+    "opaque_bounds": [
+      425,
+      125,
+      1046,
+      1086
+    ],
+    "references": [
+      "reference/original/images/cgng22a/cgng22a.png"
+    ],
+    "generation_inputs": [
+      "reference/original/images/cgng22a/cgng22a.png"
+    ]
+  },
+  {
+    "resource": "CGSN15H",
+    "reference": "reference/original/images/cgsn15h/cgsn15h.png",
+    "character": "Sanae Furukawa",
+    "variant": "open eyes with concerned raised inner brows, small round open mouth, hands delicately clasped over chest with original finger overlap",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Targeted production sprite repair. IMAGE 1 is the edit target Sanae Furukawa CGSN15H; IMAGE 2 is the exact original-game resource, only for checking the costume. Remove ONLY the invented gold necklace chain and oval pendant below the yellow turtleneck. Continue the existing brown/cream diamond-pattern fabric cleanly through that small area, matching IMAGE 2's plain unadorned neckline. No necklace, pendant, brooch or jewelry. Keep everything else unchanged: same face and age, wide open amber eyes, parted tiny oval mouth, brows, blush, tilted head, long caramel hair, two curved crown tufts, purple ribbon, yellow sleeves, interlaced hands and all fingers, exact crop, layout, canvas 1448x1086, soft neutral light, linework and shading. One isolated character on genuine transparent alpha PNG. No background, matte fringe, haze, UI, text or collage.",
+    "output": "assets/art/april27/CGSN15H.png",
+    "reference_inputs": [
+      {
+        "path": "artifacts/april27/inputs/CGSN15H-edit-target.png",
+        "role": "edit target; preserve existing drawing except listed corrections",
+        "source_path": "assets/art/april27/CGSN15H.png",
+        "generation_reference": "/home/lrxin/Downloads/CLANNAD/clannad-remake/assets/art/april27/CGSN15H.png",
+        "sha256": "fd6685eaa021519f5017ab405864089ebfce939eb5b2acce02dc5acc2d5787c2"
+      },
+      {
+        "path": "reference/original/images/cgsn15h/cgsn15h.png",
+        "role": "original costume; exact facial acting for CGSN19",
+        "sha256": "8f2fc7e3376291df35f01d65b4eefee9c3198b0929f7a8425e28d0ba3f7a1b96"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-6ebf5682-0768-4894-947b-c989ddebe290.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "ef55ba201752102413c4445f07e2a36b238834cff8ffbda93ed2ae412c774cbd",
+    "source_opaque_bounds": [
+      297,
+      35,
+      963,
+      960
+    ],
+    "opaque_bounds": [
+      330,
+      11,
+      1090,
+      1086
+    ],
+    "references": [
+      "artifacts/april27/inputs/CGSN15H-edit-target.png",
+      "reference/original/images/cgsn15h/cgsn15h.png"
+    ],
+    "generation_inputs": [
+      "artifacts/april27/inputs/CGSN15H-edit-target.png",
+      "reference/original/images/cgsn15h/cgsn15h.png"
+    ],
+    "review_followup": "原生对照后移除原图没有的项链；CGSN19恢复睁大眼睛和小圆口疑问表情。"
+  },
+  {
+    "resource": "CGSN16",
+    "reference": "reference/original/images/cgsn16/cgsn16.png",
+    "character": "Sanae Furukawa",
+    "variant": "open eyes, slightly inclined head, serious straight small closed mouth, arms lowered",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Targeted production sprite repair. IMAGE 1 is the edit target Sanae Furukawa CGSN16; IMAGE 2 is the exact original-game resource, only for checking the costume. Remove ONLY the invented gold necklace chain and oval pendant below the yellow turtleneck. Continue the existing brown/cream diamond-pattern fabric cleanly through that small area, matching IMAGE 2's plain unadorned neckline. No necklace, pendant, brooch or jewelry. Preserve every other detail unchanged: same face and adult age, wide open amber eyes, gaze, tiny near-closed mouth, brows and blush, head tilt, long caramel hair, two curved crown tufts, purple ribbon, lowered arms, yellow high neck sleeves and diamond yoke, exact crop, layout, canvas 1448x1086, soft neutral light, linework and shading. One isolated character on genuine transparent alpha PNG. No background, matte fringe, haze, UI, text or collage.",
+    "output": "assets/art/april27/CGSN16.png",
+    "reference_inputs": [
+      {
+        "path": "artifacts/april27/inputs/CGSN16-edit-target.png",
+        "role": "edit target; preserve existing drawing except listed corrections",
+        "source_path": "assets/art/april27/CGSN16.png",
+        "generation_reference": "/home/lrxin/Downloads/CLANNAD/clannad-remake/assets/art/april27/CGSN16.png",
+        "sha256": "477ff711e4f79fe89dcf0f245729eb10c81761e37ebd13c10f5f0415dcebca06"
+      },
+      {
+        "path": "reference/original/images/cgsn16/cgsn16.png",
+        "role": "original costume; exact facial acting for CGSN19",
+        "sha256": "6ae30b0b06b3367aabbc428432d60ce8bf4a1b0b30e90d9ba87c1622ef425002"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-c909d6aa-45a8-4619-8412-611a707c0a6e.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "68d74d2579cc7e8b44d473190de81ab19c9a5629ff36a4e64be46defd8e2414a",
+    "source_opaque_bounds": [
+      297,
+      35,
+      963,
+      960
+    ],
+    "opaque_bounds": [
+      342,
+      22,
+      1098,
+      1086
+    ],
+    "references": [
+      "artifacts/april27/inputs/CGSN16-edit-target.png",
+      "reference/original/images/cgsn16/cgsn16.png"
+    ],
+    "generation_inputs": [
+      "artifacts/april27/inputs/CGSN16-edit-target.png",
+      "reference/original/images/cgsn16/cgsn16.png"
+    ],
+    "review_followup": "原生对照后移除原图没有的项链；CGSN19恢复睁大眼睛和小圆口疑问表情。"
+  },
+  {
+    "resource": "CGSN19",
+    "reference": "reference/original/images/cgsn19/cgsn19.png",
+    "character": "Sanae Furukawa",
+    "variant": "wide rounded open amber eyes and small open round O mouth, questioning/surprised expression, slight head tilt, arms lowered; plain neckline without jewelry",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Targeted production sprite repair. IMAGE 1 is the edit target Sanae Furukawa CGSN19; IMAGE 2 is the EXACT original CGSN19 and controls ONLY the facial acting and plain neckline. Correct IMAGE 1's mistakenly downcast sad expression to IMAGE 2's inquisitive surprised expression: both amber eyes WIDE OPEN with tall rounded eyelid contours and tall iris/pupil shapes, gaze directed forward/up toward the viewer; preserve eye spacing and face width, do not enlarge the whole face. Brows follow IMAGE 2, without the sad peaked inner-brow treatment. Replace the closed frown with a clearly OPEN TINY ROUND O-shaped mouth, pink interior, matching IMAGE 2's small surprised/questioning mouth. Preserve slight head tilt, blush and adult character identity. Also remove the invented gold necklace chain and pendant, restoring uninterrupted brown/cream diamond-pattern cloth under the yellow turtleneck, as in IMAGE 2. No jewelry. Keep all other existing details from IMAGE 1 unchanged: exact long caramel hair and continuous roots, two arcing crown tufts, purple bow, yellow high-neck sleeves and diamond yoke, lowered arms, visible upper-body crop, same canvas 1448x1086 and character placement, clean confident contours, restrained hair strands, neutral soft cel shading. One isolated character on genuine transparent alpha PNG. No background, edge fringe, haze, UI, text or collage.",
+    "output": "assets/art/april27/CGSN19.png",
+    "reference_inputs": [
+      {
+        "path": "artifacts/april27/inputs/CGSN19-edit-target.png",
+        "role": "edit target; preserve existing drawing except listed corrections",
+        "source_path": "assets/art/april27/CGSN19.png",
+        "generation_reference": "/home/lrxin/Downloads/CLANNAD/clannad-remake/assets/art/april27/CGSN19.png",
+        "sha256": "6e80864338b8cf3e62acee6f9980f238640c2788cf474b45c4f24bc7d3b7a265"
+      },
+      {
+        "path": "reference/original/images/cgsn19/cgsn19.png",
+        "role": "original costume; exact facial acting for CGSN19",
+        "sha256": "23a4b65dac4646ccdf612586a33c307af3c2feabe4baeaad0d568e8b0dff55e4"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-0f6317c9-8ebd-4da7-a44d-c1156620b00b.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "be29b2f1c35424d39ba6854047206428524a3780cac2294bd0a612b294410675",
+    "source_opaque_bounds": [
+      297,
+      35,
+      963,
+      960
+    ],
+    "opaque_bounds": [
+      340,
+      33,
+      1093,
+      1086
+    ],
+    "references": [
+      "artifacts/april27/inputs/CGSN19-edit-target.png",
+      "reference/original/images/cgsn19/cgsn19.png"
+    ],
+    "generation_inputs": [
+      "artifacts/april27/inputs/CGSN19-edit-target.png",
+      "reference/original/images/cgsn19/cgsn19.png"
+    ],
+    "review_followup": "原生对照后移除原图没有的项链；CGSN19恢复睁大眼睛和小圆口疑问表情。"
   }
 ]

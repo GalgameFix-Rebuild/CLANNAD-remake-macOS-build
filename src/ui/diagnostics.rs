@@ -136,6 +136,9 @@ impl Ui {
             MouseButton::Right if self.view != View::Title => Some(Action::Back),
             _ => None,
         };
+        if self.view == View::Load && !matches!(action, Some(Action::PickArchive(_))) {
+            self.archive.cancel_double_click();
+        }
         let signal = action.clone().map_or(Signal::None, |a| self.perform(a));
         let result = if action.is_none() {
             "ignored"

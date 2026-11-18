@@ -74,6 +74,7 @@ pub struct Story {
 #[derive(Debug, Clone, Deserialize)]
 pub struct Node {
     pub id: String,
+    pub source: Option<ScriptPosition>,
     #[serde(default)]
     pub speaker: String,
     pub text: String,
@@ -98,6 +99,11 @@ pub struct Node {
     pub alternatives: Vec<String>,
     #[serde(default = "default_text_size")]
     pub text_size: f32,
+}
+#[derive(Debug, Clone, Deserialize)]
+pub struct ScriptPosition {
+    pub scene: String,
+    pub line: u32,
 }
 fn default_text_size() -> f32 {
     27.
@@ -222,6 +228,9 @@ impl Engine {
         })
     }
 
+    pub fn node_by_id(&self, id: &str) -> Option<&Node> {
+        self.index.get(id).map(|&index| &self.story.nodes[index])
+    }
     pub fn node(&self) -> &Node {
         &self.story.nodes[self.current]
     }
@@ -388,7 +397,7 @@ mod tests {
         assert!(["misae.10014620", "misae.10014760"].contains(&e.node().id.as_str()));
         assert_eq!(director.state.flags.get("@日付日"), Some(&25));
         assert_eq!(director.state.flags.get("@日付曜日"), Some(&5));
-        assert_eq!(e.story.nodes.len(), 35307);
+        assert_eq!(e.story.nodes.len(), 37432);
         assert!(count > 350);
     }
     #[test]

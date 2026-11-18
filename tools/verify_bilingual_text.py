@@ -200,9 +200,10 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
         capture('bilingual-history')
         click(1115, 111)
         open_fonts()
-        click(1040, 640)  # Page reset is scoped to text and font settings.
+        click(430, 643)  # Page reset is scoped to text and font settings.
         capture('reset-text-page-confirmation')
-        click(755, 444)
+        key(0xff53)
+        key(0xff0d)
         assert prefs()['text_mode'] == 'chinese'
         assert fonts_saved()['game_color'] is None and not fonts_saved()['japanese_shadow']
         capture('reset-text-page')
