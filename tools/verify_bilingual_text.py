@@ -14,7 +14,7 @@ from PIL import Image
 BASE = Path(__file__).resolve().parents[1]
 OUT = BASE / 'artifacts/bilingual-preview'
 OUT.mkdir(parents=True, exist_ok=True)
-BINARY = Path(os.environ.get('CLANNAD_TEXT_BINARY', BASE / 'target/release/clannad-remake'))
+BINARY = Path(os.environ.get('CLANNAD_TEXT_BINARY', BASE / 'launch.sh'))
 sys.path.insert(0, str(BASE / 'tools'))
 from capture_opening import own_window
 

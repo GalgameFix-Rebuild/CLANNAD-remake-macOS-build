@@ -51,11 +51,11 @@
 
 原版“画面设置”“视频播放方式设置”调用Windows原生菜单，脚本没有给出完整子菜单。当前提供本机窗口模式/大小，不包含影片解码器设置。对话窗RGB自定义、存读档的确认/双击选项仍属原生详细设置的后续范围；本次覆盖的是已核对的主设置页，不宣称所有原生子菜单均已复原。
 
-验证：Rust设置持久化、混音、actor映射、动画时长、自动等待、已读快进和渲染样式测试；`python3 tools/verify_settings.py` 在独立Xvfb及临时用户目录中验证全部六页、滑块拖动、重置确认/取消、字体样式、键盘操作、试听隔离、重启与窗口大小恢复，并检查960×540下各页。默认运行release构建，可用 `CLANNAD_SETTINGS_BINARY=target/debug/clannad-remake` 指定开发构建。截图保存在 `artifacts/settings-redesign/`。Rust测试另覆盖仅恢复本页、模态输入隔离、拖动实时应用与松开保存、键盘字体选择及动画开关独立性。
+验证：Rust设置持久化、混音、actor映射、动画时长、自动等待、已读快进和渲染样式测试；`python3 tools/verify_settings.py` 在独立Xvfb及临时用户目录中验证全部六页、滑块拖动、重置确认/取消、字体样式、键盘操作、试听隔离、重启与窗口大小恢复，并检查960×540下各页。默认优先使用开发版，可用 `CLANNAD_SETTINGS_BINARY=target/release/clannad-remake` 指定发行版。截图保存在 `artifacts/settings-redesign/`。Rust测试另覆盖仅恢复本页、模态输入隔离、拖动实时应用与松开保存、键盘字体选择及动画开关独立性。
 
 
 ## 双语文本来源与校验
 
 `tools/import_bilingual_text.py`按原`text_id`从官方CSV的日文列提取文本，生成`assets/story/japanese.json`；`tools/compile_chapters.py`编译章节时同步生成。当前覆盖14,429段消息及239条选项标签，并保留并行发言的全部内容。日文目录独立于原故事图和演出文件，因此不改变原演出指纹、存档编号及剧情执行。运行时使用嵌入数据，不依赖本地原游戏参考库。
 
-`python3 -m unittest discover -s tools -p 'test_import_bilingual_text.py'`校验原文覆盖与可复现生成。`python3 tools/verify_bilingual_text.py`在隔离的原生窗口中检查四种模式、中文/日文的独立字体与RGB颜色、描边、阴影、选项、历史、重启恢复和本页重置；可用`CLANNAD_TEXT_BINARY=target/debug/clannad-remake`选择开发构建，截图位于`artifacts/bilingual-preview/`。Rust测试另检查主体在下方且字号较大、切换模式不改变剧情快照、语言样式隔离以及颜色编辑关闭时的拖动释放。
+`python3 -m unittest discover -s tools -p 'test_import_bilingual_text.py'`校验原文覆盖与可复现生成。`python3 tools/verify_bilingual_text.py`在隔离的原生窗口中检查四种模式、中文/日文的独立字体与RGB颜色、描边、阴影、选项、历史、重启恢复和本页重置。默认优先使用开发版，可用`CLANNAD_TEXT_BINARY=target/release/clannad-remake`指定发行版。截图位于`artifacts/bilingual-preview/`。Rust测试另检查主体在下方且字号较大、切换模式不改变剧情快照、语言样式隔离以及颜色编辑关闭时的拖动释放。

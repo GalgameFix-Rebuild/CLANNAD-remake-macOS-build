@@ -15,7 +15,7 @@
 - 保留《CLANNAD》的人物与剧情。当前有 **35,307条可显示消息**，包含共享子场景与并行对话；191处原选择定义、423个选项条目按条件与调用栈执行。覆盖4月14日至26日主剧情及其条件事件。
 - **沿用原作音频**：接入28首配乐（含首页）、15,014个原配音文件，保留原音效资源。新增语音使用完整九位编号，避免跨场景重名。来源与哈希见 `assets/audio/provenance.json`。
 - 程序、剧情执行、界面、存档与回退逻辑重新编写。
-- 日常内容与界面迭代默认更新源码、素材和本地程序；仅在明确要求打包或发布时生成压缩发行包。
+- 日常内容与界面迭代使用开发版复查。需要对外打包或验证发布配置时构建 `release`，按需生成压缩发行包。
 - **以原图为重绘依据**：十张开场画面之外，章节美术共有123张16:9背景、27张事件CG与480张透明角色差分，另有8张日期过场插画。4月19日至21日新增132张位于 `assets/art/april19-21/`，4月22日新增44张位于 `assets/art/april22/`，4月23日至25日新增84张（含美佐枝补全4张）位于 `assets/art/april23-25/`，4月26日新增48张透明差分及8张背景位于 `assets/art/april26/`。原始生成PNG保持不变，透明立绘通过绘制位置统一构图及角色相对身高。提示词、参考和哈希见 `assets/art/chapter-provenance.json`；早期开场记录见 `art-prompts.json`。
 - **沿用最初重制版的画风**（2026-11-14确认）：保持现用重制画风；具体输入图按角色制作指导选择，搁置进一步重新设计画风。春原的 `sunohara-modern-v1`、`v2` 仅保留为风格试验预览，不替换现用CG，也不作为后续人物制作基准。
 - **琴美、春原与风子的制作要求**：遵循[角色绘制指导](docs/character-sprite-guide.md)，约束跟随画面中的人物，覆盖 `CGKT/CGSH/CGFU` 独立立绘、`FGKT/FGFU` 等完整事件CG、背景内人物及特殊演出。整幅图须分别写明人物与背景要求，逐名检查人物画法，并核对实际游戏显示；不能只检查立绘或把背景验收等同于人物验收。新资源核对各自原版，保留五官、表情、服装与动作，不默认附加旧重绘图作固定模板。风子需重建连续发根，喜剧网纹闭眼等差分保持原意。
@@ -39,7 +39,7 @@
 
 ## 启动和操作
 
-已有本机程序时直接执行 `./launch.sh`，也可以打开 `dist` 中的本机运行包。
+`./launch.sh` 优先启动已构建的开发版，只有发行版时也可以直接启动。用 `./launch.sh --release` 指定已有的发行版。
 
 Linux 可通过 `--wayland` 或 `--x11` 显式选择窗口后端，例如 `./launch.sh --wayland`；不传参数时自动选择。
 
@@ -69,13 +69,13 @@ Linux 可通过 `--wayland` 或 `--x11` 显式选择窗口后端，例如 `./lau
 
 安装 Rust 1.94 或更高版本。依赖版本锁定在 `Cargo.lock`。
 
-Linux：`bash tools/build.sh build --locked`。通常需要 ALSA 开发包；本机已有 ALSA 运行库时，脚本也可建立私有链接支持，不修改系统目录。
+Linux 的日常开发构建用 `bash tools/build.sh build --locked`。通常需要 ALSA 开发包；本机已有 ALSA 运行库时，脚本也可建立私有链接支持，不修改系统目录。
 
 Windows / macOS：`cargo build --release --locked`。
 
 测试：`bash tools/build.sh test --locked`；章节编译检查：`python3 -m unittest discover -s tools -p 'test_*chapters.py'`。`python3 tools/verify_chapters.py` 使用独立Xvfb窗口和临时存档点击1,902个入口，检查选项存读档并保存截图。`./launch.sh --smoke-test` 验证真实GPU、音频、开场和菜单。
 
-打包：`python tools/package.py --profile release`。当前机器可使用 `--profile debug` 对已优化的开发程序去除调试符号并打包。
+需要准备发行包时，先运行 `bash tools/build.sh build --release --locked`，再运行 `python tools/package.py --profile release`。使用 `python3 tools/verify_chapters.py --release` 可指定发行版进行原生复查。
 
 `.github/workflows/desktop.yml` 默认只编译和测试 Linux。预留的 `enable_future_platforms` 手动选项默认关闭，最后进入移植阶段时再开启 Windows 和 macOS。目前仅在本机 Linux 验证；其他平台不能视为已测试。打包工具预留 macOS `.app` 与 Windows `.exe` 的分支。正式对外发行的签名与安装程序需在对应系统上另行准备。
 

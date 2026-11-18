@@ -13,6 +13,7 @@ from PIL import Image
 
 BASE = Path(__file__).resolve().parents[1]
 OUT = BASE / 'artifacts/settings-redesign'
+BINARY = BASE / os.environ.get('CLANNAD_SETTINGS_BINARY', 'launch.sh')
 OUT.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(BASE / 'tools'))
 from capture_opening import own_window
@@ -49,7 +50,7 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
             global app, window, x, y, log_path, clicks, scale
             log_path = OUT / (label + '.log')
             with log_path.open('w') as log:
-                app = subprocess.Popen([str(BASE / os.environ.get('CLANNAD_SETTINGS_BINARY','target/release/clannad-remake')), '--x11', '--shot', 'hill.question'], cwd=BASE, env=env, stdout=log, stderr=subprocess.STDOUT)
+                app = subprocess.Popen([str(BINARY), '--x11', '--shot', 'hill.question'], cwd=BASE, env=env, stdout=log, stderr=subprocess.STDOUT)
             deadline = time.monotonic() + 45
             while time.monotonic() < deadline:
                 assert app.poll() is None, log_path.read_text()

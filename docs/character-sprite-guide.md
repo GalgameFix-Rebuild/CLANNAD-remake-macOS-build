@@ -272,16 +272,15 @@ Only the hair-root structure and related hair rendering change.
 
 芳野逐张检查发流与头部角度、发束交叠、光泽与暗部层次，再核对各张表情和工作服细节；戴帽与无帽分开检查。接入前按用户选定版本及哈希核对，不能拿最后一次生成图代替已选版本。
 
-接入后先运行 `bash tools/build.sh build --release --locked` 重建原生程序，再在真实剧情背景检查大小、位置、完整头顶与四肢、轮廓叠加及对话框遮挡；按H查看隐藏对话框的画面。覆盖本次新增／修改的资源，普通校服、便服和特殊演出分别核对；跨背景的受光适配按第3节的实际光照类型和代表镜头检查，避免重复检查未变化的组合。构建完成后，需要自动遍历当前立绘入口时使用：
+接入后运行 `bash tools/build.sh build --locked` 重建开发版，再通过 `./launch.sh` 在真实剧情背景检查大小、位置、完整头顶与四肢、轮廓叠加及对话框遮挡。按H查看隐藏对话框的画面。覆盖本次新增／修改的资源，普通校服、便服和特殊演出分别核对。跨背景的受光适配按第3节的实际光照类型和代表镜头检查。需要自动检查新增立绘入口时，可用 `--nodes` 指定本次涉及的剧情节点：
 
 ```bash
-python3 tools/verify_chapters.py --groups 6 --out artifacts/<本轮名称>/native
+python3 tools/verify_chapters.py --groups 6 --nodes <剧情节点ID> --out artifacts/<本轮名称>/native
 ```
 
-修改了章节素材绑定或检查入口时运行相应章节回归；替换嵌入图片后重新构建，不能仅更新磁盘PNG就认定游戏已生效。需要更新本地运行包时再执行打包：
+修改了章节素材绑定或检查入口时运行相应章节回归。替换嵌入图片后重新构建。需要生成发行包时再执行：
 
 ```bash
-python3 -m unittest discover -s tools -p 'test_*chapters.py'
 bash tools/build.sh build --release --locked
 python3 tools/package.py --profile release
 ```

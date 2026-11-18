@@ -24,11 +24,15 @@ def main():
     parser.add_argument('--start-at',type=int,default=0,help='Start at this zero-based entry within each group, retaining page positions.')
     parser.add_argument('--nodes',nargs='+',help='Check only these message IDs, retaining their actual hub page positions.')
     parser.add_argument('--saved-scene',type=Path,action='append',default=[],help='Also load and capture a snapshot reached through a tested choice path.')
+    parser.add_argument('--release',action='store_true',help='Check the release executable explicitly.')
     args=parser.parse_args()
     if args.max_per_group is not None and args.max_per_group<1:parser.error('--max-per-group must be positive')
     if args.start_at<0:parser.error('--start-at must not be negative')
     OUT=args.out.resolve()
     OUT.mkdir(parents=True,exist_ok=True)
+    launch=[str(BASE/'launch.sh')]
+    if args.release:launch.append('--release')
+    launch.append('--x11')
     display=next(':'+str(i) for i in range(94,120) if not Path('/tmp/.X11-unix/X'+str(i)).exists())
     env=dict(os.environ,DISPLAY=display)
     os.environ['DISPLAY']=display
@@ -54,7 +58,7 @@ def main():
                 assert xvfb.poll() is None and time.monotonic()<deadline;time.sleep(.05)
             path=OUT/'runtime.log'
             with path.open('w') as log:
-                app=subprocess.Popen([str(BASE/'launch.sh'),'--x11'],cwd=BASE,env=env,stdout=log,stderr=subprocess.STDOUT)
+                app=subprocess.Popen(launch,cwd=BASE,env=env,stdout=log,stderr=subprocess.STDOUT)
             deadline=time.monotonic()+45
             while time.monotonic()<deadline:
                 if app.poll() is not None:raise RuntimeError(path.read_text())
@@ -235,7 +239,7 @@ def main():
                 print(f'SAVED_SCENE_OK {fixture.stem} resource={resource}',flush=True)
             app.terminate();app.wait(timeout=5)
             with (OUT/'smoke.log').open('w') as log:
-                result=subprocess.run([str(BASE/'launch.sh'),'--x11','--smoke-test'],cwd=BASE,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=60)
+                result=subprocess.run([*launch,'--smoke-test'],cwd=BASE,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=60)
             assert result.returncode==0,(OUT/'smoke.log').read_text()[-3000:]
             (OUT/'checkpoints.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n')
             checked=len(evidence)
