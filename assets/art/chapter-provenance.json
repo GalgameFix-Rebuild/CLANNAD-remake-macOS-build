@@ -26191,5 +26191,564 @@
       941
     ],
     "sha256": "f844c29bc1eea4ef5c486740809d071f65f5404398e78846c406bfe0da3efa13"
+  },
+  {
+    "resource": "CGKT31E",
+    "output": "assets/art/april30/CGKT31E.png",
+    "reference": "reference/original/images/cgkt31e/cgkt31e.png",
+    "references": [
+      "reference/original/images/cgkt31e/cgkt31e.png"
+    ],
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgkt31e/cgkt31e.png",
+        "role": "exact original: identity, expression, pose, clothing, props and composition",
+        "sha256": "0a3d3493bce465d9679a13afb17874c4a2168b0494661d30f930b6f1af3c7a12"
+      }
+    ],
+    "alpha": true,
+    "variant": "Kotomi Ichinose playing violin; long purple twin tails tied with pink spheres, center-parted fringe and exposed forehead. Gentle open purple eyes, tiny closed smile, blush. Preserve EXACT bow angle (rises toward upper right), right hand bow grip at lower left and left hand fingering the neck at right. Cream sailor blouse, burgundy trim, soft navy high neck.",
+    "prompt": "Use case: identity-preserve / style-transfer. Production CLANNAD remake transparent sprite CGKT31E. IMAGE 1 is the exact original for identity, original expression, pose, clothing, props and framing. Kotomi Ichinose playing violin; long purple twin tails tied with pink spheres, center-parted fringe and exposed forehead. Gentle open purple eyes, tiny closed smile, blush. Preserve EXACT bow angle (rises toward upper right), right hand bow grip at lower left and left hand fingering the neck at right. Cream sailor blouse, burgundy trim, soft navy high neck.\nRefined contemporary anime visual-novel art. Preserve eye openness, pupils, gaze, brow and mouth shape/opening, blush/sweat, head tilt, original facial proportions, hands/fingers, costume seams and every actual prop. Single character on a 1448x1086 genuinely transparent canvas; keep full original visible silhouette and crop. Use clean thick-to-thin contours, precise restrained internal lines, broad and medium overlapping hair locks with a few tapered accents and soft varied highlights. No dense parallel shiny strands or scratchy hair, no oily plastic sheen, no flat featureless hair. Soft matte cloth with natural folds. Soft neutral diffuse lighting suitable for reuse indoors and outdoors. No background, ground shadow, text, watermark, collage or extra limbs. Do not copy original low resolution artifacts.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ce545ff9-c204-42ea-ae19-d225fa92f8a7.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "88291a1527eecf34b60e159f2c5fdd9730e66ee6083703f7d4a740e5d770c0ba",
+    "source_opaque_bounds": [
+      162,
+      101,
+      1280,
+      960
+    ],
+    "opaque_bounds": [
+      187,
+      111,
+      1448,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKT33E",
+    "output": "assets/art/april30/CGKT33E.png",
+    "reference": "reference/original/images/cgkt33e/cgkt33e.png",
+    "references": [
+      "reference/original/images/cgkt33e/cgkt33e.png"
+    ],
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgkt33e/cgkt33e.png",
+        "role": "exact original: identity, expression, pose, clothing, props and composition",
+        "sha256": "0810ba208414334882d84d2763a607af7b2c7aaed3b5bbe2cc59df95ea36227e"
+      }
+    ],
+    "alpha": true,
+    "variant": "Kotomi Ichinose playing violin; long purple twin tails tied with pink spheres, center-parted fringe and exposed forehead. HALF-LIDDED purple eyes and small round OPEN speaking mouth, slightly serious shy expression and blush. Preserve exact bow angle, fingers, hands and violin. Cream sailor blouse, burgundy trim, soft navy high neck.",
+    "prompt": "Use case: identity-preserve / style-transfer. Production CLANNAD remake transparent sprite CGKT33E. IMAGE 1 is the exact original for identity, original expression, pose, clothing, props and framing. Kotomi Ichinose playing violin; long purple twin tails tied with pink spheres, center-parted fringe and exposed forehead. HALF-LIDDED purple eyes and small round OPEN speaking mouth, slightly serious shy expression and blush. Preserve exact bow angle, fingers, hands and violin. Cream sailor blouse, burgundy trim, soft navy high neck.\nRefined contemporary anime visual-novel art. Preserve eye openness, pupils, gaze, brow and mouth shape/opening, blush/sweat, head tilt, original facial proportions, hands/fingers, costume seams and every actual prop. Single character on a 1448x1086 genuinely transparent canvas; keep full original visible silhouette and crop. Use clean thick-to-thin contours, precise restrained internal lines, broad and medium overlapping hair locks with a few tapered accents and soft varied highlights. No dense parallel shiny strands or scratchy hair, no oily plastic sheen, no flat featureless hair. Soft matte cloth with natural folds. Soft neutral diffuse lighting suitable for reuse indoors and outdoors. No background, ground shadow, text, watermark, collage or extra limbs. Do not copy original low resolution artifacts.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-3ce91cc2-244e-463b-98d5-15b5eb1e2649.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "f3441c76978e59964588d4daf3117e55818c0a2c44acc6a7b7f4cf5d83b55a66",
+    "source_opaque_bounds": [
+      162,
+      101,
+      1280,
+      960
+    ],
+    "opaque_bounds": [
+      179,
+      110,
+      1448,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKT34E",
+    "output": "assets/art/april30/CGKT34E.png",
+    "reference": "reference/original/images/cgkt34e/cgkt34e.png",
+    "references": [
+      "reference/original/images/cgkt34e/cgkt34e.png"
+    ],
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgkt34e/cgkt34e.png",
+        "role": "exact original: identity, expression, pose, clothing, props and composition",
+        "sha256": "9a2edb059c8693fc748cfcac2b6bca9593ee101aa9fda327c94b6b49b5d6b558"
+      }
+    ],
+    "alpha": true,
+    "variant": "Kotomi Ichinose playing violin; long purple twin tails tied with pink spheres, center-parted fringe and exposed forehead. Wide OPEN purple eyes and tiny rounded OPEN mouth, blush. Preserve exact bow angle, fingers, hands and violin. Cream sailor blouse, burgundy trim, soft navy high neck.",
+    "prompt": "Use case: identity-preserve / style-transfer. Production CLANNAD remake transparent sprite CGKT34E. IMAGE 1 is the exact original for identity, original expression, pose, clothing, props and framing. Kotomi Ichinose playing violin; long purple twin tails tied with pink spheres, center-parted fringe and exposed forehead. Wide OPEN purple eyes and tiny rounded OPEN mouth, blush. Preserve exact bow angle, fingers, hands and violin. Cream sailor blouse, burgundy trim, soft navy high neck.\nRefined contemporary anime visual-novel art. Preserve eye openness, pupils, gaze, brow and mouth shape/opening, blush/sweat, head tilt, original facial proportions, hands/fingers, costume seams and every actual prop. Single character on a 1448x1086 genuinely transparent canvas; keep full original visible silhouette and crop. Use clean thick-to-thin contours, precise restrained internal lines, broad and medium overlapping hair locks with a few tapered accents and soft varied highlights. No dense parallel shiny strands or scratchy hair, no oily plastic sheen, no flat featureless hair. Soft matte cloth with natural folds. Soft neutral diffuse lighting suitable for reuse indoors and outdoors. No background, ground shadow, text, watermark, collage or extra limbs. Do not copy original low resolution artifacts.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-37b66ba1-611e-4ea8-9d7b-aa5370a52465.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "73f030920fd1a360fe4bb7b359a9823467a8053066184b4784c74625c673f49a",
+    "source_opaque_bounds": [
+      162,
+      101,
+      1280,
+      960
+    ],
+    "opaque_bounds": [
+      180,
+      112,
+      1448,
+      1086
+    ]
+  },
+  {
+    "resource": "CGKY30",
+    "output": "assets/art/april30/CGKY30.png",
+    "reference": "reference/original/images/cgky30/cgky30.png",
+    "references": [
+      "reference/original/images/cgky30/cgky30.png"
+    ],
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgky30/cgky30.png",
+        "role": "exact original: identity, expression, pose, clothing, props and composition",
+        "sha256": "ce3226e076ac47d2074b1d2fbec8d92f3706f9e7406e1102bbb7fddb262a79b2"
+      }
+    ],
+    "alpha": true,
+    "variant": "Kyou Fujibayashi, long violet hair and violet eyes, white bow at side, school uniform of cream sailor blouse, burgundy trim and soft navy turtleneck. Exact gentle closed smile, arms lowered with no new prop. School uniform, NOT casual jacket.",
+    "prompt": "Use case: identity-preserve / style-transfer. Production CLANNAD remake transparent sprite CGKY30. IMAGE 1 is the exact original for identity, original expression, pose, clothing, props and framing. Kyou Fujibayashi, long violet hair and violet eyes, white bow at side, school uniform of cream sailor blouse, burgundy trim and soft navy turtleneck. Exact gentle closed smile, arms lowered with no new prop. School uniform, NOT casual jacket.\nRefined contemporary anime visual-novel art. Preserve eye openness, pupils, gaze, brow and mouth shape/opening, blush/sweat, head tilt, original facial proportions, hands/fingers, costume seams and every actual prop. Single character on a 1448x1086 genuinely transparent canvas; keep full original visible silhouette and crop. Use clean thick-to-thin contours, precise restrained internal lines, broad and medium overlapping hair locks with a few tapered accents and soft varied highlights. No dense parallel shiny strands or scratchy hair, no oily plastic sheen, no flat featureless hair. Soft matte cloth with natural folds. Soft neutral diffuse lighting suitable for reuse indoors and outdoors. No background, ground shadow, text, watermark, collage or extra limbs. Do not copy original low resolution artifacts.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b3a3a552-da48-466b-9164-dc85744c3208.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "b82508fd33e3df554659c170657c22ac320a45cdfecdbed089258d17b1943cfa",
+    "source_opaque_bounds": [
+      277,
+      85,
+      1115,
+      960
+    ],
+    "opaque_bounds": [
+      249,
+      79,
+      1269,
+      1086
+    ]
+  },
+  {
+    "resource": "CGMS18H",
+    "output": "assets/art/april30/CGMS18H.png",
+    "reference": "reference/original/images/cgms18h/cgms18h.png",
+    "references": [
+      "reference/original/images/cgms18h/cgms18h.png"
+    ],
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgms18h/cgms18h.png",
+        "role": "exact original: identity, expression, pose, clothing, props and composition",
+        "sha256": "35b1b4243834f72f13689e96e306ef536a7764c40df15f2ceab3f6944f252d89"
+      }
+    ],
+    "alpha": true,
+    "variant": "Misae Sagara, adult woman with blue pinned-up hair. Eyes CLOSED and mouth wide OPEN laughing, right hand held lightly beneath chin and opposite arm folded. White open-neck blouse beneath pale yellow apron/sleeveless garment as the exact original.",
+    "prompt": "Use case: identity-preserve / style-transfer. Production CLANNAD remake transparent sprite CGMS18H. IMAGE 1 is the exact original for identity, original expression, pose, clothing, props and framing. Misae Sagara, adult woman with blue pinned-up hair. Eyes CLOSED and mouth wide OPEN laughing, right hand held lightly beneath chin and opposite arm folded. White open-neck blouse beneath pale yellow apron/sleeveless garment as the exact original.\nRefined contemporary anime visual-novel art. Preserve eye openness, pupils, gaze, brow and mouth shape/opening, blush/sweat, head tilt, original facial proportions, hands/fingers, costume seams and every actual prop. Single character on a 1448x1086 genuinely transparent canvas; keep full original visible silhouette and crop. Use clean thick-to-thin contours, precise restrained internal lines, broad and medium overlapping hair locks with a few tapered accents and soft varied highlights. No dense parallel shiny strands or scratchy hair, no oily plastic sheen, no flat featureless hair. Soft matte cloth with natural folds. Soft neutral diffuse lighting suitable for reuse indoors and outdoors. No background, ground shadow, text, watermark, collage or extra limbs. Do not copy original low resolution artifacts.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-645b8b9f-69b5-42da-8bde-0c9fc6b4200c.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "88aeec58e92b6ba8a6d3281474e01e421795580cd5bd0bface455030040c0172",
+    "source_opaque_bounds": [
+      311,
+      36,
+      947,
+      960
+    ],
+    "opaque_bounds": [
+      348,
+      28,
+      1085,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH23F1",
+    "output": "assets/art/april30/CGSH23F1.png",
+    "reference": "reference/original/images/cgsh23/cgsh23.png",
+    "references": [
+      "reference/original/images/cgsh23/cgsh23.png",
+      "reference/original/images/SSHREN10/SSHREN10_cut001.png"
+    ],
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgsh23/cgsh23.png",
+        "role": "original whole-body identity, pose, clothing and framing",
+        "sha256": "9da36e00699dbfdada44cde59ff4e4a2e44d7fea73d8d2b3d2ead3140a37592e"
+      },
+      {
+        "path": "reference/original/images/SSHREN10/SSHREN10_cut001.png",
+        "role": "original facial animation expression only",
+        "sha256": "30fcab5c7bd8f4a196712a36a1ea6fc47ab6224c31f270b5941209f67a263a83"
+      }
+    ],
+    "alpha": true,
+    "variant": "Youhei Sunohara comic facial-animation frame 1: eyes CLOSED with large comic white tears streaming down BOTH cheeks, tiny wavy closed mouth. Same head tilt, shoulders, arms, clothing and visible crop as original full-body CGSH23.",
+    "prompt": "Use case: identity-preserve / style-transfer. One transparent CLANNAD remake sprite CGSH23F1. IMAGE 1 is the ORIGINAL full-body pose and identity. IMAGE 2 is the ORIGINAL facial patch giving the exact expression to substitute, not a separate person. Youhei Sunohara comic facial-animation frame 1: eyes CLOSED with large comic white tears streaming down BOTH cheeks, tiny wavy closed mouth. Same head tilt, shoulders, arms, clothing and visible crop as original full-body CGSH23. Young man, short golden blond asymmetric side-parted hair, blue eyes when open, cream school blazer, blue/gold badge, silver buttons, burgundy tie and white shirt with thin blue vertical stripes. Preserve original masculine face, exact face angle, exaggerated expression, body pose and outfit. Single full original visible upper body from full head through bottom torso crop, centered on 1448x1086 genuinely transparent canvas. Clean thick-to-thin linework, layered broad/medium hair locks with restrained tapered strands, varied soft blond sheen, no oily dense white hatching, no radial black root. Matte soft cloth and coherent natural folds. Soft neutral diffuse lighting. No background, shadow plane, extra person, caption, logo, watermark, cutout face patch or collage.",
+    "runtime_variant_of": "CGSH23",
+    "gan": "sshren10",
+    "gan_pattern": 1,
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-29e24c27-a8fd-4f60-854b-93662792e88a.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "0940d11319676535b3068a00afba641c17a53eec7c48a606f5a1b838dd2b814c",
+    "source_opaque_bounds": [
+      112,
+      44,
+      1018,
+      960
+    ],
+    "opaque_bounds": [
+      123,
+      43,
+      1151,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH23F2",
+    "output": "assets/art/april30/CGSH23F2.png",
+    "reference": "reference/original/images/cgsh23/cgsh23.png",
+    "references": [
+      "reference/original/images/cgsh23/cgsh23.png",
+      "reference/original/images/SSHREN10/SSHREN10_cut002.png"
+    ],
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgsh23/cgsh23.png",
+        "role": "original whole-body identity, pose, clothing and framing",
+        "sha256": "9da36e00699dbfdada44cde59ff4e4a2e44d7fea73d8d2b3d2ead3140a37592e"
+      },
+      {
+        "path": "reference/original/images/SSHREN10/SSHREN10_cut002.png",
+        "role": "original facial animation expression only",
+        "sha256": "0ae34e840f874a75f88a9044628d8310f8429525650d90f099bc379b3c52f7ad"
+      }
+    ],
+    "alpha": true,
+    "variant": "Youhei Sunohara comic facial-animation frame 2: eyes wide OPEN, eyebrows fierce, large oval OPEN shouting mouth. Same head tilt, shoulders, arms, clothing and visible crop as original full-body CGSH23.",
+    "prompt": "Use case: identity-preserve / style-transfer. One transparent CLANNAD remake sprite CGSH23F2. IMAGE 1 is the ORIGINAL full-body pose and identity. IMAGE 2 is the ORIGINAL facial patch giving the exact expression to substitute, not a separate person. Youhei Sunohara comic facial-animation frame 2: eyes wide OPEN, eyebrows fierce, large oval OPEN shouting mouth. Same head tilt, shoulders, arms, clothing and visible crop as original full-body CGSH23. Young man, short golden blond asymmetric side-parted hair, blue eyes when open, cream school blazer, blue/gold badge, silver buttons, burgundy tie and white shirt with thin blue vertical stripes. Preserve original masculine face, exact face angle, exaggerated expression, body pose and outfit. Single full original visible upper body from full head through bottom torso crop, centered on 1448x1086 genuinely transparent canvas. Clean thick-to-thin linework, layered broad/medium hair locks with restrained tapered strands, varied soft blond sheen, no oily dense white hatching, no radial black root. Matte soft cloth and coherent natural folds. Soft neutral diffuse lighting. No background, shadow plane, extra person, caption, logo, watermark, cutout face patch or collage.",
+    "runtime_variant_of": "CGSH23",
+    "gan": "sshren10",
+    "gan_pattern": 2,
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-70c0fe49-b4be-4613-8765-79951a0151fe.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "d65ce063f95b4624a669731da9d08a7aa7de019faacfe18df62cc14a8b36769e",
+    "source_opaque_bounds": [
+      112,
+      44,
+      1018,
+      960
+    ],
+    "opaque_bounds": [
+      128,
+      37,
+      1154,
+      1086
+    ]
+  },
+  {
+    "resource": "CGSH23F3",
+    "output": "assets/art/april30/CGSH23F3.png",
+    "reference": "reference/original/images/cgsh23/cgsh23.png",
+    "references": [
+      "reference/original/images/cgsh23/cgsh23.png",
+      "reference/original/images/SSHREN10/SSHREN10_cut003.png"
+    ],
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgsh23/cgsh23.png",
+        "role": "original whole-body identity, pose, clothing and framing",
+        "sha256": "9da36e00699dbfdada44cde59ff4e4a2e44d7fea73d8d2b3d2ead3140a37592e"
+      },
+      {
+        "path": "reference/original/images/SSHREN10/SSHREN10_cut003.png",
+        "role": "original facial animation expression only",
+        "sha256": "41e9c93d61a660a8808bd2d10ef5d3c609b955f17835b98c52e2870fdd9afd90"
+      }
+    ],
+    "alpha": true,
+    "variant": "Youhei Sunohara comic facial-animation frame 3: eyes CLOSED, faint blush, tiny wavy closed mouth, NO tears. Same head tilt, shoulders, arms, clothing and visible crop as original full-body CGSH23.",
+    "prompt": "Use case: identity-preserve / style-transfer. One transparent CLANNAD remake sprite CGSH23F3. IMAGE 1 is the ORIGINAL full-body pose and identity. IMAGE 2 is the ORIGINAL facial patch giving the exact expression to substitute, not a separate person. Youhei Sunohara comic facial-animation frame 3: eyes CLOSED, faint blush, tiny wavy closed mouth, NO tears. Same head tilt, shoulders, arms, clothing and visible crop as original full-body CGSH23. Young man, short golden blond asymmetric side-parted hair, blue eyes when open, cream school blazer, blue/gold badge, silver buttons, burgundy tie and white shirt with thin blue vertical stripes. Preserve original masculine face, exact face angle, exaggerated expression, body pose and outfit. Single full original visible upper body from full head through bottom torso crop, centered on 1448x1086 genuinely transparent canvas. Clean thick-to-thin linework, layered broad/medium hair locks with restrained tapered strands, varied soft blond sheen, no oily dense white hatching, no radial black root. Matte soft cloth and coherent natural folds. Soft neutral diffuse lighting. No background, shadow plane, extra person, caption, logo, watermark, cutout face patch or collage.",
+    "runtime_variant_of": "CGSH23",
+    "gan": "sshren10",
+    "gan_pattern": 3,
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-90a38a3a-8b99-4c76-a75a-2812823a7769.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "c5e16040ca0fd47cb146641dcf0c47559caf2eac91fdcad20c8526d4209f2404",
+    "source_opaque_bounds": [
+      112,
+      44,
+      1018,
+      960
+    ],
+    "opaque_bounds": [
+      131,
+      47,
+      1152,
+      1086
+    ]
+  },
+  {
+    "resource": "CGTM12H",
+    "output": "assets/art/april30/CGTM12H.png",
+    "reference": "reference/original/images/cgtm12h/cgtm12h.png",
+    "references": [
+      "reference/original/images/cgtm12h/cgtm12h.png"
+    ],
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgtm12h/cgtm12h.png",
+        "role": "exact original: identity, expression, pose, clothing, props and composition",
+        "sha256": "c74e403ec17ebf4662c3993560fe9bc9d2c21d1955b6f24be02a79facdeaa652"
+      }
+    ],
+    "alpha": true,
+    "variant": "Tomoyo Sakagami, long silver gray hair with black headband, open blue eyes, head gently tilted, small closed smile, visible sweat mark. Right hand spread over upper chest. Cream sailor uniform, burgundy trim and soft navy highneck.",
+    "prompt": "Use case: identity-preserve / style-transfer. Production CLANNAD remake transparent sprite CGTM12H. IMAGE 1 is the exact original for identity, original expression, pose, clothing, props and framing. Tomoyo Sakagami, long silver gray hair with black headband, open blue eyes, head gently tilted, small closed smile, visible sweat mark. Right hand spread over upper chest. Cream sailor uniform, burgundy trim and soft navy highneck.\nRefined contemporary anime visual-novel art. Preserve eye openness, pupils, gaze, brow and mouth shape/opening, blush/sweat, head tilt, original facial proportions, hands/fingers, costume seams and every actual prop. Single character on a 1448x1086 genuinely transparent canvas; keep full original visible silhouette and crop. Use clean thick-to-thin contours, precise restrained internal lines, broad and medium overlapping hair locks with a few tapered accents and soft varied highlights. No dense parallel shiny strands or scratchy hair, no oily plastic sheen, no flat featureless hair. Soft matte cloth with natural folds. Soft neutral diffuse lighting suitable for reuse indoors and outdoors. No background, ground shadow, text, watermark, collage or extra limbs. Do not copy original low resolution artifacts.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2dc03ab5-334c-423a-a684-f742e020cf5d.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "eebda7b00d92af0d31e5f33d38f892277629e546bb355e7e679418fb16bc042a",
+    "source_opaque_bounds": [
+      233,
+      79,
+      1076,
+      960
+    ],
+    "opaque_bounds": [
+      265,
+      80,
+      1242,
+      1086
+    ]
+  },
+  {
+    "resource": "CGTM33H",
+    "output": "assets/art/april30/CGTM33H.png",
+    "reference": "reference/original/images/cgtm33h/cgtm33h.png",
+    "references": [
+      "reference/original/images/cgtm33h/cgtm33h.png"
+    ],
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgtm33h/cgtm33h.png",
+        "role": "exact original: identity, expression, pose, clothing, props and composition",
+        "sha256": "16f20cd5fdb2ca57d0f371af3e3b97b7c5fd4a61576d10d4290d10c9aa2e7e55"
+      }
+    ],
+    "alpha": true,
+    "variant": "Tomoyo Sakagami, long silver gray hair with black headband, open blue eyes, small closed slightly pouty mouth, head angled as original. Right hand curled in front of chest. Cream sailor uniform, burgundy trim and soft navy highneck.",
+    "prompt": "Use case: identity-preserve / style-transfer. Production CLANNAD remake transparent sprite CGTM33H. IMAGE 1 is the exact original for identity, original expression, pose, clothing, props and framing. Tomoyo Sakagami, long silver gray hair with black headband, open blue eyes, small closed slightly pouty mouth, head angled as original. Right hand curled in front of chest. Cream sailor uniform, burgundy trim and soft navy highneck.\nRefined contemporary anime visual-novel art. Preserve eye openness, pupils, gaze, brow and mouth shape/opening, blush/sweat, head tilt, original facial proportions, hands/fingers, costume seams and every actual prop. Single character on a 1448x1086 genuinely transparent canvas; keep full original visible silhouette and crop. Use clean thick-to-thin contours, precise restrained internal lines, broad and medium overlapping hair locks with a few tapered accents and soft varied highlights. No dense parallel shiny strands or scratchy hair, no oily plastic sheen, no flat featureless hair. Soft matte cloth with natural folds. Soft neutral diffuse lighting suitable for reuse indoors and outdoors. No background, ground shadow, text, watermark, collage or extra limbs. Do not copy original low resolution artifacts.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-c7da4361-9c3d-4ffe-b9c1-2e90eaad5a66.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "2070132a2f24a0666ea68a56122189d7fdf959dc5fdab66a2ac3a39bc1143e60",
+    "source_opaque_bounds": [
+      282,
+      83,
+      1024,
+      960
+    ],
+    "opaque_bounds": [
+      307,
+      88,
+      1159,
+      1086
+    ]
+  },
+  {
+    "resource": "CGYK17A",
+    "output": "assets/art/april30/CGYK17A.png",
+    "reference": "reference/original/images/cgyk17a/cgyk17a.png",
+    "references": [
+      "reference/original/images/cgyk17a/cgyk17a.png"
+    ],
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgyk17a/cgyk17a.png",
+        "role": "exact original: identity, expression, pose, clothing, props and composition",
+        "sha256": "7192ff347470e830856c306d2c0711fce56ecd566d65e9e4b80f660b8be8d34a"
+      }
+    ],
+    "alpha": true,
+    "variant": "Yukine Miyazawa, long light brown hair, one antenna lock, both eyes CLOSED, small downturned closed mouth and sorrowful brows, sweat mark. Both hands clasped together on chest. Cream sailor uniform, burgundy trim and soft navy highneck.",
+    "prompt": "Use case: identity-preserve / style-transfer. Production CLANNAD remake transparent sprite CGYK17A. IMAGE 1 is the exact original for identity, original expression, pose, clothing, props and framing. Yukine Miyazawa, long light brown hair, one antenna lock, both eyes CLOSED, small downturned closed mouth and sorrowful brows, sweat mark. Both hands clasped together on chest. Cream sailor uniform, burgundy trim and soft navy highneck.\nRefined contemporary anime visual-novel art. Preserve eye openness, pupils, gaze, brow and mouth shape/opening, blush/sweat, head tilt, original facial proportions, hands/fingers, costume seams and every actual prop. Single character on a 1448x1086 genuinely transparent canvas; keep full original visible silhouette and crop. Use clean thick-to-thin contours, precise restrained internal lines, broad and medium overlapping hair locks with a few tapered accents and soft varied highlights. No dense parallel shiny strands or scratchy hair, no oily plastic sheen, no flat featureless hair. Soft matte cloth with natural folds. Soft neutral diffuse lighting suitable for reuse indoors and outdoors. No background, ground shadow, text, watermark, collage or extra limbs. Do not copy original low resolution artifacts.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-676b6ded-3240-4587-a05e-d48e51f7abde.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "35f166cf3e9d2a9a1d432cc7ac52d85d1e2c7db09fc6eb43586191054e3db970",
+    "source_opaque_bounds": [
+      363,
+      114,
+      926,
+      960
+    ],
+    "opaque_bounds": [
+      374,
+      9,
+      1101,
+      1086
+    ]
+  },
+  {
+    "resource": "FGKY04A",
+    "output": "assets/art/april30/FGKY04A.png",
+    "reference": "reference/original/images/FGKY04A/FGKY04A.png",
+    "references": [
+      "reference/original/images/FGKY04A/FGKY04A.png"
+    ],
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGKY04A/FGKY04A.png",
+        "role": "exact original: identity, expression, pose, clothing, props and composition",
+        "sha256": "0d46612f5137aaac751a3644949dbe64585e7a506b031da5f9216dd24bc5968d"
+      }
+    ],
+    "alpha": false,
+    "variant": "Kyou looks toward viewer with gentle CLOSED smile. Ryou has blue eyes OPEN looking toward viewer and a small CLOSED smile.",
+    "prompt": "Use case: identity-preserve / illustration-story. Production CLANNAD remake event CG FGKY04A. IMAGE 1 is the exact original controlling identities, eye/mouth expression, camera, anatomy, poses, clothing, props and setting. CHARACTERS: Left is Kyou Fujibayashi with long violet hair, purple eyes and white bow; right is her twin Ryou with short purple bob and blue eyes. Both wear cream school sailor blouses, white collar with burgundy stripes and soft navy turtlenecks and navy skirts. Kyou looks toward viewer with gentle CLOSED smile. Ryou has blue eyes OPEN looking toward viewer and a small CLOSED smile. Preserve seated poses, hand resting on skirt, camera-facing Kyou, Ryou turned diagonally toward viewer, exact blush and gaze. Hair has layered broad/medium locks, controlled soft highlights, restrained tapered accents; matte natural cloth, accurate hands. BACKGROUND: school courtyard outdoor picnic, pale sunlit paving and leafy dappled shade, stone planting bed and greenery behind, yellow checkered picnic cloth, pink thermos with silver band, Japanese bento boxes and visible food in foreground. Preserve original Dutch camera tilt and diagonal arrangement, extend naturally to native 16:9 1920x1080 opaque complete scene. Match diffuse daylight and cast shadows across both girls and surroundings. No extra people, decorative sparkles, UI, lettering, logo, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2bc53e5a-6992-4619-83bf-faf51beb3fc6.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "aca73f5afc4c44cc92c15b4057cf4748ddea1d886f70c73a3a586cee1efe8a0b"
+  },
+  {
+    "resource": "FGKY04B",
+    "output": "assets/art/april30/FGKY04B.png",
+    "reference": "reference/original/images/FGKY04B/FGKY04B.png",
+    "references": [
+      "reference/original/images/FGKY04B/FGKY04B.png"
+    ],
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGKY04B/FGKY04B.png",
+        "role": "exact original: identity, expression, pose, clothing, props and composition",
+        "sha256": "81da9ea4b070740a3e56cee82ea3b8fb30fb5f2060a4452b757e6cc0b7f1da5a"
+      }
+    ],
+    "alpha": false,
+    "variant": "Kyou looks toward viewer with gentle CLOSED smile. Ryou has blue eyes lowered to the lunch and small CLOSED, shy mouth; retain visible sweat.",
+    "prompt": "Use case: identity-preserve / illustration-story. Production CLANNAD remake event CG FGKY04B. IMAGE 1 is the exact original controlling identities, eye/mouth expression, camera, anatomy, poses, clothing, props and setting. CHARACTERS: Left is Kyou Fujibayashi with long violet hair, purple eyes and white bow; right is her twin Ryou with short purple bob and blue eyes. Both wear cream school sailor blouses, white collar with burgundy stripes and soft navy turtlenecks and navy skirts. Kyou looks toward viewer with gentle CLOSED smile. Ryou has blue eyes lowered to the lunch and small CLOSED, shy mouth; retain visible sweat. Preserve seated poses, hand resting on skirt, camera-facing Kyou, Ryou turned diagonally toward viewer, exact blush and gaze. Hair has layered broad/medium locks, controlled soft highlights, restrained tapered accents; matte natural cloth, accurate hands. BACKGROUND: school courtyard outdoor picnic, pale sunlit paving and leafy dappled shade, stone planting bed and greenery behind, yellow checkered picnic cloth, pink thermos with silver band, Japanese bento boxes and visible food in foreground. Preserve original Dutch camera tilt and diagonal arrangement, extend naturally to native 16:9 1920x1080 opaque complete scene. Match diffuse daylight and cast shadows across both girls and surroundings. No extra people, decorative sparkles, UI, lettering, logo, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b184c412-1f0a-408c-ac28-11eda8aebccb.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "dbb1abda5002d19ce2329b4e71178c6fdce09993875005714f942155c1f6498d"
+  },
+  {
+    "resource": "FGKY04C",
+    "output": "assets/art/april30/FGKY04C.png",
+    "reference": "reference/original/images/FGKY04C/FGKY04C.png",
+    "references": [
+      "reference/original/images/FGKY04C/FGKY04C.png"
+    ],
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGKY04C/FGKY04C.png",
+        "role": "exact original: identity, expression, pose, clothing, props and composition",
+        "sha256": "17cbebe8321137daa26f4d7ebc4be66c769831a38cb42c0e7f3440d833774de1"
+      }
+    ],
+    "alpha": false,
+    "variant": "Kyou looks toward viewer with gentle CLOSED smile. Ryou has blue eyes lowered to lunch, shy blush and an OPEN speaking mouth; retain visible sweat.",
+    "prompt": "Use case: identity-preserve / illustration-story. Production CLANNAD remake event CG FGKY04C. IMAGE 1 is the exact original controlling identities, eye/mouth expression, camera, anatomy, poses, clothing, props and setting. CHARACTERS: Left is Kyou Fujibayashi with long violet hair, purple eyes and white bow; right is her twin Ryou with short purple bob and blue eyes. Both wear cream school sailor blouses, white collar with burgundy stripes and soft navy turtlenecks and navy skirts. Kyou looks toward viewer with gentle CLOSED smile. Ryou has blue eyes lowered to lunch, shy blush and an OPEN speaking mouth; retain visible sweat. Preserve seated poses, hand resting on skirt, camera-facing Kyou, Ryou turned diagonally toward viewer, exact blush and gaze. Hair has layered broad/medium locks, controlled soft highlights, restrained tapered accents; matte natural cloth, accurate hands. BACKGROUND: school courtyard outdoor picnic, pale sunlit paving and leafy dappled shade, stone planting bed and greenery behind, yellow checkered picnic cloth, pink thermos with silver band, Japanese bento boxes and visible food in foreground. Preserve original Dutch camera tilt and diagonal arrangement, extend naturally to native 16:9 1920x1080 opaque complete scene. Match diffuse daylight and cast shadows across both girls and surroundings. No extra people, decorative sparkles, UI, lettering, logo, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-54ec195e-ff42-4ae8-a855-753659faa5a6.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "29ad41d31553a9416fcc003b471b8da6765d9ce0b3a087f28d1623c1697b0aa7"
+  },
+  {
+    "resource": "FGKY04E",
+    "output": "assets/art/april30/FGKY04E.png",
+    "reference": "reference/original/images/FGKY04E/FGKY04E.png",
+    "references": [
+      "reference/original/images/FGKY04E/FGKY04E.png"
+    ],
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGKY04E/FGKY04E.png",
+        "role": "exact original: identity, expression, pose, clothing, props and composition",
+        "sha256": "0eb681160fb463f39a0801eb3bade936a02836a7837b5295e7e62c535a4f53ba"
+      }
+    ],
+    "alpha": false,
+    "variant": "Kyou has OPEN violet eyes and a tiny downturned CLOSED mouth, a mildly displeased or puzzled expression. Ryou has lowered blue eyes, shy blush and an OPEN speaking mouth; retain visible sweat.",
+    "prompt": "Use case: identity-preserve / illustration-story. Production CLANNAD remake event CG FGKY04E. IMAGE 1 is the exact original controlling identities, eye/mouth expression, camera, anatomy, poses, clothing, props and setting. CHARACTERS: Left is Kyou Fujibayashi with long violet hair, purple eyes and white bow; right is her twin Ryou with short purple bob and blue eyes. Both wear cream school sailor blouses, white collar with burgundy stripes and soft navy turtlenecks and navy skirts. Kyou has OPEN violet eyes and a tiny downturned CLOSED mouth, a mildly displeased or puzzled expression. Ryou has lowered blue eyes, shy blush and an OPEN speaking mouth; retain visible sweat. Preserve seated poses, hand resting on skirt, camera-facing Kyou, Ryou turned diagonally toward viewer, exact blush and gaze. Hair has layered broad/medium locks, controlled soft highlights, restrained tapered accents; matte natural cloth, accurate hands. BACKGROUND: school courtyard outdoor picnic, pale sunlit paving and leafy dappled shade, stone planting bed and greenery behind, yellow checkered picnic cloth, pink thermos with silver band, Japanese bento boxes and visible food in foreground. Preserve original Dutch camera tilt and diagonal arrangement, extend naturally to native 16:9 1920x1080 opaque complete scene. Match diffuse daylight and cast shadows across both girls and surroundings. No extra people, decorative sparkles, UI, lettering, logo, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-52787500-5fc8-40ab-bb8a-c19c0bcb8b5f.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "b82705597557c07d9335c5f6bea5fc5eb742600e2bde5be46efff13c3290809f"
+  },
+  {
+    "resource": "FGKY04F",
+    "output": "assets/art/april30/FGKY04F.png",
+    "reference": "reference/original/images/FGKY04F/FGKY04F.png",
+    "references": [
+      "reference/original/images/FGKY04F/FGKY04F.png"
+    ],
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGKY04F/FGKY04F.png",
+        "role": "exact original: identity, expression, pose, clothing, props and composition",
+        "sha256": "a139865baca408dc5ed918ecb1ae7118c9256dda8e90848887cadbb514638a9b"
+      }
+    ],
+    "alpha": false,
+    "variant": "Kyou has OPEN violet eyes and a tiny rounded OPEN mouth, surprised expression. Ryou has lowered blue eyes, shy blush and an OPEN speaking mouth; retain visible sweat.",
+    "prompt": "Use case: identity-preserve / illustration-story. Production CLANNAD remake event CG FGKY04F. IMAGE 1 is the exact original controlling identities, eye/mouth expression, camera, anatomy, poses, clothing, props and setting. CHARACTERS: Left is Kyou Fujibayashi with long violet hair, purple eyes and white bow; right is her twin Ryou with short purple bob and blue eyes. Both wear cream school sailor blouses, white collar with burgundy stripes and soft navy turtlenecks and navy skirts. Kyou has OPEN violet eyes and a tiny rounded OPEN mouth, surprised expression. Ryou has lowered blue eyes, shy blush and an OPEN speaking mouth; retain visible sweat. Preserve seated poses, hand resting on skirt, camera-facing Kyou, Ryou turned diagonally toward viewer, exact blush and gaze. Hair has layered broad/medium locks, controlled soft highlights, restrained tapered accents; matte natural cloth, accurate hands. BACKGROUND: school courtyard outdoor picnic, pale sunlit paving and leafy dappled shade, stone planting bed and greenery behind, yellow checkered picnic cloth, pink thermos with silver band, Japanese bento boxes and visible food in foreground. Preserve original Dutch camera tilt and diagonal arrangement, extend naturally to native 16:9 1920x1080 opaque complete scene. Match diffuse daylight and cast shadows across both girls and surroundings. No extra people, decorative sparkles, UI, lettering, logo, watermark or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-5e66a274-e4b0-4380-88fc-0507bf023e44.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "652fab08e6fefd48c81c56b7d89cda195d21508236c04f07b612a9f1399e712d"
   }
 ]

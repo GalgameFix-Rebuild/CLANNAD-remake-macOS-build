@@ -1,0 +1,548 @@
+{
+  "date": "2026-11-19",
+  "chapter": "4月30日（周三） · 第十七章",
+  "status": "completed",
+  "verification_scope": "只检查4月30日新增剧情、音画及4月28/29日存档续接；旧章节、旧音画和未变化场景组合复用原记录。",
+  "historical_audio_sweep_executed": false,
+  "historical_chapter_sweep_executed": false,
+  "source_scope": {
+    "new_scenes": [
+      "seen1430",
+      "seen2430",
+      "seen3430",
+      "seen4430",
+      "seen6430"
+    ],
+    "bounded_mei": [
+      11691,
+      12544
+    ],
+    "bounded_yukine": [
+      1,
+      1102
+    ],
+    "yukine_boundary": "First authored undated day only; ends before the next 翌日 heading. Internal date from original line 8; no calendar or date badge.",
+    "added_messages": 4547,
+    "added_events": 9021,
+    "added_choices": 8,
+    "added_options": 17,
+    "new_anchors": 72,
+    "calendar_routes": 6,
+    "calendar": [
+      "0430",
+      "SCLAP02",
+      "SCLA0430_ZH"
+    ],
+    "stop_before": [
+      "seen1501",
+      "seen2501",
+      "seen3501",
+      "seen4501",
+      "seen6501",
+      "seen6445",
+      "seen5430:1103",
+      "seen7400:12545"
+    ]
+  },
+  "totals": {
+    "messages": 51019,
+    "events": 104095,
+    "choices": 234,
+    "options": 519,
+    "voices": 22427,
+    "voice_commands": 22480,
+    "story_music": 30,
+    "checkpoints": 2484,
+    "day30_checkpoints": 93,
+    "art_checkpoints": 471,
+    "art": 783,
+    "sprites": 607,
+    "backgrounds": 134,
+    "event_cgs": 36,
+    "timeline_scenes": 2229,
+    "timeline_choices": 234,
+    "timeline_links": 3236
+  },
+  "incremental_exploration": {
+    "explored_states": 20486105,
+    "executed_events": 379419223,
+    "completed": 43,
+    "maximum_choices": 85
+  },
+  "saves": {
+    "april29_fingerprint": "9f8ebe35efad268f",
+    "april29_finished_continuations": {
+      "chapter15.tomoyo.05042600": 96710,
+      "chapter15.yukine.08028490": 102663,
+      "chapter16.fuko.04056630": 95074,
+      "chapter16.kotomi.03049130": 97665,
+      "chapter16.kotomi.03049950": 97665,
+      "chapter16.nagisa.18084710": 98582,
+      "chapter16.ryou.02050320": 96981,
+      "mei.07040660": 103413,
+      "nagisa-mei29.18160060": 98582,
+      "nagisa-mei29.18166270": 98582
+    },
+    "april28_fingerprint": "8be357cb808e568e",
+    "april28_skipped_holiday": [
+      "chapter15.tomoyo.05042600",
+      "chapter15.yukine.08028490"
+    ],
+    "preserved": "Stable message/event prefix, actual flags, pending gates, stage state, history and clocks; only declared end targets extend."
+  },
+  "tests": {
+    "python": {
+      "count": 5,
+      "result": "passed",
+      "log": "artifacts/april30/python-tests.log"
+    },
+    "rust_library": {
+      "count": 4,
+      "result": "passed",
+      "log": "artifacts/april30/rust-tests.log"
+    },
+    "rust_actual_stage": {
+      "count": 1,
+      "result": "passed",
+      "log": "artifacts/april30/rust-tests.log"
+    },
+    "timeline_interface": {
+      "count": 2,
+      "result": "passed",
+      "log": "artifacts/april30/timeline-interface-tests.log"
+    },
+    "new_audio": {
+      "result": "passed",
+      "new_voices": 2007,
+      "new_music": [
+        "BGM13",
+        "BGM16B"
+      ],
+      "new_effects": [],
+      "details": "artifacts/april30/new-audio-verification.json",
+      "voice_scope": "New voice first-frame decoding plus source-byte/hash equality",
+      "music_scope": "Both new BGM decoded completely by ffmpeg; source loop records retained",
+      "logs": [
+        "artifacts/april30/bgm13-decode.log",
+        "artifacts/april30/bgm16b-decode.log"
+      ]
+    }
+  },
+  "native": {
+    "launch": "./launch.sh --x11",
+    "profile": "dev",
+    "isolated_saves": true,
+    "skipped_opening_smoke": true,
+    "day_entries": 93,
+    "new_art_entries": 13,
+    "old_boundary_resumes": 10,
+    "facial_frames": 12,
+    "menu": "New shoulder/nose menu: both options, F5/F9 and saved rollback; all new menus also checked by native Director witnesses.",
+    "retry_note": "The original day-b run retained 30 passed entries, then the UI test checked a choice before its authored 500ms transition completed. Polling now waits for the actual target; only the remaining 16 entries were rerun.",
+    "evidence_roots": [
+      "artifacts/april30/native-day-a",
+      "artifacts/april30/native-day-b",
+      "artifacts/april30/native-day-b-retry",
+      "artifacts/april30/native-art",
+      "artifacts/april30/native-resumes"
+    ]
+  },
+  "art": {
+    "generator": "built-in image_gen",
+    "location": "assets/art/april30/",
+    "raw_pngs_preserved": true,
+    "count": 16,
+    "story_sprites": 8,
+    "facial_variants": 3,
+    "event_cgs": 5,
+    "prompt_catalogue": "assets/art/chapter-provenance.json",
+    "protected_characters": [
+      "Kotomi: 3 violin sprites",
+      "Sunohara: 3 GAN expression variants"
+    ],
+    "complete_cgs_characters": "Kyou and Ryou; original school uniform, eye/mouth variants, seated poses, hand, bento boxes and pink thermos. No Kotomi, Sunohara, Fuko or Yoshino in these five CGs.",
+    "lighting": "Neutral diffuse reusable sprites; new actual classroom/corridor, gym and room combinations inspected; picnic CG characters/background checked separately in dappled courtyard daylight.",
+    "checks": [
+      {
+        "resource": "CGKT31E",
+        "path": "assets/art/april30/CGKT31E.png",
+        "sha256": "88291a1527eecf34b60e159f2c5fdd9730e66ee6083703f7d4a740e5d770c0ba",
+        "original_inputs": [
+          {
+            "path": "reference/original/images/cgkt31e/cgkt31e.png",
+            "role": "exact original: identity, expression, pose, clothing, props and composition",
+            "sha256": "0a3d3493bce465d9679a13afb17874c4a2168b0494661d30f930b6f1af3c7a12"
+          }
+        ],
+        "variant": "Kotomi Ichinose playing violin; long purple twin tails tied with pink spheres, center-parted fringe and exposed forehead. Gentle open purple eyes, tiny closed smile, blush. Preserve EXACT bow angle (rises toward upper right), right hand bow grip at lower left and left hand fingering the neck at right. Cream sailor blouse, burgundy trim, soft navy high neck.",
+        "visual_checked": true,
+        "agent_review_only": true,
+        "native_entry": "chapter17.kotomi.03050410",
+        "native_reading": "artifacts/april30/native-art/group-6/chapter17.kotomi.03050410.png",
+        "native_art": "artifacts/april30/native-art/group-6/chapter17.kotomi.03050410-art.png",
+        "animation_frames": []
+      },
+      {
+        "resource": "CGKT33E",
+        "path": "assets/art/april30/CGKT33E.png",
+        "sha256": "f3441c76978e59964588d4daf3117e55818c0a2c44acc6a7b7f4cf5d83b55a66",
+        "original_inputs": [
+          {
+            "path": "reference/original/images/cgkt33e/cgkt33e.png",
+            "role": "exact original: identity, expression, pose, clothing, props and composition",
+            "sha256": "0810ba208414334882d84d2763a607af7b2c7aaed3b5bbe2cc59df95ea36227e"
+          }
+        ],
+        "variant": "Kotomi Ichinose playing violin; long purple twin tails tied with pink spheres, center-parted fringe and exposed forehead. HALF-LIDDED purple eyes and small round OPEN speaking mouth, slightly serious shy expression and blush. Preserve exact bow angle, fingers, hands and violin. Cream sailor blouse, burgundy trim, soft navy high neck.",
+        "visual_checked": true,
+        "agent_review_only": true,
+        "native_entry": "chapter17.kotomi.03050390",
+        "native_reading": "artifacts/april30/native-art/group-6/chapter17.kotomi.03050390.png",
+        "native_art": "artifacts/april30/native-art/group-6/chapter17.kotomi.03050390-art.png",
+        "animation_frames": []
+      },
+      {
+        "resource": "CGKT34E",
+        "path": "assets/art/april30/CGKT34E.png",
+        "sha256": "73f030920fd1a360fe4bb7b359a9823467a8053066184b4784c74625c673f49a",
+        "original_inputs": [
+          {
+            "path": "reference/original/images/cgkt34e/cgkt34e.png",
+            "role": "exact original: identity, expression, pose, clothing, props and composition",
+            "sha256": "9a2edb059c8693fc748cfcac2b6bca9593ee101aa9fda327c94b6b49b5d6b558"
+          }
+        ],
+        "variant": "Kotomi Ichinose playing violin; long purple twin tails tied with pink spheres, center-parted fringe and exposed forehead. Wide OPEN purple eyes and tiny rounded OPEN mouth, blush. Preserve exact bow angle, fingers, hands and violin. Cream sailor blouse, burgundy trim, soft navy high neck.",
+        "visual_checked": true,
+        "agent_review_only": true,
+        "native_entry": "chapter17.kotomi.03050710",
+        "native_reading": "artifacts/april30/native-art/group-6/chapter17.kotomi.03050710.png",
+        "native_art": "artifacts/april30/native-art/group-6/chapter17.kotomi.03050710-art.png",
+        "animation_frames": []
+      },
+      {
+        "resource": "CGKY30",
+        "path": "assets/art/april30/CGKY30.png",
+        "sha256": "b82508fd33e3df554659c170657c22ac320a45cdfecdbed089258d17b1943cfa",
+        "original_inputs": [
+          {
+            "path": "reference/original/images/cgky30/cgky30.png",
+            "role": "exact original: identity, expression, pose, clothing, props and composition",
+            "sha256": "ce3226e076ac47d2074b1d2fbec8d92f3706f9e7406e1102bbb7fddb262a79b2"
+          }
+        ],
+        "variant": "Kyou Fujibayashi, long violet hair and violet eyes, white bow at side, school uniform of cream sailor blouse, burgundy trim and soft navy turtleneck. Exact gentle closed smile, arms lowered with no new prop. School uniform, NOT casual jacket.",
+        "visual_checked": true,
+        "agent_review_only": true,
+        "native_entry": "chapter17.kotomi.03053770",
+        "native_reading": "artifacts/april30/native-art/group-6/chapter17.kotomi.03053770.png",
+        "native_art": "artifacts/april30/native-art/group-6/chapter17.kotomi.03053770-art.png",
+        "animation_frames": []
+      },
+      {
+        "resource": "CGMS18H",
+        "path": "assets/art/april30/CGMS18H.png",
+        "sha256": "88aeec58e92b6ba8a6d3281474e01e421795580cd5bd0bface455030040c0172",
+        "original_inputs": [
+          {
+            "path": "reference/original/images/cgms18h/cgms18h.png",
+            "role": "exact original: identity, expression, pose, clothing, props and composition",
+            "sha256": "35b1b4243834f72f13689e96e306ef536a7764c40df15f2ceab3f6944f252d89"
+          }
+        ],
+        "variant": "Misae Sagara, adult woman with blue pinned-up hair. Eyes CLOSED and mouth wide OPEN laughing, right hand held lightly beneath chin and opposite arm folded. White open-neck blouse beneath pale yellow apron/sleeveless garment as the exact original.",
+        "visual_checked": true,
+        "agent_review_only": true,
+        "native_entry": "chapter17.nagisa.18086830",
+        "native_reading": "artifacts/april30/native-art/group-6/chapter17.nagisa.18086830.png",
+        "native_art": "artifacts/april30/native-art/group-6/chapter17.nagisa.18086830-art.png",
+        "animation_frames": []
+      },
+      {
+        "resource": "CGSH23F1",
+        "path": "assets/art/april30/CGSH23F1.png",
+        "sha256": "0940d11319676535b3068a00afba641c17a53eec7c48a606f5a1b838dd2b814c",
+        "original_inputs": [
+          {
+            "path": "reference/original/images/cgsh23/cgsh23.png",
+            "role": "original whole-body identity, pose, clothing and framing",
+            "sha256": "9da36e00699dbfdada44cde59ff4e4a2e44d7fea73d8d2b3d2ead3140a37592e"
+          },
+          {
+            "path": "reference/original/images/SSHREN10/SSHREN10_cut001.png",
+            "role": "original facial animation expression only",
+            "sha256": "30fcab5c7bd8f4a196712a36a1ea6fc47ab6224c31f270b5941209f67a263a83"
+          }
+        ],
+        "variant": "Youhei Sunohara comic facial-animation frame 1: eyes CLOSED with large comic white tears streaming down BOTH cheeks, tiny wavy closed mouth. Same head tilt, shoulders, arms, clothing and visible crop as original full-body CGSH23.",
+        "visual_checked": true,
+        "agent_review_only": true,
+        "native_entry": "chapter17.fuko.04059080",
+        "native_reading": "artifacts/april30/native-day-b/group-18/chapter17.fuko.04059080.png",
+        "native_art": "artifacts/april30/native-day-b/group-18/chapter17.fuko.04059080.png",
+        "animation_frames": [
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-00.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-01.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-02.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-03.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-04.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-05.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-06.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-07.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-08.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-09.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-10.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-11.png"
+        ]
+      },
+      {
+        "resource": "CGSH23F2",
+        "path": "assets/art/april30/CGSH23F2.png",
+        "sha256": "d65ce063f95b4624a669731da9d08a7aa7de019faacfe18df62cc14a8b36769e",
+        "original_inputs": [
+          {
+            "path": "reference/original/images/cgsh23/cgsh23.png",
+            "role": "original whole-body identity, pose, clothing and framing",
+            "sha256": "9da36e00699dbfdada44cde59ff4e4a2e44d7fea73d8d2b3d2ead3140a37592e"
+          },
+          {
+            "path": "reference/original/images/SSHREN10/SSHREN10_cut002.png",
+            "role": "original facial animation expression only",
+            "sha256": "0ae34e840f874a75f88a9044628d8310f8429525650d90f099bc379b3c52f7ad"
+          }
+        ],
+        "variant": "Youhei Sunohara comic facial-animation frame 2: eyes wide OPEN, eyebrows fierce, large oval OPEN shouting mouth. Same head tilt, shoulders, arms, clothing and visible crop as original full-body CGSH23.",
+        "visual_checked": true,
+        "agent_review_only": true,
+        "native_entry": "chapter17.fuko.04059080",
+        "native_reading": "artifacts/april30/native-day-b/group-18/chapter17.fuko.04059080.png",
+        "native_art": "artifacts/april30/native-day-b/group-18/chapter17.fuko.04059080.png",
+        "animation_frames": [
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-00.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-01.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-02.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-03.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-04.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-05.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-06.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-07.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-08.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-09.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-10.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-11.png"
+        ]
+      },
+      {
+        "resource": "CGSH23F3",
+        "path": "assets/art/april30/CGSH23F3.png",
+        "sha256": "c5e16040ca0fd47cb146641dcf0c47559caf2eac91fdcad20c8526d4209f2404",
+        "original_inputs": [
+          {
+            "path": "reference/original/images/cgsh23/cgsh23.png",
+            "role": "original whole-body identity, pose, clothing and framing",
+            "sha256": "9da36e00699dbfdada44cde59ff4e4a2e44d7fea73d8d2b3d2ead3140a37592e"
+          },
+          {
+            "path": "reference/original/images/SSHREN10/SSHREN10_cut003.png",
+            "role": "original facial animation expression only",
+            "sha256": "41e9c93d61a660a8808bd2d10ef5d3c609b955f17835b98c52e2870fdd9afd90"
+          }
+        ],
+        "variant": "Youhei Sunohara comic facial-animation frame 3: eyes CLOSED, faint blush, tiny wavy closed mouth, NO tears. Same head tilt, shoulders, arms, clothing and visible crop as original full-body CGSH23.",
+        "visual_checked": true,
+        "agent_review_only": true,
+        "native_entry": "chapter17.fuko.04059080",
+        "native_reading": "artifacts/april30/native-day-b/group-18/chapter17.fuko.04059080.png",
+        "native_art": "artifacts/april30/native-day-b/group-18/chapter17.fuko.04059080.png",
+        "animation_frames": [
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-00.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-01.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-02.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-03.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-04.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-05.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-06.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-07.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-08.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-09.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-10.png",
+          "artifacts/april30/native-day-b/group-18/sunohara-facial-11.png"
+        ]
+      },
+      {
+        "resource": "CGTM12H",
+        "path": "assets/art/april30/CGTM12H.png",
+        "sha256": "eebda7b00d92af0d31e5f33d38f892277629e546bb355e7e679418fb16bc042a",
+        "original_inputs": [
+          {
+            "path": "reference/original/images/cgtm12h/cgtm12h.png",
+            "role": "exact original: identity, expression, pose, clothing, props and composition",
+            "sha256": "c74e403ec17ebf4662c3993560fe9bc9d2c21d1955b6f24be02a79facdeaa652"
+          }
+        ],
+        "variant": "Tomoyo Sakagami, long silver gray hair with black headband, open blue eyes, head gently tilted, small closed smile, visible sweat mark. Right hand spread over upper chest. Cream sailor uniform, burgundy trim and soft navy highneck.",
+        "visual_checked": true,
+        "agent_review_only": true,
+        "native_entry": "chapter17.nagisa.18089600",
+        "native_reading": "artifacts/april30/native-art/group-6/chapter17.nagisa.18089600.png",
+        "native_art": "artifacts/april30/native-art/group-6/chapter17.nagisa.18089600-art.png",
+        "animation_frames": []
+      },
+      {
+        "resource": "CGTM33H",
+        "path": "assets/art/april30/CGTM33H.png",
+        "sha256": "2070132a2f24a0666ea68a56122189d7fdf959dc5fdab66a2ac3a39bc1143e60",
+        "original_inputs": [
+          {
+            "path": "reference/original/images/cgtm33h/cgtm33h.png",
+            "role": "exact original: identity, expression, pose, clothing, props and composition",
+            "sha256": "16f20cd5fdb2ca57d0f371af3e3b97b7c5fd4a61576d10d4290d10c9aa2e7e55"
+          }
+        ],
+        "variant": "Tomoyo Sakagami, long silver gray hair with black headband, open blue eyes, small closed slightly pouty mouth, head angled as original. Right hand curled in front of chest. Cream sailor uniform, burgundy trim and soft navy highneck.",
+        "visual_checked": true,
+        "agent_review_only": true,
+        "native_entry": "chapter17.tomoyo.05043390",
+        "native_reading": "artifacts/april30/native-art/group-6/chapter17.tomoyo.05043390.png",
+        "native_art": "artifacts/april30/native-art/group-6/chapter17.tomoyo.05043390-art.png",
+        "animation_frames": []
+      },
+      {
+        "resource": "CGYK17A",
+        "path": "assets/art/april30/CGYK17A.png",
+        "sha256": "35f166cf3e9d2a9a1d432cc7ac52d85d1e2c7db09fc6eb43586191054e3db970",
+        "original_inputs": [
+          {
+            "path": "reference/original/images/cgyk17a/cgyk17a.png",
+            "role": "exact original: identity, expression, pose, clothing, props and composition",
+            "sha256": "7192ff347470e830856c306d2c0711fce56ecd566d65e9e4b80f660b8be8d34a"
+          }
+        ],
+        "variant": "Yukine Miyazawa, long light brown hair, one antenna lock, both eyes CLOSED, small downturned closed mouth and sorrowful brows, sweat mark. Both hands clasped together on chest. Cream sailor uniform, burgundy trim and soft navy highneck.",
+        "visual_checked": true,
+        "agent_review_only": true,
+        "native_entry": "chapter17.yukine.08029550",
+        "native_reading": "artifacts/april30/native-art/group-6/chapter17.yukine.08029550.png",
+        "native_art": "artifacts/april30/native-art/group-6/chapter17.yukine.08029550-art.png",
+        "animation_frames": []
+      },
+      {
+        "resource": "FGKY04A",
+        "path": "assets/art/april30/FGKY04A.png",
+        "sha256": "aca73f5afc4c44cc92c15b4057cf4748ddea1d886f70c73a3a586cee1efe8a0b",
+        "original_inputs": [
+          {
+            "path": "reference/original/images/FGKY04A/FGKY04A.png",
+            "role": "exact original: identity, expression, pose, clothing, props and composition",
+            "sha256": "0d46612f5137aaac751a3644949dbe64585e7a506b031da5f9216dd24bc5968d"
+          }
+        ],
+        "variant": "Kyou looks toward viewer with gentle CLOSED smile. Ryou has blue eyes OPEN looking toward viewer and a small CLOSED smile.",
+        "visual_checked": true,
+        "agent_review_only": true,
+        "native_entry": "chapter17.ryou.02053140",
+        "native_reading": "artifacts/april30/native-art/group-6/chapter17.ryou.02053140.png",
+        "native_art": "artifacts/april30/native-art/group-6/chapter17.ryou.02053140-art.png",
+        "animation_frames": []
+      },
+      {
+        "resource": "FGKY04B",
+        "path": "assets/art/april30/FGKY04B.png",
+        "sha256": "dbb1abda5002d19ce2329b4e71178c6fdce09993875005714f942155c1f6498d",
+        "original_inputs": [
+          {
+            "path": "reference/original/images/FGKY04B/FGKY04B.png",
+            "role": "exact original: identity, expression, pose, clothing, props and composition",
+            "sha256": "81da9ea4b070740a3e56cee82ea3b8fb30fb5f2060a4452b757e6cc0b7f1da5a"
+          }
+        ],
+        "variant": "Kyou looks toward viewer with gentle CLOSED smile. Ryou has blue eyes lowered to the lunch and small CLOSED, shy mouth; retain visible sweat.",
+        "visual_checked": true,
+        "agent_review_only": true,
+        "native_entry": "chapter17.ryou.02052930",
+        "native_reading": "artifacts/april30/native-art/group-6/chapter17.ryou.02052930.png",
+        "native_art": "artifacts/april30/native-art/group-6/chapter17.ryou.02052930-art.png",
+        "animation_frames": []
+      },
+      {
+        "resource": "FGKY04C",
+        "path": "assets/art/april30/FGKY04C.png",
+        "sha256": "29ad41d31553a9416fcc003b471b8da6765d9ce0b3a087f28d1623c1697b0aa7",
+        "original_inputs": [
+          {
+            "path": "reference/original/images/FGKY04C/FGKY04C.png",
+            "role": "exact original: identity, expression, pose, clothing, props and composition",
+            "sha256": "17cbebe8321137daa26f4d7ebc4be66c769831a38cb42c0e7f3440d833774de1"
+          }
+        ],
+        "variant": "Kyou looks toward viewer with gentle CLOSED smile. Ryou has blue eyes lowered to lunch, shy blush and an OPEN speaking mouth; retain visible sweat.",
+        "visual_checked": true,
+        "agent_review_only": true,
+        "native_entry": "chapter17.ryou.02053350",
+        "native_reading": "artifacts/april30/native-art/group-6/chapter17.ryou.02053350.png",
+        "native_art": "artifacts/april30/native-art/group-6/chapter17.ryou.02053350-art.png",
+        "animation_frames": []
+      },
+      {
+        "resource": "FGKY04E",
+        "path": "assets/art/april30/FGKY04E.png",
+        "sha256": "b82705597557c07d9335c5f6bea5fc5eb742600e2bde5be46efff13c3290809f",
+        "original_inputs": [
+          {
+            "path": "reference/original/images/FGKY04E/FGKY04E.png",
+            "role": "exact original: identity, expression, pose, clothing, props and composition",
+            "sha256": "0eb681160fb463f39a0801eb3bade936a02836a7837b5295e7e62c535a4f53ba"
+          }
+        ],
+        "variant": "Kyou has OPEN violet eyes and a tiny downturned CLOSED mouth, a mildly displeased or puzzled expression. Ryou has lowered blue eyes, shy blush and an OPEN speaking mouth; retain visible sweat.",
+        "visual_checked": true,
+        "agent_review_only": true,
+        "native_entry": "chapter17.ryou.02053400",
+        "native_reading": "artifacts/april30/native-art/group-6/chapter17.ryou.02053400.png",
+        "native_art": "artifacts/april30/native-art/group-6/chapter17.ryou.02053400-art.png",
+        "animation_frames": []
+      },
+      {
+        "resource": "FGKY04F",
+        "path": "assets/art/april30/FGKY04F.png",
+        "sha256": "652fab08e6fefd48c81c56b7d89cda195d21508236c04f07b612a9f1399e712d",
+        "original_inputs": [
+          {
+            "path": "reference/original/images/FGKY04F/FGKY04F.png",
+            "role": "exact original: identity, expression, pose, clothing, props and composition",
+            "sha256": "a139865baca408dc5ed918ecb1ae7118c9256dda8e90848887cadbb514638a9b"
+          }
+        ],
+        "variant": "Kyou has OPEN violet eyes and a tiny rounded OPEN mouth, surprised expression. Ryou has lowered blue eyes, shy blush and an OPEN speaking mouth; retain visible sweat.",
+        "visual_checked": true,
+        "agent_review_only": true,
+        "native_entry": "chapter17.ryou.02053620",
+        "native_reading": "artifacts/april30/native-art/group-6/chapter17.ryou.02053620.png",
+        "native_art": "artifacts/april30/native-art/group-6/chapter17.ryou.02053620-art.png",
+        "animation_frames": []
+      }
+    ]
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "log": "artifacts/april30/dev-build.log",
+    "binary": "target/debug/clannad-remake",
+    "sha256": "b33806da284b78413d221fb514f5936ef38d7252e4c3103641fe83436bcf671e",
+    "size_bytes": 2743488240,
+    "release_application_rebuilt": false
+  },
+  "limitations": [
+    "Sunohara comedy facial animation preserves the original SSHREN10 discrete timing and four expressions using full redrawn sprite variants instead of original engine face patches; no pixel parity claim.",
+    "A bounded original-script compiler, not a complete arbitrary Siglus interpreter."
+  ],
+  "inputs": {
+    "assets/story/opening.json": "136949de24153203f7ac868bb22f6cd4f36dc88618542633b1d3d9d2b34e2b64",
+    "assets/direction/opening.json": "c62465dda886f1a51c176e3ce010517e53b18042c2e255f98ff6141b1152ce1c",
+    "assets/story/timeline.json": "a45e79254c674de47c058208ba25ba5ae8ebe46382b8d8d26a52175e70feedd7",
+    "assets/story/checkpoints.json": "33659e500bca74a1e9dfcf770cb88222c29b0165a6dcca24333614324860a052",
+    "assets/art/chapter-provenance.json": "0bc7eeb80e9e583fda7aee97680eb8457d259feddb3dcac3701361f98af19c9a",
+    "tools/april30.py": "ef1f7afeef1dbe4ff771805e89e4d92540a41629fa09f1f91f8568efd55f13bb",
+    "docs/timeline.md": "2a17b7266f3cc9a69342a1f30ab6e72200c16161170270750b0504c5a746dac2"
+  }
+}

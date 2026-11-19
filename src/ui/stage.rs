@@ -20,7 +20,23 @@ pub(super) fn draw(
     effects: Effects<'_>,
 ) {
     let start = f.quads.len();
-    super::draw_stage(f, resource, portraits, alpha);
+    let facial = effects.motion.and_then(|motion| {
+        motion.facial_resource(
+            effects.animations,
+            effects.now.saturating_sub(motion.started_ms),
+        )
+    });
+    let variants: Vec<_> = portraits
+        .iter()
+        .map(|id| {
+            if id == "CGSH23" {
+                facial.unwrap_or(id).to_owned()
+            } else {
+                id.clone()
+            }
+        })
+        .collect();
+    super::draw_stage(f, resource, &variants, alpha);
     let mut changed_start = None;
     if let Some(change) = effects.change {
         let t = if effects.now < change.started_ms {
@@ -562,6 +578,50 @@ fn draw_baseball_credits(f: &mut Frame, elapsed: u64, japanese: bool) {
                 32.,
                 [81, 99, 112, 255],
             );
+        }
+    }
+}
+
+#[cfg(test)]
+mod april30_tests {
+    use super::*;
+
+    #[test]
+    fn april30_facial_frames_reach_the_actual_stage_quads() {
+        let bank = AnimationBank::embedded().unwrap();
+        let motion = PortraitMotion {
+            motion: "facial2".into(),
+            started_ms: 1000,
+            duration_ms: 384,
+        };
+        let portraits = vec!["CGSH23".into()];
+        for (elapsed, id) in [
+            (0, "CGSH23"),
+            (96, "CGSH23F1"),
+            (192, "CGSH23F2"),
+            (288, "CGSH23F3"),
+        ] {
+            let mut frame = Frame::default();
+            draw(
+                &mut frame,
+                "BG016",
+                &portraits,
+                1.,
+                Effects {
+                    filter: "none",
+                    tone: 0,
+                    motion: Some(&motion),
+                    change: None,
+                    now: 1000 + elapsed,
+                    animations: &bank,
+                    botan: None,
+                },
+            );
+            let art = clannad_remake::assets::art(id).unwrap();
+            assert_eq!(frame.quads.len(), 2);
+            assert_eq!(frame.quads[1].texture, art.texture);
+            let body = bank.sample("sshren00", 4, elapsed).unwrap();
+            assert_eq!(frame.quads[1].rect[0], art.sprite_rect[0] + body.x as f32);
         }
     }
 }

@@ -29,7 +29,7 @@ def main():
                 # variants differ in canvas padding; normalize only the GPU quad.
                 top=32 if ident.startswith(('CGSH','CGMS')) else 72 if ident.startswith('CGRY') else 82 if ident.startswith('CGNG1') else 55
                 bottom=720
-                if any('/'+batch+'/' in row['output'] for batch in ['april16-18','april19-21','april22','april23-25','april26','april27','april28','april29']):
+                if any('/'+batch+'/' in row['output'] for batch in ['april16-18','april19-21','april22','april23-25','april26','april27','april28','april29','april30']):
                     with Image.open(BASE/row['reference']) as original:
                         source_bounds=original.getchannel('A').point(lambda value:255 if value>=128 else 0).getbbox()
                     assert source_bounds

@@ -342,7 +342,8 @@ class Compiler:
                 self.emit('chapter',scene,line,date=f'4月{day}日 · 第{chapter}章');self.compile(m[1])
             elif m[1] in SCENES:
                 self.fixups.append((self.emit('goto',scene,line,target=0),(m[1],f'#Z{int(m[2] or 0):02d}')))
-            elif re.fullmatch(r'seen(?:[0-6]4(?:27|28|29|30)|672[789])',m[1]):self.ends.append(self.emit('goto',scene,line,target=0,next_scene=m[1]))
+            elif re.fullmatch(r'seen(?:[0-6]4(?:27|28|29|30)|672[789])',m[1]) or m[1] in ['seen1501','seen2501','seen3501','seen4501','seen6501','seen6445']:
+                self.ends.append(self.emit('goto',scene,line,target=0,next_scene=m[1]))
             else:raise ValueError(text)
         elif text=='RETURN':self.emit('return',scene,line)
         elif text.upper()=='CLOSE':self.emit('window',scene,line,show=False)
@@ -363,7 +364,7 @@ class Compiler:
                       reason='Date resource name is resolved by the following calendar call.')
         elif text=='@カレンダー':
             ident=self.calendar_date[-4:]
-            day=int(ident[-2:]);assert day in range(14,30),ident
+            day=int(ident[-2:]);assert day in range(14,31),ident
             illustration=day-14 if day<=21 else (day-15)%7+1
             self.emit('calendar_start',scene,line,id=ident,illustration=f'SCLAP{illustration:02d}',
                       label=f'4月{day}日（周'+['一','二','三','四','五','六','日'][(day-14)%7]+'）',
@@ -546,7 +547,7 @@ class Compiler:
 
 
 def main():
-    from april29 import DAY, build_chapter
+    from april30 import DAY, build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}
@@ -612,7 +613,8 @@ def main():
                       (26,'chapter13.64820'),
                       (27,'mei.07018670'),
                       (28,'chapter15.68140'),
-                      (DAY,'chapter16.73400')]:
+                      (29,'chapter16.73400'),
+                      (DAY,'chapter17.fuko.04056670')]:
         group=day-14 if day<=18 else day-12
         entries.append(dict(group=group,label=f'4月{day}日 · 日期标题',detail='完整日期过场，然后继续当天剧情',node_id=first,calendar=f'04{day}'))
         selected=set()

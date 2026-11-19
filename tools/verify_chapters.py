@@ -14,7 +14,7 @@ from capture_opening import own_window
 
 BASE=Path(__file__).resolve().parents[1]
 OUT=BASE/'artifacts/april16-18/native'
-GROUP_ORDER=[*range(5), *range(7,18), 5, 6]
+GROUP_ORDER=[*range(5), *range(7,19), 5, 6]
 
 def main():
     global OUT
@@ -123,6 +123,13 @@ def main():
                 time.sleep(.35)
                 from x11_capture import capture_window
                 capture_window(display,int(window,16),target)
+            def wait_for_node(node):
+                deadline=time.monotonic()+8
+                while True:
+                    result=click(button=8)
+                    if f'->"{node}"' in result:return result
+                    assert time.monotonic()<deadline,result
+                    time.sleep(.05)
             click();click(960,384);time.sleep(1.2)
             assert 'view=Continue->Continue' in click(button=8)
             capture('continue-first-chapter')
@@ -136,7 +143,7 @@ def main():
                 if args.nodes:group_entries=[(i,e) for i,e in group_entries if e['node_id'] in args.nodes]
                 if args.max_per_group is not None:group_entries=group_entries[:args.max_per_group]
                 position=GROUP_ORDER.index(group)
-                click(165+119*(position%9),254+44*(position//9))
+                click(160+107*(position%10),254+44*(position//10))
                 time.sleep(.35) # Let the selected tab and its thumbnails reach the captured frame.
                 page=0
                 for ordinal,(index,entry) in enumerate(group_entries):
@@ -192,6 +199,14 @@ def main():
                     capture(shot)
                     record=dict(entry=entry,diagnostics=result,reading=shot+'.png')
                     evidence.append(record)
+                    if entry['node_id']=='chapter17.fuko.04059080':
+                        key(0x0068)
+                        record['animation_frames']=[]
+                        for frame in range(12):
+                            name=f'group-{group}/sunohara-facial-{frame:02d}'
+                            capture(name)
+                            record['animation_frames'].append(name+'.png')
+                        key(0x0068)
                     if entry.get('resource'):
                         key(0x0068) # H reveals the full sprite for art review.
                         time.sleep(.25)
@@ -204,17 +219,18 @@ def main():
                         'chapter14.nagisa.18063710':('chapter14.nagisa.18064110','chapter14.nagisa.18063760'),
                         'chapter15.69880':('chapter15.71120','chapter15.69930'),
                         'chapter16.kotomi.03049010':('chapter16.kotomi.03049150','chapter16.kotomi.03049060'),
+                        'chapter17.fuko.04061470':('chapter17.fuko.04061740','chapter17.fuko.04061520'),
                     }.get(entry['node_id'])
                     if choice_targets and not entry.get('calendar'):
                         click();assert 'choice_count=2' in click(button=8)
-                        if group in [16, 17]:
+                        if group in [16, 17, 18]:
                             capture(f'group-{group}/choice')
                         key(0xffc2) # F5, explicit save at choice.
-                        click(600,502);assert choice_targets[0] in click(button=8)
+                        click(600,502);wait_for_node(choice_targets[0])
                         key(0xffc6) # F9, exact choice restored.
                         assert 'choice_count=2' in click(button=8)
-                        click(600,454);assert choice_targets[1] in click(button=8)
-                        if group in [16, 17]:
+                        click(600,454);wait_for_node(choice_targets[1])
+                        if group in [16, 17, 18]:
                             key(0xffc2) # Save a branch together with its rollback history.
                             key(0xff08) # Backspace returns to the line before the choice.
                             assert f'->"{entry["node_id"]}"' in click(button=8)

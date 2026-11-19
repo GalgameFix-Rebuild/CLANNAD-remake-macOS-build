@@ -496,6 +496,40 @@
       "start_frame": 0,
       "end_frame": 6794051,
       "loop_frame": 0
+    },
+    {
+      "theme": "BGM13",
+      "resource": "BGM13",
+      "asset": "assets/audio/BGM13.ogg",
+      "asset_sha256": "44e645fa7e288ae1e271d2bcd2547d969769574671c318d9bd2b0ad9fa2950e2",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1296,
+        "text": "#BGM.023 = \"BGM13\"  , \"BGM13\"  , 00000000 , 99999999 , 00008871"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 5210268,
+      "start_frame": 0,
+      "end_frame": 5210268,
+      "loop_frame": 8871
+    },
+    {
+      "theme": "BGM16B",
+      "resource": "BGM16B",
+      "asset": "assets/audio/BGM16B.ogg",
+      "asset_sha256": "313f3842ab3576240b1e212312f10793a1954a498d135675b57d93fba09d59ea",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1300,
+        "text": "#BGM.027 = \"BGM16B\" , \"BGM16B\" , 00000000 , 99999999 , 03012019"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 5894502,
+      "start_frame": 0,
+      "end_frame": 5894502,
+      "loop_frame": 3012019
     }
   ]
 }

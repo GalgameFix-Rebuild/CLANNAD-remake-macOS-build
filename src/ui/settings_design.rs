@@ -673,18 +673,12 @@ impl Ui {
             16.,
             false,
         );
-        f.image([961., 105., 141., 33.], TITLE_WORDMARK_TEXTURE, 0.64);
+        f.image([1019., 105., 141., 33.], TITLE_WORDMARK_TEXTURE, 0.64);
         let tint = color([36, 75, 64], 0.85);
         line(f, [125., 111.], [113., 123.], tint);
         line(f, [113., 123.], [125., 135.], tint);
         self.buttons.push(Button {
             rect: [100., 97., 40., 48.],
-            action: Action::Back,
-        });
-        line(f, [1141., 111.], [1155., 125.], tint);
-        line(f, [1155., 111.], [1141., 125.], tint);
-        self.buttons.push(Button {
-            rect: [1128., 97., 40., 40.],
             action: Action::Back,
         });
         f.rect([110., 165., 1050., 1.], color([32, 105, 81], 0.18));

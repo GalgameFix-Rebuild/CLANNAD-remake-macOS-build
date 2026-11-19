@@ -135,6 +135,11 @@ def command(c,scene,line,text):
     elif text=='@ゾリオン水平':
         emit('horizontal_beam',duration_ms=352,macro_source=dict(file='seen9072.ss',entry=0))
         emit('wait',duration_ms=352,interruptible=True)
+    elif text in ['@春原連行＿準備＿表情','@春原連行＿震える＿２段階＿表情']:
+        ready=text=='@春原連行＿準備＿表情'
+        emit('portrait_motion',motion='facial_ready' if ready else 'facial2',
+             duration_ms=0 if ready else 384,gan='SSHREN10',gan_set=0 if ready else 4,
+             macro_source=dict(file='seen9077.ss',line=128 if ready else 184))
     elif text in ['@春原連行＿震える＿１段階','@春原連行＿震える＿２段階','@春原連行＿震え止まる']:
         variant={'@春原連行＿震える＿１段階':('tremble1',512,3,76),
                  '@春原連行＿震える＿２段階':('tremble2',384,4,89),

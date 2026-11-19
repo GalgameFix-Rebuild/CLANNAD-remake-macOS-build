@@ -16,9 +16,9 @@ const SCENE_RESOURCES: &[&str] = &[
     "SIRO", "KURO", "AKA", "BG300", "BG031", "BG033", "FGNG01A", "FGNG01B", "FGNG01C", "FGNG01D",
     "FGNG01E", "BG011",
 ];
-const CHAPTER_NUMERALS: [&str; 16] = [
+const CHAPTER_NUMERALS: [&str; 17] = [
     "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四",
-    "十五", "十六",
+    "十五", "十六", "十七",
 ];
 
 fn calendar_day(id: &str) -> Option<usize> {
@@ -429,8 +429,23 @@ impl PortraitMotion {
             "dropkick" => (7, elapsed),
             "tremble1" => (3, elapsed % 512),
             "tremble2" => (4, elapsed % 384),
+            "facial_ready" => (6, 0),
+            "facial2" => (4, elapsed % 384),
             _ => (0, elapsed),
         }
+    }
+
+    /// Preserve the original facial GAN's four discrete expressions. The
+    /// remake uses complete redrawn variants instead of the engine's face tile.
+    pub fn facial_resource(&self, bank: &AnimationBank, elapsed: u64) -> Option<&'static str> {
+        let pattern = match self.motion.as_str() {
+            "facial_ready" => 0,
+            "facial2" => bank.sample("sshren10", 4, elapsed % 384)?.pattern,
+            _ => return None,
+        };
+        ["CGSH23", "CGSH23F1", "CGSH23F2", "CGSH23F3"]
+            .get(pattern as usize)
+            .copied()
     }
 }
 
@@ -801,6 +816,8 @@ impl Director {
                         "sway",
                         "tremble1",
                         "tremble2",
+                        "facial_ready",
+                        "facial2",
                         "drag",
                         "rotate",
                         "spin",
@@ -1927,6 +1944,8 @@ impl Director {
                 "sway",
                 "tremble1",
                 "tremble2",
+                "facial_ready",
+                "facial2",
                 "drag",
                 "rotate",
                 "spin",

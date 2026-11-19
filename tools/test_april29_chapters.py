@@ -8,7 +8,7 @@ def read(path):return json.loads((BASE/path).read_text())
 class April29Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.old=json.loads(BASE_SCORE.read_text());cls.score=read('assets/direction/opening.json');cls.story=read('assets/story/opening.json')
+        cls.old=json.loads(BASE_SCORE.read_text());cls.score=read('assets/direction/opening-april29-complete-v5.json');cls.story=read('assets/story/opening-april29-complete-v5.json')
         cls.added=cls.score['steps'][len(cls.old['steps']):];cls.ids={s['node_id'] for s in cls.added if s['kind']=='message'}
 
     def test_source_messages_and_original_translation_are_complete(self):

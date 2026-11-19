@@ -18,12 +18,13 @@
 | `april27/` | 19 | 17张透明人物差分和2张背景，包含渚便服、芽衣、风子、秋生、早苗及客厅／商店街 |
 | `april28/` | 13 | 6张透明人物差分、4张背景及琴美小提琴事件CG的3种差分 |
 | `april29/` | 99 | 93张透明人物差分、5张背景和芽衣超市事件CG |
+| `april30/` | 16 | 8张剧情立绘、5张双子便当事件CG和3张春原变脸演出差分 |
 | `calendar-v1/` | 2 | 4月14日、15日日期插画 |
 | `scene-lighting/` | 6 | 按背景选择的场景光照变体：渚在明亮走廊中的六张右侧窗光差分 |
 
 此外，`opening-v3/`、`opening-v4/`、`title-v1/` 及根目录的 `hill.png` 由 `src/render.rs` 显式嵌入；首页标识等图片位于 `assets/branding/`。未使用的早期 `nagisa.png` 已清理。
 
-当前目录按章节和制作批次划分，未按角色集中。琴美33张透明立绘分布在 `april16-18/`、`april19-21/` 、`april22/` 与 `april23-25/`，另外9张事件CG `FGKT01A/B/C`、`FGKT02A`～`F` 分布在 `chapter-two/` 与 `april19-21/`；两类图片需要分别更新人物画法。春原39张（含演出用 `CGSH30`）分布为 `chapter-one/` 11张、`chapter-two/` 21张、`april16-18/` 4张、`april19-21/` 2张、`april23-25/` 1张。查找现用资源以清单中的 `resource` 和 `output` 为准，不根据所在章节猜测版本。
+当前目录按章节和制作批次划分，未按角色集中。琴美40张透明立绘分布在 `april16-18/`、`april19-21/`、`april22/`、`april23-25/` 及 `april28/29/30` 对应目录，另外12张事件CG `FGKT01A/B/C`、`FGKT02A`～`F`、`FGKT03A/B/C` 分布在 `chapter-two/`、`april19-21/` 与 `april28/`；两类图片需要分别更新人物画法。春原42张（含演出用 `CGSH30` 与三张变脸差分）分布为 `chapter-one/` 11张、`chapter-two/` 21张、`april16-18/` 4张、`april19-21/` 2张、`april23-25/` 1张、`april30/` 3张。查找现用资源以清单中的 `resource` 和 `output` 为准，不根据所在章节猜测版本。
 
 含琴美、春原、风子或芳野祐介的图片均须执行[角色绘制指导](../../docs/character-sprite-guide.md)，包括完整事件CG、其他前缀的背景内人物和特殊演出。制作前利用 `CGKT/CGSH/CGFU/CGYS`、`FGKT/FGFU` 等原版命名及脚本信息筛选；当前未见 `FGSH` 系列，春原在其他图片中的出现需按原图与脚本确认。芳野事件CG也按原图与脚本确认，不猜测前缀。前缀不是人物有无的保证。整幅图的人物要求须单独写入提示词，分别检查背景、逐名人物画法与实际游戏显示，并把结论关联到现用图片哈希；不能以更新立绘代替更新事件CG。
 
@@ -31,7 +32,8 @@
 
 ## 清单与制作历史
 
-- [chapter-provenance.json](chapter-provenance.json)：767张章节素材的现用路径、尺寸、哈希与来源。包括596张角色差分、134张背景、31张事件CG及6张日期插画。
+- [chapter-provenance.json](chapter-provenance.json)：783张章节素材的现用路径、尺寸、哈希与来源。包括607张角色差分、134张背景、36张事件CG及6张日期插画。
+- [4月30日验证记录](april30-verification.json)：第十七章、16张新增素材、周三日期页与有纪宁隐藏日期、春原变脸和旧存档续接的增量验证。
 - [4月29日验证记录](april29-verification.json)：第十六章、99张新增素材、星期二日期页、棒球片尾与使用光演出、旧存档续接的增量验证。
 - [4月28日验证记录](april28-verification.json)：第十五章、13张新增素材、星期一日历与旧存档续接的增量检查。
 - [4月27日验证记录](april27-verification.json)：第十四章、17张透明差分与2张背景、星期日历、旧存档续接及原生运行验证。
@@ -39,8 +41,8 @@
 - [美佐枝22日至25日补全记录](misae-april22-25-verification.json)：4张新增立绘、旧存档续接、日期及原生镜头的补全验证。
 - [4月23日至25日验证记录](april23-25-verification.json)：80张新增图片的逐张检查、原生截图、资源哈希与光照代表镜头；包含本轮剧情及存档回归结果。
 - [4月22日验证记录](april22-verification.json)：44张新增素材的逐张画法、原生渲染绑定、截图与哈希，及本轮章节、存档与运行检查结果。
-- [calendar-v1/provenance.json](calendar-v1/provenance.json)：另外2张日期插画的来源与哈希。它们已进入构建，但不在上述668张清单中。
-- [scene-lighting/provenance.json](scene-lighting/provenance.json)：独立的场景光照变体及其适用背景、生成输入与哈希。目前六张 `CGNG*_WINDOW_RIGHT` 仅在明亮走廊 `BG018` 中替代对应的渚 `CGNG13Z/16/16Z/17Z/31/33` 绘制；剧情、存档仍使用原资源编号。坂道及其他场景继续使用各自原图。此清单与章节素材分开，基础立绘审阅页对应503张差分。
+- [calendar-v1/provenance.json](calendar-v1/provenance.json)：另外2张日期插画的来源与哈希。它们已进入构建，但不在上述783张清单中。
+- [scene-lighting/provenance.json](scene-lighting/provenance.json)：独立的场景光照变体及其适用背景、生成输入与哈希。目前六张 `CGNG*_WINDOW_RIGHT` 仅在明亮走廊 `BG018` 中替代对应的渚 `CGNG13Z/16/16Z/17Z/31/33` 绘制；剧情、存档仍使用原资源编号。坂道及其他场景继续使用各自原图。此清单与章节素材分开，基础立绘审阅页对应607张差分。
 - [chapter-layout.tsv](chapter-layout.tsv)：角色透明边界及屏幕布局。图像大小与角色在屏幕中的大小分开管理。
 - `style-trials/`：保留当前成图、最新预览及生成记录；被替换的试验图片清理掉。这里不直接参与游戏构建，也不自动作为生图参考。
 - [琴美新增素材修正记录](style-trials/kotomi-april19-21-matte-v1/provenance.json)：4月19日至21日新增的10张透明立绘与6张书店事件CG，修正杂乱发丝、硬质高光及衣料塑料感；现用PNG仍位于 `april19-21/`，生成原始字节和逐张提示词保存在该修订目录。[最终验证记录](style-trials/kotomi-april19-21-matte-v1/verification.json)记录本轮测试、22个原生入口及运行包哈希。
