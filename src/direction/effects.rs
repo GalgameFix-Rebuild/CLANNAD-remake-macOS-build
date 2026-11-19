@@ -29,6 +29,8 @@ pub struct StageEffects {
     pub continuous_shake_stop: Option<(u64, u64)>,
     pub preserve_scene_voice: bool,
     pub voice_scene_policy_stack: Vec<bool>,
+    pub baseball_credits: Option<u64>,
+    pub light_release: Option<u64>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

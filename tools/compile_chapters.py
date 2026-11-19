@@ -51,6 +51,7 @@ def message_id(scene, ident):
                'seen1003': 'fuko-prank3', 'seen1004': 'fuko-prank4', 'seen1005': 'fuko-prank5', 'seen1006': 'fuko-prank6',
                'seen0666': 'sunohara-ending', 'seen7400': 'mei', 'seen0444': 'school-ending', 'seen6444': 'nagisa-departure', 'seen6726': 'nagisa-mei',
                'seen6727': 'nagisa-mei27', 'seen6728': 'nagisa-mei28', 'seen1008': 'fuko-prank7',
+               'seen6729': 'nagisa-mei29', 'seen1009': 'fuko-prank8',
                'seen7100': 'yoshino', 'seen7500': 'misae', 'seen7600': 'kappei'}
     if scene in special: return f'{special[scene]}.{ident:08d}'
     chapter = int(scene[-2:]) - 13
@@ -227,7 +228,7 @@ class Compiler:
                     i += 1
                     n, t = ts[i]
                     if t == ')': break
-                    if skill_menu and not t.startswith('@mes_sel('):
+                    if skill_menu and not t.startswith(('@mes_sel(', '@mes_str(')):
                         skills = {'@風子スキル選択文字列『鼻からジュースを飲ませる』': (17001020, '@鼻からジュースを飲ませたＬＶ'),
                                   '@風子スキル選択文字列『どこかに置いてくる』': (17001030, '@どこかに置いてきたＬＶ'),
                                   '@風子スキル選択文字列『話している相手をすり替える』': (17001040, '@話している相手をすり替えたＬＶ'),
@@ -235,7 +236,7 @@ class Compiler:
                         ident, level = skills[t.rstrip(',')]
                         opts.append(dict(text=self.translations[ident], text_id=ident, level_variable=level))
                         continue
-                    m = re.search(r'@mes_sel\(\s*(\d+)', t)
+                    m = re.search(r'@mes_(?:sel|str)\(\s*(\d+)', t)
                     assert m, (scene,n,t)
                     ident = int(m[1]); opts.append(dict(text=self.translations[ident], text_id=ident))
                 self.emit('choice', scene, line, variable=variable, options=opts)
@@ -362,7 +363,7 @@ class Compiler:
                       reason='Date resource name is resolved by the following calendar call.')
         elif text=='@カレンダー':
             ident=self.calendar_date[-4:]
-            day=int(ident[-2:]);assert day in range(14,29),ident
+            day=int(ident[-2:]);assert day in range(14,30),ident
             illustration=day-14 if day<=21 else (day-15)%7+1
             self.emit('calendar_start',scene,line,id=ident,illustration=f'SCLAP{illustration:02d}',
                       label=f'4月{day}日（周'+['一','二','三','四','五','六','日'][(day-14)%7]+'）',
@@ -545,7 +546,7 @@ class Compiler:
 
 
 def main():
-    from april28 import DAY, build_chapter
+    from april29 import DAY, build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}
@@ -610,7 +611,8 @@ def main():
                       (25,'chapter12.57130'),
                       (26,'chapter13.64820'),
                       (27,'mei.07018670'),
-                      (DAY,'chapter15.68140')]:
+                      (28,'chapter15.68140'),
+                      (DAY,'chapter16.73400')]:
         group=day-14 if day<=18 else day-12
         entries.append(dict(group=group,label=f'4月{day}日 · 日期标题',detail='完整日期过场，然后继续当天剧情',node_id=first,calendar=f'04{day}'))
         selected=set()

@@ -160,6 +160,18 @@ pub(super) fn overlays(
     now: u64,
     japanese: bool,
 ) {
+    if let Some(started) = effects.light_release {
+        let elapsed = now.saturating_sub(started) as f32;
+        let opacity = if elapsed < 1300. {
+            elapsed / 1300.
+        } else {
+            1. - (elapsed - 1300.) / 1800.
+        };
+        f.rect([0., 0., 1280., 720.], [1., 1., 1., opacity.clamp(0., 1.)]);
+    }
+    if let Some(started) = effects.baseball_credits {
+        draw_baseball_credits(f, now.saturating_sub(started), japanese);
+    }
     if let Some(title) = &effects.fantasy_title {
         let alpha = title.background_started_ms.map_or(0., |start| {
             ((now.saturating_sub(start)) as f32 / 1000.).min(1.)
@@ -326,5 +338,230 @@ pub(super) fn overlays(
             FontTarget::Game
         };
         f.text.last_mut().unwrap().style.outline = Some(([24, 36, 52, alpha], 1.2));
+    }
+}
+
+/// Source seen9999 #Z02: native widescreen layout of the original result roll.
+fn draw_baseball_credits(f: &mut Frame, elapsed: u64, japanese: bool) {
+    let sky = clannad_remake::assets::art("BG080");
+    if let Some(sky) = sky {
+        f.image([0., 0., 1280., 720.], sky.texture, 1.);
+    }
+    f.rect([0., 0., 1280., 720.], [0.93, 0.97, 1., 0.55]);
+    let members = [
+        (
+            "CGSH10",
+            "春原 阳平",
+            "春原 陽平",
+            "捕手",
+            "0.000",
+            "4   0   0   0   1   0",
+            "",
+        ),
+        (
+            "CGKY11",
+            "藤林 杏",
+            "藤林 杏",
+            "游击手",
+            "0.750",
+            "4   3   0   0   0   0",
+            "",
+        ),
+        (
+            "CGMS10E",
+            "相乐 美佐枝",
+            "相楽 美佐枝",
+            "三垒手",
+            "0.750",
+            "4   3   0   0   1   0",
+            "",
+        ),
+        (
+            "CGNG10",
+            "古河 渚",
+            "古河 渚",
+            "投手",
+            "0.333",
+            "3   1   0   0   0   2",
+            "自责分 4   防御率 5.68   投球 6⅓",
+        ),
+        (
+            "CGTM10",
+            "坂上 智代",
+            "坂上 智代",
+            "中外野手",
+            "0.500",
+            "4   2   4   0   0   0",
+            "",
+        ),
+        (
+            "CGYS13A",
+            "芳野 祐介",
+            "芳野 祐介",
+            "左外野手",
+            "0.500",
+            "4   2   1   0   0   0",
+            "",
+        ),
+        (
+            "CGME12",
+            "春原 芽衣",
+            "春原 芽衣",
+            "二垒手",
+            "0.750",
+            "4   3   0   0   0   0",
+            "",
+        ),
+        (
+            "CGFU12",
+            "伊吹 风子",
+            "伊吹 風子",
+            "右外野手",
+            "0.667",
+            "3   2   0   0   1   1",
+            "",
+        ),
+        (
+            "CGAK23A",
+            "古河 秋生",
+            "古河 秋生",
+            "投手",
+            "0.000",
+            "1   0   0   1   0   0",
+            "自责分 0   防御率 0.00   投球 1⅔",
+        ),
+    ];
+    if elapsed < 21000 {
+        f.game_text(
+            "baseball.open",
+            if japanese {
+                "古河ベイカーズ"
+            } else {
+                "古河烘焙师"
+            },
+            [690., 270., 550., 70.],
+            42.,
+            [36, 68, 75, 255],
+        );
+        f.game_text(
+            "baseball.date",
+            "4.29",
+            [695., 350., 450., 60.],
+            30.,
+            [67, 92, 99, 255],
+        );
+        return;
+    }
+    let scroll_time = elapsed - 21000;
+    let index = ((scroll_time / 11000) as usize).min(members.len() - 1);
+    let (resource, cn, jp, position, average, stats, pitching) = members[index];
+    let phase = scroll_time.saturating_sub(index as u64 * 11000).min(11000) as f32;
+    let opacity = (phase / 1500.).min((11000. - phase) / 1200.).clamp(0., 1.);
+    if let Some(art) = clannad_remake::assets::art(resource) {
+        let mut rect = art.sprite_rect;
+        rect[0] -= 280. + 180. * (1. - (phase / 3500.).clamp(0., 1.));
+        f.image(rect, art.texture, opacity);
+    }
+    f.rect([610., 78., 630., 185.], [0.02, 0.18, 0.14, 0.93]);
+    let score_rows = [
+        ("TEAM", ["1", "2", "3", "4", "5", "6", "7", "8", "R"]),
+        (
+            "Smells Like Teen Spirit",
+            ["0", "0", "0", "1", "1", "2", "1", "0", "5"],
+        ),
+        (
+            if japanese {
+                "古河ベイカーズ"
+            } else {
+                "古河烘焙师"
+            },
+            ["4", "0", "0", "0", "0", "1", "0", "1x", "6"],
+        ),
+    ];
+    for (i, (team, cells)) in score_rows.iter().enumerate() {
+        let y = 96. + i as f32 * 51.;
+        f.game_text(
+            format!("baseball.team.{i}"),
+            *team,
+            [630., y, 270., 46.],
+            20.,
+            [240, 250, 245, 255],
+        );
+        for (col, cell) in cells.iter().enumerate() {
+            f.game_text(
+                format!("baseball.score.{i}.{col}"),
+                *cell,
+                [908. + col as f32 * 35., y, 34., 46.],
+                23.,
+                [240, 250, 245, 255],
+            );
+        }
+    }
+    let y = 346. - phase / 11000. * 70.;
+    f.game_text(
+        "baseball.name",
+        if japanese { jp } else { cn },
+        [650., y, 570., 65.],
+        40.,
+        [29, 55, 75, 255],
+    );
+    f.game_text(
+        "baseball.position",
+        position,
+        [653., y + 70., 550., 42.],
+        25.,
+        [63, 87, 99, 255],
+    );
+    f.game_text(
+        "baseball.avg",
+        format!("{}  {average}", if japanese { "打率" } else { "打击率" }),
+        [653., y + 126., 560., 48.],
+        29.,
+        [29, 55, 75, 255],
+    );
+    f.game_text(
+        "baseball.stat.heading",
+        if japanese {
+            "打席 安打 打点 四球 失策 三振"
+        } else {
+            "打席 安打 打点 四坏 失误 三振"
+        },
+        [653., y + 187., 560., 40.],
+        23.,
+        [63, 87, 99, 255],
+    );
+    f.game_text(
+        "baseball.stat",
+        stats,
+        [665., y + 229., 560., 48.],
+        28.,
+        [29, 55, 75, 255],
+    );
+    f.game_text(
+        "baseball.pitching",
+        pitching,
+        [653., y + 286., 580., 43.],
+        22.,
+        [63, 87, 99, 255],
+    );
+    if elapsed >= 120000 {
+        let white = ((elapsed - 120000) as f32 / 5000.).min(1.);
+        f.rect([0., 0., 1280., 720.], [1., 1., 1., white]);
+        if elapsed >= 125000 {
+            f.game_text(
+                "baseball.end",
+                "CLANNAD",
+                [450., 295., 650., 100.],
+                60.,
+                [56, 76, 91, 255],
+            );
+            f.game_text(
+                "baseball.key",
+                "Key",
+                [595., 430., 300., 60.],
+                32.,
+                [81, 99, 112, 255],
+            );
+        }
     }
 }

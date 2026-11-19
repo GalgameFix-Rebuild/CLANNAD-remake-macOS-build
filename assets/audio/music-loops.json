@@ -479,6 +479,23 @@
       "start_frame": 0,
       "end_frame": 5547291,
       "loop_frame": 1313694
+    },
+    {
+      "theme": "BGM33",
+      "resource": "BGM33",
+      "asset": "assets/audio/BGM33.ogg",
+      "asset_sha256": "ea5f3b2955239bf341a6b150377cc116ece06830fe51893ca2c8bdcdbbb51080",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1321,
+        "text": "#BGM.048 = \"BGM33\"  , \"BGM33\"  , 00000000 , 99999999 , 00000000"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 6794051,
+      "start_frame": 0,
+      "end_frame": 6794051,
+      "loop_frame": 0
     }
   ]
 }

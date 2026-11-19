@@ -2,7 +2,7 @@ use super::*;
 use serde::Deserialize;
 use std::sync::LazyLock;
 
-pub(super) const REVIEW_GROUP_LABELS: [&str; 17] = [
+pub(super) const REVIEW_GROUP_LABELS: [&str; 18] = [
     "4月14日",
     "4月15日",
     "4月16日",
@@ -20,12 +20,13 @@ pub(super) const REVIEW_GROUP_LABELS: [&str; 17] = [
     "4月26日",
     "4月27日",
     "4月28日",
+    "4月29日",
 ];
 
 pub(super) fn review_day(group: usize) -> Option<i32> {
     match group {
         0..=4 => Some(14 + group as i32),
-        7..=16 => Some(12 + group as i32),
+        7..=17 => Some(12 + group as i32),
         _ => None,
     }
 }

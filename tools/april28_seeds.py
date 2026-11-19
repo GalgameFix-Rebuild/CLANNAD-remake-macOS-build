@@ -3,19 +3,20 @@ import hashlib,json
 from export_timeline import BASE
 
 
-def boundary_seeds(old, steps):
+def boundary_seeds(old, steps, batch="april28"):
     from compile_chapters import condition,evaluate
     from chapter_combo import apply
     end=len(old['steps'])
     targets={i:s['target'] for i,s in enumerate(steps[:end]) if s['kind']=='goto' and old['steps'][i].get('target')==end and end<=s['target']<len(steps)}
     key=hashlib.sha256(json.dumps([targets,old['review_routes']],sort_keys=True).encode()).hexdigest()
-    cache=BASE/f'artifacts/april28/entry-seeds-{key}.json'
+    cache=BASE/f'artifacts/{batch}/entry-seeds-{key}.json'
+    cache.parent.mkdir(parents=True,exist_ok=True)
     if cache.exists():return json.loads(cache.read_text())
     routes={(tuple(sorted(r['initial_flags'].items())),tuple(r['choices'])) for r in old['review_routes'].values()}
     fixtures=[];seeds=[];seen=set()
     for initial,choices in sorted(routes):
         flags=dict(initial);selected=[];choice_iter=iter(choices);pc=0;stack=[];previous=None
-        bg='KURO';prepared=None;portraits=[];music='BGM26A';day=14
+        bg='KURO';prepared=None;portraits=[];music='BGM26A';day=14;visited_menus=set()
         for _ in range(end*2):
             if pc>=end:break
             index=pc;s=old['steps'][pc];pc+=1;k=s['kind']
@@ -43,12 +44,16 @@ def boundary_seeds(old, steps):
             elif k=='botan':portraits=[s['resource']]
             elif k=='message':previous=s['node_id']
             elif k=='choice':
+                signature=(index,tuple(sorted(flags.items())),tuple(stack),min(len(selected),len(choices)))
+                if signature in visited_menus:break # A partial witness can exhaust every mastered prank option.
+                visited_menus.add(signature)
                 options=s['options']
                 fallback=next((i for i,o in enumerate(options) if o.get('text_id')==4013310),None)
                 if fallback is None:fallback=next((i for i,o in enumerate(options) if o.get('level_variable') and flags.get(o['level_variable'],0)<2),None)
                 if fallback is None:fallback=int(options[0]['text']=='重来')
                 chosen=next(choice_iter,fallback);selected.append(chosen);flags[s['variable']]=chosen
         else:raise AssertionError('Cached boundary witness failed to terminate')
+    assert set(targets.values()) <= {s["pc"] for s in seeds}, "Missing concrete boundary witness"
     data=dict(fixtures=fixtures,seeds=seeds)
     cache.write_text(json.dumps(data,ensure_ascii=False)+'\n');return data
 

@@ -51,6 +51,7 @@ pub(super) struct MusicSource {
     pcm: Arc<MusicPcm>,
     /// Interleaved scalar offset, always within the original source's range.
     cursor: usize,
+    looping: bool,
 }
 
 struct MusicPcm {
@@ -134,6 +135,7 @@ impl MusicSource {
                 loop_start,
             }),
             cursor: start * n,
+            looping: true,
         })
     }
 
@@ -143,6 +145,8 @@ impl MusicSource {
         let first = (self.pcm.end - self.pcm.start) as u128;
         if frames < first {
             self.pcm.start + frames as usize
+        } else if !self.looping {
+            self.pcm.end
         } else {
             self.pcm.loop_start
                 + ((frames - first) % (self.pcm.end - self.pcm.loop_start) as u128) as usize
@@ -155,12 +159,21 @@ impl Iterator for MusicSource {
     #[inline]
     fn next(&mut self) -> Option<f32> {
         let channels = usize::from(self.pcm.channels.get());
-        if self.cursor == self.pcm.end * channels {
+        if self.cursor >= self.pcm.end * channels {
+            if !self.looping {
+                return None;
+            }
             self.cursor = self.pcm.loop_start * channels;
         }
         let sample = self.pcm.samples[self.cursor];
         self.cursor += 1;
         Some(sample)
+    }
+}
+
+impl MusicSource {
+    pub(super) fn set_looping(&mut self, looping: bool) {
+        self.looping = looping;
     }
 }
 
@@ -175,7 +188,11 @@ impl Source for MusicSource {
         self.pcm.sample_rate
     }
     fn total_duration(&self) -> Option<Duration> {
-        None
+        (!self.looping).then(|| {
+            Duration::from_secs_f64(
+                (self.pcm.end - self.pcm.start) as f64 / f64::from(self.pcm.sample_rate.get()),
+            )
+        })
     }
 
     fn try_seek(&mut self, elapsed: Duration) -> Result<(), SeekError> {
@@ -183,7 +200,8 @@ impl Source for MusicSource {
         // unchanged, so a seek can never swap the left and right channels.
         let channels = usize::from(self.pcm.channels.get());
         let channel = self.cursor % channels;
-        self.cursor = self.frame_at(elapsed) * channels + channel;
+        let frame = self.frame_at(elapsed);
+        self.cursor = frame * channels + if frame == self.pcm.end { 0 } else { channel };
         Ok(())
     }
 }
@@ -191,6 +209,19 @@ impl Source for MusicSource {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn april29_ending_song_stops_and_restores_beyond_the_end() {
+        let mut source = stereo(0, 5, 2);
+        source.set_looping(false);
+        assert_eq!(source.clone().count(), 10);
+        assert_eq!(source.total_duration(), Some(Duration::from_millis(5)));
+        source.next(); // Seek between stereo channels after reaching the end.
+        source.try_seek(Duration::from_secs(100)).unwrap();
+        assert_eq!(source.next(), None);
+        source.try_seek(Duration::ZERO).unwrap();
+        assert!(source.next().is_some());
+    }
 
     fn stereo(start: usize, end: usize, loop_start: usize) -> MusicSource {
         let samples = (0..10)

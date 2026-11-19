@@ -341,6 +341,11 @@ impl Ui {
                 effects.fantasy_title,
                 effects.combo
             );
+            let _ = writeln!(
+                out,
+                "  baseball_credits={:?} light_release={:?}",
+                effects.baseball_credits, effects.light_release
+            );
             if effects.combo.visible {
                 let _ = writeln!(out, "  performance portrait {}", resource("CGSH30"));
             }

@@ -1,8 +1,7 @@
 use std::{env, fs, path::PathBuf};
 fn main() {
     let base = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap());
-    let mut source =
-        String::from("pub fn voice_bytes(id: &str) -> Option<&'static [u8]> { match id {\n");
+    let mut source = String::from("static VOICE_ASSETS: &[(&str, &[u8])] = &[\n");
     println!("cargo:rerun-if-changed=assets/audio");
     let mut audio: Vec<_> = fs::read_dir(base.join("assets/audio"))
         .unwrap()
@@ -19,13 +18,10 @@ fn main() {
         };
         println!("cargo:rerun-if-changed={}", file.display());
         if file.exists() {
-            source.push_str(&format!(
-                "\"{entry}\" => Some(include_bytes!({:?})),\n",
-                file
-            ));
+            source.push_str(&format!("(\"{entry}\", include_bytes!({:?})),\n", file));
         }
     }
-    source.push_str("_ => None } }\n");
+    source.push_str("];\npub fn voice_bytes(id: &str) -> Option<&'static [u8]> { VOICE_ASSETS.binary_search_by(|(key, _)| key.cmp(&id)).ok().map(|index| VOICE_ASSETS[index].1) }\n");
     source.push_str("pub fn effect_bytes(id: &str)->Option<&'static [u8]>{match id {\n");
     for file in &audio {
         let name = file.file_name().unwrap().to_str().unwrap();
@@ -54,6 +50,7 @@ fn main() {
         "assets/art/april26",
         "assets/art/april27",
         "assets/art/april28",
+        "assets/art/april29",
         "assets/art/scene-lighting",
     ] {
         println!("cargo:rerun-if-changed={folder}");

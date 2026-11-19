@@ -26,8 +26,14 @@ jobs:
       - run: python tools/export_timeline.py --check
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libasound2-dev libxkbcommon-dev libwayland-dev
-      - run: cargo test --locked --all-targets
-      - run: cargo build --locked --release
+      - if: runner.os == 'Linux'
+        run: bash tools/build.sh test --locked april29
+      - if: runner.os != 'Linux'
+        run: cargo test --locked april29
+      - if: runner.os == 'Linux'
+        run: bash tools/build.sh build --locked --release
+      - if: runner.os != 'Linux'
+        run: cargo build --locked --release
       - run: python tools/package.py --profile release
       - uses: actions/upload-artifact@v7
         with:

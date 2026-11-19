@@ -1179,3 +1179,221 @@ fn april28_local_preview_saves_restart_real_content_and_normalize_history() {
     assert_eq!(engine.node().id, "chapter15.68140");
     assert_eq!(engine.snapshot().history, vec!["chapter15.68140"]);
 }
+
+#[test]
+fn april29_witness_paths_cover_every_added_message_and_restore_new_choices() {
+    use std::collections::{BTreeMap, HashSet};
+    let base = Director::embedded().unwrap();
+    let needed: HashSet<_> = base.score.steps[86070..]
+        .iter()
+        .filter_map(|s| match s {
+            Step::Message { node_id, .. } => Some(node_id.clone()),
+            _ => None,
+        })
+        .collect();
+    assert!(needed.len() > 4400);
+    let mut paths = BTreeMap::new();
+    for id in &needed {
+        let route = &base.score.review_routes[id];
+        let mut flags: Vec<_> = route
+            .initial_flags
+            .iter()
+            .map(|(k, v)| (k.clone(), *v))
+            .collect();
+        flags.sort();
+        paths.insert((flags, route.choices.clone()), route.clone());
+    }
+    let mut seen = HashSet::new();
+    let mut menus = 0;
+    for route in paths.values() {
+        let mut d = base.clone();
+        d.state.flags = route.initial_flags.clone();
+        let mut choices = route.choices.iter().copied();
+        let mut cues = d.pump();
+        for _ in 0..60000 {
+            for cue in cues {
+                if let Cue::Message(id) = cue {
+                    if needed.contains(&id) {
+                        seen.insert(id);
+                    }
+                }
+            }
+            cues = match d.gate {
+                Gate::Message => d.advance(),
+                Gate::Time { until_ms, .. } => d.tick(until_ms - d.now_ms),
+                Gate::Choice => {
+                    if d.cursor >= 86070 {
+                        let saved = d.snapshot();
+                        let id = d.state.message.clone().unwrap();
+                        d.restore(saved.clone(), &id).unwrap();
+                        assert_eq!(saved, d.snapshot());
+                        menus += 1;
+                    }
+                    let Some(chosen) = choices.next() else {
+                        break;
+                    };
+                    d.choose(chosen).unwrap()
+                }
+                Gate::Ready => d.pump(),
+                Gate::Finished => break,
+            };
+        }
+        assert!(matches!(d.gate, Gate::Finished | Gate::Choice));
+    }
+    assert_eq!(seen, needed);
+    assert!(menus > 5);
+}
+
+#[test]
+fn april29_restores_all_twelve_previous_boundaries_and_keeps_live_snapshots() {
+    let old = Director::parse(include_str!(
+        "../../assets/direction/opening-april28-complete-v5.json"
+    ))
+    .unwrap();
+    let current = Director::embedded().unwrap();
+    let revision = current
+        .score
+        .compatible_revisions
+        .iter()
+        .find(|r| r.fingerprint == "8be357cb808e568e")
+        .unwrap();
+    assert_eq!(revision.finished_cursors.len(), 12);
+    let mut engine =
+        crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+    for id in revision.finished_cursors.keys() {
+        let mut before = old.clone();
+        before.seek(id).unwrap();
+        if id == "chapter13.yukine.08025470" {
+            before
+                .state
+                .flags
+                .insert("@芽衣が来ることになった".into(), 0);
+        }
+        let pending = before.snapshot();
+        let mut resumed = current.clone();
+        resumed.restore(pending.clone(), id).unwrap();
+        assert_eq!(pending.state, resumed.state);
+        finish_with_choices(&mut before, &mut std::iter::empty());
+        let saved = before.snapshot();
+        assert_eq!(saved.state.message.as_deref(), Some(id.as_str()));
+        resumed.restore(saved.clone(), id).unwrap();
+        assert_eq!(saved.state, resumed.state);
+        assert_eq!(saved.now_ms, resumed.now_ms);
+        assert_eq!(resumed.gate, Gate::Ready);
+        for _ in 0..300 {
+            if resumed.state.message.as_deref() != Some(id.as_str()) {
+                break;
+            }
+            match resumed.gate {
+                Gate::Message => {
+                    resumed.advance();
+                }
+                Gate::Time { until_ms, .. } => {
+                    resumed.tick(until_ms - resumed.now_ms);
+                }
+                Gate::Ready => {
+                    resumed.pump();
+                }
+                ref gate => panic!("Continuation failed: {id}: {gate:?}"),
+            }
+        }
+        let target = resumed.state.message.clone().unwrap();
+        assert_ne!(&target, id);
+        assert_eq!(resumed.state.date, "4月29日 · 第十六章");
+        let after = resumed.snapshot();
+        resumed.restore(after.clone(), &target).unwrap();
+        assert_eq!(after, resumed.snapshot());
+        if let Ok(folder) = std::env::var("CLANNAD_EXPORT_APRIL29_SAVES") {
+            let folder = std::path::Path::new(&folder);
+            std::fs::create_dir_all(folder).unwrap();
+            engine.seek(id).unwrap();
+            let mut slot = engine.snapshot();
+            slot.direction = Some(saved);
+            slot.direction_pending = Some(pending);
+            crate::persistence::write_snapshot(&folder.join(format!("{id}.json")), &slot).unwrap();
+            println!("APRIL29_RESUME {id} -> {target}");
+        }
+    }
+}
+
+#[test]
+fn april29_baseball_credits_and_light_release_restore_their_clocks() {
+    let current = Director::embedded().unwrap();
+    let mut engine =
+        crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+    for (id, ending) in [
+        ("chapter16.90400", true),
+        ("chapter16.nagisa.18083840", false),
+    ] {
+        let mut d = current.clone();
+        d.seek(id).unwrap();
+        d.advance();
+        for _ in 0..30 {
+            if if ending {
+                d.state.effects.baseball_credits.is_some()
+            } else {
+                d.state.effects.light_release.is_some()
+            } {
+                break;
+            }
+            match d.gate {
+                Gate::Ready => {
+                    d.pump();
+                }
+                Gate::Time { until_ms, .. } => {
+                    d.tick(until_ms - d.now_ms);
+                }
+                Gate::Message => {
+                    d.advance();
+                }
+                ref gate => panic!("Missing new effect: {id} {gate:?}"),
+            }
+        }
+        if ending {
+            assert!(d.state.effects.baseball_credits.is_some());
+            assert_eq!(d.state.music.resource.as_deref(), Some("BGM33"));
+            assert!(!d.state.music.looping);
+            d.tick(44000);
+        } else {
+            assert!(d.state.effects.light_release.is_some());
+            assert_eq!(d.state.flags["@光"], 0);
+            assert_eq!(d.state.flags["@風子のために光を使った"], 1);
+            d.tick(650);
+        }
+        let saved = d.snapshot();
+        let mut invalid = saved.clone();
+        if let Gate::Time {
+            ref mut until_ms, ..
+        } = invalid.gate
+        {
+            *until_ms = invalid.now_ms + 140000;
+        }
+        assert!(current.clone().restore(invalid, id).is_err());
+        let mut restored = current.clone();
+        restored.restore(saved.clone(), id).unwrap();
+        assert_eq!(saved, restored.snapshot());
+        if let Ok(folder) = std::env::var("CLANNAD_EXPORT_APRIL29_SCENES") {
+            let folder = std::path::Path::new(&folder);
+            std::fs::create_dir_all(folder).unwrap();
+            engine.seek(id).unwrap();
+            let mut slot = engine.snapshot();
+            slot.direction = Some(saved);
+            slot.direction_pending = None;
+            crate::persistence::write_snapshot(
+                &folder.join(if ending {
+                    "baseball-credits.json"
+                } else {
+                    "light-release.json"
+                }),
+                &slot,
+            )
+            .unwrap();
+        }
+        finish_with_choices(&mut restored, &mut std::iter::empty());
+        if ending {
+            assert_eq!(restored.state.flags["@野球エンド見た"], 1);
+        }
+        assert!(restored.state.effects.baseball_credits.is_none());
+        assert!(restored.state.effects.light_release.is_none());
+    }
+}

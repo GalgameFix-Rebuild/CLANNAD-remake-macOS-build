@@ -17,7 +17,20 @@ def voice_duration(base,ident):
 def command(c,scene,line,text):
     def emit(kind,**kw):return c.emit(kind,scene,line,**kw)
     def metadata(reason):emit('unsupported',classification='nonvisual_metadata',command=text,reason=reason)
-    if text=='@RETURNMENU_NOFADEOUT':
+    if text=='@光プット＿風子のために':
+        emit('light_release',show=True,macro_source=dict(file='seen9079.ss',line=389))
+        emit('wait',duration_ms=1300,interruptible=False)
+        emit('sound',resource='HUSE',channel=0)
+        emit('wait',duration_ms=2800,interruptible=False)
+        emit('light_release',show=False)
+    elif text=='FARCALL(seen9999,02)':
+        emit('baseball_credits',show=True,macro_source=dict(file='seen9999.ss',line=712))
+        emit('music',resource='BGM33',fade_ms=0,looping=False)
+        emit('wait',duration_ms=139000,interruptible=True)
+        emit('baseball_credits',show=False,macro_source=dict(file='seen9999.ss',line=990))
+        emit('music_fade',duration_ms=0)
+        emit('assign',variable='@野球エンド見た',value=dict(literal=1))
+    elif text in ['@RETURNMENU_NOFADEOUT','RETURNMENU']:
         c.ends.append(emit('goto',target=0,next_scene=scene+':ending'))
     elif text=='@@勝平の名前判明' or text in ['@名前＿渚＿渚','@呼称＿朋也→渚＿渚','@呼称＿渚→朋也＿朋也くん']:
         emit('assign',variable=text,value=dict(literal=1))

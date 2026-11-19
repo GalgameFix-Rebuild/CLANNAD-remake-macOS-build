@@ -16,9 +16,9 @@ const SCENE_RESOURCES: &[&str] = &[
     "SIRO", "KURO", "AKA", "BG300", "BG031", "BG033", "FGNG01A", "FGNG01B", "FGNG01C", "FGNG01D",
     "FGNG01E", "BG011",
 ];
-const CHAPTER_NUMERALS: [&str; 15] = [
+const CHAPTER_NUMERALS: [&str; 16] = [
     "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四",
-    "十五",
+    "十五", "十六",
 ];
 
 fn calendar_day(id: &str) -> Option<usize> {
@@ -96,6 +96,12 @@ pub enum Step {
     },
     MessageGate,
     ClearMessage,
+    BaseballCredits {
+        show: bool,
+    },
+    LightRelease {
+        show: bool,
+    },
     ScreenNegative,
     HorizontalBeam {
         duration_ms: u64,
@@ -192,6 +198,8 @@ pub enum Step {
         resource: String,
         #[serde(default)]
         fade_ms: u64,
+        #[serde(default = "default_true")]
+        looping: bool,
     },
     MusicFade {
         duration_ms: u64,
@@ -845,6 +853,9 @@ impl Director {
                         "震动模式未绑定"
                     )
                 }
+                Step::CalendarStart { id, .. } => {
+                    ensure!(calendar_day(id).is_some(), "日期超出当前章节范围")
+                }
                 Step::CalendarPhase { phase } => ensure!(
                     ["background", "parts"].contains(&phase.as_str()),
                     "日期演出阶段无效"
@@ -1089,7 +1100,11 @@ impl Director {
                     self.state.transition = Some(transition);
                     self.wait(duration_ms + close_ms, interruptible, Barrier::Transition);
                 }
-                Step::Music { resource, fade_ms } => {
+                Step::Music {
+                    resource,
+                    fade_ms,
+                    looping,
+                } => {
                     // Original-engine H probe: playing the same active BGM
                     // leaves get_play_pos unchanged. A stop/fade is separate.
                     if self.state.music.resource.as_ref() == Some(&resource)
@@ -1104,7 +1119,7 @@ impl Director {
                         fade_duration_ms: fade_ms,
                         fade_from: if fade_ms == 0 { 1. } else { 0. },
                         fade_to: 1.,
-                        looping: true,
+                        looping,
                     };
                     cues.push(Cue::Music(resource));
                 }
@@ -1429,6 +1444,13 @@ impl Director {
                         duration_ms,
                         started_ms: self.now_ms,
                     })
+                }
+                Step::BaseballCredits { show } => {
+                    self.show_window(false);
+                    self.state.effects.baseball_credits = show.then_some(self.now_ms);
+                }
+                Step::LightRelease { show } => {
+                    self.state.effects.light_release = show.then_some(self.now_ms);
                 }
                 Step::FantasyTitle { number, white_out } => {
                     self.show_window(false);
@@ -1823,8 +1845,14 @@ impl Director {
             "存档中的配乐资源无效"
         );
         if let Gate::Time { until_ms, .. } = saved.gate {
+            // Long authored sequences (the baseball roll) retain their source
+            // wait bound; ordinary transitions keep the existing 10s guard.
+            let maximum_wait = match self.score.steps.get(saved.cursor.saturating_sub(1)) {
+                Some(Step::Wait { duration_ms, .. }) => (*duration_ms).max(10000),
+                _ => 10000,
+            };
             ensure!(
-                until_ms >= saved.now_ms && until_ms - saved.now_ms <= 10000,
+                until_ms >= saved.now_ms && until_ms - saved.now_ms <= maximum_wait,
                 "等待截止时间无效"
             );
         }

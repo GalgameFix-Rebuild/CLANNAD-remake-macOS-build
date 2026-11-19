@@ -14,7 +14,7 @@ from capture_opening import own_window
 
 BASE=Path(__file__).resolve().parents[1]
 OUT=BASE/'artifacts/april16-18/native'
-GROUP_ORDER=[*range(5), *range(7,17), 5, 6]
+GROUP_ORDER=[*range(5), *range(7,18), 5, 6]
 
 def main():
     global OUT
@@ -203,17 +203,18 @@ def main():
                         'chapter1.02520':('chapter1.02610','chapter1.02900'),
                         'chapter14.nagisa.18063710':('chapter14.nagisa.18064110','chapter14.nagisa.18063760'),
                         'chapter15.69880':('chapter15.71120','chapter15.69930'),
+                        'chapter16.kotomi.03049010':('chapter16.kotomi.03049150','chapter16.kotomi.03049060'),
                     }.get(entry['node_id'])
                     if choice_targets and not entry.get('calendar'):
                         click();assert 'choice_count=2' in click(button=8)
-                        if group == 16:
-                            capture('group-16/choice')
+                        if group in [16, 17]:
+                            capture(f'group-{group}/choice')
                         key(0xffc2) # F5, explicit save at choice.
                         click(600,502);assert choice_targets[0] in click(button=8)
                         key(0xffc6) # F9, exact choice restored.
                         assert 'choice_count=2' in click(button=8)
                         click(600,454);assert choice_targets[1] in click(button=8)
-                        if group == 16:
+                        if group in [16, 17]:
                             key(0xffc2) # Save a branch together with its rollback history.
                             key(0xff08) # Backspace returns to the line before the choice.
                             assert f'->"{entry["node_id"]}"' in click(button=8)
@@ -223,6 +224,18 @@ def main():
                             assert f'->"{entry["node_id"]}"' in click(button=8)
                             click();assert 'choice_count=2' in click(button=8)
                             key(0xffc2)
+                        choices_verified=True
+                        quick_choice_owner=entry['node_id']
+                    if entry['node_id']=='fuko-prank8.04016280' and not entry.get('calendar'):
+                        click();assert 'choice_count=5' in click(button=8)
+                        capture('group-17/choice-five')
+                        key(0xffc2)
+                        click(600,502);assert 'fuko-prank8.04017620' in click(button=8)
+                        key(0xffc6);assert 'choice_count=5' in click(button=8)
+                        click(600,502);assert 'fuko-prank8.04017620' in click(button=8)
+                        key(0xff08);assert f'->"{entry["node_id"]}"' in click(button=8)
+                        click();assert 'choice_count=5' in click(button=8)
+                        key(0xffc2)
                         choices_verified=True
                         quick_choice_owner=entry['node_id']
                     key(0xff1b)

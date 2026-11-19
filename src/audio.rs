@@ -312,6 +312,7 @@ impl Audio {
         };
         match loaded {
             Ok(mut source) => {
+                source.set_looping(theme != "BGM33");
                 self.decoded_music = Some((theme, source.clone()));
                 if let Err(error) = source.try_seek(std::time::Duration::from_millis(elapsed_ms)) {
                     eprintln!("Music restore seek failed: {error}");
@@ -886,7 +887,7 @@ mod tests {
                 .filter(|s| s["kind"] == "voice")
                 .map(|s| s["clip_id"].as_str().unwrap()),
         );
-        assert_eq!(clips.len(), 16149);
+        assert_eq!(clips.len(), 20420);
         for id in clips {
             let data = voice_bytes(id).expect("required original voice asset");
             let mut decoder = Decoder::try_from(Cursor::new(data)).unwrap();
@@ -912,7 +913,7 @@ mod tests {
 
     #[test]
     fn every_retained_music_track_keeps_the_original_pcm_timebase_and_loop_point() {
-        assert_eq!(music::specifications().len(), 28);
+        assert_eq!(music::specifications().len(), 29);
         for spec in music::specifications() {
             // This fully decodes each OGG and rejects changed frame counts,
             // channels or sample rates before using the original NWA ranges.
