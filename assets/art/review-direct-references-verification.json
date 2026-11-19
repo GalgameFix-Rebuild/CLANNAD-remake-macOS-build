@@ -13,19 +13,47 @@
     "removed_page_copies": 1682,
     "already_removed": 5,
     "freed_page_bytes": 1991051042,
-    "canonical_versions_stored_in_current_commit": [
-      "art-review/images/latest/FGKY04J.png",
-      "art-review/images/latest/FGKY04D.png",
-      "art-review/images/latest/FGSB01B.png",
-      "art-review/images/latest/FGKY04G.png",
-      "art-review/images/latest/FGKY04H.png",
-      "art-review/images/latest/FGKY04I.png",
-      "art-review/images/latest/FGSB01A.png"
-    ],
     "removed_obsolete_export_images": 18,
     "freed_export_bytes": 19144338,
     "canonical_files_deleted": 0,
-    "images_copied": 0
+    "images_copied": 0,
+    "removed_page_copies_with_matching_committed_source": [
+      {
+        "removed_page_copy": "art-review/images/latest/FGKY04J.png",
+        "committed_source": "assets/art/may01-02/FGKY04J.png",
+        "sha256": "5f384561bf941dcb323126e56baa28d6f93ff86d54dea093859646e599465b99"
+      },
+      {
+        "removed_page_copy": "art-review/images/latest/FGKY04D.png",
+        "committed_source": "assets/art/may01-02/FGKY04D.png",
+        "sha256": "ff8daf830aebc0e388a4020d48ca1728c163a18dd49be8ea823c9a2ba9a03019"
+      },
+      {
+        "removed_page_copy": "art-review/images/latest/FGSB01B.png",
+        "committed_source": "assets/art/may01-02/FGSB01B.png",
+        "sha256": "3126d9f02d9916a178badae0993dafd56c1c50c88299bcead00934fd2848f8a4"
+      },
+      {
+        "removed_page_copy": "art-review/images/latest/FGKY04G.png",
+        "committed_source": "assets/art/may01-02/FGKY04G.png",
+        "sha256": "6aa7cdd4295e0eeb190ab8b189d866d4ad30fd929930ae7df956159e17ad7e30"
+      },
+      {
+        "removed_page_copy": "art-review/images/latest/FGKY04H.png",
+        "committed_source": "assets/art/may01-02/FGKY04H.png",
+        "sha256": "ea55c10e6992c614f32591eec43189bf4739715f66420671872f7e1013cf2dc4"
+      },
+      {
+        "removed_page_copy": "art-review/images/latest/FGKY04I.png",
+        "committed_source": "assets/art/may01-02/FGKY04I.png",
+        "sha256": "de638843f0bf65dfeecfc0cf52aee1a2cd08bf061250c9504c4e436d708d6994"
+      },
+      {
+        "removed_page_copy": "art-review/images/latest/FGSB01A.png",
+        "committed_source": "assets/art/may01-02/FGSB01A.png",
+        "sha256": "100f5834c7419cab9ac55e9aca009fa417de1e6f4b8ff74e3f488e3e206a1633"
+      }
+    ]
   },
   "shared_runtime_bindings": [
     {
@@ -100,6 +128,78 @@
         ]
       }
     ],
-    "original_checks_retained": "assets/art/may01-02-verification.json and assets/art/style-trials/fujibayashi-picnic-anatomy-v2/verification.json"
-  }
+    "original_checks_retained": "assets/art/may01-02-verification.json and assets/art/style-trials/fujibayashi-picnic-anatomy-v2/verification.json",
+    "shared_history_alias_identity_checks": 2,
+    "shared_history_browser_examples": [
+      {
+        "hash": "#chapter-0502",
+        "title": "\n        第19章 · 5月2日 · 253 / 253 项素材\n        点击单图放大，勾选2～3张并排比较\n      ",
+        "images": [
+          {
+            "src": "../reference/original/images/FGKY04A/FGKY04A.png",
+            "width": 1280,
+            "height": 960
+          },
+          {
+            "src": "../assets/art/april30/FGKY04A.png",
+            "width": 1672,
+            "height": 941
+          },
+          {
+            "src": "../reference/original/images/FGKY04B/FGKY04B.png",
+            "width": 1280,
+            "height": 960
+          },
+          {
+            "src": "../assets/art/april30/FGKY04B.png",
+            "width": 1672,
+            "height": 941
+          }
+        ]
+      },
+      {
+        "hash": "#CGYS",
+        "title": "\n        芳野祐介 · 25 张立绘\n        点击单图放大，勾选2～3张并排比较\n      ",
+        "images": [
+          {
+            "src": "../reference/original/images/cgys14/cgys14.png",
+            "width": 1280,
+            "height": 960
+          },
+          {
+            "src": "../assets/art/style-trials/review-history/before-hair-test/CGYS14.png",
+            "width": 1448,
+            "height": 1086
+          },
+          {
+            "src": "../assets/art/style-trials/yoshino-hair-batch-v1/CGYS14.png",
+            "width": 1448,
+            "height": 1086
+          },
+          {
+            "src": "../assets/art/style-trials/yoshino-crown-fix-v1/CGYS14.png",
+            "width": 1448,
+            "height": 1086
+          }
+        ]
+      }
+    ]
+  },
+  "shared_history_bindings": [
+    {
+      "history_alias": "assets/art/style-trials/yoshino-hair-batch-v1/CGYS15.png",
+      "source": "assets/art/april19-21/CGYS15.png",
+      "link_target": "../../april19-21/CGYS15.png",
+      "sha256": "af327ad7124f323991b6956c952f44a173d51bd23d2346b88cdefeb850158efe",
+      "freed_bytes": 1109282
+    },
+    {
+      "history_alias": "assets/art/style-trials/yoshino-crown-fix-v1/CGYS14.png",
+      "source": "assets/art/april19-21/CGYS14.png",
+      "link_target": "../../april19-21/CGYS14.png",
+      "sha256": "b1d30a71b83f73ca6dc3b60e6c04e7f75d60f60cf96185a3f2499b4fcb782deb",
+      "freed_bytes": 1123447
+    }
+  ],
+  "same_hash_with_distinct_resolved_files": 0
 }
