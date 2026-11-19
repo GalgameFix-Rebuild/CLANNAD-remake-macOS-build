@@ -29,6 +29,22 @@ def command(c,scene,line,text):
     elif text.startswith('@QUAKE_LR('):
         emit('continuous_shake',amplitude=10,period_ms=100)
     elif text=='@QUAKE_STOP':emit('continuous_shake',amplitude=0,period_ms=100)
+    elif m:=re.fullmatch(r'@ヴァイオリン＿ループＡ([0-4０-４])',text):
+        level=int(m[1]);x=[10,16,24,32,40][level];y=[-4,-6,-10,-13,-16][level]
+        emit('continuous_shake',amplitude=x,period_ms=50,vertical_amplitude=y,
+             macro_source=dict(file='_CL_forCLANNAD.inc',line=1039+level))
+        emit('assign',variable='@ヴァイオリン＿演奏モード',value=dict(literal=10+level))
+    elif text=='@ヴァイオリン＿停止':
+        emit('continuous_shake',amplitude=0,period_ms=50,stop_duration_ms=500,
+             macro_source=dict(file='_CL_forCLANNAD.inc',line=1044))
+        emit('assign',variable='@ヴァイオリン＿演奏モード',value=dict(literal=0))
+    elif text=='@ヴァイオリン＿ぎょんっ！':
+        for x,y,period,duration in [(8,-3,40,40),(12,-5,40,40),(40,-16,40,40),(140,-56,50,200)]:
+            emit('continuous_shake',amplitude=x,vertical_amplitude=y,period_ms=period,
+                 macro_source=dict(file='_CL_forCLANNAD.inc',line=1045))
+            emit('wait',duration_ms=duration,interruptible=False)
+        emit('continuous_shake',amplitude=0,period_ms=50)
+        emit('assign',variable='@ヴァイオリン＿演奏モード',value=dict(literal=0))
     elif text in ['@ゾリオン左上','@ゾリオン右上','@ゾリオン交差']:
         emit('diagonal_beam',direction={'@ゾリオン左上':-1,'@ゾリオン右上':1,'@ゾリオン交差':0}[text],duration_ms=352,
              macro_source=dict(file='seen9072.ss',entry={'@ゾリオン左上':2,'@ゾリオン右上':1,'@ゾリオン交差':3}[text]))

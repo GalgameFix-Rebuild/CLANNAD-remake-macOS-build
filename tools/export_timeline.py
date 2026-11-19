@@ -121,6 +121,8 @@ def build_timeline(story, score, metadata, message_links):
                             section_id=scene['id'], entry_message=message['id'], route_tags=scene['route_tags'])
         dates(nodes[ident],scene,[message['id']])
         entry_nodes[message['id']] = ident
+    entries_by_owner=defaultdict(set)
+    for owner,menu in menu_entries:entries_by_owner[owner].add(menu)
     links = set()
     for entry, source_node in entry_nodes.items():
         visited, work = set(), [entry]
@@ -128,6 +130,8 @@ def build_timeline(story, score, metadata, message_links):
             current = work.pop()
             if current in visited: continue
             visited.add(current)
+            for menu in entries_by_owner[current]:
+                links.add((source_node,menu,None))
             for target, selected in outgoing[current]:
                 if selected is not None:
                     menu = menu_for(current,selected)
@@ -150,6 +154,21 @@ def build_timeline(story, score, metadata, message_links):
                     links.add((source_node, entry_nodes[target], None))
                 else:
                     work.append(target)
+    # A first menu may open another menu on every initial option. It still
+    # needs an owner and an incoming scene edge before any dialogue appears.
+    menu_owners={(row['owner'],row['menu_id']) for row in score.get('menu_entries',[])}
+    for row in score.get('menu_links',[]):
+        menu_owners.add((row['owner'],choice_id(menu_for(row['owner'],row['option_id']))))
+        menu_owners.add((row['owner'],row['next_menu_id']))
+    for owner,ident in sorted(menu_owners):
+        menu=menus_by_id[ident];section=sections[membership[owner]];script=menu['source']['file'].removesuffix('.ss')
+        if ident not in nodes:
+            nodes[ident]=dict(id=ident,kind='choice',title=messages[owner]['text'],date=section['date'],entry_message=owner,
+                options=[dict(id=option_id(script,o['text_id']),text=o['text']) for o in menu['options']])
+        elif nodes[ident]['entry_message']!=owner:
+            owners=nodes[ident].setdefault('entry_messages',[nodes[ident]['entry_message']])
+            if owner not in owners:owners.append(owner);owners.sort()
+        dates(nodes[ident],section,nodes[ident].get('entry_messages',[owner]))
     for row in score.get('menu_links',[]):
         owner=row['owner'];source=menu_for(owner,row['option_id'])
         target=menus_by_id[row['next_menu_id']]
@@ -203,7 +222,7 @@ def validate_timeline(timeline, story, score, metadata):
         node = work.pop()
         if node in reached: continue
         reached.add(node);work.extend(adjacency[node])
-    assert reached == set(nodes), 'Unconnected navigation points'
+    assert reached == set(nodes), ('Unconnected navigation points', sorted(set(nodes)-reached))
 
 
 def write_timeline(timeline):

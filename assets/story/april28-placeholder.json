@@ -1,0 +1,214 @@
+{
+  "entry_text": "【占位】{route}已接入 4 月 28 日，正式剧本待补。",
+  "entry_text_ja": "【仮】{route}の4月28日へ進みました。正式なシナリオは準備中です。",
+  "routes": [
+    {
+      "id": "main",
+      "label": "通用路线",
+      "label_ja": "共通ルート",
+      "boundary": "seen0428",
+      "from": [
+        "chapter13.68070"
+      ],
+      "choice": [
+        {
+          "id": "a",
+          "text_id": 150000001,
+          "label": "查看占位分支 A",
+          "label_ja": "仮の分岐 A に進む",
+          "text": "【占位】已进入分支 A。",
+          "text_ja": "【仮】分岐 A に進みました。"
+        },
+        {
+          "id": "b",
+          "text_id": 150000002,
+          "label": "查看占位分支 B",
+          "label_ja": "仮の分岐 B に進む",
+          "text": "【占位】已进入分支 B。",
+          "text_ja": "【仮】分岐 B に進みました。"
+        }
+      ]
+    },
+    {
+      "id": "fuko",
+      "label": "风子路线",
+      "label_ja": "風子ルート",
+      "boundary": "seen1428",
+      "from": [
+        "chapter14.fuko.04040890"
+      ]
+    },
+    {
+      "id": "tomoyo",
+      "label": "智代路线",
+      "label_ja": "智代ルート",
+      "boundary": "seen2428",
+      "from": [
+        "chapter13.tomoyo.05041680"
+      ]
+    },
+    {
+      "id": "ryou",
+      "label": "椋路线",
+      "label_ja": "椋ルート",
+      "boundary": "seen3428",
+      "from": [
+        "chapter13.ryou.02042810"
+      ]
+    },
+    {
+      "id": "kotomi",
+      "label": "琴美路线",
+      "label_ja": "ことみルート",
+      "boundary": "seen4428",
+      "from": [
+        "chapter14.kotomi.03044710"
+      ]
+    },
+    {
+      "id": "yukine",
+      "label": "有纪宁路线",
+      "label_ja": "有紀寧ルート",
+      "boundary": "seen5428",
+      "from": [
+        "chapter13.yukine.08025580",
+        "chapter13.yukine.08025470"
+      ]
+    },
+    {
+      "id": "nagisa",
+      "label": "渚路线",
+      "label_ja": "渚ルート",
+      "boundary": "seen6428",
+      "from": [
+        "chapter14.nagisa.18068800",
+        "chapter14.nagisa.18064070",
+        "chapter14.nagisa.18064090",
+        "chapter14.nagisa.18067730",
+        "nagisa-mei27.18155410",
+        "nagisa-mei27.18157940"
+      ]
+    },
+    {
+      "id": "mei",
+      "label": "芽衣共享路线",
+      "label_ja": "芽衣共通ルート",
+      "boundary": "seen7400:bounded-end",
+      "from": [
+        "mei.07027050"
+      ]
+    }
+  ],
+  "legacy_preview_fingerprint": "108397a8ee0380d3",
+  "legacy_tail_sources": [
+    "april28_main.ss",
+    "april28_main.ss",
+    "april28_main.ss",
+    "april28_main.ss",
+    "april28_main.ss",
+    "april28_main.ss",
+    "april28_main.ss",
+    "april28_main.ss",
+    "april28_main.ss",
+    "april28_main.ss",
+    "april28_main.ss",
+    "april28_main.ss",
+    "april28_main.ss",
+    "april28_main.ss",
+    "april28_main.ss",
+    "april28_main.ss",
+    "april28_main.ss",
+    "april28_fuko.ss",
+    "april28_fuko.ss",
+    "april28_fuko.ss",
+    "april28_fuko.ss",
+    "april28_fuko.ss",
+    "april28_fuko.ss",
+    "april28_fuko.ss",
+    "april28_fuko.ss",
+    "april28_fuko.ss",
+    "april28_fuko.ss",
+    "april28_fuko.ss",
+    "april28_fuko.ss",
+    "april28_fuko.ss",
+    "april28_tomoyo.ss",
+    "april28_tomoyo.ss",
+    "april28_tomoyo.ss",
+    "april28_tomoyo.ss",
+    "april28_tomoyo.ss",
+    "april28_tomoyo.ss",
+    "april28_tomoyo.ss",
+    "april28_tomoyo.ss",
+    "april28_tomoyo.ss",
+    "april28_tomoyo.ss",
+    "april28_tomoyo.ss",
+    "april28_tomoyo.ss",
+    "april28_tomoyo.ss",
+    "april28_ryou.ss",
+    "april28_ryou.ss",
+    "april28_ryou.ss",
+    "april28_ryou.ss",
+    "april28_ryou.ss",
+    "april28_ryou.ss",
+    "april28_ryou.ss",
+    "april28_ryou.ss",
+    "april28_ryou.ss",
+    "april28_ryou.ss",
+    "april28_ryou.ss",
+    "april28_ryou.ss",
+    "april28_ryou.ss",
+    "april28_kotomi.ss",
+    "april28_kotomi.ss",
+    "april28_kotomi.ss",
+    "april28_kotomi.ss",
+    "april28_kotomi.ss",
+    "april28_kotomi.ss",
+    "april28_kotomi.ss",
+    "april28_kotomi.ss",
+    "april28_kotomi.ss",
+    "april28_kotomi.ss",
+    "april28_kotomi.ss",
+    "april28_kotomi.ss",
+    "april28_kotomi.ss",
+    "april28_yukine.ss",
+    "april28_yukine.ss",
+    "april28_yukine.ss",
+    "april28_yukine.ss",
+    "april28_yukine.ss",
+    "april28_yukine.ss",
+    "april28_yukine.ss",
+    "april28_yukine.ss",
+    "april28_yukine.ss",
+    "april28_yukine.ss",
+    "april28_yukine.ss",
+    "april28_yukine.ss",
+    "april28_yukine.ss",
+    "april28_nagisa.ss",
+    "april28_nagisa.ss",
+    "april28_nagisa.ss",
+    "april28_nagisa.ss",
+    "april28_nagisa.ss",
+    "april28_nagisa.ss",
+    "april28_nagisa.ss",
+    "april28_nagisa.ss",
+    "april28_nagisa.ss",
+    "april28_nagisa.ss",
+    "april28_nagisa.ss",
+    "april28_nagisa.ss",
+    "april28_nagisa.ss",
+    "april28_mei.ss",
+    "april28_mei.ss",
+    "april28_mei.ss",
+    "april28_mei.ss",
+    "april28_mei.ss",
+    "april28_mei.ss",
+    "april28_mei.ss",
+    "april28_mei.ss",
+    "april28_mei.ss",
+    "april28_mei.ss",
+    "april28_mei.ss",
+    "april28_mei.ss",
+    "april28_mei.ss",
+    "april28_mei.ss"
+  ]
+}

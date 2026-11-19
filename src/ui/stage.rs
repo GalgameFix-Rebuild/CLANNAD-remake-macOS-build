@@ -86,11 +86,17 @@ pub(super) fn draw(
                 quad.rect[1] += frame.y as f32 * 0.75;
             }
         }
-        if portrait.is_some_and(|p| p.starts_with("CGSH"))
+        if portrait.is_some_and(|p| p.starts_with("CGSH") || p.starts_with("CGBT"))
             && let Some(motion) = effects.motion
         {
             let elapsed = effects.now.saturating_sub(motion.started_ms);
-            if motion.motion == "rotate" {
+            if motion.motion == "spin" {
+                quad.pivot = [
+                    quad.rect[0] + quad.rect[2] * 0.5,
+                    quad.rect[1] + quad.rect[3] * 0.5,
+                ];
+                quad.rotation = std::f32::consts::TAU * elapsed as f32 / 540.;
+            } else if motion.motion == "rotate" {
                 quad.pivot = [640., 720.];
                 quad.rotation = -std::f32::consts::FRAC_PI_2
                     * (elapsed as f32 / motion.duration_ms.max(1) as f32).min(1.);
@@ -182,6 +188,7 @@ pub(super) fn overlays(
                 4 => "IV",
                 5 => "V",
                 6 => "VI",
+                7 => "VII",
                 _ => "",
             },
             [1140., 610., 100., 65.],

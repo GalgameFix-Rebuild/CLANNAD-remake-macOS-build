@@ -22,6 +22,8 @@ def build_catalogue(story, score):
                     rows[int(row[-1])] = row
 
     def original(node):
+        if node.get('placeholder'):
+            return dict(text=node['japanese_text'], speaker='')
         if node.get('parallel'):
             parts = [original(part) for part in node['parallel']]
             return dict(text='　　'.join(p['text'] for p in parts),
@@ -37,10 +39,13 @@ def build_catalogue(story, score):
         if step['kind'] == 'choice':
             for option in step['options']:
                 ident = option['text_id']
+                if step.get('placeholder'):
+                    choices[str(ident)] = option['japanese_text']
+                    continue
                 assert rows[ident][2], ('Missing Japanese choice', ident)
                 choices[str(ident)] = rows[ident][2]
     return dict(story_id=story['id'], messages=messages, choices=choices,
-                source='Official text database, language column 0', sources=sources)
+                source='Official text database, language column 0'+(', and authored preview text' if any(n.get('placeholder') for n in story['nodes']) else ''), sources=sources)
 
 
 def write_catalogue(story, score):

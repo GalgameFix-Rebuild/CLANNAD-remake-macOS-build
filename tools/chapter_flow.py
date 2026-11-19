@@ -113,3 +113,73 @@ class ConditionalLiveness:
                     successors[i]=[target] if target<len(self.steps) else []
             self.tables[key]=solve(successors,self.uses,self.kills)
         return self.tables[key][pc]
+
+
+def project_prefix(steps, bits, successors, uses, kills, observe_from):
+    """Drop only prefix conditions whose arms have the same next flag effect.
+
+    Prior dialogue, stage and audio observations are outside this analysis.
+    Calls/returns and cyclic control flow remain barriers. The native VM still
+    executes the original instructions, retaining a concrete witness; only
+    flags proven irrelevant to all later observed branches leave its memo key.
+    """
+    successors=[list(row) for row in successors];uses=uses.copy();kills=kills.copy()
+    from chapter_combo import HITS,HEIGHT,LIMIT
+    chain='@智代コンボチェーン数';best='@智代コンボ最高ヒット数'
+    def mask(names):return sum(bits[v] for v in names)
+    combo_effects={}
+    for pc,s in enumerate(steps):
+        if s['kind']!='combo':continue
+        action=s['action'];effects={}
+        if action in ['start','start_solo']:effects={v:0 for v in [HITS,HEIGHT,LIMIT,chain]}
+        elif action in ['weak','medium','special_a','special_b','special_b_silent']:
+            effects={HITS:mask([HITS]),HEIGHT:mask([HEIGHT,LIMIT])}
+        elif action=='raise_limit':effects={LIMIT:mask([LIMIT])}
+        elif action=='chain':effects={chain:mask([chain])}
+        elif action=='close_counter':effects={best:mask([best,HITS])}
+        combo_effects[pc]=effects
+        uses[pc]=0
+        for deps in effects.values():uses[pc]|=deps
+        kills[pc]=mask(effects)
+    rounds=0
+    while True:
+        live=solve(successors,uses,kills);changed=False
+        for pc,s in enumerate(steps[:observe_from]):
+            if s['kind']=='assign' and not any(live[t]&kills[pc] for t in successors[pc]):
+                if uses[pc] or kills[pc]:uses[pc]=kills[pc]=0;changed=True
+        for pc,effects in combo_effects.items():
+            out=0
+            for t in successors[pc]:out|=live[t]
+            active_effects={v:deps for v,deps in effects.items() if out&bits[v]}
+            use=0
+            for deps in active_effects.values():use|=deps
+            kill=mask(active_effects)
+            if use!=uses[pc] or kill!=kills[pc]:uses[pc]=use;kills[pc]=kill;changed=True
+        memo={};active=set()
+        def next_effect(start):
+            # Iterative DFS avoids recursion through thousands of dialogue lines.
+            pending=[(start,False)]
+            while pending:
+                pc,finish=pending.pop()
+                if pc in memo:continue
+                if pc>=observe_from or pc>=len(steps):memo[pc]=pc;continue
+                if finish:
+                    active.discard(pc)
+                    targets={memo.get(t,t) for t in successors[pc]}
+                    memo[pc]=next(iter(targets)) if len(targets)==1 else pc
+                    continue
+                if pc in active:
+                    memo[pc]=pc;continue
+                s=steps[pc]
+                if s['kind'] in ['call','return'] or kills[pc]:
+                    memo[pc]=pc;continue
+                active.add(pc);pending.append((pc,True))
+                for t in successors[pc]:
+                    if t not in memo:pending.append((t,False))
+            return memo[start]
+        for pc,s in enumerate(steps[:observe_from]):
+            if s['kind']=='branch' and uses[pc] and len(successors[pc])==2:
+                if next_effect(successors[pc][0])==next_effect(successors[pc][1]):
+                    uses[pc]=0;successors[pc]=successors[pc][:1];changed=True
+        rounds+=1
+        if not changed:return successors,uses,kills,rounds

@@ -10,7 +10,7 @@ def read(p):return json.loads((BASE/p).read_text())
 class April27Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.story=read('assets/story/opening.json');cls.score=read('assets/direction/opening.json')
+        cls.story=read('assets/story/opening-april27-complete-v5.json');cls.score=read('assets/direction/opening-april27-complete-v5.json')
 
     def test_every_original_day27_message_is_present_on_its_actual_date(self):
         from compile_chapters import SCENES,tokens

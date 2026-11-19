@@ -662,6 +662,7 @@ fn draw_portrait(frame: &mut Frame, art: &Art, [x, y, w, h]: Rect, dark: bool) {
         1.,
     );
     let quad = frame.quads.last_mut().unwrap();
+    quad.fixed_in_menu = true;
     quad.uv = [
         x / art.size[0],
         y / art.size[1],

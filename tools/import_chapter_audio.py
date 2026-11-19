@@ -38,8 +38,11 @@ def update_loops():
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--score',default='assets/direction/opening.json')
+    parser.add_argument('--from-step',type=int,default=0,help='Import only the added score suffix.')
     args=parser.parse_args()
+    assert args.from_step>=0
     score=json.loads((BASE/args.score).read_text())
+    score['steps']=score['steps'][args.from_step:]
     records=json.loads((OUT/'provenance.json').read_text())
     existing={r['output'] for r in records}
     source_hashes={}
@@ -48,7 +51,8 @@ def main():
         ident=step['clip_id'];bank=ident[:4];entry=int(ident[4:])
         if bank not in source_hashes:source_hashes[bank]=digest(ORIGINAL/f'koe/z{bank}.ovk')
         src=BASE/f'reference/original/audio/voice/z{bank}_{entry}.ogg'
-        dst=OUT/f'voice-{ident}.ogg';shutil.copyfile(src,dst)
+        dst=OUT/f'voice-{ident}.ogg'
+        if str(dst.relative_to(BASE)) not in existing or not dst.is_file():shutil.copyfile(src,dst)
         path=str(dst.relative_to(BASE))
         if path not in existing:
             records.append(dict(role=f'original voice {ident}',source_audio=f'koe/z{bank}.ovk',
@@ -61,7 +65,7 @@ def main():
     for resource in sorted({s['resource'] for s in score['steps'] if s['kind'] in ['sound','ambient']}):
         src=decoded_sfx[resource]
         dst=OUT/f'effect-{resource}.wav'
-        shutil.copyfile(src,dst)
+        if str(dst.relative_to(BASE)) not in existing or not dst.is_file():shutil.copyfile(src,dst)
         path=str(dst.relative_to(BASE))
         raw=raw_sfx.get(resource)
         record=dict(role='original story sound effect',resource=resource,

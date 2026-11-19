@@ -150,3 +150,44 @@ class NativeExplorerTests(unittest.TestCase):
                     self.assertEqual(actual[field],baseline[field],field)
 
 if __name__=='__main__':unittest.main()
+
+class April28IncrementalExplorerTests(unittest.TestCase):
+    def test_prefix_projection_retains_new_states_choices_and_entry_witnesses(self):
+        # Both prefix backgrounds are replaced before any observed message;
+        # historical flags and inherited music still affect the new day.
+        steps=[dict(kind='choice',variable='past',options=[dict(text='a',text_id=1),dict(text='b',text_id=2)]),
+               dict(kind='branch',left=dict(variable='past'),op='==',right=dict(literal=0),false_target=5),
+               dict(kind='music',resource='BGM01'),dict(kind='message',node_id='before-a'),dict(kind='goto',target=7),
+               dict(kind='music',resource='BGM02A'),dict(kind='message',node_id='before-b'),
+               dict(kind='chapter',date='4月28日 · 第十五章'),dict(kind='scene',resource='BG021',portraits=[]),
+               dict(kind='message',node_id='new'),dict(kind='choice',variable='new-pick',options=[dict(text='a',text_id=3),dict(text='b',text_id=4)]),
+               dict(kind='branch',left=dict(variable='new-pick'),op='==',right=dict(literal=0),false_target=14),
+               dict(kind='message',node_id='new-a'),dict(kind='goto',target=15),dict(kind='message',node_id='new-b')]
+        for i,s in enumerate(steps):s['source']=dict(file='fixture.ss',line=i+1)
+        full=explore_native(steps,[{}]);suffix=explore_native(steps,[{}],observe_from=7)
+        for field in ['routes','states']:
+            self.assertEqual(suffix[field],{k:v for k,v in full[field].items() if k.startswith('new')})
+        self.assertEqual(suffix['choice_targets'],{k:v for k,v in full['choice_targets'].items() if k[0]=='new'})
+        self.assertEqual(suffix['terminal_messages'],full['terminal_messages'])
+        seeds=[dict(flags={'past':1},pc=7,previous='before-b',selected=[1],bg='KURO',prepared=None,portraits=[],music='BGM02A',stack=[],day=14)]
+        seeded=explore_native(steps,[{}],observe_from=7,seeds=seeds)
+        self.assertEqual(seeded['states']['new']['music'],'BGM02A')
+        self.assertEqual(seeded['routes']['new']['choices'],[1])
+        self.assertIn(('before-b','new',None),seeded['message_links'])
+
+    def test_projection_preserves_combo_flags_only_when_new_dialogue_reads_them(self):
+        for keep_counter in [False,True]:
+            steps=[dict(kind='message',node_id='before'),dict(kind='combo',action='start')]
+            for i in range(8):
+                steps.append(dict(kind='choice',variable=f'choice{i}',options=[dict(text='hit',text_id=10+i*2),dict(text='skip',text_id=11+i*2)]))
+                pc=len(steps)
+                steps.extend([dict(kind='branch',left=dict(variable=f'choice{i}'),op='==',right=dict(literal=0),false_target=pc+2),dict(kind='combo',action='weak')])
+            boundary=len(steps)
+            steps.extend([dict(kind='scene',resource='BG021',portraits=[]),dict(kind='music',resource='BGM01'),dict(kind='message',node_id='new')])
+            if keep_counter:
+                pc=len(steps);steps.extend([dict(kind='branch',left=dict(variable='@智代コンボヒット数'),op='>=',right=dict(literal=3),false_target=pc+3),dict(kind='message',node_id='new-high'),dict(kind='goto',target=pc+4),dict(kind='message',node_id='new-low')])
+            for i,s in enumerate(steps):s['source']=dict(file='fixture.ss',line=i+1)
+            full=explore_python(steps,[{}]);projected=explore_native(steps,[{}],observe_from=boundary)
+            for field in ['routes','states']:
+                self.assertEqual(projected[field],{k:v for k,v in full[field].items() if k.startswith('new')})
+            if not keep_counter:self.assertLess(projected['explored_states'],full['explored_states'])

@@ -2,7 +2,7 @@ use super::*;
 use serde::Deserialize;
 use std::sync::LazyLock;
 
-pub(super) const REVIEW_GROUP_LABELS: [&str; 16] = [
+pub(super) const REVIEW_GROUP_LABELS: [&str; 17] = [
     "4月14日",
     "4月15日",
     "4月16日",
@@ -19,12 +19,13 @@ pub(super) const REVIEW_GROUP_LABELS: [&str; 16] = [
     "4月25日",
     "4月26日",
     "4月27日",
+    "4月28日",
 ];
 
 pub(super) fn review_day(group: usize) -> Option<i32> {
     match group {
         0..=4 => Some(14 + group as i32),
-        7..=15 => Some(12 + group as i32),
+        7..=16 => Some(12 + group as i32),
         _ => None,
     }
 }
@@ -87,15 +88,16 @@ impl Ui {
             17.,
             MUTED,
         );
-        for (position, i) in [0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 5, 6]
-            .into_iter()
+        for (position, i) in (0..=4)
+            .chain(7..REVIEW_GROUP_LABELS.len())
+            .chain(5..=6)
             .enumerate()
         {
             let label = REVIEW_GROUP_LABELS[i];
             let rect = [
-                110. + (position % 8) as f32 * 133.,
-                235. + (position / 8) as f32 * 44.,
-                125.,
+                110. + (position % 9) as f32 * 119.,
+                235. + (position / 9) as f32 * 44.,
+                111.,
                 39.,
             ];
             if self.review_group == i {

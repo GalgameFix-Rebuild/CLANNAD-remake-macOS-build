@@ -6,7 +6,7 @@ window.ART_REVIEW_DATA = {
       "name": "事件 CG",
       "fullName": "琴美、春原、风子、椋、渚",
       "kind": "scene",
-      "description": "琴美9张、风子2张、椋占卜6张、渚告白6张；逐张对照原图与当前重绘。春原演出小人仍在春原立绘中。",
+      "description": "琴美12张、风子2张、椋占卜6张、渚告白6张；逐张对照原图与当前重绘。春原演出小人仍在春原立绘中。",
       "variants": [
         {
           "id": "FGKT02E",
@@ -99,6 +99,18 @@ window.ART_REVIEW_DATA = {
         {
           "id": "FGNG02F",
           "label": "渚 · 告白 · 差分 F"
+        },
+        {
+          "id": "FGKT03A",
+          "label": "琴美 · 小提琴 · 睁眼演奏"
+        },
+        {
+          "id": "FGKT03B",
+          "label": "琴美 · 小提琴 · 闭眼演奏"
+        },
+        {
+          "id": "FGKT03C",
+          "label": "琴美 · 小提琴 · 沉浸演奏"
         }
       ],
       "versions": [
@@ -427,6 +439,48 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "d052d754da8dcec549d7ac6e44789d8250a6b0868b77b818349bd9ad7475f7ac",
               "source": "reference/original/images/FGNG02F/FGNG02F.png",
+              "presentation": "scene"
+            },
+            "FGKT03A": {
+              "src": "images/original/FGKT03A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "53157a3b230e86865a487d4a2dad654c9c8bc51a95108d7b40c544f1f65944c1",
+              "source": "reference/original/images/FGKT03A/FGKT03A.png",
+              "presentation": "scene"
+            },
+            "FGKT03B": {
+              "src": "images/original/FGKT03B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "56597a8079dbf786d839339ab09d9319740b742144563e8973056e566a3899a2",
+              "source": "reference/original/images/FGKT03B/FGKT03B.png",
+              "presentation": "scene"
+            },
+            "FGKT03C": {
+              "src": "images/original/FGKT03C.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "f27c8fc376541f72610b55c4b67693d427006aa188a7b90690204802607a4b1d",
+              "source": "reference/original/images/FGKT03C/FGKT03C.png",
               "presentation": "scene"
             }
           }
@@ -757,6 +811,48 @@ window.ART_REVIEW_DATA = {
               "sha256": "528f4cb265594b7695e70fe612af900f9f3b797926f4a56cbe39e59737b01229",
               "source": "assets/art/april23-25/FGNG02F.png",
               "presentation": "scene"
+            },
+            "FGKT03A": {
+              "src": "images/latest/FGKT03A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "175ea3d4e380a3e57830008f7cf30651f0d6be3ad13de6686fb9a45cff417222",
+              "source": "assets/art/april28/FGKT03A.png",
+              "presentation": "scene"
+            },
+            "FGKT03B": {
+              "src": "images/latest/FGKT03B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "67912cd1ab9c9b4c994fa883f420f8776547d7c9b5c4be933321f9395721d6f8",
+              "source": "assets/art/april28/FGKT03B.png",
+              "presentation": "scene"
+            },
+            "FGKT03C": {
+              "src": "images/latest/FGKT03C.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "783f00f20099a5594bd17081dd2e8760dc827d9b5d023148198cc6b48c86413b",
+              "source": "assets/art/april28/FGKT03C.png",
+              "presentation": "scene"
             }
           }
         }
@@ -825,6 +921,10 @@ window.ART_REVIEW_DATA = {
         },
         {
           "id": "CGKT17A",
+          "label": ""
+        },
+        {
+          "id": "CGKT17B",
           "label": ""
         },
         {
@@ -1104,6 +1204,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "4d025729c8e11867d7932df5b0163107efb85bb428e7de33e8081e9977df3584",
               "source": "reference/original/images/cgkt17a/cgkt17a.png"
+            },
+            "CGKT17B": {
+              "src": "images/original/CGKT17B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                316,
+                94,
+                970,
+                960
+              ],
+              "sha256": "467719fbc3a3261c0d8ba7e8e42c05f82cbb56ab59f98587590b0f3060e9a0d5",
+              "source": "reference/original/images/cgkt17b/cgkt17b.png"
             },
             "CGKT18A": {
               "src": "images/original/CGKT18A.png",
@@ -1553,6 +1666,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "d2bb01f73e468f5dff297c4378a134a65b630a842636e72afcb5eec3b06c5c7e",
               "source": "assets/art/april23-25/CGKT17A.png"
+            },
+            "CGKT17B": {
+              "src": "images/latest/CGKT17B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                345,
+                104,
+                1111,
+                1086
+              ],
+              "sha256": "530dcc0aab046a48bc29dfdba4d4951867e407adad0a678985530bb1c56f96c9",
+              "source": "assets/art/april28/CGKT17B.png"
             },
             "CGKT18A": {
               "src": "images/latest/CGKT18A.png",
@@ -2004,6 +2130,10 @@ window.ART_REVIEW_DATA = {
         },
         {
           "id": "CGNG26",
+          "label": ""
+        },
+        {
+          "id": "CGNG26Z",
           "label": ""
         },
         {
@@ -2701,6 +2831,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "ac70c65d5335a6af1d78243d85554cc07a8ab78a625332ef32ff7505d8171f56",
               "source": "reference/original/images/cgng26/cgng26.png"
+            },
+            "CGNG26Z": {
+              "src": "images/original/CGNG26Z.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "97b0ffd2cbfbf9afef16d986bd944612854decbeeeb2bb3fbe7c98c0f2db54e5",
+              "source": "reference/original/images/cgng26z/cgng26z.png"
             },
             "CGNG30": {
               "src": "images/original/CGNG30.png",
@@ -3514,6 +3657,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "057b9f2f60bddf3f19aa3d98a7f41c3ec885e969d60b79a6b5f8c62156f63e24",
               "source": "assets/art/april26/CGNG26.png"
+            },
+            "CGNG26Z": {
+              "src": "images/latest/CGNG26Z.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                421,
+                121,
+                1044,
+                1086
+              ],
+              "sha256": "f6bd8d2d9d46b6fe9c4f7fd57b396adc1fa39e9b4ffd49e21ea7e494742e3d96",
+              "source": "assets/art/april28/CGNG26Z.png"
             },
             "CGNG30": {
               "src": "images/latest/CGNG30.png",
@@ -5411,6 +5567,10 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGRY26",
           "label": ""
+        },
+        {
+          "id": "CGRY26B",
+          "label": ""
         }
       ],
       "versions": [
@@ -5860,6 +6020,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "ee8eecb6c44ff04bdf8f60432481e06df924eb0f7a5c94a6b40048909b1288ff",
               "source": "reference/original/images/cgry26/cgry26.png"
+            },
+            "CGRY26B": {
+              "src": "images/original/CGRY26B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                356,
+                97,
+                903,
+                960
+              ],
+              "sha256": "0b8f4566287544e15c7c1fd405571ca6271bc9bc9c67f51bc2e80cc5645968a8",
+              "source": "reference/original/images/cgry26b/cgry26b.png"
             }
           }
         },
@@ -6309,6 +6482,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "991d46f0c47022d087d5730479d70710eb17d01bdc62aa64902b62893bde2d6c",
               "source": "assets/art/april23-25/CGRY26.png"
+            },
+            "CGRY26B": {
+              "src": "images/latest/CGRY26B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                395,
+                104,
+                1031,
+                1086
+              ],
+              "sha256": "d354f50189236bbe87c9d0a40aeb47fc19179a322b1569ed40a42180efbba8be",
+              "source": "assets/art/april28/CGRY26B.png"
             }
           }
         }
@@ -9565,6 +9751,10 @@ window.ART_REVIEW_DATA = {
           "label": ""
         },
         {
+          "id": "CGMS14",
+          "label": ""
+        },
+        {
           "id": "CGMS14EH",
           "label": ""
         },
@@ -9852,6 +10042,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "047aab2993728a3c2804db9f5c2f63cb70d74aa7506db1e9e3c1ddf7e01b3293",
               "source": "reference/original/images/cgms13h/cgms13h.png"
+            },
+            "CGMS14": {
+              "src": "images/original/CGMS14.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                250,
+                36,
+                1070,
+                960
+              ],
+              "sha256": "2a7fab659278a9edd725e15c7a4be73cf9325556296c5b305ab073966fd569ad",
+              "source": "reference/original/images/cgms14/cgms14.png"
             },
             "CGMS14EH": {
               "src": "images/original/CGMS14EH.png",
@@ -10367,6 +10570,19 @@ window.ART_REVIEW_DATA = {
               "sha256": "fe46b3f90d5f5f3f61dc403e0feeb6b188eaaba88525dc24b4259dacddd023c3",
               "source": "assets/art/chapter-two/CGMS13H.png"
             },
+            "CGMS14": {
+              "src": "images/latest/CGMS14.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                281,
+                37,
+                1210,
+                1086
+              ],
+              "sha256": "d650b08f64ab90bb84d51baee3866078b182cf1498ea415c94f4a9ab93406135",
+              "source": "assets/art/april28/CGMS14.png"
+            },
             "CGMS14EH": {
               "src": "images/latest/CGMS14EH.png",
               "width": 1448,
@@ -10758,6 +10974,10 @@ window.ART_REVIEW_DATA = {
           "label": ""
         },
         {
+          "id": "CGYK18A",
+          "label": ""
+        },
+        {
           "id": "CGYK20",
           "label": ""
         },
@@ -10957,6 +11177,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "af1526628ee31257a783a41511a36d21241ea6fb3cdd6232c70a8bdc12969d9f",
               "source": "reference/original/images/cgyk17/cgyk17.png"
+            },
+            "CGYK18A": {
+              "src": "images/original/CGYK18A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                363,
+                114,
+                926,
+                960
+              ],
+              "sha256": "ed1ee66105978a425c70a891b5d3f03a6e92555ad991c7582ba1f616c26fd6a7",
+              "source": "reference/original/images/cgyk18a/cgyk18a.png"
             },
             "CGYK20": {
               "src": "images/original/CGYK20.png",
@@ -11185,6 +11418,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "154af5758cb52b08c143a491da5a50fd59fe391a11bd78001f1b2e4b6161c885",
               "source": "assets/art/april26/CGYK17.png"
+            },
+            "CGYK18A": {
+              "src": "images/latest/CGYK18A.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                411,
+                114,
+                1058,
+                1086
+              ],
+              "sha256": "f146cc021970bb4df4b22b94a8b54df74eeb98219291b9364e1b5116b0a45a86",
+              "source": "assets/art/april28/CGYK18A.png"
             },
             "CGYK20": {
               "src": "images/latest/CGYK20.png",
@@ -15733,6 +15979,10 @@ window.ART_REVIEW_DATA = {
           "label": ""
         },
         {
+          "id": "CGME16H",
+          "label": ""
+        },
+        {
           "id": "CGME17",
           "label": ""
         },
@@ -15942,6 +16192,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "1285606d2f1c949ba736b9dfd80b33a570f688808d7180b6d72309e4e58f3f5e",
               "source": "reference/original/images/cgme16/cgme16.png"
+            },
+            "CGME16H": {
+              "src": "images/original/CGME16H.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                247,
+                214,
+                1029,
+                960
+              ],
+              "sha256": "7693f7f92aacfe996252e14ae38432def56aff49eb93f51430c23f7977e01b7a",
+              "source": "reference/original/images/cgme16h/cgme16h.png"
             },
             "CGME17": {
               "src": "images/original/CGME17.png",
@@ -16261,6 +16524,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "0c3851453b904ee14b3c897210b8797929b0f685c4e44d3b97e8f47cefe9fe28",
               "source": "assets/art/april26/CGME16.png"
+            },
+            "CGME16H": {
+              "src": "images/latest/CGME16H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                278,
+                236,
+                1154,
+                1086
+              ],
+              "sha256": "b01ad45be284bf91544f9fb174c99bcb37bace62907894ca32893c04e22d4f85",
+              "source": "assets/art/april28/CGME16H.png"
             },
             "CGME17": {
               "src": "images/latest/CGME17.png",

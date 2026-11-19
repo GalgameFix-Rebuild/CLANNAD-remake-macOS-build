@@ -351,7 +351,7 @@ fn main() -> Result<()> {
     if let Some(position) = args.iter().position(|a| a == "--calendar") {
         let day = args
             .get(position + 1)
-            .context("--calendar 后需要0414或0415")?;
+            .context("--calendar 后需要四位日期，例如 0428")?;
         ui.perform(Action::Calendar(day.clone()));
     }
     if let Some(position) = args.iter().position(|a| a == "--shot") {

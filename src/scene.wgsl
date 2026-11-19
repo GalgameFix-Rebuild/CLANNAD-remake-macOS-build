@@ -74,8 +74,58 @@ fn mouse_shell(uv:vec2<f32>,size:vec2<f32>,part:f32,selection_tint:vec4<f32>,str
     return vec4<f32>(rgb,alpha*coverage*selection_tint.a);
 }
 
+fn glass_tabs(in: VertexOut, lens: bool) -> vec4<f32> {
+    let size = in.rounding.xy;
+    let highlight = in.overlay_tint.x;
+    let taper = in.overlay_tint.y;
+    let foreground = in.overlay_tint.z;
+    let dark_surface = foreground >= 0.179;
+    let p = (in.local - vec2<f32>(0.5)) * size;
+    let radius = size.y * 0.5 - 0.8;
+    let rear = select(in.local.x, 1.0 - in.local.x, taper < 0.0);
+    let squeeze = abs(taper) * (1.0 - smoothstep(0.0, 0.57, rear));
+    let edge_x = max(abs(p.x) - (size.x * 0.5 - radius - 0.8), 0.0);
+    let distance = length(vec2<f32>(edge_x, p.y * (1.0 + squeeze * 2.5))) - radius;
+    let coverage = 1.0 - smoothstep(-0.62, 0.62, distance);
+    let rim = exp(-max(0.0, -distance) * 0.31);
+
+    // Resample the scene along the curve of the glass, keeping the center softly diffused.
+    let bend = select(vec2<f32>(0.0), (in.local - vec2<f32>(0.5)) * vec2<f32>(0.016, 0.025) * rim, lens);
+    let uv = in.uv - bend;
+    var scenery = textureSampleLevel(picture, picture_sampler, uv, 0.0).rgb;
+    if (lens) {
+        let blur = vec2<f32>(0.0015, 0.0027);
+        scenery = scenery * 0.44 +
+            (textureSampleLevel(picture, picture_sampler, uv + blur, 0.0).rgb +
+             textureSampleLevel(picture, picture_sampler, uv - blur, 0.0).rgb) * 0.28;
+    }
+    let base = select(in.tint.rgb, vec3<f32>(0.028, 0.084, 0.065), dark_surface);
+    let art_mix = select(0.22, 0.12 + rim * 0.26, lens);
+    var rgb = mix(base, scenery, art_mix);
+    if (lens) {
+        let near_light = 1.0 - smoothstep(0.0, 0.6, abs(in.local.x - highlight));
+        let top = 1.0 - smoothstep(0.0, 0.58, in.local.y);
+        let bottom = smoothstep(0.58, 1.0, in.local.y);
+        let glint = rim * (0.22 + near_light * 0.75) * top;
+        rgb = mix(rgb, vec3<f32>(1.0, 1.0, 0.97), glint);
+        rgb = mix(rgb, vec3<f32>(0.125, 0.26, 0.216), bottom * rim * 0.25);
+    } else {
+        rgb = mix(rgb, vec3<f32>(0.96, 1.0, 0.95), rim * 0.16);
+    }
+
+    // Preserve readable captions when the interface font has a custom color.
+    let light = dot(rgb, vec3<f32>(0.2126, 0.7152, 0.0722));
+    let brighter = clamp(((foreground + 0.05) * 4.5 - 0.05 - light) / max(1.0 - light, 0.0001), 0.0, 1.0);
+    let darker = clamp((light - ((foreground + 0.05) / 4.5 - 0.05)) / max(light, 0.0001), 0.0, 1.0);
+    rgb = select(mix(rgb, vec3<f32>(1.0), brighter), mix(rgb, vec3<f32>(0.0), darker), dark_surface);
+    return vec4<f32>(rgb, in.tint.a * coverage);
+}
+
 @fragment fn fragment_main(in:VertexOut) -> @location(0) vec4<f32> {
     if(in.shape>=5.0 && in.shape<=7.0){return mouse_shell(in.local,in.rounding.xy,in.shape,in.tint,in.rounding.z);}
+    if (in.shape == 12.0 || in.shape == 13.0) {
+        return glass_tabs(in, in.shape == 13.0);
+    }
     // The archive uses dashed empty frames and a notched slot-number ribbon.
     if(in.shape==8.0){
         let pixel=in.local*in.rounding.xy;

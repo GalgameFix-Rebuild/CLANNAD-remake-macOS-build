@@ -41,7 +41,7 @@ SOURCE_RANGES = {'seen6900': [(79, 735)], 'seen7100': [(1, 1595)],
                  'seen7500': [(1, 4385)], 'seen7600': [(1, 1787), (1788, 2146)], 'seen7400': [(1, 3934), (3935, 5487), (5488, 8116)],
                  'seen6444': [(1, 528)]}
 MAIN_DAYS = {f'seen04{day}': day for day in range(14, 27)}
-DAY_NAMES = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四']
+DAY_NAMES = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五']
 
 
 def message_id(scene, ident):
@@ -50,7 +50,7 @@ def message_id(scene, ident):
     special = {'seen0555': 'gamebook', 'seen1001': 'fuko-prank', 'seen1002': 'fuko-prank2',
                'seen1003': 'fuko-prank3', 'seen1004': 'fuko-prank4', 'seen1005': 'fuko-prank5', 'seen1006': 'fuko-prank6',
                'seen0666': 'sunohara-ending', 'seen7400': 'mei', 'seen0444': 'school-ending', 'seen6444': 'nagisa-departure', 'seen6726': 'nagisa-mei',
-               'seen6727': 'nagisa-mei27',
+               'seen6727': 'nagisa-mei27', 'seen6728': 'nagisa-mei28', 'seen1008': 'fuko-prank7',
                'seen7100': 'yoshino', 'seen7500': 'misae', 'seen7600': 'kappei'}
     if scene in special: return f'{special[scene]}.{ident:08d}'
     chapter = int(scene[-2:]) - 13
@@ -341,7 +341,7 @@ class Compiler:
                 self.emit('chapter',scene,line,date=f'4月{day}日 · 第{chapter}章');self.compile(m[1])
             elif m[1] in SCENES:
                 self.fixups.append((self.emit('goto',scene,line,target=0),(m[1],f'#Z{int(m[2] or 0):02d}')))
-            elif re.fullmatch(r'seen(?:[0-6]4(?:27|28)|6727)',m[1]):self.ends.append(self.emit('goto',scene,line,target=0,next_scene=m[1]))
+            elif re.fullmatch(r'seen(?:[0-6]4(?:27|28|29|30)|672[789])',m[1]):self.ends.append(self.emit('goto',scene,line,target=0,next_scene=m[1]))
             else:raise ValueError(text)
         elif text=='RETURN':self.emit('return',scene,line)
         elif text.upper()=='CLOSE':self.emit('window',scene,line,show=False)
@@ -362,8 +362,8 @@ class Compiler:
                       reason='Date resource name is resolved by the following calendar call.')
         elif text=='@カレンダー':
             ident=self.calendar_date[-4:]
-            day=int(ident[-2:]);assert day in range(14,28),ident
-            illustration=day-14 if day<=21 else (day-14)%7
+            day=int(ident[-2:]);assert day in range(14,29),ident
+            illustration=day-14 if day<=21 else (day-15)%7+1
             self.emit('calendar_start',scene,line,id=ident,illustration=f'SCLAP{illustration:02d}',
                       label=f'4月{day}日（周'+['一','二','三','四','五','六','日'][(day-14)%7]+'）',
                       background='SCLAB00',date_resource='SCLA'+ident+'_ZH',creates_savepoint=True,
@@ -401,7 +401,8 @@ class Compiler:
             self.emit('goto',scene,line,target=len(self.steps)+1)
         self.coverage.append(dict(source=dict(file=scene+'.ss',line=line),emitted_steps=len(self.steps)-before))
 
-    def result(self):
+    @staticmethod
+    def cache_path():
         # Reachability grows with each day. Cache the exact compiler inputs,
         # including implementation and original sources, so export and the
         # independent validators can share one completed exploration.
@@ -420,7 +421,10 @@ class Compiler:
         digest=hashlib.sha256()
         for path in sorted(set(inputs)):
             digest.update(str(path.relative_to(BASE)).encode());digest.update(path.read_bytes())
-        cache=BASE/'artifacts/chapter-compiler-cache'/f'{digest.hexdigest()}.json'
+        return BASE/'artifacts/chapter-compiler-cache'/f'{digest.hexdigest()}.json'
+
+    def result(self):
+        cache=self.cache_path()
         if cache.is_file():
             data=json.loads(cache.read_text())
             self.timeline_message_links={tuple(row) for row in data['message_links']}
@@ -541,12 +545,12 @@ class Compiler:
 
 
 def main():
+    from april28 import DAY, build_chapter
     compiler=Compiler()
-    story,score=compiler.result()
-    from import_bilingual_text import write_catalogue
-    write_catalogue(story, score)
-    for path,data in [('assets/story/opening.json',story),('assets/direction/opening.json',score)]:
-        (BASE/path).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+    story,score,message_links=build_chapter(compiler)
+    links_by_option={}
+    for link in message_links:
+        if link[2] is not None:links_by_option.setdefault(link[2],[]).append(link)
     entries=[]
     entries.append(dict(group=0,label='4月14日 · 日期标题',detail='完整日期过场，然后进入课堂',node_id='chapter1.00700',calendar='0414'))
     shots=[('白色世界','prologue.1000160'),('上学的路','hill.00040'),('空荡的校门','hill.00160'),
@@ -605,7 +609,8 @@ def main():
                       (24,'chapter11.51560'),
                       (25,'chapter12.57130'),
                       (26,'chapter13.64820'),
-                      (27,'mei.07018670')]:
+                      (27,'mei.07018670'),
+                      (DAY,'chapter15.68140')]:
         group=day-14 if day<=18 else day-12
         entries.append(dict(group=group,label=f'4月{day}日 · 日期标题',detail='完整日期过场，然后继续当天剧情',node_id=first,calendar=f'04{day}'))
         selected=set()
@@ -617,7 +622,7 @@ def main():
         for step in score['steps']:
             if step['kind']!='choice':continue
             option_ids={o['text_id'] for o in step['options']}
-            links=[r for r in compiler.timeline_message_links if r[2] in option_ids]
+            links=[link for option in option_ids for link in links_by_option.get(option,[])]
             if any(o.get('level_variable') for o in step['options']):
                 by_id={n['id']:n for n in story['nodes']}
                 links=[r for r in links if by_id[r[0]]['source']['scene']+'.ss'==step['source']['file']]
@@ -640,9 +645,12 @@ def main():
     entries.extend(art_entries)
     ids={n['id'] for n in story['nodes']}
     assert all(e['node_id'] in ids for e in entries),[e for e in entries if e['node_id'] not in ids]
-    (BASE/'assets/story/checkpoints.json').write_text(json.dumps(entries,ensure_ascii=False,indent=2)+'\n')
     from export_timeline import build_timeline, write_timeline
-    timeline=build_timeline(story,score,metadata,compiler.timeline_message_links)
+    timeline=build_timeline(story,score,metadata,message_links)
+    from import_bilingual_text import write_catalogue
+    write_catalogue(story, score)
+    for path,data in [('assets/story/opening.json',story),('assets/direction/opening.json',score),('assets/story/checkpoints.json',entries)]:
+        (BASE/path).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     write_timeline(timeline)
     print(json.dumps(score['coverage'] | {'active_source_lines':'retained in score'},ensure_ascii=False,indent=2))
 

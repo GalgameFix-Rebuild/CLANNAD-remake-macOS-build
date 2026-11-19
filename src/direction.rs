@@ -16,6 +16,16 @@ const SCENE_RESOURCES: &[&str] = &[
     "SIRO", "KURO", "AKA", "BG300", "BG031", "BG033", "FGNG01A", "FGNG01B", "FGNG01C", "FGNG01D",
     "FGNG01E", "BG011",
 ];
+const CHAPTER_NUMERALS: [&str; 15] = [
+    "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四",
+    "十五",
+];
+
+fn calendar_day(id: &str) -> Option<usize> {
+    let day = id.strip_prefix("04")?.parse::<usize>().ok()?;
+    (id.len() == 4 && (14..14 + CHAPTER_NUMERALS.len()).contains(&day)).then_some(day)
+}
+
 fn valid_resource(resource: &str) -> bool {
     resource == "CURRENT"
         || SCENE_RESOURCES.contains(&resource.to_ascii_uppercase().as_str())
@@ -103,6 +113,10 @@ pub enum Step {
     ContinuousShake {
         amplitude: u32,
         period_ms: u64,
+        #[serde(default)]
+        vertical_amplitude: i32,
+        #[serde(default)]
+        stop_duration_ms: u64,
     },
     VoiceScenePolicy {
         action: String,
@@ -279,11 +293,32 @@ struct Score {
 #[derive(Debug, Deserialize)]
 struct CompatibleRevision {
     fingerprint: String,
+    #[serde(default)]
     cursors: Vec<usize>,
+    #[serde(default)]
+    identity_through: Option<usize>,
     #[serde(default)]
     finished_cursor: Option<usize>,
     #[serde(default)]
     finished_cursors: HashMap<String, usize>,
+    #[serde(default)]
+    message_restarts: HashMap<String, (String, usize)>,
+    #[serde(default)]
+    tail_cursors: Vec<usize>,
+}
+
+impl CompatibleRevision {
+    fn map_cursor(&self, cursor: usize) -> Option<usize> {
+        if self.identity_through.is_some_and(|end| cursor <= end) {
+            Some(cursor)
+        } else {
+            self.cursors.get(cursor).copied().or_else(|| {
+                self.identity_through
+                    .and_then(|end| cursor.checked_sub(end + 1))
+                    .and_then(|i| self.tail_cursors.get(i).copied())
+            })
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -760,6 +795,7 @@ impl Director {
                         "tremble2",
                         "drag",
                         "rotate",
+                        "spin",
                         "dropkick",
                         "lower",
                         "giant_swing",
@@ -787,8 +823,13 @@ impl Director {
                 Step::ContinuousShake {
                     amplitude,
                     period_ms,
+                    vertical_amplitude,
+                    stop_duration_ms,
                 } => ensure!(
-                    *amplitude <= 100 && (1..=10000).contains(period_ms),
+                    *amplitude <= 160
+                        && (-160..=160).contains(vertical_amplitude)
+                        && *stop_duration_ms <= 1000
+                        && (1..=10000).contains(period_ms),
                     "持续震动参数无效"
                 ),
                 Step::VoiceScenePolicy { action } => ensure!(
@@ -878,12 +919,7 @@ impl Director {
                     id, illustration, ..
                 } => {
                     ensure!(
-                        [
-                            "0414", "0415", "0416", "0417", "0418", "0419", "0420", "0421", "0422",
-                            "0423", "0424", "0425", "0426", "0427"
-                        ]
-                        .contains(&id.as_str())
-                            && crate::assets::art(illustration).is_some(),
+                        calendar_day(id).is_some() && crate::assets::art(illustration).is_some(),
                         "日期图片未绑定"
                     );
                 }
@@ -1146,12 +1182,8 @@ impl Director {
                 } => {
                     // Route-specific files can jump directly to their next
                     // day's calendar without passing a main-script Chapter.
-                    let day: usize = id[2..].parse().expect("validated calendar date");
-                    let numerals = [
-                        "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二",
-                        "十三", "十四",
-                    ];
-                    self.state.date = format!("4月{day}日 · 第{}章", numerals[day - 14]);
+                    let day = calendar_day(&id).expect("validated calendar date");
+                    self.state.date = format!("4月{day}日 · 第{}章", CHAPTER_NUMERALS[day - 14]);
                     self.show_window(false);
                     self.state.window.duration_ms = 0;
                     self.state.transition = None;
@@ -1318,9 +1350,20 @@ impl Director {
                 Step::ContinuousShake {
                     amplitude,
                     period_ms,
+                    vertical_amplitude,
+                    stop_duration_ms,
                 } => {
-                    self.state.effects.continuous_shake =
-                        (amplitude > 0).then_some((self.now_ms, amplitude, period_ms));
+                    let effects = &mut self.state.effects;
+                    if amplitude == 0 && stop_duration_ms > 0 {
+                        effects.continuous_shake_stop = effects
+                            .continuous_shake
+                            .map(|_| (self.now_ms, stop_duration_ms));
+                    } else {
+                        effects.continuous_shake =
+                            (amplitude > 0).then_some((self.now_ms, amplitude, period_ms));
+                        effects.continuous_shake_y = vertical_amplitude;
+                        effects.continuous_shake_stop = None;
+                    }
                 }
                 Step::VoiceScenePolicy { action } => {
                     let effects = &mut self.state.effects;
@@ -1456,9 +1499,10 @@ impl Director {
         let target = self.now_ms.saturating_add(delta_ms);
         let mut cues = Vec::new();
         if let Some(motion) = &self.state.portrait_motion {
-            if motion.motion == "giant_swing"
-                && target.saturating_sub(motion.started_ms) / 800
-                    > self.now_ms.saturating_sub(motion.started_ms) / 800
+            let period = if motion.motion == "spin" { 540 } else { 800 };
+            if ["giant_swing", "spin"].contains(&motion.motion.as_str())
+                && target.saturating_sub(motion.started_ms) / period
+                    > self.now_ms.saturating_sub(motion.started_ms) / period
             {
                 cues.push(Cue::Sound {
                     resource: "SWING".into(),
@@ -1479,6 +1523,16 @@ impl Director {
                     break;
                 }
             }
+        }
+        if self
+            .state
+            .effects
+            .continuous_shake_stop
+            .is_some_and(|(start, duration)| self.now_ms.saturating_sub(start) >= duration)
+        {
+            self.state.effects.continuous_shake = None;
+            self.state.effects.continuous_shake_y = 0;
+            self.state.effects.continuous_shake_stop = None;
         }
         self.settle_portrait(false);
         cues
@@ -1669,7 +1723,16 @@ impl Director {
                 .iter()
                 .find(|r| r.fingerprint == saved.fingerprint)
                 .context("存档的演出时间轴版本不同")?;
-            saved.cursor = if saved.gate == Gate::Finished
+            let restart = saved
+                .state
+                .message
+                .as_ref()
+                .and_then(|id| revision.message_restarts.get(id));
+            saved.cursor = if let Some((id, cursor)) = restart {
+                saved.state.message = Some(id.clone());
+                saved.gate = Gate::Ready;
+                *cursor
+            } else if saved.gate == Gate::Finished
                 && saved
                     .state
                     .message
@@ -1688,15 +1751,13 @@ impl Director {
             } else if saved.gate == Gate::Finished && revision.finished_cursor.is_some() {
                 revision.finished_cursor.unwrap()
             } else {
-                *revision
-                    .cursors
-                    .get(saved.cursor)
+                revision
+                    .map_cursor(saved.cursor)
                     .context("旧存档演出位置超出范围")?
             };
             for cursor in &mut saved.state.return_stack {
-                *cursor = *revision
-                    .cursors
-                    .get(*cursor)
+                *cursor = revision
+                    .map_cursor(*cursor)
                     .context("旧存档调用位置超出范围")?;
             }
             // A formerly finished April-15 prefix now continues into the day.
@@ -1840,6 +1901,7 @@ impl Director {
                 "tremble2",
                 "drag",
                 "rotate",
+                "spin",
                 "dropkick",
                 "lower",
                 "giant_swing",
@@ -1905,8 +1967,16 @@ impl Director {
                     .effects
                     .continuous_shake
                     .is_none_or(|(start, amplitude, period)| start <= saved.now_ms
-                        && amplitude <= 100
+                        && amplitude <= 160
                         && (1..=10000).contains(&period))
+                && (-160..=160).contains(&saved.state.effects.continuous_shake_y)
+                && saved
+                    .state
+                    .effects
+                    .continuous_shake_stop
+                    .is_none_or(|(start, duration)| start <= saved.now_ms
+                        && duration <= 1000
+                        && saved.state.effects.continuous_shake.is_some())
                 && saved
                     .state
                     .effects
@@ -2295,7 +2365,7 @@ mod tests {
     }
 
     #[test]
-    fn chapter_control_flow_covers_fourteen_days_and_all_exported_paths() {
+    fn chapter_control_flow_covers_all_exported_paths() {
         use std::collections::{BTreeMap, HashSet};
         let base = Director::embedded().unwrap();
         let story =
@@ -2366,7 +2436,7 @@ mod tests {
             );
             let day = *d.state.flags.get("@日付日").unwrap();
             assert!(
-                [23, 25, 26, 27].contains(&day),
+                [23, 25, 26, 27, 28].contains(&day),
                 "Unexpected ending date: {day}: {last}"
             );
             assert!(d.state.date.starts_with(&format!("4月{day}日")));

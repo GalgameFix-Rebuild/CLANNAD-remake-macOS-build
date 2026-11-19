@@ -6,14 +6,21 @@ from compile_chapters import Compiler, SCENES, SOURCE_RANGES, BASE, condition, e
 class ChapterCompilerTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.compiler=Compiler();cls.story,cls.score=cls.compiler.result()
+        from april28 import build_chapter,NEW_SCENES
+        cls.compiler=Compiler();cls.story,cls.score,_=build_chapter(cls.compiler)
+        for scene in NEW_SCENES:
+            cls.compiler.rows[scene]={r['text_id']:r for r in json.loads((BASE/f'reference/original/scripts/dialogue-zh/{scene}.json').read_text())['dialogue']}
 
     def test_complete_source_messages_and_exact_localization(self):
         import re
         excluded={(r['source']['scene'],r['source']['text_id']) for r in self.score['coverage']['excluded_source_messages']}
         expected=[]
-        for s in SCENES:
+        from april28 import NEW_SCENES
+        for s in dict.fromkeys([*SCENES,*NEW_SCENES]):
             ranges=[(222,99999)] if s=='seen0414' else [(38,143),(239,275),(281,375)] if s=='seen0001' else SOURCE_RANGES.get(s,[(1,99999)])
+            if s=='seen6900':ranges=[(79,853)]
+            if s=='seen7400':ranges=[(1,8879)]
+            if s=='seen0001':ranges += [(168,233)]
             for first,last in ranges:
                 for _,text in tokens(s,first,last):
                     m=re.search(r'@mes(?:_par[0-3])?\(\s*(\d+)',text)
@@ -25,8 +32,8 @@ class ChapterCompilerTests(unittest.TestCase):
                 row=self.compiler.rows[s].get(ident)
                 self.assertEqual(part['text'],row['chinese'] if row else self.compiler.translations[ident])
         self.assertCountEqual(actual,expected)
-        self.assertEqual(len(self.story['nodes']),37432)
-        self.assertEqual(len(self.score['coverage']['excluded_source_messages']),95)
+        self.assertEqual(len(self.story['nodes']),42033)
+        self.assertEqual(len(self.score['coverage']['excluded_source_messages']),96)
 
     def test_prefix_direction_and_dialogue_remain_reviewed(self):
         prefix=json.loads((BASE/'assets/direction/prologue.json').read_text())['steps']
@@ -51,10 +58,12 @@ class ChapterCompilerTests(unittest.TestCase):
                          ['chapter2.ryou.02002480','chapter2.ryou.02003180'])
 
     def test_existing_export_is_reproducible_and_assets_present(self):
-        self.assertEqual(self.story,json.loads((BASE/'assets/story/opening.json').read_text()))
-        self.assertEqual(self.score,json.loads((BASE/'assets/direction/opening.json').read_text()))
+        from april28 import build_chapter
+        story,score,_=build_chapter(Compiler())
+        self.assertEqual(story,json.loads((BASE/'assets/story/opening.json').read_text()))
+        self.assertEqual(score,json.loads((BASE/'assets/direction/opening.json').read_text()))
         from pathlib import Path
-        assets={p.stem for d in ['chapter-one','chapter-two','april16-18','april19-21','april22','april23-25','april26','april27'] for p in (BASE/'assets/art'/d).glob('*.png')}
+        assets={p.stem for d in ['chapter-one','chapter-two','april16-18','april19-21','april22','april23-25','april26','april27','april28'] for p in (BASE/'assets/art'/d).glob('*.png')}
         import re
         declared=re.search(r'const SCENE_RESOURCES:.*?= &\[(.*?)\];',(BASE/'src/direction.rs').read_text(),re.S)[1]
         builtins=set(re.findall(r'"([^"]+)"',declared))|{'CURRENT'}

@@ -1,4 +1,4 @@
-use super::settings_input::{SliderHit, SliderTarget};
+use super::settings_input::SliderTarget;
 use super::{Action, Button, DEFAULT_FAMILY, FontTarget, Frame, INK, MUTED, Signal, Ui};
 use crate::fonts::{FontColor, TextMode};
 use winit::keyboard::{Key, NamedKey};
@@ -451,53 +451,12 @@ impl Ui {
                 20.,
                 INK,
             );
-            self.button(
+            self.settings_slider(
                 frame,
-                &format!("color_minus{channel}"),
-                "－",
-                [405., y, 40., 36.],
-                Action::Setting(super::settings::SettingChange::FontColor(
-                    target, kind, channel, -1.,
-                )),
+                &format!("color_channel{channel}_slider"),
+                [405., y, 490., 36.],
+                slider,
                 true,
-                false,
-            );
-            let track = [450., y, 330., 36.];
-            let fraction = color[channel] as f32 / 255.;
-            frame.rect([458., y + 16., 314., 5.], [0.45, 0.52, 0.47, 0.28]);
-            frame.rect(
-                [458., y + 16., 314. * fraction, 5.],
-                [0.40, 0.23, 0.29, 0.8],
-            );
-            frame.rect(
-                [454. + 314. * fraction, y + 10., 8., 18.],
-                [0.40, 0.23, 0.29, 1.],
-            );
-            self.panel.sliders.push(SliderHit {
-                rect: track,
-                target: slider,
-            });
-            self.buttons.push(Button {
-                rect: track,
-                action: Action::Slider(slider),
-            });
-            frame.text(
-                format!("color_value{channel}"),
-                color[channel].to_string(),
-                [787., y + 4., 55., 31.],
-                20.,
-                INK,
-            );
-            self.button(
-                frame,
-                &format!("color_plus{channel}"),
-                "＋",
-                [855., y, 40., 36.],
-                Action::Setting(super::settings::SettingChange::FontColor(
-                    target, kind, channel, 1.,
-                )),
-                true,
-                false,
             );
         }
         for (index, color) in [

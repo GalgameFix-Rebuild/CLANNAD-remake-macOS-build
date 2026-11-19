@@ -1,8 +1,8 @@
 //! Native presentation for the settings design, sharing the real preferences and audio paths.
-use super::settings::SettingChange;
-use super::settings_input::{ResetScope, SliderTarget};
+use super::settings::{SETTINGS_TABS, SettingChange};
+use super::settings_input::{ResetScope, SLIDER_END_INSET, SliderHit, SliderTarget};
 use super::{Action, Button, Frame, Rect, Ui, View, contains};
-use crate::audio::VOICE_CHARACTERS;
+use crate::audio::{PreviewMix, VOICE_CHARACTERS};
 use crate::render::{Quad, TITLE_WORDMARK_TEXTURE, Text, TextStyle};
 use glyphon::Weight;
 
@@ -58,8 +58,7 @@ fn label(f: &mut Frame, id: &str, value: &str, rect: Rect, size: f32, bold: bool
     );
 }
 
-fn tab_icon(f: &mut Frame, index: usize, x: f32, y: f32) {
-    let ink = color([36, 75, 64], 0.85);
+fn tab_icon(f: &mut Frame, index: usize, x: f32, y: f32, ink: [f32; 4]) {
     let paths: &[&[[f32; 2]]] = match index {
         0 => &[
             &[[0., 0.], [15., 0.], [15., 11.], [0., 11.], [0., 0.]],
@@ -125,6 +124,46 @@ fn tab_icon(f: &mut Frame, index: usize, x: f32, y: f32) {
     }
 }
 
+const TAB_RAIL: Rect = [110., 174., 1060., 46.];
+const GLASS_RAIL_SHAPE: f32 = 12.;
+const GLASS_LENS_SHAPE: f32 = 13.;
+const GLASS_INK: [u8; 4] = [21, 62, 50, 255];
+
+fn luminance([r, g, b, _]: [f32; 4]) -> f32 {
+    r * 0.2126 + g * 0.7152 + b * 0.0722
+}
+
+fn ease_between(t: f32, start: f32, end: f32) -> f32 {
+    let p = ((t - start) / (end - start)).clamp(0., 1.);
+    p * p * (3. - 2. * p)
+}
+
+fn glass_quad(
+    f: &mut Frame,
+    rect: Rect,
+    (texture, [u, v, w, h]): (usize, Rect),
+    shape: f32,
+    tint: [f32; 4],
+    optics: [f32; 3],
+) {
+    let [x, y, width, height] = rect;
+    f.image(rect, texture, tint[3]);
+    let quad = f.quads.last_mut().unwrap();
+    quad.shape = shape;
+    quad.uv = [
+        u + x * w / 1280.,
+        v + y * h / 720.,
+        width * w / 1280.,
+        height * h / 720.,
+    ];
+    quad.tint = tint;
+    quad.bottom_tint = tint;
+    // Glass shaders use this channel for highlight position, taper, and text luminance.
+    let [highlight, taper, foreground] = optics;
+    quad.overlay_tint = [highlight, taper, foreground, 0.];
+    quad.bottom_overlay_tint = quad.overlay_tint;
+}
+
 const KEYBOARD_SCALE: f32 = 0.68;
 fn keyboard_rect(x: f32, y: f32, width: f32, height: f32) -> Rect {
     [
@@ -142,7 +181,7 @@ const MOUSE_AREAS: [(Rect, usize); 5] = [
     ([742., 327., 19., 15.], 2),
     ([742., 359., 19., 14.], MOUSE_WHEEL_DOWN),
 ];
-fn mouse_shape(f: &mut Frame, rect: Rect, tint: [f32; 4], radius: f32, border: f32) {
+fn rounded_all_corners(f: &mut Frame, rect: Rect, tint: [f32; 4], radius: f32, border: f32) {
     rounded(f, rect, tint, radius, border);
     f.quads.last_mut().unwrap().shape = 4.;
 }
@@ -185,7 +224,7 @@ fn draw_mouse_guide(f: &mut Frame, active: usize) {
         );
     }
     let [x, y] = mouse_reference_point([192., 205.]);
-    mouse_shape(
+    rounded_all_corners(
         f,
         [x, y, 27. * 0.7, 64. * 0.7],
         color([36, 75, 64], 0.85),
@@ -194,7 +233,7 @@ fn draw_mouse_guide(f: &mut Frame, active: usize) {
     );
     let [x, y] = mouse_reference_point([199., 211.]);
     let wheel_selected = matches!(active, 1 | 2 | MOUSE_WHEEL_DOWN);
-    mouse_shape(
+    rounded_all_corners(
         f,
         [x, y, 12. * 0.7, 38. * 0.7],
         color(
@@ -355,12 +394,73 @@ impl VolumeMotion {
     }
 }
 
+struct TabMotion {
+    selected: usize,
+    from: f32,
+    elapsed: u64,
+    text_from: [f32; SETTINGS_TABS.len()],
+}
+impl TabMotion {
+    const DURATION: u64 = 440;
+
+    fn progress(&self) -> f32 {
+        self.elapsed as f32 / Self::DURATION as f32
+    }
+
+    fn target(&self) -> f32 {
+        let [x, _, width, _] = Ui::settings_tab_rect(self.selected);
+        x + width * 0.5
+    }
+
+    fn center(&self) -> f32 {
+        let amount = 1. - (1. - self.progress()).powi(3);
+        self.from + (self.target() - self.from) * amount
+    }
+
+    fn text_scale(&self, tab: usize) -> f32 {
+        let target = if self.selected == tab { 1.10 } else { 1. };
+        let amount = ease_between(self.elapsed as f32, 0., 270.);
+        self.text_from[tab] + (target - self.text_from[tab]) * amount
+    }
+
+    fn select(&mut self, tab: usize) {
+        if self.selected != tab {
+            self.from = self.center();
+            self.text_from = std::array::from_fn(|tab| self.text_scale(tab));
+            self.selected = tab;
+            self.elapsed = 0;
+        }
+    }
+
+    fn tick(&mut self, delta: u64, animated: bool) {
+        self.elapsed = if animated {
+            self.elapsed.saturating_add(delta).min(Self::DURATION)
+        } else {
+            Self::DURATION
+        };
+    }
+}
+
+impl Default for TabMotion {
+    fn default() -> Self {
+        let [x, _, width, _] = Ui::settings_tab_rect(0);
+        Self {
+            selected: 0,
+            from: x + width * 0.5,
+            elapsed: Self::DURATION,
+            text_from: [1.; SETTINGS_TABS.len()],
+        }
+    }
+}
+
 pub(super) struct State {
     pub page: Motion,
     pub voice: Motion,
     pub volume: VolumeMotion,
     pub character: usize,
     pub shortcut: usize,
+    tabs: TabMotion,
+    control_hover: Vec<(Rect, f32)>,
     time: f32,
     voice_scroll: f32,
     voice_scroll_target: f32,
@@ -373,6 +473,8 @@ impl Default for State {
             volume: VolumeMotion::default(),
             character: 0,
             shortcut: 0,
+            tabs: TabMotion::default(),
+            control_hover: Vec::new(),
             time: 0.,
             voice_scroll: 0.,
             voice_scroll_target: 0.,
@@ -380,11 +482,19 @@ impl Default for State {
     }
 }
 impl State {
+    pub fn select_tab(&mut self, tab: usize) {
+        self.tabs.select(tab);
+    }
+
     pub fn select_shortcut(&mut self, index: usize) {
         self.shortcut = index.min(SHORTCUTS.len() - 1);
     }
     pub fn scroll_voices(&mut self, delta: f32) {
-        self.voice_scroll_target = (self.voice_scroll_target + delta).clamp(0., 38.);
+        let target = (self.voice_scroll_target + delta).clamp(0., 38.);
+        if target != self.voice_scroll_target {
+            self.voice_scroll_target = target;
+            self.control_hover.clear();
+        }
     }
     pub fn tick(&mut self, delta: u64, animated: bool) {
         self.voice_scroll += (self.voice_scroll_target - self.voice_scroll)
@@ -393,9 +503,13 @@ impl State {
             } else {
                 1.
             };
+        if (self.voice_scroll_target - self.voice_scroll).abs() < 0.05 {
+            self.voice_scroll = self.voice_scroll_target;
+        }
         self.page.tick(delta, animated);
         self.voice.tick(delta.saturating_mul(2), animated);
         self.volume.tick(delta, animated);
+        self.tabs.tick(delta, animated);
         if animated {
             self.time += delta as f32 / 1000.;
         }
@@ -403,6 +517,69 @@ impl State {
 }
 
 impl Ui {
+    fn settings_hover_ready(&self) -> bool {
+        self.view == View::Settings && self.settings_design.page.elapsed >= 400
+    }
+
+    fn settings_hover_pointer(&self) -> Option<(f32, f32)> {
+        (self.settings_hover_ready()
+            && self.menu.pointer_ready()
+            && self.panel.reset.is_none()
+            && self.panel.dragging.is_none())
+        .then(|| self.menu.local_point(false, self.cursor))
+    }
+
+    pub(super) fn tick_settings_hover(&mut self, delta: u64) {
+        if self.settings.no_window_animation || !self.settings_hover_ready() {
+            self.settings_design.control_hover.clear();
+            return;
+        }
+        let pointer = self.settings_hover_pointer();
+        let blend = 1. - (-(delta as f32) / 45.).exp();
+        self.settings_design
+            .control_hover
+            .retain_mut(|(rect, amount)| {
+                let hovered = pointer.is_some_and(|point| contains(*rect, point));
+                let target = if hovered { 1. } else { 0. };
+                *amount += (target - *amount) * blend;
+                if (*amount - target).abs() < 0.005 {
+                    *amount = target;
+                }
+                hovered || *amount > 0.
+            });
+    }
+
+    fn settings_hover_amount(&mut self, rect: Rect) -> f32 {
+        let hovered = self
+            .settings_hover_pointer()
+            .is_some_and(|point| contains(rect, point));
+        if self.settings.no_window_animation {
+            return if hovered { 1. } else { 0. };
+        }
+        let controls = &mut self.settings_design.control_hover;
+        if let Some((_, amount)) = controls.iter().find(|(candidate, _)| *candidate == rect) {
+            return *amount;
+        }
+        if hovered {
+            controls.push((rect, 0.));
+        }
+        0.
+    }
+
+    pub(super) fn settings_hover_style(&mut self, rect: Rect) -> ([u8; 4], f32, f32) {
+        let amount = self.settings_hover_amount(rect);
+        let ink = std::array::from_fn(|i| {
+            let rest = f32::from(INK[i]);
+            (rest + (f32::from(ACCENT[i]) - rest) * amount).round() as u8
+        });
+        let motion = if self.settings.no_window_animation {
+            0.
+        } else {
+            amount
+        };
+        (ink, 1. + 0.065 * motion, 1.5 * motion)
+    }
+
     pub(super) fn settings_surface(&self, f: &mut Frame, rect: Rect) {
         rounded(
             f,
@@ -479,6 +656,115 @@ impl Ui {
         });
         f.rect([110., 165., 1050., 1.], color([32, 105, 81], 0.18));
     }
+    pub(super) fn draw_settings_tabs(&mut self, f: &mut Frame) {
+        if self.settings.no_window_animation {
+            self.settings_design.tabs.tick(0, false);
+        }
+        let art = self.menu_scene_art();
+        let custom_ink = self
+            .font_preferences
+            .text_color(super::FontTarget::Ui)
+            .map(|[r, g, b]| [r, g, b, 255]);
+        let [r, g, b, _] = custom_ink.unwrap_or(INK);
+        let foreground = luminance(color([r, g, b], 1.));
+        glass_quad(
+            f,
+            TAB_RAIL,
+            art,
+            GLASS_RAIL_SHAPE,
+            color([193, 218, 204], 0.95),
+            [0.25, 0., foreground],
+        );
+        let motion = &self.settings_design.tabs;
+        let progress = motion.progress();
+        let stretch = ease_between(progress, 0., 0.30) * (1. - ease_between(progress, 0.47, 0.82));
+        let travel = motion.target() - motion.from;
+        let direction = travel.signum();
+        let center = motion.center();
+        let width = 152. * (1. + 0.13 * stretch);
+        let height = 41. * (1. - 0.13 * stretch);
+        let middle = TAB_RAIL[1] + TAB_RAIL[3] * 0.5;
+        let lens = [center - width * 0.5, middle - height * 0.5, width, height];
+        let pointer = self.menu.local_point(false, self.cursor);
+        let highlight = if !self.settings.no_window_animation
+            && self.menu.pointer_ready()
+            && self.panel.reset.is_none()
+            && contains(TAB_RAIL, pointer)
+        {
+            ((pointer.0 - lens[0]) / width).clamp(0., 1.)
+        } else {
+            0.25
+        };
+        let trail = ease_between(progress, 0.08, 0.31) * (1. - ease_between(progress, 0.53, 0.82));
+        if trail > 0. && travel.abs() > 2. {
+            let size = 9. + trail * 11.;
+            let trailing_x =
+                center - direction * (width * 0.5 + (travel.abs() * 0.04 + 4.).min(26.) * trail);
+            let x = trailing_x.clamp(
+                TAB_RAIL[0] + size * 0.5,
+                TAB_RAIL[0] + TAB_RAIL[2] - size * 0.5,
+            );
+            glass_quad(
+                f,
+                [x - size * 0.5, middle - size * 0.45, size, size * 0.9],
+                art,
+                GLASS_LENS_SHAPE,
+                color([244, 255, 244], trail * 0.88),
+                [0.32, direction * 0.23, foreground],
+            );
+        }
+        glass_quad(
+            f,
+            lens,
+            art,
+            GLASS_LENS_SHAPE,
+            color([244, 255, 244], 1.),
+            [highlight, direction * stretch, foreground],
+        );
+        for (position, (index, title)) in SETTINGS_TABS.into_iter().enumerate() {
+            let rect @ [x, y, width, height] = Self::settings_tab_rect(index);
+            let selected = self.settings_tab == index;
+            let divider = x - 7.5;
+            if position > 0 && (divider - center).abs() > lens[2] * 0.5 + 9. {
+                f.rect([divider, y + 13., 1., 16.], color([98, 128, 105], 0.33));
+            }
+            let (ink, lift) = if selected {
+                (custom_ink.unwrap_or(GLASS_INK), 0.)
+            } else {
+                let (ink, _, lift) = self.settings_hover_style(rect);
+                (custom_ink.unwrap_or(ink), lift)
+            };
+            let inset = (width - title.chars().count() as f32 * 17. - 28.) * 0.5;
+            let [r, g, b, _] = ink;
+            tab_icon(f, index, x + inset, y + 13. - lift, color([r, g, b], 1.));
+            f.styled_text(
+                format!("settings_tab{index}"),
+                title,
+                [
+                    x + inset + 28.,
+                    y + 10. - lift,
+                    width - inset - 28.,
+                    height - 10.,
+                ],
+                17.,
+                ink,
+                TextStyle {
+                    scale: self.settings_design.tabs.text_scale(index),
+                    weight: if selected {
+                        Weight::BOLD
+                    } else {
+                        Weight::SEMIBOLD
+                    },
+                    ..Default::default()
+                },
+            );
+            self.buttons.push(Button {
+                rect,
+                action: Action::SettingsTab(index),
+            });
+        }
+    }
+
     pub(super) fn settings_button(
         &mut self,
         f: &mut Frame,
@@ -490,36 +776,6 @@ impl Ui {
         large: bool,
     ) {
         let hover = enabled && contains(rect, self.menu.local_point(false, self.cursor));
-        if let Some(index) = id
-            .strip_prefix("settings_tab")
-            .and_then(|n| n.parse::<usize>().ok())
-        {
-            if hover {
-                f.rect(rect, color([247, 255, 243], 0.38));
-            }
-            let inset = (rect[2] - text.chars().count() as f32 * 17. - 28.) * 0.5;
-            tab_icon(f, index, rect[0] + inset, rect[1] + 14.);
-            f.styled_text(
-                id,
-                text,
-                [
-                    rect[0] + inset + 28.,
-                    rect[1] + 10.,
-                    rect[2] - inset - 28.,
-                    rect[3] - 10.,
-                ],
-                17.,
-                INK,
-                TextStyle {
-                    weight: Weight::SEMIBOLD,
-                    ..Default::default()
-                },
-            );
-            if enabled {
-                self.buttons.push(Button { rect, action });
-            }
-            return;
-        }
         rounded(
             f,
             rect,
@@ -562,6 +818,302 @@ impl Ui {
             self.buttons.push(Button { rect, action });
         }
     }
+    pub(super) fn settings_slider_presented(
+        &mut self,
+        f: &mut Frame,
+        id: &str,
+        rect: Rect,
+        target: SliderTarget,
+        enabled: bool,
+        displayed: f32,
+    ) {
+        let [x, y, width, height] = rect;
+        let (min, max, step) = Self::slider_range(target);
+        let value = self.slider_value(target);
+        let displayed = displayed.clamp(min, max);
+        let ratio = (displayed - min) / (max - min);
+        let center_y = y + height * 0.5;
+        let end_width = 34.;
+        let value_width = if target == SliderTarget::TextSpeed {
+            92.
+        } else {
+            60.
+        };
+        let control_width = width - value_width - 4.;
+        let track = [x + end_width, y, control_width - 2. * end_width, height];
+        let left = track[0] + SLIDER_END_INSET;
+        let travel = track[2] - 2. * SLIDER_END_INSET;
+        let filled = travel * ratio;
+        let thumb_x = left + filled;
+        let pointer = self.menu.local_point(false, self.cursor);
+        let interactive = enabled
+            && self.settings_design.page.elapsed >= 400
+            && self.menu.pointer_ready()
+            && self.panel.reset.is_none()
+            && self.panel.dragging.is_none();
+        let dragging = enabled && self.panel.dragging.is_some_and(|hit| hit.target == target);
+        let active = dragging || (interactive && contains(track, pointer));
+
+        for edge in [track[0], track[0] + track[2]] {
+            f.rect([edge, center_y - 7., 1., 14.], color([44, 106, 85], 0.22));
+        }
+        rounded_all_corners(
+            f,
+            [left, center_y - 2., travel, 4.],
+            color([62, 107, 89], 0.28),
+            2.,
+            0.,
+        );
+        let (accent, opacity) = if !enabled {
+            ([96, 123, 111], 0.55)
+        } else if active {
+            ([25, 104, 82], 1.)
+        } else {
+            ([47, 113, 92], 1.)
+        };
+        if filled > 0. {
+            rounded_all_corners(
+                f,
+                [left, center_y - 2., filled, 4.],
+                color(accent, opacity),
+                (filled * 0.5).min(2.),
+                0.,
+            );
+        }
+        let radius = if dragging && !self.settings.no_window_animation {
+            9.
+        } else {
+            7.5
+        };
+        if active {
+            let halo = radius + 3.5;
+            rounded_all_corners(
+                f,
+                [thumb_x - halo, center_y - halo, halo * 2., halo * 2.],
+                color(accent, if dragging { 0.23 } else { 0.14 }),
+                halo,
+                0.,
+            );
+        }
+        let thumb = [
+            thumb_x - radius,
+            center_y - radius,
+            radius * 2.,
+            radius * 2.,
+        ];
+        rounded_all_corners(f, thumb, color([252, 255, 245], opacity), radius, 0.);
+        rounded_all_corners(f, thumb, color(accent, opacity), radius, 1.7);
+
+        for (suffix, glyph, left, delta, in_range) in [
+            ("minus", "−", x, -step, value > min),
+            (
+                "plus",
+                "+",
+                x + control_width - end_width,
+                step,
+                value < max,
+            ),
+        ] {
+            let hit = [left, y, end_width, height];
+            let step_enabled = enabled && in_range;
+            let hover = step_enabled && interactive && contains(hit, pointer);
+            f.styled_text(
+                format!("{id}_{suffix}"),
+                glyph,
+                [left, center_y - 11., end_width, 27.],
+                17.,
+                if !step_enabled {
+                    [65, 101, 87, 110]
+                } else if hover {
+                    ACCENT
+                } else {
+                    INK
+                },
+                TextStyle {
+                    weight: if hover { Weight::BOLD } else { Weight::MEDIUM },
+                    centered: true,
+                    ..Default::default()
+                },
+            );
+            if step_enabled {
+                self.buttons.push(Button {
+                    rect: hit,
+                    action: Action::Setting(Self::slider_change(target, delta)),
+                });
+            }
+        }
+        let label = match target {
+            SliderTarget::TextSpeed => format!("{}字/秒", displayed.round() as u32),
+            SliderTarget::FontColor(..) => (displayed.round() as u32).to_string(),
+            _ => format!("{}%", (displayed * 100.).round() as u32),
+        };
+        f.styled_text(
+            format!("{id}_value"),
+            label,
+            [x + width - value_width, center_y - 11., value_width, 27.],
+            18.,
+            if !enabled {
+                [76, 104, 91, 185]
+            } else if active {
+                ACCENT
+            } else {
+                INK
+            },
+            TextStyle {
+                weight: Weight::SEMIBOLD,
+                right_aligned: true,
+                ..Default::default()
+            },
+        );
+        if enabled {
+            self.panel.sliders.push(SliderHit {
+                rect: track,
+                target,
+            });
+            self.buttons.push(Button {
+                rect: track,
+                action: Action::Slider(target),
+            });
+        }
+    }
+
+    fn draw_audition_row(
+        &mut self,
+        f: &mut Frame,
+        id: &str,
+        name: &str,
+        rect: Rect,
+        playing: bool,
+        action: Option<Action>,
+    ) {
+        let [x, y, width, height] = rect;
+        let (ink, scale, lift) = if action.is_some() {
+            let (ink, scale, lift) = self.settings_hover_style(rect);
+            (if playing { ACCENT } else { ink }, scale, lift)
+        } else {
+            ([76, 104, 91, 185], 1., 0.)
+        };
+        let tint = color([ink[0], ink[1], ink[2]], f32::from(ink[3]) / 255.);
+        let cx = x + 12.;
+        let cy = y + height * 0.5 - lift;
+        if playing {
+            let half = 4.75 * scale;
+            rounded_all_corners(
+                f,
+                [cx - half, cy - half, half * 2., half * 2.],
+                tint,
+                1.5,
+                0.,
+            );
+        } else {
+            let top = [cx - 4. * scale, cy - 5.5 * scale];
+            let tip = [cx + 5. * scale, cy];
+            let bottom = [top[0], cy + 5.5 * scale];
+            line(f, top, tip, tint);
+            line(f, tip, bottom, tint);
+            line(f, bottom, top, tint);
+        }
+        let text_width = (width - 31.).min(152.);
+        f.styled_text(
+            id,
+            name,
+            [
+                x + 31. + text_width * 0.5 * (scale - 1.),
+                y + 7. - lift,
+                text_width,
+                30.,
+            ],
+            19.,
+            ink,
+            TextStyle {
+                weight: if playing {
+                    Weight::SEMIBOLD
+                } else {
+                    Weight::MEDIUM
+                },
+                scale,
+                ..Default::default()
+            },
+        );
+        if let Some(action) = action {
+            self.buttons.push(Button { rect, action });
+        }
+    }
+
+    pub(super) fn draw_audio_preview_controls(&mut self, f: &mut Frame) {
+        label(
+            f,
+            "audition_heading",
+            "试听",
+            [850., 236., 295., 36.],
+            23.,
+            true,
+        );
+        let current = self.audio.active_preview_mix();
+        for (index, (mode, name)) in [
+            (PreviewMix::Music, "音乐"),
+            (PreviewMix::Voice, "语音"),
+            (PreviewMix::Both, "音乐与语音"),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let [x, y, width, height] = [850., 276. + index as f32 * 42., 295., 40.];
+            let rect = [x, y, width, height];
+            let playing = current == Some(mode);
+            self.draw_audition_row(
+                f,
+                &format!("audio_preview{index}"),
+                name,
+                rect,
+                playing,
+                Some(Action::AudioPreview(mode)),
+            );
+            if playing {
+                f.styled_text(
+                    "audio_preview_status",
+                    "正在试听",
+                    [x + width - 94., y + 10., 91., 24.],
+                    15.,
+                    ACCENT,
+                    TextStyle {
+                        right_aligned: true,
+                        ..Default::default()
+                    },
+                );
+            }
+        }
+        let note = if !self.settings.audio.enabled[0] || self.settings.audio.volumes[0] <= 0. {
+            "总音量已静音，请先开启。"
+        } else {
+            "最多试听 20 秒，再点当前项停止。"
+        };
+        f.text("audio_help", note, [850., 411., 295., 26.], 15., MUTED);
+        f.rect([850., 449., 295., 1.], color([32, 105, 81], 0.24));
+        label(
+            f,
+            "mute_unfocused_label",
+            "切换窗口时静音",
+            [850., 473., 187., 30.],
+            18.,
+            false,
+        );
+        self.settings_toggle_at_end(
+            f,
+            "mute_unfocused",
+            [850., 465., 295., 40.],
+            self.settings.audio.mute_unfocused,
+            SettingChange::MuteUnfocused,
+        );
+        f.text(
+            "movie_audio_help",
+            "影片音量为后续内容预设。",
+            [850., 524., 295., 27.],
+            15.,
+            MUTED,
+        );
+    }
+
     pub(super) fn settings_footer(&mut self, f: &mut Frame) {
         let tint = color([47, 121, 91], 0.24);
         f.horizontal_gradient([112., 613., 100., 1.], [0.; 4], tint);
@@ -777,7 +1329,7 @@ impl Ui {
         let playing = self.audio.previewing_character(i);
         let available = self.voice_preview_id(i).is_some();
         let audible = self.settings.audio.voice_gain(i as u8, true) > 0.;
-        self.button(
+        self.draw_audition_row(
             f,
             "character_preview",
             if playing {
@@ -790,19 +1342,33 @@ impl Ui {
                 "试听配音"
             },
             [807., 482., 155., 40.],
-            Action::VoicePreview(i),
-            playing || available && audible,
-            false,
+            playing,
+            (playing || available && audible).then_some(Action::VoicePreview(i)),
         );
-        self.button(
-            f,
+        let restore_rect = [977., 482., 168., 40.];
+        let (ink, scale, lift) = self.settings_hover_style(restore_rect);
+        f.styled_text(
             "voice_restore",
-            "恢复该角色默认",
-            [977., 482., 168., 40.],
-            Action::RequestReset(ResetScope::Character(i)),
-            true,
-            false,
+            "↶  恢复该角色默认",
+            [
+                restore_rect[0],
+                restore_rect[1] + 8. - lift,
+                restore_rect[2],
+                30.,
+            ],
+            18.,
+            ink,
+            TextStyle {
+                weight: Weight::MEDIUM,
+                centered: true,
+                scale,
+                ..Default::default()
+            },
         );
+        self.buttons.push(Button {
+            rect: restore_rect,
+            action: Action::RequestReset(ResetScope::Character(i)),
+        });
         let note = if !self.settings.audio.enabled[0] || self.settings.audio.volumes[0] <= 0. {
             "总音量已静音，请在声音页面开启。"
         } else if self
@@ -823,46 +1389,86 @@ impl Ui {
             MUTED,
         );
         let viewport = [489., 281., 656., 146.];
-        let grid_start = (f.quads.len(), f.text.len(), self.buttons.len());
+        let viewport_bottom = viewport[1] + viewport[3];
+        let scrolling =
+            self.settings_design.voice_scroll != self.settings_design.voice_scroll_target;
+        let dark_selection = self
+            .font_preferences
+            .text_color(super::FontTarget::Ui)
+            .is_none_or(|rgb| luminance(color(rgb, 1.)) >= 0.3);
         for character in &VOICE_CHARACTERS {
             let i = usize::from(character.code);
-            let rect = [
+            let [x, y, w, h] = [
                 489. + (i % 4) as f32 * 167.,
                 281. + (i / 4) as f32 * 38. - self.settings_design.voice_scroll,
                 155.,
                 32.,
             ];
-            if rect[1] + rect[3] <= viewport[1] || rect[1] >= viewport[1] + viewport[3] {
+            let top = y.max(viewport[1]);
+            let bottom = (y + h).min(viewport_bottom);
+            if bottom <= top {
                 continue;
             }
+            let rect = [x, top, w, bottom - top];
+            let (ink, scale, lift) = if scrolling {
+                (INK, 1., 0.)
+            } else {
+                self.settings_hover_style(rect)
+            };
             let selected = self.settings_design.character == i;
-            self.settings_choice(
-                f,
-                &format!("voice_select{i}"),
+            let mut text_ink = ink;
+            if selected {
+                let chip_width = (character.name.chars().count() as f32 * 17. + 24.) * scale;
+                let center_y = y + h * 0.5 - lift;
+                let chip_top = (center_y - 14.5 * scale).max(top);
+                let chip_bottom = (center_y + 14.5 * scale).min(bottom);
+                let chip_height = chip_bottom - chip_top;
+                let chip = [
+                    x + (w - chip_width) * 0.5,
+                    chip_top,
+                    chip_width,
+                    chip_height,
+                ];
+                if chip_height > 0. {
+                    let fill = if dark_selection {
+                        [23, 94, 74]
+                    } else {
+                        [235, 252, 240]
+                    };
+                    let radius = chip_height * 0.5;
+                    rounded_all_corners(f, chip, color(fill, 1.), radius, 0.);
+                    if !dark_selection {
+                        rounded_all_corners(f, chip, color([23, 94, 74], 0.9), radius, 1.2);
+                    }
+                }
+                text_ink = if dark_selection {
+                    [246, 255, 242, 255]
+                } else {
+                    ACCENT
+                };
+            }
+            f.styled_text(
+                format!("voice_select{i}"),
                 character.name,
-                rect,
-                Action::SelectVoice(i),
-                selected,
-                true,
+                [x, y + 4. - lift, w, 29.],
+                17.,
+                text_ink,
+                TextStyle {
+                    weight: if selected {
+                        Weight::BOLD
+                    } else {
+                        Weight::MEDIUM
+                    },
+                    centered: true,
+                    scale,
+                    ..Default::default()
+                },
             );
-            let t = f.text.last_mut().unwrap();
-            t.size = 17.;
-            t.rect[1] = rect[1] + 5.;
-            t.clip = Some(viewport);
-        }
-        for q in &mut f.quads[grid_start.0..] {
-            let top = q.rect[1].max(viewport[1]);
-            let bottom = (q.rect[1] + q.rect[3]).min(viewport[1] + viewport[3]);
-            let h = q.rect[3];
-            q.uv[1] += (top - q.rect[1]) / h * q.uv[3];
-            q.uv[3] *= (bottom - top).max(0.) / h;
-            q.rect[1] = top;
-            q.rect[3] = (bottom - top).max(0.);
-        }
-        for button in &mut self.buttons[grid_start.2..] {
-            let bottom = (button.rect[1] + button.rect[3]).min(viewport[1] + viewport[3]);
-            button.rect[1] = button.rect[1].max(viewport[1]);
-            button.rect[3] = (bottom - button.rect[1]).max(0.);
+            f.text.last_mut().unwrap().clip = Some(viewport);
+            self.buttons.push(Button {
+                rect,
+                action: Action::SelectVoice(i),
+            });
         }
         f.rect([1153., 281., 3., 146.], color([32, 105, 81], 0.15));
         f.rect(

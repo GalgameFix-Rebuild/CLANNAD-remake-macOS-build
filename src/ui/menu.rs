@@ -561,6 +561,11 @@ impl Ui {
             self.audio.pause();
         }
     }
+    pub(super) fn menu_scene_art(&self) -> (usize, Rect) {
+        let (texture, _, size, _) = source(self);
+        (texture, cover(size, [0., 0., 1280., 720.]))
+    }
+
     pub(super) fn menu_surface(&mut self, f: &mut Frame, rect: Rect) {
         self.menu.stationary_start = None;
         if matches!(self.view, View::Settings | View::Fonts) {
@@ -891,7 +896,7 @@ impl Layer {
         };
         for (index, original) in self.quads.iter().enumerate() {
             let mut q = original.clone();
-            let fixed = index >= stationary.0;
+            let fixed = original.fixed_in_menu || index >= stationary.0;
             let opacity = if fixed { amount } else { alpha };
             if !fixed {
                 q.rect = transform.rect(q.rect);

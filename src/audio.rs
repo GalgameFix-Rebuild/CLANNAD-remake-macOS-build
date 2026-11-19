@@ -21,6 +21,13 @@ struct AmbientTrack {
     player: Option<Player>,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PreviewMix {
+    Music,
+    Voice,
+    Both,
+}
+
 pub struct Audio {
     effects: Vec<EffectTrack>,
     ambient: Vec<AmbientTrack>,
@@ -36,6 +43,7 @@ pub struct Audio {
     preview: Option<Player>,
     preview_id: Option<String>,
     preview_music: Option<Player>,
+    preview_mix: Option<PreviewMix>,
     title_select: Option<Player>,
     choice_hover: Option<Player>,
     hover_asset: &'static str,
@@ -70,6 +78,7 @@ impl Audio {
             preview: None,
             preview_id: None,
             preview_music: None,
+            preview_mix: None,
             title_select: None,
             choice_hover: None,
             hover_asset: "assets/audio/choice-hover.wav",
@@ -363,22 +372,25 @@ impl Audio {
                 .as_ref()
                 .is_some_and(|p| !p.empty() && !p.is_paused())
     }
-    pub fn preview_active(&self) -> bool {
-        [&self.preview, &self.preview_music]
-            .into_iter()
-            .flatten()
-            .any(|p| !p.empty() && !p.is_paused())
+    pub fn active_preview_mix(&self) -> Option<PreviewMix> {
+        self.preview_mix.filter(|_| {
+            [&self.preview, &self.preview_music]
+                .into_iter()
+                .flatten()
+                .any(|p| !p.empty() && !p.is_paused())
+        })
     }
     /// A bounded settings audition never advances or replaces the story players.
-    pub fn preview_mix(&mut self, mode: usize) {
+    pub fn toggle_preview_mix(&mut self, mode: PreviewMix) {
+        let was_playing = self.active_preview_mix() == Some(mode);
         self.stop_preview();
-        if mode == 3 {
+        if was_playing {
             return;
         }
-        if mode == 1 || mode == 2 {
+        if matches!(mode, PreviewMix::Voice | PreviewMix::Both) {
             self.preview_voice(0);
         }
-        if mode == 0 || mode == 2 {
+        if matches!(mode, PreviewMix::Music | PreviewMix::Both) {
             if let Some(device) = &self.device {
                 if let Ok(source) = Decoder::try_from(Cursor::new(music_bytes("nagisa"))) {
                     let player = Player::connect_new(device.mixer());
@@ -390,6 +402,7 @@ impl Audio {
                 }
             }
         }
+        self.preview_mix = Some(mode);
     }
     pub fn stop_preview(&mut self) {
         if let Some(player) = self.preview_music.take() {
@@ -399,6 +412,7 @@ impl Audio {
             player.stop();
         }
         self.preview_id = None;
+        self.preview_mix = None;
     }
 
     pub(crate) fn diagnostics(&self) -> Vec<TrackDiagnostics<'_>> {

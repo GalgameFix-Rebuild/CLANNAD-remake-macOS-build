@@ -44,6 +44,8 @@ pub fn scene_texture(scene: Scene) -> usize {
 pub struct Quad {
     pub rect: Rect,
     pub texture: usize,
+    /// Keep logical viewport coordinates during menu transitions while fading with the layer.
+    pub fixed_in_menu: bool,
     pub tint: [f32; 4],
     pub bottom_tint: [f32; 4],
     /// Mix the surface artwork with this color before applying its animated alpha.
@@ -156,6 +158,7 @@ impl Frame {
     }
     pub fn rect(&mut self, rect: Rect, tint: [f32; 4]) {
         self.quads.push(Quad {
+            fixed_in_menu: false,
             rect,
             texture: 0,
             tint,
@@ -173,6 +176,7 @@ impl Frame {
     }
     pub fn image(&mut self, rect: Rect, texture: usize, alpha: f32) {
         self.quads.push(Quad {
+            fixed_in_menu: false,
             rect,
             texture,
             tint: [1., 1., 1., alpha],
@@ -190,6 +194,7 @@ impl Frame {
     }
     pub fn vertical_gradient(&mut self, rect: Rect, top: [f32; 4], bottom: [f32; 4]) {
         self.quads.push(Quad {
+            fixed_in_menu: false,
             rect,
             texture: 0,
             tint: top,
@@ -207,6 +212,7 @@ impl Frame {
     }
     pub fn horizontal_gradient(&mut self, rect: Rect, left: [f32; 4], right: [f32; 4]) {
         self.quads.push(Quad {
+            fixed_in_menu: false,
             rect,
             texture: 0,
             tint: left,
@@ -224,6 +230,7 @@ impl Frame {
     }
     pub fn glow(&mut self, rect: Rect, tint: [f32; 4], ring: bool) {
         self.quads.push(Quad {
+            fixed_in_menu: false,
             rect,
             texture: 0,
             tint,

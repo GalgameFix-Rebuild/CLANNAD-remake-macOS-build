@@ -135,16 +135,21 @@ def explore_python(steps,fixtures,conditional=False):
 
 _FLOW_CACHE={}
 
-def flow_data(steps):
+def flow_data(steps,observe_from=0):
     """Precompute the reference VM's immutable-selector masks for native use.
 
     Boolean cases accelerate the authored route flags. Any other observed
     integer falls back to conservative base liveness in the native VM.
     """
-    name=hashlib.sha256(json.dumps(steps,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+    name=hashlib.sha256(json.dumps([observe_from,steps],ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
     if name in _FLOW_CACHE:return _FLOW_CACHE[name]
     from compile_chapters import condition
     flow=ConditionalLiveness(steps,condition)
+    if observe_from:
+        from chapter_flow import project_prefix
+        flow.successors,flow.uses,flow.kills,rounds=project_prefix(steps,flow.bits,flow.successors,flow.uses,flow.kills,observe_from)
+        flow.base=solve(flow.successors,flow.uses,flow.kills)
+        print(f'Projected prior display-only dependencies in {rounds} rounds',flush=True)
     bits,live=flow.bits,flow.base
     names=sorted(bits,key=bits.get)
     variables={v:i for i,v in enumerate(names)}
@@ -159,28 +164,42 @@ def flow_data(steps):
     for pc,s in enumerate(steps):
         if s['kind'] in ['branch','goto','choice','call','return'] and flow.frozen[pc]:
             pcs.setdefault(flow.frozen[pc],[]).append(pc)
-    conditional=[None]*len(steps);groups=[]
+    conditional=[None]*len(steps);groups=[];cases=[];case_slots=[]
     for frozen,positions in sorted(pcs.items()):
         selectors=flow.names[frozen];group=len(groups)
         groups.append([variables[v] for v in selectors])
         for pc in positions:conditional[pc]=dict(group=group,cases=[0]*(1<<len(selectors)))
+        relevant=[(pc,s) for pc,s in enumerate(steps) if s['kind']=='branch' and not (flow.uses[pc]&~frozen)]
         for case in range(1<<len(selectors)):
             known={v:(case>>i)&1 for i,v in enumerate(selectors)}
-            successors=list(flow.successors)
-            for pc,s in enumerate(steps):
-                if s['kind']=='branch' and not (flow.uses[pc]&~frozen):
-                    target=pc+1 if condition(s,known) else s['false_target']
-                    successors[pc]=[target] if target<len(steps) else []
-            specialized=solve(successors,flow.uses,flow.kills)
-            for pc in positions:conditional[pc]['cases'][case]=mask_id(specialized[pc])
+            cases.append(dict(positions=positions,branches=[(pc,pc+1 if condition(s,known) else s['false_target']) for pc,s in relevant]))
+            case_slots.append((case,positions))
+    folder=BASE/'artifacts/chapter-explorer';folder.mkdir(parents=True,exist_ok=True)
+    spec=dict(successors=flow.successors,uses=[[i for i,v in enumerate(names) if flow.bits[v]&mask] for mask in flow.uses],
+              kills=[[i for i,v in enumerate(names) if flow.bits[v]&mask] for mask in flow.kills],words=(len(names)+63)//64,cases=cases)
+    raw=json.dumps(spec,separators=(',',':')).encode();key=hashlib.sha256(raw+(TOOL.parent/'src/bin/flow.rs').read_bytes()).hexdigest()
+    inp=folder/f'flow-{key}-input.json';out=folder/f'flow-{key}-output.json'
+    if not out.is_file():
+        inp.write_bytes(raw);native_binary()
+        subprocess.run([str(TARGET/'release/flow'),str(inp),str(out)],check=True,cwd=BASE)
+    for (case,positions),masks_for_case in zip(case_slots,json.loads(out.read_text()),strict=True):
+        for pc,hex_mask in zip(positions,masks_for_case,strict=True):conditional[pc]['cases'][case]=mask_id(int(hex_mask,16))
     data=dict(variables=names,live=[indices[m] for m in live],live_sets=live_sets,
               conditional_groups=groups,conditional_live=conditional)
     _FLOW_CACHE.clear();_FLOW_CACHE[name]=data
     return data
 
 
-def request_data(steps,fixtures):
-    data=flow_data(steps)
+def request_data(steps,fixtures,conditional=True,observe_from=0):
+    if conditional:
+        data=flow_data(steps,observe_from=observe_from)
+    else:
+        from chapter_flow import live_variables
+        bits,live=live_variables(steps)
+        names=sorted(bits,key=bits.get)
+        masks=sorted(set(live));indices={mask:i for i,mask in enumerate(masks)}
+        data=dict(variables=names,live=[indices[m] for m in live],
+                  live_sets=[[i for i,name in enumerate(names) if bits[name]&mask] for mask in masks])
     names=data['variables'].copy();variables={v:i for i,v in enumerate(names)}
     for f in fixtures:
         for v in f:
@@ -198,8 +217,10 @@ def native_binary():
     return TARGET/'release/clannad-chapter-explorer'
 
 
-def explore_native(steps,fixtures):
-    request=request_data(steps,fixtures)
+def explore_native(steps,fixtures,observe_from=0,seeds=None,conditional=None):
+    request=request_data(steps,fixtures,conditional=(seeds is None) if conditional is None else conditional,observe_from=observe_from)
+    if observe_from:request['observe_from']=observe_from
+    if seeds is not None:request['seeds']=seeds
     raw=json.dumps(request,ensure_ascii=False,separators=(',',':')).encode()
     folder=BASE/'artifacts/chapter-explorer';folder.mkdir(parents=True,exist_ok=True)
     name=hashlib.sha256(raw).hexdigest();input_path=folder/(name+'-input.json');output_path=folder/(name+'-output.json')

@@ -4,6 +4,8 @@ use super::{Action, Button, Frame, Rect, Signal, Ui, View, contains};
 use crate::{audio::AudioBus, settings::Settings};
 use winit::keyboard::{Key, NamedKey};
 
+pub(super) const SLIDER_END_INSET: f32 = 8.;
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum SliderTarget {
     FontColor(crate::fonts::FontTarget, crate::fonts::FontColor, usize),
@@ -94,8 +96,9 @@ impl Ui {
     pub(super) fn drag_slider(&mut self) {
         if let Some(slider) = self.panel.dragging {
             let (min, max, step) = Self::slider_range(slider.target);
-            let fraction =
-                ((self.cursor.0 - slider.rect[0] - 8.) / (slider.rect[2] - 16.)).clamp(0., 1.);
+            let fraction = ((self.cursor.0 - slider.rect[0] - SLIDER_END_INSET)
+                / (slider.rect[2] - 2. * SLIDER_END_INSET))
+                .clamp(0., 1.);
             let value = ((min + fraction * (max - min)) / step).round() * step;
             if (value - self.slider_value(slider.target)).abs() > 0.0001 {
                 self.change_setting(Self::slider_change(

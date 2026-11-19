@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 from compile_chapters import Compiler, BASE, condition, evaluate
+from april28 import build_chapter
 from export_timeline import build_timeline, choice_id, option_id, json_text, validate_timeline
 
 
@@ -42,15 +43,15 @@ class TimelineTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.compiler=Compiler()
-        cls.story,cls.score=cls.compiler.result()
+        cls.story,cls.score,cls.links=build_chapter(cls.compiler)
         cls.metadata=json.loads((BASE/'assets/story/timeline-scenes.json').read_text())
-        cls.timeline=build_timeline(cls.story,cls.score,cls.metadata,cls.compiler.timeline_message_links)
+        cls.timeline=build_timeline(cls.story,cls.score,cls.metadata,cls.links)
 
     def test_catalog_contains_only_navigation_points_and_all_choices(self):
         timeline=self.timeline
         self.assertEqual({n['kind'] for n in timeline['nodes']},{'scene','choice'})
-        self.assertEqual(sum(n['kind']=='choice' for n in timeline['nodes']),197)
-        self.assertEqual(sum(len(n.get('options',[])) for n in timeline['nodes']),435)
+        self.assertEqual(sum(n['kind']=='choice' for n in timeline['nodes']),220)
+        self.assertEqual(sum(len(n.get('options',[])) for n in timeline['nodes']),487)
         self.assertLess(len(json_text(timeline).encode()),len(timeline['nodes'])*800)
         for node in timeline['nodes']:
             self.assertNotIn('operations',node)
@@ -61,7 +62,7 @@ class TimelineTests(unittest.TestCase):
 
     def test_fuko_daily_skill_menus_keep_distinct_source_owners_with_shared_text_ids(self):
         menus=[s for s in self.score['steps'] if s['kind']=='choice' and any(o.get('level_variable') for o in s['options'])]
-        self.assertEqual({s['source']['file'] for s in menus},{f'seen100{n}.ss' for n in range(2,7)})
+        self.assertEqual({s['source']['file'] for s in menus},{f'seen100{n}.ss' for n in [2,3,4,5,6,8]})
         exported={n['id']:n for n in self.timeline['nodes'] if n['kind']=='choice'}
         messages={n['id']:n for n in self.story['nodes']}
         for menu in menus:
@@ -119,7 +120,7 @@ class TimelineTests(unittest.TestCase):
             if 'target' in step:step['target']+=1
             if 'false_target' in step:step['false_target']+=1
         score['steps'].insert(0,dict(kind='wait',duration_ms=17,interruptible=True,source=dict(file='seen0414.ss',line=1)))
-        changed=build_timeline(story,score,self.metadata,self.compiler.timeline_message_links)
+        changed=build_timeline(story,score,self.metadata,self.links)
         self.assertEqual(changed['nodes'],self.timeline['nodes'])
         self.assertEqual(changed['links'],self.timeline['links'])
         self.assertNotEqual(changed['inputs'],self.timeline['inputs'])

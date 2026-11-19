@@ -126,6 +126,7 @@ struct State {
     stack: Vec<usize>,
     day: u8,
     fixture: usize,
+    observing: bool,
 }
 fn combo(f: &mut [i32], action: &str, v: &HashMap<String, usize>) {
     let h = v.get("@智代コンボヒット数").copied();
@@ -162,6 +163,7 @@ struct ContextKey {
     music: u16,
     day: u8,
     pending: bool,
+    observing: bool,
 }
 
 fn varint(out: &mut Vec<u8>, mut n: u32) {
@@ -253,6 +255,7 @@ fn main() {
         .unwrap_or_else(|| vec![None; live.len()]);
     assert_eq!(conditional_live.len(), live.len());
     let fixtures = request["fixtures"].as_array().unwrap();
+    let observe_from = request["observe_from"].as_u64().unwrap_or(0) as usize;
     let mut resources = Names::default();
     let black = resources.id("KURO");
     let initial_music = resources.id("BGM26A");
@@ -375,16 +378,39 @@ fn main() {
             stack: vec![],
             day: 14,
             fixture,
+            observing: observe_from == 0,
         }];
+        if let Some(seed) = request["seeds"].as_array().map(|seeds| &seeds[fixture]) {
+            let state = &mut work[0];
+            for (name, value) in seed["flags"].as_object().unwrap() {
+                state.flags[variables[name]] = value.as_i64().unwrap() as i32;
+            }
+            state.pc = seed["pc"].as_u64().unwrap() as usize;
+            state.previous = messages.id(seed["previous"].as_str().unwrap());
+            state.selected = serde_json::from_value(seed["selected"].clone()).unwrap();
+            state.bg = resources.id(seed["bg"].as_str().unwrap());
+            state.prepared = seed["prepared"].as_str().map_or(0, |r| resources.id(r));
+            state.portraits = seed["portraits"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|r| resources.id(r.as_str().unwrap()))
+                .collect();
+            state.music = resources.id(seed["music"].as_str().unwrap());
+            state.stack = serde_json::from_value(seed["stack"].clone()).unwrap();
+            state.day = seed["day"].as_u64().unwrap() as u8;
+            state.observing = true;
+        }
         'work: while let Some(mut s) = work.pop() {
             for _ in 0..steps.len() * 2 {
                 if s.pc >= steps.len() {
                     completed += 1;
-                    if s.previous != 0 {
+                    if s.observing && s.previous != 0 {
                         terminals.insert(s.previous);
                     }
                     continue 'work;
                 }
+                s.observing |= s.pc >= observe_from;
                 if steps[s.pc].control() {
                     let mut live_id = live[s.pc];
                     if let Some((group, cases)) = &conditional_live[s.pc] {
@@ -430,16 +456,41 @@ fn main() {
                         id
                     };
                     let context_key = ContextKey {
-                        previous: s.previous,
-                        pending_owner: s.pending.map(|p| p.0).unwrap_or(0),
-                        pending_option: s.pending.map(|p| p.1).unwrap_or(0),
-                        portraits: intern_small(&mut portrait_states, &s.portraits),
+                        previous: if s.observing { s.previous } else { 0 },
+                        pending_owner: if s.observing {
+                            s.pending.map(|p| p.0).unwrap_or(0)
+                        } else {
+                            0
+                        },
+                        pending_option: if s.observing {
+                            s.pending.map(|p| p.1).unwrap_or(0)
+                        } else {
+                            0
+                        },
+                        portraits: if s.observing {
+                            intern_small(&mut portrait_states, &s.portraits)
+                        } else {
+                            0
+                        },
                         stack: intern_small(&mut stack_states, &s.stack),
-                        bg: s.bg.try_into().unwrap(),
-                        prepared: s.prepared.try_into().unwrap(),
-                        music: s.music.try_into().unwrap(),
-                        day: s.day,
-                        pending: s.pending.is_some(),
+                        bg: if s.observing {
+                            s.bg.try_into().unwrap()
+                        } else {
+                            0
+                        },
+                        prepared: if s.observing {
+                            s.prepared.try_into().unwrap()
+                        } else {
+                            0
+                        },
+                        music: if s.observing {
+                            s.music.try_into().unwrap()
+                        } else {
+                            0
+                        },
+                        day: if s.observing { s.day } else { 0 },
+                        pending: s.observing && s.pending.is_some(),
+                        observing: s.observing,
                     };
                     let next_context = u32::try_from(contexts.len()).unwrap();
                     let context = *contexts.entry(context_key).or_insert(next_context);
@@ -495,12 +546,14 @@ fn main() {
                     Instr::Botan(resource) => s.portraits = vec![*resource],
                     Instr::Combo(action) => combo(&mut s.flags, action, &variables),
                     Instr::Choice(var, ids) => {
-                        if let Some((owner, option)) = s.pending {
-                            menu_links.insert((owner, option, pc));
-                        } else {
-                            menu_entries.insert((s.previous, pc));
+                        if s.observing {
+                            if let Some((owner, option)) = s.pending {
+                                menu_links.insert((owner, option, pc));
+                            } else {
+                                menu_entries.insert((s.previous, pc));
+                            }
+                            choices_at.entry(s.previous).or_default().extend(ids);
                         }
-                        choices_at.entry(s.previous).or_default().extend(ids);
                         for chosen in (0..ids.len()).rev() {
                             let mut next = s.clone();
                             next.flags[*var] = chosen as i32;
@@ -512,6 +565,11 @@ fn main() {
                         continue 'work;
                     }
                     Instr::Message(id) => {
+                        if !s.observing {
+                            s.previous = *id;
+                            s.pending = None;
+                            continue;
+                        }
                         routes.entry(*id).or_insert_with(||json!({"initial_flags":fixtures[s.fixture],"choices":s.selected,"day":s.day}));
                         let first = *route_days.entry(*id).or_insert(s.day);
                         if first != s.day {

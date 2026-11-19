@@ -69,6 +69,8 @@ pub struct Story {
     pub start: String,
     pub preview: String,
     pub nodes: Vec<Node>,
+    #[serde(default)]
+    pub node_aliases: HashMap<String, String>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -201,6 +203,12 @@ impl Engine {
             }
             if !node.choices.is_empty() && node.next.is_some() {
                 bail!("选择节点不能同时指定自动后续：{}", node.id);
+            }
+        }
+        for (alias, target) in &story.node_aliases {
+            let target = *index.get(target).context("旧剧情别名的目标不存在")?;
+            if index.insert(alias.clone(), target).is_some() {
+                bail!("旧剧情别名重复");
             }
         }
         let current = *index.get(&story.start).context("找不到剧情起点")?;
@@ -341,7 +349,11 @@ impl Engine {
             }
         }
         self.current = current;
-        self.history = snapshot.history;
+        self.history = snapshot
+            .history
+            .into_iter()
+            .map(|id| self.story.nodes[self.index[&id]].id.clone())
+            .collect();
         Ok(())
     }
 
@@ -397,7 +409,7 @@ mod tests {
         assert!(["misae.10014620", "misae.10014760"].contains(&e.node().id.as_str()));
         assert_eq!(director.state.flags.get("@日付日"), Some(&25));
         assert_eq!(director.state.flags.get("@日付曜日"), Some(&5));
-        assert_eq!(e.story.nodes.len(), 37432);
+        assert_eq!(e.story.nodes.len(), 42033);
         assert!(count > 350);
     }
     #[test]

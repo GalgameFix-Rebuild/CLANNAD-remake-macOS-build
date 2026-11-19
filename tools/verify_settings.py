@@ -179,15 +179,19 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
         click(1000,460)
         tab(2)
         capture('05-sound')
-        drag(410,310,480,310)
+        drag(410,310,496,310)
         assert .6 < prefs()['audio']['volumes'][1] < .7
         audition=click(980,390)
         assert 'audio preview_music id=' in audition
         assert 'audio preview id=' in audition
         assert 'state=paused' in audition.split('audio bgm ',1)[1].splitlines()[0]
         capture('06-audition')
-        stopped=click(980,440)
+        stopped=click(980,390)
         assert 'audio preview=none' in stopped and 'audio preview_music=none' in stopped
+        click(921,485)
+        assert prefs()['audio']['mute_unfocused']
+        click(1058,485)
+        assert not prefs()['audio']['mute_unfocused']
         tab(3)
         capture('07-characters')
         click(680,502)

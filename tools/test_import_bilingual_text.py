@@ -11,7 +11,7 @@ class BilingualTextTests(unittest.TestCase):
         cls.score = json.loads((BASE / 'assets/direction/opening.json').read_text())
         cls.catalogue = build_catalogue(cls.story, cls.score)
 
-    def test_every_authored_message_and_choice_has_an_official_japanese_entry(self):
+    def test_every_message_and_choice_has_a_japanese_entry(self):
         self.assertEqual(set(self.catalogue['messages']), {n['id'] for n in self.story['nodes']})
         self.assertTrue(all(m['text'] for m in self.catalogue['messages'].values()))
         ids = {str(o['text_id']) for s in self.score['steps'] if s['kind'] == 'choice' for o in s['options']}

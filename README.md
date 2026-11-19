@@ -4,7 +4,7 @@
 
 当前开发主线是 **Linux 原生版**，重点验证 Wayland / X11、原声音频播放、窗口缩放、存档和桌面运行包。Windows 与 macOS 只保留平台适配和打包位置，最后接入。
 
-当前通用剧情及已接入的条件分支可游玩至4月27日；通用主线按原作从26日直达28日，27日覆盖风子、琴美、渚与芽衣路线，均停在28日入口之前。美佐枝线已补入原脚本明确标注的22—25日，停在长梦入口之前。首页“继续游戏”提供进度恢复、存档浏览和2,008个检查入口。范围、分支及演出适配见 [章节制作说明](docs/chapters-v5.md)。全量原作分析和后续设计见 [设计底稿入口](docs/design/README.md)。
+正式剧情可游玩至4月28日。第十五章「4月28日（周一）」已接入八条路线、幻想世界VII和琴美小提琴事件。首页“继续游戏”提供进度恢复、存档浏览和2,183个检查入口。范围、分支及演出适配见 [章节制作说明](docs/chapters-v5.md)。全量原作分析和后续设计见 [设计底稿入口](docs/design/README.md)。
 
 未来的[玩家剧情时间线](docs/timeline.md)使用精简的 `assets/story/timeline.json` 保存场景、选择和连接，供树状路线导航、分支探索和跳转重玩使用。章节编译时同步更新，玩家访问记录和界面在此基础上接入。
 
@@ -63,7 +63,7 @@ Linux 可通过 `--wayland` 或 `--x11` 显式选择窗口后端，例如 `./lau
 
 自动阅读、存读档和错误提示统一显示在对话框右上方，紧贴游戏画面右边缘。常规提示为32px高的浅色细长条，背景从左侧透明雾白渐变至右侧淡蓝，使用深蓝文字。提示在320ms内从右边缘完整滑入，停留后260ms滑出淡隐，整体约3秒；长提示最多三行，完整错误仍写入点击日志。提示不拦截操作，也不跟随场景震动。
 
-重制程序自行管理存档，未实现原引擎存档导入。此前重制版的十一种演出修订仍可迁移，已扩展日期的普通路线结束存档会续入各自的下一日；原作结局与当前范围边界保留结束状态。不同故事修订版使用各自的存档子目录，早期样片存档保留。当前章节采用原转场时间，接入春原拖拽GAN、延时表情、幻想世界I至VI标题及原TCC调色数据；wipe 101、quake 013、泛黄回忆、人物旋转、飞行、弹跳、连击、窗口形态和光效以确定性的原生效果适配；音频设备端时序、原生fade/duck曲线和范围外章节仍需后续工作。
+重制程序自行管理存档，未实现原引擎存档导入。重制版可迁移十二种旧演出修订，已扩展日期的普通路线结束存档会续入各自的下一日；原作结局与当前范围边界保留结束状态。不同故事修订版使用各自的存档子目录，早期样片存档保留。当前章节采用原转场时间，接入春原拖拽GAN、延时表情、幻想世界I至VI标题及原TCC调色数据；wipe 101、quake 013、泛黄回忆、人物旋转、飞行、弹跳、连击、窗口形态和光效以确定性的原生效果适配；音频设备端时序、原生fade/duck曲线和范围外章节仍需后续工作。
 
 ## 构建
 
@@ -73,7 +73,7 @@ Linux 的日常开发构建用 `bash tools/build.sh build --locked`。通常需�
 
 Windows / macOS：`cargo build --release --locked`。
 
-日常章节采用增量复查，旧章节复用既有记录，仅检查新增内容及受影响接口。4月27日的定向命令为 `python3 -m unittest discover -s tools -p 'test_april27_chapters.py'`、`bash tools/build.sh test --locked --lib april27` 和 `bash tools/build.sh test --locked --bin clannad-remake april27`。全套回归仅在明确要求时执行。`python3 tools/verify_chapters.py` 支持用 `--groups 15` 及 `--groups 6 --start-at 327` 限定本章剧情和新增美术，使用独立Xvfb窗口和临时存档，检查选项存读档并保存截图。全部分页共有2,008个入口。`./launch.sh --smoke-test` 验证真实GPU、音频、开场和菜单。
+日常章节采用增量复查，复用旧章节的记录和编译缓存。4月28日用 `python3 -m unittest discover -s tools -p 'test_april28_chapters.py'` 检查续接和时间线，用 `bash tools/build.sh test --locked --lib april28` 检查新增消息路径、演出及旧存档续接。`python3 tools/verify_chapters.py --groups 16 --skip-smoke` 通过 `./launch.sh` 启动开发版，在独立Xvfb窗口和临时存档中验证日期过场、检查入口、选择、回退和存读档。
 
 需要准备发行包时，先运行 `bash tools/build.sh build --release --locked`，再运行 `python tools/package.py --profile release`。使用 `python3 tools/verify_chapters.py --release` 可指定发行版进行原生复查。
 

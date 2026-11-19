@@ -25,6 +25,8 @@ pub struct StageEffects {
     pub diagonal_beam: Option<(u64, u64, i32)>,
     pub transfer_student: Option<TransferStudent>,
     pub continuous_shake: Option<(u64, u32, u64)>,
+    pub continuous_shake_y: i32,
+    pub continuous_shake_stop: Option<(u64, u64)>,
     pub preserve_scene_voice: bool,
     pub voice_scene_policy_stack: Vec<bool>,
 }

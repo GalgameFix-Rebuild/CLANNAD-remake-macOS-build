@@ -88,7 +88,7 @@ pub enum Action {
     CancelReset,
     ConfirmReset,
     Slider(settings_input::SliderTarget),
-    AudioPreview(usize),
+    AudioPreview(crate::audio::PreviewMix),
     ReplayPreview,
     Skip,
     Scroll(i32),
@@ -410,6 +410,15 @@ impl Ui {
     pub fn load(&mut self, slot: usize) {
         let restored = (|| -> anyhow::Result<_> {
             let mut saved = persistence::read_snapshot(&self.slot(slot))?;
+            if let Some(node) = self.engine.node_by_id(&saved.node_id) {
+                saved.node_id = node.id.clone();
+            }
+            for id in &mut saved.history {
+                if let Some(node) = self.engine.node_by_id(id) {
+                    *id = node.id.clone();
+                }
+            }
+
             if let Some(direction) = saved.direction.take() {
                 saved.direction = Some(self.director.upgrade_snapshot(direction)?);
             }
@@ -652,6 +661,7 @@ impl Ui {
                     view
                 };
                 self.finish_slider();
+                self.settings_design.select_tab(self.settings_tab);
                 self.settings_design.tick(0, false);
                 self.panel.focus = None;
                 self.audio.stop_preview();
@@ -795,14 +805,16 @@ impl Ui {
             }
             Action::Ignore => {}
             Action::SettingsTab(tab) => {
+                let tab = tab.min(5);
                 self.finish_slider();
                 if self.panel.focus.is_some() {
-                    self.panel.focus = Some(Self::settings_tab_rect(tab.min(5)));
+                    self.panel.focus = Some(Self::settings_tab_rect(tab));
                 }
-                if self.settings_tab != tab.min(5) {
+                if self.settings_tab != tab {
                     self.settings_design.page.begin();
+                    self.settings_design.select_tab(tab);
                 }
-                self.settings_tab = tab.min(5);
+                self.settings_tab = tab;
                 self.font_dropdown = None;
                 self.font_color_picker = None;
                 self.settings_preview_started = Instant::now();
@@ -856,7 +868,7 @@ impl Ui {
             Action::ReplayPreview => self.settings_preview_started = Instant::now(),
             Action::AudioPreview(mode) => {
                 if self.audio.available() {
-                    self.audio.preview_mix(mode);
+                    self.audio.toggle_preview_mix(mode);
                 } else {
                     self.notify("音频设备不可用，请检查系统声音输出");
                 }
@@ -945,6 +957,7 @@ impl Ui {
         }
         self.settings_design
             .tick(delta, !self.settings.no_window_animation);
+        self.tick_settings_hover(delta);
         self.tick_font_color_hover(delta);
         self.audio.update_mix(delta);
         if self.view == View::Play && !closing {
@@ -1662,12 +1675,24 @@ impl Ui {
         {
             let phase = self.director.now_ms.saturating_sub(started) as f32 / period.max(1) as f32
                 * std::f32::consts::TAU;
-            let offset = phase.sin() * amplitude as f32;
+            let fade = self.director.state.effects.continuous_shake_stop.map_or(
+                1.,
+                |(start, duration)| {
+                    1. - (self.director.now_ms.saturating_sub(start) as f32
+                        / duration.max(1) as f32)
+                        .min(1.)
+                },
+            );
+            let offset = phase.sin() * amplitude as f32 * fade;
+            let offset_y =
+                phase.sin() * self.director.state.effects.continuous_shake_y as f32 * fade;
             for q in &mut f.quads {
                 q.rect[0] += offset;
+                q.rect[1] += offset_y;
             }
             for text in &mut f.text {
                 text.rect[0] += offset;
+                text.rect[1] += offset_y;
             }
         }
         self.draw_settings_overlay(&mut f);

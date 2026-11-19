@@ -14,16 +14,21 @@ from capture_opening import own_window
 
 BASE=Path(__file__).resolve().parents[1]
 OUT=BASE/'artifacts/april16-18/native'
+GROUP_ORDER=[*range(5), *range(7,17), 5, 6]
 
 def main():
     global OUT
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--groups',type=int,nargs='+',choices=range(16),default=list(range(16)))
+    parser.add_argument('--groups',type=int,nargs='*',choices=range(len(GROUP_ORDER)),default=list(range(len(GROUP_ORDER))),
+                        help='Check the selected groups. Pass no values to check only supplied saves.')
     parser.add_argument('--out',type=Path,default=OUT,help='New evidence directory for a focused check.')
     parser.add_argument('--max-per-group',type=int,help='Check only the first N entries in each selected group.')
     parser.add_argument('--start-at',type=int,default=0,help='Start at this zero-based entry within each group, retaining page positions.')
     parser.add_argument('--nodes',nargs='+',help='Check only these message IDs, retaining their actual hub page positions.')
     parser.add_argument('--saved-scene',type=Path,action='append',default=[],help='Also load and capture a snapshot reached through a tested choice path.')
+    parser.add_argument('--resume-save',nargs=2,metavar=('SAVE','NODE'),action='append',default=[],
+                        help='Load an old boundary save, wait for NODE, and roll back to the saved line.')
+    parser.add_argument('--skip-smoke',action='store_true',help='Omit the separate opening smoke test for an incremental review.')
     parser.add_argument('--release',action='store_true',help='Check the release executable explicitly.')
     args=parser.parse_args()
     if args.max_per_group is not None and args.max_per_group<1:parser.error('--max-per-group must be positive')
@@ -33,7 +38,18 @@ def main():
     launch=[str(BASE/'launch.sh')]
     if args.release:launch.append('--release')
     launch.append('--x11')
-    display=next(':'+str(i) for i in range(94,120) if not Path('/tmp/.X11-unix/X'+str(i)).exists())
+    # Hold a process lock before Xvfb starts, so parallel focused runs
+    # cannot select and later terminate each other's display server.
+    import fcntl
+    display_lock=None
+    for number in range(94,120):
+        candidate=open(f'/tmp/clannad-chapter-display-{number}.lock','a+')
+        try:fcntl.flock(candidate,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:candidate.close();continue
+        if Path(f'/tmp/.X11-unix/X{number}').exists():candidate.close();continue
+        display_lock=candidate;display=':'+str(number);break
+    assert display_lock is not None,'No isolated X11 display available'
+
     env=dict(os.environ,DISPLAY=display)
     os.environ['DISPLAY']=display
     xvfb=app=None;connection=None;sink_module=None
@@ -105,7 +121,8 @@ def main():
                 # Input diagnostics precede presentation; allow the native frame
                 # to finish uploading a newly restored scene before capturing it.
                 time.sleep(.35)
-                subprocess.run(['import','-window',window,'-define','png:compression-level=1',str(target)],check=True,env=env,timeout=15)
+                from x11_capture import capture_window
+                capture_window(display,int(window,16),target)
             click();click(960,384);time.sleep(1.2)
             assert 'view=Continue->Continue' in click(button=8)
             capture('continue-first-chapter')
@@ -118,8 +135,8 @@ def main():
                 group_entries=list(enumerate(group_entries))[args.start_at:]
                 if args.nodes:group_entries=[(i,e) for i,e in group_entries if e['node_id'] in args.nodes]
                 if args.max_per_group is not None:group_entries=group_entries[:args.max_per_group]
-                position=[0,1,2,3,4,7,8,9,10,11,12,13,14,15,5,6].index(group)
-                click(172+133*(position%8),254+44*(position//8))
+                position=GROUP_ORDER.index(group)
+                click(165+119*(position%9),254+44*(position//9))
                 time.sleep(.35) # Let the selected tab and its thumbnails reach the captured frame.
                 page=0
                 for ordinal,(index,entry) in enumerate(group_entries):
@@ -181,17 +198,31 @@ def main():
                         capture(shot+'-art')
                         record['hidden_dialogue']=shot+'-art.png'
                         key(0x0068)
+                    # Check the lower option first, then restore and pick the upper one.
                     choice_targets={
                         'chapter1.02520':('chapter1.02610','chapter1.02900'),
                         'chapter14.nagisa.18063710':('chapter14.nagisa.18064110','chapter14.nagisa.18063760'),
+                        'chapter15.69880':('chapter15.71120','chapter15.69930'),
                     }.get(entry['node_id'])
-                    if choice_targets:
+                    if choice_targets and not entry.get('calendar'):
                         click();assert 'choice_count=2' in click(button=8)
+                        if group == 16:
+                            capture('group-16/choice')
                         key(0xffc2) # F5, explicit save at choice.
                         click(600,502);assert choice_targets[0] in click(button=8)
                         key(0xffc6) # F9, exact choice restored.
                         assert 'choice_count=2' in click(button=8)
                         click(600,454);assert choice_targets[1] in click(button=8)
+                        if group == 16:
+                            key(0xffc2) # Save a branch together with its rollback history.
+                            key(0xff08) # Backspace returns to the line before the choice.
+                            assert f'->"{entry["node_id"]}"' in click(button=8)
+                            key(0xffc6)
+                            assert choice_targets[1] in click(button=8)
+                            key(0xff08)
+                            assert f'->"{entry["node_id"]}"' in click(button=8)
+                            click();assert 'choice_count=2' in click(button=8)
+                            key(0xffc2)
                         choices_verified=True
                         quick_choice_owner=entry['node_id']
                     key(0xff1b)
@@ -227,12 +258,15 @@ def main():
                 saved=json.loads(quick[0].read_text())
                 assert saved['node_id']==quick_choice_owner and saved['review'], 'Review autosave replaced explicit save'
             assert path.read_text().count('[CLICK #')==seq
-            for fixture in args.saved_scene:
+            def load_fixture(fixture):
                 saved=json.loads(fixture.read_text())
                 target=Path(saves)/'clannad-remake/saves'/saved['story_id']/'slot-0.json'
                 target.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(fixture,target)
                 key(0xffc6)
+                return saved
+            for fixture in args.saved_scene:
+                saved=load_fixture(fixture)
                 time.sleep(1.5)
                 result=click(button=8)
                 assert f'->"{saved["node_id"]}"' in result,result
@@ -245,10 +279,39 @@ def main():
                 key(0x0068);time.sleep(.25);capture(shot+'-art');key(0x0068)
                 evidence.append(dict(entry=dict(node_id=saved['node_id'],resource=resource,fixture=str(fixture)),diagnostics=result,reading=shot+'.png',hidden_dialogue=shot+'-art.png'))
                 print(f'SAVED_SCENE_OK {fixture.stem} resource={resource}',flush=True)
+            for fixture, node in args.resume_save:
+                fixture=Path(fixture)
+                saved=load_fixture(fixture)
+                if node=='fantasy.01004420' and not (OUT/'fantasy-title-vii.png').is_file():
+                    deadline=time.monotonic()+10
+                    while True:
+                        intro=click(button=8)
+                        fantasy_line=next((line for line in intro.splitlines() if 'fantasy=Some(FantasyTitle { number: 7' in line),'')
+                        if 'text_started_ms: Some' in fantasy_line:
+                            time.sleep(.7);capture('fantasy-title-vii');break
+                        assert time.monotonic()<deadline,intro
+                        time.sleep(.05)
+                deadline=time.monotonic()+12
+                while True:
+                    result=click(button=8)
+                    if f'->"{node}"' in result:break
+                    assert time.monotonic()<deadline, result
+                    time.sleep(.2)
+                assert 'view=Play->Play' in result,result
+                shot='resumed-saves/'+fixture.stem
+                capture(shot)
+                key(0xff08)
+                rollback=click(button=8)
+                assert f'->"{saved["node_id"]}"' in rollback,rollback
+                evidence.append(dict(entry=dict(node_id=node,fixture=str(fixture)),diagnostics=result,
+                                     rollback=rollback,reading=shot+'.png'))
+                (OUT/'checkpoints.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n')
+                print(f'RESUME_SAVE_OK {fixture.stem} -> {node}',flush=True)
             app.terminate();app.wait(timeout=5)
-            with (OUT/'smoke.log').open('w') as log:
-                result=subprocess.run([*launch,'--smoke-test'],cwd=BASE,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=60)
-            assert result.returncode==0,(OUT/'smoke.log').read_text()[-3000:]
+            if not args.skip_smoke:
+                with (OUT/'smoke.log').open('w') as log:
+                    result=subprocess.run([*launch,'--smoke-test'],cwd=BASE,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=60)
+                assert result.returncode==0,(OUT/'smoke.log').read_text()[-3000:]
             (OUT/'checkpoints.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n')
             checked=len(evidence)
             print(f'CHAPTERS_NATIVE_OK checkpoints={checked} groups={args.groups} choices_save_restore={choices_verified} review_progress_isolated=true date_flags_and_ambience=true',flush=True)
@@ -260,5 +323,6 @@ def main():
                 except subprocess.TimeoutExpired:app.kill();app.wait()
             if xvfb:xvfb.terminate();xvfb.wait(timeout=5)
             if sink_module:subprocess.run(['pactl','unload-module',sink_module],check=True)
+            display_lock.close()
 
 if __name__=='__main__':main()
