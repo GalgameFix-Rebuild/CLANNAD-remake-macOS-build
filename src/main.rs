@@ -298,6 +298,7 @@ impl ApplicationHandler for App {
                 self.ui.update();
                 let frame = self.ui.frame();
                 if let Some(renderer) = &mut self.renderer {
+                    renderer.window.set_cursor_visible(self.ui.cursor_visible());
                     if let Err(error) = renderer.draw(&frame) {
                         self.error = Some(format!("{error:#}"));
                         events.exit();

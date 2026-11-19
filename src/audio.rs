@@ -312,7 +312,7 @@ impl Audio {
         };
         match loaded {
             Ok(mut source) => {
-                source.set_looping(theme != "BGM33");
+                source.set_looping(!["BGM33", "OP00"].contains(&theme));
                 self.decoded_music = Some((theme, source.clone()));
                 if let Err(error) = source.try_seek(std::time::Duration::from_millis(elapsed_ms)) {
                     eprintln!("Music restore seek failed: {error}");

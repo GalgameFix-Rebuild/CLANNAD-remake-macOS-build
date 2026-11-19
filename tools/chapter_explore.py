@@ -6,6 +6,7 @@ import struct
 from pathlib import Path
 import subprocess
 from chapter_flow import ConditionalLiveness, solve
+from chapter_dates import parse_label, parse_id
 
 BASE=Path(__file__).resolve().parents[1]
 TOOL=BASE/'tools/chapter-explorer/Cargo.toml'
@@ -90,8 +91,8 @@ def explore_python(steps,fixtures,conditional=False):
                     if not condition(step,flags):pc=step['false_target']
                 elif k=='goto':pc=step['target']
                 elif k=='assign':flags[step['variable']]=evaluate(step['value'],flags)
-                elif k=='chapter':day=int(re.search(r'4月(\d+)日',step['date'])[1])
-                elif k=='calendar_start':day=int(step['id'][-2:])
+                elif k=='chapter':day=parse_label(step['date'])
+                elif k=='calendar_start':day=parse_id(step['id'])
                 elif k=='combo':apply_combo(flags,step['action'])
                 elif k=='call' and 'target' in step:stack.append(pc);pc=step['target']
                 elif k=='return' and stack:pc=stack.pop()

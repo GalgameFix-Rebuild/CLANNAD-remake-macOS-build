@@ -10,11 +10,12 @@ import shutil
 import subprocess
 import tempfile
 import time
+from chapter_dates import label as date_label
 from capture_opening import own_window
 
 BASE=Path(__file__).resolve().parents[1]
 OUT=BASE/'artifacts/april16-18/native'
-GROUP_ORDER=[*range(5), *range(7,19), 5, 6]
+GROUP_ORDER=[*range(5), *range(7,21), 5, 6]
 
 def main():
     global OUT
@@ -143,7 +144,7 @@ def main():
                 if args.nodes:group_entries=[(i,e) for i,e in group_entries if e['node_id'] in args.nodes]
                 if args.max_per_group is not None:group_entries=group_entries[:args.max_per_group]
                 position=GROUP_ORDER.index(group)
-                click(160+107*(position%10),254+44*(position//10))
+                click(155+97*(position%11),254+44*(position//11))
                 time.sleep(.35) # Let the selected tab and its thumbnails reach the captured frame.
                 page=0
                 for ordinal,(index,entry) in enumerate(group_entries):
@@ -176,7 +177,7 @@ def main():
                     assert 'review_mode=true' in result
                     day=14+group if group<=4 else 12+group if group>=7 else None
                     if day is not None and not entry.get('calendar'):
-                        assert f'chapter=4月{day}日 ' in result,(entry,result)
+                        assert f'chapter={date_label(day)} ' in result,(entry,result)
                     assert 'dynamic:chapter_asset' not in result
                     if entry.get('resource'):
                         # Sprites and full-scene CGs use different diagnostic layouts.
@@ -220,17 +221,19 @@ def main():
                         'chapter15.69880':('chapter15.71120','chapter15.69930'),
                         'chapter16.kotomi.03049010':('chapter16.kotomi.03049150','chapter16.kotomi.03049060'),
                         'chapter17.fuko.04061470':('chapter17.fuko.04061740','chapter17.fuko.04061520'),
+                        'chapter18.ryou.02055690':('chapter18.ryou.02055810','chapter18.ryou.02055740'),
+                        'chapter17.yukine.08037170':('chapter17.yukine.08037370','chapter17.yukine.08037220'),
                     }.get(entry['node_id'])
                     if choice_targets and not entry.get('calendar'):
                         click();assert 'choice_count=2' in click(button=8)
-                        if group in [16, 17, 18]:
+                        if group in [16, 17, 18, 19, 20]:
                             capture(f'group-{group}/choice')
                         key(0xffc2) # F5, explicit save at choice.
                         click(600,502);wait_for_node(choice_targets[0])
                         key(0xffc6) # F9, exact choice restored.
                         assert 'choice_count=2' in click(button=8)
                         click(600,454);wait_for_node(choice_targets[1])
-                        if group in [16, 17, 18]:
+                        if group in [16, 17, 18, 19, 20]:
                             key(0xffc2) # Save a branch together with its rollback history.
                             key(0xff08) # Backspace returns to the line before the choice.
                             assert f'->"{entry["node_id"]}"' in click(button=8)
@@ -306,7 +309,43 @@ def main():
                 shot='saved-scenes/'+fixture.stem
                 capture(shot)
                 key(0x0068);time.sleep(.25);capture(shot+'-art');key(0x0068)
-                evidence.append(dict(entry=dict(node_id=saved['node_id'],resource=resource,fixture=str(fixture)),diagnostics=result,reading=shot+'.png',hidden_dialogue=shot+'-art.png'))
+                record=dict(entry=dict(node_id=saved['node_id'],resource=resource,fixture=str(fixture)),diagnostics=result,reading=shot+'.png',hidden_dialogue=shot+'-art.png')
+                evidence.append(record)
+                effects=saved['direction']['state']['effects']
+                if effects.get('movie'):
+                    assert 'render overlay resource=OP00 frame=' in result,result
+                    assert 'audio bgm id=OP00 ' in result and 'state=playing' in result,result
+                    advanced=click()
+                    if fixture.stem=='op-first-view':
+                        assert 'blocked_wait' in advanced and 'render overlay resource=OP00 frame=' in advanced,advanced
+                    elif fixture.stem=='op-rewatch':
+                        advanced=wait_for_node('fantasy.01005160')
+                        assert 'movie=None' in advanced and 'cursor_hidden=false' in advanced,advanced
+                        capture(shot+'-returned')
+                    record['advance']=advanced
+                if effects.get('route_credits') is not None:
+                    assert all(f'resource=SR_NAME3_{i} ' in result for i in range(3)),result
+                    advanced=click()
+                    if fixture.stem in ['mei-credits','mei-credits-intro']:assert 'blocked_wait' in advanced and 'route_credits=Some(' in advanced,advanced
+                    elif fixture.stem=='mei-credits-rewatch':
+                        assert 'route_credits=None' in advanced,advanced
+                        deadline=time.monotonic()+4
+                        while 'light_gain=Some(' not in advanced:
+                            assert time.monotonic()<deadline,advanced
+                            time.sleep(.05)
+                            advanced=click(button=8)
+                        capture(shot+'-skipped')
+                    record['advance']=advanced
+                if effects.get('light_gain') is not None:
+                    assert 'resource=SHGET00 ' in result,result
+                    deadline=time.monotonic()+4
+                    while True:
+                        audio=click(button=8)
+                        if 'audio pcm0 id=HGET ' in audio and 'state=playing' in audio:break
+                        assert time.monotonic()<deadline,audio
+                        time.sleep(.05)
+                    record['light_sound']=audio
+                    capture(shot+'-orb')
                 print(f'SAVED_SCENE_OK {fixture.stem} resource={resource}',flush=True)
             for fixture, node in args.resume_save:
                 fixture=Path(fixture)
@@ -353,5 +392,6 @@ def main():
             if xvfb:xvfb.terminate();xvfb.wait(timeout=5)
             if sink_module:subprocess.run(['pactl','unload-module',sink_module],check=True)
             display_lock.close()
+            (OUT/'cleanup.json').write_text(json.dumps(dict(app_returncode=app.returncode if app else None,xvfb_returncode=xvfb.returncode if xvfb else None,isolated_resources_closed=True))+'\n')
 
 if __name__=='__main__':main()

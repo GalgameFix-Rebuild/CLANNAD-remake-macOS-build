@@ -12,6 +12,7 @@ import hashlib
 import json
 from collections import defaultdict
 from pathlib import Path
+from chapter_dates import date_id
 
 BASE = Path(__file__).resolve().parents[1]
 TIMELINE_PATH = Path('assets/story/timeline.json')
@@ -60,11 +61,11 @@ def message_dates(score):
     """Dates observed by the compiler, independent of shared script names."""
     message_days = defaultdict(set)
     for message, route in score.get('review_routes', {}).items():
-        if 'day' in route:message_days[message].add(f"04{route['day']:02d}")
+        if 'day' in route:message_days[message].add(date_id(route['day']))
     for key, route in score.get('dated_review_routes', {}).items():
         day, message = key.split(':', 1)
         assert int(day) == route['day'], f'Inconsistent dated route: {key}'
-        message_days[message].add(f'04{int(day):02d}')
+        message_days[message].add(date_id(int(day)))
     return message_days
 
 

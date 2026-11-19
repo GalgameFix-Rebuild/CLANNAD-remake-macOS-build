@@ -530,6 +530,39 @@
       "start_frame": 0,
       "end_frame": 5894502,
       "loop_frame": 3012019
+    },
+    {
+      "theme": "OP00",
+      "resource": "OP00",
+      "asset": "assets/audio/OP00.ogg",
+      "asset_sha256": "7f97710e5d30c781125f5e84269bbdf5c7dc8e4f96e92a66af78b4f156a831f2",
+      "source": {
+        "path": "/home/lrxin/Downloads/CLANNAD/【官方中文】CLANNAD/mov/OP00_HIGH.wmv",
+        "role": "original movie soundtrack"
+      },
+      "sample_rate": 48000,
+      "channels": 2,
+      "frame_count": 7313408,
+      "start_frame": 0,
+      "end_frame": 7313408,
+      "loop_frame": 0
+    },
+    {
+      "theme": "BGM25B",
+      "resource": "BGM25B",
+      "asset": "assets/audio/BGM25B.ogg",
+      "asset_sha256": "4ab9a2e3a3c0e806fa80716d4b9ea3edabf35580e5cc4ff4a3cd103ceb7ce981",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1312,
+        "text": "#BGM.039 = \"BGM25B\" , \"BGM25B\" , 00000000 , 99999999 , 00125593"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 3510474,
+      "start_frame": 0,
+      "end_frame": 3510474,
+      "loop_frame": 125593
     }
   ]
 }

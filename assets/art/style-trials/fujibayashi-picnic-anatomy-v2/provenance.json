@@ -1,0 +1,243 @@
+{
+  "status": "integrated_for_review",
+  "generator": "built-in image_gen",
+  "request": "Major character-art improvement of all five FGKY04 picnic CGs",
+  "before": "before-provenance.json",
+  "scope": [
+    "FGKY04A",
+    "FGKY04B",
+    "FGKY04C",
+    "FGKY04E",
+    "FGKY04F"
+  ],
+  "assets": [
+    {
+      "resource": "FGKY04A",
+      "output": "assets/art/april30/FGKY04A.png",
+      "reference": "reference/original/images/FGKY04A/FGKY04A.png",
+      "references": [
+        "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/FGKY04E.png",
+        "reference/original/images/FGKY04A/FGKY04A.png"
+      ],
+      "reference_inputs": [
+        {
+          "path": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/FGKY04E.png",
+          "role": "new E anatomy/style master and exact edit target; keep body, background and props",
+          "sha256": "eb9aa26269da31c777a079c25944b78d4622d622d3de2b7978d3e05c51dd0079"
+        },
+        {
+          "path": "reference/original/images/FGKY04A/FGKY04A.png",
+          "role": "original variant: eye gaze and mouth acting only; do not transfer legacy proportions",
+          "sha256": "0d46612f5137aaac751a3644949dbe64585e7a506b031da5f9216dd24bc5968d"
+        }
+      ],
+      "alpha": false,
+      "variant": "Kyou at LEFT: keep purple eyes OPEN looking at the viewer; relax her brows and replace the closed downturned mouth with a gentle small CLOSED smile. Ryou at RIGHT: keep BLUE eyes OPEN and lift ONLY her gaze toward the viewer, without changing her head angle, neck or face construction. Give her a small gentle CLOSED smile, soften her blush slightly, and REMOVE the small sweat bead (original variant A has no sweat bead).",
+      "prompt": "Use case: identity-preserve / expression variant edit. Produce the single complete event CG FGKY04A.\nIMAGE 1 is the finished newly repainted anatomy/style master AND the edit target. Keep its exact new character designs, natural anime face proportions, heads, noses, jaws, hair-lock construction, bodies, shoulders, hands, uniforms, seated poses, picnic objects, background, lighting, camera, framing and 16:9 canvas. IMAGE 2 is the original FGKY04A variant and is used ONLY to decode the two facial expressions and eye-gaze directions; do NOT transfer its outdated giant eyes, face shapes, glossy hair, anatomy, body rendering or crop.\nMake only these facial-acting changes on IMAGE 1: Kyou at LEFT: keep purple eyes OPEN looking at the viewer; relax her brows and replace the closed downturned mouth with a gentle small CLOSED smile. Ryou at RIGHT: keep BLUE eyes OPEN and lift ONLY her gaze toward the viewer, without changing her head angle, neck or face construction. Give her a small gentle CLOSED smile, soften her blush slightly, and REMOVE the small sweat bead (original variant A has no sweat bead).\nPreserve Kyou's long violet hair and purple eyes and Ryou's short violet bob and BLUE eyes. Their eye spacing, skulls and facial planes must remain the natural modern anime construction of IMAGE 1, not the original's doll-like proportions. Keep the five fingers of Kyou's lap-resting hand unchanged. Ryou's hands remain out of view; no hand at her chest or collar. Cream school uniforms, burgundy collar stripes and matte fabric remain unchanged.\nBackground and props are locked to IMAGE 1: same courtyard paving, stone planter, greenery, yellow checkered cloth, pink/silver thermos, bento food and coherent dappled daylight. No shifting background, new decorations, new people, text, logo or collage. This is a tightly matched animation/visual-novel expression set; change faces only and retain the exact image dimensions. Return one opaque 16:9 full-scene PNG.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d3fd6e6a-2a62-4d78-bd86-9c9e03c0d0da.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "4b5d3509356cc50e47394bf8986b6de4cd979ef66cbd17bef072b020935c5fef",
+      "character": "Kyou Fujibayashi and Ryou Fujibayashi",
+      "art_revision": "fujibayashi-picnic-anatomy-v2",
+      "previous_revision": {
+        "path": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/before/FGKY04A.png",
+        "sha256": "aca73f5afc4c44cc92c15b4057cf4748ddea1d886f70c73a3a586cee1efe8a0b"
+      },
+      "style": "Rebuilt natural anime skulls, moderate eyes, facial planes, neck/shoulder connections and seated anatomy; layered restrained hair, matte cloth, unified full-scene variants."
+    },
+    {
+      "resource": "FGKY04B",
+      "output": "assets/art/april30/FGKY04B.png",
+      "reference": "reference/original/images/FGKY04B/FGKY04B.png",
+      "references": [
+        "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/FGKY04E.png",
+        "reference/original/images/FGKY04B/FGKY04B.png"
+      ],
+      "reference_inputs": [
+        {
+          "path": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/FGKY04E.png",
+          "role": "new E anatomy/style master and exact edit target; keep body, background and props",
+          "sha256": "eb9aa26269da31c777a079c25944b78d4622d622d3de2b7978d3e05c51dd0079"
+        },
+        {
+          "path": "reference/original/images/FGKY04B/FGKY04B.png",
+          "role": "original variant: eye gaze and mouth acting only; do not transfer legacy proportions",
+          "sha256": "81da9ea4b070740a3e56cee82ea3b8fb30fb5f2060a4452b757e6cc0b7f1da5a"
+        }
+      ],
+      "alpha": false,
+      "variant": "Kyou at LEFT: keep purple eyes OPEN toward the viewer; relax her brows and use a gentle small CLOSED smile. Ryou at RIGHT: keep the base image's BLUE eyes lowered toward the lunch, shy blush and one small sweat bead. Change only her speaking mouth to a small CLOSED shy mouth.",
+      "prompt": "Use case: identity-preserve / expression variant edit. Produce the single complete event CG FGKY04B.\nIMAGE 1 is the finished newly repainted anatomy/style master AND the edit target. Keep its exact new character designs, natural anime face proportions, heads, noses, jaws, hair-lock construction, bodies, shoulders, hands, uniforms, seated poses, picnic objects, background, lighting, camera, framing and 16:9 canvas. IMAGE 2 is the original FGKY04B variant and is used ONLY to decode the two facial expressions and eye-gaze directions; do NOT transfer its outdated giant eyes, face shapes, glossy hair, anatomy, body rendering or crop.\nMake only these facial-acting changes on IMAGE 1: Kyou at LEFT: keep purple eyes OPEN toward the viewer; relax her brows and use a gentle small CLOSED smile. Ryou at RIGHT: keep the base image's BLUE eyes lowered toward the lunch, shy blush and one small sweat bead. Change only her speaking mouth to a small CLOSED shy mouth.\nPreserve Kyou's long violet hair and purple eyes and Ryou's short violet bob and BLUE eyes. Their eye spacing, skulls and facial planes must remain the natural modern anime construction of IMAGE 1, not the original's doll-like proportions. Keep the five fingers of Kyou's lap-resting hand unchanged. Ryou's hands remain out of view; no hand at her chest or collar. Cream school uniforms, burgundy collar stripes and matte fabric remain unchanged.\nBackground and props are locked to IMAGE 1: same courtyard paving, stone planter, greenery, yellow checkered cloth, pink/silver thermos, bento food and coherent dappled daylight. No shifting background, new decorations, new people, text, logo or collage. This is a tightly matched animation/visual-novel expression set; change faces only and retain the exact image dimensions. Return one opaque 16:9 full-scene PNG.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-1cd53558-e028-473b-831d-875779603027.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "24205a2a27843074ae710e33abc47cd503400e347ba8c3d0f3c7fcc76c0339bb",
+      "character": "Kyou Fujibayashi and Ryou Fujibayashi",
+      "art_revision": "fujibayashi-picnic-anatomy-v2",
+      "previous_revision": {
+        "path": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/before/FGKY04B.png",
+        "sha256": "dbb1abda5002d19ce2329b4e71178c6fdce09993875005714f942155c1f6498d"
+      },
+      "style": "Rebuilt natural anime skulls, moderate eyes, facial planes, neck/shoulder connections and seated anatomy; layered restrained hair, matte cloth, unified full-scene variants."
+    },
+    {
+      "resource": "FGKY04C",
+      "output": "assets/art/april30/FGKY04C.png",
+      "reference": "reference/original/images/FGKY04C/FGKY04C.png",
+      "references": [
+        "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/FGKY04E.png",
+        "reference/original/images/FGKY04C/FGKY04C.png"
+      ],
+      "reference_inputs": [
+        {
+          "path": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/FGKY04E.png",
+          "role": "new E anatomy/style master and exact edit target; keep body, background and props",
+          "sha256": "eb9aa26269da31c777a079c25944b78d4622d622d3de2b7978d3e05c51dd0079"
+        },
+        {
+          "path": "reference/original/images/FGKY04C/FGKY04C.png",
+          "role": "original variant: eye gaze and mouth acting only; do not transfer legacy proportions",
+          "sha256": "17cbebe8321137daa26f4d7ebc4be66c769831a38cb42c0e7f3440d833774de1"
+        }
+      ],
+      "alpha": false,
+      "variant": "Kyou at LEFT: keep purple eyes OPEN toward the viewer; relax her brows and use a gentle small CLOSED smile. Ryou at RIGHT: retain the base image's BLUE eyes lowered toward lunch, shy blush, one small sweat bead and slightly OPEN speaking mouth exactly as already drawn.",
+      "prompt": "Use case: identity-preserve / expression variant edit. Produce the single complete event CG FGKY04C.\nIMAGE 1 is the finished newly repainted anatomy/style master AND the edit target. Keep its exact new character designs, natural anime face proportions, heads, noses, jaws, hair-lock construction, bodies, shoulders, hands, uniforms, seated poses, picnic objects, background, lighting, camera, framing and 16:9 canvas. IMAGE 2 is the original FGKY04C variant and is used ONLY to decode the two facial expressions and eye-gaze directions; do NOT transfer its outdated giant eyes, face shapes, glossy hair, anatomy, body rendering or crop.\nMake only these facial-acting changes on IMAGE 1: Kyou at LEFT: keep purple eyes OPEN toward the viewer; relax her brows and use a gentle small CLOSED smile. Ryou at RIGHT: retain the base image's BLUE eyes lowered toward lunch, shy blush, one small sweat bead and slightly OPEN speaking mouth exactly as already drawn.\nPreserve Kyou's long violet hair and purple eyes and Ryou's short violet bob and BLUE eyes. Their eye spacing, skulls and facial planes must remain the natural modern anime construction of IMAGE 1, not the original's doll-like proportions. Keep the five fingers of Kyou's lap-resting hand unchanged. Ryou's hands remain out of view; no hand at her chest or collar. Cream school uniforms, burgundy collar stripes and matte fabric remain unchanged.\nBackground and props are locked to IMAGE 1: same courtyard paving, stone planter, greenery, yellow checkered cloth, pink/silver thermos, bento food and coherent dappled daylight. No shifting background, new decorations, new people, text, logo or collage. This is a tightly matched animation/visual-novel expression set; change faces only and retain the exact image dimensions. Return one opaque 16:9 full-scene PNG.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-203ed7fc-6e8a-4fe1-8073-9f5a8c4e639f.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "082124bbc16fa1bad07e780ce23a7ae255e49095b5d0deb3610f1ca19c01b17b",
+      "character": "Kyou Fujibayashi and Ryou Fujibayashi",
+      "art_revision": "fujibayashi-picnic-anatomy-v2",
+      "previous_revision": {
+        "path": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/before/FGKY04C.png",
+        "sha256": "29ad41d31553a9416fcc003b471b8da6765d9ce0b3a087f28d1623c1697b0aa7"
+      },
+      "style": "Rebuilt natural anime skulls, moderate eyes, facial planes, neck/shoulder connections and seated anatomy; layered restrained hair, matte cloth, unified full-scene variants."
+    },
+    {
+      "resource": "FGKY04E",
+      "output": "assets/art/april30/FGKY04E.png",
+      "reference": "reference/original/images/FGKY04E/FGKY04E.png",
+      "references": [
+        "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/inputs/design-base.png"
+      ],
+      "reference_inputs": [
+        {
+          "path": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/inputs/design-base.png",
+          "role": "new anatomy master: exact edit target, remove invented collar hand only",
+          "sha256": "ed093bb35c0b288befbfe9934f00bf48e3df08bc6008ba9dc417ae7c555e04c8",
+          "actual_input_path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-84ef8ca5-4033-4a0a-99ed-e6be2fec1ebb.png"
+        }
+      ],
+      "alpha": false,
+      "variant": "Kyou has OPEN violet eyes and a tiny downturned CLOSED mouth, a mildly displeased or puzzled expression. Ryou has lowered blue eyes, shy blush and an OPEN speaking mouth; retain visible sweat. Rebuilt human proportions; Ryou hands remain hidden.",
+      "prompt": "Use case: precise-object-edit / pose correction. IMAGE 1 is the new anatomically improved FGKY04E edit target. Keep its newly rebuilt faces, moderate eyes, skulls, body proportions, soft hair rendering, clothing, expressions, camera, background and all picnic props exactly as shown. Make ONE correction: remove the right girl Ryou's newly invented visible hand that is clutching her sailor collar at her chest. In the original scene her hands are hidden. Reconstruct only this small hand/forearm region as a naturally connected cream uniform sleeve/upper torso, with her forearms lowered and her hands out of view behind her body or the lunch boxes. Do not add any hand at her collar, mouth or neck. Preserve the left girl Kyou's visible five-fingered hand resting on her lap. Keep Ryou's gentle forward lean, blue downward-looking eyes, blush and open speaking mouth; keep Kyou's purple eyes and closed mildly displeased mouth. No other changes. Preserve an opaque native 16:9 complete event CG and the same image dimensions.\n",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-4f2a67bc-9519-4011-a840-4126f7103196.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "eb9aa26269da31c777a079c25944b78d4622d622d3de2b7978d3e05c51dd0079",
+      "character": "Kyou Fujibayashi and Ryou Fujibayashi",
+      "art_revision": "fujibayashi-picnic-anatomy-v2",
+      "previous_revision": {
+        "path": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/before/FGKY04E.png",
+        "sha256": "b82705597557c07d9335c5f6bea5fc5eb742600e2bde5be46efff13c3290809f"
+      },
+      "style": "Rebuilt natural anime skulls, moderate eyes, facial planes, neck/shoulder connections and seated anatomy; layered restrained hair, matte cloth, unified full-scene variants.",
+      "generation_steps": [
+        {
+          "prompt": "Use case: identity-preserve / major character repaint.\nAsset: FGKY04E, a finished 16:9 CLANNAD visual-novel event CG.\nIMAGE 1 is the edit target. Keep its outdoor picnic setting, two-person arrangement and story, but REPLACE AND REILLUSTRATE BOTH CHARACTERS substantially. IMAGE 2 is the original variant, used ONLY to verify identity, school-uniform design, props and the two specific expressions. It is NOT an anatomy, face-proportion or rendering-style template.\n\nThe user rejects the current strange-looking people. This must be an unmistakable character-art overhaul, not a sharpened/restored copy, not merely an expanded background. Draw both girls as convincingly constructed, elegant young women in polished contemporary hand-drawn anime-film / visual-novel illustration. Keep them recognizable as Kyou and Ryou Fujibayashi, NOT generic new characters. Use grounded anime proportions: appreciably smaller, naturally spaced expressive eyes with restrained irises and reflections; convincing skull, facial planes, cheek volume and softly tapered jaw rather than a triangular pin chin; a readable small nose and naturally placed lips; sensible facial perspective and human head-to-body proportions. Avoid flat doll faces, giant staring eyes, tiny detached mouths, oversized craniums and squeezed lower faces. Rebuild neck attachment, shoulders, ribcage, arms and seated pelvis coherently. Correct the right girl's hunched balloon shoulder and head/neck twist, while preserving her gentle forward lean and shy inward orientation. Keep modest, naturally draped uniforms, not inflated chests or rigid tube torsos. Draw the left girl's visible hand with five graceful anatomically connected fingers resting naturally on her lap. No duplicate or fused limbs.\n\nLEFT CHARACTER — Kyou: long violet hair with natural layered volume and the original white lace bow at the side. Violet eyes OPEN, looking toward the viewer. Specific E expression: a subtle displeased/puzzled look, slightly gathered brows and a small CLOSED downturned mouth. She sits facing the viewer with a steady, protective presence; retain the resting hand, seated pose and recognizable hairstyle.\nRIGHT CHARACTER — Ryou: shorter violet bob, white lace bow, BLUE eyes directed downward toward the lunch, natural shy blush and one small sweat bead. Specific E expression: embarrassed and speaking, lips OPEN a little, visibly distinct from Kyou. Turn her head and neck anatomically in a soft three-quarter view consistent with her torso. She sits at the right and leans gently toward the lunch. Keep her short haircut, blue eyes, shy personality and school outfit.\nBOTH COSTUMES: cream school sailor blouses, white/lavender sailor collars with burgundy stripes, soft navy high-neck undershirts, correct cuffs, silver buttons and blue/gold school crest where visible, navy skirts. Matte woven cloth with coherent folds and believable body volume; no satin or plastic highlights.\n\nHAIR AND PAINT: establish a few broad and medium overlapping locks with selected tapered strands, clean confident varied contours, restrained interior linework. Remove dense parallel hair etching and sharp white shiny bands. Soft directional cel shading and subtle reflected colors; no smeared painterly faces, no 3D plastic, no glossy doll skin. The two faces must be individually well drawn and anatomically compatible with one another, with a much more natural contemporary anime rendering than the target.\nBACKGROUND / PROPS: keep the pale school courtyard paving, stone planting bed, green shrubs, school windows, yellow checked picnic cloth, pink/silver thermos and bento boxes with rice rolls, omelet and vegetables. Preserve the recognizable diagonal camera arrangement but make perspective and character placement coherent. Filtered spring daylight and leafy dappled shadows must fall consistently on the girls, clothing, ground and objects. Keep the complete scene as ONE opaque 16:9 landscape PNG, ideally 1920x1080. No text, UI, borders, logos, sparkles, extra people or collage.\n",
+          "reference_inputs": [
+            {
+              "path": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/before/FGKY04E.png",
+              "role": "user-specified previous CG: major repaint target; preserve scenario, replace character anatomy",
+              "sha256": "b82705597557c07d9335c5f6bea5fc5eb742600e2bde5be46efff13c3290809f",
+              "actual_input_path": "assets/art/april30/FGKY04E.png"
+            },
+            {
+              "path": "reference/original/images/FGKY04E/FGKY04E.png",
+              "role": "original E variant: identity, costume, expression and props only; not anatomy/style",
+              "sha256": "0eb681160fb463f39a0801eb3bade936a02836a7837b5295e7e62c535a4f53ba"
+            }
+          ],
+          "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-84ef8ca5-4033-4a0a-99ed-e6be2fec1ebb.png",
+          "retained_output": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/inputs/design-base.png",
+          "sha256": "ed093bb35c0b288befbfe9934f00bf48e3df08bc6008ba9dc417ae7c555e04c8"
+        },
+        {
+          "prompt": "Use case: precise-object-edit / pose correction. IMAGE 1 is the new anatomically improved FGKY04E edit target. Keep its newly rebuilt faces, moderate eyes, skulls, body proportions, soft hair rendering, clothing, expressions, camera, background and all picnic props exactly as shown. Make ONE correction: remove the right girl Ryou's newly invented visible hand that is clutching her sailor collar at her chest. In the original scene her hands are hidden. Reconstruct only this small hand/forearm region as a naturally connected cream uniform sleeve/upper torso, with her forearms lowered and her hands out of view behind her body or the lunch boxes. Do not add any hand at her collar, mouth or neck. Preserve the left girl Kyou's visible five-fingered hand resting on her lap. Keep Ryou's gentle forward lean, blue downward-looking eyes, blush and open speaking mouth; keep Kyou's purple eyes and closed mildly displeased mouth. No other changes. Preserve an opaque native 16:9 complete event CG and the same image dimensions.\n",
+          "reference_inputs": [
+            {
+              "path": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/inputs/design-base.png",
+              "role": "new anatomy master: exact edit target, remove invented collar hand only",
+              "sha256": "ed093bb35c0b288befbfe9934f00bf48e3df08bc6008ba9dc417ae7c555e04c8",
+              "actual_input_path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-84ef8ca5-4033-4a0a-99ed-e6be2fec1ebb.png"
+            }
+          ],
+          "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-4f2a67bc-9519-4011-a840-4126f7103196.png",
+          "sha256": "eb9aa26269da31c777a079c25944b78d4622d622d3de2b7978d3e05c51dd0079"
+        }
+      ]
+    },
+    {
+      "resource": "FGKY04F",
+      "output": "assets/art/april30/FGKY04F.png",
+      "reference": "reference/original/images/FGKY04F/FGKY04F.png",
+      "references": [
+        "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/FGKY04E.png",
+        "reference/original/images/FGKY04F/FGKY04F.png"
+      ],
+      "reference_inputs": [
+        {
+          "path": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/FGKY04E.png",
+          "role": "new E anatomy/style master and exact edit target; keep body, background and props",
+          "sha256": "eb9aa26269da31c777a079c25944b78d4622d622d3de2b7978d3e05c51dd0079"
+        },
+        {
+          "path": "reference/original/images/FGKY04F/FGKY04F.png",
+          "role": "original variant: eye gaze and mouth acting only; do not transfer legacy proportions",
+          "sha256": "a139865baca408dc5ed918ecb1ae7118c9256dda8e90848887cadbb514638a9b"
+        }
+      ],
+      "alpha": false,
+      "variant": "Kyou at LEFT: purple eyes stay OPEN at their new moderate anime size. Make her mildly surprised, with slightly lifted brows and a small naturally rounded OPEN O mouth. Do not enlarge her eyes into the old oversized style. Ryou at RIGHT: retain the base image's BLUE eyes lowered toward lunch, shy blush, one small sweat bead and slightly OPEN speaking mouth exactly as already drawn.",
+      "prompt": "Use case: identity-preserve / expression variant edit. Produce the single complete event CG FGKY04F.\nIMAGE 1 is the finished newly repainted anatomy/style master AND the edit target. Keep its exact new character designs, natural anime face proportions, heads, noses, jaws, hair-lock construction, bodies, shoulders, hands, uniforms, seated poses, picnic objects, background, lighting, camera, framing and 16:9 canvas. IMAGE 2 is the original FGKY04F variant and is used ONLY to decode the two facial expressions and eye-gaze directions; do NOT transfer its outdated giant eyes, face shapes, glossy hair, anatomy, body rendering or crop.\nMake only these facial-acting changes on IMAGE 1: Kyou at LEFT: purple eyes stay OPEN at their new moderate anime size. Make her mildly surprised, with slightly lifted brows and a small naturally rounded OPEN O mouth. Do not enlarge her eyes into the old oversized style. Ryou at RIGHT: retain the base image's BLUE eyes lowered toward lunch, shy blush, one small sweat bead and slightly OPEN speaking mouth exactly as already drawn.\nPreserve Kyou's long violet hair and purple eyes and Ryou's short violet bob and BLUE eyes. Their eye spacing, skulls and facial planes must remain the natural modern anime construction of IMAGE 1, not the original's doll-like proportions. Keep the five fingers of Kyou's lap-resting hand unchanged. Ryou's hands remain out of view; no hand at her chest or collar. Cream school uniforms, burgundy collar stripes and matte fabric remain unchanged.\nBackground and props are locked to IMAGE 1: same courtyard paving, stone planter, greenery, yellow checkered cloth, pink/silver thermos, bento food and coherent dappled daylight. No shifting background, new decorations, new people, text, logo or collage. This is a tightly matched animation/visual-novel expression set; change faces only and retain the exact image dimensions. Return one opaque 16:9 full-scene PNG.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-90aaa647-fc73-4953-acfa-e1d798aa8367.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "c42d204816c4deadc2b0e22068a3ad2e5682a78df487788c1a7835f6a818cd01",
+      "character": "Kyou Fujibayashi and Ryou Fujibayashi",
+      "art_revision": "fujibayashi-picnic-anatomy-v2",
+      "previous_revision": {
+        "path": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/before/FGKY04F.png",
+        "sha256": "652fab08e6fefd48c81c56b7d89cda195d21508236c04f07b612a9f1399e712d"
+      },
+      "style": "Rebuilt natural anime skulls, moderate eyes, facial planes, neck/shoulder connections and seated anatomy; layered restrained hair, matte cloth, unified full-scene variants."
+    }
+  ],
+  "source_invariants": {
+    "assets/story/opening.json": "136949de24153203f7ac868bb22f6cd4f36dc88618542633b1d3d9d2b34e2b64",
+    "assets/direction/opening.json": "c62465dda886f1a51c176e3ce010517e53b18042c2e255f98ff6141b1152ce1c",
+    "assets/story/japanese.json": "9587359844a653cb828c1f479fd2e2c0a02000e2a1804767e45f9010e1891be3",
+    "assets/story/timeline.json": "a45e79254c674de47c058208ba25ba5ae8ebe46382b8d8d26a52175e70feedd7",
+    "assets/story/timeline-scenes.json": "011a15393dc86be4db09c88750f55f325ba359296cb9822cc5ff3f31dd2ce208",
+    "assets/story/checkpoints.json": "33659e500bca74a1e9dfcf770cb88222c29b0165a6dcca24333614324860a052",
+    "assets/story/art-review-checkpoints.json": "c10a83e5d6b02a1e1c86c95ed846018d40489f9f0905406419a9d86b090862a3"
+  }
+}

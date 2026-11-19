@@ -1,0 +1,53 @@
+{
+  "previous_date": "0430",
+  "previous_score": "assets/direction/opening-april30-complete-v5.json",
+  "previous_story": "assets/story/opening-april30-complete-v5.json",
+  "previous_fingerprint": "603301d2bfb9a683",
+  "previous_events": 104095,
+  "previous_messages": 51019,
+  "previous_art_count": 783,
+  "previous_art_canonical_sha256": "dc2393940baf6d1a591474c15b050ed430fc8ca95a90996d9b95269adade2c18",
+  "previous_scene_anchors": 1237,
+  "previous_scene_anchors_canonical_sha256": "e73d098a3749a130d8126dd2b01af831b95c21d102e470613324e9690f20ba78",
+  "dates": [
+    "0501",
+    "0502"
+  ],
+  "yukine": "Second and third undated natural days after April 30; month/day updated internally without a visible calendar.",
+  "source_ranges": {
+    "seen6445": [
+      1,
+      391
+    ],
+    "seen7400": [
+      12545,
+      15147
+    ],
+    "seen5430": [
+      1103,
+      2956
+    ],
+    "seen6900": [
+      859,
+      992
+    ]
+  },
+  "excluded_future_spans": {
+    "seen5430": [
+      [
+        2845,
+        2873
+      ],
+      [
+        2937,
+        2955
+      ]
+    ]
+  },
+  "official_name_exclusions": {
+    "seen6502": [
+      18121040,
+      18121050
+    ]
+  }
+}

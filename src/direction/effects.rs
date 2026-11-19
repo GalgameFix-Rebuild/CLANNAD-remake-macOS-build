@@ -31,6 +31,17 @@ pub struct StageEffects {
     pub voice_scene_policy_stack: Vec<bool>,
     pub baseball_credits: Option<u64>,
     pub light_release: Option<u64>,
+    pub movie: Option<Movie>,
+    pub route_credits: Option<u64>,
+    pub light_gain: Option<u64>,
+    pub cursor_hidden: bool,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Movie {
+    pub resource: String,
+    pub started_ms: u64,
+    pub duration_ms: u64,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

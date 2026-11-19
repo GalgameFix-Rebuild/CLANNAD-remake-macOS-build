@@ -470,6 +470,11 @@ impl Renderer {
                 .iter()
                 .map(|a| Some(a.bytes)),
         )
+        .chain(
+            clannad_remake::assets::OP00_FRAMES
+                .iter()
+                .map(|(_, bytes)| Some(*bytes)),
+        )
         .collect();
         let textures = textures::TextureCache::new(layout, sampler, texture_bytes);
         let fonts = fonts::font_system();

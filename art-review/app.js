@@ -7,9 +7,15 @@
     return;
   }
   data.characters = data.characters.filter(item => item.id !== 'CGBT');
-  const state = { character: data.defaultCharacter, variant: null, modalIndex: 0 };
-  const character = () => data.characters.find(item => item.id === state.character);
-  if (!character()) state.character = data.characters[0].id;
+  const state = { mode: data.chapters?.length ? 'chapters' : 'characters', chapter: data.defaultChapter,
+    character: data.defaultCharacter, kind: 'all', query: '', variant: null, modalIndex: 0 };
+  const kindNames = { background: '背景', sprite: '立绘', cg: '事件 CG', calendar: '日期插画' };
+  const chapter = () => data.chapters?.find(item => item.id === state.chapter);
+  const character = () => state.mode === 'chapters' ? {
+    ...chapter(), fullName: chapter().name, kind: 'chapter',
+    variants: chapter().resources.map(id => data.chapterAssets[id])
+  } : data.characters.find(item => item.id === state.character);
+  if (!data.characters.some(item => item.id === state.character)) state.character = data.characters[0].id;
   const viewer = document.getElementById('viewer');
   const viewerStage = document.getElementById('viewer-stage');
   const versionSelect = document.getElementById('viewer-version');
@@ -28,7 +34,8 @@
   let lastOpener;
   let displayedVersions = [];
   const title = (version, resource = state.variant) => version.imageNames?.[resource] || version.name || (version.number === 0 ? '原始图像' : `第 ${version.number} 次改进`);
-  const availableVersions = resource => character().versions.filter(version => version.images[resource]);
+  const availableVersions = resource => (state.mode === 'chapters' ? data.chapterAssets[resource].versions : character().versions)
+    .filter(version => version.images[resource]);
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -42,7 +49,7 @@
     if (!image || !info || !frame.clientWidth || !frame.clientHeight) return;
     const width = frame.clientWidth, height = frame.clientHeight;
     const [left, upper, right, bottom] = info.bounds;
-    const scene = info.presentation === 'scene';
+    const scene = ['scene', 'calendar'].includes(info.presentation);
     const padding = scene ? 1 : .94;
     const scale = Math.min(height * padding / (bottom - upper), width * padding / (right - left));
     const comparing = frame.classList.contains('comparison-stage');
@@ -107,21 +114,45 @@
     selectionInputs.clear();
     gallery.replaceChildren();
     const current = character();
+    const isChapter = state.mode === 'chapters';
+    const query = state.query.trim().toLocaleLowerCase();
+    const variants = isChapter ? current.variants.filter(variant =>
+      (state.kind === 'all' || state.kind === variant.kind) &&
+      (!query || `${variant.id} ${variant.label} ${kindNames[variant.kind]}`.toLocaleLowerCase().includes(query))) : current.variants;
     gallery.classList.toggle('scene-gallery', current.kind === 'scene');
     const imageType = current.kind === 'scene' ? '事件 CG' : '立绘';
-    document.getElementById('selected-character').textContent = `${current.fullName} · ${current.variants.length} 张${imageType}`;
+    document.getElementById('selected-character').textContent = isChapter
+      ? `${current.fullName} · ${variants.length} / ${current.variants.length} 项素材`
+      : `${current.fullName} · ${current.variants.length} 张${imageType}`;
     const description = document.getElementById('gallery-description');
-    description.textContent = current.description || '';
-    description.hidden = !current.description;
+    description.textContent = isChapter ? '包含本章各分支使用的素材与前章复用图。右列为项目当前使用的版本。' : current.description || '';
+    description.hidden = !description.textContent;
+    document.getElementById('chapter-controls').hidden = !isChapter;
+    document.getElementById('characters').hidden = isChapter;
+    document.querySelectorAll('[data-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === state.mode)));
+    document.querySelectorAll('[data-kind]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.kind === state.kind));
+      const count = current.variants.filter(variant => button.dataset.kind === 'all' || variant.kind === button.dataset.kind).length;
+      button.textContent = `${button.dataset.kind === 'all' ? '全部' : kindNames[button.dataset.kind]} ${count}`;
+    });
+    if (isChapter) {
+      document.getElementById('chapter-picker').value = state.chapter;
+      const index = data.chapters.findIndex(item => item.id === state.chapter);
+      document.getElementById('previous-chapter').disabled = index <= 0;
+      document.getElementById('next-chapter').disabled = index >= data.chapters.length - 1;
+    }
     document.querySelectorAll('.character-button').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.character === state.character));
     });
-    current.variants.forEach((variant, rowIndex) => {
+    if (!variants.length) gallery.append(element('p', 'empty-message', '没有匹配的素材。试试其他类型或清空搜索。'));
+    variants.forEach((variant, rowIndex) => {
       const versions = availableVersions(variant.id);
       const row = element('section', 'sprite-row');
+      row.classList.toggle('scene-row', isChapter && ['background', 'cg'].includes(variant.kind));
       const heading = element('h3', 'sprite-heading', variant.label || variant.id);
       heading.id = `sprite-${variant.id}`;
       if (variant.label) heading.append(element('span', 'resource-id', variant.id));
+      if (isChapter) heading.prepend(element('span', 'asset-kind', kindNames[variant.kind]));
       row.setAttribute('aria-labelledby', heading.id);
       const strip = element('div', 'version-strip');
       strip.style.setProperty('--version-count', versions.length);
@@ -132,7 +163,7 @@
         const input = element('input');
         input.type = 'checkbox';
         input.setAttribute('aria-label', `选择${current.name} ${variant.id} ${title(version, variant.id)}参与比较`);
-        const key = `${current.id}/${variant.id}/${version.id}`;
+        const key = `${variant.id}/${version.id}/${version.images[variant.id].sha256}`;
         input.addEventListener('change', () => {
           if (input.checked && selectedImages.size < 3) {
             selectedImages.set(key, { character: current.fullName, resource: variant.id, version, info: version.images[variant.id] });
@@ -313,10 +344,53 @@
     button.addEventListener('click', () => {
       state.character = item.id;
       try { localStorage.setItem('art-review-character', item.id); } catch { /* Storage is optional. */ }
-      renderGallery();
+      navigate(item.id);
     });
     document.getElementById('characters').append(button);
   });
+
+  function navigate(group) {
+    try { history.replaceState(null, '', `#${group}`); } catch { /* File previews may restrict history. */ }
+    renderGallery();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  (data.chapters || []).slice().reverse().forEach(item => {
+    const option = element('option', '', `${item.name}（${item.resources.length} 项）`);
+    option.value = item.id;
+    document.getElementById('chapter-picker').append(option);
+  });
+  document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => {
+    state.mode = button.dataset.mode;
+    navigate(state.mode === 'chapters' ? state.chapter : state.character);
+  }));
+  document.getElementById('chapter-picker').addEventListener('change', event => {
+    state.chapter = event.target.value;
+    navigate(state.chapter);
+  });
+  function moveChapter(offset) {
+    const index = data.chapters.findIndex(item => item.id === state.chapter);
+    const next = data.chapters[index + offset];
+    if (next) { state.chapter = next.id; navigate(next.id); }
+  }
+  document.getElementById('previous-chapter').addEventListener('click', () => moveChapter(-1));
+  document.getElementById('next-chapter').addEventListener('click', () => moveChapter(1));
+  document.querySelectorAll('[data-kind]').forEach(button => button.addEventListener('click', () => {
+    state.kind = button.dataset.kind;
+    renderGallery();
+  }));
+  document.getElementById('asset-search').addEventListener('input', event => {
+    state.query = event.target.value;
+    renderGallery();
+  });
+  function readLocation() {
+    const requestedGroup = location.hash.slice(1);
+    if (data.chapters?.some(item => item.id === requestedGroup)) {
+      state.mode = 'chapters'; state.chapter = requestedGroup;
+    } else if (data.characters.some(item => item.id === requestedGroup)) {
+      state.mode = 'characters'; state.character = requestedGroup;
+    }
+  }
+  window.addEventListener('hashchange', () => { readLocation(); renderGallery(); });
 
   function setBackdrop(value) {
     const backdrop = ['checker', 'light', 'dark'].includes(value) ? value : 'checker';
@@ -333,8 +407,7 @@
     const savedCharacter = localStorage.getItem('art-review-character');
     if (data.characters.some(item => item.id === savedCharacter)) state.character = savedCharacter;
   } catch { /* Use the defaults for file previews without storage. */ }
-  const requestedGroup = location.hash.slice(1);
-  if (data.characters.some(item => item.id === requestedGroup)) state.character = requestedGroup;
+  readLocation();
   setBackdrop(savedBackdrop);
   document.getElementById('close-viewer').addEventListener('click', () => viewer.close());
   viewer.addEventListener('close', () => {

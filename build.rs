@@ -52,6 +52,8 @@ fn main() {
         "assets/art/april28",
         "assets/art/april29",
         "assets/art/april30",
+        "assets/art/may01-02",
+        "assets/cinematics/credits",
         "assets/art/scene-lighting",
     ] {
         println!("cargo:rerun-if-changed={folder}");
@@ -99,6 +101,22 @@ fn main() {
         source.push_str(&format!("Art {{resource:{resource:?},texture:{},path:{path:?},bytes:include_bytes!({file:?}),size:[{width}.,{height}.],sprite_rect:{rect:?}}},\n", i+17));
     }
     source.push_str("];\npub fn art(resource:&str)->Option<&'static Art>{CHAPTER_ART.iter().find(|a|a.resource.eq_ignore_ascii_case(resource))}\n");
+    let frame_folder = base.join("assets/cinematics/op00");
+    println!("cargo:rerun-if-changed={}", frame_folder.display());
+    let mut movie_frames: Vec<_> = fs::read_dir(frame_folder)
+        .unwrap()
+        .map(|e| e.unwrap().path())
+        .filter(|p| p.extension().is_some_and(|s| s == "jpg"))
+        .collect();
+    movie_frames.sort();
+    source.push_str("pub static OP00_FRAMES: &[(usize,&[u8])] = &[\n");
+    for (i, file) in movie_frames.iter().enumerate() {
+        source.push_str(&format!(
+            "({},include_bytes!({file:?})),\n",
+            17 + arts.len() + i
+        ));
+    }
+    source.push_str("];\n");
     source.push_str("pub static MUSIC_ASSETS: &[(&str,&[u8])] = &[\n");
     for (resource, filename) in [
         ("BGM26A", "fantasy.ogg"),
@@ -110,7 +128,7 @@ fn main() {
     }
     for file in &audio {
         let name = file.file_name().unwrap().to_str().unwrap();
-        if name.starts_with("BGM") && name.ends_with(".ogg") {
+        if (name.starts_with("BGM") || name == "OP00.ogg") && name.ends_with(".ogg") {
             let resource = name.strip_suffix(".ogg").unwrap();
             source.push_str(&format!("({resource:?},include_bytes!({file:?})),\n"));
         }

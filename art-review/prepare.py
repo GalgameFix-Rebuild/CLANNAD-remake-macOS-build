@@ -1,36 +1,75 @@
-"""Prepare original sprites, selected event CGs and latest redraws for local review."""
+"""Index existing chapter art and history for local review without copying images."""
 from pathlib import Path
 import hashlib
 import json
-import shutil
+import os
 from PIL import Image
+from chapter_catalog import build_chapters
 
 HERE = Path(__file__).resolve().parent
 GAME = HERE.parent
+IMAGE_METADATA = {}
+SOURCE_DIGESTS = {}
 
 
-def prepare_image(source, relative, expected=None, kind='sprite'):
-    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+def source_path(value):
+    """Resolve older absolute manifest paths against this checkout's own files."""
+    source = Path(value)
+    if not source.is_absolute():
+        return GAME / source
+    if source.is_relative_to(GAME):
+        return source
+    for marker in ('reference', 'assets', 'art-review'):
+        if marker in source.parts:
+            candidate = GAME / Path(*source.parts[source.parts.index(marker):])
+            if candidate.is_file():
+                return candidate
+    return source
+
+
+def load_image_metadata():
+    path = HERE / 'data.js'
+    if not path.is_file():
+        return
+    previous = json.loads(path.read_text().removeprefix('window.ART_REVIEW_DATA = ').removesuffix(';\n'))
+    groups = previous.get('characters', []) + list(previous.get('chapterAssets', {}).values())
+    for group in groups:
+        for version in group['versions']:
+            for image in version['images'].values():
+                if image:
+                    IMAGE_METADATA[(image['sha256'], image.get('presentation', 'sprite'))] = image
+
+
+def prepare_image(source, expected=None, kind='sprite'):
+    source = source_path(source)
+    assert source.is_file(), ('Missing source image; restore the existing original/reference file', source)
+    if source not in SOURCE_DIGESTS:
+        SOURCE_DIGESTS[source] = hashlib.sha256(source.read_bytes()).hexdigest()
+    digest = SOURCE_DIGESTS[source]
     if expected is not None:
         assert digest == expected, source
-    destination = HERE / relative
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    if source.resolve() != destination.resolve():
-        shutil.copyfile(source, destination)
+    relative = Path(os.path.relpath(source, HERE)).as_posix()
+    key = (digest, kind)
+    if key in IMAGE_METADATA:
+        return dict(IMAGE_METADATA[key], src=relative, source=source.relative_to(GAME).as_posix())
     with Image.open(source) as image:
-        if kind == 'scene':
+        if kind in ('scene', 'calendar'):
             assert image.mode in ('RGB', 'RGBA'), source
             bounds = (0, 0, image.width, image.height)
         else:
             assert image.mode == 'RGBA', source
             bounds = image.getchannel('A').point(lambda value: 255 if value >= 128 else 0).getbbox()
         assert bounds, source
-        return dict(src=relative.as_posix(), width=image.width, height=image.height,
+        info = dict(src=relative, width=image.width, height=image.height,
                     bounds=list(bounds), sha256=digest, source=source.relative_to(GAME).as_posix(),
-                    **({'presentation': 'scene'} if kind == 'scene' else {}))
+                    **({'presentation': kind} if kind in ('scene', 'calendar') else {}))
+        IMAGE_METADATA[key] = info
+        return info
 
 
 def main():
+    SOURCE_DIGESTS.clear()
+    load_image_metadata()
     config = json.loads((HERE / 'versions.json').read_text())
     catalog = json.loads((GAME / 'assets/art/chapter-provenance.json').read_text())
     assets = {row['resource']: row for row in catalog}
@@ -97,20 +136,15 @@ def main():
                 field = version.get('sourceField')
                 if override:
                     field = None
-                    source = GAME / override['source']
+                    source = source_path(override['source'])
                     assert source.is_file(), ('Missing latest override', resource)
                 elif field:
-                    source = GAME / row[field]
+                    source = source_path(row[field])
                 else:
-                    source = GAME / version['source'].format(resource=resource, lower=resource.lower())
+                    source = source_path(version['source'].format(resource=resource, lower=resource.lower()))
                 if not source.is_file() and version.get('fallbackField'):
                     field = version['fallbackField']
-                    source = GAME / row[field]
-                if not source.is_file() and version['id'] == 'original':
-                    # The checked-in originals also make the review page reusable
-                    # without the ignored extraction library.
-                    field = None
-                    source = HERE / 'images/original' / (resource + '.png')
+                    source = source_path(row[field])
                 if not source.is_file():
                     revision['images'][resource] = None
                     continue
@@ -122,8 +156,7 @@ def main():
                     digest = expected.get(resource)
                     if expected:
                         assert digest, (version['id'], resource)
-                relative = Path('images') / version['id'] / (resource + '.png')
-                revision['images'][resource] = prepare_image(source, relative, digest, kind)
+                revision['images'][resource] = prepare_image(source, digest, kind)
             assert any(revision['images'].values()), ('No images in version', character['id'], version['id'])
             entry['versions'].append(revision)
         for resource in resources:
@@ -131,20 +164,12 @@ def main():
             assert any(version['images'][resource] for version in entry['versions'][1:]), ('Missing remake', resource)
         result['characters'].append(entry)
     assert covered == set(sprites), ('Characters missing from review', set(sprites) - covered)
+    build_chapters(GAME, result, prepare_image)
     (HERE / 'data.js').write_text('window.ART_REVIEW_DATA = ' + json.dumps(result, ensure_ascii=False, indent=2) + ';\n')
-    used = {HERE / image['src'] for character in result['characters']
-            for version in character['versions'] for image in version['images'].values() if image}
-    removed = 0
-    for path in (HERE / 'images').rglob('*.png'):
-        if path not in used:
-            path.unlink()
-            removed += 1
-    for path in sorted((HERE / 'images').rglob('*'), key=lambda path: len(path.parts), reverse=True):
-        if path.is_dir() and not any(path.iterdir()):
-            path.rmdir()
     count = sum(bool(image) for character in result['characters'] for version in character['versions'] for image in version['images'].values())
     scenes = sum(len(group['variants']) for group in result['characters'] if group.get('kind') == 'scene')
-    print(f"Prepared {len(result['characters'])} groups, {len(covered)} sprites, {scenes} event CGs, {count} images; all PNG bytes preserved; removed {removed} obsolete review images.")
+    print(f"Indexed {len(result['characters'])} groups, {len(covered)} sprites, {scenes} event CGs, {count} direct image references; copied 0 images.")
+    print(f"Chapter review: {len(result['chapters'])} chapters, {len(result['chapterAssets'])} distinct assets, original/current pairs.")
 
 
 if __name__ == '__main__':

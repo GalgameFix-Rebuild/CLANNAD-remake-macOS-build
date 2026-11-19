@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-19",
+  "scope": "Direct image references for the local art review page, sole-history relocation and two shared opening bindings. No complete old-chapter review or release build.",
+  "published_baseline": "May 1–2 chapters and picnic anatomy v2; independent artwork edits in progress remain outside this snapshot.",
+  "chapters": 20,
+  "distinct_chapter_assets": 838,
+  "direct_image_references": 3030,
+  "review_page_png_files": 0,
+  "image_copies_created": 0,
+  "standalone_image_export": false,
+  "sole_historical_originals_moved": 8,
+  "cleanup": {
+    "removed_page_copies": 1682,
+    "already_removed": 5,
+    "freed_page_bytes": 1991051042,
+    "canonical_versions_stored_in_current_commit": [
+      "art-review/images/latest/FGKY04J.png",
+      "art-review/images/latest/FGKY04D.png",
+      "art-review/images/latest/FGSB01B.png",
+      "art-review/images/latest/FGKY04G.png",
+      "art-review/images/latest/FGKY04H.png",
+      "art-review/images/latest/FGKY04I.png",
+      "art-review/images/latest/FGSB01A.png"
+    ],
+    "removed_obsolete_export_images": 18,
+    "freed_export_bytes": 19144338,
+    "canonical_files_deleted": 0,
+    "images_copied": 0
+  },
+  "shared_runtime_bindings": [
+    {
+      "resource": "BG031",
+      "runtime_alias": "assets/art/may01-02/BG031.png",
+      "source": "assets/art/opening-v3/road.png",
+      "link_target": "../opening-v3/road.png",
+      "sha256": "5cda533af23065101d4b3421f0d6c5c6c5d71c59d4724e6b26b9534b5f7f4bb7"
+    },
+    {
+      "resource": "BG033",
+      "runtime_alias": "assets/art/may01-02/BG033.png",
+      "source": "assets/art/opening-v3/gate.png",
+      "link_target": "../opening-v3/gate.png",
+      "sha256": "62307f1079c0c059ee7405927d459f04425f33382b66c53da303dfa5a9cf1002"
+    }
+  ],
+  "validation": {
+    "direct_reference_unit_tests": 2,
+    "may01_02_scope_tests": 6,
+    "browser_examples": [
+      {
+        "hash": "#chapter-0502",
+        "title": "\n        第19章 · 5月2日 · 253 / 253 项素材\n        点击单图放大，勾选2～3张并排比较\n      ",
+        "images": [
+          {
+            "src": "../reference/original/images/FGKY04A/FGKY04A.png",
+            "width": 1280,
+            "height": 960
+          },
+          {
+            "src": "../assets/art/april30/FGKY04A.png",
+            "width": 1672,
+            "height": 941
+          },
+          {
+            "src": "../reference/original/images/FGKY04B/FGKY04B.png",
+            "width": 1280,
+            "height": 960
+          },
+          {
+            "src": "../assets/art/april30/FGKY04B.png",
+            "width": 1672,
+            "height": 941
+          }
+        ]
+      },
+      {
+        "hash": "#CGYS",
+        "title": "\n        芳野祐介 · 25 张立绘\n        点击单图放大，勾选2～3张并排比较\n      ",
+        "images": [
+          {
+            "src": "../reference/original/images/cgys14/cgys14.png",
+            "width": 1280,
+            "height": 960
+          },
+          {
+            "src": "../assets/art/style-trials/review-history/before-hair-test/CGYS14.png",
+            "width": 1448,
+            "height": 1086
+          },
+          {
+            "src": "../assets/art/style-trials/yoshino-hair-batch-v1/CGYS14.png",
+            "width": 1448,
+            "height": 1086
+          },
+          {
+            "src": "../assets/art/style-trials/yoshino-crown-fix-v1/CGYS14.png",
+            "width": 1448,
+            "height": 1086
+          }
+        ]
+      }
+    ],
+    "original_checks_retained": "assets/art/may01-02-verification.json and assets/art/style-trials/fujibayashi-picnic-anatomy-v2/verification.json"
+  }
+}

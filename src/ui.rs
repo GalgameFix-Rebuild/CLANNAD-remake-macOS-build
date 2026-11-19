@@ -166,6 +166,19 @@ pub struct Ui {
     read_dirty: bool,
 }
 impl Ui {
+    fn mei_ending(&self) -> bool {
+        self.engine.node().id == "mei.07054750"
+            && self.director.gate == clannad_remake::direction::Gate::Finished
+            && self
+                .director
+                .state
+                .flags
+                .get("@春原・芽衣シナリオをクリアした")
+                == Some(&1)
+    }
+    pub fn cursor_visible(&self) -> bool {
+        self.view != View::Play || !self.director.state.effects.cursor_hidden
+    }
     pub fn new(save_dir: PathBuf) -> anyhow::Result<Self> {
         let mut engine = Engine::parse(include_str!("../assets/story/opening.json"))?;
         engine.attach_japanese(include_str!("../assets/story/japanese.json"))?;
@@ -1482,6 +1495,7 @@ impl Ui {
                     View::Settings => "环境设置",
                     View::Fonts => "文本与字体",
                     View::Scenes => "开场场景",
+                    View::End if self.mei_ending() => "春原与芽衣 · 结局",
                     View::End => "章节结束",
                     View::Credits => "制作人员",
                     View::Continue => "继续游戏",
@@ -1621,16 +1635,20 @@ impl Ui {
                     View::End => {
                         f.text(
                             "end_note",
-                            format!(
-                                "已读完当前路线截至{}的制作内容。",
-                                self.director
-                                    .state
-                                    .date
-                                    .split('·')
-                                    .next()
-                                    .unwrap_or("4月27日")
-                                    .trim()
-                            ),
+                            if self.mei_ending() {
+                                "春原与芽衣的故事已结束。".into()
+                            } else {
+                                format!(
+                                    "已读完当前路线截至{}的制作内容。",
+                                    self.director
+                                        .state
+                                        .date
+                                        .split('·')
+                                        .next()
+                                        .unwrap_or("4月27日")
+                                        .trim()
+                                )
+                            },
                             [280., 245., 850., 80.],
                             30.,
                             INK,

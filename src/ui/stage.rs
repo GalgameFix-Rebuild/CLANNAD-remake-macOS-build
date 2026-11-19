@@ -176,6 +176,65 @@ pub(super) fn overlays(
     now: u64,
     japanese: bool,
 ) {
+    if let Some(movie) = &effects.movie {
+        let frames = clannad_remake::assets::OP00_FRAMES;
+        let index = ((now.saturating_sub(movie.started_ms) * 30000) / (1001 * 1000)) as usize;
+        f.rect([0., 0., 1280., 720.], [0., 0., 0., 1.]);
+        if let Some((texture, _)) = frames.get(index.min(frames.len().saturating_sub(1))) {
+            f.image([160., 0., 960., 720.], *texture, 1.);
+        }
+    }
+    if let Some(start) = effects.route_credits {
+        let elapsed = now.saturating_sub(start);
+        // The normal ending first fades its final CG to white over 20 seconds.
+        f.rect(
+            [0., 0., 1280., 720.],
+            [1., 1., 1., (elapsed as f32 / 20000.).min(1.)],
+        );
+        let y = 742.5 - ((elapsed.saturating_sub(21000) as f32 / 118000.).clamp(0., 1.)) * 4582.5;
+        for i in 0..3 {
+            if let Some(art) = clannad_remake::assets::art(&format!("SR_NAME3_{i}")) {
+                f.image([160., y + i as f32 * 1500., 960., 1500.], art.texture, 1.);
+            }
+        }
+        let fade = ((elapsed.saturating_sub(132000) as f32) / 3400.).min(1.);
+        f.rect([0., 0., 1280., 720.], [1., 1., 1., fade]);
+        if elapsed >= 137000 {
+            let opacity = if elapsed < 142000 {
+                (elapsed - 137000) as f32 / 5000.
+            } else {
+                1. - elapsed.saturating_sub(144000) as f32 / 5000.
+            };
+            f.game_text(
+                "route-credits.copyright",
+                "© VisualArt's / Key",
+                [860., 660., 360., 40.],
+                18.,
+                [75, 75, 75, (255. * opacity.clamp(0., 1.)) as u8],
+            );
+        }
+    }
+    if let Some(start) = effects.light_gain {
+        let elapsed = now.saturating_sub(start) as f32;
+        if let Some(art) = clannad_remake::assets::art("SHGET00") {
+            f.image(
+                [0., 0., 1280., 720.],
+                art.texture,
+                (elapsed / 1500.).min(1.),
+            );
+        }
+        let t = ((elapsed - 1500.) / 4200.).clamp(0., 1.);
+        for i in 0..8 {
+            let phase = i as f32 * 2.39996;
+            let spread = if i == 0 { 0. } else { 42. + i as f32 * 7. };
+            let x = 640. + phase.cos() * spread * (1. - t);
+            let y = -75. + 585. * t + phase.sin() * spread * (1. - t);
+            f.glow([x - 24., y - 24., 48., 48.], [0.86, 0.97, 1., t], false);
+        }
+        f.glow([550., 420., 180., 180.], [0.90, 0.98, 1., t], false);
+        let white = ((elapsed - 4579.) / 1121.).clamp(0., 1.);
+        f.rect([0., 0., 1280., 720.], [1., 1., 1., white]);
+    }
     if let Some(started) = effects.light_release {
         let elapsed = now.saturating_sub(started) as f32;
         let opacity = if elapsed < 1300. {
@@ -623,5 +682,53 @@ mod april30_tests {
             let body = bank.sample("sshren00", 4, elapsed).unwrap();
             assert_eq!(frame.quads[1].rect[0], art.sprite_rect[0] + body.x as f32);
         }
+    }
+}
+
+#[cfg(test)]
+mod may_tests {
+    use super::*;
+    use clannad_remake::direction::{Movie, StageEffects};
+    #[test]
+    fn may01_02_cinematics_use_source_cadence_ratio_credits_and_new_hand_art() {
+        let mut effects = StageEffects::default();
+        effects.movie = Some(Movie {
+            resource: "OP00".into(),
+            started_ms: 100,
+            duration_ms: 152818,
+        });
+        for (elapsed, index) in [(0, 0), (1001, 30), (152818, 4565)] {
+            let mut frame = Frame::default();
+            overlays(&mut frame, &effects, 100 + elapsed, false);
+            let quad = frame
+                .quads
+                .iter()
+                .find(|q| q.texture == clannad_remake::assets::OP00_FRAMES[index].0)
+                .unwrap();
+            assert_eq!(quad.rect, [160., 0., 960., 720.]);
+            let image =
+                image::load_from_memory(clannad_remake::assets::OP00_FRAMES[index].1).unwrap();
+            assert_eq!((image.width(), image.height()), (960, 720));
+        }
+        effects.movie = None;
+        effects.route_credits = Some(100);
+        for (elapsed, alpha) in [(0, 0.), (10000, 0.5), (20000, 1.)] {
+            let mut frame = Frame::default();
+            overlays(&mut frame, &effects, 100 + elapsed, false);
+            assert_eq!(frame.quads[0].tint[3], alpha);
+        }
+        let mut frame = Frame::default();
+        overlays(&mut frame, &effects, 45100, false);
+        for i in 0..3 {
+            let art = clannad_remake::assets::art(&format!("SR_NAME3_{i}")).unwrap();
+            assert!(frame.quads.iter().any(|q| q.texture == art.texture));
+        }
+        effects.route_credits = None;
+        effects.light_gain = Some(100);
+        let mut frame = Frame::default();
+        overlays(&mut frame, &effects, 3100, false);
+        let hand = clannad_remake::assets::art("SHGET00").unwrap();
+        assert!(frame.quads.iter().any(|q| q.texture == hand.texture));
+        assert!(frame.quads.len() > 8);
     }
 }

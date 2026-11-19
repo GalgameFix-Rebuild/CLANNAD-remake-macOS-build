@@ -12,6 +12,7 @@
   font-synthesis: none;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; }
 button, input, select { font: inherit; }
 button, a, input, select { -webkit-tap-highlight-color: transparent; }
@@ -23,6 +24,18 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 h1 { margin: 0; font: 600 28px/1.4 "Noto Serif CJK SC", "Songti SC", "SimSun", serif; }
 .intro { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
 .controls { position: sticky; top: 0; z-index: 5; background: var(--page); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; }
+.browse-modes { display: flex; gap: 20px; margin-bottom: 12px; }
+.mode-button { padding: 4px 0 7px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-size: 14px; }
+.mode-button[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.chapter-navigation { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.chapter-navigation label { margin-right: 4px; color: var(--muted); font-size: 13px; }
+#chapter-picker { min-width: 255px; max-width: 100%; padding: 7px 30px 7px 10px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); background: var(--paper); font-size: 14px; }
+.chapter-filters { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 11px; }
+.type-buttons { display: flex; flex-wrap: wrap; gap: 4px; }
+.type-button { border: 1px solid transparent; border-radius: 4px; padding: 5px 10px; background: transparent; color: var(--muted); font-size: 12px; }
+.type-button[aria-pressed="true"] { color: var(--accent); background: var(--paper); border-color: var(--line); }
+#asset-search { width: 210px; max-width: 100%; padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); background: var(--paper); font-size: 12px; }
+.asset-kind { display: inline-block; margin-right: 10px; padding: 2px 7px; border-radius: 3px; background: #eeebf3; color: var(--accent); font-size: 11px; font-weight: 400; vertical-align: 1px; }
 .character-buttons { display: flex; flex-wrap: wrap; gap: 4px; }
 .character-button { border: 1px solid transparent; border-radius: 4px; background: transparent; padding: 8px 15px; font-size: 14px; }
 .character-button:hover { background: #eeebf3; }
@@ -49,7 +62,7 @@ h1 { margin: 0; font: 600 28px/1.4 "Noto Serif CJK SC", "Songti SC", "SimSun", s
 .sprite-heading { margin: 0 0 13px; font-size: 14px; font-weight: 500; scroll-margin-top: 125px; }
 .resource-id { margin-left: 12px; color: var(--muted); font-size: 12px; font-weight: 400; }
 .version-strip { display: grid; grid-template-columns: repeat(var(--version-count), minmax(220px, 420px)); gap: 12px; overflow-x: auto; padding: 0 3px 8px; }
-.scene-gallery .version-strip { grid-template-columns: repeat(var(--version-count), minmax(280px, 1fr)); }
+.scene-gallery .version-strip, .scene-row .version-strip { grid-template-columns: repeat(var(--version-count), minmax(280px, 1fr)); }
 .version-card { min-width: 0; }
 .version-card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
 .version-title { font-size: 13px; font-weight: 500; margin: 0; }
@@ -101,6 +114,12 @@ button.image-stage.scene-stage { aspect-ratio: 16 / 9; }
   .intro { font-size: 12px; }
   .character-button { padding: 7px 10px; font-size: 13px; }
   .controls { padding: 8px 0; }
+  .browse-modes { margin-bottom: 8px; }
+  #chapter-picker { min-width: 0; flex: 1; }
+  .chapter-navigation label { display: none; }
+  .chapter-filters { gap: 6px; margin-top: 7px; }
+  .type-button { padding: 4px 7px; }
+  #asset-search { width: 100%; }
   .gallery-heading h2 { font-size: 15px; }
   .gallery-hint { font-size: 11px; white-space: normal; text-align: right; }
   .viewer { width: calc(100vw - 18px); max-height: calc(100dvh - 18px); }

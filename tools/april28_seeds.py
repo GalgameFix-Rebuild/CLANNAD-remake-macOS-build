@@ -1,6 +1,7 @@
 """Recover concrete old-boundary witnesses without reviewing old content."""
 import hashlib,json
 from export_timeline import BASE
+from chapter_dates import parse_label, parse_id
 
 
 def boundary_seeds(old, steps, batch="april28"):
@@ -33,8 +34,8 @@ def boundary_seeds(old, steps, batch="april28"):
             elif k=='combo':apply(flags,s['action'])
             elif k=='call' and 'target' in s:stack.append(pc);pc=s['target']
             elif k=='return' and stack:pc=stack.pop()
-            elif k=='chapter':day=int(s['date'].split('日')[0].split('月')[1])
-            elif k=='calendar_start':day=int(s['id'][-2:])
+            elif k=='chapter':day=parse_label(s['date'])
+            elif k=='calendar_start':day=parse_id(s['id'])
             elif k=='prepare_scene':prepared=s['resource']
             elif k=='scene':
                 bg=s['resource'] if s['resource']!='CURRENT' else prepared or bg

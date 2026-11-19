@@ -18,9 +18,9 @@
     {
       "id": "event-cgs",
       "name": "事件 CG",
-      "fullName": "琴美、春原、风子、椋、渚",
+      "fullName": "琴美、双子、智代、春原与朋也、风子、渚及光玉演出",
       "kind": "scene",
-      "description": "琴美12张、风子2张、椋占卜6张、渚告白6张；逐张对照原图与当前重绘。春原演出小人仍在春原立绘中。",
+      "description": "完整事件CG与结局演出底图，逐张对照原图和项目现用版本。双子便当保留人物结构修改前版本；春原演出小人仍在春原分类。",
       "resources": [
         "FGKT02E",
         "FGKT02A",
@@ -53,7 +53,22 @@
         "FGKY04B",
         "FGKY04C",
         "FGKY04E",
-        "FGKY04F"
+        "FGKY04F",
+        "FGKT03A2",
+        "FGKT03B2",
+        "FGKT03C2",
+        "FGKY04D",
+        "FGKY04G",
+        "FGKY04H",
+        "FGKY04I",
+        "FGKY04J",
+        "FGSB01A",
+        "FGSB01B",
+        "FGTM01A",
+        "FGTM01B",
+        "FGTM01C",
+        "FGTM01D",
+        "SHGET00"
       ],
       "labels": {
         "FGKT02E": "琴美 · 书店 · 回望（问题截图）",
@@ -81,8 +96,84 @@
         "FGNG02F": "渚 · 告白 · 差分 F",
         "FGKT03A": "琴美 · 小提琴 · 睁眼演奏",
         "FGKT03B": "琴美 · 小提琴 · 闭眼演奏",
-        "FGKT03C": "琴美 · 小提琴 · 沉浸演奏"
-      }
+        "FGKT03C": "琴美 · 小提琴 · 沉浸演奏",
+        "FGKY04A": "双子 · 便当 · 抬眼微笑",
+        "FGKY04B": "双子 · 便当 · 低头闭嘴",
+        "FGKY04C": "双子 · 便当 · 椋开口",
+        "FGKY04E": "双子 · 便当 · 杏不悦",
+        "FGKY04F": "双子 · 便当 · 杏惊讶",
+        "FGKT03A2": "琴美 · 小提琴（睁眼）",
+        "FGKT03B2": "琴美 · 小提琴（闭眼、低弓）",
+        "FGKT03C2": "琴美 · 小提琴（半睁眼）",
+        "FGKY04D": "双子便当 · 杏不悦、椋闭嘴",
+        "FGKY04G": "双子便当 · 杏惊讶、椋抬眼",
+        "FGKY04H": "便当 · 杏独坐微笑",
+        "FGKY04I": "便当 · 杏独坐不悦",
+        "FGKY04J": "便当 · 杏独坐惊讶",
+        "FGSB01A": "春原与朋也 · 受伤后的对话",
+        "FGSB01B": "春原与朋也 · 一起大笑",
+        "FGTM01A": "智代 · 做饭（侧脸）",
+        "FGTM01B": "智代 · 做饭（回望）",
+        "FGTM01C": "智代 · 做饭（闭眼微笑）",
+        "FGTM01D": "智代 · 做饭（担忧开口）",
+        "SHGET00": "结局 · 获得光玉的手掌"
+      },
+      "versions": [
+        {
+          "id": "original",
+          "number": 0,
+          "name": "原始图像",
+          "sourceField": "reference"
+        },
+        {
+          "id": "before-picnic-anatomy-v2",
+          "number": 1,
+          "name": "修改前 · 双子便当",
+          "resources": [
+            "FGKY04A",
+            "FGKY04B",
+            "FGKY04C",
+            "FGKY04E",
+            "FGKY04F"
+          ],
+          "overrides": {
+            "FGKY04A": {
+              "source": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/before/FGKY04A.png",
+              "sha256": "aca73f5afc4c44cc92c15b4057cf4748ddea1d886f70c73a3a586cee1efe8a0b"
+            },
+            "FGKY04B": {
+              "source": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/before/FGKY04B.png",
+              "sha256": "dbb1abda5002d19ce2329b4e71178c6fdce09993875005714f942155c1f6498d"
+            },
+            "FGKY04C": {
+              "source": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/before/FGKY04C.png",
+              "sha256": "29ad41d31553a9416fcc003b471b8da6765d9ce0b3a087f28d1623c1697b0aa7"
+            },
+            "FGKY04E": {
+              "source": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/before/FGKY04E.png",
+              "sha256": "b82705597557c07d9335c5f6bea5fc5eb742600e2bde5be46efff13c3290809f"
+            },
+            "FGKY04F": {
+              "source": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/before/FGKY04F.png",
+              "sha256": "652fab08e6fefd48c81c56b7d89cda195d21508236c04f07b612a9f1399e712d"
+            }
+          }
+        },
+        {
+          "id": "latest",
+          "number": 2,
+          "name": "最新重绘",
+          "sourceField": "output",
+          "imageNames": {
+            "FGKY04A": "人物结构重绘 · 第二版",
+            "FGKY04B": "人物结构重绘 · 第二版",
+            "FGKY04C": "人物结构重绘 · 第二版",
+            "FGKY04E": "人物结构重绘 · 第二版",
+            "FGKY04F": "人物结构重绘 · 第二版"
+          }
+        }
+      ],
+      "firstSprite": "FGKY04E"
     },
     {
       "id": "CGKT",
@@ -208,27 +299,27 @@
           ],
           "overrides": {
             "CGYS12": {
-              "source": "art-review/images/before-hair-test/CGYS12.png",
+              "source": "assets/art/style-trials/review-history/before-hair-test/CGYS12.png",
               "sha256": "750f2ee08c54d95cc53c29f296b491097a89a6a18ed6da09d12283e61b669f1c"
             },
             "CGYS10": {
-              "source": "art-review/images/before-hair-test/CGYS10.png",
+              "source": "assets/art/style-trials/review-history/before-hair-test/CGYS10.png",
               "sha256": "7490367433c80b58f0dd3a2a81d053bd6468cc39256a530d850883cba9ef7d32"
             },
             "CGYS11": {
-              "source": "art-review/images/before-hair-test/CGYS11.png",
+              "source": "assets/art/style-trials/review-history/before-hair-test/CGYS11.png",
               "sha256": "f79f34403033c6f4188cac3a84af95cc706b36142e4702711fd314c182269775"
             },
             "CGYS14": {
-              "source": "art-review/images/before-hair-test/CGYS14.png",
+              "source": "assets/art/style-trials/review-history/before-hair-test/CGYS14.png",
               "sha256": "ea67161c59b21a735b64599ea7bde14686ec043ea0c117d17918cef8f85ad09a"
             },
             "CGYS15": {
-              "source": "art-review/images/before-hair-test/CGYS15.png",
+              "source": "assets/art/style-trials/review-history/before-hair-test/CGYS15.png",
               "sha256": "e8f5d5a754ad775d081ec181649e3ada812065a91f815299b840bea6b832b17e"
             },
             "CGYS16": {
-              "source": "art-review/images/before-hair-test/CGYS16.png",
+              "source": "assets/art/style-trials/review-history/before-hair-test/CGYS16.png",
               "sha256": "f2d2d6de5d77af86a0c46c6d7d781c4f370d2e5adbbc4ecadf96edb0d26ad214"
             }
           }
@@ -313,7 +404,7 @@
           ],
           "overrides": {
             "CGYS14": {
-              "source": "art-review/images/crown-position-fix/CGYS14.png",
+              "source": "assets/art/style-trials/review-history/crown-position-fix/CGYS14.png",
               "sha256": "9340fdf686be85b73c8f55c0d39ce865819a35edc8d3174c03026ded20062b4f"
             }
           }
@@ -327,7 +418,7 @@
           ],
           "overrides": {
             "CGYS14": {
-              "source": "art-review/images/highlight-scatter-v1/CGYS14.png",
+              "source": "assets/art/style-trials/review-history/highlight-scatter-v1/CGYS14.png",
               "sha256": "be6a4b21ff7584d43c17e0f8b55ed4e0ac671d726efddd6d12fe376bd6f82799"
             }
           }

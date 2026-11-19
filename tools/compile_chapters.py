@@ -1,4 +1,4 @@
-"""Compile April 14 through April 27, including their called events.
+"""Export the completed April 14–May 2 scope, including called events.
 
 This is a bounded source compiler, not an arbitrary Siglus VM. Every executed
 statement is classified, and every authored branch is explored before export.
@@ -14,6 +14,7 @@ import re
 from collections import Counter
 from pathlib import Path
 from parse_opening_direction import BASE, SOURCE, CONFIG, cleaned_lines, sha
+from chapter_dates import ordinal, month_day, date_id, label as date_label, parse_id
 
 PREFIX_STORY = BASE/'assets/story/prologue.json'
 PREFIX_SCORE = BASE/'assets/direction/prologue.json'
@@ -51,10 +52,11 @@ def message_id(scene, ident):
                'seen1003': 'fuko-prank3', 'seen1004': 'fuko-prank4', 'seen1005': 'fuko-prank5', 'seen1006': 'fuko-prank6',
                'seen0666': 'sunohara-ending', 'seen7400': 'mei', 'seen0444': 'school-ending', 'seen6444': 'nagisa-departure', 'seen6726': 'nagisa-mei',
                'seen6727': 'nagisa-mei27', 'seen6728': 'nagisa-mei28', 'seen1008': 'fuko-prank7',
+               'seen6445': 'nagisa-may-departure',
                'seen6729': 'nagisa-mei29', 'seen1009': 'fuko-prank8',
                'seen7100': 'yoshino', 'seen7500': 'misae', 'seen7600': 'kappei'}
     if scene in special: return f'{special[scene]}.{ident:08d}'
-    chapter = int(scene[-2:]) - 13
+    chapter = parse_id('0' + scene[-3:]) - 13
     if scene[4] == '0': return f'chapter{chapter}.{ident:05d}'
     role = {'1':'fuko','2':'tomoyo','3':'ryou','4':'kotomi','5':'yukine','6':'nagisa'}[scene[4]]
     return f'chapter{chapter}.{role}.{ident:08d}'
@@ -248,6 +250,9 @@ class Compiler:
 
     def statement(self, scene, line, text):
         before = len(self.steps)
+        if m:=re.fullmatch(r'@SOURCE_BOUNDARY\(([^)]+)\)',text):
+            self.ends.append(self.emit('goto',scene,line,target=0,next_scene=m[1]))
+            return
         if m:=re.fullmatch(r'@SOURCE_DATE\((\d+)\)',text):
             day=int(m[1])
             self.emit('chapter',scene,line,date=f'4月{day}日 · 第{DAY_NAMES[day-14]}章')
@@ -342,7 +347,7 @@ class Compiler:
                 self.emit('chapter',scene,line,date=f'4月{day}日 · 第{chapter}章');self.compile(m[1])
             elif m[1] in SCENES:
                 self.fixups.append((self.emit('goto',scene,line,target=0),(m[1],f'#Z{int(m[2] or 0):02d}')))
-            elif re.fullmatch(r'seen(?:[0-6]4(?:27|28|29|30)|672[789])',m[1]) or m[1] in ['seen1501','seen2501','seen3501','seen4501','seen6501','seen6445']:
+            elif re.fullmatch(r'seen(?:[0-6]4(?:27|28|29|30)|672[789]|[1-6]50[123])',m[1]) or m[1] == 'seen6445':
                 self.ends.append(self.emit('goto',scene,line,target=0,next_scene=m[1]))
             else:raise ValueError(text)
         elif text=='RETURN':self.emit('return',scene,line)
@@ -364,10 +369,10 @@ class Compiler:
                       reason='Date resource name is resolved by the following calendar call.')
         elif text=='@カレンダー':
             ident=self.calendar_date[-4:]
-            day=int(ident[-2:]);assert day in range(14,31),ident
+            day=parse_id(ident);assert day in range(14,33),ident
             illustration=day-14 if day<=21 else (day-15)%7+1
             self.emit('calendar_start',scene,line,id=ident,illustration=f'SCLAP{illustration:02d}',
-                      label=f'4月{day}日（周'+['一','二','三','四','五','六','日'][(day-14)%7]+'）',
+                      label=date_label(day)+'（周'+['一','二','三','四','五','六','日'][(day-14)%7]+'）',
                       background='SCLAB00',date_resource='SCLA'+ident+'_ZH',creates_savepoint=True,
                       macro_source=dict(file='_CL_forCLANNAD.ss',line=600))
             for kind,fields,source_line in [
@@ -547,7 +552,7 @@ class Compiler:
 
 
 def main():
-    from april30 import DAY, build_chapter
+    from may01_02 import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}
@@ -614,15 +619,17 @@ def main():
                       (27,'mei.07018670'),
                       (28,'chapter15.68140'),
                       (29,'chapter16.73400'),
-                      (DAY,'chapter17.fuko.04056670')]:
+                      (30,'chapter17.fuko.04056670'),
+                      (31,'chapter18.fuko.04063990'),
+                      (32,'chapter19.fuko.04067910')]:
         group=day-14 if day<=18 else day-12
-        entries.append(dict(group=group,label=f'4月{day}日 · 日期标题',detail='完整日期过场，然后继续当天剧情',node_id=first,calendar=f'04{day}'))
+        entries.append(dict(group=group,label=date_label(day)+' · 日期标题',detail='完整日期过场，然后继续当天剧情',node_id=first,calendar=date_id(day)))
         selected=set()
         for section in sorted(metadata['scenes'],key=lambda s:0 if 'fantasy' in s['route_tags'] else 1):
             ident=section['entry_message']
             if ident in selected or not belongs(ident,day):continue
             selected.add(ident)
-            entries.append(dict(group=group,label=section['title'],detail=f'4月{day}日 · 场景检查',node_id=ident))
+            entries.append(dict(group=group,label=section['title'],detail=date_label(day)+' · 场景检查',node_id=ident))
         for step in score['steps']:
             if step['kind']!='choice':continue
             option_ids={o['text_id'] for o in step['options']}
@@ -640,7 +647,7 @@ def main():
                 for ident in targets:
                     if not belongs(ident,day) or ident in selected:continue
                     selected.add(ident)
-                    entries.append(dict(group=group,label='选项 · '+option['text'][:10],detail=f'4月{day}日 · 选择后的剧情',node_id=ident))
+                    entries.append(dict(group=group,label='选项 · '+option['text'][:10],detail=date_label(day)+' · 选择后的剧情',node_id=ident))
     art_entries=json.loads((BASE/'assets/story/art-review-checkpoints.json').read_text())
     by_id={n['id']:n for n in story['nodes']}
     for entry in art_entries:

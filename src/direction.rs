@@ -10,20 +10,46 @@ fn default_true() -> bool {
     true
 }
 mod effects;
-pub use effects::{Botan, Combo, FantasyTitle, Flash, StageEffects};
+pub use effects::{Botan, Combo, FantasyTitle, Flash, Movie, StageEffects};
 
 const SCENE_RESOURCES: &[&str] = &[
     "SIRO", "KURO", "AKA", "BG300", "BG031", "BG033", "FGNG01A", "FGNG01B", "FGNG01C", "FGNG01D",
     "FGNG01E", "BG011",
 ];
-const CHAPTER_NUMERALS: [&str; 17] = [
+const CHAPTER_NUMERALS: [&str; 19] = [
     "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四",
-    "十五", "十六", "十七",
+    "十五", "十六", "十七", "十八", "十九",
 ];
 
 fn calendar_day(id: &str) -> Option<usize> {
-    let day = id.strip_prefix("04")?.parse::<usize>().ok()?;
-    (id.len() == 4 && (14..14 + CHAPTER_NUMERALS.len()).contains(&day)).then_some(day)
+    if id.len() != 4 || !id.bytes().all(|c| c.is_ascii_digit()) {
+        return None;
+    }
+    let day = match &id[..2] {
+        "04" => id[2..]
+            .parse::<usize>()
+            .ok()
+            .filter(|day| (14..=30).contains(day))?,
+        "05" => {
+            30 + id[2..]
+                .parse::<usize>()
+                .ok()
+                .filter(|day| (1..=31).contains(day))?
+        }
+        _ => return None,
+    };
+    (14..14 + CHAPTER_NUMERALS.len())
+        .contains(&day)
+        .then_some(day)
+}
+
+/// Stable review-day ordinals retain existing April save keys across months.
+pub fn date_label(day: i32) -> String {
+    if day > 30 {
+        format!("5月{}日", day - 30)
+    } else {
+        format!("4月{day}日")
+    }
 }
 
 fn valid_resource(resource: &str) -> bool {
@@ -96,6 +122,20 @@ pub enum Step {
     },
     MessageGate,
     ClearMessage,
+    Movie {
+        show: bool,
+        resource: String,
+        duration_ms: u64,
+    },
+    Cursor {
+        visible: bool,
+    },
+    RouteCredits {
+        show: bool,
+    },
+    LightGain {
+        show: bool,
+    },
     BaseballCredits {
         show: bool,
     },
@@ -923,6 +963,23 @@ impl Director {
         );
         for step in &self.score.steps {
             match step {
+                Step::Movie {
+                    resource,
+                    duration_ms,
+                    ..
+                } => ensure!(
+                    resource == "OP00"
+                        && *duration_ms == 152818
+                        && !crate::assets::OP00_FRAMES.is_empty(),
+                    "未绑定的影片"
+                ),
+                Step::RouteCredits { .. } => ensure!(
+                    (0..3).all(|i| crate::assets::art(&format!("SR_NAME3_{i}")).is_some()),
+                    "未绑定的片尾名单"
+                ),
+                Step::LightGain { .. } => {
+                    ensure!(crate::assets::art("SHGET00").is_some(), "未绑定的光玉演出")
+                }
                 Step::Music { resource, .. } => {
                     ensure!(
                         crate::assets::music_bytes(resource).is_some(),
@@ -1215,7 +1272,11 @@ impl Director {
                     // Route-specific files can jump directly to their next
                     // day's calendar without passing a main-script Chapter.
                     let day = calendar_day(&id).expect("validated calendar date");
-                    self.state.date = format!("4月{day}日 · 第{}章", CHAPTER_NUMERALS[day - 14]);
+                    self.state.date = format!(
+                        "{} · 第{}章",
+                        date_label(day as i32),
+                        CHAPTER_NUMERALS[day - 14]
+                    );
                     self.show_window(false);
                     self.state.window.duration_ms = 0;
                     self.state.transition = None;
@@ -1461,6 +1522,24 @@ impl Director {
                         duration_ms,
                         started_ms: self.now_ms,
                     })
+                }
+                Step::Movie {
+                    show,
+                    resource,
+                    duration_ms,
+                } => {
+                    self.state.effects.movie = show.then_some(Movie {
+                        resource,
+                        started_ms: self.now_ms,
+                        duration_ms,
+                    });
+                }
+                Step::Cursor { visible } => self.state.effects.cursor_hidden = !visible,
+                Step::RouteCredits { show } => {
+                    self.state.effects.route_credits = show.then_some(self.now_ms)
+                }
+                Step::LightGain { show } => {
+                    self.state.effects.light_gain = show.then_some(self.now_ms)
                 }
                 Step::BaseballCredits { show } => {
                     self.show_window(false);
@@ -1718,7 +1797,7 @@ impl Director {
             if calendar.is_none()
                 && self.is_message()
                 && self.state.message.as_deref() == Some(id)
-                && day.is_none_or(|day| self.state.date.starts_with(&format!("4月{day}日")))
+                && day.is_none_or(|day| self.state.date.starts_with(&date_label(day)))
             {
                 self.seek_target = None;
                 return Ok(());
@@ -2046,6 +2125,27 @@ impl Director {
                     && [0, 1, 6, 7, 8, 9, 10, 11, 12].contains(&b.gan_set)
                     && b.started_ms <= saved.now_ms),
             "牡丹动画状态无效"
+        );
+        ensure!(
+            saved
+                .state
+                .effects
+                .movie
+                .as_ref()
+                .is_none_or(|movie| movie.resource == "OP00"
+                    && movie.duration_ms == 152818
+                    && movie.started_ms <= saved.now_ms)
+                && saved
+                    .state
+                    .effects
+                    .route_credits
+                    .is_none_or(|start| start <= saved.now_ms)
+                && saved
+                    .state
+                    .effects
+                    .light_gain
+                    .is_none_or(|start| start <= saved.now_ms),
+            "影片或结局演出时钟无效"
         );
         Ok(())
     }
@@ -2793,3 +2893,5 @@ mod tests {
 
 #[cfg(test)]
 mod tests_april;
+#[cfg(test)]
+mod tests_may;

@@ -1,0 +1,986 @@
+{
+  "date": "2026-11-19",
+  "chapters": [
+    "第十八章 · 5月1日（周四）",
+    "第十九章 · 5月2日（周五）"
+  ],
+  "status": "completed",
+  "user_art_acceptance": "pending",
+  "verification_scope": "May 1–2 additions, new artwork/audio/cinematics, month navigation and the 18 actual April30 save boundaries only. Earlier chapter/voice/art evidence reused. The five April30 picnic repaint checks were completed separately before May scope and are linked below.",
+  "historical_audio_sweep_executed": false,
+  "historical_chapter_sweep_executed": false,
+  "previous_cg_repair": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/verification.json",
+  "source_scope": {
+    "previous_date": "0430",
+    "previous_score": "assets/direction/opening-april30-complete-v5.json",
+    "previous_story": "assets/story/opening-april30-complete-v5.json",
+    "previous_fingerprint": "603301d2bfb9a683",
+    "previous_events": 104095,
+    "previous_messages": 51019,
+    "previous_art_count": 783,
+    "previous_art_canonical_sha256": "dc2393940baf6d1a591474c15b050ed430fc8ca95a90996d9b95269adade2c18",
+    "previous_scene_anchors": 1237,
+    "previous_scene_anchors_canonical_sha256": "e73d098a3749a130d8126dd2b01af831b95c21d102e470613324e9690f20ba78",
+    "dates": [
+      "0501",
+      "0502"
+    ],
+    "yukine": "Second and third undated natural days after April 30; month/day updated internally without a visible calendar.",
+    "source_ranges": {
+      "seen6445": [
+        1,
+        391
+      ],
+      "seen7400": [
+        12545,
+        15147
+      ],
+      "seen5430": [
+        1103,
+        2956
+      ],
+      "seen6900": [
+        859,
+        992
+      ]
+    },
+    "excluded_future_spans": {
+      "seen5430": [
+        [
+          2845,
+          2873
+        ],
+        [
+          2937,
+          2955
+        ]
+      ]
+    },
+    "official_name_exclusions": {
+      "seen6502": [
+        18121040,
+        18121050
+      ]
+    }
+  },
+  "totals": {
+    "messages": 56989,
+    "events": 115559,
+    "choices": 241,
+    "options": 534,
+    "voices": 25043,
+    "voice_commands": 25099,
+    "checkpoints": 2667,
+    "art_checkpoints": 512,
+    "art": 822,
+    "sprites": 620,
+    "backgrounds": 145,
+    "event_cgs": 50,
+    "light_gain_hand_images": 1,
+    "timeline_anchors": 1356,
+    "timeline_scenes": 2379,
+    "timeline_choices": 241,
+    "timeline_links": 3409
+  },
+  "incremental": {
+    "messages": 5970,
+    "events": 11464,
+    "choices": 7,
+    "options": 15,
+    "unique_new_voices": 2616,
+    "voice_commands": 2619,
+    "new_anchors": 119,
+    "day_checkpoints": 142,
+    "new_regular_art_checkpoints": 38,
+    "new_lighting_checkpoints": 3,
+    "new_generated_images": 37,
+    "reused_opening_paintings": 2,
+    "calendar_routes": {
+      "0501": 7,
+      "0502": 6
+    }
+  },
+  "exploration": {
+    "explored_states": 57350396,
+    "executed_events": 1033658476,
+    "completed": 29,
+    "maximum_choices": 79
+  },
+  "tests": {
+    "python": {
+      "count": 6,
+      "result": "passed",
+      "log": "artifacts/may01-02/python-tests.log"
+    },
+    "rust_library": {
+      "count": 5,
+      "result": "passed",
+      "log": "artifacts/may01-02/rust-tests.log"
+    },
+    "rust_ui_audio": {
+      "count": 3,
+      "result": "passed",
+      "log": "artifacts/may01-02/rust-ui-tests.log"
+    },
+    "timeline_check": {
+      "result": "passed",
+      "log": "artifacts/may01-02/timeline-check.log"
+    },
+    "new_audio": {
+      "result": "passed",
+      "record": "artifacts/may01-02/new-audio-verification.json",
+      "method": "2616 byte-identical new original voices opened and first frames decoded by libsndfile; BGM25B/OP00 fully decoded by ffmpeg and the native Rust MusicSource, recorded PCM lengths and nonlooping OP EOF tested; HGET WAV 44100 Hz, 132300 frames / 3000 ms. No historical audio sweep."
+    }
+  },
+  "native": {
+    "native-day-a": {
+      "count": 71,
+      "evidence": "artifacts/may01-02/native-day-a/checkpoints.json",
+      "log": "artifacts/may01-02/native-day-a.log"
+    },
+    "native-day-b": {
+      "count": 71,
+      "evidence": "artifacts/may01-02/native-day-b/checkpoints.json",
+      "log": "artifacts/may01-02/native-day-b.log"
+    },
+    "native-art": {
+      "count": 41,
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "log": "artifacts/may01-02/native-art.log"
+    },
+    "native-resumes": {
+      "count": 18,
+      "evidence": "artifacts/may01-02/native-resumes/checkpoints.json",
+      "log": "artifacts/may01-02/native-resumes.log"
+    },
+    "native-cinematics": {
+      "count": 8,
+      "evidence": "artifacts/may01-02/native-cinematics/checkpoints.json",
+      "log": "artifacts/may01-02/native-cinematics.log"
+    }
+  },
+  "native_initial_build": {
+    "path": "target/debug/clannad-remake",
+    "sha256": "7e6c6a885ef79036453e19c908f48949b53dc3bd7192f09f1e84cc33c589e0ec",
+    "bytes": 3150467024,
+    "scope": "142 daily and 41 art/lighting checks, and legacy-boundary restoration; final follow-up only exposes previously omitted PCM diagnostic channels, no stage/story/audio asset change."
+  },
+  "native_total": 209,
+  "art": [
+    {
+      "resource": "BG002Y",
+      "sha256": "12e40bee9ec15720529ddbdbfc4fe2d857df51c9a57a65b7e0eccfa5640a6e1f",
+      "form": "complete opaque scene",
+      "characters": [],
+      "raw_review": "Golden living room: left shoji sunlight, CRT and kitchen opening retained; no characters.",
+      "native_review": "passed",
+      "native_node": "chapter19.fuko.04069940",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.fuko.04069940.png",
+        "sha256": "d0427cb5ab1c3d78c488aacc0af5fdd9fcc568c3ab19ec592791f2ebea79de93"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.fuko.04069940-art.png",
+        "sha256": "ad92d28e75030a68bc0df068af536227da3696c9bce2a3c02bdb8c566857ae32"
+      }
+    },
+    {
+      "resource": "BG005",
+      "sha256": "025c0e178a61657c059389fbd36a0df3f0a618c40a0fbebd00bccc0bb366d856",
+      "form": "complete opaque scene",
+      "characters": [],
+      "raw_review": "Guest room: empty middle tatami, stacked blue bedding right, left window daylight; no added person.",
+      "native_review": "passed",
+      "native_node": "chapter19.nagisa.18119210",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.nagisa.18119210.png",
+        "sha256": "3389023633c8a5076e446d428f900df6d943652f476220dd1214776b9bbe07c1"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.nagisa.18119210-art.png",
+        "sha256": "169ac8b3711c405471caa3fcf08629c41a02038705b26c54ddbe035d0477f876"
+      }
+    },
+    {
+      "resource": "BG005A",
+      "sha256": "d7cee333fe6d763738da1580d920784b8400c8ef68c349b803966c904d74de8d",
+      "form": "complete opaque scene",
+      "characters": [],
+      "raw_review": "Same guest room master with low wooden table; architecture and light held consistent.",
+      "native_review": "passed",
+      "native_node": "chapter19.nagisa.18120610",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.nagisa.18120610.png",
+        "sha256": "a39d2d8d3ff3d5a38ee653064f2f70f8de28982fe63e542eff2e04be4fd75e5f"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.nagisa.18120610-art.png",
+        "sha256": "6e28ebddea4b9d22db12b331c09f8f6fd0b01070b86e7e801df642ecc1de230c"
+      }
+    },
+    {
+      "resource": "BG015N",
+      "sha256": "a22f2da965edfe3cd467c1da7f37f8c76d717dcb0bb4d871de566ca59412d3ef",
+      "form": "complete opaque scene",
+      "characters": [],
+      "raw_review": "Night school gate: clean architectural perspective and restrained cool night illumination.",
+      "native_review": "passed",
+      "native_node": "chapter19.tomoyo.05049120",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.tomoyo.05049120.png",
+        "sha256": "0822e281f17d7b332d82abfaa0c15fd7f6a360232273acd9aec485660de017a2"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.tomoyo.05049120-art.png",
+        "sha256": "05d5aa9822913e729326f923a6c4705fe94e6daaac7b987b4114f81fbd53af9a"
+      }
+    },
+    {
+      "resource": "BG016N",
+      "sha256": "90b62d8122d939078e3d91991011c19ab75e7a6eb49f59b7e5d4cd3b6962a29e",
+      "form": "complete opaque scene",
+      "characters": [],
+      "raw_review": "Empty school corridor at night: perspective, doors/windows and cool dim lighting retained.",
+      "native_review": "passed",
+      "native_node": "chapter19.tomoyo.05049130",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.tomoyo.05049130.png",
+        "sha256": "ea2f57ba6f477566c477cb112c6ffeaf0ecfa4c9576f5d265457581e3c2e49b7"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.tomoyo.05049130-art.png",
+        "sha256": "e09134219b026f38308064b2f4ff726d4155a4a3d1bef52c080d8acb1ca36848"
+      }
+    },
+    {
+      "resource": "BG030N",
+      "sha256": "fe44ebfcd0509f0899bc5f992e20e9a1e82433d6f7aa3b20f56b5ac08cd42906",
+      "form": "complete opaque scene",
+      "characters": [],
+      "raw_review": "Night school ground: building, football goal and foreground paving retained; cool night palette.",
+      "native_review": "passed",
+      "native_node": "mei.07047820",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/mei.07047820.png",
+        "sha256": "0d83618e53961a65d23652d81db4bde15d0d9c9fb0056d44400e30e4cf629ee1"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/mei.07047820-art.png",
+        "sha256": "f48e6cf544c79ca656f40e699dfd30d716f974acaabfd1a209f9186aa3d11a13"
+      }
+    },
+    {
+      "resource": "BG042Y",
+      "sha256": "eef8f6dc1142155d9828b08c3f42abbdb9594472827ccc1f01536c55dbc958f4",
+      "form": "complete opaque scene",
+      "characters": [],
+      "raw_review": "Home exterior at sunset: hedge, gate, two houses and amber light follow source composition.",
+      "native_review": "passed",
+      "native_node": "chapter19.fuko.04068320",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.fuko.04068320.png",
+        "sha256": "a9f5f110e190584765990cf32b2898d8606b80cb6561c6a2e2a44da4431578bb"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.fuko.04068320-art.png",
+        "sha256": "4ee3f856442ce97f9ad522fd377ad45773a0eefd6352d0e0263ffd8e8f9c68f2"
+      }
+    },
+    {
+      "resource": "BG085",
+      "sha256": "999ae979bfb1f3da64def07a610bf05421105b02728bb5a02c7564cdb41b8786",
+      "form": "complete opaque scene",
+      "characters": [],
+      "raw_review": "Deep blue clouded sky, consistent with source blue-hour/night palette; no invented moon or decorative stars.",
+      "native_review": "passed",
+      "native_node": "mei.07049630",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/mei.07049630.png",
+        "sha256": "9de3c66afba4462bda8ceee34f2f8d2ff5fc9c60f1065cae90079a06d079f4be"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/mei.07049630-art.png",
+        "sha256": "f4ae10d46c496e454552c050202555f571f6ef32c9c664e26122400d98cb420e"
+      }
+    },
+    {
+      "resource": "BG310",
+      "sha256": "4d623e81b9798a894c7f1088ed3cae080ff1b31e23927b9b1bf311cccd03bfaf",
+      "form": "complete opaque scene",
+      "characters": [],
+      "raw_review": "Scrap-built playground with slide/climbing structure and rough swing frame, empty golden field at sunset. Not an aircraft.",
+      "native_review": "passed",
+      "native_node": "fantasy.01005500",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/fantasy.01005500.png",
+        "sha256": "da5003de039cc1d62ceb31a4735c02dabd8b7977e3f6de68e332342e424dfe5e"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/fantasy.01005500-art.png",
+        "sha256": "22b5cc3d7a7e04d5d09c142a23e848fa65bea52f0f9c24e4d84b8972d4ee43ba"
+      }
+    },
+    {
+      "resource": "CGBT12",
+      "sha256": "a53eb749efd1780303fa61be84694949a31828bf11925959a8000e052fde35e7",
+      "form": "transparent sprite",
+      "characters": [
+        "Botan"
+      ],
+      "raw_review": "Botan: oval boar body, snout, frowning eyes and anger mark; source pose with far hoof occluded. Genuine alpha, no white extraction rectangle or floor shadow.",
+      "native_review": "passed",
+      "native_node": "chapter18.ryou.02054790",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.ryou.02054790.png",
+        "sha256": "163bcdf321945509085795b45174fd3d76985715df464af0381dbd347650eb02"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.ryou.02054790-art.png",
+        "sha256": "341f5b30db5fe7e3620a44f9585d5b10d520cfa9d58f762a81925769c85a8688"
+      }
+    },
+    {
+      "resource": "CGKT30B",
+      "sha256": "db915daff81b61f1988b7b9e3a070e742d4137547a342b7b1314209079db625f",
+      "form": "transparent sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_review": "Kotomi: open eyes, clasped hands, purple twin tails/pink ties. Continuous roots, layered locks and matte sailor uniform; clean fingers.",
+      "native_review": "passed",
+      "native_node": "chapter19.kotomi.03060500",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.kotomi.03060500.png",
+        "sha256": "176909817f09cc4821b87270466f1b21934e5a6db169a53090cd28302d960377"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.kotomi.03060500-art.png",
+        "sha256": "0c571767a42a9fd0931c40373a4f9445d28c71f5212bd21f8a9b2de75216ba7f"
+      }
+    },
+    {
+      "resource": "CGKT33A",
+      "sha256": "45ec7713b35c703b800f2f67496ab96df3284cde088c60f7692f387b67bbcbb4",
+      "form": "transparent sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_review": "Kotomi: half-lidded eyes, tiny neutral/slightly parted lips, arms down. Moderate hair detail and matte cloth retained.",
+      "native_review": "passed",
+      "native_node": "chapter18.kotomi.03058690",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.kotomi.03058690.png",
+        "sha256": "d4551e25c63018bbe1e5c430ef8ced7539d3f0d525df179c45119bf2ab5ae54c"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.kotomi.03058690-art.png",
+        "sha256": "b39d4f9826775cdfc388beb7a0f9b57bc90e4dd46370795c751299095677f081"
+      }
+    },
+    {
+      "resource": "CGKT33B",
+      "sha256": "13714758cad9f8cd72b051331a51544f6478b0ec89bfc55c5972d4557a6e74fe",
+      "form": "transparent sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_review": "Kotomi: half-lidded eyes, tiny neutral/slightly parted lips, clasped hands. Correct twin tails, natural root overlap and soft cloth.",
+      "native_review": "passed",
+      "native_node": "chapter19.kotomi.03061520",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.kotomi.03061520.png",
+        "sha256": "0b5c53da677e485d826fae12f3a5f34c55b118dd75a873628ed7f0041781f209"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.kotomi.03061520-art.png",
+        "sha256": "852fe4498d389b329f3dc0174eb7120cc5d21641ed2f229d76d196672130b293"
+      }
+    },
+    {
+      "resource": "CGKY13B",
+      "sha256": "215fa56934f41a778fe07b6cd7cfa13c1c1a184b0c2d507356f548b17af273ac",
+      "form": "transparent sprite",
+      "characters": [
+        "Kyou"
+      ],
+      "raw_review": "Kyou: open violet eyes and tiny closed pensive mouth, finger by lips and opposite hand supporting elbow. Initial smile corrected.",
+      "native_review": "passed",
+      "native_node": "chapter19.kotomi.03062430",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.kotomi.03062430.png",
+        "sha256": "febf064ab230855d246b8f08f9c1793626aa68bfc08a6d570cc5ba0abe55bd91"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.kotomi.03062430-art.png",
+        "sha256": "edc623651072312a7649995456448374d5236894db7a737220c202fe67d78e53"
+      }
+    },
+    {
+      "resource": "CGME21H",
+      "sha256": "a3c2103c7fd9fc52dfcf3acd0b45a558c6c05a7e16600d36221afe3787f358ad",
+      "form": "transparent sprite",
+      "characters": [
+        "Mei"
+      ],
+      "raw_review": "Mei: concerned open brown eyes, tiny open pout, yellow ribbons and arms down.",
+      "native_review": "passed",
+      "native_node": "mei.07046220",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/mei.07046220.png",
+        "sha256": "2845e3650448cd05bfc01f02d4e7fa2ce96540a4ae8413fd3adaaa11496c9015"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/mei.07046220-art.png",
+        "sha256": "bed331f0ecd6d18fb74d1307d6b95f0f68b87712386c5feed11f533bff192d8e"
+      }
+    },
+    {
+      "resource": "CGME26",
+      "sha256": "1b1340ea2f9439293ca24f94196a667b83d5b7a67c5743c70fd18c0f6e4927a1",
+      "form": "transparent sprite",
+      "characters": [
+        "Mei"
+      ],
+      "raw_review": "Mei crying: shut eyes, open crying mouth, tears on both cheeks and arms extended; preserves source head tilt.",
+      "native_review": "passed",
+      "native_node": "mei.07050750",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/mei.07050750.png",
+        "sha256": "03328041d0038f05bfb0adaaf12f1257db707394cf1ae1c832119a84fba669d8"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/mei.07050750-art.png",
+        "sha256": "58a1ed156b350551ecd77674f96960efda6033a87da12b2704e20773babcd871"
+      }
+    },
+    {
+      "resource": "CGME26H",
+      "sha256": "94082df7c221e379fa7c68521819eafef579b7071f22a4288e3a6d5295bcfdd5",
+      "form": "transparent sprite",
+      "characters": [
+        "Mei"
+      ],
+      "raw_review": "Mei crying: shut eyes, open crying mouth and tears; arms down, source head tilt retained.",
+      "native_review": "passed",
+      "native_node": "mei.07049170",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/mei.07049170.png",
+        "sha256": "f40daf068a3928784550a634217e2fba23e901622f5df8ed5edb222c9933de15"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/mei.07049170-art.png",
+        "sha256": "cab07d892787a4f64fac8d90036c9c8509511e0792e95cbb0bf936d94207477f"
+      }
+    },
+    {
+      "resource": "CGNY12",
+      "sha256": "ae50bb62ba92efc82490c367eb97948e0095e4ea1cb8f19a399d9cfab928b236",
+      "form": "transparent sprite",
+      "characters": [
+        "Naoyuki"
+      ],
+      "raw_review": "Naoyuki: adult male face, glasses, stubble, closed eyes and subdued almost-closed mouth; white shirt.",
+      "native_review": "passed",
+      "native_node": "chapter19.nagisa.18118180",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.nagisa.18118180.png",
+        "sha256": "a6a5228db2f93d57421568bcc270f833a33689f9f42ed3f365a58bd6f40e8316"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.nagisa.18118180-art.png",
+        "sha256": "0f471db1098272eb48edf9ebb476125deaddb4b7e974936f70ac2a04c6ca26ea"
+      }
+    },
+    {
+      "resource": "CGRY22B",
+      "sha256": "4f5c2890838b9a5f5bb5eda7f2f8560d98c6c4a7d5623d348d06f1951d2c0303",
+      "form": "transparent sprite",
+      "characters": [
+        "Ryou"
+      ],
+      "raw_review": "Ryou: open blue eyes, tiny closed neutral mouth, blush/sweat; source fan of blue-backed cards correctly retained in both hands. Original full-size view corrected initial written hand-only interpretation; no repaint needed.",
+      "native_review": "passed",
+      "native_node": "chapter18.ryou.02054100",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.ryou.02054100.png",
+        "sha256": "b8eed6494a5f40eca46cfd3fadf1108c61cd25cec8b9ad901e8535945333f7a3"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.ryou.02054100-art.png",
+        "sha256": "fdc0398f3b2d8e98a273591a484ba1a234b1fbc35a8c33baddc5b6e249e546f9"
+      }
+    },
+    {
+      "resource": "CGRY25A",
+      "sha256": "190ce9c03bbad2c1529835d32da81577d999ba100fce51c247839e7d048273de",
+      "form": "transparent sprite",
+      "characters": [
+        "Ryou"
+      ],
+      "raw_review": "Ryou: half-lidded blue eyes, tiny subdued mouth, curled hand by lips; soft uniform and layered short violet hair.",
+      "native_review": "passed",
+      "native_node": "chapter19.ryou.02061440",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.ryou.02061440.png",
+        "sha256": "4ceda3a64be8f692f8d06c7f8c9dc6f18862629e8831d34e68524626b0f13d35"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.ryou.02061440-art.png",
+        "sha256": "a942253cafcb7a75f76c9097d867a9c5aeecaaee4d64e746c4b1d81b65d200aa"
+      }
+    },
+    {
+      "resource": "CGSN15HE",
+      "sha256": "ff7d95e18eee3a3874eff723f7bd82cb34afbd9371ec7e2ef1c4670896764fdb",
+      "form": "transparent sprite",
+      "characters": [
+        "Sanae"
+      ],
+      "raw_review": "Sanae: open eyes, tiny open mouth, joined/interlaced hands, brown antenna locks, lavender bow, pink apron and argyle top. No added necklace.",
+      "native_review": "passed",
+      "native_node": "mei.07054470",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/mei.07054470.png",
+        "sha256": "6e0dcad24f214a7fc8da41ddb2e569e0a7be50af9af02bd66d28a16f95a70ded"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/mei.07054470-art.png",
+        "sha256": "0ca136a1d7c98939e44e49463cb705f45160c8128d03d7159167042002e11bc5"
+      }
+    },
+    {
+      "resource": "CGYK16A",
+      "sha256": "bbc336391451c346707da51ad9908237c3204167737114b7e06cbf3082dc400a",
+      "form": "transparent sprite",
+      "characters": [
+        "Yukine"
+      ],
+      "raw_review": "Yukine: worried brows, open blue-grey eyes, tiny open round mouth, sweat and clasped hands retained.",
+      "native_review": "passed",
+      "native_node": "chapter17.yukine.08038580",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter17.yukine.08038580.png",
+        "sha256": "2f42d410ed48fb290a54c902916e8fa9ef4d46972be0198631254880c5aec2a2"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter17.yukine.08038580-art.png",
+        "sha256": "1f619e20b2f7fddb0a5601fd9c1adda757667dcceca12a99575e97cc98ce8b36"
+      }
+    },
+    {
+      "resource": "FGKT03A2",
+      "sha256": "191276c708c47fc86fc06d0fa49e651bc6ef1ef7ad0c228b6fd04fb415d74825",
+      "form": "complete opaque scene",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_review": "Kotomi: open eyes/tiny neutral mouth; high bow hand, left fingering hand and violin. Pink sphere ties, continuous purple roots, layered hair, matte school uniform. Daylight trees/sky and tilted original composition retained.",
+      "native_review": "passed",
+      "native_node": "chapter18.kotomi.03058640",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.kotomi.03058640.png",
+        "sha256": "6c200c8d288f27d56a1ebb03ecb5929cdf47caddd562e26c0a783b57138505e3"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.kotomi.03058640-art.png",
+        "sha256": "35a9fdaca6bade23b7af5dadd55cf5c34f0c83144bb833dc5923b07422b5dd2e"
+      }
+    },
+    {
+      "resource": "FGKT03B2",
+      "sha256": "25600eab2e147c99bbf5cf505925bc5099f379478124f4c2d14fef3a0229f4e9",
+      "form": "complete opaque scene",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_review": "Kotomi: closed concentrated eyes/tiny slightly parted mouth; right bow hand/cuff/forearm lowered toward upper abdomen, bow frog below violin, left fingering hand unchanged. Hair, matte cloth and sunny tree/sky scene separately inspected.",
+      "native_review": "passed",
+      "native_node": "chapter18.kotomi.03058490",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.kotomi.03058490.png",
+        "sha256": "b729e9dad9c744399904b839a7007b44cc4b1a86cd9ca38ed69cf5f2d815129d"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.kotomi.03058490-art.png",
+        "sha256": "7d7a08c963298a135473fcd3b206a21e3867222879a922c02f57c5165fa64e6c"
+      }
+    },
+    {
+      "resource": "FGKT03C2",
+      "sha256": "d8cf79bda80fbe71d7591f6063ff4d17c294d443dcbf2ffce27f50f4f09032b0",
+      "form": "complete opaque scene",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_review": "Kotomi: half-lidded eyes/tiny open mouth; high bow hand and violin retained. Continuous roots, restrained fine lines, matte cloth, hands and matching daylight background inspected.",
+      "native_review": "passed",
+      "native_node": "chapter18.kotomi.03058560",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.kotomi.03058560.png",
+        "sha256": "3df40f78f2ac1604382f5bed98196948a6269714601bf28b0faf49fae1d12337"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.kotomi.03058560-art.png",
+        "sha256": "69ab8fa45ca79e3290220a643a4893f46c4c813d70fcc98cbe695dfc281e93fa"
+      }
+    },
+    {
+      "resource": "FGKY04D",
+      "sha256": "ff8daf830aebc0e388a4020d48ca1728c163a18dd49be8ea823c9a2ba9a03019",
+      "form": "complete opaque scene",
+      "characters": [
+        "Kyou",
+        "Ryou"
+      ],
+      "raw_review": "Kyou open violet eyes/closed displeased mouth; Ryou downcast blue eyes/closed mouth, blush/sweat. Rebuilt skull/jaw/neck/shoulders and seated anatomy, Kyou lap hand, hidden Ryou hands, matte uniforms and picnic props checked.",
+      "native_review": "passed",
+      "native_node": "chapter18.ryou.02054670",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.ryou.02054670.png",
+        "sha256": "69af2b1dc4c95ad7581be17090a1750a80549ece1abbf6bb8338e5a57e5d013d"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.ryou.02054670-art.png",
+        "sha256": "f4ee581c4d0aeee6c14ba3c966eeea1c6407600f8afa82e18fd5c5d83cbdf7f9"
+      }
+    },
+    {
+      "resource": "FGKY04G",
+      "sha256": "6aa7cdd4295e0eeb190ab8b189d866d4ad30fd929930ae7df956159e17ad7e30",
+      "form": "complete opaque scene",
+      "characters": [
+        "Kyou",
+        "Ryou"
+      ],
+      "raw_review": "Kyou open eyes/small open O; Ryou looks up and speaks with blush/sweat. Same improved anatomy, clothes, hands and picnic setting as repaired April30 group.",
+      "native_review": "passed",
+      "native_node": "chapter18.ryou.02055290",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.ryou.02055290.png",
+        "sha256": "fa25ac1b27bf96a1564aa5e6b256f4b43aaf699b38b5e18049c926ae6d40ea2f"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.ryou.02055290-art.png",
+        "sha256": "7ca0f75e8231f2d400e181b56df7ca8e3a35a8db73dc9306e919fb085a96f783"
+      }
+    },
+    {
+      "resource": "FGKY04H",
+      "sha256": "ea55c10e6992c614f32591eec43189bf4739715f66420671872f7e1013cf2dc4",
+      "form": "complete opaque scene",
+      "characters": [
+        "Kyou"
+      ],
+      "raw_review": "Kyou alone, closed gentle smile. Ryou absent, no residual body/hand. Improved face/neck/shoulders, lap hand, skirt/leg perspective and reconstructed picnic area checked.",
+      "native_review": "passed",
+      "native_node": "chapter19.ryou.02059840",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.ryou.02059840.png",
+        "sha256": "e98955891dcf27c25ff6075cdcbe63162ecec84a3ff36fb625db0917c1601e9c"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.ryou.02059840-art.png",
+        "sha256": "bfe1d3640351b86df430b45783b1f711ffb8ddfeafcd68b98a5fd4aba6edcbee"
+      }
+    },
+    {
+      "resource": "FGKY04I",
+      "sha256": "de638843f0bf65dfeecfc0cf52aee1a2cd08bf061250c9504c4e436d708d6994",
+      "form": "complete opaque scene",
+      "characters": [
+        "Kyou"
+      ],
+      "raw_review": "Kyou alone, tiny closed downturned displeased mouth; body, improved anatomy, lap hand and setting follow H, no Ryou.",
+      "native_review": "passed",
+      "native_node": "chapter19.ryou.02059540",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.ryou.02059540.png",
+        "sha256": "36a8552f74a6bc9090887388aad4972c3e83f60e650c5ba8771828da73a4a1ec"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.ryou.02059540-art.png",
+        "sha256": "4a43f749f9469d9f5f4422da0c69aeef83dd61873c07b38261c52c674b9a014e"
+      }
+    },
+    {
+      "resource": "FGKY04J",
+      "sha256": "5f384561bf941dcb323126e56baa28d6f93ff86d54dea093859646e599465b99",
+      "form": "complete opaque scene",
+      "characters": [
+        "Kyou"
+      ],
+      "raw_review": "Kyou alone, tiny open surprised O; body, improved anatomy, lap hand and setting follow H, no Ryou.",
+      "native_review": "passed",
+      "native_node": "chapter19.ryou.02059900",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.ryou.02059900.png",
+        "sha256": "d2bd4489b20faa41fa0cfdd4346031a533c5957af47108c64235dce6960e2145"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter19.ryou.02059900-art.png",
+        "sha256": "c327eab2e6a3d7fc6f9f5b5037b2c6a78e7a7ffcd62db463c13f93aab9add1a3"
+      }
+    },
+    {
+      "resource": "FGSB01A",
+      "sha256": "100f5834c7419cab9ac55e9aca009fa417de1e6f4b8ff74e3f488e3e206a1633",
+      "form": "complete opaque scene",
+      "characters": [
+        "Sunohara",
+        "Tomoya"
+      ],
+      "raw_review": "Sunohara left: open moderate blue eyes and tiny open mouth, asymmetrical blond hair, forehead/nose/cheek bandages with no chin patch. Tomoya right: eyes outside top crop and open profile laugh. Credible male faces, matte uniforms and golden classroom light. Initial giant-eye smile corrected.",
+      "native_review": "passed",
+      "native_node": "mei.07053640",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/mei.07053640.png",
+        "sha256": "f0d29ac18b60f76c57448bf0b3d28fc7f4ec6957e209380265edac0138df067a"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/mei.07053640-art.png",
+        "sha256": "b39a9dbe233979c99ffbdcbe91158a77254c0d75d960d88be0dbf052585d0653"
+      }
+    },
+    {
+      "resource": "FGSB01B",
+      "sha256": "3126d9f02d9916a178badae0993dafd56c1c50c88299bcead00934fd2848f8a4",
+      "form": "complete opaque scene",
+      "characters": [
+        "Sunohara",
+        "Tomoya"
+      ],
+      "raw_review": "Sunohara left: closed laughing eyes, toothy grin and source-specific chin-side patch. Tomoya right: eyes outside top crop, wide open laughing mouth. Youthful male anatomy, layered hair, matte uniforms and daylight classroom. Initial closed Tomoya smile/visible eye corrected.",
+      "native_review": "passed",
+      "native_node": "mei.07054750",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/mei.07054750.png",
+        "sha256": "ccc40705e5e746e19bd7f5abe7ad5fa6d00884bc2e44b2f5a62970ee63724b73"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/mei.07054750-art.png",
+        "sha256": "04060aac5283bb9c589028db91a89e6b37deac9c36b0da108f7c6b12285f3f69"
+      }
+    },
+    {
+      "resource": "FGTM01A",
+      "sha256": "27aafef52f84e0c8efe201cf4fa7766eaeaf474a920bfac840425e0d0918f30b",
+      "form": "complete opaque scene",
+      "characters": [
+        "Tomoyo"
+      ],
+      "raw_review": "Tomoyo profile looks left toward pan; one blue eye, lips largely hidden by profile hair. Initial viewer-facing head corrected. Long grey hair, apron/uniform, pan, spatula, hands and kitchen perspective retained.",
+      "native_review": "passed",
+      "native_node": "chapter18.tomoyo.05044290",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.tomoyo.05044290.png",
+        "sha256": "f11f75b9b91d3c76be6ad0b1975fcf331e672b72b932d179844d91605787b7e1"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.tomoyo.05044290-art.png",
+        "sha256": "2deba4293c54d38dc5a55d0babd2a0a63193a5ac2753ce347548236605f6b099"
+      }
+    },
+    {
+      "resource": "FGTM01B",
+      "sha256": "64b760103a213aa1285b5f9fea7919258e67b656b1015625612e875d7ee2a47d",
+      "form": "complete opaque scene",
+      "characters": [
+        "Tomoyo"
+      ],
+      "raw_review": "Tomoyo turns toward viewer, open blue eyes and small closed gentle mouth; cooking hands/pan/spatula and kitchen match group.",
+      "native_review": "passed",
+      "native_node": "chapter18.tomoyo.05044300",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.tomoyo.05044300.png",
+        "sha256": "a9a79038fd83a339f73649714d343ce778f3289c413272eef16520c8a53e053d"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.tomoyo.05044300-art.png",
+        "sha256": "8a0b24c259216529724374d5323a063425cc44953a4d4cb33e005a6ea7052f82"
+      }
+    },
+    {
+      "resource": "FGTM01C",
+      "sha256": "ed37c4641ae05c3224cf51709f67fa6a2b2c9769acb55edfb916dc0f5baab61f",
+      "form": "complete opaque scene",
+      "characters": [
+        "Tomoyo"
+      ],
+      "raw_review": "Tomoyo turns toward viewer, eyes closed and tiny closed warm smile; cooking pose and kitchen retained.",
+      "native_review": "passed",
+      "native_node": "chapter18.tomoyo.05044430",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.tomoyo.05044430.png",
+        "sha256": "4e3253689b705935de0f38fdd1cfd70719c2a7059761d70d95c2ddc3dc4a338c"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.tomoyo.05044430-art.png",
+        "sha256": "111fef0c95bee35f1e224b022807ebf4c557144794434fad6df10af17aad47a2"
+      }
+    },
+    {
+      "resource": "FGTM01D",
+      "sha256": "f28870ccd7fd846332e5d3500de2115e5c1f50ef5e127c543c39c3a34fad0895",
+      "form": "complete opaque scene",
+      "characters": [
+        "Tomoyo"
+      ],
+      "raw_review": "Tomoyo turns toward viewer, open blue eyes, worried brows and tiny open speaking mouth; cooking hands and kitchen retained.",
+      "native_review": "passed",
+      "native_node": "chapter18.tomoyo.05044380",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.tomoyo.05044380.png",
+        "sha256": "d0f1f31cd82fa5ab0d91e685d0c9860ad233159ec4f66c9d670020948deb33fc"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.tomoyo.05044380-art.png",
+        "sha256": "c761df8cf2b557489bdeebea2425192f8b8888cd1c2f2fa095d40fa3d3a54bf0"
+      }
+    },
+    {
+      "resource": "SHGET00",
+      "sha256": "561aa02e07f0a3f4ff4c90e6ee7eeb5ae57072f7292c5932b9a0b3bbd526e049",
+      "form": "complete opaque scene",
+      "characters": [],
+      "raw_review": "Single original-pose upward palm with five connected fingers and cream cuff, pale green abstract light background. Moving orb is a separate native overlay; no hand laterality inferred.",
+      "native_review": "passed",
+      "native_node": "mei.07054750",
+      "evidence": "artifacts/may01-02/native-cinematics/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-cinematics/saved-scenes/mei-light-gain-early.png",
+        "sha256": "278db26e4e37150c5786225d8bff4927c99c66fc58d3e7c159c59ea9c26ba003"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-cinematics/saved-scenes/mei-light-gain-early-art.png",
+        "sha256": "67ba37b6c6401284f8a98051bef103768c98c79fed6d28c8e8b2282967784ace"
+      }
+    },
+    {
+      "resource": "BG031",
+      "sha256": "5cda533af23065101d4b3421f0d6c5c6c5d71c59d4724e6b26b9534b5f7f4bb7",
+      "form": "complete opaque scene",
+      "characters": [],
+      "raw_review": "Byte-identical reuse of existing opening road painting; previous visual evidence reused, only explicit new resource binding needs native check.",
+      "native_review": "passed",
+      "native_node": "chapter18.nagisa.18116390",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.nagisa.18116390.png",
+        "sha256": "7324a8e1853f2c55136a60de5655ddacdf445f0fe889fceeaeb87e73f80b17a9"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.nagisa.18116390-art.png",
+        "sha256": "1eec92ccc951ad8d6672772260fef4c60f1401ef5c46463418e44293216a185f"
+      }
+    },
+    {
+      "resource": "BG033",
+      "sha256": "62307f1079c0c059ee7405927d459f04425f33382b66c53da303dfa5a9cf1002",
+      "form": "complete opaque scene",
+      "characters": [],
+      "raw_review": "Byte-identical reuse of existing opening school gate painting; previous visual evidence reused, only explicit new resource binding needs native check.",
+      "native_review": "passed",
+      "native_node": "chapter18.nagisa.18115940",
+      "evidence": "artifacts/may01-02/native-art/checkpoints.json",
+      "reading": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.nagisa.18115940.png",
+        "sha256": "4b89615ca3d9de28b0c49fdafedce997b4b935f0d499970ce3e1d76bf16057a3"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may01-02/native-art/group-6/chapter18.nagisa.18115940-art.png",
+        "sha256": "db5eb1bdc45071f9a814ecf56db70cc67d8f216f3a1c6ddce07dd2eb69c7a1c0"
+      }
+    }
+  ],
+  "lighting": {
+    "representatives_record": "artifacts/may01-02/lighting-representatives.json",
+    "extra_views": [
+      {
+        "resource": "CGKT33B",
+        "background": "BG022",
+        "node": "chapter19.kotomi.03062590"
+      },
+      {
+        "resource": "CGKT33B",
+        "background": "BG033Y",
+        "node": "chapter19.kotomi.03064030"
+      },
+      {
+        "resource": "CGME21H",
+        "background": "BG030N",
+        "node": "mei.07048180"
+      }
+    ],
+    "result": "passed: actual native day/interior, corridor, sunset gate and cool night field compositions inspected; soft reusable sprite light and original stage tone remain coherent; no new lighting variant required"
+  },
+  "cinematics": {
+    "source_provenance": "assets/cinematics/provenance.json",
+    "op": "Original movie retained, offline converted to 4566 JPEG frames at source 30000/1001 fps; 4:3 960x720 fit with pillarbox, original soundtrack single pass. First view blocked, rewatch skip and saved movie clock exercised.",
+    "credits": "Original three SR_NAME3 images retained; final CG fades to white over 20000 ms, native source-timed scroll/copyright adaptation and first/rewatch waits. Credits clock, completion flag and one-time gain preserved by snapshots.",
+    "light_gain": "New raw SHGET00 hand plus native orb/glow/white fade; 5100+4800 ms blocking waits, original HGET at 5100 ms. Early hand screenshot is a documented earlier clock within the same state-invariant tested wait.",
+    "early_light_fixture": {
+      "source": "artifacts/may01-02/scenes/mei-light-gain.json",
+      "source_sha256": "445c6a2f595ce7f77beda9ae2a093521e481914e3f7eae36c24391f9d8cbe7c0",
+      "derived": "artifacts/may01-02/scenes/mei-light-gain-early.json",
+      "derived_sha256": "18fa67f3a4dd2f4d84d5b64ca464439b4641e1e60073545296fab612a27b3075",
+      "change": "Only now_ms moved from effect+3000 to effect+1000 inside the same 5100 ms blocking wait; no instruction or state change lies between these times. Native load validates the resulting snapshot. This captures the hand before the white fade.",
+      "original_now_ms": 2139495,
+      "derived_now_ms": 2137495
+    }
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "launch": "./launch.sh",
+    "path": "target/debug/clannad-remake",
+    "sha256": "0ee75115e41e960073411600968677370387590f71033887c5df1f2f77097a63",
+    "bytes": 3150483536,
+    "log": "artifacts/may01-02/dev-build.log",
+    "release_rebuilt": false,
+    "previous_release": {
+      "bytes": 1915289344,
+      "mtime_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "limitations": [
+    "OP is the retained original movie, not an AI-redrawn movie.",
+    "Credits/orb rendering is a native adaptation; this is scoped integration and visual QA, not a source-engine frame-by-frame pixel-fidelity claim.",
+    "Watching/clear flags follow the current v5 save-state system; a separate cross-new-game global unlock system and Steam achievements remain outside this chapter prototype."
+  ]
+}

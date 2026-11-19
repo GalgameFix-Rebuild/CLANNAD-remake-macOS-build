@@ -17,7 +17,39 @@ def voice_duration(base,ident):
 def command(c,scene,line,text):
     def emit(kind,**kw):return c.emit(kind,scene,line,**kw)
     def metadata(reason):emit('unsupported',classification='nonvisual_metadata',command=text,reason=reason)
-    if text=='@光プット＿風子のために':
+    if m:=re.fullmatch(r'@shake\((\d+)\)',text,re.I):
+        emit('shake',pattern=int(m[1]),macro_source=dict(file='_CL_forCLANNAD.inc',line=100))
+    elif text in ['@SET_MOUSECURSOR_OFF','@SET_MOUSECURSOR_ON']:
+        emit('cursor',visible=text.endswith('_ON'))
+    elif m:=re.fullmatch(r'mov\.play_wait(_key)?\("OP00"\)',text):
+        emit('movie',show=True,resource='OP00',duration_ms=152818)
+        emit('music',resource='OP00',fade_ms=0,looping=False)
+        emit('wait',duration_ms=152818,interruptible=bool(m[1]))
+        emit('movie',show=False,resource='OP00',duration_ms=152818)
+        emit('music_fade',duration_ms=0)
+    elif text=='FARCALL(seen9999,00)':
+        emit('route_credits',show=True,macro_source=dict(file='seen9999.ss',line=8))
+        emit('music',resource='BGM33',fade_ms=4000,looping=False)
+        branch=emit('branch',left=dict(variable='@スタッフロール見た'),op='==',right=dict(literal=1),false_target=0)
+        emit('wait',duration_ms=154000,interruptible=True)
+        skip=emit('goto',target=0)
+        branch['false_target']=len(c.steps)
+        emit('wait',duration_ms=154000,interruptible=False)
+        skip['target']=len(c.steps)
+        emit('route_credits',show=False,macro_source=dict(file='seen9999.ss',line=254))
+        emit('cursor',visible=True,macro_source=dict(file='seen9999.ss',line=258))
+        c.scene(scene,line,0,resource='SIRO',close=True)
+        emit('assign',variable='@スタッフロール見た',value=dict(literal=1))
+        emit('assign',variable='@スタッフロール後も続く',value=dict(literal=0))
+    elif text=='@光ゲット＿制服':
+        emit('light_gain',show=True,macro_source=dict(file='seen9079.ss',line=67))
+        emit('wait',duration_ms=5100,interruptible=False)
+        emit('sound',resource='HGET',channel=0)
+        emit('wait',duration_ms=4800,interruptible=False)
+        # Original PCMSTOP follows here; HGET is 3000 ms and has already ended.
+        emit('light_gain',show=False)
+        c.scene(scene,line,0,resource='SIRO',close=True)
+    elif text=='@光プット＿風子のために':
         emit('light_release',show=True,macro_source=dict(file='seen9079.ss',line=389))
         emit('wait',duration_ms=1300,interruptible=False)
         emit('sound',resource='HUSE',channel=0)
@@ -94,13 +126,17 @@ def command(c,scene,line,text):
     elif text in ['@MESSAGE_JUMP_START','@MESSAGE_JUMP_END']:
         c.message_nowait=text.endswith('START')
         metadata('Source message nowait flag is applied to the subsequent message gate.')
+    elif m:=re.fullmatch(r'@WIN_ANM_(MOD|TIME)_SET\((\d+)\)',text):
+        emit('window',**({'animation_mode':int(m[2])} if m[1]=='MOD' else {'animation_ms':int(m[2])}))
+    elif text in ['@WIN_ANM_MOD_RESET','@WIN_ANM_TIME_RESET']:
+        emit('window',**({'reset_mode':True} if 'MOD' in text else {'reset_time':True}))
     elif text in ['@WIN_ANM_OFF','@WIN_ANM_ON']:
         emit('window',animation_mode=0 if text.endswith('OFF') else 1)
     elif text=='@WINDOW_CLOSE_OFF':
         c.close=False
         emit('scene_window',close_window=False)
         metadata('The next scene preserves the current dialogue window.')
-    elif text in ['CLEAR','CLOSE CLEAR']:
+    elif text.upper() in ['CLEAR','CLOSE CLEAR']:
         emit('clear_message')
         if text.startswith('CLOSE'):emit('window',show=False)
     elif text=='SIZE':metadata('Reset original message font size to its default; this source span has no preceding size override and the native text is already at its configured default.')

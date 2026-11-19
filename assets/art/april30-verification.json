@@ -2,7 +2,7 @@
   "date": "2026-11-19",
   "chapter": "4月30日（周三） · 第十七章",
   "status": "completed",
-  "verification_scope": "只检查4月30日新增剧情、音画及4月28/29日存档续接；旧章节、旧音画和未变化场景组合复用原记录。",
+  "verification_scope": "只检查4月30日新增剧情、音画及4月28/29日存档续接；旧章节、旧音画和未变化场景组合复用原记录。; 2026-11-19: only the five repainted FGKY04 CG entries were rechecked; all unmodified chapter evidence is reused.",
   "historical_audio_sweep_executed": false,
   "historical_chapter_sweep_executed": false,
   "source_scope": {
@@ -145,7 +145,16 @@
       "artifacts/april30/native-day-b-retry",
       "artifacts/april30/native-art",
       "artifacts/april30/native-resumes"
-    ]
+    ],
+    "chapter_validation_note": "The original chapter counts and evidence roots below are historical and reused. This art-only revision rechecked exactly five current CG entries, recorded separately.",
+    "incremental_art_recheck": {
+      "command": "python3 -u tools/verify_chapters.py --groups 6 --nodes chapter17.ryou.02053140 chapter17.ryou.02052930 chapter17.ryou.02053350 chapter17.ryou.02053400 chapter17.ryou.02053620 --skip-smoke --out artifacts/fujibayashi-picnic-anatomy-v2/native",
+      "profile": "dev",
+      "checked": 5,
+      "passed": 5,
+      "isolated_saves": true,
+      "log": "artifacts/fujibayashi-picnic-anatomy-v2/native.log"
+    }
   },
   "art": {
     "generator": "built-in image_gen",
@@ -429,107 +438,233 @@
       {
         "resource": "FGKY04A",
         "path": "assets/art/april30/FGKY04A.png",
-        "sha256": "aca73f5afc4c44cc92c15b4057cf4748ddea1d886f70c73a3a586cee1efe8a0b",
-        "original_inputs": [
+        "sha256": "4b5d3509356cc50e47394bf8986b6de4cd979ef66cbd17bef072b020935c5fef",
+        "previous_sha256": "aca73f5afc4c44cc92c15b4057cf4748ddea1d886f70c73a3a586cee1efe8a0b",
+        "reference_inputs": [
+          {
+            "path": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/FGKY04E.png",
+            "role": "new E anatomy/style master and exact edit target; keep body, background and props",
+            "sha256": "eb9aa26269da31c777a079c25944b78d4622d622d3de2b7978d3e05c51dd0079"
+          },
           {
             "path": "reference/original/images/FGKY04A/FGKY04A.png",
-            "role": "exact original: identity, expression, pose, clothing, props and composition",
+            "role": "original variant: eye gaze and mouth acting only; do not transfer legacy proportions",
             "sha256": "0d46612f5137aaac751a3644949dbe64585e7a506b031da5f9216dd24bc5968d"
           }
         ],
-        "variant": "Kyou looks toward viewer with gentle CLOSED smile. Ryou has blue eyes OPEN looking toward viewer and a small CLOSED smile.",
+        "variant": "Kyou at LEFT: keep purple eyes OPEN looking at the viewer; relax her brows and replace the closed downturned mouth with a gentle small CLOSED smile. Ryou at RIGHT: keep BLUE eyes OPEN and lift ONLY her gaze toward the viewer, without changing her head angle, neck or face construction. Give her a small gentle CLOSED smile, soften her blush slightly, and REMOVE the small sweat bead (original variant A has no sweat bead).",
         "visual_checked": true,
         "agent_review_only": true,
+        "user_acceptance": "pending",
         "native_entry": "chapter17.ryou.02053140",
-        "native_reading": "artifacts/april30/native-art/group-6/chapter17.ryou.02053140.png",
-        "native_art": "artifacts/april30/native-art/group-6/chapter17.ryou.02053140-art.png",
-        "animation_frames": []
+        "native_reading": "artifacts/fujibayashi-picnic-anatomy-v2/native/group-6/chapter17.ryou.02053140.png",
+        "native_art": "artifacts/fujibayashi-picnic-anatomy-v2/native/group-6/chapter17.ryou.02053140-art.png",
+        "animation_frames": [],
+        "superseded_verification": {
+          "resource": "FGKY04A",
+          "path": "assets/art/april30/FGKY04A.png",
+          "sha256": "aca73f5afc4c44cc92c15b4057cf4748ddea1d886f70c73a3a586cee1efe8a0b",
+          "original_inputs": [
+            {
+              "path": "reference/original/images/FGKY04A/FGKY04A.png",
+              "role": "exact original: identity, expression, pose, clothing, props and composition",
+              "sha256": "0d46612f5137aaac751a3644949dbe64585e7a506b031da5f9216dd24bc5968d"
+            }
+          ],
+          "variant": "Kyou looks toward viewer with gentle CLOSED smile. Ryou has blue eyes OPEN looking toward viewer and a small CLOSED smile.",
+          "visual_checked": true,
+          "agent_review_only": true,
+          "native_entry": "chapter17.ryou.02053140",
+          "native_reading": "artifacts/april30/native-art/group-6/chapter17.ryou.02053140.png",
+          "native_art": "artifacts/april30/native-art/group-6/chapter17.ryou.02053140-art.png",
+          "animation_frames": []
+        }
       },
       {
         "resource": "FGKY04B",
         "path": "assets/art/april30/FGKY04B.png",
-        "sha256": "dbb1abda5002d19ce2329b4e71178c6fdce09993875005714f942155c1f6498d",
-        "original_inputs": [
+        "sha256": "24205a2a27843074ae710e33abc47cd503400e347ba8c3d0f3c7fcc76c0339bb",
+        "previous_sha256": "dbb1abda5002d19ce2329b4e71178c6fdce09993875005714f942155c1f6498d",
+        "reference_inputs": [
+          {
+            "path": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/FGKY04E.png",
+            "role": "new E anatomy/style master and exact edit target; keep body, background and props",
+            "sha256": "eb9aa26269da31c777a079c25944b78d4622d622d3de2b7978d3e05c51dd0079"
+          },
           {
             "path": "reference/original/images/FGKY04B/FGKY04B.png",
-            "role": "exact original: identity, expression, pose, clothing, props and composition",
+            "role": "original variant: eye gaze and mouth acting only; do not transfer legacy proportions",
             "sha256": "81da9ea4b070740a3e56cee82ea3b8fb30fb5f2060a4452b757e6cc0b7f1da5a"
           }
         ],
-        "variant": "Kyou looks toward viewer with gentle CLOSED smile. Ryou has blue eyes lowered to the lunch and small CLOSED, shy mouth; retain visible sweat.",
+        "variant": "Kyou at LEFT: keep purple eyes OPEN toward the viewer; relax her brows and use a gentle small CLOSED smile. Ryou at RIGHT: keep the base image's BLUE eyes lowered toward the lunch, shy blush and one small sweat bead. Change only her speaking mouth to a small CLOSED shy mouth.",
         "visual_checked": true,
         "agent_review_only": true,
+        "user_acceptance": "pending",
         "native_entry": "chapter17.ryou.02052930",
-        "native_reading": "artifacts/april30/native-art/group-6/chapter17.ryou.02052930.png",
-        "native_art": "artifacts/april30/native-art/group-6/chapter17.ryou.02052930-art.png",
-        "animation_frames": []
+        "native_reading": "artifacts/fujibayashi-picnic-anatomy-v2/native/group-6/chapter17.ryou.02052930.png",
+        "native_art": "artifacts/fujibayashi-picnic-anatomy-v2/native/group-6/chapter17.ryou.02052930-art.png",
+        "animation_frames": [],
+        "superseded_verification": {
+          "resource": "FGKY04B",
+          "path": "assets/art/april30/FGKY04B.png",
+          "sha256": "dbb1abda5002d19ce2329b4e71178c6fdce09993875005714f942155c1f6498d",
+          "original_inputs": [
+            {
+              "path": "reference/original/images/FGKY04B/FGKY04B.png",
+              "role": "exact original: identity, expression, pose, clothing, props and composition",
+              "sha256": "81da9ea4b070740a3e56cee82ea3b8fb30fb5f2060a4452b757e6cc0b7f1da5a"
+            }
+          ],
+          "variant": "Kyou looks toward viewer with gentle CLOSED smile. Ryou has blue eyes lowered to the lunch and small CLOSED, shy mouth; retain visible sweat.",
+          "visual_checked": true,
+          "agent_review_only": true,
+          "native_entry": "chapter17.ryou.02052930",
+          "native_reading": "artifacts/april30/native-art/group-6/chapter17.ryou.02052930.png",
+          "native_art": "artifacts/april30/native-art/group-6/chapter17.ryou.02052930-art.png",
+          "animation_frames": []
+        }
       },
       {
         "resource": "FGKY04C",
         "path": "assets/art/april30/FGKY04C.png",
-        "sha256": "29ad41d31553a9416fcc003b471b8da6765d9ce0b3a087f28d1623c1697b0aa7",
-        "original_inputs": [
+        "sha256": "082124bbc16fa1bad07e780ce23a7ae255e49095b5d0deb3610f1ca19c01b17b",
+        "previous_sha256": "29ad41d31553a9416fcc003b471b8da6765d9ce0b3a087f28d1623c1697b0aa7",
+        "reference_inputs": [
+          {
+            "path": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/FGKY04E.png",
+            "role": "new E anatomy/style master and exact edit target; keep body, background and props",
+            "sha256": "eb9aa26269da31c777a079c25944b78d4622d622d3de2b7978d3e05c51dd0079"
+          },
           {
             "path": "reference/original/images/FGKY04C/FGKY04C.png",
-            "role": "exact original: identity, expression, pose, clothing, props and composition",
+            "role": "original variant: eye gaze and mouth acting only; do not transfer legacy proportions",
             "sha256": "17cbebe8321137daa26f4d7ebc4be66c769831a38cb42c0e7f3440d833774de1"
           }
         ],
-        "variant": "Kyou looks toward viewer with gentle CLOSED smile. Ryou has blue eyes lowered to lunch, shy blush and an OPEN speaking mouth; retain visible sweat.",
+        "variant": "Kyou at LEFT: keep purple eyes OPEN toward the viewer; relax her brows and use a gentle small CLOSED smile. Ryou at RIGHT: retain the base image's BLUE eyes lowered toward lunch, shy blush, one small sweat bead and slightly OPEN speaking mouth exactly as already drawn.",
         "visual_checked": true,
         "agent_review_only": true,
+        "user_acceptance": "pending",
         "native_entry": "chapter17.ryou.02053350",
-        "native_reading": "artifacts/april30/native-art/group-6/chapter17.ryou.02053350.png",
-        "native_art": "artifacts/april30/native-art/group-6/chapter17.ryou.02053350-art.png",
-        "animation_frames": []
+        "native_reading": "artifacts/fujibayashi-picnic-anatomy-v2/native/group-6/chapter17.ryou.02053350.png",
+        "native_art": "artifacts/fujibayashi-picnic-anatomy-v2/native/group-6/chapter17.ryou.02053350-art.png",
+        "animation_frames": [],
+        "superseded_verification": {
+          "resource": "FGKY04C",
+          "path": "assets/art/april30/FGKY04C.png",
+          "sha256": "29ad41d31553a9416fcc003b471b8da6765d9ce0b3a087f28d1623c1697b0aa7",
+          "original_inputs": [
+            {
+              "path": "reference/original/images/FGKY04C/FGKY04C.png",
+              "role": "exact original: identity, expression, pose, clothing, props and composition",
+              "sha256": "17cbebe8321137daa26f4d7ebc4be66c769831a38cb42c0e7f3440d833774de1"
+            }
+          ],
+          "variant": "Kyou looks toward viewer with gentle CLOSED smile. Ryou has blue eyes lowered to lunch, shy blush and an OPEN speaking mouth; retain visible sweat.",
+          "visual_checked": true,
+          "agent_review_only": true,
+          "native_entry": "chapter17.ryou.02053350",
+          "native_reading": "artifacts/april30/native-art/group-6/chapter17.ryou.02053350.png",
+          "native_art": "artifacts/april30/native-art/group-6/chapter17.ryou.02053350-art.png",
+          "animation_frames": []
+        }
       },
       {
         "resource": "FGKY04E",
         "path": "assets/art/april30/FGKY04E.png",
-        "sha256": "b82705597557c07d9335c5f6bea5fc5eb742600e2bde5be46efff13c3290809f",
-        "original_inputs": [
+        "sha256": "eb9aa26269da31c777a079c25944b78d4622d622d3de2b7978d3e05c51dd0079",
+        "previous_sha256": "b82705597557c07d9335c5f6bea5fc5eb742600e2bde5be46efff13c3290809f",
+        "reference_inputs": [
           {
-            "path": "reference/original/images/FGKY04E/FGKY04E.png",
-            "role": "exact original: identity, expression, pose, clothing, props and composition",
-            "sha256": "0eb681160fb463f39a0801eb3bade936a02836a7837b5295e7e62c535a4f53ba"
+            "path": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/inputs/design-base.png",
+            "role": "new anatomy master: exact edit target, remove invented collar hand only",
+            "sha256": "ed093bb35c0b288befbfe9934f00bf48e3df08bc6008ba9dc417ae7c555e04c8",
+            "actual_input_path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-84ef8ca5-4033-4a0a-99ed-e6be2fec1ebb.png"
           }
         ],
-        "variant": "Kyou has OPEN violet eyes and a tiny downturned CLOSED mouth, a mildly displeased or puzzled expression. Ryou has lowered blue eyes, shy blush and an OPEN speaking mouth; retain visible sweat.",
+        "variant": "Kyou has OPEN violet eyes and a tiny downturned CLOSED mouth, a mildly displeased or puzzled expression. Ryou has lowered blue eyes, shy blush and an OPEN speaking mouth; retain visible sweat. Rebuilt human proportions; Ryou hands remain hidden.",
         "visual_checked": true,
         "agent_review_only": true,
+        "user_acceptance": "pending",
         "native_entry": "chapter17.ryou.02053400",
-        "native_reading": "artifacts/april30/native-art/group-6/chapter17.ryou.02053400.png",
-        "native_art": "artifacts/april30/native-art/group-6/chapter17.ryou.02053400-art.png",
-        "animation_frames": []
+        "native_reading": "artifacts/fujibayashi-picnic-anatomy-v2/native/group-6/chapter17.ryou.02053400.png",
+        "native_art": "artifacts/fujibayashi-picnic-anatomy-v2/native/group-6/chapter17.ryou.02053400-art.png",
+        "animation_frames": [],
+        "superseded_verification": {
+          "resource": "FGKY04E",
+          "path": "assets/art/april30/FGKY04E.png",
+          "sha256": "b82705597557c07d9335c5f6bea5fc5eb742600e2bde5be46efff13c3290809f",
+          "original_inputs": [
+            {
+              "path": "reference/original/images/FGKY04E/FGKY04E.png",
+              "role": "exact original: identity, expression, pose, clothing, props and composition",
+              "sha256": "0eb681160fb463f39a0801eb3bade936a02836a7837b5295e7e62c535a4f53ba"
+            }
+          ],
+          "variant": "Kyou has OPEN violet eyes and a tiny downturned CLOSED mouth, a mildly displeased or puzzled expression. Ryou has lowered blue eyes, shy blush and an OPEN speaking mouth; retain visible sweat.",
+          "visual_checked": true,
+          "agent_review_only": true,
+          "native_entry": "chapter17.ryou.02053400",
+          "native_reading": "artifacts/april30/native-art/group-6/chapter17.ryou.02053400.png",
+          "native_art": "artifacts/april30/native-art/group-6/chapter17.ryou.02053400-art.png",
+          "animation_frames": []
+        }
       },
       {
         "resource": "FGKY04F",
         "path": "assets/art/april30/FGKY04F.png",
-        "sha256": "652fab08e6fefd48c81c56b7d89cda195d21508236c04f07b612a9f1399e712d",
-        "original_inputs": [
+        "sha256": "c42d204816c4deadc2b0e22068a3ad2e5682a78df487788c1a7835f6a818cd01",
+        "previous_sha256": "652fab08e6fefd48c81c56b7d89cda195d21508236c04f07b612a9f1399e712d",
+        "reference_inputs": [
+          {
+            "path": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/FGKY04E.png",
+            "role": "new E anatomy/style master and exact edit target; keep body, background and props",
+            "sha256": "eb9aa26269da31c777a079c25944b78d4622d622d3de2b7978d3e05c51dd0079"
+          },
           {
             "path": "reference/original/images/FGKY04F/FGKY04F.png",
-            "role": "exact original: identity, expression, pose, clothing, props and composition",
+            "role": "original variant: eye gaze and mouth acting only; do not transfer legacy proportions",
             "sha256": "a139865baca408dc5ed918ecb1ae7118c9256dda8e90848887cadbb514638a9b"
           }
         ],
-        "variant": "Kyou has OPEN violet eyes and a tiny rounded OPEN mouth, surprised expression. Ryou has lowered blue eyes, shy blush and an OPEN speaking mouth; retain visible sweat.",
+        "variant": "Kyou at LEFT: purple eyes stay OPEN at their new moderate anime size. Make her mildly surprised, with slightly lifted brows and a small naturally rounded OPEN O mouth. Do not enlarge her eyes into the old oversized style. Ryou at RIGHT: retain the base image's BLUE eyes lowered toward lunch, shy blush, one small sweat bead and slightly OPEN speaking mouth exactly as already drawn.",
         "visual_checked": true,
         "agent_review_only": true,
+        "user_acceptance": "pending",
         "native_entry": "chapter17.ryou.02053620",
-        "native_reading": "artifacts/april30/native-art/group-6/chapter17.ryou.02053620.png",
-        "native_art": "artifacts/april30/native-art/group-6/chapter17.ryou.02053620-art.png",
-        "animation_frames": []
+        "native_reading": "artifacts/fujibayashi-picnic-anatomy-v2/native/group-6/chapter17.ryou.02053620.png",
+        "native_art": "artifacts/fujibayashi-picnic-anatomy-v2/native/group-6/chapter17.ryou.02053620-art.png",
+        "animation_frames": [],
+        "superseded_verification": {
+          "resource": "FGKY04F",
+          "path": "assets/art/april30/FGKY04F.png",
+          "sha256": "652fab08e6fefd48c81c56b7d89cda195d21508236c04f07b612a9f1399e712d",
+          "original_inputs": [
+            {
+              "path": "reference/original/images/FGKY04F/FGKY04F.png",
+              "role": "exact original: identity, expression, pose, clothing, props and composition",
+              "sha256": "a139865baca408dc5ed918ecb1ae7118c9256dda8e90848887cadbb514638a9b"
+            }
+          ],
+          "variant": "Kyou has OPEN violet eyes and a tiny rounded OPEN mouth, surprised expression. Ryou has lowered blue eyes, shy blush and an OPEN speaking mouth; retain visible sweat.",
+          "visual_checked": true,
+          "agent_review_only": true,
+          "native_entry": "chapter17.ryou.02053620",
+          "native_reading": "artifacts/april30/native-art/group-6/chapter17.ryou.02053620.png",
+          "native_art": "artifacts/april30/native-art/group-6/chapter17.ryou.02053620-art.png",
+          "animation_frames": []
+        }
       }
     ]
   },
   "build": {
     "profile": "dev",
     "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
-    "log": "artifacts/april30/dev-build.log",
+    "log": "artifacts/fujibayashi-picnic-anatomy-v2/dev-build.log",
     "binary": "target/debug/clannad-remake",
-    "sha256": "b33806da284b78413d221fb514f5936ef38d7252e4c3103641fe83436bcf671e",
-    "size_bytes": 2743488240,
+    "sha256": "7c5592bbf904db6f0bacaf64af0f8a8d3a34e4f4231b5baee1849a51a293e707",
+    "size_bytes": 2742565680,
     "release_application_rebuilt": false
   },
   "limitations": [
@@ -541,8 +676,34 @@
     "assets/direction/opening.json": "c62465dda886f1a51c176e3ce010517e53b18042c2e255f98ff6141b1152ce1c",
     "assets/story/timeline.json": "a45e79254c674de47c058208ba25ba5ae8ebe46382b8d8d26a52175e70feedd7",
     "assets/story/checkpoints.json": "33659e500bca74a1e9dfcf770cb88222c29b0165a6dcca24333614324860a052",
-    "assets/art/chapter-provenance.json": "0bc7eeb80e9e583fda7aee97680eb8457d259feddb3dcac3701361f98af19c9a",
+    "assets/art/chapter-provenance.json": "dc2393940baf6d1a591474c15b050ed430fc8ca95a90996d9b95269adade2c18",
     "tools/april30.py": "ef1f7afeef1dbe4ff771805e89e4d92540a41629fa09f1f91f8568efd55f13bb",
     "docs/timeline.md": "2a17b7266f3cc9a69342a1f30ab6e72200c16161170270750b0504c5a746dac2"
+  },
+  "art_revisions": [
+    {
+      "id": "fujibayashi-picnic-anatomy-v2",
+      "status": "passed",
+      "agent_review_only": true,
+      "user_acceptance": "pending",
+      "provenance": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/provenance.json",
+      "verification": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/verification.json",
+      "resources": [
+        "FGKY04A",
+        "FGKY04B",
+        "FGKY04C",
+        "FGKY04E",
+        "FGKY04F"
+      ]
+    }
+  ],
+  "previous_build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "log": "artifacts/april30/dev-build.log",
+    "binary": "target/debug/clannad-remake",
+    "sha256": "b33806da284b78413d221fb514f5936ef38d7252e4c3103641fe83436bcf671e",
+    "size_bytes": 2743488240,
+    "release_application_rebuilt": false
   }
 }

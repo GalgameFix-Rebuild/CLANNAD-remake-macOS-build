@@ -289,3 +289,23 @@ mod tests {
         assert!(MusicSource::new(vec![0.; 20], 0, 1000, 0, 5, 3).is_err());
     }
 }
+
+#[cfg(test)]
+mod may_tests {
+    use super::*;
+    #[test]
+    fn may01_02_new_bgm_and_op_decode_to_the_recorded_pcm_lengths() {
+        for id in ["BGM25B", "OP00"] {
+            let spec = specification(id);
+            let raw = crate::audio::music_bytes(id);
+            let mut source = MusicSource::decode(raw, spec).unwrap();
+            source.set_looping(id != "OP00");
+            source.try_seek(Duration::from_secs(20)).unwrap();
+            assert!(source.next().is_some());
+            if id == "OP00" {
+                source.try_seek(Duration::from_secs(160)).unwrap();
+                assert!(source.next().is_none());
+            }
+        }
+    }
+}

@@ -2,7 +2,7 @@ use super::*;
 use serde::Deserialize;
 use std::sync::LazyLock;
 
-pub(super) const REVIEW_GROUP_LABELS: [&str; 19] = [
+pub(super) const REVIEW_GROUP_LABELS: [&str; 21] = [
     "4月14日",
     "4月15日",
     "4月16日",
@@ -22,12 +22,14 @@ pub(super) const REVIEW_GROUP_LABELS: [&str; 19] = [
     "4月28日",
     "4月29日",
     "4月30日",
+    "5月1日",
+    "5月2日",
 ];
 
 pub(super) fn review_day(group: usize) -> Option<i32> {
     match group {
         0..=4 => Some(14 + group as i32),
-        7..=18 => Some(12 + group as i32),
+        7..=20 => Some(12 + group as i32),
         _ => None,
     }
 }
@@ -97,9 +99,9 @@ impl Ui {
         {
             let label = REVIEW_GROUP_LABELS[i];
             let rect = [
-                110. + (position % 10) as f32 * 107.,
-                235. + (position / 10) as f32 * 44.,
-                100.,
+                110. + (position % 11) as f32 * 97.,
+                235. + (position / 11) as f32 * 44.,
+                91.,
                 39.,
             ];
             if self.review_group == i {
@@ -139,7 +141,10 @@ impl Ui {
                 f.text(
                     format!("calendar_thumbnail{i}"),
                     format!(
-                        "4 / {}",
+                        "{} / {}",
+                        entry.calendar.as_deref().unwrap_or("0414")[..2]
+                            .parse::<u32>()
+                            .unwrap_or(4),
                         entry.calendar.as_deref().unwrap_or("0414")[2..]
                             .parse::<u32>()
                             .unwrap_or(14)
@@ -235,7 +240,10 @@ mod tests {
             ui.perform(Action::Jump(entry.node_id.clone()));
             assert_eq!(ui.engine.node().id, entry.node_id);
             assert!(
-                ui.director.state.date.starts_with(&format!("4月{day}日")),
+                ui.director
+                    .state
+                    .date
+                    .starts_with(&clannad_remake::direction::date_label(day)),
                 "{}",
                 entry.node_id
             );
@@ -558,5 +566,50 @@ mod tests {
         assert_ne!(ui.director.snapshot(), first_branch);
         assert_eq!(ui.director.state.flags.get("@日付日"), Some(&27));
         std::fs::remove_dir_all(path).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod may_tests {
+    use super::*;
+    #[test]
+    fn may01_02_new_checkpoints_and_calendar_thumbnails_use_may_dates() {
+        let path =
+            std::env::temp_dir().join(format!("clannad-may-continue-{}", std::process::id()));
+        let mut ui = Ui::new(path.clone()).unwrap();
+        let mut checked = 0;
+        for entry in CHECKPOINTS
+            .iter()
+            .filter(|e| [19, 20].contains(&e.group) && e.calendar.is_none())
+        {
+            ui.view = View::Continue;
+            ui.review_group = entry.group;
+            ui.perform(Action::Jump(entry.node_id.clone()));
+            let label = clannad_remake::direction::date_label(review_day(entry.group).unwrap());
+            assert!(
+                ui.director.state.date.starts_with(&label),
+                "{}",
+                entry.node_id
+            );
+            assert_eq!(ui.engine.node().id, entry.node_id);
+            checked += 1;
+        }
+        assert_eq!(checked, 140);
+        for (group, thumbnail) in [(19, "5 / 1"), (20, "5 / 2")] {
+            ui.perform(Action::Open(View::Continue));
+            ui.perform(Action::ReviewGroup(group));
+            ui.review_page = 0;
+            let frame = ui.frame();
+            assert!(
+                frame
+                    .text
+                    .iter()
+                    .any(|t| t.id == "calendar_thumbnail0" && t.value == thumbnail)
+            );
+        }
+        assert_eq!(REVIEW_GROUP_LABELS.len(), 21);
+        if path.exists() {
+            std::fs::remove_dir_all(path).unwrap();
+        }
     }
 }

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f4fa">
-  <meta name="description" content="对照原版与最新重绘，单独审查琴美、春原、风子的已制作事件 CG。">
-  <title>CLANNAD 立绘与事件 CG 对照</title>
+  <meta name="description" content="按章节审阅 CLANNAD 的背景、立绘、事件 CG 和日期插画，对照原始素材与项目现用重制图。">
+  <title>CLANNAD 章节美术对照</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
   <script src="data.js" defer></script>
@@ -15,13 +15,35 @@
   <main class="page">
     <header class="page-header">
       <div>
-        <h1>立绘与事件 CG 对照</h1>
-        <p class="intro">选“事件 CG”或一个角色，向下看原图和最新重绘。</p>
+        <h1>章节美术对照</h1>
+        <p class="intro">选一章，逐张对照原始素材与项目现用重制图。</p>
       </div>
     </header>
 
     <section class="controls" aria-label="选择分类和图片底色">
-      <nav class="character-buttons" id="characters" aria-label="角色与事件 CG"></nav>
+      <nav class="browse-modes" aria-label="浏览方式">
+        <button type="button" class="mode-button" data-mode="chapters" aria-pressed="true">按章节</button>
+        <button type="button" class="mode-button" data-mode="characters" aria-pressed="false">按角色与事件 CG</button>
+      </nav>
+      <div id="chapter-controls">
+        <div class="chapter-navigation">
+          <label for="chapter-picker">章节</label>
+          <select id="chapter-picker"></select>
+          <button type="button" id="previous-chapter" class="plain-button">上一章</button>
+          <button type="button" id="next-chapter" class="plain-button">下一章</button>
+        </div>
+        <div class="chapter-filters">
+          <div class="type-buttons" role="group" aria-label="素材类型">
+            <button type="button" class="type-button" data-kind="all" aria-pressed="true">全部</button>
+            <button type="button" class="type-button" data-kind="cg" aria-pressed="false">事件 CG</button>
+            <button type="button" class="type-button" data-kind="background" aria-pressed="false">背景</button>
+            <button type="button" class="type-button" data-kind="sprite" aria-pressed="false">立绘</button>
+            <button type="button" class="type-button" data-kind="calendar" aria-pressed="false">日期插画</button>
+          </div>
+          <input type="search" id="asset-search" aria-label="搜索素材编号或角色" placeholder="搜索编号或角色">
+        </div>
+      </div>
+      <nav class="character-buttons" id="characters" aria-label="角色与事件 CG" hidden></nav>
       <div class="display-line">
         <div class="backdrop-controls" role="group" aria-label="图片底色">
           <span class="control-label">底色</span>

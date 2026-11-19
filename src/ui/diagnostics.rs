@@ -346,6 +346,33 @@ impl Ui {
                 "  baseball_credits={:?} light_release={:?}",
                 effects.baseball_credits, effects.light_release
             );
+            let _ = writeln!(
+                out,
+                "  movie={:?} route_credits={:?} light_gain={:?} cursor_hidden={}",
+                effects.movie, effects.route_credits, effects.light_gain, effects.cursor_hidden
+            );
+            if let Some(movie) = &effects.movie {
+                let index = (((now.saturating_sub(movie.started_ms) * 30000) / (1001 * 1000))
+                    as usize)
+                    .min(clannad_remake::assets::OP00_FRAMES.len().saturating_sub(1));
+                let _ = writeln!(
+                    out,
+                    "  render overlay resource=OP00 frame={index} asset=assets/cinematics/op00/{:05}.jpg",
+                    index + 1
+                );
+            }
+            if effects.route_credits.is_some() {
+                for i in 0..3 {
+                    let _ = writeln!(
+                        out,
+                        "  render overlay {}",
+                        resource(&format!("SR_NAME3_{i}"))
+                    );
+                }
+            }
+            if effects.light_gain.is_some() {
+                let _ = writeln!(out, "  render overlay {}", resource("SHGET00"));
+            }
             if effects.combo.visible {
                 let _ = writeln!(out, "  performance portrait {}", resource("CGSH30"));
             }
@@ -421,14 +448,22 @@ impl Ui {
             director.state.music.gain(now)
         );
         let tracks = self.audio.diagnostics();
-        for channel in [
+        let mut channels = vec![
             "bgm",
             "voice",
             "ambience",
             "sfx",
             "preview",
             "preview_music",
-        ] {
+        ];
+        // Original script PCM/ambient buses are separate from UI sound effects.
+        // Include only active extra buses so their playback can be inspected.
+        for track in &tracks {
+            if !channels.contains(&track.channel) {
+                channels.push(track.channel);
+            }
+        }
+        for channel in channels {
             let mut matching = tracks.iter().filter(|t| t.channel == channel).peekable();
             if matching.peek().is_none() {
                 let _ = writeln!(out, "  audio {channel}=none");

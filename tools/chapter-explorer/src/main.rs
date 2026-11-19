@@ -287,20 +287,18 @@ fn main() {
                     variables[s["variable"].as_str().unwrap()],
                     Expr::parse(&s["value"], &variables),
                 ),
-                "chapter" => Instr::Day(
-                    s["date"]
-                        .as_str()
-                        .unwrap()
-                        .split('月')
-                        .nth(1)
-                        .unwrap()
-                        .split('日')
-                        .next()
-                        .unwrap()
-                        .parse()
-                        .unwrap(),
-                ),
-                "calendar_start" => Instr::Day(s["id"].as_str().unwrap()[2..].parse().unwrap()),
+                "chapter" => {
+                    let text = s["date"].as_str().unwrap();
+                    let (month, rest) = text.split_once('月').unwrap();
+                    let day = rest.split_once('日').unwrap().0.parse::<u8>().unwrap();
+                    Instr::Day(day + if month == "5" { 30 } else { 0 })
+                }
+                "calendar_start" => {
+                    let id = s["id"].as_str().unwrap();
+                    Instr::Day(
+                        id[2..].parse::<u8>().unwrap() + if &id[..2] == "05" { 30 } else { 0 },
+                    )
+                }
                 "call" => Instr::Call(s["target"].as_u64().map(|i| i as usize)),
                 "return" => Instr::Return,
                 "prepare_scene" => Instr::Prepare(resource(&s["resource"], &mut resources)),
