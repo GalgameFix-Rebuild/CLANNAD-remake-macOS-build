@@ -282,7 +282,7 @@ fn may01_02_calendar_and_hidden_yukine_days_restore_their_actual_month() {
     assert_eq!(calendar_day("0430"), Some(30));
     assert_eq!(calendar_day("0501"), Some(31));
     assert_eq!(calendar_day("0502"), Some(32));
-    assert_eq!(calendar_day("0503"), None);
+    assert_eq!(calendar_day("0503"), Some(33));
     assert_eq!(calendar_day("😭"), None);
     let mut d = Director::embedded().unwrap();
     for (calendar, id, day) in [

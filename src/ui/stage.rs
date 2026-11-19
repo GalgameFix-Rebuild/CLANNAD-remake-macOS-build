@@ -90,7 +90,14 @@ pub(super) fn draw(
         {
             let elapsed = effects.now.saturating_sub(botan.started_ms);
             let elapsed = if botan.looping {
-                elapsed % 192
+                // The new hop set includes a 500 ms ground pause (756 ms
+                // total). Retain the existing timing of earlier loop sets.
+                let period = if botan.gan_set == 2 {
+                    effects.animations.animations["sbtact00"].sets[2].duration_ms
+                } else {
+                    192
+                };
+                elapsed % period.max(1)
             } else {
                 elapsed
             };
@@ -372,6 +379,34 @@ pub(super) fn overlays(
                     q.pivot = [640., 360.];
                 }
             }
+        }
+    }
+    if let Some(start) = effects.death_title {
+        // Source seen9074 #Z01: word groups settle at 0/260/520 ms.
+        let elapsed = now.saturating_sub(start);
+        for (i, word) in ["You", "Are", "Dead!"].iter().enumerate() {
+            let begins = i as u64 * 260;
+            if elapsed < begins {
+                continue;
+            }
+            let t = ((elapsed - begins) as f32 / 200.).min(1.);
+            let shake = if elapsed - begins < 70 {
+                5. * ((elapsed - begins) as f32 * 0.3).sin()
+            } else {
+                0.
+            };
+            f.game_text(
+                &format!("death.word.{i}"),
+                *word,
+                [
+                    385. + i as f32 * 170. + (1. - t) * 140.,
+                    315. + shake,
+                    180.,
+                    80.,
+                ],
+                48.,
+                [250, 250, 250, 255],
+            );
         }
     }
     if let Some(title) = &effects.transfer_student {
@@ -730,5 +765,44 @@ mod may_tests {
         let hand = clannad_remake::assets::art("SHGET00").unwrap();
         assert!(frame.quads.iter().any(|q| q.texture == hand.texture));
         assert!(frame.quads.len() > 8);
+    }
+}
+
+#[cfg(test)]
+mod may03_tests {
+    use super::*;
+    #[test]
+    fn may03_looping_botan_hop_retains_source_ground_pause() {
+        let bank = AnimationBank::embedded().unwrap();
+        assert_eq!(bank.animations["sbtact00"].sets[2].duration_ms, 756);
+        let botan = clannad_remake::direction::Botan {
+            resource: "CGBT11".into(),
+            gan_set: 2,
+            looping: true,
+            started_ms: 0,
+        };
+        let rect = |now| {
+            let mut frame = Frame::default();
+            draw(
+                &mut frame,
+                "BG039",
+                &["CGBT11".into()],
+                1.,
+                Effects {
+                    filter: "none",
+                    tone: 0,
+                    motion: None,
+                    change: None,
+                    now,
+                    animations: &bank,
+                    botan: Some(&botan),
+                },
+            );
+            frame.quads[1].rect
+        };
+        assert_eq!(rect(100), rect(856));
+        assert!(rect(100)[1] < rect(0)[1]);
+        assert_eq!(rect(300), rect(700));
+        assert_eq!(rect(700), rect(0));
     }
 }

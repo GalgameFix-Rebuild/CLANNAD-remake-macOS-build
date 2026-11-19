@@ -2,7 +2,7 @@ use super::*;
 use serde::Deserialize;
 use std::sync::LazyLock;
 
-pub(super) const REVIEW_GROUP_LABELS: [&str; 21] = [
+pub(super) const REVIEW_GROUP_LABELS: [&str; 22] = [
     "4月14日",
     "4月15日",
     "4月16日",
@@ -24,12 +24,13 @@ pub(super) const REVIEW_GROUP_LABELS: [&str; 21] = [
     "4月30日",
     "5月1日",
     "5月2日",
+    "5月3日",
 ];
 
 pub(super) fn review_day(group: usize) -> Option<i32> {
     match group {
         0..=4 => Some(14 + group as i32),
-        7..=20 => Some(12 + group as i32),
+        7..=21 => Some(12 + group as i32),
         _ => None,
     }
 }
@@ -607,9 +608,43 @@ mod may_tests {
                     .any(|t| t.id == "calendar_thumbnail0" && t.value == thumbnail)
             );
         }
-        assert_eq!(REVIEW_GROUP_LABELS.len(), 21);
+        assert_eq!(REVIEW_GROUP_LABELS.len(), 22);
         if path.exists() {
             std::fs::remove_dir_all(path).unwrap();
         }
+    }
+    #[test]
+    fn may03_checkpoints_and_saturday_thumbnail_use_the_new_chapter() {
+        let path = std::env::temp_dir().join(format!("clannad-may03-ui-{}", std::process::id()));
+        let mut ui = Ui::new(path.clone()).unwrap();
+        assert_eq!(review_day(21), Some(33));
+        assert_eq!(REVIEW_GROUP_LABELS[21], "5月3日");
+        ui.perform(Action::Open(View::Continue));
+        ui.perform(Action::ReviewGroup(21));
+        ui.review_page = 0;
+        assert!(
+            ui.frame()
+                .text
+                .iter()
+                .any(|t| t.id == "calendar_thumbnail0" && t.value == "5 / 3")
+        );
+        ui.perform(Action::Calendar("0503".into()));
+        let cues = ui.director.tick(2400);
+        ui.apply_cues(cues);
+        assert!(
+            ui.frame()
+                .text
+                .iter()
+                .any(|t| t.id == "calendar.date" && t.value == "5月3日（周六）")
+        );
+        for entry in CHECKPOINTS
+            .iter()
+            .filter(|e| e.group == 21 && e.calendar.is_none())
+        {
+            ui.perform(Action::Jump(entry.node_id.clone()));
+            assert!(ui.director.state.date.starts_with("5月3日"));
+            assert_eq!(ui.engine.node().id, entry.node_id);
+        }
+        std::fs::remove_dir_all(path).ok();
     }
 }

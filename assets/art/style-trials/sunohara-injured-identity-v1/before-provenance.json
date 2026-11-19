@@ -1,0 +1,95 @@
+[
+  {
+    "resource": "FGSB01A",
+    "output": "assets/art/may01-02/FGSB01A.png",
+    "reference": "reference/original/images/FGSB01A/FGSB01A.png",
+    "references": [
+      "assets/art/style-trials/may01-02-inputs/FGSB01A-first-pass.png",
+      "reference/original/images/FGSB01A/FGSB01A.png"
+    ],
+    "reference_inputs": [
+      {
+        "path": "assets/art/style-trials/may01-02-inputs/FGSB01A-first-pass.png",
+        "role": "first-pass edit target: classroom geometry, body poses and clothes only; correct faces and bandages",
+        "sha256": "002926fa53184c66147cc396def4c152401ae5e311ce7c798c23b63151e47fde"
+      },
+      {
+        "path": "reference/original/images/FGSB01A/FGSB01A.png",
+        "role": "original facial acting and exact bandage locations",
+        "sha256": "7f4287fd0827b2ac08675999a5c8cc9fce7ba52f0105ff7a99cab76a2ef050ed"
+      }
+    ],
+    "alpha": false,
+    "variant": "CHARACTERS: LEFT is Youhei Sunohara with short golden blond hair, blue eyes, white cheek bandages and small facial scratches, subdued tiny OPEN neutral mouth and open eyes. RIGHT foreground is Tomoya Okazaki with short dark blue hair in profile facing LEFT, eyes partly outside crop; preserve exact mouth and pose. Both wear cream boys school blazers, white shirts with fine blue vertical stripes and burgundy ties. Credible masculine skull, facial planes and neck/shoulder anatomy. Sunohara hair: short asymmetric side part with broad/medium naturally overlapping blond locks, fine tapered accents, no dense shiny hatching or radial black root. BACKGROUND: school classroom, desks and doorway, original diagonal framing and nostalgic pale GOLDEN WHITE flashback light, overexposed far window and warm haze without erasing recognizable faces. No new hand gestures, people or objects.",
+    "prompt": "Edit the first image into the final production FGSB01A scene. IMAGE 1 is the actual edit target, providing the good classroom geometry, warm golden/white flashback light, crop, bodies and outfits. IMAGE 2 is the original, used for precise facial ACTING and bandage locations only. Substantially improve the LEFT boy Youhei Sunohara face: he is a 15–16-year-old Japanese MALE schoolboy, with a believable youthful masculine skull, moderate almond eyes about TWO THIRDS the current eye height, natural eye spacing, defined cheek/nose planes and a credible jaw/chin. No giant doll eyes or childlike rounded baby face. Preserve his OPEN blue eyes and mild worried brows. His mouth must be TINY and slightly OPEN in neutral surprise, NOT a closed smile. Preserve original forehead, nose and left cheek bandages exactly; REMOVE the invented chin bandage because original chin is bare. Blond short asymmetric parted hair with naturally overlapping broad/medium locks and restrained fine accents; no dense white lines or radial black roots. Keep Tomoya at RIGHT foreground in the exact original partial face crop, dark blue hair/profile and OPEN laughing mouth, but credible masculine jaw/neck. Keep both cream blazers, thin blue-striped white shirts and burgundy ties, all shoulders, framing and classroom light. Repaint face structure visibly instead of merely polishing old proportions. One opaque complete 16:9 PNG at the same dimensions; no additional characters, injuries, props, text, watermark or collage.",
+    "generation_steps": [
+      {
+        "prompt": "Use case: identity-preserve / illustration-story. Production complete CLANNAD remake event CG FGSB01A. IMAGE 1 is the original identity, acting, clothing, exact props, composition and setting reference. CHARACTERS: LEFT is Youhei Sunohara with short golden blond hair, blue eyes, white cheek bandages and small facial scratches, subdued small CLOSED smile and open eyes. RIGHT foreground is Tomoya Okazaki with short dark blue hair in profile facing LEFT, eyes partly outside crop; preserve exact mouth and pose. Both wear cream boys school blazers, white shirts with fine blue vertical stripes and burgundy ties. Credible masculine skull, facial planes and neck/shoulder anatomy. Sunohara hair: short asymmetric side part with broad/medium naturally overlapping blond locks, fine tapered accents, no dense shiny hatching or radial black root. BACKGROUND: school classroom, desks and doorway, original diagonal framing and nostalgic pale GOLDEN WHITE flashback light, overexposed far window and warm haze without erasing recognizable faces. No new hand gestures, people or objects. Render as refined contemporary anime visual-novel art with meaningful natural face planes and believable anatomy, controlled thick-to-thin contours, restrained fine detail and consistent light. Preserve original eye/mouth acting and character age/identity. Naturally extend original framing to opaque 16:9 1920x1080 without stretching. No extra people, limbs, changed props, UI, text, watermark or collage.",
+        "reference_inputs": [
+          {
+            "path": "reference/original/images/FGSB01A/FGSB01A.png",
+            "role": "exact original: identity, expression, pose, props and composition",
+            "sha256": "7f4287fd0827b2ac08675999a5c8cc9fce7ba52f0105ff7a99cab76a2ef050ed"
+          }
+        ],
+        "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ca3cf421-027f-4615-9398-88ee93f97bb0.png"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-dc7af67c-5a0a-42e4-98cf-26152ef67841.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "100f5834c7419cab9ac55e9aca009fa417de1e6f4b8ff74e3f488e3e206a1633"
+  },
+  {
+    "resource": "FGSB01B",
+    "output": "assets/art/may01-02/FGSB01B.png",
+    "reference": "reference/original/images/FGSB01B/FGSB01B.png",
+    "references": [
+      "assets/art/style-trials/may01-02-inputs/FGSB01B-first-pass.png",
+      "reference/original/images/FGSB01B/FGSB01B.png"
+    ],
+    "reference_inputs": [
+      {
+        "path": "assets/art/style-trials/may01-02-inputs/FGSB01B-first-pass.png",
+        "role": "first-pass edit target; preserve all unmodified details",
+        "sha256": "146c75f4925f046938556d505d35f5bfa20e11334c0c6375aa945419996a3a50"
+      },
+      {
+        "path": "reference/original/images/FGSB01B/FGSB01B.png",
+        "role": "exact original facial acting and pose only",
+        "sha256": "c2d43d90833ce5a8e4042d8df1c3c30cdf26f443aeb9a832b23c3740f9747c77"
+      }
+    ],
+    "alpha": false,
+    "variant": "Sunohara CLOSED eyes and broad toothy grin; original B bandages including chin-side patch. Tomoya at right laughs with WIDE OPEN profile mouth and eyes outside the top crop. Present-day cool classroom daylight.",
+    "prompt": "Edit IMAGE 1, the new present-day FGSB01B classroom CG. IMAGE 2 is exact original FGSB01B and controls Tomoya's acting and crop. Keep Sunohara LEFT exactly: CLOSED eyes, broad toothy grin, blush/scratches and all original B bandages including the small chin-side patch, new natural masculine face and blond layered hair. Keep classroom's cool natural daylight, all clothes, shoulders and camera. Correct only the RIGHT foreground Tomoya head/profile: match original B's large close crop, with his eyes and forehead OUTSIDE the top edge; do not invent a visible smiling eye. His mouth must be WIDE OPEN in profile laughter, as in the original B, NOT the small closed smile currently drawn. Keep dark blue hair, believable masculine nose/jaw/neck and original head direction. Preserve foreground blazer/shoulder silhouette and source framing; adjust whole head and its hair naturally rather than pasting a new mouth. No extra characters, new injuries, props, text, watermark or collage. Same opaque 16:9 complete PNG.\n",
+    "generation_steps": [
+      {
+        "prompt": "Use case: identity-preserve / tightly matched event-CG variant edit. Production FGSB01B. IMAGE 1 is the finished new master and exact edit target. Lock its character face construction, skull/jaw/neck/shoulder proportions, hair-lock rendering, bodies, hands, props, clothing, background geometry, camera tilt, framing and dimensions. IMAGE 2 is the ORIGINAL variant, used ONLY to decode facial acting and any specified flashback-color change; never transfer legacy giant-eye proportions or dense shiny hatching. VARIANT: Same classroom two-boy close composition as original B, present-day natural color: Sunohara LEFT squeezes both eyes CLOSED and grins broadly showing white teeth; right foreground Tomoya dark blue hair/profile is restored to ordinary natural color, small CLOSED pleased smile. Keep scratches, bandages, outfits and poses. Sunohara blond roots natural, no dense oily strands. Remove A flashback gold/white haze and use original B bright classroom daylight. Keep all other pixels and composition as stable as possible. Preserve original eye/mouth openness and emotions exactly. Match master natural anatomy and matte cloth. For Kotomi retain pink sphere ties, naturally parted fringe and exposed forehead, restrained fine accents, correct violin bow grip and fingering. For Sunohara retain the master youthful male face, original bandages and natural asymmetric blond roots. No additional people, props, limbs, text, UI, logo or collage. One opaque complete 16:9 PNG, same dimensions as master.",
+        "reference_inputs": [
+          {
+            "path": "assets/art/may01-02/FGSB01A.png",
+            "role": "newly generated same-scene anatomy/style master and exact edit target",
+            "sha256": "100f5834c7419cab9ac55e9aca009fa417de1e6f4b8ff74e3f488e3e206a1633"
+          },
+          {
+            "path": "reference/original/images/FGSB01B/FGSB01B.png",
+            "role": "exact original variant: facial acting and documented scene-color change only",
+            "sha256": "c2d43d90833ce5a8e4042d8df1c3c30cdf26f443aeb9a832b23c3740f9747c77"
+          }
+        ],
+        "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-829afa9d-3789-48b4-9a46-85c7cac0a097.png"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-cf34528e-6f47-471b-a888-901fb76c5bf6.png",
+    "size": [
+      1670,
+      941
+    ],
+    "sha256": "3126d9f02d9916a178badae0993dafd56c1c50c88299bcead00934fd2848f8a4"
+  }
+]

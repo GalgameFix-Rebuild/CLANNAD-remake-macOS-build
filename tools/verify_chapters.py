@@ -15,7 +15,7 @@ from capture_opening import own_window
 
 BASE=Path(__file__).resolve().parents[1]
 OUT=BASE/'artifacts/april16-18/native'
-GROUP_ORDER=[*range(5), *range(7,21), 5, 6]
+GROUP_ORDER=[*range(5), *range(7,22), 5, 6]
 
 def main():
     global OUT

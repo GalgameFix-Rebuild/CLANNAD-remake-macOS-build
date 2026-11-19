@@ -1,0 +1,254 @@
+{
+  "scope": [
+    "FGKY04A",
+    "FGKY04B",
+    "FGKY04C",
+    "FGKY04D",
+    "FGKY04E",
+    "FGKY04F",
+    "FGKY04G",
+    "FGKY04H",
+    "FGKY04I",
+    "FGKY04J"
+  ],
+  "status": "passed",
+  "user_acceptance": "pending",
+  "generator": "built-in image_gen",
+  "checks": [
+    {
+      "resource": "FGKY04A",
+      "path": "assets/art/april30/FGKY04A.png",
+      "sha256": "96de478eca7c9419bc1628c574da3678eccf3ab78665096cc9d1793e6383d3ce",
+      "previous_sha256": "4b5d3509356cc50e47394bf8986b6de4cd979ef66cbd17bef072b020935c5fef",
+      "raw_png_bytes_preserved": true,
+      "visual_review": {
+        "kyou_identity": "aligned to current CGKY11 reference",
+        "acting": "variant preserved",
+        "ryou": "identity, pose, blue eyes and variant retained",
+        "scene": "courtyard, food, cloth, thermos and framing retained",
+        "agent_review_only": true,
+        "native_scale": "face, hair, fingers, scene framing and per-variant acting checked in 1280x720 game frame"
+      },
+      "user_acceptance": "pending",
+      "native_entry": "chapter17.ryou.02053140",
+      "native_reading": "artifacts/kyou-picnic-identity-v3/native/group-6/chapter17.ryou.02053140.png",
+      "native_art": "artifacts/kyou-picnic-identity-v3/native/group-6/chapter17.ryou.02053140-art.png",
+      "native_automated_checks": "passed",
+      "native_visual_review": "passed: complete framing, identity, expression and dialogue/art display checked"
+    },
+    {
+      "resource": "FGKY04B",
+      "path": "assets/art/april30/FGKY04B.png",
+      "sha256": "a9343692b59c217ec4a73768c35b2ca2aa57627b1bc59e764f41dc308976b529",
+      "previous_sha256": "24205a2a27843074ae710e33abc47cd503400e347ba8c3d0f3c7fcc76c0339bb",
+      "raw_png_bytes_preserved": true,
+      "visual_review": {
+        "kyou_identity": "aligned to current CGKY11 reference",
+        "acting": "variant preserved",
+        "ryou": "identity, pose, blue eyes and variant retained",
+        "scene": "courtyard, food, cloth, thermos and framing retained",
+        "agent_review_only": true,
+        "native_scale": "face, hair, fingers, scene framing and per-variant acting checked in 1280x720 game frame"
+      },
+      "user_acceptance": "pending",
+      "native_entry": "chapter17.ryou.02052930",
+      "native_reading": "artifacts/kyou-picnic-identity-v3/native/group-6/chapter17.ryou.02052930.png",
+      "native_art": "artifacts/kyou-picnic-identity-v3/native/group-6/chapter17.ryou.02052930-art.png",
+      "native_automated_checks": "passed",
+      "native_visual_review": "passed: complete framing, identity, expression and dialogue/art display checked"
+    },
+    {
+      "resource": "FGKY04C",
+      "path": "assets/art/april30/FGKY04C.png",
+      "sha256": "843937bd7a4cf215c0a52c161126fed450690cfc47bf3a05988cfb4b20cd8027",
+      "previous_sha256": "082124bbc16fa1bad07e780ce23a7ae255e49095b5d0deb3610f1ca19c01b17b",
+      "raw_png_bytes_preserved": true,
+      "visual_review": {
+        "kyou_identity": "aligned to current CGKY11 reference",
+        "acting": "variant preserved",
+        "ryou": "identity, pose, blue eyes and variant retained",
+        "scene": "courtyard, food, cloth, thermos and framing retained",
+        "agent_review_only": true,
+        "native_scale": "face, hair, fingers, scene framing and per-variant acting checked in 1280x720 game frame"
+      },
+      "user_acceptance": "pending",
+      "native_entry": "chapter17.ryou.02053350",
+      "native_reading": "artifacts/kyou-picnic-identity-v3/native/group-6/chapter17.ryou.02053350.png",
+      "native_art": "artifacts/kyou-picnic-identity-v3/native/group-6/chapter17.ryou.02053350-art.png",
+      "native_automated_checks": "passed",
+      "native_visual_review": "passed: complete framing, identity, expression and dialogue/art display checked"
+    },
+    {
+      "resource": "FGKY04E",
+      "path": "assets/art/april30/FGKY04E.png",
+      "sha256": "55eb906258c410e04f1d350fc28bfa2065f65ddc3385f6b2c9b6abfe6de074c1",
+      "previous_sha256": "eb9aa26269da31c777a079c25944b78d4622d622d3de2b7978d3e05c51dd0079",
+      "raw_png_bytes_preserved": true,
+      "visual_review": {
+        "kyou_identity": "aligned to current CGKY11 reference",
+        "acting": "variant preserved",
+        "ryou": "identity, pose, blue eyes and variant retained",
+        "scene": "courtyard, food, cloth, thermos and framing retained",
+        "agent_review_only": true,
+        "native_scale": "face, hair, fingers, scene framing and per-variant acting checked in 1280x720 game frame"
+      },
+      "user_acceptance": "pending",
+      "native_entry": "chapter17.ryou.02053400",
+      "native_reading": "artifacts/kyou-picnic-identity-v3/native/group-6/chapter17.ryou.02053400.png",
+      "native_art": "artifacts/kyou-picnic-identity-v3/native/group-6/chapter17.ryou.02053400-art.png",
+      "native_automated_checks": "passed",
+      "native_visual_review": "passed: complete framing, identity, expression and dialogue/art display checked"
+    },
+    {
+      "resource": "FGKY04F",
+      "path": "assets/art/april30/FGKY04F.png",
+      "sha256": "10a73b51a97c08bea306c63c397067605a1e2510df5635df63fd931c0ef13bf3",
+      "previous_sha256": "c42d204816c4deadc2b0e22068a3ad2e5682a78df487788c1a7835f6a818cd01",
+      "raw_png_bytes_preserved": true,
+      "visual_review": {
+        "kyou_identity": "aligned to current CGKY11 reference",
+        "acting": "variant preserved",
+        "ryou": "identity, pose, blue eyes and variant retained",
+        "scene": "courtyard, food, cloth, thermos and framing retained",
+        "agent_review_only": true,
+        "native_scale": "face, hair, fingers, scene framing and per-variant acting checked in 1280x720 game frame"
+      },
+      "user_acceptance": "pending",
+      "native_entry": "chapter17.ryou.02053620",
+      "native_reading": "artifacts/kyou-picnic-identity-v3/native/group-6/chapter17.ryou.02053620.png",
+      "native_art": "artifacts/kyou-picnic-identity-v3/native/group-6/chapter17.ryou.02053620-art.png",
+      "native_automated_checks": "passed",
+      "native_visual_review": "passed: complete framing, identity, expression and dialogue/art display checked"
+    },
+    {
+      "resource": "FGKY04D",
+      "path": "assets/art/may01-02/FGKY04D.png",
+      "sha256": "5d87609c840ee341939da58b00833b876222e131b0dfb92161a1ba6ab153ef74",
+      "previous_sha256": "ff8daf830aebc0e388a4020d48ca1728c163a18dd49be8ea823c9a2ba9a03019",
+      "raw_png_bytes_preserved": true,
+      "original_reference_retained": "reference/original/images/FGKY04D/FGKY04D.png",
+      "native_entry": "chapter18.ryou.02054670",
+      "native_automated_checks": "passed",
+      "native_visual_review": "passed: full scene and actual display checked",
+      "visual_review": {
+        "character_identity": "corrected against current remake design",
+        "expression": "specific variant retained",
+        "scene": "camera, body, props and lighting retained",
+        "agent_review_only": true,
+        "native_scale": "face, hair, fingers, scene framing and per-variant acting checked in 1280x720 game frame"
+      },
+      "user_acceptance": "pending",
+      "native_reading": "artifacts/kyou-picnic-identity-v3/native-additional/group-6/chapter18.ryou.02054670.png",
+      "native_art": "artifacts/kyou-picnic-identity-v3/native-additional/group-6/chapter18.ryou.02054670-art.png"
+    },
+    {
+      "resource": "FGKY04G",
+      "path": "assets/art/may01-02/FGKY04G.png",
+      "sha256": "dcb8a960b9ad46d7c1bf03d43f2474cd9eec5ca0a7ec744f493f48e8808ba4c0",
+      "previous_sha256": "6aa7cdd4295e0eeb190ab8b189d866d4ad30fd929930ae7df956159e17ad7e30",
+      "raw_png_bytes_preserved": true,
+      "original_reference_retained": "reference/original/images/FGKY04G/FGKY04G.png",
+      "native_entry": "chapter18.ryou.02055290",
+      "native_automated_checks": "passed",
+      "native_visual_review": "passed: full scene and actual display checked",
+      "visual_review": {
+        "character_identity": "corrected against current remake design",
+        "expression": "specific variant retained",
+        "scene": "camera, body, props and lighting retained",
+        "agent_review_only": true,
+        "native_scale": "face, hair, fingers, scene framing and per-variant acting checked in 1280x720 game frame"
+      },
+      "user_acceptance": "pending",
+      "native_reading": "artifacts/kyou-picnic-identity-v3/native-additional/group-6/chapter18.ryou.02055290.png",
+      "native_art": "artifacts/kyou-picnic-identity-v3/native-additional/group-6/chapter18.ryou.02055290-art.png"
+    },
+    {
+      "resource": "FGKY04H",
+      "path": "assets/art/may01-02/FGKY04H.png",
+      "sha256": "c3b6bb7960c1421c86ab6a485a20ef1b166f4276056f464b005424e95ca3c6b8",
+      "previous_sha256": "ea55c10e6992c614f32591eec43189bf4739715f66420671872f7e1013cf2dc4",
+      "raw_png_bytes_preserved": true,
+      "original_reference_retained": "reference/original/images/FGKY04H/FGKY04H.png",
+      "native_entry": "chapter19.ryou.02059840",
+      "native_automated_checks": "passed",
+      "native_visual_review": "passed: full scene and actual display checked",
+      "visual_review": {
+        "character_identity": "corrected against current remake design",
+        "expression": "specific variant retained",
+        "scene": "camera, body, props and lighting retained",
+        "agent_review_only": true,
+        "native_scale": "face, hair, fingers, scene framing and per-variant acting checked in 1280x720 game frame"
+      },
+      "user_acceptance": "pending",
+      "native_reading": "artifacts/kyou-picnic-identity-v3/native-additional/group-6/chapter19.ryou.02059840.png",
+      "native_art": "artifacts/kyou-picnic-identity-v3/native-additional/group-6/chapter19.ryou.02059840-art.png"
+    },
+    {
+      "resource": "FGKY04I",
+      "path": "assets/art/may01-02/FGKY04I.png",
+      "sha256": "121cc3e87bbf96e7de391053fbeaf3f4cdf045ee08d61001b4b9649bd563cefa",
+      "previous_sha256": "de638843f0bf65dfeecfc0cf52aee1a2cd08bf061250c9504c4e436d708d6994",
+      "raw_png_bytes_preserved": true,
+      "original_reference_retained": "reference/original/images/FGKY04I/FGKY04I.png",
+      "native_entry": "chapter19.ryou.02059540",
+      "native_automated_checks": "passed",
+      "native_visual_review": "passed: full scene and actual display checked",
+      "visual_review": {
+        "character_identity": "corrected against current remake design",
+        "expression": "specific variant retained",
+        "scene": "camera, body, props and lighting retained",
+        "agent_review_only": true,
+        "native_scale": "face, hair, fingers, scene framing and per-variant acting checked in 1280x720 game frame"
+      },
+      "user_acceptance": "pending",
+      "native_reading": "artifacts/kyou-picnic-identity-v3/native-additional/group-6/chapter19.ryou.02059540.png",
+      "native_art": "artifacts/kyou-picnic-identity-v3/native-additional/group-6/chapter19.ryou.02059540-art.png"
+    },
+    {
+      "resource": "FGKY04J",
+      "path": "assets/art/may01-02/FGKY04J.png",
+      "sha256": "8289d8a21d4643740963a2effd493e5daa3f3e3eb8e4edca36c87657fd1056a5",
+      "previous_sha256": "5f384561bf941dcb323126e56baa28d6f93ff86d54dea093859646e599465b99",
+      "raw_png_bytes_preserved": true,
+      "original_reference_retained": "reference/original/images/FGKY04J/FGKY04J.png",
+      "native_entry": "chapter19.ryou.02059900",
+      "native_automated_checks": "passed",
+      "native_visual_review": "passed: full scene and actual display checked",
+      "visual_review": {
+        "character_identity": "corrected against current remake design",
+        "expression": "specific variant retained",
+        "scene": "camera, body, props and lighting retained",
+        "agent_review_only": true,
+        "native_scale": "face, hair, fingers, scene framing and per-variant acting checked in 1280x720 game frame"
+      },
+      "user_acceptance": "pending",
+      "native_reading": "artifacts/kyou-picnic-identity-v3/native-additional/group-6/chapter19.ryou.02059900.png",
+      "native_art": "artifacts/kyou-picnic-identity-v3/native-additional/group-6/chapter19.ryou.02059900-art.png"
+    }
+  ],
+  "tests": {
+    "changed_pngs": 10,
+    "native_entries": 10,
+    "incremental": true,
+    "opening_smoke": false,
+    "old_chapter_sweep": false,
+    "full_audio_decode": false
+  },
+  "native_status": "passed",
+  "layout": "Five opaque scene PNGs retain 1672x941; no transparent sprite bounds or GPU placement changed.",
+  "build": {
+    "profile": "dev",
+    "path": "target/debug/clannad-remake",
+    "sha256": "a2001cbd01f7751908d5c635a4bb2db207e22b1b24899cc9cc09df4a9682b576",
+    "size_bytes": 3150775632,
+    "command": "bash tools/build.sh build --locked",
+    "log": "artifacts/kyou-picnic-identity-v3/build-additional.log"
+  },
+  "native_evidence": [
+    "artifacts/kyou-picnic-identity-v3/native/checkpoints.json",
+    "artifacts/kyou-picnic-identity-v3/native-additional/checkpoints.json"
+  ],
+  "review_images": "Direct existing originals, official current PNGs and retained history files; no review PNG copies",
+  "historical_tests": "not rerun",
+  "storage": "Current trial paths link to the formal current PNGs; original/current/history review reads existing sources. Future replacement must preserve unique older versions and redirect history links before replacing the current source."
+}

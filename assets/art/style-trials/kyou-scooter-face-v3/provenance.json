@@ -1,0 +1,43 @@
+{
+  "revision": "kyou-scooter-face-v3",
+  "status": "preview",
+  "generator": "built-in image_gen",
+  "request": "用户选定“上次试画 · 表情调整”为底图，仅调整面部特征以恢复杏的形象",
+  "assets": [
+    {
+      "resource": "FGKY01A",
+      "output": "assets/art/style-trials/kyou-scooter-face-v3/FGKY01A.png",
+      "sha256": "ebb0a960b12938758c1bf6b591075debc592d05a28a97462f707b8ef8b8a4096",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "reference_inputs": [
+        {
+          "path": "assets/art/style-trials/kyou-scooter-expression-v1/FGKY01A.png",
+          "role": "user-selected first trial and exact face-edit target; authority for head orientation, anatomy, expression, hair, body and full scene",
+          "sha256": "5aa67e5fecb7d5995a2f282f911146f49fe9a0785c604cba4fdc5827bd401875"
+        },
+        {
+          "path": "assets/art/april16-18/CGKY11A.png",
+          "role": "facial identity reference: violet iris design, eyelid contour, brows, nose and mouth",
+          "sha256": "cc12a63e5f7c64ef4df4189f8257e5522e312a659c478c60757a759bee2e8855"
+        },
+        {
+          "path": "assets/art/april16-18/CGKY10.png",
+          "role": "facial identity reference: eye shape and spacing, iris proportion, compact facial features",
+          "sha256": "9c2aa0ac47a2d5284df56bcf72525243bb34bec0f4f48aae948b31cb57530c0a"
+        }
+      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-51ce3eed-66c8-466e-a01f-1a55a8dce066.png",
+      "prompt": "Use case: precise-object-edit / facial identity correction.\nEdit Image 1. Return ONE opaque 1672x941 landscape illustration.\n\nImage 1 is the user's CHOSEN BASE, labelled “上次试画 · 表情调整”. The user likes THIS image, including its head orientation, anatomy, expression, hair, composition and scene. Make a small, LOCALIZED correction to the facial identity inside the existing face.\nImages 2 (CGKY11A) and 3 (CGKY10) are the SAME girl's existing remade portraits, the authority for recognizable facial features.\n\nTHE ONLY EDIT\nRepaint only the girl's internal facial features in image 1 so she is recognizably the same Kyou as images 2-3. Match their distinctive dark-violet iris design, iris/pupil proportion, characteristic eye and upper-lid contours, eye spacing, fine brow design, tiny nose and compact mouth construction. Restore the portraits' generous violet irises and softer curved eye contours, adapting the familiar features to the base's existing playful speaking smile. Make the necessary small adjustments to eye shapes and spacing without converting her expression into the portraits' neutral wide-eyed stare. Preserve the chosen base's gently lifted mouth corners, naturally open smiling mouth, warm blush and engaged gaze.\n\nPOSE AND EXPRESSION ARE LOCKED TO IMAGE 1\nThe existing face midline, eye-line tilt, head yaw/pitch/roll, skull outline, face silhouette, jaw/chin position, neck connection, shoulders and head scale must remain exactly as in image 1. Fit the identity details into THIS face at THIS perspective. Do not import the portraits' frontal head orientation, change the head anatomy or produce a new face angle. Keep the base's expression and degree of smiling. Do not redesign the hairstyle, bangs, bow, helmet or chin strap.\n\nEverything outside the internal face area is locked to image 1, including all hair and its flow/highlights, bow and lace, helmet, collar, neck, body, hands, clothing, scooter, mirror, road, wall, fence, foliage, shadows and lighting. Preserve the original base pixels as closely as possible. Keep the same full canvas and aspect ratio.\nDo not redraw the whole scene, recompose, crop, rotate, add objects or people, or add text/UI/watermarks. The result should read as the user's chosen first trial with her facial identity corrected."
+    }
+  ],
+  "review": {
+    "base": "本轮以 kyou-scooter-expression-v1 的用户选定初版为编辑目标。",
+    "character": "已目视检查，眼型与深紫虹膜参照 CGKY11A、CGKY10，沿用初版的开口微笑与头部倾斜关系。",
+    "scope": "头部姿态、颈肩连接、发型和整体构图沿用初版；面部外仍有少量生成纹理差异。",
+    "display": "事件 CG 分类 FGKY01A 新增“试画3 · 初版五官校准”，直接引用成图，供与用户选定初版并排审阅。"
+  }
+}

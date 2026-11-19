@@ -16,9 +16,9 @@ const SCENE_RESOURCES: &[&str] = &[
     "SIRO", "KURO", "AKA", "BG300", "BG031", "BG033", "FGNG01A", "FGNG01B", "FGNG01C", "FGNG01D",
     "FGNG01E", "BG011",
 ];
-const CHAPTER_NUMERALS: [&str; 19] = [
+const CHAPTER_NUMERALS: [&str; 20] = [
     "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四",
-    "十五", "十六", "十七", "十八", "十九",
+    "十五", "十六", "十七", "十八", "十九", "二十",
 ];
 
 fn calendar_day(id: &str) -> Option<usize> {
@@ -149,6 +149,9 @@ pub enum Step {
     DiagonalBeam {
         direction: i32,
         duration_ms: u64,
+    },
+    DeathTitle {
+        show: bool,
     },
     TransferStudent {
         show: bool,
@@ -1015,7 +1018,7 @@ impl Director {
                     resource, gan_set, ..
                 } => {
                     ensure!(
-                        valid_portrait(resource) && [0, 1, 6, 7, 8, 9, 10, 11].contains(gan_set),
+                        valid_portrait(resource) && [0, 1, 2, 6, 7, 8, 9, 10, 11].contains(gan_set),
                         "牡丹动画资源未绑定"
                     )
                 }
@@ -1425,6 +1428,9 @@ impl Director {
                     duration_ms,
                 } => {
                     self.state.effects.diagonal_beam = Some((self.now_ms, duration_ms, direction));
+                }
+                Step::DeathTitle { show } => {
+                    self.state.effects.death_title = show.then_some(self.now_ms);
                 }
                 Step::TransferStudent {
                     show,
@@ -2112,6 +2118,11 @@ impl Director {
                         && title.duration_ms <= 10000
                         && title.text.len() <= 512
                         && title.japanese.len() <= 512)
+                && saved
+                    .state
+                    .effects
+                    .death_title
+                    .is_none_or(|start| start <= saved.now_ms)
                 && saved.state.effects.voice_scene_policy_stack.len() <= 8,
             "章节演出状态无效"
         );
@@ -2122,7 +2133,7 @@ impl Director {
                 .botan
                 .as_ref()
                 .is_none_or(|b| valid_portrait(&b.resource)
-                    && [0, 1, 6, 7, 8, 9, 10, 11, 12].contains(&b.gan_set)
+                    && [0, 1, 2, 6, 7, 8, 9, 10, 11, 12].contains(&b.gan_set)
                     && b.started_ms <= saved.now_ms),
             "牡丹动画状态无效"
         );
@@ -2895,3 +2906,5 @@ mod tests {
 mod tests_april;
 #[cfg(test)]
 mod tests_may;
+#[cfg(test)]
+mod tests_may03;

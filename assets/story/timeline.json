@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "c75b72fd8284d52c60afc4fd74ee79b65c585ebf4142159bfd46f358363f845c",
-    "score": "a19f895830ffeb38a96a9083ec8246958535215f263239476f530c61b03f2994",
-    "scenes": "d5ea2d9741dbde8c4a8a4bafa3741f657edc9806b1afbe427f6ddfa3ab4d6e1c"
+    "story": "49f4cdf744d06e4357a04b75615513251c5541144e61a83505aff5e176778813",
+    "score": "271381ad860df99955782b814b75e7054ba85372d1994192ba9234c18afd1d89",
+    "scenes": "ad099a1516bc341beea6da6d227ae0224e59cb7a5c7fba3f634372e8c8459c10"
   },
   "nodes": [
     {
@@ -26754,6 +26754,941 @@
       ]
     },
     {
+      "id": "scene.may03.fuko.04071110",
+      "kind": "scene",
+      "title": "风子 · 假日的校园",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04071110",
+      "entry_message": "chapter20.fuko.04071110",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.may03.fuko.04071370",
+      "kind": "scene",
+      "title": "风子 · 一年级的教室",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04071370",
+      "entry_message": "chapter20.fuko.04071370",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.may03.fuko.04071440",
+      "kind": "scene",
+      "title": "风子 · 短暂的同班同学",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04071440",
+      "entry_message": "chapter20.fuko.04071440",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.may03.fuko.04073550",
+      "kind": "scene",
+      "title": "风子 · 傍晚的课堂",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073550",
+      "entry_message": "chapter20.fuko.04073550",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.may03.fuko.04073930",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04073930",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.fuko.04074220",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔 · 「谢…谢谢…」",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04074220",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.fuko.04074530",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔 · 「布！」",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04074530",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.fuko.04074550",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔 · 「啊…」",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04074550",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.fuko.04074610",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔 · 「布！」",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04074610",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.fuko.04074730",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔 · 「布！」",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04074730",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.fuko.04074750",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔 · 「我赢了！」",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04074750",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.fuko.04074860",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔 · 「布！」",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04074860",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.fuko.04074900",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔 · 「布！」",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04074900",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.fuko.04074920",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔 · 「平手又一…」",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04074920",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.fuko.04074980",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔 · 「轮！」",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04074980",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.fuko.04075020",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔 · 「轮！」",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04075020",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.fuko.04075150",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔 · 「轮！」",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04075150",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.fuko.04075190",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔 · 「轮！」",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04075190",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.fuko.04075240",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔 · 「轮！」",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04075240",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.fuko.04075280",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔 · 「布！」",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04075280",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.fuko.04075300",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔 · 「平手又一…」",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04075300",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.fuko.04075360",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔 · 「轮！」",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04075360",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.fuko.04075500",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔 · 「轮！」",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04075500",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.fuko.04075670",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔 · 「轮！」",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04075670",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.fuko.04075700",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔 · 「请大家回自己的座位。」",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04075700",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.fuko.04075950",
+      "kind": "scene",
+      "title": "风子 · 大家的温柔 · 「是＄渚的母亲，早苗阿姨。」",
+      "date": "0503",
+      "section_id": "scene.may03.fuko.04073930",
+      "entry_message": "chapter20.fuko.04075950",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.may03.tomoyo.05049510",
+      "kind": "scene",
+      "title": "智代 · 假日的门铃",
+      "date": "0503",
+      "section_id": "scene.may03.tomoyo.05049510",
+      "entry_message": "chapter20.tomoyo.05049510",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.may03.tomoyo.05049530",
+      "kind": "scene",
+      "title": "智代 · 便服与购物袋",
+      "date": "0503",
+      "section_id": "scene.may03.tomoyo.05049530",
+      "entry_message": "chapter20.tomoyo.05049530",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.may03.tomoyo.05049740",
+      "kind": "scene",
+      "title": "智代 · 厨房里的早饭",
+      "date": "0503",
+      "section_id": "scene.may03.tomoyo.05049740",
+      "entry_message": "chapter20.tomoyo.05049740",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.tomoyo.05049910",
+      "kind": "scene",
+      "title": "智代 · 厨房里的早饭 · 还是老实等着吧。",
+      "date": "0503",
+      "section_id": "scene.may03.tomoyo.05049740",
+      "entry_message": "chapter20.tomoyo.05049910",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.may03.tomoyo.05049950",
+      "kind": "scene",
+      "title": "智代 · 爱情的调料",
+      "date": "0503",
+      "section_id": "scene.may03.tomoyo.05049950",
+      "entry_message": "chapter20.tomoyo.05049950",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.tomoyo.05050000",
+      "kind": "scene",
+      "title": "智代 · 爱情的调料 · 没错…一定会变成这样。",
+      "date": "0503",
+      "section_id": "scene.may03.tomoyo.05049950",
+      "entry_message": "chapter20.tomoyo.05050000",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.may03.tomoyo.05050110",
+      "kind": "scene",
+      "title": "智代 · 背后的心跳",
+      "date": "0503",
+      "section_id": "scene.may03.tomoyo.05050110",
+      "entry_message": "chapter20.tomoyo.05050110",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.may03.tomoyo.05050260",
+      "kind": "scene",
+      "title": "智代 · 可怕的想象",
+      "date": "0503",
+      "section_id": "scene.may03.tomoyo.05050260",
+      "entry_message": "chapter20.tomoyo.05050260",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.may03.tomoyo.05050330",
+      "kind": "scene",
+      "title": "智代 · 从想象中醒来",
+      "date": "0503",
+      "section_id": "scene.may03.tomoyo.05050330",
+      "entry_message": "chapter20.tomoyo.05050330",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.tomoyo.05050550",
+      "kind": "scene",
+      "title": "智代 · 从想象中醒来 · 还是老实等着吧…。",
+      "date": "0503",
+      "section_id": "scene.may03.tomoyo.05050330",
+      "entry_message": "chapter20.tomoyo.05050550",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.tomoyo.05050570",
+      "kind": "scene",
+      "title": "智代 · 从想象中醒来 · 我想想…一定会变成这样。",
+      "date": "0503",
+      "section_id": "scene.may03.tomoyo.05050330",
+      "entry_message": "chapter20.tomoyo.05050570",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.may03.tomoyo.05050940",
+      "kind": "scene",
+      "title": "智代 · 两个人的早餐",
+      "date": "0503",
+      "section_id": "scene.may03.tomoyo.05050940",
+      "entry_message": "chapter20.tomoyo.05050940",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.tomoyo.05051800",
+      "kind": "scene",
+      "title": "智代 · 两个人的早餐 · 「嗯…大概是吧。」",
+      "date": "0503",
+      "section_id": "scene.may03.tomoyo.05050940",
+      "entry_message": "chapter20.tomoyo.05051800",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.tomoyo.05052520",
+      "kind": "scene",
+      "title": "智代 · 两个人的早餐 · 「不…我不是这个意思。」",
+      "date": "0503",
+      "section_id": "scene.may03.tomoyo.05050940",
+      "entry_message": "chapter20.tomoyo.05052520",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.tomoyo.05053120",
+      "kind": "scene",
+      "title": "智代 · 两个人的早餐 · 「是啊…印象里好久都没有用过吸尘器了。」",
+      "date": "0503",
+      "section_id": "scene.may03.tomoyo.05050940",
+      "entry_message": "chapter20.tomoyo.05053120",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.may03.tomoyo.05053770",
+      "kind": "scene",
+      "title": "智代 · 打扫之后的告别",
+      "date": "0503",
+      "section_id": "scene.may03.tomoyo.05053770",
+      "entry_message": "chapter20.tomoyo.05053770",
+      "route_tags": [
+        "tomoyo"
+      ]
+    },
+    {
+      "id": "scene.may03.ryou.02062460",
+      "kind": "scene",
+      "title": "椋与杏 · 午后出门",
+      "date": "0503",
+      "section_id": "scene.may03.ryou.02062460",
+      "entry_message": "chapter20.ryou.02062460",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may03.ryou.02062490",
+      "kind": "scene",
+      "title": "杏 · 商店街的偶遇",
+      "date": "0503",
+      "section_id": "scene.may03.ryou.02062490",
+      "entry_message": "chapter20.ryou.02062490",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may03.ryou.02063580",
+      "kind": "scene",
+      "title": "牡丹 · 七种绝技",
+      "date": "0503",
+      "section_id": "scene.may03.ryou.02063580",
+      "entry_message": "chapter20.ryou.02063580",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may03.ryou.02064690",
+      "kind": "scene",
+      "title": "杏 · 杂货铺前的谈话",
+      "date": "0503",
+      "section_id": "scene.may03.ryou.02064690",
+      "entry_message": "chapter20.ryou.02064690",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may03.ryou.02065200",
+      "kind": "scene",
+      "title": "牡丹 · 被带往公园",
+      "date": "0503",
+      "section_id": "scene.may03.ryou.02065200",
+      "entry_message": "chapter20.ryou.02065200",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may03.ryou.02065220",
+      "kind": "scene",
+      "title": "杏 · 公园里的商量",
+      "date": "0503",
+      "section_id": "scene.may03.ryou.02065220",
+      "entry_message": "chapter20.ryou.02065220",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.ryou.02066580",
+      "kind": "scene",
+      "title": "杏 · 公园里的商量 · 我上前一步，把手搭在杏的肩上。",
+      "date": "0503",
+      "section_id": "scene.may03.ryou.02065220",
+      "entry_message": "chapter20.ryou.02066580",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may03.ryou.02066600",
+      "kind": "scene",
+      "title": "杏 · 约会的练习",
+      "date": "0503",
+      "section_id": "scene.may03.ryou.02066600",
+      "entry_message": "chapter20.ryou.02066600",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may03.ryou.02066800",
+      "kind": "scene",
+      "title": "杏 · 靠近的脸庞",
+      "date": "0503",
+      "section_id": "scene.may03.ryou.02066800",
+      "entry_message": "chapter20.ryou.02066800",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may03.ryou.02066950",
+      "kind": "scene",
+      "title": "杏 · 闭上双眼",
+      "date": "0503",
+      "section_id": "scene.may03.ryou.02066950",
+      "entry_message": "chapter20.ryou.02066950",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may03.ryou.02067130",
+      "kind": "scene",
+      "title": "杏 · 突然回过神来",
+      "date": "0503",
+      "section_id": "scene.may03.ryou.02067130",
+      "entry_message": "chapter20.ryou.02067130",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may03.ryou.02067710",
+      "kind": "scene",
+      "title": "杏 · 刚才的事忘掉吧",
+      "date": "0503",
+      "section_id": "scene.may03.ryou.02067710",
+      "entry_message": "chapter20.ryou.02067710",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may03.kotomi.03064340",
+      "kind": "scene",
+      "title": "琴美 · 阳光下的清晨",
+      "date": "0503",
+      "section_id": "scene.may03.kotomi.03064340",
+      "entry_message": "chapter20.kotomi.03064340",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may03.kotomi.03064480",
+      "kind": "scene",
+      "title": "琴美 · 炎热的房间",
+      "date": "0503",
+      "section_id": "scene.may03.kotomi.03064480",
+      "entry_message": "chapter20.kotomi.03064480",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may03.kotomi.03064570",
+      "kind": "scene",
+      "title": "琴美 · 独自在商店街",
+      "date": "0503",
+      "section_id": "scene.may03.kotomi.03064570",
+      "entry_message": "chapter20.kotomi.03064570",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may03.kotomi.03064680",
+      "kind": "scene",
+      "title": "琴美 · 傍晚的路口",
+      "date": "0503",
+      "section_id": "scene.may03.kotomi.03064680",
+      "entry_message": "chapter20.kotomi.03064680",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may03.kotomi.03064880",
+      "kind": "scene",
+      "title": "琴美 · 绅士的询问",
+      "date": "0503",
+      "section_id": "scene.may03.kotomi.03064880",
+      "entry_message": "chapter20.kotomi.03064880",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.kotomi.03065310",
+      "kind": "scene",
+      "title": "琴美 · 绅士的询问 · 「现在还…」",
+      "date": "0503",
+      "section_id": "scene.may03.kotomi.03064880",
+      "entry_message": "chapter20.kotomi.03065310",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may03.kotomi.03065460",
+      "kind": "scene",
+      "title": "琴美 · 那一天的悲剧",
+      "date": "0503",
+      "section_id": "scene.may03.kotomi.03065460",
+      "entry_message": "chapter20.kotomi.03065460",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may03.kotomi.03065640",
+      "kind": "scene",
+      "title": "琴美 · 留下的疑问",
+      "date": "0503",
+      "section_id": "scene.may03.kotomi.03065640",
+      "entry_message": "chapter20.kotomi.03065640",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.kotomi.03065770",
+      "kind": "scene",
+      "title": "琴美 · 留下的疑问 · 「只是普通朋友。」",
+      "date": "0503",
+      "section_id": "scene.may03.kotomi.03065640",
+      "entry_message": "chapter20.kotomi.03065770",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.kotomi.03065830",
+      "kind": "scene",
+      "title": "琴美 · 留下的疑问 · 「是嘛…」",
+      "date": "0503",
+      "section_id": "scene.may03.kotomi.03065640",
+      "entry_message": "chapter20.kotomi.03065830",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.at.chapter20.kotomi.03065930",
+      "kind": "scene",
+      "title": "琴美 · 留下的疑问 · 本打算叫住他，但最终还是打消了这个想法。",
+      "date": "0503",
+      "section_id": "scene.may03.kotomi.03065640",
+      "entry_message": "chapter20.kotomi.03065930",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may03.nagisa.18122480",
+      "kind": "scene",
+      "title": "渚 · 记挂的故事",
+      "date": "0503",
+      "section_id": "scene.may03.nagisa.18122480",
+      "entry_message": "chapter20.nagisa.18122480",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.may03.nagisa.18122580",
+      "kind": "scene",
+      "title": "渚 · 清晨的古河家",
+      "date": "0503",
+      "section_id": "scene.may03.nagisa.18122580",
+      "entry_message": "chapter20.nagisa.18122580",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.may03.nagisa.18123120",
+      "kind": "scene",
+      "title": "渚 · 寻找早苗",
+      "date": "0503",
+      "section_id": "scene.may03.nagisa.18123120",
+      "entry_message": "chapter20.nagisa.18123120",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.may03.nagisa.18123230",
+      "kind": "scene",
+      "title": "渚 · 校门前的早苗",
+      "date": "0503",
+      "section_id": "scene.may03.nagisa.18123230",
+      "entry_message": "chapter20.nagisa.18123230",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.may03.nagisa.18123690",
+      "kind": "scene",
+      "title": "渚 · 返回面包店",
+      "date": "0503",
+      "section_id": "scene.may03.nagisa.18123690",
+      "entry_message": "chapter20.nagisa.18123690",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.may03.nagisa.18123770",
+      "kind": "scene",
+      "title": "渚 · 一起回想过去",
+      "date": "0503",
+      "section_id": "scene.may03.nagisa.18123770",
+      "entry_message": "chapter20.nagisa.18123770",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.may03.nagisa.18124590",
+      "kind": "scene",
+      "title": "渚 · 父亲留下的线索",
+      "date": "0503",
+      "section_id": "scene.may03.nagisa.18124590",
+      "entry_message": "chapter20.nagisa.18124590",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.may03.nagisa.18124710",
+      "kind": "scene",
+      "title": "渚 · 黄金周的演剧练习",
+      "date": "0503",
+      "section_id": "scene.may03.nagisa.18124710",
+      "entry_message": "chapter20.nagisa.18124710",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.may03.yukine.08038920",
+      "kind": "scene",
+      "title": "有纪宁 · 前往资料室",
+      "date": "0503",
+      "section_id": "scene.may03.yukine.08038920",
+      "entry_message": "chapter17.yukine.08038920",
+      "route_tags": [
+        "yukine"
+      ]
+    },
+    {
+      "id": "scene.may03.yukine.08039190",
+      "kind": "scene",
+      "title": "有纪宁 · 午饭的打算",
+      "date": "0503",
+      "section_id": "scene.may03.yukine.08039190",
+      "entry_message": "chapter17.yukine.08039190",
+      "route_tags": [
+        "yukine"
+      ]
+    },
+    {
+      "id": "scene.may03.yukine.08039310",
+      "kind": "scene",
+      "title": "有纪宁 · 窗口来客",
+      "date": "0503",
+      "section_id": "scene.may03.yukine.08039310",
+      "entry_message": "chapter17.yukine.08039310",
+      "route_tags": [
+        "yukine"
+      ]
+    },
+    {
+      "id": "scene.at.chapter17.yukine.08039390",
+      "kind": "scene",
+      "title": "有纪宁 · 窗口来客 · 「感觉真恶心。」",
+      "date": "0503",
+      "section_id": "scene.may03.yukine.08039310",
+      "entry_message": "chapter17.yukine.08039390",
+      "route_tags": [
+        "yukine"
+      ]
+    },
+    {
+      "id": "scene.at.chapter17.yukine.08039580",
+      "kind": "scene",
+      "title": "有纪宁 · 窗口来客 · 「呵呵…两位的对话还是像相声一样有趣呢。…",
+      "date": "0503",
+      "section_id": "scene.may03.yukine.08039310",
+      "entry_message": "chapter17.yukine.08039580",
+      "route_tags": [
+        "yukine"
+      ]
+    },
+    {
+      "id": "scene.may03.yukine.08040260",
+      "kind": "scene",
+      "title": "有纪宁 · 保健室的安置",
+      "date": "0503",
+      "section_id": "scene.may03.yukine.08040260",
+      "entry_message": "chapter17.yukine.08040260",
+      "route_tags": [
+        "yukine"
+      ]
+    },
+    {
+      "id": "scene.may03.yukine.08040300",
+      "kind": "scene",
+      "title": "有纪宁 · 走廊里的往事",
+      "date": "0503",
+      "section_id": "scene.may03.yukine.08040300",
+      "entry_message": "chapter17.yukine.08040300",
+      "route_tags": [
+        "yukine"
+      ]
+    },
+    {
+      "id": "scene.at.chapter17.yukine.08040590",
+      "kind": "scene",
+      "title": "有纪宁 · 走廊里的往事 · 可以的话…我想成为她的依靠。",
+      "date": "0503",
+      "section_id": "scene.may03.yukine.08040300",
+      "entry_message": "chapter17.yukine.08040590",
+      "route_tags": [
+        "yukine"
+      ]
+    },
+    {
+      "id": "scene.may03.yukine.08040600",
+      "kind": "scene",
+      "title": "有纪宁 · 朋也的劝告",
+      "date": "0503",
+      "section_id": "scene.may03.yukine.08040600",
+      "entry_message": "chapter17.yukine.08040600",
+      "route_tags": [
+        "yukine"
+      ]
+    },
+    {
+      "id": "scene.at.chapter17.yukine.08040880",
+      "kind": "scene",
+      "title": "有纪宁 · 朋也的劝告 · 那也是我的自我满足吗…。",
+      "date": "0503",
+      "section_id": "scene.may03.yukine.08040600",
+      "entry_message": "chapter17.yukine.08040880",
+      "route_tags": [
+        "yukine"
+      ]
+    },
+    {
+      "id": "scene.may03.yukine.08040930",
+      "kind": "scene",
+      "title": "有纪宁 · 下一次课间",
+      "date": "0503",
+      "section_id": "scene.may03.yukine.08040930",
+      "entry_message": "chapter17.yukine.08040930",
+      "route_tags": [
+        "yukine"
+      ]
+    },
+    {
+      "id": "scene.may03.yukine.08041510",
+      "kind": "scene",
+      "title": "有纪宁 · 春原房间的夜谈",
+      "date": "0503",
+      "section_id": "scene.may03.yukine.08041510",
+      "entry_message": "chapter17.yukine.08041510",
+      "route_tags": [
+        "yukine"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -31201,6 +32136,226 @@
           "text": "维持现状"
         }
       ]
+    },
+    {
+      "id": "choice.seen1503.04074490.04074500.04074510",
+      "kind": "choice",
+      "title": "「剪刀石头…」",
+      "date": "0503",
+      "entry_message": "chapter20.fuko.04074470",
+      "options": [
+        {
+          "id": "option.seen1503.04074490",
+          "text": "石头"
+        },
+        {
+          "id": "option.seen1503.04074500",
+          "text": "剪刀"
+        },
+        {
+          "id": "option.seen1503.04074510",
+          "text": "布"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen1503.04074690.04074700.04074710",
+      "kind": "choice",
+      "title": "「剪刀石头…」",
+      "date": "0503",
+      "entry_message": "chapter20.fuko.04074670",
+      "options": [
+        {
+          "id": "option.seen1503.04074690",
+          "text": "石头"
+        },
+        {
+          "id": "option.seen1503.04074700",
+          "text": "剪刀"
+        },
+        {
+          "id": "option.seen1503.04074710",
+          "text": "布"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen1503.04074940.04074950.04074960",
+      "kind": "choice",
+      "title": "「平手又一…」",
+      "date": "0503",
+      "entry_message": "chapter20.fuko.04074920",
+      "options": [
+        {
+          "id": "option.seen1503.04074940",
+          "text": "石头"
+        },
+        {
+          "id": "option.seen1503.04074950",
+          "text": "剪刀"
+        },
+        {
+          "id": "option.seen1503.04074960",
+          "text": "布"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen1503.04075120.04075130",
+      "kind": "choice",
+      "title": "「平手又一…」",
+      "date": "0503",
+      "entry_message": "chapter20.fuko.04075100",
+      "options": [
+        {
+          "id": "option.seen1503.04075120",
+          "text": "石头"
+        },
+        {
+          "id": "option.seen1503.04075130",
+          "text": "布"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen1503.04075320.04075330.04075340",
+      "kind": "choice",
+      "title": "「平手又一…」",
+      "date": "0503",
+      "entry_message": "chapter20.fuko.04075300",
+      "options": [
+        {
+          "id": "option.seen1503.04075320",
+          "text": "石头"
+        },
+        {
+          "id": "option.seen1503.04075330",
+          "text": "剪刀"
+        },
+        {
+          "id": "option.seen1503.04075340",
+          "text": "布"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen1503.04075590.04075600",
+      "kind": "choice",
+      "title": "「平手又一…」",
+      "date": "0503",
+      "entry_message": "chapter20.fuko.04075570",
+      "options": [
+        {
+          "id": "option.seen1503.04075590",
+          "text": "石头"
+        },
+        {
+          "id": "option.seen1503.04075600",
+          "text": "布"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen2503.05049870.05049880",
+      "kind": "choice",
+      "title": "即便是，那种色色的事情…。",
+      "date": "0503",
+      "entry_message": "chapter20.tomoyo.05049850",
+      "options": [
+        {
+          "id": "option.seen2503.05049870",
+          "text": "模拟一下"
+        },
+        {
+          "id": "option.seen2503.05049880",
+          "text": "还是算了"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen2503.05050510.05050520",
+      "kind": "choice",
+      "title": "现在说不定是机会。",
+      "date": "0503",
+      "entry_message": "chapter20.tomoyo.05050490",
+      "options": [
+        {
+          "id": "option.seen2503.05050510",
+          "text": "模拟一下"
+        },
+        {
+          "id": "option.seen2503.05050520",
+          "text": "还是算了"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen2503.05051770.05051780",
+      "kind": "choice",
+      "title": "「怎么样？」",
+      "date": "0503",
+      "entry_message": "chapter20.tomoyo.05051750",
+      "options": [
+        {
+          "id": "option.seen2503.05051770",
+          "text": "嗯…大概是吧"
+        },
+        {
+          "id": "option.seen2503.05051780",
+          "text": "不…不是这样的"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen3503.02066550.02066560",
+      "kind": "choice",
+      "title": "「啊…唔～…」",
+      "date": "0503",
+      "entry_message": "chapter20.ryou.02066530",
+      "options": [
+        {
+          "id": "option.seen3503.02066550",
+          "text": "练习试试"
+        },
+        {
+          "id": "option.seen3503.02066560",
+          "text": "默默地看着杏"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen4503.03065280.03065290",
+      "kind": "choice",
+      "title": "「你是她的恋人吗？」",
+      "date": "0503",
+      "entry_message": "chapter20.kotomi.03065260",
+      "options": [
+        {
+          "id": "option.seen4503.03065280",
+          "text": "只是普通朋友"
+        },
+        {
+          "id": "option.seen4503.03065290",
+          "text": "现在还不是…"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen5430.08040560.08040570",
+      "kind": "choice",
+      "title": "如果我能成为她的依靠…是不是件好事。",
+      "date": "0503",
+      "entry_message": "chapter17.yukine.08040540",
+      "options": [
+        {
+          "id": "option.seen5430.08040560",
+          "text": "是"
+        },
+        {
+          "id": "option.seen5430.08040570",
+          "text": "不是"
+        }
+      ]
     }
   ],
   "links": [
@@ -32680,6 +33835,86 @@
       "option_id": "option.seen1502.04070560"
     },
     {
+      "source": "choice.seen1503.04074490.04074500.04074510",
+      "target": "scene.at.chapter20.fuko.04074530",
+      "option_id": "option.seen1503.04074490"
+    },
+    {
+      "source": "choice.seen1503.04074490.04074500.04074510",
+      "target": "scene.at.chapter20.fuko.04074610",
+      "option_id": "option.seen1503.04074500"
+    },
+    {
+      "source": "choice.seen1503.04074490.04074500.04074510",
+      "target": "scene.at.chapter20.fuko.04075280",
+      "option_id": "option.seen1503.04074510"
+    },
+    {
+      "source": "choice.seen1503.04074690.04074700.04074710",
+      "target": "scene.at.chapter20.fuko.04074730",
+      "option_id": "option.seen1503.04074690"
+    },
+    {
+      "source": "choice.seen1503.04074690.04074700.04074710",
+      "target": "scene.at.chapter20.fuko.04074860",
+      "option_id": "option.seen1503.04074700"
+    },
+    {
+      "source": "choice.seen1503.04074690.04074700.04074710",
+      "target": "scene.at.chapter20.fuko.04074900",
+      "option_id": "option.seen1503.04074710"
+    },
+    {
+      "source": "choice.seen1503.04074940.04074950.04074960",
+      "target": "scene.at.chapter20.fuko.04074980",
+      "option_id": "option.seen1503.04074940"
+    },
+    {
+      "source": "choice.seen1503.04074940.04074950.04074960",
+      "target": "scene.at.chapter20.fuko.04075020",
+      "option_id": "option.seen1503.04074950"
+    },
+    {
+      "source": "choice.seen1503.04074940.04074950.04074960",
+      "target": "scene.at.chapter20.fuko.04075240",
+      "option_id": "option.seen1503.04074960"
+    },
+    {
+      "source": "choice.seen1503.04075120.04075130",
+      "target": "scene.at.chapter20.fuko.04075150",
+      "option_id": "option.seen1503.04075120"
+    },
+    {
+      "source": "choice.seen1503.04075120.04075130",
+      "target": "scene.at.chapter20.fuko.04075190",
+      "option_id": "option.seen1503.04075130"
+    },
+    {
+      "source": "choice.seen1503.04075320.04075330.04075340",
+      "target": "scene.at.chapter20.fuko.04075360",
+      "option_id": "option.seen1503.04075320"
+    },
+    {
+      "source": "choice.seen1503.04075320.04075330.04075340",
+      "target": "scene.at.chapter20.fuko.04075500",
+      "option_id": "option.seen1503.04075330"
+    },
+    {
+      "source": "choice.seen1503.04075320.04075330.04075340",
+      "target": "scene.at.chapter20.fuko.04075670",
+      "option_id": "option.seen1503.04075340"
+    },
+    {
+      "source": "choice.seen1503.04075590.04075600",
+      "target": "scene.at.chapter20.fuko.04075360",
+      "option_id": "option.seen1503.04075590"
+    },
+    {
+      "source": "choice.seen1503.04075590.04075600",
+      "target": "scene.at.chapter20.fuko.04075670",
+      "option_id": "option.seen1503.04075600"
+    },
+    {
       "source": "choice.seen2415.05000170.05000180",
       "target": "scene.apr15.tomoyo-incident",
       "option_id": "option.seen2415.05000180"
@@ -32875,6 +34110,36 @@
       "option_id": "option.seen2502.05047130"
     },
     {
+      "source": "choice.seen2503.05049870.05049880",
+      "target": "scene.at.chapter20.tomoyo.05049910",
+      "option_id": "option.seen2503.05049880"
+    },
+    {
+      "source": "choice.seen2503.05049870.05049880",
+      "target": "scene.at.chapter20.tomoyo.05050000",
+      "option_id": "option.seen2503.05049870"
+    },
+    {
+      "source": "choice.seen2503.05050510.05050520",
+      "target": "scene.at.chapter20.tomoyo.05050550",
+      "option_id": "option.seen2503.05050520"
+    },
+    {
+      "source": "choice.seen2503.05050510.05050520",
+      "target": "scene.at.chapter20.tomoyo.05050570",
+      "option_id": "option.seen2503.05050510"
+    },
+    {
+      "source": "choice.seen2503.05051770.05051780",
+      "target": "scene.at.chapter20.tomoyo.05051800",
+      "option_id": "option.seen2503.05051770"
+    },
+    {
+      "source": "choice.seen2503.05051770.05051780",
+      "target": "scene.at.chapter20.tomoyo.05052520",
+      "option_id": "option.seen2503.05051780"
+    },
+    {
       "source": "choice.seen3415.02002450.02002460",
       "target": "scene.at.chapter2.ryou.02002480",
       "option_id": "option.seen3415.02002450"
@@ -33038,6 +34303,16 @@
       "source": "choice.seen3501.02055710.02055720",
       "target": "scene.at.chapter18.ryou.02055810",
       "option_id": "option.seen3501.02055720"
+    },
+    {
+      "source": "choice.seen3503.02066550.02066560",
+      "target": "scene.at.chapter20.ryou.02066580",
+      "option_id": "option.seen3503.02066550"
+    },
+    {
+      "source": "choice.seen3503.02066550.02066560",
+      "target": "scene.may03.ryou.02067710",
+      "option_id": "option.seen3503.02066560"
     },
     {
       "source": "choice.seen4415.03001280.03001290",
@@ -33235,6 +34510,16 @@
       "option_id": "option.seen4430.03053380"
     },
     {
+      "source": "choice.seen4503.03065280.03065290",
+      "target": "scene.at.chapter20.kotomi.03065310",
+      "option_id": "option.seen4503.03065290"
+    },
+    {
+      "source": "choice.seen4503.03065280.03065290",
+      "target": "scene.at.chapter20.kotomi.03065770",
+      "option_id": "option.seen4503.03065280"
+    },
+    {
       "source": "choice.seen5418.08001280.08001290",
       "target": "scene.at.chapter5.yukine.08001310",
       "option_id": "option.seen5418.08001280"
@@ -33398,6 +34683,16 @@
       "source": "choice.seen5430.08037190.08037200",
       "target": "scene.may01.yukine.08037370",
       "option_id": "option.seen5430.08037200"
+    },
+    {
+      "source": "choice.seen5430.08040560.08040570",
+      "target": "scene.at.chapter17.yukine.08040590",
+      "option_id": "option.seen5430.08040560"
+    },
+    {
+      "source": "choice.seen5430.08040560.08040570",
+      "target": "scene.at.chapter17.yukine.08040880",
+      "option_id": "option.seen5430.08040570"
     },
     {
       "source": "choice.seen6416.18005830.18005840",
@@ -42082,6 +43377,22 @@
       "target": "scene.may02.yukine.08038990"
     },
     {
+      "source": "scene.at.chapter17.yukine.08039390",
+      "target": "scene.at.chapter17.yukine.08039580"
+    },
+    {
+      "source": "scene.at.chapter17.yukine.08039580",
+      "target": "scene.may03.yukine.08040260"
+    },
+    {
+      "source": "scene.at.chapter17.yukine.08040590",
+      "target": "scene.may03.yukine.08040600"
+    },
+    {
+      "source": "scene.at.chapter17.yukine.08040880",
+      "target": "scene.may03.yukine.08040930"
+    },
+    {
       "source": "scene.at.chapter18.nagisa.18114810",
       "target": "scene.at.chapter18.nagisa.18115410"
     },
@@ -42140,6 +43451,14 @@
     {
       "source": "scene.at.chapter19.fuko.04070270",
       "target": "choice.seen1502.04070550.04070560"
+    },
+    {
+      "source": "scene.at.chapter19.fuko.04070580",
+      "target": "scene.may03.fuko.04071110"
+    },
+    {
+      "source": "scene.at.chapter19.fuko.04070830",
+      "target": "scene.may03.fuko.04071110"
     },
     {
       "source": "scene.at.chapter19.nagisa.18117940",
@@ -42268,6 +43587,134 @@
     {
       "source": "scene.at.chapter2.tomoyo.05000860",
       "target": "scene.apr15.tomoyo-meet"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04074220",
+      "target": "choice.seen1503.04074490.04074500.04074510"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04074530",
+      "target": "scene.at.chapter20.fuko.04074550"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04074550",
+      "target": "scene.at.chapter20.fuko.04075700"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04074610",
+      "target": "choice.seen1503.04074690.04074700.04074710"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04074730",
+      "target": "scene.at.chapter20.fuko.04074750"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04074750",
+      "target": "scene.at.chapter20.fuko.04075700"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04074860",
+      "target": "scene.at.chapter20.fuko.04074550"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04074900",
+      "target": "scene.at.chapter20.fuko.04074920"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04074920",
+      "target": "choice.seen1503.04074940.04074950.04074960"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04074980",
+      "target": "scene.at.chapter20.fuko.04074550"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04075020",
+      "target": "choice.seen1503.04075120.04075130"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04075020",
+      "target": "scene.at.chapter20.fuko.04074920"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04075150",
+      "target": "scene.at.chapter20.fuko.04074750"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04075190",
+      "target": "scene.at.chapter20.fuko.04074550"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04075240",
+      "target": "scene.at.chapter20.fuko.04074750"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04075280",
+      "target": "scene.at.chapter20.fuko.04075300"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04075300",
+      "target": "choice.seen1503.04075320.04075330.04075340"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04075360",
+      "target": "scene.at.chapter20.fuko.04075700"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04075500",
+      "target": "choice.seen1503.04075590.04075600"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04075500",
+      "target": "scene.at.chapter20.fuko.04075300"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04075670",
+      "target": "scene.at.chapter20.fuko.04074750"
+    },
+    {
+      "source": "scene.at.chapter20.fuko.04075700",
+      "target": "scene.at.chapter20.fuko.04075950"
+    },
+    {
+      "source": "scene.at.chapter20.kotomi.03065310",
+      "target": "scene.may03.kotomi.03065460"
+    },
+    {
+      "source": "scene.at.chapter20.kotomi.03065770",
+      "target": "scene.at.chapter20.kotomi.03065830"
+    },
+    {
+      "source": "scene.at.chapter20.ryou.02066580",
+      "target": "scene.may03.ryou.02066600"
+    },
+    {
+      "source": "scene.at.chapter20.tomoyo.05049910",
+      "target": "scene.may03.tomoyo.05049950"
+    },
+    {
+      "source": "scene.at.chapter20.tomoyo.05050000",
+      "target": "scene.may03.tomoyo.05050110"
+    },
+    {
+      "source": "scene.at.chapter20.tomoyo.05050550",
+      "target": "scene.may03.tomoyo.05050940"
+    },
+    {
+      "source": "scene.at.chapter20.tomoyo.05050570",
+      "target": "scene.may03.tomoyo.05050940"
+    },
+    {
+      "source": "scene.at.chapter20.tomoyo.05051800",
+      "target": "scene.at.chapter20.tomoyo.05053120"
+    },
+    {
+      "source": "scene.at.chapter20.tomoyo.05052520",
+      "target": "scene.at.chapter20.tomoyo.05053120"
+    },
+    {
+      "source": "scene.at.chapter20.tomoyo.05053120",
+      "target": "scene.may03.tomoyo.05053770"
     },
     {
       "source": "scene.at.chapter3.13230",
@@ -45242,6 +46689,10 @@
       "target": "scene.may02.fantasy.01005500"
     },
     {
+      "source": "scene.may02.fantasy.01005500",
+      "target": "scene.may03.nagisa.18122480"
+    },
+    {
       "source": "scene.may02.fuko.04067910",
       "target": "scene.at.chapter19.fuko.04068150"
     },
@@ -45288,6 +46739,10 @@
     {
       "source": "scene.may02.kotomi.03063280",
       "target": "scene.may02.kotomi.03063510"
+    },
+    {
+      "source": "scene.may02.kotomi.03063510",
+      "target": "scene.may03.kotomi.03064340"
     },
     {
       "source": "scene.may02.mei.07051010",
@@ -45410,6 +46865,10 @@
       "target": "scene.may02.ryou.02062390"
     },
     {
+      "source": "scene.may02.ryou.02062390",
+      "target": "scene.may03.ryou.02062460"
+    },
+    {
       "source": "scene.may02.tomoyo.05046620",
       "target": "choice.seen2502.05047000.05047010"
     },
@@ -45426,6 +46885,10 @@
       "target": "scene.may02.tomoyo.05049130"
     },
     {
+      "source": "scene.may02.tomoyo.05049130",
+      "target": "scene.may03.tomoyo.05049510"
+    },
+    {
       "source": "scene.may02.yukine.08037770",
       "target": "scene.may02.yukine.08037810"
     },
@@ -45434,8 +46897,196 @@
       "target": "scene.at.chapter17.yukine.08037980"
     },
     {
+      "source": "scene.may02.yukine.08038720",
+      "target": "scene.may03.yukine.08038920"
+    },
+    {
       "source": "scene.may02.yukine.08038990",
       "target": "scene.may02.yukine.08039030"
+    },
+    {
+      "source": "scene.may02.yukine.08039030",
+      "target": "scene.may03.yukine.08039190"
+    },
+    {
+      "source": "scene.may03.fuko.04071110",
+      "target": "scene.may03.fuko.04071370"
+    },
+    {
+      "source": "scene.may03.fuko.04071370",
+      "target": "scene.may03.fuko.04071440"
+    },
+    {
+      "source": "scene.may03.fuko.04071440",
+      "target": "scene.may03.fuko.04073550"
+    },
+    {
+      "source": "scene.may03.fuko.04071440",
+      "target": "scene.may03.fuko.04073930"
+    },
+    {
+      "source": "scene.may03.fuko.04073930",
+      "target": "scene.at.chapter20.fuko.04074220"
+    },
+    {
+      "source": "scene.may03.kotomi.03064340",
+      "target": "scene.may03.kotomi.03064480"
+    },
+    {
+      "source": "scene.may03.kotomi.03064480",
+      "target": "scene.may03.kotomi.03064570"
+    },
+    {
+      "source": "scene.may03.kotomi.03064570",
+      "target": "scene.may03.kotomi.03064680"
+    },
+    {
+      "source": "scene.may03.kotomi.03064680",
+      "target": "scene.at.chapter20.kotomi.03065930"
+    },
+    {
+      "source": "scene.may03.kotomi.03064680",
+      "target": "scene.may03.kotomi.03064880"
+    },
+    {
+      "source": "scene.may03.kotomi.03064880",
+      "target": "choice.seen4503.03065280.03065290"
+    },
+    {
+      "source": "scene.may03.kotomi.03065460",
+      "target": "scene.may03.kotomi.03065640"
+    },
+    {
+      "source": "scene.may03.kotomi.03065640",
+      "target": "scene.at.chapter20.kotomi.03065830"
+    },
+    {
+      "source": "scene.may03.nagisa.18122480",
+      "target": "scene.may03.nagisa.18122580"
+    },
+    {
+      "source": "scene.may03.nagisa.18122580",
+      "target": "scene.may03.nagisa.18123120"
+    },
+    {
+      "source": "scene.may03.nagisa.18123120",
+      "target": "scene.may03.nagisa.18123230"
+    },
+    {
+      "source": "scene.may03.nagisa.18123230",
+      "target": "scene.may03.nagisa.18123690"
+    },
+    {
+      "source": "scene.may03.nagisa.18123690",
+      "target": "scene.may03.nagisa.18123770"
+    },
+    {
+      "source": "scene.may03.nagisa.18123770",
+      "target": "scene.may03.nagisa.18124590"
+    },
+    {
+      "source": "scene.may03.nagisa.18124590",
+      "target": "scene.may03.nagisa.18124710"
+    },
+    {
+      "source": "scene.may03.ryou.02062460",
+      "target": "scene.may03.ryou.02062490"
+    },
+    {
+      "source": "scene.may03.ryou.02062490",
+      "target": "scene.may03.ryou.02063580"
+    },
+    {
+      "source": "scene.may03.ryou.02063580",
+      "target": "scene.may03.ryou.02064690"
+    },
+    {
+      "source": "scene.may03.ryou.02064690",
+      "target": "scene.may03.ryou.02065200"
+    },
+    {
+      "source": "scene.may03.ryou.02065200",
+      "target": "scene.may03.ryou.02065220"
+    },
+    {
+      "source": "scene.may03.ryou.02065220",
+      "target": "choice.seen3503.02066550.02066560"
+    },
+    {
+      "source": "scene.may03.ryou.02066600",
+      "target": "scene.may03.ryou.02066800"
+    },
+    {
+      "source": "scene.may03.ryou.02066800",
+      "target": "scene.may03.ryou.02066950"
+    },
+    {
+      "source": "scene.may03.ryou.02066950",
+      "target": "scene.may03.ryou.02067130"
+    },
+    {
+      "source": "scene.may03.tomoyo.05049510",
+      "target": "scene.may03.tomoyo.05049530"
+    },
+    {
+      "source": "scene.may03.tomoyo.05049530",
+      "target": "scene.may03.tomoyo.05049740"
+    },
+    {
+      "source": "scene.may03.tomoyo.05049740",
+      "target": "choice.seen2503.05049870.05049880"
+    },
+    {
+      "source": "scene.may03.tomoyo.05049950",
+      "target": "scene.may03.tomoyo.05050940"
+    },
+    {
+      "source": "scene.may03.tomoyo.05050110",
+      "target": "scene.may03.tomoyo.05050260"
+    },
+    {
+      "source": "scene.may03.tomoyo.05050260",
+      "target": "scene.may03.tomoyo.05050330"
+    },
+    {
+      "source": "scene.may03.tomoyo.05050330",
+      "target": "choice.seen2503.05050510.05050520"
+    },
+    {
+      "source": "scene.may03.tomoyo.05050940",
+      "target": "choice.seen2503.05051770.05051780"
+    },
+    {
+      "source": "scene.may03.yukine.08038920",
+      "target": "scene.may03.yukine.08039190"
+    },
+    {
+      "source": "scene.may03.yukine.08039190",
+      "target": "scene.may03.yukine.08039310"
+    },
+    {
+      "source": "scene.may03.yukine.08039310",
+      "target": "scene.at.chapter17.yukine.08039390"
+    },
+    {
+      "source": "scene.may03.yukine.08040260",
+      "target": "scene.may03.yukine.08040300"
+    },
+    {
+      "source": "scene.may03.yukine.08040300",
+      "target": "choice.seen5430.08040560.08040570"
+    },
+    {
+      "source": "scene.may03.yukine.08040300",
+      "target": "scene.may03.yukine.08040930"
+    },
+    {
+      "source": "scene.may03.yukine.08040600",
+      "target": "scene.may03.yukine.08040930"
+    },
+    {
+      "source": "scene.may03.yukine.08040930",
+      "target": "scene.may03.yukine.08041510"
     },
     {
       "source": "scene.performance.16000020",

@@ -1,0 +1,17 @@
+Use case: identity-preserve / precise character correction.
+Asset: complete CLANNAD remake picnic event CG FGKY04B, a single opaque landscape image.
+
+IMAGE ROLES:
+Image 1 is the exact edit target, the current picnic scene. Preserve its complete canvas and camera.
+Image 2 is the project's CURRENT REMADE KYOU FUJIBAYASHI SPRITE CGKY11. The user explicitly requests this as the identity authority for ONLY the girl seated at LEFT. Use it to correct her facial construction, eyes, hair design/color and recognizable identity. It is not a pose, lighting, crop or background reference.
+
+REQUEST:
+Correct the LEFT girl's identity so she reads as the SAME Kyou as image 2, rather than the current generic smaller-eyed adult-looking face. Match the sprite's characteristic large dark-violet almond-shaped anime eyes and iris color, upper eyelid shapes, eye spacing and placement, softer short lower face and cheek-to-chin contour, small nose and compact mouth, youthful facial silhouette and subtle pink blush. Calibrate these traits to the seated CG's existing head angle and perspective; do not paste a frontal head onto the body. Retain believable neck/shoulder anatomy and the existing head size relative to her body. Match Kyou's violet/lavender long-hair identity: the rounded crown with two subtle top ridges, full sweeping layered fringe with its characteristic asymmetry and tapered locks, long flowing sides and white lace hair bow on her left temple (screen-right side of her head). Her hair must feel like the sprite's hair, with coherent broad and medium locks and selective tapered strands, soft lavender highlights and deeper violet overlaps, rather than the current narrower straight fringe and magenta spiky crown. Adapt highlights to the same outdoor light as image 1. Keep her recognizable and expressive, not a different generic pretty girl.
+Acting lock for B: Kyou looks at the viewer with both purple eyes OPEN and a small gentle CLOSED smile, matching B's mood.
+
+STRICT INVARIANTS:
+Change only Kyou's identity-related face and hair drawing at LEFT. Keep her current seated pose, head tilt, body/shoulders, cream sailor uniform with burgundy stripes, navy high-neck undershirt, blue/gold crest, navy skirt, visible stockings, lap-resting hand and all five fingers.
+The RIGHT girl Ryou is fully locked: do not redraw her identity, face, short violet hair, BLUE eye, downward gaze, head angle, shy blush, small sweat bead, CLOSED mouth, clothing, seated pose or her occluded hands.
+The complete school courtyard, tree shadows, wall, greenery, paving, yellow plaid picnic cloth, pink/silver thermos, open bento boxes, food, light, framing and all overlaps are locked to image 1. No added hands, people, accessories or objects.
+Do not import the sprite's transparency, standing pose, upper-body crop or flat studio lighting. Do not turn this into a sprite or a new composition. No UI, bars, text, logo, watermark or collage.
+Return ONE complete opaque PNG of the full scene, the same 16:9 framing and canvas dimensions as image 1. Preserve every part outside the specified left face/hair correction.

@@ -19,6 +19,15 @@ def command(c,scene,line,text):
     def metadata(reason):emit('unsupported',classification='nonvisual_metadata',command=text,reason=reason)
     if m:=re.fullmatch(r'@shake\((\d+)\)',text,re.I):
         emit('shake',pattern=int(m[1]),macro_source=dict(file='_CL_forCLANNAD.inc',line=100))
+    elif text=='@You_Are_Die!':
+        # seen9074 #Z01 corrects the legacy macro's name to You Are Dead!.
+        # The two counter waits are absolute 260/520 ms source timings.
+        emit('window',show=False)
+        emit('death_title',show=True,macro_source=dict(file='seen9074.ss',entry=1))
+        emit('wait',duration_ms=260,interruptible=False)
+        emit('wait',duration_ms=260,interruptible=False)
+        emit('message_gate')
+        emit('death_title',show=False,macro_source=dict(file='seen9074.ss',entry=1))
     elif text in ['@SET_MOUSECURSOR_OFF','@SET_MOUSECURSOR_ON']:
         emit('cursor',visible=text.endswith('_ON'))
     elif m:=re.fullmatch(r'mov\.play_wait(_key)?\("OP00"\)',text):
@@ -146,10 +155,10 @@ def command(c,scene,line,text):
         emit('ambient',resource=m[1].upper(),channel=int(m[2]),fade_ms=int(m[3]))
     elif m:=re.fullmatch(r'@PCMFADE\((\d+),(\d+)\)',text,re.I):
         emit('ambient_fade',channel=int(m[1]),duration_ms=int(m[2]))
-    elif m:=re.fullmatch(r'@ボタン＿(ぴょん１回|ぴょん２回|ぷる１回|ぷる２回|ぷるループ|痙攣ループ|トテテテ|とすん！)\((\w+)\)',text):
-        group={'ぴょん１回':0,'ぴょん２回':1,'ぷる１回':6,'ぷる２回':7,'ぷるループ':8,'痙攣ループ':9,'トテテテ':10,'とすん！':11}[m[1]]
-        emit('botan',resource=m[2].upper(),gan_set=group,looping=group in [8,9],
-             macro_source=dict(file='seen9078.ss',entry={'ぴょん１回':0,'ぴょん２回':1,'ぷる１回':3,'ぷる２回':4,'ぷるループ':5,'痙攣ループ':6,'トテテテ':7,'とすん！':8}[m[1]]))
+    elif m:=re.fullmatch(r'@ボタン＿(ぴょん１回|ぴょん２回|ぴょんループ|ぷる１回|ぷる２回|ぷるループ|痙攣ループ|トテテテ|とすん！)\((\w+)\)',text):
+        group={'ぴょん１回':0,'ぴょん２回':1,'ぴょんループ':2,'ぷる１回':6,'ぷる２回':7,'ぷるループ':8,'痙攣ループ':9,'トテテテ':10,'とすん！':11}[m[1]]
+        emit('botan',resource=m[2].upper(),gan_set=group,looping=group in [2,8,9],
+             macro_source=dict(file='seen9078.ss',entry={'ぴょん１回':0,'ぴょん２回':1,'ぴょんループ':2,'ぷる１回':3,'ぷる２回':4,'ぷるループ':5,'痙攣ループ':6,'トテテテ':7,'とすん！':8}[m[1]]))
     elif text=='@ボタン＿止まる':emit('botan_stop')
     elif text.startswith('steam.set_achievement(') or re.fullmatch(r'@アチーブメント\(\d+\)',text):
         metadata('Original platform achievement notification; no Steam dependency in the native remake.')

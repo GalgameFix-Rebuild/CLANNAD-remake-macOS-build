@@ -20,8 +20,11 @@
       "name": "事件 CG",
       "fullName": "琴美、双子、智代、春原与朋也、风子、渚及光玉演出",
       "kind": "scene",
-      "description": "完整事件CG与结局演出底图，逐张对照原图和项目现用版本。双子便当保留人物结构修改前版本；春原演出小人仍在春原分类。",
+      "description": "完整事件CG与结局演出底图，逐张对照原图和项目现用版本。FGKY01A～C另列杏形象与原姿态校准试画；双子便当保留人物结构修改前版本；春原演出小人仍在春原分类。",
       "resources": [
+        "FGKY01A",
+        "FGKY01B",
+        "FGKY01C",
         "FGKT02E",
         "FGKT02A",
         "FGKT02B",
@@ -68,7 +71,15 @@
         "FGTM01B",
         "FGTM01C",
         "FGTM01D",
-        "SHGET00"
+        "SHGET00",
+        "FGTM01G",
+        "FGTM01F",
+        "FGTM01I",
+        "FGTM01H",
+        "FGTM01J",
+        "FGKY05C",
+        "FGKY05A",
+        "FGKY05B"
       ],
       "labels": {
         "FGKT02E": "琴美 · 书店 · 回望（问题截图）",
@@ -116,7 +127,10 @@
         "FGTM01B": "智代 · 做饭（回望）",
         "FGTM01C": "智代 · 做饭（闭眼微笑）",
         "FGTM01D": "智代 · 做饭（担忧开口）",
-        "SHGET00": "结局 · 获得光玉的手掌"
+        "SHGET00": "结局 · 获得光玉的手掌",
+        "FGKY01A": "杏 · 摩托车 · 开口说话",
+        "FGKY01B": "杏 · 摩托车 · 闭口",
+        "FGKY01C": "杏 · 摩托车 · 小幅开口"
       },
       "versions": [
         {
@@ -160,20 +174,175 @@
           }
         },
         {
-          "id": "latest",
+          "id": "before-kyou-identity-v3",
           "number": 2,
+          "name": "修正前 · 杏形象",
+          "resources": [
+            "FGKY04A",
+            "FGKY04B",
+            "FGKY04C",
+            "FGKY04D",
+            "FGKY04E",
+            "FGKY04F",
+            "FGKY04G",
+            "FGKY04H",
+            "FGKY04I",
+            "FGKY04J"
+          ],
+          "overrides": {
+            "FGKY04A": {
+              "source": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/FGKY04A.png",
+              "sha256": "4b5d3509356cc50e47394bf8986b6de4cd979ef66cbd17bef072b020935c5fef"
+            },
+            "FGKY04B": {
+              "source": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/FGKY04B.png",
+              "sha256": "24205a2a27843074ae710e33abc47cd503400e347ba8c3d0f3c7fcc76c0339bb"
+            },
+            "FGKY04C": {
+              "source": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/FGKY04C.png",
+              "sha256": "082124bbc16fa1bad07e780ce23a7ae255e49095b5d0deb3610f1ca19c01b17b"
+            },
+            "FGKY04D": {
+              "source": "assets/art/style-trials/kyou-picnic-identity-v3/before/FGKY04D.png",
+              "sha256": "ff8daf830aebc0e388a4020d48ca1728c163a18dd49be8ea823c9a2ba9a03019"
+            },
+            "FGKY04E": {
+              "source": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/FGKY04E.png",
+              "sha256": "eb9aa26269da31c777a079c25944b78d4622d622d3de2b7978d3e05c51dd0079"
+            },
+            "FGKY04F": {
+              "source": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/FGKY04F.png",
+              "sha256": "c42d204816c4deadc2b0e22068a3ad2e5682a78df487788c1a7835f6a818cd01"
+            },
+            "FGKY04G": {
+              "source": "assets/art/style-trials/kyou-picnic-identity-v3/before/FGKY04G.png",
+              "sha256": "6aa7cdd4295e0eeb190ab8b189d866d4ad30fd929930ae7df956159e17ad7e30"
+            },
+            "FGKY04H": {
+              "source": "assets/art/style-trials/kyou-picnic-identity-v3/before/FGKY04H.png",
+              "sha256": "ea55c10e6992c614f32591eec43189bf4739715f66420671872f7e1013cf2dc4"
+            },
+            "FGKY04I": {
+              "source": "assets/art/style-trials/kyou-picnic-identity-v3/before/FGKY04I.png",
+              "sha256": "de638843f0bf65dfeecfc0cf52aee1a2cd08bf061250c9504c4e436d708d6994"
+            },
+            "FGKY04J": {
+              "source": "assets/art/style-trials/kyou-picnic-identity-v3/before/FGKY04J.png",
+              "sha256": "5f384561bf941dcb323126e56baa28d6f93ff86d54dea093859646e599465b99"
+            }
+          }
+        },
+        {
+          "id": "before-sunohara-identity-v1",
+          "number": 3,
+          "name": "修正前 · 春原形象",
+          "resources": [
+            "FGSB01A",
+            "FGSB01B"
+          ],
+          "overrides": {
+            "FGSB01A": {
+              "source": "assets/art/style-trials/sunohara-injured-identity-v1/before/FGSB01A.png",
+              "sha256": "100f5834c7419cab9ac55e9aca009fa417de1e6f4b8ff74e3f488e3e206a1633"
+            },
+            "FGSB01B": {
+              "source": "assets/art/style-trials/sunohara-injured-identity-v1/before/FGSB01B.png",
+              "sha256": "3126d9f02d9916a178badae0993dafd56c1c50c88299bcead00934fd2848f8a4"
+            }
+          }
+        },
+        {
+          "id": "latest",
+          "number": 4,
           "name": "最新重绘",
           "sourceField": "output",
           "imageNames": {
-            "FGKY04A": "人物结构重绘 · 第二版",
-            "FGKY04B": "人物结构重绘 · 第二版",
-            "FGKY04C": "人物结构重绘 · 第二版",
-            "FGKY04E": "人物结构重绘 · 第二版",
-            "FGKY04F": "人物结构重绘 · 第二版"
+            "FGKY04A": "杏形象修正 · 对照重制立绘",
+            "FGKY04B": "杏形象修正 · 对照重制立绘",
+            "FGKY04C": "杏形象修正 · 对照重制立绘",
+            "FGKY04E": "杏形象修正 · 对照重制立绘",
+            "FGKY04F": "杏形象修正 · 对照重制立绘",
+            "FGKY04D": "杏形象修正 · 对照重制立绘",
+            "FGKY04G": "杏形象修正 · 对照重制立绘",
+            "FGKY04H": "杏形象修正 · 对照重制立绘",
+            "FGKY04I": "杏形象修正 · 对照重制立绘",
+            "FGKY04J": "杏形象修正 · 对照重制立绘",
+            "FGSB01A": "春原形象修正",
+            "FGSB01B": "春原形象修正"
+          }
+        },
+        {
+          "id": "kyou-scooter-identity-v2",
+          "number": 5,
+          "name": "试画2 · 立绘形象校准",
+          "status": "preview",
+          "resources": [
+            "FGKY01A"
+          ],
+          "overrides": {
+            "FGKY01A": {
+              "source": "assets/art/style-trials/kyou-scooter-identity-v2/FGKY01A.png",
+              "sha256": "a8c629f5ecb257d124783ccfc5c3f7f7746c94ea7eea21c0226abff9a1de13a8"
+            }
+          }
+        },
+        {
+          "id": "kyou-scooter-pose-identity-v4",
+          "number": 6,
+          "name": "试画4 · 原姿态与杏形象",
+          "status": "preview",
+          "resources": [
+            "FGKY01A",
+            "FGKY01B",
+            "FGKY01C"
+          ],
+          "overrides": {
+            "FGKY01A": {
+              "source": "assets/art/style-trials/kyou-scooter-pose-identity-v4/FGKY01A.png",
+              "sha256": "aa477b62e2fe9aec09ea95a98c1e398fe23509950e4a74591348856842b63101"
+            },
+            "FGKY01B": {
+              "source": "assets/art/style-trials/kyou-scooter-pose-identity-v4/FGKY01B.png",
+              "sha256": "c86b39c2a0c3610d8a5b7ec2225051adfb9dc3901a17a1aaef087a0cdd198fc4"
+            },
+            "FGKY01C": {
+              "source": "assets/art/style-trials/kyou-scooter-pose-identity-v4/FGKY01C.png",
+              "sha256": "6f4772e5b9fee4c2de97c1afe220f7860ccb2b1721b35bafa3785d65e4522c6a"
+            }
+          }
+        },
+        {
+          "id": "kyou-scooter-expression-v1",
+          "number": 7,
+          "name": "上次试画 · 表情调整",
+          "status": "preview",
+          "resources": [
+            "FGKY01A"
+          ],
+          "overrides": {
+            "FGKY01A": {
+              "source": "assets/art/style-trials/kyou-scooter-expression-v1/FGKY01A.png",
+              "sha256": "5aa67e5fecb7d5995a2f282f911146f49fe9a0785c604cba4fdc5827bd401875"
+            }
+          }
+        },
+        {
+          "id": "kyou-scooter-face-v3",
+          "number": 8,
+          "name": "试画3 · 初版五官校准",
+          "status": "preview",
+          "resources": [
+            "FGKY01A"
+          ],
+          "overrides": {
+            "FGKY01A": {
+              "source": "assets/art/style-trials/kyou-scooter-face-v3/FGKY01A.png",
+              "sha256": "ebb0a960b12938758c1bf6b591075debc592d05a28a97462f707b8ef8b8a4096"
+            }
           }
         }
       ],
-      "firstSprite": "FGKY04E"
+      "firstSprite": "FGKY01A"
     },
     {
       "id": "CGKT",

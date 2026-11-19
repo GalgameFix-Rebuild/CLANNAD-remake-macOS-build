@@ -1,0 +1,1247 @@
+{
+  "date": "2026-11-19",
+  "chapter": "第二十章 · 5月3日",
+  "status": "completed",
+  "user_art_acceptance": "pending",
+  "verification_scope": "May 3 additions, their 977 new original voices / 43 new source PNGs, new native direction effects, navigation and exactly eight May 2 saved endings. Existing chapter/art/audio verification reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_date": "0502",
+    "previous_score": "assets/direction/opening-may02-complete-v5.json",
+    "previous_story": "assets/story/opening-may02-complete-v5.json",
+    "previous_fingerprint": "f485aeb85a0fbc48",
+    "previous_events": 115559,
+    "previous_messages": 56989,
+    "dates": [
+      "0503"
+    ],
+    "source_ranges": {
+      "seen5430": [
+        [
+          2845,
+          2873
+        ],
+        [
+          2937,
+          2955
+        ],
+        [
+          2958,
+          3749
+        ]
+      ]
+    },
+    "yukine": "Fourth undated natural day; original route disables visible calendars, no claim that this classroom day is the national holiday.",
+    "previous_art_count": 822,
+    "previous_art_canonical_sha256": "f44ab5c057d078097e87d37a54ac3811f6ad0f577fe166e3672957a09fb48ddb",
+    "previous_scene_anchors": 1356,
+    "previous_scene_anchors_canonical_sha256": "9471f19908075868d43574ce3851af5dcbaef4b2d0fe5415171cb6f2e3dcfef1"
+  },
+  "totals": {
+    "events": 119956,
+    "messages": 59172,
+    "choices": 253,
+    "options": 562,
+    "voices": 26020,
+    "voice_commands": 26076,
+    "checkpoints": 2796,
+    "daily": 86,
+    "art_checkpoints": 555,
+    "new_art": {
+      "sprite": 33,
+      "cg": 8,
+      "bg": 2
+    },
+    "explore": {
+      "explored_states": 14428061,
+      "executed_events": 256220333,
+      "completed": 33,
+      "maximum_choices": 79
+    },
+    "timeline_kinds": {
+      "scene": 2464,
+      "choice": 253
+    },
+    "timeline_links": 3526
+  },
+  "incremental": {
+    "messages": 2183,
+    "events": 4397,
+    "choices": 12,
+    "options": 28,
+    "new_original_voices": 977,
+    "new_source_pngs": 43,
+    "new_sprites": 33,
+    "new_event_cgs": 8,
+    "new_backgrounds": 2,
+    "previous_resources_reused": 131,
+    "chapter_asset_items": 174,
+    "new_timeline_anchors": 48,
+    "new_day_checkpoints": 86,
+    "new_art_checkpoints": 43,
+    "calendar_routes": 5
+  },
+  "tests": {
+    "python": {
+      "count": 6,
+      "result": "passed",
+      "log": "artifacts/may03/python-tests-final.log"
+    },
+    "rust_library": {
+      "count": 4,
+      "result": "passed",
+      "log": "artifacts/may03/rust-tests.log"
+    },
+    "rust_ui": {
+      "count": 2,
+      "result": "passed",
+      "log": "artifacts/may03/rust-ui-tests.log"
+    },
+    "timeline": {
+      "result": "passed",
+      "log": "artifacts/may03/timeline-check-final.log"
+    },
+    "new_audio": {
+      "result": "passed",
+      "record": "artifacts/may03/new-audio-verification.json"
+    },
+    "local_art_review": {
+      "result": "passed",
+      "record": "artifacts/may03/review-browser/results.json",
+      "copied_pngs": 0
+    }
+  },
+  "native": {
+    "native-day": {
+      "count": 86,
+      "evidence": "artifacts/may03/native-day/checkpoints.json",
+      "log": "artifacts/may03/native-day.log"
+    },
+    "native-art": {
+      "count": 43,
+      "evidence": "artifacts/may03/native-art/checkpoints.json",
+      "log": "artifacts/may03/native-art.log"
+    },
+    "native-resumes-effects": {
+      "count": 10,
+      "evidence": "artifacts/may03/native-resumes-effects/checkpoints.json",
+      "log": "artifacts/may03/native-resumes-effects.log"
+    }
+  },
+  "raw_art_reviews": [
+    {
+      "resource": "CGTS11",
+      "sha256": "e1d61342b3cf154cbf5464304481d03fe500f84c55a289e77cf85aa55f59f851",
+      "characters": [
+        "Toshio Koumura"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgts11/cgts11.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.fuko.04072270",
+      "native_background": "BG021D",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.fuko.04072270.png",
+        "sha256": "bede5e594dc6a7ed3c7586dded204ed602f13196365adb36f83032416bc60850"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.fuko.04072270-art.png",
+        "sha256": "3eb5ba9d98b16ee684622e34de33e9f52d5e4d1a710eef7efb5b97ded865065e"
+      }
+    },
+    {
+      "resource": "CGTM10S",
+      "sha256": "0a832348cdfbc94adbe650e1977a1061fa4e7f8d29783b5191f5ff0172c21997",
+      "characters": [
+        "Tomoyo Sakagami"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgtm10s/cgtm10s.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.tomoyo.05049530",
+      "native_background": "BG010",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05049530.png",
+        "sha256": "355f2d5e0bab1fe1412da070ce24f1fb96a98791f0b9aff20355d7d0245e9a8c"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05049530-art.png",
+        "sha256": "a2f7efc54cfbf4e25c93027a17c7da4a2ccaf5517fc67d6788e463107e3e1786"
+      }
+    },
+    {
+      "resource": "CGTM11S",
+      "sha256": "ea4df78cb7a1afdc60c39bb08beb1fdfdc9cbb5206090a111f40d1459f923baa",
+      "characters": [
+        "Tomoyo Sakagami"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgtm11s/cgtm11s.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.tomoyo.05049550",
+      "native_background": "BG010",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05049550.png",
+        "sha256": "c8fa0275013c0a5b3a6bac316be66403e8bec590696944fdf0ecec8863f5b565"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05049550-art.png",
+        "sha256": "b424dc7659b04339040aed32e7cd111d0bf89c74b3b83e539c3be3c3476bc020"
+      }
+    },
+    {
+      "resource": "CGTM18S",
+      "sha256": "79a91205eb1748a2ff63a31526b219c17856a42e3be13f4f87ee0cb712048ab7",
+      "characters": [
+        "Tomoyo Sakagami"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgtm18s/cgtm18s.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.tomoyo.05049570",
+      "native_background": "BG010",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05049570.png",
+        "sha256": "8cee7c1b734f8b1865bdacb82f4a7e49e234486b1bc8ec42df3244529463474e"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05049570-art.png",
+        "sha256": "422bd52bb2c62de5484290639ade83bfc576904d5567df10451d392917c1e313"
+      }
+    },
+    {
+      "resource": "CGTM13S",
+      "sha256": "cc7a35816b93cf240e4c8e6de333336ef0e6028712d0322ef06b268cb1b11f12",
+      "characters": [
+        "Tomoyo Sakagami"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgtm13s/cgtm13s.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.tomoyo.05049590",
+      "native_background": "BG010",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05049590.png",
+        "sha256": "6b9106840b976588b471a7eb08748014459afcc5dbf281425b76b8ec8f307157"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05049590-art.png",
+        "sha256": "4546695a3ac2dcb20e6e59343ac76c08082f8a0b3cb7441f51a379062070ac23"
+      }
+    },
+    {
+      "resource": "FGTM01G",
+      "sha256": "254b0af439faf7515419a6ddfdc84ed8bff967e8f5b25d3cd916eae24aa71bd0",
+      "characters": [
+        "Tomoyo Sakagami"
+      ],
+      "form": "complete opaque event CG",
+      "original_reference": "reference/original/images/FGTM01G/FGTM01G.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.tomoyo.05049740",
+      "native_background": "FGTM01G",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05049740.png",
+        "sha256": "78d4104f6bb042eb89cb4f6e0902053bddbb52bea8baa59080f3447e0b7aa9e0"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05049740-art.png",
+        "sha256": "e411aab92e03f4eab06d74987d76d02069fe5c8153d43185a6043d1e7128d8e2"
+      }
+    },
+    {
+      "resource": "FGTM01F",
+      "sha256": "0544dd12a5438615991f50e816b6dc3406c0389d7ba6ed4db25444e000077687",
+      "characters": [
+        "Tomoyo Sakagami"
+      ],
+      "form": "complete opaque event CG",
+      "original_reference": "reference/original/images/FGTM01F/FGTM01F.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.tomoyo.05049770",
+      "native_background": "FGTM01F",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05049770.png",
+        "sha256": "2e79c6b4847309fa86c572fd883fc71b37ee4b4c49a307d8590881351ef8c9ca"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05049770-art.png",
+        "sha256": "35e5d174a50583b61d919d78e51c2403d1163770f13e404f2a99bbc841242dc8"
+      }
+    },
+    {
+      "resource": "FGTM01I",
+      "sha256": "17a3b3b7134ce799a42d155ac306cfee4c8d7eb17589437049de0e31f24a4240",
+      "characters": [
+        "Tomoyo Sakagami"
+      ],
+      "form": "complete opaque event CG",
+      "original_reference": "reference/original/images/FGTM01I/FGTM01I.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.tomoyo.05049780",
+      "native_background": "FGTM01I",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05049780.png",
+        "sha256": "8c015782a1ffc065fc812be2cbac6091e8aa5766247d2697fb2a1ef767aa2442"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05049780-art.png",
+        "sha256": "95fd374fea31ef15635fb58496da1199ae937fc89b114fe49759516035368907"
+      }
+    },
+    {
+      "resource": "FGTM01H",
+      "sha256": "de3c7a092f2372439f6e2ed3b44ede8095869d00c26824c29248923393e585b6",
+      "characters": [
+        "Tomoyo Sakagami"
+      ],
+      "form": "complete opaque event CG",
+      "original_reference": "reference/original/images/FGTM01H/FGTM01H.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.tomoyo.05049950",
+      "native_background": "FGTM01H",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05049950.png",
+        "sha256": "b81ea20fd619efac3e9408840e6962c2aaf530f77e7d71a4b2c01bc2b9ce68b5"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05049950-art.png",
+        "sha256": "7243e16691d8089aeef08b4dde31134df997028d2cce209c206c9d33e46bb69d"
+      }
+    },
+    {
+      "resource": "FGTM01J",
+      "sha256": "f293f42213f165a713c6d208389c0ab6324cdbfb19a57e55f11a8806136f0705",
+      "characters": [
+        "Tomoyo Sakagami"
+      ],
+      "form": "complete opaque event CG",
+      "original_reference": "reference/original/images/FGTM01J/FGTM01J.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.tomoyo.05050260",
+      "native_background": "FGTM01J",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05050260.png",
+        "sha256": "4143b9f382d884c059038cae388c6d13d0d9ba7b6bc088b96669ed0c9ae8a78e"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05050260-art.png",
+        "sha256": "c3b78112c9af95a41a2dd6097f27252214eaba9480a3f3a95024070d2b4174ea"
+      }
+    },
+    {
+      "resource": "CGTM20S",
+      "sha256": "74f70b76e9312eb1dfb6c56991429f5a855b2275553dc806ad31df5315d08f83",
+      "characters": [
+        "Tomoyo Sakagami"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgtm20s/cgtm20s.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.tomoyo.05051250",
+      "native_background": "BG010",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05051250.png",
+        "sha256": "63edc75dc7581594e7be92611d5f0606dc7c9f2fcd96fd2b80b74f13e92d7c9e"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05051250-art.png",
+        "sha256": "562cc15ac9937f430ae3b34dad1bf264a38797f964c84525c02ba2f58d217d7a"
+      }
+    },
+    {
+      "resource": "CGTM22S",
+      "sha256": "5d2ddaab561c70dbf1c499e73614b617218542af8578c9bcbfcd2dbd353b86fb",
+      "characters": [
+        "Tomoyo Sakagami"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgtm22s/cgtm22s.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.tomoyo.05051350",
+      "native_background": "BG010",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05051350.png",
+        "sha256": "57e930dc866a97ab337fd118eb13938c1c3f9019a61082e479e63d54e6f7ad06"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05051350-art.png",
+        "sha256": "f07e3cd21b09b2d29434f9afe5257a85fceb1d336c6cc653a391fbc7dc7f334a"
+      }
+    },
+    {
+      "resource": "CGTM14S",
+      "sha256": "9ce7f5ff3b6ae29beded7522ed0a2ea6f2e435423870e5b61f1a2025a1e72aa5",
+      "characters": [
+        "Tomoyo Sakagami"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgtm14s/cgtm14s.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.tomoyo.05051630",
+      "native_background": "BG010",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05051630.png",
+        "sha256": "aae29d7cabbed3c440619111343cd557bb6f2d5bdb38756c6ddaa0f4632a8071"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05051630-art.png",
+        "sha256": "694c6815a9a89500c1e14751de35cb399cb5940948d2d0cd63cfd2613486353a"
+      }
+    },
+    {
+      "resource": "CGTM33S",
+      "sha256": "fda4ef2067b18a0854bc89f5134f246884e16c99ef1ab3f5348fe9a7b2018e5a",
+      "characters": [
+        "Tomoyo Sakagami"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgtm33s/cgtm33s.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.tomoyo.05051650",
+      "native_background": "BG010",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05051650.png",
+        "sha256": "d50cf8599007756b5dfbd7a933c1179cef2631edc57ac481900c2800f0ae5209"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05051650-art.png",
+        "sha256": "bdd6982985e6186489680811db420352c3d6fbd70f57c2f62abb07db6bb4c6d4"
+      }
+    },
+    {
+      "resource": "CGTM24S",
+      "sha256": "98a398d67cde43e080b927998cd2f91fea3742a143a37516103f1381c61efde1",
+      "characters": [
+        "Tomoyo Sakagami"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgtm24s/cgtm24s.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.tomoyo.05051910",
+      "native_background": "BG010",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05051910.png",
+        "sha256": "47c74ad7b32b327efe2ff68695d34c188728a2173eb3a1ba0e0817eecded4462"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05051910-art.png",
+        "sha256": "775c269b55a318736acd10c5d0811ecd7805702e120c8726bca11c9ae128aa81"
+      }
+    },
+    {
+      "resource": "CGTM15S",
+      "sha256": "68d980af1c5b5fb06b14442430b73a70eb843420d543ae45302fe65ead170124",
+      "characters": [
+        "Tomoyo Sakagami"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgtm15s/cgtm15s.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.tomoyo.05052380",
+      "native_background": "BG010",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05052380.png",
+        "sha256": "69c90a7123ae966c54510879faa96e42511c43c35f6bce39105e79c61d466bac"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05052380-art.png",
+        "sha256": "67e535c7e15280e7fab7e95ea9046b17744a14490c21b2171da1afafea94d768"
+      }
+    },
+    {
+      "resource": "CGTM25S",
+      "sha256": "343333d2a8581371fa90f9476309cc1b404c5e605c6513d3ef09ea1e64a305fd",
+      "characters": [
+        "Tomoyo Sakagami"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgtm25s/cgtm25s.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.tomoyo.05052640",
+      "native_background": "BG010",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05052640.png",
+        "sha256": "81b247545a72edd30cd674815beb136aa6520b7d1be6a8646fbabf003a13aa85"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05052640-art.png",
+        "sha256": "1d7065f4d5ca357841a0cac934ea74c77be76a3bd3fac86fef462679c94fdbe5"
+      }
+    },
+    {
+      "resource": "CGTM31S",
+      "sha256": "abce29bcd9ebc9de3b570c170c6bce8a5c3112650fe0c2a8953d2693c63ca162",
+      "characters": [
+        "Tomoyo Sakagami"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgtm31s/cgtm31s.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.tomoyo.05052860",
+      "native_background": "BG010",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05052860.png",
+        "sha256": "7298738db2ecefc6285151aa069c4c36bc77f1da73a600de150bcb1462ab7465"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05052860-art.png",
+        "sha256": "31886c74af262c72711e03e1af2f89ad13e403fe7519a48816eb576f33f14db3"
+      }
+    },
+    {
+      "resource": "CGTM30S",
+      "sha256": "3d813bd31f4f6b6a8ed03ca587a5cce3606d5ecc5e79ae46175f0be31c50c4ac",
+      "characters": [
+        "Tomoyo Sakagami"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgtm30s/cgtm30s.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.tomoyo.05052930",
+      "native_background": "BG010",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05052930.png",
+        "sha256": "eecf9a48c35b5c48ae7b35c35e9e6ba69b40f36f0ec1bfe26476103a20d25cd9"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05052930-art.png",
+        "sha256": "c6b561387f19a12514086f9d80a17ae342c0c880ac99de13124a2af7d0c1ffc6"
+      }
+    },
+    {
+      "resource": "CGTM21S",
+      "sha256": "acfd9d2155b102b7a9bb50d6e0ffa23f2a2cb5deb9738e536e4603609bc87bf8",
+      "characters": [
+        "Tomoyo Sakagami"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgtm21s/cgtm21s.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.tomoyo.05053280",
+      "native_background": "BG010",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05053280.png",
+        "sha256": "35f39c4a047f7a3ff56d41de1741c169ba30b374d46b29e5e4c76fc1c75c1d1f"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.tomoyo.05053280-art.png",
+        "sha256": "4962992e4e0a74716be87a6b5767281c764b9b90b9453026d0745a6c551184db"
+      }
+    },
+    {
+      "resource": "CGKY11D",
+      "sha256": "489dc6d93a8a41c1b49418498479d60db3606b0c7b81dcca5a457a8d09537a58",
+      "characters": [
+        "Kyou Fujibayashi"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgky11d/cgky11d.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.ryou.02062850",
+      "native_background": "BG035",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02062850.png",
+        "sha256": "325c5dbc5e3a426c827fc9861f4d1f09558db4fd7cacebd9d2ce11c6bb091f22"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02062850-art.png",
+        "sha256": "67697cd878192d0ee3d3d4b53e466b497b918cbd633b7f5c129796b7f5a5aedf"
+      }
+    },
+    {
+      "resource": "CGKY21D",
+      "sha256": "58d2f243c25fcd55cbec517a38c1478368a6311f20e2c279a6a9276aea996490",
+      "characters": [
+        "Kyou Fujibayashi"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgky21d/cgky21d.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.ryou.02063240",
+      "native_background": "BG035",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02063240.png",
+        "sha256": "e937301130e0cde53929e5c8653f35be2d2597e9ba98e9ec8ccd27897f7e777e"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02063240-art.png",
+        "sha256": "e2e7959fd0b8d937aa2aeb114e219386026ba2ca875e23dc7d6b8ae5debd5723"
+      }
+    },
+    {
+      "resource": "CGKY20C",
+      "sha256": "bd96c2cd55e6cc146384309f73eca78c707d0e1286a4455fb89c5df6bb3dbfcd",
+      "characters": [
+        "Kyou Fujibayashi"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgky20c/cgky20c.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.ryou.02063480",
+      "native_background": "BG035",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02063480.png",
+        "sha256": "2806c44d2bf5af91f0ec5d72066399a55c5d010abed4d10dd1c8f269f9c5bc7d"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02063480-art.png",
+        "sha256": "9e4944b22534bf089d8702300bea606949584413e0fb9a3a24771b4ad6f66785"
+      }
+    },
+    {
+      "resource": "CGKY31C",
+      "sha256": "268daef3c5d0b1a849b10a2d36e05d2e17c14162ffe4df9d8611725a041d97ac",
+      "characters": [
+        "Kyou Fujibayashi"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgky31c/cgky31c.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.ryou.02063530",
+      "native_background": "BG035",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02063530.png",
+        "sha256": "715d0ae50b108e4cd16e38ffa650378ec05a283da832df48c332170addbb1476"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02063530-art.png",
+        "sha256": "922134e125d715ca1c5a9d2ad541e679c003f801329a27c956d1c72e8816fc4f"
+      }
+    },
+    {
+      "resource": "CGKY25C",
+      "sha256": "516a74dd1d07c32569265e3007aaa42ccfe3300201b622c8b1a45835c0938571",
+      "characters": [
+        "Kyou Fujibayashi"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgky25c/cgky25c.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.ryou.02064080",
+      "native_background": "BG035",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02064080.png",
+        "sha256": "47c33308be92b1df500a4c07635f12f6b9f52456ad6650b36984fa1a1614ca50"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02064080-art.png",
+        "sha256": "d03c155789b75fd024dd92e4ce3b5e86af7692cb773f99c4716f19c110dd2e8b"
+      }
+    },
+    {
+      "resource": "CGKY25D",
+      "sha256": "03e6d877c99829e2b8d29b1f7afb89548c9e6ce604197465ee1ee848e9b0c1ff",
+      "characters": [
+        "Kyou Fujibayashi"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgky25d/cgky25d.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.ryou.02065010",
+      "native_background": "BG035",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02065010.png",
+        "sha256": "c4c8095c9ed681feb56c85264b05595742f9c27dd8c7542340df44181742ec80"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02065010-art.png",
+        "sha256": "d8df4c79dbe5bde9b3713c9716ca618d43f51697955e9f0589acc96f7943f85d"
+      }
+    },
+    {
+      "resource": "BG039",
+      "sha256": "7805889c6216233c1e8280e1ce863a3600bf11e3679ad1b5856ec7927c911183",
+      "characters": [],
+      "form": "empty environment",
+      "original_reference": "reference/original/images/BG039/BG039.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked scene geometry, furniture/grass and soft daytime light against the original; no named characters present."
+      },
+      "native_node": "chapter20.ryou.02065220",
+      "native_background": "BG039",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02065220.png",
+        "sha256": "fc02a08cd4fec0486e0ced04cfe0091f4131ffe642b9df90c60e51f261cb6855"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02065220-art.png",
+        "sha256": "a65b4b0e556acb7225e1334f647eb8fe6fa66ded19bf3648e1b700b7cb3016d5"
+      }
+    },
+    {
+      "resource": "CGKY17D",
+      "sha256": "2b2d369dc3f58baa87440e2165b7dbb103d37b3a6f4a0d628a384580c7c825f4",
+      "characters": [
+        "Kyou Fujibayashi"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgky17d/cgky17d.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.ryou.02065290",
+      "native_background": "BG039",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02065290.png",
+        "sha256": "6483315a9a87fd2943643d1cf617774ff2b0f2af7827602d0763f91e6a5dcc1d"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02065290-art.png",
+        "sha256": "6f51dce27b9f2ed4692c1c292ea5379c4b7019578b53987e8d08addff501e762"
+      }
+    },
+    {
+      "resource": "CGKY26D",
+      "sha256": "e4972d5fd9a77cd735f996ae9018e5d490a384cc343b2ef3e0417717124dec09",
+      "characters": [
+        "Kyou Fujibayashi"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgky26d/cgky26d.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.ryou.02065310",
+      "native_background": "BG039",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02065310.png",
+        "sha256": "8ea0e128b2557adc25e622c78de1f8d9460c3e138db46be0aea35a5ce31ec7f3"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02065310-art.png",
+        "sha256": "f6e1156e2f7aa670cc4371f2523524620bd05ebd95d3daa27ad18907a66d328c"
+      }
+    },
+    {
+      "resource": "CGKY22D",
+      "sha256": "c3201215d9610ff2f7bd759bb8262991a7a412c0c3616eae5ccdb2a63b07c76c",
+      "characters": [
+        "Kyou Fujibayashi"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgky22d/cgky22d.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.ryou.02065340",
+      "native_background": "BG039",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02065340.png",
+        "sha256": "462565147a57bda82c82d600ec20b97a65bb9a32858b0d402407e05ecf1f8879"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02065340-art.png",
+        "sha256": "928b4e1303f29164afc43da6d41c2b31daf2daf62a7363ff26131843048654fa"
+      }
+    },
+    {
+      "resource": "CGKY23D",
+      "sha256": "b8cde48c3f344a43c772df6e23394fab885a8acbfe8667a63fe7cf8a02b63731",
+      "characters": [
+        "Kyou Fujibayashi"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgky23d/cgky23d.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.ryou.02065370",
+      "native_background": "BG039",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02065370.png",
+        "sha256": "83dda8000332a613d1c6b71484f110d17ed4588303fbce4ad80d3b95fd793311"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02065370-art.png",
+        "sha256": "637f37185c2513b98a8fb40a552f179f13c6234bbe894ef67d20b3ec41c16b38"
+      }
+    },
+    {
+      "resource": "CGKY10D",
+      "sha256": "4f8ffef323cd2cc3cbe58ad7c2ee4a4474be9876c1e27ee872063ab2082aaf19",
+      "characters": [
+        "Kyou Fujibayashi"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgky10d/cgky10d.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.ryou.02065630",
+      "native_background": "BG039",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02065630.png",
+        "sha256": "b02f37c3854b67d8765c6767cc32e65bd0913fccec2fcc265036ad738a09ca25"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02065630-art.png",
+        "sha256": "34922639f7811d68f89130017993d9a3f3166d4cac4cb60eeb7c8e4ebaa9ef46"
+      }
+    },
+    {
+      "resource": "CGKY15D",
+      "sha256": "6b0835ad2dd3c70dce1b3dc5908115bd503e834896d51e30bf622b3af7b9160e",
+      "characters": [
+        "Kyou Fujibayashi"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgky15d/cgky15d.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.ryou.02065700",
+      "native_background": "BG039",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02065700.png",
+        "sha256": "4f12e82fdc72a68b05fead45c6912d2c0b4660e6f29a2af4f85fafdd3568a21d"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02065700-art.png",
+        "sha256": "7adc84e28818271ffde70d96c615b3ad46a28fcbc4652617c013f3309164c9be"
+      }
+    },
+    {
+      "resource": "CGKY19D",
+      "sha256": "b727818aa0fe5d50d603240014b78738e86336f7c0499a7a3c0ade8d0b305397",
+      "characters": [
+        "Kyou Fujibayashi"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgky19d/cgky19d.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.ryou.02065980",
+      "native_background": "BG039",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02065980.png",
+        "sha256": "00a1cda7d9f40a94c10eb83996625771b770e6ac247fe40aaa797d6eea4acf45"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02065980-art.png",
+        "sha256": "28f3b054dc661ab4f39f2d044519d3ca0680cc459bfe836d2bd456471b94a932"
+      }
+    },
+    {
+      "resource": "CGKY18D",
+      "sha256": "6723bf8b4864a989c472f4b4979fc58114b814db008067411e622f6f8287ca51",
+      "characters": [
+        "Kyou Fujibayashi"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgky18d/cgky18d.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.ryou.02066050",
+      "native_background": "BG039",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02066050.png",
+        "sha256": "3d1cdc5b4fe777dad19cfea4ee55790029f68a798597b7ee72c49001820d7528"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02066050-art.png",
+        "sha256": "9d3c1c55aafba1702dd0241706baafbb23f10ecdcb5b7541492916cd9db2256f"
+      }
+    },
+    {
+      "resource": "CGKY13D",
+      "sha256": "c946edb5fb6b28f554fb52d53facd0744e880b4d8caac3564a3888eade6b0493",
+      "characters": [
+        "Kyou Fujibayashi"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgky13d/cgky13d.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.ryou.02066120",
+      "native_background": "BG039",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02066120.png",
+        "sha256": "16eb770af55a7d40c2c6c59050d1b470c35e963fe9b62be5cd8fd1e215a9c86b"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02066120-art.png",
+        "sha256": "2b28cbd990e1d8726ac07e6e6a7f8db75f14a50ac063a22cd107d74271bb5b16"
+      }
+    },
+    {
+      "resource": "CGKY16D",
+      "sha256": "f07bdf5917c1827eff470057fc99196228b185875fae6c7d0035f47ad125368e",
+      "characters": [
+        "Kyou Fujibayashi"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgky16d/cgky16d.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.ryou.02066210",
+      "native_background": "BG039",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02066210.png",
+        "sha256": "0a61da47e3ec1c45139583f1d0f5605c7a38b7e821d9178fd52244f5015c214b"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02066210-art.png",
+        "sha256": "d960d23942f2e5aab95b7dc3e69290053db5f819c659a11319f1afa9c6ceed33"
+      }
+    },
+    {
+      "resource": "CGKY19E",
+      "sha256": "4cc5381f5c6623897f1091f3fa75e935fdd1ca80f1c20db9532d7bbd7a5ab3d4",
+      "characters": [
+        "Kyou Fujibayashi"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgky19e/cgky19e.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.ryou.02066350",
+      "native_background": "BG039",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02066350.png",
+        "sha256": "171be6954063a488b9467f8510d66d0182b2b86f3840c645d82342094a594bb3"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02066350-art.png",
+        "sha256": "4d4d0db582eab47abe5a4f28d7fd679820ad4aeeb4374120aab1a3e1281f1809"
+      }
+    },
+    {
+      "resource": "CGKY16E",
+      "sha256": "3e05158c8acabd89cf14c762bbc07ac67ace0984dbaa4db3f5f7c41109f569a7",
+      "characters": [
+        "Kyou Fujibayashi"
+      ],
+      "form": "isolated transparent sprite",
+      "original_reference": "reference/original/images/cgky16e/cgky16e.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.ryou.02066430",
+      "native_background": "BG039",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02066430.png",
+        "sha256": "9176d0c4f2360b00934ba4e176d61b140015a0afb7bcf9d493a56fc14038622e"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02066430-art.png",
+        "sha256": "91720b2f97d96d7828741d251a13ef2f6ea8731e39a1a7c9e779ad75b80ddb6e"
+      }
+    },
+    {
+      "resource": "FGKY05C",
+      "sha256": "efe174baec857db55e7a4ab2cd4a13d2368346464025227bc7aec3a20f88d8e2",
+      "characters": [
+        "Kyou Fujibayashi"
+      ],
+      "form": "complete opaque event CG",
+      "original_reference": "reference/original/images/FGKY05C/FGKY05C.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.ryou.02066600",
+      "native_background": "FGKY05C",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02066600.png",
+        "sha256": "9468ba7b92e901a9e73d3bee91756389391aa721675cdc414913ccf9a1cc9878"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02066600-art.png",
+        "sha256": "0aba617378afd72ecffb4f4e031906fd87f9dedf0fd08e8fa517a988154907a9"
+      }
+    },
+    {
+      "resource": "FGKY05A",
+      "sha256": "91ebd81e32af7cfe11b4d38142943a422c84d106f3beb0206a5638988bdece41",
+      "characters": [
+        "Kyou Fujibayashi"
+      ],
+      "form": "complete opaque event CG",
+      "original_reference": "reference/original/images/FGKY05A/FGKY05A.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.ryou.02066800",
+      "native_background": "FGKY05A",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02066800.png",
+        "sha256": "7f743864b1d2c91ffa1c4e497fdcf57c4c7b93f5b6fe7bb66bb0d2cee2a8ed48"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02066800-art.png",
+        "sha256": "f04ef5d3bbcf555d38f9a2631a88510606ddefdb6682d00e40ab2c15e9e44fdd"
+      }
+    },
+    {
+      "resource": "FGKY05B",
+      "sha256": "19b2d02cd7c7f6e1c65dd9fa68525789bbb1f28696e898519431a3b1aa143de6",
+      "characters": [
+        "Kyou Fujibayashi"
+      ],
+      "form": "complete opaque event CG",
+      "original_reference": "reference/original/images/FGKY05B/FGKY05B.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked head/neck/shoulders, visible hands, layered hair with selected fine accents and matte cloth; no disconnected joints or extra visible limbs seen."
+      },
+      "native_node": "chapter20.ryou.02066950",
+      "native_background": "FGKY05B",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02066950.png",
+        "sha256": "2fe88b5764f2062548d39a947569c868c33216ff09ae37cd9e810da507f4df27"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.ryou.02066950-art.png",
+        "sha256": "ac9113fd936d5b5a8ae6fcc2bc2019077c4ca64d1ec9d77c2281e8993abb0518"
+      }
+    },
+    {
+      "resource": "BG003H",
+      "sha256": "0e8e59198dc496f24389d1c48ef2f600a4e3eb538d2b51c0bed52c2ba03ae8c6",
+      "characters": [],
+      "form": "empty environment",
+      "original_reference": "reference/original/images/BG003H/BG003H.png",
+      "raw_review": {
+        "status": "reviewed",
+        "identity_acting_pose_and_clothing": "Compared the visible eyes, brows, mouth, head/arm pose, outfit and props to this resource original in the three contact sheets; original acting distinctions retained.",
+        "anatomy_and_materials": "Checked scene geometry, furniture/grass and soft daytime light against the original; no named characters present."
+      },
+      "native_node": "chapter20.nagisa.18123770",
+      "native_background": "BG003H",
+      "native_review": "passed",
+      "reading": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.nagisa.18123770.png",
+        "sha256": "4ec0a4d57544fa0a1c2c80081519ce324974b26a7952e45398aadd348f6ade87"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may03/native-art/group-6/chapter20.nagisa.18123770-art.png",
+        "sha256": "e911d82a38e3d51d1ab77a45bfc9c18d550dd07a8d2bd2bc73dd3f753ce656b2"
+      }
+    }
+  ],
+  "lighting": {
+    "scope": "New poses/outfits only; existing unchanged sprite/background combinations reuse prior records.",
+    "representative_views": [
+      "Tomoyo casual family: BG010 indoor daylight and new-day sunset farewell on BG008Y",
+      "Kyou red casual families: BG035 shopping street and BG039 park daylight",
+      "Koumura: BG021D classroom daylight and BG021Y sunset",
+      "Five complete kitchen CGs share master background/object placement and coherent warm indoor light; three close park portraits share soft outdoor light."
+    ],
+    "result": "passed after raw and actual native full-scene review; no additional lighting variant required"
+  },
+  "direction": {
+    "death_title": "Source seen9074 #Z01 You Are Dead!, 260/520ms word timings, input pause and saved clock; native text positioning and shake adaptation.",
+    "botan": "GAN set 2 full 756ms loop including 500ms standing pause; saved clock and native quad positions tested.",
+    "save_fix": "Only old prefix source-line mappings identify a formerly finished cursor. Both Yukine old stops re-enter the full new-day prefix before choosing the authored opening branch."
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "launch": "./launch.sh",
+    "path": "target/debug/clannad-remake",
+    "sha256": "d74eeb4060e4642ad56d883d69ee025792ef3963422289ebeaa69289da7d9a30",
+    "bytes": 3257225176,
+    "log": "artifacts/may03/dev-build.log",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "mtime_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "storage": {
+    "source_images": 43,
+    "page_image_copies": 0,
+    "generator_paths": "symbolic links to the canonical project PNGs",
+    "rejected_variants": "Only prompt/input/hash records retained; superseded pixels removed.",
+    "cleanup": "Interrupted / obsolete compiler cache only; source assets, existing release and other-session CG edits preserved."
+  },
+  "limitations": [
+    "User artwork acceptance remains pending.",
+    "You Are Dead! is a native text-animation adaptation, not original message-window frame/pixel reproduction.",
+    "Hidden Yukine natural days are grouped by chapter ordinal; no calendar animation or holiday date is invented for the classroom sequence."
+  ]
+}

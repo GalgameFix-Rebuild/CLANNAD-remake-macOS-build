@@ -1,0 +1,86 @@
+{
+  "scope": [
+    "FGSB01A",
+    "FGSB01B"
+  ],
+  "status": "passed",
+  "user_acceptance": "pending",
+  "generator": "built-in image_gen",
+  "checks": [
+    {
+      "resource": "FGSB01A",
+      "path": "assets/art/may01-02/FGSB01A.png",
+      "sha256": "b9b79be793395fc5f920ec8c8bb051afc6de985506fd2f4e9e65891430156301",
+      "previous_sha256": "100f5834c7419cab9ac55e9aca009fa417de1e6f4b8ff74e3f488e3e206a1633",
+      "raw_png_bytes_preserved": true,
+      "original_reference_retained": "reference/original/images/FGSB01A/FGSB01A.png",
+      "native_entry": "mei.07053640",
+      "native_automated_checks": "passed",
+      "native_visual_review": "passed: full scene and actual display checked",
+      "visual_review": {
+        "character_identity": "corrected against current remake design",
+        "expression": "specific variant retained",
+        "scene": "camera, body, props and lighting retained",
+        "agent_review_only": true,
+        "characters": {
+          "sunohara": "face/hair identity, male appearance, injury dressings and per-variant acting checked",
+          "tomoya": "foreground identity, pose and original expression retained"
+        },
+        "background": "classroom geometry and respective warm/cool lighting checked",
+        "native_scale": "checked in 1280x720 game frame"
+      },
+      "user_acceptance": "pending",
+      "native_reading": "artifacts/kyou-picnic-identity-v3/native-additional/group-6/mei.07053640.png",
+      "native_art": "artifacts/kyou-picnic-identity-v3/native-additional/group-6/mei.07053640-art.png"
+    },
+    {
+      "resource": "FGSB01B",
+      "path": "assets/art/may01-02/FGSB01B.png",
+      "sha256": "9139dfae027b2a7176cd9582c013f9883d9a3ead3bc73dd6548b33e9e6ee3497",
+      "previous_sha256": "3126d9f02d9916a178badae0993dafd56c1c50c88299bcead00934fd2848f8a4",
+      "raw_png_bytes_preserved": true,
+      "original_reference_retained": "reference/original/images/FGSB01B/FGSB01B.png",
+      "native_entry": "mei.07054750",
+      "native_automated_checks": "passed",
+      "native_visual_review": "passed: full scene and actual display checked",
+      "visual_review": {
+        "character_identity": "corrected against current remake design",
+        "expression": "specific variant retained",
+        "scene": "camera, body, props and lighting retained",
+        "agent_review_only": true,
+        "characters": {
+          "sunohara": "face/hair identity, male appearance, injury dressings and per-variant acting checked",
+          "tomoya": "foreground identity, pose and original expression retained"
+        },
+        "background": "classroom geometry and respective warm/cool lighting checked",
+        "native_scale": "checked in 1280x720 game frame"
+      },
+      "user_acceptance": "pending",
+      "native_reading": "artifacts/kyou-picnic-identity-v3/native-additional/group-6/mei.07054750.png",
+      "native_art": "artifacts/kyou-picnic-identity-v3/native-additional/group-6/mei.07054750-art.png"
+    }
+  ],
+  "native_status": "passed",
+  "review_images": "Direct existing originals, official current PNGs and retained history files; no review PNG copies",
+  "historical_tests": "not rerun",
+  "build": {
+    "profile": "dev",
+    "path": "target/debug/clannad-remake",
+    "sha256": "a2001cbd01f7751908d5c635a4bb2db207e22b1b24899cc9cc09df4a9682b576",
+    "size_bytes": 3150775632,
+    "command": "bash tools/build.sh build --locked",
+    "log": "artifacts/kyou-picnic-identity-v3/build-additional.log"
+  },
+  "native_evidence": [
+    "artifacts/kyou-picnic-identity-v3/native-additional/checkpoints.json"
+  ],
+  "tests": {
+    "changed_pngs": 2,
+    "native_entries": 2,
+    "incremental": true,
+    "opening_smoke": false,
+    "old_chapter_sweep": false,
+    "full_audio_decode": false
+  },
+  "storage": "Current trial paths link to the formal current PNGs; original/current/history review reads existing sources. Future replacement must preserve unique older versions and redirect history links before replacing the current source."
+}

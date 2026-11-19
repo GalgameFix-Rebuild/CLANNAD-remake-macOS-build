@@ -1,0 +1,48 @@
+{
+  "revision": "kyou-scooter-identity-v2",
+  "status": "preview",
+  "generator": "built-in image_gen",
+  "request": "修正 FGKY01A 上次试画的人物形象漂移，改用其他重制杏立绘严格限制人物形象",
+  "assets": [
+    {
+      "resource": "FGKY01A",
+      "output": "assets/art/style-trials/kyou-scooter-identity-v2/FGKY01A.png",
+      "sha256": "a8c629f5ecb257d124783ccfc5c3f7f7746c94ea7eea21c0226abff9a1de13a8",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "reference_inputs": [
+        {
+          "path": "assets/art/april16-18/FGKY01A.png",
+          "role": "scene edit target: camera, body pose, costume, props and lighting",
+          "sha256": "89cb0a0555b5bfbe60895116a7bbfeab5417705afbf8f97024c520faf4fd5255"
+        },
+        {
+          "path": "assets/art/april16-18/CGKY10.png",
+          "role": "character identity authority: open eyes, facial proportions, hair and bow",
+          "sha256": "9c2aa0ac47a2d5284df56bcf72525243bb34bec0f4f48aae948b31cb57530c0a"
+        },
+        {
+          "path": "assets/art/april16-18/CGKY11A.png",
+          "role": "character identity authority: gentle smile, face, hair and bow construction",
+          "sha256": "cc12a63e5f7c64ef4df4189f8257e5522e312a659c478c60757a759bee2e8855"
+        },
+        {
+          "path": "assets/art/april16-18/CGKY21.png",
+          "role": "character identity authority: natural open mouth and cheek expression",
+          "sha256": "0546737baedbaadd8b0a64a47454f16d2add21c0bd953a15acbc594bc730b7dd"
+        }
+      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-92fdfe63-c743-4b9d-aa27-e43594db8105.png",
+      "prompt": "Use case: identity-preserve / precise-object-edit.\nAsset: ONE full opaque 16:9 event scene, FGKY01A, for a local review trial.\n\nINPUT ROLES AND PRIORITY\nImage 1 is the SCENE EDIT TARGET. Use it for full canvas, tilted camera, head position, body pose, exact acting of looking toward the viewer with an open speaking mouth, sunny outdoor lighting, helmet, uniform, scooter, road and scenery.\nImages 2, 3 and 4 are THREE EXISTING REMADE PORTRAITS OF THE SAME GIRL, CGKY10, CGKY11A and CGKY21. Together these are the STRICT CHARACTER IDENTITY AUTHORITY. Her face and hair in the edited scene must unmistakably be this very same girl. Image 2 supplies her open-eye proportions and neutral facial construction. Image 3 supplies her gentle friendly smile and hair/bow construction. Image 4 supplies her natural open smiling mouth and cheek expression. Keep BOTH EYES OPEN in the final scene. Do not transfer the closed-eye laugh from image 4 or any standing pose or transparent backdrop.\n\nREQUEST\nRedraw the face and immediately adjacent hair in image 1 to match the project's EXISTING portrait identity in images 2-4 closely. The previous art trial changed the girl into a different narrow-eyed face; this revision must carefully recover the portrait's identity. All character choices must follow these three supplied portraits rather than a generic modern anime face.\n\nCHARACTER CONSTRUCTION LOCK\nMatch the portraits' characteristic LARGE vertically generous dark-violet eyes, their curved upper and lower contours, upper-lid shape, relative size on the face, eye spacing, dark purple iris/pupil ratio, small bright highlights and calm viewer-directed gaze. Preserve these recognizable proportions instead of reducing or narrowing her eyes. Retain the portraits' natural brows, small discrete nose, short lower face, soft cheeks, compact chin and small mouth. Translate this SAME facial construction into the scene's tilted head angle, consistent perspective and head size. It must look like the portrait character turning her head in this scene, with a natural neck connection. Do not paste a flat frontal head.\nFor A's acting, keep her gaze toward the viewer and an openly speaking, friendly, lightly playful expression. Use a compact naturally open mouth with a gently lifted corner, as a restrained speaking version of the portrait's friendliness. Give the eyelids, brows and cheeks coherent subtle expression. Keep the light delicate blush of the references. Avoid heavy blush, half-closed sultry eyes, squinting, a broad toothy grin, an exaggerated laugh or a mature face.\nMatch the portraits' lavender-violet hair color, rounded high crown with the characteristic two soft top ridges, thick asymmetrical layered fringe, recognizable tapered bangs framing the same forehead and eyes, broad long side locks, and the exact white double-loop bow with TWO lace-edged tails on her left temple (screen-right). Keep the bow's attachment and orientation consistent with the tilted head. Hair highlights should follow the supplied portraits' existing painted treatment with controlled broad highlights and tapered strands. Preserve shine and recognizable hair construction, avoiding a generic smooth dark wig or added accessories.\n\nSCENE AND BODY LOCK\nPreserve image 1's entire 1672x941 approximately 16:9 composition, exact camera tilt, subject scale, seated pose, head placement, helmet with chin strap, navy turtleneck, cream school jacket, red-and-white sailor trim, school crest, navy skirt, socks, right hand gripping the brake and handle with correct anatomy, all scooter parts and overlaps.\nPreserve the exact road, yellow road markings and barrier, pale wall and its tree shadows, fence, greenery, tree, sky, sunny lighting and object locations from image 1. Make the face and hair identity correction the only substantive edit, keeping all scene pixels as close as possible. Use natural scene lighting on the new face. Do not import a sprite crop, transparency or studio backdrop.\nReturn ONE complete opaque PNG of the full scene, at the same landscape aspect and ideally 1672x941. No crop, collage, contact sheet, text, UI, logo, watermark, extra people or props."
+    }
+  ],
+  "review": {
+    "character": "已目视检查，较上次试画恢复立绘中的大紫眼、短下半脸、圆润发顶和层次刘海，维持睁眼开口说话。人物一致性仍待用户审阅。",
+    "scene": "1672×941 RGB，完整道路与摩托车场景，整体姿势、制服、头盔和倾斜构图保留。",
+    "detail": "发饰的蕾丝与折叠角度有生成差异。",
+    "display": "事件 CG 分类 FGKY01A 中新增“试画2 · 立绘形象校准”，通过已有路径直接引用成图。"
+  }
+}
