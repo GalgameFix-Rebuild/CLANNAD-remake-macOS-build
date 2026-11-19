@@ -1,6 +1,6 @@
+use super::Button;
 use super::settings_input::SliderTarget;
 use super::{Action, Frame, INK, MUTED, Ui};
-use super::{Button, contains};
 use crate::{audio::AudioBus, render::Rect};
 
 #[derive(Clone, Debug)]
@@ -69,82 +69,6 @@ impl Ui {
             .unwrap_or(0);
         [115. + position as f32 * 175., 176., 160., 42.]
     }
-    pub(super) fn settings_choice(
-        &mut self,
-        f: &mut Frame,
-        id: &str,
-        label: &str,
-        rect: Rect,
-        action: Action,
-        selected: bool,
-        enabled: bool,
-    ) {
-        self.button(f, id, label, rect, action, enabled, false);
-        if selected {
-            f.rect(rect, self.menu_control(true));
-            f.rect(
-                [rect[0], rect[1] + rect[3] - 3., rect[2], 3.],
-                self.menu_accent(0.9),
-            );
-            if enabled {
-                let text = f.text.last_mut().unwrap();
-                text.color = super::settings_design::ACCENT;
-                text.style.weight = glyphon::Weight::BOLD;
-            }
-        }
-    }
-    pub(super) fn settings_check(
-        &mut self,
-        f: &mut Frame,
-        id: &str,
-        label: &str,
-        rect: Rect,
-        value: bool,
-        action: Action,
-    ) {
-        let [x, y, w, h] = rect;
-        let hover = contains(rect, self.menu.local_point(false, self.cursor));
-        f.rect(
-            rect,
-            if value {
-                self.menu_control(true)
-            } else {
-                self.menu_control(false)
-            },
-        );
-        f.rect(
-            [x + 10., y + 11., 18., 18.],
-            if value {
-                super::settings_design::color([40, 119, 91], 1.)
-            } else {
-                super::settings_design::color([100, 147, 126], 1.)
-            },
-        );
-        if !value {
-            f.rect([x + 12., y + 13., 14., 14.], [0.96, 0.95, 0.91, 1.]);
-        } else {
-            f.text(
-                format!("{id}_check"),
-                "✓",
-                [x + 10., y + 6., 22., 27.],
-                18.,
-                [255, 255, 255, 255],
-            );
-        }
-        f.text(
-            id,
-            label,
-            [x + 38., y + 6., w - 42., h - 6.],
-            20.,
-            if hover {
-                super::settings_design::ACCENT
-            } else {
-                INK
-            },
-        );
-        f.text.last_mut().unwrap().style.weight = glyphon::Weight::MEDIUM;
-        self.buttons.push(Button { rect, action });
-    }
     pub(super) fn settings_toggle(
         &mut self,
         f: &mut Frame,
@@ -163,6 +87,25 @@ impl Ui {
         rect: Rect,
         value: bool,
         change: SettingChange,
+    ) {
+        self.labeled_settings_toggle(
+            f,
+            id,
+            rect,
+            if value { "开启" } else { "关闭" },
+            value,
+            Action::Setting(change),
+        );
+    }
+
+    pub(super) fn labeled_settings_toggle(
+        &mut self,
+        f: &mut Frame,
+        id: &str,
+        rect: Rect,
+        label: &str,
+        value: bool,
+        action: Action,
     ) {
         use super::settings_design::color;
 
@@ -205,7 +148,7 @@ impl Ui {
         let text_width = 58.;
         f.text(
             id,
-            if value { "开启" } else { "关闭" },
+            label,
             [
                 x + 50. + text_width * 0.5 * (scale - 1.),
                 y + 9. - lift,
@@ -216,10 +159,7 @@ impl Ui {
             ink,
         );
         f.text.last_mut().unwrap().style.scale = scale;
-        self.buttons.push(Button {
-            rect,
-            action: Action::Setting(change),
-        });
+        self.buttons.push(Button { rect, action });
     }
 
     fn settings_label(f: &mut Frame, id: &str, label: &str, y: f32) {
@@ -239,34 +179,46 @@ impl Ui {
     }
     fn draw_display_settings(&mut self, f: &mut Frame) {
         Self::settings_label(f, "display_mode_label", "画面模式", 236.);
-        for (i, label) in ["窗口", "全屏"].into_iter().enumerate() {
-            self.settings_choice(
-                f,
-                &format!("display_mode{i}"),
-                label,
-                [375. + i as f32 * 150., 236., 135., 40.],
-                Action::Setting(SettingChange::Fullscreen(i == 1)),
-                self.settings.fullscreen == (i == 1),
-                true,
-            );
-        }
+        let animated = !self.settings.no_window_animation;
+        let selected = usize::from(self.settings.fullscreen);
+        let motion = self
+            .settings_design
+            .display_mode_selection
+            .selection_sample(selected, animated);
+        self.draw_segmented_choices(
+            f,
+            "display_mode",
+            [375., 236., 216., 40.],
+            [
+                ("窗口", Action::Setting(SettingChange::Fullscreen(false))),
+                ("全屏", Action::Setting(SettingChange::Fullscreen(true))),
+            ],
+            selected,
+            motion,
+        );
         Self::settings_label(f, "transition_speed_label", "场景转场", 296.);
         let selected = if self.settings.no_transition_animation {
             2
         } else {
             self.settings.transition_speed
         };
-        for (i, label) in ["正常", "加快", "无动画"].into_iter().enumerate() {
-            self.settings_choice(
-                f,
-                &format!("transition_speed{i}"),
-                label,
-                [375. + i as f32 * 140., 296., 128., 40.],
-                Action::Setting(SettingChange::TransitionSpeed(i)),
-                selected == i,
-                true,
-            );
-        }
+        let motion = self
+            .settings_design
+            .transition_selection
+            .selection_sample(selected, animated);
+        self.draw_segmented_choices(
+            f,
+            "transition_speed",
+            [375., 296., 320., 40.],
+            [("正常", 0), ("加快", 1), ("无动画", 2)].map(|(label, speed)| {
+                (
+                    label,
+                    Action::Setting(SettingChange::TransitionSpeed(speed)),
+                )
+            }),
+            selected,
+            motion,
+        );
         Self::settings_label(f, "window_animation_label", "文本窗与菜单动画", 356.);
         self.settings_toggle(
             f,
@@ -324,17 +276,24 @@ impl Ui {
             SettingChange::InstantText,
         );
         Self::settings_label(f, "auto_speed_label", "自动阅读等待", 336.);
-        for (i, label) in ["较长", "较短", "无额外等待"].into_iter().enumerate() {
-            self.settings_choice(
-                f,
-                &format!("auto_speed{i}"),
-                label,
-                [375. + i as f32 * 140., 336., 130., 40.],
-                Action::Setting(SettingChange::AutoSpeed(i)),
-                self.settings.auto_speed == i,
-                true,
-            );
-        }
+        // Display short first while retaining the saved timing values (0 = long, 1 = short).
+        let waits = [("较短", 1), ("较长", 0), ("不等待", 2)];
+        let selected = waits
+            .iter()
+            .position(|&(_, speed)| speed == self.settings.auto_speed)
+            .unwrap_or(2);
+        let motion = self
+            .settings_design
+            .reading_wait_selection
+            .selection_sample(selected, !self.settings.no_window_animation);
+        self.draw_segmented_choices(
+            f,
+            "auto_speed",
+            [555., 336., 240., 40.],
+            waits.map(|(label, speed)| (label, Action::Setting(SettingChange::AutoSpeed(speed)))),
+            selected,
+            motion,
+        );
         for (row, id, label, value, change) in [
             (
                 0,

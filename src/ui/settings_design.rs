@@ -181,7 +181,13 @@ const MOUSE_AREAS: [(Rect, usize); 5] = [
     ([742., 327., 19., 15.], 2),
     ([742., 359., 19., 14.], MOUSE_WHEEL_DOWN),
 ];
-fn rounded_all_corners(f: &mut Frame, rect: Rect, tint: [f32; 4], radius: f32, border: f32) {
+pub(super) fn rounded_all_corners(
+    f: &mut Frame,
+    rect: Rect,
+    tint: [f32; 4],
+    radius: f32,
+    border: f32,
+) {
     rounded(f, rect, tint, radius, border);
     f.quads.last_mut().unwrap().shape = 4.;
 }
@@ -345,14 +351,14 @@ impl Motion {
     }
 }
 #[derive(Default)]
-pub(super) struct VolumeMotion {
+pub(super) struct ValueMotion {
     pub value: f32,
     from: f32,
     target: f32,
     elapsed: u64,
     initialized: bool,
 }
-impl VolumeMotion {
+impl ValueMotion {
     const DURATION: u64 = 240;
     fn snap(&mut self, value: f32) {
         self.value = value;
@@ -367,6 +373,16 @@ impl VolumeMotion {
             // interpolates the presentation, never the persisted audio settings.
             self.snap(value);
         }
+    }
+    pub fn selection_sample(&mut self, index: usize, animated: bool) -> (f32, f32) {
+        let next = index as f32;
+        if !self.initialized || !animated {
+            self.snap(next);
+        } else if self.target != next {
+            self.select(self.value, next);
+        }
+        let t = self.elapsed as f32 / Self::DURATION as f32;
+        (self.value, 4. * t * (1. - t))
     }
     pub fn select(&mut self, previous: f32, next: f32) {
         if !self.initialized {
@@ -456,7 +472,12 @@ impl Default for TabMotion {
 pub(super) struct State {
     pub page: Motion,
     pub voice: Motion,
-    pub volume: VolumeMotion,
+    pub volume: ValueMotion,
+    pub subtitle_selection: ValueMotion,
+    pub font_selection: ValueMotion,
+    pub display_mode_selection: ValueMotion,
+    pub transition_selection: ValueMotion,
+    pub reading_wait_selection: ValueMotion,
     pub character: usize,
     pub shortcut: usize,
     tabs: TabMotion,
@@ -470,7 +491,12 @@ impl Default for State {
         Self {
             page: Motion::default(),
             voice: Motion::default(),
-            volume: VolumeMotion::default(),
+            volume: ValueMotion::default(),
+            subtitle_selection: ValueMotion::default(),
+            font_selection: ValueMotion::default(),
+            display_mode_selection: ValueMotion::default(),
+            transition_selection: ValueMotion::default(),
+            reading_wait_selection: ValueMotion::default(),
             character: 0,
             shortcut: 0,
             tabs: TabMotion::default(),
@@ -509,6 +535,11 @@ impl State {
         self.page.tick(delta, animated);
         self.voice.tick(delta.saturating_mul(2), animated);
         self.volume.tick(delta, animated);
+        self.subtitle_selection.tick(delta, animated);
+        self.font_selection.tick(delta, animated);
+        self.display_mode_selection.tick(delta, animated);
+        self.transition_selection.tick(delta, animated);
+        self.reading_wait_selection.tick(delta, animated);
         self.tabs.tick(delta, animated);
         if animated {
             self.time += delta as f32 / 1000.;
@@ -523,6 +554,8 @@ impl Ui {
 
     fn settings_hover_pointer(&self) -> Option<(f32, f32)> {
         (self.settings_hover_ready()
+            && self.font_dropdown.is_none()
+            && self.font_color_picker.is_none()
             && self.menu.pointer_ready()
             && self.panel.reset.is_none()
             && self.panel.dragging.is_none())
@@ -765,6 +798,63 @@ impl Ui {
         }
     }
 
+    pub(super) fn draw_segmented_choices<const N: usize>(
+        &mut self,
+        frame: &mut Frame,
+        id: &str,
+        rail: Rect,
+        choices: [(&str, Action); N],
+        selected: usize,
+        (position, pulse): (f32, f32),
+    ) {
+        let [x, y, w, h] = rail;
+        let cell = (w - 6.) / N as f32;
+        rounded_all_corners(frame, rail, color([46, 113, 86], 0.14), h / 2., 0.);
+        rounded_all_corners(frame, rail, color([49, 106, 84], 0.22), h / 2., 1.);
+        let left = x + 3. + cell * position;
+        let right = left + cell;
+        let stretch = cell * 0.045 * pulse;
+        let chip_left = (left - stretch).max(x + 3.);
+        let chip_right = (right + stretch).min(x + w - 3.);
+        let inset = 3. + (h - 6.) * 0.04 * pulse;
+        let chip = [chip_left, y + inset, chip_right - chip_left, h - 2. * inset];
+        rounded_all_corners(
+            frame,
+            [chip[0], chip[1] + 1.5, chip[2], chip[3]],
+            color([50, 91, 70], 0.20),
+            chip[3] / 2.,
+            0.,
+        );
+        rounded_all_corners(frame, chip, color([249, 255, 243], 0.97), chip[3] / 2., 0.);
+        frame.quads.last_mut().unwrap().bottom_tint = color([224, 242, 229], 0.97);
+        for (index, (caption, action)) in choices.into_iter().enumerate() {
+            let rect = [x + 3. + cell * index as f32, y, cell, h];
+            let (ink, scale, lift) = if index == selected {
+                ([21, 63, 48, 255], 1. + 0.07 * pulse, 0.)
+            } else {
+                self.settings_hover_style(rect)
+            };
+            frame.styled_text(
+                format!("{id}{index}"),
+                caption,
+                [rect[0], y + (h - 23.) / 2. - lift, cell, 27.],
+                17.,
+                ink,
+                TextStyle {
+                    centered: true,
+                    scale,
+                    weight: if index == selected {
+                        Weight::BOLD
+                    } else {
+                        Weight::MEDIUM
+                    },
+                    ..Default::default()
+                },
+            );
+            self.buttons.push(Button { rect, action });
+        }
+    }
+
     pub(super) fn settings_button(
         &mut self,
         f: &mut Frame,
@@ -810,7 +900,7 @@ impl Ui {
             },
             TextStyle {
                 weight: Weight::MEDIUM,
-                centered: !id.starts_with("font_selector"),
+                centered: true,
                 ..Default::default()
             },
         );

@@ -150,8 +150,8 @@ pub struct Ui {
     font_dropdown_offset: usize,
     font_dropdown_focus: usize,
     font_edit_target: FontTarget,
+    font_preview_target: Option<FontTarget>,
     font_color_picker: Option<FontColor>,
-    font_color_hover: [f32; 3],
     pub settings: Settings,
     settings_path: PathBuf,
     settings_tab: usize,
@@ -253,8 +253,8 @@ impl Ui {
             font_dropdown_offset: 0,
             font_dropdown_focus: 0,
             font_edit_target: FontTarget::Game,
+            font_preview_target: None,
             font_color_picker: None,
-            font_color_hover: [0.; 3],
             settings,
             settings_path,
             settings_tab: 0,
@@ -756,6 +756,7 @@ impl Ui {
             Action::FontDropdownScroll(delta) => self.scroll_font_dropdown(delta),
             Action::CloseFontDropdown => self.font_dropdown = None,
             Action::ResetFonts => {
+                self.font_preview_target = None;
                 self.reveal_all |= self.complete();
                 self.settings.text_mode = TextMode::Chinese;
                 self.font_preferences = FontPreferences::default();
@@ -765,16 +766,19 @@ impl Ui {
                 self.save_settings();
             }
             Action::FontStyle(target, outline) => {
+                self.font_preview_target = Some(target);
                 self.font_preferences.toggle_style(target, outline);
                 self.save_font_preferences();
             }
             Action::TextMode(mode) => {
+                self.font_preview_target = None;
                 self.reveal_all |= self.complete();
                 self.settings.text_mode = mode;
                 self.history_offset = 0;
                 self.save_settings();
             }
             Action::FontEditTarget(target) => {
+                self.font_preview_target = Some(target);
                 self.finish_slider();
                 self.font_edit_target = target;
                 self.font_dropdown = None;
@@ -782,10 +786,12 @@ impl Ui {
                 self.panel.focus = None;
             }
             Action::FontShadow(target) => {
+                self.font_preview_target = Some(target);
                 self.font_preferences.toggle_shadow(target);
                 self.save_font_preferences();
             }
             Action::OpenFontColor(kind) => {
+                self.font_preview_target = Some(self.font_edit_target);
                 self.settings_design.tick(0, false);
                 self.font_dropdown = None;
                 self.font_color_picker = Some(kind);
@@ -874,6 +880,7 @@ impl Ui {
                 }
             }
             Action::ResetSettings => {
+                self.font_preview_target = None;
                 self.reveal_all |= self.complete();
                 self.settings = Settings::default();
                 self.font_preferences = FontPreferences::default();
@@ -958,7 +965,6 @@ impl Ui {
         self.settings_design
             .tick(delta, !self.settings.no_window_animation);
         self.tick_settings_hover(delta);
-        self.tick_font_color_hover(delta);
         self.audio.update_mix(delta);
         if self.view == View::Play && !closing {
             let cues = self.director.tick(delta);
