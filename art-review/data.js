@@ -8011,6 +8011,10 @@ window.ART_REVIEW_DATA = {
           "label": ""
         },
         {
+          "id": "CGKY30A",
+          "label": ""
+        },
+        {
           "id": "CGKY30C",
           "label": ""
         },
@@ -9200,6 +9204,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "ce3226e076ac47d2074b1d2fbec8d92f3706f9e7406e1102bbb7fddb262a79b2",
               "source": "reference/original/images/cgky30/cgky30.png"
+            },
+            "CGKY30A": {
+              "src": "../reference/original/images/cgky30a/cgky30a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                277,
+                85,
+                1115,
+                960
+              ],
+              "sha256": "ae580be935cd363ebf704524d8f381786c80104ce5c6272c64499e348936a853",
+              "source": "reference/original/images/cgky30a/cgky30a.png"
             },
             "CGKY30C": {
               "src": "../reference/original/images/cgky30c/cgky30c.png",
@@ -10481,6 +10498,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "b82508fd33e3df554659c170657c22ac320a45cdfecdbed089258d17b1943cfa",
               "source": "assets/art/april30/CGKY30.png"
+            },
+            "CGKY30A": {
+              "src": "../assets/art/may07/CGKY30A.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                299,
+                89,
+                1260,
+                1086
+              ],
+              "sha256": "a742bec0e8dc28b14242d05772f2531bfefda4b5a9b10eed14c4b8f747460234",
+              "source": "assets/art/may07/CGKY30A.png"
             },
             "CGKY30C": {
               "src": "../assets/art/may04-06/CGKY30C.png",
@@ -30642,6 +30672,124 @@ window.ART_REVIEW_DATA = {
         "CGTS11",
         "SCLAP01"
       ]
+    },
+    {
+      "id": "chapter-0507",
+      "date": "0507",
+      "name": "第24章 · 5月7日",
+      "resources": [
+        "BG007",
+        "BG015",
+        "BG015Y",
+        "BG016",
+        "BG017",
+        "BG018",
+        "BG021",
+        "BG021A",
+        "BG021B",
+        "BG021E",
+        "BG021H",
+        "BG022",
+        "BG024Y",
+        "BG029",
+        "BG030",
+        "BG033A",
+        "BG034Y",
+        "BG042Y",
+        "BG080",
+        "CGAK10E",
+        "CGFU20A",
+        "CGFU30A",
+        "CGKO10",
+        "CGKO11",
+        "CGKO13",
+        "CGKO19",
+        "CGKT10A",
+        "CGKT11A",
+        "CGKT13A",
+        "CGKT16B",
+        "CGKT17A",
+        "CGKT33B",
+        "CGKY10",
+        "CGKY10A",
+        "CGKY11",
+        "CGKY12",
+        "CGKY13",
+        "CGKY14",
+        "CGKY15",
+        "CGKY15A",
+        "CGKY16",
+        "CGKY16A",
+        "CGKY17",
+        "CGKY17A",
+        "CGKY18",
+        "CGKY18A",
+        "CGKY20",
+        "CGKY20A",
+        "CGKY21",
+        "CGKY22A",
+        "CGKY23",
+        "CGKY24",
+        "CGKY24B",
+        "CGKY25",
+        "CGKY26A",
+        "CGKY30A",
+        "CGNG10",
+        "CGNG10Z",
+        "CGNG13",
+        "CGNG13Z",
+        "CGNG13Z_WINDOW_RIGHT",
+        "CGNG15Z",
+        "CGNG16",
+        "CGNG16Z",
+        "CGNG18Z",
+        "CGNG22",
+        "CGNG23Z",
+        "CGNG31",
+        "CGNG32",
+        "CGRY11",
+        "CGRY14",
+        "CGRY15",
+        "CGRY19",
+        "CGRY21",
+        "CGRY22",
+        "CGRY23",
+        "CGRY25",
+        "CGRY26",
+        "CGSH10",
+        "CGSH11",
+        "CGSH12",
+        "CGSH13",
+        "CGSH14",
+        "CGSH15",
+        "CGSH16",
+        "CGSH17",
+        "CGSH18",
+        "CGSH19",
+        "CGSH20",
+        "CGSH21",
+        "CGSH23",
+        "CGSH24",
+        "CGSH25",
+        "CGSH26",
+        "CGSH27",
+        "CGSN11E",
+        "CGTM11",
+        "CGTM15",
+        "CGTM16",
+        "CGTM18",
+        "CGTM22",
+        "CGTM30",
+        "CGTM31",
+        "CGYS10A",
+        "CGYS11A",
+        "CGYS12A",
+        "CGYS13A",
+        "CGYS15A",
+        "CGYS16A",
+        "CGYS17A",
+        "SCLAP02"
+      ]
     }
   ],
   "chapterAssets": {
@@ -34989,6 +35137,56 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "9c916541e86e36d62cebbdaecadc031b5e3d1e7e05df1a2b5b3fcc3e99790a6c",
               "source": "assets/art/april16-18/BG028C.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "BG029": {
+      "id": "BG029",
+      "resource": "BG029",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG029": {
+              "src": "../reference/original/images/BG029/BG029.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "4d0f03c982d14827086d13c1935bf1789420d9e75dc0abf086dd72928dd8059d",
+              "source": "reference/original/images/BG029/BG029.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG029": {
+              "src": "../assets/art/may07/BG029.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "4301a9679f47cd517c55d3e3f592b7cad4785d7a2505d713bfea04fdd00b5a96",
+              "source": "assets/art/may07/BG029.png",
               "presentation": "scene"
             }
           }
@@ -54472,6 +54670,54 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "b82508fd33e3df554659c170657c22ac320a45cdfecdbed089258d17b1943cfa",
               "source": "assets/art/april30/CGKY30.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY30A": {
+      "id": "CGKY30A",
+      "resource": "CGKY30A",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY30A": {
+              "src": "../reference/original/images/cgky30a/cgky30a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                277,
+                85,
+                1115,
+                960
+              ],
+              "sha256": "ae580be935cd363ebf704524d8f381786c80104ce5c6272c64499e348936a853",
+              "source": "reference/original/images/cgky30a/cgky30a.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY30A": {
+              "src": "../assets/art/may07/CGKY30A.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                299,
+                89,
+                1260,
+                1086
+              ],
+              "sha256": "a742bec0e8dc28b14242d05772f2531bfefda4b5a9b10eed14c4b8f747460234",
+              "source": "assets/art/may07/CGKY30A.png"
             }
           }
         }
@@ -77888,5 +78134,5 @@ window.ART_REVIEW_DATA = {
       ]
     }
   },
-  "defaultChapter": "chapter-0506"
+  "defaultChapter": "chapter-0507"
 };

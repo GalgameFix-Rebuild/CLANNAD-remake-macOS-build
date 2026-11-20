@@ -1,4 +1,4 @@
-"""Export the completed April 14–May 6 scope, including called events.
+"""Export the completed April 14–May 7 scope, including called events.
 
 This is a bounded source compiler, not an arbitrary Siglus VM. Every executed
 statement is classified, and every authored branch is explored before export.
@@ -377,7 +377,7 @@ class Compiler:
                       reason='Date resource name is resolved by the following calendar call.')
         elif text=='@カレンダー':
             ident=self.calendar_date[-4:]
-            day=parse_id(ident);assert day in range(14,37),ident
+            day=parse_id(ident);assert day in range(14,38),ident
             illustration=day-14 if day<=21 else (day-15)%7+1
             self.emit('calendar_start',scene,line,id=ident,illustration=f'SCLAP{illustration:02d}',
                       label=date_label(day)+'（周'+['一','二','三','四','五','六','日'][(day-14)%7]+'）',
@@ -560,7 +560,7 @@ class Compiler:
 
 
 def main():
-    from may04_06 import build_chapter
+    from may07 import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}
@@ -633,7 +633,8 @@ def main():
                       (33,'chapter20.fuko.04071110'),
                       (34,'chapter21.fuko.04077550'),
                       (35,'chapter22.fuko.04078790'),
-                      (36,'chapter23.fuko.04079910')]:
+                      (36,'chapter23.fuko.04079910'),
+                      (37,'chapter24.fuko.04081670')]:
         group=day-14 if day<=18 else day-12
         entries.append(dict(group=group,label=date_label(day)+' · 日期标题',detail='完整日期过场，然后继续当天剧情',node_id=first,calendar=date_id(day)))
         selected=set()

@@ -2,7 +2,7 @@ use super::*;
 use serde::Deserialize;
 use std::sync::LazyLock;
 
-pub(super) const REVIEW_GROUP_LABELS: [&str; 25] = [
+pub(super) const REVIEW_GROUP_LABELS: [&str; 26] = [
     "4月14日",
     "4月15日",
     "4月16日",
@@ -28,12 +28,13 @@ pub(super) const REVIEW_GROUP_LABELS: [&str; 25] = [
     "5月4日",
     "5月5日",
     "5月6日",
+    "5月7日",
 ];
 
 pub(super) fn review_day(group: usize) -> Option<i32> {
     match group {
         0..=4 => Some(14 + group as i32),
-        7..=24 => Some(12 + group as i32),
+        7..=25 => Some(12 + group as i32),
         _ => None,
     }
 }
@@ -615,7 +616,7 @@ mod may_tests {
                     .any(|t| t.id == "calendar_thumbnail0" && t.value == thumbnail)
             );
         }
-        assert_eq!(REVIEW_GROUP_LABELS.len(), 25);
+        assert_eq!(REVIEW_GROUP_LABELS.len(), 26);
         if path.exists() {
             std::fs::remove_dir_all(path).unwrap();
         }
@@ -663,7 +664,7 @@ mod may04_06_tests {
     fn may04_06_three_date_rows_cards_and_pager_do_not_overlap() {
         let path = std::env::temp_dir().join(format!("clannad-may04-06-ui-{}", std::process::id()));
         let mut ui = Ui::new(path.clone()).unwrap();
-        assert_eq!(REVIEW_GROUP_LABELS.len(), 25);
+        assert_eq!(REVIEW_GROUP_LABELS.len(), 26);
         assert_eq!(review_layout_offset(), 44.);
         for (group, day, thumbnail) in [(22, 34, "5 / 4"), (23, 35, "5 / 5"), (24, 36, "5 / 6")] {
             assert_eq!(review_day(group), Some(day));
@@ -708,6 +709,56 @@ mod may04_06_tests {
                 assert!(b.rect[1] + b.rect[3] <= 720.);
             }
         }
+        std::fs::remove_dir_all(path).ok();
+    }
+}
+
+#[cfg(test)]
+mod may07_tests {
+    use super::*;
+    #[test]
+    fn may07_last_tab_calendar_and_review_entries_keep_live_progress() {
+        let path = std::env::temp_dir().join(format!("clannad-may07-ui-{}", std::process::id()));
+        let mut ui = Ui::new(path.clone()).unwrap();
+        for voice in ["150700000", "250700740", "241801560"] {
+            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join(format!("assets/audio/voice-{voice}.ogg"));
+            assert_eq!(
+                crate::audio::voice_bytes(voice).unwrap(),
+                std::fs::read(path).unwrap()
+            );
+        }
+        assert_eq!(REVIEW_GROUP_LABELS.len(), 26);
+        assert_eq!(REVIEW_GROUP_LABELS[25], "5月7日");
+        assert_eq!(review_day(25), Some(37));
+        ui.perform(Action::Open(View::Continue));
+        ui.perform(Action::ReviewGroup(25));
+        ui.review_page = 0;
+        let frame = ui.frame();
+        assert!(
+            frame
+                .text
+                .iter()
+                .any(|t| t.id == "calendar_thumbnail0" && t.value == "5 / 7")
+        );
+        assert_eq!(
+            ui.buttons
+                .iter()
+                .filter(|b| matches!(b.action, Action::ReviewGroup(_)))
+                .count(),
+            26
+        );
+        assert_eq!(review_layout_offset(), 44.);
+        ui.perform(Action::Calendar("0507".into()));
+        let cues = ui.director.tick(2400);
+        ui.apply_cues(cues);
+        assert!(
+            ui.frame()
+                .text
+                .iter()
+                .any(|t| t.id == "calendar.date" && t.value == "5月7日（周三）")
+        );
+        assert!(ui.review_mode);
         std::fs::remove_dir_all(path).ok();
     }
 }

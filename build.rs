@@ -1,6 +1,104 @@
-use std::{env, fs, path::PathBuf};
+use std::{
+    collections::HashMap,
+    env, fs,
+    path::{Path, PathBuf},
+    process::Command,
+};
+
+/// Keep native Linux asset bytes out of Rust/LLVM's constant evaluator.
+/// They remain read-only data in the executable, with the same slice API.
+struct EmbeddedBytes {
+    native: bool,
+    assembly: String,
+    files: Vec<PathBuf>,
+    expressions: HashMap<PathBuf, String>,
+}
+impl EmbeddedBytes {
+    fn new() -> Self {
+        Self {
+            native: env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("linux")
+                && env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("x86_64")
+                && env::var("HOST") == env::var("TARGET"),
+            assembly: String::new(),
+            files: Vec::new(),
+            expressions: HashMap::new(),
+        }
+    }
+    fn slice(&mut self, path: &Path) -> String {
+        if !self.native {
+            return format!("include_bytes!({path:?})");
+        }
+        let path = path.canonicalize().expect("asset path");
+        if let Some(expression) = self.expressions.get(&path) {
+            return expression.clone();
+        }
+        let symbol = format!("CLANNAD_BYTES_{}", self.files.len());
+        let size = fs::metadata(&path).expect("asset metadata").len();
+        // Keep the multi-gigabyte payload outside x86_64's small-data range.
+        self.assembly.push_str(&format!(
+            ".section .lrodata.{symbol},\"al\",@progbits\n.global {symbol}\n.hidden {symbol}\n.type {symbol},@object\n{symbol}:\n.incbin {path:?},0,{size}\n.size {symbol},.-{symbol}\n"
+        ));
+        let expression = format!(
+            "{{ unsafe extern \"C\" {{ static {symbol}: [u8; {size}]; }} unsafe {{ &{symbol} }} }}"
+        );
+        self.files.push(path.clone());
+        self.expressions.insert(path, expression.clone());
+        expression
+    }
+    fn finish(mut self) {
+        if !self.native {
+            return;
+        }
+        self.assembly
+            .push_str(".section .note.GNU-stack,\"\",@progbits\n");
+        let out = PathBuf::from(env::var("OUT_DIR").unwrap());
+        let source = out.join("clannad_bytes.s");
+        let object = out.join("clannad_bytes.o");
+        let archive = out.join("libclannad_bytes.a");
+        let temporary = out.join("libclannad_bytes.a.tmp");
+        let changed = fs::read_to_string(&source).ok().as_deref() != Some(&self.assembly);
+        let timestamp = fs::metadata(&archive).and_then(|m| m.modified()).ok();
+        let stale = changed
+            || timestamp.is_none()
+            || self.files.iter().any(|p| {
+                fs::metadata(p)
+                    .and_then(|m| m.modified())
+                    .map_or(true, |mtime| Some(mtime) > timestamp)
+            });
+        if changed {
+            fs::write(&source, &self.assembly).unwrap();
+        }
+        if stale {
+            let status = Command::new("cc")
+                .args(["-c", "-x", "assembler"])
+                .arg(&source)
+                .arg("-o")
+                .arg(&object)
+                .status()
+                .expect("native Linux assembler (cc)");
+            assert!(status.success(), "failed to embed native asset bytes");
+            if temporary.exists() {
+                fs::remove_file(&temporary).unwrap();
+            }
+            let status = Command::new("ar")
+                .arg("crs")
+                .arg(&temporary)
+                .arg(&object)
+                .status()
+                .expect("native Linux archiver (ar)");
+            assert!(status.success(), "failed to archive native asset bytes");
+            fs::rename(&temporary, &archive).expect("publish complete embedded-byte archive");
+        }
+        if object.exists() {
+            fs::remove_file(&object).expect("remove intermediate embedded-byte object");
+        }
+        println!("cargo:rustc-link-search=native={}", out.display());
+        println!("cargo:rustc-link-lib=static=clannad_bytes");
+    }
+}
 fn main() {
     let base = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap());
+    let mut embedded = EmbeddedBytes::new();
     let mut source = String::from("static VOICE_ASSETS: &[(&str, &[u8])] = &[\n");
     println!("cargo:rerun-if-changed=assets/audio");
     let mut audio: Vec<_> = fs::read_dir(base.join("assets/audio"))
@@ -18,7 +116,8 @@ fn main() {
         };
         println!("cargo:rerun-if-changed={}", file.display());
         if file.exists() {
-            source.push_str(&format!("(\"{entry}\", include_bytes!({:?})),\n", file));
+            let bytes = embedded.slice(file);
+            source.push_str(&format!("(\"{entry}\", {bytes}),\n"));
         }
     }
     source.push_str("];\npub fn voice_bytes(id: &str) -> Option<&'static [u8]> { VOICE_ASSETS.binary_search_by(|(key, _)| key.cmp(&id)).ok().map(|index| VOICE_ASSETS[index].1) }\n");
@@ -29,7 +128,8 @@ fn main() {
             .strip_prefix("effect-")
             .and_then(|n| n.strip_suffix(".wav"))
         {
-            source.push_str(&format!("{id:?}=>Some(include_bytes!({file:?})),\n"));
+            let bytes = embedded.slice(file);
+            source.push_str(&format!("{id:?}=>Some({bytes}),\n"));
         }
     }
     source.push_str("_=>None}}\n");
@@ -55,6 +155,7 @@ fn main() {
         "assets/art/may01-02",
         "assets/art/may03",
         "assets/art/may04-06",
+        "assets/art/may07",
         "assets/cinematics/credits",
         "assets/art/scene-lighting",
     ] {
@@ -100,7 +201,8 @@ fn main() {
         } else {
             [0., 0., 1280., 720.]
         };
-        source.push_str(&format!("Art {{resource:{resource:?},texture:{},path:{path:?},bytes:include_bytes!({file:?}),size:[{width}.,{height}.],sprite_rect:{rect:?}}},\n", i+17));
+        let embedded_bytes = embedded.slice(file);
+        source.push_str(&format!("Art {{resource:{resource:?},texture:{},path:{path:?},bytes:{embedded_bytes},size:[{width}.,{height}.],sprite_rect:{rect:?}}},\n", i+17));
     }
     source.push_str("];\npub fn art(resource:&str)->Option<&'static Art>{CHAPTER_ART.iter().find(|a|a.resource.eq_ignore_ascii_case(resource))}\n");
     let frame_folder = base.join("assets/cinematics/op00");
@@ -113,10 +215,8 @@ fn main() {
     movie_frames.sort();
     source.push_str("pub static OP00_FRAMES: &[(usize,&[u8])] = &[\n");
     for (i, file) in movie_frames.iter().enumerate() {
-        source.push_str(&format!(
-            "({},include_bytes!({file:?})),\n",
-            17 + arts.len() + i
-        ));
+        let bytes = embedded.slice(file);
+        source.push_str(&format!("({},{bytes}),\n", 17 + arts.len() + i));
     }
     source.push_str("];\n");
     source.push_str("pub static MUSIC_ASSETS: &[(&str,&[u8])] = &[\n");
@@ -126,13 +226,15 @@ fn main() {
         ("BGM02A", "nagisa.ogg"),
     ] {
         let file = base.join("assets/audio").join(filename);
-        source.push_str(&format!("({resource:?},include_bytes!({file:?})),\n"));
+        let bytes = embedded.slice(&file);
+        source.push_str(&format!("({resource:?},{bytes}),\n"));
     }
     for file in &audio {
         let name = file.file_name().unwrap().to_str().unwrap();
         if (name.starts_with("BGM") || name == "OP00.ogg") && name.ends_with(".ogg") {
             let resource = name.strip_suffix(".ogg").unwrap();
-            source.push_str(&format!("({resource:?},include_bytes!({file:?})),\n"));
+            let bytes = embedded.slice(file);
+            source.push_str(&format!("({resource:?},{bytes}),\n"));
         }
     }
     source.push_str("];\npub fn music_bytes(resource:&str)->Option<&'static [u8]>{MUSIC_ASSETS.iter().find(|(id,_)|*id==resource).map(|(_,bytes)|*bytes)}\n");
@@ -141,4 +243,5 @@ fn main() {
         source,
     )
     .unwrap();
+    embedded.finish();
 }

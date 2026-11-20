@@ -16,7 +16,7 @@ const SCENE_RESOURCES: &[&str] = &[
     "SIRO", "KURO", "AKA", "BG300", "BG031", "BG033", "FGNG01A", "FGNG01B", "FGNG01C", "FGNG01D",
     "FGNG01E", "BG011",
 ];
-const CHAPTER_NUMERALS: [&str; 23] = [
+const CHAPTER_NUMERALS: [&str; 24] = [
     "一",
     "二",
     "三",
@@ -40,6 +40,7 @@ const CHAPTER_NUMERALS: [&str; 23] = [
     "二十一",
     "二十二",
     "二十三",
+    "二十四",
 ];
 
 fn calendar_day(id: &str) -> Option<usize> {
@@ -287,6 +288,8 @@ pub enum Step {
         clip_id: String,
         #[serde(default)]
         source: Option<VoiceSource>,
+        #[serde(default)]
+        effect_only: bool,
     },
     Wait {
         duration_ms: u64,
@@ -1312,11 +1315,17 @@ impl Director {
                         botan.started_ms = self.now_ms;
                     }
                 }
-                Step::Voice { clip_id, source } => {
+                Step::Voice {
+                    clip_id,
+                    source,
+                    effect_only,
+                } => {
                     self.state.effects.voice_started_ms = self.now_ms;
                     // seen9071's hit vocalization is an effect, rather than
                     // the next narrative message's recorded dialogue voice.
-                    if source.as_ref().is_none_or(|s| s.file != "seen9071.ss") {
+                    if effect_only {
+                        self.state.effects.pending_voice = None;
+                    } else if source.as_ref().is_none_or(|s| s.file != "seen9071.ss") {
                         self.state.effects.pending_voice = Some(clip_id.clone());
                     }
                     cues.push(Cue::Voice(clip_id));
@@ -3008,6 +3017,8 @@ mod tests_may03;
 
 #[cfg(test)]
 mod tests_may04_06;
+#[cfg(test)]
+mod tests_may07;
 
 #[cfg(test)]
 fn test_fixture(name: &str) -> String {

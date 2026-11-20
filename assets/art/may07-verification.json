@@ -1,0 +1,298 @@
+{
+  "date": "2026-11-20",
+  "chapter": "第二十四章 · 5月7日",
+  "status": "completed",
+  "user_art_acceptance": "pending",
+  "fingerprint": "19362ec73022bcdc",
+  "verification_scope": "Only May 7 additions, two new PNGs, 368 new original voices, the new impact-voice binding fix, navigation and eight affected historical boundary saves. A few existing asset byte slices check the changed linker interface. Prior chapter/art/audio evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_date": "0506",
+    "previous_git_commit": "fa923c3db243a3330aebe8f13127605d55540266",
+    "previous_fingerprint": "6ed313a3ca6fa895",
+    "previous_events": 132910,
+    "previous_messages": 65918,
+    "previous_score": "assets/direction/opening-may06-complete-v5.json",
+    "previous_story": "assets/story/opening-may06-complete-v5.json",
+    "dates": [
+      "0507"
+    ],
+    "source_files": [
+      "seen1507.ss",
+      "seen2507.ss",
+      "seen3507.ss",
+      "seen4507.ss",
+      "seen6507.ss"
+    ],
+    "previous_art_count": 958,
+    "previous_art_canonical_sha256": "268e3fa576edf205a86a7692fa9ff05f015a35069d4260940551c442c459cf96",
+    "previous_scene_anchors": 1539,
+    "previous_scene_anchors_canonical_sha256": "01239f4fa37a1b5229bd10a77844bb4004d23bcb87caab56924f1f24482599d5",
+    "scope_notes": [
+      "Only May 7 five route scripts; May 8, existing endings and later-May montage remain bounded.",
+      "Pre-existing scooter preview and reading-toolbar changes from another session are preserved."
+    ]
+  },
+  "totals": {
+    "messages": 66935,
+    "events": 134800,
+    "choice_positions": 267,
+    "unique_choices": 266,
+    "original_voices": 29003,
+    "art": 960,
+    "art_by_prefix": {
+      "BG": 154,
+      "CG": 724,
+      "FG": 75,
+      "SC": 6,
+      "SH": 1
+    },
+    "checkpoints": 3107,
+    "new_day_checkpoints": 33,
+    "timeline_anchors": 1568,
+    "timeline_nodes": {
+      "scene": 2682,
+      "choice": 266
+    },
+    "timeline_links": 3784,
+    "new_voices": 368,
+    "new_events": 1890,
+    "new_messages": 1017,
+    "new_art": 2
+  },
+  "incremental": {
+    "messages": 1017,
+    "events": 1890,
+    "choices": 1,
+    "options": 2,
+    "new_original_voices": 368,
+    "new_music": 0,
+    "new_sound_effects": 0,
+    "new_source_pngs": 2,
+    "new_sprites": 1,
+    "new_backgrounds": 1,
+    "chapter_asset_items": 111,
+    "previous_resources_reused": 109,
+    "new_timeline_anchors": 29,
+    "new_day_checkpoints": 33,
+    "new_art_checkpoints": 2,
+    "calendar_commands": 5
+  },
+  "tests": {
+    "python": {
+      "count": 6,
+      "result": "passed",
+      "log": "artifacts/may07/python-tests-final.log"
+    },
+    "rust_library": {
+      "count": 3,
+      "result": "passed",
+      "log": "artifacts/may07/rust-tests.log"
+    },
+    "rust_ui": {
+      "count": 1,
+      "result": "passed",
+      "log": "artifacts/may07/rust-ui-tests.log"
+    },
+    "timeline": {
+      "result": "passed",
+      "log": "artifacts/may07/timeline-check-final.log"
+    },
+    "final_compiled_tests": {
+      "count": 4,
+      "result": "passed",
+      "log": "artifacts/may07/rust-final-tests.log"
+    },
+    "native_asset_cache": {
+      "result": "passed",
+      "log": "artifacts/may07/cache-probe.log"
+    },
+    "new_audio": {
+      "result": "passed",
+      "record": "artifacts/may07/new-audio-verification.json"
+    },
+    "local_art_review": {
+      "result": "passed",
+      "record": "artifacts/may07/review-browser/results.json",
+      "copied_pngs": 0
+    }
+  },
+  "native": {
+    "native-day": {
+      "count": 33,
+      "evidence": "artifacts/may07/native-day/checkpoints.json",
+      "log": "artifacts/may07/native-day.log"
+    },
+    "native-art": {
+      "count": 2,
+      "evidence": "artifacts/may07/native-art/checkpoints.json",
+      "log": "artifacts/may07/native-art.log"
+    },
+    "native-resumes-effects": {
+      "count": 9,
+      "evidence": "artifacts/may07/native-resumes-effects/checkpoints.json",
+      "log": "artifacts/may07/native-resumes-effects.log"
+    }
+  },
+  "native_recovery": {
+    "status": "passed",
+    "initial_day_cases": 30,
+    "recovered_day_cases": 3,
+    "total_unique_cases": 44,
+    "reason": "The first script probed a Choice before its authored 500ms portrait transition completed. Harness now waits for the real gate; no story timing changed.",
+    "retries": [
+      {
+        "log": "artifacts/may07/native-day-initial.log",
+        "result": "early choice probe"
+      },
+      {
+        "log": "artifacts/may07/native-day-tail-gpu-oom.log",
+        "result": "GPU allocation failed at startup while another application was running"
+      },
+      {
+        "log": "artifacts/may07/native-day-tail-slow-confirm.log",
+        "result": "choice/save/rollback passed, fixed confirmation delay too short on software rendering"
+      },
+      {
+        "log": "artifacts/may07/native-day-tail.log",
+        "result": "three remaining cases passed; waits observe actual input acceptance"
+      }
+    ],
+    "screenshot_recovery": "The first tail reading screenshot lagged on the hub; the same-node choice frame was manually checked and is referenced without copying. Original reading capture and diagnostics remain in evidence.",
+    "tail_renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+    "tail_cleanup": {
+      "app_returncode": -15,
+      "xvfb_returncode": 0,
+      "isolated_resources_closed": true
+    },
+    "first_30_evidence": {
+      "path": "artifacts/may07/native-day-head.json",
+      "sha256": "05a2b54e5761c92d8d5bf0ba825c327d0470d686bf2b9f103999ffc195b63542"
+    },
+    "tail_evidence": {
+      "path": "artifacts/may07/native-day-tail/checkpoints.json",
+      "sha256": "b31a055089dcce920ca3746d61a989d349e4e7b3c55dfc2cce8102d71faeb3de"
+    },
+    "reused_completed_batches": [
+      "native-art:2",
+      "native-resumes-effects:9"
+    ],
+    "image_storage": "Focused tail screenshots are referenced in place; no screenshots copied when combining evidence."
+  },
+  "raw_art_reviews": [
+    {
+      "resource": "BG029",
+      "sha256": "4301a9679f47cd517c55d3e3f592b7cad4785d7a2505d713bfea04fdd00b5a96",
+      "characters": [],
+      "format": "complete_scene",
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "no person in original or remake",
+      "native_review": "passed",
+      "notes": "Empty gym with warm wood floor/court lines, mint roof trusses, left daylight, tied green divider net, rear stage/dark curtain and basketball assembly folded overhead. Original BG029A has players and lowered hoop, so its existing resource is not interchangeable; no extra characters were added.",
+      "reading": {
+        "path": "artifacts/may07/native-art/group-6/chapter24.tomoyo.05064910.png",
+        "sha256": "00b19904d01e925808815132a36dbd1f30bcdbfaf7eee67b0680476aa4749719"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may07/native-art/group-6/chapter24.tomoyo.05064910-art.png",
+        "sha256": "53fe7c70d5136b5edd1b37f3cd0be410c2a10401c814be755e2dff12cb1f6c1b"
+      }
+    },
+    {
+      "resource": "CGKY30A",
+      "sha256": "a742bec0e8dc28b14242d05772f2531bfefda4b5a9b10eed14c4b8f747460234",
+      "characters": [
+        "Kyou"
+      ],
+      "format": "transparent_sprite",
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Compared original exact open eyes, small open mouth, faint blush, arm across upper chest and hand on opposite arm; white eyelet bow, cream sailor collar/wine trim, navy turtleneck and crest retained. Neutral light, coherent neck/shoulders and matte fabric checked; alpha edges require actual native-background confirmation.",
+      "reading": {
+        "path": "artifacts/may07/native-art/group-6/chapter24.ryou.02081240.png",
+        "sha256": "89f93d6a9651988901ec2901a8cdd0aee23aa56d4a8fdab79d731b47af839687"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may07/native-art/group-6/chapter24.ryou.02081240-art.png",
+        "sha256": "f5727940bd4d5fcf14acb2713de6b61aee1c60410805336c96019139d5b1a9c8"
+      }
+    }
+  ],
+  "manual_native_review": {
+    "status": "passed",
+    "viewed_contact_sheets": [
+      "native-review/native-day-0.jpg",
+      "native-review/native-day-1.jpg",
+      "native-review/native-resumes-effects-0.jpg"
+    ],
+    "full_views": [
+      "review-browser/chapter-0507.png",
+      "native-day/continue-group-25.png",
+      "native-art/group-6/chapter24.tomoyo.05064910-art.png",
+      "native-art/group-6/chapter24.ryou.02081240-art.png",
+      "native-day-tail/group-25/choice.png"
+    ],
+    "lighting": [
+      "New Kyou school-uniform sprite on the actual sunset courtyard BG024Y: neutral soft base light remains compatible with the warm setting; full head, neck/shoulders, hand/cuff and hair outline render correctly, with no visible magenta fringe or floating cut edge.",
+      "Empty gym BG029: left daylight, floor reflections, stage, tied divider net and folded overhead basketball assembly preserve the source composition; no people were added."
+    ],
+    "notes": [
+      "Third-row May-7 navigation, six cards and pager are legible and do not overlap. Local review page directly reads existing asset paths.",
+      "All 33 new day entries, two new asset views and nine saved-route/effect records were checked. Existing assets reuse prior art review evidence.",
+      "Software-rendered first tail capture lagged on the hub; the fully presented same-node choice screenshot was viewed at full size and referenced in the aggregate. Both captures retained; see native-recovery.json.",
+      "Both choice targets display their own source lines and unchanged sunset scene. Source-authored black-background narration remains black."
+    ],
+    "native_checks": 44
+  },
+  "direction": {
+    "save_compatibility": "Six finished May-6 saves enter their own May-7 routes while preserving live state, clocks and rollback. Two Tomoyo paths which already skipped May 7 remain finished at the May-8 boundary.",
+    "impact_voice": "Only the two new hit KOE events opt into effect_only. Voices still emit at their source timing; pending narrative voice is cleared, and the following unvoiced narration restores without replaying the hit. Both 480ms impacts and saved clocks tested.",
+    "calendar": "Five Wednesday May-7 calendars reuse SCLAP02; chapter ordinal 24 and the third tab row remain coherent."
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "launch": "./launch.sh",
+    "path": "target/debug/clannad-remake",
+    "sha256": "822fe3398f30ff334ebbbd1aa114d86841b9334ead92f297df0d7fb4f7d81525",
+    "bytes": 3395604424,
+    "log": "artifacts/may07/dev-build.log",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "mtime_utc": "2026-11-18T03:17:49.814747+00:00"
+    },
+    "compilation_memory": {
+      "rust-tests": {
+        "maximum_resident_kib": 3269760,
+        "log": "artifacts/may07/rust-tests.log"
+      },
+      "rust-ui-tests": {
+        "maximum_resident_kib": 7144432,
+        "log": "artifacts/may07/rust-ui-tests.log"
+      },
+      "dev-build": {
+        "maximum_resident_kib": 7337768,
+        "log": "artifacts/may07/dev-build.log"
+      }
+    },
+    "embedding": "Native Linux x86_64 builds link read-only ELF data slices generated directly from existing files. Canonical file paths share a symbol, unchanged archives are cached and intermediate objects removed. Other targets retain include_bytes!. Original runtime slice APIs and standalone executable behavior are preserved.",
+    "interface_checks": "Both new art byte slices, a shared existing sprite, two new voice byte slices and one existing hit voice match their source files. No historical full decoding or image review performed."
+  },
+  "storage": {
+    "new_canonical_pngs": 2,
+    "page_image_copies": 0,
+    "generator_paths": "Symbolic links to canonical project PNGs.",
+    "unrelated_changes": "Pre-existing and concurrent scooter preview, toolbar, settings-audio and BGM16C changes remain in the shared workspace; no user application was closed."
+  },
+  "limitations": [
+    "User artwork acceptance remains pending.",
+    "Current route-clear/light state remains in the existing v5 save; the independent global unlock system and Steam achievements are not implemented.",
+    "Windows/macOS runtime validation is deferred as established by project scope."
+  ]
+}

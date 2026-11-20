@@ -1,0 +1,64 @@
+{
+  "scope": "Chapter 24 / May 7 only",
+  "status": "integrated_for_review",
+  "user_acceptance": "pending",
+  "newly_generated_images": 2,
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "assets": [
+    {
+      "resource": "BG029",
+      "output": "assets/art/may07/BG029.png",
+      "reference": "reference/original/images/BG029/BG029.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story.\nAsset type: one complete opaque 16:9 visual-novel background, CLANNAD BG029.\nInput image 1 is the ORIGINAL GAME reference for exact gym identity, architecture, empty scene and arrangement. Redraw it cleanly; do not add characters.\nScene: empty Japanese high-school gym in daytime. Preserve the low oblique view across polished honey-gold wood flooring and red/green/white court markings. Warm ochre wood walls. Raised stage and closed dark blue curtains across the rear-right wall, two tall dark wall speakers, small framed plaques. High bright clerestory windows along the left wall, mint-green steel roof trusses and white ceiling panels, suspended light fittings. Long tied/folded green divider net hangs from ceiling to floor at far left. At upper middle the MAIN basketball hoop assembly is folded up horizontally under the roof, not lowered in front of the stage. Smaller wall-mounted basketball backboard on left wall; pale green double doors at back-left. No players, no balls, no kendo equipment or new furnishings.\nComposition: keep original stage/window/net perspective and strong left daylight, extend the horizontal view naturally to 16:9 while preserving the full roof and a generous foreground floor. Crisp but painterly anime background, layered architectural detail, warm soft bounced light and believable glossy wood reflections. Match the reference geometry; no fisheye, impossible truss intersections or floating furniture. Full-bleed 1672x941 or another exact 16:9 large PNG, no frame, text overlay, captions, UI, logo or watermark.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG029/BG029.png",
+          "sha256": "4d0f03c982d14827086d13c1935bf1789420d9e75dc0abf086dd72928dd8059d",
+          "role": "original-game identity, exact source variant, pose/outfit and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f213d8b2-6ee4-4746-920a-3411088b5cd8.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "4301a9679f47cd517c55d3e3f592b7cad4785d7a2505d713bfea04fdd00b5a96"
+    },
+    {
+      "resource": "CGKY30A",
+      "output": "assets/art/may07/CGKY30A.png",
+      "reference": "reference/original/images/cgky30a/cgky30a.png",
+      "alpha": true,
+      "prompt": "Use case: illustration-story / identity-preserve.\nAsset type: ONE isolated transparent visual-novel character sprite, CLANNAD Kyou Fujibayashi, resource CGKY30A.\nImage 1 is the original-game identity/variant/pose/clothing reference. Use only this reference and the written requirements; redraw rather than merely upscale. Preserve her recognizable age, face, exact emotion and outfit.\nCharacter: Kyou, long flowing purple hair and purple/violet eyes, white folded bow with delicate eyelet-lace tails at screen-right side of head. Front/three-quarter bust, head slightly inclined as reference, both eyes OPEN, composed serious/slightly shy gaze and faint cheek blush, small barely open mouth. Do not turn this into a grin, closed eyes, an angry scowl or a generic smiling girl. Natural moderate anime facial proportions and convincing skull, jaw, neck and shoulders. Preserve the hair part, bangs, long locks and silhouette with continuous natural roots; large and medium layered locks with selected refined strand accents, soft broad varied highlights. Avoid dense parallel scratches, narrow brilliant white hair ribbons, metallic oil sheen, flat featureless masses and cap seams.\nCostume and pose: cream/yellow school sailor uniform, wide white collar with wine-red parallel trim, soft dark navy high turtleneck underneath, silver button, wine-red-edged cuffs and blue/gold school crest as visible in source. Same partly folded arms: one hand crosses in front and gently grips the opposite upper arm at screen left, index finger lies upward along that arm; preserve visible fingers and wrist connection. No prop, cards, additional arms or changed hand gesture. Soft matte woven cloth and restrained folds, no plastic/satin shine.\nLighting: soft broadly neutral form lighting, suitable for daytime school corridors and warm evening scenes without fixed one-sided sun rim. Clean confident thick-to-thin contours with restrained interior detail, coherent cel shading.\nFraming: same bust/upper-body crop as source, full intact head, hair bow and visible shoulders/hand, short clear margin above head and side hair. Keep the lower torso cropped at the same visible forearm/cuff level as reference; no legs or full-body view. Center the visible character. Large high-resolution PNG with GENUINE transparent alpha. Exactly one character; no background, checkerboard, scenery, external shadow, halo, translucent haze, detached specks, text, UI, logo or watermark.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgky30a/cgky30a.png",
+          "sha256": "ae580be935cd363ebf704524d8f381786c80104ce5c6272c64499e348936a853",
+          "role": "original-game identity, exact source variant, pose/outfit and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a87eeaf4-b5fa-4caf-9b4b-9b0aafbcdd4b.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "a742bec0e8dc28b14242d05772f2531bfefda4b5a9b10eed14c4b8f747460234",
+      "opaque_bounds": [
+        299,
+        89,
+        1260,
+        1086
+      ],
+      "source_opaque_bounds": [
+        277,
+        85,
+        1115,
+        960
+      ]
+    }
+  ]
+}

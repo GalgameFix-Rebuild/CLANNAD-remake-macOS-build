@@ -31,6 +31,12 @@ def expand(c,scene,line,text):
     action=names[name]
     label=''
     if m:=re.search(r'@mes_str\((\d+)',text):label=c.translations[int(m[1])]
+    if getattr(c,'effect_only_combo_voices',False) and action in ['weak','medium','special_a','special_b','special_b_silent']:
+        # These source KOE calls voice the impact caption, not a later
+        # narrative message. Existing compiled chapters retain their data.
+        if c.steps[-1]['kind']=='voice':
+            c.steps[-1]['effect_only']=True
+            c.pending_voice=None
     resource=re.search(r'\((CG\w+)\)',text)
     c.emit('combo',scene,line,action=action,text=label,resource=resource[1].upper() if resource else None,
            macro_source=dict(file='seen9071.ss',entry={'start':0,'start_solo':1,'end':2,'hide':3,

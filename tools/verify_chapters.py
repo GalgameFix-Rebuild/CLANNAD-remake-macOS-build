@@ -15,7 +15,7 @@ from capture_opening import own_window
 
 BASE=Path(__file__).resolve().parents[1]
 OUT=BASE/'artifacts/april16-18/native'
-GROUP_ORDER=[*range(5), *range(7,25), 5, 6]
+GROUP_ORDER=[*range(5), *range(7,26), 5, 6]
 REVIEW_Y_OFFSET=max(0,(len(GROUP_ORDER)+10)//11-2)*44
 
 def main():
@@ -132,6 +132,13 @@ def main():
                     if f'->"{node}"' in result:return result
                     assert time.monotonic()<deadline,result
                     time.sleep(.05)
+            def wait_for_choice(count):
+                deadline=time.monotonic()+8
+                while True:
+                    result=click(button=8)
+                    if f'choice_count={count}' in result:return result
+                    assert time.monotonic()<deadline,result
+                    time.sleep(.05)
             click();click(960,384);time.sleep(1.2)
             assert 'view=Continue->Continue' in click(button=8)
             capture('continue-first-chapter')
@@ -227,17 +234,18 @@ def main():
                         'chapter21.tomoyo.05054110':('chapter21.tomoyo.05054640','chapter21.tomoyo.05054160'),
                         'chapter22.kotomi.03074570':('chapter22.kotomi.03075190','chapter22.kotomi.03074620'),
                         'chapter23.tomoyo.05062140':('chapter23.tomoyo.05063240','chapter23.tomoyo.05062190'),
+                        'chapter24.ryou.02081740':('chapter24.ryou.02081860','chapter24.ryou.02081790'),
                     }.get(entry['node_id'])
                     if choice_targets and not entry.get('calendar'):
-                        click();assert 'choice_count=2' in click(button=8)
-                        if group in [16, 17, 18, 19, 20, 22, 23, 24]:
+                        click();wait_for_choice(2)
+                        if group in [16, 17, 18, 19, 20, 22, 23, 24, 25]:
                             capture(f'group-{group}/choice')
                         key(0xffc2) # F5, explicit save at choice.
                         click(600,502);wait_for_node(choice_targets[0])
                         key(0xffc6) # F9, exact choice restored.
                         assert 'choice_count=2' in click(button=8)
                         click(600,454);wait_for_node(choice_targets[1])
-                        if group in [16, 17, 18, 19, 20, 22, 23, 24]:
+                        if group in [16, 17, 18, 19, 20, 22, 23, 24, 25]:
                             key(0xffc2) # Save a branch together with its rollback history.
                             key(0xff08) # Backspace returns to the line before the choice.
                             assert f'->"{entry["node_id"]}"' in click(button=8)
@@ -245,7 +253,7 @@ def main():
                             assert choice_targets[1] in click(button=8)
                             key(0xff08)
                             assert f'->"{entry["node_id"]}"' in click(button=8)
-                            click();assert 'choice_count=2' in click(button=8)
+                            click();wait_for_choice(2)
                             key(0xffc2)
                         choices_verified=True
                         quick_choice_owner=entry['node_id']
@@ -271,17 +279,29 @@ def main():
                         time.sleep(.15)
                         returned=click(150,550)
                     assert 'view=Pause->TitleConfirm' in returned, returned
-                    time.sleep(.75)
-                    key(0xff53) # Right selects the shared confirmation's accept button.
-                    key(0xff0d)
+                    # Wait for actual input acceptance: software renderers can
+                    # present the confirmation later than its animation duration.
+                    deadline=time.monotonic()+15
                     returned=click(button=8)
+                    while 'view=TitleConfirm->TitleConfirm' in returned:
+                        assert time.monotonic()<deadline, returned
+                        key(0xff53) # Right selects the confirmation's accept button.
+                        key(0xff0d)
+                        time.sleep(.2)
+                        returned=click(button=8)
                     assert 'view=Title->Title' in returned, returned
-                    time.sleep(.25)
-                    returned=click(960,384)
-                    assert 'action=TitleSelect(1)' in returned, returned
-                    time.sleep(1.2)
-                    returned=click(button=8)
-                    assert 'view=Continue->Continue' in returned, returned
+                    deadline=time.monotonic()+15
+                    while True:
+                        returned=click(960,384)
+                        if 'action=TitleSelect(1)' in returned:break
+                        assert 'view=Title->Title' in returned and time.monotonic()<deadline, returned
+                        time.sleep(.15)
+                    deadline=time.monotonic()+15
+                    while True:
+                        returned=click(button=8)
+                        if 'view=Continue->Continue' in returned:break
+                        assert time.monotonic()<deadline, returned
+                        time.sleep(.1)
                     (OUT/'checkpoints.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n')
                 print(f'CHECKPOINT_GROUP_OK group={group} count={len(group_entries)}',flush=True)
             if args.nodes:
@@ -310,6 +330,8 @@ def main():
                 assert f'view={view}->{view}' in result,result
                 resource=saved['direction']['state']['resource']
                 assert f'resource={resource} ' in result,result
+                if fixture.stem=='narration-after-kendo':
+                    assert 'audio voice=none' in result,result
                 shot='saved-scenes/'+fixture.stem
                 capture(shot)
                 key(0x0068);time.sleep(.25);capture(shot+'-art');key(0x0068)
