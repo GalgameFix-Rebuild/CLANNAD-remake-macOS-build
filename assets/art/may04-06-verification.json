@@ -1,0 +1,2252 @@
+{
+  "date": "2026-11-20",
+  "chapters": [
+    "第二十一章 · 5月4日",
+    "第二十二章 · 5月5日",
+    "第二十三章 · 5月6日"
+  ],
+  "status": "completed",
+  "user_art_acceptance": "pending",
+  "fingerprint": "6ed313a3ca6fa895",
+  "verification_scope": "Only May 4–6 additions, newly imported audio, 93 new source PNGs, new effects, navigation and eleven necessary historical boundary-save interfaces. Existing historical chapter/art/audio evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_date": "0503",
+    "previous_git_commit": "cb550bb1f0b41b516e380e91edfb2ee9eedccaf4",
+    "previous_fingerprint": "2b19d53e9a250b9f",
+    "previous_events": 119956,
+    "previous_messages": 59172,
+    "previous_score": "assets/direction/opening-may03-complete-v5.json",
+    "previous_story": "assets/story/opening-may03-complete-v5.json",
+    "dates": [
+      "0504",
+      "0505",
+      "0506"
+    ],
+    "source_ranges": {
+      "seen5430": [
+        [
+          3750,
+          4638
+        ],
+        [
+          4639,
+          6697
+        ]
+      ],
+      "seen6445": [
+        [
+          392,
+          409
+        ]
+      ],
+      "seen6444": [
+        [
+          1,
+          528
+        ]
+      ],
+      "seen6900": [
+        [
+          993,
+          1139
+        ]
+      ]
+    },
+    "helper_sources": [
+      "seen4904",
+      "seen4999",
+      "seen0444"
+    ],
+    "scope_notes": [
+      "Original route endings and undated epilogues remain attached to their authored entry day; no later dates invented.",
+      "Nagisa shared route stops before the later-May montage beginning at seen6444:529.",
+      "Unrelated scooter CG preview edits are preserved and excluded from this chapter task.",
+      "seen2506 includes three authored May-7 voting messages in one conditional path; the following May-7/8 source files remain bounded and are not compiled."
+    ],
+    "previous_art_count": 865,
+    "previous_art_canonical_sha256": "c0cd66171e948f284160b800c30964f2c6d6a2403d11ff52299f7419f861f33d",
+    "previous_scene_anchors": 1404,
+    "previous_scene_anchors_canonical_sha256": "ec810dd5d3ec089c029dde9307396919de833ae4683fd982378ad6ba69b30cda"
+  },
+  "totals": {
+    "messages": 65918,
+    "events": 132910,
+    "choice_positions": 266,
+    "unique_choices": 265,
+    "option_positions": 589,
+    "unique_options": 587,
+    "voice_commands": 28753,
+    "original_voices": 28635,
+    "art": 958,
+    "art_by_prefix": {
+      "BG": 153,
+      "CG": 723,
+      "FG": 75,
+      "SC": 6,
+      "SH": 1
+    },
+    "checkpoints": 3072,
+    "new_day_checkpoints": {
+      "22": 56,
+      "23": 71,
+      "24": 56
+    },
+    "art_checkpoints": 648,
+    "timeline_anchors": 1539,
+    "timeline_nodes": {
+      "scene": 2648,
+      "choice": 265
+    },
+    "timeline_links": 3747,
+    "scope": "Complete April 14–May 6; route-specific May 7/8 boundaries; Ryou, Yukine and Kotomi conditional endings; Nagisa later-May montage remains bounded."
+  },
+  "incremental": {
+    "new_message_definitions": 6746,
+    "reachable_new_day_message_visits": 6861,
+    "reused_message_visits": 115,
+    "dormant_retained_shared_positions": 74,
+    "events": 12954,
+    "new_unique_menus": 12,
+    "new_unique_options": 25,
+    "raw_choice_positions": 13,
+    "raw_option_positions": 27,
+    "new_original_voices": 2615,
+    "new_effects": 4,
+    "new_source_pngs": 93,
+    "new_sprites": 70,
+    "new_foreground_cgs": 17,
+    "new_backgrounds": 6,
+    "new_timeline_anchors": 135,
+    "new_day_checkpoints": 183,
+    "new_art_checkpoints": 93,
+    "calendar_commands": 17
+  },
+  "tests": {
+    "python": {
+      "count": 6,
+      "result": "passed",
+      "log": "artifacts/may04-06/python-tests-final.log"
+    },
+    "rust_library": {
+      "count": 6,
+      "result": "passed",
+      "log": "artifacts/may04-06/rust-tests.log"
+    },
+    "rust_ui": {
+      "count": 2,
+      "result": "passed",
+      "log": "artifacts/may04-06/rust-ui-tests.log"
+    },
+    "timeline": {
+      "result": "passed",
+      "log": "artifacts/may04-06/timeline-check-final.log"
+    },
+    "new_audio": {
+      "result": "passed",
+      "record": "artifacts/may04-06/new-audio-verification.json"
+    },
+    "local_art_review": {
+      "result": "passed",
+      "record": "artifacts/may04-06/review-browser/results.json",
+      "copied_pngs": 0
+    }
+  },
+  "native": {
+    "native-day": {
+      "count": 183,
+      "evidence": "artifacts/may04-06/native-day/checkpoints.json",
+      "log": "artifacts/may04-06/native-day.log"
+    },
+    "native-art": {
+      "count": 93,
+      "evidence": "artifacts/may04-06/native-art/checkpoints.json",
+      "log": "artifacts/may04-06/native-art.log"
+    },
+    "native-resumes-effects": {
+      "count": 18,
+      "evidence": "artifacts/may04-06/native-resumes-effects/checkpoints.json",
+      "log": "artifacts/may04-06/native-resumes-effects.log"
+    }
+  },
+  "native_retry": {
+    "status": "passed",
+    "reason": "The original Yukine light fixture was overwritten by a later phase after its one-shot HGET cue. Export now retains the first frame before the cue; the entire eighteen-case resume/effects batch passed on retry. No production code or timing changed.",
+    "initial_log": "artifacts/may04-06/native-initial.log",
+    "initial_fixture_log": "artifacts/may04-06/native-resumes-effects-late-fixture.log",
+    "retry_log": "artifacts/may04-06/native-retry.log",
+    "counts": {
+      "native-day": 183,
+      "native-art": 93,
+      "native-resumes-effects": 18
+    },
+    "total": 294
+  },
+  "raw_art_reviews": [
+    {
+      "resource": "BG005N1",
+      "sha256": "ba74a13520b70fd584f3dfa1e78be12117e6dac832f01ccbe6dbdd0abfafec80",
+      "format": "complete_scene",
+      "characters": [],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "no recognizable character in original",
+      "native_review": "passed",
+      "notes": "Original perspective, day/night/weather and important objects compared; no people added.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18125350.png",
+        "sha256": "42565a99e9c7117c4a991c07784ef3cfd003ca077ebe0a65621415ab36425e2b"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18125350-art.png",
+        "sha256": "c5eca06db2bb471523c6a03c33c1959ce70d3d01e4b4f3056eb2705292895fc5"
+      }
+    },
+    {
+      "resource": "BG006N2",
+      "sha256": "4a37aa880fb8dbc5de27a21c81208187e0ef6871f7be6413e532e05b4c6388a1",
+      "format": "complete_scene",
+      "characters": [],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "no recognizable character in original",
+      "native_review": "passed",
+      "notes": "Original perspective, day/night/weather and important objects compared; no people added.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.nagisa.18130030.png",
+        "sha256": "ed015508ee9989b386206ddded63d668beefef88c456a80090ffa4e80c7e8125"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.nagisa.18130030-art.png",
+        "sha256": "4927ad219be19c78debe3a3fa595cacf576fc5323fa3b9e24059db9db7649519"
+      }
+    },
+    {
+      "resource": "BG018Y",
+      "sha256": "be0ab987c170d7da857836913899dcebfdb560d5e27d50b47b08a7ad82338e01",
+      "format": "complete_scene",
+      "characters": [],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "no recognizable character in original",
+      "native_review": "passed",
+      "notes": "Original perspective, day/night/weather and important objects compared; no people added.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter23.ryou.02078130.png",
+        "sha256": "51bda3295774df22008c5301d45ccb046d089d8474b746acd8a57d0b44076650"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter23.ryou.02078130-art.png",
+        "sha256": "8e1d94c59ff8d82a99ea90ca54aaf09c6c62b1fe45d95a74be80552b626c11be"
+      }
+    },
+    {
+      "resource": "BG052",
+      "sha256": "23fb5b70c13eee42e75bfc3f28a8793fa4a943c6d691a67285914a0c73c26b9c",
+      "format": "complete_scene",
+      "characters": [],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "no recognizable character in original",
+      "native_review": "passed",
+      "notes": "Original perspective, day/night/weather and important objects compared; no people added.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter17.yukine.08051310.png",
+        "sha256": "fc94d0b050accb7ab8c60c1e2e4ed3447f5689c6c3ecc2ad8080ba2982eadb21"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter17.yukine.08051310-art.png",
+        "sha256": "07c5775e3217ac856eb1b1603664967abecfdad3c52939cdd3a3aaedba4ee15a"
+      }
+    },
+    {
+      "resource": "BG084H",
+      "sha256": "0aa752901e6e9675645c79df44902d86fbeb4be4d96d4bfc853e01700b55639c",
+      "format": "complete_scene",
+      "characters": [],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "no recognizable character in original",
+      "native_review": "passed",
+      "notes": "Original perspective, day/night/weather and important objects compared; no people added.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03072470.png",
+        "sha256": "768684930ece2f7c7e2264af341d60bf13b02ca23638340e78805308550df6c1"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03072470-art.png",
+        "sha256": "c82fd7c8ec49d59745ddcd9d7e5692e47be64397bf7bbf7c5a24bd750ea77e0d"
+      }
+    },
+    {
+      "resource": "BG311",
+      "sha256": "6193ef97132091afdeadbdadb9a64d59ac3231b820a337f13c5f1d1116cab304",
+      "format": "complete_scene",
+      "characters": [],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "no recognizable character in original",
+      "native_review": "passed",
+      "notes": "Original perspective, day/night/weather and important objects compared; no people added.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/fantasy.01006080.png",
+        "sha256": "98bc0f0ba46aedaddfa4861469a7eb0a474a1abcba29c6bf8c3d8fcdc913e239"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/fantasy.01006080-art.png",
+        "sha256": "49d9208ce79dab8b6d83137734b39565256a0516d43a80b5c7e1c10e6179e8bf"
+      }
+    },
+    {
+      "resource": "CGAK11P",
+      "sha256": "ff15b4a5d97924df1258a9adef79e498cb3bcad1f502ad77f03f2c43ab744cf6",
+      "format": "transparent_sprite",
+      "characters": [
+        "Akio"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Adult masculine face, pajama collar/buttons, exact angry/closed-eye/gritted/speaking expressions, toothpick present only in original P variants, absent in PT. Soft neutral light and matte cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18125520.png",
+        "sha256": "0f53969c012ad50ee697526376262a30bdcd0b7b24de5af37ebe86390ce2fe98"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18125520-art.png",
+        "sha256": "1bc0325648f6cfab1b39041753d6f54aa6578666965d673f869ec5cb9b36336d"
+      }
+    },
+    {
+      "resource": "CGAK12P",
+      "sha256": "0fa3a0fd85fab4a040fdd8423fc6c2a3f130313526080b062cc735f2201dcc23",
+      "format": "transparent_sprite",
+      "characters": [
+        "Akio"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Adult masculine face, pajama collar/buttons, exact angry/closed-eye/gritted/speaking expressions, toothpick present only in original P variants, absent in PT. Soft neutral light and matte cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18125530.png",
+        "sha256": "1696d9b2d0183ec2d10cb175f5d1f232380a9c4aef3f3aaf2f5c281eea78acb9"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18125530-art.png",
+        "sha256": "58b338024ea8b6c966ae21c5bc55b426f10a6dc6aa88639283e4f1d1d57da3b1"
+      }
+    },
+    {
+      "resource": "CGAK12PT",
+      "sha256": "b402541b0804960c1c23d5971be17d21f23bd1356ea2542b88098e1a52865259",
+      "format": "transparent_sprite",
+      "characters": [
+        "Akio"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Adult masculine face, pajama collar/buttons, exact angry/closed-eye/gritted/speaking expressions, toothpick present only in original P variants, absent in PT. Soft neutral light and matte cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.nagisa.18130110.png",
+        "sha256": "c9175177f99fd6e100e61b7d0f0e38a5a0152893cc4b57a5632812c3a4f3a57d"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.nagisa.18130110-art.png",
+        "sha256": "03d2af19c9f1a1ccce5d561c8db47faf5b3ff10a1076e74c5f28c848e3d707d8"
+      }
+    },
+    {
+      "resource": "CGAK13P",
+      "sha256": "41c4ac65a1e5984137f471032ccf0081aa421a515078f1b3a89f388139f834f1",
+      "format": "transparent_sprite",
+      "characters": [
+        "Akio"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Adult masculine face, pajama collar/buttons, exact angry/closed-eye/gritted/speaking expressions, toothpick present only in original P variants, absent in PT. Soft neutral light and matte cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18125450.png",
+        "sha256": "3a8a003cb1ff0086cc808cdae99f83dc59acfa4bbcc34ee8cb870e0bc35a6b6f"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18125450-art.png",
+        "sha256": "80fee624df02db35042a4b6575d9c8cc7a2a263959eb9920c167cfa360556e98"
+      }
+    },
+    {
+      "resource": "CGAK13PT",
+      "sha256": "288efdfba07adb8af8673a4b4130eca5222e75c61257a8559a9cd4f40c3b74ff",
+      "format": "transparent_sprite",
+      "characters": [
+        "Akio"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Adult masculine face, pajama collar/buttons, exact angry/closed-eye/gritted/speaking expressions, toothpick present only in original P variants, absent in PT. Soft neutral light and matte cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.nagisa.18130070.png",
+        "sha256": "4923f800f37e065b0c320802c433297ab94fd2dd63eb247ceb3f636d555ea2f6"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.nagisa.18130070-art.png",
+        "sha256": "c97a7095d36735efa572769036615c21e8d3a3c954c685f4fbf2958ff4a16588"
+      }
+    },
+    {
+      "resource": "CGAK14P",
+      "sha256": "181cafdd66ff82662cb15e8cd3defb2c3afff2854f6d3da48d9040bcee0ac6aa",
+      "format": "transparent_sprite",
+      "characters": [
+        "Akio"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Adult masculine face, pajama collar/buttons, exact angry/closed-eye/gritted/speaking expressions, toothpick present only in original P variants, absent in PT. Soft neutral light and matte cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18125430.png",
+        "sha256": "a4c9153e55abbb5ab4ce21b3b19fbf6ed02a37771e7407d1b41555213ff31497"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18125430-art.png",
+        "sha256": "d9fe535ec66ee2ad256b67da03d211b5365a7ab11eafe96de3ac06895a3df38d"
+      }
+    },
+    {
+      "resource": "CGAK14PT",
+      "sha256": "f5462029defc0d887e671f4ad9ada984551339e3b475702ae7302dac0aec0815",
+      "format": "transparent_sprite",
+      "characters": [
+        "Akio"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Adult masculine face, pajama collar/buttons, exact angry/closed-eye/gritted/speaking expressions, toothpick present only in original P variants, absent in PT. Soft neutral light and matte cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.nagisa.18130010.png",
+        "sha256": "6c9dd13e3d8dc7a11628f4b8d990fef11f96b36115276643c2043ee82f5b5a9c"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.nagisa.18130010-art.png",
+        "sha256": "43613521bffd13d2f8bfe540205335a197f39d7505f1511350c5c2f5ec24ebcc"
+      }
+    },
+    {
+      "resource": "CGAK15P",
+      "sha256": "100ca4af4dc703e3405d43b2ec8a75d53707d8b9aa05db3da8e9867600872edd",
+      "format": "transparent_sprite",
+      "characters": [
+        "Akio"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Adult masculine face, pajama collar/buttons, exact angry/closed-eye/gritted/speaking expressions, toothpick present only in original P variants, absent in PT. Soft neutral light and matte cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18125720.png",
+        "sha256": "8fe1bbd5fe693ddc489b9850e58591cbc8e7823d409265b390106387e8b30d07"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18125720-art.png",
+        "sha256": "2568cd025dec2d0368af7e8798c0d278ba017dbd5087cdb2f5c073e6021560fc"
+      }
+    },
+    {
+      "resource": "CGAK15PT",
+      "sha256": "23c8ef2ccb998615d086ce4736c1ef7fbfb49ee23a09b2421931d971056b7755",
+      "format": "transparent_sprite",
+      "characters": [
+        "Akio"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Adult masculine face, pajama collar/buttons, exact angry/closed-eye/gritted/speaking expressions, toothpick present only in original P variants, absent in PT. Soft neutral light and matte cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.nagisa.18130130.png",
+        "sha256": "12bc48100c54de5ac0f96db47980c39b322381e8fa0026c2e83b868aa2539b65"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.nagisa.18130130-art.png",
+        "sha256": "4432331c553b9dd687bc28c0215885245cb8d816070c2d6fbfa1c94349d99efa"
+      }
+    },
+    {
+      "resource": "CGAK16PT",
+      "sha256": "883936c0ffe565edd0bc732dc6b701605bbec1dc470ce7ff72341c10d39ceae7",
+      "format": "transparent_sprite",
+      "characters": [
+        "Akio"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Adult masculine face, pajama collar/buttons, exact angry/closed-eye/gritted/speaking expressions, toothpick present only in original P variants, absent in PT. Soft neutral light and matte cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.nagisa.18130170.png",
+        "sha256": "4f058f8ede544efa96874da6d22778f122269048e516a286fe7b03b834bcba1b"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.nagisa.18130170-art.png",
+        "sha256": "93cc74421232426a69295b01fdafdf20783c3df43106ae5a08b0cf6c76aa448d"
+      }
+    },
+    {
+      "resource": "CGAK19P",
+      "sha256": "d30cc1975fdf26f0ae6a9b497dfaddec55b652d918f4983b87947fd3daf1f1d8",
+      "format": "transparent_sprite",
+      "characters": [
+        "Akio"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Adult masculine face, pajama collar/buttons, exact angry/closed-eye/gritted/speaking expressions, toothpick present only in original P variants, absent in PT. Soft neutral light and matte cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18125410.png",
+        "sha256": "e631fe92527f5c30496695d613b0f5a05ddd28f86fecc391367b4438fdf42781"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18125410-art.png",
+        "sha256": "af2f89fd8d213e118ac167bd2320ab1086c9765a3b2b8831be9e2e90f24fbe87"
+      }
+    },
+    {
+      "resource": "CGAK20P",
+      "sha256": "350aa1ad300852492ad4264c72471c0bd125447997a83d9addde04820fc7d412",
+      "format": "transparent_sprite",
+      "characters": [
+        "Akio"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Adult masculine face, pajama collar/buttons, exact angry/closed-eye/gritted/speaking expressions, toothpick present only in original P variants, absent in PT. Soft neutral light and matte cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18125390.png",
+        "sha256": "bc4b18584d5074cc122d495c2dec8fa3e4d59fe4066a0dbe0fa42b96c1232b13"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18125390-art.png",
+        "sha256": "99317818e331026f216531aa0fdd361b5ec9efdd206db637d688afd9d98eb98a"
+      }
+    },
+    {
+      "resource": "CGAK20PT",
+      "sha256": "ce7208711cb3580de2388c895d9c1e73d1ec99b4bf1703ec2c5f39c918907af6",
+      "format": "transparent_sprite",
+      "characters": [
+        "Akio"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Adult masculine face, pajama collar/buttons, exact angry/closed-eye/gritted/speaking expressions, toothpick present only in original P variants, absent in PT. Soft neutral light and matte cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.nagisa.18129960.png",
+        "sha256": "ee101f328331cabda4f3a4236660290e7131c8d851086a6664f3361eaabfc9a2"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.nagisa.18129960-art.png",
+        "sha256": "a7de793302d92e72042e11a591dc927102ed0877abbfbadc97c6a40c07b8ed39"
+      }
+    },
+    {
+      "resource": "CGAK22P",
+      "sha256": "ca1d7614ae4d23d3212c03c19afc5df9a91027ef8558045f3a8672974c38711e",
+      "format": "transparent_sprite",
+      "characters": [
+        "Akio"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Adult masculine face, pajama collar/buttons, exact angry/closed-eye/gritted/speaking expressions, toothpick present only in original P variants, absent in PT. Soft neutral light and matte cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18126340.png",
+        "sha256": "4a08920ce323d58feb54196a34bd17eed42c193e65e737890b41041292589112"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18126340-art.png",
+        "sha256": "3aa9365333cde982633659ce8c46b56cade9babf58b858e0e6b823913c7a7590"
+      }
+    },
+    {
+      "resource": "CGAK23P",
+      "sha256": "b9c65b8f875795c53f25cdfb14c3458bda0f158ef7f77baf63e9da903f0a65c1",
+      "format": "transparent_sprite",
+      "characters": [
+        "Akio"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Adult masculine face, pajama collar/buttons, exact angry/closed-eye/gritted/speaking expressions, toothpick present only in original P variants, absent in PT. Soft neutral light and matte cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18125690.png",
+        "sha256": "7884109db017c4109ba9fff3dc0ccdc938fc749ecc09935555afd8494681a048"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18125690-art.png",
+        "sha256": "edc140594c949718949d09c16331e746d89fa11304c1080945ab90bc937dc38e"
+      }
+    },
+    {
+      "resource": "CGAK24P",
+      "sha256": "54354fce5c448fba634419438222ce1d798f4f186fdd9457494286144aa67e62",
+      "format": "transparent_sprite",
+      "characters": [
+        "Akio"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Adult masculine face, pajama collar/buttons, exact angry/closed-eye/gritted/speaking expressions, toothpick present only in original P variants, absent in PT. Soft neutral light and matte cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18126460.png",
+        "sha256": "e226c0fdef1f5a9b75a1d3c5166ebf7e5cb6da5c52f865d2ee030e5d7a7802a6"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18126460-art.png",
+        "sha256": "6935026e840212ba60a884b6c26aafa6fe86921573ec5eebfdfac2cbe8d7ca0e"
+      }
+    },
+    {
+      "resource": "CGAK26P",
+      "sha256": "6d2fefb02fec5d2103b8060a50fe310da0508de78854ae67b54c2cff42316034",
+      "format": "transparent_sprite",
+      "characters": [
+        "Akio"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Adult masculine face, pajama collar/buttons, exact angry/closed-eye/gritted/speaking expressions, toothpick present only in original P variants, absent in PT. Soft neutral light and matte cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18126280.png",
+        "sha256": "527158ad2d89b906723ee4669672589c40d06f08a0356ab58e3bd66bab21ee4d"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.nagisa.18126280-art.png",
+        "sha256": "d7984fef711a505c29c8db7a3d75d18cdb2b5595108715f60bfce011d37a2c66"
+      }
+    },
+    {
+      "resource": "CGAK26PT",
+      "sha256": "5987705c128441506d8f4efa6f36b4ce3095852888a1d54efc4d121aa85f7b8f",
+      "format": "transparent_sprite",
+      "characters": [
+        "Akio"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Adult masculine face, pajama collar/buttons, exact angry/closed-eye/gritted/speaking expressions, toothpick present only in original P variants, absent in PT. Soft neutral light and matte cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.nagisa.18130030.png",
+        "sha256": "ed015508ee9989b386206ddded63d668beefef88c456a80090ffa4e80c7e8125"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.nagisa.18130030-art.png",
+        "sha256": "4927ad219be19c78debe3a3fa595cacf576fc5323fa3b9e24059db9db7649519"
+      }
+    },
+    {
+      "resource": "CGKT10C",
+      "sha256": "cb952cdfb6151784dfa73877654358846cfe4c34ed39fffd28ebfe3d5b778dae",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03066440.png",
+        "sha256": "47d18ef5e38aa02379fe2d0f876c98b87bbbd13d973d35216780a393e8a1325e"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03066440-art.png",
+        "sha256": "be4d27c23fd0a86a2a759a0b53ff0e3de84107a3a6f1034dde8b4b5d80ea7196"
+      }
+    },
+    {
+      "resource": "CGKT10D",
+      "sha256": "a2d39dee323651254b30135b49c156085a35c85906d3bba202541c0b69fe3233",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.kotomi.03074440.png",
+        "sha256": "003ea5e09889e2311924d524e8cbc72a6cb19b7a7f4530e7d9d2bc462313002d"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.kotomi.03074440-art.png",
+        "sha256": "71ec498dbef1002ef6ce4e0836dc8e7311d4f626ad0f1674b4c54a19bd1de4b0"
+      }
+    },
+    {
+      "resource": "CGKT11C",
+      "sha256": "66127d4e33648c3d690e57c4300b61938ed87d7f5d2612d6235d8b4310056b7d",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03066350.png",
+        "sha256": "9b691d99d3897c4026f20c47fd1da585c149667e22ec44e8dc9327faa1ead9a7"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03066350-art.png",
+        "sha256": "beb92b0ce19a02d9e4b053c73a405396b06453adbaa9d9e3ed5b41131d7858c8"
+      }
+    },
+    {
+      "resource": "CGKT11D",
+      "sha256": "8b932e5488d7a439f09b19da9576d49f7054ed43295f51c42eed0e5229e25f99",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03068400.png",
+        "sha256": "f412f90a23cc76949df29bc30008a224c1ee5e1b5b025d09f3aa27541e06956b"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03068400-art.png",
+        "sha256": "9c417adfcd9bb81aa854f62c7eee9fcbc1356365a37fa1f124660d73f7333484"
+      }
+    },
+    {
+      "resource": "CGKT12C",
+      "sha256": "1c99f58b50071164436530945dd50f03c4953ae4606212823f39b52fa9c6c6ae",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03066390.png",
+        "sha256": "7ce632952bc096939ee28f3a92a57a8b991d229cac2df6a3cb28eec3c70353b2"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03066390-art.png",
+        "sha256": "a22c4477ddf01377e5925c5fb1d6315a76b262f159b2a57dcfb39fc34eb920a8"
+      }
+    },
+    {
+      "resource": "CGKT12D",
+      "sha256": "d16d4a480a2a07ff24b96da3ece03b0067674cd94e40e784e9089def24ef3f49",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03072330.png",
+        "sha256": "cd926986465bd77e34e40944b5febb139d505e5ed759670fe63e4211c48deb36"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03072330-art.png",
+        "sha256": "6f69f4a113555af362eb5aaaf7080e32ce9a28cba654a443d8533d4e78df03de"
+      }
+    },
+    {
+      "resource": "CGKT13C",
+      "sha256": "6f5c869e9146d516807ec6fa8d9d194abac8ccf21a10da9950115a243d699f1d",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03066280.png",
+        "sha256": "aeac617cad2d6b89959aba0eedb1ebaef52c70d96738441fe38f9ade83065401"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03066280-art.png",
+        "sha256": "2c5c095e80e96acf065d3a2354aebbdba03c84f3526460c99fc387657420cd7e"
+      }
+    },
+    {
+      "resource": "CGKT13D",
+      "sha256": "9134aff6b9c1ef5090cff1935c4e11f55f681d376113881021a80594c53e8e8c",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.kotomi.03076610.png",
+        "sha256": "fccb2abde67d6cd45991594a4aaa56750a31c302650bbff2821b4360e288f355"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.kotomi.03076610-art.png",
+        "sha256": "617e05ce3e44ed7e6f51aff8ec5cacff926bbfcaf7fa4f6dcbc525409c4d6f41"
+      }
+    },
+    {
+      "resource": "CGKT14C",
+      "sha256": "ce9776fdd6c45b9426354b707ab6bb6c0cd7bb854f874929306ca585f8a96c72",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03071590.png",
+        "sha256": "0417f3a6d16125bf716c5d3a9fff9d9607b8e7be8eff41bc1761243f9a79c087"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03071590-art.png",
+        "sha256": "c1bd44159ae9df99e6559508d07dff19e9d7777dd1064d832b4eff1e214e5ee3"
+      }
+    },
+    {
+      "resource": "CGKT15C",
+      "sha256": "9a12ebaf56d52f9fb6392abf6e0835a7b912510ffe27419ab6c1a5c297042858",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03066260.png",
+        "sha256": "e5d3f7b5f2b92c32f366cd2130c1a3dba2e3a7cca4953464fdd17dfbe9e7bafb"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03066260-art.png",
+        "sha256": "7526723778819c4d25ac9c9f172e3c3ed2ec4eaeaf239eb0c4ecaebdeb875f81"
+      }
+    },
+    {
+      "resource": "CGKT15D",
+      "sha256": "7dfec77e25414209ad75fb94d32532d2d94f1527e617fbb50f2a940137b9a8bf",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03066610.png",
+        "sha256": "9f1cfd78508eebb478b7b0e62a1fad0a06163e816573052b532a75166681302d"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03066610-art.png",
+        "sha256": "f19f9c1d5751f1e471d20a4b0cb50cc7c19abcd86bae86e75f40d8163194f0e7"
+      }
+    },
+    {
+      "resource": "CGKT16C",
+      "sha256": "a4f3d6177007b32ad7a667a5cdb09774862d07ae87cc2b26eeea4a783f1bc670",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03073210.png",
+        "sha256": "a1fb6ea06e44d14f0db6a4aa9b96ca22f438b58274cd566a19dcd1764f0fc6a1"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03073210-art.png",
+        "sha256": "2cf86abbc596d87d18e2784ec324cb92e1a45e3f99b208496f310a6182ae0cb2"
+      }
+    },
+    {
+      "resource": "CGKT16D",
+      "sha256": "c30deaa493fdbfb1b2d401a4481903dfb5f0a753a4324f1a7b7882e5ae580436",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.kotomi.03076850.png",
+        "sha256": "3dec6451b2dd20a2e0beceffefae362c4e9555dd26bd2cb630334f2862645ecc"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.kotomi.03076850-art.png",
+        "sha256": "2c39d8b7393ebc638a5371fa47f8fa91c76c06df0ec3aa966fe200483320de16"
+      }
+    },
+    {
+      "resource": "CGKT17C",
+      "sha256": "d096a991453b87ea01e750f5e1b6f6e5a349070d16923d4a548a971a7d261623",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03066330.png",
+        "sha256": "5bd079bc2fee5408c18a7f48380b3b93c82a923de5e9170d5ec93c6e2a72f28a"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03066330-art.png",
+        "sha256": "1e9b81d66813752b27bbd96820996ae43b724f9aa64e79e495394dca9ccba171"
+      }
+    },
+    {
+      "resource": "CGKT17D",
+      "sha256": "e086065a569b1150a039b3c2ab0f3b00aa3fea0f38b96b5db9c97274d45fa004",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03072200.png",
+        "sha256": "d4d32a6cbd78b91da59a40eec2149760ee0ea1c9328ea3d017b9f24a9827edcb"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03072200-art.png",
+        "sha256": "8f6daffcac8f45f1b634fc7b354e86e7568a1248f7dce7dff62875fbc2f45139"
+      }
+    },
+    {
+      "resource": "CGKT18C",
+      "sha256": "ec778adf1ac8b254164a519ed941fcb9e9f6f8a23072e12660f946c5bfeee262",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.kotomi.03079930.png",
+        "sha256": "7a29c9c93af348008489fec32cce912bc8604a4844db95bdbab25ba167fd9335"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.kotomi.03079930-art.png",
+        "sha256": "6862fccfeb63f2f5cb3ec9536c224a7931d73d8c71dd16a900e1ec3ed30675b4"
+      }
+    },
+    {
+      "resource": "CGKT19C",
+      "sha256": "535f7a88ed37017a66523a71070b51b36c0e90f3b9c09bd2485138bd8184e0ba",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03066550.png",
+        "sha256": "5f966f458b41a8605e52729cbb03131119062adaad7468516886df1b3f2985e3"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03066550-art.png",
+        "sha256": "e7e8c23d3080d037ed5dc76159ccf380212b8ed771a5358db2aa37eaa0495bc9"
+      }
+    },
+    {
+      "resource": "CGKT19D",
+      "sha256": "6fe8225ba0d690ee70191474fa1f91365070053e83113d099af05b93a2cf7c10",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.kotomi.03076270.png",
+        "sha256": "4c09cb9ffcccfd4b3013d920d3f1f618709b68a67f5290660c58b6255fdf6fb7"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.kotomi.03076270-art.png",
+        "sha256": "625b0afe00729961533bfd0652e6466f1a29e9bcc016f093f8b7b969c61a8de4"
+      }
+    },
+    {
+      "resource": "CGKT20D",
+      "sha256": "8b347a0e7239ca339b461d3684a2fc6ba5d140f8777318af8525bdda1df70166",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03067190.png",
+        "sha256": "90e86f9ee58a182e70e5ca68095f60491d0c4e44c20d330bf5be103e34f63e7c"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03067190-art.png",
+        "sha256": "0833a71e3a8e95099d2fa6143e73d029d97cb02e7de27395eff7457a17e61835"
+      }
+    },
+    {
+      "resource": "CGKT21C",
+      "sha256": "5022ad1d5d925179433ab676eaf8443b7311494adef33b04cabd6132ab987c5e",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03070290.png",
+        "sha256": "1f64bb081b0dae7447f897fd8d62d7bce45befa81b7f943875311acf346484a9"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03070290-art.png",
+        "sha256": "6859d0391b3ec698e85bfbf3adf47d23716ab9cec00a84871c074462a7d77328"
+      }
+    },
+    {
+      "resource": "CGKT21D",
+      "sha256": "d20a1d10e193f72525ed39add22445c87dad1e98e7bcbae4d46c0499d683e54b",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/kotomi-bad-date.03115440.png",
+        "sha256": "433bc00c688c7efbdcf7842d7f6b9a3ffb6e7a367bf32f7ebbd3f0134a5c632b"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/kotomi-bad-date.03115440-art.png",
+        "sha256": "ffbe49de6914ab079ecd7c5c67f3919ecc05ed4292d703a98ecdbdd21363c8b7"
+      }
+    },
+    {
+      "resource": "CGKT22C",
+      "sha256": "03e904a9b36ce697495a156c9b4eb47a90378f2e7770681a30b86d322c738378",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03069010.png",
+        "sha256": "ce1b311cc0bd39c55965029fcf6f46afda67e6f3b8db21268673514641313f7c"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03069010-art.png",
+        "sha256": "c3ec39d78d0100c49acfdfcf4481f55575292a45f7f26f027e8f1102c9bf4ecf"
+      }
+    },
+    {
+      "resource": "CGKT22D",
+      "sha256": "588b953b5351c08727ea829a35299132f65cfffc37d70d98215fb8d26d3d697d",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03071170.png",
+        "sha256": "0bf65c1099a96901981e4df7ad4b5d0bcebdfb720798410c9969720948680229"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03071170-art.png",
+        "sha256": "60c6321042c158eeb3db6b0856adeaf791eee91329e68032510bee6df1ae6f0e"
+      }
+    },
+    {
+      "resource": "CGKT23D",
+      "sha256": "803f39e2ab88b5bfef92b7340d711b5d734c22d74573062eeb46bcad6572088a",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03068860.png",
+        "sha256": "531e154f7eed1f3e2e7514fa13474cb3f30bd3cc9dbfb96dfd064fb612f0b7f0"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03068860-art.png",
+        "sha256": "2f1e3b6f55fdb13cd2be40983bd4aa10f3b916584f6b88f67afd46b66882583e"
+      }
+    },
+    {
+      "resource": "CGKT30C",
+      "sha256": "ee216cb0d305b7b60084533c5f1253809b4eb93ae9765321b9c04af8bfa6a8e7",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03068260.png",
+        "sha256": "b64860c23b8b88defeeed85b111a4e1e0b5c54f86475f81f7e82769c86e6c87d"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03068260-art.png",
+        "sha256": "8ea4f6158bd13a0101432ac78feb5962e9b0f9069c47d79705e684bba81dc3c8"
+      }
+    },
+    {
+      "resource": "CGKT30D",
+      "sha256": "8af071922397c1038c0d09df4c177ef86b1a68894c5cee589ed238e25c91e4a3",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.kotomi.03077760.png",
+        "sha256": "023535f57c43b83513c29f0880a5a10ac1c461ecc6cb03802a2d4dff8661afb7"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.kotomi.03077760-art.png",
+        "sha256": "45b4fd91d38f90ae8790b15ae71adfc0690af0b70abcc1d58451ccb6bc963477"
+      }
+    },
+    {
+      "resource": "CGKT31C",
+      "sha256": "3b3934a34b013714f3318355ef14eb55982f9dd0409e5155b8f5f4f310b3b029",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03072600.png",
+        "sha256": "057992c648aa1041ffb4092da17a534fbc31655e30e3b09d2bbd95e7635beab4"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03072600-art.png",
+        "sha256": "1b3ded669e09d9c75c3e1fa390bb36dd35cd3cd444c9253d0a5b4e22e83f822e"
+      }
+    },
+    {
+      "resource": "CGKT31D",
+      "sha256": "ea06db210ee17be23fd283991bb92f0b61cd187202140e2e16c10209b546958d",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03070370.png",
+        "sha256": "ec95f975093de17761c5dd787de6e11a5ff283be8cd16d282283de73695e26fb"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03070370-art.png",
+        "sha256": "3a5e2ca8dbec77063ed72bc9b30d398890387f16d004781e34a8382568f02103"
+      }
+    },
+    {
+      "resource": "CGKT32C",
+      "sha256": "c0d8542bf3137c9c516511f7d5ef9af703a1a1fe4ae90486ee8c369b4326f072",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/kotomi-bad-date.03117160.png",
+        "sha256": "5344873aedf71ebf8cabb07407777b780444fb9e2a056eff40a02446c4d72405"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/kotomi-bad-date.03117160-art.png",
+        "sha256": "0baf27a45c9154a75984bcdabaadb5fe8fa3bfe7e5d102909849cec99d6d67f7"
+      }
+    },
+    {
+      "resource": "CGKT33C",
+      "sha256": "dbf34b2cf26b0ca3950dbb790296dd1f290ffe6f28543a2ab3963ab9d2d6f690",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/kotomi-bad-date.03117210.png",
+        "sha256": "011cd330aaebcbfcc0488ffb9672ddb8309c6a83ffabb36901142855b67162f5"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/kotomi-bad-date.03117210-art.png",
+        "sha256": "4a437d9a79818816cca7b9a668e3c8df174bb244c2d5918e915ea47e9ab2f807"
+      }
+    },
+    {
+      "resource": "CGKT33D",
+      "sha256": "27bf7526c8635e322d11dbb8ed226432ec61c647c0218793489f238bd736d767",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03067640.png",
+        "sha256": "af763c1f832a894e9649659baadb3bce1799d17895d58eda9245b3375d3a2ad7"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03067640-art.png",
+        "sha256": "39602f344b83e5f6893f47b1ed4dfd445efc9b9952a6e26005ba6f7eef8615d7"
+      }
+    },
+    {
+      "resource": "CGKT34C",
+      "sha256": "dd874e488630d84f6bd9baeafd242916ba6c1c4822ddd2a9d3c19f79a1ff5e68",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kotomi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Exact eyes/brows/mouth and front/three-quarter poses compared individually; pink twin-tail ties, parted forehead, continuous roots and layered locks checked in all 32 head details. Navy off-shoulder crossed-strap dress remains matte; clasped hands, visible fingers and low-arm variants kept distinct.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.kotomi.03076940.png",
+        "sha256": "ed098b92c05e8000c1d63f19edbdb495c3da09de24ee1f9015c34114291bff19"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.kotomi.03076940-art.png",
+        "sha256": "21bfbd2c3d3f4ca79dc3c254d0edccf44b8389e69e013167a38fbb4db0ff0e10"
+      }
+    },
+    {
+      "resource": "CGKY14D",
+      "sha256": "6a70c237d55e781584f570303c68e086dc014ead0eff06c47c8349d816693d2f",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kyou"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Long purple hair, violet eyes, white bow, red hoodie/light jacket; original arms/hand-at-chin and open/closed mouths preserved, coherent neck/shoulders and soft cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03066990.png",
+        "sha256": "c9ccf42b8d41ff56a8e4af1340df00bbe945ecfea1148cb06fa62b4abe140b27"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03066990-art.png",
+        "sha256": "093152865062171f7ada4b67e4b96bb6982b8ae510b51934046805aa947d019f"
+      }
+    },
+    {
+      "resource": "CGKY23C",
+      "sha256": "021ea14d4dfcd02b49b5a1750476444b61ad8a7ed750db6418a3958bc3e61f4f",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kyou"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Long purple hair, violet eyes, white bow, red hoodie/light jacket; original arms/hand-at-chin and open/closed mouths preserved, coherent neck/shoulders and soft cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03071310.png",
+        "sha256": "d9def916956f980aa42ebade943b38a1018934a8e36febfb8f2d23d20f8053ed"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03071310-art.png",
+        "sha256": "554b618563409c2836d48c7a23c486c58d6bb8dbd5a836890d693557554f5eee"
+      }
+    },
+    {
+      "resource": "CGKY24D",
+      "sha256": "41a2a72d6659fe303c13fd5e53befab76737aaf1be532fedf34644a77097b8eb",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kyou"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Long purple hair, violet eyes, white bow, red hoodie/light jacket; original arms/hand-at-chin and open/closed mouths preserved, coherent neck/shoulders and soft cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03072110.png",
+        "sha256": "f856ef942d9c5b2045cef36e194e15117cc3a4ea24145099a3916e32dcea3978"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03072110-art.png",
+        "sha256": "c5d659bb4e34942bda56ee7394fd40afbffc99eae0d524d24170d07afaa9fcca"
+      }
+    },
+    {
+      "resource": "CGKY30C",
+      "sha256": "c7a487891236529f8a04532a6a4615d6d457a571c50fd7487b4e28de545433f2",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kyou"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Long purple hair, violet eyes, white bow, red hoodie/light jacket; original arms/hand-at-chin and open/closed mouths preserved, coherent neck/shoulders and soft cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03068040.png",
+        "sha256": "e959fa61ed6b013893f3ea3b2f13574a7732ca5bc00fd5754638daf1d87928e2"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03068040-art.png",
+        "sha256": "3de7137e0d8df9133dbdac8b4565924b1101ced6e958a0fccb45ad8c336fe30d"
+      }
+    },
+    {
+      "resource": "CGKY33D",
+      "sha256": "02fe44c419033ed34857474742ef9f6a48f8f62f0b0934280e71c32a157df917",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kyou"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Long purple hair, violet eyes, white bow, red hoodie/light jacket; original arms/hand-at-chin and open/closed mouths preserved, coherent neck/shoulders and soft cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03067670.png",
+        "sha256": "f88a79f2391457ded40980ff37bf2e4f4e5c6763e9c387816d51aef01d9804b6"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03067670-art.png",
+        "sha256": "973b8df5310534ef4c5f1e09caf576c07ae95aec3ef0b72e41e28794103c80ed"
+      }
+    },
+    {
+      "resource": "CGKY33E",
+      "sha256": "78dfbcf7a1e9ad70fc7de6e90a9e699e2e7f24bdf1421981ff5a4ef4d2e1dd89",
+      "format": "transparent_sprite",
+      "characters": [
+        "Kyou"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Long purple hair, violet eyes, white bow, red hoodie/light jacket; original arms/hand-at-chin and open/closed mouths preserved, coherent neck/shoulders and soft cloth.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03067710.png",
+        "sha256": "538c46ff93f95de4c7b76b8440e2b074d162be3714d089176901e23e3721500b"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03067710-art.png",
+        "sha256": "0cf32a86cc400954610b731d106dbcb77072a0622efde9e827b8a8feabf86111"
+      }
+    },
+    {
+      "resource": "CGNG25AZ",
+      "sha256": "44be4f88e1bb13700906d78eeb4d5037c7c956a0a1f17c1022fbe8e2cb6a205b",
+      "format": "transparent_sprite",
+      "characters": [
+        "Nagisa"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Closed smiling eyes, small mouth, red hairpins/two ahoge, cream ribbed turtleneck/pinafore and clasped hands preserved.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03067420.png",
+        "sha256": "16b385890eba8623c45c5bddf6e63d4c0516b928a670ddf8aec44d5457ddfe84"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03067420-art.png",
+        "sha256": "d739f7eeb51072f7e5c536c917a3212f6a27bd119588b247097149c849c8a46c"
+      }
+    },
+    {
+      "resource": "CGRY11G",
+      "sha256": "c69e60efd8861b18978755b5f9fea117388d469ff8b6150e401be039e6430eb1",
+      "format": "transparent_sprite",
+      "characters": [
+        "Ryou"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Short purple bob/blue eyes/white ribbons; original casual blouse/pinafore versus CGRY14B school uniform, fortune cards and fingertip-at-chin kept separate. Fingers/card fan and exact shy/closed-eye/surprised acting checked.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02070360.png",
+        "sha256": "370dae562f8160916b014fe478c9bbcd0546ce3cc9217f1f4437f3f24c0091a0"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02070360-art.png",
+        "sha256": "c0457ca88ec5eed6cb76c3454cd21f20e777e8c5f262db29811112f564cce006"
+      }
+    },
+    {
+      "resource": "CGRY12E",
+      "sha256": "68d2c1b49ab684ba383d4dbb0e7cae4731d9703b99708e10fd1a90ea1775e4eb",
+      "format": "transparent_sprite",
+      "characters": [
+        "Ryou"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Short purple bob/blue eyes/white ribbons; original casual blouse/pinafore versus CGRY14B school uniform, fortune cards and fingertip-at-chin kept separate. Fingers/card fan and exact shy/closed-eye/surprised acting checked.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02070180.png",
+        "sha256": "bfebaef431629cad8ae2bfad61f7c137191d5ab8ba28a46f1be28b35458c2080"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02070180-art.png",
+        "sha256": "970f1814a643ef2fee11352e55f25253d11a5bcaeefc53cfa5381168ce450a00"
+      }
+    },
+    {
+      "resource": "CGRY12G",
+      "sha256": "64548f84a30122863273558df6c0be07016d5a0612300bd47410f7b0bfad8f78",
+      "format": "transparent_sprite",
+      "characters": [
+        "Ryou"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Short purple bob/blue eyes/white ribbons; original casual blouse/pinafore versus CGRY14B school uniform, fortune cards and fingertip-at-chin kept separate. Fingers/card fan and exact shy/closed-eye/surprised acting checked.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02070260.png",
+        "sha256": "76d13bb63ddab8672cc72a0ca86bc19ea8dd7497c86551f92842bea8e7fcd66e"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02070260-art.png",
+        "sha256": "fa8fb43ce4a34451c0fd14c0c07add5574cbde440965ee364fab2e36bce1ed31"
+      }
+    },
+    {
+      "resource": "CGRY13D",
+      "sha256": "87432492befc0b6cd430d214fdc980787b1c7c8e62475f4258a3268799304700",
+      "format": "transparent_sprite",
+      "characters": [
+        "Ryou"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Short purple bob/blue eyes/white ribbons; original casual blouse/pinafore versus CGRY14B school uniform, fortune cards and fingertip-at-chin kept separate. Fingers/card fan and exact shy/closed-eye/surprised acting checked.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03071210.png",
+        "sha256": "c51e6a2c693be9eb094c959cf9edc8071097aea93c6b5186be5a8ed60c9400ef"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03071210-art.png",
+        "sha256": "8d0bb4b70955312987a5faca681df0a9a5aa76d840eea235d0b863f2085d6ab0"
+      }
+    },
+    {
+      "resource": "CGRY14B",
+      "sha256": "ecf7eb4124cd8103db98292dfac9d42ab80006e45f88bed9240e64367fcffe43",
+      "format": "transparent_sprite",
+      "characters": [
+        "Ryou"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Short purple bob/blue eyes/white ribbons; original casual blouse/pinafore versus CGRY14B school uniform, fortune cards and fingertip-at-chin kept separate. Fingers/card fan and exact shy/closed-eye/surprised acting checked.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter23.kotomi.03082890.png",
+        "sha256": "a4fe875fd8a2cca2a0032d1b8a03a0f880ca28e6d002032c193693ef185a7838"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter23.kotomi.03082890-art.png",
+        "sha256": "cec933f950b3e462094901a73957e993ddea3164b831e2506eb27110cc69ec29"
+      }
+    },
+    {
+      "resource": "CGRY15G",
+      "sha256": "3fb691631c0e54afad36e8e08cdf0afff5aa88a632dd31d86d66bfbab9a468d8",
+      "format": "transparent_sprite",
+      "characters": [
+        "Ryou"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Short purple bob/blue eyes/white ribbons; original casual blouse/pinafore versus CGRY14B school uniform, fortune cards and fingertip-at-chin kept separate. Fingers/card fan and exact shy/closed-eye/surprised acting checked.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02070340.png",
+        "sha256": "4dc9c4cac8dc281b76042216e01f2276d95ef883374b82ed9c088ba02f01b0e2"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02070340-art.png",
+        "sha256": "d9c78866efbd1e47dc88490988df7a5ff074517efeeb99e2349ba214b4e4d2d8"
+      }
+    },
+    {
+      "resource": "CGRY18D",
+      "sha256": "60d03daab0fbfb0c00ee341ea44921cfb0a80f68f86b60751ef5d74e10f66b7e",
+      "format": "transparent_sprite",
+      "characters": [
+        "Ryou"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Short purple bob/blue eyes/white ribbons; original casual blouse/pinafore versus CGRY14B school uniform, fortune cards and fingertip-at-chin kept separate. Fingers/card fan and exact shy/closed-eye/surprised acting checked.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03070690.png",
+        "sha256": "f78ae9c79d56590e7d038f1b5ac1fa0e163a65d6bfe7b0cdba71000a8dc4f893"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter21.kotomi.03070690-art.png",
+        "sha256": "ce731d27c7bd087a026a389e12e1a3cc87f8294ffc17bf8f882514b47971b737"
+      }
+    },
+    {
+      "resource": "CGRY20E",
+      "sha256": "9bb1f0d7ab68a7259f59193ef68c65d0988f985955589671f4cf4610f0ac5fd1",
+      "format": "transparent_sprite",
+      "characters": [
+        "Ryou"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Short purple bob/blue eyes/white ribbons; original casual blouse/pinafore versus CGRY14B school uniform, fortune cards and fingertip-at-chin kept separate. Fingers/card fan and exact shy/closed-eye/surprised acting checked.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02069610.png",
+        "sha256": "71a91cc2f25f25e1606bc03f7914cd78bd8d418e723aaca9f418d7f4c135089f"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02069610-art.png",
+        "sha256": "3edd6cea191b9d4d72852e7d89e3953a186d4ff125e91268680fe07009084dde"
+      }
+    },
+    {
+      "resource": "CGRY22E",
+      "sha256": "5f120d83299bef82083c149ddb74408549b411b621cf16c6445714f701002d42",
+      "format": "transparent_sprite",
+      "characters": [
+        "Ryou"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Short purple bob/blue eyes/white ribbons; original casual blouse/pinafore versus CGRY14B school uniform, fortune cards and fingertip-at-chin kept separate. Fingers/card fan and exact shy/closed-eye/surprised acting checked.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02070490.png",
+        "sha256": "572fc7a17b9306f100a034152f0e56cebc22e5947b397a59cb58097aeb404bf6"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02070490-art.png",
+        "sha256": "2cc47b6e56088f6e2bcf38400322b24b1a17da2834601e4c65f23a0e28e8299c"
+      }
+    },
+    {
+      "resource": "CGRY24E",
+      "sha256": "b3f11f4e60acaafa39c66020c54ecfd48768209101de3b71a50a09a2b626210e",
+      "format": "transparent_sprite",
+      "characters": [
+        "Ryou"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Short purple bob/blue eyes/white ribbons; original casual blouse/pinafore versus CGRY14B school uniform, fortune cards and fingertip-at-chin kept separate. Fingers/card fan and exact shy/closed-eye/surprised acting checked.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02069190.png",
+        "sha256": "a8d1abb533daa118761ba2eff97ab1587616aabeda06263c848c45b60f5947d4"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02069190-art.png",
+        "sha256": "61329f9f94b9939191334976e5d4f5641318b9f083a6064043ccb63e73fb4e20"
+      }
+    },
+    {
+      "resource": "CGRY25E",
+      "sha256": "f2dc4321f09261b05ffd6af8f0e60dac7e5e3186cc699958f9b609085351e437",
+      "format": "transparent_sprite",
+      "characters": [
+        "Ryou"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Short purple bob/blue eyes/white ribbons; original casual blouse/pinafore versus CGRY14B school uniform, fortune cards and fingertip-at-chin kept separate. Fingers/card fan and exact shy/closed-eye/surprised acting checked.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02069200.png",
+        "sha256": "c8c4e3094af950da9cd48c38f8c95eccad9881c7d966d6ffa0f3fdabfd7d253e"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02069200-art.png",
+        "sha256": "798e144c4f8a8a561e7116f0e121c6fe00dbf3ee92bdf4e843cfc18898fbf72f"
+      }
+    },
+    {
+      "resource": "CGTM19S",
+      "sha256": "beebe49f25f1e9198436c1f226819f332d84f48e440af34755b67eead6089360",
+      "format": "transparent_sprite",
+      "characters": [
+        "Tomoyo"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Silver hair/dark headband, quiet versus uneasy face and head angles, black ribbed turtleneck, soft neutral light.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.tomoyo.05055430.png",
+        "sha256": "954853ca9f26b2b89833e496f93ab1127c757fce42383c2b1aad2db12336565c"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.tomoyo.05055430-art.png",
+        "sha256": "29f924ed66e991af4c9e0c3c79d7354781ce9d29e4edd422740a53544eb96f17"
+      }
+    },
+    {
+      "resource": "CGTM32S",
+      "sha256": "b519d3fb3ce7cb02425a0fe0fce5e84dda5fc48f1751b80eed346647dbfbfaaf",
+      "format": "transparent_sprite",
+      "characters": [
+        "Tomoyo"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "transparent canvas checked",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Silver hair/dark headband, quiet versus uneasy face and head angles, black ribbed turtleneck, soft neutral light.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.tomoyo.05055840.png",
+        "sha256": "244a6a0098e5b92d43d96343f50b86b1fc9eed9aaf2165c96225412ae6217d1f"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.tomoyo.05055840-art.png",
+        "sha256": "e08cb1f7fe1b5495126acdb11e0414d8efe6aa96f51bce7175fe321572ab9a2e"
+      }
+    },
+    {
+      "resource": "FGFU10",
+      "sha256": "d018ec451dde16dd52c4c0aedac533f2230ed22879db6eb849cdbe508ec4a947",
+      "format": "complete_scene",
+      "characters": [],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "no recognizable character in original",
+      "native_review": "passed",
+      "notes": "Original FGFU10 contains NO Fuko or other person: imaginary blue ruined wasteland, tilted skeletal towers, cracked ground and horizon glow. Reviewed as a complete special background, not a character CG.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.fuko.04079720.png",
+        "sha256": "2a5c30e673a28303b31400b4af20ff151f5dff4fae5c0621f7c466c3e0ee6e21"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.fuko.04079720-art.png",
+        "sha256": "fbd13c09a4fd48a37ef8a9e77427e70f1b6eaa0546c40a9db4827061b63cc15e"
+      }
+    },
+    {
+      "resource": "FGKY02A",
+      "sha256": "f5132533aede4c9c9de0f26a2dc3dd8704ef90fefd37035a1fb7f9f6979e3b54",
+      "format": "complete_scene",
+      "characters": [
+        "Ryou",
+        "Tomoya hand"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Corrected arcade setting: blue monitor light, star-pattern plastic curtains, cream prize cabinet with orange hood; removed invented books/stationery/window/moon. A/B/C visibly stack Ryou hand on Tomoya hand; G/H/I show only Ryou resting hand. All six expressions individually compared; cabinet/background locked.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02071640.png",
+        "sha256": "f7920773e9cf06a125f20311133e0c0c1d6254979b4812ca63e7afc284d50748"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02071640-art.png",
+        "sha256": "253dcdc1bc89fc06baf41f52cf6b2348ad59cd7df9b3cb7f1822a3f6483a0ec7"
+      }
+    },
+    {
+      "resource": "FGKY02B",
+      "sha256": "bc99a5d7f5056ad49ca7ff3280a40159cc359f82de2a5672d4d4f26aea867b9a",
+      "format": "complete_scene",
+      "characters": [
+        "Ryou",
+        "Tomoya hand"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Corrected arcade setting: blue monitor light, star-pattern plastic curtains, cream prize cabinet with orange hood; removed invented books/stationery/window/moon. A/B/C visibly stack Ryou hand on Tomoya hand; G/H/I show only Ryou resting hand. All six expressions individually compared; cabinet/background locked.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02071690.png",
+        "sha256": "a793d783718ad825b8236c103796d21067ea14a8371853d81afe6b97485ecca9"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02071690-art.png",
+        "sha256": "1c4574a3e7485d4faf8abe36b8b6c5a1d5b6bb6d92381c64af318ccee4e34244"
+      }
+    },
+    {
+      "resource": "FGKY02C",
+      "sha256": "115dd15a4a6f718797948366756a77cf88bfe0ad14cba01cf83fde824d42e48e",
+      "format": "complete_scene",
+      "characters": [
+        "Ryou",
+        "Tomoya hand"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Corrected arcade setting: blue monitor light, star-pattern plastic curtains, cream prize cabinet with orange hood; removed invented books/stationery/window/moon. A/B/C visibly stack Ryou hand on Tomoya hand; G/H/I show only Ryou resting hand. All six expressions individually compared; cabinet/background locked.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02071620.png",
+        "sha256": "a4bf31f99c08903f0632db8573405f60e612d154d93bddc4ae0d5c249e81ce4a"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02071620-art.png",
+        "sha256": "c665e9026efd0923c3a46ebd4f5e8bf8984857c83104c35bdf28f0b376d3db5b"
+      }
+    },
+    {
+      "resource": "FGKY02G",
+      "sha256": "b95d30f610683968602d048e78ad392a5e16daaa893c3c70e5f458d255ac5252",
+      "format": "complete_scene",
+      "characters": [
+        "Ryou",
+        "Ryou only"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Corrected arcade setting: blue monitor light, star-pattern plastic curtains, cream prize cabinet with orange hood; removed invented books/stationery/window/moon. A/B/C visibly stack Ryou hand on Tomoya hand; G/H/I show only Ryou resting hand. All six expressions individually compared; cabinet/background locked.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02071450.png",
+        "sha256": "e533b95a1d2aeed15d518b33ef6dc91f5e1af6bcc6a019ddd99db767f45f99e5"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02071450-art.png",
+        "sha256": "bd8f5d2aea5a00a1c43ab995694f4e9f45a883ccfaa2c934bdc2b2d766c1ba07"
+      }
+    },
+    {
+      "resource": "FGKY02H",
+      "sha256": "a0c1c8fcc5422f1d8091016eb91ea63d743337d12a1b74dae47cdb901978f9da",
+      "format": "complete_scene",
+      "characters": [
+        "Ryou",
+        "Ryou only"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Corrected arcade setting: blue monitor light, star-pattern plastic curtains, cream prize cabinet with orange hood; removed invented books/stationery/window/moon. A/B/C visibly stack Ryou hand on Tomoya hand; G/H/I show only Ryou resting hand. All six expressions individually compared; cabinet/background locked.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02071180.png",
+        "sha256": "961586a691f6b2b52128839449dde47e15f0cf7a36e5db91070b630c9ccd7406"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02071180-art.png",
+        "sha256": "b50f4171594cd09d2b1d218a9bfef3330d8e9d60acd14438939e67140d2e58a5"
+      }
+    },
+    {
+      "resource": "FGKY02I",
+      "sha256": "01ea2c1ed12e7b48956f83ce952ba0a7d3d5ee8c1433f2cb7e8d626e533b8ed9",
+      "format": "complete_scene",
+      "characters": [
+        "Ryou",
+        "Ryou only"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Corrected arcade setting: blue monitor light, star-pattern plastic curtains, cream prize cabinet with orange hood; removed invented books/stationery/window/moon. A/B/C visibly stack Ryou hand on Tomoya hand; G/H/I show only Ryou resting hand. All six expressions individually compared; cabinet/background locked.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02071290.png",
+        "sha256": "2af25d47a1dc8cd6dd184c8f9c76df98e9b231403bf0ad8a638910602dec4185"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02071290-art.png",
+        "sha256": "10f2b740ea3f091067582c39dd65aec7895d934b8269076ef36f5148f1cb16f1"
+      }
+    },
+    {
+      "resource": "FGKY03A",
+      "sha256": "1989626e4044b8c5078b5fd50d6f6ccd11f1ea3ffc0f0d81d9eeaf3647092d45",
+      "format": "complete_scene",
+      "characters": [
+        "Ryou"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Close portraits preserve open/closed eyes and small mouth differences, shy blush, lavender bob/white ribbons, believable neck and green-white daylight backdrop. Full opaque foreground variants retain full-frame composition.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02074350.png",
+        "sha256": "3bc1823f87092c21e852421b8a4b25497e3c6d349ed4ac41862fbfe1c3a08869"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02074350-art.png",
+        "sha256": "df6cda4c23dac6f2fe5ed27fcc3fa551d3405d166d8a869c3469b85e35d6adc9"
+      }
+    },
+    {
+      "resource": "FGKY03B",
+      "sha256": "1f9d74f9a3db7a6f040c473acc5550189c3669bf5cd6ad354e5a7eb581c570c5",
+      "format": "complete_scene",
+      "characters": [
+        "Ryou"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Close portraits preserve open/closed eyes and small mouth differences, shy blush, lavender bob/white ribbons, believable neck and green-white daylight backdrop. Full opaque foreground variants retain full-frame composition.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02072310.png",
+        "sha256": "a21bc9213c853a4aff6ed674118d1ad98a92bc6300423b762f8641519a48945a"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02072310-art.png",
+        "sha256": "de31672e357007b18de107db279a24a5ee86c6ff3744d6da8df25fedd7326f4a"
+      }
+    },
+    {
+      "resource": "FGKY03C",
+      "sha256": "ed02000fd5ed177e728da9e6953d0d7edefb28353c24dd5f7a46b83cfdaf01d5",
+      "format": "complete_scene",
+      "characters": [
+        "Ryou"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Close portraits preserve open/closed eyes and small mouth differences, shy blush, lavender bob/white ribbons, believable neck and green-white daylight backdrop. Full opaque foreground variants retain full-frame composition.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02071920.png",
+        "sha256": "855146af05e9a116f44a161771eeeedf759eb33adb2d1e60312b71f1f9bccd39"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.ryou.02071920-art.png",
+        "sha256": "42b74fd3e11e779b9aae5579d4941728bcec14fd42e967509938bef70e01e3b5"
+      }
+    },
+    {
+      "resource": "FGNG05",
+      "sha256": "b03952c4eff67337e71f0f08efed7801fdaddb8da05781b5a06624fb317a6d74",
+      "format": "complete_scene",
+      "characters": [
+        "Nagisa",
+        "Tomoya",
+        "Akio torso",
+        "two anonymous distant children"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Tender closed-eye kiss, connected necks/shoulders and seated bodies; cream pinafore and burgundy checked shirt, cropped Akio torso, picnic blanket and sunny park preserved.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.nagisa.18129940.png",
+        "sha256": "74e423ed99317cddc253b9cfe063084df1eb6a995f17e2439dd3ee9609edd7e0"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.nagisa.18129940-art.png",
+        "sha256": "7a6704021cdb6edd6f213e9706abffbe192908ff9e901808506d9a40fe2f0322"
+      }
+    },
+    {
+      "resource": "FGTM02",
+      "sha256": "437541848619d05636e7d466018b4eb66b60317c69a65a587143adf04eab6b1b",
+      "format": "complete_scene",
+      "characters": [
+        "Tomoyo",
+        "Takafumi"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Tomoyo closed-eye tears and Takafumi closed-eye laugh remain distinct; correct hand grips wheelchair push handle, white ribbed top/blue fringed shawl, cherry canopy and sunlight preserved.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.tomoyo.05056960.png",
+        "sha256": "636152d9101cbaea10fa5dc624ae10842c547576ca599cd9aca614e7c2afb18a"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter22.tomoyo.05056960-art.png",
+        "sha256": "bdb90387bf17e4e49dd011fc56f3df57a0dd3e0496ff9c3c76e029b599b9a574"
+      }
+    },
+    {
+      "resource": "FGYK01A",
+      "sha256": "f38bf4242ccf4246b21642c0df173745f0ab82953a2dd344d0f1fb966daf6dec",
+      "format": "complete_scene",
+      "characters": [
+        "Yukine"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Warm pencil/watercolor memory; A one girl/open eyes, B three people/closed smiles, C five people including restored cream cap and teal collar on rear-left friend. No collage or duplicated groups; hands/overlaps/outfits and pale vignette checked. Anonymous friends are not Sunohara or Yoshino.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter17.yukine.08052360.png",
+        "sha256": "d08228060e7603a25e1a1e3bb3d3db20f8220dd2ba144391da55cf5dce5546f4"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter17.yukine.08052360-art.png",
+        "sha256": "6afc8d0f8ed224943878a5ccb405573c4f12b38ca36325864e1cb87e2811855b"
+      }
+    },
+    {
+      "resource": "FGYK01B",
+      "sha256": "15f9eda82fe16552cdca45d132f0896f20487ceb8232985c7ccfc8baafd926ea",
+      "format": "complete_scene",
+      "characters": [
+        "Yukine",
+        "two anonymous friends"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Warm pencil/watercolor memory; A one girl/open eyes, B three people/closed smiles, C five people including restored cream cap and teal collar on rear-left friend. No collage or duplicated groups; hands/overlaps/outfits and pale vignette checked. Anonymous friends are not Sunohara or Yoshino.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter17.yukine.08052470.png",
+        "sha256": "37e88903d898ffc049f63ce580f105f71e44af57d901b3ea4321abed583918e2"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter17.yukine.08052470-art.png",
+        "sha256": "219250dc100531d64b05d82556a55b7cb8a8b9af4e80c2b6732fe2698cd233d1"
+      }
+    },
+    {
+      "resource": "FGYK01C",
+      "sha256": "d87ba3ebf691229ab97ed4749dc7f8a80ba5a5abf788de507dae9f6d63ab9bd6",
+      "format": "complete_scene",
+      "characters": [
+        "Yukine",
+        "four anonymous friends"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Warm pencil/watercolor memory; A one girl/open eyes, B three people/closed smiles, C five people including restored cream cap and teal collar on rear-left friend. No collage or duplicated groups; hands/overlaps/outfits and pale vignette checked. Anonymous friends are not Sunohara or Yoshino.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter17.yukine.08052500.png",
+        "sha256": "04e5a8e7f60924f94c4e65357004ffe2be69c5c2bbe6c8a543c59ca7feee5f1c"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter17.yukine.08052500-art.png",
+        "sha256": "36fc404a9f7a0aac79736008c714e865f9b207bc5fa065293aa343ad7483c1f1"
+      }
+    },
+    {
+      "resource": "FGYK02",
+      "sha256": "8efa9b01af17a40a80372c6b33674b13195a82657598e5cc430aa33d77fbc6e1",
+      "format": "complete_scene",
+      "characters": [
+        "Yukine",
+        "anonymous friends"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Seated long-haired girl in school uniform seen from side/back, foreground friends cropped as original, stairs/fence and subdued daylight preserved; no identifiable Sunohara/Yoshino.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter17.yukine.08052570.png",
+        "sha256": "ca96896d7709b345471b8e3edfe83895cf02dab3d4ec9803572421f61e1b5c4d"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter17.yukine.08052570-art.png",
+        "sha256": "25f2b2d9ec30fd3a804ed412f67c8a92f088f1e158e46c998e6a47abb6c21d10"
+      }
+    },
+    {
+      "resource": "FGYK03",
+      "sha256": "e3566611f19f65f9e5fa9268371b563aeb6e6ecf1163f8c176dfc4dcf87c9dd1",
+      "format": "complete_scene",
+      "characters": [
+        "Yukine",
+        "Tomoya"
+      ],
+      "raw_visual_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "native_review": "passed",
+      "notes": "Yukine open surprised eyes and blush, Tomoya closed eyes in gentle kiss; hand behind head has correct fingers/wrist, white shirts/tie and soft green daylight preserved.",
+      "reading": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter17.yukine.08052890.png",
+        "sha256": "749bed4f0a15cd9a8fd9fcef60b998d3cd1f350636ce813a28811f3f8fd7ee85"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may04-06/native-art/group-6/chapter17.yukine.08052890-art.png",
+        "sha256": "cbe8426369b12ab7d794680623af77b338ac2c6560ba435f41a224b9a4dcb0a9"
+      }
+    }
+  ],
+  "manual_native_review": {
+    "status": "passed",
+    "viewed_contact_sheets": [
+      "native-day-0.jpg",
+      "native-art-0.jpg",
+      "native-day-1.jpg",
+      "native-art-1.jpg",
+      "native-day-2.jpg",
+      "native-art-2.jpg",
+      "native-day-3.jpg",
+      "native-day-4.jpg",
+      "native-art-3.jpg",
+      "native-art-4.jpg",
+      "native-day-5.jpg",
+      "native-day-6.jpg",
+      "native-day-7.jpg",
+      "native-day-8.jpg",
+      "native-day-9.jpg",
+      "native-resumes-effects-0.jpg"
+    ],
+    "full_views": [
+      "native-day/continue-group-22.png",
+      "native-art/group-6/chapter21.kotomi.03072330-art.png",
+      "native-art/group-6/chapter22.kotomi.03079930-art.png",
+      "native-day/continue-group-23.png",
+      "native-art/group-6/chapter22.ryou.02071640-art.png",
+      "native-art/group-6/chapter22.ryou.02071450-art.png",
+      "native-art/group-6/chapter17.yukine.08052500-art.png",
+      "native-art/group-6/chapter17.yukine.08052890-art.png",
+      "native-art/group-6/chapter22.nagisa.18129940-art.png",
+      "native-art/group-6/chapter22.tomoyo.05056960-art.png",
+      "native-art/group-6/chapter17.yukine.08052570-art.png",
+      "native-day/continue-group-24.png",
+      "native-resumes-effects/saved-scenes/yukine-light-gain-orb.png",
+      "native-resumes-effects/saved-scenes/fuko-teaser-art.png"
+    ],
+    "lighting": [
+      "Akio pajamas: neutral indoor tatami lighting, cool blue night classroom/hall and bakery-front night; source-matched T/toothpick and expression differences retained.",
+      "New sunset street/hall and starry field backgrounds render without missing textures; existing Ryou school sprite remains legible in warm corridor light.",
+      "Kotomi casual dark navy dress with crossed straps: daylight park/shopping street, library interior, warm sunset street and bookshop; pose families and facial variations remain visible with soft scene-compatible light.",
+      "Remaining Kotomi casual front/three-quarter families including closed eyes: daylight and warm library/shop sunset remain coherent. Kyou red hoodie and light jacket family reads correctly in park, street and sunset.",
+      "Kyou hoodie/jacket and Ryou blouse/pinafore/card poses: bright street/park light, school-uniform dusk lane, Tomoyo black turtleneck sunset family.",
+      "Arcade A/B/C show blue monitor illumination and star curtain consistently; source hand contact remains distinct from later non-contact variants.",
+      "Full CGs: blue arcade booth monitor/curtain/prize-cabinet illumination; sunlit Ryou close-ups and Nagisa park kiss; Tomoyo/Takafumi cherry-blossom low angle; Yukine pale memory portraits, muted cemetery steps and bright green kiss background. Background and each visible person checked separately. No extra lighting variant required."
+    ],
+    "notes": [
+      "Three rows of tabs, six scene cards and pager are legible without overlap. First 20 daily frames render calendars, shared school ending, daytime streets/interiors, sunset and black dialogue correctly.",
+      "May-4 representative two-option UI: both outcomes, F5/F9 exact choice restoration and Backspace rollback verified. May-5 hub calendar and Fantasy IX thumbnails are readable.",
+      "May-5 fantasy ruins, cherry-blossom sibling scene, arcade CG variants and opaque park close-ups render at the expected full-frame scale; no duplicate sprite or missing foreground.",
+      "All 93 native art entries visually reviewed. Full views verify arcade hand overlap versus separate hand, five-person memory with rear-left cap, wheelchair push handle, cropped Akio and distant anonymous park children, Yukine cemetery composition and kiss.",
+      "May-5 memory/ending/choice frames and both Kotomi outcomes remain coherent; May-6 third-row tab, six cards and pager render without clipping. Original hidden date contexts remain hidden.",
+      "May-6 classroom/corridor scenes, sepia memory overlay, Ryou warm corridor/street farewell and Kotomi school scenes render correctly.",
+      "All 183 daily frames and all 18 saved/continued scene frames visually reviewed. Native representative choices on each new date passed lower/upper selection, F5/F9 restore, history rollback and progress isolation.",
+      "Corrected light fixture begins before HGET; actual native PCM0 cue reached and captured. Earlier late-phase fixture failure and successful focused retry retained in native-recovery.json."
+    ],
+    "counts": {
+      "native-day": 183,
+      "native-art": 93,
+      "native-resumes-effects": 18
+    }
+  },
+  "lighting": {
+    "scope": "New poses/outfits and actual native environments only; unchanged combinations reuse previous records.",
+    "result": "passed",
+    "representative_views": [
+      "Akio pajamas: neutral indoor tatami lighting, cool blue night classroom/hall and bakery-front night; source-matched T/toothpick and expression differences retained.",
+      "New sunset street/hall and starry field backgrounds render without missing textures; existing Ryou school sprite remains legible in warm corridor light.",
+      "Kotomi casual dark navy dress with crossed straps: daylight park/shopping street, library interior, warm sunset street and bookshop; pose families and facial variations remain visible with soft scene-compatible light.",
+      "Remaining Kotomi casual front/three-quarter families including closed eyes: daylight and warm library/shop sunset remain coherent. Kyou red hoodie and light jacket family reads correctly in park, street and sunset.",
+      "Kyou hoodie/jacket and Ryou blouse/pinafore/card poses: bright street/park light, school-uniform dusk lane, Tomoyo black turtleneck sunset family.",
+      "Arcade A/B/C show blue monitor illumination and star curtain consistently; source hand contact remains distinct from later non-contact variants.",
+      "Full CGs: blue arcade booth monitor/curtain/prize-cabinet illumination; sunlit Ryou close-ups and Nagisa park kiss; Tomoyo/Takafumi cherry-blossom low angle; Yukine pale memory portraits, muted cemetery steps and bright green kiss background. Background and each visible person checked separately. No extra lighting variant required."
+    ]
+  },
+  "direction": {
+    "fuko_teaser": "Original title, 640ms animation, input gate and saved clock. Native text animation adaptation.",
+    "violin": "Five actual source calls; 22 x 50ms asynchronous shake with last five periods decaying; save/restore and expiry tested.",
+    "ghost_sound": "SENRITU/KYOFU/UOO in new scripts retain non-looping sound clocks and 100ms PCMSTOP fades; earlier ordinary UOO cue unchanged.",
+    "fantasy": "IX title stages and clock restore tested.",
+    "opaque_foreground": "FGKY03A/C draw as full-scene portraits over BC00, not transparent sprites.",
+    "save_compatibility": "Ten May-3 finished positions plus the May-2 Nagisa loss stop. Tomoyo dispatch preserves the live flag; old Nagisa loss enters its own May-6 bridge. State, clocks and rollback checked.",
+    "shared_messages": "Repeated execution positions reuse one retained story definition; startup validates unique first-occurrence order and still rejects missing or reordered nodes."
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "launch": "./launch.sh",
+    "path": "target/debug/clannad-remake",
+    "sha256": "e723e89fd6bde14eef455aaf761fee2d138ebaf1f5586a9ad7a41526be70b9cb",
+    "bytes": 3351384680,
+    "log": "artifacts/may04-06/dev-build.log",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "mtime_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "storage": {
+    "source_images": 93,
+    "page_image_copies": 0,
+    "generator_paths": "Symbolic links to canonical project PNGs.",
+    "rejected_variants": "Superseded pixels removed; generation metadata and input hashes retained.",
+    "build_cache": "Obsolete own-crate development caches removed after disk pressure; incremental compilation disabled for the resource-heavy root crate. Dependencies, release and other-session changes preserved."
+  },
+  "limitations": [
+    "User artwork acceptance remains pending.",
+    "Native title/violin effects preserve source parameters and behavior without claiming original engine pixel-for-pixel reproduction.",
+    "Undated endings and hidden Yukine days retain original context. Inline May-7 voting text in seen2506 is included; later May-7/8 source files and Nagisa later-May montage remain bounded.",
+    "The independent global unlock system and Steam achievements are not implemented; route-clear/light flags persist in the existing v5 save state."
+  ]
+}

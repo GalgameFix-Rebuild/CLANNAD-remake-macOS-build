@@ -16,9 +16,30 @@ const SCENE_RESOURCES: &[&str] = &[
     "SIRO", "KURO", "AKA", "BG300", "BG031", "BG033", "FGNG01A", "FGNG01B", "FGNG01C", "FGNG01D",
     "FGNG01E", "BG011",
 ];
-const CHAPTER_NUMERALS: [&str; 20] = [
-    "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四",
-    "十五", "十六", "十七", "十八", "十九", "二十",
+const CHAPTER_NUMERALS: [&str; 23] = [
+    "一",
+    "二",
+    "三",
+    "四",
+    "五",
+    "六",
+    "七",
+    "八",
+    "九",
+    "十",
+    "十一",
+    "十二",
+    "十三",
+    "十四",
+    "十五",
+    "十六",
+    "十七",
+    "十八",
+    "十九",
+    "二十",
+    "二十一",
+    "二十二",
+    "二十三",
 ];
 
 fn calendar_day(id: &str) -> Option<usize> {
@@ -150,6 +171,12 @@ pub enum Step {
         direction: i32,
         duration_ms: u64,
     },
+    FukoTeaser {
+        show: bool,
+        text: String,
+        japanese: String,
+        duration_ms: u64,
+    },
     DeathTitle {
         show: bool,
     },
@@ -158,6 +185,13 @@ pub enum Step {
         text: String,
         japanese: String,
         duration_ms: u64,
+    },
+    ViolinOneShot {
+        amplitude: u32,
+        vertical_amplitude: i32,
+        period_ms: u64,
+        duration_ms: u64,
+        decay_ms: u64,
     },
     ContinuousShake {
         amplitude: u32,
@@ -179,6 +213,8 @@ pub enum Step {
     Sound {
         resource: String,
         channel: usize,
+        #[serde(default)]
+        resumable: bool,
     },
     Ambient {
         resource: String,
@@ -888,6 +924,21 @@ impl Director {
                 Step::TransferStudent { duration_ms, .. } => {
                     ensure!(*duration_ms <= 10000, "标题时长无效")
                 }
+                Step::ViolinOneShot {
+                    amplitude,
+                    vertical_amplitude,
+                    period_ms,
+                    duration_ms,
+                    decay_ms,
+                } => ensure!(
+                    *amplitude <= 160
+                        && (-160..=160).contains(vertical_amplitude)
+                        && (1..=10000).contains(period_ms)
+                        && *duration_ms <= 5000
+                        && *decay_ms > 0
+                        && decay_ms < duration_ms,
+                    "小提琴单次震动参数无效"
+                ),
                 Step::ContinuousShake {
                     amplitude,
                     period_ms,
@@ -951,12 +1002,16 @@ impl Director {
     }
 
     pub fn validate_nodes(&self, nodes: &[String]) -> Result<()> {
+        // Called source files can revisit a retained message definition.
+        // Validate its first occurrence against story order without requiring
+        // duplicate story nodes for every execution position.
+        let mut seen = std::collections::HashSet::new();
         let messages: Vec<_> = self
             .score
             .steps
             .iter()
             .filter_map(|s| match s {
-                Step::Message { node_id, .. } => Some(node_id),
+                Step::Message { node_id, .. } if seen.insert(node_id) => Some(node_id),
                 _ => None,
             })
             .collect();
@@ -1429,6 +1484,19 @@ impl Director {
                 } => {
                     self.state.effects.diagonal_beam = Some((self.now_ms, duration_ms, direction));
                 }
+                Step::FukoTeaser {
+                    show,
+                    text,
+                    japanese,
+                    duration_ms,
+                } => {
+                    self.state.effects.fuko_teaser = show.then_some(effects::TransferStudent {
+                        text,
+                        japanese,
+                        duration_ms,
+                        started_ms: self.now_ms,
+                    });
+                }
                 Step::DeathTitle { show } => {
                     self.state.effects.death_title = show.then_some(self.now_ms);
                 }
@@ -1445,6 +1513,21 @@ impl Director {
                             started_ms: self.now_ms,
                             duration_ms,
                         });
+                }
+                Step::ViolinOneShot {
+                    amplitude,
+                    vertical_amplitude,
+                    period_ms,
+                    duration_ms,
+                    decay_ms,
+                } => {
+                    // Native interpretation: 22 total 50 ms oscillations,
+                    // with the last five oscillations decaying asynchronously.
+                    let effects = &mut self.state.effects;
+                    effects.continuous_shake = Some((self.now_ms, amplitude, period_ms));
+                    effects.continuous_shake_y = vertical_amplitude;
+                    effects.continuous_shake_stop =
+                        Some((self.now_ms + duration_ms - decay_ms, decay_ms));
                 }
                 Step::ContinuousShake {
                     amplitude,
@@ -1490,11 +1573,15 @@ impl Director {
                     });
                 }
                 Step::SkillMasterEnd => self.state.effects.skill_master = None,
-                Step::Sound { resource, channel } => {
-                    // The authored Jet Saito wave uses PCMPLAY(TUNAMI,0)
-                    // followed by PCMFADE(0,3000). Keep this non-repeating
-                    // channel on the resumable envelope clock, like rain.
-                    if resource == "TUNAMI" {
+                Step::Sound {
+                    resource,
+                    channel,
+                    resumable,
+                } => {
+                    // PCM tracks with authored stop/fade use a saved non-looping
+                    // clock. New scores opt in per event; TUNAMI keeps its
+                    // existing saved envelope.
+                    if resource == "TUNAMI" || resumable {
                         self.state.effects.ambient.insert(
                             channel,
                             MusicState {
@@ -2075,7 +2162,10 @@ impl Director {
                     .ambient
                     .iter()
                     .all(|(channel, track)| *channel < 8
-                        && matches!(track.resource.as_deref(), Some("AME" | "TUNAMI"))
+                        && matches!(
+                            track.resource.as_deref(),
+                            Some("AME" | "TUNAMI" | "SENRITU" | "KYOFU" | "UOO")
+                        )
                         && (track.looping == (track.resource.as_deref() == Some("AME")))
                         && track.started_ms <= saved.now_ms
                         && track.fade_started_ms <= saved.now_ms
@@ -2106,9 +2196,11 @@ impl Director {
                     .state
                     .effects
                     .continuous_shake_stop
-                    .is_none_or(|(start, duration)| start <= saved.now_ms
-                        && duration <= 1000
-                        && saved.state.effects.continuous_shake.is_some())
+                    .is_none_or(
+                        |(start, duration)| start <= saved.now_ms.saturating_add(5000)
+                            && duration <= 1000
+                            && saved.state.effects.continuous_shake.is_some()
+                    )
                 && saved
                     .state
                     .effects
@@ -2123,6 +2215,15 @@ impl Director {
                     .effects
                     .death_title
                     .is_none_or(|start| start <= saved.now_ms)
+                && saved
+                    .state
+                    .effects
+                    .fuko_teaser
+                    .as_ref()
+                    .is_none_or(|title| title.started_ms <= saved.now_ms
+                        && title.duration_ms <= 10000
+                        && title.text.len() <= 512
+                        && title.japanese.len() <= 512)
                 && saved.state.effects.voice_scene_policy_stack.len() <= 8,
             "章节演出状态无效"
         );
@@ -2702,10 +2803,7 @@ mod tests {
 
     #[test]
     fn old_finished_prefix_continues_into_april15_without_losing_flags() {
-        let mut old = Director::parse(include_str!(
-            "../assets/direction/opening-april15-prefix-v5.json"
-        ))
-        .unwrap();
+        let mut old = Director::parse(&test_fixture("opening-april15-prefix-v5.json")).unwrap();
         let last = old
             .score
             .steps
@@ -2846,7 +2944,7 @@ mod tests {
 
     #[test]
     fn pre_calendar_revision_saves_preserve_all_positions_flags_and_live_choices() {
-        let mut old = Director::parse(include_str!("../assets/direction/opening-v5.json")).unwrap();
+        let mut old = Director::parse(&test_fixture("opening-v5.json")).unwrap();
         let mut new = Director::embedded().unwrap();
         let ids: Vec<_> = old.score.review_routes.keys().cloned().collect();
         for id in ids {
@@ -2889,8 +2987,7 @@ mod tests {
 
     #[test]
     fn calendar_revision_saves_preserve_positions_and_date_flag() {
-        let mut old =
-            Director::parse(include_str!("../assets/direction/opening-calendar-v5.json")).unwrap();
+        let mut old = Director::parse(&test_fixture("opening-calendar-v5.json")).unwrap();
         let mut new = Director::embedded().unwrap();
         for id in old.score.review_routes.keys().cloned().collect::<Vec<_>>() {
             old.seek(&id).unwrap();
@@ -2908,3 +3005,16 @@ mod tests_april;
 mod tests_may;
 #[cfg(test)]
 mod tests_may03;
+
+#[cfg(test)]
+mod tests_may04_06;
+
+#[cfg(test)]
+fn test_fixture(name: &str) -> String {
+    std::fs::read_to_string(
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("assets/direction")
+            .join(name),
+    )
+    .expect("historical direction fixture")
+}

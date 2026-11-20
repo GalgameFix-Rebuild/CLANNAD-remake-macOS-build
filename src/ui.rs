@@ -1488,7 +1488,12 @@ impl Ui {
             } else if matches!(self.view, View::QuitConfirm | View::TitleConfirm) {
                 self.draw_navigation_confirmation(&mut f);
             } else if self.view != View::Play {
-                self.menu_surface(&mut f, [70., 55., 1140., 610.]);
+                let panel_height = if self.view == View::Continue {
+                    610. + continuation::review_layout_offset()
+                } else {
+                    610.
+                };
+                self.menu_surface(&mut f, [70., 55., 1140., panel_height]);
                 let heading = match self.view {
                     View::Pause => "暂停片刻",
                     View::History => "沿途的话语",

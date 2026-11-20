@@ -1,4 +1,4 @@
-"""Export the completed April 14–May 3 scope, including called events.
+"""Export the completed April 14–May 6 scope, including called events.
 
 This is a bounded source compiler, not an arbitrary Siglus VM. Every executed
 statement is classified, and every authored branch is explored before export.
@@ -53,6 +53,7 @@ def message_id(scene, ident):
                'seen0666': 'sunohara-ending', 'seen7400': 'mei', 'seen0444': 'school-ending', 'seen6444': 'nagisa-departure', 'seen6726': 'nagisa-mei',
                'seen6727': 'nagisa-mei27', 'seen6728': 'nagisa-mei28', 'seen1008': 'fuko-prank7',
                'seen6445': 'nagisa-may-departure',
+               'seen4904': 'kotomi-bad-date', 'seen4999': 'kotomi-bad-epilogue',
                'seen6729': 'nagisa-mei29', 'seen1009': 'fuko-prank8',
                'seen7100': 'yoshino', 'seen7500': 'misae', 'seen7600': 'kappei'}
     if scene in special: return f'{special[scene]}.{ident:08d}'
@@ -292,7 +293,14 @@ class Compiler:
                 node['speaker']=' / '.join(p['speaker'] for p in parts)
                 node['text']='　　'.join(p['text'] for p in parts)
                 nodeid=node['id'];ident=node['source']['text_id']
-            self.nodes.append(node)
+            known = getattr(self, 'known_message_nodes', {})
+            if getattr(self, 'reuse_message_ids', False) and nodeid in known:
+                previous = known[nodeid]
+                for field in ['text', 'speaker', 'source', 'text_size']:
+                    assert previous.get(field) == node.get(field), (nodeid, field)
+            else:
+                self.nodes.append(node)
+                known[nodeid] = node
             self.pending_voice = None
             if '@SHAKE(' in text:
                 pat = int(re.search(r'@SHAKE\((\d+)\)',text)[1]);self.emit('shake',scene,line,pattern=pat)
@@ -315,7 +323,7 @@ class Compiler:
             self.emit('prepare_scene',scene,line,resource=self.background,filter_mode=self.filter_mode)
         elif m := re.fullmatch(r'@(BC00|FG00)\(\s*(\d+)(.*)\)',text,re.I):
             args=m[3].strip().lstrip(',').strip()
-            portraits = re.findall(r'(?:CG\w+|FGMS\d+)',args,re.I)
+            portraits = re.findall(r'(?:CG\w+|FG\w+)',args,re.I)
             if args and not portraits: raise ValueError(text)
             self.scene(scene,line,int(m[2]),[p.upper() for p in portraits],resource='CURRENT',close=False,inherit_filter=True)
         elif m := re.fullmatch(r'@FADE\((\d+)\)',text):
@@ -347,7 +355,7 @@ class Compiler:
                 self.emit('chapter',scene,line,date=f'4月{day}日 · 第{chapter}章');self.compile(m[1])
             elif m[1] in SCENES:
                 self.fixups.append((self.emit('goto',scene,line,target=0),(m[1],f'#Z{int(m[2] or 0):02d}')))
-            elif re.fullmatch(r'seen(?:[0-6]4(?:27|28|29|30)|672[789]|[1-6]50[1-5])',m[1]) or m[1] == 'seen6445':
+            elif re.fullmatch(r'seen(?:[0-6]4(?:27|28|29|30)|672[789]|[1-6]50[1-8])',m[1]) or m[1] == 'seen6445':
                 self.ends.append(self.emit('goto',scene,line,target=0,next_scene=m[1]))
             else:raise ValueError(text)
         elif text=='RETURN':self.emit('return',scene,line)
@@ -369,7 +377,7 @@ class Compiler:
                       reason='Date resource name is resolved by the following calendar call.')
         elif text=='@カレンダー':
             ident=self.calendar_date[-4:]
-            day=parse_id(ident);assert day in range(14,34),ident
+            day=parse_id(ident);assert day in range(14,37),ident
             illustration=day-14 if day<=21 else (day-15)%7+1
             self.emit('calendar_start',scene,line,id=ident,illustration=f'SCLAP{illustration:02d}',
                       label=date_label(day)+'（周'+['一','二','三','四','五','六','日'][(day-14)%7]+'）',
@@ -552,7 +560,7 @@ class Compiler:
 
 
 def main():
-    from may03 import build_chapter
+    from may04_06 import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}
@@ -622,7 +630,10 @@ def main():
                       (30,'chapter17.fuko.04056670'),
                       (31,'chapter18.fuko.04063990'),
                       (32,'chapter19.fuko.04067910'),
-                      (33,'chapter20.fuko.04071110')]:
+                      (33,'chapter20.fuko.04071110'),
+                      (34,'chapter21.fuko.04077550'),
+                      (35,'chapter22.fuko.04078790'),
+                      (36,'chapter23.fuko.04079910')]:
         group=day-14 if day<=18 else day-12
         entries.append(dict(group=group,label=date_label(day)+' · 日期标题',detail='完整日期过场，然后继续当天剧情',node_id=first,calendar=date_id(day)))
         selected=set()

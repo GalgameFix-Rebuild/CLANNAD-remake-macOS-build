@@ -95,7 +95,11 @@ def build_timeline(story, score, metadata, message_links):
     for step in score['steps']:
         if step['kind'] == 'choice':
             for option in step['options']:
-                menus.setdefault(option['text_id'],[]).append(step)
+                bucket = menus.setdefault(option['text_id'], [])
+                # A shared source block may be compiled again for a later day.
+                # Its identical menu keeps one stable navigation definition.
+                if step not in bucket:
+                    bucket.append(step)
     def menu_for(owner,option):
         candidates=menus[option]
         if len(candidates)==1:return candidates[0]

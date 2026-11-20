@@ -17,8 +17,19 @@ def voice_duration(base,ident):
 def command(c,scene,line,text):
     def emit(kind,**kw):return c.emit(kind,scene,line,**kw)
     def metadata(reason):emit('unsupported',classification='nonvisual_metadata',command=text,reason=reason)
+    def pcm_play(resource, channel):
+        extra = dict(resumable=True) if resource in getattr(c, 'resumable_pcm', set()) else {}
+        emit('sound', resource=resource, channel=channel, **extra)
     if m:=re.fullmatch(r'@shake\((\d+)\)',text,re.I):
         emit('shake',pattern=int(m[1]),macro_source=dict(file='_CL_forCLANNAD.inc',line=100))
+    elif text=='@ファイナルヒトデ使い・風子':
+        emit('window',show=False)
+        emit('fuko_teaser',show=True,text=c.translations[17000040],japanese='『ファイナルヒトデ使い・風子』',duration_ms=640,
+             text_id=17000040,macro_source=dict(file='seen9074.ss',entry=2))
+        emit('wait',duration_ms=640,interruptible=False)
+        emit('message_gate')
+        emit('fuko_teaser',show=False,text='',japanese='',duration_ms=640,
+             macro_source=dict(file='seen9074.ss',entry=2))
     elif text=='@You_Are_Die!':
         # seen9074 #Z01 corrects the legacy macro's name to You Are Dead!.
         # The two counter waits are absolute 260/520 ms source timings.
@@ -83,6 +94,12 @@ def command(c,scene,line,text):
     elif text.startswith('@QUAKE_LR('):
         emit('continuous_shake',amplitude=10,period_ms=100)
     elif text=='@QUAKE_STOP':emit('continuous_shake',amplitude=0,period_ms=100)
+    elif m:=re.fullmatch(r'@ヴァイオリン＿ワンショットＡ([0-4０-４])',text):
+        level=int(m[1]);x=[10,16,24,32,40][level];y=[-4,-6,-10,-13,-16][level]
+        emit('violin_one_shot',amplitude=x,vertical_amplitude=y,period_ms=50,
+             duration_ms=1100,decay_ms=250,source_parameters=[x,50,y,50,22,5],
+             macro_source=dict(file='_CL_forCLANNAD.inc',line=1034+level))
+        emit('assign',variable='@ヴァイオリン＿演奏モード',value=dict(literal=0))
     elif m:=re.fullmatch(r'@ヴァイオリン＿ループＡ([0-4０-４])',text):
         level=int(m[1]);x=[10,16,24,32,40][level];y=[-4,-6,-10,-13,-16][level]
         emit('continuous_shake',amplitude=x,period_ms=50,vertical_amplitude=y,
@@ -150,7 +167,19 @@ def command(c,scene,line,text):
         if text.startswith('CLOSE'):emit('window',show=False)
     elif text=='SIZE':metadata('Reset original message font size to its default; this source span has no preceding size override and the native text is already at its configured default.')
     elif text=='@MSTOP':emit('music_fade',duration_ms=0)
-    elif m:=re.fullmatch(r'@PCMPLAY\((\w+)(?:,\s*(\d+))?\)',text,re.I):emit('sound',resource=m[1].upper(),channel=int(m[2] or 0))
+    elif m:=re.fullmatch(r'@PCMSTOP(?:\((\d+)\))?',text,re.I):
+        channel=int(m[1] or 0)
+        assert getattr(c,'last_pcm_resources',{}).get(channel) in ['SENRITU','KYOFU','UOO','TUNAMI'], 'PCM stop requires a saved-clock track'
+        emit('ambient_fade',channel=channel,duration_ms=100,macro_source=dict(file='_CL_forCLANNAD.inc',line=611))
+    elif m:=re.fullmatch(r'@PCMPLAY\((\w+)(?:,\s*(\d+))?(?:,\s*0)?\)\s*TIMEWAIT\((\d+)\)',text,re.I):
+        if not hasattr(c,'last_pcm_resources'):c.last_pcm_resources={}
+        c.last_pcm_resources[int(m[2] or 0)]=m[1].upper()
+        pcm_play(m[1].upper(), int(m[2] or 0))
+        emit('wait',duration_ms=int(m[3]),interruptible=False)
+    elif m:=re.fullmatch(r'@PCMPLAY\((\w+)(?:,\s*(\d+))?(?:,\s*0)?\)',text,re.I):
+        if not hasattr(c,'last_pcm_resources'):c.last_pcm_resources={}
+        c.last_pcm_resources[int(m[2] or 0)]=m[1].upper()
+        pcm_play(m[1].upper(), int(m[2] or 0))
     elif m:=re.fullmatch(r'@PCMPLAYLOOP\((\w+),(\d+),(\d+)\)',text,re.I):
         emit('ambient',resource=m[1].upper(),channel=int(m[2]),fade_ms=int(m[3]))
     elif m:=re.fullmatch(r'@PCMFADE\((\d+),(\d+)\)',text,re.I):

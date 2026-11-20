@@ -283,6 +283,11 @@ pub(super) fn overlays(
                 5 => "V",
                 6 => "VI",
                 7 => "VII",
+                8 => "VIII",
+                9 => "IX",
+                10 => "X",
+                11 => "XI",
+                12 => "XII",
                 _ => "",
             },
             [1140., 610., 100., 65.],
@@ -380,6 +385,29 @@ pub(super) fn overlays(
                 }
             }
         }
+    }
+    if let Some(title) = &effects.fuko_teaser {
+        let elapsed = now.saturating_sub(title.started_ms);
+        let t = (elapsed as f32 / title.duration_ms.max(1) as f32).min(1.);
+        f.rect([230., 286., 820., 154.], [0.03, 0.06, 0.08, 0.68]);
+        f.game_text(
+            "fuko.teaser.title",
+            if japanese {
+                &title.japanese
+            } else {
+                &title.text
+            },
+            [280., 307., 760., 56.],
+            34.,
+            [255, 255, 255, 255],
+        );
+        f.game_text(
+            "fuko.teaser.soon",
+            "…COMING SOON!!",
+            [320. + 350. * t, 376., 500., 50.],
+            30.,
+            [255, 255, 255, 255],
+        );
     }
     if let Some(start) = effects.death_title {
         // Source seen9074 #Z01: word groups settle at 0/260/520 ms.
@@ -804,5 +832,71 @@ mod may03_tests {
         assert!(rect(100)[1] < rect(0)[1]);
         assert_eq!(rect(300), rect(700));
         assert_eq!(rect(700), rect(0));
+    }
+}
+
+#[cfg(test)]
+mod may04_06_tests {
+    use super::*;
+    #[test]
+    fn may04_06_fantasy_ix_teaser_and_opaque_foreground_render() {
+        let mut e = clannad_remake::direction::StageEffects::default();
+        e.fantasy_title = Some(clannad_remake::direction::FantasyTitle {
+            number: 9,
+            started_ms: 0,
+            white_out: false,
+            background_started_ms: Some(0),
+            text_started_ms: Some(0),
+            white_started_ms: None,
+        });
+        let mut frame = Frame::default();
+        overlays(&mut frame, &e, 2000, false);
+        assert!(frame.text.iter().any(|t| t.value == "IX"));
+        e.fantasy_title = None;
+        e.fuko_teaser=Some(serde_json::from_value(serde_json::json!({"text":"最终海星使·风子","japanese":"ファイナルヒトデ使い・風子","started_ms":100,"duration_ms":640})).unwrap());
+        let mut a = Frame::default();
+        let mut b = Frame::default();
+        overlays(&mut a, &e, 100, false);
+        overlays(&mut b, &e, 740, true);
+        assert!(a.text.iter().any(|t| t.value == "最终海星使·风子"));
+        assert!(
+            b.text
+                .iter()
+                .any(|t| t.value == "ファイナルヒトデ使い・風子")
+        );
+        let x = |f: &Frame| {
+            f.text
+                .iter()
+                .find(|t| t.id == "fuko.teaser.soon")
+                .unwrap()
+                .rect[0]
+        };
+        assert_eq!(x(&b) - x(&a), 350.);
+        let bank = AnimationBank::embedded().unwrap();
+        for resource in ["FGKY03A", "FGKY03C"] {
+            let mut frame = Frame::default();
+            draw(
+                &mut frame,
+                "BG035",
+                &[resource.into()],
+                1.,
+                Effects {
+                    filter: "none",
+                    tone: 0,
+                    motion: None,
+                    change: None,
+                    now: 0,
+                    animations: &bank,
+                    botan: None,
+                },
+            );
+            let art = clannad_remake::assets::art(resource).unwrap();
+            assert!(
+                frame
+                    .quads
+                    .iter()
+                    .any(|q| q.texture == art.texture && q.rect == [0., 0., 1280., 720.])
+            );
+        }
     }
 }

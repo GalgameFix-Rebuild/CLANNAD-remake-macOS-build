@@ -22,9 +22,20 @@ winit = "0.30.13"
 
 [profile.dev]
 opt-level = 1
+incremental = false
 
 [profile.dev.package."*"]
 opt-level = 2
+
+# Embedded story/audio/image arrays make full DWARF disproportionately large.
+# Keep development assertions and optimization; dependency caches are unchanged.
+[profile.dev.package.clannad-remake]
+debug = 0
+codegen-units = 1
+
+[profile.test.package.clannad-remake]
+debug = 0
+codegen-units = 1
 
 [profile.release]
 lto = "thin"

@@ -78,10 +78,7 @@ fn finish_with_choices(d: &mut Director, choices: &mut impl Iterator<Item = usiz
 fn completed_april22_saves_resume_their_own_main_or_misae_route() {
     let mut current = Director::embedded().unwrap();
     let route = current.score.review_routes["chapter10.45060"].clone();
-    let mut old = Director::parse(include_str!(
-        "../../assets/direction/opening-april22-complete-v5.json"
-    ))
-    .unwrap();
+    let mut old = Director::parse(&test_fixture("opening-april22-complete-v5.json")).unwrap();
     old.state.flags = route.initial_flags;
     let mut choices = route.choices.into_iter();
     finish_with_choices(&mut old, &mut choices);
@@ -159,10 +156,7 @@ fn reach_misae_april22(d: &mut Director) {
 
 #[test]
 fn released_misae_end_and_transition_saves_continue_without_resetting_live_state() {
-    let mut old = Director::parse(include_str!(
-        "../../assets/direction/opening-april25-before-misae-v5.json"
-    ))
-    .unwrap();
+    let mut old = Director::parse(&test_fixture("opening-april25-before-misae-v5.json")).unwrap();
     old.seek("misae.10006200").unwrap();
     old.state.flags.insert("preserved-player-state".into(), 93);
     old.advance();
@@ -365,10 +359,7 @@ fn new_comedy_motion_gates_can_be_saved_and_restored() {
 
 #[test]
 fn the_completed_april15_save_continues_with_the_correct_new_date() {
-    let mut old = Director::parse(include_str!(
-        "../../assets/direction/opening-april15-complete-v5.json"
-    ))
-    .unwrap();
+    let mut old = Director::parse(&test_fixture("opening-april15-complete-v5.json")).unwrap();
     old.reset();
     for _ in 0..10000 {
         match old.gate {
@@ -427,10 +418,7 @@ fn rain_envelopes_and_botan_animation_survive_mid_scene_restore() {
 
 #[test]
 fn the_completed_april18_save_continues_into_april19() {
-    let mut old = Director::parse(include_str!(
-        "../../assets/direction/opening-april18-complete-v5.json"
-    ))
-    .unwrap();
+    let mut old = Director::parse(&test_fixture("opening-april18-complete-v5.json")).unwrap();
     old.reset();
     for _ in 0..30000 {
         match old.gate {
@@ -462,10 +450,7 @@ fn the_completed_april18_save_continues_into_april19() {
 fn the_completed_april21_save_continues_into_fantasy_four_and_april22() {
     let mut current = Director::embedded().unwrap();
     let route = current.score.review_routes["chapter9.39910"].clone();
-    let mut old = Director::parse(include_str!(
-        "../../assets/direction/opening-april21-complete-v5.json"
-    ))
-    .unwrap();
+    let mut old = Director::parse(&test_fixture("opening-april21-complete-v5.json")).unwrap();
     old.state.flags = route.initial_flags;
     let mut choices = route.choices.into_iter();
     old.pump();
@@ -645,10 +630,7 @@ fn wave_sound_is_a_nonlooping_channel_with_a_three_second_saved_fade() {
 
 #[test]
 fn every_april25_release_ending_resumes_its_own_route_or_stays_a_real_ending() {
-    let old_base = Director::parse(include_str!(
-        "../../assets/direction/opening-april25-complete-v5.json"
-    ))
-    .unwrap();
+    let old_base = Director::parse(&test_fixture("opening-april25-complete-v5.json")).unwrap();
     let current_base = Director::embedded().unwrap();
     for id in &old_base.score.terminal_messages {
         let mut old = old_base.clone();
@@ -763,10 +745,7 @@ fn sunohara_tremble_levels_loop_the_original_gan_and_round_trip_their_clocks() {
 
 #[test]
 fn april27_continuations_restore_the_five_affected_april26_saves() {
-    let old_base = Director::parse(include_str!(
-        "../../assets/direction/opening-april26-complete-v5.json"
-    ))
-    .unwrap();
+    let old_base = Director::parse(&test_fixture("opening-april26-complete-v5.json")).unwrap();
     let current_base = Director::embedded().unwrap();
     let april28 = current_base
         .score
@@ -841,10 +820,7 @@ fn april27_continuations_restore_the_five_affected_april26_saves() {
 
 #[test]
 fn april28_restores_day26_saves_that_skipped_sunday() {
-    let old = Director::parse(include_str!(
-        "../../assets/direction/opening-april26-complete-v5.json"
-    ))
-    .unwrap();
+    let old = Director::parse(&test_fixture("opening-april26-complete-v5.json")).unwrap();
     let current = Director::embedded().unwrap();
     for (previous, target) in [
         ("chapter13.68070", "chapter15.68140"),
@@ -1085,10 +1061,7 @@ fn april28_witness_paths_cover_every_added_message_and_restore_new_choices() {
 
 #[test]
 fn april28_restores_all_fourteen_previous_boundaries_and_keeps_live_snapshots() {
-    let old = Director::parse(include_str!(
-        "../../assets/direction/opening-april27-complete-v5.json"
-    ))
-    .unwrap();
+    let old = Director::parse(&test_fixture("opening-april27-complete-v5.json")).unwrap();
     let current = Director::embedded().unwrap();
     let revision = current
         .score
@@ -1246,10 +1219,7 @@ fn april29_witness_paths_cover_every_added_message_and_restore_new_choices() {
 
 #[test]
 fn april29_restores_all_twelve_previous_boundaries_and_keeps_live_snapshots() {
-    let old = Director::parse(include_str!(
-        "../../assets/direction/opening-april28-complete-v5.json"
-    ))
-    .unwrap();
+    let old = Director::parse(&test_fixture("opening-april28-complete-v5.json")).unwrap();
     let current = Director::embedded().unwrap();
     let revision = current
         .score
@@ -1466,10 +1436,7 @@ fn april30_witness_paths_cover_every_added_message_and_restore_new_choices() {
 
 #[test]
 fn april30_restores_all_ten_previous_boundaries_and_keeps_live_snapshots() {
-    let old = Director::parse(include_str!(
-        "../../assets/direction/opening-april29-complete-v5.json"
-    ))
-    .unwrap();
+    let old = Director::parse(&test_fixture("opening-april29-complete-v5.json")).unwrap();
     let current = Director::embedded().unwrap();
     let revision = current
         .score
@@ -1566,10 +1533,7 @@ fn april30_facial_gan_variants_and_clocks_survive_restore() {
 
 #[test]
 fn april30_continues_skipped_holiday_saves_without_fabricating_a_calendar() {
-    let old = Director::parse(include_str!(
-        "../../assets/direction/opening-april28-complete-v5.json"
-    ))
-    .unwrap();
+    let old = Director::parse(&test_fixture("opening-april28-complete-v5.json")).unwrap();
     let current = Director::embedded().unwrap();
     for (id, next, calendar) in [
         (

@@ -2,7 +2,7 @@ use super::*;
 use serde::Deserialize;
 use std::sync::LazyLock;
 
-pub(super) const REVIEW_GROUP_LABELS: [&str; 22] = [
+pub(super) const REVIEW_GROUP_LABELS: [&str; 25] = [
     "4月14日",
     "4月15日",
     "4月16日",
@@ -25,12 +25,15 @@ pub(super) const REVIEW_GROUP_LABELS: [&str; 22] = [
     "5月1日",
     "5月2日",
     "5月3日",
+    "5月4日",
+    "5月5日",
+    "5月6日",
 ];
 
 pub(super) fn review_day(group: usize) -> Option<i32> {
     match group {
         0..=4 => Some(14 + group as i32),
-        7..=21 => Some(12 + group as i32),
+        7..=24 => Some(12 + group as i32),
         _ => None,
     }
 }
@@ -48,6 +51,10 @@ static CHECKPOINTS: LazyLock<Vec<Checkpoint>> = LazyLock::new(|| {
     serde_json::from_str(include_str!("../../assets/story/checkpoints.json"))
         .expect("chapter checkpoints")
 });
+
+pub(super) fn review_layout_offset() -> f32 {
+    REVIEW_GROUP_LABELS.len().div_ceil(11).saturating_sub(2) as f32 * 44.
+}
 
 impl Ui {
     /// Inspection entries must not replace the player's normal continue slot.
@@ -126,7 +133,7 @@ impl Ui {
             .collect();
         for (i, entry) in entries.iter().enumerate() {
             let x = 110. + (i % 2) as f32 * 535.;
-            let y = 332. + (i / 2) as f32 * 82.;
+            let y = 332. + review_layout_offset() + (i / 2) as f32 * 82.;
             let rect = [x, y, 515., 72.];
             let hover = contains(rect, self.menu.local_point(false, self.cursor));
             f.rect(rect, [0.17, 0.31, 0.40, if hover { 0.17 } else { 0.065 }]);
@@ -197,7 +204,7 @@ impl Ui {
             f,
             "review_prev",
             "上一页",
-            [110., 605., 160., 43.],
+            [110., 605. + review_layout_offset(), 160., 43.],
             Action::ReviewPage(-1),
             self.review_page > 0,
             false,
@@ -205,7 +212,7 @@ impl Ui {
         f.text(
             "review_page",
             format!("{} / {}", self.review_page + 1, pages),
-            [545., 615., 160., 30.],
+            [545., 615. + review_layout_offset(), 160., 30.],
             18.,
             MUTED,
         );
@@ -213,7 +220,7 @@ impl Ui {
             f,
             "review_next",
             "下一页",
-            [1000., 605., 160., 43.],
+            [1000., 605. + review_layout_offset(), 160., 43.],
             Action::ReviewPage(1),
             self.review_page + 1 < pages,
             false,
@@ -608,7 +615,7 @@ mod may_tests {
                     .any(|t| t.id == "calendar_thumbnail0" && t.value == thumbnail)
             );
         }
-        assert_eq!(REVIEW_GROUP_LABELS.len(), 22);
+        assert_eq!(REVIEW_GROUP_LABELS.len(), 25);
         if path.exists() {
             std::fs::remove_dir_all(path).unwrap();
         }
@@ -644,6 +651,62 @@ mod may_tests {
             ui.perform(Action::Jump(entry.node_id.clone()));
             assert!(ui.director.state.date.starts_with("5月3日"));
             assert_eq!(ui.engine.node().id, entry.node_id);
+        }
+        std::fs::remove_dir_all(path).ok();
+    }
+}
+
+#[cfg(test)]
+mod may04_06_tests {
+    use super::*;
+    #[test]
+    fn may04_06_three_date_rows_cards_and_pager_do_not_overlap() {
+        let path = std::env::temp_dir().join(format!("clannad-may04-06-ui-{}", std::process::id()));
+        let mut ui = Ui::new(path.clone()).unwrap();
+        assert_eq!(REVIEW_GROUP_LABELS.len(), 25);
+        assert_eq!(review_layout_offset(), 44.);
+        for (group, day, thumbnail) in [(22, 34, "5 / 4"), (23, 35, "5 / 5"), (24, 36, "5 / 6")] {
+            assert_eq!(review_day(group), Some(day));
+            ui.perform(Action::Open(View::Continue));
+            ui.perform(Action::ReviewGroup(group));
+            ui.review_page = 0;
+            let frame = ui.frame();
+            assert!(
+                frame
+                    .text
+                    .iter()
+                    .any(|t| t.id == "calendar_thumbnail0" && t.value == thumbnail)
+            );
+            let labels: Vec<_> = ui
+                .buttons
+                .iter()
+                .filter(|b| matches!(b.action, Action::ReviewGroup(_)))
+                .collect();
+            let cards: Vec<_> = ui
+                .buttons
+                .iter()
+                .filter(|b| matches!(b.action, Action::Jump(_) | Action::Calendar(_)))
+                .collect();
+            assert_eq!(labels.len(), 25);
+            assert_eq!(cards.len(), 6);
+            let bottom = labels
+                .iter()
+                .map(|b| b.rect[1] + b.rect[3])
+                .fold(0., f32::max);
+            let first = cards.iter().map(|b| b.rect[1]).fold(720., f32::min);
+            assert!(bottom < first);
+            let bottom = cards
+                .iter()
+                .map(|b| b.rect[1] + b.rect[3])
+                .fold(0., f32::max);
+            for b in ui
+                .buttons
+                .iter()
+                .filter(|b| matches!(b.action, Action::ReviewPage(_)))
+            {
+                assert!(b.rect[1] > bottom);
+                assert!(b.rect[1] + b.rect[3] <= 720.);
+            }
         }
         std::fs::remove_dir_all(path).ok();
     }

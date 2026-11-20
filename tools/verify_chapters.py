@@ -15,7 +15,8 @@ from capture_opening import own_window
 
 BASE=Path(__file__).resolve().parents[1]
 OUT=BASE/'artifacts/april16-18/native'
-GROUP_ORDER=[*range(5), *range(7,22), 5, 6]
+GROUP_ORDER=[*range(5), *range(7,25), 5, 6]
+REVIEW_Y_OFFSET=max(0,(len(GROUP_ORDER)+10)//11-2)*44
 
 def main():
     global OUT
@@ -149,7 +150,7 @@ def main():
                 page=0
                 for ordinal,(index,entry) in enumerate(group_entries):
                     while page<index//6:
-                        click(1080,626)
+                        click(1080,626+REVIEW_Y_OFFSET)
                         page+=1
                         time.sleep(.15)
                     if ordinal and index//6!=group_entries[ordinal-1][0]//6:
@@ -157,7 +158,7 @@ def main():
                         capture(f'continue-group-{group}-page-{page+1}')
                     if ordinal==0:capture(f'continue-group-{group}')
                     pos=index%6
-                    result=click(350+535*(pos%2),368+82*(pos//2))
+                    result=click(350+535*(pos%2),368+REVIEW_Y_OFFSET+82*(pos//2))
                     if entry.get('calendar'):
                         assert f'calendar id={entry["calendar"]}' in result,result
                         deadline=time.monotonic()+20
@@ -223,17 +224,20 @@ def main():
                         'chapter17.fuko.04061470':('chapter17.fuko.04061740','chapter17.fuko.04061520'),
                         'chapter18.ryou.02055690':('chapter18.ryou.02055810','chapter18.ryou.02055740'),
                         'chapter17.yukine.08037170':('chapter17.yukine.08037370','chapter17.yukine.08037220'),
+                        'chapter21.tomoyo.05054110':('chapter21.tomoyo.05054640','chapter21.tomoyo.05054160'),
+                        'chapter22.kotomi.03074570':('chapter22.kotomi.03075190','chapter22.kotomi.03074620'),
+                        'chapter23.tomoyo.05062140':('chapter23.tomoyo.05063240','chapter23.tomoyo.05062190'),
                     }.get(entry['node_id'])
                     if choice_targets and not entry.get('calendar'):
                         click();assert 'choice_count=2' in click(button=8)
-                        if group in [16, 17, 18, 19, 20]:
+                        if group in [16, 17, 18, 19, 20, 22, 23, 24]:
                             capture(f'group-{group}/choice')
                         key(0xffc2) # F5, explicit save at choice.
                         click(600,502);wait_for_node(choice_targets[0])
                         key(0xffc6) # F9, exact choice restored.
                         assert 'choice_count=2' in click(button=8)
                         click(600,454);wait_for_node(choice_targets[1])
-                        if group in [16, 17, 18, 19, 20]:
+                        if group in [16, 17, 18, 19, 20, 22, 23, 24]:
                             key(0xffc2) # Save a branch together with its rollback history.
                             key(0xff08) # Backspace returns to the line before the choice.
                             assert f'->"{entry["node_id"]}"' in click(button=8)

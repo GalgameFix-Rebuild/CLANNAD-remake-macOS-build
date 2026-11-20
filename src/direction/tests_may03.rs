@@ -98,10 +98,7 @@ fn may03_witnesses_execute_all_new_messages_and_restore_each_new_menu() {
 
 #[test]
 fn may03_may02_finished_saves_continue_with_their_live_state() {
-    let old = Director::parse(include_str!(
-        "../../assets/direction/opening-may02-complete-v5.json"
-    ))
-    .unwrap();
+    let old = Director::parse(&test_fixture("opening-may02-complete-v5.json")).unwrap();
     let current = Director::embedded().unwrap();
     let revision = current
         .score
@@ -217,7 +214,7 @@ fn may03_death_title_and_looping_botan_restore_and_continue() {
 #[test]
 fn may03_calendar_hidden_day_and_future_boundary() {
     assert_eq!(calendar_day("0503"), Some(33));
-    assert_eq!(calendar_day("0504"), None);
+    assert_eq!(calendar_day("0504"), Some(34));
     let mut d = Director::embedded().unwrap();
     d.seek_calendar("0503").unwrap();
     assert_eq!(d.state.flags["@日付月"], 5);

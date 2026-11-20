@@ -101,10 +101,7 @@ fn may01_02_witnesses_execute_all_new_messages_and_restore_each_new_menu() {
 
 #[test]
 fn may01_02_april30_finished_saves_continue_with_their_live_state() {
-    let old = Director::parse(include_str!(
-        "../../assets/direction/opening-april30-complete-v5.json"
-    ))
-    .unwrap();
+    let old = Director::parse(&test_fixture("opening-april30-complete-v5.json")).unwrap();
     let current = Director::embedded().unwrap();
     let revision = current
         .score
