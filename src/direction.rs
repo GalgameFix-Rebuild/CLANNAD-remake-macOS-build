@@ -16,7 +16,7 @@ const SCENE_RESOURCES: &[&str] = &[
     "SIRO", "KURO", "AKA", "BG300", "BG031", "BG033", "FGNG01A", "FGNG01B", "FGNG01C", "FGNG01D",
     "FGNG01E", "BG011",
 ];
-const CHAPTER_NUMERALS: [&str; 29] = [
+const CHAPTER_NUMERALS: [&str; 30] = [
     "一",
     "二",
     "三",
@@ -46,6 +46,7 @@ const CHAPTER_NUMERALS: [&str; 29] = [
     "二十七",
     "二十八",
     "二十九",
+    "三十",
 ];
 
 fn calendar_day(id: &str) -> Option<usize> {
@@ -148,6 +149,10 @@ pub enum Step {
         wait_for_input: bool,
     },
     MessageGate,
+    ClockStart { index: usize },
+    ClockWait { index: usize, target_ms: u64 },
+    GraphicCaption { index: usize, resource: String, x: f32, y: f32, duration_ms: u64, replace: bool },
+    CaptionClear { duration_ms: u64 },
     ClearMessage,
     Movie {
         show: bool,
@@ -162,6 +167,8 @@ pub enum Step {
     },
     LightGain {
         show: bool,
+        #[serde(default)]
+        resource: Option<String>,
     },
     BaseballCredits {
         show: bool,
@@ -226,6 +233,8 @@ pub enum Step {
         resource: String,
         channel: usize,
         fade_ms: u64,
+        #[serde(default = "default_true")]
+        looping: bool,
     },
     AmbientFade {
         channel: usize,
@@ -1048,8 +1057,8 @@ impl Director {
                     (0..3).all(|i| crate::assets::art(&format!("SR_NAME3_{i}")).is_some()),
                     "未绑定的片尾名单"
                 ),
-                Step::LightGain { .. } => {
-                    ensure!(crate::assets::art("SHGET00").is_some(), "未绑定的光玉演出")
+                Step::LightGain { resource, .. } => {
+                    ensure!(crate::assets::art(resource.as_deref().unwrap_or("SHGET00")).is_some(), "未绑定的光玉演出")
                 }
                 Step::Music { resource, .. } => {
                     ensure!(
@@ -1187,6 +1196,7 @@ impl Director {
                     filter_mode,
                 } => {
                     self.state.effects.additive_white = None;
+                    self.state.effects.graphic_captions.clear();
                     let pending = resource == "CURRENT" && self.state.effects.background_changed;
                     let resource = if resource == "CURRENT" {
                         self.state
@@ -1281,6 +1291,7 @@ impl Director {
                     resource,
                     channel,
                     fade_ms,
+                    looping,
                 } => {
                     self.state.effects.ambient.insert(
                         channel,
@@ -1291,7 +1302,7 @@ impl Director {
                             fade_duration_ms: fade_ms,
                             fade_from: if fade_ms == 0 { 1. } else { 0. },
                             fade_to: 1.,
-                            looping: true,
+                            looping,
                         },
                     );
                 }
@@ -1379,6 +1390,20 @@ impl Director {
                     } else {
                         calendar.parts_started_ms = Some(self.now_ms);
                     }
+                }
+                Step::ClockStart { index } => { self.state.effects.real_clocks.insert(index,self.now_ms); }
+                Step::ClockWait { index, target_ms } => {
+                    let start=*self.state.effects.real_clocks.get(&index).unwrap_or(&self.now_ms);
+                    self.wait(start.saturating_add(target_ms).saturating_sub(self.now_ms),false,Barrier::Wait);
+                }
+                Step::GraphicCaption { index,resource,x,y,duration_ms,replace } => {
+                    let captions=&mut self.state.effects.graphic_captions;
+                    if replace { captions.clear(); }
+                    captions.retain(|c| c.index!=index);
+                    captions.push(effects::GraphicCaption {index,resource,x,y,started_ms:self.now_ms,duration_ms,clearing_ms:None});
+                }
+                Step::CaptionClear { duration_ms } => {
+                    for c in &mut self.state.effects.graphic_captions { c.started_ms=self.now_ms;c.clearing_ms=Some(duration_ms); }
                 }
                 Step::Wait {
                     duration_ms,
@@ -1659,8 +1684,9 @@ impl Director {
                 Step::RouteCredits { show } => {
                     self.state.effects.route_credits = show.then_some(self.now_ms)
                 }
-                Step::LightGain { show } => {
-                    self.state.effects.light_gain = show.then_some(self.now_ms)
+                Step::LightGain { show, resource } => {
+                    self.state.effects.light_gain = show.then_some(self.now_ms);
+                    self.state.effects.light_gain_resource = resource
                 }
                 Step::BaseballCredits { show } => {
                     self.show_window(false);
@@ -2066,6 +2092,7 @@ impl Director {
             // wait bound; ordinary transitions keep the existing 10s guard.
             let maximum_wait = match self.score.steps.get(saved.cursor.saturating_sub(1)) {
                 Some(Step::Wait { duration_ms, .. }) => (*duration_ms).max(10000),
+                Some(Step::ClockWait { target_ms, .. }) => (*target_ms).max(10000),
                 _ => 10000,
             };
             ensure!(
@@ -2210,12 +2237,15 @@ impl Director {
                                     | "RING"
                                     | "MUSHI"
                                     | "HOWACHA"
+                                    | "RAIN_IN"
+                                    | "RAIN_OUT"
+                                    | "KUMA"
                             )
                         )
                         && (track.looping
                             == matches!(
                                 track.resource.as_deref(),
-                                Some("AME" | "RING" | "MUSHI")
+                                Some("AME" | "RING" | "MUSHI" | "RAIN_IN" | "RAIN_OUT")
                             ))
                         && track.started_ms <= saved.now_ms
                         && track.fade_started_ms <= saved.now_ms
@@ -2309,6 +2339,9 @@ impl Director {
                     .is_none_or(|start| start <= saved.now_ms),
             "影片或结局演出时钟无效"
         );
+        ensure!(saved.state.effects.real_clocks.len()<=16 && saved.state.effects.real_clocks.iter().all(|(i,t)| *i<16 && *t<=saved.now_ms), "演出绝对时钟无效");
+        ensure!(saved.state.effects.graphic_captions.len()<=16 && saved.state.effects.graphic_captions.iter().all(|c| c.index<16 && c.started_ms<=saved.now_ms && c.duration_ms<=10000 && c.clearing_ms.is_none_or(|t|t<=10000) && c.x.is_finite() && c.y.is_finite() && c.x>=0. && c.x<=1600. && c.y>=0. && c.y<=1200. && (c.resource=="KOTOMI_CARD" || (crate::assets::art(&format!("{}_ZH",c.resource)).is_some() && crate::assets::art(&c.resource).is_some()))), "图形文字状态无效");
+        ensure!(saved.state.effects.light_gain_resource.as_deref().is_none_or(|r|["SHGET00","SHGET01","SHGET02"].contains(&r) && crate::assets::art(r).is_some()), "光玉手部资源无效");
         Ok(())
     }
 
@@ -3083,3 +3116,6 @@ mod tests_may11;
 
 #[cfg(test)]
 mod tests_may12;
+
+#[cfg(test)]
+mod tests_may13;

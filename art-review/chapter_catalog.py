@@ -108,7 +108,7 @@ def build_chapters(game, result, prepare_image):
             record(days, resource, background)
     for index, step in enumerate(score['steps']):
         if step['kind']=='light_gain' and step.get('show'):
-            record(contexts[index], 'SHGET00')
+            record(contexts[index], step.get('resource','SHGET00'))
         if step['kind'] == 'portrait_motion' and step.get('motion') == 'facial2':
             # PortraitMotion::facial_resource() selects these complete images;
             # their IDs do not occur as ordinary scene resources in the score.

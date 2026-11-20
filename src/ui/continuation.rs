@@ -2,7 +2,7 @@ use super::*;
 use serde::Deserialize;
 use std::sync::LazyLock;
 
-pub(super) const REVIEW_GROUP_LABELS: [&str; 31] = [
+pub(super) const REVIEW_GROUP_LABELS: [&str; 32] = [
     "4月14日",
     "4月15日",
     "4月16日",
@@ -34,12 +34,13 @@ pub(super) const REVIEW_GROUP_LABELS: [&str; 31] = [
     "5月10日",
     "5月11日",
     "5月12日",
+    "5月13日",
 ];
 
 pub(super) fn review_day(group: usize) -> Option<i32> {
     match group {
         0..=4 => Some(14 + group as i32),
-        7..=30 => Some(12 + group as i32),
+        7..=31 => Some(12 + group as i32),
         _ => None,
     }
 }
@@ -1012,6 +1013,56 @@ mod may12_tests {
                 .text
                 .iter()
                 .any(|t| t.id == "calendar.date" && t.value == "5月12日（周一）")
+        );
+        assert!(ui.review_mode);
+        std::fs::remove_dir_all(path).ok();
+    }
+}
+
+#[cfg(test)]
+mod may13_tests {
+    use super::*;
+    #[test]
+    fn may13_last_tab_calendar_and_review_entries_keep_live_progress() {
+        let path = std::env::temp_dir().join(format!("clannad-may13-ui-{}", std::process::id()));
+        let mut ui = Ui::new(path.clone()).unwrap();
+        for voice in ["151300000", "351300000", "651300000"] {
+            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join(format!("assets/audio/voice-{voice}.ogg"));
+            assert_eq!(
+                crate::audio::voice_bytes(voice).unwrap(),
+                std::fs::read(path).unwrap()
+            );
+        }
+        assert_eq!(REVIEW_GROUP_LABELS.len(), 32);
+        assert_eq!(REVIEW_GROUP_LABELS[31], "5月13日");
+        assert_eq!(review_day(31), Some(43));
+        ui.perform(Action::Open(View::Continue));
+        ui.perform(Action::ReviewGroup(31));
+        ui.review_page = 0;
+        let frame = ui.frame();
+        assert!(
+            frame
+                .text
+                .iter()
+                .any(|t| t.id == "calendar_thumbnail0" && t.value == "5 / 13")
+        );
+        assert_eq!(
+            ui.buttons
+                .iter()
+                .filter(|b| matches!(b.action, Action::ReviewGroup(_)))
+                .count(),
+            32
+        );
+        assert_eq!(review_layout_offset(), 44.);
+        ui.perform(Action::Calendar("0513".into()));
+        let cues = ui.director.tick(2400);
+        ui.apply_cues(cues);
+        assert!(
+            ui.frame()
+                .text
+                .iter()
+                .any(|t| t.id == "calendar.date" && t.value == "5月13日（周二）")
         );
         assert!(ui.review_mode);
         std::fs::remove_dir_all(path).ok();

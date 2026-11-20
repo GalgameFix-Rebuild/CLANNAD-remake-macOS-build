@@ -36,7 +36,11 @@ pub struct StageEffects {
     pub light_release: Option<u64>,
     pub movie: Option<Movie>,
     pub route_credits: Option<u64>,
+    pub real_clocks: HashMap<usize,u64>,
+    pub graphic_captions: Vec<GraphicCaption>,
     pub light_gain: Option<u64>,
+    #[serde(default)]
+    pub light_gain_resource: Option<String>,
     pub cursor_hidden: bool,
 }
 
@@ -169,4 +173,15 @@ impl Combo {
         self.hits = flags.get(hits).copied().unwrap_or(0);
         self.height = flags.get(height).copied().unwrap_or(0);
     }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct GraphicCaption {
+    pub index: usize,
+    pub resource: String,
+    pub x: f32,
+    pub y: f32,
+    pub started_ms: u64,
+    pub duration_ms: u64,
+    pub clearing_ms: Option<u64>,
 }

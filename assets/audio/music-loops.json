@@ -631,6 +631,23 @@
       "start_frame": 0,
       "end_frame": 2005835,
       "loop_frame": 81603
+    },
+    {
+      "theme": "BGM05C",
+      "resource": "BGM05C",
+      "asset": "assets/audio/BGM05C.ogg",
+      "asset_sha256": "fbf6196e10c38a6e1be31e1274c0b9b893df5ecd66bb9ef2799bc7e94e3c34e6",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1281,
+        "text": "#BGM.008 = \"BGM05C\" , \"BGM05C\" , 00000000 , 99999999 , 00009712"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 6385151,
+      "start_frame": 0,
+      "end_frame": 6385151,
+      "loop_frame": 9712
     }
   ]
 }

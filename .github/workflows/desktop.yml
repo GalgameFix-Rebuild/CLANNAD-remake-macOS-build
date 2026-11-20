@@ -34,9 +34,9 @@ jobs:
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libasound2-dev libxkbcommon-dev libwayland-dev
       - if: runner.os == 'Linux'
-        run: bash tools/build.sh test --locked --lib --bin clannad-remake may12 -- --test-threads=1
+        run: bash tools/build.sh test --locked --lib --bin clannad-remake may13 -- --test-threads=1
       - if: runner.os != 'Linux'
-        run: cargo test --locked --lib --bin clannad-remake may12 -- --test-threads=1
+        run: cargo test --locked --lib --bin clannad-remake may13 -- --test-threads=1
       - if: runner.os == 'Linux' && !(github.event_name == 'workflow_dispatch' && inputs.build_release)
         run: bash tools/build.sh build --locked
       - if: runner.os != 'Linux' && !(github.event_name == 'workflow_dispatch' && inputs.build_release)

@@ -36,6 +36,25 @@ def command(c,scene,line,text):
         emit('additive_white',duration_ms=duration,reverse=True,show=True,macro_source=dict(file='_CL_forCLANNAD.inc',line=1016))
         emit('wait',duration_ms=duration,interruptible=True)
         emit('additive_white',duration_ms=0,reverse=False,show=False)
+    elif m:=re.fullmatch(r'counter\[(\d+)\]\.start_real',text):
+        emit('clock_start',index=int(m[1]))
+    elif m:=re.fullmatch(r'counter\[(\d+)\]\.wait\((\d+)\)',text):
+        emit('clock_wait',index=int(m[1]),target_ms=int(m[2]))
+    elif m:=re.fullmatch(r'@GMES_DISP_A\((\d+),\$filename_translate\((KTC\d+_\d+)\),([\d+]+),([\d+]+),(\d+),(\d+)\)',text):
+        coordinate=lambda v:sum(map(int,v.split('+')))
+        emit('graphic_caption',index=int(m[1]),resource=m[2],x=coordinate(m[3]),y=coordinate(m[4]),duration_ms=int(m[5]),replace=bool(int(m[6])))
+        emit('wait',duration_ms=int(m[5]),interruptible=True)
+    elif text=='@GMES_DISP_A(0,"",0,0,3000,1,SIRO)':
+        # Background crossfade retains the birthday caption until the next FG.
+        c.scene(scene,line,5,resource='SIRO',close=True,update_background=True)
+        emit('graphic_caption',index=6,resource='KTC06_01',x=638,y=441,duration_ms=0,replace=True)
+    elif m:=re.fullmatch(r'@GMES_CLS_ALL\((\d+)\)',text):
+        emit('caption_clear',duration_ms=int(m[1]))
+        emit('wait',duration_ms=int(m[1]),interruptible=True)
+    elif text in ['@WAIP_ANM_SO_SET(@ON)','@WAIP_ANM_SO_RESET']:
+        metadata('Original per-transition animation preference override; native authored transitions are always timed and resumable.')
+    elif text=='@KOTOMI_EPILOGUE':
+        emit('graphic_caption',index=0,resource='KOTOMI_CARD',x=1000,y=650,duration_ms=1000,replace=True,macro_source=dict(file='_CL_forCLANNAD.inc',line=1222))
     elif text=='@ファイナルヒトデ使い・風子':
         emit('window',show=False)
         emit('fuko_teaser',show=True,text=c.translations[17000040],japanese='『ファイナルヒトデ使い・風子』',duration_ms=640,
@@ -75,8 +94,8 @@ def command(c,scene,line,text):
         c.scene(scene,line,0,resource='SIRO',close=True)
         emit('assign',variable='@スタッフロール見た',value=dict(literal=1))
         emit('assign',variable='@スタッフロール後も続く',value=dict(literal=0))
-    elif text=='@光ゲット＿制服':
-        emit('light_gain',show=True,macro_source=dict(file='seen9079.ss',line=67))
+    elif text in ['@光ゲット＿制服','@光ゲット＿私服','@光ゲット＿作業服']:
+        emit('light_gain',show=True,resource={'@光ゲット＿制服':'SHGET00','@光ゲット＿私服':'SHGET01','@光ゲット＿作業服':'SHGET02'}[text],macro_source=dict(file='seen9079.ss',line=67))
         emit('wait',duration_ms=5100,interruptible=False)
         emit('sound',resource='HGET',channel=0)
         emit('wait',duration_ms=4800,interruptible=False)
@@ -180,6 +199,8 @@ def command(c,scene,line,text):
         emit('clear_message')
         if text.startswith('CLOSE'):emit('window',show=False)
     elif text=='SIZE':metadata('Reset original message font size to its default; this source span has no preceding size override and the native text is already at its configured default.')
+    elif m:=re.fullmatch(r'@MPLAYONESHOT\((\w+)(?:,(\d+))?\)',text,re.I):
+        emit('music',resource=m[1].upper(),fade_ms=int(m[2] or 0),looping=False)
     elif text=='@MSTOP':emit('music_fade',duration_ms=0)
     elif m:=re.fullmatch(r'@PCMSTOP(?:\((\d+)\))?',text,re.I):
         channel=int(m[1] or 0)
@@ -191,16 +212,20 @@ def command(c,scene,line,text):
         c.last_pcm_resources[int(m[2] or 0)]=m[1].upper()
         pcm_play(m[1].upper(), int(m[2] or 0))
         emit('wait',duration_ms=int(m[3]),interruptible=False)
+    elif m:=re.fullmatch(r'@PCMPLAY\((\w+),(\d+),(\d+)\)',text,re.I):
+        if not hasattr(c,'last_pcm_resources'):c.last_pcm_resources={}
+        c.last_pcm_resources[int(m[2])]=m[1].upper()
+        emit('ambient',resource=m[1].upper(),channel=int(m[2]),fade_ms=int(m[3]),looping=False)
     elif m:=re.fullmatch(r'@PCMPLAY\((\w+)(?:,\s*(\d+))?(?:,\s*0)?\)',text,re.I):
         if not hasattr(c,'last_pcm_resources'):c.last_pcm_resources={}
         c.last_pcm_resources[int(m[2] or 0)]=m[1].upper()
         pcm_play(m[1].upper(), int(m[2] or 0))
-    elif m:=re.fullmatch(r'@PCMPLAYLOOP\((\w+),(\d+),(\d+)\)',text,re.I):
+    elif m:=re.fullmatch(r'@PCMPLAYLOOP\((\w+),(\d+)(?:,(\d+))?\)',text,re.I):
         if not hasattr(c,'last_pcm_resources'):c.last_pcm_resources={}
         if not hasattr(c,'pcm_loop_resources'):c.pcm_loop_resources={}
         c.last_pcm_resources[int(m[2])]=m[1].upper()
         c.pcm_loop_resources[int(m[2])]=m[1].upper()
-        emit('ambient',resource=m[1].upper(),channel=int(m[2]),fade_ms=int(m[3]))
+        emit('ambient',resource=m[1].upper(),channel=int(m[2]),fade_ms=int(m[3] or 0))
     elif m:=re.fullmatch(r'@PCMFADE\((\d+),(\d+)\)',text,re.I):
         emit('ambient_fade',channel=int(m[1]),duration_ms=int(m[2]))
     elif m:=re.fullmatch(r'@ボタン＿(ぴょん１回|ぴょん２回|ぴょんループ|ぷる１回|ぷる２回|ぷるループ|痙攣ループ|トテテテ|とすん！)\((\w+)\)',text):

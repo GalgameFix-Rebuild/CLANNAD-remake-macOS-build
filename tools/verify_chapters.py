@@ -16,7 +16,7 @@ from capture_opening import own_window
 
 BASE=Path(__file__).resolve().parents[1]
 OUT=BASE/'artifacts/april16-18/native'
-GROUP_ORDER=[*range(5), *range(7,31), 5, 6]
+GROUP_ORDER=[*range(5), *range(7,32), 5, 6]
 REVIEW_Y_OFFSET=max(0,(len(GROUP_ORDER)+10)//11-2)*44
 
 def read_runtime(path):
@@ -398,7 +398,7 @@ def main():
                         capture(shot+'-skipped')
                     record['advance']=advanced
                 if effects.get('light_gain') is not None:
-                    assert 'resource=SHGET00 ' in result,result
+                    assert f'resource={effects.get("light_gain_resource") or "SHGET00"} ' in result,result
                     deadline=time.monotonic()+4
                     while True:
                         audio=click(button=8)

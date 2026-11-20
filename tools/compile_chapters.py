@@ -55,7 +55,7 @@ def message_id(scene, ident):
                'seen6445': 'nagisa-may-departure',
                'seen4904': 'kotomi-bad-date', 'seen4999': 'kotomi-bad-epilogue',
                'seen6729': 'nagisa-mei29', 'seen1009': 'fuko-prank8',
-               'seen7100': 'yoshino', 'seen7500': 'misae', 'seen7600': 'kappei'}
+               'seen7100': 'yoshino', 'seen7500': 'misae', 'seen7600': 'kappei', 'seen4800': 'kotomi-epilogue'}
     if scene in special: return f'{special[scene]}.{ident:08d}'
     chapter = parse_id('0' + scene[-3:]) - 13
     if scene[4] == '0': return f'chapter{chapter}.{ident:05d}'
@@ -383,7 +383,7 @@ class Compiler:
                       reason='Date resource name is resolved by the following calendar call.')
         elif text=='@カレンダー':
             ident=self.calendar_date[-4:]
-            day=parse_id(ident);assert day in range(14,43),ident
+            day=parse_id(ident);assert day in range(14,44),ident
             illustration=day-14 if day<=21 else (day-15)%7+1
             self.emit('calendar_start',scene,line,id=ident,illustration=f'SCLAP{illustration:02d}',
                       label=date_label(day)+'（周'+['一','二','三','四','五','六','日'][(day-14)%7]+'）',
@@ -566,7 +566,7 @@ class Compiler:
 
 
 def main():
-    from may12 import build_chapter
+    from may13 import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}
@@ -645,7 +645,8 @@ def main():
                       (39,'chapter26.tomoyo.05066640'),
                       (40,'chapter27.tomoyo.05068760'),
                       (41,'chapter28.fuko.04084230'),
-                      (42,'chapter29.fuko.04091690')]:
+                      (42,'chapter29.fuko.04091690'),
+                      (43,'chapter30.fuko.04092400')]:
         group=day-14 if day<=18 else day-12
         entries.append(dict(group=group,label=date_label(day)+' · 日期标题',detail='完整日期过场，然后继续当天剧情',node_id=first,calendar=date_id(day)))
         selected=set()
@@ -685,7 +686,7 @@ def main():
     from import_bilingual_text import write_catalogue
     write_catalogue(story, score)
     for path,data in [('assets/story/opening.json',story),('assets/direction/opening.json',score),('assets/story/checkpoints.json',entries)]:
-        (BASE/path).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+        (BASE/path).write_text(json.dumps(data,ensure_ascii=False,indent=1 if path=='assets/direction/opening.json' else 2)+'\n')
     write_timeline(timeline)
     print(json.dumps(score['coverage'] | {'active_source_lines':'retained in score'},ensure_ascii=False,indent=2))
 

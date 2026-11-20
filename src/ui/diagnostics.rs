@@ -371,7 +371,7 @@ impl Ui {
                 }
             }
             if effects.light_gain.is_some() {
-                let _ = writeln!(out, "  render overlay {}", resource("SHGET00"));
+                let _ = writeln!(out, "  render overlay {}", resource(effects.light_gain_resource.as_deref().unwrap_or("SHGET00")));
             }
             if effects.combo.visible {
                 let _ = writeln!(out, "  performance portrait {}", resource("CGSH30"));

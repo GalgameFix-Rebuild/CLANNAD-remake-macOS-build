@@ -1,0 +1,545 @@
+{
+  "scope": "Chapter 30 / May 13 only",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "assets": [
+    {
+      "resource": "FGKT08A",
+      "output": "assets/art/may13/FGKT08A.png",
+      "reference": "reference/original/images/FGKT08A/FGKT08A.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One final CLANNAD remake visual-novel full event CG, widescreen 16:9, 1536x864. Input 1 is ORIGINAL identity, expression, costume and camera reference only. Redraw in clean confident thick-to-thin anime contours, refined controlled interior detail, soft coherent cel shading. Natural head/neck/shoulder anatomy and hands. Hair has overlapping broad and medium locks, modest selected tapered strand detail, soft varied broad low-contrast highlights; no dense parallel white stripes, oily metallic ribbons, plastic sheets or blurry featureless masses. Matte fabric and coherent gentle folds. Preserve intentional camera tilt. No captions, UI, watermark, extra people. PERSON: present-day Ichinose Kotomi, long deep violet twin tails with pink ball ties and centre-part/open forehead, purple eyes, calm half-open eyes and small closed gentle smile, slight blush. White flutter-sleeve summer dress, small lavender floral embroidered square neckline, thin black necklace cord with small turquoise pendant. Both arms hang loosely together downward, no teddy or instrument. BACKGROUND: leaning against pale stone gatepost of her house, pinkish iron gate on left, bright summer white sunlight and turquoise soft distance; frame waist-up as original, enough room above head. Preserve soft dappled sunlight but restrained hair sheen.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/FGKT08A/FGKT08A.png",
+          "sha256": "325bcb509d66e94bee10aa1375213795fa965aa26231d4edeeb741261f6ae847",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-663e043b-5d10-49f7-9fb9-cb74cb3da718.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "7b4a1c7f229f3dda71c333e3e66b77a7a83ee01991d1dcd032be67a088c75339"
+    },
+    {
+      "resource": "FGKT09A",
+      "output": "assets/art/may13/FGKT09A.png",
+      "reference": "reference/original/images/FGKT09A/FGKT09A.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One final CLANNAD remake visual-novel full event CG, widescreen 16:9, 1536x864. Input 1 is ORIGINAL identity, expression, costume and camera reference only. Redraw in clean confident thick-to-thin anime contours, refined controlled interior detail, soft coherent cel shading. Natural head/neck/shoulder anatomy and hands. Hair has overlapping broad and medium locks, modest selected tapered strand detail, soft varied broad low-contrast highlights; no dense parallel white stripes, oily metallic ribbons, plastic sheets or blurry featureless masses. Matte fabric and coherent gentle folds. Preserve intentional camera tilt. No captions, UI, watermark, extra people. PERSON: present-day Kotomi in cream sailor school uniform, white burgundy-trimmed collar, navy soft high neck; long violet twin tails/pink round ties and purple eyes. Large calm open eyes, tiny open pleased mouth, blush. Close-up tilted head toward lower left, holding a pale warm beige fluffy teddy bear in foreground left, animal ears/back toward camera. Natural visible hands if any, preserve face expression. BACKGROUND: luminous plain white, no room; warm emotional reunion, no added figures.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/FGKT09A/FGKT09A.png",
+          "sha256": "289b89e859a1ef8c68c7827818e0036dd4358dc865b9aeeaaa3b466f08005862",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-94725a05-5c88-40d4-91c6-0f2802cb9ed1.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "45599b8ab77b3e596d9a0a656894758b5c60b90f512f56213be7d6189182d764"
+    },
+    {
+      "resource": "FGKY06A",
+      "output": "assets/art/may13/FGKY06A.png",
+      "reference": "reference/original/images/FGKY06A/FGKY06A.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One final CLANNAD remake visual-novel full event CG, widescreen 16:9, 1536x864. Input 1 is ORIGINAL identity, expression, costume and camera reference only. Redraw in clean confident thick-to-thin anime contours, refined controlled interior detail, soft coherent cel shading. Natural head/neck/shoulder anatomy and hands. Hair has overlapping broad and medium locks, modest selected tapered strand detail, soft varied broad low-contrast highlights; no dense parallel white stripes, oily metallic ribbons, plastic sheets or blurry featureless masses. Matte fabric and coherent gentle folds. Preserve intentional camera tilt. No captions, UI, watermark, extra people. PERSON: Fujibayashi Kyou with violet long hair, heavy side bangs, visible purple eye, white lace ribbon side tie, cream sailor school blouse with white burgundy trim, navy high neck and skirt. Side/back view, looks anxiously back left over shoulder, tiny closed strained mouth and blush, left arm crossed holding opposite upper arm. Keep mature teen proportions and exact pose, long hair streams to right in rain. BACKGROUND: cold dark green riverside woodland under heavy diagonal rain, strongly tilted camera; tiny water droplets on cloth and hair, controlled wet highlights, avoid glossy hair stripes.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/FGKY06A/FGKY06A.png",
+          "sha256": "043b4a15ad8fdf2d36de8a14c408f0b359ce25fbd11570c39a517f0e8b81c556",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e17944d2-376a-4745-8e19-bc5b36a78083.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "334f625850299d162220c5eae0134f08ec22662e383a883d3a734734af512178"
+    },
+    {
+      "resource": "FGKY07A",
+      "output": "assets/art/may13/FGKY07A.png",
+      "reference": "reference/original/images/FGKY07A/FGKY07A.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One final CLANNAD remake visual-novel full event CG, widescreen 16:9, 1536x864. Input 1 is ORIGINAL identity, expression, costume and camera reference only. Redraw in clean confident thick-to-thin anime contours, refined controlled interior detail, soft coherent cel shading. Natural head/neck/shoulder anatomy and hands. Hair has overlapping broad and medium locks, modest selected tapered strand detail, soft varied broad low-contrast highlights; no dense parallel white stripes, oily metallic ribbons, plastic sheets or blurry featureless masses. Matte fabric and coherent gentle folds. Preserve intentional camera tilt. No captions, UI, watermark, extra people. PERSON: Fujibayashi Kyou in same violet long hair and white lace ribbon and cream white/burgundy sailor uniform, both hands gently clasped tightly together at chest, fingers correct, shoulders hunched. Forward three-quarter waist-up with tilted camera; purple eyes partly open teary and mouth open crying/speaking, pain and vulnerability, blush, wet bangs. BACKGROUND: heavy diagonal rain dark wooded riverside, deep green trees and wet gray path; restrained rain light without white highlight stripes in hair.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/FGKY07A/FGKY07A.png",
+          "sha256": "55da4cc08c301cc7844983ab29ee2348d289e69c557696b7be659ec1af2c21c2",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-db700370-4c69-465c-8563-7bd1c15af6d7.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "281a23d58b10ab75489b5c67ab2030940cabfdca3fbee845d23726cd9f9b13f3"
+    },
+    {
+      "resource": "BG051M",
+      "output": "assets/art/may13/BG051M.png",
+      "reference": "reference/original/images/BG051M/BG051M.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One final CLANNAD remake visual-novel full event CG, widescreen 16:9, 1536x864. Input 1 is ORIGINAL identity, expression, costume and camera reference only. Redraw in clean confident thick-to-thin anime contours, refined controlled interior detail, soft coherent cel shading. Natural head/neck/shoulder anatomy and hands. Hair has overlapping broad and medium locks, modest selected tapered strand detail, soft varied broad low-contrast highlights; no dense parallel white stripes, oily metallic ribbons, plastic sheets or blurry featureless masses. Matte fabric and coherent gentle folds. Preserve intentional camera tilt. No captions, UI, watermark, extra people. BACKGROUND ONLY: a beautiful spacious restored summer garden. Follow original layout: circular white metal table centrally, two white metal scrollwork chairs, LEFT chair EMPTY, RIGHT chair has a small tan teddy bear seated on pale lavender cushion. Grass lawn foreground, yellow sunflowers at left, densely flowering white hydrangeas behind table, purple wisteria tree on upper left, clipped hedge and trees right, pale house glimpsed through foliage. Bright warm midday with natural cool tree shade. No people or violin. Keep chair legs/table geometry coherent.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG051M/BG051M.png",
+          "sha256": "0ff85ea71b1dc1d09ffa44999b874a4f0f4b3586a0498ea8546d5c8394715daa",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-52e2102f-21fc-4446-a20c-d502b61c092c.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "7e813638424e87b6116d36766b2df59eae276bca86af65930d73fa39e42a15b7"
+    },
+    {
+      "resource": "BG015R",
+      "output": "assets/art/may13/BG015R.png",
+      "reference": "reference/original/images/BG015R/BG015R.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One final CLANNAD remake visual-novel full event CG, widescreen 16:9, 1536x864. Input 1 is ORIGINAL identity, expression, costume and camera reference only. Redraw in clean confident thick-to-thin anime contours, refined controlled interior detail, soft coherent cel shading. Natural head/neck/shoulder anatomy and hands. Hair has overlapping broad and medium locks, modest selected tapered strand detail, soft varied broad low-contrast highlights; no dense parallel white stripes, oily metallic ribbons, plastic sheets or blurry featureless masses. Matte fabric and coherent gentle folds. Preserve intentional camera tilt. No captions, UI, watermark, extra people. BACKGROUND ONLY: school gate in heavy rain, daytime overcast. Follow original view straight along wet gray approach: massive leafy tree and fence left, school gateposts right, pale school buildings in misty middle distance, green crowns framing. Gray muted green illumination, puddle reflections and diagonal thin rain streaks. No people or text.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG015R/BG015R.png",
+          "sha256": "fcd30a4534c75273e409ff8ed968be797e7c5dfd84c32fb0688dcdba26701716",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b1349137-4a98-4324-8023-1c731d5d2095.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "28236cec64efec20e5d30f8a6cccbce6b8afe143ef6c1e288a08d2561a9432e8"
+    },
+    {
+      "resource": "KTC01_00",
+      "output": "assets/art/may13/KTC01_00.png",
+      "reference": "reference/original/images/KTC01_00/KTC01_00.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One final CLANNAD remake visual-novel full event CG, widescreen 16:9, 1536x864. Input 1 is ORIGINAL identity, expression, costume and camera reference only. Redraw in clean confident thick-to-thin anime contours, refined controlled interior detail, soft coherent cel shading. Natural head/neck/shoulder anatomy and hands. Hair has overlapping broad and medium locks, modest selected tapered strand detail, soft varied broad low-contrast highlights; no dense parallel white stripes, oily metallic ribbons, plastic sheets or blurry featureless masses. Matte fabric and coherent gentle folds. Preserve intentional camera tilt. No captions, UI, watermark, extra people. BACKGROUND ONLY: medium wide view of a small weathered ivory suitcase lying closed near the lower-left/centre foreground at the shallow edge of an ocean, golden sunset waves lapping around it. Sun and intense warm reflection on upper right horizon, heavy clouds upper left. Preserve object geometry, rounded leather handle and metal clasps. Leave broad calm upper/mid water areas for the game letter overlay. No visible words, people or loose paper.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/KTC01_00/KTC01_00.png",
+          "sha256": "f03693e353952353801d3683499762a175c8c8a23f158ffa6cbfe17d0861d390",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-4f7fdf4c-1229-41b7-bfb7-ec314426dd91.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "4ca3203d58993898fb99aad52e0934c442771e8514612b0b0870504bc17e1312"
+    },
+    {
+      "resource": "BG039R",
+      "output": "assets/art/may13/BG039R.png",
+      "reference": "reference/original/images/BG039R/BG039R.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. Final CLANNAD remake visual-novel background, widescreen16:9 1536x864. Original attached is composition/objects/layout reference. Clean anime painted environment, confident lines and coherent soft shading, detailed natural materials and atmosphere. No people, dialogue UI or watermark. A quiet wooded lake in strong daytime rain. Low perspective at near shore, dark green forest across water, misty far hill behind. Fine diagonal rain and numerous concentric raindrop ripples across dark teal lake, gray overcast illumination. Preserve original spatial composition and restrained dark atmosphere.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG039R/BG039R.png",
+          "sha256": "1e2396e1efbe09dd04bcc89c64b459e75a3c0f015fcd38da830f16d3d678c082",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-43ccedad-624e-47f2-b736-7b6b84841fb4.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "2caf3fd1abd6264456c87a94dc51cd9568305d3979bc57f7082d3faef2729d35"
+    },
+    {
+      "resource": "BG050",
+      "output": "assets/art/may13/BG050.png",
+      "reference": "reference/original/images/BG050/BG050.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. Final CLANNAD remake visual-novel background, widescreen16:9 1536x864. Original attached is composition/objects/layout reference. Clean anime painted environment, confident lines and coherent soft shading, detailed natural materials and atmosphere. No people, dialogue UI or watermark. Ichinose family modern light cream two-story detached house from outside corner, strong blue summer sky, tall narrow windows, blue-gray sloped roof. White low wall and curving metal gate facing foreground sidewalk, square white gate pillars with round lamps. Enclosed green garden visible through open gate, house facade recedes right. Match original architecture faithfully, no people, no text.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG050/BG050.png",
+          "sha256": "7c0331bd8e9663c228e81184add4bf500d581c10994bcfc7bd4525167703b353",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-529b4fff-b896-44df-8011-5bcefb2eeb25.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "2746cbc96dff6cfd69d011a7e0b9b6bca6509fddafe2f0bb16c8a9624e1845c3"
+    },
+    {
+      "resource": "BG081",
+      "output": "assets/art/may13/BG081.png",
+      "reference": "reference/original/images/BG081/BG081.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. Final CLANNAD remake visual-novel background, widescreen16:9 1536x864. Original attached is composition/objects/layout reference. Clean anime painted environment, confident lines and coherent soft shading, detailed natural materials and atmosphere. No people, dialogue UI or watermark. Entire frame sky only: dense dramatic dark gray rain clouds, multiple layered cloud masses and one slightly brighter central patch. No ground, buildings or lightning. Low contrast storm daylight and subtle distant rain, original framing.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG081/BG081.png",
+          "sha256": "4642311747a141a5e34eae32ffef223c19d38deac36d6c127a04f8c423da7e68",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-76be7a87-ae0d-48ae-af19-2dd53ac6e171.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "c675c1c4811f9b58674dc7fe7ba56c8c8d90082f68c60f09e6a1c733511e571a"
+    },
+    {
+      "resource": "BG082",
+      "output": "assets/art/may13/BG082.png",
+      "reference": "reference/original/images/BG082/BG082.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. Final CLANNAD remake visual-novel background, widescreen16:9 1536x864. Original attached is composition/objects/layout reference. Clean anime painted environment, confident lines and coherent soft shading, detailed natural materials and atmosphere. No people, dialogue UI or watermark. Entire frame sky only: very dark storm clouds with sheets of heavy driving diagonal rain streaking foreground; darker deeper and heavier rain than BG081. No ground, buildings or lightning, original framing.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG082/BG082.png",
+          "sha256": "9ab86ee887b4697421c0d0c08fbbe9e948edd37050af0978e2550d5be4bdcaaf",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-6b1a3a72-685c-495c-8a59-7ee62065fc22.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "7c714c44a665e1b4fdf4716aa2451d21b56d6858b9b6101326fd658f27666452"
+    },
+    {
+      "resource": "BG051O",
+      "output": "assets/art/may13/BG051O.png",
+      "reference": "reference/original/images/BG051O/BG051O.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. Final CLANNAD remake visual-novel background, widescreen16:9 1536x864. Original attached is composition/objects/layout reference. Clean anime painted environment, confident lines and coherent soft shading, detailed natural materials and atmosphere. No people, dialogue UI or watermark. Closeup diagonally tilted neck/scroll and four tuning pegs of a real brown polished wooden violin left of frame, distinct four strings. A cream rectangular decorative-bordered gift card attached by a ribbon to violin, paper fills centre/right against white and pale aqua summer bokeh. Keep card surface COMPLETELY BLANK for a native multilingual text overlay; place its central writing area as an almost horizontal rectangle occupying screen x650..1160,y325..475 at1280x720, violin at left; do not put words in the bitmap. Lovely warm summer light, restrained wood reflection and readable clean empty paper.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG051O/BG051O.png",
+          "sha256": "45970cebf867306c1ae9a6f5c4fa60b8349e3d0f50eabef868b08bf4dcb5ba7b",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-45f5900b-8ac4-4798-9a85-1ff449d0f4cc.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "67e69f51a393189d4319e39508dfa39707631aca07c51a7ca4176c01419aeba7"
+    },
+    {
+      "resource": "SHGET01",
+      "output": "assets/art/may13/SHGET01.png",
+      "reference": "reference/original/images/SHGET01/SHGET01.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. Final CLANNAD remake visual-novel background, widescreen16:9 1536x864. Original attached is composition/objects/layout reference. Clean anime painted environment, confident lines and coherent soft shading, detailed natural materials and atmosphere. No people, dialogue UI or watermark. First-person view: a single human RIGHT hand rising open from lower centre of frame, palm faces viewer, five correctly connected fingers and thumb as original, slightly foreshortened. A small dark charcoal casual-clothes sleeve cuff at wrist, NOT schooluniform cream cuff or lightblue workclothes. Background is luminous pale sage and silver shafts of white light running upper-left to lower-right, soft defocused circular highlights. Leave space above palm for animated blue-white light orb. Preserve hand proportion, no extra fingers or arms; do not draw orb as game adds it.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/SHGET01/SHGET01.png",
+          "sha256": "8aa811c3231731ed028988efe012c58d509b8355197b22f9ca4d4c1cd8683010",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b2026b38-eb8d-416a-9937-72f50ef33bc1.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "c930d9363b96abcd0d62d2d769ec7a7eee582652ac0d6d15965821d710747ffa",
+      "runtime_effect": "light_gain"
+    },
+    {
+      "resource": "FGKT08B",
+      "output": "assets/art/may13/FGKT08B.png",
+      "reference": "reference/original/images/FGKT08B/FGKT08B.png",
+      "alpha": false,
+      "prompt": "Use case: identity-preserve. Asset FGKT08B, one widescreen16:9 final PNG. IMAGE1 is the just-generated SAME-BATCH master/edit target, preserve its whole scene, identity, clean linework, proportions, layered hair and restrained sheen, matte costume, camera and light. IMAGE2 is original-game reference for THIS variant meaning and any changed object/expression only, do not bring its old glossy hair rendering back. Change only this exact variant: Kotomi summer dress: make the purple eyes more fully OPEN and round surprised; small round OPEN mouth, soft blush, original surprised speaking expression. Do not add UI, words or watermark. Keep hands anatomically correct and hair locks continuous, no dense oily highlight stripes.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may13/FGKT08A.png",
+          "sha256": "7b4a1c7f229f3dda71c333e3e66b77a7a83ee01991d1dcd032be67a088c75339",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/FGKT08B/FGKT08B.png",
+          "sha256": "4fbe311ed1dc9a01feaef36174ad66e21d1356439347d816b32927bfab2872da",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-598c39ea-5e31-49a5-ae03-71068cf66c4e.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "1f3039815e992ad07974216747253e54bf0166a7fb0ccd4af8c633f2f5c94e2d"
+    },
+    {
+      "resource": "FGKT08C",
+      "output": "assets/art/may13/FGKT08C.png",
+      "reference": "reference/original/images/FGKT08C/FGKT08C.png",
+      "alpha": false,
+      "prompt": "Use case: identity-preserve. Asset FGKT08C, one widescreen16:9 final PNG. IMAGE1 is the just-generated SAME-BATCH master/edit target, preserve its whole scene, identity, clean linework, proportions, layered hair and restrained sheen, matte costume, camera and light. IMAGE2 is original-game reference for THIS variant meaning and any changed object/expression only, do not bring its old glossy hair rendering back. Change only this exact variant: Kotomi summer dress: keep gentle half-open purple eyes and change tiny closed smile to a wider OPEN happy speaking smile, matching original. Do not add UI, words or watermark. Keep hands anatomically correct and hair locks continuous, no dense oily highlight stripes.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may13/FGKT08A.png",
+          "sha256": "7b4a1c7f229f3dda71c333e3e66b77a7a83ee01991d1dcd032be67a088c75339",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/FGKT08C/FGKT08C.png",
+          "sha256": "28d2ddb9ab9ea44b7da52b94b2c34a0cb100f0f200891b92e59ae7567f1709cc",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-6a4c0ab8-756a-444f-b907-af6a8f9db421.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "43e5349254c7cd641d408f4c017a806d82078b1a1595f8279633e63d9a2c8373"
+    },
+    {
+      "resource": "FGKT09B",
+      "output": "assets/art/may13/FGKT09B.png",
+      "reference": "reference/original/images/FGKT09B/FGKT09B.png",
+      "alpha": false,
+      "prompt": "Use case: identity-preserve. Asset FGKT09B, one widescreen16:9 final PNG. IMAGE1 is the just-generated SAME-BATCH master/edit target, preserve its whole scene, identity, clean linework, proportions, layered hair and restrained sheen, matte costume, camera and light. IMAGE2 is original-game reference for THIS variant meaning and any changed object/expression only, do not bring its old glossy hair rendering back. Change only this exact variant: Kotomi with teddy: purple eyes droop half-closed with tears pooling at lower eyelids, brows troubled and tender; mouth tiny CLOSED and trembling, original about-to-cry expression. Do not add UI, words or watermark. Keep hands anatomically correct and hair locks continuous, no dense oily highlight stripes.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may13/FGKT09A.png",
+          "sha256": "45599b8ab77b3e596d9a0a656894758b5c60b90f512f56213be7d6189182d764",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/FGKT09B/FGKT09B.png",
+          "sha256": "f4ccc66ea9856154a6cd1ad4528eb410b8944d6422d575aad384f226a277a597",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a48f4192-2d9b-45fc-9e15-fdc7f7f3b021.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "98d2788e505dedda7253f483a70d190afab1dedecf97b8c683e4718e33ebc51e"
+    },
+    {
+      "resource": "FGKT09C",
+      "output": "assets/art/may13/FGKT09C.png",
+      "reference": "reference/original/images/FGKT09C/FGKT09C.png",
+      "alpha": false,
+      "prompt": "Use case: identity-preserve. Asset FGKT09C, one widescreen16:9 final PNG. IMAGE1 is the just-generated SAME-BATCH master/edit target, preserve its whole scene, identity, clean linework, proportions, layered hair and restrained sheen, matte costume, camera and light. IMAGE2 is original-game reference for THIS variant meaning and any changed object/expression only, do not bring its old glossy hair rendering back. Change only this exact variant: Kotomi with teddy: both eyes completely CLOSED in gentle upward arcs, warm tearful relieved smile with CLOSED tiny mouth and rosy cheeks, matching original. Do not add UI, words or watermark. Keep hands anatomically correct and hair locks continuous, no dense oily highlight stripes.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may13/FGKT09A.png",
+          "sha256": "45599b8ab77b3e596d9a0a656894758b5c60b90f512f56213be7d6189182d764",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/FGKT09C/FGKT09C.png",
+          "sha256": "8559e4a6008dcf10775d4e65ec446c57e34507c6521144d071e3aac5eb1e52f7",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7ab9b31c-14ec-4b16-832f-b8d27e7411b8.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "85098d9af36cc09fe944410d62b7a9e9b89d177c5c59cfd99dde2426f755e66b"
+    },
+    {
+      "resource": "FGKY06B",
+      "output": "assets/art/may13/FGKY06B.png",
+      "reference": "reference/original/images/FGKY06B/FGKY06B.png",
+      "alpha": false,
+      "prompt": "Use case: identity-preserve. Asset FGKY06B, one widescreen16:9 final PNG. IMAGE1 is the just-generated SAME-BATCH master/edit target, preserve its whole scene, identity, clean linework, proportions, layered hair and restrained sheen, matte costume, camera and light. IMAGE2 is original-game reference for THIS variant meaning and any changed object/expression only, do not bring its old glossy hair rendering back. Change only this exact variant: Kyou side/back in rain: keep visible purple eye OPEN, troubled brow and blush; change tiny closed mouth to small parted OPEN speaking mouth, as original. Do not add UI, words or watermark. Keep hands anatomically correct and hair locks continuous, no dense oily highlight stripes.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may13/FGKY06A.png",
+          "sha256": "334f625850299d162220c5eae0134f08ec22662e383a883d3a734734af512178",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/FGKY06B/FGKY06B.png",
+          "sha256": "681f3e2728de2c14300bed45d99c4129d0d55b3ce4709631f73eba3bc6142f4e",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-1644f12b-4376-452d-a80e-95b0a798fdc7.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "b8f1078023c7d6b6760e3d51face729a60af5e0d7639a2a24e7cc06f071e7689"
+    },
+    {
+      "resource": "FGKY06C",
+      "output": "assets/art/may13/FGKY06C.png",
+      "reference": "reference/original/images/FGKY06C/FGKY06C.png",
+      "alpha": false,
+      "prompt": "Use case: identity-preserve. Asset FGKY06C, one widescreen16:9 final PNG. IMAGE1 is the just-generated SAME-BATCH master/edit target, preserve its whole scene, identity, clean linework, proportions, layered hair and restrained sheen, matte costume, camera and light. IMAGE2 is original-game reference for THIS variant meaning and any changed object/expression only, do not bring its old glossy hair rendering back. Change only this exact variant: Kyou side/back in rain: visible eye completely CLOSED, head lowered in pain; small tight CLOSED mouth, same blush. Preserve original withdrawn expression. Do not add UI, words or watermark. Keep hands anatomically correct and hair locks continuous, no dense oily highlight stripes.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may13/FGKY06A.png",
+          "sha256": "334f625850299d162220c5eae0134f08ec22662e383a883d3a734734af512178",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/FGKY06C/FGKY06C.png",
+          "sha256": "ff013bc0e723aace00cc46cf1812159628666d754008a18e0ef135079c89f1d6",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-dfa967d0-b4c6-42f5-b82d-acd166775af0.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "c8bac754d3305175d6aff3a68dd045785361f2f9b5e9ee75b16bf2eff1b13005"
+    },
+    {
+      "resource": "FGKY07B",
+      "output": "assets/art/may13/FGKY07B.png",
+      "reference": "reference/original/images/FGKY07B/FGKY07B.png",
+      "alpha": false,
+      "prompt": "Use case: identity-preserve. Asset FGKY07B, one widescreen16:9 final PNG. IMAGE1 is the just-generated SAME-BATCH master/edit target, preserve its whole scene, identity, clean linework, proportions, layered hair and restrained sheen, matte costume, camera and light. IMAGE2 is original-game reference for THIS variant meaning and any changed object/expression only, do not bring its old glossy hair rendering back. Change only this exact variant: Kyou hands clasped in rain: both eyes completely CLOSED, eyebrows sad and knitted, mouth CLOSED as a short tense line, no open speaking mouth; keep tears and blush as original. Do not add UI, words or watermark. Keep hands anatomically correct and hair locks continuous, no dense oily highlight stripes.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may13/FGKY07A.png",
+          "sha256": "281a23d58b10ab75489b5c67ab2030940cabfdca3fbee845d23726cd9f9b13f3",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/FGKY07B/FGKY07B.png",
+          "sha256": "c53d67b27f3c2b0b669fa4f71a59680f56d01666b26ff6252b406893f3f3dbf2",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-107d6799-8178-48d5-a043-425a254d5c90.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "e6ab89a0bdf920000700d4dd4f10510642534bed4fab3e84a80730f877c533fa"
+    },
+    {
+      "resource": "BG051N",
+      "output": "assets/art/may13/BG051N.png",
+      "reference": "reference/original/images/BG051N/BG051N.png",
+      "alpha": false,
+      "prompt": "Use case: identity-preserve. Asset BG051N, one widescreen16:9 final PNG. IMAGE1 is the just-generated SAME-BATCH master/edit target, preserve its whole scene, identity, clean linework, proportions, layered hair and restrained sheen, matte costume, camera and light. IMAGE2 is original-game reference for THIS variant meaning and any changed object/expression only, do not bring its old glossy hair rendering back. Change only this exact variant: Garden only: add a full real brown four-string violin with white gift tag resting upright on the LEFT chair, leaning against backrest, no bow needed. Keep teddy on RIGHT chair, table and every other plant/camera/light unchanged. Original shows violin left, teddy right. No people. Do not add UI, words or watermark. Keep hands anatomically correct and hair locks continuous, no dense oily highlight stripes.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may13/BG051M.png",
+          "sha256": "7e813638424e87b6116d36766b2df59eae276bca86af65930d73fa39e42a15b7",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/BG051N/BG051N.png",
+          "sha256": "fb92c74127c1c2db031fa9726c1d8977491b0b3e28157378053dc5a43eda3d29",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-24e5db14-f582-4832-b8eb-107739822377.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "2d27da6223d19dfeab95d20bc17cc86bdb5c3ccb01d5dba5322a33b62d03af3f"
+    },
+    {
+      "resource": "BG051L",
+      "output": "assets/art/may13/BG051L.png",
+      "reference": "reference/original/images/BG051L/BG051L.png",
+      "alpha": false,
+      "prompt": "Use case: identity-preserve. Asset BG051L, one widescreen16:9 final PNG. IMAGE1 is the just-generated SAME-BATCH master/edit target, preserve its whole scene, identity, clean linework, proportions, layered hair and restrained sheen, matte costume, camera and light. IMAGE2 is original-game reference for THIS variant meaning and any changed object/expression only, do not bring its old glossy hair rendering back. Change only this exact variant: Garden only: turn this scene into a very pale delicate colored-pencil memory vignette on pure WHITE. Keep ONLY central round white table, both chairs and teddy on right chair, small oval patch of soft green grass with diagonal sunshadow. All buildings, trees, flowers and distant lawn dissolve to empty white, with faint thin pencil contours exactly like original sketch. No violin, no people. Do not add UI, words or watermark. Keep hands anatomically correct and hair locks continuous, no dense oily highlight stripes.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may13/BG051M.png",
+          "sha256": "7e813638424e87b6116d36766b2df59eae276bca86af65930d73fa39e42a15b7",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/BG051L/BG051L.png",
+          "sha256": "c9462571e22c4aeb95c000561d0db5f98b97eb25f58f7eb887c6006846cfd534",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-07069fb0-594f-49cc-8641-7470d7d57a73.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "976906d6b9ca3d9aaade0ef49d229382d10ba32166a34edbf05d091afc19d554"
+    }
+  ],
+  "newly_generated_images": 22,
+  "characters_in_scope": [
+    {
+      "resources": "FGKT08A/B/C",
+      "character": "present-day Kotomi",
+      "form": "full event CG",
+      "outfit": "white square-neck floral summer dress and necklace",
+      "variants": "gentle half-open eyes/closed mouth, surprised wide-open eyes/open mouth, happy speaking"
+    },
+    {
+      "resources": "FGKT09A/B/C",
+      "character": "present-day Kotomi",
+      "form": "full event CG",
+      "outfit": "cream sailor uniform, white burgundy collar, navy high neck",
+      "pose": "holding teddy bear",
+      "variants": "open eyes, half-closed teary eyes, closed-eye smile"
+    },
+    {
+      "resources": "FGKY06A/B/C,FGKY07A/B",
+      "character": "Kyou",
+      "form": "full event CG",
+      "outfit": "sailor uniform and white lace ribbon",
+      "pose": "over-shoulder arm grip / clasped hands",
+      "variants": "open/closed eyes and mouth preserved separately"
+    }
+  ],
+  "lighting_review": "New CGs each inspected against original expression and scene; rain and summer lighting checked separately. Reused neutral sprites are checked at representative new rainy/daylight scenes; unchanged combinations keep previous records.",
+  "native_verification": "assets/art/may13-verification.json"
+}

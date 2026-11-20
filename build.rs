@@ -160,7 +160,9 @@ fn main() {
         "assets/art/may10",
         "assets/art/may11",
         "assets/art/may12",
+        "assets/art/may13",
         "assets/cinematics/credits",
+        "assets/cinematics/kotomi-letter",
         "assets/art/scene-lighting",
     ] {
         println!("cargo:rerun-if-changed={folder}");

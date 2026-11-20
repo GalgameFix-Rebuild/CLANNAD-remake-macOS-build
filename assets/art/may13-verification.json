@@ -1,0 +1,308 @@
+{
+  "date": "2026-11-21",
+  "chapter": "第三十章 · 5月13日",
+  "status": "completed",
+  "user_art_acceptance": "pending",
+  "fingerprint": "faf45efb71c582c7",
+  "verification_scope": "Only May13 and original Kotomi route-ending epilogue, new media and directly affected date/navigation/save interfaces; prior flags reconstructed without prior display observations.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_date": "0512",
+    "previous_git_commit": "12d1f9aa6a5b7db2a47d153dd9b6f77a539cd1d7",
+    "previous_fingerprint": "7f2a613ed05e24c0",
+    "previous_events": 147715,
+    "previous_messages": 73888,
+    "previous_score": "assets/direction/opening-may12-complete-v5.json",
+    "previous_story": "assets/story/opening-may12-complete-v5.json",
+    "dates": [
+      "0513"
+    ],
+    "source_files": [
+      "seen1513.ss",
+      "seen2513.ss",
+      "seen3513.ss",
+      "seen4513.ss",
+      "seen6513.ss",
+      "seen4800.ss"
+    ],
+    "previous_art_count": 1048,
+    "previous_art_canonical_sha256": "a3902f2978f7e54d1db4c84e179510d3d7d0ae48d1a5d0326ec42491e5ccf7c1",
+    "previous_scene_anchors": 1900,
+    "previous_scene_anchors_canonical_sha256": "4db84eb7b64a70949be3f41cbfea2b42e948b899b3d549ea100218735ef18321",
+    "scope_notes": [
+      "Five complete May13 scripts plus original Kotomi summer epilogue/credits/light. Epilogue hidden August00 date is retained without invented calendar; navigation belongs to the route ending.",
+      "Only incremental source/media/native and directly affected save boundaries. Independent settings and old-art edits remain uncommitted."
+    ]
+  },
+  "totals": {
+    "messages": 75321,
+    "events": 150580,
+    "original_voices": 31926,
+    "art": 1070,
+    "checkpoints": 3616,
+    "timeline_anchors": 1947,
+    "timeline_kinds": {
+      "scene": 3113,
+      "choice": 276
+    },
+    "timeline_links": 4264,
+    "choice_options": 612,
+    "chapter_resources": 149
+  },
+  "incremental": {
+    "messages": 1433,
+    "events": 2865,
+    "new_voices": 580,
+    "new_music": 1,
+    "new_sound_effects": 3,
+    "new_pngs": 22,
+    "new_event_cgs": 11,
+    "new_backgrounds": 10,
+    "new_light_gain_backgrounds": 1,
+    "new_timeline_anchors": 47,
+    "new_day_checkpoints": 51,
+    "new_art_checkpoints": 15,
+    "nonmessage_art_fixtures": 7,
+    "caption_fixtures": 7
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/may13/python-tests.log",
+      "artifacts/may13/rust-tests.log"
+    ],
+    "timeline": "artifacts/may13/timeline-check.log",
+    "new_audio": "artifacts/may13/new-audio-verification.json",
+    "comparison": "artifacts/may13/review-browser/results.json"
+  },
+  "native": {
+    "native-day": {
+      "count": 51,
+      "record": "artifacts/may13/native-day/checkpoints.json"
+    },
+    "native-art": {
+      "count": 15,
+      "record": "artifacts/may13/native-art/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 6,
+      "record": "artifacts/may13/native-saves/checkpoints.json"
+    },
+    "native-sequences-final": {
+      "count": 14,
+      "record": "artifacts/may13/native-sequences-final/checkpoints.json"
+    }
+  },
+  "native_total": 86,
+  "manual_native_review": {
+    "status": "passed",
+    "evidence": [
+      "artifacts/may13/native-review/native-day-2.jpg",
+      "artifacts/may13/native-review/native-saves-0.jpg",
+      "artifacts/may13/native-review/native-day-1.jpg",
+      "artifacts/may13/native-review/native-art-0.jpg",
+      "artifacts/may13/native-review/native-day-0.jpg",
+      "artifacts/may13/native-review/native-sequences-final-0.jpg"
+    ],
+    "notes": [
+      "All22 new PNGs inspected; original costumes/eyes/mouth/pose and CG background checked separately.",
+      "Native51 daily entries,15 message-art entries,7 non-message art sequences,7 letter/card sequences and6 old-boundary fixtures inspected. BG050 and card typography checked at reading screenshot before automatic scene advance.",
+      "Rain CGs and summer scene lighting inspected separately. Unchanged old combinations reused, no historical art sweep."
+    ]
+  },
+  "raw_art_review": [
+    {
+      "resource": "FGKT08A",
+      "sha256": "7b4a1c7f229f3dda71c333e3e66b77a7a83ee01991d1dcd032be67a088c75339",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGKT09A",
+      "sha256": "45599b8ab77b3e596d9a0a656894758b5c60b90f512f56213be7d6189182d764",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGKY06A",
+      "sha256": "334f625850299d162220c5eae0134f08ec22662e383a883d3a734734af512178",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGKY07A",
+      "sha256": "281a23d58b10ab75489b5c67ab2030940cabfdca3fbee845d23726cd9f9b13f3",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "BG051M",
+      "sha256": "7e813638424e87b6116d36766b2df59eae276bca86af65930d73fa39e42a15b7",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "BG015R",
+      "sha256": "28236cec64efec20e5d30f8a6cccbce6b8afe143ef6c1e288a08d2561a9432e8",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "KTC01_00",
+      "sha256": "4ca3203d58993898fb99aad52e0934c442771e8514612b0b0870504bc17e1312",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "BG039R",
+      "sha256": "2caf3fd1abd6264456c87a94dc51cd9568305d3979bc57f7082d3faef2729d35",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "BG050",
+      "sha256": "2746cbc96dff6cfd69d011a7e0b9b6bca6509fddafe2f0bb16c8a9624e1845c3",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "BG081",
+      "sha256": "c675c1c4811f9b58674dc7fe7ba56c8c8d90082f68c60f09e6a1c733511e571a",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "BG082",
+      "sha256": "7c714c44a665e1b4fdf4716aa2451d21b56d6858b9b6101326fd658f27666452",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "BG051O",
+      "sha256": "67e69f51a393189d4319e39508dfa39707631aca07c51a7ca4176c01419aeba7",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "SHGET01",
+      "sha256": "c930d9363b96abcd0d62d2d769ec7a7eee582652ac0d6d15965821d710747ffa",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGKT08B",
+      "sha256": "1f3039815e992ad07974216747253e54bf0166a7fb0ccd4af8c633f2f5c94e2d",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGKT08C",
+      "sha256": "43e5349254c7cd641d408f4c017a806d82078b1a1595f8279633e63d9a2c8373",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGKT09B",
+      "sha256": "98d2788e505dedda7253f483a70d190afab1dedecf97b8c683e4718e33ebc51e",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGKT09C",
+      "sha256": "85098d9af36cc09fe944410d62b7a9e9b89d177c5c59cfd99dde2426f755e66b",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGKY06B",
+      "sha256": "b8f1078023c7d6b6760e3d51face729a60af5e0d7639a2a24e7cc06f071e7689",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGKY06C",
+      "sha256": "c8bac754d3305175d6aff3a68dd045785361f2f9b5e9ee75b16bf2eff1b13005",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGKY07B",
+      "sha256": "e6ab89a0bdf920000700d4dd4f10510642534bed4fab3e84a80730f877c533fa",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "BG051N",
+      "sha256": "2d27da6223d19dfeab95d20bc17cc86bdb5c3ccb01d5dba5322a33b62d03af3f",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "BG051L",
+      "sha256": "976906d6b9ca3d9aaade0ef49d229382d10ba32166a34edbf05d091afc19d554",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    }
+  ],
+  "art_provenance": "assets/art/may13/provenance.json",
+  "reuse": "assets/art/may13-reuse.json",
+  "direction": {
+    "letter": "Source38 absolute-counter waits,35 caption events and non-looping BGM05C; clock/caption/fades saved and restored. Native transition adaptation, not original-engine pixel parity.",
+    "typography": "66 original multilingual text bindings,55 unique unchanged PNGs and11 symlink aliases. Original reference location also symlinks to canonical glyph file. Illustrations redrawn; gift card native text supports Chinese/Japanese.",
+    "light_gain": "Private clothes SHGET01, source branch and light count retained. Environment tracks RAIN_IN/RAIN_OUT looping and KUMA non-looping/fade validated.",
+    "compatibility": "Five May12-version boundaries continue. May11-version skipped Tomoyo boundary also continues; old short ending stays finished.",
+    "serialization": "Only production score now uses one-space JSON indentation to fit GitHub100MiB. Previous raw byte score and fingerprints remain immutable."
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "bd2ffab14b1a5cb3cba93def71eca61a3f7f428cb6f3c57b0ab0d78562f1c960",
+    "earlier_native_binary_sha256": "3ba2c7ec49ad98ce91baf6136e4235aacd55efdeff9665473e273fcd7ed04936",
+    "final_native_scope": "14 letter/card/hand/nonmessage checks rerun after final glyph sizing and resource diagnostic update; other72 checks use identical gameplay/assets before those focused rendering/diagnostic changes.",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "mtime_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "storage": {
+    "new_canonical_illustrations": 22,
+    "original_typography_unique_pngs": 55,
+    "typography_symlink_aliases": 11,
+    "page_png_copies": 0,
+    "raw_generated_bytes_preserved": true,
+    "independent_changes": "Settings/fonts/bindings/render/audio and earlier art work retained outside this commit; old committed art metadata preserved. Reused working images can contain concurrent replacements.",
+    "review_recovery": "A local writer path error was corrected; all pre-existing compiled review image entries were compared and preserved, then new chapter entries added."
+  },
+  "limitations": [
+    "User art acceptance pending.",
+    "Windows/macOS native runtime verification deferred."
+  ]
+}

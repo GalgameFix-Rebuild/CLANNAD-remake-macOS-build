@@ -222,9 +222,25 @@ pub(super) fn overlays(
             );
         }
     }
+    for c in &effects.graphic_captions {
+        if c.resource=="KOTOMI_CARD" {
+            let text=if japanese {"みんなよりことみへ\n前よりいい音♪"} else {"大家送给琴美\n声音比以前更动听♪"};
+            f.game_text("kotomi-gift-card",text,[650.,325.,510.,150.],28.,[86,60,100,255]);
+            continue;
+        }
+        let resource=if japanese {c.resource.clone()} else {format!("{}_ZH",c.resource)};
+        if let Some(art)=clannad_remake::assets::art(&resource) {
+            let elapsed=now.saturating_sub(c.started_ms) as f32;
+            let alpha=if let Some(ms)=c.clearing_ms {1.-(elapsed/ms.max(1) as f32).min(1.)} else {(elapsed/c.duration_ms.max(1) as f32).min(1.)};
+            let [w,h]=[art.size[0]*0.75,art.size[1]*0.75];
+            // The source canvas is1280x960. Keep letter glyphs proportional,
+            // map their centres into1280x720, and retain the original spread across x.
+            f.image([c.x-w*0.5,c.y*0.75-h*0.5,w,h],art.texture,alpha);
+        }
+    }
     if let Some(start) = effects.light_gain {
         let elapsed = now.saturating_sub(start) as f32;
-        if let Some(art) = clannad_remake::assets::art("SHGET00") {
+        if let Some(art) = clannad_remake::assets::art(effects.light_gain_resource.as_deref().unwrap_or("SHGET00")) {
             f.image(
                 [0., 0., 1280., 720.],
                 art.texture,

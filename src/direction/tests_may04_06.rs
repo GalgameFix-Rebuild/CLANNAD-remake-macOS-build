@@ -412,7 +412,7 @@ fn may04_06_yukine_light_is_once_only_and_both_route_credits_restore() {
         export(&d, &format!("{route}-credits"));
     }
     let pc = (OLD_END..base.score.steps.len())
-        .find(|&i| matches!(base.score.steps[i], Step::LightGain { show: true }))
+        .find(|&i| matches!(base.score.steps[i], Step::LightGain { show: true, .. }))
         .unwrap();
     let id = previous(&base, pc);
     for already in [0, 1] {
