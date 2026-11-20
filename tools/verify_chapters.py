@@ -1,5 +1,6 @@
 """Exercise the actual chapter hub in an isolated native X11 window and saves."""
 import ctypes
+import codecs
 import ctypes.util
 import argparse
 import json
@@ -15,8 +16,13 @@ from capture_opening import own_window
 
 BASE=Path(__file__).resolve().parents[1]
 OUT=BASE/'artifacts/april16-18/native'
-GROUP_ORDER=[*range(5), *range(7,26), 5, 6]
+GROUP_ORDER=[*range(5), *range(7,27), 5, 6]
 REVIEW_Y_OFFSET=max(0,(len(GROUP_ORDER)+10)//11-2)*44
+
+def read_runtime(path):
+    # A live logger can end the current read between UTF-8 code units.
+    # Buffer only that incomplete suffix; malformed completed text still fails.
+    return codecs.getincrementaldecoder('utf-8')().decode(path.read_bytes(), final=False)
 
 def main():
     global OUT
@@ -32,9 +38,11 @@ def main():
                         help='Load an old boundary save, wait for NODE, and roll back to the saved line.')
     parser.add_argument('--skip-smoke',action='store_true',help='Omit the separate opening smoke test for an incremental review.')
     parser.add_argument('--release',action='store_true',help='Check the release executable explicitly.')
+    parser.add_argument('--capture-delay',type=float,default=.35,help='Seconds to let the native frame settle before capture.')
     args=parser.parse_args()
     if args.max_per_group is not None and args.max_per_group<1:parser.error('--max-per-group must be positive')
     if args.start_at<0:parser.error('--start-at must not be negative')
+    if not 0<=args.capture_delay<=10:parser.error('--capture-delay must be between 0 and 10')
     OUT=args.out.resolve()
     OUT.mkdir(parents=True,exist_ok=True)
     launch=[str(BASE/'launch.sh')]
@@ -79,8 +87,8 @@ def main():
                 app=subprocess.Popen(launch,cwd=BASE,env=env,stdout=log,stderr=subprocess.STDOUT)
             deadline=time.monotonic()+45
             while time.monotonic()<deadline:
-                if app.poll() is not None:raise RuntimeError(path.read_text())
-                window=own_window(app.pid) if 'Renderer:' in path.read_text() else None
+                if app.poll() is not None:raise RuntimeError(read_runtime(path))
+                window=own_window(app.pid) if 'Renderer:' in read_runtime(path) else None
                 if window:
                     info=subprocess.check_output(['xwininfo','-id',window],text=True,env=env)
                     if 'IsViewable' in info:break
@@ -111,7 +119,7 @@ def main():
                 x11.XFlush(connection)
                 marker=f'[CLICK #{seq}]';deadline=time.monotonic()+5
                 while time.monotonic()<deadline:
-                    data=path.read_text()
+                    data=read_runtime(path)
                     if marker in data and '\n\n' in data.split(marker,1)[1]:
                         time.sleep(.08)
                         return data.split(marker,1)[1].split('\n\n',1)[0]
@@ -122,7 +130,7 @@ def main():
                 target.parent.mkdir(parents=True,exist_ok=True)
                 # Input diagnostics precede presentation; allow the native frame
                 # to finish uploading a newly restored scene before capturing it.
-                time.sleep(.35)
+                time.sleep(args.capture_delay)
                 from x11_capture import capture_window
                 capture_window(display,int(window,16),target)
             def wait_for_node(node):
@@ -234,18 +242,19 @@ def main():
                         'chapter21.tomoyo.05054110':('chapter21.tomoyo.05054640','chapter21.tomoyo.05054160'),
                         'chapter22.kotomi.03074570':('chapter22.kotomi.03075190','chapter22.kotomi.03074620'),
                         'chapter23.tomoyo.05062140':('chapter23.tomoyo.05063240','chapter23.tomoyo.05062190'),
+                        'chapter25.kotomi.03087270':('chapter25.kotomi.03087580','chapter25.kotomi.03087330'),
                         'chapter24.ryou.02081740':('chapter24.ryou.02081860','chapter24.ryou.02081790'),
                     }.get(entry['node_id'])
                     if choice_targets and not entry.get('calendar'):
                         click();wait_for_choice(2)
-                        if group in [16, 17, 18, 19, 20, 22, 23, 24, 25]:
+                        if group in [16, 17, 18, 19, 20, 22, 23, 24, 25, 26]:
                             capture(f'group-{group}/choice')
                         key(0xffc2) # F5, explicit save at choice.
                         click(600,502);wait_for_node(choice_targets[0])
                         key(0xffc6) # F9, exact choice restored.
                         assert 'choice_count=2' in click(button=8)
                         click(600,454);wait_for_node(choice_targets[1])
-                        if group in [16, 17, 18, 19, 20, 22, 23, 24, 25]:
+                        if group in [16, 17, 18, 19, 20, 22, 23, 24, 25, 26]:
                             key(0xffc2) # Save a branch together with its rollback history.
                             key(0xff08) # Backspace returns to the line before the choice.
                             assert f'->"{entry["node_id"]}"' in click(button=8)
@@ -313,7 +322,7 @@ def main():
                 quick=list(Path(saves).rglob('slot-0.json'));assert len(quick)==1
                 saved=json.loads(quick[0].read_text())
                 assert saved['node_id']==quick_choice_owner and saved['review'], 'Review autosave replaced explicit save'
-            assert path.read_text().count('[CLICK #')==seq
+            assert read_runtime(path).count('[CLICK #')==seq
             def load_fixture(fixture):
                 saved=json.loads(fixture.read_text())
                 target=Path(saves)/'clannad-remake/saves'/saved['story_id']/'slot-0.json'
@@ -330,6 +339,12 @@ def main():
                 assert f'view={view}->{view}' in result,result
                 resource=saved['direction']['state']['resource']
                 assert f'resource={resource} ' in result,result
+                if fixture.stem=='ring-playing':
+                    assert any('id=RING ' in line and 'state=playing' in line for line in result.splitlines()),result
+                if fixture.stem=='ring-stopped':
+                    assert not any('id=RING ' in line and 'state=playing' in line and float(re.search(r'volume=([0-9.]+)',line)[1])>0 for line in result.splitlines()),result
+                if fixture.stem=='knock-mid-fade':
+                    assert 'KNOCK' in result,result
                 if fixture.stem=='narration-after-kendo':
                     assert 'audio voice=none' in result,result
                 shot='saved-scenes/'+fixture.stem

@@ -1,0 +1,368 @@
+{
+  "scope": "Chapter 25 / May 8 only",
+  "status": "integrated_for_review",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "assets": [
+    {
+      "resource": "CGTM10G",
+      "output": "assets/art/may08/CGTM10G.png",
+      "reference": "reference/original/images/cgtm10g/cgtm10g.png",
+      "alpha": true,
+      "prompt": "Use case: illustration-story / identity-preserve. Asset: ONE transparent visual-novel sprite, CLANNAD Tomoyo Sakagami CGTM10G.\nImage 1 is the original-game exact variant reference for identity, expression, school uniform and pose. Redraw from it with clean confident thick-to-thin outlines, coherent soft cel shading and refined uncluttered interior lines. Keep Tomoyo recognizable with natural moderate anime facial proportions, believable skull, jaw, neck and shoulders. Do not enlarge eyes or sharpen the chin.\nPreserve long silver-gray hair, black headband, the fringe part and long overlapping locks, blue eyes OPEN, thin silver oval glasses across both eyes with clear lenses, small closed gently smiling mouth, faint blush, head mildly tilted. No hand raised in this variant; arms remain below this bust crop. Cream/yellow sailor school uniform, white collar with double wine-red trim, dark navy soft high turtleneck, silver buttons and original visible school crest. Matte woven cloth and natural restrained folds.\nHair must have broad and medium overlapping locks, selected tapered strand accents, varied soft broad highlights and clear depth, continuous natural roots. No dense parallel scratches, narrow oily white ribbons, metallic sheen, rigid plastic hair panels or featureless flat masses. Glasses sit naturally on the nose and ears, no dark sunglasses or opaque glare hiding the eyes.\nLighting softly neutral and broadly balanced for reuse in school interiors, no strong baked sunset edge or one-sided spotlight. Preserve full head, hair and shoulders, original upper-torso bust crop, short clear margin above the head, center character on a large 4:3 transparent PNG. Genuine transparent alpha, exactly one character, no background, checkerboard, shadow outside figure, halo, specks, text, UI, logo, watermark or collage.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgtm10g/cgtm10g.png",
+          "sha256": "e2101af297710227ea452ffdc460bd45ce7a31b05a7c9edded3395f28cfefb4c",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-5990ccd7-e53e-461e-9064-13deeafb338f.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "b2b8a7b19b2747694b779f778f250db3c56e3b61b939d1ebad93482bcf3965c2",
+      "opaque_bounds": [
+        334,
+        80,
+        1229,
+        1086
+      ],
+      "source_opaque_bounds": [
+        303,
+        79,
+        1076,
+        960
+      ],
+      "layout_reference": "CGTM10"
+    },
+    {
+      "resource": "FGKT05",
+      "output": "assets/art/may08/FGKT05.png",
+      "reference": "reference/original/images/FGKT05/FGKT05.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One complete opaque 16:9 CLANNAD event CG FGKT05. Image 1 is the original-game reference for Kotomi's identity, exact clothes, seated posture, emotion, scattered paper and camera. Redraw with confident varied clean lines, refined modern anime facial anatomy and soft coherent cel shading. Keep the quiet grief and composition, not an upscale of oily old hair.\nCHARACTER: Kotomi Ichinose, the single girl present. Long purple twin ponytails, round pink hair ornaments, recognizable central fringe/open forehead structure. Maintain a curved coherent skull and natural continuous hair roots into large/medium overlapping locks; restrained tapered strand accents and soft broad varied highlights, no parallel scratch bundles, greasy white ribbons, plastic panels or a flat blob. Downcast half-open purple eyes, small closed sorrowful mouth, quiet withdrawn expression; don't smile, enlarge eyes or make her look younger. Pale soft long-sleeved blouse with the source's loose neckline slightly off one shoulder, charcoal-gray skirt with a small pale lace hem, no school uniform, no additional accessories. She sits on the wooden floor with legs folded under and to her side; preserve visible bare foot at lower left, the tucked knees and two hands gently clasped on her lap. Believable shoulders, wrists, fingers, cloth thickness and subdued matte folds. This is a solemn, fully clothed narrative moment.\nBACKGROUND: dim upstairs room; low warm amber light pools across wood floorboards from lower-right, fades into deep brown shadow at upper/right perimeter. Numerous small newspaper and magazine clippings scattered naturally over the floor around her, some overlapping; tiny unreadable printed texture, no large captions. Match light on face, fabric and hands to floor light. Keep her full seated body in a left-of-center three-quarter overhead view and generous floor to the right. Extend composition to 16:9 without cutting head, toes or papers; don't add furniture, people, magical glow, petals, extra limbs or objects. Opaque full-bleed high-resolution 1672x941 or exact 16:9 PNG. No UI, frame, logo, watermark or collage.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/FGKT05/FGKT05.png",
+          "sha256": "71f4e57b093e0112deddd77ae8befe73b171e5df538ef84aa472bc4b6101d0e7",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-09d1a43c-ab4e-48ac-9d9b-d5144c1678f0.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "91ebc8820ba76dd1875e75f08d430f2f1a828a7a0ae5d090182c6d4a8610c904"
+    },
+    {
+      "resource": "BG050Y",
+      "output": "assets/art/may08/BG050Y.png",
+      "reference": "reference/original/images/BG050Y/BG050Y.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One complete opaque 16:9 CLANNAD background BG050Y. Image 1 is the original-game house, architecture, composition and exact sunset variant reference. Redraw a detailed natural anime background, clean architectural geometry and refined painterly materials, no people.\nPreserve this specific cream/ochre two-storey suburban Western-style Japanese house: angular tiled sloping roofs and small attic window, deep entrance canopy, paneled front door center-left, narrow tall upper windows, pale louvered shutters on ground floor left and right, right-side bay window, exterior gutters and downpipes. Front garden is behind dark narrow metal railings with two tall square masonry pillars and a curved-top double metal gate centered near the front door, stone entry path, low concrete boundary wall. Street and sidewalk in foreground with small round utility cover; rightward perspective follows the house along the road. Dense shrubs at the far right, small strip of neighboring house.\nLate sunset amber-orange sunlight comes from upper-right, golden sky and warm reflections on street, soft long fence shadows. Preserve the quiet empty atmosphere, object layout and consistent perspective. Extend horizontal margins naturally to full-bleed 16:9 while keeping full gateway, entrance and roof silhouettes. No bloom effects, fantasy particles, cherry blossoms, rain, characters, cars or new props. High-resolution 1672x941 or exact 16:9 PNG, no text overlay, UI, frame, logo or watermark.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG050Y/BG050Y.png",
+          "sha256": "79d4694109ce89cd1d368eaf795252575dca7146e5f2b8dc257d25d6a84cee38",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f1df96c8-9577-44a8-b184-58c265c1e3f9.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "fc66caef552205617aea3d88b4c3ea00b774643ed21e4c9c89e5bd0c12bec937"
+    },
+    {
+      "resource": "BG051A",
+      "output": "assets/art/may08/BG051A.png",
+      "reference": "reference/original/images/BG051A/BG051A.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One opaque full 16:9 CLANNAD garden background BG051A. Image 1 is the original-game exact composition/props/lighting reference. Redraw clean detailed painterly anime environment. Empty neglected enclosed garden, tall untended green/yellow grasses throughout foreground, dense trees and bushes on both sides, small purple/pink/white wildflowers in the middle distance, partial old house facade barely visible beyond trees. Preserve rusty reddish wrought-iron garden furniture: ONE upright curved armchair on the left, ONE small round/elliptical table near center, and ONE second chair tipped over on the grass in lower right, its legs pointing to the right. Match each furniture object's perspective, curved metal scroll arms, thin legs and aged surfaces, no extra furniture or people. Late golden sunlight enters through upper-left/upper-middle leaves, softly pools through grass, deep natural shadow under the trees, quiet overgrown mood. Keep original medium-wide eye-level camera; extend garden naturally to 16:9 and preserve all three pieces of furniture. Refined layers of foliage without repeating patterns, realistic grass and coherent soft natural light, no fantasy glow, lens flare, petals, ruins or extra objects. Large 1672x941 or exact 16:9 opaque PNG, no caption, text overlay, UI, frame, logo or watermark.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG051A/BG051A.png",
+          "sha256": "0bca6b9e4b6000beee0519839a80785c46a49521fd9801d27f69987dd606c001",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-71d4d42d-ebde-491e-8ca4-8e0197dbf402.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "92179b35ba7c9f6a596b550b4913e4c658386fcbfb2dfd410e0eb087c2a33fcc"
+    },
+    {
+      "resource": "BG051K",
+      "output": "assets/art/may08/BG051K.png",
+      "reference": "reference/original/images/BG051K/BG051K.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One opaque 16:9 CLANNAD memory background BG051K. Image 1 is the exact original-game reference. Preserve the AUTHOR-INTENDED sparse white memory vignette, not a full-color realistic garden. A small airy pale lavender/gray pencil-and-watercolor sketch of a round wrought-iron garden table with two upright curved metal chairs: left chair faces slightly right, right chair faces slightly left, table between them, curved scroll arms and thin elegant legs. Light green watercolor grass and faint diagonal pencil hatching only underneath the furniture; softly fade every outside edge into a pure white canvas. Furniture occupies the lower-middle/central region, surrounded by extensive WHITE negative space, especially top and sides. No house, trees, sky, people, fallen chair, hard vignette border, dark outline, floating effect, text or new props. Refine the delicate original strokes and believable furniture perspective while retaining the washed-out unfinished recollection quality. Output full opaque pure-white-backed 1672x941 or exact 16:9 PNG, no transparency, no UI, watermark or collage.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG051K/BG051K.png",
+          "sha256": "a9e33e37f3cfe1d1a91777574a753cc04aa34cb6c1514ce46857e2283178f5de",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-93c3fa22-d6a1-422b-9e21-98f29900ab30.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "a0a6988ca40e4850a5f1f14a29d586b212e339c176fe7be719e141278c32238e"
+    },
+    {
+      "resource": "BG084S",
+      "output": "assets/art/may08/BG084S.png",
+      "reference": "reference/original/images/BG084S/BG084S.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One opaque full 16:9 CLANNAD sky background BG084S. Image 1 is the original-game exact sky, composition and diagonal contrail reference. Redraw a natural softly painted anime late-afternoon/early sunset sky: dusty rose and mauve upper clouds, pale peach/gold sunlit lower-right sky, long wispy cloud layers. Exactly one thin ivory-white aircraft condensation trail crosses diagonally from upper-left toward lower-right, gently irregular with natural diffusion, its lower-right end fading into bright haze. No visible aircraft, crash, falling object, explosion, smoke plume, stars, birds, skyline, trees, magic particles or lens flare. Preserve the still reflective atmosphere and soft color transitions; do not turn it into a saturated fantasy sky or a bold geometric slash. Extend horizontal sky naturally to a full-bleed 16:9 composition. Detailed yet understated painterly cloud structure, high-resolution 1672x941 or exact 16:9 PNG, no caption, UI, frame, logo or watermark.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG084S/BG084S.png",
+          "sha256": "6cd6a2c8902af86a6073ef7bc3b946f9b3c8aca12805009f5300644076c6b5f8",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8da2588e-0631-4fac-b938-f0111d344ada.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "40a99d25962dffd6d17dfd8713428fa13f4934844de7b4345a5c86874e834d7d"
+    },
+    {
+      "resource": "FGTM03A",
+      "output": "assets/art/may08/FGTM03A.png",
+      "reference": "reference/original/images/FGTM03A/FGTM03A.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One complete opaque 16:9 CLANNAD narrative event CG FGTM03A. Image 1 is the original-game reference for the two characters, fully clothed uniforms, exact gentle kiss, camera angle and empty classroom. Redraw with clean varied outlines, coherent refined anime facial anatomy and soft cel shading, natural moderate eye proportions and believable neck/shoulder/hand structure.\nCHARACTERS: Tomoya Okazaki at left foreground, youthful boy with short layered dark blue hair, source-visible eye open and softly surprised, cream school blazer with silver buttons, pale fine-striped high-collar shirt and wine-red tie. Tomoyo Sakagami leans toward him from the right, long flowing silver-gray hair, black headband, NO glasses, eyes lowered/near-closed, soft blush, a quiet brief closed-mouth kiss as in source. Her cream sailor uniform remains fully worn with white collar/double wine-red edging, soft dark navy high turtleneck, wine-red cuffs, silver buttons and navy skirt. Her one visible hand rests flat on his upper chest as in reference, five coherent fingers and natural wrist. Preserve the original overlap of heads, hair, arms and bodies; no additional hands, exposed torso or changed action. Keep teenage identities without doll faces or adult glamour. Hair uses broad/medium layered locks, selected tapered strand detail and soft varied highlights; no greasy fine white ribbons, dense hatching or metallic panels. Fabrics matte and softly folded.\nSCENE: empty daylight school classroom, simple wood seats/desks and gray metal frames behind them, pale window light from upper-left. Preserve the source's tilted diagonal close two-person composition, correct chair perspective and natural mutual contact. Both people stay fully clothed; no erotic framing or added props. Match light across faces, clothing and furniture. Expand the sides to 16:9 without cutting the important heads, chest hand or hair. Full-bleed opaque high-resolution 1672x941 or exact 16:9 PNG, no UI, border, text, logo or watermark.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/FGTM03A/FGTM03A.png",
+          "sha256": "4e73277b937b560c6192797f7188671502a220a5c1218673d19782d62f3e651c",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-aae6b102-3957-4322-9c6f-b63355f04d84.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "cbd6b9528c77f97f32dc6c140dc21b9a919a44f0f70c1c524787ecea1882db23"
+    },
+    {
+      "resource": "CGTM11G",
+      "output": "assets/art/may08/CGTM11G.png",
+      "reference": "reference/original/images/cgtm11g/cgtm11g.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. One transparent CLANNAD Tomoyo Sakagami sprite, CGTM11G. Image 1 is the ORIGINAL exact expression/variant reference; image 2 is the newly drawn same-batch CGTM10G master for face identity, complete hair, uniform, body proportions, framing and rendering continuity. Produce one complete sprite by changing only the facial expression specified below. Keep image 2's recognizable silver-gray hair and black headband, clear thin silver oval glasses, natural moderate blue anime eyes, believable skull/neck/shoulders, cream sailor uniform, white collar with double wine-red trim, soft navy high turtleneck, silver buttons and visible crest. No new props or hand gesture.\nOpen blue eyes and calm gently questioning brows, faint blush, SMALL slightly open round mouth instead of the master's closed smile. Arms stay below the bust crop.\nUse clean varied contours, refined uncluttered internal lines, large and medium overlapping hair locks with selected tapered strands and broad soft varied highlights. No dense white scratches, oily ribbons, metallic/plastic surfaces, featureless blobs or cap seams. Matte cloth, restrained coherent folds, softly neutral illumination suitable for reuse. Same upper-torso framing as master, full intact head and long side hair with short top margin, genuine transparent alpha PNG on large 4:3 canvas. No background, painted checkerboard, floating fragments, colored fringe, halo, outside shadow, text, UI, logo or watermark.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgtm11g/cgtm11g.png",
+          "sha256": "c6a4f1faff656401918e5c01c6d9e9c62adf9b428af347a064bf2aa1cbd93479",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may08/CGTM10G.png",
+          "sha256": "b2b8a7b19b2747694b779f778f250db3c56e3b61b939d1ebad93482bcf3965c2",
+          "role": "new same-batch master for character and rendering continuity; expression and pose follow the original variant"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-96774d9d-e2ca-46ed-8340-c88638dd50bb.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "fe27423fb2f45562e648aefdd19706e9ee2965c78ad4440693920f2ecb5de5b7",
+      "opaque_bounds": [
+        333,
+        78,
+        1236,
+        1086
+      ],
+      "source_opaque_bounds": [
+        303,
+        79,
+        1076,
+        960
+      ],
+      "layout_reference": "CGTM10"
+    },
+    {
+      "resource": "CGTM16G",
+      "output": "assets/art/may08/CGTM16G.png",
+      "reference": "reference/original/images/cgtm16g/cgtm16g.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. One transparent CLANNAD Tomoyo Sakagami sprite, CGTM16G. Image 1 is the ORIGINAL exact expression/variant reference; image 2 is the newly drawn same-batch CGTM10G master for face identity, complete hair, uniform, body proportions, framing and rendering continuity. Produce one complete sprite by changing only the facial expression specified below. Keep image 2's recognizable silver-gray hair and black headband, clear thin silver oval glasses, natural moderate blue anime eyes, believable skull/neck/shoulders, cream sailor uniform, white collar with double wine-red trim, soft navy high turtleneck, silver buttons and visible crest. No new props or hand gesture.\nThe original is a facial overlay: use it only to match the slightly lifted sympathetic brows, open eyes, faint blush and gentle small CLOSED smiling mouth. Reconstruct the complete head, hair and uniform body from image 2; do NOT output a floating face or omit any body parts.\nUse clean varied contours, refined uncluttered internal lines, large and medium overlapping hair locks with selected tapered strands and broad soft varied highlights. No dense white scratches, oily ribbons, metallic/plastic surfaces, featureless blobs or cap seams. Matte cloth, restrained coherent folds, softly neutral illumination suitable for reuse. Same upper-torso framing as master, full intact head and long side hair with short top margin, genuine transparent alpha PNG on large 4:3 canvas. No background, painted checkerboard, floating fragments, colored fringe, halo, outside shadow, text, UI, logo or watermark.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgtm16g/cgtm16g.png",
+          "sha256": "153f4c145e12194219b933f657f25eeafa86143b625165289c321bb5e5a13a35",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may08/CGTM10G.png",
+          "sha256": "b2b8a7b19b2747694b779f778f250db3c56e3b61b939d1ebad93482bcf3965c2",
+          "role": "new same-batch master for character and rendering continuity; expression and pose follow the original variant"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-75c47e53-a40e-4556-a57b-fd807088fbce.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "61c8ebf27863c77ffb90a8310d90bb56ef22ad7088b3fc463488dba47c440293",
+      "opaque_bounds": [
+        333,
+        78,
+        1232,
+        1086
+      ],
+      "source_opaque_bounds": [
+        303,
+        79,
+        1076,
+        960
+      ],
+      "layout_reference": "CGTM10",
+      "source_form": "Original is a facial patch; complete same-family body reconstructed from this batch CGTM10G."
+    },
+    {
+      "resource": "CGTM18G",
+      "output": "assets/art/may08/CGTM18G.png",
+      "reference": "reference/original/images/cgtm18g/cgtm18g.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. One transparent CLANNAD Tomoyo Sakagami sprite, CGTM18G. Image 1 is the ORIGINAL exact expression/variant reference; image 2 is the newly drawn same-batch CGTM10G master for face identity, complete hair, uniform, body proportions, framing and rendering continuity. Produce one complete sprite by changing only the facial expression specified below. Keep image 2's recognizable silver-gray hair and black headband, clear thin silver oval glasses, natural moderate blue anime eyes, believable skull/neck/shoulders, cream sailor uniform, white collar with double wine-red trim, soft navy high turtleneck, silver buttons and visible crest. No new props or hand gesture.\nThe original is a facial overlay: use it for the wide OPEN round speaking mouth, open blue eyes, mildly lifted brows and blush. Preserve this distinct talking/surprised mouth, not a smile. Reconstruct the full head, long hair and uniform body from image 2; do NOT output a floating face.\nUse clean varied contours, refined uncluttered internal lines, large and medium overlapping hair locks with selected tapered strands and broad soft varied highlights. No dense white scratches, oily ribbons, metallic/plastic surfaces, featureless blobs or cap seams. Matte cloth, restrained coherent folds, softly neutral illumination suitable for reuse. Same upper-torso framing as master, full intact head and long side hair with short top margin, genuine transparent alpha PNG on large 4:3 canvas. No background, painted checkerboard, floating fragments, colored fringe, halo, outside shadow, text, UI, logo or watermark.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgtm18g/cgtm18g.png",
+          "sha256": "6275e45bed9271993bffa18118f6c4cdc35635638ec84f9e4b0121348123d7a1",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may08/CGTM10G.png",
+          "sha256": "b2b8a7b19b2747694b779f778f250db3c56e3b61b939d1ebad93482bcf3965c2",
+          "role": "new same-batch master for character and rendering continuity; expression and pose follow the original variant"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-4be032b8-1301-4372-9944-00764015cb38.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "8cf96fafc768f0a5a2c4f7b077fea758c72e3f9ee4f207969e17dfa7898094c6",
+      "opaque_bounds": [
+        331,
+        77,
+        1234,
+        1086
+      ],
+      "source_opaque_bounds": [
+        303,
+        79,
+        1076,
+        960
+      ],
+      "layout_reference": "CGTM10",
+      "source_form": "Original is a facial patch; complete same-family body reconstructed from this batch CGTM10G."
+    },
+    {
+      "resource": "CGTM22G",
+      "output": "assets/art/may08/CGTM22G.png",
+      "reference": "reference/original/images/cgtm22g/cgtm22g.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. One isolated transparent CLANNAD Tomoyo Sakagami sprite CGTM22G. Image 1: ORIGINAL exact variant reference. Image 2: newly drawn same-batch CGTM10G master for face identity, complete hair, body, uniform and rendering continuity. Maintain this master's body proportions and head angle while applying the original variant below.\nImage 1 is a facial overlay. Match its relaxed slightly narrowed/half-lidded blue eyes, gentle small CLOSED smile and faint blush. Restore the complete head, hair and school-uniform body from image 2, not a floating face. Keep both hands below the bust crop.\nLong silver-gray layered hair and black headband, thin silver oval glasses with clear lenses, recognizable moderate anime face, believable skull, neck and shoulders. Cream school sailor uniform, broad white collar with double wine-red trim, dark navy soft layered high turtleneck, silver buttons, original school crest as visible. Refined thick-to-thin clean contours, restrained interior lines, broad/medium overlapping hair locks and selected tapered strands, soft varied broad highlights, no dense scratch bundles, oily white ribbons, plastic facets or flat featureless masses. Matte woven fabric, coherent folds. Soft balanced neutral lighting, no baked sunset rim. Same upper-body 4:3 framing as master, full intact head, hand where present and long side hair, short clear margin above head. Genuine transparent alpha PNG with clean antialiased edges, no backdrop, checkerboard, external shadow, halo, colored fringe, detached fragments, text, UI, logo or watermark.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgtm22g/cgtm22g.png",
+          "sha256": "41d3551781d0fcf484bdd5db973edd73f5dcd11b9fe1881e2e99373f604e0150",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may08/CGTM10G.png",
+          "sha256": "b2b8a7b19b2747694b779f778f250db3c56e3b61b939d1ebad93482bcf3965c2",
+          "role": "new same-batch master for character and rendering continuity; expression and pose follow the original variant"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-31d2416b-3aaf-48c4-9252-81a406898648.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "dc1048fe2364c108386f8182e1a41b1308c5fb0abba188dba34375e9b9bfc564",
+      "opaque_bounds": [
+        331,
+        77,
+        1236,
+        1086
+      ],
+      "source_opaque_bounds": [
+        303,
+        79,
+        1076,
+        960
+      ],
+      "layout_reference": "CGTM10",
+      "source_form": "Original is a facial patch; complete same-family body reconstructed from this batch CGTM10G."
+    },
+    {
+      "resource": "CGTM10GH",
+      "output": "assets/art/may08/CGTM10GH.png",
+      "reference": "reference/original/images/cgtm10gh/cgtm10gh.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. One isolated transparent CLANNAD Tomoyo Sakagami sprite CGTM10GH. Image 1: ORIGINAL exact variant reference. Image 2: newly drawn same-batch CGTM10G master for face identity, complete hair, body, uniform and rendering continuity. Maintain this master's body proportions and head angle while applying the original variant below.\nKeep the soft small CLOSED smile, open blue eyes and faint blush. Add ONLY the source's raised hand across the upper chest near the collar: the arm rises from screen-left, wrist emerging from white/wine-red cuff, palm faces chest with five naturally curved fingers relaxed across the collar/turtleneck area. Preserve the precise hand orientation, bent elbow and visible wrist. No pointing, gripping, extra hand or touching glasses.\nLong silver-gray layered hair and black headband, thin silver oval glasses with clear lenses, recognizable moderate anime face, believable skull, neck and shoulders. Cream school sailor uniform, broad white collar with double wine-red trim, dark navy soft layered high turtleneck, silver buttons, original school crest as visible. Refined thick-to-thin clean contours, restrained interior lines, broad/medium overlapping hair locks and selected tapered strands, soft varied broad highlights, no dense scratch bundles, oily white ribbons, plastic facets or flat featureless masses. Matte woven fabric, coherent folds. Soft balanced neutral lighting, no baked sunset rim. Same upper-body 4:3 framing as master, full intact head, hand where present and long side hair, short clear margin above head. Genuine transparent alpha PNG with clean antialiased edges, no backdrop, checkerboard, external shadow, halo, colored fringe, detached fragments, text, UI, logo or watermark.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgtm10gh/cgtm10gh.png",
+          "sha256": "634c3554f4738a2de6781cb98f3d7471fe58b8790f8b1a4363dd3fe0cd124356",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may08/CGTM10G.png",
+          "sha256": "b2b8a7b19b2747694b779f778f250db3c56e3b61b939d1ebad93482bcf3965c2",
+          "role": "new same-batch master for character and rendering continuity; expression and pose follow the original variant"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2b3da45b-f887-4538-930b-5f8f9c7e7990.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "7b69ef60b5d5dbdfa81e3b2b8bc52c358fda05edced8c5c0311f1c9520e7df0c",
+      "opaque_bounds": [
+        284,
+        77,
+        1225,
+        1086
+      ],
+      "source_opaque_bounds": [
+        233,
+        79,
+        1076,
+        960
+      ],
+      "layout_reference": "CGTM10"
+    }
+  ],
+  "newly_generated_images": 12
+}

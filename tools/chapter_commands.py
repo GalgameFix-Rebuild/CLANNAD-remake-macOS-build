@@ -18,6 +18,7 @@ def command(c,scene,line,text):
     def emit(kind,**kw):return c.emit(kind,scene,line,**kw)
     def metadata(reason):emit('unsupported',classification='nonvisual_metadata',command=text,reason=reason)
     def pcm_play(resource, channel):
+        getattr(c, 'pcm_loop_resources', {}).pop(channel, None)
         extra = dict(resumable=True) if resource in getattr(c, 'resumable_pcm', set()) else {}
         emit('sound', resource=resource, channel=channel, **extra)
     if m:=re.fullmatch(r'@shake\((\d+)\)',text,re.I):
@@ -169,7 +170,8 @@ def command(c,scene,line,text):
     elif text=='@MSTOP':emit('music_fade',duration_ms=0)
     elif m:=re.fullmatch(r'@PCMSTOP(?:\((\d+)\))?',text,re.I):
         channel=int(m[1] or 0)
-        assert getattr(c,'last_pcm_resources',{}).get(channel) in ['SENRITU','KYOFU','UOO','TUNAMI'], 'PCM stop requires a saved-clock track'
+        resource=getattr(c,'last_pcm_resources',{}).get(channel)
+        assert resource in ['SENRITU','KYOFU','UOO','TUNAMI'] or (resource is not None and getattr(c,'pcm_loop_resources',{}).get(channel)==resource), 'PCM stop requires a saved-clock track'
         emit('ambient_fade',channel=channel,duration_ms=100,macro_source=dict(file='_CL_forCLANNAD.inc',line=611))
     elif m:=re.fullmatch(r'@PCMPLAY\((\w+)(?:,\s*(\d+))?(?:,\s*0)?\)\s*TIMEWAIT\((\d+)\)',text,re.I):
         if not hasattr(c,'last_pcm_resources'):c.last_pcm_resources={}
@@ -181,6 +183,10 @@ def command(c,scene,line,text):
         c.last_pcm_resources[int(m[2] or 0)]=m[1].upper()
         pcm_play(m[1].upper(), int(m[2] or 0))
     elif m:=re.fullmatch(r'@PCMPLAYLOOP\((\w+),(\d+),(\d+)\)',text,re.I):
+        if not hasattr(c,'last_pcm_resources'):c.last_pcm_resources={}
+        if not hasattr(c,'pcm_loop_resources'):c.pcm_loop_resources={}
+        c.last_pcm_resources[int(m[2])]=m[1].upper()
+        c.pcm_loop_resources[int(m[2])]=m[1].upper()
         emit('ambient',resource=m[1].upper(),channel=int(m[2]),fade_ms=int(m[3]))
     elif m:=re.fullmatch(r'@PCMFADE\((\d+),(\d+)\)',text,re.I):
         emit('ambient_fade',channel=int(m[1]),duration_ms=int(m[2]))

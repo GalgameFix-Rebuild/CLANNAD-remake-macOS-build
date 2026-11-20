@@ -23,12 +23,13 @@
 | `may03/` | 43 | 33张透明差分、8张事件CG与2张新背景，按资源复用已有章节源文件 |
 | `may04-06/` | 93 | 70张透明差分、17张完整FG画面及6张新背景 |
 | `may07/` | 2 | 1张无人物体育馆背景、1张杏的校服差分 |
+| `may08/` | 12 | 6张智代眼镜差分、4张背景、2张完整事件CG |
 | `calendar-v1/` | 2 | 4月14日、15日日期插画 |
 | `scene-lighting/` | 6 | 按背景选择的场景光照变体：渚在明亮走廊中的六张右侧窗光差分 |
 
 此外，`opening-v3/`、`opening-v4/`、`title-v1/` 及根目录的 `hill.png` 由 `src/render.rs` 显式嵌入；首页标识等图片位于 `assets/branding/`。未使用的早期 `nagisa.png` 已清理。
 
-当前目录按章节和制作批次划分，未按角色集中。琴美75张透明立绘分布在 `april16-18/`、`april19-21/`、`april22/`、`april23-25/` 及 `april28/29/30`、`may01-02/`、`may04-06/` 对应目录，另外15张事件CG `FGKT01A/B/C`、`FGKT02A`～`F`、`FGKT03A/B/C`、`FGKT03A2/B2/C2` 分布在 `chapter-two/`、`april19-21/` 、`april28/` 与 `may01-02/`；两类图片需要分别更新人物画法。春原42张（含演出用 `CGSH30` 与三张变脸差分）分布为 `chapter-one/` 11张、`chapter-two/` 21张、`april16-18/` 4张、`april19-21/` 2张、`april23-25/` 1张、`april30/` 3张。查找现用资源以清单中的 `resource` 和 `output` 为准，不根据所在章节猜测版本。
+当前目录按章节和制作批次划分，未按角色集中。琴美75张透明立绘分布在 `april16-18/`、`april19-21/`、`april22/`、`april23-25/` 及 `april28/29/30`、`may01-02/`、`may04-06/` 对应目录，另外16张事件CG `FGKT01A/B/C`、`FGKT02A`～`F`、`FGKT03A/B/C`、`FGKT03A2/B2/C2`、`FGKT05` 分布在 `chapter-two/`、`april19-21/` 、`april28/`、`may01-02/` 与 `may08/`；两类图片需要分别更新人物画法。春原42张（含演出用 `CGSH30` 与三张变脸差分）分布为 `chapter-one/` 11张、`chapter-two/` 21张、`april16-18/` 4张、`april19-21/` 2张、`april23-25/` 1张、`april30/` 3张。查找现用资源以清单中的 `resource` 和 `output` 为准，不根据所在章节猜测版本。
 
 含琴美、春原、风子或芳野祐介的图片均须执行[角色绘制指导](../../docs/character-sprite-guide.md)，包括完整事件CG、其他前缀的背景内人物和特殊演出。制作前利用 `CGKT/CGSH/CGFU/CGYS`、`FGKT/FGFU` 等原版命名及脚本信息筛选；当前未见 `FGSH` 系列，春原在其他图片中的出现需按原图与脚本确认。芳野事件CG也按原图与脚本确认，不猜测前缀。前缀不是人物有无的保证。整幅图的人物要求须单独写入提示词，分别检查背景、逐名人物画法与实际游戏显示，并把结论关联到现用图片哈希；不能以更新立绘代替更新事件CG。
 
@@ -36,7 +37,7 @@
 
 ## 清单与制作历史
 
-- [chapter-provenance.json](chapter-provenance.json)：960张章节素材的现用路径、尺寸、哈希与来源。包括724张角色差分、154张背景绑定、75张完整FG画面、1张光玉演出底图及6张日期插画。
+- [chapter-provenance.json](chapter-provenance.json)：972张章节素材的现用路径、尺寸、哈希与来源。包括730张角色差分、158张背景绑定、77张完整FG画面、1张光玉演出底图及6张日期插画。
 - [第17—19章便当CG的杏形象修正](style-trials/kyou-picnic-identity-v3/provenance.json)：按用户指定的现用重制立绘统一 `FGKY04A`～`J` 十张中杏的脸型、紫眼与发型；保留双人／单人、表情、椋与场景，修正前版本留作对照。成图仍在 `april30/` 和 `may01-02/`，逐项检查见[验证记录](style-trials/kyou-picnic-identity-v3/verification.json)。
 - [第19章春原受伤CG形象修正](style-trials/sunohara-injured-identity-v1/provenance.json)：校准 `FGSB01A/B` 中春原的脸型、蓝眼与金发，保留绷带、朋也和各自的对话／大笑及光照差分；成图仍在 `may01-02/`，检查见[验证记录](style-trials/sunohara-injured-identity-v1/verification.json)。
 - [5月7日验证记录](may07-verification.json)：第二十四章、两张新增PNG、368段原配音、日期导航、受击配音绑定及八份旧边界存档的增量验证。完整提示词和输入记录见 [may07/provenance.json](may07/provenance.json)。
@@ -51,8 +52,8 @@
 - [美佐枝22日至25日补全记录](misae-april22-25-verification.json)：4张新增立绘、旧存档续接、日期及原生镜头的补全验证。
 - [4月23日至25日验证记录](april23-25-verification.json)：80张新增图片的逐张检查、原生截图、资源哈希与光照代表镜头；包含本轮剧情及存档回归结果。
 - [4月22日验证记录](april22-verification.json)：44张新增素材的逐张画法、原生渲染绑定、截图与哈希，及本轮章节、存档与运行检查结果。
-- [calendar-v1/provenance.json](calendar-v1/provenance.json)：另外2张日期插画的来源与哈希。它们已进入构建，但不在上述960张清单中。
-- [scene-lighting/provenance.json](scene-lighting/provenance.json)：独立的场景光照变体及其适用背景、生成输入与哈希。目前六张 `CGNG*_WINDOW_RIGHT` 仅在明亮走廊 `BG018` 中替代对应的渚 `CGNG13Z/16/16Z/17Z/31/33` 绘制；剧情、存档仍使用原资源编号。坂道及其他场景继续使用各自原图。此清单与章节素材分开，基础立绘审阅页对应724张差分。
+- [calendar-v1/provenance.json](calendar-v1/provenance.json)：另外2张日期插画的来源与哈希。它们已进入构建，但不在上述972张清单中。
+- [scene-lighting/provenance.json](scene-lighting/provenance.json)：独立的场景光照变体及其适用背景、生成输入与哈希。目前六张 `CGNG*_WINDOW_RIGHT` 仅在明亮走廊 `BG018` 中替代对应的渚 `CGNG13Z/16/16Z/17Z/31/33` 绘制；剧情、存档仍使用原资源编号。坂道及其他场景继续使用各自原图。此清单与章节素材分开，基础立绘审阅页对应730张差分。
 - [chapter-layout.tsv](chapter-layout.tsv)：角色透明边界及屏幕布局。图像大小与角色在屏幕中的大小分开管理。
 - `style-trials/`：保留当前成图、最新预览及生成记录；被替换的试验图片清理掉。这里不直接参与游戏构建，也不自动作为生图参考。
 - [琴美新增素材修正记录](style-trials/kotomi-april19-21-matte-v1/provenance.json)：4月19日至21日新增的10张透明立绘与6张书店事件CG，修正杂乱发丝、硬质高光及衣料塑料感；现用PNG仍位于 `april19-21/`，生成原始字节和逐张提示词保存在该修订目录。[最终验证记录](style-trials/kotomi-april19-21-matte-v1/verification.json)记录本轮测试、22个原生入口及运行包哈希。
@@ -110,3 +111,5 @@ assets/
 OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×720 JPEG和原声轨，按原29.97fps、4:3比例居中播放；这是原影片导入，不是AI重绘影片。片尾三张原始字幕图位于 `assets/cinematics/credits/`，来源见 `assets/cinematics/provenance.json`。影片与字幕通过独立目录嵌入，不列为新绘章节PNG。光玉使用新绘手掌底图和原生动态光效。
 
 2026-11-20：`may04-06/` 接入70张透明人物差分、17张完整FG画面和6张背景。`build.rs` 将该目录纳入正式读取；同一资源跨章节继续复用旧路径。`FGFU10` 仅为原作无人物的特殊荒原背景，琴美本轮32张为便服立绘，未额外生成旧章节CG。
+
+- [5月8日验证记录](may08-verification.json)：第二十五章、新增12张PNG、512段配音、电话铃与敲门声保存时钟、短结局和七份旧边界存档。完整提示词见 [may08/provenance.json](may08/provenance.json)。

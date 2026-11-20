@@ -16,7 +16,7 @@ const SCENE_RESOURCES: &[&str] = &[
     "SIRO", "KURO", "AKA", "BG300", "BG031", "BG033", "FGNG01A", "FGNG01B", "FGNG01C", "FGNG01D",
     "FGNG01E", "BG011",
 ];
-const CHAPTER_NUMERALS: [&str; 24] = [
+const CHAPTER_NUMERALS: [&str; 25] = [
     "一",
     "二",
     "三",
@@ -41,6 +41,7 @@ const CHAPTER_NUMERALS: [&str; 24] = [
     "二十二",
     "二十三",
     "二十四",
+    "二十五",
 ];
 
 fn calendar_day(id: &str) -> Option<usize> {
@@ -2173,9 +2174,10 @@ impl Director {
                     .all(|(channel, track)| *channel < 8
                         && matches!(
                             track.resource.as_deref(),
-                            Some("AME" | "TUNAMI" | "SENRITU" | "KYOFU" | "UOO")
+                            Some("AME" | "TUNAMI" | "SENRITU" | "KYOFU" | "UOO" | "KNOCK" | "RING")
                         )
-                        && (track.looping == (track.resource.as_deref() == Some("AME")))
+                        && (track.looping
+                            == matches!(track.resource.as_deref(), Some("AME" | "RING")))
                         && track.started_ms <= saved.now_ms
                         && track.fade_started_ms <= saved.now_ms
                         && track.fade_duration_ms <= 60000
@@ -3019,6 +3021,8 @@ mod tests_may03;
 mod tests_may04_06;
 #[cfg(test)]
 mod tests_may07;
+#[cfg(test)]
+mod tests_may08;
 
 #[cfg(test)]
 fn test_fixture(name: &str) -> String {

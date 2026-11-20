@@ -1,0 +1,424 @@
+{
+  "date": "2026-11-20",
+  "chapter": "第二十五章 · 5月8日",
+  "status": "completed",
+  "user_art_acceptance": "pending",
+  "fingerprint": "5f3141aedf064086",
+  "verification_scope": "May 8 additions, new original audio, twelve new PNGs, navigation, seven affected old boundary saves, new PCM envelope/loop saves and Tomoyo authored short ending. Historical content uses previous records.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_date": "0507",
+    "previous_git_commit": "c6c0f470cb4ae52a873e63acb2b4577afaf449e5",
+    "previous_fingerprint": "19362ec73022bcdc",
+    "previous_events": 134800,
+    "previous_messages": 66935,
+    "previous_score": "assets/direction/opening-may07-complete-v5.json",
+    "previous_story": "assets/story/opening-may07-complete-v5.json",
+    "dates": [
+      "0508"
+    ],
+    "source_files": [
+      "seen1508.ss",
+      "seen2508.ss",
+      "seen3508.ss",
+      "seen4508.ss",
+      "seen6508.ss"
+    ],
+    "previous_art_count": 960,
+    "previous_art_canonical_sha256": "bbf27c33804619243547238e210c7328d490f1ecd09c5988b6592160563bdfa6",
+    "previous_scene_anchors": 1568,
+    "previous_scene_anchors_canonical_sha256": "58a4e38a08dc5ceb2a1895be873984673824aa414653a1e967d96ecbab1ec586",
+    "scope_notes": [
+      "May 8 five complete route scripts; Fuko skips to May 11 and Nagisa to May 10 as authored.",
+      "Pre-existing UI, audio and art-preview changes remain independent."
+    ]
+  },
+  "totals": {
+    "messages": 68463,
+    "events": 137411,
+    "original_voices": 29515,
+    "art": 972,
+    "checkpoints": 3178,
+    "timeline_anchors": 1623,
+    "timeline_kinds": {
+      "scene": 2746,
+      "choice": 267
+    },
+    "timeline_links": 3854
+  },
+  "incremental": {
+    "messages": 1528,
+    "events": 2611,
+    "choices": 1,
+    "options": 2,
+    "new_voices": 512,
+    "new_pngs": 12,
+    "backgrounds": 4,
+    "transparent_sprites": 6,
+    "full_event_cgs": 2,
+    "chapter_asset_items": 95,
+    "previous_resources_reused": 83,
+    "new_timeline_anchors": 55,
+    "new_day_checkpoints": 59,
+    "new_art_checkpoints": 12,
+    "calendars": 5
+  },
+  "tests": {
+    "python": {
+      "count": 6,
+      "result": "passed",
+      "log": "artifacts/may08/python-tests-final.log"
+    },
+    "rust": {
+      "library": 3,
+      "ui": 1,
+      "result": "passed",
+      "log": "artifacts/may08/rust-tests.log"
+    },
+    "timeline": {
+      "result": "passed",
+      "log": "artifacts/may08/timeline-check.log"
+    },
+    "new_audio": {
+      "result": "passed",
+      "record": "artifacts/may08/new-audio-verification.json"
+    },
+    "review_browser": {
+      "result": "passed",
+      "record": "artifacts/may08/review-browser/results.json",
+      "copied_pngs": 0
+    }
+  },
+  "native": {
+    "native-day": {
+      "count": 59,
+      "evidence": "artifacts/may08/native-day/checkpoints.json",
+      "log": "artifacts/may08/native-day.log"
+    },
+    "native-art": {
+      "count": 12,
+      "evidence": "artifacts/may08/native-art/checkpoints.json",
+      "log": "artifacts/may08/native-art.log"
+    },
+    "native-saves": {
+      "count": 11,
+      "evidence": "artifacts/may08/native-saves/checkpoints.json",
+      "log": "artifacts/may08/native-saves.log"
+    }
+  },
+  "native_recovery": {
+    "status": "passed",
+    "initial_completed_day_cases": 32,
+    "recovered_day_cases": 27,
+    "total_unique_native_checks": 82,
+    "reason": "Concurrent read of an actively flushed runtime log ended between UTF-8 code units. This was a verification reader race, not a game error.",
+    "fix": "Incremental UTF-8 decoding buffers an incomplete suffix and still rejects malformed complete data. The parser only consumes records ending in the flushed blank-line delimiter.",
+    "logs": [
+      "artifacts/may08/native-day-initial.log",
+      "artifacts/may08/native-day-tail.log",
+      "artifacts/may08/native-initial.log"
+    ],
+    "probe": "artifacts/may08/runtime-read-probe.log",
+    "evidence": [
+      "artifacts/may08/native-day-head.json",
+      "artifacts/may08/native-day-tail/checkpoints.json"
+    ],
+    "tail_cleanup": {
+      "app_returncode": -15,
+      "xvfb_returncode": 0,
+      "isolated_resources_closed": true
+    },
+    "reused_batches": [
+      "native-art:12",
+      "native-saves:11"
+    ],
+    "image_storage": "All screenshots referenced in place; none copied during merge."
+  },
+  "manual_native_review": {
+    "status": "passed",
+    "full_views": [
+      "review-browser/chapter-0508.png",
+      "native-art/group-6/chapter25.kotomi.03089300-art.png",
+      "native-art/group-6/chapter25.tomoyo.05065270-art.png",
+      "native-art/group-6/chapter25.nagisa.18135690-art.png",
+      "native-review/kotomi-head.png",
+      "native-day/continue-group-26.png",
+      "native-day-tail/group-26/choice.png"
+    ],
+    "viewed_contact_sheets": [
+      "native-review/native-art-0.jpg",
+      "native-review/native-saves-0.jpg",
+      "native-review/native-day-0.jpg",
+      "native-review/native-day-1.jpg",
+      "native-review/native-day-2.jpg"
+    ],
+    "notes": [
+      "All twelve new resources viewed in actual native frames. Full FGKT05 and FGTM03A preserve characters, full composition, hand/body contact and scene light.",
+      "Tomoyo glasses variants use soft neutral light on actual right-window activity-room BG022; raised-hand pose and full crown stay visible. No visible colored matte fringe on the real background; low-alpha edge texels were left unmodified.",
+      "Four new backgrounds preserve sunset house, overgrown rusted furniture, deliberately white memory sketch, and diagonal sunset contrail.",
+      "Kotomi head detail separately viewed: continuous crown/fringe roots, layered large/medium locks, restrained strand detail/highlights, downcast expression and matte blouse remain coherent at native display size.",
+      "Seven saved May-7/earlier boundary continuations and three new PCM saves plus the authored Tomoyo short ending were viewed. Source-black memory scenes stay black while their narration and audio diagnostics remain correct; the ending remains closed.",
+      "All 59 daily frames viewed; intentional white/black/sepia memory stages match authored cues. Thursday May-8 calendar, third-row navigation, teacher choice and both branches fit their real native frames."
+    ],
+    "native_checks": 82
+  },
+  "raw_art_reviews": [
+    {
+      "resource": "CGTM10G",
+      "sha256": "b2b8a7b19b2747694b779f778f250db3c56e3b61b939d1ebad93482bcf3965c2",
+      "raw_visual_review": "passed",
+      "characters": "Tomoyo",
+      "background_review": "transparent canvas checked",
+      "native_review": "passed",
+      "notes": "Character identity, expression, pose, hair volume/roots, matte fabric, visible hand/foot anatomy and props checked.",
+      "reading": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.nagisa.18135350.png",
+        "sha256": "fcb6043d5012e96cd702cce048adf1efefe5035e6464b6ef400a1e961f9e304a"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.nagisa.18135350-art.png",
+        "sha256": "dd85a466cc72c8ff6919eb75cee788a79e29b4fd5bdee8749fb1adb0d47b5a62"
+      }
+    },
+    {
+      "resource": "FGKT05",
+      "sha256": "91ebc8820ba76dd1875e75f08d430f2f1a828a7a0ae5d090182c6d4a8610c904",
+      "raw_visual_review": "passed",
+      "characters": "Kotomi",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Character identity, expression, pose, hair volume/roots, matte fabric, visible hand/foot anatomy and props checked.",
+      "reading": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.kotomi.03089300.png",
+        "sha256": "64ae7a2d22258be8d220b43deff14d5c39b414d3129e3c80409c51fc728d097b"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.kotomi.03089300-art.png",
+        "sha256": "b3ffdc176a6c6c79ca51b6d291d4136dbc7bd92f0c28588ec28c2735049966a4"
+      }
+    },
+    {
+      "resource": "BG050Y",
+      "sha256": "fc66caef552205617aea3d88b4c3ea00b774643ed21e4c9c89e5bd0c12bec937",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source-specific setting, perspective, time/light and props checked; memory vignette intentionally stays mostly white.",
+      "reading": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.kotomi.03088620.png",
+        "sha256": "ee4d6f80249b72299c3686adaf3339179f89aeb6db36e10e14779c1a9ea9fc61"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.kotomi.03088620-art.png",
+        "sha256": "be22e5253a766d24e738aa9a0ec95defe319d0fe8d5261e9b1634ba0e3d214cb"
+      }
+    },
+    {
+      "resource": "BG051A",
+      "sha256": "92179b35ba7c9f6a596b550b4913e4c658386fcbfb2dfd410e0eb087c2a33fcc",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source-specific setting, perspective, time/light and props checked; memory vignette intentionally stays mostly white.",
+      "reading": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.kotomi.03088780.png",
+        "sha256": "7cfe2b82333e3ee88627af9708720c5f5001e24dfbb51bf099bb14915bec7aa4"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.kotomi.03088780-art.png",
+        "sha256": "2c4932a9f489c6af905f66cc9434cc7a471ec7ce9dca0e401d98099b545f4e39"
+      }
+    },
+    {
+      "resource": "BG051K",
+      "sha256": "a0a6988ca40e4850a5f1f14a29d586b212e339c176fe7be719e141278c32238e",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source-specific setting, perspective, time/light and props checked; memory vignette intentionally stays mostly white.",
+      "reading": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.kotomi.03089830.png",
+        "sha256": "ff13773f685d9768c3e304fdbb4ee00504d484e42f5018baf7fd08e1fa69794b"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.kotomi.03089830-art.png",
+        "sha256": "8d5f80567caca620c890791c74a43f5538857749d68358af39458eea12d2d977"
+      }
+    },
+    {
+      "resource": "BG084S",
+      "sha256": "40a99d25962dffd6d17dfd8713428fa13f4934844de7b4345a5c86874e834d7d",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source-specific setting, perspective, time/light and props checked; memory vignette intentionally stays mostly white.",
+      "reading": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.kotomi.03091660.png",
+        "sha256": "8f9c363c8ab77d30644df2c4794cf5d45f48426824d69bb4d1c0bb4bc509ec36"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.kotomi.03091660-art.png",
+        "sha256": "19ca98037e134ba881af04e60b6b2cb2078e69f53ef4195ea77fcf8a418b9ac4"
+      }
+    },
+    {
+      "resource": "FGTM03A",
+      "sha256": "cbd6b9528c77f97f32dc6c140dc21b9a919a44f0f70c1c524787ecea1882db23",
+      "raw_visual_review": "passed",
+      "characters": "Tomoya and Tomoyo",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Character identity, expression, pose, hair volume/roots, matte fabric, visible hand/foot anatomy and props checked.",
+      "reading": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.tomoyo.05065270.png",
+        "sha256": "06194d2bb91a4246b127526e9eb4c369cbb8b56967cef57e0a7f44a42112ff98"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.tomoyo.05065270-art.png",
+        "sha256": "aec3c4bb2c2874c56ee517a227774f89504d96daa7ef4c91e5aa6701a11f95a3"
+      }
+    },
+    {
+      "resource": "CGTM11G",
+      "sha256": "fe27423fb2f45562e648aefdd19706e9ee2965c78ad4440693920f2ecb5de5b7",
+      "raw_visual_review": "passed",
+      "characters": "Tomoyo",
+      "background_review": "transparent canvas checked",
+      "native_review": "passed",
+      "notes": "Character identity, expression, pose, hair volume/roots, matte fabric, visible hand/foot anatomy and props checked.",
+      "reading": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.nagisa.18135390.png",
+        "sha256": "884391f4bdcc1e635c8e658f6fc2268ffa7e73eec00bb0bb968ed227a78109bd"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.nagisa.18135390-art.png",
+        "sha256": "9fd772ddcc278405ba515d147db87fd7b1febd7004decfc662d7db7fbb984bcb"
+      }
+    },
+    {
+      "resource": "CGTM16G",
+      "sha256": "61c8ebf27863c77ffb90a8310d90bb56ef22ad7088b3fc463488dba47c440293",
+      "raw_visual_review": "passed",
+      "characters": "Tomoyo",
+      "background_review": "transparent canvas checked",
+      "native_review": "passed",
+      "notes": "Character identity, expression, pose, hair volume/roots, matte fabric, visible hand/foot anatomy and props checked.",
+      "reading": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.nagisa.18135880.png",
+        "sha256": "5e576b28972898888b9b25f2fa45cdd723303db43fa80341e7a3ae1a24898da8"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.nagisa.18135880-art.png",
+        "sha256": "d115a66d77750445bda7b2ba82c0d898938cde4e730355a47debc24ab3404109"
+      }
+    },
+    {
+      "resource": "CGTM18G",
+      "sha256": "8cf96fafc768f0a5a2c4f7b077fea758c72e3f9ee4f207969e17dfa7898094c6",
+      "raw_visual_review": "passed",
+      "characters": "Tomoyo",
+      "background_review": "transparent canvas checked",
+      "native_review": "passed",
+      "notes": "Character identity, expression, pose, hair volume/roots, matte fabric, visible hand/foot anatomy and props checked.",
+      "reading": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.nagisa.18135650.png",
+        "sha256": "62ec0dba9d35a6f469da88d8ca55b463638341f9ce1ac948f14300564498a77a"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.nagisa.18135650-art.png",
+        "sha256": "0f606a267106311e52bde915b7306a9342fbba8c11b764fff314049d775266d3"
+      }
+    },
+    {
+      "resource": "CGTM22G",
+      "sha256": "dc1048fe2364c108386f8182e1a41b1308c5fb0abba188dba34375e9b9bfc564",
+      "raw_visual_review": "passed",
+      "characters": "Tomoyo",
+      "background_review": "transparent canvas checked",
+      "native_review": "passed",
+      "notes": "Character identity, expression, pose, hair volume/roots, matte fabric, visible hand/foot anatomy and props checked.",
+      "reading": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.nagisa.18135440.png",
+        "sha256": "9f4be00fd4e5ed559ab46119ca0702a170dce15a270171f7d361b10fd85eeb39"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.nagisa.18135440-art.png",
+        "sha256": "d8b4870daea84b461035cd933c22b3fad8bcab9e4a93ea249adfc2201375b71f"
+      }
+    },
+    {
+      "resource": "CGTM10GH",
+      "sha256": "7b69ef60b5d5dbdfa81e3b2b8bc52c358fda05edced8c5c0311f1c9520e7df0c",
+      "raw_visual_review": "passed",
+      "characters": "Tomoyo",
+      "background_review": "transparent canvas checked",
+      "native_review": "passed",
+      "notes": "Character identity, expression, pose, hair volume/roots, matte fabric, visible hand/foot anatomy and props checked.",
+      "reading": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.nagisa.18135690.png",
+        "sha256": "c53d4af2eb47474fbabe10424c445f90a3ee66d0b769a8a7a82f14a69a11f5c0"
+      },
+      "hidden_dialogue": {
+        "path": "artifacts/may08/native-art/group-6/chapter25.nagisa.18135690-art.png",
+        "sha256": "a770fb4f29c61d60ee53e0ee8f16842387da85044782d8223479419fbd251f7e"
+      }
+    }
+  ],
+  "audio": {
+    "new_score_music": [
+      "BGM35"
+    ],
+    "additional_original_music_file": "BGM16C",
+    "new_effect_resources": [
+      "DOOR_1",
+      "DOOR_2",
+      "DOOR_3",
+      "FOOTSTEP",
+      "IGNITE",
+      "KEYLOCK",
+      "KNOCK",
+      "UPSTAIRS",
+      "RING"
+    ],
+    "existing_alias": "effect-FOOTSTEP.wav -> footstep.wav; canonical bytes reused",
+    "clock_fix": "KNOCK is a non-looping saved-clock source with 2000ms fade; RING is looped and stops twice with the authored 100ms macro fade. Restore validation permits only the correct loop types.",
+    "initial_failure": "The first new-clock restore test rejected KNOCK/RING because they were absent from the save validator allowlist. Added both with explicit loop-type checks; final four tests passed. Initial log retained in artifacts/may08/rust-tests-initial.log."
+  },
+  "route_boundaries": {
+    "fuko": "May 11",
+    "nagisa": "May 10",
+    "tomoyo_ryou_kotomi": "May 9",
+    "tomoyo_short_ending": "chapter25.tomoyo.05066580 remains finished; saved and restored explicitly"
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "path": "target/debug/clannad-remake",
+    "sha256": "b061607e20b3b04eba4dd121889f1af4cdf79de215aea4578998e08963ae0ca3",
+    "bytes": 3446778536,
+    "log": "artifacts/may08/dev-build.log",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "mtime_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "storage": {
+    "new_canonical_pngs": 12,
+    "page_image_copies": 0,
+    "generator_paths": "Symbolic links to canonical project PNGs",
+    "shared_audio_aliases": 1,
+    "unrelated_changes": "Independent pre-existing art-preview, toolbar and settings-audio source changes remain in the workspace."
+  },
+  "limitations": [
+    "User artwork acceptance pending.",
+    "Existing v5 route-clear/light state is per save; independent global unlock and Steam achievements remain outside this scope.",
+    "Windows/macOS runtime validation remains deferred."
+  ]
+}
