@@ -1,0 +1,752 @@
+{
+  "scope": "Chapter 27 / May 10 only",
+  "status": "integrated_for_review",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "assets": [
+    {
+      "resource": "BG005N2",
+      "output": "assets/art/may10/BG005N2.png",
+      "reference": "reference/original/images/BG005N2/BG005N2.png",
+      "alpha": false,
+      "prompt": "Create production CLANNAD remake background BG005N2. Image1 is the finished remake room to preserve exactly in architecture and composition; image2 gives the original lights-off blue-night lighting. Repaint only time and illumination: all electric lights off, dim cool navy/indigo ambient night entering the left closed shoji, visible quiet low-contrast interior. Keep overturned low wooden table leaning at far left, left shoji and low cabinet, central double fusuma with dark reeds motif on lower half, cream plaster/wood beams, stacked blue patterned cushions at right, tatami floor and bedding partly visible along bottom. No people. Maintain readable dark textures without bright white panels, sunlight, warm lamp glow or new props. Refined hand-painted anime background with clean perspective and subtle material detail. Render a single complete 16:9 landscape, 1672x941, full bleed, no text, no border.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may04-06/BG005N1.png",
+          "sha256": "ba74a13520b70fd584f3dfa1e78be12117e6dac832f01ccbe6dbdd0abfafec80",
+          "role": "existing remake character identity or setting; costume, expression, objects and lighting follow the original variant"
+        },
+        {
+          "path": "reference/original/images/BG005N2/BG005N2.png",
+          "sha256": "5ac963c512b3fbf7c35b73c34ce81da8ca9f167cbab162d334397f9135590856",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-72264d82-e1de-4fed-abee-94655037d276.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "5759c0aa22cf2426806e8f8fd9b0b3b55a988359f2263d2f7e664bce1c9b00dd"
+    },
+    {
+      "resource": "BG009N2",
+      "output": "assets/art/may10/BG009N2.png",
+      "reference": "reference/original/images/BG009N2/BG009N2.png",
+      "alpha": false,
+      "prompt": "Create production CLANNAD remake background BG009N2. Preserve image1's exact finished bedroom furniture and camera; image2 is original blue lights-off night reference only. Turn OFF the articulated desk lamp and overhead light; repaint entire interior in dim, cool blue nocturnal ambient light with gentle shadow detail. Keep closed patterned blue curtains left, single bed with pillow and blue-patterned duvet foregroundleft, small wooden desk and office chair midright, books on desk hutch, metal shelving at right containing books, a black radio/CD player and blue storage box, tissue box on floor. No humans, no extra glowing screens. All architecture and placements coherent, no sunlight, no orange lamp pool. Refined clean anime background, not photorealistic. Single finished 16:9 full-bleed landscape 1672x941, no text/watermarks.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/april28/BG009N1.png",
+          "sha256": "04d468315d3f4ef4f6835a5c7149e2bb258daa3ddc09c614968cae580727f4b7",
+          "role": "existing remake character identity or setting; costume, expression, objects and lighting follow the original variant"
+        },
+        {
+          "path": "reference/original/images/BG009N2/BG009N2.png",
+          "sha256": "76238df9ee39ce486750cbd66a9abd664f8bca8eefa53262b6ff103e9640220d",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-bae65a29-c049-4eaf-9464-e7c8e692b50b.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "a2364e300c11559dbb00f220eaa7d1b443a3e5cf8ccbd43a9196a4ed61e595ff"
+    },
+    {
+      "resource": "BG029B1",
+      "output": "assets/art/may10/BG029B1.png",
+      "reference": "reference/original/images/BG029B1/BG029B1.png",
+      "alpha": false,
+      "prompt": "Create production CLANNAD remake school-gym background BG029B1. Image1 supplies the established remake architecture and painting style; image2 is the exact original rehearsal setup to reconstruct. Single 16:9 landscape 1672x941. View toward the far stage across numerous neatly aligned empty metal folding chairs, with a central aisle. The gym windows along left are fully covered by dark curtains, ceiling warm electric lights ON; green trusses and retracted basketball hoop overhead, tall tied green divider net at left, amber wood wall panels, exit double doors. Stage has CLOSED plain dark blue-gray curtain, small loudspeakers on tripods at front sides. Retain perspective, rows of brown-seated folding chairs and readable stage; no people, no basketball players, no white projection screen. Clean detailed anime background, realistic school materials, quiet rehearsal mood. No bloom, text, border or watermark.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may07/BG029.png",
+          "sha256": "4301a9679f47cd517c55d3e3f592b7cad4785d7a2505d713bfea04fdd00b5a96",
+          "role": "existing remake character identity or setting; costume, expression, objects and lighting follow the original variant"
+        },
+        {
+          "path": "reference/original/images/BG029B1/BG029B1.png",
+          "sha256": "55ecd8ecc0946ab4e8bb75a6ca12ead24510ce9d2e4bb078636d9e7da7ce696c",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-c61c8c92-9859-4ad8-b763-cd5290e94c7a.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "48cb3f4bd7191a2f68726a35a132d793444fbd76504f377b6a63ec6b76854940"
+    },
+    {
+      "resource": "BG050B",
+      "output": "assets/art/may10/BG050B.png",
+      "reference": "reference/original/images/BG050B/BG050B.png",
+      "alpha": false,
+      "prompt": "Production visual novel background BG050B. Image1 is the existing remake of this exact house at sunset; preserve all architecture, gate, railings, small entrance awning, closed shutters, house proportions, street camera and material style. Image2 specifies original DAYTIME lighting. Repaint as a quiet fresh clear late-spring morning, natural neutral pale cream exterior, slate gray roofs, blue sky with a few white clouds, green hedge on right, soft morning light and coherent shadows. No orange sunset or lit entrance lamp. Keep closed curved metal two-part gate and its white pillars, front doorstep, sloped residential asphalt lane with manhole cover. No people. Detailed controlled anime painting, not photo; no bloom, petals, fantasy glow, text or border. Finished 16:9 full-bleed landscape 1672x941.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may08/BG050Y.png",
+          "sha256": "fc66caef552205617aea3d88b4c3ea00b774643ed21e4c9c89e5bd0c12bec937",
+          "role": "existing remake character identity or setting; costume, expression, objects and lighting follow the original variant"
+        },
+        {
+          "path": "reference/original/images/BG050B/BG050B.png",
+          "sha256": "97c631bd90c6f96d72cfb4dd0760b07cdb74ea97cd491a752451f44d32a62a54",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a126826f-c539-4cb0-a580-82f3feedb939.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "67633163b2eae3f1bea1b4b82c907d903f716bca5998acef450a49fa915d22df"
+    },
+    {
+      "resource": "BG051B",
+      "output": "assets/art/may10/BG051B.png",
+      "reference": "reference/original/images/BG051B/BG051B.png",
+      "alpha": false,
+      "prompt": "Create production CLANNAD remake background BG051B. Image1 is this exact neglected garden in the established remake style, preserve layout and furniture. Image2 gives exact morning/day variant and story condition. Change sunset to clear spring morning/daylight: green uncut tall grass and weeds, cool foliage shade, natural soft light from upperleft, unpruned hedges and surrounding mature trees, small flowers at hedge edge, pale house barely visible through greenery rear. Keep rusted round metal cafe table near center, one upright chair at LEFT, second matching chair FALLEN ON ITS SIDE foreground-right with its legs toward right. This is BEFORE the chair is righted and BEFORE mowing. No people, no garden tools invented, no tidy lawn. Fine hand-painted anime environment, coherent perspective and vegetation texture, no sparkling effects or bloom. Single finished 16:9 1672x941 full-bleed landscape, no text.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may08/BG051A.png",
+          "sha256": "92179b35ba7c9f6a596b550b4913e4c658386fcbfb2dfd410e0eb087c2a33fcc",
+          "role": "existing remake character identity or setting; costume, expression, objects and lighting follow the original variant"
+        },
+        {
+          "path": "reference/original/images/BG051B/BG051B.png",
+          "sha256": "3bb70dba2959dc9960cd9b0a92b30075b506928fccf78649d32f196f30ea5db5",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a4203e62-972f-4184-a873-68d636d33c27.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "ea03c027fc5c167548da85d161204d0fa3e3a15c92619395bd7f45023b3f28e4"
+    },
+    {
+      "resource": "BG051C",
+      "output": "assets/art/may10/BG051C.png",
+      "reference": "reference/original/images/BG051C/BG051C.png",
+      "alpha": false,
+      "prompt": "Create production CLANNAD remake background BG051C. Image1 supplies exact garden/remake style; image2 supplies story state and morning/day composition. Preserve the same dense trees, unpruned hedge, small edge flowers, mostly hidden pale house, rusted round metal table and tall UNMOWN grass. Unlike image1, BOTH matching metal cafe chairs must be UPRIGHT: one to left and one to right of the central table as in image2. No fallen chair remains. Fresh neutral spring morning/day, soft sunlight from upperleft with cooler foliage shadow, not sunset. This is still an overgrown garden, not newly landscaped. No people or added tools. Hand-painted detailed anime environment with clean readable foliage and metalwork, no sparkle, no text, no bloom. One 16:9 landscape 1672x941, full bleed.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may08/BG051A.png",
+          "sha256": "92179b35ba7c9f6a596b550b4913e4c658386fcbfb2dfd410e0eb087c2a33fcc",
+          "role": "existing remake character identity or setting; costume, expression, objects and lighting follow the original variant"
+        },
+        {
+          "path": "reference/original/images/BG051C/BG051C.png",
+          "sha256": "60e57f4cd01a9a9c2bf38461817da2871a00cbfc18279009440482e9b9bffac9",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2e6b5d1c-41e1-4427-9921-e20fc5060083.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "929e9ca21cc13df869e1cb05e839d78f4931171ff204ab2c577a2e315c04c3e9"
+    },
+    {
+      "resource": "BG051D",
+      "output": "assets/art/may10/BG051D.png",
+      "reference": "reference/original/images/BG051D/BG051D.png",
+      "alpha": false,
+      "prompt": "Create production CLANNAD remake background BG051D as a LIGHTING-ONLY variant of image1. Preserve exactly image1's garden camera, round rusted metal table, two UPRIGHT chairs, tall grassy neglected garden, flowers, hedge, trees and glimpses of pale house. Image2 supplies the source sunset condition. Repaint in late warm amber sunset, low sun entering from upperleft behind leaves, long coherent shadows, deep olive shaded hedge and warm rim on chair/table metal. Grass remains largely overgrown; avoid a neatly trimmed lawn. Keep fine anime-painted material detail, natural non-blooming light and clear object anatomy, no people, no invented objects. Exact 16:9 landscape 1672x941, no text/border.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may10/BG051C.png",
+          "sha256": "929e9ca21cc13df869e1cb05e839d78f4931171ff204ab2c577a2e315c04c3e9",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/BG051D/BG051D.png",
+          "sha256": "c5a35f59404dab9302c4d080bcad52a29ac6fd415e9c8d20979d2bae8cf376d6",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-be3854d0-8f09-4f43-aa81-b8456f7e687c.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "d304c675db827acb312c777c6416ee5f073b9ac25cb933055d3eca68aec1c23c"
+    },
+    {
+      "resource": "CGNG10E",
+      "output": "assets/art/may10/CGNG10E.png",
+      "reference": "reference/original/images/cgng10e/cgng10e.png",
+      "alpha": true,
+      "prompt": "Create one production CLANNAD visual-novel remake character sprite, CGNG10E. Image 1 is the original identity, exact costume and front-facing pose reference; image 2 is existing remake identity/line quality only, do not use its school uniform. Draw Nagisa Furukawa, young adult woman with warm auburn shoulder-length hair, her two distinctive long curved ahoge and paired small red hair clips, expressive amber eyes of moderate anime size, believable head/neck/shoulder proportions. Front-facing, gentle small closed-mouth smile, arms naturally lowered out of this bust framing, no hand at chest. Costume exactly image1: soft ivory and pale buttery-yellow button-front pajama/lounge blouse, mustard-yellow pointed collar and sleeves bearing small delicate brown floral sprigs, brown buttons, matte cotton. Frame from complete ahoge tips to lower torso, original bust pose; keep generous transparent margins around head/hair and sides. Clean controlled anime contour, larger overlapping hair locks with sparse fine strands and soft restrained highlights, no dense white hair lines or plastic fabric. Soft neutral diffuse light suitable for night interior compositing; no painted scene light or dramatic rim. One character only, genuinely transparent background, no checkerboard, no shadow plane, no text or logo. High-quality finished raster sprite matching a careful modern visual novel remake.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgng10e/cgng10e.png",
+          "sha256": "004396483a4f68d108106d4871c0dd462cbc1ba434a816822edfeb57988dffcc",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/chapter-two/CGNG10.png",
+          "sha256": "be5852712bd9056f607c1a5b7a83e539ecc6a271a32ad7e5c45c96821596fb55",
+          "role": "existing remake character identity or setting; costume, expression, objects and lighting follow the original variant"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-39d81f61-30b9-47e5-98d5-21f8109656dd.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "9dfa3e77aa27d58b42f4f60f027319c624a113da9e1641bdd0e1d999aee92191",
+      "opaque_bounds": [
+        445,
+        19,
+        1003,
+        1086
+      ],
+      "source_opaque_bounds": [
+        381,
+        113,
+        1111,
+        960
+      ],
+      "screen_top": 84.75,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGNG10EZ",
+      "output": "assets/art/may10/CGNG10EZ.png",
+      "reference": "reference/original/images/cgng10ez/cgng10ez.png",
+      "alpha": true,
+      "prompt": "Production CLANNAD remake transparent character sprite of Nagisa Furukawa. Image1 is this original variant: preserve its exact face direction, eyes, brows, mouth, gesture and ivory/yellow floral lounge blouse. Image2 is the new CGNG10E master: match its face identity, auburn hair, amber eyes, two complete long ahoge, red clips, soft cotton costume, anatomy, line quality and neutral diffuse lighting. Use clean controlled contours, overlapping large/medium hair locks with sparse fine strands and broad soft subdued highlights. No plastic fabric. Bust to lower torso framing with complete hair tips and clear side margins, transparent background with real alpha, one character, no setting, no text. Front-facing, warm very small CLOSED-mouth smile and gentle open eyes. Both hands held together close to upper chest, most fingers covered by the two long loose sleeves as in original; one hand loosely resting over the other, anatomically clear exposed fingers, correct wrist connections. Keep shoulders relaxed.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgng10ez/cgng10ez.png",
+          "sha256": "88b6faf03a7a3dcdddc8549daa933f4530ee0249abe966408ab5ace372047653",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may10/CGNG10E.png",
+          "sha256": "9dfa3e77aa27d58b42f4f60f027319c624a113da9e1641bdd0e1d999aee92191",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-6747bdad-12cc-4e2a-a6ab-bf2210944a8c.png",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "8594982aef1bfa1ddc3bc70df5e960f8f8617c115110a4dd1147e541e6d1a7b0",
+      "opaque_bounds": [
+        198,
+        23,
+        904,
+        1448
+      ],
+      "source_opaque_bounds": [
+        381,
+        113,
+        1111,
+        960
+      ],
+      "screen_top": 84.75,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGNG12EZ",
+      "output": "assets/art/may10/CGNG12EZ.png",
+      "reference": "reference/original/images/cgng12ez/cgng12ez.png",
+      "alpha": true,
+      "prompt": "Make one production CLANNAD remake transparent sprite variant. Image1 is the corresponding original Nagisa variant, use its expression literally. Image2 is the new CGNG10EZ master: preserve its character identity, original canvas framing, exact head/neck/body, auburn shoulder-length hair and two long ahoge, red hair clips, ivory blouse with yellow floral collar/sleeves, brown buttons, and BOTH hands held loosely together at chest, fingers partly covered by long soft sleeves. Keep exact pose, neutral diffuse light, clean contours, layered hair with restrained soft highlights and matte cotton. Change only the expression as specified, matching the original. No hand/anatomy changes, no extra fingers, no background, no text, actual transparent alpha. Keep eyes open and amber; inner brows slightly raised, small CLOSED downturned mouth: tentative uneasy concern, not smiling.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgng12ez/cgng12ez.png",
+          "sha256": "1ac613a2d1fba3a6ebfcf36d33537e794d259b07143e2f2b950f8d5599724df9",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may10/CGNG10EZ.png",
+          "sha256": "8594982aef1bfa1ddc3bc70df5e960f8f8617c115110a4dd1147e541e6d1a7b0",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-498dd0c7-dc6a-40c6-942f-dca29069a90e.png",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "7f3816487e69fe01ed26453ebcd00124085deb07727b41d7eec4541eaf7aa662",
+      "opaque_bounds": [
+        194,
+        15,
+        905,
+        1448
+      ],
+      "source_opaque_bounds": [
+        381,
+        113,
+        927,
+        960
+      ],
+      "screen_top": 84.75,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGNG13E",
+      "output": "assets/art/may10/CGNG13E.png",
+      "reference": "reference/original/images/cgng13e/cgng13e.png",
+      "alpha": true,
+      "prompt": "Production CLANNAD remake transparent character sprite of Nagisa Furukawa. Image1 is this original variant: preserve its exact face direction, eyes, brows, mouth, gesture and ivory/yellow floral lounge blouse. Image2 is the new CGNG10E master: match its face identity, auburn hair, amber eyes, two complete long ahoge, red clips, soft cotton costume, anatomy, line quality and neutral diffuse lighting. Use clean controlled contours, overlapping large/medium hair locks with sparse fine strands and broad soft subdued highlights. No plastic fabric. Bust to lower torso framing with complete hair tips and clear side margins, transparent background with real alpha, one character, no setting, no text. Front-facing, slightly worried serious brows, open amber eyes and a small CLOSED mouth with faintly downturned corners. Both arms lowered out of bust framing; NO clasped chest hands. Preserve original restrained concern rather than smiling.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgng13e/cgng13e.png",
+          "sha256": "10aaabec8748afa7cdc63e94a78bf516b6909011eeee06bc12e4cc4adbcfd654",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may10/CGNG10E.png",
+          "sha256": "9dfa3e77aa27d58b42f4f60f027319c624a113da9e1641bdd0e1d999aee92191",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-85733c68-5b63-4611-8898-6aa4cf093171.png",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "ff220e484756e9052a401393215462fc63ed019b2cf1597e575141cc2bb0a2cd",
+      "opaque_bounds": [
+        199,
+        13,
+        899,
+        1448
+      ],
+      "source_opaque_bounds": [
+        381,
+        113,
+        927,
+        960
+      ],
+      "screen_top": 84.75,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGNG16EZ",
+      "output": "assets/art/may10/CGNG16EZ.png",
+      "reference": "reference/original/images/cgng16ez/cgng16ez.png",
+      "alpha": true,
+      "prompt": "Make one production CLANNAD remake transparent sprite variant. Image1 is the corresponding original Nagisa variant, use its expression literally. Image2 is the new CGNG10EZ master: preserve its character identity, original canvas framing, exact head/neck/body, auburn shoulder-length hair and two long ahoge, red hair clips, ivory blouse with yellow floral collar/sleeves, brown buttons, and BOTH hands held loosely together at chest, fingers partly covered by long soft sleeves. Keep exact pose, neutral diffuse light, clean contours, layered hair with restrained soft highlights and matte cotton. Change only the expression as specified, matching the original. No hand/anatomy changes, no extra fingers, no background, no text, actual transparent alpha. Keep open amber eyes with mildly worried brows, small round OPEN speaking mouth and soft blush. Not a smile, no tears.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgng16ez/cgng16ez.png",
+          "sha256": "a3d4921930f4ada5a3d23e0f44d769ca8f013ccf14ee1f74d339f14653978010",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may10/CGNG10EZ.png",
+          "sha256": "8594982aef1bfa1ddc3bc70df5e960f8f8617c115110a4dd1147e541e6d1a7b0",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-3aabc407-4694-462d-8f91-0fa42ca70007.png",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "8e53856ef017edc875d0349a171e69c6a4f87665dbfc5b7c645f637c0c1fe9ae",
+      "opaque_bounds": [
+        194,
+        13,
+        908,
+        1448
+      ],
+      "source_opaque_bounds": [
+        381,
+        113,
+        927,
+        960
+      ],
+      "screen_top": 84.75,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGNG18E",
+      "output": "assets/art/may10/CGNG18E.png",
+      "reference": "reference/original/images/cgng18e/cgng18e.png",
+      "alpha": true,
+      "prompt": "Production CLANNAD remake transparent character sprite of Nagisa Furukawa. Image1 is this original variant: preserve its exact face direction, eyes, brows, mouth, gesture and ivory/yellow floral lounge blouse. Image2 is the new CGNG10E master: match its face identity, auburn hair, amber eyes, two complete long ahoge, red clips, soft cotton costume, anatomy, line quality and neutral diffuse lighting. Use clean controlled contours, overlapping large/medium hair locks with sparse fine strands and broad soft subdued highlights. No plastic fabric. Bust to lower torso framing with complete hair tips and clear side margins, transparent background with real alpha, one character, no setting, no text. Front-facing with concerned/slightly plaintive open amber eyes and raised inner brows; CLOSED tiny mouth and subtle blush. Both arms lowered out of bust framing; no chest gesture, no tears.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgng18e/cgng18e.png",
+          "sha256": "07b37fca0cf0602e4ce44821c59e6a30815a133da3b1345eea9afb11d5b89b7e",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may10/CGNG10E.png",
+          "sha256": "9dfa3e77aa27d58b42f4f60f027319c624a113da9e1641bdd0e1d999aee92191",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a3776d02-e8cd-40b4-9e8e-08389ad7b641.png",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "3ef17ef144f6371fb97d6b1d18466f0210cb90ee2efbef6fea02731b062db254",
+      "opaque_bounds": [
+        192,
+        11,
+        892,
+        1448
+      ],
+      "source_opaque_bounds": [
+        381,
+        113,
+        927,
+        960
+      ],
+      "screen_top": 84.75,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGNG18EZ",
+      "output": "assets/art/may10/CGNG18EZ.png",
+      "reference": "reference/original/images/cgng18ez/cgng18ez.png",
+      "alpha": true,
+      "prompt": "Make one production CLANNAD remake transparent sprite variant. Image1 is the corresponding original Nagisa variant, use its expression literally. Image2 is the new CGNG10EZ master: preserve its character identity, original canvas framing, exact head/neck/body, auburn shoulder-length hair and two long ahoge, red hair clips, ivory blouse with yellow floral collar/sleeves, brown buttons, and BOTH hands held loosely together at chest, fingers partly covered by long soft sleeves. Keep exact pose, neutral diffuse light, clean contours, layered hair with restrained soft highlights and matte cotton. Change only the expression as specified, matching the original. No hand/anatomy changes, no extra fingers, no background, no text, actual transparent alpha. Keep amber eyes open and slightly pleading, raised inner brows, tiny CLOSED worried mouth. Preserve this subdued anxious face, do not smile.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgng18ez/cgng18ez.png",
+          "sha256": "c06ab9d7507e1fd07adb54ae362b32899f6600e69517b3a2ca838fb61c038f10",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may10/CGNG10EZ.png",
+          "sha256": "8594982aef1bfa1ddc3bc70df5e960f8f8617c115110a4dd1147e541e6d1a7b0",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8372c02b-f486-4245-b9d8-621d9c8761c6.png",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "d9f2b0fdff91d8f420e6a222daa0cbd466a8265cc2c8f6ea7346b2f5bdcee810",
+      "opaque_bounds": [
+        190,
+        16,
+        907,
+        1448
+      ],
+      "source_opaque_bounds": [
+        381,
+        113,
+        927,
+        960
+      ],
+      "screen_top": 84.75,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGNG23E",
+      "output": "assets/art/may10/CGNG23E.png",
+      "reference": "reference/original/images/cgng23e/cgng23e.png",
+      "alpha": true,
+      "prompt": "One finished CLANNAD remake transparent Nagisa character sprite CGNG23E. Image1 specifies expression and front-facing bust pose; image2 is the exact same-batch character/costume master. Keep image2 face identity, auburn shoulder-length hair, complete pair of long ahoge, red hair clips, relaxed lowered arms with NO chest-clasped hands, ivory front/yellow sleeves/yellow floral collar lounge blouse, brown buttons, matte soft cotton and neutral diffuse lighting. Change only expression to BOTH EYES CLOSED in warm gently curved happy arcs, eyebrows relaxed, tiny CLOSED smiling mouth and faint blush as original. Do not open eyes or mouth; do not add laugh teeth. Clean fine anime contours, overlapping hair masses and soft restrained highlights rather than dense bright strands, anatomically natural neck/shoulders. Same centered bust-to-lower-torso framing and transparent margins as master. Genuine transparent background, no scene, text, logo or checkerboard.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgng23e/cgng23e.png",
+          "sha256": "9a3d9bb9487d6e69f3771814fb96e642af8b3aa80b47cf2c7d892263dc1b9f09",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may10/CGNG10E.png",
+          "sha256": "9dfa3e77aa27d58b42f4f60f027319c624a113da9e1641bdd0e1d999aee92191",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-279d0cd6-89d6-4504-b536-3bc80a4c5553.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "92a5badc2f29ef07dea7cbaa048d4c7ab56039041877dbc1d040107566da67a4",
+      "opaque_bounds": [
+        443,
+        18,
+        1005,
+        1086
+      ],
+      "source_opaque_bounds": [
+        381,
+        113,
+        927,
+        960
+      ],
+      "screen_top": 84.75,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGNG23EZ",
+      "output": "assets/art/may10/CGNG23EZ.png",
+      "reference": "reference/original/images/cgng23ez/cgng23ez.png",
+      "alpha": true,
+      "prompt": "Make one production CLANNAD remake transparent sprite variant. Image1 is the corresponding original Nagisa variant, use its expression literally. Image2 is the new CGNG10EZ master: preserve its character identity, original canvas framing, exact head/neck/body, auburn shoulder-length hair and two long ahoge, red hair clips, ivory blouse with yellow floral collar/sleeves, brown buttons, and BOTH hands held loosely together at chest, fingers partly covered by long soft sleeves. Keep exact pose, neutral diffuse light, clean contours, layered hair with restrained soft highlights and matte cotton. Change only the expression as specified, matching the original. No hand/anatomy changes, no extra fingers, no background, no text, actual transparent alpha. BOTH EYES CLOSED in gently curved happy smiling arcs, eyebrows relaxed and small CLOSED-mouth smile, subtle blush. Preserve closed-eye warm smile, no open eyes or open laughing mouth.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgng23ez/cgng23ez.png",
+          "sha256": "992e8a8c85c1192ba4e67761c39901cbff2d653e7f658dc0fd9bc885c90b2c5b",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may10/CGNG10EZ.png",
+          "sha256": "8594982aef1bfa1ddc3bc70df5e960f8f8617c115110a4dd1147e541e6d1a7b0",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2e793cfc-4235-4e06-8692-604d798e3926.png",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "6e0926338750f811dee69a842dcba705b2d5a7943acc5f915ca3c7ddbddb3043",
+      "opaque_bounds": [
+        180,
+        13,
+        910,
+        1448
+      ],
+      "source_opaque_bounds": [
+        381,
+        113,
+        927,
+        960
+      ],
+      "screen_top": 84.75,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGNG30E",
+      "output": "assets/art/may10/CGNG30E.png",
+      "reference": "reference/original/images/cgng30e/cgng30e.png",
+      "alpha": true,
+      "prompt": "Production CLANNAD remake transparent character sprite of Nagisa Furukawa. Image1 is this original variant: preserve its exact face direction, eyes, brows, mouth, gesture and ivory/yellow floral lounge blouse. Image2 is the new CGNG10E master: match its face identity, auburn hair, amber eyes, two complete long ahoge, red clips, soft cotton costume, anatomy, line quality and neutral diffuse lighting. Use clean controlled contours, overlapping large/medium hair locks with sparse fine strands and broad soft subdued highlights. No plastic fabric. Bust to lower torso framing with complete hair tips and clear side margins, transparent background with real alpha, one character, no setting, no text. Three-quarter bust pose turned toward viewer LEFT, head slightly bowed, gaze directed lower-left, small CLOSED reserved neutral mouth. Preserve original head turn, profile of nose, hair clips on viewer-right and original serious shy expression. Arms lowered, no chest hands. Rotate neck/shoulders coherently; not a mirrored front view.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgng30e/cgng30e.png",
+          "sha256": "46ebef4bd58472079e682c43ff4dab62b8818703dcf54f313da1fcc01f3ceb98",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may10/CGNG10E.png",
+          "sha256": "9dfa3e77aa27d58b42f4f60f027319c624a113da9e1641bdd0e1d999aee92191",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-86f254ba-3f07-4f41-bc4f-eaac8a19dcac.png",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "b51c1007ff3a72a3efcaf74265d75db23338b84a563419282c500d6fb743c83b",
+      "opaque_bounds": [
+        182,
+        21,
+        911,
+        1448
+      ],
+      "source_opaque_bounds": [
+        357,
+        74,
+        914,
+        960
+      ],
+      "screen_top": 55.5,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGNG31E",
+      "output": "assets/art/may10/CGNG31E.png",
+      "reference": "reference/original/images/cgng31e/cgng31e.png",
+      "alpha": true,
+      "prompt": "One production CLANNAD remake transparent sprite variant, Nagisa Furukawa in ivory and yellow floral lounge blouse. Image1 is the ORIGINAL specific variant: use its head tilt, gaze, eyelids, eyebrows and mouth precisely. Image2 is new CGNG30E pose/style master: preserve its three-quarter shoulders facing LEFT, coherent neck, auburn hair, two complete ahoge, paired red hairclips on viewer right, amber-eye identity, soft cotton costume and muted diffuse light. Keep arms lowered, not clasped in front. Same full transparent canvas and figure framing as image2. Clean contours, large/mid hair strands with selective fine detail and soft nonmetallic highlights; no plastic material. One character, transparent alpha, no text/background. Change the face as follows: Head is slightly more level than master, eyes WIDE OPEN looking toward lower-left/front and eyebrows relaxed, tiny CLOSED neutral mouth. Not smiling broadly and not drowsy; preserve original alert listening pose.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgng31e/cgng31e.png",
+          "sha256": "67e8caf084107690bdae9f6d784519078ea9ab53aa6c756ad8f1ef38e47c674c",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may10/CGNG30E.png",
+          "sha256": "b51c1007ff3a72a3efcaf74265d75db23338b84a563419282c500d6fb743c83b",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-bf472779-197b-4283-b8f7-2d5345a5bff2.png",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "39e3328e32d1aa005d6098c52478a974686784d7b7aab9cdbb0394845bb4e7e5",
+      "opaque_bounds": [
+        173,
+        18,
+        917,
+        1448
+      ],
+      "source_opaque_bounds": [
+        357,
+        74,
+        914,
+        960
+      ],
+      "screen_top": 55.5,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGNG32E",
+      "output": "assets/art/may10/CGNG32E.png",
+      "reference": "reference/original/images/cgng32e/cgng32e.png",
+      "alpha": true,
+      "prompt": "One production CLANNAD remake transparent sprite variant, Nagisa Furukawa in ivory and yellow floral lounge blouse. Image1 is the ORIGINAL specific variant: use its head tilt, gaze, eyelids, eyebrows and mouth precisely. Image2 is new CGNG30E pose/style master: preserve its three-quarter shoulders facing LEFT, coherent neck, auburn hair, two complete ahoge, paired red hairclips on viewer right, amber-eye identity, soft cotton costume and muted diffuse light. Keep arms lowered, not clasped in front. Same full transparent canvas and figure framing as image2. Clean contours, large/mid hair strands with selective fine detail and soft nonmetallic highlights; no plastic material. One character, transparent alpha, no text/background. Change the face as follows: Eyes OPEN, neutral attentive eyebrows, small OPEN speaking mouth. Keep original three-quarter head angle and downward-left gaze, not a full-face pose.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgng32e/cgng32e.png",
+          "sha256": "9071a29469f5acaeb4c407a725be274dee8acd3036ca9d8e050267d14b77ed8c",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may10/CGNG30E.png",
+          "sha256": "b51c1007ff3a72a3efcaf74265d75db23338b84a563419282c500d6fb743c83b",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-0b8ab1b0-886f-45fc-a97c-18c835e33d1c.png",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "004a394cc0273418aed9b1ac6c02b46355dfbea4fa61380116b38e6912b57c58",
+      "opaque_bounds": [
+        179,
+        19,
+        913,
+        1448
+      ],
+      "source_opaque_bounds": [
+        357,
+        74,
+        914,
+        960
+      ],
+      "screen_top": 55.5,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGNG34E",
+      "output": "assets/art/may10/CGNG34E.png",
+      "reference": "reference/original/images/cgng34e/cgng34e.png",
+      "alpha": true,
+      "prompt": "One production CLANNAD remake transparent sprite variant, Nagisa Furukawa in ivory and yellow floral lounge blouse. Image1 is the ORIGINAL specific variant: use its head tilt, gaze, eyelids, eyebrows and mouth precisely. Image2 is new CGNG30E pose/style master: preserve its three-quarter shoulders facing LEFT, coherent neck, auburn hair, two complete ahoge, paired red hairclips on viewer right, amber-eye identity, soft cotton costume and muted diffuse light. Keep arms lowered, not clasped in front. Same full transparent canvas and figure framing as image2. Clean contours, large/mid hair strands with selective fine detail and soft nonmetallic highlights; no plastic material. One character, transparent alpha, no text/background. Change the face as follows: BOTH EYES HALF-LIDDED/drooped, inner eyebrows raised worried, gaze down-left, small CLOSED hesitant downturned mouth. Subdued sleepy/sad expression, not a smiling face.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgng34e/cgng34e.png",
+          "sha256": "880d118af6b78f656e972bbb8e9bca0ec93151a28691e8cedd1fa1e688de8a1e",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may10/CGNG30E.png",
+          "sha256": "b51c1007ff3a72a3efcaf74265d75db23338b84a563419282c500d6fb743c83b",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ea87eda3-220f-4c3a-a784-26be65259dfc.png",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "c9c9c7b7da1e1dac8720e44298b6ba48121eeb7f565fb5d6a0893076ebf89254",
+      "opaque_bounds": [
+        175,
+        17,
+        917,
+        1448
+      ],
+      "source_opaque_bounds": [
+        357,
+        74,
+        914,
+        960
+      ],
+      "screen_top": 55.5,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGNG36E",
+      "output": "assets/art/may10/CGNG36E.png",
+      "reference": "reference/original/images/cgng36e/cgng36e.png",
+      "alpha": true,
+      "prompt": "One production CLANNAD remake transparent sprite variant, Nagisa Furukawa in ivory and yellow floral lounge blouse. Image1 is the ORIGINAL specific variant: use its head tilt, gaze, eyelids, eyebrows and mouth precisely. Image2 is new CGNG30E pose/style master: preserve its three-quarter shoulders facing LEFT, coherent neck, auburn hair, two complete ahoge, paired red hairclips on viewer right, amber-eye identity, soft cotton costume and muted diffuse light. Keep arms lowered, not clasped in front. Same full transparent canvas and figure framing as image2. Clean contours, large/mid hair strands with selective fine detail and soft nonmetallic highlights; no plastic material. One character, transparent alpha, no text/background. Change the face as follows: Head gently bowed; BOTH EYES fully CLOSED, eyebrows lifted with mild concern, tiny CLOSED resting mouth. Preserve the quiet closed-eye expression, not open eyes and not an exuberant happy smile.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgng36e/cgng36e.png",
+          "sha256": "d545289b138d455aaeb862ce997d683c2c7ea9c79d4cbb76ba006b020f1735ac",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may10/CGNG30E.png",
+          "sha256": "b51c1007ff3a72a3efcaf74265d75db23338b84a563419282c500d6fb743c83b",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-aaddb4f4-8c44-42d8-a8df-bc550a6bf42b.png",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "005e2dec04d20a3291e1beb44cf73122cae0f0872c554f9bc96299739fb8fad6",
+      "opaque_bounds": [
+        172,
+        18,
+        917,
+        1448
+      ],
+      "source_opaque_bounds": [
+        357,
+        74,
+        914,
+        960
+      ],
+      "screen_top": 55.5,
+      "screen_bottom": 720.0
+    }
+  ],
+  "newly_generated_images": 21
+}

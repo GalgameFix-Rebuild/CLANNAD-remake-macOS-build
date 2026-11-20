@@ -1,0 +1,404 @@
+{
+  "date": "2026-11-20",
+  "chapter": "第二十七章 · 5月10日",
+  "status": "completed",
+  "user_art_acceptance": "pending",
+  "fingerprint": "875e3c2fe2cb5f4f",
+  "verification_scope": "Only May10 additions, 386 new original voices, 21 new images, two menus, gym-curtain lookup, date/navigation and affected old saves. Existing art/audio and historical chapters reuse prior evidence.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_date": "0509",
+    "previous_git_commit": "db4cce586534657b00f3c82d9cd0ade860248d1d",
+    "previous_fingerprint": "e29bd1f1f7331744",
+    "previous_events": 138601,
+    "previous_messages": 69110,
+    "previous_score": "assets/direction/opening-may09-complete-v5.json",
+    "previous_story": "assets/story/opening-may09-complete-v5.json",
+    "dates": [
+      "0510"
+    ],
+    "source_files": [
+      "seen2510.ss",
+      "seen3510.ss",
+      "seen4510.ss",
+      "seen6510.ss"
+    ],
+    "previous_art_count": 972,
+    "previous_art_canonical_sha256": "262c140d19943ce542985674c450a834cb96766a0c0b63b4d2104c8ea6250be8",
+    "previous_scene_anchors": 1659,
+    "previous_scene_anchors_canonical_sha256": "4b4711e48104326c51709579313317c52833ea7f96010ac81a7d1c052a3c6573",
+    "scope_notes": [
+      "Four complete May10 scripts; Fuko skips from May8 to May11. Existing Kotomi shared bad ending is reused without extending its scope.",
+      "Pre-existing keyboard/settings/audio/render work remains separate."
+    ]
+  },
+  "totals": {
+    "messages": 70174,
+    "events": 140567,
+    "original_voices": 30113,
+    "art": 993,
+    "checkpoints": 3293,
+    "timeline_anchors": 1713,
+    "timeline_kinds": {
+      "scene": 2840,
+      "choice": 269
+    },
+    "timeline_links": 3954
+  },
+  "incremental": {
+    "messages": 1064,
+    "existing_shared_messages_with_new_day_witness": 10,
+    "events": 1966,
+    "choices": 2,
+    "options": 5,
+    "new_voices": 386,
+    "new_music": 0,
+    "new_sound_effects": 0,
+    "new_pngs": 21,
+    "new_backgrounds": 7,
+    "new_sprites": 14,
+    "new_timeline_anchors": 54,
+    "new_day_checkpoints": 57,
+    "new_art_checkpoints": 21,
+    "calendars": 4
+  },
+  "tests": {
+    "python": {
+      "count": 6,
+      "result": "passed",
+      "log": "artifacts/may10/python-tests.log"
+    },
+    "rust": {
+      "library": 3,
+      "ui": 1,
+      "result": "passed",
+      "log": "artifacts/may10/rust-tests.log"
+    },
+    "timeline": {
+      "result": "passed",
+      "log": "artifacts/may10/timeline-check.log"
+    },
+    "new_audio": {
+      "result": "passed",
+      "record": "artifacts/may10/new-audio-verification.json"
+    },
+    "review_browser": {
+      "result": "passed",
+      "record": "artifacts/may10/review-browser/results.json",
+      "copied_pngs": 0
+    }
+  },
+  "native": {
+    "native-day": {
+      "count": 57,
+      "evidence": "artifacts/may10/native-day/checkpoints.json",
+      "log": "artifacts/may10/native-day.log"
+    },
+    "native-art": {
+      "count": 21,
+      "evidence": "artifacts/may10/native-art/checkpoints.json",
+      "log": "artifacts/may10/native-art.log"
+    },
+    "native-saves": {
+      "count": 10,
+      "evidence": "artifacts/may10/native-saves/checkpoints.json",
+      "log": "artifacts/may10/native-saves.log"
+    }
+  },
+  "manual_native_review": {
+    "status": "passed",
+    "native_checks": 88,
+    "viewed_contact_sheets": [
+      "native-review/native-art-0.jpg",
+      "native-review/native-art-1.jpg",
+      "native-review/native-day-0.jpg",
+      "native-review/native-day-1.jpg",
+      "native-review/native-day-2.jpg",
+      "native-review/native-saves-0.jpg"
+    ],
+    "full_views": [
+      "native-art/group-6/chapter27.tomoyo.05068810-art.png",
+      "native-art/group-6/chapter27.nagisa.18139800-art.png",
+      "native-art/group-6/chapter27.nagisa.18138660-art.png",
+      "native-saves/saved-scenes/may10-nagisa-choice.png",
+      "native-saves/saved-scenes/may10-gym-curtain-art.png",
+      "native-day/continue-group-28.png",
+      "review-browser/chapter-0510.png"
+    ],
+    "notes": [
+      "Viewed all 21 new art frames hidden/reading through the contact sheets, plus full-size front clasped-hands and turned Nagisa frames and Tomoyo lights-off bedroom. Complete ahoge, expressions, cuffs/fingers, soft blouse and alpha edges fit actual stage.",
+      "Seven backgrounds preserve source light/time, gym curtain/chair setup and garden fallen/upright chairs. Existing portraits are reused, with only affected light combinations inspected.",
+      "Viewed all 57 daily frames, including shared Kotomi bad-epilogue entries, Saturday calendar, authored black frames, both branch destinations and third-row navigation.",
+      "Viewed all 10 saved/resumed frames: four previous-build continuations, one earlier Nagisa skip, two old closed endpoints and three live choice/tone saves. Nagisa three-option menu is readable; gym uses character tone10 on the new background.",
+      "Comparison page displays original/current source paths without raster copies; independent CG hand trials remain outside this chapter commit."
+    ]
+  },
+  "resource_reuse_record": "assets/art/may10-reuse.json",
+  "art_provenance": "assets/art/may10/provenance.json",
+  "raw_art_review": [
+    {
+      "resource": "BG005N2",
+      "sha256": "5759c0aa22cf2426806e8f8fd9b0b3b55a988359f2263d2f7e664bce1c9b00dd",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Checked source time/light, architecture and chair state. Night lamps are off; gym uses curtain-covered windows and folding chairs; garden B has fallen chair, C/D have two upright chairs.",
+      "reading": "artifacts/may10/native-art/group-6/chapter27.nagisa.18139910.png",
+      "hidden_dialogue": "artifacts/may10/native-art/group-6/chapter27.nagisa.18139910-art.png"
+    },
+    {
+      "resource": "BG009N2",
+      "sha256": "a2364e300c11559dbb00f220eaa7d1b443a3e5cf8ccbd43a9196a4ed61e595ff",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Checked source time/light, architecture and chair state. Night lamps are off; gym uses curtain-covered windows and folding chairs; garden B has fallen chair, C/D have two upright chairs.",
+      "reading": "artifacts/may10/native-art/group-6/chapter27.tomoyo.05068810.png",
+      "hidden_dialogue": "artifacts/may10/native-art/group-6/chapter27.tomoyo.05068810-art.png"
+    },
+    {
+      "resource": "BG029B1",
+      "sha256": "48cb3f4bd7191a2f68726a35a132d793444fbd76504f377b6a63ec6b76854940",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Checked source time/light, architecture and chair state. Night lamps are off; gym uses curtain-covered windows and folding chairs; garden B has fallen chair, C/D have two upright chairs.",
+      "reading": "artifacts/may10/native-art/group-6/chapter27.nagisa.18137610.png",
+      "hidden_dialogue": "artifacts/may10/native-art/group-6/chapter27.nagisa.18137610-art.png"
+    },
+    {
+      "resource": "BG050B",
+      "sha256": "67633163b2eae3f1bea1b4b82c907d903f716bca5998acef450a49fa915d22df",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Checked source time/light, architecture and chair state. Night lamps are off; gym uses curtain-covered windows and folding chairs; garden B has fallen chair, C/D have two upright chairs.",
+      "reading": "artifacts/may10/native-art/group-6/chapter27.kotomi.03097860.png",
+      "hidden_dialogue": "artifacts/may10/native-art/group-6/chapter27.kotomi.03097860-art.png"
+    },
+    {
+      "resource": "BG051B",
+      "sha256": "ea03c027fc5c167548da85d161204d0fa3e3a15c92619395bd7f45023b3f28e4",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Checked source time/light, architecture and chair state. Night lamps are off; gym uses curtain-covered windows and folding chairs; garden B has fallen chair, C/D have two upright chairs.",
+      "reading": "artifacts/may10/native-art/group-6/chapter27.kotomi.03097940.png",
+      "hidden_dialogue": "artifacts/may10/native-art/group-6/chapter27.kotomi.03097940-art.png"
+    },
+    {
+      "resource": "BG051C",
+      "sha256": "929e9ca21cc13df869e1cb05e839d78f4931171ff204ab2c577a2e315c04c3e9",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Checked source time/light, architecture and chair state. Night lamps are off; gym uses curtain-covered windows and folding chairs; garden B has fallen chair, C/D have two upright chairs.",
+      "reading": "artifacts/may10/native-art/group-6/chapter27.kotomi.03098020.png",
+      "hidden_dialogue": "artifacts/may10/native-art/group-6/chapter27.kotomi.03098020-art.png"
+    },
+    {
+      "resource": "BG051D",
+      "sha256": "d304c675db827acb312c777c6416ee5f073b9ac25cb933055d3eca68aec1c23c",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Checked source time/light, architecture and chair state. Night lamps are off; gym uses curtain-covered windows and folding chairs; garden B has fallen chair, C/D have two upright chairs.",
+      "reading": "artifacts/may10/native-art/group-6/chapter27.kotomi.03098470.png",
+      "hidden_dialogue": "artifacts/may10/native-art/group-6/chapter27.kotomi.03098470-art.png"
+    },
+    {
+      "resource": "CGNG10E",
+      "sha256": "9dfa3e77aa27d58b42f4f60f027319c624a113da9e1641bdd0e1d999aee92191",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent canvas checked",
+      "native_review": "passed",
+      "notes": "Checked original face direction, open/half/closed eyes, mouth, lowered/clasped hands, coherent neck and two complete ahoge, floral soft blouse.",
+      "reading": "artifacts/may10/native-art/group-6/chapter27.nagisa.18139760.png",
+      "hidden_dialogue": "artifacts/may10/native-art/group-6/chapter27.nagisa.18139760-art.png"
+    },
+    {
+      "resource": "CGNG10EZ",
+      "sha256": "8594982aef1bfa1ddc3bc70df5e960f8f8617c115110a4dd1147e541e6d1a7b0",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent canvas checked",
+      "native_review": "passed",
+      "notes": "Checked original face direction, open/half/closed eyes, mouth, lowered/clasped hands, coherent neck and two complete ahoge, floral soft blouse.",
+      "reading": "artifacts/may10/native-art/group-6/chapter27.nagisa.18139800.png",
+      "hidden_dialogue": "artifacts/may10/native-art/group-6/chapter27.nagisa.18139800-art.png"
+    },
+    {
+      "resource": "CGNG12EZ",
+      "sha256": "7f3816487e69fe01ed26453ebcd00124085deb07727b41d7eec4541eaf7aa662",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent canvas checked",
+      "native_review": "passed",
+      "notes": "Checked original face direction, open/half/closed eyes, mouth, lowered/clasped hands, coherent neck and two complete ahoge, floral soft blouse.",
+      "reading": "artifacts/may10/native-art/group-6/chapter27.nagisa.18138800.png",
+      "hidden_dialogue": "artifacts/may10/native-art/group-6/chapter27.nagisa.18138800-art.png"
+    },
+    {
+      "resource": "CGNG13E",
+      "sha256": "ff220e484756e9052a401393215462fc63ed019b2cf1597e575141cc2bb0a2cd",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent canvas checked",
+      "native_review": "passed",
+      "notes": "Checked original face direction, open/half/closed eyes, mouth, lowered/clasped hands, coherent neck and two complete ahoge, floral soft blouse.",
+      "reading": "artifacts/may10/native-art/group-6/chapter27.nagisa.18138610.png",
+      "hidden_dialogue": "artifacts/may10/native-art/group-6/chapter27.nagisa.18138610-art.png"
+    },
+    {
+      "resource": "CGNG16EZ",
+      "sha256": "8e53856ef017edc875d0349a171e69c6a4f87665dbfc5b7c645f637c0c1fe9ae",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent canvas checked",
+      "native_review": "passed",
+      "notes": "Checked original face direction, open/half/closed eyes, mouth, lowered/clasped hands, coherent neck and two complete ahoge, floral soft blouse.",
+      "reading": "artifacts/may10/native-art/group-6/chapter27.nagisa.18138780.png",
+      "hidden_dialogue": "artifacts/may10/native-art/group-6/chapter27.nagisa.18138780-art.png"
+    },
+    {
+      "resource": "CGNG18E",
+      "sha256": "3ef17ef144f6371fb97d6b1d18466f0210cb90ee2efbef6fea02731b062db254",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent canvas checked",
+      "native_review": "passed",
+      "notes": "Checked original face direction, open/half/closed eyes, mouth, lowered/clasped hands, coherent neck and two complete ahoge, floral soft blouse.",
+      "reading": "artifacts/may10/native-art/group-6/chapter27.nagisa.18139610.png",
+      "hidden_dialogue": "artifacts/may10/native-art/group-6/chapter27.nagisa.18139610-art.png"
+    },
+    {
+      "resource": "CGNG18EZ",
+      "sha256": "d9f2b0fdff91d8f420e6a222daa0cbd466a8265cc2c8f6ea7346b2f5bdcee810",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent canvas checked",
+      "native_review": "passed",
+      "notes": "Checked original face direction, open/half/closed eyes, mouth, lowered/clasped hands, coherent neck and two complete ahoge, floral soft blouse.",
+      "reading": "artifacts/may10/native-art/group-6/chapter27.nagisa.18139350.png",
+      "hidden_dialogue": "artifacts/may10/native-art/group-6/chapter27.nagisa.18139350-art.png"
+    },
+    {
+      "resource": "CGNG23E",
+      "sha256": "92a5badc2f29ef07dea7cbaa048d4c7ab56039041877dbc1d040107566da67a4",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent canvas checked",
+      "native_review": "passed",
+      "notes": "Checked original face direction, open/half/closed eyes, mouth, lowered/clasped hands, coherent neck and two complete ahoge, floral soft blouse.",
+      "reading": "artifacts/may10/native-art/group-6/chapter27.nagisa.18139860.png",
+      "hidden_dialogue": "artifacts/may10/native-art/group-6/chapter27.nagisa.18139860-art.png"
+    },
+    {
+      "resource": "CGNG23EZ",
+      "sha256": "6e0926338750f811dee69a842dcba705b2d5a7943acc5f915ca3c7ddbddb3043",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent canvas checked",
+      "native_review": "passed",
+      "notes": "Checked original face direction, open/half/closed eyes, mouth, lowered/clasped hands, coherent neck and two complete ahoge, floral soft blouse.",
+      "reading": "artifacts/may10/native-art/group-6/chapter27.nagisa.18139830.png",
+      "hidden_dialogue": "artifacts/may10/native-art/group-6/chapter27.nagisa.18139830-art.png"
+    },
+    {
+      "resource": "CGNG30E",
+      "sha256": "b51c1007ff3a72a3efcaf74265d75db23338b84a563419282c500d6fb743c83b",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent canvas checked",
+      "native_review": "passed",
+      "notes": "Checked original face direction, open/half/closed eyes, mouth, lowered/clasped hands, coherent neck and two complete ahoge, floral soft blouse.",
+      "reading": "artifacts/may10/native-art/group-6/chapter27.nagisa.18138660.png",
+      "hidden_dialogue": "artifacts/may10/native-art/group-6/chapter27.nagisa.18138660-art.png"
+    },
+    {
+      "resource": "CGNG31E",
+      "sha256": "39e3328e32d1aa005d6098c52478a974686784d7b7aab9cdbb0394845bb4e7e5",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent canvas checked",
+      "native_review": "passed",
+      "notes": "Checked original face direction, open/half/closed eyes, mouth, lowered/clasped hands, coherent neck and two complete ahoge, floral soft blouse.",
+      "reading": "artifacts/may10/native-art/group-6/chapter27.nagisa.18138630.png",
+      "hidden_dialogue": "artifacts/may10/native-art/group-6/chapter27.nagisa.18138630-art.png"
+    },
+    {
+      "resource": "CGNG32E",
+      "sha256": "004a394cc0273418aed9b1ac6c02b46355dfbea4fa61380116b38e6912b57c58",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent canvas checked",
+      "native_review": "passed",
+      "notes": "Checked original face direction, open/half/closed eyes, mouth, lowered/clasped hands, coherent neck and two complete ahoge, floral soft blouse.",
+      "reading": "artifacts/may10/native-art/group-6/chapter27.nagisa.18138720.png",
+      "hidden_dialogue": "artifacts/may10/native-art/group-6/chapter27.nagisa.18138720-art.png"
+    },
+    {
+      "resource": "CGNG34E",
+      "sha256": "c9c9c7b7da1e1dac8720e44298b6ba48121eeb7f565fb5d6a0893076ebf89254",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent canvas checked",
+      "native_review": "passed",
+      "notes": "Checked original face direction, open/half/closed eyes, mouth, lowered/clasped hands, coherent neck and two complete ahoge, floral soft blouse.",
+      "reading": "artifacts/may10/native-art/group-6/chapter27.nagisa.18138980.png",
+      "hidden_dialogue": "artifacts/may10/native-art/group-6/chapter27.nagisa.18138980-art.png"
+    },
+    {
+      "resource": "CGNG36E",
+      "sha256": "005e2dec04d20a3291e1beb44cf73122cae0f0872c554f9bc96299739fb8fad6",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent canvas checked",
+      "native_review": "passed",
+      "notes": "Checked original face direction, open/half/closed eyes, mouth, lowered/clasped hands, coherent neck and two complete ahoge, floral soft blouse.",
+      "reading": "artifacts/may10/native-art/group-6/chapter27.nagisa.18138920.png",
+      "hidden_dialogue": "artifacts/may10/native-art/group-6/chapter27.nagisa.18138920-art.png"
+    }
+  ],
+  "direction": {
+    "gym_tone": "Original character tone10 maps to original TCC40 through distinct shader index42; cloud lookups remain unchanged. Save/restore and returning to bakery-sunset tone6, then indoor basic tone0 are checked.",
+    "choices": "Both menus and every authored option have executable witnesses. Live menu snapshots restore; Kotomi stop branch reuses the existing ten-message bad epilogue.",
+    "save_compatibility": "Four May9-build boundaries continue into their own May10 route. Earlier May8-build Nagisa skip also continues directly to May10. Fuko skip and Tomoyo short ending stay finished."
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "path": "target/debug/clannad-remake",
+    "native_executable": "artifacts/may10/bin/clannad-remake (temporary hard link, removed after verification)",
+    "sha256": "f78ef2bca10385d6c3605fcd46cc6f8d53e08df4841fda2f6b7f407802d702ae",
+    "bytes": 3511934152,
+    "log": "artifacts/may10/dev-build.log",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "mtime_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "storage": {
+    "new_canonical_pngs": 21,
+    "page_image_copies": 0,
+    "raw_pngs_preserved": true,
+    "generated_locations": "Symlinks to canonical project files, no extra PNG copies.",
+    "unrelated_changes": "Concurrent settings, bindings, FPS/render/audio and art trial changes stay outside this chapter commit."
+  },
+  "limitations": [
+    "Artwork integration does not substitute for the user art acceptance.",
+    "Existing route-clear/light state remains in v5 saves; independent global unlock and Steam achievements remain outside scope.",
+    "Windows/macOS runtime validation remains deferred."
+  ]
+}

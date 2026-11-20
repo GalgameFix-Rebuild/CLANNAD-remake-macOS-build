@@ -1,0 +1,26 @@
+{
+  "previous_date": "0509",
+  "previous_git_commit": "db4cce586534657b00f3c82d9cd0ade860248d1d",
+  "previous_fingerprint": "e29bd1f1f7331744",
+  "previous_events": 138601,
+  "previous_messages": 69110,
+  "previous_score": "assets/direction/opening-may09-complete-v5.json",
+  "previous_story": "assets/story/opening-may09-complete-v5.json",
+  "dates": [
+    "0510"
+  ],
+  "source_files": [
+    "seen2510.ss",
+    "seen3510.ss",
+    "seen4510.ss",
+    "seen6510.ss"
+  ],
+  "previous_art_count": 972,
+  "previous_art_canonical_sha256": "262c140d19943ce542985674c450a834cb96766a0c0b63b4d2104c8ea6250be8",
+  "previous_scene_anchors": 1659,
+  "previous_scene_anchors_canonical_sha256": "4b4711e48104326c51709579313317c52833ea7f96010ac81a7d1c052a3c6573",
+  "scope_notes": [
+    "Four complete May10 scripts; Fuko skips from May8 to May11. Existing Kotomi shared bad ending is reused without extending its scope.",
+    "Pre-existing keyboard/settings/audio/render work remains separate."
+  ]
+}

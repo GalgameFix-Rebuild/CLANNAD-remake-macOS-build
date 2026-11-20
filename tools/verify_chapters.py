@@ -16,7 +16,7 @@ from capture_opening import own_window
 
 BASE=Path(__file__).resolve().parents[1]
 OUT=BASE/'artifacts/april16-18/native'
-GROUP_ORDER=[*range(5), *range(7,28), 5, 6]
+GROUP_ORDER=[*range(5), *range(7,29), 5, 6]
 REVIEW_Y_OFFSET=max(0,(len(GROUP_ORDER)+10)//11-2)*44
 
 def read_runtime(path):
@@ -38,14 +38,17 @@ def main():
                         help='Load an old boundary save, wait for NODE, and roll back to the saved line.')
     parser.add_argument('--skip-smoke',action='store_true',help='Omit the separate opening smoke test for an incremental review.')
     parser.add_argument('--release',action='store_true',help='Check the release executable explicitly.')
+    parser.add_argument('--executable',type=Path,help='Check a pinned development executable during concurrent local builds.')
     parser.add_argument('--capture-delay',type=float,default=.35,help='Seconds to let the native frame settle before capture.')
     args=parser.parse_args()
+    if args.executable and args.release:parser.error('--executable and --release cannot be combined')
+    if args.executable and not args.executable.is_file():parser.error('Missing pinned executable')
     if args.max_per_group is not None and args.max_per_group<1:parser.error('--max-per-group must be positive')
     if args.start_at<0:parser.error('--start-at must not be negative')
     if not 0<=args.capture_delay<=10:parser.error('--capture-delay must be between 0 and 10')
     OUT=args.out.resolve()
     OUT.mkdir(parents=True,exist_ok=True)
-    launch=[str(BASE/'launch.sh')]
+    launch=[str(args.executable.resolve())] if args.executable else [str(BASE/'launch.sh')]
     if args.release:launch.append('--release')
     launch.append('--x11')
     # Hold a process lock before Xvfb starts, so parallel focused runs
@@ -243,18 +246,19 @@ def main():
                         'chapter22.kotomi.03074570':('chapter22.kotomi.03075190','chapter22.kotomi.03074620'),
                         'chapter23.tomoyo.05062140':('chapter23.tomoyo.05063240','chapter23.tomoyo.05062190'),
                         'chapter25.kotomi.03087270':('chapter25.kotomi.03087580','chapter25.kotomi.03087330'),
+                        'chapter27.kotomi.03098800':('chapter27.kotomi.03099040','chapter27.kotomi.03098850'),
                         'chapter24.ryou.02081740':('chapter24.ryou.02081860','chapter24.ryou.02081790'),
                     }.get(entry['node_id'])
                     if choice_targets and not entry.get('calendar'):
                         click();wait_for_choice(2)
-                        if group in [16, 17, 18, 19, 20, 22, 23, 24, 25, 26]:
+                        if group in [16, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 28]:
                             capture(f'group-{group}/choice')
                         key(0xffc2) # F5, explicit save at choice.
                         click(600,502);wait_for_node(choice_targets[0])
                         key(0xffc6) # F9, exact choice restored.
                         assert 'choice_count=2' in click(button=8)
                         click(600,454);wait_for_node(choice_targets[1])
-                        if group in [16, 17, 18, 19, 20, 22, 23, 24, 25, 26]:
+                        if group in [16, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 28]:
                             key(0xffc2) # Save a branch together with its rollback history.
                             key(0xff08) # Backspace returns to the line before the choice.
                             assert f'->"{entry["node_id"]}"' in click(button=8)

@@ -1,4 +1,4 @@
-"""Export the completed April 14–May 9 scope, including called events.
+"""Export the completed April 14–May 10 scope, including called events.
 
 This is a bounded source compiler, not an arbitrary Siglus VM. Every executed
 statement is classified, and every authored branch is explored before export.
@@ -377,7 +377,7 @@ class Compiler:
                       reason='Date resource name is resolved by the following calendar call.')
         elif text=='@カレンダー':
             ident=self.calendar_date[-4:]
-            day=parse_id(ident);assert day in range(14,40),ident
+            day=parse_id(ident);assert day in range(14,41),ident
             illustration=day-14 if day<=21 else (day-15)%7+1
             self.emit('calendar_start',scene,line,id=ident,illustration=f'SCLAP{illustration:02d}',
                       label=date_label(day)+'（周'+['一','二','三','四','五','六','日'][(day-14)%7]+'）',
@@ -399,8 +399,8 @@ class Compiler:
             self.emit('unsupported',scene,line,classification='nonvisual_metadata',command=text,
                       reason='Filter parameters [75,30,20,255,8,64,0] bound to the next background scene.',
                       macro_source=dict(file='_CL_forCLANNAD.inc',line=96))
-        elif text in ['@キャラ色＿夕＿明','@キャラ色＿夕＿暗','@キャラ色＿基本','@キャラ色＿夕＿暗２','@キャラ色＿夕＿パン屋内','@キャラ色＿夜','@キャラ色＿曇＿明','@キャラ色＿曇＿暗']:
-            self.character_tone={'@キャラ色＿基本':0,'@キャラ色＿曇＿明':1,'@キャラ色＿曇＿暗':2,'@キャラ色＿夕＿明':3,'@キャラ色＿夕＿暗':4,'@キャラ色＿夕＿暗２':5,'@キャラ色＿夕＿パン屋内':6,'@キャラ色＿夜':9}[text]
+        elif text in ['@キャラ色＿夕＿明','@キャラ色＿夕＿暗','@キャラ色＿基本','@キャラ色＿夕＿暗２','@キャラ色＿夕＿パン屋内','@キャラ色＿夜','@キャラ色＿曇＿明','@キャラ色＿曇＿暗','@キャラ色＿体育館カーテン']:
+            self.character_tone={'@キャラ色＿基本':0,'@キャラ色＿曇＿明':1,'@キャラ色＿曇＿暗':2,'@キャラ色＿夕＿明':3,'@キャラ色＿夕＿暗':4,'@キャラ色＿夕＿暗２':5,'@キャラ色＿夕＿パン屋内':6,'@キャラ色＿夜':9,'@キャラ色＿体育館カーテン':10}[text]
             self.emit('assign',scene,line,variable='@キャラ色',value=dict(literal=self.character_tone))
         elif text in ['@春原連行＿準備','@春原連行＿小揺れ','@春原連行＿引きずり']:
             motion={'@春原連行＿準備':'reset','@春原連行＿小揺れ':'sway','@春原連行＿引きずり':'drag'}[text]
@@ -560,7 +560,7 @@ class Compiler:
 
 
 def main():
-    from may09 import build_chapter
+    from may10 import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}
@@ -636,7 +636,8 @@ def main():
                       (36,'chapter23.fuko.04079910'),
                       (37,'chapter24.fuko.04081670'),
                       (38,'chapter25.fuko.04083930'),
-                      (39,'chapter26.tomoyo.05066640')]:
+                      (39,'chapter26.tomoyo.05066640'),
+                      (40,'chapter27.tomoyo.05068760')]:
         group=day-14 if day<=18 else day-12
         entries.append(dict(group=group,label=date_label(day)+' · 日期标题',detail='完整日期过场，然后继续当天剧情',node_id=first,calendar=date_id(day)))
         selected=set()
