@@ -16,7 +16,7 @@ from capture_opening import own_window
 
 BASE=Path(__file__).resolve().parents[1]
 OUT=BASE/'artifacts/april16-18/native'
-GROUP_ORDER=[*range(5), *range(7,27), 5, 6]
+GROUP_ORDER=[*range(5), *range(7,28), 5, 6]
 REVIEW_Y_OFFSET=max(0,(len(GROUP_ORDER)+10)//11-2)*44
 
 def read_runtime(path):
@@ -339,6 +339,8 @@ def main():
                 assert f'view={view}->{view}' in result,result
                 resource=saved['direction']['state']['resource']
                 assert f'resource={resource} ' in result,result
+                if fixture.stem=='ryou-delayed-expression':
+                    assert 'resource=CGKY20 ' in result,result
                 if fixture.stem=='ring-playing':
                     assert any('id=RING ' in line and 'state=playing' in line for line in result.splitlines()),result
                 if fixture.stem=='ring-stopped':

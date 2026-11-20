@@ -113,3 +113,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 2026-11-20：`may04-06/` 接入70张透明人物差分、17张完整FG画面和6张背景。`build.rs` 将该目录纳入正式读取；同一资源跨章节继续复用旧路径。`FGFU10` 仅为原作无人物的特殊荒原背景，琴美本轮32张为便服立绘，未额外生成旧章节CG。
 
 - [5月8日验证记录](may08-verification.json)：第二十五章、新增12张PNG、512段配音、电话铃与敲门声保存时钟、短结局和七份旧边界存档。完整提示词见 [may08/provenance.json](may08/provenance.json)。
+
+- [5月9日验证记录](may09-verification.json)：第二十六章沿用77项已有美术，没有新增PNG或页面图片副本；实际路径和哈希见 [may09-reuse.json](may09-reuse.json)。

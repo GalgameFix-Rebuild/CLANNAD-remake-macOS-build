@@ -1,0 +1,471 @@
+{
+  "chapter": "第二十六章 · 5月9日",
+  "newly_generated_images": 0,
+  "copied_review_images": 0,
+  "resource_items": 77,
+  "reused_resources": [
+    {
+      "resource": "FGKY01B",
+      "kind": "cg",
+      "output": "assets/art/april16-18/FGKY01B.png",
+      "sha256": "edf9f0ffb1317be237211fb08b2c81f42872444711bcee7f2133affa9efcccea"
+    },
+    {
+      "resource": "BG009",
+      "kind": "background",
+      "output": "assets/art/april16-18/BG009.png",
+      "sha256": "fec6d611796533f18ce7e848653d5d10f6d4f005f80693f5312175e6845b2d92"
+    },
+    {
+      "resource": "BG015",
+      "kind": "background",
+      "output": "assets/art/april19-21/BG015.png",
+      "sha256": "7c7f4677005ecd1a31812c0c343f85b2296770837168479cc6e02b99b99fc098"
+    },
+    {
+      "resource": "BG017",
+      "kind": "background",
+      "output": "assets/art/april16-18/BG017.png",
+      "sha256": "4d632ada7561813ffe8d3169828e9f14ea226a63ce4973d5d4a7e651962d20c7"
+    },
+    {
+      "resource": "BG018",
+      "kind": "background",
+      "output": "assets/art/chapter-two/BG018.png",
+      "sha256": "425deca98f11310462aab952b0ce9a1d5071aa39a9e25f39b99f1d8dfc630924"
+    },
+    {
+      "resource": "BG020",
+      "kind": "background",
+      "output": "assets/art/chapter-two/BG020.png",
+      "sha256": "42f1c81433dadaea183a78ee688d0ffb3a490a010a3df431eff437d6cca56755"
+    },
+    {
+      "resource": "BG021A",
+      "kind": "background",
+      "output": "assets/art/chapter-one/BG021A.png",
+      "sha256": "ceaf2bc7678876dad0eac51e1bdede234451e60c0eec045150e7b97e6b1d5045"
+    },
+    {
+      "resource": "BG021B",
+      "kind": "background",
+      "output": "assets/art/chapter-two/BG021B.png",
+      "sha256": "03c203eb937709c87584e1d5ba81bb4d59a5ee754442f1333034333f200456cd"
+    },
+    {
+      "resource": "BG021D",
+      "kind": "background",
+      "output": "assets/art/april26/BG021D.png",
+      "sha256": "1406f47d6742cf85c7bd00b5968a026d80f161e67f515fea61cd619b7c598567"
+    },
+    {
+      "resource": "BG021E",
+      "kind": "background",
+      "output": "assets/art/chapter-two/BG021E.png",
+      "sha256": "20fdfc2f9d81228b5c33ebd2bf771ec1e1b01a6c7efa9f499ff2955c12dd41e8"
+    },
+    {
+      "resource": "BG021H",
+      "kind": "background",
+      "output": "assets/art/chapter-one/BG021H.png",
+      "sha256": "05630d7737e40528e6b2069e6b5ca8545113aa1ed46a64e0ef2a64b33293ca07"
+    },
+    {
+      "resource": "BG022",
+      "kind": "background",
+      "output": "assets/art/april16-18/BG022.png",
+      "sha256": "d55487655f1d36f7ea1013ecb64122a04fc416e85a14e74266a4cabecf6a71e8"
+    },
+    {
+      "resource": "BG022Y",
+      "kind": "background",
+      "output": "assets/art/april16-18/BG022Y.png",
+      "sha256": "a74ead7b293cd9fec6f16468dc50218ea12ce24f92c05de6d3ff5f014495d57b"
+    },
+    {
+      "resource": "BG027",
+      "kind": "background",
+      "output": "assets/art/chapter-two/BG027.png",
+      "sha256": "6c2f2aed8cedc503f26bce995d63d6d559ec20799b1035f68f7a41ecf9e6d130"
+    },
+    {
+      "resource": "BG033",
+      "kind": "background",
+      "output": "assets/art/opening-v3/gate.png",
+      "sha256": "62307f1079c0c059ee7405927d459f04425f33382b66c53da303dfa5a9cf1002"
+    },
+    {
+      "resource": "BG033Y",
+      "kind": "background",
+      "output": "assets/art/chapter-one/BG033Y.png",
+      "sha256": "388ef506ef648b9117734dc97023178bf909ad4368797c799ae75e2a18d47fd7"
+    },
+    {
+      "resource": "BG050Y",
+      "kind": "background",
+      "output": "assets/art/may08/BG050Y.png",
+      "sha256": "fc66caef552205617aea3d88b4c3ea00b774643ed21e4c9c89e5bd0c12bec937"
+    },
+    {
+      "resource": "BG051A",
+      "kind": "background",
+      "output": "assets/art/may08/BG051A.png",
+      "sha256": "92179b35ba7c9f6a596b550b4913e4c658386fcbfb2dfd410e0eb087c2a33fcc"
+    },
+    {
+      "resource": "BG057E",
+      "kind": "background",
+      "output": "assets/art/april23-25/BG057E.png",
+      "sha256": "457b3d660301f76647e210960dd39cde95e2f7391853bc8444045de4526893d0"
+    },
+    {
+      "resource": "BG080",
+      "kind": "background",
+      "output": "assets/art/april16-18/BG080.png",
+      "sha256": "1b39e9a131caa753383069752e997b8bae1a10f9bfbe556bfa6184e666a6551c"
+    },
+    {
+      "resource": "CGKY11A",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGKY11A.png",
+      "sha256": "cc12a63e5f7c64ef4df4189f8257e5522e312a659c478c60757a759bee2e8855"
+    },
+    {
+      "resource": "CGKY12A",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGKY12A.png",
+      "sha256": "2f416f6027975a58ee6e43771407adab68fa3d482e04dc1dc5da9afa1ff0814b"
+    },
+    {
+      "resource": "CGKY15",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGKY15.png",
+      "sha256": "6e977b5da64e7f5b67a85a7c238d889d23f7b0833f40d863932bbf4e90a0686d"
+    },
+    {
+      "resource": "CGKY16",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGKY16.png",
+      "sha256": "a0896cb51763f09ea876eec5795640f30a707b2f440ba05d3a598b385f7cab67"
+    },
+    {
+      "resource": "CGKY16A",
+      "kind": "sprite",
+      "output": "assets/art/april23-25/CGKY16A.png",
+      "sha256": "a44f77f4e0d2f33613e289ceff3872e9fcff05bed866c425e492837c55406ece"
+    },
+    {
+      "resource": "CGKY17A",
+      "kind": "sprite",
+      "output": "assets/art/april22/CGKY17A.png",
+      "sha256": "530be229d4fc4a89bef4a501a614b48b9e2342583e77c864dbe942dfd3daa0a0"
+    },
+    {
+      "resource": "CGKY18A",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGKY18A.png",
+      "sha256": "1b8d18a5c669f560426a1a2a6feb960c38f477191a6f7a1ba258eaca2486c9f8"
+    },
+    {
+      "resource": "CGKY19A",
+      "kind": "sprite",
+      "output": "assets/art/april23-25/CGKY19A.png",
+      "sha256": "77e73dbebbe8815a7e4d3ceebcfd60c239f5bb5e63a9c9e2a22e907143ec3f66"
+    },
+    {
+      "resource": "CGKY20",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGKY20.png",
+      "sha256": "79a84c097fc1245be43a77d4a9084a5f23858a4ee039ab22c901c4b8b9a60222"
+    },
+    {
+      "resource": "CGKY21A",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGKY21A.png",
+      "sha256": "5da1fa3b211d23963d71647ba99a635a68f6e63a5a2826264039643a5a7d7d7e"
+    },
+    {
+      "resource": "CGKY22",
+      "kind": "sprite",
+      "output": "assets/art/april23-25/CGKY22.png",
+      "sha256": "3d97dd59b30cf4fb3b07092c87cfebdc13e706e09a59c4f9a24047d8c5018488"
+    },
+    {
+      "resource": "CGKY22A",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGKY22A.png",
+      "sha256": "3b9691dd9df445d08edec9fe1d738617a4c9358f111b1b175cfe45ae8088b660"
+    },
+    {
+      "resource": "CGKY23",
+      "kind": "sprite",
+      "output": "assets/art/april19-21/CGKY23.png",
+      "sha256": "53d028ce7039882386259c29a37b92ade12b030a7240111e06e501648e5eecc4"
+    },
+    {
+      "resource": "CGKY23A",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGKY23A.png",
+      "sha256": "4fc038aff7cab50a7b14639879796aeaa078e65ba86ef1d353200ddf8c7246ca"
+    },
+    {
+      "resource": "CGNG10Z",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGNG10Z.png",
+      "sha256": "fd503d3d04fd2f6362c491571a925b23e1297041f507871ab41c8bffbe2ccbb5"
+    },
+    {
+      "resource": "CGNG12Z",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGNG12Z.png",
+      "sha256": "1f47a4c2a8f8cb0d013b90da1720e1e2219962ab3b280aa88859bee0d25f927c"
+    },
+    {
+      "resource": "CGNG13",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGNG13.png",
+      "sha256": "7ca1e50fc3da7e80ce0ce872e429c12758b50616a8553bb6c0b1c2f5c0e348c8"
+    },
+    {
+      "resource": "CGNG16",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGNG16.png",
+      "sha256": "1136ba4225f840432ad5accfc39e4758a7fc1c8c8136eff435467a580c236714"
+    },
+    {
+      "resource": "CGNG16Z",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGNG16Z.png",
+      "sha256": "3adf0ccec6b60ab14c53e33a1b614be6383b975f8b8b6235082f38c100f91844"
+    },
+    {
+      "resource": "CGNG17",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGNG17.png",
+      "sha256": "9b1f14c98c5bd512bed13eea595c2235c570b7d2efde4f2124ea52cbf6b1f066"
+    },
+    {
+      "resource": "CGNG18Z",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGNG18Z.png",
+      "sha256": "c60a6eec7ef5ee09e7bdd16516acd5dea92e4a1e8cd768be25ae37b8e2062882"
+    },
+    {
+      "resource": "CGNG30",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGNG30.png",
+      "sha256": "375ee95816b90dfdc3839b9cf2ac89c2a307df44311ec29e68de6b33251750aa"
+    },
+    {
+      "resource": "CGNG31",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGNG31.png",
+      "sha256": "fd01df72ce2b9e1eb5b71cd3f840fd9e30072b3ee97877090b16ed09b6d888b9"
+    },
+    {
+      "resource": "CGNG32",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGNG32.png",
+      "sha256": "90c74b465e16275cb52dad4d60385ad1da164f281f586e34025066791d756b8f"
+    },
+    {
+      "resource": "CGRY11",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGRY11.png",
+      "sha256": "ed44d0982755c7e98f3def159a0862a45fdadf9efbad67573cd3881be524786c"
+    },
+    {
+      "resource": "CGRY12",
+      "kind": "sprite",
+      "output": "assets/art/april23-25/CGRY12.png",
+      "sha256": "90d2244344c927b88a0a94e64840ce2c352ba9b7aa2aea20be7ef8bf47810370"
+    },
+    {
+      "resource": "CGRY15",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGRY15.png",
+      "sha256": "c1c36e81986fecc49e3418349eea4011a8159194d5906c298b3bb4a60ce45adf"
+    },
+    {
+      "resource": "CGRY19",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGRY19.png",
+      "sha256": "0084824aa1bebca07e7487fcef2fb590c1009a77102e974d39b720c77e68caac"
+    },
+    {
+      "resource": "CGRY21",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGRY21.png",
+      "sha256": "9d9c7e870c66beba0ddf86a18e0fc98785be850128ea1263a5cee3dcf17f41ce"
+    },
+    {
+      "resource": "CGRY21A",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGRY21A.png",
+      "sha256": "7b393a9eba99613393412d828e63624864819872bf72608d67652c0e2824ade1"
+    },
+    {
+      "resource": "CGRY22",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGRY22.png",
+      "sha256": "cf110cfeb19b09f9c2799233c9796409224173403d498a93a9e19bc1b98f8da1"
+    },
+    {
+      "resource": "CGSH10",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGSH10.png",
+      "sha256": "7051d435ae904a79f3610c2eac9116ff0230a933b3849a7e86cdea217827b282"
+    },
+    {
+      "resource": "CGSH11",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGSH11.png",
+      "sha256": "a1a534590863a6cd6928efb1532864a95552a6087664c422405c43b03c74fbbf"
+    },
+    {
+      "resource": "CGSH12",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGSH12.png",
+      "sha256": "1b3b6beb783db589541689e33bce8b5bcdd2e0bf8766ad934a6069d775b129d9"
+    },
+    {
+      "resource": "CGSH13",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGSH13.png",
+      "sha256": "77f635936f6366c664ac25da8da7c7046f8c498040ef94988eabfa22985f68a8"
+    },
+    {
+      "resource": "CGSH15",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGSH15.png",
+      "sha256": "1a0a22bd2aadc5696b5d9538f6f33f253f182ea7bb360acf579385182782527d"
+    },
+    {
+      "resource": "CGSH16",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGSH16.png",
+      "sha256": "1818396b389b0cd3fdbe2fc490db891b6eeaf9c1c97bb60340f13ea7a1dc0b87"
+    },
+    {
+      "resource": "CGSH17",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGSH17.png",
+      "sha256": "e5962ef6b38d4fb41330e797c04bf78928d976e5a4a5da49359915a326d4e67d"
+    },
+    {
+      "resource": "CGSH18",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGSH18.png",
+      "sha256": "712058c72bd8a23a2fb0218258ab5a2ad97a58ad36a35b53c87b1ed29e8c39fd"
+    },
+    {
+      "resource": "CGSH19",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGSH19.png",
+      "sha256": "02724253a83894c51e0da5f42c622b2f9debdd506f54fa93220d0b047cdbb746"
+    },
+    {
+      "resource": "CGSH20",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGSH20.png",
+      "sha256": "9114569e668bed3e6c2b395289522947317b4ad266e8e8357c9be8e0111a6949"
+    },
+    {
+      "resource": "CGSH23",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGSH23.png",
+      "sha256": "c7cf54c73420a654b4ced5db9d6e88594ab8da37183fdca6c9c8df6e0a3edb4b"
+    },
+    {
+      "resource": "CGSH24",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGSH24.png",
+      "sha256": "cb3d467883a119566bdfb06f03f6c9b7017e61f201c415b57965e14aa85620b9"
+    },
+    {
+      "resource": "CGSH25",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGSH25.png",
+      "sha256": "1b95d70ed9ebe54f764846a8bc4bd79ef5d493133cdb2be8abb04962d7e7c244"
+    },
+    {
+      "resource": "CGSH26",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGSH26.png",
+      "sha256": "47ad36611b569dab8e2ff2b164bcfc27136bb26179c66d65c718a24520991c2d"
+    },
+    {
+      "resource": "CGSH27",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGSH27.png",
+      "sha256": "a145f219ecc12eb291d2539235b8426edc6200cad660ad4934c3f9e850acd846"
+    },
+    {
+      "resource": "CGTM10",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGTM10.png",
+      "sha256": "936bf5a0f8d92b8a90f08da0a4cbab7f7f1ee2db65e34d0ca170fb42045bf891"
+    },
+    {
+      "resource": "CGTM13",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGTM13.png",
+      "sha256": "5b8b74f4715667525228f43b2b32664aa510139455413ff8fee2a506b871b69a"
+    },
+    {
+      "resource": "CGTM15",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGTM15.png",
+      "sha256": "de8ecc79fcd036cc59f3bfd3b2d12d7dd9bada198bfad96ecb714c3b9852fa56"
+    },
+    {
+      "resource": "CGTM16",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGTM16.png",
+      "sha256": "91491c192e8790b153c081711368483ecebb40bcbca5a034577ec8d18b72300e"
+    },
+    {
+      "resource": "CGTM18",
+      "kind": "sprite",
+      "output": "assets/art/chapter-two/CGTM18.png",
+      "sha256": "505a57a3d88c1beec371c5a6c25e4472c7805d8a6b0df9ca6730e75ee64a34da"
+    },
+    {
+      "resource": "CGTM19",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGTM19.png",
+      "sha256": "d0dc884765660dae035cd05c498d5bcb4460ecedf66caf8a9cd2babef433bcfd"
+    },
+    {
+      "resource": "CGTM20",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGTM20.png",
+      "sha256": "35b2816e68ff8df9c9c96b83ba0ecd523a9f35ca28efc4acd561015dc43efdc5"
+    },
+    {
+      "resource": "CGTM22",
+      "kind": "sprite",
+      "output": "assets/art/april19-21/CGTM22.png",
+      "sha256": "4be23d61c525fed2140f03704a57394a8cc531c84406905ba64958c3d69172fb"
+    },
+    {
+      "resource": "CGTM30H",
+      "kind": "sprite",
+      "output": "assets/art/april23-25/CGTM30H.png",
+      "sha256": "054a8a01548312a6ac7dee581c5cf05d04aa1c3bfd5565c36df0aca88465ca02"
+    },
+    {
+      "resource": "CGTM31H",
+      "kind": "sprite",
+      "output": "assets/art/april16-18/CGTM31H.png",
+      "sha256": "74c259fe487ad5e6b311b4bfdfbd2693b49649f97f6e8128ec2cdadbefd1e88f"
+    },
+    {
+      "resource": "SCLAP04",
+      "kind": "calendar",
+      "output": "assets/art/april16-18/SCLAP04.png",
+      "sha256": "9b54f9364e9e1da6622ada05dcbc0ea5bcd2a26e1cdf291015b982d4b8fc2f09"
+    }
+  ],
+  "scope": "Only actual May-9 bindings. Existing canonical PNGs and previous art verification records reused."
+}

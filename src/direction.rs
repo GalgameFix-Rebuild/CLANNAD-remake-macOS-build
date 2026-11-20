@@ -16,7 +16,7 @@ const SCENE_RESOURCES: &[&str] = &[
     "SIRO", "KURO", "AKA", "BG300", "BG031", "BG033", "FGNG01A", "FGNG01B", "FGNG01C", "FGNG01D",
     "FGNG01E", "BG011",
 ];
-const CHAPTER_NUMERALS: [&str; 25] = [
+const CHAPTER_NUMERALS: [&str; 26] = [
     "一",
     "二",
     "三",
@@ -42,6 +42,7 @@ const CHAPTER_NUMERALS: [&str; 25] = [
     "二十三",
     "二十四",
     "二十五",
+    "二十六",
 ];
 
 fn calendar_day(id: &str) -> Option<usize> {
@@ -3023,6 +3024,8 @@ mod tests_may04_06;
 mod tests_may07;
 #[cfg(test)]
 mod tests_may08;
+#[cfg(test)]
+mod tests_may09;
 
 #[cfg(test)]
 fn test_fixture(name: &str) -> String {

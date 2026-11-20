@@ -1,0 +1,157 @@
+{
+  "date": "2026-11-20",
+  "chapter": "第二十六章 · 5月9日",
+  "status": "completed",
+  "fingerprint": "e29bd1f1f7331744",
+  "verification_scope": "Only May 9 additions, 212 new original voices, parallel text, collision/portrait clocks, date/navigation, three continuing old saves and three old boundaries which must remain finished. Existing artwork/old audio use prior records.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "new_artwork": false,
+  "source_scope": {
+    "previous_date": "0508",
+    "previous_git_commit": "c214782ad91dbb2ad3700d1cf4eab8ba4f468254",
+    "previous_fingerprint": "5f3141aedf064086",
+    "previous_events": 137411,
+    "previous_messages": 68463,
+    "previous_score": "assets/direction/opening-may08-complete-v5.json",
+    "previous_story": "assets/story/opening-may08-complete-v5.json",
+    "dates": [
+      "0509"
+    ],
+    "source_files": [
+      "seen2509.ss",
+      "seen3509.ss",
+      "seen4509.ss"
+    ],
+    "previous_art_count": 972,
+    "previous_art_canonical_sha256": "262c140d19943ce542985674c450a834cb96766a0c0b63b4d2104c8ea6250be8",
+    "previous_scene_anchors": 1623,
+    "previous_scene_anchors_canonical_sha256": "5e246bba803c95ad93025fff09bdcb34b655348c9122633ff8d4816caa9ee70d",
+    "scope_notes": [
+      "May 9 has only Tomoyo/Ryou/Kotomi scripts; Fuko skips to May 11 and Nagisa to May 10 as authored.",
+      "May 8 Tomoyo conditional short ending stays closed. All existing artwork is reused; no new PNGs planned.",
+      "Pre-existing art-preview, toolbar and settings-audio edits remain independent."
+    ]
+  },
+  "totals": {
+    "messages": 69110,
+    "events": 138601,
+    "original_voices": 29727,
+    "art": 972,
+    "checkpoints": 3215,
+    "timeline_anchors": 1659,
+    "timeline_kinds": {
+      "scene": 2782,
+      "choice": 267
+    },
+    "timeline_links": 3890
+  },
+  "incremental": {
+    "messages": 647,
+    "source_text_fragments": 648,
+    "parallel_message_groups": 1,
+    "events": 1190,
+    "choices": 0,
+    "new_voices": 212,
+    "new_music": 0,
+    "new_sound_effects": 0,
+    "new_pngs": 0,
+    "reused_art_resources": 77,
+    "new_timeline_anchors": 36,
+    "new_day_checkpoints": 37,
+    "calendars": 3
+  },
+  "tests": {
+    "python": {
+      "count": 6,
+      "result": "passed",
+      "log": "artifacts/may09/python-tests.log"
+    },
+    "rust": {
+      "library": 3,
+      "ui": 1,
+      "result": "passed",
+      "log": "artifacts/may09/rust-tests.log"
+    },
+    "timeline": {
+      "result": "passed",
+      "log": "artifacts/may09/timeline-check.log"
+    },
+    "new_audio": {
+      "result": "passed",
+      "record": "artifacts/may09/new-audio-verification.json"
+    },
+    "review_browser": {
+      "result": "passed",
+      "record": "artifacts/may09/review-browser/results.json",
+      "copied_pngs": 0
+    }
+  },
+  "native": {
+    "native-day": {
+      "count": 37,
+      "evidence": "artifacts/may09/native-day/checkpoints.json",
+      "log": "artifacts/may09/native-day.log"
+    },
+    "native-saves": {
+      "count": 9,
+      "evidence": "artifacts/may09/native-saves/checkpoints.json",
+      "log": "artifacts/may09/native-saves.log"
+    }
+  },
+  "manual_native_review": {
+    "status": "passed",
+    "full_views": [
+      "native-saves/saved-scenes/ryou-parallel-dialogue.png",
+      "native-saves/saved-scenes/ryou-delayed-expression-art.png",
+      "review-browser/chapter-0509.png",
+      "native-day/continue-group-27.png"
+    ],
+    "viewed_contact_sheets": [
+      "native-review/native-saves-0.jpg",
+      "native-review/native-day-0.jpg",
+      "native-review/native-day-1.jpg"
+    ],
+    "notes": [
+      "No new artwork. Reused raw-image approval and lighting records; inspect only May-9 bindings and framing.",
+      "Viewed three old continuations, three preserved closed boundaries and three live saves. Parallel speaker/text appear together; delayed expression restores to actual CGKY20. Source-white collision and old May8 ending dates remain intentional.",
+      "Viewed all 37 daily frames. Friday May9 calendar and third-row chapter navigation fit; source-black/white and sunset-memory cuts keep the authored context.",
+      "The existing scooter CG is bound to the actual May9 scene with its unchanged canonical path. All 77 chapter images are references, not new copies.",
+      "Local comparison page was re-captured after image decode/presentation settled; original/current images both display correctly."
+    ],
+    "native_checks": 46
+  },
+  "resource_reuse_record": "assets/art/may09-reuse.json",
+  "direction": {
+    "parallel": "Two authored parts 02088290/02088300 form one display node, with both source speakers, official Chinese/Japanese and the original Kyou voice retained.",
+    "collision": "Original size40 is stored as logical33.75 and shake7; the next line returns to default27. A live snapshot preserves quake clock.",
+    "delayed_portrait": "Source BUP_TIME 1010ms is 710ms delay + 300ms transition. Save/restore before the change and the final 1ms completion boundary are tested. Native restored frame binds CGKY20.",
+    "save_compatibility": "Three May-8 normal route endpoints continue separately into May9. Fuko May11 boundary, Nagisa May10 boundary and Tomoyo May8 short ending stay finished with old state/clock preserved."
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "path": "target/debug/clannad-remake",
+    "sha256": "c0b9acf6f428e6efdb45468240229f5dcf8feeceb05989cffc002fa88d546a01",
+    "bytes": 3456195072,
+    "log": "artifacts/may09/dev-build.log",
+    "native_binary_unchanged_since_launch": true,
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "mtime_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "storage": {
+    "new_canonical_pngs": 0,
+    "page_image_copies": 0,
+    "all_77_resources": "Existing canonical source paths, unchanged manifest and previous art evidence reused.",
+    "unrelated_changes": "Independent UI/settings/audio/main source work from another session remains outside this chapter commit."
+  },
+  "limitations": [
+    "Prior artwork acceptance state is unchanged; no new artwork was generated.",
+    "Existing route-clear/light state remains in v5 saves; independent global unlock and Steam achievements remain outside scope.",
+    "Windows/macOS runtime validation remains deferred."
+  ]
+}
