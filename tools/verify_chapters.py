@@ -16,7 +16,7 @@ from capture_opening import own_window
 
 BASE=Path(__file__).resolve().parents[1]
 OUT=BASE/'artifacts/april16-18/native'
-GROUP_ORDER=[*range(5), *range(7,29), 5, 6]
+GROUP_ORDER=[*range(5), *range(7,30), 5, 6]
 REVIEW_Y_OFFSET=max(0,(len(GROUP_ORDER)+10)//11-2)*44
 
 def read_runtime(path):
@@ -246,19 +246,25 @@ def main():
                         'chapter22.kotomi.03074570':('chapter22.kotomi.03075190','chapter22.kotomi.03074620'),
                         'chapter23.tomoyo.05062140':('chapter23.tomoyo.05063240','chapter23.tomoyo.05062190'),
                         'chapter25.kotomi.03087270':('chapter25.kotomi.03087580','chapter25.kotomi.03087330'),
+                        'chapter28.fuko.04084470':('chapter28.fuko.04085080','chapter28.fuko.04084520'),
+                        'chapter28.tomoyo.05072930':('chapter28.tomoyo.05074060','chapter28.tomoyo.05072980'),
+                        'chapter28.tomoyo.05075590':('chapter28.tomoyo.05076980','chapter28.tomoyo.05075640'),
+                        'chapter28.kotomi.03100970':('chapter28.kotomi.03101350','chapter28.kotomi.03101020'),
+                        'chapter28.nagisa.18140560':('chapter28.nagisa.18140710','chapter28.nagisa.18140610'),
+                        'chapter28.nagisa.18143520':('chapter28.nagisa.18143580','chapter28.nagisa.18143970'),
                         'chapter27.kotomi.03098800':('chapter27.kotomi.03099040','chapter27.kotomi.03098850'),
                         'chapter24.ryou.02081740':('chapter24.ryou.02081860','chapter24.ryou.02081790'),
                     }.get(entry['node_id'])
                     if choice_targets and not entry.get('calendar'):
                         click();wait_for_choice(2)
-                        if group in [16, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 28]:
+                        if group in [16, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 28, 29]:
                             capture(f'group-{group}/choice')
                         key(0xffc2) # F5, explicit save at choice.
                         click(600,502);wait_for_node(choice_targets[0])
                         key(0xffc6) # F9, exact choice restored.
                         assert 'choice_count=2' in click(button=8)
                         click(600,454);wait_for_node(choice_targets[1])
-                        if group in [16, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 28]:
+                        if group in [16, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 28, 29]:
                             key(0xffc2) # Save a branch together with its rollback history.
                             key(0xff08) # Backspace returns to the line before the choice.
                             assert f'->"{entry["node_id"]}"' in click(button=8)
@@ -351,6 +357,14 @@ def main():
                     assert not any('id=RING ' in line and 'state=playing' in line and float(re.search(r'volume=([0-9.]+)',line)[1])>0 for line in result.splitlines()),result
                 if fixture.stem=='knock-mid-fade':
                     assert 'KNOCK' in result,result
+                if fixture.stem=='may11-kotomi-continue-choice':
+                    assert 'choice_count=2' in result,result
+                    key(0xffc2)
+                    click(600,502);wait_for_node('chapter28.kotomi.03102760')
+                    capture('saved-scenes/may11-kotomi-continue-branch')
+                    key(0xffc6);assert 'choice_count=2' in click(button=8)
+                    click(600,454);wait_for_node('chapter28.kotomi.03102580')
+                    key(0xffc6);assert 'choice_count=2' in click(button=8)
                 if fixture.stem=='narration-after-kendo':
                     assert 'audio voice=none' in result,result
                 shot='saved-scenes/'+fixture.stem

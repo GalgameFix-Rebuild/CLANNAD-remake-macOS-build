@@ -19,7 +19,7 @@ def apply(flags,action):
 
 def expand(c,scene,line,text):
     names={'開始':'start','開始（春原のみ）':'start_solo','終了':'end','非表示':'hide',
-           '弱':'weak','中':'medium','特Ａ０':'special_a','特Ａ１':'special_a','特Ｂ０':'special_b_silent','特Ｂ１':'special_b',
+           '弱':'weak','中':'medium','特Ａ０':'special_a','特Ａ１':'special_a','特Ｂ０':'special_b_silent','特Ｂ１':'special_b','特Ｂ２':'special_b',
            'ヒット数クローズ（判定あり）':'close_counter','ヒット数オープン':'open_counter',
            'チェーン':'chain','春原接近':'approach','春原蹴返':'kickback','春原回避':'dodge','春原瞬消':'vanish',
            '高さ限界＋１':'raise_limit','キャラスライド開始':'slide_start',
@@ -39,12 +39,15 @@ def expand(c,scene,line,text):
             c.pending_voice=None
     resource=re.search(r'\((CG\w+)\)',text)
     c.emit('combo',scene,line,action=action,text=label,resource=resource[1].upper() if resource else None,
-           macro_source=dict(file='seen9071.ss',entry={'start':0,'start_solo':1,'end':2,'hide':3,
+           macro_source=dict(file='seen9071.ss',entry=19 if name=='特Ｂ２' else {'start':0,'start_solo':1,'end':2,'hide':3,
              'weak':12,'medium':13,'special_a':15,'special_b':18,'special_b_silent':17,'vanish':29,'open_counter':20,
              'close_counter':24,'chain':25,'approach':26,'kickback':27,'dodge':28,
              'slide_start':30,'slide_end':31,'slide_wait':32,'raise_limit':11}[action]))
     if action in ['weak','medium','special_a','special_b','special_b_silent']:
-        if action=='special_b':c.emit('voice','seen9071',599,clip_id='241801560',voice_id='241801560',actor_code=3)
+        if action=='special_b':
+            # Z19 is the bear variant of Z18: same original voiced grunt and
+            # Z17 impact, with the bear already present in the source scene.
+            c.emit('voice','seen9071',615 if name=='特Ｂ２' else 599,clip_id='241801560',voice_id='241801560',actor_code=3)
         c.emit('sound',scene,line,resource='DOGUSI',channel=0)
         c.emit('shake',scene,line,pattern=1)
         duration=150 if action=='weak' else 480

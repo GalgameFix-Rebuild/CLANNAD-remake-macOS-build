@@ -1,4 +1,4 @@
-"""Export the completed April 14–May 10 scope, including called events.
+"""Export the completed April 14–May 11 scope, including called events.
 
 This is a bounded source compiler, not an arbitrary Siglus VM. Every executed
 statement is classified, and every authored branch is explored before export.
@@ -80,6 +80,7 @@ def tokens(scene, first=1, last=100000):
         text = text.replace('＠', '@')
         text = re.sub(r'@fade\(', '@FADE(', text, flags=re.I)
         text = text.replace('@@IF(呼称＿渚→朋也)', 'IF(@呼称＿渚→朋也＿朋也くん==0)')
+        text = text.replace('@@IF(呼称＿早苗→朋也)', 'IF(@呼称＿早苗→朋也＿朋也さん==0)')
         if '@mes' not in text:text=text.split(';',1)[0]
         for token in re.findall(r'[{}]|[^{}]+', text):
             token = token.strip()
@@ -263,6 +264,11 @@ class Compiler:
         if re.fullmatch(r'(?:@BC00\([^)]*\))?(?:\s*@ゾリオン(?:水平|左上|右上|交差))+',text) and text.count('@')>1:
             for part in re.findall(r'@BC00\([^)]*\)|@ゾリオン(?:水平|左上|右上|交差)',text):self.statement(scene,line,part)
             return
+        # These authored prefixes execute before the message/CLEAR on the
+        # same source line. Do not let the text parser swallow their audio.
+        if m:=re.fullmatch(r'(@(?:PCMPLAY|MFADE)\([^)]*\))(.+)',text,re.I):
+            self.statement(scene,line,m[1]);self.statement(scene,line,m[2].strip())
+            return
         from chapter_commands import command
         if command(self,scene,line,text):
             self.coverage.append(dict(source=dict(file=scene+'.ss',line=line),emitted_steps=len(self.steps)-before))
@@ -310,10 +316,10 @@ class Compiler:
             if 'FARCALL(seen0001)' in text:
                 self.emit('portrait_motion',scene,line,motion='rotate',duration_ms=500,
                           macro_source=dict(file='seen0001.ss',line=20))
-            inline_book = re.findall(r'@(?:PCMPLAY|TIMEWAIT)\([^)]*\)',text) if scene=='seen0555' else []
+            inline_book = re.findall(r'@(?:PCMPLAY|TIMEWAIT)\([^)]*\)',text) if scene=='seen0555' or getattr(self,'inline_message_tails',False) else []
             self.emit('message', scene,line,node_id=nodeid,text_id=ident,scene_file=scene,
-                      **({'wait_for_input':False} if inline_book or self.message_nowait or (scene=='seen0001' and '@RET' not in text) else {}))
-            # Gamebook sounds/waits are embedded after the text macro. Keep
+                      **({'wait_for_input':False} if inline_book or self.message_nowait or ((scene=='seen0001' or getattr(self,'inline_message_tails',False)) and '@RET' not in text) else {}))
+            # Authored sounds/waits can follow the text macro. Keep
             # their authored order, rather than silently dropping the tail.
             for inline in inline_book:self.statement(scene,line,inline)
             if inline_book and '@RET' in text:self.emit('message_gate',scene,line)
@@ -377,7 +383,7 @@ class Compiler:
                       reason='Date resource name is resolved by the following calendar call.')
         elif text=='@カレンダー':
             ident=self.calendar_date[-4:]
-            day=parse_id(ident);assert day in range(14,41),ident
+            day=parse_id(ident);assert day in range(14,42),ident
             illustration=day-14 if day<=21 else (day-15)%7+1
             self.emit('calendar_start',scene,line,id=ident,illustration=f'SCLAP{illustration:02d}',
                       label=date_label(day)+'（周'+['一','二','三','四','五','六','日'][(day-14)%7]+'）',
@@ -560,7 +566,7 @@ class Compiler:
 
 
 def main():
-    from may10 import build_chapter
+    from may11 import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}
@@ -637,7 +643,8 @@ def main():
                       (37,'chapter24.fuko.04081670'),
                       (38,'chapter25.fuko.04083930'),
                       (39,'chapter26.tomoyo.05066640'),
-                      (40,'chapter27.tomoyo.05068760')]:
+                      (40,'chapter27.tomoyo.05068760'),
+                      (41,'chapter28.fuko.04084230')]:
         group=day-14 if day<=18 else day-12
         entries.append(dict(group=group,label=date_label(day)+' · 日期标题',detail='完整日期过场，然后继续当天剧情',node_id=first,calendar=date_id(day)))
         selected=set()

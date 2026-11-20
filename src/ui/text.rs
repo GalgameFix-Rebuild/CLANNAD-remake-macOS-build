@@ -149,9 +149,16 @@ pub(super) fn resolve_names(
         (false, true) => "岡崎さん",
         (false, false) => "冈崎同学",
     };
+    let address_sanae = match (named("@呼称＿早苗→朋也＿朋也さん"), japanese) {
+        (true, true) => "朋也さん",
+        (true, false) => "朋也",
+        (false, true) => "岡崎さん",
+        (false, false) => "冈崎同学",
+    };
     value
         .replace("《＄呼称＿朋也→渚》", address_nagisa)
         .replace("《＄呼称＿渚→朋也》", address_tomoya)
+        .replace("《＄呼称＿早苗→朋也》", address_sanae)
         .replace("＄名前＿渚", nagisa)
         // The Fuko scripts use short aliases for the same saved name slots.
         .replace("＄渚", nagisa)
@@ -284,6 +291,29 @@ mod tests {
         if path.exists() {
             std::fs::remove_dir_all(path).unwrap();
         }
+    }
+
+    #[test]
+    fn may11_sanae_names_follow_each_history_lines_flags() {
+        let (mut ui, path) = temporary_ui("may11-sanae");
+        let mut node = ui.engine.node().clone();
+        node.id = "before-sanae-name".into();
+        let mut old = ui.director.snapshot();
+        old.state.message = Some(node.id.clone());
+        old.state.flags.clear();
+        ui.direction_history.push(old);
+        ui.director
+            .state
+            .flags
+            .insert("@呼称＿早苗→朋也＿朋也さん".into(), 1);
+        ui.director.state.message = Some("after-sanae-name".into());
+        let value = "《＄呼称＿早苗→朋也》";
+        assert_eq!(ui.resolve_node_names(&node, value, false), "冈崎同学");
+        assert_eq!(ui.resolve_node_names(&node, value, true), "岡崎さん");
+        node.id = "after-sanae-name".into();
+        assert_eq!(ui.resolve_node_names(&node, value, false), "朋也");
+        assert_eq!(ui.resolve_node_names(&node, value, true), "朋也さん");
+        std::fs::remove_dir_all(path).ok();
     }
 
     #[test]

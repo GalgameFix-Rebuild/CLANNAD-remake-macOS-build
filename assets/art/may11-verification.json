@@ -1,0 +1,514 @@
+{
+  "date": "2026-11-20",
+  "chapter": "第二十八章 · 5月11日",
+  "status": "completed",
+  "user_art_acceptance": "pending",
+  "fingerprint": "9bba79ac825b1c40",
+  "verification_scope": "Only May11 additions, 921 original voices and three new effects, 30 new images, seven menus, conditional clear-state paths, date/navigation and affected old saves. Old display/audio evidence is reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_date": "0510",
+    "previous_git_commit": "9ea07daab255bf51ed8ad408a2388bb82679593d",
+    "previous_fingerprint": "875e3c2fe2cb5f4f",
+    "previous_events": 140567,
+    "previous_messages": 70174,
+    "previous_score": "assets/direction/opening-may10-complete-v5.json",
+    "previous_story": "assets/story/opening-may10-complete-v5.json",
+    "dates": [
+      "0511"
+    ],
+    "source_files": [
+      "seen1511.ss",
+      "seen2511.ss",
+      "seen3511.ss",
+      "seen4511.ss",
+      "seen6511.ss"
+    ],
+    "previous_art_count": 993,
+    "previous_art_canonical_sha256": "1e695911fa658106fc3fad510f71bc7101ff2455638f0a77e0f3bd1dca7a3b01",
+    "previous_scene_anchors": 1713,
+    "previous_scene_anchors_canonical_sha256": "3a5b6570a768599827ff56cefe3b97d9a33b7845b6fdb2207184c0d7a678ad73",
+    "scope_notes": [
+      "Five complete May11 files; Tomoyo skips May12 and stops before May13. Other normal routes stop before May12; original endings remain closed.",
+      "Misae, Kotomi and Yukimura clear states are first read on May11. Exact boundary seeds cover both global-clear states; Yukimura uses the original alternate April26 lunch choice to preserve the encounter flag.",
+      "Concurrent bindings, frame-limit and unadopted CG trials remain separate."
+    ],
+    "source_ranges": {
+      "seen6900.ss": [
+        1140,
+        1293
+      ]
+    },
+    "helper_files": [
+      "seen4999.ss",
+      "seen9071.ss"
+    ]
+  },
+  "totals": {
+    "messages": 72730,
+    "events": 145786,
+    "original_voices": 31034,
+    "art": 1023,
+    "checkpoints": 3458,
+    "timeline_anchors": 1834,
+    "timeline_kinds": {
+      "scene": 2995,
+      "choice": 276
+    },
+    "timeline_links": 4142,
+    "choice_options": 612,
+    "chapter_resources": 185
+  },
+  "incremental": {
+    "messages": 2556,
+    "existing_shared_messages_with_new_day_witness": 10,
+    "events": 5219,
+    "choices": 7,
+    "options": 14,
+    "new_voices": 921,
+    "new_music": 0,
+    "new_sound_effects": 3,
+    "new_pngs": 30,
+    "new_backgrounds": 14,
+    "new_event_cgs": 12,
+    "new_sprites": 4,
+    "new_timeline_anchors": 121,
+    "new_day_checkpoints": 135,
+    "new_art_checkpoints": 30,
+    "calendars": 5
+  },
+  "tests": {
+    "python": {
+      "count": 7,
+      "result": "passed",
+      "log": "artifacts/may11/python-tests.log"
+    },
+    "rust": {
+      "library": 5,
+      "ui": 2,
+      "result": "passed",
+      "logs": [
+        "artifacts/may11/rust-tests.log",
+        "artifacts/may11/rust-garden.log"
+      ]
+    },
+    "timeline": {
+      "result": "passed",
+      "log": "artifacts/may11/timeline-check.log"
+    },
+    "new_audio": {
+      "result": "passed",
+      "record": "artifacts/may11/new-audio-verification.json"
+    },
+    "review_browser": {
+      "result": "passed",
+      "record": "artifacts/may11/review-browser/results.json",
+      "copied_pngs": 0
+    }
+  },
+  "native": {
+    "total": 180,
+    "day": {
+      "count": 135,
+      "evidence": "artifacts/may11/native-day/checkpoints.json",
+      "parts": [
+        "native-day-part1",
+        "native-day-part2"
+      ]
+    },
+    "art": {
+      "count": 30,
+      "evidence": "artifacts/may11/native-art/checkpoints.json"
+    },
+    "saves": {
+      "count": 14,
+      "evidence": "artifacts/may11/native-saves/checkpoints.json"
+    },
+    "conditional_garden_menu": {
+      "count": 1,
+      "evidence": "artifacts/may11/native-garden/checkpoints.json"
+    },
+    "harness_note": "The first day run verified92 entries then stopped because the canonical Kotomi give-up path correctly skips the late menu. The harness assumption was corrected; the remaining43 entries and the real encouragement-path menu were verified separately. Evidence references original screenshots without PNG copies.",
+    "resources_closed": true
+  },
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "May11 new art, new day and directly affected save interfaces only",
+    "raw_contacts": [
+      "artifacts/may11/raw-contact-0.jpg",
+      "artifacts/may11/raw-contact-1.jpg",
+      "artifacts/may11/raw-contact-2.jpg",
+      "artifacts/may11/raw-contact-3.jpg",
+      "artifacts/may11/raw-contact-4.jpg"
+    ],
+    "native_contacts": [
+      "artifacts/may11/native-review/native-day-0.jpg",
+      "artifacts/may11/native-review/native-day-1.jpg",
+      "artifacts/may11/native-review/native-day-2.jpg",
+      "artifacts/may11/native-review/native-day-3.jpg",
+      "artifacts/may11/native-review/native-day-4.jpg",
+      "artifacts/may11/native-review/native-day-5.jpg",
+      "artifacts/may11/native-review/native-day-6.jpg",
+      "artifacts/may11/native-review/native-art-0.jpg",
+      "artifacts/may11/native-review/native-art-1.jpg",
+      "artifacts/may11/native-review/native-saves-0.jpg",
+      "artifacts/may11/native-review/native-garden-0.jpg"
+    ],
+    "full_resolution_checks": [
+      "artifacts/may11/native-art/group-6/chapter28.fuko.04089380-art.png",
+      "artifacts/may11/native-art/group-6/chapter28.tomoyo.05076710-art.png",
+      "artifacts/may11/native-art/group-6/chapter28.nagisa.18143340-art.png",
+      "artifacts/may11/native-art/group-6/chapter28.nagisa.18144090-art.png",
+      "artifacts/may11/native-garden/saved-scenes/may11-kotomi-continue-choice.png",
+      "artifacts/may11/review-browser/chapter-0511.png"
+    ],
+    "findings": [
+      "All30 new images readable in native rendering; foreground identities, face/hand variants and backgrounds reviewed separately.",
+      "Fuko continuous crown roots and modest matte uniform retained in both festival CGs. Kouko and Misae identified from the actual original scene instead of filename prefixes.",
+      "Neutral Akio sprite family and opaque bear checked against blue stage/corridor lighting and top/bottom framing.",
+      "Seven menus and all options have runtime witnesses; conditional late garden menu additionally checked via original encouragement path and save/restore.",
+      "MUSHI loop/fade and nonloop HOWACHA restore actual audio envelopes; fantasy final line remains timed and returns to Nagisa.",
+      "No historical chapter/art/audio sweep. Existing art combinations reuse prior records; old clear-state paths are replayed only to reconstruct required saved flags."
+    ],
+    "user_art_acceptance": "pending"
+  },
+  "resource_reuse_record": "assets/art/may11-reuse.json",
+  "art_provenance": "assets/art/may11/provenance.json",
+  "raw_art_review": [
+    {
+      "resource": "BG003",
+      "sha256": "0ddc3bc2bcffb5a6103e696100d13642098ca00505da2f166e6150c5d2b84424",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.nagisa.18140360-art.png"
+    },
+    {
+      "resource": "BG015A",
+      "sha256": "03ece97640ce42a9de9789fe843fdf16d2ae37b49e70bce186b095403af602ff",
+      "raw_visual_review": "passed",
+      "characters": "anonymous background students/visitors only",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.fuko.04087960-art.png"
+    },
+    {
+      "resource": "BG018A",
+      "sha256": "0ca4887945b2746164c52dbba5db788d823318be2f44315e37ee4b508314f485",
+      "raw_visual_review": "passed",
+      "characters": "anonymous background students/visitors only",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.fuko.04087080-art.png"
+    },
+    {
+      "resource": "BG029B2",
+      "sha256": "13e117c9706139f25821756193e16683d35f6a6ba1ae16591e96fbe3f40908de",
+      "raw_visual_review": "passed",
+      "characters": "anonymous background students/visitors only",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.nagisa.18141810-art.png"
+    },
+    {
+      "resource": "BG029C",
+      "sha256": "2433efb30d79131e31f4ed37f40f45824c5b4d997640332fd3238353cb5b493e",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.nagisa.18142850-art.png"
+    },
+    {
+      "resource": "BG035N",
+      "sha256": "ff29a9d783a113a3228385f253bd332ab84bb90e5110c2afa4eeefc581da9e54",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.kotomi.03101870-art.png"
+    },
+    {
+      "resource": "BG051E",
+      "sha256": "9368b3c3f82ce2104cfb1f78535fc79647a83146d9c2c6e6066b8ccbbf071948",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged. E has two upright chairs/table; F/G/H remove furniture; G midnight without orb and H has the single authored blue light.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.kotomi.03099230-art.png"
+    },
+    {
+      "resource": "BG051F",
+      "sha256": "2ddf7fd8cfd92d43125164966417cb8839cce638f7a7811bb3c63307e6316f33",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged. E has two upright chairs/table; F/G/H remove furniture; G midnight without orb and H has the single authored blue light.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.kotomi.03099270-art.png"
+    },
+    {
+      "resource": "BG051G",
+      "sha256": "8dc08d8e3dbe475aeb94e1c535741f955fdf0fe9dba72d12ac96985190229354",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged. E has two upright chairs/table; F/G/H remove furniture; G midnight without orb and H has the single authored blue light.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.kotomi.03102200-art.png"
+    },
+    {
+      "resource": "BG051H",
+      "sha256": "f473dced0de90c0dc55ecfcfd3bc5d199c6d988dcf4d9236760566ff279edad3",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged. E has two upright chairs/table; F/G/H remove furniture; G midnight without orb and H has the single authored blue light.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.kotomi.03102930-art.png"
+    },
+    {
+      "resource": "BG086",
+      "sha256": "e2a12a9da17485aae51e6889c1f03fe5c1761ab3c194b32c5122aa143275301e",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.kotomi.03102850-art.png"
+    },
+    {
+      "resource": "BG312",
+      "sha256": "98110454c457daaae3e8199dd2d96ed97e2ef3db0a1a68f4d705fb3bfbc1191f",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/fantasy.01006970-art.png"
+    },
+    {
+      "resource": "BG313",
+      "sha256": "e9ffe15ec0ccbb63f97c8f30aab1687679c5ab411d2104aba7004ac5ce8ea58c",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/fantasy.01007220-art.png"
+    },
+    {
+      "resource": "BG314",
+      "sha256": "faddd5c39ffcb35dc133fa3f1766c79211333eb450e6b1f081c9e3f3a3cbb480",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/fantasy.01007480-art.png"
+    },
+    {
+      "resource": "CGAK11T",
+      "sha256": "9cc89d62f185bd6d871c07d28c59b08d9d4e5800b1016eaac685ce57a9829640",
+      "raw_visual_review": "passed",
+      "characters": "Akio",
+      "background_review": "transparent alpha checked",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged. Top0 hair crop retains the original family framing; native head placement checked against original top0 framing, broad neutral front light remains readable against the gym. No cigarette/smoke.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.nagisa.18143340-art.png"
+    },
+    {
+      "resource": "CGAK12T",
+      "sha256": "8f50eac323428f28f50675d81f9cbf973b6eff82d0d7f5fd3e7a397af2105bf9",
+      "raw_visual_review": "passed",
+      "characters": "Akio",
+      "background_review": "transparent alpha checked",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged. Top0 hair crop retains the original family framing; native head placement checked against original top0 framing, broad neutral front light remains readable against the gym. No cigarette/smoke.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.nagisa.18143480-art.png"
+    },
+    {
+      "resource": "CGAK15T",
+      "sha256": "09f97b86e8b6f0f96170213a3cfe5cffea4db2e5d03e6d46a98e83d747e4cbba",
+      "raw_visual_review": "passed",
+      "characters": "Akio",
+      "background_review": "transparent alpha checked",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged. Top0 hair crop retains the original family framing; native head placement checked against original top0 framing, broad neutral front light remains readable against the gym. No cigarette/smoke.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.nagisa.18143460-art.png"
+    },
+    {
+      "resource": "CGTM40",
+      "sha256": "5c2ce5e9c415ef2e63a583b55bd73e4cbd83919169d1a621ee81737b0def152c",
+      "raw_visual_review": "passed",
+      "characters": "Tomoyo inside opaque bear costume, no human exposed",
+      "background_review": "transparent alpha checked",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.tomoyo.05072090-art.png"
+    },
+    {
+      "resource": "FGFU03A",
+      "sha256": "a86a3981a24c723402635bbf60b028e186d4a2442b1f125e90287c359c36dd64",
+      "raw_visual_review": "passed",
+      "characters": "Kouko Ibuki and cropped male student torso; not Fuko",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.fuko.04088230-art.png"
+    },
+    {
+      "resource": "FGFU03B",
+      "sha256": "7d90d04e967dde8130902baebe1c84e6e06f0dae2b310431b7bd5386a3eb9e0d",
+      "raw_visual_review": "passed",
+      "characters": "Kouko Ibuki and cropped male student torso; not Fuko",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.fuko.04088830-art.png"
+    },
+    {
+      "resource": "FGFU03C",
+      "sha256": "57938a933099634cb990b50c912ffb0e10997d96fc27fefcf55ad4414e6b10ed",
+      "raw_visual_review": "passed",
+      "characters": "Kouko Ibuki and cropped male student torso; not Fuko",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.fuko.04089300-art.png"
+    },
+    {
+      "resource": "FGFU03D",
+      "sha256": "7c4506701229900a7b15301cbb71772529c6a27c24a591bc8c2cced57c3c6c29",
+      "raw_visual_review": "passed",
+      "characters": "Kouko Ibuki and cropped male student torso; not Fuko",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.fuko.04089490-art.png"
+    },
+    {
+      "resource": "FGFU04A",
+      "sha256": "49f4b35912fc74a29b87a7a3d28b3ba1e11bf0e01b208f80d739607efde6ac7a",
+      "raw_visual_review": "passed",
+      "characters": "Fuko and Nagisa",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged. Fuko gray-brown hair has continuous crown-to-bangs roots and matte sailor uniform. Both foreground people checked separately from courtyard.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.fuko.04089380-art.png"
+    },
+    {
+      "resource": "FGFU04B",
+      "sha256": "a714e7562b054d581e03bedb1c2af2c7d1acff9d88108f4be7b06346e877932e",
+      "raw_visual_review": "passed",
+      "characters": "Fuko; foreground Nagisa absent",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged. Fuko gray-brown hair has continuous crown-to-bangs roots and matte sailor uniform. Both foreground people checked separately from courtyard.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.fuko.04088350-art.png"
+    },
+    {
+      "resource": "FGNG07A",
+      "sha256": "39da1b62db751e56ef1dc00d1bfc40b89fccd39c8521ed2e628c153a39eac545",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.nagisa.18142670-art.png"
+    },
+    {
+      "resource": "FGNG07B",
+      "sha256": "77e9a2c0b397427fdd73368f78cb9030cebe27ed215da557ddb2c4e61b960c9a",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.nagisa.18144090-art.png"
+    },
+    {
+      "resource": "FGSB07A",
+      "sha256": "07c4ebc87532910f4c952728876572378e54ae364efab94424075f60f720b3f5",
+      "raw_visual_review": "passed",
+      "characters": "Misae Sagara; not Sunohara",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.tomoyo.05076350-art.png"
+    },
+    {
+      "resource": "FGSB07B",
+      "sha256": "8076c83276f38d1c448fff9d30269b09aaaa60befb0ee4d3e17f0deb01a98c0f",
+      "raw_visual_review": "passed",
+      "characters": "Misae Sagara; not Sunohara",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.tomoyo.05076830-art.png"
+    },
+    {
+      "resource": "FGSB07C",
+      "sha256": "25a8fe7bfbf3dfb0d93691675991c7bc462d9b0e81479817eb362a381ad494ba",
+      "raw_visual_review": "passed",
+      "characters": "Misae Sagara; not Sunohara",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.tomoyo.05076710-art.png"
+    },
+    {
+      "resource": "FGSB07D",
+      "sha256": "3119918757905dbd612f01bf957f6d279f87030593c538b17455aa249ee7ba27",
+      "raw_visual_review": "passed",
+      "characters": "Misae Sagara; not Sunohara",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source variant, face direction, eyes/mouth, hands, clothing and soft lighting checked; raw pixels unchanged.",
+      "native_screenshot": "artifacts/may11/native-art/group-6/chapter28.tomoyo.05076850-art.png"
+    }
+  ],
+  "direction": {
+    "clear_flags": "Both Misae/Kotomi/Yukimura global-clear states covered. Yukimura encounter flag comes from exact replay of the authored alternate April26 lunch choice, never a fabricated assignment.",
+    "names": "Sanae surname/given-name macro and corresponding original voices preserved; bilingual history uses per-line saved flags.",
+    "audio": "HOWACHA resumes as nonloop PCM and fades100ms at source PCMSTOP. MUSHI loops with original3s fade; BAKI inline precedes its message. Source Z19 bear special B2 keeps its original grunt/impact.",
+    "fantasy": "Only source lines1140–1293. Original X title macro is commented; no invented title. Final noRET line waits3s automatically and returns to Nagisa. Date/window restored by original commands.",
+    "save_compatibility": "Five May10-build boundaries continue into May11. Both earlier May8/May9 Fuko skips continue directly to May11. Existing Tomoyo short ending remains finished."
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "path": "target/debug/clannad-remake",
+    "native_executable": "artifacts/may11/bin/clannad-remake (temporary hard link, removed after verification)",
+    "sha256": "1d105a22e4fda5672b98dd7fc7c38d67ee74aa768ae86a6382202ed19177471e",
+    "bytes": 3622965768,
+    "log": "artifacts/may11/dev-build.log",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "mtime_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "storage": {
+    "new_canonical_pngs": 30,
+    "page_image_copies": 0,
+    "raw_pngs_preserved": true,
+    "generated_locations": "Symlinks back to canonical project files.",
+    "unrelated_changes": "Concurrent settings/bindings/fonts/frame-limit and old-CG changes remain outside this chapter commit; old art metadata in the commit retains its May10 baseline."
+  },
+  "limitations": [
+    "User art acceptance remains pending.",
+    "Independent global unlock and Steam achievement integration remains outside this scope.",
+    "Windows/macOS runtime validation deferred."
+  ]
+}

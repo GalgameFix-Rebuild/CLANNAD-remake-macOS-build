@@ -37,7 +37,7 @@
 
 ## 清单与制作历史
 
-- [chapter-provenance.json](chapter-provenance.json)：993张章节素材的现用路径、尺寸、哈希与来源。包括744张角色差分、165张背景绑定、77张完整FG画面、1张光玉演出底图及6张日期插画。
+- [chapter-provenance.json](chapter-provenance.json)：1023张章节素材的现用路径、尺寸、哈希与来源。包括748张角色差分、179张背景绑定、89张完整FG画面、1张光玉演出底图及6张日期插画。
 - [第17—19章便当CG的杏形象修正](style-trials/kyou-picnic-identity-v3/provenance.json)：按用户指定的现用重制立绘统一 `FGKY04A`～`J` 十张中杏的脸型、紫眼与发型；保留双人／单人、表情、椋与场景，修正前版本留作对照。成图仍在 `april30/` 和 `may01-02/`，逐项检查见[验证记录](style-trials/kyou-picnic-identity-v3/verification.json)。
 - [第19章春原受伤CG形象修正](style-trials/sunohara-injured-identity-v1/provenance.json)：校准 `FGSB01A/B` 中春原的脸型、蓝眼与金发，保留绷带、朋也和各自的对话／大笑及光照差分；成图仍在 `may01-02/`，检查见[验证记录](style-trials/sunohara-injured-identity-v1/verification.json)。
 - [5月7日验证记录](may07-verification.json)：第二十四章、两张新增PNG、368段原配音、日期导航、受击配音绑定及八份旧边界存档的增量验证。完整提示词和输入记录见 [may07/provenance.json](may07/provenance.json)。
@@ -52,8 +52,8 @@
 - [美佐枝22日至25日补全记录](misae-april22-25-verification.json)：4张新增立绘、旧存档续接、日期及原生镜头的补全验证。
 - [4月23日至25日验证记录](april23-25-verification.json)：80张新增图片的逐张检查、原生截图、资源哈希与光照代表镜头；包含本轮剧情及存档回归结果。
 - [4月22日验证记录](april22-verification.json)：44张新增素材的逐张画法、原生渲染绑定、截图与哈希，及本轮章节、存档与运行检查结果。
-- [calendar-v1/provenance.json](calendar-v1/provenance.json)：另外2张日期插画的来源与哈希。它们已进入构建，但不在上述993张清单中。
-- [scene-lighting/provenance.json](scene-lighting/provenance.json)：独立的场景光照变体及其适用背景、生成输入与哈希。目前六张 `CGNG*_WINDOW_RIGHT` 仅在明亮走廊 `BG018` 中替代对应的渚 `CGNG13Z/16/16Z/17Z/31/33` 绘制；剧情、存档仍使用原资源编号。坂道及其他场景继续使用各自原图。此清单与章节素材分开，基础立绘审阅页对应744张差分。
+- [calendar-v1/provenance.json](calendar-v1/provenance.json)：另外2张日期插画的来源与哈希。它们已进入构建，但不在上述1023张清单中。
+- [scene-lighting/provenance.json](scene-lighting/provenance.json)：独立的场景光照变体及其适用背景、生成输入与哈希。目前六张 `CGNG*_WINDOW_RIGHT` 仅在明亮走廊 `BG018` 中替代对应的渚 `CGNG13Z/16/16Z/17Z/31/33` 绘制；剧情、存档仍使用原资源编号。坂道及其他场景继续使用各自原图。此清单与章节素材分开，基础立绘审阅页对应748张差分。
 - [chapter-layout.tsv](chapter-layout.tsv)：角色透明边界及屏幕布局。图像大小与角色在屏幕中的大小分开管理。
 - `style-trials/`：保留当前成图、最新预览及生成记录；被替换的试验图片清理掉。这里不直接参与游戏构建，也不自动作为生图参考。
 - [琴美新增素材修正记录](style-trials/kotomi-april19-21-matte-v1/provenance.json)：4月19日至21日新增的10张透明立绘与6张书店事件CG，修正杂乱发丝、硬质高光及衣料塑料感；现用PNG仍位于 `april19-21/`，生成原始字节和逐张提示词保存在该修订目录。[最终验证记录](style-trials/kotomi-april19-21-matte-v1/verification.json)记录本轮测试、22个原生入口及运行包哈希。
@@ -117,3 +117,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - [5月9日验证记录](may09-verification.json)：第二十六章沿用77项已有美术，没有新增PNG或页面图片副本；实际路径和哈希见 [may09-reuse.json](may09-reuse.json)。
 
 - [5月10日验证记录](may10-verification.json)：第二十七章，新增7张背景和14张渚的居家服差分，全部为内置 image_gen 原始PNG；提示词、输入哈希和原件路径见 [may10/provenance.json](may10/provenance.json)。体育馆人物调色使用原TCC40，庭院保留椅子状态与日光差别。其余美术复用旧路径，对照页没有图片副本。
+
+- [5月11日验证记录](may11-verification.json)：第二十八章、30张新增原始PNG（14背景、12完整CG、4透明差分）、921段原配音、七处选择和受影响存档的增量检查。提示词与输入哈希见 [may11/provenance.json](may11/provenance.json)，185项当日资源的复用见 [may11-reuse.json](may11-reuse.json)。

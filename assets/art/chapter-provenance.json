@@ -34445,5 +34445,806 @@
     ],
     "screen_top": 55.5,
     "screen_bottom": 720.0
+  },
+  {
+    "resource": "BG003",
+    "output": "assets/art/may11/BG003.png",
+    "reference": "reference/original/images/BG003/BG003.png",
+    "alpha": false,
+    "prompt": "Create production CLANNAD remake background BG003, single 16:9 1672x941 finished anime environment, original image controls camera, room layout and props. Quiet Japanese girl's bedroom in soft warm DAYLIGHT from curtained left window: cream plaster walls/wood trim and ceiling, tatami floor, wooden study desk with drawers left and burgundy-cushioned office chair, desk lamp OFF, photo frame and small stationery/storage, woven storage chest at back corner, low wooden vanity/dresser with semicircular mirror center, toiletries and lace mat, closed fusuma with white upper panels and dark grass-pattern lower panels right, a little bedding cropped along bottom. Preserve original perspective and all object relationships, mirror reflects empty pale room, no person or face. Detailed but restrained painted anime materials, clean lines and soft natural shadows, no added cute toys, bloom, text, borders or watermark.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG003/BG003.png",
+        "sha256": "5e59b1fc5e5893001078c87c8c3d4b3a1631b5716fa59a8d272d11990fd0ceb7",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-adc5a6ce-adad-4f3d-966f-a359b28cf57d.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "0ddc3bc2bcffb5a6103e696100d13642098ca00505da2f166e6150c5d2b84424"
+  },
+  {
+    "resource": "BG015A",
+    "output": "assets/art/may11/BG015A.png",
+    "reference": "reference/original/images/BG015A/BG015A.png",
+    "alpha": false,
+    "prompt": "Production CLANNAD remake background BG015A, complete 16:9 landscape 1672x941. Image1 is the exact original school-festival entrance layout/crowd; image2 gives current remake environmental painting quality only, do not copy its empty entrance. Reconstruct the lively daytime campus view through temporary blue-and-white panels at left/right, large white canvas food stall under leafy trees on left, school building rear, hanging red/white festival bunting, narrow walkway receding center-right. Preserve principal anonymous visitors: long dark-purple-haired visitor in beige blazer seen from back at left, two schoolgirls at left stall, schoolgirl standing by right panel, visitors along walkway and a small round yellow-faced black bee mascot with antennae in the background. They are unnamed visitors, not replacement portraits of the main cast. Natural coherent adult/teen silhouettes, hands/legs attached correctly, modest original uniforms and ordinary clothes, no fused bodies. Soft bright spring daylight with dappled leaf shadows, refined clean hand-painted anime detail and readable perspective. Keep original busy festive story condition, no cherry petals or fantasy glow. Signs remain small scene details; no overlaid title/text, watermark or border.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG015A/BG015A.png",
+        "sha256": "03c4d252d48a1caaa0969f6139669c20eaaef5ea4634fd2ffe7e4e8cbf3c177e",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/april19-21/BG015.png",
+        "sha256": "7c7f4677005ecd1a31812c0c343f85b2296770837168479cc6e02b99b99fc098",
+        "role": "existing remake character identity or setting; costume, expression, objects and lighting follow the original variant"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-9480a8b1-44b5-4c6b-9d2b-34a376d152ee.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "03ece97640ce42a9de9789fe843fdf16d2ae37b49e70bce186b095403af602ff"
+  },
+  {
+    "resource": "BG018A",
+    "output": "assets/art/may11/BG018A.png",
+    "reference": "reference/original/images/BG018A/BG018A.png",
+    "alpha": false,
+    "prompt": "Production CLANNAD remake background BG018A, single full-bleed 16:9 landscape 1672x941. Original image1 controls exact festival corridor camera, people and decorations; current image2 is environmental style/architecture reference only. Hallway recedes to center, classroom windows/doors and colorful handmade attraction posters left, daylight windows right, pale mint floor, square ceiling lights and balloon garland at far end. Preserve three principal unnamed visitors from behind: navy-haired young man in yellow hoodie at far left edge, spiky dark-haired boy in dark blue jacket near center-left, long brown-haired schoolgirl in cream sailor jacket/navy skirt on right; smaller visitors and pale animal mascot at rear. Do not assign main-cast identities. Correct distinct human anatomy and grounded feet, no extra/fused arms, naturally layered crowd, large foreground silhouettes don't obstruct the central passage completely. Soft cool daylight and coherent indoor shadows, crisp detailed anime background matching the project's calm finish. Posters are integrated small props, no image-overlay captions or watermark. No dream glow or extra blossom petals.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG018A/BG018A.png",
+        "sha256": "41d12065cffa597e46b142e3969bae4119886b993199316bb49045641e783b31",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/chapter-two/BG018.png",
+        "sha256": "425deca98f11310462aab952b0ce9a1d5071aa39a9e25f39b99f1d8dfc630924",
+        "role": "existing remake character identity or setting; costume, expression, objects and lighting follow the original variant"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-40d88a85-30b9-4056-8594-7b53077c0570.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "0ca4887945b2746164c52dbba5db788d823318be2f44315e37ee4b508314f485"
+  },
+  {
+    "resource": "BG029B2",
+    "output": "assets/art/may11/BG029B2.png",
+    "reference": "reference/original/images/BG029B2/BG029B2.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Redraw original background image 1 as a refined 16:9 visual-novel painting. Preserve the same gym architecture and camera: high triangular steel roof trusses and hanging net left, basketball hoop left wall, stage slightly right of center with pale closed rear wall/screen and dark blue curtains, side doors. Nightlike dim blue stage lighting although indoor daytime; lamps blue, white stage glow. Anonymous audience densely seated in folding chairs, seen from behind, all appropriately clothed; preserve readable natural silhouettes and chairs, no named characters. Empty stage: NO performer. Clean coherent perspective and faces where visible; no new signage or spotlight performers.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG029B2/BG029B2.png",
+        "sha256": "307770d0e9efedd8053ec76d6eddfd744918e05c678bf45c96603207b3096ed8",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8e8c54e9-09b9-4330-8fbd-3f06d7dcc1dc.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "13e117c9706139f25821756193e16683d35f6a6ba1ae16591e96fbe3f40908de"
+  },
+  {
+    "resource": "BG029C",
+    "output": "assets/art/may11/BG029C.png",
+    "reference": "reference/original/images/BG029C/BG029C.png",
+    "alpha": false,
+    "prompt": "Use case: precise-object-edit. Image1 original C specifies the tiny solitary stage performer and her placement. Image2 is new B2 master: preserve its entire gym, densely seated anonymous audience from behind, blue dim lighting, curtains, roof trusses and empty pale stage screen EXACTLY. Add ONLY one small Nagisa standing at stage center in original source scale (very small/distant), auburn hair, white capelet with burgundy border and bow over darkblue long dress. Image3 gives her stage costume only, not close-up/camera. Arms naturally down, sad hesitant posture. No additional performers or foreground Nagisa, no new lighting, no scene changes.16:9 polished visual novel background.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG029C/BG029C.png",
+        "sha256": "b7978da420cc08d222833843c9b7ecdbf5abcfb451462d892521f994d34512e6",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may11/BG029B2.png",
+        "sha256": "13e117c9706139f25821756193e16683d35f6a6ba1ae16591e96fbe3f40908de",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "assets/art/may11/FGNG07A.png",
+        "sha256": "39da1b62db751e56ef1dc00d1bfc40b89fccd39c8521ed2e628c153a39eac545",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b42e7c46-e30e-4314-87a4-b4ae4de27ea4.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "2433efb30d79131e31f4ed37f40f45824c5b4d997640332fd3238353cb5b493e"
+  },
+  {
+    "resource": "BG035N",
+    "output": "assets/art/may11/BG035N.png",
+    "reference": "reference/original/images/BG035N/BG035N.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Redraw the original image 1 as polished 16:9 visual novel night background. Exact street corner composition: tiled foreground plaza with yellow tactile paving, tree left, low lit station/shop building left, entrance to narrow shopping street on right under green sign frame, low storefronts and vending machines; deep cobalt night sky and sparse stars. Cool blue moonlit pavement, warm white shop windows/streetlamps. Preserve architecture and perspective, no people or vehicles added. Painted anime environment, subtle textures, no watermark.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG035N/BG035N.png",
+        "sha256": "d3f399fd3895b8bfdcdbc18a04f4173d83ffa156f276f4d16abddea3fbca9d1d",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-aab15dc1-3ffe-4f01-af13-497f563a8869.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "ff29a9d783a113a3228385f253bd332ab84bb90e5110c2afa4eeefc581da9e54"
+  },
+  {
+    "resource": "BG051E",
+    "output": "assets/art/may11/BG051E.png",
+    "reference": "reference/original/images/BG051E/BG051E.png",
+    "alpha": false,
+    "prompt": "Production CLANNAD remake garden background BG051E, 16:9 1672x941. Image1 is the exact authored composition/state; image2 is the current garden painting to keep consistent in trees, hedge, flowers, house glimpse and rusted furniture design. Spring daytime, clear soft sunlight from upperleft. The round rusted table and TWO UPRIGHT matching chairs are now a smaller group placed farther back slightly LEFT of center, leaving more open work area in front. Gardening has begun: central grass is somewhat reduced and uneven, but long weedy clumps remain in foreground and perimeter; do not turn it into a manicured park. Keep dense untrimmed hedges, mature trees and small hedge-edge flowers. Match original furniture position/scale and visible grass, not a fallen chair. Detailed refined anime environment with clean perspective and natural materials; no people, tools invented, magical sparkle, text, border or watermark.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG051E/BG051E.png",
+        "sha256": "2dd54c1cdd8413f352e1b8255f30653fa6d5c31e1bdb4f0848df5ad9ac720692",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may10/BG051C.png",
+        "sha256": "929e9ca21cc13df869e1cb05e839d78f4931171ff204ab2c577a2e315c04c3e9",
+        "role": "existing remake character identity or setting; costume, expression, objects and lighting follow the original variant"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ed38c3a8-9646-45e9-a2e1-c551242afe53.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "9368b3c3f82ce2104cfb1f78535fc79647a83146d9c2c6e6066b8ccbbf071948"
+  },
+  {
+    "resource": "BG051F",
+    "output": "assets/art/may11/BG051F.png",
+    "reference": "reference/original/images/BG051F/BG051F.png",
+    "alpha": false,
+    "prompt": "Use case: precise-object-edit. Make the daylight garden variant F. Image 1 original F determines furniture absence and vegetation; image 2 is the new E master establishing identical house, hedge, trees, flowerbeds and perspective. Remove the round table and both chairs completely. Preserve the uneven lawn, tall grassy clumps, horizontal strip/plank across middle ground, bushes and white/purple flowers at back, leafy shade and diffuse sunny upper-left lighting. No people, no tools invented. Same 16:9 polished painted visual novel background style, no text.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG051F/BG051F.png",
+        "sha256": "4421a41378e14a3b33fba6c0c8747617955afdd650b10ae43245bdef4fa91098",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may11/BG051E.png",
+        "sha256": "9368b3c3f82ce2104cfb1f78535fc79647a83146d9c2c6e6066b8ccbbf071948",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-0df91913-5e4c-440c-b4d8-6d06bf7c691f.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "2ddf7fd8cfd92d43125164966417cb8839cce638f7a7811bb3c63307e6316f33"
+  },
+  {
+    "resource": "BG051G",
+    "output": "assets/art/may11/BG051G.png",
+    "reference": "reference/original/images/BG051G/BG051G.png",
+    "alpha": false,
+    "prompt": "Use case: lighting-weather. Image1 original G supplies exact night exposure and color. Image2 is new F master establishing the identical garden, furniture absent, hedge/trees/flowers/house and horizontal narrow plank through grass. Turn it into deep cool blue midnight with almost-black shaded grass and shrubs, subtle cool upperleft ambient light. Source is dark but discernible; no daytimegold, no indoorwindowglow, no starsparkball, no people, no added lamps/furniture/tools. Preserve all objects and16:9 camera, polished visual novel painted atmosphere.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG051G/BG051G.png",
+        "sha256": "726a94c3b4ab9f5448193b368d695cc1111bc472251f89fa8793f099a034f582",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may11/BG051F.png",
+        "sha256": "2ddf7fd8cfd92d43125164966417cb8839cce638f7a7811bb3c63307e6316f33",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-62055912-4890-4fab-8816-2ed085cbb3f3.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "8dc08d8e3dbe475aeb94e1c535741f955fdf0fe9dba72d12ac96985190229354"
+  },
+  {
+    "resource": "BG051H",
+    "output": "assets/art/may11/BG051H.png",
+    "reference": "reference/original/images/BG051H/BG051H.png",
+    "alpha": false,
+    "prompt": "Use case: lighting-weather. Image1 original H specifies the night garden and small blue luminous light location. Image2 new F master fixes exact furniture-free garden architecture/trees/flowers/grass/plank and camera. Transform to same deep cool midnight source exposure: almost-black shadowed shrubs, dimblue grass. Add single small intense CYAN-WHITE star-like orb just left of center above grassy middle ground, softbluehalo and tiny reflectedbluepatch on horizontal plank below, matching original H position and scale. No character/creature, no added furniture/lamp/fireflies. This is F garden at night with one authored light; no bright daylight.16:9 refined visual novel background.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG051H/BG051H.png",
+        "sha256": "c423cfd1cd9d39c57f4d8a18a5658e139e57be29dad498bbc5b82bb91a8679d3",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may11/BG051F.png",
+        "sha256": "2ddf7fd8cfd92d43125164966417cb8839cce638f7a7811bb3c63307e6316f33",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-bf468919-5190-4707-bb70-cc95e137de5b.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "f473dced0de90c0dc55ecfcfd3bc5d199c6d988dcf4d9236760566ff279edad3"
+  },
+  {
+    "resource": "BG086",
+    "output": "assets/art/may11/BG086.png",
+    "reference": "reference/original/images/BG086/BG086.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Redraw original sky-only starfield as refined 16:9 visual novel art. Deep dark navy, teal left and rich blue right, dense varied fine white stars forming gently sweeping mottled diagonal Milky Way texture; a few brighter restrained stars at center. No ground, horizon, figures, planets, moon, symbols, lettering or invented nebula objects. Natural soft painted starfield with source composition and distribution, no excessive lens flares.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG086/BG086.png",
+        "sha256": "0c43881560806f2020933ea34f702f2dae14db473e1807bb98d20ecca797f65a",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8152ebfa-61d4-4754-876a-9519ecad08c9.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "e2a12a9da17485aae51e6889c1f03fe5c1761ab3c194b32c5122aa143275301e"
+  },
+  {
+    "resource": "BG312",
+    "output": "assets/art/may11/BG312.png",
+    "reference": "reference/original/images/BG312/BG312.png",
+    "alpha": false,
+    "prompt": "Create production CLANNAD remake fantasy-world-X background BG312. Exact original reference: camera points UP into a cold gray-lilac overcast snowy sky, stark bare conifer treetops rise from bottom center/right, cropped dark trunk runs along upper-left edge, no visible ground or horizon. Gentle falling white snowflakes at varied depths and sparse fine branching silhouettes. Preserve bleak quiet late-autumn-to-winter mood, subdued desaturated palette and composition, refined hand-painted anime atmosphere. No girl, robot, buildings, sun, stars or invented scenery; do not turn it into a blue sunny winter postcard. One complete full-bleed 16:9 1672x941 landscape, no text or border.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG312/BG312.png",
+        "sha256": "6b4897f1aca322c52b570a5bce809b259c0b6e9ba2554b97ce20a4d51857397c",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-1c261923-4849-4bc8-94f3-717dec6b921d.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "98110454c457daaae3e8199dd2d96ed97e2ef3db0a1a68f4d705fb3bfbc1191f"
+  },
+  {
+    "resource": "BG313",
+    "output": "assets/art/may11/BG313.png",
+    "reference": "reference/original/images/BG313/BG313.png",
+    "alpha": false,
+    "prompt": "Create production CLANNAD remake fantasy-world-X background BG313 following the original image exactly. A tilted low dry gray-brown grassy ridge/cold wasteland crosses lower frame, pale tangled dead grass and indistinct debris-like textures, a broad gray-lilac overcast sky above, fine falling snow and a FEW small pale warm-white luminous motes as actually shown in source. Keep the abstract lonely landscape and slanted ridge, no identifiable scrap machines, girl, robot or building invented from dialogue. Restrained hand-painted anime environmental detail, cold diffuse light, desaturated grass with readable depth, no added sunset, rainbow, dense magical glitter or heavy glow. One complete 16:9 1672x941 full-bleed background, no captions or border.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG313/BG313.png",
+        "sha256": "1c58b346a6580f57397fb2ce968b9aa4f9176bd105bd8d41df8f09a85d1790fb",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d4053809-87f3-4dca-b357-a836ced44ec4.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "e9ffe15ec0ccbb63f97c8f30aab1687679c5ab411d2104aba7004ac5ce8ea58c"
+  },
+  {
+    "resource": "BG314",
+    "output": "assets/art/may11/BG314.png",
+    "reference": "reference/original/images/BG314/BG314.png",
+    "alpha": false,
+    "prompt": "Create production CLANNAD remake fantasy-world-X background BG314, follow original reference composition and content. Looking straight up into a soft gray-lilac overcast sky: thin cloudy tonal variations, gently drifting white snowflakes of a few different sizes/depths and a small sparse number of bright pink-white point glints matching the authored reference. No land, horizon, trees, figures, sun or moon. Quiet cold luminous atmosphere, delicate hand-painted anime finish, restrained soft edges; keep snow readable without turning it into a starfield or a wall of bokeh. Authored few glints only, no added spectacle. Single seamless full-bleed 16:9 1672x941 landscape, no text, border or watermark.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG314/BG314.png",
+        "sha256": "7b4e2ad04cf45639e1d932221b65fbeedf8ec79021c25d8a5980035b9c83bc2b",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-40f4d636-532f-4c66-a796-1819785da13d.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "faddd5c39ffcb35dc133fa3f1766c79211333eb450e6b1f081c9e3f3a3cbb480"
+  },
+  {
+    "resource": "CGAK11T",
+    "output": "assets/art/may11/CGAK11T.png",
+    "reference": "reference/original/images/cgak11t/cgak11t.png",
+    "alpha": true,
+    "prompt": "Create one production CLANNAD remake transparent sprite CGAK11T. Image1 is the exact original variant/costume/expression; image2 gives the current remake identity and line quality only, DO NOT copy its cigarette or smoke. Akio Furukawa, adult father in his late thirties/forties, angular mature male face, brown narrow eyes, messy wine-red/mahogany short hair with asymmetrical fringe. Match original mildly angry/narrow-eyed expression and OPEN speaking mouth, small upper canine as shown, not a smile and not an extreme scream. No cigarette, toothpick or smoke. Same relaxed broad-shoulder front/three-quarter upper-body pose with arms lowered off frame. Ivory beige soft pullover with short collar placket over navy-blue small-check collared shirt; original seams/folds, matte fabric. Complete head and hair tips inside the frame even though original is cropped on top; head through lower torso, centered with transparent side padding, ideally landscape 1448x1086. Crisp controlled anime contour, large/mid hair locks with selective fine strands, restrained broad highlights; no dense white hair lines or glossy plastic. Neutral diffuse reusable sprite lighting. One adult man only, transparent alpha background, no text, logo or scenery.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgak11t/cgak11t.png",
+        "sha256": "437dda7ebf37ab7d08a800d1eb44f096cb818b1e0570614d0e4ec291f8d83b64",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/april16-18/CGAK10.png",
+        "sha256": "253f7323fb0ad30f57e5fbf38b42856f6fb12faa8496184b16dc023a5c67aa50",
+        "role": "existing remake character identity or setting; costume, expression, objects and lighting follow the original variant"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-3429a44b-72c3-4334-8435-a013d835c13c.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "9cc89d62f185bd6d871c07d28c59b08d9d4e5800b1016eaac685ce57a9829640",
+    "opaque_bounds": [
+      233,
+      0,
+      1214,
+      1086
+    ],
+    "source_opaque_bounds": [
+      197,
+      0,
+      1088,
+      960
+    ],
+    "screen_top": 0.0,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGAK12T",
+    "output": "assets/art/may11/CGAK12T.png",
+    "reference": "reference/original/images/cgak12t/cgak12t.png",
+    "alpha": true,
+    "prompt": "One CLANNAD remake transparent sprite variant CGAK12T. Image1 specifies the exact original expression, pose and clothes; image2 is the same-batch Akio master, preserve its mature angular male identity, wine-red hair, brown eyes, shoulder proportions, beige pullover and navy checked under-collar, neutral diffuse light and matte materials. Change mouth to tightly CLENCHED visible teeth and brows to frustrated/angry as image1. No cigarette, toothpick, smoke, smile or open shouting mouth. Same upper-body frame and alpha margins, do not alter costume or body. Controlled anime linework, larger layered hair locks, restrained highlights, transparent background, no text or scenery.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgak12t/cgak12t.png",
+        "sha256": "cba18f2a1da123f05976c36eee384314c34ad48c6d98b8f5cb54e09cd01b57db",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may11/CGAK11T.png",
+        "sha256": "9cc89d62f185bd6d871c07d28c59b08d9d4e5800b1016eaac685ce57a9829640",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a0432071-27b7-4ef0-a8b1-43b58f254d55.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "8f50eac323428f28f50675d81f9cbf973b6eff82d0d7f5fd3e7a397af2105bf9",
+    "opaque_bounds": [
+      233,
+      1,
+      1217,
+      1086
+    ],
+    "source_opaque_bounds": [
+      197,
+      0,
+      1088,
+      960
+    ],
+    "screen_top": 0.0,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGAK15T",
+    "output": "assets/art/may11/CGAK15T.png",
+    "reference": "reference/original/images/cgak15t/cgak15t.png",
+    "alpha": true,
+    "prompt": "One CLANNAD remake transparent sprite variant CGAK15T. Image1 is the original wide angry shout expression/costume/pose; image2 is the new Akio master. Keep the exact same adult father face, wine-red asymmetrical hair, brown eyes, broad shoulders, beige matte pullover over navy small-check shirt, neutral light and framing as master. Original expression: sharper stern brows, eyes narrowed, jaw dropped in a WIDE OPEN shouting mouth, visibly more emphatic than CGAK11T. No cigarette/toothpick or smoke, no grin, no clenched closed teeth. Layered hair with soft controlled highlights and clean varied contours. One upper-body sprite on genuine transparent alpha, no text/background.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgak15t/cgak15t.png",
+        "sha256": "c5b77b2406e30483f89620a0c75b033237fe2358dd4ff311ce65bb5dec2d4b1a",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may11/CGAK11T.png",
+        "sha256": "9cc89d62f185bd6d871c07d28c59b08d9d4e5800b1016eaac685ce57a9829640",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-3b1a8493-0314-482a-b9af-3ee03d531ff9.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "09f97b86e8b6f0f96170213a3cfe5cffea4db2e5d03e6d46a98e83d747e4cbba",
+    "opaque_bounds": [
+      232,
+      0,
+      1219,
+      1086
+    ],
+    "source_opaque_bounds": [
+      197,
+      0,
+      1088,
+      960
+    ],
+    "screen_top": 0.0,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGTM40",
+    "output": "assets/art/may11/CGTM40.png",
+    "reference": "reference/original/images/cgtm40/cgtm40.png",
+    "alpha": true,
+    "prompt": "Create one finished transparent CLANNAD remake sprite CGTM40, the school-festival BEAR MASCOT COSTUME worn by Tomoyo. Original image is the exact design and bust composition reference. This is an opaque full-head brown plush bear suit, no human face or skin visible. Preserve large rounded square-ish teddy head, round ears with muted rosy-red interiors, tiny vertically oval black bead eyes, small glossy black oval nose, pale beige muzzle with subtle stitched straight smile and vertical seam from nose. Short warm brown plush fur, off-white oval belly patch partly cut by lower frame, shoulders/upper torso and arms at sides. Do not create a natural wild bear or a chibi toy with legs; match the original upper-body costume silhouette and proportions. Modern clean anime game-asset rendering, soft grouped fur texture and quiet neutral diffuse light, no noisy photoreal fuzz or extra clothes/props. Complete ears/head within transparent margin, upper body through lower belly crop, centered one mascot, genuine transparent background, no text, no shadow plane. Production raster sprite with clear alpha edges.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgtm40/cgtm40.png",
+        "sha256": "7e4e1ee1d31d640bc81f83b57af4720eb6b7297c381dfbf8fa215f721c4b5ffc",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f564880f-5897-497f-a416-2c36a9f84e39.png",
+    "size": [
+      1199,
+      1312
+    ],
+    "sha256": "5c2ce5e9c415ef2e63a583b55bd73e4cbd83919169d1a621ee81737b0def152c",
+    "opaque_bounds": [
+      120,
+      47,
+      1076,
+      1312
+    ],
+    "source_opaque_bounds": [
+      316,
+      51,
+      1006,
+      960
+    ],
+    "screen_top": 38.25,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "FGFU03A",
+    "output": "assets/art/may11/FGFU03A.png",
+    "reference": "reference/original/images/FGFU03A/FGFU03A.png",
+    "alpha": false,
+    "prompt": "Create production CLANNAD remake full event CG FGFU03A, single 16:9 1672x941 finished anime painting. Image1 supplies exact scene, camera, pose, expression and clothing; image2 is current KO​​UKO identity/line quality only, do not copy its front-facing pose. Primary character is adult Kouko Ibuki, NOT Fuko: short soft light-brown layered bob, brown eyes of moderate anime proportion, mature gentle face, three-quarter profile facing LEFT with a tiny CLOSED neutral thoughtful mouth and faint blush. Her visible hand rests lightly over upper chest as original, correct finger count and connected wrist. Black/charcoal collared soft blouse with slim white/silver collar piping, matte folds. Secondary figure at FAR RIGHT is only a cropped male student's cream blazer torso, white striped shirt and burgundy tie; no head, extra hand or identity change. Background separately: sunny school grounds, leafy tree on left, low pale masonry wall, clear blue sky and white clouds; natural daylight upper-left, coherent gentle shadows, no magical sparkles. Improve head-neck-shoulder structure, hand anatomy and clean larger hair locks with sparse fine strands/soft highlights; remove dense shiny hair streaks and plastic cloth. Preserve original story framing with Kouko dominant center-left and cropped torso right; no new characters or props, no text/borders.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGFU03A/FGFU03A.png",
+        "sha256": "429dd658178fbc114c25f0a3e06fe8e589c1b14f1b2bbf7231852b99cb9434e8",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/april26/CGKO10.png",
+        "sha256": "cee3063e26abda5d3c4444ae0e29ecdd25b2443d09e32e3430af01019754e5f7",
+        "role": "existing remake character identity or setting; costume, expression, objects and lighting follow the original variant"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-789c0f55-abdf-4f02-aa57-34f8219a8ec2.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "a86a3981a24c723402635bbf60b028e186d4a2442b1f125e90287c359c36dd64"
+  },
+  {
+    "resource": "FGFU03B",
+    "output": "assets/art/may11/FGFU03B.png",
+    "reference": "reference/original/images/FGFU03B/FGFU03B.png",
+    "alpha": false,
+    "prompt": "Use case: identity-preserve. Produce exact B expression variant. Image 1 is original B, identity/expression source; image 2 is new A master: keep its finished rendering, short light brown bob, adult Kouko Ibuki, brown eyes, black collared blouse with white piping, hand lightly over upper chest, left-facing three-quarter profile, sunny tree/blue sky/wall background and cropped male student torso at far right. Change only her mouth to a tiny OPEN speaking mouth as original B. Eyes remain open and thoughtful. Adult proportions and naturally connected neck/hand/fingers, matte cloth, restrained hair glints. NOT Fuko. Same16:9 frame, no text.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGFU03B/FGFU03B.png",
+        "sha256": "c162ffcb9f80e0c3feb9078620bbfb6b6f661a83a51de51001949189bcbb979d",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may11/FGFU03A.png",
+        "sha256": "a86a3981a24c723402635bbf60b028e186d4a2442b1f125e90287c359c36dd64",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a5388e50-cf0b-4700-8d48-02cce558f32d.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "7d90d04e967dde8130902baebe1c84e6e06f0dae2b310431b7bd5386a3eb9e0d"
+  },
+  {
+    "resource": "FGFU03C",
+    "output": "assets/art/may11/FGFU03C.png",
+    "reference": "reference/original/images/FGFU03C/FGFU03C.png",
+    "alpha": false,
+    "prompt": "Use case: identity-preserve. Image1 original C defines pose/expression, image2 new A master defines consistent adult Kouko Ibuki identity, sunny scene and finished art. Turn her head slightly more toward viewer as original C; brown eyes open, tiny CLOSED neutral mouth. Both arms lowered out of frame; REMOVE hand over chest, no ghost fingers. Preserve short lightbrown bob, matte black collared blouse whitepiping, same cropped male student cream blazer/burgundy tie at far right, same tree/wall/sky daylight background and16:9 camera. Not Fuko, no costume change, no invented props.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGFU03C/FGFU03C.png",
+        "sha256": "68b3f7d095b1ca73dcf32300d22a8be39b42111445e4daae28df91ab7da6f6a2",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may11/FGFU03A.png",
+        "sha256": "a86a3981a24c723402635bbf60b028e186d4a2442b1f125e90287c359c36dd64",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-038cfd8b-1505-4677-8383-535dca9169af.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "57938a933099634cb990b50c912ffb0e10997d96fc27fefcf55ad4414e6b10ed"
+  },
+  {
+    "resource": "FGFU03D",
+    "output": "assets/art/may11/FGFU03D.png",
+    "reference": "reference/original/images/FGFU03D/FGFU03D.png",
+    "alpha": false,
+    "prompt": "Use case: identity-preserve. Image1 original D defines pose/expression. Image2 new A master defines finished adult Kouko Ibuki identity and scene. Head bowed gently, eyes CLOSED with natural lashes, tiny closed contemplative mouth; both arms lowered outside frame and NO hand over chest. Same short lightbrown bob, black collared blouse whitepiping, cropped male student torso at right; same sunny tree/wall/sky16:9 composition, matte cloth and softly shaded layered hair. Not Fuko, no smile substituted, no added objects.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGFU03D/FGFU03D.png",
+        "sha256": "5ea2bb88f20d7c57f73043db6ab9906a6936b4ac32ab2fd3fd8c9ea6c6aa3675",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may11/FGFU03A.png",
+        "sha256": "a86a3981a24c723402635bbf60b028e186d4a2442b1f125e90287c359c36dd64",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7a4a16b6-bc69-4981-aeec-f94f7d5c1f46.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "7c4506701229900a7b15301cbb71772529c6a27c24a591bc8c2cced57c3c6c29"
+  },
+  {
+    "resource": "FGFU04A",
+    "output": "assets/art/may11/FGFU04A.png",
+    "reference": "reference/original/images/FGFU04A/FGFU04A.png",
+    "alpha": false,
+    "prompt": "Create production CLANNAD remake full event CG FGFU04A, one 16:9 1672x941 anime painting. Image1 is exact character action, expressions, clothes and festival camera. Image2 supports ONLY Nagisa face/hair identity and modern line quality, NOT its lounge clothes or frontal pose. Primary people separately: petite Fuko Ibuki on LEFT/front, gray-brown long straight hair, amber eyes, original youthful innocent face with small parted neutral/confused mouth, not an adult glamorous face. Hair must have continuous natural roots into bangs, overlapping larger/mid locks and sparse tapered strands, NO horizontal scalp seam, cap-like hairpiece, dense white streaks or oily shine. Nagisa Furukawa on RIGHT, auburn shoulder hair, two distinctive long ahoge, red clips, amber eyes, concerned calling-out face with OPEN mouth and slight blush. Nagisa leans close and wraps both arms around Fuko's shoulders/upper arm as original; reconstruct two anatomically distinct visible hands with correct finger counts/wrists, gentle contact, no merged arms or added Fuko hands. Both wear original modest cream sailor jackets, white collars/cuffs with burgundy trim, navy high-neck layers and dark pleated skirts, matte cotton with folds following bodies. Keep original head-neck-shoulder connections and modest natural proportions rather than giant eyes or doll heads. Background separately: Dutch-angle sunny school-festival courtyard with brick/cream school building, trees, white booth canopy left and anonymous visitors seen from back/sides; preserve crowd layering and walking space. Natural daylight matching both characters and surroundings; no new named cameo, fantasy glints or text overlays. Preserve main pose and composition, clean fine anime rendering, no watermark/border.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGFU04A/FGFU04A.png",
+        "sha256": "7047bc62bcd3c0746bbc31dba2c05dfe4759cd9c72010b4671f0ab72eb4d023c",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may10/CGNG10E.png",
+        "sha256": "9dfa3e77aa27d58b42f4f60f027319c624a113da9e1641bdd0e1d999aee92191",
+        "role": "existing remake character identity or setting; costume, expression, objects and lighting follow the original variant"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-533d9fdf-6c7a-4354-b20a-f8c47b041dab.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "49f4b35912fc74a29b87a7a3d28b3ba1e11bf0e01b208f80d739607efde6ac7a"
+  },
+  {
+    "resource": "FGFU04B",
+    "output": "assets/art/may11/FGFU04B.png",
+    "reference": "reference/original/images/FGFU04B/FGFU04B.png",
+    "alpha": false,
+    "prompt": "Use case: identity-preserve. Image1 original B defines exact solo pose and composition. Image2 new A master defines same finished Fuko and festival scene. ONLY Fuko in foreground now, positioned center-right as original B, petite innocent face, amber eyes, graybrown long hair with continuous roots and bangs flowing from crown, no cap seam, layered large/medium locks with restrained highlights. Fuko holds her OWN two hands clasped over highneck collar/upperchest, natural two wrists and five fingers per hand. Tiny closed/parted puzzled mouth as original. REMOVE foreground Nagisa completely and all her arms, no ghost body. Original anonymous brownhaired girl partly cropped bottom-left remains background only. Cream sailoruniform whitecollar/cuffs burgundytrim navyhighneck navypleatedskirt, mattecloth/modestproportions. Same Dutch-angle sunny courtyard, tent left, school rear and anonymous festivalcrowd, no duplicate Fuko.16:9.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGFU04B/FGFU04B.png",
+        "sha256": "0da5f0ce61f666edef835ca218578ae36180194e8678e61a39d36da67ea6258c",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may11/FGFU04A.png",
+        "sha256": "49f4b35912fc74a29b87a7a3d28b3ba1e11bf0e01b208f80d739607efde6ac7a",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-fcb555cb-62c7-48a3-8fd2-c4c7a2b04b1a.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "a714e7562b054d581e03bedb1c2af2c7d1acff9d88108f4be7b06346e877932e"
+  },
+  {
+    "resource": "FGNG07A",
+    "output": "assets/art/may11/FGNG07A.png",
+    "reference": "reference/original/images/FGNG07A/FGNG07A.png",
+    "alpha": false,
+    "prompt": "Create production CLANNAD remake full event CG FGNG07A, single 16:9 1672x941 finished anime painting. Image1 is the exact scene, theater costume, side pose, lighting and facial variant; image2 is Nagisa's current face/hair identity only, NOT its lounge clothes/front pose. Character Nagisa stands left-of-center in three-quarter PROFILE facing RIGHT, gentle open amber eyes, small CLOSED neutral mouth, reserved poised expression, auburn shoulder hair, full two long ahoge and red hair clips. Believable head/neck/shoulder structure and moderate expressive anime eyes. Hands lowered/out of frame as original, do not clasp them in this A variant. Exact stage costume: soft white capelet with burgundy patterned edging, large burgundy bow at throat, dark blue high-neck garment underneath and dark skirt, cloth matte and layered rather than plastic satin. Hair arranged in large/mid flowing locks with controlled fine strands and soft broad highlights. Background separately: dark blue stage curtain along left, pale blue wall on right, high small window, closed backstage metal door with vertical viewing window and round knob right; bright diagonal cool/warm pastel stage light from upper RIGHT, coherent illumination on character. Retain source luminous stage beam but no added glitter, text, extra people or props. Full composition within wide frame, no border/watermark.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGNG07A/FGNG07A.png",
+        "sha256": "98e2fc83d9da020215455d0ba8202101819f7cedad06a168eb4648606dd302ca",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may10/CGNG10E.png",
+        "sha256": "9dfa3e77aa27d58b42f4f60f027319c624a113da9e1641bdd0e1d999aee92191",
+        "role": "existing remake character identity or setting; costume, expression, objects and lighting follow the original variant"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-fc7b5803-cb5a-4746-8a88-1de850a5bea0.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "39da1b62db751e56ef1dc00d1bfc40b89fccd39c8521ed2e628c153a39eac545"
+  },
+  {
+    "resource": "FGNG07B",
+    "output": "assets/art/may11/FGNG07B.png",
+    "reference": "reference/original/images/FGNG07B/FGNG07B.png",
+    "alpha": false,
+    "prompt": "Use case: identity-preserve. Image1 original B supplies exact pose/expression; image2 new A master supplies finished Nagisa and stagecostume/backstageenvironment. Eyes CLOSED, head gently bowed, tiny closed concentrated mouth. Raise BOTH hands to upperchest with fingers gently resting together over bow as source, anatomically correct two wrists and five fingers each, visible original darklongsleeve under cape. Same auburnhair/twoahoge/redclips, white capelet burgundy decorative border, largeburgundybow, darkbluehighneck/skirt. Same darkcurtainleft, bluerearwall/highwindow/closedmetaldoorright, diagonalpastelstagebeamupperright. Mattecloth, no normaluniform/PJs,16:9.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGNG07B/FGNG07B.png",
+        "sha256": "1565f04fc71b0c82a27791c78fa4c354c7d1226bdfca1c82af28fd62780f5058",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may11/FGNG07A.png",
+        "sha256": "39da1b62db751e56ef1dc00d1bfc40b89fccd39c8521ed2e628c153a39eac545",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d1b58c7e-85d8-4cba-a0cf-1ea908039f90.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "77e9a2c0b397427fdd73368f78cb9030cebe27ed215da557ddb2c4e61b960c9a"
+  },
+  {
+    "resource": "FGSB07A",
+    "output": "assets/art/may11/FGSB07A.png",
+    "reference": "reference/original/images/FGSB07A/FGSB07A.png",
+    "alpha": false,
+    "prompt": "Create production CLANNAD remake full event CG FGSB07A, single complete 16:9 1672x941 anime painting. Image1 is the exact original camera, costume, body lean and facial variant; image2 is existing Misae Sagara identity/blue hair and green-gold eyes only, NOT its apron or upright pose. Character: adult woman Misae leans forward between classroom desks toward a cat below the visible frame; head tilted down toward viewer, gently open green-gold eyes with worried/sleepy lids, small OPEN round speaking mouth, faint blush. Preserve blue hair tied in braided/looped bun at back with two long cheek strands. Keep natural adult neck/shoulders and torso under cloth. Original clothes: white button blouse with open collar and rolled cuffs, loose pale-gold ribbon/tie, denim blue lower garment, cream outer jacket draped behind her arms/hips. Keep original coverage; no additional exposure, no lingerie, no visible cat or invented hands. Background separately: quiet gray-walled classroom, fluorescent ceiling lamps, pink daylight through left window, wood chair/desk backs and diagonal metal desk supports close to camera; retain the deliberate Dutch-angle low viewpoint and correct perspective. Clean controlled contours, layered blue hair masses with selective fine lines and soft highlights, matte soft cotton rather than plastic. Preserve expression/pose and scene; no text, watermark or added people.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGSB07A/FGSB07A.png",
+        "sha256": "676d4fe607db978ba7b8c520b9b8176fcd6702ab4c7ac10bff4a4b6883b64b7a",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/april16-18/CGMS10.png",
+        "sha256": "138ecb1cfb74672fc95d219f05bf8eabb8fc1740738ff835b4e10a8a0d28e08e",
+        "role": "existing remake character identity or setting; costume, expression, objects and lighting follow the original variant"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-cf13f358-ab50-421f-9b58-6052f42659ce.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "07c4ebc87532910f4c952728876572378e54ae364efab94424075f60f720b3f5"
+  },
+  {
+    "resource": "FGSB07B",
+    "output": "assets/art/may11/FGSB07B.png",
+    "reference": "reference/original/images/FGSB07B/FGSB07B.png",
+    "alpha": false,
+    "prompt": "Use case: identity-preserve. Image1 original B defines expression, image2 new A master defines same finished Misae Sagara and classroom. Adult woman blue hair tied loop/braided bun, green-gold eyes. Keep her bent-forward posture between diagonal foreground desks, white open-collar rolled-cuff blouse, loose palegold ribbon, cream jacket around hips and denim lower. B expression: open eyes looking toward viewer slightly less sleepy than A, tiny OPEN rounded speaking mouth per source; not a closed smile. Preserve source subtle distinction, blush. Same Dutch-angle classroom desks/chairs grayceiling fluorescentlights/pinklightleft, no cat or extra hands visible, matte cloth.16:9.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGSB07B/FGSB07B.png",
+        "sha256": "2636e81bc78fbd723c3d1488e69c5f1bdc22a08b2c1f36997c47e3e28f309656",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may11/FGSB07A.png",
+        "sha256": "07c4ebc87532910f4c952728876572378e54ae364efab94424075f60f720b3f5",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b1ce1097-b225-49f4-86e3-bb7403c84b0c.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "8076c83276f38d1c448fff9d30269b09aaaa60befb0ee4d3e17f0deb01a98c0f"
+  },
+  {
+    "resource": "FGSB07C",
+    "output": "assets/art/may11/FGSB07C.png",
+    "reference": "reference/original/images/FGSB07C/FGSB07C.png",
+    "alpha": false,
+    "prompt": "Use case: identity-preserve. Image1 original C defines exact surprised expression, image2 new A master supplies finished adult Misae Sagara and identical classroom/costume/posture. Change her eyes to visibly WIDE OPEN round green-gold eyes and raised lids, tiny open surprised speaking mouth as source, blush. Same blue looped bun and long cheek strands, rolled white blouse, loose palegold tie, cream jacket draped hips, denim lower. Keep lean between desks, same diagonal metal supports and chairs, gray ceiling/pink light left. No cat, no added hands, no new exposure, no text,16:9.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGSB07C/FGSB07C.png",
+        "sha256": "4d4d4d56cbf9dd8c6536df8ab7c168e7d7527336e98fc73fb266c4f589f22ebd",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may11/FGSB07A.png",
+        "sha256": "07c4ebc87532910f4c952728876572378e54ae364efab94424075f60f720b3f5",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d15cc638-bb7c-47c4-9d2e-841881117bf4.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "25a8fe7bfbf3dfb0d93691675991c7bc462d9b0e81479817eb362a381ad494ba"
+  },
+  {
+    "resource": "FGSB07D",
+    "output": "assets/art/may11/FGSB07D.png",
+    "reference": "reference/original/images/FGSB07D/FGSB07D.png",
+    "alpha": false,
+    "prompt": "Use case: identity-preserve. Image1 original D defines exact happy expression. Image2 new A master supplies finished adult Misae Sagara, costume, bent-forward pose and classroom. Eyes CLOSED in friendly curved happy arcs, small OPEN warm laughing/speaking mouth, blush. Same blue looped bun/long cheek strands, rolled white blouse and loose gold tie, cream jacket around hips/denimlower. Preserve Dutch angle desk metal supports/chairs, grayceiling fluorescentlights andpinklightleft. No added cat or hands, no new skin exposure or costumechange. Mattecloth restrained hairshine,16:9.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGSB07D/FGSB07D.png",
+        "sha256": "665e173bae74837c12e0f7b95da0fffcc139e6f731e00776ea468b7184873f98",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may11/FGSB07A.png",
+        "sha256": "07c4ebc87532910f4c952728876572378e54ae364efab94424075f60f720b3f5",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-078fa634-3760-40f1-ab1a-757389ad4d08.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "3119918757905dbd612f01bf957f6d279f87030593c538b17455aa249ee7ba27"
   }
 ]

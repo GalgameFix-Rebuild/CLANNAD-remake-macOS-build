@@ -1,0 +1,38 @@
+{
+  "previous_date": "0510",
+  "previous_git_commit": "9ea07daab255bf51ed8ad408a2388bb82679593d",
+  "previous_fingerprint": "875e3c2fe2cb5f4f",
+  "previous_events": 140567,
+  "previous_messages": 70174,
+  "previous_score": "assets/direction/opening-may10-complete-v5.json",
+  "previous_story": "assets/story/opening-may10-complete-v5.json",
+  "dates": [
+    "0511"
+  ],
+  "source_files": [
+    "seen1511.ss",
+    "seen2511.ss",
+    "seen3511.ss",
+    "seen4511.ss",
+    "seen6511.ss"
+  ],
+  "previous_art_count": 993,
+  "previous_art_canonical_sha256": "1e695911fa658106fc3fad510f71bc7101ff2455638f0a77e0f3bd1dca7a3b01",
+  "previous_scene_anchors": 1713,
+  "previous_scene_anchors_canonical_sha256": "3a5b6570a768599827ff56cefe3b97d9a33b7845b6fdb2207184c0d7a678ad73",
+  "scope_notes": [
+    "Five complete May11 files; Tomoyo skips May12 and stops before May13. Other normal routes stop before May12; original endings remain closed.",
+    "Misae, Kotomi and Yukimura clear states are first read on May11. Exact boundary seeds cover both global-clear states; Yukimura uses the original alternate April26 lunch choice to preserve the encounter flag.",
+    "Concurrent bindings, frame-limit and unadopted CG trials remain separate."
+  ],
+  "source_ranges": {
+    "seen6900.ss": [
+      1140,
+      1293
+    ]
+  },
+  "helper_files": [
+    "seen4999.ss",
+    "seen9071.ss"
+  ]
+}

@@ -121,7 +121,7 @@ def command(c,scene,line,text):
         emit('diagonal_beam',direction={'@ゾリオン左上':-1,'@ゾリオン右上':1,'@ゾリオン交差':0}[text],duration_ms=352,
              macro_source=dict(file='seen9072.ss',entry={'@ゾリオン左上':2,'@ゾリオン右上':1,'@ゾリオン交差':3}[text]))
         emit('wait',duration_ms=352,interruptible=True)
-    elif text in ['@名前＿秋生＿秋生','@呼称＿早苗→朋也＿岡崎さん']:
+    elif text in ['@名前＿秋生＿秋生','@呼称＿早苗→朋也＿岡崎さん','@呼称＿早苗→朋也＿朋也さん']:
         emit('assign',variable=text,value=dict(literal=1))
     elif text.startswith(('@名前比較＿','@名前検索＿')):
         # The official edition fixes the protagonist's name to 岡崎朋也.
@@ -171,7 +171,7 @@ def command(c,scene,line,text):
     elif m:=re.fullmatch(r'@PCMSTOP(?:\((\d+)\))?',text,re.I):
         channel=int(m[1] or 0)
         resource=getattr(c,'last_pcm_resources',{}).get(channel)
-        assert resource in ['SENRITU','KYOFU','UOO','TUNAMI'] or (resource is not None and getattr(c,'pcm_loop_resources',{}).get(channel)==resource), 'PCM stop requires a saved-clock track'
+        assert resource in ['SENRITU','KYOFU','UOO','TUNAMI'] or resource in getattr(c,'resumable_pcm',set()) or (resource is not None and getattr(c,'pcm_loop_resources',{}).get(channel)==resource), ('PCM stop requires a saved-clock track',scene,line,channel,resource)
         emit('ambient_fade',channel=channel,duration_ms=100,macro_source=dict(file='_CL_forCLANNAD.inc',line=611))
     elif m:=re.fullmatch(r'@PCMPLAY\((\w+)(?:,\s*(\d+))?(?:,\s*0)?\)\s*TIMEWAIT\((\d+)\)',text,re.I):
         if not hasattr(c,'last_pcm_resources'):c.last_pcm_resources={}
@@ -240,7 +240,7 @@ def command(c,scene,line,text):
     elif m:=re.fullmatch(r'@BOXFLUSH\((\d+),(\d+),(\d+),(\d+)\)',text):
         emit('flash',color=list(map(int,m.groups()[:3])),duration_ms=int(m[4]))
         emit('wait',duration_ms=int(m[4]),interruptible=True)
-    elif text.startswith('@智代コンボ'):
+    elif text.startswith('@智代コンボ') and re.fullmatch(r'@[^()=]+(?:\(.*\))?',text):
         from chapter_combo import expand
         expand(c,scene,line,text)
     else:return False
