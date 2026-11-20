@@ -1,0 +1,26 @@
+{
+  "previous_date": "0511",
+  "previous_git_commit": "c4a79d27ce3906334f27513907876f000c0f402b",
+  "previous_fingerprint": "9bba79ac825b1c40",
+  "previous_events": 145786,
+  "previous_messages": 72730,
+  "previous_score": "assets/direction/opening-may11-complete-v5.json",
+  "previous_story": "assets/story/opening-may11-complete-v5.json",
+  "dates": [
+    "0512"
+  ],
+  "source_files": [
+    "seen1512.ss",
+    "seen3512.ss",
+    "seen4512.ss",
+    "seen6512.ss"
+  ],
+  "previous_art_count": 1023,
+  "previous_art_canonical_sha256": "af0488ec579e183718b0efe69913aaa52ed967aa30e46f9f186906161b994d1d",
+  "previous_scene_anchors": 1834,
+  "previous_scene_anchors_canonical_sha256": "d5725bdccb9a7f3c002e59aec8ceb90e3122414b68e21f1108a8eec333ebf896",
+  "scope_notes": [
+    "Only new May12 source, audio, art and directly affected save/navigation interfaces. Tomoyo skips to May13.",
+    "Independent ongoing settings/fonts and old-CG changes remain outside this chapter commit."
+  ]
+}

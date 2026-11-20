@@ -11,6 +11,7 @@ pub struct StageEffects {
     pub background_close_window: bool,
     pub combo: Combo,
     pub flash: Option<Flash>,
+    pub additive_white: Option<(u64, u64, bool)>,
     pub fantasy_title: Option<FantasyTitle>,
     pub message_clear: bool,
     pub message_instant: bool,

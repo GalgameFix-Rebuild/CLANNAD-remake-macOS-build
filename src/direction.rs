@@ -16,7 +16,7 @@ const SCENE_RESOURCES: &[&str] = &[
     "SIRO", "KURO", "AKA", "BG300", "BG031", "BG033", "FGNG01A", "FGNG01B", "FGNG01C", "FGNG01D",
     "FGNG01E", "BG011",
 ];
-const CHAPTER_NUMERALS: [&str; 28] = [
+const CHAPTER_NUMERALS: [&str; 29] = [
     "一",
     "二",
     "三",
@@ -45,6 +45,7 @@ const CHAPTER_NUMERALS: [&str; 28] = [
     "二十六",
     "二十七",
     "二十八",
+    "二十九",
 ];
 
 fn calendar_day(id: &str) -> Option<usize> {
@@ -244,6 +245,11 @@ pub enum Step {
     Flash {
         color: [u8; 3],
         duration_ms: u64,
+    },
+    AdditiveWhite {
+        duration_ms: u64,
+        reverse: bool,
+        show: bool,
     },
     FantasyPhase {
         phase: String,
@@ -1180,6 +1186,7 @@ impl Director {
                     close_window,
                     filter_mode,
                 } => {
+                    self.state.effects.additive_white = None;
                     let pending = resource == "CURRENT" && self.state.effects.background_changed;
                     let resource = if resource == "CURRENT" {
                         self.state
@@ -1622,6 +1629,14 @@ impl Director {
                     self.now_ms,
                     &mut self.state.flags,
                 ),
+                Step::AdditiveWhite {
+                    duration_ms,
+                    reverse,
+                    show,
+                } => {
+                    self.state.effects.additive_white =
+                        show.then_some((self.now_ms, duration_ms, reverse));
+                }
                 Step::Flash { color, duration_ms } => {
                     self.state.effects.flash = Some(Flash {
                         color,
@@ -2166,6 +2181,14 @@ impl Director {
             saved.state.music.fade_from.is_finite()
                 && (0. ..=1.).contains(&saved.state.music.fade_from),
             "音乐包络无效"
+        );
+        ensure!(
+            saved
+                .state
+                .effects
+                .additive_white
+                .is_none_or(|(start, duration, _)| start <= saved.now_ms && duration <= 60000),
+            "加算白幕时钟无效"
         );
         ensure!(
             saved.state.effects.ambient.len() <= 8
@@ -3057,3 +3080,6 @@ mod tests_may10;
 
 #[cfg(test)]
 mod tests_may11;
+
+#[cfg(test)]
+mod tests_may12;

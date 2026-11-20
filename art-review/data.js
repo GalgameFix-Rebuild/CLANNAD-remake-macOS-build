@@ -363,6 +363,38 @@ window.ART_REVIEW_DATA = {
         {
           "id": "FGSB07D",
           "label": "美佐枝 · 找到猫 · 闭眼笑"
+        },
+        {
+          "id": "FGKT06A",
+          "label": "琴美 · 童年小提琴 · 初见"
+        },
+        {
+          "id": "FGKT06B",
+          "label": "琴美 · 童年小提琴 · 微笑"
+        },
+        {
+          "id": "FGKT07A",
+          "label": "琴美 · 醒来 · 微笑"
+        },
+        {
+          "id": "FGKT07B",
+          "label": "琴美 · 醒来 · 惊讶"
+        },
+        {
+          "id": "FGKT07C",
+          "label": "琴美 · 醒来 · 感慨"
+        },
+        {
+          "id": "FGKT10A",
+          "label": "琴美与朋也 · 拥抱 · 惊讶"
+        },
+        {
+          "id": "FGKT10B",
+          "label": "琴美与朋也 · 拥抱 · 犹豫"
+        },
+        {
+          "id": "FGKT11",
+          "label": "琴美与朋也 · 亲吻"
         }
       ],
       "versions": [
@@ -1616,6 +1648,118 @@ window.ART_REVIEW_DATA = {
               "sha256": "c162ffcb9f80e0c3feb9078620bbfb6b6f661a83a51de51001949189bcbb979d",
               "source": "reference/original/images/FGFU03B/FGFU03B.png",
               "presentation": "scene"
+            },
+            "FGKT07A": {
+              "src": "../reference/original/images/FGKT07A/FGKT07A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "820ff458e3b5d9fa87a8844cb7171ac62a6befc5b1348b7de0a559f41fa093fd",
+              "source": "reference/original/images/FGKT07A/FGKT07A.png",
+              "presentation": "scene"
+            },
+            "FGKT07C": {
+              "src": "../reference/original/images/FGKT07C/FGKT07C.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "fa837561532bc39c22dfe52c0ad7cdfff772b6521261d5f38293483cf59c3dd0",
+              "source": "reference/original/images/FGKT07C/FGKT07C.png",
+              "presentation": "scene"
+            },
+            "FGKT11": {
+              "src": "../reference/original/images/FGKT11/FGKT11.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "67c8b83948a05d471cdff154de0c3719fbbe93a27fd2ce0e293e976ad889f5dc",
+              "source": "reference/original/images/FGKT11/FGKT11.png",
+              "presentation": "scene"
+            },
+            "FGKT10A": {
+              "src": "../reference/original/images/FGKT10A/FGKT10A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "96b883029f22b59fbee592c55cab8a98d7c4bc262ddcb6e2e0ec74f3a6288170",
+              "source": "reference/original/images/FGKT10A/FGKT10A.png",
+              "presentation": "scene"
+            },
+            "FGKT06B": {
+              "src": "../reference/original/images/FGKT06B/FGKT06B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "4493b73c428a20d3d0bb7ff334e5a071d31925333514d1ed52e038a5270e6f6d",
+              "source": "reference/original/images/FGKT06B/FGKT06B.png",
+              "presentation": "scene"
+            },
+            "FGKT07B": {
+              "src": "../reference/original/images/FGKT07B/FGKT07B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "fe8101bd9e0be6ebcffa707ecbc7033456c5fdabfc27e5b0bfea36b96e640e50",
+              "source": "reference/original/images/FGKT07B/FGKT07B.png",
+              "presentation": "scene"
+            },
+            "FGKT06A": {
+              "src": "../reference/original/images/FGKT06A/FGKT06A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "a2931d8c746de4c8ab95d17ca382f9514fe1b65bdc8b73505db38f527d9d5d2b",
+              "source": "reference/original/images/FGKT06A/FGKT06A.png",
+              "presentation": "scene"
+            },
+            "FGKT10B": {
+              "src": "../reference/original/images/FGKT10B/FGKT10B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "4a225783341eb620ffd1e7ae258ff86c727b332e0efbe59ed3fb9623ffee1a19",
+              "source": "reference/original/images/FGKT10B/FGKT10B.png",
+              "presentation": "scene"
             }
           }
         },
@@ -1777,7 +1921,15 @@ window.ART_REVIEW_DATA = {
             "FGSB07C": null,
             "FGSB07B": null,
             "FGFU04B": null,
-            "FGFU03B": null
+            "FGFU03B": null,
+            "FGKT07A": null,
+            "FGKT07C": null,
+            "FGKT11": null,
+            "FGKT10A": null,
+            "FGKT06B": null,
+            "FGKT07B": null,
+            "FGKT06A": null,
+            "FGKT10B": null
           }
         },
         {
@@ -2003,7 +2155,15 @@ window.ART_REVIEW_DATA = {
             "FGSB07C": null,
             "FGSB07B": null,
             "FGFU04B": null,
-            "FGFU03B": null
+            "FGFU03B": null,
+            "FGKT07A": null,
+            "FGKT07C": null,
+            "FGKT11": null,
+            "FGKT10A": null,
+            "FGKT06B": null,
+            "FGKT07B": null,
+            "FGKT06A": null,
+            "FGKT10B": null
           }
         },
         {
@@ -2125,7 +2285,15 @@ window.ART_REVIEW_DATA = {
             "FGSB07C": null,
             "FGSB07B": null,
             "FGFU04B": null,
-            "FGFU03B": null
+            "FGFU03B": null,
+            "FGKT07A": null,
+            "FGKT07C": null,
+            "FGKT11": null,
+            "FGKT10A": null,
+            "FGKT06B": null,
+            "FGKT07B": null,
+            "FGKT06A": null,
+            "FGKT10B": null
           }
         },
         {
@@ -3392,6 +3560,118 @@ window.ART_REVIEW_DATA = {
               "sha256": "7d90d04e967dde8130902baebe1c84e6e06f0dae2b310431b7bd5386a3eb9e0d",
               "source": "assets/art/may11/FGFU03B.png",
               "presentation": "scene"
+            },
+            "FGKT07A": {
+              "src": "../assets/art/may12/FGKT07A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "1875d5290b3da34bd75cf067e7757e2a5ea70d653573768f6086eb75b96ac160",
+              "source": "assets/art/may12/FGKT07A.png",
+              "presentation": "scene"
+            },
+            "FGKT07C": {
+              "src": "../assets/art/may12/FGKT07C.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "51ccf67b3b871f3e4ea223e5703b66f8a117c996357ee5dcb528ada95404be9a",
+              "source": "assets/art/may12/FGKT07C.png",
+              "presentation": "scene"
+            },
+            "FGKT11": {
+              "src": "../assets/art/may12/FGKT11.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "0d251146d6cbd53b4a42d2a7139b4e497cb1d73d00e53125f09240b1578a3531",
+              "source": "assets/art/may12/FGKT11.png",
+              "presentation": "scene"
+            },
+            "FGKT10A": {
+              "src": "../assets/art/may12/FGKT10A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "278507b8e5f56090e5e943601cc9e8d19e93412a1c5192ceb394f5bc79fd88f2",
+              "source": "assets/art/may12/FGKT10A.png",
+              "presentation": "scene"
+            },
+            "FGKT06B": {
+              "src": "../assets/art/may12/FGKT06B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "9997eb56733cdfe9d19a2a88c9527a6d8141f8f8fa88db8b6affb1050049188d",
+              "source": "assets/art/may12/FGKT06B.png",
+              "presentation": "scene"
+            },
+            "FGKT07B": {
+              "src": "../assets/art/may12/FGKT07B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "fc594e2d41764a2428cf53b4adde67b3851baa896db5f104a0f0c47ac4087a58",
+              "source": "assets/art/may12/FGKT07B.png",
+              "presentation": "scene"
+            },
+            "FGKT06A": {
+              "src": "../assets/art/may12/FGKT06A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "21bec918687d8465f056d3c278b49c6d94ac33b2731d6ca846e4c019ceb0b858",
+              "source": "assets/art/may12/FGKT06A.png",
+              "presentation": "scene"
+            },
+            "FGKT10B": {
+              "src": "../assets/art/may12/FGKT10B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "44a24be749ce99ddc60960b16f709226005aaf46906e7cc0cd9a51bb4a869f61",
+              "source": "assets/art/may12/FGKT10B.png",
+              "presentation": "scene"
             }
           }
         },
@@ -3502,7 +3782,15 @@ window.ART_REVIEW_DATA = {
             "FGSB07C": null,
             "FGSB07B": null,
             "FGFU04B": null,
-            "FGFU03B": null
+            "FGFU03B": null,
+            "FGKT07A": null,
+            "FGKT07C": null,
+            "FGKT11": null,
+            "FGKT10A": null,
+            "FGKT06B": null,
+            "FGKT07B": null,
+            "FGKT06A": null,
+            "FGKT10B": null
           }
         },
         {
@@ -3638,7 +3926,15 @@ window.ART_REVIEW_DATA = {
             "FGSB07C": null,
             "FGSB07B": null,
             "FGFU04B": null,
-            "FGFU03B": null
+            "FGFU03B": null,
+            "FGKT07A": null,
+            "FGKT07C": null,
+            "FGKT11": null,
+            "FGKT10A": null,
+            "FGKT06B": null,
+            "FGKT07B": null,
+            "FGKT06A": null,
+            "FGKT10B": null
           }
         },
         {
@@ -3748,7 +4044,15 @@ window.ART_REVIEW_DATA = {
             "FGSB07C": null,
             "FGSB07B": null,
             "FGFU04B": null,
-            "FGFU03B": null
+            "FGFU03B": null,
+            "FGKT07A": null,
+            "FGKT07C": null,
+            "FGKT11": null,
+            "FGKT10A": null,
+            "FGKT06B": null,
+            "FGKT07B": null,
+            "FGKT06A": null,
+            "FGKT10B": null
           }
         },
         {
@@ -3858,7 +4162,15 @@ window.ART_REVIEW_DATA = {
             "FGSB07C": null,
             "FGSB07B": null,
             "FGFU04B": null,
-            "FGFU03B": null
+            "FGFU03B": null,
+            "FGKT07A": null,
+            "FGKT07C": null,
+            "FGKT11": null,
+            "FGKT10A": null,
+            "FGKT06B": null,
+            "FGKT07B": null,
+            "FGKT06A": null,
+            "FGKT10B": null
           }
         }
       ]
@@ -6468,6 +6780,54 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGNG36E",
           "label": ""
+        },
+        {
+          "id": "CGNG10BZ",
+          "label": ""
+        },
+        {
+          "id": "CGNG12B",
+          "label": ""
+        },
+        {
+          "id": "CGNG13B",
+          "label": ""
+        },
+        {
+          "id": "CGNG14B",
+          "label": ""
+        },
+        {
+          "id": "CGNG16B",
+          "label": ""
+        },
+        {
+          "id": "CGNG17B",
+          "label": ""
+        },
+        {
+          "id": "CGNG22B",
+          "label": ""
+        },
+        {
+          "id": "CGNG22BZ",
+          "label": ""
+        },
+        {
+          "id": "CGNG30B",
+          "label": ""
+        },
+        {
+          "id": "CGNG31B",
+          "label": ""
+        },
+        {
+          "id": "CGNG32B",
+          "label": ""
+        },
+        {
+          "id": "CGNG33B",
+          "label": ""
         }
       ],
       "versions": [
@@ -7541,6 +7901,162 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "d545289b138d455aaeb862ce997d683c2c7ea9c79d4cbb76ba006b020f1735ac",
               "source": "reference/original/images/cgng36e/cgng36e.png"
+            },
+            "CGNG14B": {
+              "src": "../reference/original/images/cgng14b/cgng14b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "19400bc1359e502340ab199cd021ec402923f2b64450a03cf7022b5383ac0878",
+              "source": "reference/original/images/cgng14b/cgng14b.png"
+            },
+            "CGNG32B": {
+              "src": "../reference/original/images/cgng32b/cgng32b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                357,
+                74,
+                914,
+                960
+              ],
+              "sha256": "629b6a218e7ba7b0253fe4bd34d401977678fcab39e26ccefa801d4368c73821",
+              "source": "reference/original/images/cgng32b/cgng32b.png"
+            },
+            "CGNG31B": {
+              "src": "../reference/original/images/cgng31b/cgng31b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                357,
+                74,
+                914,
+                960
+              ],
+              "sha256": "c1c0370ad6c52d7ebb9aec02c045d32637bec6050d9d91877938d61e69d30eb0",
+              "source": "reference/original/images/cgng31b/cgng31b.png"
+            },
+            "CGNG30B": {
+              "src": "../reference/original/images/cgng30b/cgng30b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                357,
+                74,
+                914,
+                960
+              ],
+              "sha256": "98d3af28742a54a652abf1b0da9da3a229501736284caa489c8aca5e52bd48c3",
+              "source": "reference/original/images/cgng30b/cgng30b.png"
+            },
+            "CGNG13B": {
+              "src": "../reference/original/images/cgng13b/cgng13b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "c02a794cc0de0eec40019ea92310c929f16c330a6a479b29d0c39170037b01c5",
+              "source": "reference/original/images/cgng13b/cgng13b.png"
+            },
+            "CGNG16B": {
+              "src": "../reference/original/images/cgng16b/cgng16b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "0b05298d5b38ddc22e12097a07fb9b2f432f909913d91386ea7fbfe8967cc08a",
+              "source": "reference/original/images/cgng16b/cgng16b.png"
+            },
+            "CGNG12B": {
+              "src": "../reference/original/images/cgng12b/cgng12b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "b16fe4532f2d5de4012303930fe7d2d4f2cc75ef6325d72a20dc234c63375ee1",
+              "source": "reference/original/images/cgng12b/cgng12b.png"
+            },
+            "CGNG33B": {
+              "src": "../reference/original/images/cgng33b/cgng33b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                357,
+                74,
+                914,
+                960
+              ],
+              "sha256": "ae0eceb9ca579bba285acb79121ff59e6401541620bbf3de60e24fc5b19d2ee5",
+              "source": "reference/original/images/cgng33b/cgng33b.png"
+            },
+            "CGNG22BZ": {
+              "src": "../reference/original/images/cgng22bz/cgng22bz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "17cacd292ec16f033ddea010b38d42ea112e6089a9a6ddfad3cc076f6c057011",
+              "source": "reference/original/images/cgng22bz/cgng22bz.png"
+            },
+            "CGNG22B": {
+              "src": "../reference/original/images/cgng22b/cgng22b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "06e3146a074705c0aac016bf62a8c1039031a3dd562b4bf15e85f1bc564150c3",
+              "source": "reference/original/images/cgng22b/cgng22b.png"
+            },
+            "CGNG10BZ": {
+              "src": "../reference/original/images/cgng10bz/cgng10bz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "ee9d33fb9534436ce99e65225fa32e7433966c0d3bfc6524ad879b6b63613a35",
+              "source": "reference/original/images/cgng10bz/cgng10bz.png"
+            },
+            "CGNG17B": {
+              "src": "../reference/original/images/cgng17b/cgng17b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "c6a7663a344e5453f10503435f8991b10fd4d0743dc2d6ae0217c7e54a2ada17",
+              "source": "reference/original/images/cgng17b/cgng17b.png"
             }
           }
         },
@@ -8614,6 +9130,162 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "005e2dec04d20a3291e1beb44cf73122cae0f0872c554f9bc96299739fb8fad6",
               "source": "assets/art/may10/CGNG36E.png"
+            },
+            "CGNG14B": {
+              "src": "../assets/art/may12/CGNG14B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                226,
+                24,
+                881,
+                1448
+              ],
+              "sha256": "f2c2a5d2bd82d580bf6f4858db23f1d0ec5e158bc2d41a402e28863b7c6eb715",
+              "source": "assets/art/may12/CGNG14B.png"
+            },
+            "CGNG32B": {
+              "src": "../assets/art/may12/CGNG32B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                234,
+                27,
+                860,
+                1448
+              ],
+              "sha256": "a90b75acb11f15542087d49fa4f0d12af2b87e5a1b4d24d4357bcb9db5b13f64",
+              "source": "assets/art/may12/CGNG32B.png"
+            },
+            "CGNG31B": {
+              "src": "../assets/art/may12/CGNG31B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                232,
+                25,
+                862,
+                1448
+              ],
+              "sha256": "116fe10ca6cd62a3b9b18d2d868731280e4d5cda397061d252bcecff14368411",
+              "source": "assets/art/may12/CGNG31B.png"
+            },
+            "CGNG30B": {
+              "src": "../assets/art/may12/CGNG30B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                238,
+                29,
+                859,
+                1448
+              ],
+              "sha256": "9aab0f86b6a805710f2f38e2d78a14e09d0a662090f46f3ca91792305b58cd57",
+              "source": "assets/art/may12/CGNG30B.png"
+            },
+            "CGNG13B": {
+              "src": "../assets/art/may12/CGNG13B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                245,
+                22,
+                872,
+                1448
+              ],
+              "sha256": "8b8c18bd1923715fd0b26bc86df63153ff1011e48a20f3128fe5b865d10cc11d",
+              "source": "assets/art/may12/CGNG13B.png"
+            },
+            "CGNG16B": {
+              "src": "../assets/art/may12/CGNG16B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                207,
+                31,
+                894,
+                1448
+              ],
+              "sha256": "f8e9457728bddc5cb1a640b6e37242b4500d94b3bc4360000b5a5ad4dadb83bd",
+              "source": "assets/art/may12/CGNG16B.png"
+            },
+            "CGNG12B": {
+              "src": "../assets/art/may12/CGNG12B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                500,
+                31,
+                958,
+                1086
+              ],
+              "sha256": "e65e9b35cf64928086a96b4532a5f684193f140bdb72c98ef22ca3b6c974db15",
+              "source": "assets/art/may12/CGNG12B.png"
+            },
+            "CGNG33B": {
+              "src": "../assets/art/may12/CGNG33B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                232,
+                26,
+                864,
+                1448
+              ],
+              "sha256": "6169b1c65ddd365e065ec12d13594ec9e1d886f0ad9df127542af7a1c3a78ae8",
+              "source": "assets/art/may12/CGNG33B.png"
+            },
+            "CGNG22BZ": {
+              "src": "../assets/art/may12/CGNG22BZ.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                255,
+                24,
+                856,
+                1436
+              ],
+              "sha256": "ac94c46d63816503e24e3c54b6d6b68d67b8612c8bfb35cd916eba4db7fe4bce",
+              "source": "assets/art/may12/CGNG22BZ.png"
+            },
+            "CGNG22B": {
+              "src": "../assets/art/may12/CGNG22B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                213,
+                22,
+                907,
+                1448
+              ],
+              "sha256": "c9215572184eee87731d87273242e9ab43d724cea3fd0af35e668b39a8146836",
+              "source": "assets/art/may12/CGNG22B.png"
+            },
+            "CGNG10BZ": {
+              "src": "../assets/art/may12/CGNG10BZ.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                259,
+                26,
+                849,
+                1435
+              ],
+              "sha256": "b68621a650694f3cf8884011a6fb30e7ca366e26c1ad11df81f031d667efe480",
+              "source": "assets/art/may12/CGNG10BZ.png"
+            },
+            "CGNG17B": {
+              "src": "../assets/art/may12/CGNG17B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                234,
+                28,
+                874,
+                1448
+              ],
+              "sha256": "ee68df994a058932e40526ff3696f341265517e9917fe73d2f3efb66a2c3ef2a",
+              "source": "assets/art/may12/CGNG17B.png"
             }
           }
         }
@@ -11880,6 +12552,10 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGRY26B",
           "label": ""
+        },
+        {
+          "id": "CGRY17D",
+          "label": ""
         }
       ],
       "versions": [
@@ -12745,6 +13421,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "0b8f4566287544e15c7c1fd405571ca6271bc9bc9c67f51bc2e80cc5645968a8",
               "source": "reference/original/images/cgry26b/cgry26b.png"
+            },
+            "CGRY17D": {
+              "src": "../reference/original/images/cgry17d/cgry17d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                375,
+                97,
+                896,
+                960
+              ],
+              "sha256": "a858562d4742ced2cf8732385ba9536264f811347ddb85da12d33ba2cb81467d",
+              "source": "reference/original/images/cgry17d/cgry17d.png"
             }
           }
         },
@@ -13610,6 +14299,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "d354f50189236bbe87c9d0a40aeb47fc19179a322b1569ed40a42180efbba8be",
               "source": "assets/art/april28/CGRY26B.png"
+            },
+            "CGRY17D": {
+              "src": "../assets/art/may12/CGRY17D.png",
+              "width": 1070,
+              "height": 1470,
+              "bounds": [
+                188,
+                91,
+                895,
+                1470
+              ],
+              "sha256": "107318043bb5039bd685d3ca46add5b2d51531cd69b50112b0be1286705e3186",
+              "source": "assets/art/may12/CGRY17D.png"
             }
           }
         }
@@ -32550,6 +33252,78 @@ window.ART_REVIEW_DATA = {
         "CGTS10",
         "CGTS11",
         "SCLAP06"
+      ]
+    },
+    {
+      "id": "chapter-0512",
+      "date": "0512",
+      "name": "第29章 · 5月12日",
+      "resources": [
+        "FGKT06A",
+        "FGKT06B",
+        "FGKT07A",
+        "FGKT07B",
+        "FGKT07C",
+        "FGKT10A",
+        "FGKT10B",
+        "FGKT11",
+        "FGKY02H",
+        "FGKY03A",
+        "FGKY03B",
+        "FGKY05B",
+        "BG006N1",
+        "BG010N1",
+        "BG015B",
+        "BG020",
+        "BG022",
+        "BG031Y",
+        "BG033N",
+        "BG034",
+        "BG035",
+        "BG050B",
+        "BG050Y",
+        "BG051F",
+        "BG051I",
+        "BG051J",
+        "BG051S",
+        "BG084",
+        "CGKT12C",
+        "CGKT12D",
+        "CGKT13C",
+        "CGKT15D",
+        "CGKT16C",
+        "CGKT31D",
+        "CGNG10BZ",
+        "CGNG12B",
+        "CGNG13B",
+        "CGNG14B",
+        "CGNG16B",
+        "CGNG17B",
+        "CGNG22B",
+        "CGNG22BZ",
+        "CGNG30B",
+        "CGNG31B",
+        "CGNG32B",
+        "CGNG33B",
+        "CGRY11D",
+        "CGRY12D",
+        "CGRY13D",
+        "CGRY14D",
+        "CGRY15D",
+        "CGRY16D",
+        "CGRY17D",
+        "CGRY18D",
+        "CGRY19D",
+        "CGRY19E",
+        "CGRY20D",
+        "CGRY20E",
+        "CGRY21D",
+        "CGRY21E",
+        "CGRY22D",
+        "CGRY22E",
+        "CGSN10",
+        "CGSN11",
+        "SCLAP07"
       ]
     }
   ],
@@ -82991,6 +83765,1230 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "8f50eac323428f28f50675d81f9cbf973b6eff82d0d7f5fd3e7a397af2105bf9",
               "source": "assets/art/may11/CGAK12T.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGKT07A": {
+      "id": "FGKT07A",
+      "resource": "FGKT07A",
+      "label": "琴美 · 醒来 · 微笑",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGKT07A": {
+              "src": "../reference/original/images/FGKT07A/FGKT07A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "820ff458e3b5d9fa87a8844cb7171ac62a6befc5b1348b7de0a559f41fa093fd",
+              "source": "reference/original/images/FGKT07A/FGKT07A.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGKT07A": {
+              "src": "../assets/art/may12/FGKT07A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "1875d5290b3da34bd75cf067e7757e2a5ea70d653573768f6086eb75b96ac160",
+              "source": "assets/art/may12/FGKT07A.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "FGKT10A": {
+      "id": "FGKT10A",
+      "resource": "FGKT10A",
+      "label": "琴美与朋也 · 拥抱 · 惊讶",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGKT10A": {
+              "src": "../reference/original/images/FGKT10A/FGKT10A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "96b883029f22b59fbee592c55cab8a98d7c4bc262ddcb6e2e0ec74f3a6288170",
+              "source": "reference/original/images/FGKT10A/FGKT10A.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGKT10A": {
+              "src": "../assets/art/may12/FGKT10A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "278507b8e5f56090e5e943601cc9e8d19e93412a1c5192ceb394f5bc79fd88f2",
+              "source": "assets/art/may12/FGKT10A.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG30B": {
+      "id": "CGNG30B",
+      "resource": "CGNG30B",
+      "label": "古河渚",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG30B": {
+              "src": "../reference/original/images/cgng30b/cgng30b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                357,
+                74,
+                914,
+                960
+              ],
+              "sha256": "98d3af28742a54a652abf1b0da9da3a229501736284caa489c8aca5e52bd48c3",
+              "source": "reference/original/images/cgng30b/cgng30b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG30B": {
+              "src": "../assets/art/may12/CGNG30B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                238,
+                29,
+                859,
+                1448
+              ],
+              "sha256": "9aab0f86b6a805710f2f38e2d78a14e09d0a662090f46f3ca91792305b58cd57",
+              "source": "assets/art/may12/CGNG30B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG16B": {
+      "id": "CGNG16B",
+      "resource": "CGNG16B",
+      "label": "古河渚",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG16B": {
+              "src": "../reference/original/images/cgng16b/cgng16b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "0b05298d5b38ddc22e12097a07fb9b2f432f909913d91386ea7fbfe8967cc08a",
+              "source": "reference/original/images/cgng16b/cgng16b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG16B": {
+              "src": "../assets/art/may12/CGNG16B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                207,
+                31,
+                894,
+                1448
+              ],
+              "sha256": "f8e9457728bddc5cb1a640b6e37242b4500d94b3bc4360000b5a5ad4dadb83bd",
+              "source": "assets/art/may12/CGNG16B.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGKT06B": {
+      "id": "FGKT06B",
+      "resource": "FGKT06B",
+      "label": "琴美 · 童年小提琴 · 微笑",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGKT06B": {
+              "src": "../reference/original/images/FGKT06B/FGKT06B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "4493b73c428a20d3d0bb7ff334e5a071d31925333514d1ed52e038a5270e6f6d",
+              "source": "reference/original/images/FGKT06B/FGKT06B.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGKT06B": {
+              "src": "../assets/art/may12/FGKT06B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "9997eb56733cdfe9d19a2a88c9527a6d8141f8f8fa88db8b6affb1050049188d",
+              "source": "assets/art/may12/FGKT06B.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "BG015B": {
+      "id": "BG015B",
+      "resource": "BG015B",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG015B": {
+              "src": "../reference/original/images/BG015B/BG015B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "ecf9e4f59f6b832f5a350d6ab6a17ffabac852247ccda6dba39d2b1400bae743",
+              "source": "reference/original/images/BG015B/BG015B.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG015B": {
+              "src": "../assets/art/may12/BG015B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "bccb9fff8dc672a09dad8fdc5ad05564f810309b72f6e1ae7a27d80dc250c56e",
+              "source": "assets/art/may12/BG015B.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "BG051S": {
+      "id": "BG051S",
+      "resource": "BG051S",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG051S": {
+              "src": "../reference/original/images/BG051S/BG051S.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "b26245a9a402f5b876dc6aeabe9ab30662d6cddc8dd8fbe31994d484f16d4bb0",
+              "source": "reference/original/images/BG051S/BG051S.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG051S": {
+              "src": "../assets/art/may12/BG051S.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "c076fc44216b7191a5adf4870128f162f3cc6dbd34864d4e6f6d267958d4ec65",
+              "source": "assets/art/may12/BG051S.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG22B": {
+      "id": "CGNG22B",
+      "resource": "CGNG22B",
+      "label": "古河渚",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG22B": {
+              "src": "../reference/original/images/cgng22b/cgng22b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "06e3146a074705c0aac016bf62a8c1039031a3dd562b4bf15e85f1bc564150c3",
+              "source": "reference/original/images/cgng22b/cgng22b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG22B": {
+              "src": "../assets/art/may12/CGNG22B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                213,
+                22,
+                907,
+                1448
+              ],
+              "sha256": "c9215572184eee87731d87273242e9ab43d724cea3fd0af35e668b39a8146836",
+              "source": "assets/art/may12/CGNG22B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG10BZ": {
+      "id": "CGNG10BZ",
+      "resource": "CGNG10BZ",
+      "label": "古河渚",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG10BZ": {
+              "src": "../reference/original/images/cgng10bz/cgng10bz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "ee9d33fb9534436ce99e65225fa32e7433966c0d3bfc6524ad879b6b63613a35",
+              "source": "reference/original/images/cgng10bz/cgng10bz.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG10BZ": {
+              "src": "../assets/art/may12/CGNG10BZ.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                259,
+                26,
+                849,
+                1435
+              ],
+              "sha256": "b68621a650694f3cf8884011a6fb30e7ca366e26c1ad11df81f031d667efe480",
+              "source": "assets/art/may12/CGNG10BZ.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG14B": {
+      "id": "CGNG14B",
+      "resource": "CGNG14B",
+      "label": "古河渚",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG14B": {
+              "src": "../reference/original/images/cgng14b/cgng14b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "19400bc1359e502340ab199cd021ec402923f2b64450a03cf7022b5383ac0878",
+              "source": "reference/original/images/cgng14b/cgng14b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG14B": {
+              "src": "../assets/art/may12/CGNG14B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                226,
+                24,
+                881,
+                1448
+              ],
+              "sha256": "f2c2a5d2bd82d580bf6f4858db23f1d0ec5e158bc2d41a402e28863b7c6eb715",
+              "source": "assets/art/may12/CGNG14B.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGKT07C": {
+      "id": "FGKT07C",
+      "resource": "FGKT07C",
+      "label": "琴美 · 醒来 · 感慨",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGKT07C": {
+              "src": "../reference/original/images/FGKT07C/FGKT07C.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "fa837561532bc39c22dfe52c0ad7cdfff772b6521261d5f38293483cf59c3dd0",
+              "source": "reference/original/images/FGKT07C/FGKT07C.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGKT07C": {
+              "src": "../assets/art/may12/FGKT07C.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "51ccf67b3b871f3e4ea223e5703b66f8a117c996357ee5dcb528ada95404be9a",
+              "source": "assets/art/may12/FGKT07C.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "FGKT06A": {
+      "id": "FGKT06A",
+      "resource": "FGKT06A",
+      "label": "琴美 · 童年小提琴 · 初见",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGKT06A": {
+              "src": "../reference/original/images/FGKT06A/FGKT06A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "a2931d8c746de4c8ab95d17ca382f9514fe1b65bdc8b73505db38f527d9d5d2b",
+              "source": "reference/original/images/FGKT06A/FGKT06A.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGKT06A": {
+              "src": "../assets/art/may12/FGKT06A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "21bec918687d8465f056d3c278b49c6d94ac33b2731d6ca846e4c019ceb0b858",
+              "source": "assets/art/may12/FGKT06A.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG17B": {
+      "id": "CGNG17B",
+      "resource": "CGNG17B",
+      "label": "古河渚",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG17B": {
+              "src": "../reference/original/images/cgng17b/cgng17b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "c6a7663a344e5453f10503435f8991b10fd4d0743dc2d6ae0217c7e54a2ada17",
+              "source": "reference/original/images/cgng17b/cgng17b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG17B": {
+              "src": "../assets/art/may12/CGNG17B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                234,
+                28,
+                874,
+                1448
+              ],
+              "sha256": "ee68df994a058932e40526ff3696f341265517e9917fe73d2f3efb66a2c3ef2a",
+              "source": "assets/art/may12/CGNG17B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGRY17D": {
+      "id": "CGRY17D",
+      "resource": "CGRY17D",
+      "label": "藤林椋",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGRY17D": {
+              "src": "../reference/original/images/cgry17d/cgry17d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                375,
+                97,
+                896,
+                960
+              ],
+              "sha256": "a858562d4742ced2cf8732385ba9536264f811347ddb85da12d33ba2cb81467d",
+              "source": "reference/original/images/cgry17d/cgry17d.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGRY17D": {
+              "src": "../assets/art/may12/CGRY17D.png",
+              "width": 1070,
+              "height": 1470,
+              "bounds": [
+                188,
+                91,
+                895,
+                1470
+              ],
+              "sha256": "107318043bb5039bd685d3ca46add5b2d51531cd69b50112b0be1286705e3186",
+              "source": "assets/art/may12/CGRY17D.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG31B": {
+      "id": "CGNG31B",
+      "resource": "CGNG31B",
+      "label": "古河渚",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG31B": {
+              "src": "../reference/original/images/cgng31b/cgng31b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                357,
+                74,
+                914,
+                960
+              ],
+              "sha256": "c1c0370ad6c52d7ebb9aec02c045d32637bec6050d9d91877938d61e69d30eb0",
+              "source": "reference/original/images/cgng31b/cgng31b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG31B": {
+              "src": "../assets/art/may12/CGNG31B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                232,
+                25,
+                862,
+                1448
+              ],
+              "sha256": "116fe10ca6cd62a3b9b18d2d868731280e4d5cda397061d252bcecff14368411",
+              "source": "assets/art/may12/CGNG31B.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG051I": {
+      "id": "BG051I",
+      "resource": "BG051I",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG051I": {
+              "src": "../reference/original/images/BG051I/BG051I.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "0b3a401b3a6142caf4057f9b93913c20006142b48f9505bfcf02475c3d2e7eda",
+              "source": "reference/original/images/BG051I/BG051I.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG051I": {
+              "src": "../assets/art/may12/BG051I.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "85122cff00d96bd3ca34eb1d9a5ed3dfb8e610d2362ab325de33d792fc1519c1",
+              "source": "assets/art/may12/BG051I.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "BG051J": {
+      "id": "BG051J",
+      "resource": "BG051J",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG051J": {
+              "src": "../reference/original/images/BG051J/BG051J.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "50a4ef58c431c3da1d2a1d2af0a2a026cbf4162d76ea50690f4dede27b1d8c05",
+              "source": "reference/original/images/BG051J/BG051J.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG051J": {
+              "src": "../assets/art/may12/BG051J.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "abec2938291d85cf441b5245f4797247b88541997d7b1bf7e3e280ffa2eea6ed",
+              "source": "assets/art/may12/BG051J.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "FGKT07B": {
+      "id": "FGKT07B",
+      "resource": "FGKT07B",
+      "label": "琴美 · 醒来 · 惊讶",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGKT07B": {
+              "src": "../reference/original/images/FGKT07B/FGKT07B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "fe8101bd9e0be6ebcffa707ecbc7033456c5fdabfc27e5b0bfea36b96e640e50",
+              "source": "reference/original/images/FGKT07B/FGKT07B.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGKT07B": {
+              "src": "../assets/art/may12/FGKT07B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "fc594e2d41764a2428cf53b4adde67b3851baa896db5f104a0f0c47ac4087a58",
+              "source": "assets/art/may12/FGKT07B.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG33B": {
+      "id": "CGNG33B",
+      "resource": "CGNG33B",
+      "label": "古河渚",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG33B": {
+              "src": "../reference/original/images/cgng33b/cgng33b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                357,
+                74,
+                914,
+                960
+              ],
+              "sha256": "ae0eceb9ca579bba285acb79121ff59e6401541620bbf3de60e24fc5b19d2ee5",
+              "source": "reference/original/images/cgng33b/cgng33b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG33B": {
+              "src": "../assets/art/may12/CGNG33B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                232,
+                26,
+                864,
+                1448
+              ],
+              "sha256": "6169b1c65ddd365e065ec12d13594ec9e1d886f0ad9df127542af7a1c3a78ae8",
+              "source": "assets/art/may12/CGNG33B.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGKT11": {
+      "id": "FGKT11",
+      "resource": "FGKT11",
+      "label": "琴美与朋也 · 亲吻",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGKT11": {
+              "src": "../reference/original/images/FGKT11/FGKT11.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "67c8b83948a05d471cdff154de0c3719fbbe93a27fd2ce0e293e976ad889f5dc",
+              "source": "reference/original/images/FGKT11/FGKT11.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGKT11": {
+              "src": "../assets/art/may12/FGKT11.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "0d251146d6cbd53b4a42d2a7139b4e497cb1d73d00e53125f09240b1578a3531",
+              "source": "assets/art/may12/FGKT11.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG32B": {
+      "id": "CGNG32B",
+      "resource": "CGNG32B",
+      "label": "古河渚",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG32B": {
+              "src": "../reference/original/images/cgng32b/cgng32b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                357,
+                74,
+                914,
+                960
+              ],
+              "sha256": "629b6a218e7ba7b0253fe4bd34d401977678fcab39e26ccefa801d4368c73821",
+              "source": "reference/original/images/cgng32b/cgng32b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG32B": {
+              "src": "../assets/art/may12/CGNG32B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                234,
+                27,
+                860,
+                1448
+              ],
+              "sha256": "a90b75acb11f15542087d49fa4f0d12af2b87e5a1b4d24d4357bcb9db5b13f64",
+              "source": "assets/art/may12/CGNG32B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG13B": {
+      "id": "CGNG13B",
+      "resource": "CGNG13B",
+      "label": "古河渚",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG13B": {
+              "src": "../reference/original/images/cgng13b/cgng13b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "c02a794cc0de0eec40019ea92310c929f16c330a6a479b29d0c39170037b01c5",
+              "source": "reference/original/images/cgng13b/cgng13b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG13B": {
+              "src": "../assets/art/may12/CGNG13B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                245,
+                22,
+                872,
+                1448
+              ],
+              "sha256": "8b8c18bd1923715fd0b26bc86df63153ff1011e48a20f3128fe5b865d10cc11d",
+              "source": "assets/art/may12/CGNG13B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG12B": {
+      "id": "CGNG12B",
+      "resource": "CGNG12B",
+      "label": "古河渚",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG12B": {
+              "src": "../reference/original/images/cgng12b/cgng12b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "b16fe4532f2d5de4012303930fe7d2d4f2cc75ef6325d72a20dc234c63375ee1",
+              "source": "reference/original/images/cgng12b/cgng12b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG12B": {
+              "src": "../assets/art/may12/CGNG12B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                500,
+                31,
+                958,
+                1086
+              ],
+              "sha256": "e65e9b35cf64928086a96b4532a5f684193f140bdb72c98ef22ca3b6c974db15",
+              "source": "assets/art/may12/CGNG12B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG22BZ": {
+      "id": "CGNG22BZ",
+      "resource": "CGNG22BZ",
+      "label": "古河渚",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG22BZ": {
+              "src": "../reference/original/images/cgng22bz/cgng22bz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "17cacd292ec16f033ddea010b38d42ea112e6089a9a6ddfad3cc076f6c057011",
+              "source": "reference/original/images/cgng22bz/cgng22bz.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG22BZ": {
+              "src": "../assets/art/may12/CGNG22BZ.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                255,
+                24,
+                856,
+                1436
+              ],
+              "sha256": "ac94c46d63816503e24e3c54b6d6b68d67b8612c8bfb35cd916eba4db7fe4bce",
+              "source": "assets/art/may12/CGNG22BZ.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGKT10B": {
+      "id": "FGKT10B",
+      "resource": "FGKT10B",
+      "label": "琴美与朋也 · 拥抱 · 犹豫",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGKT10B": {
+              "src": "../reference/original/images/FGKT10B/FGKT10B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "4a225783341eb620ffd1e7ae258ff86c727b332e0efbe59ed3fb9623ffee1a19",
+              "source": "reference/original/images/FGKT10B/FGKT10B.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGKT10B": {
+              "src": "../assets/art/may12/FGKT10B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "44a24be749ce99ddc60960b16f709226005aaf46906e7cc0cd9a51bb4a869f61",
+              "source": "assets/art/may12/FGKT10B.png",
+              "presentation": "scene"
             }
           }
         }

@@ -35246,5 +35246,815 @@
       941
     ],
     "sha256": "3119918757905dbd612f01bf957f6d279f87030593c538b17455aa249ee7ba27"
+  },
+  {
+    "resource": "BG015B",
+    "output": "assets/art/may12/BG015B.png",
+    "reference": "reference/original/images/BG015B/BG015B.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Redraw exact source school gate background as polished16:9 anime visual novel painting. The black metal sliding school gate is CLOSED across foreground. Preserve two pale stoneposts, schoolbuilding glimpsed behind central gap in trees, pavedentrance/road, dense summertrees and foliage along left/right. Bright clear daytime sunlight and shadows as source, blue sky patches, original wall sign positions with unobtrusive lettering. No festival tents/banners/people/mascot or cars. Coherent architecture/perspective and detailed restrained foliage, no extra dream sparkles.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG015B/BG015B.png",
+        "sha256": "ecf9e4f59f6b832f5a350d6ab6a17ffabac852247ccda6dba39d2b1400bae743",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b39460cf-3397-4ef0-997c-b198a1bdd846.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "bccb9fff8dc672a09dad8fdc5ad05564f810309b72f6e1ae7a27d80dc250c56e"
+  },
+  {
+    "resource": "BG051I",
+    "output": "assets/art/may12/BG051I.png",
+    "reference": "reference/original/images/BG051I/BG051I.png",
+    "alpha": false,
+    "prompt": "Use case: precise-object-edit. Image1 original I fixes restored garden state and furniture placement; image2 previous garden E gives continuity of tree/hedge/house shapes only. Make restored tidy sunny garden: freshly mown short green lawn, cultivated flowerbeds around edge, healthy white/purple flowers, new WHITE-painted round metal cafe table and TWO WHITE chairs with pale lavender seat pads, upright in originalsource location slightlyleftofcenter. Preserve hedge/tree/cornerhouse, natural upperleft sunlight and shade, coherent table/chair legs and grass contact. Nopeople/tools/clutter, no rust/tallweeds retained, no extra glows.16:9 refined visual novel environmental painting.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG051I/BG051I.png",
+        "sha256": "0b3a401b3a6142caf4057f9b93913c20006142b48f9505bfcf02475c3d2e7eda",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may11/BG051E.png",
+        "sha256": "9368b3c3f82ce2104cfb1f78535fc79647a83146d9c2c6e6066b8ccbbf071948",
+        "role": "existing remake character identity or setting; costume, expression, objects and lighting follow the original variant"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-4227ddb0-02ba-40b6-915c-2039b9782350.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "85122cff00d96bd3ca34eb1d9a5ed3dfb8e610d2362ab325de33d792fc1519c1"
+  },
+  {
+    "resource": "BG051J",
+    "output": "assets/art/may12/BG051J.png",
+    "reference": "reference/original/images/BG051J/BG051J.png",
+    "alpha": false,
+    "prompt": "Use case: lighting-weather. Image1 original J specifies late orange sunset lighting and shadow directions, image2 new restored garden I is edit target. Preserve identical tidy lawn, white metal roundtable/two whitechairs with pale lavender cushions, flowerbeds/hedge/trees/house and16:9 camera. Change only time/light to strong low golden-orange sunset from upperleft; warm yellow furniture/grass, long source shadows diagonally foreground/right, dark warm foliage, bright sunlit upperleft branches. No added people, lamps, fairy lights or haze. Do not return rust/weeds. Painterly visual novel background.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG051J/BG051J.png",
+        "sha256": "50a4ef58c431c3da1d2a1d2af0a2a026cbf4162d76ea50690f4dede27b1d8c05",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may12/BG051I.png",
+        "sha256": "85122cff00d96bd3ca34eb1d9a5ed3dfb8e610d2362ab325de33d792fc1519c1",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-07154261-a49e-4056-a28e-0ddc93fb936f.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "abec2938291d85cf441b5245f4797247b88541997d7b1bf7e3e280ffa2eea6ed"
+  },
+  {
+    "resource": "BG051S",
+    "output": "assets/art/may12/BG051S.png",
+    "reference": "reference/original/images/BG051S/BG051S.png",
+    "alpha": false,
+    "prompt": "Use case: style-transfer. Image1 original S specifies exact childhood-memory presentation, image2 restored garden I supplies identical landscape and furniture structure. Make source rose/mauve monochrome sketched photographic-memory variant, with softly feathered irregular WHITE vignette around every edge. Preserve table/chairs/lawn/flowers/trees/hedge/house and perspective, convert to pale dusty pink-brown monochrome, old etched/painted paper texture with gentle speckle and soft shadows. White faded edges blend into whiteground; not sepia-orange daylight, no new objects or characters, no colorful highlights or text. Full16:9 memory image, noalpha.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG051S/BG051S.png",
+        "sha256": "b26245a9a402f5b876dc6aeabe9ab30662d6cddc8dd8fbe31994d484f16d4bb0",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may12/BG051I.png",
+        "sha256": "85122cff00d96bd3ca34eb1d9a5ed3dfb8e610d2362ab325de33d792fc1519c1",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-1d8303d4-8d73-4c01-8594-b86b869017cf.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "c076fc44216b7191a5adf4870128f162f3cc6dbd34864d4e6f6d267958d4ec65"
+  },
+  {
+    "resource": "CGNG10BZ",
+    "output": "assets/art/may12/CGNG10BZ.png",
+    "reference": "reference/original/images/cgng10bz/cgng10bz.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Image1 original CGNG10BZ determines exact pose/eyes/mouth; image2 new CGNG12B master supplies consistent Nagisa identity and mint outfit. Variant: front, original open amber eyes and tiny closed gentle smile; both hands clasped naturally at upper chest below bow, two connected wrists and correct fingers. Preserve same auburn shoulderlength layered hair, two complete ahoge and red side barrettes, original face/eye proportions and natural neck. Soft mintgreen long-sleeved blouse with original wide white scalloped pointed collar and bluegray bow, matte fabric, not uniform/PJs. Neutral diffuse reusable lighting, controlled hair highlights and layered large/mid locks, no oilywhite line density. Match torso height/headscale of master while keeping original side/front pose and expression; whole head/ahoge within padding, lowerbody cropped at same height. One transparent upperbody sprite only, genuine alpha, no scenery or text.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgng10bz/cgng10bz.png",
+        "sha256": "ee9d33fb9534436ce99e65225fa32e7433966c0d3bfc6524ad879b6b63613a35",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may12/CGNG12B.png",
+        "sha256": "e65e9b35cf64928086a96b4532a5f684193f140bdb72c98ef22ca3b6c974db15",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-6253c5c9-d679-4895-bac6-1ee4811ee4a0.png",
+    "size": [
+      1086,
+      1448
+    ],
+    "sha256": "b68621a650694f3cf8884011a6fb30e7ca366e26c1ad11df81f031d667efe480",
+    "opaque_bounds": [
+      259,
+      26,
+      849,
+      1435
+    ],
+    "source_opaque_bounds": [
+      381,
+      113,
+      917,
+      960
+    ],
+    "screen_top": 84.75,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGNG12B",
+    "output": "assets/art/may12/CGNG12B.png",
+    "reference": "reference/original/images/cgng12b/cgng12b.png",
+    "alpha": true,
+    "prompt": "Use case: illustration-story. Production transparent visual novel sprite Nagisa Furukawa, image1 exact original expression/costume/pose. Front-facing upperbody through skirt-level crop, both hands lowered out of view. Auburn shoulderlength hair, two long ahoge with separate clear roots and whole tips inside canvas, red barrettes by side, original amber eyes open and tiny closed neutral mouth. Outfit must be original mint green soft long-sleeve blouse with wide white pointed scalloped collar and blue-gray bow at throat, modest soft folds, NOT school uniform or floral yellow pajamas. Soft neutral reusable lighting. Modern precise anime linework, grouped layered hair with selective fine strands and restrained highlights, mattecloth, natural neck/shoulders and original youthful identity. Do not enlarge eyes/reshape chin. Single figure, genuine transparent alpha, no scene/text, 1448x1086 landscape framing with generous side padding and full head.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgng12b/cgng12b.png",
+        "sha256": "b16fe4532f2d5de4012303930fe7d2d4f2cc75ef6325d72a20dc234c63375ee1",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-adc241d3-e7e2-40ab-a26c-98712853f321.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "e65e9b35cf64928086a96b4532a5f684193f140bdb72c98ef22ca3b6c974db15",
+    "opaque_bounds": [
+      500,
+      31,
+      958,
+      1086
+    ],
+    "source_opaque_bounds": [
+      381,
+      113,
+      917,
+      960
+    ],
+    "screen_top": 84.75,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGNG13B",
+    "output": "assets/art/may12/CGNG13B.png",
+    "reference": "reference/original/images/cgng13b/cgng13b.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Image1 original CGNG13B determines exact pose/eyes/mouth; image2 new CGNG12B master supplies consistent Nagisa identity and mint outfit. Variant: front, original open amber eyes with sad/concerned eyebrows and tiny CLOSED somber mouth, both arms lowered. Preserve same auburn shoulderlength layered hair, two complete ahoge and red side barrettes, original face/eye proportions and natural neck. Soft mintgreen long-sleeved blouse with original wide white scalloped pointed collar and bluegray bow, matte fabric, not uniform/PJs. Neutral diffuse reusable lighting, controlled hair highlights and layered large/mid locks, no oilywhite line density. Match torso height/headscale of master while keeping original side/front pose and expression; whole head/ahoge within padding, lowerbody cropped at same height. One transparent upperbody sprite only, genuine alpha, no scenery or text.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgng13b/cgng13b.png",
+        "sha256": "c02a794cc0de0eec40019ea92310c929f16c330a6a479b29d0c39170037b01c5",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may12/CGNG12B.png",
+        "sha256": "e65e9b35cf64928086a96b4532a5f684193f140bdb72c98ef22ca3b6c974db15",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2cdff31a-4a72-4758-a939-adf3d82ea528.png",
+    "size": [
+      1086,
+      1448
+    ],
+    "sha256": "8b8c18bd1923715fd0b26bc86df63153ff1011e48a20f3128fe5b865d10cc11d",
+    "opaque_bounds": [
+      245,
+      22,
+      872,
+      1448
+    ],
+    "source_opaque_bounds": [
+      381,
+      113,
+      917,
+      960
+    ],
+    "screen_top": 84.75,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGNG14B",
+    "output": "assets/art/may12/CGNG14B.png",
+    "reference": "reference/original/images/cgng14b/cgng14b.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Image1 original CGNG14B determines exact pose/eyes/mouth; image2 new CGNG12B master supplies consistent Nagisa identity and mint outfit. Variant: front, original open amber eyes and small OPEN worried speaking mouth, both arms lowered. Preserve same auburn shoulderlength layered hair, two complete ahoge and red side barrettes, original face/eye proportions and natural neck. Soft mintgreen long-sleeved blouse with original wide white scalloped pointed collar and bluegray bow, matte fabric, not uniform/PJs. Neutral diffuse reusable lighting, controlled hair highlights and layered large/mid locks, no oilywhite line density. Match torso height/headscale of master while keeping original side/front pose and expression; whole head/ahoge within padding, lowerbody cropped at same height. One transparent upperbody sprite only, genuine alpha, no scenery or text.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgng14b/cgng14b.png",
+        "sha256": "19400bc1359e502340ab199cd021ec402923f2b64450a03cf7022b5383ac0878",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may12/CGNG12B.png",
+        "sha256": "e65e9b35cf64928086a96b4532a5f684193f140bdb72c98ef22ca3b6c974db15",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-680be591-fa5f-430f-943f-d93eeea299b7.png",
+    "size": [
+      1086,
+      1448
+    ],
+    "sha256": "f2c2a5d2bd82d580bf6f4858db23f1d0ec5e158bc2d41a402e28863b7c6eb715",
+    "opaque_bounds": [
+      226,
+      24,
+      881,
+      1448
+    ],
+    "source_opaque_bounds": [
+      381,
+      113,
+      917,
+      960
+    ],
+    "screen_top": 84.75,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGNG16B",
+    "output": "assets/art/may12/CGNG16B.png",
+    "reference": "reference/original/images/cgng16b/cgng16b.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Image1 original CGNG16B determines exact pose/eyes/mouth; image2 new CGNG12B master supplies consistent Nagisa identity and mint outfit. Variant: front, original visibly widened amber eyes and small rounded OPEN surprised mouth, both arms lowered. Preserve same auburn shoulderlength layered hair, two complete ahoge and red side barrettes, original face/eye proportions and natural neck. Soft mintgreen long-sleeved blouse with original wide white scalloped pointed collar and bluegray bow, matte fabric, not uniform/PJs. Neutral diffuse reusable lighting, controlled hair highlights and layered large/mid locks, no oilywhite line density. Match torso height/headscale of master while keeping original side/front pose and expression; whole head/ahoge within padding, lowerbody cropped at same height. One transparent upperbody sprite only, genuine alpha, no scenery or text.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgng16b/cgng16b.png",
+        "sha256": "0b05298d5b38ddc22e12097a07fb9b2f432f909913d91386ea7fbfe8967cc08a",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may12/CGNG12B.png",
+        "sha256": "e65e9b35cf64928086a96b4532a5f684193f140bdb72c98ef22ca3b6c974db15",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-6aa8cddf-d38f-40c3-b268-566495ca6ec5.png",
+    "size": [
+      1086,
+      1448
+    ],
+    "sha256": "f8e9457728bddc5cb1a640b6e37242b4500d94b3bc4360000b5a5ad4dadb83bd",
+    "opaque_bounds": [
+      207,
+      31,
+      894,
+      1448
+    ],
+    "source_opaque_bounds": [
+      381,
+      113,
+      917,
+      960
+    ],
+    "screen_top": 84.75,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGNG17B",
+    "output": "assets/art/may12/CGNG17B.png",
+    "reference": "reference/original/images/cgng17b/cgng17b.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Image1 original CGNG17B determines exact pose/eyes/mouth; image2 new CGNG12B master supplies consistent Nagisa identity and mint outfit. Variant: front, original sad inward-raised eyebrows, open amber eyes and tiny OPEN distressed mouth, both arms lowered. Preserve same auburn shoulderlength layered hair, two complete ahoge and red side barrettes, original face/eye proportions and natural neck. Soft mintgreen long-sleeved blouse with original wide white scalloped pointed collar and bluegray bow, matte fabric, not uniform/PJs. Neutral diffuse reusable lighting, controlled hair highlights and layered large/mid locks, no oilywhite line density. Match torso height/headscale of master while keeping original side/front pose and expression; whole head/ahoge within padding, lowerbody cropped at same height. One transparent upperbody sprite only, genuine alpha, no scenery or text.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgng17b/cgng17b.png",
+        "sha256": "c6a7663a344e5453f10503435f8991b10fd4d0743dc2d6ae0217c7e54a2ada17",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may12/CGNG12B.png",
+        "sha256": "e65e9b35cf64928086a96b4532a5f684193f140bdb72c98ef22ca3b6c974db15",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-5d7dcd9a-c964-44be-88c8-2b1d181b001b.png",
+    "size": [
+      1086,
+      1448
+    ],
+    "sha256": "ee68df994a058932e40526ff3696f341265517e9917fe73d2f3efb66a2c3ef2a",
+    "opaque_bounds": [
+      234,
+      28,
+      874,
+      1448
+    ],
+    "source_opaque_bounds": [
+      381,
+      113,
+      917,
+      960
+    ],
+    "screen_top": 84.75,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGNG22B",
+    "output": "assets/art/may12/CGNG22B.png",
+    "reference": "reference/original/images/cgng22b/cgng22b.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Image1 original CGNG22B specifies exact expression/pose; image2 new CGNG12B is edit target. Make only this variant: front-facing; original eyes CLOSED in happy curves and small OPEN cheerful laughing mouth; BOTH arms lowered, no hands at chest. Preserve same Nagisa auburnhair/two complete ahoge/red sidebarrettes, face proportions/natural neck and precise side/front torsoangle. Same mintgreen soft long-sleeve outfit, wide white scallopedcollar and bluegray bow; mattecloth neutral diffuse light and softly grouped layered hair, no oilystripes. Same effective head/body scale and lowercrop as master, fullheadandahoge insidecanvas. Do not add props/hands/costumechange or uniform. One upperbody sprite, genuine transparent alpha, no text/background.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgng22b/cgng22b.png",
+        "sha256": "06e3146a074705c0aac016bf62a8c1039031a3dd562b4bf15e85f1bc564150c3",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may12/CGNG12B.png",
+        "sha256": "e65e9b35cf64928086a96b4532a5f684193f140bdb72c98ef22ca3b6c974db15",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-bd1b3ead-eaae-4b4e-91b3-06931dca1711.png",
+    "size": [
+      1086,
+      1448
+    ],
+    "sha256": "c9215572184eee87731d87273242e9ab43d724cea3fd0af35e668b39a8146836",
+    "opaque_bounds": [
+      213,
+      22,
+      907,
+      1448
+    ],
+    "source_opaque_bounds": [
+      381,
+      113,
+      917,
+      960
+    ],
+    "screen_top": 84.75,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGNG22BZ",
+    "output": "assets/art/may12/CGNG22BZ.png",
+    "reference": "reference/original/images/cgng22bz/cgng22bz.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Image1 original CGNG22BZ specifies exact expression/pose; image2 new CGNG10BZ is edit target. Make only this variant: front-facing; original eyes CLOSED in happy curves and small OPEN cheerful laughing mouth; two hands gently clasped at upperchest as source/master with correct fingers. Preserve same Nagisa auburnhair/two complete ahoge/red sidebarrettes, face proportions/natural neck and precise side/front torsoangle. Same mintgreen soft long-sleeve outfit, wide white scallopedcollar and bluegray bow; mattecloth neutral diffuse light and softly grouped layered hair, no oilystripes. Same effective head/body scale and lowercrop as master, fullheadandahoge insidecanvas. Do not add props/hands/costumechange or uniform. One upperbody sprite, genuine transparent alpha, no text/background.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgng22bz/cgng22bz.png",
+        "sha256": "17cacd292ec16f033ddea010b38d42ea112e6089a9a6ddfad3cc076f6c057011",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may12/CGNG10BZ.png",
+        "sha256": "b68621a650694f3cf8884011a6fb30e7ca366e26c1ad11df81f031d667efe480",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ccb36274-f1d3-421d-ab1a-ae2f559c71fb.png",
+    "size": [
+      1086,
+      1448
+    ],
+    "sha256": "ac94c46d63816503e24e3c54b6d6b68d67b8612c8bfb35cd916eba4db7fe4bce",
+    "opaque_bounds": [
+      255,
+      24,
+      856,
+      1436
+    ],
+    "source_opaque_bounds": [
+      381,
+      113,
+      917,
+      960
+    ],
+    "screen_top": 84.75,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGNG30B",
+    "output": "assets/art/may12/CGNG30B.png",
+    "reference": "reference/original/images/cgng30b/cgng30b.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Image1 original CGNG30B determines exact pose/eyes/mouth; image2 new CGNG12B master supplies consistent Nagisa identity and mint outfit. Variant: three-quarter SIDE VIEW facing LEFT as exact original, head and torso both rotated, open amber eyes, tiny CLOSED neutral mouth, both arms lowered. Preserve same auburn shoulderlength layered hair, two complete ahoge and red side barrettes, original face/eye proportions and natural neck. Soft mintgreen long-sleeved blouse with original wide white scalloped pointed collar and bluegray bow, matte fabric, not uniform/PJs. Neutral diffuse reusable lighting, controlled hair highlights and layered large/mid locks, no oilywhite line density. Match torso height/headscale of master while keeping original side/front pose and expression; whole head/ahoge within padding, lowerbody cropped at same height. One transparent upperbody sprite only, genuine alpha, no scenery or text.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgng30b/cgng30b.png",
+        "sha256": "98d3af28742a54a652abf1b0da9da3a229501736284caa489c8aca5e52bd48c3",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may12/CGNG12B.png",
+        "sha256": "e65e9b35cf64928086a96b4532a5f684193f140bdb72c98ef22ca3b6c974db15",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-5efa3eff-dc9e-4aaf-b6d2-473fa9000a70.png",
+    "size": [
+      1086,
+      1448
+    ],
+    "sha256": "9aab0f86b6a805710f2f38e2d78a14e09d0a662090f46f3ca91792305b58cd57",
+    "opaque_bounds": [
+      238,
+      29,
+      859,
+      1448
+    ],
+    "source_opaque_bounds": [
+      357,
+      74,
+      914,
+      960
+    ],
+    "screen_top": 55.5,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGNG31B",
+    "output": "assets/art/may12/CGNG31B.png",
+    "reference": "reference/original/images/cgng31b/cgng31b.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Image1 original CGNG31B specifies exact expression/pose; image2 new CGNG30B is edit target. Make only this variant: same three-quarter SIDE VIEW facing LEFT; original open amber eyes with mild sad/concerned eyebrows and tiny CLOSED somber mouth, arms lowered. Preserve same Nagisa auburnhair/two complete ahoge/red sidebarrettes, face proportions/natural neck and precise side/front torsoangle. Same mintgreen soft long-sleeve outfit, wide white scallopedcollar and bluegray bow; mattecloth neutral diffuse light and softly grouped layered hair, no oilystripes. Same effective head/body scale and lowercrop as master, fullheadandahoge insidecanvas. Do not add props/hands/costumechange or uniform. One upperbody sprite, genuine transparent alpha, no text/background.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgng31b/cgng31b.png",
+        "sha256": "c1c0370ad6c52d7ebb9aec02c045d32637bec6050d9d91877938d61e69d30eb0",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may12/CGNG30B.png",
+        "sha256": "9aab0f86b6a805710f2f38e2d78a14e09d0a662090f46f3ca91792305b58cd57",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8c7664c7-1599-4e6f-be24-3b19fe9df78f.png",
+    "size": [
+      1086,
+      1448
+    ],
+    "sha256": "116fe10ca6cd62a3b9b18d2d868731280e4d5cda397061d252bcecff14368411",
+    "opaque_bounds": [
+      232,
+      25,
+      862,
+      1448
+    ],
+    "source_opaque_bounds": [
+      357,
+      74,
+      914,
+      960
+    ],
+    "screen_top": 55.5,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGNG32B",
+    "output": "assets/art/may12/CGNG32B.png",
+    "reference": "reference/original/images/cgng32b/cgng32b.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Image1 original CGNG32B specifies exact expression/pose; image2 new CGNG30B is edit target. Make only this variant: same three-quarter SIDE VIEW facing LEFT; original open amber eyes with original softly happy speaking expression and tiny OPEN mouth, arms lowered. Preserve same Nagisa auburnhair/two complete ahoge/red sidebarrettes, face proportions/natural neck and precise side/front torsoangle. Same mintgreen soft long-sleeve outfit, wide white scallopedcollar and bluegray bow; mattecloth neutral diffuse light and softly grouped layered hair, no oilystripes. Same effective head/body scale and lowercrop as master, fullheadandahoge insidecanvas. Do not add props/hands/costumechange or uniform. One upperbody sprite, genuine transparent alpha, no text/background.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgng32b/cgng32b.png",
+        "sha256": "629b6a218e7ba7b0253fe4bd34d401977678fcab39e26ccefa801d4368c73821",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may12/CGNG30B.png",
+        "sha256": "9aab0f86b6a805710f2f38e2d78a14e09d0a662090f46f3ca91792305b58cd57",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-58729a17-1695-4fb5-a3d1-31f3c6f2b4fd.png",
+    "size": [
+      1086,
+      1448
+    ],
+    "sha256": "a90b75acb11f15542087d49fa4f0d12af2b87e5a1b4d24d4357bcb9db5b13f64",
+    "opaque_bounds": [
+      234,
+      27,
+      860,
+      1448
+    ],
+    "source_opaque_bounds": [
+      357,
+      74,
+      914,
+      960
+    ],
+    "screen_top": 55.5,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGNG33B",
+    "output": "assets/art/may12/CGNG33B.png",
+    "reference": "reference/original/images/cgng33b/cgng33b.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Image1 original CGNG33B specifies exact expression/pose; image2 new CGNG30B is edit target. Make only this variant: same three-quarter SIDE VIEW facing LEFT; original eyes CLOSED and tiny CLOSED gentle smiling mouth, arms lowered. Preserve same Nagisa auburnhair/two complete ahoge/red sidebarrettes, face proportions/natural neck and precise side/front torsoangle. Same mintgreen soft long-sleeve outfit, wide white scallopedcollar and bluegray bow; mattecloth neutral diffuse light and softly grouped layered hair, no oilystripes. Same effective head/body scale and lowercrop as master, fullheadandahoge insidecanvas. Do not add props/hands/costumechange or uniform. One upperbody sprite, genuine transparent alpha, no text/background.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgng33b/cgng33b.png",
+        "sha256": "ae0eceb9ca579bba285acb79121ff59e6401541620bbf3de60e24fc5b19d2ee5",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may12/CGNG30B.png",
+        "sha256": "9aab0f86b6a805710f2f38e2d78a14e09d0a662090f46f3ca91792305b58cd57",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2621f1b4-344d-4d08-9c8e-62b9eb9768bc.png",
+    "size": [
+      1086,
+      1448
+    ],
+    "sha256": "6169b1c65ddd365e065ec12d13594ec9e1d886f0ad9df127542af7a1c3a78ae8",
+    "opaque_bounds": [
+      232,
+      26,
+      864,
+      1448
+    ],
+    "source_opaque_bounds": [
+      357,
+      74,
+      914,
+      960
+    ],
+    "screen_top": 55.5,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGRY17D",
+    "output": "assets/art/may12/CGRY17D.png",
+    "reference": "reference/original/images/cgry17d/cgry17d.png",
+    "alpha": true,
+    "prompt": "Use case: illustration-story. Draw exact source Ryou Fujibayashi expression/outfit as a production transparent upperbody sprite. Short lavenderpurple bob with original fringe shape and white lace side ribbon, youthful soft face, eyes CLOSED with natural lashes, tiny closed somber mouth D, gently bowed front/threequarter head, no smile. Original summer navy dress with high white sailor yoke/collar, brown-gold double trim, narrow matching chest tie, original seams and small visible blue shoulder tabs. Both hands lowered outside crop. Neutral diffuse light, mattecloth, layered large/mid hairlocks with selective finerstrands and subtle highlights, no glossy densewhitehairlines. Whole head and sidebow intact with generous transparent padding, torso through lowerwaist crop, single figure genuine alpha, no text/scene. Keep original body/head proportions, no enlargedeyes or costume change.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgry17d/cgry17d.png",
+        "sha256": "a858562d4742ced2cf8732385ba9536264f811347ddb85da12d33ba2cb81467d",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-dffb8d44-02b2-43e5-9bf1-242eabe59c12.png",
+    "size": [
+      1070,
+      1470
+    ],
+    "sha256": "107318043bb5039bd685d3ca46add5b2d51531cd69b50112b0be1286705e3186",
+    "opaque_bounds": [
+      188,
+      91,
+      895,
+      1470
+    ],
+    "source_opaque_bounds": [
+      375,
+      97,
+      896,
+      960
+    ],
+    "screen_top": 72.75,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "FGKT06A",
+    "output": "assets/art/may12/FGKT06A.png",
+    "reference": "reference/original/images/FGKT06A/FGKT06A.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Redraw source image1 as polished16:9 CLANNAD eventCG. CHARACTER: childhood Kotomi Ichinose, visibly young child (not adult), original gentle proportions and violet eyes, long darkpurple twin tails with pink ball ties and central bangs/visible forehead arrangement. Surprised solemn small CLOSED mouth and wide eyes as A. Original child charcoal purple puff-sleeved knee-length dress, large white square collar and teal oval brooch. Holds violin in front at waist with correctly connected small hands, original violin angle/bow source arrangement. Bare legs below knee to white socks per original; keep clothing modest. Hair big/mid locks with restrained fine detail and soft selective highlights, no oilywhite strings. BACKGROUND: source steep Dutch-angle high viewpoint into quiet living room, pale teal sofas behind, dark wooden floor, coffee/tea set and cabinet left, warm sunlight from lower right; keep coherent perspective and all source objects. Foreground child fully clothed and natural anatomy, no new people or props, no text.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGKT06A/FGKT06A.png",
+        "sha256": "a2931d8c746de4c8ab95d17ca382f9514fe1b65bdc8b73505db38f527d9d5d2b",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7470f3ed-984a-4e71-8e43-586b86751f15.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "21bec918687d8465f056d3c278b49c6d94ac33b2731d6ca846e4c019ceb0b858"
+  },
+  {
+    "resource": "FGKT06B",
+    "output": "assets/art/may12/FGKT06B.png",
+    "reference": "reference/original/images/FGKT06B/FGKT06B.png",
+    "alpha": false,
+    "prompt": "Use case: identity-preserve. Image1 original B fixes expression; image2 new A master is edit target. Keep childhood Kotomi's small-child identity, same high-angle Dutch living room, violin/bow position, both correct hands, charcoalviolet child dress with white squarecollar/tealbrooch, hair/twin tails/pinkballties and all furniture/light exactly. Change only solemn expression to original B tiny CLOSED gentle smile with open violet eyes. Do not age up, change pose/clothing or addprops. Hair layered and restrainedhighlight, mattecloth,16:9 fullscene.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGKT06B/FGKT06B.png",
+        "sha256": "4493b73c428a20d3d0bb7ff334e5a071d31925333514d1ed52e038a5270e6f6d",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may12/FGKT06A.png",
+        "sha256": "21bec918687d8465f056d3c278b49c6d94ac33b2731d6ca846e4c019ceb0b858",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-5fe43fed-4040-47e7-a0ac-3d9ee577621e.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "9997eb56733cdfe9d19a2a88c9527a6d8141f8f8fa88db8b6affb1050049188d"
+  },
+  {
+    "resource": "FGKT07A",
+    "output": "assets/art/may12/FGKT07A.png",
+    "reference": "reference/original/images/FGKT07A/FGKT07A.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Redraw source image1 as polished16:9 CLANNAD eventCG. CHARACTER: present-day Kotomi Ichinose, original violet eyes, darkpurple long twin tails with pinkballties, middle bangs and visible forehead proportions, original slightly downward/shy head angle and tiny closed soft smile A. Wearing the original charcoal violet puff-sleeved frilled long dress with lilac trim/cuffs, white crisscross ribbon across modest upper chest and ribbon at waist. BOTH hands held gently together down in front of skirt, correct separate wrists/fingers. Keep original physique and knees/lower crop, no exaggeration or extra exposure. Hair medium-density fine detail, large/mid layered locks, restrained curved highlights, no dense oilywhite stripes; mattecloth. BACKGROUND: same source steep high-view Dutch-angle living room, teal sofas behind, wooden floor, teapot/cup furniture left and warm bright lower-right sunlight. Anatomy/perspective coherent, no violin here, no extra people or text.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGKT07A/FGKT07A.png",
+        "sha256": "820ff458e3b5d9fa87a8844cb7171ac62a6befc5b1348b7de0a559f41fa093fd",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-670f3b7d-f498-4f1c-ba9c-b8288e77291f.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "1875d5290b3da34bd75cf067e7757e2a5ea70d653573768f6086eb75b96ac160"
+  },
+  {
+    "resource": "FGKT07B",
+    "output": "assets/art/may12/FGKT07B.png",
+    "reference": "reference/original/images/FGKT07B/FGKT07B.png",
+    "alpha": false,
+    "prompt": "Use case: identity-preserve. Image1 original B expression source, image2 new A master is edit target. Keep present-day Kotomi's identity, charcoalviolet frilled dress with crisscross neckribbon, twin tails/pinkballties, hands gently together low, high-angle Dutch livingroom/sofas/table and lower-right sunlight. Change only expression: violet eyes visibly WIDE OPEN and tiny OPEN surprised speaking mouth as B, no smile. Preserve exact pose/anatomy/fingers and mattecloth, layeredhair with quietselectivehighlights;16:9.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGKT07B/FGKT07B.png",
+        "sha256": "fe8101bd9e0be6ebcffa707ecbc7033456c5fdabfc27e5b0bfea36b96e640e50",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may12/FGKT07A.png",
+        "sha256": "1875d5290b3da34bd75cf067e7757e2a5ea70d653573768f6086eb75b96ac160",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e54dc6b2-a7b0-4547-8c9e-9c0c19201f47.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "fc594e2d41764a2428cf53b4adde67b3851baa896db5f104a0f0c47ac4087a58"
+  },
+  {
+    "resource": "FGKT07C",
+    "output": "assets/art/may12/FGKT07C.png",
+    "reference": "reference/original/images/FGKT07C/FGKT07C.png",
+    "alpha": false,
+    "prompt": "Use case: identity-preserve. Image1 original C specifies slightly bowed emotional expression. Image2 new A master fixes same present-day Kotomi, dress, hands/arms/body and room. Her violet eyes remain open but gaze soft/downward, brows gently raised inward with overwhelmed sad tenderness, tiny CLOSED emotional mouth, original blush. Preserve her original head tilt compared with A; no broadsmile orclosedeyes substituted. Same frilled charcoalviolet dress/crisscrossribbon, twin tails/pinkballties, high-angle Dutch teal-sofa livingroom, warm lowerright light, mattecloth/refinedhair.16:9.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGKT07C/FGKT07C.png",
+        "sha256": "fa837561532bc39c22dfe52c0ad7cdfff772b6521261d5f38293483cf59c3dd0",
+        "role": "original-game identity, variant and composition reference"
+      },
+      {
+        "path": "assets/art/may12/FGKT07A.png",
+        "sha256": "1875d5290b3da34bd75cf067e7757e2a5ea70d653573768f6086eb75b96ac160",
+        "role": "same-batch master for pose, costume and scene continuity"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-aaa62baa-60a0-4af2-a426-8ba33d1e2667.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "51ccf67b3b871f3e4ea223e5703b66f8a117c996357ee5dcb528ada95404be9a"
+  },
+  {
+    "resource": "FGKT10A",
+    "output": "assets/art/may12/FGKT10A.png",
+    "reference": "reference/original/images/FGKT10A/FGKT10A.png",
+    "alpha": false,
+    "prompt": "Use case: precise-object-edit. Image1 current new-chapter CG is the edit target; image2 original FGKT10A is only expression/pose verification. Edit ONLY how Kotomi's purple hair highlights and internal strands are painted in image1. Preserve EXACTLY both characters' faces, eyes (including A/B open-lid differences or11 closed eyes), mouth, tears/blush, necks, pose, two hands/finger anatomy, clothing, framing and luminous warm-white upperleft backlight. Keep Tomoya unchanged. Kotomi hair should have clearly overlapping LARGE and MEDIUM coherent locks, soft broad lavender/gold highlight patches following curved hair volume, a restrained selection of tapering fine strands. Remove the dense long parallel WHITE/PINK shining pinstripes and repetitive skinny linear gleams running down every lock. Retain depth and some visible fine detail, do not make flat/muddy blocks or change hairstyle/twin-tail length/pink ties. Preserve the original strong rim/backlight only along the OUTER lit hair edge. Interior purple locks have quiet selective soft sheen, not glossy metallic ridges. Mattecloth, existing natural soft lighting and tender source emotion unchanged. Background remains identical white/warmglow, no addedprops/text. Same16:9 fullCG.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/may12/FGKT10A.png",
+        "sha256": "712d635f46c0d7724f1dcf717d6457f0f365d96d2392ae4853ca4bd4c669d890",
+        "role": "edit target: unadopted new-chapter draft; replaced in place, no historical PNG kept"
+      },
+      {
+        "path": "reference/original/images/FGKT10A/FGKT10A.png",
+        "sha256": "96b883029f22b59fbee592c55cab8a98d7c4bc262ddcb6e2e0ec74f3a6288170",
+        "role": "original source expression, costume and composition"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f0036ab8-3387-4f13-b92f-f0b4ce41da76.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "278507b8e5f56090e5e943601cc9e8d19e93412a1c5192ceb394f5bc79fd88f2",
+    "replaced_unadopted_draft_sha256": "712d635f46c0d7724f1dcf717d6457f0f365d96d2392ae4853ca4bd4c669d890"
+  },
+  {
+    "resource": "FGKT10B",
+    "output": "assets/art/may12/FGKT10B.png",
+    "reference": "reference/original/images/FGKT10B/FGKT10B.png",
+    "alpha": false,
+    "prompt": "Use case: precise-object-edit. Image1 current new-chapter CG is the edit target; image2 original FGKT10B is only expression/pose verification. Edit ONLY how Kotomi's purple hair highlights and internal strands are painted in image1. Preserve EXACTLY both characters' faces, eyes (including A/B open-lid differences or11 closed eyes), mouth, tears/blush, necks, pose, two hands/finger anatomy, clothing, framing and luminous warm-white upperleft backlight. Keep Tomoya unchanged. Kotomi hair should have clearly overlapping LARGE and MEDIUM coherent locks, soft broad lavender/gold highlight patches following curved hair volume, a restrained selection of tapering fine strands. Remove the dense long parallel WHITE/PINK shining pinstripes and repetitive skinny linear gleams running down every lock. Retain depth and some visible fine detail, do not make flat/muddy blocks or change hairstyle/twin-tail length/pink ties. Preserve the original strong rim/backlight only along the OUTER lit hair edge. Interior purple locks have quiet selective soft sheen, not glossy metallic ridges. Mattecloth, existing natural soft lighting and tender source emotion unchanged. Background remains identical white/warmglow, no addedprops/text. Same16:9 fullCG.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/may12/FGKT10B.png",
+        "sha256": "32b82be8e9ce340403a4457ba6c7883d17cf5319dc309526a12d2b205d4418be",
+        "role": "edit target: unadopted new-chapter draft; replaced in place, no historical PNG kept"
+      },
+      {
+        "path": "reference/original/images/FGKT10B/FGKT10B.png",
+        "sha256": "4a225783341eb620ffd1e7ae258ff86c727b332e0efbe59ed3fb9623ffee1a19",
+        "role": "original source expression, costume and composition"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-6c949f2c-4536-4c69-a0c7-f94b4fa4982b.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "44a24be749ce99ddc60960b16f709226005aaf46906e7cc0cd9a51bb4a869f61",
+    "replaced_unadopted_draft_sha256": "32b82be8e9ce340403a4457ba6c7883d17cf5319dc309526a12d2b205d4418be"
+  },
+  {
+    "resource": "FGKT11",
+    "output": "assets/art/may12/FGKT11.png",
+    "reference": "reference/original/images/FGKT11/FGKT11.png",
+    "alpha": false,
+    "prompt": "Use case: precise-object-edit. Image1 current new-chapter CG is the edit target; image2 original FGKT11 is only expression/pose verification. Edit ONLY how Kotomi's purple hair highlights and internal strands are painted in image1. Preserve EXACTLY both characters' faces, eyes (including A/B open-lid differences or11 closed eyes), mouth, tears/blush, necks, pose, two hands/finger anatomy, clothing, framing and luminous warm-white upperleft backlight. Keep Tomoya unchanged. Kotomi hair should have clearly overlapping LARGE and MEDIUM coherent locks, soft broad lavender/gold highlight patches following curved hair volume, a restrained selection of tapering fine strands. Remove the dense long parallel WHITE/PINK shining pinstripes and repetitive skinny linear gleams running down every lock. Retain depth and some visible fine detail, do not make flat/muddy blocks or change hairstyle/twin-tail length/pink ties. Preserve the original strong rim/backlight only along the OUTER lit hair edge. Interior purple locks have quiet selective soft sheen, not glossy metallic ridges. Mattecloth, existing natural soft lighting and tender source emotion unchanged. Background remains identical white/warmglow, no addedprops/text. Same16:9 fullCG.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/may12/FGKT11.png",
+        "sha256": "f706ec98f40a0cc571775b202768526bdc11489e9f90982ffa7bc952ec0db19e",
+        "role": "edit target: unadopted new-chapter draft; replaced in place, no historical PNG kept"
+      },
+      {
+        "path": "reference/original/images/FGKT11/FGKT11.png",
+        "sha256": "67c8b83948a05d471cdff154de0c3719fbbe93a27fd2ce0e293e976ad889f5dc",
+        "role": "original source expression, costume and composition"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-4261cf25-976a-410b-be16-5bc6bbad3ff6.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "0d251146d6cbd53b4a42d2a7139b4e497cb1d73d00e53125f09240b1578a3531",
+    "replaced_unadopted_draft_sha256": "f706ec98f40a0cc571775b202768526bdc11489e9f90982ffa7bc952ec0db19e"
   }
 ]

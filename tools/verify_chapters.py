@@ -16,7 +16,7 @@ from capture_opening import own_window
 
 BASE=Path(__file__).resolve().parents[1]
 OUT=BASE/'artifacts/april16-18/native'
-GROUP_ORDER=[*range(5), *range(7,30), 5, 6]
+GROUP_ORDER=[*range(5), *range(7,31), 5, 6]
 REVIEW_Y_OFFSET=max(0,(len(GROUP_ORDER)+10)//11-2)*44
 
 def read_runtime(path):
@@ -342,7 +342,7 @@ def main():
                 return saved
             for fixture in args.saved_scene:
                 saved=load_fixture(fixture)
-                time.sleep(1.5)
+                time.sleep(.2 if fixture.stem.startswith('may12-additive-') else 1.5)
                 result=click(button=8)
                 assert f'->"{saved["node_id"]}"' in result,result
                 view='End' if saved['direction']['gate']['kind']=='finished' else 'Play'

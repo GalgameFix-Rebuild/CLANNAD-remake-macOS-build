@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "efbf81cb85d455163955529146c13327632fb6e3f213c41b4aef0751e402a9f0",
-    "score": "c1b2e0ed92470b2e8114c6b2d8624e803c906d21d26bdbe0918c9d4ac064abd7",
-    "scenes": "42ce9fdd39b10e0914cf43fad95a8e39486f03d146747cfb48d049cd75b5f6bf"
+    "story": "66dc9f05340aca7a0bb550976e6114b8bb11b18097d67c19727f47ceae74a95f",
+    "score": "a2b8fbfa5fa0794e1565b1a00920ff534f7ceff9f995524b03ec91dafee29d0e",
+    "scenes": "39c88f395708d0f928cf4b662f019d9544344bdf76c06ee806680a97f0a64666"
   },
   "nodes": [
     {
@@ -33592,6 +33592,754 @@
       ]
     },
     {
+      "id": "scene.may12.fuko.04091690",
+      "kind": "scene",
+      "title": "风子 · 代休夜晚的来电",
+      "date": "0512",
+      "section_id": "scene.may12.fuko.04091690",
+      "entry_message": "chapter29.fuko.04091690",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.may12.fuko.04091700",
+      "kind": "scene",
+      "title": "风子 · 幸村老师的消息",
+      "date": "0512",
+      "section_id": "scene.may12.fuko.04091700",
+      "entry_message": "chapter29.fuko.04091700",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.may12.fuko.04092040",
+      "kind": "scene",
+      "title": "风子 · 婚礼的约定",
+      "date": "0512",
+      "section_id": "scene.may12.fuko.04092040",
+      "entry_message": "chapter29.fuko.04092040",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.may12.fuko.04092360",
+      "kind": "scene",
+      "title": "风子 · 通话之后",
+      "date": "0512",
+      "section_id": "scene.may12.fuko.04092360",
+      "entry_message": "chapter29.fuko.04092360",
+      "route_tags": [
+        "fuko"
+      ]
+    },
+    {
+      "id": "scene.may12.ryou.02095200",
+      "kind": "scene",
+      "title": "椋 · 无法平复的心情",
+      "date": "0512",
+      "section_id": "scene.may12.ryou.02095200",
+      "entry_message": "chapter29.ryou.02095200",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may12.ryou.02095420",
+      "kind": "scene",
+      "title": "椋 · 商店街上的呼唤",
+      "date": "0512",
+      "section_id": "scene.may12.ryou.02095420",
+      "entry_message": "chapter29.ryou.02095420",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may12.ryou.02095650",
+      "kind": "scene",
+      "title": "椋 · 两人的午后",
+      "date": "0512",
+      "section_id": "scene.may12.ryou.02095650",
+      "entry_message": "chapter29.ryou.02095650",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may12.ryou.02095900",
+      "kind": "scene",
+      "title": "椋 · 想说却说不出口",
+      "date": "0512",
+      "section_id": "scene.may12.ryou.02095900",
+      "entry_message": "chapter29.ryou.02095900",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may12.ryou.02096250",
+      "kind": "scene",
+      "title": "椋 · 无法随口的回答",
+      "date": "0512",
+      "section_id": "scene.may12.ryou.02096250",
+      "entry_message": "chapter29.ryou.02096250",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may12.ryou.02096950",
+      "kind": "scene",
+      "title": "椋 · 约会里的犹豫",
+      "date": "0512",
+      "section_id": "scene.may12.ryou.02096950",
+      "entry_message": "chapter29.ryou.02096950",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may12.ryou.02097020",
+      "kind": "scene",
+      "title": "椋 · 变得卑微的自己",
+      "date": "0512",
+      "section_id": "scene.may12.ryou.02097020",
+      "entry_message": "chapter29.ryou.02097020",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may12.ryou.02097080",
+      "kind": "scene",
+      "title": "椋 · 准备继续逛街",
+      "date": "0512",
+      "section_id": "scene.may12.ryou.02097080",
+      "entry_message": "chapter29.ryou.02097080",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may12.ryou.02097160",
+      "kind": "scene",
+      "title": "椋 · 这一周的占卜",
+      "date": "0512",
+      "section_id": "scene.may12.ryou.02097160",
+      "entry_message": "chapter29.ryou.02097160",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may12.ryou.02097260",
+      "kind": "scene",
+      "title": "椋 · 难以评价的结果",
+      "date": "0512",
+      "section_id": "scene.may12.ryou.02097260",
+      "entry_message": "chapter29.ryou.02097260",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may12.ryou.02097440",
+      "kind": "scene",
+      "title": "椋 · 脑海中的杏",
+      "date": "0512",
+      "section_id": "scene.may12.ryou.02097440",
+      "entry_message": "chapter29.ryou.02097440",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may12.ryou.02097480",
+      "kind": "scene",
+      "title": "椋 · 夜晚的分别",
+      "date": "0512",
+      "section_id": "scene.may12.ryou.02097480",
+      "entry_message": "chapter29.ryou.02097480",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may12.ryou.02097510",
+      "kind": "scene",
+      "title": "椋 · 再次闭上的双眼",
+      "date": "0512",
+      "section_id": "scene.may12.ryou.02097510",
+      "entry_message": "chapter29.ryou.02097510",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may12.ryou.02097570",
+      "kind": "scene",
+      "title": "椋 · 突然浮现的身影",
+      "date": "0512",
+      "section_id": "scene.may12.ryou.02097570",
+      "entry_message": "chapter29.ryou.02097570",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may12.ryou.02097680",
+      "kind": "scene",
+      "title": "椋 · 睁眼看到椋的喜悦",
+      "date": "0512",
+      "section_id": "scene.may12.ryou.02097680",
+      "entry_message": "chapter29.ryou.02097680",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may12.ryou.02097720",
+      "kind": "scene",
+      "title": "椋 · 目送她回家",
+      "date": "0512",
+      "section_id": "scene.may12.ryou.02097720",
+      "entry_message": "chapter29.ryou.02097720",
+      "route_tags": [
+        "ryou"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03103160",
+      "kind": "scene",
+      "title": "琴美 · 在鸟鸣中醒来",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03103160",
+      "entry_message": "chapter29.kotomi.03103160",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.at.chapter29.kotomi.03103360",
+      "kind": "scene",
+      "title": "琴美 · 在鸟鸣中醒来 · 我想去抓住那个梦的尾巴，它却灵巧地从我的…",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03103160",
+      "entry_message": "chapter29.kotomi.03103360",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03103470",
+      "kind": "scene",
+      "title": "琴美 · 早晨的修枝工作",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03103470",
+      "entry_message": "chapter29.kotomi.03103470",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03103540",
+      "kind": "scene",
+      "title": "琴美 · 五金店的货车",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03103540",
+      "entry_message": "chapter29.kotomi.03103540",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03103620",
+      "kind": "scene",
+      "title": "琴美 · 重新回到庭院",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03103620",
+      "entry_message": "chapter29.kotomi.03103620",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03103870",
+      "kind": "scene",
+      "title": "琴美 · 拼好记忆中的拼图",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03103870",
+      "entry_message": "chapter29.kotomi.03103870",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03103900",
+      "kind": "scene",
+      "title": "琴美 · 恢复原样的庭院",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03103900",
+      "entry_message": "chapter29.kotomi.03103900",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03104320",
+      "kind": "scene",
+      "title": "琴美 · 倦意中的梦",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03104320",
+      "entry_message": "chapter29.kotomi.03104320",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03104470",
+      "kind": "scene",
+      "title": "琴美 · 童年时迷了路",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03104470",
+      "entry_message": "chapter29.kotomi.03104470",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03104600",
+      "kind": "scene",
+      "title": "琴美 · 初次见到的庭园",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03104600",
+      "entry_message": "chapter29.kotomi.03104600",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03104700",
+      "kind": "scene",
+      "title": "琴美 · 每天去她家做客",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03104700",
+      "entry_message": "chapter29.kotomi.03104700",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03104920",
+      "kind": "scene",
+      "title": "琴美 · 一人一半的约定",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03104920",
+      "entry_message": "chapter29.kotomi.03104920",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03104970",
+      "kind": "scene",
+      "title": "琴美 · 晴天一起玩耍",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03104970",
+      "entry_message": "chapter29.kotomi.03104970",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03105460",
+      "kind": "scene",
+      "title": "琴美 · 一起看书的日子",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03105460",
+      "entry_message": "chapter29.kotomi.03105460",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03105780",
+      "kind": "scene",
+      "title": "琴美 · 生日宴会的邀请",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03105780",
+      "entry_message": "chapter29.kotomi.03105780",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03106160",
+      "kind": "scene",
+      "title": "琴美 · 准备一份礼物",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03106160",
+      "entry_message": "chapter29.kotomi.03106160",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03106320",
+      "kind": "scene",
+      "title": "琴美 · 不敢再去见她",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03106320",
+      "entry_message": "chapter29.kotomi.03106320",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03106360",
+      "kind": "scene",
+      "title": "琴美 · 辗转难眠的夜晚",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03106360",
+      "entry_message": "chapter29.kotomi.03106360",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03106950",
+      "kind": "scene",
+      "title": "琴美 · 再也没有去过的家",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03106950",
+      "entry_message": "chapter29.kotomi.03106950",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03107080",
+      "kind": "scene",
+      "title": "琴美 · 手持小提琴的女孩",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03107080",
+      "entry_message": "chapter29.kotomi.03107080",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03107210",
+      "kind": "scene",
+      "title": "琴美 · 初见的笑容",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03107210",
+      "entry_message": "chapter29.kotomi.03107210",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03107360",
+      "kind": "scene",
+      "title": "琴美 · 从梦里醒来",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03107360",
+      "entry_message": "chapter29.kotomi.03107360",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03107590",
+      "kind": "scene",
+      "title": "琴美 · 记忆相连的惊讶",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03107590",
+      "entry_message": "chapter29.kotomi.03107590",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03107680",
+      "kind": "scene",
+      "title": "琴美 · 小兔子的回忆",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03107680",
+      "entry_message": "chapter29.kotomi.03107680",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03107720",
+      "kind": "scene",
+      "title": "琴美 · 来接她走出去",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03107720",
+      "entry_message": "chapter29.kotomi.03107720",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03107790",
+      "kind": "scene",
+      "title": "琴美 · 双手掩面的琴美",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03107790",
+      "entry_message": "chapter29.kotomi.03107790",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03107960",
+      "kind": "scene",
+      "title": "琴美 · 拥抱中的回应",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03107960",
+      "entry_message": "chapter29.kotomi.03107960",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03108090",
+      "kind": "scene",
+      "title": "琴美 · 想说出的心意",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03108090",
+      "entry_message": "chapter29.kotomi.03108090",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03108420",
+      "kind": "scene",
+      "title": "琴美 · 将手臂收紧",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03108420",
+      "entry_message": "chapter29.kotomi.03108420",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03108470",
+      "kind": "scene",
+      "title": "琴美 · 她一直记得的事",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03108470",
+      "entry_message": "chapter29.kotomi.03108470",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03108730",
+      "kind": "scene",
+      "title": "琴美 · 重逢后的亲吻",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03108730",
+      "entry_message": "chapter29.kotomi.03108730",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03108950",
+      "kind": "scene",
+      "title": "琴美 · 另一条心意相通的路径",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03108950",
+      "entry_message": "chapter29.kotomi.03108950",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.at.chapter29.kotomi.03109090",
+      "kind": "scene",
+      "title": "琴美 · 另一条心意相通的路径 · 就像我们孩提时常做的一样。",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03108950",
+      "entry_message": "chapter29.kotomi.03109090",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03109140",
+      "kind": "scene",
+      "title": "琴美 · 夕阳下赤脚走过草坪",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03109140",
+      "entry_message": "chapter29.kotomi.03109140",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03109500",
+      "kind": "scene",
+      "title": "琴美 · 一起走出琴美家",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03109500",
+      "entry_message": "chapter29.kotomi.03109500",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.kotomi.03109590",
+      "kind": "scene",
+      "title": "琴美 · 映在眼里的夕云",
+      "date": "0512",
+      "section_id": "scene.may12.kotomi.03109590",
+      "entry_message": "chapter29.kotomi.03109590",
+      "route_tags": [
+        "kotomi"
+      ]
+    },
+    {
+      "id": "scene.may12.nagisa.18144770",
+      "kind": "scene",
+      "title": "渚 · 恋人的第一个休息日",
+      "date": "0512",
+      "section_id": "scene.may12.nagisa.18144770",
+      "entry_message": "chapter29.nagisa.18144770",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.may12.nagisa.18144780",
+      "kind": "scene",
+      "title": "渚 · 自由自在的商店街",
+      "date": "0512",
+      "section_id": "scene.may12.nagisa.18144780",
+      "entry_message": "chapter29.nagisa.18144780",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.may12.nagisa.18144820",
+      "kind": "scene",
+      "title": "渚 · 绕到春原的房间",
+      "date": "0512",
+      "section_id": "scene.may12.nagisa.18144820",
+      "entry_message": "chapter29.nagisa.18144820",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.may12.nagisa.18144930",
+      "kind": "scene",
+      "title": "渚 · 翻过紧闭的校门",
+      "date": "0512",
+      "section_id": "scene.may12.nagisa.18144930",
+      "entry_message": "chapter29.nagisa.18144930",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.may12.nagisa.18145040",
+      "kind": "scene",
+      "title": "渚 · 来到演剧部",
+      "date": "0512",
+      "section_id": "scene.may12.nagisa.18145040",
+      "entry_message": "chapter29.nagisa.18145040",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.may12.nagisa.18145120",
+      "kind": "scene",
+      "title": "渚 · 特意为约会准备的衣服",
+      "date": "0512",
+      "section_id": "scene.may12.nagisa.18145120",
+      "entry_message": "chapter29.nagisa.18145120",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.may12.nagisa.18145170",
+      "kind": "scene",
+      "title": "渚 · 打开活动室的锁",
+      "date": "0512",
+      "section_id": "scene.may12.nagisa.18145170",
+      "entry_message": "chapter29.nagisa.18145170",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.may12.nagisa.18145470",
+      "kind": "scene",
+      "title": "渚 · 想给她一个吻",
+      "date": "0512",
+      "section_id": "scene.may12.nagisa.18145470",
+      "entry_message": "chapter29.nagisa.18145470",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.may12.nagisa.18145820",
+      "kind": "scene",
+      "title": "渚 · 希望一直在一起",
+      "date": "0512",
+      "section_id": "scene.may12.nagisa.18145820",
+      "entry_message": "chapter29.nagisa.18145820",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.may12.nagisa.18145860",
+      "kind": "scene",
+      "title": "渚 · 不知不觉到了黄昏",
+      "date": "0512",
+      "section_id": "scene.may12.nagisa.18145860",
+      "entry_message": "chapter29.nagisa.18145860",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.may12.nagisa.18146170",
+      "kind": "scene",
+      "title": "渚 · 她隐瞒着的心事",
+      "date": "0512",
+      "section_id": "scene.may12.nagisa.18146170",
+      "entry_message": "chapter29.nagisa.18146170",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.may12.nagisa.18146280",
+      "kind": "scene",
+      "title": "渚 · 向早苗询问她的情况",
+      "date": "0512",
+      "section_id": "scene.may12.nagisa.18146280",
+      "entry_message": "chapter29.nagisa.18146280",
+      "route_tags": [
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -50715,6 +51463,14 @@
       "target": "scene.may11.tomoyo.05077070"
     },
     {
+      "source": "scene.at.chapter29.kotomi.03103360",
+      "target": "scene.may12.kotomi.03103470"
+    },
+    {
+      "source": "scene.at.chapter29.kotomi.03109090",
+      "target": "scene.may12.kotomi.03109140"
+    },
+    {
       "source": "scene.at.chapter3.13230",
       "target": "scene.apr16.common.14220"
     },
@@ -55535,6 +56291,10 @@
       "target": "scene.at.chapter28.fuko.04091330"
     },
     {
+      "source": "scene.may11.fuko.04091490",
+      "target": "scene.may12.fuko.04091690"
+    },
+    {
       "source": "scene.may11.kotomi.03099120",
       "target": "scene.may11.kotomi.03099230"
     },
@@ -55625,6 +56385,14 @@
     {
       "source": "scene.may11.kotomi.03102850",
       "target": "scene.may11.kotomi.03103090"
+    },
+    {
+      "source": "scene.may11.kotomi.03102930",
+      "target": "scene.may12.kotomi.03103160"
+    },
+    {
+      "source": "scene.may11.kotomi.03103090",
+      "target": "scene.may12.kotomi.03103160"
     },
     {
       "source": "scene.may11.nagisa.18139990",
@@ -55723,6 +56491,10 @@
       "target": "scene.may11.nagisa.18144730"
     },
     {
+      "source": "scene.may11.nagisa.18144730",
+      "target": "scene.may12.nagisa.18144770"
+    },
+    {
       "source": "scene.may11.ryou.02092650",
       "target": "scene.may11.ryou.02092720"
     },
@@ -55769,6 +56541,10 @@
     {
       "source": "scene.may11.ryou.02094790",
       "target": "scene.may11.ryou.02095110"
+    },
+    {
+      "source": "scene.may11.ryou.02095110",
+      "target": "scene.may12.ryou.02095200"
     },
     {
       "source": "scene.may11.tomoyo.05070650",
@@ -55901,6 +56677,258 @@
     {
       "source": "scene.may11.tomoyo.05077870",
       "target": "scene.may11.tomoyo.05078070"
+    },
+    {
+      "source": "scene.may12.fuko.04091690",
+      "target": "scene.may12.fuko.04091700"
+    },
+    {
+      "source": "scene.may12.fuko.04091700",
+      "target": "scene.may12.fuko.04092040"
+    },
+    {
+      "source": "scene.may12.fuko.04092040",
+      "target": "scene.may12.fuko.04092360"
+    },
+    {
+      "source": "scene.may12.kotomi.03103160",
+      "target": "scene.at.chapter29.kotomi.03103360"
+    },
+    {
+      "source": "scene.may12.kotomi.03103470",
+      "target": "scene.may12.kotomi.03103540"
+    },
+    {
+      "source": "scene.may12.kotomi.03103540",
+      "target": "scene.may12.kotomi.03103620"
+    },
+    {
+      "source": "scene.may12.kotomi.03103620",
+      "target": "scene.may12.kotomi.03103870"
+    },
+    {
+      "source": "scene.may12.kotomi.03103870",
+      "target": "scene.may12.kotomi.03103900"
+    },
+    {
+      "source": "scene.may12.kotomi.03103900",
+      "target": "scene.may12.kotomi.03104320"
+    },
+    {
+      "source": "scene.may12.kotomi.03104320",
+      "target": "scene.may12.kotomi.03104470"
+    },
+    {
+      "source": "scene.may12.kotomi.03104470",
+      "target": "scene.may12.kotomi.03104600"
+    },
+    {
+      "source": "scene.may12.kotomi.03104600",
+      "target": "scene.may12.kotomi.03104700"
+    },
+    {
+      "source": "scene.may12.kotomi.03104700",
+      "target": "scene.may12.kotomi.03104920"
+    },
+    {
+      "source": "scene.may12.kotomi.03104920",
+      "target": "scene.may12.kotomi.03104970"
+    },
+    {
+      "source": "scene.may12.kotomi.03104970",
+      "target": "scene.may12.kotomi.03105460"
+    },
+    {
+      "source": "scene.may12.kotomi.03105460",
+      "target": "scene.may12.kotomi.03105780"
+    },
+    {
+      "source": "scene.may12.kotomi.03105780",
+      "target": "scene.may12.kotomi.03106160"
+    },
+    {
+      "source": "scene.may12.kotomi.03106160",
+      "target": "scene.may12.kotomi.03106320"
+    },
+    {
+      "source": "scene.may12.kotomi.03106320",
+      "target": "scene.may12.kotomi.03106360"
+    },
+    {
+      "source": "scene.may12.kotomi.03106360",
+      "target": "scene.may12.kotomi.03106950"
+    },
+    {
+      "source": "scene.may12.kotomi.03106950",
+      "target": "scene.may12.kotomi.03107080"
+    },
+    {
+      "source": "scene.may12.kotomi.03107080",
+      "target": "scene.may12.kotomi.03107210"
+    },
+    {
+      "source": "scene.may12.kotomi.03107210",
+      "target": "scene.may12.kotomi.03107360"
+    },
+    {
+      "source": "scene.may12.kotomi.03107360",
+      "target": "scene.may12.kotomi.03107590"
+    },
+    {
+      "source": "scene.may12.kotomi.03107590",
+      "target": "scene.may12.kotomi.03107680"
+    },
+    {
+      "source": "scene.may12.kotomi.03107680",
+      "target": "scene.may12.kotomi.03107720"
+    },
+    {
+      "source": "scene.may12.kotomi.03107720",
+      "target": "scene.may12.kotomi.03107790"
+    },
+    {
+      "source": "scene.may12.kotomi.03107790",
+      "target": "scene.may12.kotomi.03107960"
+    },
+    {
+      "source": "scene.may12.kotomi.03107960",
+      "target": "scene.may12.kotomi.03108090"
+    },
+    {
+      "source": "scene.may12.kotomi.03108090",
+      "target": "scene.may12.kotomi.03108420"
+    },
+    {
+      "source": "scene.may12.kotomi.03108420",
+      "target": "scene.may12.kotomi.03108470"
+    },
+    {
+      "source": "scene.may12.kotomi.03108470",
+      "target": "scene.may12.kotomi.03108730"
+    },
+    {
+      "source": "scene.may12.kotomi.03108470",
+      "target": "scene.may12.kotomi.03108950"
+    },
+    {
+      "source": "scene.may12.kotomi.03108730",
+      "target": "scene.at.chapter29.kotomi.03109090"
+    },
+    {
+      "source": "scene.may12.kotomi.03108950",
+      "target": "scene.at.chapter29.kotomi.03109090"
+    },
+    {
+      "source": "scene.may12.kotomi.03109140",
+      "target": "scene.may12.kotomi.03109500"
+    },
+    {
+      "source": "scene.may12.kotomi.03109500",
+      "target": "scene.may12.kotomi.03109590"
+    },
+    {
+      "source": "scene.may12.nagisa.18144770",
+      "target": "scene.may12.nagisa.18144780"
+    },
+    {
+      "source": "scene.may12.nagisa.18144780",
+      "target": "scene.may12.nagisa.18144820"
+    },
+    {
+      "source": "scene.may12.nagisa.18144820",
+      "target": "scene.may12.nagisa.18144930"
+    },
+    {
+      "source": "scene.may12.nagisa.18144930",
+      "target": "scene.may12.nagisa.18145040"
+    },
+    {
+      "source": "scene.may12.nagisa.18145040",
+      "target": "scene.may12.nagisa.18145120"
+    },
+    {
+      "source": "scene.may12.nagisa.18145120",
+      "target": "scene.may12.nagisa.18145170"
+    },
+    {
+      "source": "scene.may12.nagisa.18145170",
+      "target": "scene.may12.nagisa.18145470"
+    },
+    {
+      "source": "scene.may12.nagisa.18145470",
+      "target": "scene.may12.nagisa.18145820"
+    },
+    {
+      "source": "scene.may12.nagisa.18145820",
+      "target": "scene.may12.nagisa.18145860"
+    },
+    {
+      "source": "scene.may12.nagisa.18145860",
+      "target": "scene.may12.nagisa.18146170"
+    },
+    {
+      "source": "scene.may12.nagisa.18146170",
+      "target": "scene.may12.nagisa.18146280"
+    },
+    {
+      "source": "scene.may12.ryou.02095200",
+      "target": "scene.may12.ryou.02095420"
+    },
+    {
+      "source": "scene.may12.ryou.02095420",
+      "target": "scene.may12.ryou.02095650"
+    },
+    {
+      "source": "scene.may12.ryou.02095650",
+      "target": "scene.may12.ryou.02095900"
+    },
+    {
+      "source": "scene.may12.ryou.02095900",
+      "target": "scene.may12.ryou.02096250"
+    },
+    {
+      "source": "scene.may12.ryou.02096250",
+      "target": "scene.may12.ryou.02096950"
+    },
+    {
+      "source": "scene.may12.ryou.02096950",
+      "target": "scene.may12.ryou.02097020"
+    },
+    {
+      "source": "scene.may12.ryou.02097020",
+      "target": "scene.may12.ryou.02097080"
+    },
+    {
+      "source": "scene.may12.ryou.02097080",
+      "target": "scene.may12.ryou.02097160"
+    },
+    {
+      "source": "scene.may12.ryou.02097160",
+      "target": "scene.may12.ryou.02097260"
+    },
+    {
+      "source": "scene.may12.ryou.02097260",
+      "target": "scene.may12.ryou.02097440"
+    },
+    {
+      "source": "scene.may12.ryou.02097440",
+      "target": "scene.may12.ryou.02097480"
+    },
+    {
+      "source": "scene.may12.ryou.02097480",
+      "target": "scene.may12.ryou.02097510"
+    },
+    {
+      "source": "scene.may12.ryou.02097510",
+      "target": "scene.may12.ryou.02097570"
+    },
+    {
+      "source": "scene.may12.ryou.02097570",
+      "target": "scene.may12.ryou.02097680"
+    },
+    {
+      "source": "scene.may12.ryou.02097680",
+      "target": "scene.may12.ryou.02097720"
     },
     {
       "source": "scene.performance.16000020",

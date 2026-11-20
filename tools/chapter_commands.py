@@ -23,6 +23,19 @@ def command(c,scene,line,text):
         emit('sound', resource=resource, channel=channel, **extra)
     if m:=re.fullmatch(r'@shake\((\d+)\)',text,re.I):
         emit('shake',pattern=int(m[1]),macro_source=dict(file='_CL_forCLANNAD.inc',line=100))
+    elif m:=re.fullmatch(r'@加算フェードアウト\((\d+)\)',text):
+        duration=int(m[1])
+        emit('additive_white',duration_ms=duration,reverse=False,show=True,macro_source=dict(file='_CL_forCLANNAD.inc',line=1005))
+        emit('wait',duration_ms=duration,interruptible=True)
+        # At full additive white, the following FG transition starts from SIRO.
+        c.scene(scene,line,0,resource='SIRO',close=True,update_background=True)
+    elif m:=re.fullmatch(r'@加算フェードイン\((\w+),(\d+)\)',text):
+        resource,duration=m[1].upper(),int(m[2])
+        c.background=resource
+        c.scene(scene,line,0,resource=resource,close=True,update_background=True)
+        emit('additive_white',duration_ms=duration,reverse=True,show=True,macro_source=dict(file='_CL_forCLANNAD.inc',line=1016))
+        emit('wait',duration_ms=duration,interruptible=True)
+        emit('additive_white',duration_ms=0,reverse=False,show=False)
     elif text=='@ファイナルヒトデ使い・風子':
         emit('window',show=False)
         emit('fuko_teaser',show=True,text=c.translations[17000040],japanese='『ファイナルヒトデ使い・風子』',duration_ms=640,

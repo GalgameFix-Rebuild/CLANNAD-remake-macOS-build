@@ -345,6 +345,12 @@ pub(super) fn overlays(
         rect[0] += 650. * (1. - (t / 600.).min(1.));
         f.image(rect, art.texture, 1.);
     }
+    if let Some((started, duration, reverse)) = effects.additive_white {
+        let alpha = (now.saturating_sub(started) as f32 / duration.max(1) as f32).min(1.);
+        let alpha = if reverse { 1. - alpha } else { alpha };
+        f.rect([0., 0., 1280., 720.], [1., 1., 1., alpha]);
+        f.quads.last_mut().unwrap().additive = true;
+    }
     if let Some(flash) = &effects.flash {
         let t = now.saturating_sub(flash.started_ms);
         if t < flash.duration_ms {
@@ -899,5 +905,28 @@ mod may04_06_tests {
                     .any(|q| q.texture == art.texture && q.rect == [0., 0., 1280., 720.])
             );
         }
+    }
+}
+
+#[cfg(test)]
+mod may12_tests {
+    use super::*;
+    #[test]
+    fn may12_white_overlay_uses_addition_in_both_directions() {
+        for (reverse, expected) in [(false, 0.25), (true, 0.75)] {
+            let effects = clannad_remake::direction::StageEffects {
+                additive_white: Some((1000, 3000, reverse)),
+                ..Default::default()
+            };
+            let mut frame = Frame::default();
+            overlays(&mut frame, &effects, 1750, false);
+            let q = frame.quads.last().unwrap();
+            assert!(q.additive);
+            assert_eq!(q.rect, [0., 0., 1280., 720.]);
+            assert!((q.tint[3] - expected).abs() < 0.001);
+        }
+        let mut frame = Frame::default();
+        overlays(&mut frame, &Default::default(), 1750, false);
+        assert!(frame.quads.is_empty());
     }
 }

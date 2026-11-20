@@ -1,0 +1,433 @@
+{
+  "date": "2026-11-21",
+  "chapter": "第二十九章 · 5月12日",
+  "status": "completed",
+  "user_art_acceptance": "pending",
+  "fingerprint": "7f2a613ed05e24c0",
+  "verification_scope": "Only May12 new dialogue/audio/art, additive-white transition, date/navigation and the directly affected save boundaries. Required prior flags reconstructed without old display observations.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_date": "0511",
+    "previous_git_commit": "c4a79d27ce3906334f27513907876f000c0f402b",
+    "previous_fingerprint": "9bba79ac825b1c40",
+    "previous_events": 145786,
+    "previous_messages": 72730,
+    "previous_score": "assets/direction/opening-may11-complete-v5.json",
+    "previous_story": "assets/story/opening-may11-complete-v5.json",
+    "dates": [
+      "0512"
+    ],
+    "source_files": [
+      "seen1512.ss",
+      "seen3512.ss",
+      "seen4512.ss",
+      "seen6512.ss"
+    ],
+    "previous_art_count": 1023,
+    "previous_art_canonical_sha256": "af0488ec579e183718b0efe69913aaa52ed967aa30e46f9f186906161b994d1d",
+    "previous_scene_anchors": 1834,
+    "previous_scene_anchors_canonical_sha256": "d5725bdccb9a7f3c002e59aec8ceb90e3122414b68e21f1108a8eec333ebf896",
+    "scope_notes": [
+      "Only new May12 source, audio, art and directly affected save/navigation interfaces. Tomoyo skips to May13.",
+      "Independent ongoing settings/fonts and old-CG changes remain outside this chapter commit."
+    ]
+  },
+  "totals": {
+    "messages": 73888,
+    "events": 147715,
+    "original_voices": 31346,
+    "art": 1048,
+    "checkpoints": 3550,
+    "timeline_anchors": 1900,
+    "timeline_kinds": {
+      "scene": 3063,
+      "choice": 276
+    },
+    "timeline_links": 4212,
+    "choice_options": 612,
+    "chapter_resources": 65
+  },
+  "incremental": {
+    "messages": 1158,
+    "events": 1929,
+    "choices": 0,
+    "options": 0,
+    "new_voices": 312,
+    "new_music": 2,
+    "new_sound_effects": 0,
+    "new_pngs": 25,
+    "new_backgrounds": 4,
+    "new_event_cgs": 8,
+    "new_sprites": 13,
+    "new_timeline_anchors": 66,
+    "new_day_checkpoints": 67,
+    "new_art_checkpoints": 25,
+    "calendars": 3
+  },
+  "tests": {
+    "python": {
+      "count": 5,
+      "result": "passed",
+      "log": "artifacts/may12/python-tests.log"
+    },
+    "rust": {
+      "library": 3,
+      "ui": 2,
+      "result": "passed",
+      "log": "artifacts/may12/rust-tests.log"
+    },
+    "timeline": {
+      "result": "passed",
+      "log": "artifacts/may12/timeline-check.log"
+    },
+    "new_audio": {
+      "result": "passed",
+      "record": "artifacts/may12/new-audio-verification.json"
+    },
+    "review_browser": {
+      "result": "passed",
+      "record": "artifacts/may12/review-browser/results.json",
+      "copied_pngs": 0
+    }
+  },
+  "native": {
+    "native-day": {
+      "count": 67,
+      "evidence": "artifacts/may12/native-day/checkpoints.json",
+      "log": "artifacts/may12/native-day.log"
+    },
+    "native-art": {
+      "count": 25,
+      "evidence": "artifacts/may12/native-art/checkpoints.json",
+      "log": "artifacts/may12/native-art.log"
+    },
+    "native-saves": {
+      "count": 9,
+      "evidence": "artifacts/may12/native-saves/checkpoints.json",
+      "log": "artifacts/may12/native-saves.log"
+    }
+  },
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "May12 new25 images,67 daily entries and9 directly affected save/effect checks only",
+    "raw_contacts": [
+      "artifacts/may12/raw-contact-0.jpg",
+      "artifacts/may12/raw-contact-1.jpg",
+      "artifacts/may12/raw-contact-2.jpg",
+      "artifacts/may12/raw-contact-3.jpg",
+      "artifacts/may12/raw-contact-4.jpg"
+    ],
+    "native_contacts": [
+      "artifacts/may12/native-review/native-art-0.jpg",
+      "artifacts/may12/native-review/native-art-1.jpg",
+      "artifacts/may12/native-review/native-day-0.jpg",
+      "artifacts/may12/native-review/native-day-1.jpg",
+      "artifacts/may12/native-review/native-day-2.jpg",
+      "artifacts/may12/native-review/native-day-3.jpg",
+      "artifacts/may12/native-review/native-saves-0.jpg"
+    ],
+    "full_resolution_checks": [
+      "artifacts/may12/native-art/group-6/chapter29.nagisa.18145550-art.png",
+      "artifacts/may12/native-art/group-6/chapter29.kotomi.03107080-art.png",
+      "artifacts/may12/native-saves/saved-scenes/may12-additive-in-art.png",
+      "artifacts/may12/native-saves/saved-scenes/may12-additive-out-art.png",
+      "artifacts/may12/review-browser/chapter-0512.png"
+    ],
+    "findings": [
+      "Each foreground identity/pose/expression/hand and the scene were checked separately; childhood Kotomi stays distinct from present-day Kotomi.",
+      "Dense thin hair gleams in the three embrace/kiss drafts were replaced with coherent layered locks and selective broad sheen; raw finalPNG bytes kept, discarded drafts not archived as PNG.",
+      "Nagisa mint outfit retains lowered/clasped hands, front/side pose, complete ahoge and exact mouth/eye variants. Representative room/corridor left/right daylight, outdoor daylight and sunset lighting checked. Ryou summer-uniform closed-eye pose checked in plaza daylight.",
+      "Original rose-memory white vignette, tidy lawn/white furniture, golden sunset and closed school gate preserved.",
+      "Five previous-build boundaries resume, including both Kotomi clear states; Tomoyo normal skip and existing short ending stay closed.",
+      "Additive0->white and reverse transitions retain clock/direction on save/restore and start the next scene from source white state."
+    ],
+    "user_art_acceptance": "pending"
+  },
+  "raw_art_review": [
+    {
+      "resource": "BG015B",
+      "sha256": "bccb9fff8dc672a09dad8fdc5ad05564f810309b72f6e1ae7a27d80dc250c56e",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.nagisa.18144930-art.png"
+    },
+    {
+      "resource": "BG051I",
+      "sha256": "85122cff00d96bd3ca34eb1d9a5ed3dfb8e610d2362ab325de33d792fc1519c1",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Restored mown lawn, white table and two white chairs; daylight I, orange sunset J, rose monochrome white-edge memory S.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.kotomi.03103900-art.png"
+    },
+    {
+      "resource": "BG051J",
+      "sha256": "abec2938291d85cf441b5245f4797247b88541997d7b1bf7e3e280ffa2eea6ed",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Restored mown lawn, white table and two white chairs; daylight I, orange sunset J, rose monochrome white-edge memory S.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.kotomi.03109140-art.png"
+    },
+    {
+      "resource": "BG051S",
+      "sha256": "c076fc44216b7191a5adf4870128f162f3cc6dbd34864d4e6f6d267958d4ec65",
+      "raw_visual_review": "passed",
+      "characters": "none",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Restored mown lawn, white table and two white chairs; daylight I, orange sunset J, rose monochrome white-edge memory S.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.kotomi.03104600-art.png"
+    },
+    {
+      "resource": "CGNG10BZ",
+      "sha256": "b68621a650694f3cf8884011a6fb30e7ca366e26c1ad11df81f031d667efe480",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent alpha checked",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Mintgreen blouse/white collar/bluegray bow, two full ahoge; lowered/clasped hands and front/side expressions checked; neutral reusable light.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.nagisa.18145700-art.png"
+    },
+    {
+      "resource": "CGNG12B",
+      "sha256": "e65e9b35cf64928086a96b4532a5f684193f140bdb72c98ef22ca3b6c974db15",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent alpha checked",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Mintgreen blouse/white collar/bluegray bow, two full ahoge; lowered/clasped hands and front/side expressions checked; neutral reusable light.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.nagisa.18145550-art.png"
+    },
+    {
+      "resource": "CGNG13B",
+      "sha256": "8b8c18bd1923715fd0b26bc86df63153ff1011e48a20f3128fe5b865d10cc11d",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent alpha checked",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Mintgreen blouse/white collar/bluegray bow, two full ahoge; lowered/clasped hands and front/side expressions checked; neutral reusable light.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.nagisa.18145050-art.png"
+    },
+    {
+      "resource": "CGNG14B",
+      "sha256": "f2c2a5d2bd82d580bf6f4858db23f1d0ec5e158bc2d41a402e28863b7c6eb715",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent alpha checked",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Mintgreen blouse/white collar/bluegray bow, two full ahoge; lowered/clasped hands and front/side expressions checked; neutral reusable light.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.nagisa.18144870-art.png"
+    },
+    {
+      "resource": "CGNG16B",
+      "sha256": "f8e9457728bddc5cb1a640b6e37242b4500d94b3bc4360000b5a5ad4dadb83bd",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent alpha checked",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Mintgreen blouse/white collar/bluegray bow, two full ahoge; lowered/clasped hands and front/side expressions checked; neutral reusable light.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.nagisa.18145620-art.png"
+    },
+    {
+      "resource": "CGNG17B",
+      "sha256": "ee68df994a058932e40526ff3696f341265517e9917fe73d2f3efb66a2c3ef2a",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent alpha checked",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Mintgreen blouse/white collar/bluegray bow, two full ahoge; lowered/clasped hands and front/side expressions checked; neutral reusable light.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.nagisa.18145640-art.png"
+    },
+    {
+      "resource": "CGNG22B",
+      "sha256": "c9215572184eee87731d87273242e9ab43d724cea3fd0af35e668b39a8146836",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent alpha checked",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Mintgreen blouse/white collar/bluegray bow, two full ahoge; lowered/clasped hands and front/side expressions checked; neutral reusable light.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.nagisa.18146040-art.png"
+    },
+    {
+      "resource": "CGNG22BZ",
+      "sha256": "ac94c46d63816503e24e3c54b6d6b68d67b8612c8bfb35cd916eba4db7fe4bce",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent alpha checked",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Mintgreen blouse/white collar/bluegray bow, two full ahoge; lowered/clasped hands and front/side expressions checked; neutral reusable light.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.nagisa.18145800-art.png"
+    },
+    {
+      "resource": "CGNG30B",
+      "sha256": "9aab0f86b6a805710f2f38e2d78a14e09d0a662090f46f3ca91792305b58cd57",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent alpha checked",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Mintgreen blouse/white collar/bluegray bow, two full ahoge; lowered/clasped hands and front/side expressions checked; neutral reusable light.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.nagisa.18144890-art.png"
+    },
+    {
+      "resource": "CGNG31B",
+      "sha256": "116fe10ca6cd62a3b9b18d2d868731280e4d5cda397061d252bcecff14368411",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent alpha checked",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Mintgreen blouse/white collar/bluegray bow, two full ahoge; lowered/clasped hands and front/side expressions checked; neutral reusable light.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.nagisa.18144980-art.png"
+    },
+    {
+      "resource": "CGNG32B",
+      "sha256": "a90b75acb11f15542087d49fa4f0d12af2b87e5a1b4d24d4357bcb9db5b13f64",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent alpha checked",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Mintgreen blouse/white collar/bluegray bow, two full ahoge; lowered/clasped hands and front/side expressions checked; neutral reusable light.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.nagisa.18144950-art.png"
+    },
+    {
+      "resource": "CGNG33B",
+      "sha256": "6169b1c65ddd365e065ec12d13594ec9e1d886f0ad9df127542af7a1c3a78ae8",
+      "raw_visual_review": "passed",
+      "characters": "Nagisa",
+      "background_review": "transparent alpha checked",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Mintgreen blouse/white collar/bluegray bow, two full ahoge; lowered/clasped hands and front/side expressions checked; neutral reusable light.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.nagisa.18145150-art.png"
+    },
+    {
+      "resource": "CGRY17D",
+      "sha256": "107318043bb5039bd685d3ca46add5b2d51531cd69b50112b0be1286705e3186",
+      "raw_visual_review": "passed",
+      "characters": "Ryou",
+      "background_review": "transparent alpha checked",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.ryou.02095790-art.png"
+    },
+    {
+      "resource": "FGKT06A",
+      "sha256": "21bec918687d8465f056d3c278b49c6d94ac33b2731d6ca846e4c019ceb0b858",
+      "raw_visual_review": "passed",
+      "characters": "childhood Kotomi",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Kotomi has purple twin tails/pink ball ties and source bangs/forehead; matte cloth and controlled layered hair. Child and present-day costumes/proportions checked separately; all CG foreground characters and living-room/white-gold setting reviewed separately.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.kotomi.03107080-art.png"
+    },
+    {
+      "resource": "FGKT06B",
+      "sha256": "9997eb56733cdfe9d19a2a88c9527a6d8141f8f8fa88db8b6affb1050049188d",
+      "raw_visual_review": "passed",
+      "characters": "childhood Kotomi",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Kotomi has purple twin tails/pink ball ties and source bangs/forehead; matte cloth and controlled layered hair. Child and present-day costumes/proportions checked separately; all CG foreground characters and living-room/white-gold setting reviewed separately.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.kotomi.03107210-art.png"
+    },
+    {
+      "resource": "FGKT07A",
+      "sha256": "1875d5290b3da34bd75cf067e7757e2a5ea70d653573768f6086eb75b96ac160",
+      "raw_visual_review": "passed",
+      "characters": "present-day Kotomi",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Kotomi has purple twin tails/pink ball ties and source bangs/forehead; matte cloth and controlled layered hair. Child and present-day costumes/proportions checked separately; all CG foreground characters and living-room/white-gold setting reviewed separately.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.kotomi.03107360-art.png"
+    },
+    {
+      "resource": "FGKT07B",
+      "sha256": "fc594e2d41764a2428cf53b4adde67b3851baa896db5f104a0f0c47ac4087a58",
+      "raw_visual_review": "passed",
+      "characters": "present-day Kotomi",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Kotomi has purple twin tails/pink ball ties and source bangs/forehead; matte cloth and controlled layered hair. Child and present-day costumes/proportions checked separately; all CG foreground characters and living-room/white-gold setting reviewed separately.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.kotomi.03107590-art.png"
+    },
+    {
+      "resource": "FGKT07C",
+      "sha256": "51ccf67b3b871f3e4ea223e5703b66f8a117c996357ee5dcb528ada95404be9a",
+      "raw_visual_review": "passed",
+      "characters": "present-day Kotomi",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Kotomi has purple twin tails/pink ball ties and source bangs/forehead; matte cloth and controlled layered hair. Child and present-day costumes/proportions checked separately; all CG foreground characters and living-room/white-gold setting reviewed separately.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.kotomi.03107680-art.png"
+    },
+    {
+      "resource": "FGKT10A",
+      "sha256": "278507b8e5f56090e5e943601cc9e8d19e93412a1c5192ceb394f5bc79fd88f2",
+      "raw_visual_review": "passed",
+      "characters": "present-day Kotomi and Tomoya",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Kotomi has purple twin tails/pink ball ties and source bangs/forehead; matte cloth and controlled layered hair. Child and present-day costumes/proportions checked separately; all CG foreground characters and living-room/white-gold setting reviewed separately.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.kotomi.03107960-art.png"
+    },
+    {
+      "resource": "FGKT10B",
+      "sha256": "44a24be749ce99ddc60960b16f709226005aaf46906e7cc0cd9a51bb4a869f61",
+      "raw_visual_review": "passed",
+      "characters": "present-day Kotomi and Tomoya",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Kotomi has purple twin tails/pink ball ties and source bangs/forehead; matte cloth and controlled layered hair. Child and present-day costumes/proportions checked separately; all CG foreground characters and living-room/white-gold setting reviewed separately.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.kotomi.03108090-art.png"
+    },
+    {
+      "resource": "FGKT11",
+      "sha256": "0d251146d6cbd53b4a42d2a7139b4e497cb1d73d00e53125f09240b1578a3531",
+      "raw_visual_review": "passed",
+      "characters": "present-day Kotomi and Tomoya",
+      "background_review": "passed",
+      "native_review": "passed",
+      "notes": "Source identity, exact pose/eye/mouth/hand variant, outfit and props checked; natural anatomy and raw PNG bytes preserved. Kotomi has purple twin tails/pink ball ties and source bangs/forehead; matte cloth and controlled layered hair. Child and present-day costumes/proportions checked separately; all CG foreground characters and living-room/white-gold setting reviewed separately.",
+      "native_screenshot": "artifacts/may12/native-art/group-6/chapter29.kotomi.03108730-art.png"
+    }
+  ],
+  "art_provenance": "assets/art/may12/provenance.json",
+  "resource_reuse_record": "assets/art/may12-reuse.json",
+  "direction": {
+    "additive_white": "Source macros1005/1016 add white with original additive blend in0->255 and255->0 directions over3000ms; clock and direction saved, source waits skippable, next CG transitions from source full-white state. Both mid-effect snapshots and native additive quad checked.",
+    "calendars": "Three Monday calendars/SCLAP07. Kotomi source calendar call is commented, so no invented animation; hidden date variables retained.",
+    "save_compatibility": "Five May11-build boundaries resume, including both Kotomi clear states. Tomoyo May11 skip and existing May8 short ending stay finished."
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "path": "target/debug/clannad-remake",
+    "native_executable": "artifacts/may12/bin/clannad-remake (temporary hard link, removed after verification)",
+    "sha256": "35ee08d868e90c1a956e03acf996ceac53fe15ace4a8d37dcdd52a2feb6d9be9",
+    "bytes": 3683884272,
+    "log": "artifacts/may12/dev-build.log",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "mtime_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "storage": {
+    "new_canonical_pngs": 25,
+    "page_image_copies": 0,
+    "raw_pngs_preserved": true,
+    "generated_locations": "Symlinks to canonical project files. Three unadopted dense-highlight drafts were replaced without retaining duplicate PNG archives.",
+    "unrelated_changes": "Concurrent settings/fonts/bindings/render/audio and old-CG replacements/cleanup stay outside this chapter commit. Committed old art metadata retains HEAD baseline; native checks use working images for reused art and verify all25 new canonical bindings."
+  },
+  "limitations": [
+    "User art acceptance remains pending.",
+    "Global unlock/Steam integration is outside this scope.",
+    "Windows/macOS runtime validation remains deferred."
+  ]
+}
