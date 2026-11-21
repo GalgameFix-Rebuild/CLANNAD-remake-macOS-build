@@ -41,6 +41,7 @@ def main():
     parser.add_argument('--resume-save',nargs=2,metavar=('SAVE','NODE'),action='append',default=[],
                         help='Load an old boundary save, wait for NODE, and roll back to the saved line.')
     parser.add_argument('--skip-smoke',action='store_true',help='Omit the separate opening smoke test for an incremental review.')
+    parser.add_argument('--require-message-rollback',action='store_true',help='Require resumed-save rollback to restore its actual last-message stage.')
     parser.add_argument('--release',action='store_true',help='Check the release executable explicitly.')
     parser.add_argument('--executable',type=Path,help='Check a pinned development executable during concurrent local builds.')
     parser.add_argument('--capture-delay',type=float,default=.35,help='Seconds to let the native frame settle before capture.')
@@ -481,8 +482,13 @@ def main():
                 key(0xff08)
                 rollback=click(button=8)
                 assert f'->"{saved["node_id"]}"' in rollback,rollback
-                evidence.append(dict(entry=dict(node_id=node,fixture=str(fixture)),diagnostics=result,
-                                     rollback=rollback,reading=shot+'.png'))
+                record=dict(entry=dict(node_id=node,fixture=str(fixture)),diagnostics=result,rollback=rollback,reading=shot+'.png')
+                if args.require_message_rollback:
+                    pending=saved['direction_pending']
+                    assert pending['gate']['kind']=='message' and 'gate=Message' in rollback,rollback
+                    assert f'resource={pending["state"]["resource"]} ' in rollback,rollback
+                    capture(shot+'-rollback');record['rollback_reading']=shot+'-rollback.png'
+                evidence.append(record)
                 (OUT/'checkpoints.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n')
                 print(f'RESUME_SAVE_OK {fixture.stem} -> {node}',flush=True)
             app.terminate();app.wait(timeout=5)

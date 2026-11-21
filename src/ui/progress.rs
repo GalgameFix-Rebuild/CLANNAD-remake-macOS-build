@@ -369,4 +369,36 @@ mod tests {
         assert!(ui.story_progress.flags.is_empty());
         std::fs::remove_dir_all(path).unwrap();
     }
+    #[test]
+    fn after06_saturday_calendar_history_and_save_keep_the_new_day() {
+        let path = std::env::temp_dir().join(format!("clannad-after06-ui-{}", std::process::id()));
+        let mut ui = Ui::new(path.clone()).unwrap();
+        let entries: Vec<serde_json::Value> =
+            serde_json::from_str(include_str!("../../assets/story/checkpoints.json")).unwrap();
+        let index = entries
+            .iter()
+            .filter(|e| e["group"] == 37)
+            .position(|e| e["calendar"] == "B0410")
+            .unwrap();
+        ui.perform(Action::Open(View::Continue));
+        ui.perform(Action::ReviewGroup(37));
+        ui.perform(Action::ReviewPage((index / 6) as i32));
+        ui.menu.tick(1000, true);
+        assert!(ui.frame().text.iter().any(|t| t.value == "4 / 10"));
+        ui.perform(Action::Calendar("B0410".into()));
+        assert_eq!(ui.director.state.date, "After Story · 4月10日");
+        ui.director.tick(1370);
+        let saved = ui.director.snapshot();
+        ui.save(1);
+        ui.load(1);
+        assert_eq!(ui.director.snapshot(), saved);
+        ui.perform(Action::Jump("after-story.19003890".into()));
+        ui.perform(Action::Open(View::History));
+        let f = ui.frame();
+        assert!(f.text.iter().any(|t| t.id == "history_date"
+            && t.value.contains("4月10日")
+            && t.value.contains("星期六")));
+        assert!(ui.story_progress.flags.is_empty());
+        std::fs::remove_dir_all(path).unwrap();
+    }
 }

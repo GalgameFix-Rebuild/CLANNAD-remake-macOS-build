@@ -1,0 +1,161 @@
+{
+  "status": "completed",
+  "chapter_key": "after-06",
+  "title": "After Story · 4月10日",
+  "score_fingerprint": "320c1a3c2a57ba6f",
+  "user_art_acceptance": "pending",
+  "review_scope": "New April10 content and affected previous/older save, calendar, navigation and stage interfaces only; earlier media verification reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "7c52efcb2036ab02a1c64845cffcf8015ae39aaa",
+    "previous_fingerprint": "962aa8f16819e43b",
+    "previous_events": 168357,
+    "previous_messages": 84406,
+    "previous_score": "assets/direction/opening-after05-complete-v5.json",
+    "previous_story": "assets/story/opening-after05-complete-v5.json",
+    "chapter_key": "after-06",
+    "title": "After Story · 4月10日",
+    "source_ranges": {
+      "seen6800.ss": [
+        995,
+        1226
+      ]
+    },
+    "previous_art_count": 1227,
+    "previous_art_canonical_sha256": "adc0af2757aeb104865265da4b863893896c17078dee437241326c3892c50fe6",
+    "previous_scene_anchors": 2266,
+    "previous_scene_anchors_canonical_sha256": "0f74e167c7c26c1d8c127f12c7e648edee4b69c1e20593ea037b2e02e8162ce1",
+    "scope_notes": [
+      "Complete original April10 and its weekend bridge; stop before the April12 heading without inventing April9 or April11 chapters.",
+      "B0410 retains Saturday SCLBP05 and the original presentation conversation.",
+      "Four real inherited profiles are reused; only new-day observations collected.",
+      "BG004A is the original daytime sheer-curtain room variant, preserving the dango prop and room geometry.",
+      "Old completed-save native verification retains its actual last-message pending state and checks visible rollback."
+    ]
+  },
+  "totals": {
+    "messages": 84485,
+    "events": 168523,
+    "original_voices": 36198,
+    "art": 1229,
+    "checkpoints": 4116,
+    "timeline_anchors": 2275,
+    "timeline_kinds": {
+      "scene": 3474,
+      "choice": 280
+    },
+    "timeline_links": 4647
+  },
+  "incremental": {
+    "messages": 79,
+    "events": 166,
+    "new_voices": 29,
+    "new_pngs": 2,
+    "new_backgrounds": 1,
+    "new_calendar_illustrations": 1,
+    "new_sprites": 0,
+    "new_event_cgs": 0,
+    "reused_art": 15,
+    "new_timeline_anchors": 9,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after06/python-tests.log",
+      "artifacts/after06/rust-tests.log"
+    ],
+    "audio": "artifacts/after06/new-audio-verification.json",
+    "comparison": "artifacts/after06/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 10,
+      "record": "artifacts/after06/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 11,
+      "record": "artifacts/after06/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 21,
+  "manual_native_review": {
+    "scope": "After Story April10 new day room/calendar, reused expressions, original pending-message rollback and continuation interfaces",
+    "reviewed": [
+      {
+        "path": "artifacts/after06/native-review/native-navigation-0.jpg",
+        "sha256": "3d722b398b98800385763931f95443e15f12f1f8c1d7d8c0ec4d725287ad4427"
+      },
+      {
+        "path": "artifacts/after06/native-review/native-saves-0.jpg",
+        "sha256": "daebdab144ae7178fdc7761040b6ee08a76f95541f0371e4753a484a4b5312df"
+      },
+      {
+        "path": "artifacts/after06/native-navigation/group-37/calendar-B0410.png",
+        "sha256": "e2fbdc506007cebb6df2922d5010e7001fe51eb130da70d2d372cc0bebe2c043"
+      },
+      {
+        "path": "artifacts/after06/native-saves/saved-scenes/after-story.19003890.png",
+        "sha256": "f6fe39771966835f8e990bafdf90bc4b248d4d8a3c977852f0ef8e35a8b1fe68"
+      },
+      {
+        "path": "artifacts/after06/native-saves/resumed-saves/after06-old-finished-opening-rollback.png",
+        "sha256": "64c50ae8fc923e95aa55e85663a5bb0f0b37adfaf10bdd96caa00582a6663401"
+      },
+      {
+        "path": "artifacts/after06/review-browser/after06-BG004A.png",
+        "sha256": "e189741c8722b902a1b1690ee5773c187cc68f98940cfbe677d9c8f7d73c91fd"
+      },
+      {
+        "path": "artifacts/after06/review-browser/after06-SCLBP05.png",
+        "sha256": "406cb4e5fe001069019a94f6bfae68d60fed1e4c15ab251cd2ffdf17c6823764"
+      }
+    ],
+    "notes": [
+      "BG004A retains room geometry and dango placement, with original sheer curtains, tied orange side curtain and diffuse daylight.",
+      "SCLBP05 keeps the original storefront and tilted physical menu board in faded calendar colors.",
+      "Daytime uniform scenes and casual presentation recollection preserve original sprite expressions and coherent soft lighting.",
+      "The completed previous save continues into April10, then rolls back to the actual April8 night room and readable last sentence at Gate::Message.",
+      "Twenty-one native cases cover ten chapter/calendar entries and eleven saved-scene/continuation checks."
+    ]
+  },
+  "direction": {
+    "calendar": "B0410",
+    "calendar_label": "4月10日（周六）",
+    "calendar_ui": "native SCLBB00 peach flower and leaf ornament",
+    "continued_previous_boundary": "after-story.19003450",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 4,
+    "all_previous_school_endings_kept_closed": true,
+    "calendar_save": "Mid-calendar save/restore, opening live save and completed-opening continuation verified",
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after02-verification.json"
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "32e55e682c7a026afb640bcf45be6eb422a8743c07296470b4e8c883c5874453",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "modified_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "art_provenance": "assets/art/after06/provenance.json",
+  "reuse": "assets/art/after06-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 2,
+    "page_png_copies": 0,
+    "raw_generated_bytes_preserved": true,
+    "generated_location_is_symlink": true,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}

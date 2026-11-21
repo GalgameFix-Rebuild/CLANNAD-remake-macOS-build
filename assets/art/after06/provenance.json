@@ -1,0 +1,58 @@
+{
+  "scope": "After Story April10",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "assets": [
+    {
+      "resource": "SCLBP05",
+      "output": "assets/art/after06/SCLBP05.png",
+      "reference": "reference/original/images/SCLBP05/SCLBP05.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. Faithfully redraw the supplied original SCLBP05 Saturday calendar vignette for our anime visual-novel remake. Very tall narrow portrait, around 410:910 aspect ratio. Close cropped view of a modest bakery entrance: slim vertical storefront glass/wood door frames on the left, a pale tiled exterior wall on the right, and a tall tilted white paper menu board on a simple slender wooden support in the lower center/right, just as in the reference. Preserve its strongly foreshortened slanted rectangular board and the original camera crop. The physical board may have only the small faint exact heading \"MENU\" near its upper edge and subtle short gray row strokes below; no invented readable writing, Japanese gibberish or logo. Soft reflections and a hint of greenery at the far right, but do not invent a larger shopfront or street scene. Delicate refined Japanese anime environment painting with coherent door/board geometry, fine ivory paper grain, and the original extremely pale, near-white, washed-out cream/sage-gray low-contrast date-card appearance. The upper part dissolves into bright diffuse daylight haze. Fill the whole narrow portrait without margins or border. No people, characters, vehicles, dates, game UI, extra text, brand names, logos or watermark. Opaque PNG.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/SCLBP05/SCLBP05.png",
+          "sha256": "2bb68c63029e304a0e91c90fe68e2910f63c5898acddb33cf091f082ea744458",
+          "role": "original-game variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-70660535-96d0-487b-a640-7903be03d7a8.png",
+      "size": [
+        842,
+        1869
+      ],
+      "sha256": "925c15a021c33c4045906600fb2196ba4c8cc0c861b5408af4f59d00143dd714"
+    },
+    {
+      "resource": "BG004A",
+      "output": "assets/art/after06/BG004A.png",
+      "reference": "reference/original/images/BG004A/BG004A.png",
+      "alpha": false,
+      "prompt": "Use case: precise-edit. Create the BG004A DAYTIME variant of our existing visual-novel bedroom. Image 1 is the exact existing remake edit target. Image 2 is the original-game BG004A reference showing the required daylight/curtain difference. Retain image 1's same wide camera and exact room layout, desk and chair, desk lamp and small objects, wicker storage chest, the pale yellow-green two-eyed dango plush on its lid, dresser with curved mirror and cosmetics, patterned sliding closet doors, clear tatami floor and refined anime painting style. Change ONLY the time-of-day/curtain state to match image 2: soft neutral daylight filtered through sheer white curtains covers the bright left window, and the heavy orange curtain is pulled aside and tied into a narrow gathered strip at the window's right edge. Do not expose an outdoor view through the sheer curtain. The room is gently brighter and less golden than the night version, with coherent diffuse illumination from the left and soft indoor shadows; the desk lamp is off. Preserve the wood colors, texture, prop placement, toy shape/eyes and perspective. Keep all architecture and other objects unchanged as closely as possible. Do not add people, bedding, other toys, furniture, text, UI, logos or watermark. Same wide landscape framing, opaque PNG.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after03/BG004AN1.png",
+          "sha256": "df0165effe96b59b75fbbbe4e8df55ed7ad1f5e0a9c8e4177bfbf14fbca2ee93",
+          "role": "existing night room edit target"
+        },
+        {
+          "path": "reference/original/images/BG004A/BG004A.png",
+          "sha256": "7ab9c8e3623d2b1c6fd36394465a4787c3803e37916dec62edec988e24bcb9e1",
+          "role": "original-game variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-0ba4b03d-70c5-4a30-ab47-d080ce3cc07e.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "5d690ce51a1324bed514ca0472a4b4c7c283b96526e56bc0a4e509e448cf890c"
+    }
+  ],
+  "newly_generated_images": 2,
+  "native_verification": "assets/art/after06-verification.json"
+}

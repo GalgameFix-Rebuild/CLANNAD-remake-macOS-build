@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "687a39ea159c885f22be8276dad4ec067f1176da68be89804940af4919049724",
-    "score": "045af69bb41a75d2beccbda3bea29ed45cd9c7ba2426eb34bdcb847efe0686fd",
-    "scenes": "f26ace86b9e80e3a17c5a3ee340124ca20172e28b371c7c449fcb9a6736a214e"
+    "story": "0afb9cfb4870112f819157cf391eed4aa3dfb7c4f2551937e6baf771f2000ded",
+    "score": "4856969a49f00de5a350d712bcf62b77c4d33d804b625b8d32c843ac1a01ca54",
+    "scenes": "1383d7f2e2053df8db40b1732db3dcbcc0b2ea5016fc4abf40522dc3465c8d97"
   },
   "nodes": [
     {
@@ -38847,6 +38847,114 @@
       ]
     },
     {
+      "id": "scene.after06.after-story.19003470",
+      "kind": "scene",
+      "title": "社团说明会的早晨",
+      "date": "after-06",
+      "section_id": "scene.after06.after-story.19003470",
+      "entry_message": "after-story.19003470",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after06.after-story.19003520",
+      "kind": "scene",
+      "title": "叫醒朋也",
+      "date": "after-06",
+      "section_id": "scene.after06.after-story.19003520",
+      "entry_message": "after-story.19003520",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after06.after-story.19003700",
+      "kind": "scene",
+      "title": "送渚出门",
+      "date": "after-06",
+      "section_id": "scene.after06.after-story.19003700",
+      "entry_message": "after-story.19003700",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after06.after-story.19003800",
+      "kind": "scene",
+      "title": "在店里等待消息",
+      "date": "after-06",
+      "section_id": "scene.after06.after-story.19003800",
+      "entry_message": "after-story.19003800",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after06.after-story.19003900",
+      "kind": "scene",
+      "title": "说明会后的叙述",
+      "date": "after-06",
+      "section_id": "scene.after06.after-story.19003900",
+      "entry_message": "after-story.19003900",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after06.after-story.19004000",
+      "kind": "scene",
+      "title": "相信付出会有回报",
+      "date": "after-06",
+      "section_id": "scene.after06.after-story.19004000",
+      "entry_message": "after-story.19004000",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after06.after-story.19004100",
+      "kind": "scene",
+      "title": "等待新的部员",
+      "date": "after-06",
+      "section_id": "scene.after06.after-story.19004100",
+      "entry_message": "after-story.19004100",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after06.after-story.19004200",
+      "kind": "scene",
+      "title": "一直陪在身边",
+      "date": "after-06",
+      "section_id": "scene.after06.after-story.19004200",
+      "entry_message": "after-story.19004200",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after06.after-story.19004250",
+      "kind": "scene",
+      "title": "迎接新的一周",
+      "date": "after-06",
+      "section_id": "scene.after06.after-story.19004250",
+      "entry_message": "after-story.19004250",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -47647,6 +47755,42 @@
     {
       "source": "scene.after05.after-story.19003360",
       "target": "scene.after05.after-story.19003440"
+    },
+    {
+      "source": "scene.after05.after-story.19003440",
+      "target": "scene.after06.after-story.19003470"
+    },
+    {
+      "source": "scene.after06.after-story.19003470",
+      "target": "scene.after06.after-story.19003520"
+    },
+    {
+      "source": "scene.after06.after-story.19003520",
+      "target": "scene.after06.after-story.19003700"
+    },
+    {
+      "source": "scene.after06.after-story.19003700",
+      "target": "scene.after06.after-story.19003800"
+    },
+    {
+      "source": "scene.after06.after-story.19003800",
+      "target": "scene.after06.after-story.19003900"
+    },
+    {
+      "source": "scene.after06.after-story.19003900",
+      "target": "scene.after06.after-story.19004000"
+    },
+    {
+      "source": "scene.after06.after-story.19004000",
+      "target": "scene.after06.after-story.19004100"
+    },
+    {
+      "source": "scene.after06.after-story.19004100",
+      "target": "scene.after06.after-story.19004200"
+    },
+    {
+      "source": "scene.after06.after-story.19004200",
+      "target": "scene.after06.after-story.19004250"
     },
     {
       "source": "scene.apr14.class",
