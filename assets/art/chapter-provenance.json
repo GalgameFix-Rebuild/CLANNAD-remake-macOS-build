@@ -37839,5 +37839,26 @@
     ],
     "sha256": "00e654d1674d0ccd33e2c0912521656e0fe9938b308d2dc0e255c6dc7e0631c5",
     "runtime_effect": "light_gain"
+  },
+  {
+    "resource": "BG003N1",
+    "output": "assets/art/may15/BG003N1.png",
+    "reference": "reference/original/images/BG003N1/BG003N1.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. One final widescreen16:9 CLANNAD remake visual-novel room background,1536x864. Input1 ORIGINAL defines layout, objects and exact evening illumination. Redraw with refined anime environment painting, clean controlled detail, convincing perspective and natural wood/fabric textures. Nagisa bedroom at NIGHT under soft warm overhead indoor lighting: left window fully covered by CLOSED peach curtains, no outdoor light or sunlight beam. Left wooden desk with drawers, small white desk lamp, framed sunset photograph, pen cup/small drawers; dark blue/black wheeled chair with muted reddish seat in lowerleft. A tall wicker storage chest between desk and low wide wooden dresser. Oval white mirror on dresser, tissue box and little pink/white bottles toward right. Right sliding fusuma door has white upper panel and blue-purple reed-pattern lower panel. Tatami floor and a small edge of warm peach quilt at very bottom. Match original room geometry, furniture positions and pale yellow warm night light; keep scene calm and intimate. No people, schoolbags, dango cushion, teddy bear, letters, UI or watermark. Expand original4:3 composition naturally to16:9 without stretching furniture.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG003N1/BG003N1.png",
+        "sha256": "083f650aa3c96610dcb1ee0d63dc5eafd5dcc7856be319d417033824552375a5",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d88c1664-4cd4-4b1b-83b2-aeca6757fe08.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "2646ac339abe52607a2d77bb1a0c3d27eafafd69570aaaaa6b881d8d467105fa"
   }
 ]

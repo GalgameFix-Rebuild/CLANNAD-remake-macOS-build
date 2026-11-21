@@ -1,0 +1,25 @@
+{
+  "previous_date": "0514",
+  "previous_git_commit": "21d5d5cb7cca1de06bc4114523db68e53973eb44",
+  "previous_fingerprint": "a697548f02439899",
+  "previous_events": 154032,
+  "previous_messages": 77225,
+  "previous_score": "assets/direction/opening-may14-complete-v5.json",
+  "previous_story": "assets/story/opening-may14-complete-v5.json",
+  "dates": [
+    "0515"
+  ],
+  "source_files": [
+    "seen1515.ss",
+    "seen3514.ss:558-1428"
+  ],
+  "previous_art_count": 1111,
+  "previous_art_canonical_sha256": "7eeee0fd7b4e58b87fc6cf936e089b95281df61f866b064229cc20351c63937f",
+  "previous_scene_anchors": 1987,
+  "previous_scene_anchors_canonical_sha256": "ddb4b30000702cc928d2c9a2692f5eef642463d632498d78712f1797c76db553",
+  "scope_notes": [
+    "Complete Fuko May15 script and exact Ryou/Kyou May15 slice; both stop before May16.",
+    "Ryou message IDs keep chapter31 source identity because shared seen3514 spans multiple days; actual chapter/date is32/May15.",
+    "Previously completed Kotomi, Tomoyo and Nagisa endings remain closed; only incremental content/media and directly affected save/navigation interfaces checked."
+  ]
+}

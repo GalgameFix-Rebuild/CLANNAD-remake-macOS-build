@@ -35118,6 +35118,70 @@ window.ART_REVIEW_DATA = {
         "CGTM34",
         "SCLAP02"
       ]
+    },
+    {
+      "id": "chapter-0515",
+      "date": "0515",
+      "name": "第32章 · 5月15日",
+      "resources": [
+        "FGKY07A",
+        "FGKY07B",
+        "BG003N1",
+        "BG007Y",
+        "BG018",
+        "BG021B",
+        "BG023",
+        "BG024",
+        "BG057E",
+        "BG080",
+        "CGAK13E",
+        "CGAK14E",
+        "CGAK19E",
+        "CGAK23E",
+        "CGFU12",
+        "CGFU12A",
+        "CGFU13A",
+        "CGFU17A",
+        "CGFU21",
+        "CGFU30",
+        "CGFU40",
+        "CGKY11",
+        "CGKY11A",
+        "CGKY12",
+        "CGKY12A",
+        "CGKY15",
+        "CGKY17A",
+        "CGKY22A",
+        "CGKY25",
+        "CGKY26",
+        "CGRY11",
+        "CGRY12",
+        "CGRY14",
+        "CGRY15",
+        "CGRY15A",
+        "CGRY16",
+        "CGRY17",
+        "CGRY17A",
+        "CGRY18",
+        "CGRY18A",
+        "CGRY19",
+        "CGRY20",
+        "CGRY21",
+        "CGRY21A",
+        "CGRY22",
+        "CGRY22A",
+        "CGRY26",
+        "CGSH10",
+        "CGSH12",
+        "CGSH13",
+        "CGSH15",
+        "CGSH16",
+        "CGSH18",
+        "CGSH19",
+        "CGSH20",
+        "CGSH28",
+        "SCLAP03"
+      ]
     }
   ],
   "chapterAssets": {
@@ -89892,7 +89956,57 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG003N1": {
+      "id": "BG003N1",
+      "resource": "BG003N1",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG003N1": {
+              "src": "../reference/original/images/BG003N1/BG003N1.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "083f650aa3c96610dcb1ee0d63dc5eafd5dcc7856be319d417033824552375a5",
+              "source": "reference/original/images/BG003N1/BG003N1.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG003N1": {
+              "src": "../assets/art/may15/BG003N1.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "2646ac339abe52607a2d77bb1a0c3d27eafafd69570aaaaa6b881d8d467105fa",
+              "source": "assets/art/may15/BG003N1.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-0510"
+  "defaultChapter": "chapter-0515"
 };

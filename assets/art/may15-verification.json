@@ -1,0 +1,153 @@
+{
+  "date": "2026-11-21",
+  "chapter": "第三十二章 · 5月15日",
+  "status": "completed",
+  "user_art_acceptance": "pending",
+  "fingerprint": "e8b9605646dec80d",
+  "verification_scope": "Only May15 Fuko/full script and Ryou-Kyou/shared slice, new media and affected save/date/navigation interfaces. Exact prior boundary witnesses reused; no historical display or media sweep.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_date": "0514",
+    "previous_git_commit": "21d5d5cb7cca1de06bc4114523db68e53973eb44",
+    "previous_fingerprint": "a697548f02439899",
+    "previous_events": 154032,
+    "previous_messages": 77225,
+    "previous_score": "assets/direction/opening-may14-complete-v5.json",
+    "previous_story": "assets/story/opening-may14-complete-v5.json",
+    "dates": [
+      "0515"
+    ],
+    "source_files": [
+      "seen1515.ss",
+      "seen3514.ss:558-1428"
+    ],
+    "previous_art_count": 1111,
+    "previous_art_canonical_sha256": "7eeee0fd7b4e58b87fc6cf936e089b95281df61f866b064229cc20351c63937f",
+    "previous_scene_anchors": 1987,
+    "previous_scene_anchors_canonical_sha256": "ddb4b30000702cc928d2c9a2692f5eef642463d632498d78712f1797c76db553",
+    "scope_notes": [
+      "Complete Fuko May15 script and exact Ryou/Kyou May15 slice; both stop before May16.",
+      "Ryou message IDs keep chapter31 source identity because shared seen3514 spans multiple days; actual chapter/date is32/May15.",
+      "Previously completed Kotomi, Tomoyo and Nagisa endings remain closed; only incremental content/media and directly affected save/navigation interfaces checked."
+    ]
+  },
+  "totals": {
+    "messages": 77793,
+    "events": 155075,
+    "original_voices": 32899,
+    "art": 1112,
+    "checkpoints": 3727,
+    "timeline_anchors": 2015,
+    "timeline_kinds": {
+      "scene": 3186,
+      "choice": 277
+    },
+    "timeline_links": 4340,
+    "choice_options": 614,
+    "chapter_resources": 57
+  },
+  "incremental": {
+    "messages": 568,
+    "events": 1043,
+    "new_voices": 225,
+    "new_music": 0,
+    "new_sound_effects": 0,
+    "new_pngs": 1,
+    "new_backgrounds": 1,
+    "new_event_cgs": 0,
+    "new_sprites": 0,
+    "new_timeline_anchors": 28,
+    "new_day_checkpoints": 29,
+    "new_art_checkpoints": 1,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 2,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/may15/python-tests.log",
+      "artifacts/may15/rust-tests.log"
+    ],
+    "timeline": "artifacts/may15/timeline-check.log",
+    "audio": "artifacts/may15/new-audio-verification.json",
+    "comparison": "artifacts/may15/review-browser/results.json"
+  },
+  "native": {
+    "native-day-final": {
+      "count": 29,
+      "record": "artifacts/may15/native-day-final/checkpoints.json"
+    },
+    "native-art-final": {
+      "count": 1,
+      "record": "artifacts/may15/native-art-final/checkpoints.json"
+    },
+    "native-saves-final": {
+      "count": 6,
+      "record": "artifacts/may15/native-saves-final/checkpoints.json"
+    }
+  },
+  "native_total": 36,
+  "manual_native_review": {
+    "status": "passed",
+    "evidence": [
+      "artifacts/may15/native-review/native-saves-final-0.jpg",
+      "artifacts/may15/native-review/native-day-final-0.jpg",
+      "artifacts/may15/native-review/native-art-final-0.jpg",
+      "artifacts/may15/native-review/native-day-final-1.jpg"
+    ],
+    "notes": [
+      "New night-bedroom original and raw PNG inspected: closed peach curtains, warm indoor night lighting, original furniture and tatami, no people.",
+      "All29 new date/message entries,1 new background entry and6 old save fixtures inspected in native game; two May14 boundaries continue and four route-ending snapshots stay closed.",
+      "Reused sprites inspected only within representative new scenes; no historical chapter/media sweep.",
+      "Four-row chapter navigation and paging buttons fit inside720px window after layout adjustment.",
+      "Comparison page opens May15 and loads original/current assets directly from canonical paths; no copied page PNGs."
+    ]
+  },
+  "raw_art_review": [
+    {
+      "resource": "BG003N1",
+      "sha256": "2646ac339abe52607a2d77bb1a0c3d27eafafd69570aaaaa6b881d8d467105fa",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    }
+  ],
+  "art_provenance": "assets/art/may15/provenance.json",
+  "reuse": "assets/art/may15-reuse.json",
+  "direction": {
+    "boundaries": "seen3514 only558–1428; explicit next cursor seen3514:0516. Fuko next1516. Kotomi, Tomoyo and Nagisa endings stay closed.",
+    "identity": "Ryou messages retain chapter31 source IDs; actual date45/chapter32 is verified.",
+    "exploration": {
+      "method": "Reused exact verified May14 boundary witnesses; only new suffix explored, no injected historical flags.",
+      "explored_states": 15,
+      "executed_events": 13864,
+      "completed": 2,
+      "maximum_choices": 0
+    }
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "117907c56d2dfee8e1f64a83b3545d3f5c6faa8db38d075f724d669dbb02e405",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "mtime_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "storage": {
+    "new_canonical_pngs": 1,
+    "page_png_copies": 0,
+    "raw_generated_bytes_preserved": true,
+    "generated_locations": "Symlink to canonical project PNG",
+    "unrelated_changes": "Concurrent settings/fonts/bindings/render/audio/history and older art edits remain outside this chapter commit. Old committed art metadata and review previews are retained; working reused images can include concurrent replacements."
+  },
+  "limitations": [
+    "User art acceptance pending.",
+    "Windows/macOS native runtime checks deferred."
+  ]
+}

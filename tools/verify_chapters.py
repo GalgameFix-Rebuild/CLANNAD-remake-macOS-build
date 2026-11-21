@@ -16,8 +16,9 @@ from capture_opening import own_window
 
 BASE=Path(__file__).resolve().parents[1]
 OUT=BASE/'artifacts/april16-18/native'
-GROUP_ORDER=[*range(5), *range(7,33), 5, 6]
-REVIEW_Y_OFFSET=max(0,(len(GROUP_ORDER)+10)//11-2)*44
+GROUP_ORDER=[*range(5), *range(7,34), 5, 6]
+REVIEW_Y_OFFSET=min(80,max(0,(len(GROUP_ORDER)+10)//11-2)*44)
+REVIEW_PAGE_OFFSET=min(52,REVIEW_Y_OFFSET)
 
 def read_runtime(path):
     # A live logger can end the current read between UTF-8 code units.
@@ -168,7 +169,7 @@ def main():
                 page=0
                 for ordinal,(index,entry) in enumerate(group_entries):
                     while page<index//6:
-                        click(1080,626+REVIEW_Y_OFFSET)
+                        click(1080,626+REVIEW_PAGE_OFFSET)
                         page+=1
                         time.sleep(.15)
                     if ordinal and index//6!=group_entries[ordinal-1][0]//6:
