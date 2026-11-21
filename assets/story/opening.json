@@ -1816105,11 +1816105,4171 @@
         "CGSN11"
       ],
       "music_resource": "BGM08C",
+      "alternatives": [
+        "after-story.19009070"
+      ],
+      "next": "after-story.19009070"
+    },
+    {
+      "id": "after-story.19009070",
+      "text": "（哎，这周就要结束了…）",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2533,
+        "text_id": 19009070
+      },
+      "text_size": 27,
+      "background": "BG007",
+      "portraits": [],
+      "music_resource": "BGM08C",
+      "alternatives": [
+        "after-story.19009080"
+      ],
+      "next": "after-story.19009080"
+    },
+    {
+      "id": "after-story.19009080",
+      "text": "第二天也没机会摊牌，在急躁不安中度过了时间。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2534,
+        "text_id": 19009080
+      },
+      "text_size": 27,
+      "background": "BG007",
+      "portraits": [],
+      "music_resource": "BGM08C",
+      "alternatives": [
+        "after-story.19009090"
+      ],
+      "next": "after-story.19009090"
+    },
+    {
+      "id": "after-story.19009090",
+      "text": "「喂，小子！」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680006980",
+      "source": {
+        "scene": "seen6800",
+        "line": 2536,
+        "text_id": 19009090
+      },
+      "text_size": 27,
+      "background": "BG007",
+      "portraits": [],
+      "music_resource": "BGM08C",
+      "alternatives": [
+        "after-story.19009100"
+      ],
+      "next": "after-story.19009100"
+    },
+    {
+      "id": "after-story.19009100",
+      "text": "突然从背后叫了我一声。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2537,
+        "text_id": 19009100
+      },
+      "text_size": 27,
+      "background": "BG007",
+      "portraits": [],
+      "music_resource": "BGM08C",
+      "alternatives": [
+        "after-story.19009110"
+      ],
+      "next": "after-story.19009110"
+    },
+    {
+      "id": "after-story.19009110",
+      "text": "（吓我一跳…）",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2538,
+        "text_id": 19009110
+      },
+      "text_size": 27,
+      "background": "BG007",
+      "portraits": [],
+      "music_resource": "BGM08C",
+      "alternatives": [
+        "after-story.19009120"
+      ],
+      "next": "after-story.19009120"
+    },
+    {
+      "id": "after-story.19009120",
+      "text": "「干嘛…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2539,
+        "text_id": 19009120
+      },
+      "text_size": 27,
+      "background": "BG007",
+      "portraits": [],
+      "music_resource": "BGM08C",
+      "alternatives": [
+        "after-story.19009130"
+      ],
+      "next": "after-story.19009130"
+    },
+    {
+      "id": "after-story.19009130",
+      "text": "我假装镇定地回应到。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2540,
+        "text_id": 19009130
+      },
+      "text_size": 27,
+      "background": "BG007",
+      "portraits": [],
+      "music_resource": "BGM08C",
+      "alternatives": [
+        "after-story.19009140"
+      ],
+      "next": "after-story.19009140"
+    },
+    {
+      "id": "after-story.19009140",
+      "text": "「来陪我。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007000",
+      "source": {
+        "scene": "seen6800",
+        "line": 2545,
+        "text_id": 19009140
+      },
+      "text_size": 27,
+      "background": "BG007",
+      "portraits": [
+        "CGAK22E"
+      ],
+      "music_resource": "BGM08C",
+      "alternatives": [
+        "after-story.19009150"
+      ],
+      "next": "after-story.19009150"
+    },
+    {
+      "id": "after-story.19009150",
+      "text": "「那啥，大叔。不用看店吗？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2559,
+        "text_id": 19009150
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009160"
+      ],
+      "next": "after-story.19009160"
+    },
+    {
+      "id": "after-story.19009160",
+      "text": "「这时候没人会来的。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007020",
+      "source": {
+        "scene": "seen6800",
+        "line": 2564,
+        "text_id": 19009160
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009170"
+      ],
+      "next": "after-story.19009170"
+    },
+    {
+      "id": "after-story.19009170",
+      "text": "「而且就算来了，从这里也能看见。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007040",
+      "source": {
+        "scene": "seen6800",
+        "line": 2568,
+        "text_id": 19009170
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009180"
+      ],
+      "next": "after-story.19009180"
+    },
+    {
+      "id": "after-story.19009180",
+      "text": "「真的假的…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2569,
+        "text_id": 19009180
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009190"
+      ],
+      "next": "after-story.19009190"
+    },
+    {
+      "id": "after-story.19009190",
+      "text": "「骗你干嘛。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007060",
+      "source": {
+        "scene": "seen6800",
+        "line": 2574,
+        "text_id": 19009190
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [
+        "CGAK10E"
+      ],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009200"
+      ],
+      "next": "after-story.19009200"
+    },
+    {
+      "id": "after-story.19009200",
+      "text": "「赶紧过来。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007080",
+      "source": {
+        "scene": "seen6800",
+        "line": 2579,
+        "text_id": 19009200
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [
+        "CGAK11E"
+      ],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009210"
+      ],
+      "next": "after-story.19009210"
+    },
+    {
+      "id": "after-story.19009210",
+      "text": "大叔握紧球棒摆好架势。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2583,
+        "text_id": 19009210
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009220"
+      ],
+      "next": "after-story.19009220"
+    },
+    {
+      "id": "after-story.19009220",
+      "text": "原来让我当投手啊。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2584,
+        "text_id": 19009220
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009230"
+      ],
+      "next": "after-story.19009230"
+    },
+    {
+      "id": "after-story.19009230",
+      "text": "「大叔，注意了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2585,
+        "text_id": 19009230
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009240"
+      ],
+      "next": "after-story.19009240"
+    },
+    {
+      "id": "after-story.19009240",
+      "text": "「尽管放马过来，我在这一带可是人称烤面包的索萨。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007100",
+      "source": {
+        "scene": "seen6800",
+        "line": 2590,
+        "text_id": 19009240
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [
+        "CGAK22E"
+      ],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009250"
+      ],
+      "next": "after-story.19009250"
+    },
+    {
+      "id": "after-story.19009250",
+      "text": "先轻投一球试试。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2594,
+        "text_id": 19009250
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009260"
+      ],
+      "next": "after-story.19009260"
+    },
+    {
+      "id": "after-story.19009260",
+      "text": "大叔直接没理这一记慢球。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2595,
+        "text_id": 19009260
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009270"
+      ],
+      "next": "after-story.19009270"
+    },
+    {
+      "id": "after-story.19009270",
+      "text": "「臭小子，瞧不起我是吧？」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007120",
+      "source": {
+        "scene": "seen6800",
+        "line": 2600,
+        "text_id": 19009270
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009280"
+      ],
+      "next": "after-story.19009280"
+    },
+    {
+      "id": "after-story.19009280",
+      "text": "「好好好，我认真投了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2601,
+        "text_id": 19009280
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009290"
+      ],
+      "next": "after-story.19009290"
+    },
+    {
+      "id": "after-story.19009290",
+      "text": "接过了球。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2605,
+        "text_id": 19009290
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009300"
+      ],
+      "next": "after-story.19009300"
+    },
+    {
+      "id": "after-story.19009300",
+      "text": "由于我肩膀抬不起来，所以上压投球肯定是使不出来的。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2606,
+        "text_id": 19009300
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009310"
+      ],
+      "next": "after-story.19009310"
+    },
+    {
+      "id": "after-story.19009310",
+      "text": "但侧投的话，用肘部的力量还能勉强投出去的。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2607,
+        "text_id": 19009310
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009320"
+      ],
+      "next": "after-story.19009320"
+    },
+    {
+      "id": "after-story.19009320",
+      "text": "我摆出架势，投出了第二球。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2608,
+        "text_id": 19009320
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009330"
+      ],
+      "next": "after-story.19009330"
+    },
+    {
+      "id": "after-story.19009330",
+      "text": "「雕虫小技！」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007140",
+      "source": {
+        "scene": "seen6800",
+        "line": 2615,
+        "text_id": 19009330
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [
+        "CGAK15E"
+      ],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009340"
+      ],
+      "next": "after-story.19009340"
+    },
+    {
+      "id": "after-story.19009340",
+      "text": "咚ーーーーーーーー！",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2619,
+        "text_id": 19009340
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009350"
+      ],
+      "next": "after-story.19009350"
+    },
+    {
+      "id": "after-story.19009350",
+      "text": "球高高地飞了出去。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2620,
+        "text_id": 19009350
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009360"
+      ],
+      "next": "after-story.19009360"
+    },
+    {
+      "id": "after-story.19009360",
+      "text": "我回过头也看不到球飞去哪儿了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2621,
+        "text_id": 19009360
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009370"
+      ],
+      "next": "after-story.19009370"
+    },
+    {
+      "id": "after-story.19009370",
+      "text": "………。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2622,
+        "text_id": 19009370
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009380"
+      ],
+      "next": "after-story.19009380"
+    },
+    {
+      "id": "after-story.19009380",
+      "text": "……。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2623,
+        "text_id": 19009380
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009390"
+      ],
+      "next": "after-story.19009390"
+    },
+    {
+      "id": "after-story.19009390",
+      "text": "……哐啷！",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2627,
+        "text_id": 19009390
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009400"
+      ],
+      "next": "after-story.19009400"
+    },
+    {
+      "id": "after-story.19009400",
+      "text": "「我好像听见某个响声…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2628,
+        "text_id": 19009400
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009410"
+      ],
+      "next": "after-story.19009410"
+    },
+    {
+      "id": "after-story.19009410",
+      "text": "「幻听吧，走走走，回去工作了。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007160",
+      "source": {
+        "scene": "seen6800",
+        "line": 2633,
+        "text_id": 19009410
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM09A",
+      "alternatives": [
+        "after-story.19009420"
+      ],
+      "next": "after-story.19009420"
+    },
+    {
+      "id": "after-story.19009420",
+      "text": "「喂喂，是你打碎的吧！」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2637,
+        "text_id": 19009420
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM10",
+      "alternatives": [
+        "after-story.19009430"
+      ],
+      "next": "after-story.19009430"
+    },
+    {
+      "id": "after-story.19009430",
+      "text": "「我都这把年纪了，难不成还要可怜兮兮跑去跟人家说对不起，我一记超大全垒打碎你家玻璃了…」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007180",
+      "source": {
+        "scene": "seen6800",
+        "line": 2642,
+        "text_id": 19009430
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [
+        "CGAK15E"
+      ],
+      "music_resource": "BGM10",
+      "alternatives": [
+        "after-story.19009440"
+      ],
+      "next": "after-story.19009440"
+    },
+    {
+      "id": "after-story.19009440",
+      "text": "「凭什么我要去道歉啊！」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007200",
+      "source": {
+        "scene": "seen6800",
+        "line": 2644,
+        "text_id": 19009440
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [
+        "CGAK15E"
+      ],
+      "music_resource": "BGM10",
+      "alternatives": [
+        "after-story.19009450"
+      ],
+      "next": "after-story.19009450"
+    },
+    {
+      "id": "after-story.19009450",
+      "text": "「因为这是事实啊！快去道歉！」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2645,
+        "text_id": 19009450
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [
+        "CGAK15E"
+      ],
+      "music_resource": "BGM10",
+      "alternatives": [
+        "after-story.19009460"
+      ],
+      "next": "after-story.19009460"
+    },
+    {
+      "id": "after-story.19009460",
+      "text": "「你自己去。你年纪轻轻的，应该不会难为情吧。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007220",
+      "source": {
+        "scene": "seen6800",
+        "line": 2650,
+        "text_id": 19009460
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [
+        "CGAK14E"
+      ],
+      "music_resource": "BGM10",
+      "alternatives": [
+        "after-story.19009470"
+      ],
+      "next": "after-story.19009470"
+    },
+    {
+      "id": "after-story.19009470",
+      "text": "「那可是你打碎的啊！」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2651,
+        "text_id": 19009470
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [
+        "CGAK14E"
+      ],
+      "music_resource": "BGM10",
+      "alternatives": [
+        "after-story.19009480"
+      ],
+      "next": "after-story.19009480"
+    },
+    {
+      "id": "after-story.19009480",
+      "text": "「你去的话刚才那记全垒打就作废，现在比分还是０比０。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007240",
+      "source": {
+        "scene": "seen6800",
+        "line": 2656,
+        "text_id": 19009480
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM10",
+      "alternatives": [
+        "after-story.19009490"
+      ],
+      "next": "after-story.19009490"
+    },
+    {
+      "id": "after-story.19009490",
+      "text": "「我又没有和你在打比赛。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2657,
+        "text_id": 19009490
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM10",
+      "alternatives": [
+        "after-story.19009500"
+      ],
+      "next": "after-story.19009500"
+    },
+    {
+      "id": "after-story.19009500",
+      "text": "「嘁…」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007260",
+      "source": {
+        "scene": "seen6800",
+        "line": 2662,
+        "text_id": 19009500
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [
+        "CGAK18E"
+      ],
+      "music_resource": "BGM10",
+      "alternatives": [
+        "after-story.19009510"
+      ],
+      "next": "after-story.19009510"
+    },
+    {
+      "id": "after-story.19009510",
+      "text": "「非去不可吗…」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007280",
+      "source": {
+        "scene": "seen6800",
+        "line": 2664,
+        "text_id": 19009510
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [
+        "CGAK18E"
+      ],
+      "music_resource": "BGM10",
+      "alternatives": [
+        "after-story.19009520"
+      ],
+      "next": "after-story.19009520"
+    },
+    {
+      "id": "after-story.19009520",
+      "text": "「那还用说吗，笨蛋。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2665,
+        "text_id": 19009520
+      },
+      "text_size": 27,
+      "background": "BG038",
+      "portraits": [
+        "CGAK18E"
+      ],
+      "music_resource": "BGM10",
+      "alternatives": [
+        "after-story.19009530"
+      ],
+      "next": "after-story.19009530"
+    },
+    {
+      "id": "after-story.19009530",
+      "text": "我戴着手套和扛着球棒的大叔一同走在路上。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2676,
+        "text_id": 19009530
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009540"
+      ],
+      "next": "after-story.19009540"
+    },
+    {
+      "id": "after-story.19009540",
+      "text": "（两个人都老大不小的了…还这么白痴兮兮的…）",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2677,
+        "text_id": 19009540
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009550"
+      ],
+      "next": "after-story.19009550"
+    },
+    {
+      "id": "after-story.19009550",
+      "text": "「对了，给你说个事。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007300",
+      "source": {
+        "scene": "seen6800",
+        "line": 2682,
+        "text_id": 19009550
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [
+        "CGAK20E"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009560"
+      ],
+      "next": "after-story.19009560"
+    },
+    {
+      "id": "after-story.19009560",
+      "text": "「什么？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2683,
+        "text_id": 19009560
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [
+        "CGAK20E"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009570"
+      ],
+      "next": "after-story.19009570"
+    },
+    {
+      "id": "after-story.19009570",
+      "text": "「这个月的薪水…给你涨１００日元吧。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007320",
+      "source": {
+        "scene": "seen6800",
+        "line": 2688,
+        "text_id": 19009570
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009580"
+      ],
+      "next": "after-story.19009580"
+    },
+    {
+      "id": "after-story.19009580",
+      "text": "「哦，谢了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2689,
+        "text_id": 19009580
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009590"
+      ],
+      "next": "after-story.19009590"
+    },
+    {
+      "id": "after-story.19009590",
+      "text": "虽然１００日元根本没什么值得高兴的，但姑且还是道个谢吧。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2690,
+        "text_id": 19009590
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009600"
+      ],
+      "next": "after-story.19009600"
+    },
+    {
+      "id": "after-story.19009600",
+      "text": "「所以你啊…」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007340",
+      "source": {
+        "scene": "seen6800",
+        "line": 2692,
+        "text_id": 19009600
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009610"
+      ],
+      "next": "after-story.19009610"
+    },
+    {
+      "id": "after-story.19009610",
+      "text": "「嗯？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2693,
+        "text_id": 19009610
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009620"
+      ],
+      "next": "after-story.19009620"
+    },
+    {
+      "id": "after-story.19009620",
+      "text": "「自个儿去道歉吧！」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007360",
+      "source": {
+        "scene": "seen6800",
+        "line": 2698,
+        "text_id": 19009620
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009630"
+      ],
+      "next": "after-story.19009630"
+    },
+    {
+      "id": "after-story.19009630",
+      "text": "转身就准备开溜。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2699,
+        "text_id": 19009630
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009640"
+      ],
+      "next": "after-story.19009640"
+    },
+    {
+      "id": "after-story.19009640",
+      "text": "「站住！你是小学生吗！」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2700,
+        "text_id": 19009640
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009650"
+      ],
+      "next": "after-story.19009650"
+    },
+    {
+      "id": "after-story.19009650",
+      "text": "我抓住他的衣摆，把他拉了回来。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2701,
+        "text_id": 19009650
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009660"
+      ],
+      "next": "after-story.19009660"
+    },
+    {
+      "id": "after-story.19009660",
+      "text": "「我闹着玩的，笨蛋。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007380",
+      "source": {
+        "scene": "seen6800",
+        "line": 2706,
+        "text_id": 19009660
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009670"
+      ],
+      "next": "after-story.19009670"
+    },
+    {
+      "id": "after-story.19009670",
+      "text": "「你刚才绝对是真想跑。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2707,
+        "text_id": 19009670
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009680"
+      ],
+      "next": "after-story.19009680"
+    },
+    {
+      "id": "after-story.19009680",
+      "text": "「可恶，是想要２００日元吗！」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007400",
+      "source": {
+        "scene": "seen6800",
+        "line": 2712,
+        "text_id": 19009680
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [
+        "CGAK18E"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009690"
+      ],
+      "next": "after-story.19009690"
+    },
+    {
+      "id": "after-story.19009690",
+      "text": "都说了不是钱的问题。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2713,
+        "text_id": 19009690
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [
+        "CGAK18E"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009700"
+      ],
+      "next": "after-story.19009700"
+    },
+    {
+      "id": "after-story.19009700",
+      "text": "前方零零落落地聚了一群人。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2717,
+        "text_id": 19009700
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009710"
+      ],
+      "next": "after-story.19009710"
+    },
+    {
+      "id": "after-story.19009710",
+      "text": "「噢，就是那里吧。附近的人都跑去看了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2718,
+        "text_id": 19009710
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009720"
+      ],
+      "next": "after-story.19009720"
+    },
+    {
+      "id": "after-story.19009720",
+      "text": "「不会吧…这丢人可就丢大了…」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007420",
+      "source": {
+        "scene": "seen6800",
+        "line": 2723,
+        "text_id": 19009720
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009730"
+      ],
+      "next": "after-story.19009730"
+    },
+    {
+      "id": "after-story.19009730",
+      "text": "「你自找的。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2724,
+        "text_id": 19009730
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009740"
+      ],
+      "next": "after-story.19009740"
+    },
+    {
+      "id": "after-story.19009740",
+      "text": "「没辙…」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007440",
+      "source": {
+        "scene": "seen6800",
+        "line": 2729,
+        "text_id": 19009740
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009750"
+      ],
+      "next": "after-story.19009750"
+    },
+    {
+      "id": "after-story.19009750",
+      "text": "「大家好。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007460",
+      "source": {
+        "scene": "seen6800",
+        "line": 2734,
+        "text_id": 19009750
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [
+        "CGAK10E"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009760"
+      ],
+      "next": "after-story.19009760"
+    },
+    {
+      "id": "after-story.19009760",
+      "text": "大叔打着招呼走进人群中。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2738,
+        "text_id": 19009760
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009770"
+      ],
+      "next": "after-story.19009770"
+    },
+    {
+      "id": "after-story.19009770",
+      "text": "「哎呀，是古河先生。」",
+      "speaker": "主婦",
+      "scene": "chapter",
+      "voice": "680007480",
+      "source": {
+        "scene": "seen6800",
+        "line": 2740,
+        "text_id": 19009770
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009780"
+      ],
+      "next": "after-story.19009780"
+    },
+    {
+      "id": "after-story.19009780",
+      "text": "「噢，不好意思啊。那个是我打碎的。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007500",
+      "source": {
+        "scene": "seen6800",
+        "line": 2745,
+        "text_id": 19009780
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [
+        "CGAK10E"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009790"
+      ],
+      "next": "after-story.19009790"
+    },
+    {
+      "id": "after-story.19009790",
+      "text": "「古河先生还是那么顽皮呀。」",
+      "speaker": "主婦",
+      "scene": "chapter",
+      "voice": "680007520",
+      "source": {
+        "scene": "seen6800",
+        "line": 2747,
+        "text_id": 19009790
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [
+        "CGAK10E"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009800"
+      ],
+      "next": "after-story.19009800"
+    },
+    {
+      "id": "after-story.19009800",
+      "text": "「不，是这小子死缠烂打地求着我表演超大全垒打给他看。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007540",
+      "source": {
+        "scene": "seen6800",
+        "line": 2752,
+        "text_id": 19009800
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [
+        "CGAK14E"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009810"
+      ],
+      "next": "after-story.19009810"
+    },
+    {
+      "id": "after-story.19009810",
+      "text": "「明明是你让我陪你的。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2753,
+        "text_id": 19009810
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [
+        "CGAK14E"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009820"
+      ],
+      "next": "after-story.19009820"
+    },
+    {
+      "id": "after-story.19009820",
+      "text": "「呵呵呵…」",
+      "speaker": "主婦",
+      "scene": "chapter",
+      "voice": "680007560",
+      "source": {
+        "scene": "seen6800",
+        "line": 2758,
+        "text_id": 19009820
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009830"
+      ],
+      "next": "after-story.19009830"
+    },
+    {
+      "id": "after-story.19009830",
+      "text": "「没事的，我们懂的。」",
+      "speaker": "主婦",
+      "scene": "chapter",
+      "voice": "680007580",
+      "source": {
+        "scene": "seen6800",
+        "line": 2760,
+        "text_id": 19009830
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009840"
+      ],
+      "next": "after-story.19009840"
+    },
+    {
+      "id": "after-story.19009840",
+      "text": "大婶笑眯眯地对我说。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2761,
+        "text_id": 19009840
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009850"
+      ],
+      "next": "after-story.19009850"
+    },
+    {
+      "id": "after-story.19009850",
+      "text": "原来大家都知道大叔的为人。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2762,
+        "text_id": 19009850
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009860"
+      ],
+      "next": "after-story.19009860"
+    },
+    {
+      "id": "after-story.19009860",
+      "text": "所以没有任何人打算去责备他，有的只是连绵不断的笑声。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2763,
+        "text_id": 19009860
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009870"
+      ],
+      "next": "after-story.19009870"
+    },
+    {
+      "id": "after-story.19009870",
+      "text": "他在我面前显得比我还幼稚，言行粗鲁，可以说是毫无优点的一个人…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2767,
+        "text_id": 19009870
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009880"
+      ],
+      "next": "after-story.19009880"
+    },
+    {
+      "id": "after-story.19009880",
+      "text": "但目睹了眼前这般景象后，就算是我也能明白。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2768,
+        "text_id": 19009880
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19009890"
+      ],
+      "next": "after-story.19009890"
+    },
+    {
+      "id": "after-story.19009890",
+      "text": "早苗阿姨真的嫁了一个好丈夫。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2772,
+        "text_id": 19009890
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19009900"
+      ],
+      "next": "after-story.19009900"
+    },
+    {
+      "id": "after-story.19009900",
+      "text": "他虽然可能没有半点优点，但却能给周围带来笑声。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2773,
+        "text_id": 19009900
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19009910"
+      ],
+      "next": "after-story.19009910"
+    },
+    {
+      "id": "after-story.19009910",
+      "text": "这或许就是最大的优点了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2774,
+        "text_id": 19009910
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19009920"
+      ],
+      "next": "after-story.19009920"
+    },
+    {
+      "id": "after-story.19009920",
+      "text": "因为人在笑的时候是会感觉到幸福的。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2775,
+        "text_id": 19009920
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19009930"
+      ],
+      "next": "after-story.19009930"
+    },
+    {
+      "id": "after-story.19009930",
+      "text": "这样看来，这个人…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2779,
+        "text_id": 19009930
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19009940"
+      ],
+      "next": "after-story.19009940"
+    },
+    {
+      "id": "after-story.19009940",
+      "text": "有给人带来幸福的魔力。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2780,
+        "text_id": 19009940
+      },
+      "text_size": 27,
+      "background": "BG033",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19009950"
+      ],
+      "next": "after-story.19009950"
+    },
+    {
+      "id": "after-story.19009950",
+      "text": "我们迎着夕阳走在了回家的路上。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2791,
+        "text_id": 19009950
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19009960"
+      ],
+      "next": "after-story.19009960"
+    },
+    {
+      "id": "after-story.19009960",
+      "text": "「我也想…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2792,
+        "text_id": 19009960
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19009970"
+      ],
+      "next": "after-story.19009970"
+    },
+    {
+      "id": "after-story.19009970",
+      "text": "「嗯？」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007600",
+      "source": {
+        "scene": "seen6800",
+        "line": 2797,
+        "text_id": 19009970
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19009980"
+      ],
+      "next": "after-story.19009980"
+    },
+    {
+      "id": "after-story.19009980",
+      "text": "「让别人欢笑起来。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2798,
+        "text_id": 19009980
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19009990"
+      ],
+      "next": "after-story.19009990"
+    },
+    {
+      "id": "after-story.19009990",
+      "text": "「嗯，挠他痒痒吧。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007620",
+      "source": {
+        "scene": "seen6800",
+        "line": 2803,
+        "text_id": 19009990
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010000"
+      ],
+      "next": "after-story.19010000"
+    },
+    {
+      "id": "after-story.19010000",
+      "text": "「呃，我不是这个意思…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2804,
+        "text_id": 19010000
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010010"
+      ],
+      "next": "after-story.19010010"
+    },
+    {
+      "id": "after-story.19010010",
+      "text": "「我是说像大叔你一样。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2805,
+        "text_id": 19010010
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010020"
+      ],
+      "next": "after-story.19010020"
+    },
+    {
+      "id": "after-story.19010020",
+      "text": "「啊？我有做过这种事吗？」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007640",
+      "source": {
+        "scene": "seen6800",
+        "line": 2810,
+        "text_id": 19010020
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010030"
+      ],
+      "next": "after-story.19010030"
+    },
+    {
+      "id": "after-story.19010030",
+      "text": "「大叔你不单单能让渚和早苗阿姨，更是能让邻居们都露出欢笑。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2811,
+        "text_id": 19010030
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010040"
+      ],
+      "next": "after-story.19010040"
+    },
+    {
+      "id": "after-story.19010040",
+      "text": "「什么意思…说我像个白痴一样吗。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007660",
+      "source": {
+        "scene": "seen6800",
+        "line": 2813,
+        "text_id": 19010040
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010050"
+      ],
+      "next": "after-story.19010050"
+    },
+    {
+      "id": "after-story.19010050",
+      "text": "「不，不是的。我是在夸你。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2814,
+        "text_id": 19010050
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010060"
+      ],
+      "next": "after-story.19010060"
+    },
+    {
+      "id": "after-story.19010060",
+      "text": "「是吗，我还是听不太懂你的意思。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007680",
+      "source": {
+        "scene": "seen6800",
+        "line": 2819,
+        "text_id": 19010060
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010070"
+      ],
+      "next": "after-story.19010070"
+    },
+    {
+      "id": "after-story.19010070",
+      "text": "「我的意思就是，我也想像你一样。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2820,
+        "text_id": 19010070
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010080"
+      ],
+      "next": "after-story.19010080"
+    },
+    {
+      "id": "after-story.19010080",
+      "text": "「靠自己的力量，让别人欢笑。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2821,
+        "text_id": 19010080
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010090"
+      ],
+      "next": "after-story.19010090"
+    },
+    {
+      "id": "after-story.19010090",
+      "text": "「让珍惜的人…让渚。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2825,
+        "text_id": 19010090
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010100"
+      ],
+      "next": "after-story.19010100"
+    },
+    {
+      "id": "after-story.19010100",
+      "text": "「………」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2832,
+        "text_id": 19010100
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010110"
+      ],
+      "next": "after-story.19010110"
+    },
+    {
+      "id": "after-story.19010110",
+      "text": "「我能带她走吗。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2833,
+        "text_id": 19010110
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010120"
+      ],
+      "next": "after-story.19010120"
+    },
+    {
+      "id": "after-story.19010120",
+      "text": "「带去哪里…」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007720",
+      "source": {
+        "scene": "seen6800",
+        "line": 2835,
+        "text_id": 19010120
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010130"
+      ],
+      "next": "after-story.19010130"
+    },
+    {
+      "id": "after-story.19010130",
+      "text": "「我在这附近租了一间公寓，打算搬出去独立生活。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2836,
+        "text_id": 19010130
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010140"
+      ],
+      "next": "after-story.19010140"
+    },
+    {
+      "id": "after-story.19010140",
+      "text": "「就带她去那里。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2837,
+        "text_id": 19010140
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010150"
+      ],
+      "next": "after-story.19010150"
+    },
+    {
+      "id": "after-story.19010150",
+      "text": "「你哪有那么多钱。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007740",
+      "source": {
+        "scene": "seen6800",
+        "line": 2839,
+        "text_id": 19010150
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010160"
+      ],
+      "next": "after-story.19010160"
+    },
+    {
+      "id": "after-story.19010160",
+      "text": "「我已经找到新的工作了。我会在那拼命干活赚钱的。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2840,
+        "text_id": 19010160
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010170"
+      ],
+      "next": "after-story.19010170"
+    },
+    {
+      "id": "after-story.19010170",
+      "text": "「像这样，靠自己的力量让渚露出笑容。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2841,
+        "text_id": 19010170
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010180"
+      ],
+      "next": "after-story.19010180"
+    },
+    {
+      "id": "after-story.19010180",
+      "text": "「渚…」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007760",
+      "source": {
+        "scene": "seen6800",
+        "line": 2846,
+        "text_id": 19010180
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK26E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010190"
+      ],
+      "next": "after-story.19010190"
+    },
+    {
+      "id": "after-story.19010190",
+      "text": "「她怎么说…」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007780",
+      "source": {
+        "scene": "seen6800",
+        "line": 2848,
+        "text_id": 19010190
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK26E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010200"
+      ],
+      "next": "after-story.19010200"
+    },
+    {
+      "id": "after-story.19010200",
+      "text": "「她也愿意搬过去，和我一起生活。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2849,
+        "text_id": 19010200
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK26E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010210"
+      ],
+      "next": "after-story.19010210"
+    },
+    {
+      "id": "after-story.19010210",
+      "text": "「是吗…」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007800",
+      "source": {
+        "scene": "seen6800",
+        "line": 2854,
+        "text_id": 19010210
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010220"
+      ],
+      "next": "after-story.19010220"
+    },
+    {
+      "id": "after-story.19010220",
+      "text": "「………」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2856,
+        "text_id": 19010220
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010230"
+      ],
+      "next": "after-story.19010230"
+    },
+    {
+      "id": "after-story.19010230",
+      "text": "大叔沉默了好一会。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2860,
+        "text_id": 19010230
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010240"
+      ],
+      "next": "after-story.19010240"
+    },
+    {
+      "id": "after-story.19010240",
+      "text": "也不知道在思索什么。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2861,
+        "text_id": 19010240
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010250"
+      ],
+      "next": "after-story.19010250"
+    },
+    {
+      "id": "after-story.19010250",
+      "text": "「我记得以前和你说过，我们开面包店的原因。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007840",
+      "source": {
+        "scene": "seen6800",
+        "line": 2866,
+        "text_id": 19010250
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK20E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010260"
+      ],
+      "next": "after-story.19010260"
+    },
+    {
+      "id": "after-story.19010260",
+      "text": "「我记得…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2867,
+        "text_id": 19010260
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK20E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010270"
+      ],
+      "next": "after-story.19010270"
+    },
+    {
+      "id": "after-story.19010270",
+      "text": "「那时她用她弱小的身躯拼命向我们传递讯息。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007860",
+      "source": {
+        "scene": "seen6800",
+        "line": 2869,
+        "text_id": 19010270
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK20E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010280"
+      ],
+      "next": "after-story.19010280"
+    },
+    {
+      "id": "after-story.19010280",
+      "text": "「让我们陪在她的身边。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007880",
+      "source": {
+        "scene": "seen6800",
+        "line": 2871,
+        "text_id": 19010280
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK20E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010290"
+      ],
+      "next": "after-story.19010290"
+    },
+    {
+      "id": "after-story.19010290",
+      "text": "「所以我们决定和她在一起，陪在她的身边。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007900",
+      "source": {
+        "scene": "seen6800",
+        "line": 2873,
+        "text_id": 19010290
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK20E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010300"
+      ],
+      "next": "after-story.19010300"
+    },
+    {
+      "id": "after-story.19010300",
+      "text": "「………」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2874,
+        "text_id": 19010300
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK20E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010310"
+      ],
+      "next": "after-story.19010310"
+    },
+    {
+      "id": "after-story.19010310",
+      "text": "「现在，离那时已经过去很多年了。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007920",
+      "source": {
+        "scene": "seen6800",
+        "line": 2879,
+        "text_id": 19010310
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010320"
+      ],
+      "next": "after-story.19010320"
+    },
+    {
+      "id": "after-story.19010320",
+      "text": "「她也不再是往日那个小孩了。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007940",
+      "source": {
+        "scene": "seen6800",
+        "line": 2881,
+        "text_id": 19010320
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010330"
+      ],
+      "next": "after-story.19010330"
+    },
+    {
+      "id": "after-story.19010330",
+      "text": "「能用自己话语，表达自己的意思。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007960",
+      "source": {
+        "scene": "seen6800",
+        "line": 2883,
+        "text_id": 19010330
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010340"
+      ],
+      "next": "after-story.19010340"
+    },
+    {
+      "id": "after-story.19010340",
+      "text": "「所以，既然她说愿意和你在一起…」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680007980",
+      "source": {
+        "scene": "seen6800",
+        "line": 2885,
+        "text_id": 19010340
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010350"
+      ],
+      "next": "after-story.19010350"
+    },
+    {
+      "id": "after-story.19010350",
+      "text": "「我也不会再说什么…」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008000",
+      "source": {
+        "scene": "seen6800",
+        "line": 2890,
+        "text_id": 19010350
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK14E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010360"
+      ],
+      "next": "after-story.19010360"
+    },
+    {
+      "id": "after-story.19010360",
+      "text": "大叔似乎是想开了，叹了一口气。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2891,
+        "text_id": 19010360
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK14E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010370"
+      ],
+      "next": "after-story.19010370"
+    },
+    {
+      "id": "after-story.19010370",
+      "text": "这完全出乎我的意料，大叔竟然如此轻易地同意了这件事。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2892,
+        "text_id": 19010370
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK14E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010380"
+      ],
+      "next": "after-story.19010380"
+    },
+    {
+      "id": "after-story.19010380",
+      "text": "可我也觉得，正因为…他比任何人都了解渚。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2893,
+        "text_id": 19010380
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK14E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010390"
+      ],
+      "next": "after-story.19010390"
+    },
+    {
+      "id": "after-story.19010390",
+      "text": "正因为…他的生活，都是为了自己的女儿。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2894,
+        "text_id": 19010390
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK14E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010400"
+      ],
+      "next": "after-story.19010400"
+    },
+    {
+      "id": "after-story.19010400",
+      "text": "「你听好了。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008020",
+      "source": {
+        "scene": "seen6800",
+        "line": 2896,
+        "text_id": 19010400
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK14E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010410"
+      ],
+      "next": "after-story.19010410"
+    },
+    {
+      "id": "after-story.19010410",
+      "text": "「你们两个每周至少要回家一次。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008040",
+      "source": {
+        "scene": "seen6800",
+        "line": 2898,
+        "text_id": 19010410
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK14E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010420"
+      ],
+      "next": "after-story.19010420"
+    },
+    {
+      "id": "after-story.19010420",
+      "text": "「还有，一旦她身体有什么状况，马上联系早苗。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008060",
+      "source": {
+        "scene": "seen6800",
+        "line": 2900,
+        "text_id": 19010420
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK14E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010430"
+      ],
+      "next": "after-story.19010430"
+    },
+    {
+      "id": "after-story.19010430",
+      "text": "「这两点必须做到。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008080",
+      "source": {
+        "scene": "seen6800",
+        "line": 2902,
+        "text_id": 19010430
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK14E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010440"
+      ],
+      "next": "after-story.19010440"
+    },
+    {
+      "id": "after-story.19010440",
+      "text": "「行，我保证。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2903,
+        "text_id": 19010440
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK14E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010450"
+      ],
+      "next": "after-story.19010450"
+    },
+    {
+      "id": "after-story.19010450",
+      "text": "「别的就随你们了。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008100",
+      "source": {
+        "scene": "seen6800",
+        "line": 2908,
+        "text_id": 19010450
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010460"
+      ],
+      "next": "after-story.19010460"
+    },
+    {
+      "id": "after-story.19010460",
+      "text": "说完，大叔撇下我一个人快步离去。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2912,
+        "text_id": 19010460
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010470"
+      ],
+      "next": "after-story.19010470"
+    },
+    {
+      "id": "after-story.19010470",
+      "text": "「………」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2913,
+        "text_id": 19010470
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010480"
+      ],
+      "next": "after-story.19010480"
+    },
+    {
+      "id": "after-story.19010480",
+      "text": "我向着他宽厚的背影…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2914,
+        "text_id": 19010480
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010490"
+      ],
+      "next": "after-story.19010490"
+    },
+    {
+      "id": "after-story.19010490",
+      "text": "「我一定会让她每天都开心的。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2915,
+        "text_id": 19010490
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010500"
+      ],
+      "next": "after-story.19010500"
+    },
+    {
+      "id": "after-story.19010500",
+      "text": "许下誓言。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2916,
+        "text_id": 19010500
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010510"
+      ],
+      "next": "after-story.19010510"
+    },
+    {
+      "id": "after-story.19010510",
+      "text": "就像你一直以来做的那样。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2917,
+        "text_id": 19010510
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010520"
+      ],
+      "next": "after-story.19010520"
+    },
+    {
+      "id": "after-story.19010520",
+      "text": "以后我会继续让她欢笑。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2918,
+        "text_id": 19010520
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010530"
+      ],
+      "next": "after-story.19010530"
+    },
+    {
+      "id": "after-story.19010530",
+      "text": "「嗯，希望你能做到。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008120",
+      "source": {
+        "scene": "seen6800",
+        "line": 2920,
+        "text_id": 19010530
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010540"
+      ],
+      "next": "after-story.19010540"
+    },
+    {
+      "id": "after-story.19010540",
+      "text": "他用力挥了挥手里的球棒。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2921,
+        "text_id": 19010540
+      },
+      "text_size": 27,
+      "background": "BG033Y",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19010550"
+      ],
+      "next": "after-story.19010550"
+    },
+    {
+      "id": "after-story.19010550",
+      "text": "店门前站着早苗阿姨。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2936,
+        "text_id": 19010550
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010560"
+      ],
+      "next": "after-story.19010560"
+    },
+    {
+      "id": "after-story.19010560",
+      "text": "「你们两个，不好好看店跑去哪里了呀。」",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680008140",
+      "source": {
+        "scene": "seen6800",
+        "line": 2941,
+        "text_id": 19010560
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGSN15E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010570"
+      ],
+      "next": "after-story.19010570"
+    },
+    {
+      "id": "after-story.19010570",
+      "text": "「嗯。是这家伙突然拉我去打棒球了。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008160",
+      "source": {
+        "scene": "seen6800",
+        "line": 2946,
+        "text_id": 19010570
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010580"
+      ],
+      "next": "after-story.19010580"
+    },
+    {
+      "id": "after-story.19010580",
+      "text": "这算什么大人啊，真是…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2947,
+        "text_id": 19010580
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010590"
+      ],
+      "next": "after-story.19010590"
+    },
+    {
+      "id": "after-story.19010590",
+      "text": "「然后嘴上还说什么耶，我来当击球手！那叫的是一个欢…」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008180",
+      "source": {
+        "scene": "seen6800",
+        "line": 2952,
+        "text_id": 19010590
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010600"
+      ],
+      "next": "after-story.19010600"
+    },
+    {
+      "id": "after-story.19010600",
+      "text": "「我还在旁边提醒他，都不是小孩了，挥棒别挥太用力…」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008200",
+      "source": {
+        "scene": "seen6800",
+        "line": 2954,
+        "text_id": 19010600
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010610"
+      ],
+      "next": "after-story.19010610"
+    },
+    {
+      "id": "after-story.19010610",
+      "text": "「结果他嘴里叫着，要你管啊！手里棒子用力一挥…」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008220",
+      "source": {
+        "scene": "seen6800",
+        "line": 2958,
+        "text_id": 19010610
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010620"
+      ],
+      "next": "after-story.19010620"
+    },
+    {
+      "id": "after-story.19010620",
+      "text": "「球飞出去砸破了人家玻璃，还特别失落的念叨…我究竟在干什么啊。你说说，这说的都是谁，啊？」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008240",
+      "source": {
+        "scene": "seen6800",
+        "line": 2963,
+        "text_id": 19010620
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK14E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010630"
+      ],
+      "next": "after-story.19010630"
+    },
+    {
+      "id": "after-story.19010630",
+      "text": "「说的都是你好吗。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2964,
+        "text_id": 19010630
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK14E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010640"
+      ],
+      "next": "after-story.19010640"
+    },
+    {
+      "id": "after-story.19010640",
+      "text": "「我怎么可能干这种小孩子干的事！」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008260",
+      "source": {
+        "scene": "seen6800",
+        "line": 2969,
+        "text_id": 19010640
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK15E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010650"
+      ],
+      "next": "after-story.19010650"
+    },
+    {
+      "id": "after-story.19010650",
+      "text": "「真是对不起，朋也。」",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680008280",
+      "source": {
+        "scene": "seen6800",
+        "line": 2974,
+        "text_id": 19010650
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGSN10E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010660"
+      ],
+      "next": "after-story.19010660"
+    },
+    {
+      "id": "after-story.19010660",
+      "text": "「你早就被看穿了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2975,
+        "text_id": 19010660
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGSN10E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010670"
+      ],
+      "next": "after-story.19010670"
+    },
+    {
+      "id": "after-story.19010670",
+      "text": "「为什么啊，明明这家伙比我小，你为什么觉得是一把年纪的我干的呢ー！」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008300",
+      "source": {
+        "scene": "seen6800",
+        "line": 2980,
+        "text_id": 19010670
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK15E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010680"
+      ],
+      "next": "after-story.19010680"
+    },
+    {
+      "id": "after-story.19010680",
+      "text": "「看你每天组装模型，玩三角棒球就知道了。」",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680008320",
+      "source": {
+        "scene": "seen6800",
+        "line": 2985,
+        "text_id": 19010680
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGSN10E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010690"
+      ],
+      "next": "after-story.19010690"
+    },
+    {
+      "id": "after-story.19010690",
+      "text": "「哇ー！我就这么孩子气吗ー！」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008340",
+      "source": {
+        "scene": "seen6800",
+        "line": 2990,
+        "text_id": 19010690
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK15E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010700"
+      ],
+      "next": "after-story.19010700"
+    },
+    {
+      "id": "after-story.19010700",
+      "text": "大叔抱着头，在地上滚来滚去。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 2994,
+        "text_id": 19010700
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010710"
+      ],
+      "next": "after-story.19010710"
+    },
+    {
+      "id": "after-story.19010710",
+      "text": "「而且，我们都一起生活这么久了。」",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680008360",
+      "source": {
+        "scene": "seen6800",
+        "line": 2999,
+        "text_id": 19010710
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGSN11E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010720"
+      ],
+      "next": "after-story.19010720"
+    },
+    {
+      "id": "after-story.19010720",
+      "text": "「嘁…明天开始我的兴趣改成国际象棋。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008380",
+      "source": {
+        "scene": "seen6800",
+        "line": 3004,
+        "text_id": 19010720
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010730"
+      ],
+      "next": "after-story.19010730"
+    },
+    {
+      "id": "after-story.19010730",
+      "text": "「你知道怎么下吗？」",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680008400",
+      "source": {
+        "scene": "seen6800",
+        "line": 3006,
+        "text_id": 19010730
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK19E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010740"
+      ],
+      "next": "after-story.19010740"
+    },
+    {
+      "id": "after-story.19010740",
+      "text": "「不知道。但摆好棋再哼哼几下，就很有高手风范。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008420",
+      "source": {
+        "scene": "seen6800",
+        "line": 3011,
+        "text_id": 19010740
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK14E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010750"
+      ],
+      "next": "after-story.19010750"
+    },
+    {
+      "id": "after-story.19010750",
+      "text": "「我觉得你很快就会厌倦的。」",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680008440",
+      "source": {
+        "scene": "seen6800",
+        "line": 3013,
+        "text_id": 19010750
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK14E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010760"
+      ],
+      "next": "after-story.19010760"
+    },
+    {
+      "id": "after-story.19010760",
+      "text": "「我做事都是要从样子开始摆起的！」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008460",
+      "source": {
+        "scene": "seen6800",
+        "line": 3018,
+        "text_id": 19010760
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK12E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010770"
+      ],
+      "next": "after-story.19010770"
+    },
+    {
+      "id": "after-story.19010770",
+      "text": "一想到自己刚才还很尊敬这个人，简直都快愁死了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 3019,
+        "text_id": 19010770
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK12E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010780"
+      ],
+      "next": "after-story.19010780"
+    },
+    {
+      "id": "after-story.19010780",
+      "text": "「天快黑了，差不多打烊吧。」",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680008480",
+      "source": {
+        "scene": "seen6800",
+        "line": 3024,
+        "text_id": 19010780
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGSN10E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010790"
+      ],
+      "next": "after-story.19010790"
+    },
+    {
+      "id": "after-story.19010790",
+      "text": "「嗯，今天的比赛到此结束。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008500",
+      "source": {
+        "scene": "seen6800",
+        "line": 3029,
+        "text_id": 19010790
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010800"
+      ],
+      "next": "after-story.19010800"
+    },
+    {
+      "id": "after-story.19010800",
+      "text": "「另外，算上我的全垒打，今天这场是你小子输了。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008520",
+      "source": {
+        "scene": "seen6800",
+        "line": 3034,
+        "text_id": 19010800
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK14E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010810"
+      ],
+      "next": "after-story.19010810"
+    },
+    {
+      "id": "after-story.19010810",
+      "text": "「哭着滚回去吧，败犬。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008540",
+      "source": {
+        "scene": "seen6800",
+        "line": 3036,
+        "text_id": 19010810
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK14E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010820"
+      ],
+      "next": "after-story.19010820"
+    },
+    {
+      "id": "after-story.19010820",
+      "text": "「我现在要去冲个澡了。出了一身汗难过死了。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008560",
+      "source": {
+        "scene": "seen6800",
+        "line": 3041,
+        "text_id": 19010820
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK13E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010830"
+      ],
+      "next": "after-story.19010830"
+    },
+    {
+      "id": "after-story.19010830",
+      "text": "「去吧。」",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680008580",
+      "source": {
+        "scene": "seen6800",
+        "line": 3046,
+        "text_id": 19010830
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGSN11E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010840"
+      ],
+      "next": "after-story.19010840"
+    },
+    {
+      "id": "after-story.19010840",
+      "text": "「不用在浴缸里放热水吗？」",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680008600",
+      "source": {
+        "scene": "seen6800",
+        "line": 3048,
+        "text_id": 19010840
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGSN11E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010850"
+      ],
+      "next": "after-story.19010850"
+    },
+    {
+      "id": "after-story.19010850",
+      "text": "「这么热的天还泡热水澡，我不得热化了呀。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008620",
+      "source": {
+        "scene": "seen6800",
+        "line": 3057,
+        "text_id": 19010850
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK11E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010860"
+      ],
+      "next": "after-story.19010860"
+    },
+    {
+      "id": "after-story.19010860",
+      "text": "「可泡一泡人更能缓解疲劳呀。」",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680008640",
+      "source": {
+        "scene": "seen6800",
+        "line": 3059,
+        "text_id": 19010860
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK11E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010870"
+      ],
+      "next": "after-story.19010870"
+    },
+    {
+      "id": "after-story.19010870",
+      "text": "「我说了不用。」",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680008660",
+      "source": {
+        "scene": "seen6800",
+        "line": 3061,
+        "text_id": 19010870
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGAK11E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010880"
+      ],
+      "next": "after-story.19010880"
+    },
+    {
+      "id": "after-story.19010880",
+      "text": "大叔径直走进店里。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 3065,
+        "text_id": 19010880
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010890"
+      ],
+      "next": "after-story.19010890"
+    },
+    {
+      "id": "after-story.19010890",
+      "text": "「好吧。我去给你拿换洗的衣服。」",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680008680",
+      "source": {
+        "scene": "seen6800",
+        "line": 3070,
+        "text_id": 19010890
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGSN11E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010900"
+      ],
+      "next": "after-story.19010900"
+    },
+    {
+      "id": "after-story.19010900",
+      "text": "「啊，早苗阿姨。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 3074,
+        "text_id": 19010900
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010910"
+      ],
+      "next": "after-story.19010910"
+    },
+    {
+      "id": "after-story.19010910",
+      "text": "我连忙叫住想要跟着进去的早苗阿姨。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 3075,
+        "text_id": 19010910
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010920"
+      ],
+      "next": "after-story.19010920"
+    },
+    {
+      "id": "after-story.19010920",
+      "text": "「嗯？」",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680008700",
+      "source": {
+        "scene": "seen6800",
+        "line": 3080,
+        "text_id": 19010920
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGSN10E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010930"
+      ],
+      "next": "after-story.19010930"
+    },
+    {
+      "id": "after-story.19010930",
+      "text": "「我和他说了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 3081,
+        "text_id": 19010930
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGSN10E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010940"
+      ],
+      "next": "after-story.19010940"
+    },
+    {
+      "id": "after-story.19010940",
+      "text": "「是和渚的事情吗？」",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680008720",
+      "source": {
+        "scene": "seen6800",
+        "line": 3086,
+        "text_id": 19010940
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGSN14E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010950"
+      ],
+      "next": "after-story.19010950"
+    },
+    {
+      "id": "after-story.19010950",
+      "text": "「是的。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 3087,
+        "text_id": 19010950
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGSN14E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010960"
+      ],
+      "next": "after-story.19010960"
+    },
+    {
+      "id": "after-story.19010960",
+      "text": "「结果怎么样。」",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680008740",
+      "source": {
+        "scene": "seen6800",
+        "line": 3089,
+        "text_id": 19010960
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGSN14E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010970"
+      ],
+      "next": "after-story.19010970"
+    },
+    {
+      "id": "after-story.19010970",
+      "text": "「他同意了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 3090,
+        "text_id": 19010970
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGSN14E"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010980"
+      ],
+      "next": "after-story.19010980"
+    },
+    {
+      "id": "after-story.19010980",
+      "text": "「是吗，那要恭喜你了。」",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680008760",
+      "source": {
+        "scene": "seen6800",
+        "line": 3095,
+        "text_id": 19010980
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGSN11HE"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19010990"
+      ],
+      "next": "after-story.19010990"
+    },
+    {
+      "id": "after-story.19010990",
+      "text": "「是的。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 3096,
+        "text_id": 19010990
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGSN11HE"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19011000"
+      ],
+      "next": "after-story.19011000"
+    },
+    {
+      "id": "after-story.19011000",
+      "text": "「我会按计划，最迟这个月底搬出去。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 3097,
+        "text_id": 19011000
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGSN11HE"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19011010"
+      ],
+      "next": "after-story.19011010"
+    },
+    {
+      "id": "after-story.19011010",
+      "text": "「好的。」",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680008780",
+      "source": {
+        "scene": "seen6800",
+        "line": 3102,
+        "text_id": 19011010
+      },
+      "text_size": 27,
+      "background": "BG001Y",
+      "portraits": [
+        "CGSN12E"
+      ],
+      "music_resource": "BGM08D",
       "alternatives": [],
       "next": null
     }
   ],
-  "scope": "Complete school routes; After Story through the original undated work-introduction section, stopping before the original next-day heading. Genuine school endings preserve never-met, declined-help, helped and basketball-with-Yoshino contexts; no invented date.",
+  "scope": "Complete school routes; After Story through the original undated next-day discussion with Akio, stopping before the May5 heading. Date display remains disabled; all art reused from existing canonical files.",
   "credit_source": "reference/original/scripts/source/seen9076.ss:18",
   "source_tables": [
     {

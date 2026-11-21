@@ -1,0 +1,159 @@
+{
+  "status": "completed",
+  "chapter_key": "after-12",
+  "title": "After Story · 翌日的坦白",
+  "score_fingerprint": "a9fc632d81f41ddf",
+  "user_art_acceptance": "not applicable; no new artwork",
+  "review_scope": "New next-day talk content and affected previous/older save, calendar, navigation and stage interfaces only; earlier media verification reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "5a28aa4cb5e176e3f1715df518ac46732aeeca4b",
+    "previous_fingerprint": "968d84c6dff4aaaf",
+    "previous_events": 169415,
+    "previous_messages": 84955,
+    "previous_score": "assets/direction/opening-after11-complete-v5.json",
+    "previous_story": "assets/story/opening-after11-complete-v5.json",
+    "chapter_key": "after-12",
+    "title": "After Story · 翌日的坦白",
+    "source_ranges": {
+      "seen6800.ss": [
+        2517,
+        3113
+      ]
+    },
+    "previous_art_count": 1231,
+    "previous_art_canonical_sha256": "82c335d8d62f240e75277c892006c81c667be9a1ee99cfe6b3a796942a2c0c4e",
+    "previous_scene_anchors": 2306,
+    "previous_scene_anchors_canonical_sha256": "33140718f24a97172221742fec545cbeeb6146fc7da5d1bbf61728608ed78889",
+    "scope_notes": [
+      "Complete original next-day section: park outing, talk with Akio and approval reported to Sanae; stop before the May5 heading.",
+      "No calendar or new date; original date-display disable persists.",
+      "All 22 art resources reused, including the canonical park created for the preceding chapter.",
+      "Seven genuine inherited profiles reused; selected School ending witnesses validated in the preceding chapter, not rerun."
+    ]
+  },
+  "totals": {
+    "messages": 85150,
+    "events": 169805,
+    "original_voices": 36451,
+    "art": 1231,
+    "checkpoints": 4164,
+    "timeline_anchors": 2320,
+    "timeline_kinds": {
+      "scene": 3522,
+      "choice": 280
+    },
+    "timeline_links": 4698
+  },
+  "incremental": {
+    "messages": 195,
+    "events": 390,
+    "new_voices": 89,
+    "new_pngs": 0,
+    "new_backgrounds": 0,
+    "new_calendar_illustrations": 0,
+    "new_sprites": 0,
+    "new_event_cgs": 0,
+    "reused_art": 22,
+    "new_timeline_anchors": 14,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after12/python-tests.log",
+      "artifacts/after12/rust-tests.log"
+    ],
+    "audio": "artifacts/after12/new-audio-verification.json",
+    "comparison": "artifacts/after12/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 14,
+      "record": "artifacts/after12/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 13,
+      "record": "artifacts/after12/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 27,
+  "manual_native_review": {
+    "scope": "Only next-day talk content, original new audio and affected adjacent-save/navigation/display interfaces",
+    "reviewed": [
+      {
+        "path": "artifacts/after12/native-review/native-navigation-0.jpg",
+        "sha256": "83c8a602bcbb0207262726bea243195115c3b55f077e3fc065c08467deca6111"
+      },
+      {
+        "path": "artifacts/after12/native-review/native-saves-0.jpg",
+        "sha256": "e45d9264d5d73ba0528216195ada34bae62752649bbdd0449ba247a6a1b6fa7f"
+      },
+      {
+        "path": "artifacts/after12/native-saves/saved-scenes/after-story.19009160.png",
+        "sha256": "8e5445bc19fd6b2df782569d1d4ac2cf32347cd7a06a61195775ac993e3059fa"
+      },
+      {
+        "path": "artifacts/after12/native-saves/saved-scenes/after-story.19010920.png",
+        "sha256": "9970fdcd7548c7b64c1ade14c4b4f2ee99693b282a3632dbafbc7f25713684a9"
+      },
+      {
+        "path": "artifacts/after12/native-saves/resumed-saves/after12-old-finished-opening-rollback.png",
+        "sha256": "1d2fe39cac59615428b8fce8195111d840c788277ad043917d35a9f98adb4d22"
+      },
+      {
+        "path": "artifacts/after12/review-browser/after12-BG038.png",
+        "sha256": "57d3d6c189ce7bb46c2dc63d015cec26be4be8b2c80ce3d0ecbb09ec0aae3564"
+      },
+      {
+        "path": "artifacts/after12/review-browser/after12-CGAK26E.png",
+        "sha256": "fe74860edd6cb32dffa80bc636b0b38213df06ed9d1678aa91d29046e2596a62"
+      }
+    ],
+    "notes": [
+      "The park uses the identical canonical after11/BG038.png file; no second drawing or PNG copy.",
+      "Akio and Sanae retain the authored expressions and clothing with coherent outdoor daylight and evening light.",
+      "Seven genuine inherited profiles all complete the new original next-day chapter. Their School choice witnesses reuse the previous chapter validation.",
+      "The old finished save continues into the new shop scene; rollback restores the actual prior living room, Sanae smile and readable last sentence.",
+      "Twenty-seven native checks passed; no full historical chapter, art or audio sweep."
+    ]
+  },
+  "direction": {
+    "calendar": null,
+    "calendar_label": null,
+    "calendar_ui": "not called by original source",
+    "continued_previous_boundary": "after-story.19009060",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 7,
+    "all_previous_school_endings_kept_closed": true,
+    "calendar_save": "No calendar; shop, daytime exterior and black narration save/restore plus previous completed-save continuation and rollback verified",
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after11-verification.json",
+    "school_choice_witnesses_reused": 3,
+    "school_choice_witnesses_replayed_this_chapter": 0
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "cfe2fc091722dfcb05a70ab74abfe5e3410b4a44ad30c3c9da2a8a697143e7d6",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "modified_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "reuse": "assets/art/after12-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 0,
+    "page_png_copies": 0,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}

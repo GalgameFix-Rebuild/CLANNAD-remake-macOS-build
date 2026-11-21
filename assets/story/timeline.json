@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "fff27b5611d3928683ee24d19433d123cfa7904c52aa9edff530655705b437e3",
-    "score": "9d5d7d9625df3a1a13bfb7dc1dea5e6943f4c63911f79fe270d46b1c2aecc617",
-    "scenes": "33140718f24a97172221742fec545cbeeb6146fc7da5d1bbf61728608ed78889"
+    "story": "3961aa1d76b804be5535b4afe608f4ffebdafa82904cf04fa15253449ba4da2e",
+    "score": "dbbe4c2eba872acc2b7d3bb7e3bd211b4c8a311870fabf21d61687a9752e779c",
+    "scenes": "ac63238ee1978301cb0e9db4ece4d1a0d52d566a708c5c67564cd5b4d621c481"
   },
   "nodes": [
     {
@@ -39363,6 +39363,174 @@
       ]
     },
     {
+      "id": "scene.after12.after-story.19009070",
+      "kind": "scene",
+      "title": "次日仍未能说出口",
+      "date": "after-12",
+      "section_id": "scene.after12.after-story.19009070",
+      "entry_message": "after-story.19009070",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after12.after-story.19009150",
+      "kind": "scene",
+      "title": "被秋生带到公园",
+      "date": "after-12",
+      "section_id": "scene.after12.after-story.19009150",
+      "entry_message": "after-story.19009150",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after12.after-story.19009230",
+      "kind": "scene",
+      "title": "和秋生投接球",
+      "date": "after-12",
+      "section_id": "scene.after12.after-story.19009230",
+      "entry_message": "after-story.19009230",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after12.after-story.19009390",
+      "kind": "scene",
+      "title": "失手的投球",
+      "date": "after-12",
+      "section_id": "scene.after12.after-story.19009390",
+      "entry_message": "after-story.19009390",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after12.after-story.19009530",
+      "kind": "scene",
+      "title": "陪秋生散步",
+      "date": "after-12",
+      "section_id": "scene.after12.after-story.19009530",
+      "entry_message": "after-story.19009530",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after12.after-story.19009650",
+      "kind": "scene",
+      "title": "步行途中的谈话",
+      "date": "after-12",
+      "section_id": "scene.after12.after-story.19009650",
+      "entry_message": "after-story.19009650",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after12.after-story.19009810",
+      "kind": "scene",
+      "title": "眼中的秋生",
+      "date": "after-12",
+      "section_id": "scene.after12.after-story.19009810",
+      "entry_message": "after-story.19009810",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after12.after-story.19009950",
+      "kind": "scene",
+      "title": "夕阳中的谈话",
+      "date": "after-12",
+      "section_id": "scene.after12.after-story.19009950",
+      "entry_message": "after-story.19009950",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after12.after-story.19010030",
+      "kind": "scene",
+      "title": "秋生带给大家的笑容",
+      "date": "after-12",
+      "section_id": "scene.after12.after-story.19010030",
+      "entry_message": "after-story.19010030",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after12.after-story.19010190",
+      "kind": "scene",
+      "title": "早苗的意见",
+      "date": "after-12",
+      "section_id": "scene.after12.after-story.19010190",
+      "entry_message": "after-story.19010190",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after12.after-story.19010350",
+      "kind": "scene",
+      "title": "父亲的回应",
+      "date": "after-12",
+      "section_id": "scene.after12.after-story.19010350",
+      "entry_message": "after-story.19010350",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after12.after-story.19010550",
+      "kind": "scene",
+      "title": "早苗迎在店门前",
+      "date": "after-12",
+      "section_id": "scene.after12.after-story.19010550",
+      "entry_message": "after-story.19010550",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after12.after-story.19010670",
+      "kind": "scene",
+      "title": "早苗的调侃",
+      "date": "after-12",
+      "section_id": "scene.after12.after-story.19010670",
+      "entry_message": "after-story.19010670",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after12.after-story.19010930",
+      "kind": "scene",
+      "title": "告诉早苗已经说出口",
+      "date": "after-12",
+      "section_id": "scene.after12.after-story.19010930",
+      "entry_message": "after-story.19010930",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -48335,6 +48503,62 @@
     {
       "source": "scene.after11.after-story.19008800",
       "target": "scene.after11.after-story.19008970"
+    },
+    {
+      "source": "scene.after11.after-story.19008970",
+      "target": "scene.after12.after-story.19009070"
+    },
+    {
+      "source": "scene.after12.after-story.19009070",
+      "target": "scene.after12.after-story.19009150"
+    },
+    {
+      "source": "scene.after12.after-story.19009150",
+      "target": "scene.after12.after-story.19009230"
+    },
+    {
+      "source": "scene.after12.after-story.19009230",
+      "target": "scene.after12.after-story.19009390"
+    },
+    {
+      "source": "scene.after12.after-story.19009390",
+      "target": "scene.after12.after-story.19009530"
+    },
+    {
+      "source": "scene.after12.after-story.19009530",
+      "target": "scene.after12.after-story.19009650"
+    },
+    {
+      "source": "scene.after12.after-story.19009650",
+      "target": "scene.after12.after-story.19009810"
+    },
+    {
+      "source": "scene.after12.after-story.19009810",
+      "target": "scene.after12.after-story.19009950"
+    },
+    {
+      "source": "scene.after12.after-story.19009950",
+      "target": "scene.after12.after-story.19010030"
+    },
+    {
+      "source": "scene.after12.after-story.19010030",
+      "target": "scene.after12.after-story.19010190"
+    },
+    {
+      "source": "scene.after12.after-story.19010190",
+      "target": "scene.after12.after-story.19010350"
+    },
+    {
+      "source": "scene.after12.after-story.19010350",
+      "target": "scene.after12.after-story.19010550"
+    },
+    {
+      "source": "scene.after12.after-story.19010550",
+      "target": "scene.after12.after-story.19010670"
+    },
+    {
+      "source": "scene.after12.after-story.19010670",
+      "target": "scene.after12.after-story.19010930"
     },
     {
       "source": "scene.apr14.class",

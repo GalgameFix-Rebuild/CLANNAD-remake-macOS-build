@@ -39086,6 +39086,35 @@ window.ART_REVIEW_DATA = {
         "CGYS16H",
         "CGYS17H"
       ]
+    },
+    {
+      "id": "chapter-after-12",
+      "date": "after-12",
+      "name": "After Story · 翌日的坦白",
+      "resources": [
+        "BG001Y",
+        "BG007",
+        "BG033",
+        "BG033Y",
+        "BG038",
+        "CGAK10E",
+        "CGAK11E",
+        "CGAK12E",
+        "CGAK13E",
+        "CGAK14E",
+        "CGAK15E",
+        "CGAK18E",
+        "CGAK19E",
+        "CGAK20E",
+        "CGAK22E",
+        "CGAK26E",
+        "CGSN10E",
+        "CGSN11E",
+        "CGSN11HE",
+        "CGSN12E",
+        "CGSN14E",
+        "CGSN15E"
+      ]
     }
   ],
   "chapterAssets": {
@@ -99696,5 +99725,5 @@ window.ART_REVIEW_DATA = {
       ]
     }
   },
-  "defaultChapter": "chapter-after-11"
+  "defaultChapter": "chapter-after-12"
 };
