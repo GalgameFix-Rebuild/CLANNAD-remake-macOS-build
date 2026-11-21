@@ -86,6 +86,19 @@ def tokens(scene, first=1, last=100000):
             token = token.strip()
             token = re.sub(r'^(if|elseif|else|goto|return)\b', lambda m:m[0].upper(), token, flags=re.I)
             if token: result.append((line, token))
+    if scene=='seen1514':
+        # par0 chooses either Nagisa or Furukawa; par1 is shared. Complete
+        # each mutually exclusive group inside its own branch, preserving the
+        # original locations rather than statically accumulating both names.
+        ending=next((row for row in result if row[0]==580 and '@par_end' in row[1]),None)
+        if ending:
+            rebuilt=[]
+            for row in result:
+                if row==ending:continue
+                if row[0] in (576,579) and row[1]=='}':rebuilt.append(ending)
+                rebuilt.append(row)
+            assert rebuilt.count(ending)==2
+            result=rebuilt
     return result
 
 
@@ -319,6 +332,7 @@ class Compiler:
             inline_book = re.findall(r'@(?:PCMPLAY|TIMEWAIT)\([^)]*\)',text) if scene=='seen0555' or getattr(self,'inline_message_tails',False) else []
             self.emit('message', scene,line,node_id=nodeid,text_id=ident,scene_file=scene,
                       **({'wait_for_input':False} if inline_book or self.message_nowait or ((scene=='seen0001' or getattr(self,'inline_message_tails',False)) and '@RET' not in text) else {}))
+            if '@par_end' in text:self.steps[-1].pop('wait_for_input',None) # Original multi_msg ends in @RET.
             # Authored sounds/waits can follow the text macro. Keep
             # their authored order, rather than silently dropping the tail.
             for inline in inline_book:self.statement(scene,line,inline)
@@ -383,7 +397,7 @@ class Compiler:
                       reason='Date resource name is resolved by the following calendar call.')
         elif text=='@カレンダー':
             ident=self.calendar_date[-4:]
-            day=parse_id(ident);assert day in range(14,44),ident
+            day=parse_id(ident);assert day in range(14,45),ident
             illustration=day-14 if day<=21 else (day-15)%7+1
             self.emit('calendar_start',scene,line,id=ident,illustration=f'SCLAP{illustration:02d}',
                       label=date_label(day)+'（周'+['一','二','三','四','五','六','日'][(day-14)%7]+'）',
@@ -566,7 +580,7 @@ class Compiler:
 
 
 def main():
-    from may13 import build_chapter
+    from may14 import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}
@@ -646,7 +660,8 @@ def main():
                       (40,'chapter27.tomoyo.05068760'),
                       (41,'chapter28.fuko.04084230'),
                       (42,'chapter29.fuko.04091690'),
-                      (43,'chapter30.fuko.04092400')]:
+                      (43,'chapter30.fuko.04092400'),
+                      (44,'chapter31.fuko.04094180')]:
         group=day-14 if day<=18 else day-12
         entries.append(dict(group=group,label=date_label(day)+' · 日期标题',detail='完整日期过场，然后继续当天剧情',node_id=first,calendar=date_id(day)))
         selected=set()

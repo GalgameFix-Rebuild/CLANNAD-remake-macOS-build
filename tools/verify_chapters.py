@@ -16,7 +16,7 @@ from capture_opening import own_window
 
 BASE=Path(__file__).resolve().parents[1]
 OUT=BASE/'artifacts/april16-18/native'
-GROUP_ORDER=[*range(5), *range(7,32), 5, 6]
+GROUP_ORDER=[*range(5), *range(7,33), 5, 6]
 REVIEW_Y_OFFSET=max(0,(len(GROUP_ORDER)+10)//11-2)*44
 
 def read_runtime(path):
@@ -365,6 +365,17 @@ def main():
                     key(0xffc6);assert 'choice_count=2' in click(button=8)
                     click(600,454);wait_for_node('chapter28.kotomi.03102580')
                     key(0xffc6);assert 'choice_count=2' in click(button=8)
+                if fixture.stem=='may14-nagisa-carry':
+                    assert 'choice_count=2' in result,result
+                    click(600,454);time.sleep(2.5)
+                    assert 'view=End->End' in click(button=8)
+                    capture('saved-scenes/may14-carry-yes')
+                    load_fixture(fixture);time.sleep(.5)
+                    assert 'choice_count=2' in click(button=8)
+                    click(600,502);time.sleep(2.5)
+                    assert 'view=End->End' in click(button=8)
+                    capture('saved-scenes/may14-carry-no')
+                    load_fixture(fixture);time.sleep(.5)
                 if fixture.stem=='narration-after-kendo':
                     assert 'audio voice=none' in result,result
                 shot='saved-scenes/'+fixture.stem

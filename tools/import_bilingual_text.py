@@ -18,7 +18,7 @@ def build_catalogue(story, score):
         sources.append(dict(path=str(path.relative_to(BASE)), sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
         with path.open(encoding='utf-8-sig') as handle:
             for row in csv.reader(handle):
-                if len(row) >= 5 and row[-1].isdigit():
+                if len(row) >= 5 and row[0].isdigit() and row[-1].isdigit():
                     rows[int(row[-1])] = row
 
     def original(node):
@@ -39,7 +39,7 @@ def build_catalogue(story, score):
         if step['kind'] == 'choice':
             for option in step['options']:
                 ident = option['text_id']
-                if step.get('placeholder'):
+                if step.get('placeholder') or step.get('system_dialog'):
                     choices[str(ident)] = option['japanese_text']
                     continue
                 assert rows[ident][2], ('Missing Japanese choice', ident)

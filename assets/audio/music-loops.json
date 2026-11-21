@@ -648,6 +648,40 @@
       "start_frame": 0,
       "end_frame": 6385151,
       "loop_frame": 9712
+    },
+    {
+      "theme": "BGM24",
+      "resource": "BGM24",
+      "asset": "assets/audio/BGM24.ogg",
+      "asset_sha256": "a0c0a97b45dedb9bb269540161b8eb0efb8f7abfbf7cedc13bbafe57bd573459",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1310,
+        "text": "#BGM.037 = \"BGM24\"  , \"BGM24\"  , 00000000 , 99999999 , 01024951"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 6723556,
+      "start_frame": 0,
+      "end_frame": 6723556,
+      "loop_frame": 1024951
+    },
+    {
+      "theme": "BGM32A",
+      "resource": "BGM32A",
+      "asset": "assets/audio/BGM32A.ogg",
+      "asset_sha256": "574ea8310e97fdb8d2eb82efab1dada54a1bb7630f7ece8ec33f1274d2b55155",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1319,
+        "text": "#BGM.046 = \"BGM32A\" , \"BGM32A\" , 00000000 , 99999999 , 00000000"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 13873083,
+      "start_frame": 0,
+      "end_frame": 13873083,
+      "loop_frame": 0
     }
   ]
 }

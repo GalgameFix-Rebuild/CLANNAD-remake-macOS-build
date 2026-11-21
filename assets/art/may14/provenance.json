@@ -1,0 +1,1345 @@
+{
+  "scope": "Chapter 31 / May 14 only",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "assets": [
+    {
+      "resource": "BG003Y",
+      "output": "assets/art/may14/BG003Y.png",
+      "reference": "reference/original/images/BG003Y/BG003Y.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One final CLANNAD remake full CG widescreen16:9 1536x864. Input1 is original-game composition, identity and exact expression/costume reference. Redraw with clean confident thick-to-thin anime contours, refined restrained details and soft coherent cel shading. Layered broad/medium hair locks with varied soft highlights and selected tapered strand detail; no dense parallel white stripes, oily metallic ribbons, plastic hair or blurry masses. Matte fabrics, coherent anatomy and fingers. No UI, captions or watermark. BACKGROUND ONLY: Nagisa bedroom in warm orange sunset light. Desk and pale wood drawers on left, gray wheeled chair, peach curtain at left window, framed little photo near desk corner. Low wide chest of drawers and oval white dresser mirror centre-right, small bottles and tissues, cream wall, sliding paper fusuma panel with blue patterned lower strip right. Warm sun from upperleft, no people, teddy, dango cushion or schoolbag. Preserve room geometry and original positions.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG003Y/BG003Y.png",
+          "sha256": "5ae20c7efc2f35217b863a6ca1fad1e5ac7c286ea16437a548d94c1e07790fd0",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-1e5a0984-be00-4229-85a1-6999e4f8150b.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "ef25f11324eed6b1579ea8a25f81fc979d6ecfb9724f509424cf9b04ac692f8b"
+    },
+    {
+      "resource": "BG046T",
+      "output": "assets/art/may14/BG046T.png",
+      "reference": "reference/original/images/BG046T/BG046T.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One final CLANNAD remake full CG widescreen16:9 1536x864. Input1 is original-game composition, identity and exact expression/costume reference. Redraw with clean confident thick-to-thin anime contours, refined restrained details and soft coherent cel shading. Layered broad/medium hair locks with varied soft highlights and selected tapered strand detail; no dense parallel white stripes, oily metallic ribbons, plastic hair or blurry masses. Matte fabrics, coherent anatomy and fingers. No UI, captions or watermark. BACKGROUND ONLY: Sunohara student dorm bedroom during winter daytime. Bed with rumpled pale comforter left beneath small bright window/blue curtains. At centre-back low dresser with small CRT television, piled folded clothes. Tall black open bookcase full of manga, books and music equipment on right. Foreground kotatsu table covered by gray/white/black plaid quilt, tabletop has green plastic bottle, clear bottle, mug and small cartons. Subdued pale winter sunlight, tidy-perspective believable clutter. No people.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG046T/BG046T.png",
+          "sha256": "7eb356d4bda2b1926a0fc88eb8f02f75d6a89ec90b96ed9db73c35c44a107a2d",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-fa714eec-ffda-4f71-94fd-b64fc2889bef.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "d1247c99e6cc5a790f8990cf48a2a4f9d47c6a0304850a804d49ef550c22ba34"
+    },
+    {
+      "resource": "BG087",
+      "output": "assets/art/may14/BG087.png",
+      "reference": "reference/original/images/BG087/BG087.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. Final CLANNAD remake background, one widescreen16:9 1536x864 PNG. Attached original is spatial composition, object and lighting reference. Refined anime painted environment, clear perspective, clean restrained line detail and coherent natural shading. No people, letters, UI or watermark. Sky only, bright white sun just outside upper-left, long soft diagonal pale rays through brilliant blue sky, white cumulus clouds lower and right edges, very light atmosphere and a little fine haze, no ground.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG087/BG087.png",
+          "sha256": "ffcdd5fdf5f2ecd36195ac8599d3184c9bc3d5777a5b8aa00a08fd964339ce23",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-33091074-0cf2-4d9a-84b8-a28454356e7c.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "e99acb3beaa1422112cd56c9f86d603bb775d7e586a30addc070c1891894c695"
+    },
+    {
+      "resource": "BG180",
+      "output": "assets/art/may14/BG180.png",
+      "reference": "reference/original/images/BG180/BG180.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. Final CLANNAD remake background, one widescreen16:9 1536x864 PNG. Attached original is spatial composition, object and lighting reference. Refined anime painted environment, clear perspective, clean restrained line detail and coherent natural shading. No people, letters, UI or watermark. Sky only, summer high blue sky with an enormous rounded bright white cumulus cloud dominating centre/right, darkblue at upperleft, gentle gray-blue volumes below cloud, clear sunny depth. No sun rays or contrails.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG180/BG180.png",
+          "sha256": "9f29bc10e2a945ef32520638461014a5e3e971880c5717c59514d47a67f7279e",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7ef5d39b-fe4b-4fc8-ba64-093a2dc18255.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "e45723c0889f9580b73d7b9921ec96314fddc20d72ad39b7dbed42dfee3870fe"
+    },
+    {
+      "resource": "BG203",
+      "output": "assets/art/may14/BG203.png",
+      "reference": "reference/original/images/BG203/BG203.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One final CLANNAD remake full CG widescreen16:9 1536x864. Input1 is original-game composition, identity and exact expression/costume reference. Redraw with clean confident thick-to-thin anime contours, refined restrained details and soft coherent cel shading. Layered broad/medium hair locks with varied soft highlights and selected tapered strand detail; no dense parallel white stripes, oily metallic ribbons, plastic hair or blurry masses. Matte fabrics, coherent anatomy and fingers. No UI, captions or watermark. BACKGROUND ONLY: Nagisa bedroom in pale winter daytime. Desk and wood drawers left, dark blue wheeled chair, peach curtain and photo near desk corner. Low dresser and oval white mirror centre-right, bottles, tissue box, sliding fusuma right with blue floral lower panel. At bottom-right sits a red/orange portable SCHOOLBAG with striped pale-yellow flap. Small pink fabric edge in low foreground. No dango cushion or people. Neutral soft window light, original room layout.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG203/BG203.png",
+          "sha256": "852b68d7d02ca5a56c448660104586f4f53344e75705b1878726c114f959bb9a",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2bad27a8-4291-43e3-a7aa-8b53cfe8b9c6.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "b8c848a6bc33fb2f8a12a1636097146da1a32a1dec612597683b017b6082de90"
+    },
+    {
+      "resource": "BG203A",
+      "output": "assets/art/may14/BG203A.png",
+      "reference": "reference/original/images/BG203A/BG203A.png",
+      "alpha": false,
+      "prompt": "Use case: identity-preserve. One full widescreen16:9 final CLANNAD CG PNG BG203A. IMAGE1 is current SAME-BATCH master/edit target; keep exact identity, camera/framing, spatial proportions, background, clothes, layered hair rendering and natural light. IMAGE2 original-game reference identifies this variant only. Change only: Nagisa winter bedroom: add one small round pale lime-green DANGO CUSHION with two simple narrow vertical dark eyes sitting at LEFT edge of dresser beside oval white mirror, exactly originalreference. Preserve schoolbag at bottomright and all room furniture/light. No people. Hair with clear overlapping broad/medium locks and selected fine strands, restrained varied sheen; no oily white hatch, plastic texture, anatomy distortions. Matte soft cloth and coherent fingers. No UI, captions, watermark or new characters.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/BG203.png",
+          "sha256": "b8c848a6bc33fb2f8a12a1636097146da1a32a1dec612597683b017b6082de90",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/BG203A/BG203A.png",
+          "sha256": "16f941c8cc9954a082d4a4488b43ca3983069f5585f280afe9430b2645de71f0",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-3bd9ed1d-44c5-4ff1-8f1c-68d8940f0d27.png",
+      "size": [
+        1671,
+        941
+      ],
+      "sha256": "375e9ccb8f000801c715249d09a0852c1bbfb13c7ee5c2c2b9839ffe0a80f8c2"
+    },
+    {
+      "resource": "BG212",
+      "output": "assets/art/may14/BG212.png",
+      "reference": "reference/original/images/BG212/BG212.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. Final CLANNAD remake background, one widescreen16:9 1536x864 PNG. Attached original is spatial composition, object and lighting reference. Refined anime painted environment, clear perspective, clean restrained line detail and coherent natural shading. No people, letters, UI or watermark. Winter cherry-tree slope uphill: bare brown trees arch over a pale gray road which recedes toward upperright. Dark evergreen hedge and old low stone wall along left; dormant trees and distant pale blue sky. Cool subdued winter daylight, no leaves/blossoms, people or snow falling yet. Preserve road slope and winding stone-wall layout.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG212/BG212.png",
+          "sha256": "de3703ef100a6257fa38926ac5a00dad6d6b0f6763bae2b7b38f626e3bf2c05f",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d53905bb-2f69-416e-aa46-38d2e5e475b4.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "9d9e146cfe1e916c7755f905fba5cf890e776fcb63e652681d9a0fd2cfa36754"
+    },
+    {
+      "resource": "BG215",
+      "output": "assets/art/may14/BG215.png",
+      "reference": "reference/original/images/BG215/BG215.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. Final CLANNAD remake background, one widescreen16:9 1536x864 PNG. Attached original is spatial composition, object and lighting reference. Refined anime painted environment, clear perspective, clean restrained line detail and coherent natural shading. No people, letters, UI or watermark. School entrance in winter snowfall. Wet pale gray school approach recedes middle-left to gate; gateposts/fence on right, large bare cherry tree and hedges left, school building far background. Leafless branches and fine softly falling snowflakes against gray green sky with pale sunlight from upperleft. Snow-dusted ground, quiet atmosphere, no people.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG215/BG215.png",
+          "sha256": "35cc79779db05d28b99e9761d5cdd0f54e69362aff380edcdab8e586da51be17",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-99fd1926-4bc9-4317-a0e5-cd04e0b8d898.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "e5166530902a3d9c79454d31c71ef340958920991166bd4de775c15838f2f41a"
+    },
+    {
+      "resource": "BG280",
+      "output": "assets/art/may14/BG280.png",
+      "reference": "reference/original/images/BG280/BG280.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. Final CLANNAD remake background, one widescreen16:9 1536x864 PNG. Attached original is spatial composition, object and lighting reference. Refined anime painted environment, clear perspective, clean restrained line detail and coherent natural shading. No people, letters, UI or watermark. Sky only: clear pale winter blue sky with delicate thin wispy white cirrus spreading from lower-left to centre, soft diffuse high cloud, gently graded blue and calm air. No ground or sun disk.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG280/BG280.png",
+          "sha256": "cfbf74af4e8d8c4421ac4932fa551ac75698d8d222308fa3b4afcf335d8c83c8",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a7b980fb-ff39-4699-841e-8ea00dc862ea.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "74153fdc37a8443a43ee6000498e2455e168e4db4907cb5d14df5f135be42c71"
+    },
+    {
+      "resource": "BG282",
+      "output": "assets/art/may14/BG282.png",
+      "reference": "reference/original/images/BG282/BG282.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. Final CLANNAD remake background, one widescreen16:9 1536x864 PNG. Attached original is spatial composition, object and lighting reference. Refined anime painted environment, clear perspective, clean restrained line detail and coherent natural shading. No people, letters, UI or watermark. Sky only: dim gray-green winter storm cloud cover and gently falling distinct white snowflakes across entire frame. Soft unfocused distant gray masses with various small flake sizes, cold quiet air. No ground or lightning.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG282/BG282.png",
+          "sha256": "a94ffff1e8ce66eeae937b1d2efc6028d3cd0fe22ad1d083d97ff60b9688ac76",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-020925d4-9670-480e-b118-28543c685482.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "ca1240707c5ac61a016f8090d2a2534ad61c5cf51c0e1515b2e4740b17ad532b"
+    },
+    {
+      "resource": "CGNG10B",
+      "output": "assets/art/may14/CGNG10B.png",
+      "reference": "reference/original/images/cgng10b/cgng10b.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. Asset: ONE transparent CLANNAD visual-novel character sprite, 4:3 canvas1448x1086, waist-up filling the canvas vertically with complete hair and small top margin, no feet. Input1 ORIGINAL is identity, exact pose/eye-mouth expression/costume reference only. True transparent background and clean anti-aliased alpha, no checkerboard, shadows outside silhouette, text or UI. Clean confident thick-to-thin anime contours, controlled refined interior lines, coherent soft cel shading. Hair: broad/medium overlapping locks, selected tapered strand accents, varied gentle low-contrast sheen; no dense parallel white line hatching, oily metallic ribbons, plastic sheet shapes or blurry featureless masses. Matte soft fabric, sensible seams/collar thickness and restrained folds. Gentle broadly neutral illumination for indoor/daylight/winter reuse, no baked gold rim or strong windowbeam. Keep original character age, face, proportion, head tilt, gaze, hands and exact expression; do not enlarge eyes or convert to generic smile. PERSON Nagisa Furukawa, shoulderlength auburn hair, two curved ahoge antennas and red side hairclips, amber/brown eyes OPEN, tiny CLOSED gentle neutral smile. Facing FRONT, arms down. MINT GREEN blouse with broad white scalloped-edge sailor-like collar and darkblue-gray bow at throat, long sleeves. Preserve original outfit, no cream schooluniform/highneck, no hands clasped.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgng10b/cgng10b.png",
+          "sha256": "0f3a06098e58e71f0f2d9c8f2e3d52431afc3e038d12eb677848f09bdd1a61b9",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-c60dd9e9-c23a-484e-9072-60d63c33a54a.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "e7aaabd4ac4ff718f871f9213768986c74b15b7a98a1a79d4ad51046180fe72f",
+      "opaque_bounds": [
+        408,
+        11,
+        1049,
+        1086
+      ],
+      "source_opaque_bounds": [
+        381,
+        113,
+        917,
+        960
+      ],
+      "screen_top": 84.75,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGNG16E",
+      "output": "assets/art/may14/CGNG16E.png",
+      "reference": "reference/original/images/cgng16e/cgng16e.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. Asset: ONE transparent CLANNAD visual-novel character sprite, 4:3 canvas1448x1086, waist-up filling the canvas vertically with complete hair and small top margin, no feet. Input1 ORIGINAL is identity, exact pose/eye-mouth expression/costume reference only. True transparent background and clean anti-aliased alpha, no checkerboard, shadows outside silhouette, text or UI. Clean confident thick-to-thin anime contours, controlled refined interior lines, coherent soft cel shading. Hair: broad/medium overlapping locks, selected tapered strand accents, varied gentle low-contrast sheen; no dense parallel white line hatching, oily metallic ribbons, plastic sheet shapes or blurry featureless masses. Matte soft fabric, sensible seams/collar thickness and restrained folds. Gentle broadly neutral illumination for indoor/daylight/winter reuse, no baked gold rim or strong windowbeam. Keep original character age, face, proportion, head tilt, gaze, hands and exact expression; do not enlarge eyes or convert to generic smile. PERSON Nagisa, auburn shoulderlength hair/two antenna strands/redclips, brown eyes OPEN, brows slightly raised, tiny rounded OPEN mouth and faint blush, facing FRONT/arms down. Cream/yellow PAJAMA top: mustard-yellow pointed collar with tiny flower motifs, matching yellow sleeves, cream torso, front brown buttons and yellow piping, no bow or highneck. Preserve concerned speaking expression exactly.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgng16e/cgng16e.png",
+          "sha256": "77af6d8c62e24538ee62506a1f27246849f6a9a51c7f775bb456863fee177a4b",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7a55abcb-05ad-480c-8f1e-cb1553a051f7.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "a8324af49686978291298f6b21b11594e177d06d0b03c658487169faa329b033",
+      "opaque_bounds": [
+        403,
+        4,
+        1064,
+        1086
+      ],
+      "source_opaque_bounds": [
+        381,
+        113,
+        927,
+        960
+      ],
+      "screen_top": 84.75,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGNG17E",
+      "output": "assets/art/may14/CGNG17E.png",
+      "reference": "reference/original/images/cgng17e/cgng17e.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. ONE transparent 4:3 waist-up CLANNAD sprite CGNG17E,1448x1086. IMAGE1 just-generated SAME-BATCH master/edit target; preserve exact character identity, anatomy, face size, head/body angle, costume, canvas composition, layered hair and gentle neutral light. IMAGE2 ORIGINAL reference defines THIS expression/hand variant only. Change only: Nagisa pajama front: keep amber eyes OPEN, make brows more worried/inner ends raised and lips tiny narrowly rounded OPEN; retain precise original17E expression, not a smile. Clean alpha transparent background, no checkerboard/text/shadow plate. Broad/medium hair locks with selected tapered strands and varied restrained sheen, no dense oily white hatching, no plastic hair, no featureless mass. Matte clothes, original blue/black/brown hair colours. Keep whole hair and antenna tips inside canvas with small margin. No new props/garments/figures.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/CGNG16E.png",
+          "sha256": "a8324af49686978291298f6b21b11594e177d06d0b03c658487169faa329b033",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/cgng17e/cgng17e.png",
+          "sha256": "e182fdb8ce0acfb971e2f06b6683bbe3df344a70bf83caa87802bf51320e66be",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-51512877-e02d-4d63-ad89-3afb2acbc272.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "cbebf5ed5c16f1bb21a1d44a7ba45a56581a0b2c0e2f6d6c416ac5cf8bb65345",
+      "opaque_bounds": [
+        403,
+        3,
+        1066,
+        1086
+      ],
+      "source_opaque_bounds": [
+        381,
+        113,
+        927,
+        960
+      ],
+      "screen_top": 84.75,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGNG23B",
+      "output": "assets/art/may14/CGNG23B.png",
+      "reference": "reference/original/images/cgng23b/cgng23b.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. ONE transparent 4:3 waist-up CLANNAD sprite CGNG23B,1448x1086. IMAGE1 just-generated SAME-BATCH master/edit target; preserve exact character identity, anatomy, face size, head/body angle, costume, canvas composition, layered hair and gentle neutral light. IMAGE2 ORIGINAL reference defines THIS expression/hand variant only. Change only: Nagisa mint blouse front: both eyes COMPLETELY CLOSED in cheerful soft arcs, tiny CLOSED gentle smile, arms still DOWN, no hands at chest. Clean alpha transparent background, no checkerboard/text/shadow plate. Broad/medium hair locks with selected tapered strands and varied restrained sheen, no dense oily white hatching, no plastic hair, no featureless mass. Matte clothes, original blue/black/brown hair colours. Keep whole hair and antenna tips inside canvas with small margin. No new props/garments/figures.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/CGNG10B.png",
+          "sha256": "e7aaabd4ac4ff718f871f9213768986c74b15b7a98a1a79d4ad51046180fe72f",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/cgng23b/cgng23b.png",
+          "sha256": "cfc4d5f249ac90e1226ab338f8218dbdd3c57d65156d1784d76db3bc4173bce4",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-0036afb3-b84c-453d-943e-26206815ab69.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "1e81d837a56911f17ce2fe3d6a6eb8f656b0fb9972d807588d23f312b8d56560",
+      "opaque_bounds": [
+        403,
+        9,
+        1050,
+        1086
+      ],
+      "source_opaque_bounds": [
+        381,
+        113,
+        917,
+        960
+      ],
+      "screen_top": 84.75,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGNG23BZ",
+      "output": "assets/art/may14/CGNG23BZ.png",
+      "reference": "reference/original/images/cgng23bz/cgng23bz.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. ONE transparent 4:3 waist-up CLANNAD sprite CGNG23BZ,1448x1086. IMAGE1 just-generated SAME-BATCH master/edit target; preserve exact character identity, anatomy, face size, head/body angle, costume, canvas composition, layered hair and gentle neutral light. IMAGE2 ORIGINAL reference defines THIS expression/hand variant only. Change only: Nagisa mint blouse front: both eyes completely CLOSED, tiny CLOSED gentle smile. Change arms to both HANDS CLASPED lightly together at lower chest, matching original visible finger overlap and sleeves; five correct fingers per hand with natural joints. Clean alpha transparent background, no checkerboard/text/shadow plate. Broad/medium hair locks with selected tapered strands and varied restrained sheen, no dense oily white hatching, no plastic hair, no featureless mass. Matte clothes, original blue/black/brown hair colours. Keep whole hair and antenna tips inside canvas with small margin. No new props/garments/figures.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/CGNG10B.png",
+          "sha256": "e7aaabd4ac4ff718f871f9213768986c74b15b7a98a1a79d4ad51046180fe72f",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/cgng23bz/cgng23bz.png",
+          "sha256": "9cbd894748171be69bad8ff9a7f1da19550ad9b78a770169de9836f16855195d",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-1ea8ea99-65cb-46c8-a5b7-54d811b69488.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "ef24939f354d1e44fb6e653cba64f0e4e5ec9dea30fbfbc96f4be391fc47e43f",
+      "opaque_bounds": [
+        399,
+        8,
+        1062,
+        1086
+      ],
+      "source_opaque_bounds": [
+        381,
+        113,
+        917,
+        960
+      ],
+      "screen_top": 84.75,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGNG25B",
+      "output": "assets/art/may14/CGNG25B.png",
+      "reference": "reference/original/images/cgng25b/cgng25b.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. ONE transparent 4:3 waist-up CLANNAD sprite CGNG25B,1448x1086. IMAGE1 just-generated SAME-BATCH master/edit target; preserve exact character identity, anatomy, face size, head/body angle, costume, canvas composition, layered hair and gentle neutral light. IMAGE2 ORIGINAL reference defines THIS expression/hand variant only. Change only: Nagisa mint blouse front: both eyes completely CLOSED, tiny PARTED cheerful mouth showing a tiny light upper/tooth edge as original25B; happy speaking expression; arms DOWN. Distinguish from closed-mouth23B. Clean alpha transparent background, no checkerboard/text/shadow plate. Broad/medium hair locks with selected tapered strands and varied restrained sheen, no dense oily white hatching, no plastic hair, no featureless mass. Matte clothes, original blue/black/brown hair colours. Keep whole hair and antenna tips inside canvas with small margin. No new props/garments/figures.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/CGNG10B.png",
+          "sha256": "e7aaabd4ac4ff718f871f9213768986c74b15b7a98a1a79d4ad51046180fe72f",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/cgng25b/cgng25b.png",
+          "sha256": "2715a1170c930adf4b09427a536f8498825f48be63354276aa531355437072cf",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-4ae60cf3-76cd-4d9f-b465-7d5fd6d6bdb3.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "933c69d323299aeae1bb0f32f32cef2c1afe9bd648c1698aee1b0ffcf12184c1",
+      "opaque_bounds": [
+        406,
+        9,
+        1051,
+        1086
+      ],
+      "source_opaque_bounds": [
+        381,
+        113,
+        917,
+        960
+      ],
+      "screen_top": 84.75,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGNG33E",
+      "output": "assets/art/may14/CGNG33E.png",
+      "reference": "reference/original/images/cgng33e/cgng33e.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. ONE transparent 4:3 waist-up CLANNAD sprite CGNG33E,1448x1086. IMAGE1 just-generated SAME-BATCH master/edit target; preserve exact character identity, anatomy, face size, head/body angle, costume, canvas composition, layered hair and gentle neutral light. IMAGE2 ORIGINAL reference defines THIS expression/hand variant only. Change only: Nagisa pajama SIDE pose: both eyes completely CLOSED softly, tender sad/relieved expression and tiny CLOSED mouth as original33E. Keep head/body angle, hair, collar and arms down; retain faint tears/blush as reference, no broad open smile. Clean alpha transparent background, no checkerboard/text/shadow plate. Broad/medium hair locks with selected tapered strands and varied restrained sheen, no dense oily white hatching, no plastic hair, no featureless mass. Matte clothes, original blue/black/brown hair colours. Keep whole hair and antenna tips inside canvas with small margin. No new props/garments/figures.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/CGNG35E.png",
+          "sha256": "1a69afb0db41a9718a7d944e4a1bb24cd70e8ffba9414dd5a869bdd0c66d19d8",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/cgng33e/cgng33e.png",
+          "sha256": "900b27000193c38ff901df6ecaebd8b2370a35e6d094f81c808ad301510a4dae",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2544ed9f-7ac6-41f9-85d9-c2e6a349dbdd.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "9d53fb83b94448a78a1ba41c7718f5a1c8155cb0ce8700f8d13852139e4b915f",
+      "opaque_bounds": [
+        381,
+        1,
+        1061,
+        1086
+      ],
+      "source_opaque_bounds": [
+        357,
+        74,
+        914,
+        960
+      ],
+      "screen_top": 55.5,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGNG35E",
+      "output": "assets/art/may14/CGNG35E.png",
+      "reference": "reference/original/images/cgng35e/cgng35e.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. Asset: ONE transparent CLANNAD visual-novel character sprite, 4:3 canvas1448x1086, waist-up filling the canvas vertically with complete hair and small top margin, no feet. Input1 ORIGINAL is identity, exact pose/eye-mouth expression/costume reference only. True transparent background and clean anti-aliased alpha, no checkerboard, shadows outside silhouette, text or UI. Clean confident thick-to-thin anime contours, controlled refined interior lines, coherent soft cel shading. Hair: broad/medium overlapping locks, selected tapered strand accents, varied gentle low-contrast sheen; no dense parallel white line hatching, oily metallic ribbons, plastic sheet shapes or blurry featureless masses. Matte soft fabric, sensible seams/collar thickness and restrained folds. Gentle broadly neutral illumination for indoor/daylight/winter reuse, no baked gold rim or strong windowbeam. Keep original character age, face, proportion, head tilt, gaze, hands and exact expression; do not enlarge eyes or convert to generic smile. PERSON Nagisa, auburn shoulderlength hair/two antenna strands/red sideclips, brown eyes OPEN slightly lowered, visible tears pooling along bottom lids, brows raised and sad, tiny CLOSED mouth, faint blush. THREE-QUARTER LEFT body and head slightly lowered as original, arms down. Cream/yellow pajama top with small flower-pattern mustard-yellow pointed collar/sleeves, cream torso/front brown buttons/yellow piping, no bow.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgng35e/cgng35e.png",
+          "sha256": "dfee41e89be535791f827f9372c98ce04adfb64c71c339102e09bc5a635d86e2",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-6a60e8d5-151b-4c10-8384-e7d675a062a7.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "1a69afb0db41a9718a7d944e4a1bb24cd70e8ffba9414dd5a869bdd0c66d19d8",
+      "opaque_bounds": [
+        383,
+        1,
+        1059,
+        1086
+      ],
+      "source_opaque_bounds": [
+        357,
+        74,
+        914,
+        960
+      ],
+      "screen_top": 55.5,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGSH15D",
+      "output": "assets/art/may14/CGSH15D.png",
+      "reference": "reference/original/images/cgsh15d/cgsh15d.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. Asset: ONE transparent CLANNAD visual-novel character sprite, 4:3 canvas1448x1086, waist-up filling the canvas vertically with complete hair and small top margin, no feet. Input1 ORIGINAL is identity, exact pose/eye-mouth expression/costume reference only. True transparent background and clean anti-aliased alpha, no checkerboard, shadows outside silhouette, text or UI. Clean confident thick-to-thin anime contours, controlled refined interior lines, coherent soft cel shading. Hair: broad/medium overlapping locks, selected tapered strand accents, varied gentle low-contrast sheen; no dense parallel white line hatching, oily metallic ribbons, plastic sheet shapes or blurry featureless masses. Matte soft fabric, sensible seams/collar thickness and restrained folds. Gentle broadly neutral illumination for indoor/daylight/winter reuse, no baked gold rim or strong windowbeam. Keep original character age, face, proportion, head tilt, gaze, hands and exact expression; do not enlarge eyes or convert to generic smile. PERSON Youhei Sunohara in his original WINTER appearance: short DARK BLUEBLACK hair (not usual blonde), asymmetric side part with long bangs sweeping over left forehead and partially one eye, visible right ear, blue eyes OPEN, tilted head and tiny CLOSED slightly pouting mouth, male youthful face and blush, not feminized. Navy double-breasted PEA COAT with broad folded lapels and two visible silver buttons, darkburgundy high collar shirt/scarf with small white round/skull-like motifs. Left arm extends diagonally outward/down out of frame, body three-quarter, preserve pose. Hair organised around actual skull/root direction.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgsh15d/cgsh15d.png",
+          "sha256": "13b4d1dd679fdd33fe8a2b1a830d107be906f5e48dad16b16c0254a63bbb2a78",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-9f6ff7e6-3829-4129-967d-a85cda7e54df.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "dbb46749768d9203c4fd60cd16227469843af75ef2ffa5a45572001119898801",
+      "opaque_bounds": [
+        155,
+        7,
+        1169,
+        1086
+      ],
+      "source_opaque_bounds": [
+        141,
+        44,
+        1025,
+        960
+      ],
+      "screen_top": 33.0,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGSH16D",
+      "output": "assets/art/may14/CGSH16D.png",
+      "reference": "reference/original/images/cgsh16d/cgsh16d.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. ONE transparent 4:3 waist-up CLANNAD sprite CGSH16D,1448x1086. IMAGE1 just-generated SAME-BATCH master/edit target; preserve exact character identity, anatomy, face size, head/body angle, costume, canvas composition, layered hair and gentle neutral light. IMAGE2 ORIGINAL reference defines THIS expression/hand variant only. Change only: Winter dark-haired Sunohara: both eyes completely CLOSED, brows relaxed, tiny CLOSED slightly crooked smug mouth matching original16D; head tilt and peacoat unchanged. Clean alpha transparent background, no checkerboard/text/shadow plate. Broad/medium hair locks with selected tapered strands and varied restrained sheen, no dense oily white hatching, no plastic hair, no featureless mass. Matte clothes, original blue/black/brown hair colours. Keep whole hair and antenna tips inside canvas with small margin. No new props/garments/figures.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/CGSH15D.png",
+          "sha256": "dbb46749768d9203c4fd60cd16227469843af75ef2ffa5a45572001119898801",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/cgsh16d/cgsh16d.png",
+          "sha256": "eb8400f5ebb2aaf65c60a124c4ebacd05b58e74f55586eb70ec05736c68e3a65",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-5ad76b43-994d-4f97-87e9-53a126382a32.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "70318d961a09dda97b52008c2186574359af9432748c95de5252e1139343debf",
+      "opaque_bounds": [
+        154,
+        6,
+        1169,
+        1086
+      ],
+      "source_opaque_bounds": [
+        141,
+        44,
+        1025,
+        960
+      ],
+      "screen_top": 33.0,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGSH18D",
+      "output": "assets/art/may14/CGSH18D.png",
+      "reference": "reference/original/images/cgsh18d/cgsh18d.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. ONE transparent 4:3 waist-up CLANNAD sprite CGSH18D,1448x1086. IMAGE1 just-generated SAME-BATCH master/edit target; preserve exact character identity, anatomy, face size, head/body angle, costume, canvas composition, layered hair and gentle neutral light. IMAGE2 ORIGINAL reference defines THIS expression/hand variant only. Change only: Winter dark-haired Sunohara: blue eyes OPEN, brows slightly lifted, mouth large oval OPEN speaking shape as original18D, no smile/teeth; retain masculine face, same head tilt/arm angle. Clean alpha transparent background, no checkerboard/text/shadow plate. Broad/medium hair locks with selected tapered strands and varied restrained sheen, no dense oily white hatching, no plastic hair, no featureless mass. Matte clothes, original blue/black/brown hair colours. Keep whole hair and antenna tips inside canvas with small margin. No new props/garments/figures.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/CGSH15D.png",
+          "sha256": "dbb46749768d9203c4fd60cd16227469843af75ef2ffa5a45572001119898801",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/cgsh18d/cgsh18d.png",
+          "sha256": "2a4b835d16b9bded41e89d0d84996e816e20892e74997bec3af1b6acd7049339",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-687e1aa0-8d63-48f2-a4c6-bd8841866eea.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "33c3e0bde45d97df8172b56eb63f4f91e9f13a5c453a7eff550833fa24a4bee7",
+      "opaque_bounds": [
+        154,
+        7,
+        1169,
+        1086
+      ],
+      "source_opaque_bounds": [
+        141,
+        44,
+        1025,
+        960
+      ],
+      "screen_top": 33.0,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGSH23D",
+      "output": "assets/art/may14/CGSH23D.png",
+      "reference": "reference/original/images/cgsh23d/cgsh23d.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. ONE transparent 4:3 waist-up CLANNAD sprite CGSH23D,1448x1086. IMAGE1 just-generated SAME-BATCH master/edit target; preserve exact character identity, anatomy, face size, head/body angle, costume, canvas composition, layered hair and gentle neutral light. IMAGE2 ORIGINAL reference defines THIS expression/hand variant only. Change only: Winter dark-haired Sunohara COMEDIC SHOCK: eyes wide rectangular/pale white with TINY SQUARE blue pupils, strong angular brows and wide horizontal RECTANGULAR gritted-teeth open mouth, matching original23D. Preserve intentional exaggeration, do not beautify into normal round pupils or a generic surprised pretty face. Navy peacoat/neck-pattern cloth unchanged. Clean alpha transparent background, no checkerboard/text/shadow plate. Broad/medium hair locks with selected tapered strands and varied restrained sheen, no dense oily white hatching, no plastic hair, no featureless mass. Matte clothes, original blue/black/brown hair colours. Keep whole hair and antenna tips inside canvas with small margin. No new props/garments/figures.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/CGSH15D.png",
+          "sha256": "dbb46749768d9203c4fd60cd16227469843af75ef2ffa5a45572001119898801",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/cgsh23d/cgsh23d.png",
+          "sha256": "1c525c96d01153fbeb7916c6064423de59a1913e8c2f811fc813eab6ea6ac63c",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-4d69bd62-7c69-43d7-b56a-86c691e60812.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "b5ab839cbe9677e61e770ce9053a69227e4275070c58d4af85a54b4d4bc89e8d",
+      "opaque_bounds": [
+        155,
+        6,
+        1171,
+        1086
+      ],
+      "source_opaque_bounds": [
+        141,
+        44,
+        1025,
+        960
+      ],
+      "screen_top": 33.0,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGTM13A",
+      "output": "assets/art/may14/CGTM13A.png",
+      "reference": "reference/original/images/cgtm13a/cgtm13a.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. ONE final transparent 4:3 waist-up CLANNAD sprite CGTM13A,1448x1086. IMAGE1 current SAME-BATCH master/edit target for identity, hair, long hairstyle, uniform, pose, canvas placement, anatomy and gentle neutral lighting. IMAGE2 ORIGINAL is exact variant reference for eye/brow/mouth/blush only. Change only: Front spring Tomoyo: blue eyes OPEN, tiny CLOSED neutral reserved mouth without the master smile, faint blush, exact original13A softer/downcast brow relation. Keep recognisable Tomoyo blue eyes, very long silver-gray hair and black headband. Clean confident contours and soft cel shade, broad/medium overlapping hair locks and selected fine strands, restrained varied silver sheen, no dense white hatching/oily ribbons or blurry mass. Matte cream sailor blouse white/burgundy double-trim collar, navy highneck, blue/gold crest unchanged. True transparent alpha, no background/checkerboard/text, no hands/props added, keep all hair inside canvas.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/CGTM16A.png",
+          "sha256": "ab8f525c1bbdda76bfb5eee9e5a0b373c44dbfd84faeb2c29e40c5df170407e3",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/cgtm13a/cgtm13a.png",
+          "sha256": "113f41e1b7c15d6ea9af324eb5a60d993dc29951da793f82e39cb50eb5a6162b",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-87f3dffe-07fa-482b-abef-f3ea81a4f264.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "6a10ac6954670b3523ba5b503415d8a72c9fe66d898c61fd2b139f83c3522b07",
+      "opaque_bounds": [
+        334,
+        10,
+        1239,
+        1086
+      ],
+      "source_opaque_bounds": [
+        303,
+        79,
+        1076,
+        960
+      ],
+      "screen_top": 59.25,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGTM16A",
+      "output": "assets/art/may14/CGTM16A.png",
+      "reference": "reference/original/images/cgtm16a/cgtm16a.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. Asset: ONE transparent CLANNAD visual-novel character sprite, 4:3 canvas1448x1086, waist-up filling the canvas vertically with complete hair and small top margin, no feet. Input1 ORIGINAL is identity, exact pose/eye-mouth expression/costume reference only. True transparent background and clean anti-aliased alpha, no checkerboard, shadows outside silhouette, text or UI. Clean confident thick-to-thin anime contours, controlled refined interior lines, coherent soft cel shading. Hair: broad/medium overlapping locks, selected tapered strand accents, varied gentle low-contrast sheen; no dense parallel white line hatching, oily metallic ribbons, plastic sheet shapes or blurry featureless masses. Matte soft fabric, sensible seams/collar thickness and restrained folds. Gentle broadly neutral illumination for indoor/daylight/winter reuse, no baked gold rim or strong windowbeam. Keep original character age, face, proportion, head tilt, gaze, hands and exact expression; do not enlarge eyes or convert to generic smile. PERSON Tomoyo Sakagami in later SPRING school uniform, long silver-gray straight hair (not shoulder-length), black headband, blue eyes OPEN, head subtly tilted and tiny CLOSED gentle smile/blush. FRONT/three-quarter facingviewer, both arms down. Cream sailor uniform with white collar/double burgundy trim, soft navy highneck, silver oval button and blue/gold schoolcrest. Long hair falls below bottom crop, no coat, no glasses.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgtm16a/cgtm16a.png",
+          "sha256": "82666dcc43d66f144e5c26a820fa2e72ab744da096dcf18885f9367d9c1ae831",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e27cf518-cc05-4e43-975e-65546ac4aa08.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "ab8f525c1bbdda76bfb5eee9e5a0b373c44dbfd84faeb2c29e40c5df170407e3",
+      "opaque_bounds": [
+        336,
+        13,
+        1235,
+        1086
+      ],
+      "source_opaque_bounds": [
+        303,
+        79,
+        1076,
+        960
+      ],
+      "screen_top": 59.25,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGTM17A",
+      "output": "assets/art/may14/CGTM17A.png",
+      "reference": "reference/original/images/cgtm17a/cgtm17a.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. ONE final transparent 4:3 waist-up CLANNAD sprite CGTM17A,1448x1086. IMAGE1 current SAME-BATCH master/edit target for identity, hair, long hairstyle, uniform, pose, canvas placement, anatomy and gentle neutral lighting. IMAGE2 ORIGINAL is exact variant reference for eye/brow/mouth/blush only. Change only: Front spring Tomoyo: both eyes COMPLETELY CLOSED, tiny CLOSED relieved smile, faint blush, original17A expression. Keep recognisable Tomoyo blue eyes, very long silver-gray hair and black headband. Clean confident contours and soft cel shade, broad/medium overlapping hair locks and selected fine strands, restrained varied silver sheen, no dense white hatching/oily ribbons or blurry mass. Matte cream sailor blouse white/burgundy double-trim collar, navy highneck, blue/gold crest unchanged. True transparent alpha, no background/checkerboard/text, no hands/props added, keep all hair inside canvas.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/CGTM16A.png",
+          "sha256": "ab8f525c1bbdda76bfb5eee9e5a0b373c44dbfd84faeb2c29e40c5df170407e3",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/cgtm17a/cgtm17a.png",
+          "sha256": "e0e1853806d73a60e53267392758d993815bffc09ecb804a4f510d0297dd2110",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-cc6b0737-d8a7-4e06-8380-9f23e25b5a9c.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "4a078bb1f0e0d92862d87dc1b118d6fbe99fba297653bb4d768ed863c2319936",
+      "opaque_bounds": [
+        334,
+        12,
+        1241,
+        1086
+      ],
+      "source_opaque_bounds": [
+        303,
+        79,
+        1076,
+        960
+      ],
+      "screen_top": 59.25,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGTM18A",
+      "output": "assets/art/may14/CGTM18A.png",
+      "reference": "reference/original/images/cgtm18a/cgtm18a.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. ONE final transparent 4:3 waist-up CLANNAD sprite CGTM18A,1448x1086. IMAGE1 current SAME-BATCH master/edit target for identity, hair, long hairstyle, uniform, pose, canvas placement, anatomy and gentle neutral lighting. IMAGE2 ORIGINAL is exact variant reference for eye/brow/mouth/blush only. Change only: Front spring Tomoyo: blue eyes OPEN and small rounded OPEN speaking mouth, keep brow/head tilt as original18A. Keep recognisable Tomoyo blue eyes, very long silver-gray hair and black headband. Clean confident contours and soft cel shade, broad/medium overlapping hair locks and selected fine strands, restrained varied silver sheen, no dense white hatching/oily ribbons or blurry mass. Matte cream sailor blouse white/burgundy double-trim collar, navy highneck, blue/gold crest unchanged. True transparent alpha, no background/checkerboard/text, no hands/props added, keep all hair inside canvas.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/CGTM16A.png",
+          "sha256": "ab8f525c1bbdda76bfb5eee9e5a0b373c44dbfd84faeb2c29e40c5df170407e3",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/cgtm18a/cgtm18a.png",
+          "sha256": "3933be67595d3b727a0d9d196cd0d134bdb3143d5079c1501f706f1e8067f30f",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d7cf5d03-bf97-4628-96b1-7de1c2e6f451.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "36a4a2a12a7d9faffa03eca1262129c1229dfebb945434c340de48da18822b80",
+      "opaque_bounds": [
+        332,
+        9,
+        1242,
+        1086
+      ],
+      "source_opaque_bounds": [
+        303,
+        79,
+        1076,
+        960
+      ],
+      "screen_top": 59.25,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGTM19A",
+      "output": "assets/art/may14/CGTM19A.png",
+      "reference": "reference/original/images/cgtm19a/cgtm19a.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. ONE final transparent 4:3 waist-up CLANNAD sprite CGTM19A,1448x1086. IMAGE1 current SAME-BATCH master/edit target for identity, hair, long hairstyle, uniform, pose, canvas placement, anatomy and gentle neutral lighting. IMAGE2 ORIGINAL is exact variant reference for eye/brow/mouth/blush only. Change only: Front spring Tomoyo: blue eyes OPEN, lips tiny narrowly PARTED round shape, brows worried/raised and stronger blush, original19A hesitant expression. Keep recognisable Tomoyo blue eyes, very long silver-gray hair and black headband. Clean confident contours and soft cel shade, broad/medium overlapping hair locks and selected fine strands, restrained varied silver sheen, no dense white hatching/oily ribbons or blurry mass. Matte cream sailor blouse white/burgundy double-trim collar, navy highneck, blue/gold crest unchanged. True transparent alpha, no background/checkerboard/text, no hands/props added, keep all hair inside canvas.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/CGTM16A.png",
+          "sha256": "ab8f525c1bbdda76bfb5eee9e5a0b373c44dbfd84faeb2c29e40c5df170407e3",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/cgtm19a/cgtm19a.png",
+          "sha256": "78ae7ac9facc0212ff2ea7850cd4805768626eddeaa5a1e5d4e360013bbabf29",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-4ab3626b-b34b-43ae-986b-a2df4ed61fb0.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "6f6fe923a9e6d5c1277557247b331e0f859efe95a773eedd84f77966aea27a8d",
+      "opaque_bounds": [
+        334,
+        11,
+        1244,
+        1086
+      ],
+      "source_opaque_bounds": [
+        303,
+        79,
+        1076,
+        960
+      ],
+      "screen_top": 59.25,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGTM22A",
+      "output": "assets/art/may14/CGTM22A.png",
+      "reference": "reference/original/images/cgtm22a/cgtm22a.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. ONE final transparent 4:3 waist-up CLANNAD sprite CGTM22A,1448x1086. IMAGE1 current SAME-BATCH master/edit target for identity, hair, long hairstyle, uniform, pose, canvas placement, anatomy and gentle neutral lighting. IMAGE2 ORIGINAL is exact variant reference for eye/brow/mouth/blush only. Change only: Front spring Tomoyo: blue eyes OPEN, small CLOSED subdued smile, cheeks flushed; follow exact original22A eye and brow geometry, do not use a wide grin or open mouth. Keep recognisable Tomoyo blue eyes, very long silver-gray hair and black headband. Clean confident contours and soft cel shade, broad/medium overlapping hair locks and selected fine strands, restrained varied silver sheen, no dense white hatching/oily ribbons or blurry mass. Matte cream sailor blouse white/burgundy double-trim collar, navy highneck, blue/gold crest unchanged. True transparent alpha, no background/checkerboard/text, no hands/props added, keep all hair inside canvas.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/CGTM16A.png",
+          "sha256": "ab8f525c1bbdda76bfb5eee9e5a0b373c44dbfd84faeb2c29e40c5df170407e3",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/cgtm22a/cgtm22a.png",
+          "sha256": "547ff246cd575cbc5851a702284c06856aa7f61763f7f4e3117ba5706bcd6581",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a51147c8-c091-41be-943a-06fa6e76dd3e.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "b4fc0b24788e2843c6018a2e0b2f4daf0efd206069d0f3e6641a32c2b2be95e2",
+      "opaque_bounds": [
+        334,
+        13,
+        1240,
+        1086
+      ],
+      "source_opaque_bounds": [
+        303,
+        79,
+        1076,
+        960
+      ],
+      "screen_top": 59.25,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGTM24A",
+      "output": "assets/art/may14/CGTM24A.png",
+      "reference": "reference/original/images/cgtm24a/cgtm24a.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. ONE final transparent 4:3 waist-up CLANNAD sprite CGTM24A,1448x1086. IMAGE1 current SAME-BATCH master/edit target for identity, hair, long hairstyle, uniform, pose, canvas placement, anatomy and gentle neutral lighting. IMAGE2 ORIGINAL is exact variant reference for eye/brow/mouth/blush only. Change only: Front spring Tomoyo: blue eyes OPEN with a lowered/sad uncertain brow relation, tiny CLOSED neutral tight mouth and blush as original24A, more serious than master16A. Keep recognisable Tomoyo blue eyes, very long silver-gray hair and black headband. Clean confident contours and soft cel shade, broad/medium overlapping hair locks and selected fine strands, restrained varied silver sheen, no dense white hatching/oily ribbons or blurry mass. Matte cream sailor blouse white/burgundy double-trim collar, navy highneck, blue/gold crest unchanged. True transparent alpha, no background/checkerboard/text, no hands/props added, keep all hair inside canvas.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/CGTM16A.png",
+          "sha256": "ab8f525c1bbdda76bfb5eee9e5a0b373c44dbfd84faeb2c29e40c5df170407e3",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/cgtm24a/cgtm24a.png",
+          "sha256": "f4a6ffaf220173c8128dbc786738af0868dc097f015e0db65605bb301931244e",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8f945835-99e0-4fd9-8b42-8cf5e3ec22b6.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "bfd078a97089012db89c3acc8afc0f40a2f886985c0aae3287c95019e4f7749d",
+      "opaque_bounds": [
+        329,
+        10,
+        1240,
+        1086
+      ],
+      "source_opaque_bounds": [
+        303,
+        79,
+        1076,
+        960
+      ],
+      "screen_top": 59.25,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGTM30A",
+      "output": "assets/art/may14/CGTM30A.png",
+      "reference": "reference/original/images/cgtm30a/cgtm30a.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. ONE final transparent 4:3 waist-up CLANNAD sprite CGTM30A,1448x1086. IMAGE1 current SAME-BATCH master/edit target for identity, hair, long hairstyle, uniform, pose, canvas placement, anatomy and gentle neutral lighting. IMAGE2 ORIGINAL is exact variant reference for eye/brow/mouth/blush only. Change only: SIDE spring Tomoyo: blue eyes OPEN, mouth tiny rounded OPEN speaking shape and uncertain lifted eyebrows, preserve left-facing head and shoulder angle as original30A. Keep recognisable Tomoyo blue eyes, very long silver-gray hair and black headband. Clean confident contours and soft cel shade, broad/medium overlapping hair locks and selected fine strands, restrained varied silver sheen, no dense white hatching/oily ribbons or blurry mass. Matte cream sailor blouse white/burgundy double-trim collar, navy highneck, blue/gold crest unchanged. True transparent alpha, no background/checkerboard/text, no hands/props added, keep all hair inside canvas.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/CGTM31A.png",
+          "sha256": "45e85e327a1dd6a3d015d41ab4f4edd984411eb547fb92a9593706a81a1192b7",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/cgtm30a/cgtm30a.png",
+          "sha256": "68ff3d0ed7ddc830e15316a3c53a3718b50408d4694eed5672cf69ace53745ce",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e9678c49-f76c-40d7-bf5c-ace1e5a458ae.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "ddca2bd65d13a3390d98da0a3dec0fad8b19125c027267ab74d97bff752eca18",
+      "opaque_bounds": [
+        304,
+        17,
+        1189,
+        1086
+      ],
+      "source_opaque_bounds": [
+        282,
+        83,
+        1024,
+        960
+      ],
+      "screen_top": 62.25,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGTM31A",
+      "output": "assets/art/may14/CGTM31A.png",
+      "reference": "reference/original/images/cgtm31a/cgtm31a.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. Asset: ONE transparent CLANNAD visual-novel character sprite, 4:3 canvas1448x1086, waist-up filling the canvas vertically with complete hair and small top margin, no feet. Input1 ORIGINAL is identity, exact pose/eye-mouth expression/costume reference only. True transparent background and clean anti-aliased alpha, no checkerboard, shadows outside silhouette, text or UI. Clean confident thick-to-thin anime contours, controlled refined interior lines, coherent soft cel shading. Hair: broad/medium overlapping locks, selected tapered strand accents, varied gentle low-contrast sheen; no dense parallel white line hatching, oily metallic ribbons, plastic sheet shapes or blurry featureless masses. Matte soft fabric, sensible seams/collar thickness and restrained folds. Gentle broadly neutral illumination for indoor/daylight/winter reuse, no baked gold rim or strong windowbeam. Keep original character age, face, proportion, head tilt, gaze, hands and exact expression; do not enlarge eyes or convert to generic smile. PERSON Tomoyo in later SPRING schooluniform with long silver-gray hair, black headband, blue eyes OPEN, three-quarter LEFT body and head tilted down slightly, tiny CLOSED neutral reserved mouth/blush, arms down. Cream sailor blouse white/burgundy double trim, navy highneck and blue/gold crest. Preserve side pose and gaze separately from front portrait. No coat or glasses.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgtm31a/cgtm31a.png",
+          "sha256": "8b28643b75de153143b9fa703d08bffbb0e97a251f32cab50573b1fbbe515ff4",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-69c70599-1688-48d6-833d-381036cb801d.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "45e85e327a1dd6a3d015d41ab4f4edd984411eb547fb92a9593706a81a1192b7",
+      "opaque_bounds": [
+        307,
+        21,
+        1187,
+        1086
+      ],
+      "source_opaque_bounds": [
+        282,
+        83,
+        1024,
+        960
+      ],
+      "screen_top": 62.25,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGTM33A",
+      "output": "assets/art/may14/CGTM33A.png",
+      "reference": "reference/original/images/cgtm33a/cgtm33a.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. ONE final transparent 4:3 waist-up CLANNAD sprite CGTM33A,1448x1086. IMAGE1 current SAME-BATCH master/edit target for identity, hair, long hairstyle, uniform, pose, canvas placement, anatomy and gentle neutral lighting. IMAGE2 ORIGINAL is exact variant reference for eye/brow/mouth/blush only. Change only: SIDE spring Tomoyo: blue eyes OPEN with worried brow relation, lips very slightly PARTED and faint blush, exact original33A troubled expression, preserve left-facing head/shoulders. Keep recognisable Tomoyo blue eyes, very long silver-gray hair and black headband. Clean confident contours and soft cel shade, broad/medium overlapping hair locks and selected fine strands, restrained varied silver sheen, no dense white hatching/oily ribbons or blurry mass. Matte cream sailor blouse white/burgundy double-trim collar, navy highneck, blue/gold crest unchanged. True transparent alpha, no background/checkerboard/text, no hands/props added, keep all hair inside canvas.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/CGTM31A.png",
+          "sha256": "45e85e327a1dd6a3d015d41ab4f4edd984411eb547fb92a9593706a81a1192b7",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/cgtm33a/cgtm33a.png",
+          "sha256": "da322d663fc1739f869fcf6ded6c4d6d9231207a38e0738436d07acafd2b5619",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-04ba1e84-e635-446f-924b-c13e3fd10dbc.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "1a65400676b5f6fd09e0843dfebca977cbbfe1305ada61d29f7e17fe32759c06",
+      "opaque_bounds": [
+        306,
+        18,
+        1192,
+        1086
+      ],
+      "source_opaque_bounds": [
+        282,
+        83,
+        1024,
+        960
+      ],
+      "screen_top": 62.25,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "FGNG08",
+      "output": "assets/art/may14/FGNG08.png",
+      "reference": "reference/original/images/FGNG08/FGNG08.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One final CLANNAD remake full CG widescreen16:9 1536x864. Input1 is original-game composition, identity and exact expression/costume reference. Redraw with clean confident thick-to-thin anime contours, refined restrained details and soft coherent cel shading. Layered broad/medium hair locks with varied soft highlights and selected tapered strand detail; no dense parallel white stripes, oily metallic ribbons, plastic hair or blurry masses. Matte fabrics, coherent anatomy and fingers. No UI, captions or watermark. PEOPLE: Nagisa at right/centre with auburn shoulderlength hair, two curved antenna strands, red side hairclips; eyes COMPLETELY CLOSED and OPEN delighted smile, sailor cream blouse/white burgundy collar/navy highneck. Tomoya at left seen in profile, short blue-violet hair, eyes CLOSED and CLOSED gentle smile, cream schoolblazer, red tie and light striped collared shirt. Walking uphill together, close waistup composition and slight original tilt, hands/forearms only as visible in original. BACKGROUND: white and pastel pale pink airy pencil-like cherry blossom memory, faint branch at upperright. Soft white vignette fading edges, retain dreamlike coloured-pencil effect but draw recognizable clean faces and restrained hair.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/FGNG08/FGNG08.png",
+          "sha256": "eb18849bdfa5ec861483ce386672281280d884c7145c428185ccb04fab1377e9",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-94196bd8-7068-4187-9c94-5596cea31309.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "5878cf434ada7fc0d734010e912575a4a5f041c5a468605632db53c77f61317a"
+    },
+    {
+      "resource": "FGTM06A",
+      "output": "assets/art/may14/FGTM06A.png",
+      "reference": "reference/original/images/FGTM06A/FGTM06A.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One final CLANNAD remake full CG widescreen16:9 1536x864. Input1 is original-game composition, identity and exact expression/costume reference. Redraw with clean confident thick-to-thin anime contours, refined restrained details and soft coherent cel shading. Layered broad/medium hair locks with varied soft highlights and selected tapered strand detail; no dense parallel white stripes, oily metallic ribbons, plastic hair or blurry masses. Matte fabrics, coherent anatomy and fingers. No UI, captions or watermark. PERSON: Sakagami Tomoyo, very long silver-gray straight hair with black headband and side bangs, blue eyes OPEN, tiny CLOSED gentle smile and faint blush. Facing forward mid-thigh portrait, hands in coat pockets. Dark charcoal/navy white/red fine tartan duffel coat with gray soft fur trim around collar/front/hem, three dark brown toggles, darkblue highneck underneath. Preserve original proportions, no schooluniform. BACKGROUND: avenue of bare cherry trees in winter, trunks either side, soft falling snow, white snow on branches and ground, pale cold daylight and airy depth. Full integrated scene, not transparent sprite.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/FGTM06A/FGTM06A.png",
+          "sha256": "608f1b9ec1943d92ed1c731bbf29f7f11bbbe84e1fb5005dcf26670ec9d0d3eb",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2d626ac7-0122-4401-bc19-6703ad8fbf50.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "49462b9efd6d808eb7000d1046ede5ca27b761e97b21276619cc3873004ea281"
+    },
+    {
+      "resource": "FGTM06B",
+      "output": "assets/art/may14/FGTM06B.png",
+      "reference": "reference/original/images/FGTM06B/FGTM06B.png",
+      "alpha": false,
+      "prompt": "Use case: identity-preserve. One full widescreen16:9 final CLANNAD CG PNG FGTM06B. IMAGE1 is current SAME-BATCH master/edit target; keep exact identity, camera/framing, spatial proportions, background, clothes, layered hair rendering and natural light. IMAGE2 original-game reference identifies this variant only. Change only: Tomoyo: blue eyes partly CLOSED with lowered heavy eyelids and worried brows, small CLOSED tense mouth, blush; original sad/hesitant expression. Keep both hands in coat pockets. Hair with clear overlapping broad/medium locks and selected fine strands, restrained varied sheen; no oily white hatch, plastic texture, anatomy distortions. Matte soft cloth and coherent fingers. No UI, captions, watermark or new characters.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/FGTM06A.png",
+          "sha256": "49462b9efd6d808eb7000d1046ede5ca27b761e97b21276619cc3873004ea281",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/FGTM06B/FGTM06B.png",
+          "sha256": "19e7044859d9ff7675a19057166ed7fdac1126fe06d3511dfd477a4d84214f53",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ea1d5e8e-cb05-49ea-8303-dba6cb41e90e.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "e3d5feac4415a6dcee2f1a170a6959b34501f3e21eea8909f641ea00ca6ec709"
+    },
+    {
+      "resource": "FGTM06C",
+      "output": "assets/art/may14/FGTM06C.png",
+      "reference": "reference/original/images/FGTM06C/FGTM06C.png",
+      "alpha": false,
+      "prompt": "Use case: identity-preserve. One full widescreen16:9 final CLANNAD CG PNG FGTM06C. IMAGE1 is current SAME-BATCH master/edit target; keep exact identity, camera/framing, spatial proportions, background, clothes, layered hair rendering and natural light. IMAGE2 original-game reference identifies this variant only. Change only: Tomoyo: blue eyes fully OPEN and rounded, raised uncertain brows, small rounded PARTED OPEN mouth. Original surprised speaking expression; no tears. Hair with clear overlapping broad/medium locks and selected fine strands, restrained varied sheen; no oily white hatch, plastic texture, anatomy distortions. Matte soft cloth and coherent fingers. No UI, captions, watermark or new characters.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/FGTM06A.png",
+          "sha256": "49462b9efd6d808eb7000d1046ede5ca27b761e97b21276619cc3873004ea281",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/FGTM06C/FGTM06C.png",
+          "sha256": "bcb262dddede319d7a72c96993478b69337af12fd67eeb7050947a80deada53c",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-4d60a26e-7b88-4d73-9c0f-a9a0946b4700.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "8236e1e5c9d534ccb0575ab75e6045f9e3b21c9e4bca6f2621eda9c054557213"
+    },
+    {
+      "resource": "FGTM06D",
+      "output": "assets/art/may14/FGTM06D.png",
+      "reference": "reference/original/images/FGTM06D/FGTM06D.png",
+      "alpha": false,
+      "prompt": "Use case: identity-preserve. One full widescreen16:9 final CLANNAD CG PNG FGTM06D. IMAGE1 is current SAME-BATCH master/edit target; keep exact identity, camera/framing, spatial proportions, background, clothes, layered hair rendering and natural light. IMAGE2 original-game reference identifies this variant only. Change only: Tomoyo: blue eyes OPEN with bright tears pooling along lower lids, eyebrows tender and sorrowful, tiny CLOSED relieved smile, rosy cheeks. Original tearful expression, do not close eyes. Hair with clear overlapping broad/medium locks and selected fine strands, restrained varied sheen; no oily white hatch, plastic texture, anatomy distortions. Matte soft cloth and coherent fingers. No UI, captions, watermark or new characters.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/FGTM06A.png",
+          "sha256": "49462b9efd6d808eb7000d1046ede5ca27b761e97b21276619cc3873004ea281",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/FGTM06D/FGTM06D.png",
+          "sha256": "6ed08be6fe30f52828c2115b8b83fd98a6d75c32af016260712161dc2b2e7a77",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ca030a38-b8c3-4552-99a4-c41f91619461.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "d896e061d67671cfdc69166a912c16eb35c26a5582d131f4a5c180bd21e57c89"
+    },
+    {
+      "resource": "FGTM07A",
+      "output": "assets/art/may14/FGTM07A.png",
+      "reference": "reference/original/images/FGTM07A/FGTM07A.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One final CLANNAD remake full CG widescreen16:9 1536x864. Input1 is original-game composition, identity and exact expression/costume reference. Redraw with clean confident thick-to-thin anime contours, refined restrained details and soft coherent cel shading. Layered broad/medium hair locks with varied soft highlights and selected tapered strand detail; no dense parallel white stripes, oily metallic ribbons, plastic hair or blurry masses. Matte fabrics, coherent anatomy and fingers. No UI, captions or watermark. PEOPLE: Tomoyo in same gray tartan fur-trim duffel coat, black headband, long silver-gray hair, blue eyes OPEN and teary, small PARTED mouth, blush; closeup her face rests against shoulder of embracing Tomoya. Tomoya is adult young man with short dark blue-violet hair, face mostly cropped above top, wears soft light bluegray WORK JACKET with thick darknavy double stripes on upper sleeves/shoulder, no schoolblazer. His visible hand gently wraps her shoulder, five fingers and coherent arm connections. Keep intimate hug/perspective and obstruction. BACKGROUND: luminous snow-white winter tree avenue, drifting snow, soft cold light; not romantic sunset or indoors.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/FGTM07A/FGTM07A.png",
+          "sha256": "0c82c0f90f3330cb8359f950f0d3a7a3b6a689990babc47c090dcaa85d8b47f5",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-664895e4-b5f6-449f-a2f3-cd7f9047e99f.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "a331fb34cf52063c6d523483e1382406efb722a17cba1a1f382ef11ea34ad7c8"
+    },
+    {
+      "resource": "FGTM07B",
+      "output": "assets/art/may14/FGTM07B.png",
+      "reference": "reference/original/images/FGTM07B/FGTM07B.png",
+      "alpha": false,
+      "prompt": "Use case: identity-preserve. One full widescreen16:9 final CLANNAD CG PNG FGTM07B. IMAGE1 is current SAME-BATCH master/edit target; keep exact identity, camera/framing, spatial proportions, background, clothes, layered hair rendering and natural light. IMAGE2 original-game reference identifies this variant only. Change only: Tomoyo hugging Tomoya: both eyes fully CLOSED in upward curves, tears at outer edges, mouth OPEN in a joyful/relieved smile, retain blush. Tomoya face stays cropped, preserve hand wrap and all clothes/arms. Hair with clear overlapping broad/medium locks and selected fine strands, restrained varied sheen; no oily white hatch, plastic texture, anatomy distortions. Matte soft cloth and coherent fingers. No UI, captions, watermark or new characters.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/FGTM07A.png",
+          "sha256": "a331fb34cf52063c6d523483e1382406efb722a17cba1a1f382ef11ea34ad7c8",
+          "role": "same-batch master for pose, costume and scene continuity"
+        },
+        {
+          "path": "reference/original/images/FGTM07B/FGTM07B.png",
+          "sha256": "441e599dc5e15514ac95078e54141856fe915dbda2a3bd4a3abca2ff8732a57b",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e9f7fe78-d317-4090-8a0b-42bb43233c82.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "58eec4a0a198251aa84b2afefe83f656944753489b164fd8e2c7061c69ac516a"
+    },
+    {
+      "resource": "FGTM08",
+      "output": "assets/art/may14/FGTM08.png",
+      "reference": "reference/original/images/FGTM08/FGTM08.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One final CLANNAD remake full CG widescreen16:9 1536x864. Input1 is original-game composition, identity and exact expression/costume reference. Redraw with clean confident thick-to-thin anime contours, refined restrained details and soft coherent cel shading. Layered broad/medium hair locks with varied soft highlights and selected tapered strand detail; no dense parallel white stripes, oily metallic ribbons, plastic hair or blurry masses. Matte fabrics, coherent anatomy and fingers. No UI, captions or watermark. PEOPLE separately: Tomoyo in foreground right, long silver-gray flowing hair/black headband, bluegray eyes OPEN looking toward camera, tiny CLOSED soft smile, cream sailor schooluniform with white burgundy-edged collar, navy highneck and pleated skirt. To LEFT slightly behind stands her younger brother TAKAFUMI (not Tomoya), short dark brown/purple hair, large youthful blue-gray eyes open looking upper-left, tiny closed pleased smile. His cream schoolblazer has green/gold crest, white vertically striped highneck shirt and red tie. Keep sibling age distinction, correct separate shoulders/arms, no embracing or third person. BACKGROUND: dense pink cherry blossom canopy and blue spring sky, falling petals, bright warm gentle daylight. Waist-up original composition widened naturally.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/FGTM08/FGTM08.png",
+          "sha256": "f9d93003d9d245efa0e13b87529a6e1edf3965a13300f9c4062e971510b1b2b7",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d25b27b6-8fc3-46d5-95c2-35c624e75493.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "08a5f3de3545df195328db48de2f72231d431b2a34aed9725167c0d41aff83d9"
+    },
+    {
+      "resource": "SHGET02",
+      "output": "assets/art/may14/SHGET02.png",
+      "reference": "reference/original/images/SHGET02/SHGET02.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. Final CLANNAD remake background, one widescreen16:9 1536x864 PNG. Attached original is spatial composition, object and lighting reference. Refined anime painted environment, clear perspective, clean restrained line detail and coherent natural shading. No people, letters, UI or watermark. First-person view of a single open hand raised from lower centre, palm visible, five anatomically correct fingers and thumb exactly as original reference, dark sleeve seam and a pale LIGHT BLUEGRAY WORK JACKET CUFF at wrist (no schoolcream sleeve or dark casual cuff). Background silver/sage luminous shafts of light descending diagonally from upperleft to lowerright with soft white bokeh. Leave upper centre empty for native blue-white orb, do not draw orb or extra arms.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/SHGET02/SHGET02.png",
+          "sha256": "baad42edd0d1024f1acdadeac8e0bb59a22abfa006022aa891cd009cce6ca5b5",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-33ade707-7279-4a72-b632-aad3dbbaf5b7.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "00e654d1674d0ccd33e2c0912521656e0fe9938b308d2dc0e255c6dc7e0631c5",
+      "runtime_effect": "light_gain"
+    }
+  ],
+  "newly_generated_images": 41,
+  "characters_in_scope": [
+    {
+      "resources": "FGTM06A/B/C/D",
+      "characters": [
+        "Tomoyo"
+      ],
+      "outfit": "tartan fur-trim duffel coat, headband, blue highneck",
+      "variants": "calm open eyes / sad lowered eyelids / surprised speaking / teary open eyes"
+    },
+    {
+      "resources": "FGTM07A/B",
+      "characters": [
+        "Tomoyo",
+        "Tomoya"
+      ],
+      "outfit": "winter coat / work jacket",
+      "variants": "open teary eyes/parted mouth vs closed eyes/open smile"
+    },
+    {
+      "resources": "FGTM08",
+      "characters": [
+        "Tomoyo",
+        "Takafumi"
+      ],
+      "outfit": "school uniforms",
+      "pose": "siblings watching spring cherry trees"
+    },
+    {
+      "resources": "FGNG08",
+      "characters": [
+        "Nagisa",
+        "Tomoya"
+      ],
+      "outfit": "school uniforms",
+      "pose": "walking together, eyes closed and happy mouths"
+    },
+    {
+      "resources": "CGSH15D/16D/18D/23D",
+      "character": "Sunohara winter appearance",
+      "form": "transparent sprites",
+      "identity": "dark blueblack asymmetric hair, blue eyes and masculine face",
+      "outfit": "navy double-breasted peacoat with burgundy patterned neck shirt",
+      "variants": "open/closed eyes, closed/open speech mouth, comedic square pupils and gritted teeth"
+    },
+    {
+      "resources": "CGTM13A/16A/17A/18A/19A/22A/24A/30A/31A/33A",
+      "character": "Tomoyo later spring hair",
+      "form": "transparent sprites",
+      "outfit": "school uniform, long gray hair and black headband",
+      "variants": "front/side poses and individual eye/mouth/blush changes"
+    },
+    {
+      "resources": "CGNG10B/23B/23BZ/25B,CGNG16E/17E/33E/35E",
+      "character": "Nagisa",
+      "form": "transparent sprites",
+      "outfit": "mint blouse or yellow/cream floral pajamas by original",
+      "variants": "front/side, hands down/clasped, open/closed eyes, tears, speaking mouths"
+    }
+  ],
+  "native_verification": "assets/art/may14-verification.json"
+}

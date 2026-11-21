@@ -179,6 +179,14 @@ def build_timeline(story, score, metadata, message_links):
         target=menus_by_id[row['next_menu_id']]
         script=source['source']['file'].removesuffix('.ss')
         links.add((choice_id(source),choice_id(target),option_id(script,row['option_id'])))
+    # The school-route carry-data confirmation ends on either answer, with
+    # no following dialogue. Represent those terminal outcomes explicitly;
+    # do not invent a message edge back into the last narrative line.
+    for ident,menu in menus_by_id.items():
+        if menu.get('system_dialog'):
+            node=nodes[ident];node['system_dialog']=True
+            node['title']='保存学园篇继承数据'
+            node['terminal_options']=[o['id'] for o in node['options']]
     timeline = dict(schema_version=2, story_id=story['id'], entry_node=entry_nodes[story['start']],
         inputs={role: digest(data) for role, data in [('story', story), ('score', score), ('scenes', metadata)]},
         nodes=list(nodes.values()), links=[dict(source=a, target=b, **({'option_id': o} if o else {}))
@@ -221,7 +229,13 @@ def validate_timeline(timeline, story, score, metadata):
             reached_options.add(option)
         else:
             assert option is None
-    assert reached_options == {o['id'] for n in nodes.values() for o in n.get('options', [])}
+    terminal_options=set()
+    for node in nodes.values():
+        if node.get('terminal_options'):
+            assert menus[node['id']].get('system_dialog') and node.get('system_dialog')
+            assert set(node['terminal_options'])=={o['id'] for o in node['options']}
+            terminal_options.update(node['terminal_options'])
+    assert reached_options | terminal_options == {o['id'] for n in nodes.values() for o in n.get('options', [])}
     reached, work = set(), [timeline['entry_node']]
     while work:
         node = work.pop()

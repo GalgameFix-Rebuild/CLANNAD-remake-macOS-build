@@ -1,0 +1,446 @@
+{
+  "date": "2026-11-21",
+  "chapter": "第三十一章 · 5月14日",
+  "status": "completed",
+  "user_art_acceptance": "pending",
+  "fingerprint": "a697548f02439899",
+  "verification_scope": "Only May14 original scripts/ending sequences, new media and affected save/date/navigation interfaces. Existing true boundary witnesses reused; no old display or media sweep.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_date": "0513",
+    "previous_git_commit": "1854197e917732223c15c82ef4eca5baf6ad02cb",
+    "previous_fingerprint": "faf45efb71c582c7",
+    "previous_events": 150580,
+    "previous_messages": 75321,
+    "previous_score": "assets/direction/opening-may13-complete-v5.json",
+    "previous_story": "assets/story/opening-may13-complete-v5.json",
+    "dates": [
+      "0514"
+    ],
+    "source_files": [
+      "seen1514.ss",
+      "seen2514.ss",
+      "seen6514.ss",
+      "seen3514.ss:1-557"
+    ],
+    "previous_art_count": 1070,
+    "previous_art_canonical_sha256": "8ac41540f51cf4d2ae6f7d848922e461afad548b170e756a92cc657df378b2d5",
+    "previous_scene_anchors": 1947,
+    "previous_scene_anchors_canonical_sha256": "ac5cc0ef131aae20310cb32b0048b6daabc6dbf847c441d8f9371c8bac95851d",
+    "scope_notes": [
+      "Three full scripts including original Tomoyo winter/spring ending and Nagisa school ending; Ryou shared seen3514 bounded to lines1-557 before May15.",
+      "Nagisa conditional play-data save is adapted as a native resumable yes/no system menu;14 original carry assignments are preserved in ending autosave. Original platform unlock integrations remain deferred.",
+      "Only incremental content/media and directly affected save/navigation interfaces."
+    ]
+  },
+  "totals": {
+    "messages": 77225,
+    "events": 154032,
+    "original_voices": 32674,
+    "art": 1111,
+    "checkpoints": 3697,
+    "timeline_anchors": 1987,
+    "timeline_kinds": {
+      "scene": 3157,
+      "choice": 277
+    },
+    "timeline_links": 4311,
+    "choice_options": 614,
+    "chapter_resources": 151
+  },
+  "incremental": {
+    "messages": 1904,
+    "events": 3452,
+    "new_voices": 748,
+    "new_music": 2,
+    "new_sound_effects": 0,
+    "new_pngs": 41,
+    "new_backgrounds": 10,
+    "new_event_cgs": 8,
+    "new_sprites": 22,
+    "new_light_gain_backgrounds": 1,
+    "new_timeline_anchors": 40,
+    "new_day_checkpoints": 41,
+    "new_art_checkpoints": 40,
+    "new_system_dialogs": 1,
+    "new_system_options": 2
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/may14/python-tests.log",
+      "artifacts/may14/rust-tests.log"
+    ],
+    "timeline": "artifacts/may14/timeline-check.log",
+    "audio": "artifacts/may14/new-audio-verification.json",
+    "comparison": "artifacts/may14/review-browser/results.json"
+  },
+  "native": {
+    "native-day-final": {
+      "count": 41,
+      "record": "artifacts/may14/native-day-final/checkpoints.json"
+    },
+    "native-art-final": {
+      "count": 40,
+      "record": "artifacts/may14/native-art-final/checkpoints.json"
+    },
+    "native-saves-final": {
+      "count": 6,
+      "record": "artifacts/may14/native-saves-final/checkpoints.json"
+    },
+    "native-endings-final": {
+      "count": 4,
+      "record": "artifacts/may14/native-endings-final/checkpoints.json"
+    }
+  },
+  "native_total": 91,
+  "manual_native_review": {
+    "status": "passed",
+    "evidence": [
+      "artifacts/may14/native-review/native-day-final-2.jpg",
+      "artifacts/may14/native-review/native-saves-final-0.jpg",
+      "artifacts/may14/native-review/native-day-final-0.jpg",
+      "artifacts/may14/native-review/native-art-final-1.jpg",
+      "artifacts/may14/native-review/native-art-final-0.jpg",
+      "artifacts/may14/native-review/native-day-final-1.jpg",
+      "artifacts/may14/native-review/native-endings-final-0.jpg"
+    ],
+    "notes": [
+      "All41 new PNGs and their original references inspected;22 late-costume sprites extracted only by exact resource IDs.",
+      "Source conditional parallel call now shows exactly Nagisa+Tomoya or Furukawa+Tomoya with original @RET; both native entries inspected.",
+      "Native41 day entries,40 message art entries,6 boundary saves and4 ending fixtures passed, including yes/no carry answers and work-clothes hand.",
+      "Each new full CG reviewed separately for both named people, background and hand/eye/mouth variants. Reused neutral sprites checked only in representative new light combinations."
+    ]
+  },
+  "raw_art_review": [
+    {
+      "resource": "BG003Y",
+      "sha256": "ef25f11324eed6b1579ea8a25f81fc979d6ecfb9724f509424cf9b04ac692f8b",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "BG046T",
+      "sha256": "d1247c99e6cc5a790f8990cf48a2a4f9d47c6a0304850a804d49ef550c22ba34",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "BG087",
+      "sha256": "e99acb3beaa1422112cd56c9f86d603bb775d7e586a30addc070c1891894c695",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "BG180",
+      "sha256": "e45723c0889f9580b73d7b9921ec96314fddc20d72ad39b7dbed42dfee3870fe",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "BG203",
+      "sha256": "b8c848a6bc33fb2f8a12a1636097146da1a32a1dec612597683b017b6082de90",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "BG203A",
+      "sha256": "375e9ccb8f000801c715249d09a0852c1bbfb13c7ee5c2c2b9839ffe0a80f8c2",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "BG212",
+      "sha256": "9d9e146cfe1e916c7755f905fba5cf890e776fcb63e652681d9a0fd2cfa36754",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "BG215",
+      "sha256": "e5166530902a3d9c79454d31c71ef340958920991166bd4de775c15838f2f41a",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "BG280",
+      "sha256": "74153fdc37a8443a43ee6000498e2455e168e4db4907cb5d14df5f135be42c71",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "BG282",
+      "sha256": "ca1240707c5ac61a016f8090d2a2534ad61c5cf51c0e1515b2e4740b17ad532b",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGNG10B",
+      "sha256": "e7aaabd4ac4ff718f871f9213768986c74b15b7a98a1a79d4ad51046180fe72f",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGNG16E",
+      "sha256": "a8324af49686978291298f6b21b11594e177d06d0b03c658487169faa329b033",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGNG17E",
+      "sha256": "cbebf5ed5c16f1bb21a1d44a7ba45a56581a0b2c0e2f6d6c416ac5cf8bb65345",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGNG23B",
+      "sha256": "1e81d837a56911f17ce2fe3d6a6eb8f656b0fb9972d807588d23f312b8d56560",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGNG23BZ",
+      "sha256": "ef24939f354d1e44fb6e653cba64f0e4e5ec9dea30fbfbc96f4be391fc47e43f",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGNG25B",
+      "sha256": "933c69d323299aeae1bb0f32f32cef2c1afe9bd648c1698aee1b0ffcf12184c1",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGNG33E",
+      "sha256": "9d53fb83b94448a78a1ba41c7718f5a1c8155cb0ce8700f8d13852139e4b915f",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGNG35E",
+      "sha256": "1a69afb0db41a9718a7d944e4a1bb24cd70e8ffba9414dd5a869bdd0c66d19d8",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGSH15D",
+      "sha256": "dbb46749768d9203c4fd60cd16227469843af75ef2ffa5a45572001119898801",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGSH16D",
+      "sha256": "70318d961a09dda97b52008c2186574359af9432748c95de5252e1139343debf",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGSH18D",
+      "sha256": "33c3e0bde45d97df8172b56eb63f4f91e9f13a5c453a7eff550833fa24a4bee7",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGSH23D",
+      "sha256": "b5ab839cbe9677e61e770ce9053a69227e4275070c58d4af85a54b4d4bc89e8d",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGTM13A",
+      "sha256": "6a10ac6954670b3523ba5b503415d8a72c9fe66d898c61fd2b139f83c3522b07",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGTM16A",
+      "sha256": "ab8f525c1bbdda76bfb5eee9e5a0b373c44dbfd84faeb2c29e40c5df170407e3",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGTM17A",
+      "sha256": "4a078bb1f0e0d92862d87dc1b118d6fbe99fba297653bb4d768ed863c2319936",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGTM18A",
+      "sha256": "36a4a2a12a7d9faffa03eca1262129c1229dfebb945434c340de48da18822b80",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGTM19A",
+      "sha256": "6f6fe923a9e6d5c1277557247b331e0f859efe95a773eedd84f77966aea27a8d",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGTM22A",
+      "sha256": "b4fc0b24788e2843c6018a2e0b2f4daf0efd206069d0f3e6641a32c2b2be95e2",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGTM24A",
+      "sha256": "bfd078a97089012db89c3acc8afc0f40a2f886985c0aae3287c95019e4f7749d",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGTM30A",
+      "sha256": "ddca2bd65d13a3390d98da0a3dec0fad8b19125c027267ab74d97bff752eca18",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGTM31A",
+      "sha256": "45e85e327a1dd6a3d015d41ab4f4edd984411eb547fb92a9593706a81a1192b7",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGTM33A",
+      "sha256": "1a65400676b5f6fd09e0843dfebca977cbbfe1305ada61d29f7e17fe32759c06",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGNG08",
+      "sha256": "5878cf434ada7fc0d734010e912575a4a5f041c5a468605632db53c77f61317a",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGTM06A",
+      "sha256": "49462b9efd6d808eb7000d1046ede5ca27b761e97b21276619cc3873004ea281",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGTM06B",
+      "sha256": "e3d5feac4415a6dcee2f1a170a6959b34501f3e21eea8909f641ea00ca6ec709",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGTM06C",
+      "sha256": "8236e1e5c9d534ccb0575ab75e6045f9e3b21c9e4bca6f2621eda9c054557213",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGTM06D",
+      "sha256": "d896e061d67671cfdc69166a912c16eb35c26a5582d131f4a5c180bd21e57c89",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGTM07A",
+      "sha256": "a331fb34cf52063c6d523483e1382406efb722a17cba1a1f382ef11ea34ad7c8",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGTM07B",
+      "sha256": "58eec4a0a198251aa84b2afefe83f656944753489b164fd8e2c7061c69ac516a",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGTM08",
+      "sha256": "08a5f3de3545df195328db48de2f72231d431b2a34aed9725167c0d41aff83d9",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "SHGET02",
+      "sha256": "00e654d1674d0ccd33e2c0912521656e0fe9938b308d2dc0e255c6dc7e0631c5",
+      "original_variant_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    }
+  ],
+  "art_provenance": "assets/art/may14/provenance.json",
+  "reuse": "assets/art/may14-reuse.json",
+  "direction": {
+    "boundaries": "seen3514 only1-557; explicit next cursor seen3514:0515. Fuko continues to1515, Tomoyo and Nagisa end naturally, Kotomi ending retained.",
+    "parallel": "Original conditional par0 serials04096240/04096260 each combine only with shared par1 serial04096270; two primary message IDs, two participants, original message input gate.",
+    "endings": "Both route credit intros and work-clothes SHGET02 checked. Nagisa conditional carry confirmation preserves14 original assignments; accepted/declined outcomes survive snapshot and native ending autosave.",
+    "system_menu": "Native adapted system labels use reserved99005141/99005142 IDs, separate Japanese labels; timeline explicitly marks two terminal outcomes.",
+    "exploration": {
+      "method": "Verified exact prior boundary seeds plus a real Apr25 alternative choice-prefix witness, and legal global profile variants. No injected historical story flag.",
+      "explored_states": 216,
+      "executed_events": 62356,
+      "completed": 6,
+      "maximum_choices": 65
+    }
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "094ced9769a94339c161e5c48c572832402f872a43dff86171e3004d9239e6eb",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "mtime_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "storage": {
+    "new_canonical_pngs": 41,
+    "page_png_copies": 0,
+    "raw_generated_bytes_preserved": true,
+    "generated_locations": "Symlinks to canonical project PNGs",
+    "unrelated_changes": "Concurrent settings/fonts/bindings/render/audio and older art edits stay outside this chapter commit; committed old art metadata is retained. Working reused images can include concurrent replacements."
+  },
+  "limitations": [
+    "User art acceptance pending.",
+    "Platform unlock integration and After Story entry remain future scope; carry values are saved in native ending progress.",
+    "Windows/macOS native runtime checks deferred."
+  ]
+}

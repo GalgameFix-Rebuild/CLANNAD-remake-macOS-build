@@ -123,3 +123,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - [5月12日验证记录](may12-verification.json)：第二十九章、25张新增原始PNG（4背景、8琴美完整CG、13透明差分）、312段原配音、两首新配乐、加算白幕及跨章存档接口的增量检查。提示词／输入哈希见 [may12/provenance.json](may12/provenance.json)，当日65项资源复用见 [may12-reuse.json](may12-reuse.json)。
 
 - [5月13日增量验证](may13-verification.json)：第三十章，22张新图、580段原配音、旅行箱书信、琴美夏日尾声及旧存档续接。提示词见 [may13/provenance.json](may13/provenance.json)，复用见 [may13-reuse.json](may13-reuse.json)。
+
+- [5月14日增量验证](may14-verification.json)：第三十一章、41张新图、748段原配音、智代／渚结尾及跨章续接。提示词见 [may14/provenance.json](may14/provenance.json)，章节复用见 [may14-reuse.json](may14-reuse.json)。

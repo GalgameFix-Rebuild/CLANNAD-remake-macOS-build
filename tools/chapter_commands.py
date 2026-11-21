@@ -53,6 +53,14 @@ def command(c,scene,line,text):
         emit('wait',duration_ms=int(m[1]),interruptible=True)
     elif text in ['@WAIP_ANM_SO_SET(@ON)','@WAIP_ANM_SO_RESET']:
         metadata('Original per-transition animation preference override; native authored transitions are always timed and resumable.')
+    elif m:=re.fullmatch(r'@プレイデータ＿セーブ\((@\w+)\)',text):
+        # Reserved IDs identify adapted system labels, not original story option rows.
+        emit('choice',variable='@プレイデータ＿選択',system_dialog=True,options=[dict(text='保存学园篇数据，保留至 After Story',text_id=99005141,japanese_text='学園編のプレイデータを保存する'),dict(text='不保存本次学园篇数据',text_id=99005142,japanese_text='今回のプレイデータを保存しない')],macro_source=dict(file='_CL_forCLANNAD.inc',line=1170))
+        branch=emit('branch',left=dict(variable='@プレイデータ＿選択'),op='==',right=dict(literal=0),false_target=0)
+        emit('assign',variable=m[1],value=dict(literal=1));skip=emit('goto',target=0)
+        branch['false_target']=len(c.steps);emit('assign',variable=m[1],value=dict(literal=0));skip['target']=len(c.steps)
+    elif text=='@プレイデータ＿保存しました':
+        metadata('Original save-result acknowledgement; carry flags are preserved by the native ending autosave, without the original engine dialog.')
     elif text=='@KOTOMI_EPILOGUE':
         emit('graphic_caption',index=0,resource='KOTOMI_CARD',x=1000,y=650,duration_ms=1000,replace=True,macro_source=dict(file='_CL_forCLANNAD.inc',line=1222))
     elif text=='@ファイナルヒトデ使い・風子':
