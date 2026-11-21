@@ -156,6 +156,10 @@ def build_chapters(game, result, prepare_image):
         chapter_assets[ident] = dict(id=ident, resource=resource, label=label, kind=kind, versions=[
                 dict(id='original', name='原始素材', number=0, images={ident: original}),
                 dict(id='current', name='项目现用', number=1, images={ident: current})])
+    # A narration-only authored section has no image assets. Keep its identity.
+    for key in score.get('chapter_sections', {}):
+        used.setdefault(key, set())
+
     order = {'cg': 0, 'background': 1, 'sprite': 2, 'calendar': 3}
     chapters = []
     for day in sorted(used, key=lambda value: '' if value == 'prologue' else value):

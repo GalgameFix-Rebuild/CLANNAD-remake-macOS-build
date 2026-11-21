@@ -39004,6 +39004,12 @@ window.ART_REVIEW_DATA = {
         "CGNG32",
         "SCLBP00"
       ]
+    },
+    {
+      "id": "chapter-after-08",
+      "date": "after-08",
+      "name": "After Story · 4月13日",
+      "resources": []
     }
   ],
   "chapterAssets": {
@@ -99514,5 +99520,5 @@ window.ART_REVIEW_DATA = {
       ]
     }
   },
-  "defaultChapter": "chapter-after-07"
+  "defaultChapter": "chapter-after-08"
 };

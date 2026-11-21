@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "850d4f2518699315f535fe43397794812d32a6a0a587284b23e5f92d085101be",
-    "score": "49f38470294956cf0d4d80854aa986114f9506b0d0f5c92e4d5c8e07b3bdad87",
-    "scenes": "3ad1e7073853301f35f0198c20b7ed04bb43b7cdfd45a444efdbb8811b356a7a"
+    "story": "2dc3e2d759e9e0391a5566176337efe48afc7f263195eea691d2cbfb5f2da54d",
+    "score": "d64fd6967622f1b69cfae9639643df333c51c1a9b37501ba3db3c11b5ba51bbc",
+    "scenes": "ee94ec45b23eefae2442c8a67bf15be66b58f6e7ce11a41c1f2eca42bc098f8a"
   },
   "nodes": [
     {
@@ -38979,6 +38979,18 @@
       ]
     },
     {
+      "id": "scene.after08.after-story.19004320",
+      "kind": "scene",
+      "title": "周二也无人入部",
+      "date": "after-08",
+      "section_id": "scene.after08.after-story.19004320",
+      "entry_message": "after-story.19004320",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -47823,6 +47835,10 @@
     {
       "source": "scene.after07.after-story.19004270",
       "target": "scene.after07.after-story.19004300"
+    },
+    {
+      "source": "scene.after07.after-story.19004300",
+      "target": "scene.after08.after-story.19004320"
     },
     {
       "source": "scene.apr14.class",

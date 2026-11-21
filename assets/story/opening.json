@@ -1806073,11 +1806073,31 @@
       "background": "KURO",
       "portraits": [],
       "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004320"
+      ],
+      "next": "after-story.19004320"
+    },
+    {
+      "id": "after-story.19004320",
+      "text": "周二也一样。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 1260,
+        "text_id": 19004320
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
       "alternatives": [],
       "next": null
     }
   ],
-  "scope": "Complete school routes; After Story through the complete April12 day, stopping before the original April13 heading. All artwork reused from existing canonical files.",
+  "scope": "Complete school routes; After Story through the original April13 narration, stopping before the April14 date assignments. No calendar, image, voice or date flag invented for this transition.",
   "credit_source": "reference/original/scripts/source/seen9076.ss:18",
   "source_tables": [
     {

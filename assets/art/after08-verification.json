@@ -1,0 +1,144 @@
+{
+  "status": "completed",
+  "chapter_key": "after-08",
+  "title": "After Story · 4月13日",
+  "score_fingerprint": "a5bcbc1dc4e5489b",
+  "user_art_acceptance": "not applicable; no new artwork",
+  "review_scope": "New April13 content and affected previous/older save, calendar, navigation and stage interfaces only; earlier media verification reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "de72046c0ca584fd7cea37baa960ba1ccd55b8ec",
+    "previous_fingerprint": "d8cacb271f696be1",
+    "previous_events": 168550,
+    "previous_messages": 84489,
+    "previous_score": "assets/direction/opening-after07-complete-v5.json",
+    "previous_story": "assets/story/opening-after07-complete-v5.json",
+    "chapter_key": "after-08",
+    "title": "After Story · 4月13日",
+    "source_ranges": {
+      "seen6800.ss": [
+        1258,
+        1261
+      ]
+    },
+    "previous_art_count": 1229,
+    "previous_art_canonical_sha256": "8b1e54c528f33aaba9c86e207d08e2078d0701b0f4a2ce40432bfd73f211ff2e",
+    "previous_scene_anchors": 2277,
+    "previous_scene_anchors_canonical_sha256": "3ad1e7073853301f35f0198c20b7ed04bb43b7cdfd45a444efdbb8811b356a7a",
+    "scope_notes": [
+      "Original April13 SET_TITLE and single narration, ending before April14 assignments.",
+      "No calendar animation or new date flags: retain black scene and existing BGM01.",
+      "No new images, voices, music or effects."
+    ]
+  },
+  "totals": {
+    "messages": 84490,
+    "events": 168554,
+    "original_voices": 36199,
+    "art": 1229,
+    "checkpoints": 4120,
+    "timeline_anchors": 2278,
+    "timeline_kinds": {
+      "scene": 3477,
+      "choice": 280
+    },
+    "timeline_links": 4650
+  },
+  "incremental": {
+    "messages": 1,
+    "events": 4,
+    "new_voices": 0,
+    "new_pngs": 0,
+    "new_backgrounds": 0,
+    "new_calendar_illustrations": 0,
+    "new_sprites": 0,
+    "new_event_cgs": 0,
+    "reused_art": 0,
+    "new_timeline_anchors": 1,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after08/python-tests.log",
+      "artifacts/after08/rust-tests.log"
+    ],
+    "audio": "artifacts/after08/new-audio-verification.json",
+    "comparison": "artifacts/after08/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 1,
+      "record": "artifacts/after08/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 7,
+      "record": "artifacts/after08/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 8,
+  "manual_native_review": {
+    "scope": "Only April13 black narration and its affected previous-save/navigation interfaces",
+    "reviewed": [
+      {
+        "path": "artifacts/after08/native-review/native-navigation-0.jpg",
+        "sha256": "c7b826ffa1992bfd233a50bd825d3a6ec9867fe02cc5f5c91efa872e67c9183b"
+      },
+      {
+        "path": "artifacts/after08/native-review/native-saves-0.jpg",
+        "sha256": "dfc7864fda06b7a7814cdadc11a2149877cd1675f3cc2999449e589fdfb926d6"
+      },
+      {
+        "path": "artifacts/after08/native-saves/resumed-saves/after08-old-finished-opening-rollback.png",
+        "sha256": "57bb8e03762f955780aa01b36ddf64b4a305468ec347179b3c39a666d9657acc"
+      },
+      {
+        "path": "artifacts/after08/review-browser/after08-no-images.png",
+        "sha256": "8be770b5896dbca6cd49dbdead4298e89b2fb79e0595e2d8aac8297c6a447dca"
+      }
+    ],
+    "notes": [
+      "Original black scene and readable single Tuesday narration retained without a date badge or calendar animation.",
+      "All four real inherited profiles end on April13.",
+      "Previous completed-save continuation reaches Tuesday; rollback restores the readable Monday narration.",
+      "The review catalog keeps a zero-image chapter without generating or copying any image.",
+      "Eight native cases passed; earlier media verification reused."
+    ]
+  },
+  "direction": {
+    "calendar": null,
+    "calendar_label": null,
+    "calendar_ui": "not called by original source",
+    "continued_previous_boundary": "after-story.19004300",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 4,
+    "all_previous_school_endings_kept_closed": true,
+    "calendar_save": "No calendar; black narration save/restore and previous completed-save continuation and rollback verified",
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after02-verification.json"
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "20fe2fb72ecf2dcc5a5c7821adcbface56ac35f9ba6557db7b47842b80fd8586",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "modified_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "reuse": "assets/art/after08-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 0,
+    "page_png_copies": 0,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}

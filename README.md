@@ -4,7 +4,7 @@
 
 当前开发主线是 **Linux 原生版**，重点验证 Wayland / X11、原声音频播放、窗口缩放、存档和桌面运行包。Windows 与 macOS 只保留平台适配和打包位置，最后接入。
 
-正式剧情已接入第三十五章（5月18日），并补齐完整性检查发现的美佐枝回忆、胜平与幸村路线缺口。首页‘继续游戏’提供进度恢复、存档浏览和4,119个检查入口。范围与演出适配见 [章节制作说明](docs/chapters-v5.md)。现已接入 After Story 开篇及4月5—12日的原作章节，通关条件满足后从首页独立开始。
+正式剧情已接入第三十五章（5月18日），并补齐完整性检查发现的美佐枝回忆、胜平与幸村路线缺口。首页‘继续游戏’提供进度恢复、存档浏览和4,120个检查入口。范围与演出适配见 [章节制作说明](docs/chapters-v5.md)。现已接入 After Story 开篇及4月5—13日的原作章节，通关条件满足后从首页独立开始。
 
 未来的[玩家剧情时间线](docs/timeline.md)使用精简的 `assets/story/timeline.json` 保存场景、选择和连接，供树状路线导航、分支探索和跳转重玩使用。章节编译时同步更新，玩家访问记录和界面在此基础上接入。
 
@@ -77,7 +77,7 @@ Windows / macOS：`cargo build --release --locked`。
 
 需要准备发行包时，先运行 `bash tools/build.sh build --release --locked`，再运行 `python tools/package.py --profile release`。使用 `python3 tools/verify_chapters.py --release` 可指定发行版进行原生复查。
 
-`.github/workflows/desktop.yml` 默认只编译和测试 Linux。推送和PR使用开发版构建，当前只运行 After Story 4月12日及日期／续接接口的定向 Rust 检查；发行构建、打包和上传归档仅在手动运行时勾选 `build_release` 后执行。预留的 `enable_future_platforms` 手动选项默认关闭，最后进入移植阶段时再开启 Windows 和 macOS。目前仅在本机 Linux 验证；其他平台不能视为已测试。打包工具预留 macOS `.app` 与 Windows `.exe` 的分支。正式对外发行的签名与安装程序需在对应系统上另行准备。
+`.github/workflows/desktop.yml` 默认只编译和测试 Linux。推送和PR使用开发版构建，当前只运行 After Story 4月13日及日期／续接接口的定向 Rust 检查；发行构建、打包和上传归档仅在手动运行时勾选 `build_release` 后执行。预留的 `enable_future_platforms` 手动选项默认关闭，最后进入移植阶段时再开启 Windows 和 macOS。目前仅在本机 Linux 验证；其他平台不能视为已测试。打包工具预留 macOS `.app` 与 Windows `.exe` 的分支。正式对外发行的签名与安装程序需在对应系统上另行准备。
 
 ## 素材制作与来源
 
