@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "2dc3e2d759e9e0391a5566176337efe48afc7f263195eea691d2cbfb5f2da54d",
-    "score": "d64fd6967622f1b69cfae9639643df333c51c1a9b37501ba3db3c11b5ba51bbc",
-    "scenes": "ee94ec45b23eefae2442c8a67bf15be66b58f6e7ce11a41c1f2eca42bc098f8a"
+    "story": "a1fd47a922aa8c12dbf36d99710be357211ef9ad022a22c1cba6d043b68807b6",
+    "score": "1d48ed1d401d40eb857bec6b3558f5e059dd7549d1a4ce7e426aaca67b0fe8fc",
+    "scenes": "17ddfa3457b0d6a5784b911963eacf613925cc1348aeb62a743069dccf55a786"
   },
   "nodes": [
     {
@@ -38991,6 +38991,54 @@
       ]
     },
     {
+      "id": "scene.after09.after-story.19004340",
+      "kind": "scene",
+      "title": "招募截止的周三",
+      "date": "after-09",
+      "section_id": "scene.after09.after-story.19004340",
+      "entry_message": "after-story.19004340",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after09.after-story.19004370",
+      "kind": "scene",
+      "title": "演剧部再次废部",
+      "date": "after-09",
+      "section_id": "scene.after09.after-story.19004370",
+      "entry_message": "after-story.19004370",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after09.after-story.19004520",
+      "kind": "scene",
+      "title": "校庆的回忆与未来",
+      "date": "after-09",
+      "section_id": "scene.after09.after-story.19004520",
+      "entry_message": "after-story.19004520",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after09.after-story.19004580",
+      "kind": "scene",
+      "title": "坚持上学与家人的陪伴",
+      "date": "after-09",
+      "section_id": "scene.after09.after-story.19004580",
+      "entry_message": "after-story.19004580",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -47839,6 +47887,22 @@
     {
       "source": "scene.after07.after-story.19004300",
       "target": "scene.after08.after-story.19004320"
+    },
+    {
+      "source": "scene.after08.after-story.19004320",
+      "target": "scene.after09.after-story.19004340"
+    },
+    {
+      "source": "scene.after09.after-story.19004340",
+      "target": "scene.after09.after-story.19004370"
+    },
+    {
+      "source": "scene.after09.after-story.19004370",
+      "target": "scene.after09.after-story.19004520"
+    },
+    {
+      "source": "scene.after09.after-story.19004520",
+      "target": "scene.after09.after-story.19004580"
     },
     {
       "source": "scene.apr14.class",

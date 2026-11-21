@@ -457,5 +457,29 @@ mod tests {
         assert!(ui.story_progress.flags.is_empty());
         std::fs::remove_dir_all(path).unwrap();
     }
+    #[test]
+    fn after09_deadline_save_and_history_retain_wednesday_without_a_calendar() {
+        let path = std::env::temp_dir().join(format!("clannad-after09-ui-{}", std::process::id()));
+        let mut ui = Ui::new(path.clone()).unwrap();
+        let entries: Vec<serde_json::Value> =
+            serde_json::from_str(include_str!("../../assets/story/checkpoints.json")).unwrap();
+        assert!(entries.iter().any(|e| e["group"] == 37
+            && e["node_id"] == "after-story.19004340" && e.get("calendar").is_none()));
+        ui.perform(Action::Open(View::Continue));
+        ui.perform(Action::ReviewGroup(37));
+        ui.perform(Action::Jump("after-story.19004340".into()));
+        assert_eq!(ui.director.state.date, "After Story · 4月14日");
+        assert!(ui.director.state.calendar.is_none());
+        let saved = ui.director.snapshot();
+        ui.save(1);
+        ui.load(1);
+        assert_eq!(ui.director.snapshot(), saved);
+        ui.perform(Action::Open(View::History));
+        let f = ui.frame();
+        assert!(f.text.iter().any(|t| t.id == "history_date"
+            && t.value.contains("4月14日") && t.value.contains("星期三")));
+        assert!(ui.story_progress.flags.is_empty());
+        std::fs::remove_dir_all(path).unwrap();
+    }
 
 }

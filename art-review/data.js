@@ -39010,6 +39010,19 @@ window.ART_REVIEW_DATA = {
       "date": "after-08",
       "name": "After Story · 4月13日",
       "resources": []
+    },
+    {
+      "id": "chapter-after-09",
+      "date": "after-09",
+      "name": "After Story · 4月14日",
+      "resources": [
+        "BG001Y",
+        "BG004AN1",
+        "CGNG10A",
+        "CGNG18",
+        "CGNG32A",
+        "CGNG34A"
+      ]
     }
   ],
   "chapterAssets": {
@@ -99520,5 +99533,5 @@ window.ART_REVIEW_DATA = {
       ]
     }
   },
-  "defaultChapter": "chapter-after-08"
+  "defaultChapter": "chapter-after-09"
 };

@@ -1,0 +1,153 @@
+{
+  "status": "completed",
+  "chapter_key": "after-09",
+  "title": "After Story · 4月14日",
+  "score_fingerprint": "e6be1b840981d242",
+  "user_art_acceptance": "not applicable; no new artwork",
+  "review_scope": "New April14 content and affected previous/older save, calendar, navigation and stage interfaces only; earlier media verification reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "cb417493c7315a62042debaa652876b51b51f747",
+    "previous_fingerprint": "a5bcbc1dc4e5489b",
+    "previous_events": 168554,
+    "previous_messages": 84490,
+    "previous_score": "assets/direction/opening-after08-complete-v5.json",
+    "previous_story": "assets/story/opening-after08-complete-v5.json",
+    "chapter_key": "after-09",
+    "title": "After Story · 4月14日",
+    "source_ranges": {
+      "seen6800.ss": [
+        1262,
+        1357
+      ]
+    },
+    "previous_art_count": 1229,
+    "previous_art_canonical_sha256": "8b1e54c528f33aaba9c86e207d08e2078d0701b0f4a2ce40432bfd73f211ff2e",
+    "previous_scene_anchors": 2278,
+    "previous_scene_anchors_canonical_sha256": "ee94ec45b23eefae2442c8a67bf15be66b58f6e7ce11a41c1f2eca42bc098f8a",
+    "scope_notes": [
+      "Complete original April14 deadline, bedroom consolation and continued-school/family narration, ending before the undated Nagisa-later section.",
+      "Original April14 date assignments preserved; no calendar invocation added.",
+      "Six canonical image resources reused without copies; 13 new original voices only.",
+      "Four real inherited profiles and adjacent finished-save continuation/rollback remain verified."
+    ]
+  },
+  "totals": {
+    "messages": 84520,
+    "events": 168621,
+    "original_voices": 36212,
+    "art": 1229,
+    "checkpoints": 4124,
+    "timeline_anchors": 2282,
+    "timeline_kinds": {
+      "scene": 3481,
+      "choice": 280
+    },
+    "timeline_links": 4654
+  },
+  "incremental": {
+    "messages": 30,
+    "events": 67,
+    "new_voices": 13,
+    "new_pngs": 0,
+    "new_backgrounds": 0,
+    "new_calendar_illustrations": 0,
+    "new_sprites": 0,
+    "new_event_cgs": 0,
+    "reused_art": 6,
+    "new_timeline_anchors": 4,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after09/python-tests.log",
+      "artifacts/after09/rust-tests.log"
+    ],
+    "audio": "artifacts/after09/new-audio-verification.json",
+    "comparison": "artifacts/after09/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 4,
+      "record": "artifacts/after09/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 9,
+      "record": "artifacts/after09/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 13,
+  "manual_native_review": {
+    "scope": "Only April14 scenes, new original audio and affected previous-save/date/navigation interfaces",
+    "reviewed": [
+      {
+        "path": "artifacts/after09/native-review/native-navigation-0.jpg",
+        "sha256": "edce931a72239b4e268caf4449ee4f7fe71d474509076b022cb35b597ecf8dd2"
+      },
+      {
+        "path": "artifacts/after09/native-review/native-saves-0.jpg",
+        "sha256": "0e52e9ea7b151fb7c7fdf5b24158357def4f5ec566559095c7aeaad7ab351474"
+      },
+      {
+        "path": "artifacts/after09/native-saves/saved-scenes/after-story.19004350.png",
+        "sha256": "0b9f12d14a43a65317f69929dfe8acaff5e11291d576c7f6ef2303ccc7b87534"
+      },
+      {
+        "path": "artifacts/after09/native-saves/resumed-saves/after09-old-finished-opening-rollback.png",
+        "sha256": "96bb029176c1a902452c0b3f323d066290f6bafc3e60bf4cf9e420f45bcb3223"
+      },
+      {
+        "path": "artifacts/after09/review-browser/after09-BG004AN1.png",
+        "sha256": "a103557cc763865dd798d662979620518e33d1deedb539d05bf456097fd07162"
+      },
+      {
+        "path": "artifacts/after09/review-browser/after09-CGNG34A.png",
+        "sha256": "acd13f44e47933212bb221ea2f063e30a6b4becc4e9ba07fa2d677e3044162bb"
+      }
+    ],
+    "notes": [
+      "Sunset exterior and uniform expression retain original evening color; casual room expressions use soft coherent indoor light.",
+      "Existing BG004AN1 room and its dango prop are reused at the canonical source path.",
+      "Black narration and all four inherited profile endings show the correct completed April14 chapter.",
+      "Previous completed-save continuation reaches Wednesday; rollback restores the readable Tuesday narration.",
+      "Thirteen native cases passed; no historical chapter or media sweep."
+    ]
+  },
+  "direction": {
+    "calendar": null,
+    "calendar_label": null,
+    "calendar_ui": "not called by original source",
+    "continued_previous_boundary": "after-story.19004320",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 4,
+    "all_previous_school_endings_kept_closed": true,
+    "calendar_save": "No calendar; sunset, night-room and black narration save/restore plus previous completed-save continuation and rollback verified",
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after02-verification.json"
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "eda171736837d666048d297fc8e9cf4158b0f9a7797fa1d8273caabd03f64618",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "modified_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "reuse": "assets/art/after09-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 0,
+    "page_png_copies": 0,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}
