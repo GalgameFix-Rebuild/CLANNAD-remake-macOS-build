@@ -1,0 +1,148 @@
+{
+  "status": "completed",
+  "chapter_key": "after-07",
+  "title": "After Story · 4月12日",
+  "score_fingerprint": "d8cacb271f696be1",
+  "user_art_acceptance": "not applicable; no new artwork",
+  "review_scope": "New April12 content and affected previous/older save, calendar, navigation and stage interfaces only; earlier media verification reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "3ab1b3c6fa79c9e93ea372473ddb28b183ab9d46",
+    "previous_fingerprint": "320c1a3c2a57ba6f",
+    "previous_events": 168523,
+    "previous_messages": 84485,
+    "previous_score": "assets/direction/opening-after06-complete-v5.json",
+    "previous_story": "assets/story/opening-after06-complete-v5.json",
+    "chapter_key": "after-07",
+    "title": "After Story · 4月12日",
+    "source_ranges": {
+      "seen6800.ss": [
+        1227,
+        1257
+      ]
+    },
+    "previous_art_count": 1229,
+    "previous_art_canonical_sha256": "8b1e54c528f33aaba9c86e207d08e2078d0701b0f4a2ce40432bfd73f211ff2e",
+    "previous_scene_anchors": 2275,
+    "previous_scene_anchors_canonical_sha256": "1383d7f2e2053df8db40b1732db3dcbcc0b2ea5016fc4abf40522dc3465c8d97",
+    "scope_notes": [
+      "Complete original April12, stopping before the April13 title.",
+      "B0412 reuses the original Monday SCLBP00 canonical illustration. No duplicate images.",
+      "Four real inherited profiles reused; observe only the four new messages."
+    ]
+  },
+  "totals": {
+    "messages": 84489,
+    "events": 168550,
+    "original_voices": 36199,
+    "art": 1229,
+    "checkpoints": 4119,
+    "timeline_anchors": 2277,
+    "timeline_kinds": {
+      "scene": 3476,
+      "choice": 280
+    },
+    "timeline_links": 4649
+  },
+  "incremental": {
+    "messages": 4,
+    "events": 27,
+    "new_voices": 1,
+    "new_pngs": 0,
+    "new_backgrounds": 0,
+    "new_calendar_illustrations": 0,
+    "new_sprites": 0,
+    "new_event_cgs": 0,
+    "reused_art": 3,
+    "new_timeline_anchors": 2,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after07/python-tests.log",
+      "artifacts/after07/rust-tests.log"
+    ],
+    "audio": "artifacts/after07/new-audio-verification.json",
+    "comparison": "artifacts/after07/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 3,
+      "record": "artifacts/after07/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 9,
+      "record": "artifacts/after07/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 12,
+  "manual_native_review": {
+    "scope": "Only April12 and its previous-save, calendar and navigation interfaces",
+    "reviewed": [
+      {
+        "path": "artifacts/after07/native-review/native-navigation-0.jpg",
+        "sha256": "44337fe7a639f459d8fc565ecf029ab636de8f9d427064d9fc2d67964dfa9916"
+      },
+      {
+        "path": "artifacts/after07/native-review/native-saves-0.jpg",
+        "sha256": "40912afacc804552795890e9a6f7f193dd05c947a8d6db480ac3f20fa9acbea5"
+      },
+      {
+        "path": "artifacts/after07/native-saves/resumed-saves/after07-old-finished-opening-rollback.png",
+        "sha256": "4634f5f44dc9867fa19df1b8b89b131dcd95763b31e63b65011c210cf3b74c3f"
+      },
+      {
+        "path": "artifacts/after07/review-browser/after07-SCLBP00.png",
+        "sha256": "05a4cef09798be72dad46ec06e85481f01507d033967e3065357fc82bab4301e"
+      },
+      {
+        "path": "artifacts/after07/review-browser/after07-CGNG32.png",
+        "sha256": "70a031f23aafde626ecac286b490cc3b3a6287a79a879ea4771181f40a161a6a"
+      }
+    ],
+    "notes": [
+      "Monday calendar reuses the original canonical SCLBP00 file.",
+      "Uniform Nagisa and the bakery exterior reuse existing images with coherent daytime light.",
+      "New black narration and all four inherited profile ends are correct.",
+      "The previous completed-save rollback restores the readable April10 final sentence at Gate::Message.",
+      "Twelve native cases passed; no historical chapter or media sweep."
+    ]
+  },
+  "direction": {
+    "calendar": "B0412",
+    "calendar_label": "4月12日（周一）",
+    "calendar_ui": "native SCLBB00 peach flower and leaf ornament",
+    "continued_previous_boundary": "after-story.19004250",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 4,
+    "all_previous_school_endings_kept_closed": true,
+    "calendar_save": "Mid-calendar save/restore, opening live save and completed-opening continuation verified",
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after02-verification.json"
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "053bdd8d8f0d4f392114386a3eb180c10c7beeb865cb0349d68a9e9337aaec6b",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "modified_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "reuse": "assets/art/after07-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 0,
+    "page_png_copies": 0,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}

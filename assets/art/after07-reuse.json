@@ -1,0 +1,27 @@
+{
+  "scope": "After Story April12; existing canonical assets reused",
+  "resources": 3,
+  "new": 0,
+  "reused": 3,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "BG001",
+      "output": "assets/art/april19-21/BG001.png",
+      "sha256": "e49f63792e357dd2e0eb57e94c8b44cd23bccb34e95ef01ceaec643bd6b01f27",
+      "new": false
+    },
+    {
+      "resource": "CGNG32",
+      "output": "assets/art/chapter-two/CGNG32.png",
+      "sha256": "90c74b465e16275cb52dad4d60385ad1da164f281f586e34025066791d756b8f",
+      "new": false
+    },
+    {
+      "resource": "SCLBP00",
+      "output": "assets/art/after02/SCLBP00.png",
+      "sha256": "cceb952dc0453a5436638892299a1fcc862972f01d4761bca499b8d35af3e728",
+      "new": false
+    }
+  ]
+}

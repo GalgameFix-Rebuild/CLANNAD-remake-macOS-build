@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "0afb9cfb4870112f819157cf391eed4aa3dfb7c4f2551937e6baf771f2000ded",
-    "score": "4856969a49f00de5a350d712bcf62b77c4d33d804b625b8d32c843ac1a01ca54",
-    "scenes": "1383d7f2e2053df8db40b1732db3dcbcc0b2ea5016fc4abf40522dc3465c8d97"
+    "story": "850d4f2518699315f535fe43397794812d32a6a0a587284b23e5f92d085101be",
+    "score": "49f38470294956cf0d4d80854aa986114f9506b0d0f5c92e4d5c8e07b3bdad87",
+    "scenes": "3ad1e7073853301f35f0198c20b7ed04bb43b7cdfd45a444efdbb8811b356a7a"
   },
   "nodes": [
     {
@@ -38955,6 +38955,30 @@
       ]
     },
     {
+      "id": "scene.after07.after-story.19004270",
+      "kind": "scene",
+      "title": "送渚去学校",
+      "date": "after-07",
+      "section_id": "scene.after07.after-story.19004270",
+      "entry_message": "after-story.19004270",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after07.after-story.19004300",
+      "kind": "scene",
+      "title": "周一仍无人入部",
+      "date": "after-07",
+      "section_id": "scene.after07.after-story.19004300",
+      "entry_message": "after-story.19004300",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -47791,6 +47815,14 @@
     {
       "source": "scene.after06.after-story.19004200",
       "target": "scene.after06.after-story.19004250"
+    },
+    {
+      "source": "scene.after06.after-story.19004250",
+      "target": "scene.after07.after-story.19004270"
+    },
+    {
+      "source": "scene.after07.after-story.19004270",
+      "target": "scene.after07.after-story.19004300"
     },
     {
       "source": "scene.apr14.class",

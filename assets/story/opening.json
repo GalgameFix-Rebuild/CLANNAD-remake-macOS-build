@@ -1805987,11 +1805987,97 @@
       "background": "KURO",
       "portraits": [],
       "music_resource": "BGM15",
+      "alternatives": [
+        "after-story.19004270"
+      ],
+      "next": "after-story.19004270"
+    },
+    {
+      "id": "after-story.19004270",
+      "text": "「那么…我走了。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680003660",
+      "source": {
+        "scene": "seen6800",
+        "line": 1250,
+        "text_id": 19004270
+      },
+      "text_size": 27,
+      "background": "BG001",
+      "portraits": [
+        "CGNG32"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004280"
+      ],
+      "next": "after-story.19004280"
+    },
+    {
+      "id": "after-story.19004280",
+      "text": "「嗯，一路走好。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 1251,
+        "text_id": 19004280
+      },
+      "text_size": 27,
+      "background": "BG001",
+      "portraits": [
+        "CGNG32"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004290"
+      ],
+      "next": "after-story.19004290"
+    },
+    {
+      "id": "after-story.19004290",
+      "text": "渚心怀期待与不安离开了家门。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 1252,
+        "text_id": 19004290
+      },
+      "text_size": 27,
+      "background": "BG001",
+      "portraits": [
+        "CGNG32"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004300"
+      ],
+      "next": "after-story.19004300"
+    },
+    {
+      "id": "after-story.19004300",
+      "text": "周一，没有人提交入部申请。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 1256,
+        "text_id": 19004300
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
       "alternatives": [],
       "next": null
     }
   ],
-  "scope": "Complete school routes; After Story through the complete April10 day, stopping before the original April12 heading. No invented April9 or April11 chapters.",
+  "scope": "Complete school routes; After Story through the complete April12 day, stopping before the original April13 heading. All artwork reused from existing canonical files.",
   "credit_source": "reference/original/scripts/source/seen9076.ss:18",
   "source_tables": [
     {
