@@ -1,0 +1,174 @@
+{
+  "status": "completed",
+  "chapter_key": "after-14",
+  "title": "After Story · 5月6日",
+  "score_fingerprint": "c3981799671a3c7f",
+  "user_art_acceptance": "pending",
+  "review_scope": "Only new May6 content and affected previous save, choice, calendar, navigation and stage interfaces; earlier media and School witnesses reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "734baeffefb5b866bb4b7876b15f607411c7cbd9",
+    "previous_fingerprint": "fc289a604948b286",
+    "previous_events": 170181,
+    "previous_messages": 85373,
+    "previous_score": "assets/direction/opening-after13-complete-v5.json",
+    "previous_story": "assets/story/opening-after13-complete-v5.json",
+    "chapter_key": "after-14",
+    "title": "After Story · 5月6日",
+    "source_ranges": {
+      "seen6800.ss": [
+        3637,
+        4548
+      ]
+    },
+    "previous_art_count": 1236,
+    "previous_art_canonical_sha256": "17b0967b3a42cdee89cde8f972369890faa4e77c1c83e86eabfb3e903f049cbe",
+    "previous_scene_anchors": 2337,
+    "previous_scene_anchors_canonical_sha256": "78d0988e15f9a06164e55942fffbed6368c6a6fac9532212090d38506246416e",
+    "scope_notes": [
+      "Complete original May6 first workday and two nested choices; both authored day endings share the next-day production exit.",
+      "Calendar B0506 reuses Thursday illustration SCLBP03; no new calendar PNG.",
+      "Four new backgrounds, all character sprites and remaining art reused. Apartment sunset uses original character tone 7 / LUT 24.",
+      "ENGINE one-shot uses a saved playback clock for authored stop/fade and save/restore.",
+      "Seven genuine inherited profiles; previous School witnesses and unchanged media checks reused."
+    ]
+  },
+  "totals": {
+    "messages": 85690,
+    "events": 170796,
+    "original_voices": 36625,
+    "art": 1240,
+    "checkpoints": 4221,
+    "timeline_anchors": 2366,
+    "timeline_kinds": {
+      "scene": 3571,
+      "choice": 283
+    },
+    "timeline_links": 4754
+  },
+  "incremental": {
+    "messages": 317,
+    "events": 615,
+    "new_voices": 117,
+    "new_music": 0,
+    "new_effects": 1,
+    "new_pngs": 4,
+    "new_backgrounds": 4,
+    "new_calendar_illustrations": 0,
+    "new_sprites": 0,
+    "new_event_cgs": 0,
+    "reused_art": 25,
+    "new_timeline_anchors": 29,
+    "new_choices": 2
+  },
+  "tests": {
+    "python": 5,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after14/python-tests.log",
+      "artifacts/after14/rust-tests.log"
+    ],
+    "audio": "artifacts/after14/new-audio-verification.json",
+    "comparison": "artifacts/after14/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 34,
+      "record": "artifacts/after14/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 17,
+      "record": "artifacts/after14/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 51,
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "Only new May6 workday, new background combinations, nested choice, engine clock and previous-save interfaces",
+    "native_cases": 51,
+    "contact_sheets": [
+      "artifacts/after14/native-review/native-navigation-0.jpg",
+      "artifacts/after14/native-review/native-navigation-1.jpg",
+      "artifacts/after14/native-review/native-navigation-2.jpg",
+      "artifacts/after14/native-review/native-saves-0.jpg",
+      "artifacts/after14/native-review/native-saves-1.jpg"
+    ],
+    "full_size_checks": [
+      "native-saves/saved-scenes/after-story.19013420-art.png",
+      "native-saves/saved-scenes/after-story.19013600-art.png",
+      "native-saves/saved-scenes/after-story.19015000-art.png",
+      "native-saves/saved-scenes/after-story.19015280-art.png"
+    ],
+    "art_findings": [
+      "Morning and sunset room variants retain shared furnishings and coherent lighting.",
+      "Approved unhelmeted Yoshino remains unchanged: visible silver-blue hair gloss, adult identity, original closed-eye expression and matte workwear read clearly against the daylight office.",
+      "Approved helmeted Yoshino remains unchanged; hat occlusion, visible hair, workwear and folded-arm pose read correctly in the new daytime street.",
+      "Apartment sunset applies original character tone 7 / recovered LUT 24; Nagisa remains readable without excessive orange cast; night returns to tone 0."
+    ],
+    "interface_findings": [
+      "Both nested choices passed native F5/F9 restore and rollback.",
+      "The genuine ENGINE snapshot restores audible non-looping playback, confirmed by native audio diagnostics.",
+      "Thursday May6 calendar reuses the canonical illustration and native date drawing.",
+      "Both original day-ending states retain the proper date and route flag.",
+      "Previous completed May5 save continues through the May6 calendar; rollback recovers the actual unlit ceiling message.",
+      "Review actions did not grant normal progress."
+    ],
+    "comparison": "review-browser/results.json",
+    "historical_art_review_repeated": false
+  },
+  "direction": {
+    "calendar": "B0506",
+    "calendar_label": "5月6日（周四）",
+    "calendar_illustration": "SCLBP03",
+    "calendar_ui": "native date drawing, existing Thursday illustration",
+    "continued_previous_boundary": "after-story.19013300",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 7,
+    "choice_paths": 42,
+    "choice_owners": [
+      "after-story.19015810",
+      "after-story.19016140"
+    ],
+    "new_paths": 3,
+    "previous_choice_paths": 2,
+    "terminal_messages": [
+      "after-story.19016080",
+      "after-story.19016650"
+    ],
+    "production_exit": "seen6800:0507",
+    "character_tone": 7,
+    "original_tone_curve": 24,
+    "engine_clock": "original non-looping ENGINE, saved start and authored 100ms stop/fade",
+    "branch_flag": "@同棲編・渚にエッチなことさせようとした",
+    "all_previous_school_endings_kept_closed": true,
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after11-verification.json",
+    "school_choice_witnesses_replayed_this_chapter": 0
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "0a6bb24026b0acbcdb5c2908986a08d227bf012a391c02a1e3464320ae65166f",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "modified_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "reuse": "assets/art/after14-reuse.json",
+  "provenance": "assets/art/after14/provenance.json",
+  "storage": {
+    "new_canonical_pngs": 4,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}

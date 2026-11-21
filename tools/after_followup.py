@@ -16,13 +16,16 @@ def build_chapter(compiler,spec):
  if cache.exists():
   r=load(cache);return r['story'],r['score'],{tuple(row) for row in r['message_links']}
  story,score=load(base_story),load(base_score);old_end=len(score['steps']);old_count=len(story['nodes']);entry=score['entry_points']['after-story']['cursor']
- compiler.story,compiler.score=story,score;compiler.nodes,compiler.steps=story['nodes'],score['steps'];compiler.coverage=copy.deepcopy(score['coverage']['active_source_lines']);compiler.reuse_message_ids=True;compiler.known_message_nodes={n['id']:n for n in story['nodes']};compiler.inline_message_tails=True;compiler.effect_only_combo_voices=True;compiler.bounded_next_scenes=set();compiler.resumable_pcm={'HOWACHA'};compiler.chapter_key=key
+ compiler.story,compiler.score=story,score;compiler.nodes,compiler.steps=story['nodes'],score['steps'];compiler.coverage=copy.deepcopy(score['coverage']['active_source_lines']);compiler.reuse_message_ids=True;compiler.known_message_nodes={n['id']:n for n in story['nodes']};compiler.inline_message_tails=True;compiler.effect_only_combo_voices=True;compiler.bounded_next_scenes=set();compiler.resumable_pcm={'HOWACHA'}|set(spec.get('resumable_pcm',[]));compiler.chapter_key=key
  source=sys.modules[type(compiler).__module__]
  for scene,(first,last) in ranges.items():
   if scene not in source.SCENES:source.SCENES.append(scene)
   compiler.rows[scene]={r['text_id']:r for r in load(BASE/f'reference/original/scripts/dialogue-zh/{scene}.json')['dialogue']};compiler.background='CURRENT';compiler.close=False;compiler.pending_voice=None;compiler.filter_mode,compiler.pending_filter='none',None
   compiler.emit('chapter',scene,first,date=title,chapter_key=key,review_day=0);compiler.compile(scene,first=first,last=last)
   compiler.ends.append(compiler.emit('goto',scene,last,target=0,next_scene=spec['next_jump']))
+  # Source jumps to the next day's label share one resumable production exit.
+  for label in spec.get('boundary_labels',{}).get(scene,[]):
+   compiler.labels[(scene,label)]=len(score['steps'])-1
  for step,label in compiler.fixups:step['target']=compiler.labels[label]
  for step,scene,label in compiler.calls:step['target']=compiler.labels[(scene,f'#Z{label:02d}')]
  for step in compiler.ends:step['target']=len(score['steps'])
@@ -44,15 +47,17 @@ def build_chapter(compiler,spec):
   id=n['id'];state=result['states'][id];n.update(background=state['background'],portraits=state['portraits'],music_resource=state['music']);n['alternatives']=sorted(result['edges'].get(id,()));n['next']=next(iter(n['alternatives']),None);score['review_routes'][id]=dict(result['routes'][id],start_cursor=entry,chapter_key=key)
   if id in result['choices_at']:
    n['choices']=[dict(text=o['text'],target=sorted(result['choice_targets'][(id,ident)])[0]) for ident,o in result['choices_at'][id].items()];n['next']=None
- previous_node=next(n for n in story['nodes'] if n['id']==spec['previous_boundary']);previous_node['alternatives']=sorted(result['edges'][spec['previous_boundary']]);previous_node['next']=previous_node['alternatives'][0]
+ boundaries=spec.get('previous_boundaries',[spec['previous_boundary']])
+ for ident in boundaries:
+  previous_node=next(n for n in story['nodes'] if n['id']==ident);previous_node['alternatives']=sorted(result['edges'][ident]);previous_node['next']=previous_node['alternatives'][0]
  assert not result['dated_routes']
  from export_timeline import choice_id
  menu_options={(owner,option) for owner,option,_ in result['menu_links']}
  assert all((owner,option) in result['choice_targets'] or (owner,option) in menu_options for owner,options in result['choices_at'].items() for option in options), 'Choice has no observed continuation'
  score.setdefault('menu_entries',[]).extend(dict(owner=owner,menu_id=choice_id(relative[pc]),source=relative[pc]['source']) for owner,pc in sorted(result['menu_entries']))
  score.setdefault('menu_links',[]).extend(dict(owner=owner,option_id=option,next_menu_id=choice_id(relative[pc]),next_source=relative[pc]['source']) for owner,option,pc in sorted(result['menu_links']))
- score['terminal_messages']=sorted((set(score['terminal_messages'])-{spec['previous_boundary']})|result['terminal_messages']);assert spec['last_message'] in score['terminal_messages']
- score['compatible_revisions'].append(dict(fingerprint=spec['previous_fingerprint'],identity_through=old_end,finished_cursors={spec['previous_boundary']:old_end}));score['chapter_sections'][key]=dict(title=title,review_group=37,order=spec['order'],calendar=spec['calendar'],first_message=spec['first_message'])
+ score['terminal_messages']=sorted((set(score['terminal_messages'])-set(boundaries))|result['terminal_messages']);assert spec['last_message'] in score['terminal_messages']
+ score['compatible_revisions'].append(dict(fingerprint=spec['previous_fingerprint'],identity_through=old_end,finished_cursors={ident:old_end for ident in boundaries}));score['chapter_sections'][key]=dict(title=title,review_group=37,order=spec['order'],calendar=spec['calendar'],first_message=spec['first_message'])
  score['coverage'][epoch+'_incremental']={k:result[k] for k in ['explored_states','executed_events','completed','maximum_choices']};score['coverage'].update(message_count=len(story['nodes']),event_count=len(score['steps']),by_kind=dict(Counter(s['kind'] for s in score['steps'])),active_source_lines=compiler.coverage)
  score['scope']=spec['scope'];story.update(title='学园篇与 After Story',scope=score['scope']);score['review_routes']=dict(sorted(score['review_routes'].items()));links={tuple(row) for row in load(base_links)}|result['message_links']
  r=dict(story=story,score=score,message_links=sorted(links,key=lambda r:(r[0],r[1],r[2] or -1)));cache.write_text(json.dumps(r,ensure_ascii=False)+'\n');return story,score,links

@@ -584,4 +584,24 @@ mod tests {
         std::fs::remove_dir_all(path).unwrap();
     }
 
+    #[test]
+    fn after14_thursday_sunset_lut_and_nested_choice_saves_keep_the_stage() {
+        let path = std::env::temp_dir().join(format!("clannad-after14-ui-{}", std::process::id()));
+        let mut ui = Ui::new(path.clone()).unwrap();
+        ui.perform(Action::Open(View::Continue)); ui.perform(Action::ReviewGroup(37));
+        ui.perform(Action::Calendar("B0506".into())); ui.director.tick(1370);
+        let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);
+        ui.perform(Action::Jump("after-story.19015280".into()));
+        assert_eq!(ui.director.state.flags.get("@キャラ色"),Some(&7));
+        assert!(ui.frame().quads.iter().any(|q|q.shape==24.));
+        ui.perform(Action::Open(View::History));
+        assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("5月6日")&&t.value.contains("星期四")));
+        for owner in ["after-story.19015810","after-story.19016140"] {
+            ui.perform(Action::Jump(owner.into()));ui.perform(Action::Advance);ui.perform(Action::Advance);
+            assert_eq!(ui.director.gate,Gate::Choice);let saved=ui.director.snapshot();ui.save(1);
+            ui.perform(Action::Choice(1));ui.load(1);assert_eq!(ui.director.snapshot(),saved);ui.perform(Action::Choice(0));
+        }
+        assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
+
 }

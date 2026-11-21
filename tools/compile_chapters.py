@@ -445,8 +445,8 @@ class Compiler:
             self.emit('unsupported',scene,line,classification='nonvisual_metadata',command=text,
                       reason='Filter parameters [75,30,20,255,8,64,0] bound to the next background scene.',
                       macro_source=dict(file='_CL_forCLANNAD.inc',line=96))
-        elif text in ['@キャラ色＿夕＿明','@キャラ色＿夕＿暗','@キャラ色＿基本','@キャラ色＿夕＿暗２','@キャラ色＿夕＿パン屋内','@キャラ色＿夜','@キャラ色＿曇＿明','@キャラ色＿曇＿暗','@キャラ色＿体育館カーテン']:
-            self.character_tone={'@キャラ色＿基本':0,'@キャラ色＿曇＿明':1,'@キャラ色＿曇＿暗':2,'@キャラ色＿夕＿明':3,'@キャラ色＿夕＿暗':4,'@キャラ色＿夕＿暗２':5,'@キャラ色＿夕＿パン屋内':6,'@キャラ色＿夜':9,'@キャラ色＿体育館カーテン':10}[text]
+        elif text in ['@キャラ色＿夕＿明','@キャラ色＿夕＿暗','@キャラ色＿基本','@キャラ色＿夕＿暗２','@キャラ色＿夕＿パン屋内','@キャラ色＿夕＿アパート内','@キャラ色＿夜','@キャラ色＿曇＿明','@キャラ色＿曇＿暗','@キャラ色＿体育館カーテン']:
+            self.character_tone={'@キャラ色＿基本':0,'@キャラ色＿曇＿明':1,'@キャラ色＿曇＿暗':2,'@キャラ色＿夕＿明':3,'@キャラ色＿夕＿暗':4,'@キャラ色＿夕＿暗２':5,'@キャラ色＿夕＿パン屋内':6,'@キャラ色＿夕＿アパート内':7,'@キャラ色＿夜':9,'@キャラ色＿体育館カーテン':10}[text]
             self.emit('assign',scene,line,variable='@キャラ色',value=dict(literal=self.character_tone))
         elif text in ['@春原連行＿準備','@春原連行＿小揺れ','@春原連行＿引きずり']:
             motion={'@春原連行＿準備':'reset','@春原連行＿小揺れ':'sway','@春原連行＿引きずり':'drag'}[text]
@@ -606,7 +606,7 @@ class Compiler:
 
 
 def main():
-    from after13 import build_chapter
+    from after14 import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}

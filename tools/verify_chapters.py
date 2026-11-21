@@ -307,6 +307,8 @@ def main():
                     # Check the lower option first, then restore and pick the upper one.
                     choice_targets={
                         'after-story.19012370':('after-story.19012620','after-story.19012420'),
+                        'after-story.19015810':('after-story.19016110','after-story.19015860'),
+                        'after-story.19016140':('after-story.19016590','after-story.19016190'),
                         'chapter1.02520':('chapter1.02610','chapter1.02900'),
                         'chapter14.nagisa.18063710':('chapter14.nagisa.18064110','chapter14.nagisa.18063760'),
                         'chapter15.69880':('chapter15.71120','chapter15.69930'),
@@ -393,6 +395,8 @@ def main():
                     assert 'resource=CGKY20 ' in result,result
                 if fixture.stem=='ring-playing':
                     assert any('id=RING ' in line and 'state=playing' in line for line in result.splitlines()),result
+                if fixture.stem=='after14-engine-driving':
+                    assert any('id=ENGINE ' in line and 'state=playing' in line for line in result.splitlines()),result
                 if fixture.stem=='ring-stopped':
                     assert not any('id=RING ' in line and 'state=playing' in line and float(re.search(r'volume=([0-9.]+)',line)[1])>0 for line in result.splitlines()),result
                 if fixture.stem=='knock-mid-fade':

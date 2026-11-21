@@ -1,0 +1,27 @@
+{
+  "previous_git_commit": "734baeffefb5b866bb4b7876b15f607411c7cbd9",
+  "previous_fingerprint": "fc289a604948b286",
+  "previous_events": 170181,
+  "previous_messages": 85373,
+  "previous_score": "assets/direction/opening-after13-complete-v5.json",
+  "previous_story": "assets/story/opening-after13-complete-v5.json",
+  "chapter_key": "after-14",
+  "title": "After Story · 5月6日",
+  "source_ranges": {
+    "seen6800.ss": [
+      3637,
+      4548
+    ]
+  },
+  "previous_art_count": 1236,
+  "previous_art_canonical_sha256": "17b0967b3a42cdee89cde8f972369890faa4e77c1c83e86eabfb3e903f049cbe",
+  "previous_scene_anchors": 2337,
+  "previous_scene_anchors_canonical_sha256": "78d0988e15f9a06164e55942fffbed6368c6a6fac9532212090d38506246416e",
+  "scope_notes": [
+    "Complete original May6 first workday and two nested choices; both authored day endings share the next-day production exit.",
+    "Calendar B0506 reuses Thursday illustration SCLBP03; no new calendar PNG.",
+    "Four new backgrounds, all character sprites and remaining art reused. Apartment sunset uses original character tone 7 / LUT 24.",
+    "ENGINE one-shot uses a saved playback clock for authored stop/fade and save/restore.",
+    "Seven genuine inherited profiles; previous School witnesses and unchanged media checks reused."
+  ]
+}

@@ -161,3 +161,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 翌日的坦白：22项美术全部读取已有原件，公园直接复用 `after11/BG038.png`，无新增图片。见 [after12-reuse.json](after12-reuse.json) 与 [after12-verification.json](after12-verification.json)。
 
 - After Story 5月5日：新增 `after13` 的4张背景及渚睡衣抱手差分，共5张PNG；其余20项读取已有原件，周三日历插画复用 `SCLBP02`。见 [provenance.json](after13/provenance.json)、[after13-reuse.json](after13-reuse.json) 与 [after13-verification.json](after13-verification.json)。
+
+- After Story 5月6日：新增 `after14` 的清晨／夕阳房间、事务所与工作街道4张背景，其余25项直接复用已有原件，周四日历读取 `SCLBP03`；人物夕阳使用原24号色调曲线。见 [provenance.json](after14/provenance.json)、[after14-reuse.json](after14-reuse.json) 与 [after14-verification.json](after14-verification.json)。

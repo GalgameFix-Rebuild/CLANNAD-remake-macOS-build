@@ -2352,6 +2352,7 @@ impl Director {
                                     | "RING"
                                     | "MUSHI"
                                     | "HOWACHA"
+                                    | "ENGINE"
                                     | "RAIN_IN"
                                     | "RAIN_OUT"
                                     | "KUMA"
@@ -3289,3 +3290,6 @@ mod tests_after12;
 
 #[cfg(test)]
 mod tests_after13;
+
+#[cfg(test)]
+mod tests_after14;

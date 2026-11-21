@@ -292692,5 +292692,950 @@
     "source_sha256": "0f091b84b0f6d119fba2664f2b252e6b47754acb69f9cf7ede3b54576493eee7",
     "output": "assets/audio/BGM19.ogg",
     "sha256": "9e7518a39c0884a717a3aedd51c6a58cebe379c4f6ea865ef195d7281c6f3856"
+  },
+  {
+    "role": "original voice 680009940",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_9940.ogg",
+    "output": "assets/audio/voice-680009940.ogg",
+    "sha256": "b81fde8f22df30640ec697bf805050a9e3948f835bc67d6f9ea1e013ce0df7b4",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680009960",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_9960.ogg",
+    "output": "assets/audio/voice-680009960.ogg",
+    "sha256": "747b3fb64e503ea883eff62f3cc0855223497de4791e3f8dcd6acfbfa7a0dd56",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680009980",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_9980.ogg",
+    "output": "assets/audio/voice-680009980.ogg",
+    "sha256": "56ab3fa9d35f9200cc35619bd8785626ab4c7e0fc1575b6c6af1aceca43d83c2",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010000",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10000.ogg",
+    "output": "assets/audio/voice-680010000.ogg",
+    "sha256": "31863de0681f730d3a5d94cdad914f7f9940754a8cee32f9acd2b5cb162c5ffa",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010020",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10020.ogg",
+    "output": "assets/audio/voice-680010020.ogg",
+    "sha256": "6c518f45e8c6202ba134e3d8204b307cb5cc34efe9bbf80192ce0ebde0653006",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010040",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10040.ogg",
+    "output": "assets/audio/voice-680010040.ogg",
+    "sha256": "e36dfcf421f34df66ca3767d09c241db80c7de54ed8115891db7c68a218f527e",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010060",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10060.ogg",
+    "output": "assets/audio/voice-680010060.ogg",
+    "sha256": "9f58aa3eab890a04abe2d0018ac0610eeedef6b641cc61ed0ea1ed7400e0c57f",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010080",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10080.ogg",
+    "output": "assets/audio/voice-680010080.ogg",
+    "sha256": "757694f526e59625b295495666f445a272fd896ef54aecf8304c01fdff43b6a5",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010100",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10100.ogg",
+    "output": "assets/audio/voice-680010100.ogg",
+    "sha256": "3a77adf9e1ac9e757fe010ca732fae839236be69f1037abc5680153bce3efad3",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010120",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10120.ogg",
+    "output": "assets/audio/voice-680010120.ogg",
+    "sha256": "c4937232cd315e85a88c0db5f307013fe93ccce15dd91a32457801253172d8f7",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010140",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10140.ogg",
+    "output": "assets/audio/voice-680010140.ogg",
+    "sha256": "88013ff86d4a0cefd8421124efc425b3a03887d50a064079d620c47a5111e99d",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010160",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10160.ogg",
+    "output": "assets/audio/voice-680010160.ogg",
+    "sha256": "ec53ab0d32d6cc35c87f1d3437081d4dce9e6efacec02ced803fed291a54a7c2",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010180",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10180.ogg",
+    "output": "assets/audio/voice-680010180.ogg",
+    "sha256": "eef4f8c481b0fb0359b24500c9bb8bfd19d8c11f85935d293822ba32fd8e5c1e",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010200",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10200.ogg",
+    "output": "assets/audio/voice-680010200.ogg",
+    "sha256": "c77ef980dd122b814acb1dfab4e5389dc54381c32ba14a0b4b3826c158b0a8b2",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010220",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10220.ogg",
+    "output": "assets/audio/voice-680010220.ogg",
+    "sha256": "9cdcb662b586eb448f80a89b75efc629a85bccdf00415b533d2ec3827f58b94b",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010240",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10240.ogg",
+    "output": "assets/audio/voice-680010240.ogg",
+    "sha256": "9145a5d7baf6f6e14b629324359c453fb8f4899d00ff1b70a3b0488a5b4a575a",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010260",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10260.ogg",
+    "output": "assets/audio/voice-680010260.ogg",
+    "sha256": "29358d94d1ce24aa9a03d3e5b8424355bc1bd07b04993d95333146b27cfcc2b7",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010280",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10280.ogg",
+    "output": "assets/audio/voice-680010280.ogg",
+    "sha256": "f22e5e1f7131764cc38efe5fed8772012f4897bc603408132e97ccd386883f91",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010300",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10300.ogg",
+    "output": "assets/audio/voice-680010300.ogg",
+    "sha256": "1fb8553d9c10ef44f6760d069b03847ab96b81a3609f58b744199dfdb3258fcb",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010320",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10320.ogg",
+    "output": "assets/audio/voice-680010320.ogg",
+    "sha256": "c73a8b2e25af003081b165fa65b0e16ca51e381b765401e827360b677390fbe8",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010340",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10340.ogg",
+    "output": "assets/audio/voice-680010340.ogg",
+    "sha256": "58399fb43f97b47c612aa3f141b9bda1f77022d73757b804893f3058c6b9c82a",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010360",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10360.ogg",
+    "output": "assets/audio/voice-680010360.ogg",
+    "sha256": "38a909e7799ee226ef1f347c7892f0e4b66b6f1a626f5f116b3eeeab89d3e400",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010380",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10380.ogg",
+    "output": "assets/audio/voice-680010380.ogg",
+    "sha256": "4c7c79cc460713001ae4974de142736a7a4a35e906083f2d59da0bf9a692763f",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010400",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10400.ogg",
+    "output": "assets/audio/voice-680010400.ogg",
+    "sha256": "d41123b6b9ae8d40b2e790a7bfeb81638dd7caa4941980a3084235e5707c33f8",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010420",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10420.ogg",
+    "output": "assets/audio/voice-680010420.ogg",
+    "sha256": "3b52cae734f5550af784ccdfc4aab1a08736611fdee9c719e32092eed9f5b4b2",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010440",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10440.ogg",
+    "output": "assets/audio/voice-680010440.ogg",
+    "sha256": "a7a706c5ca0fe0980c2e87c57baa537b3c80b7c4382d147d99c84b15d1da0ce9",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010460",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10460.ogg",
+    "output": "assets/audio/voice-680010460.ogg",
+    "sha256": "726708cc9b745c8fffd47096d85f425c9a7322abed72a12916985beafa3e36b4",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010480",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10480.ogg",
+    "output": "assets/audio/voice-680010480.ogg",
+    "sha256": "b0f3e4133d83d144e837299605f05d2c539de27c54c483a8f20cc376511d0362",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010500",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10500.ogg",
+    "output": "assets/audio/voice-680010500.ogg",
+    "sha256": "df4167135100c1e515dc91971106a5de6e9e09dc1e874f3abc9f961a002ce2a4",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010520",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10520.ogg",
+    "output": "assets/audio/voice-680010520.ogg",
+    "sha256": "06fdc673759e8bbc77d342ecc06696b22c10b01e4a626771ef9c0f03578c165a",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010540",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10540.ogg",
+    "output": "assets/audio/voice-680010540.ogg",
+    "sha256": "de18fc6755ab0dc29cde11f1dce4358dd041df8bd169c870a3080ff27640d284",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010560",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10560.ogg",
+    "output": "assets/audio/voice-680010560.ogg",
+    "sha256": "414e853e1781f837a01240f08fed8516019105f54ca6321e2d5189375399aabb",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010580",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10580.ogg",
+    "output": "assets/audio/voice-680010580.ogg",
+    "sha256": "6276896a7140d73d37608e81431d52378165b926272361abfb01c8f0386e4980",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010600",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10600.ogg",
+    "output": "assets/audio/voice-680010600.ogg",
+    "sha256": "8ecdb3258979aba79ec06711d22b05fe2efa4122ceb0a97c7513a414e44110b7",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010620",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10620.ogg",
+    "output": "assets/audio/voice-680010620.ogg",
+    "sha256": "270c94de205cb1bb3152736c5841d8bf8a2b0b24d7ded4a38136ba57e3195073",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010640",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10640.ogg",
+    "output": "assets/audio/voice-680010640.ogg",
+    "sha256": "755b23037020335aa22fd13b3e78f554b7728283cb8bef0aece36aa244eaf522",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010660",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10660.ogg",
+    "output": "assets/audio/voice-680010660.ogg",
+    "sha256": "e7cd1bb0478fb71e4c93e0b361414242d523b8cdf54fa0d005e8519380bfb411",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010680",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10680.ogg",
+    "output": "assets/audio/voice-680010680.ogg",
+    "sha256": "1fdf0fb9927872306ce50f30556b00bf7f09cac33d2060798190d888006e8a96",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010700",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10700.ogg",
+    "output": "assets/audio/voice-680010700.ogg",
+    "sha256": "8a009e7bff51cccfbe78e94554d4db7d7c3a8df6c4c3bb47efede455c419ae57",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010720",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10720.ogg",
+    "output": "assets/audio/voice-680010720.ogg",
+    "sha256": "01a0925798de95a2d73dd60738cfce9a617d0ba631e0b2af3a32108cd637d9bf",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010740",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10740.ogg",
+    "output": "assets/audio/voice-680010740.ogg",
+    "sha256": "16b33e4f64830fa188e26f39807218fa7ee9a39dc91515bae9e33a9fda94f6a9",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010760",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10760.ogg",
+    "output": "assets/audio/voice-680010760.ogg",
+    "sha256": "df4167135100c1e515dc91971106a5de6e9e09dc1e874f3abc9f961a002ce2a4",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010780",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10780.ogg",
+    "output": "assets/audio/voice-680010780.ogg",
+    "sha256": "5c0681af927046cd86ae6df00e26edab98123223b986c99645962bbc90caf9eb",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010800",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10800.ogg",
+    "output": "assets/audio/voice-680010800.ogg",
+    "sha256": "71e00fd8c3f4bcba63dcc2464fa915811b9d96ac53250d0c830040c11e0afdea",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010820",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10820.ogg",
+    "output": "assets/audio/voice-680010820.ogg",
+    "sha256": "f9a7f1bf72ed41f90518eed721e5989738875e71efd3fdec567c36c8fd1fddde",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010840",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10840.ogg",
+    "output": "assets/audio/voice-680010840.ogg",
+    "sha256": "1743aba28e24eff4b751df0b91a6ecddca697afd1c13506205c8cb7b80c69f85",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010860",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10860.ogg",
+    "output": "assets/audio/voice-680010860.ogg",
+    "sha256": "16c81c272cbbab09af0dc509eff4af2093afe68d22304343db7108b01c03ac00",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010880",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10880.ogg",
+    "output": "assets/audio/voice-680010880.ogg",
+    "sha256": "eb8ab36dcbcd86c0302dbe47045087c58b1395db32bd76f8797436103ca6b9f6",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010900",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10900.ogg",
+    "output": "assets/audio/voice-680010900.ogg",
+    "sha256": "41070e3248ad08058b551567a42a3143831e0d2a2df9c0487f669c6e2df0c48b",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010920",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10920.ogg",
+    "output": "assets/audio/voice-680010920.ogg",
+    "sha256": "9c811718ce80273db1136f718a17e249e77c774e792e211f9ca8e2fcee218f2b",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010940",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10940.ogg",
+    "output": "assets/audio/voice-680010940.ogg",
+    "sha256": "4d1654ac268ba14dcdc8a0ecd060f698a8fcc8239a0904fea23ea9cf391cfa90",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010960",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10960.ogg",
+    "output": "assets/audio/voice-680010960.ogg",
+    "sha256": "471b197c9376c30f9b7f02cebd282ffc27e3fbb94319a3c8e74dbb6905b808b1",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680010980",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_10980.ogg",
+    "output": "assets/audio/voice-680010980.ogg",
+    "sha256": "b76142566b48a61579b3c71a31e2230a0084a1fc9eb4e219aa2b95f28b9910e7",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011000",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11000.ogg",
+    "output": "assets/audio/voice-680011000.ogg",
+    "sha256": "9374d2719c706a4e1ae841df03dbd9757f741637e3a641385e0fe74249821c7b",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011020",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11020.ogg",
+    "output": "assets/audio/voice-680011020.ogg",
+    "sha256": "398540913c7ca8a871da4b05879eee25dffea0aeb869c8bd180e9d4e379de1fd",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011040",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11040.ogg",
+    "output": "assets/audio/voice-680011040.ogg",
+    "sha256": "0ffc12895bf8121b12366867d8e274824779b0cf7814176e05e4f0dfeecbfec9",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011060",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11060.ogg",
+    "output": "assets/audio/voice-680011060.ogg",
+    "sha256": "07139449bb1fa0a328dcf3748fc17f9add8ed7930f8f170126553b8b12cb8455",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011080",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11080.ogg",
+    "output": "assets/audio/voice-680011080.ogg",
+    "sha256": "ef71ece099dcf1f50f780b9af23988fe3e0708caa63e1e327ae9041300c583de",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011100",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11100.ogg",
+    "output": "assets/audio/voice-680011100.ogg",
+    "sha256": "51864f1625e22e2fcd5e7d9d213e87394eced2a5f65691fb289a98f87598aa49",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011120",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11120.ogg",
+    "output": "assets/audio/voice-680011120.ogg",
+    "sha256": "a19fc76b86b2108384aafdc608db4b47363bad22b217cfa41540a299eee82eb2",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011140",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11140.ogg",
+    "output": "assets/audio/voice-680011140.ogg",
+    "sha256": "76b78b42d8cf6b9d8329a71d150c0f51f24c44289df60a0d947329062313dae5",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011160",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11160.ogg",
+    "output": "assets/audio/voice-680011160.ogg",
+    "sha256": "a47a44f3c9d1d34f440498aed1dab7c9804e86891d3d64e44ac880d945e65a15",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011180",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11180.ogg",
+    "output": "assets/audio/voice-680011180.ogg",
+    "sha256": "27b8288e58dc2dacb1759eb1b2e792832ed30798f3403a9f9d3cc1b0fa777920",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011200",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11200.ogg",
+    "output": "assets/audio/voice-680011200.ogg",
+    "sha256": "cf4d4682fefe69bf83126b4d897518d9d0cfcad7ffac66b567e64e63c8ca6974",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011220",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11220.ogg",
+    "output": "assets/audio/voice-680011220.ogg",
+    "sha256": "87efc4c792a1caf28863b76f242c7a98acb52a23d10ea174a4e3bafd379366b2",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011240",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11240.ogg",
+    "output": "assets/audio/voice-680011240.ogg",
+    "sha256": "0209d2325ec1c08e930071edc3672de15c77b752717406aac3faa01fdcb4d0d6",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011260",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11260.ogg",
+    "output": "assets/audio/voice-680011260.ogg",
+    "sha256": "a3603f0f7d7fd54b8804fca837b40ede7ba7837ca842823ca2e416175b63ecec",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011280",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11280.ogg",
+    "output": "assets/audio/voice-680011280.ogg",
+    "sha256": "a8dc14bb9804caf46349ebd5c74e7322a15fd1f8147b5c05e0d0470192b454ef",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011300",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11300.ogg",
+    "output": "assets/audio/voice-680011300.ogg",
+    "sha256": "1391472adf6607813584691d5512e6916087c1bd5d899b32a1694fc84836a861",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011320",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11320.ogg",
+    "output": "assets/audio/voice-680011320.ogg",
+    "sha256": "52f8ecc2c31cf1ef79271c91607b78b6e82693576b1fbc14bb85dd0e3b4fe846",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011340",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11340.ogg",
+    "output": "assets/audio/voice-680011340.ogg",
+    "sha256": "cc407200c46469de5dfb6cf3ed07e2e3b282431e43e80362d3c28c089b289d94",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011360",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11360.ogg",
+    "output": "assets/audio/voice-680011360.ogg",
+    "sha256": "ea57e1ab23cd2ac5065d31f619d66a3c90d9a76b9080c3ceb1c76e86fceabdeb",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011380",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11380.ogg",
+    "output": "assets/audio/voice-680011380.ogg",
+    "sha256": "1150c2dccba3fb61fe642874b3e59d384ab3c4b8fea9a971b6578d358a830bb2",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011400",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11400.ogg",
+    "output": "assets/audio/voice-680011400.ogg",
+    "sha256": "64ae8171be81f7ae83f367bf92fb7b46b92b13aa524502e7b2ee842e217b2912",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011420",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11420.ogg",
+    "output": "assets/audio/voice-680011420.ogg",
+    "sha256": "85803ec6beade55bf469b2edf4e415e54486e2eaefa13bb84d427982df8c4170",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011440",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11440.ogg",
+    "output": "assets/audio/voice-680011440.ogg",
+    "sha256": "90bd62ddb30d8e1c8a52888307611f127114e57077d82884ca2ae99843dc1646",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011460",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11460.ogg",
+    "output": "assets/audio/voice-680011460.ogg",
+    "sha256": "126887821ef21fbba4a00f83eed91dc43e7224264cf356a0da88c5c6aab4eb98",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011480",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11480.ogg",
+    "output": "assets/audio/voice-680011480.ogg",
+    "sha256": "afd9eb59d8d9bd028587366652e4cb0309b754a2e19d3e97a0c82c64f5c552b7",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011500",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11500.ogg",
+    "output": "assets/audio/voice-680011500.ogg",
+    "sha256": "df20b7239b3045f281ba0cf2557df5ffa7915b4c02f9f65407aa6f57639c9f7d",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011520",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11520.ogg",
+    "output": "assets/audio/voice-680011520.ogg",
+    "sha256": "07ed15cdaf3a33814bf5d68a5faddc8dfa547a1ca7dee77ae4977c92369618c2",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011540",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11540.ogg",
+    "output": "assets/audio/voice-680011540.ogg",
+    "sha256": "fabe2a484faf4e6f164ac54470b0a855ddd5c1d9661608142505e5fabf962e90",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011560",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11560.ogg",
+    "output": "assets/audio/voice-680011560.ogg",
+    "sha256": "4f9c548bdc36fb44c377d0b22e890ded4eebf5b3fd8d82312d5975aff1ddc4ca",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011580",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11580.ogg",
+    "output": "assets/audio/voice-680011580.ogg",
+    "sha256": "96f0a7f1d15b4be526e48ffc7afbf8929ceda2cb87be7e74af6d0aaa7bfaca38",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011600",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11600.ogg",
+    "output": "assets/audio/voice-680011600.ogg",
+    "sha256": "02fedf6e3d07458f967d4aadb944223b950bd1ed2e1dc373e9659e02e5f60edb",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011620",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11620.ogg",
+    "output": "assets/audio/voice-680011620.ogg",
+    "sha256": "5879769ab311fe6c64e30efe7cd4e63308ad274e7d32bd2c4c500be95b985fb4",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011640",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11640.ogg",
+    "output": "assets/audio/voice-680011640.ogg",
+    "sha256": "37c056aa90f259d7f41064a0cc0a9f58842f38af8eb831ef04142d1c28ed1068",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011660",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11660.ogg",
+    "output": "assets/audio/voice-680011660.ogg",
+    "sha256": "3a7864a39def9847138e4d7c2d3614a45cc146017261a077a050af6645f66f96",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011680",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11680.ogg",
+    "output": "assets/audio/voice-680011680.ogg",
+    "sha256": "42efeae47641afe99255af91d5c183011162f6b8f7a5d7ed20e182f4e8b1dad8",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011700",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11700.ogg",
+    "output": "assets/audio/voice-680011700.ogg",
+    "sha256": "68ab56ddd70fa0c7c30f1096bf8f9d3e4647b608e111d5e8f768ea10be8d2a65",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011720",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11720.ogg",
+    "output": "assets/audio/voice-680011720.ogg",
+    "sha256": "ca8f33c1baee8753ee7f807a4a203a55abd6ffa06acd41635092294d27fa1251",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011740",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11740.ogg",
+    "output": "assets/audio/voice-680011740.ogg",
+    "sha256": "a3fe9a21dc189d2503d86085abe001eaac1de23c34d3c6b8670e7c6d736fced0",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011760",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11760.ogg",
+    "output": "assets/audio/voice-680011760.ogg",
+    "sha256": "5c88d708ec94df425ce4654d9a6bf730ea1660b2ec4defe110671287b5ddb148",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011780",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11780.ogg",
+    "output": "assets/audio/voice-680011780.ogg",
+    "sha256": "c8ecfb5f31db7d4dbbba9e3a384622cb696c147bf6e10adbb924bfb3a5390b43",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011800",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11800.ogg",
+    "output": "assets/audio/voice-680011800.ogg",
+    "sha256": "8a1042a6732526a54c950778a4fff559c4efb5b51462e1943449cbb7633b4dc0",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011820",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11820.ogg",
+    "output": "assets/audio/voice-680011820.ogg",
+    "sha256": "cf07a55b4a6ec9fb8889778582e00875305f03d4091d15700b1116f6b05fe370",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011840",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11840.ogg",
+    "output": "assets/audio/voice-680011840.ogg",
+    "sha256": "26a875da233576497eed1b921ab0a70ae427092fb18961a089fe2c70d221cce7",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011860",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11860.ogg",
+    "output": "assets/audio/voice-680011860.ogg",
+    "sha256": "025aa1625a4276b3bf9449d3a960908dc53d53e3e917864ee11523e603f55394",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011880",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11880.ogg",
+    "output": "assets/audio/voice-680011880.ogg",
+    "sha256": "d949b9c1762d61ad109409b18f8b5b567b82f33b2a401622d4c499a67319a549",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011900",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11900.ogg",
+    "output": "assets/audio/voice-680011900.ogg",
+    "sha256": "a9dea58b408f845e33c26810b17b944fa8a778cda964da0b14b013be167dfe57",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011920",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11920.ogg",
+    "output": "assets/audio/voice-680011920.ogg",
+    "sha256": "6538c5ecad600e8c430e78c14bf63ad45834b2c8ec06a20dadb6d640ae5c2e78",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011940",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11940.ogg",
+    "output": "assets/audio/voice-680011940.ogg",
+    "sha256": "e51e0865faded02c9bff3252564f827e38ab5d77b873780a71a6d95649e4e625",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011960",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11960.ogg",
+    "output": "assets/audio/voice-680011960.ogg",
+    "sha256": "f633bfd1d28da96573be2404a41f5dd2943db65c4b8f04f4494c85eae77e0b14",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680011980",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_11980.ogg",
+    "output": "assets/audio/voice-680011980.ogg",
+    "sha256": "86cb6389c96015ded20999670407e7d23c0ba1a5859f65d85c4bdfb3b79b5c6b",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680012000",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_12000.ogg",
+    "output": "assets/audio/voice-680012000.ogg",
+    "sha256": "1b68b9bf64eb527f1b1d83d11bb1f6e978a808695db2cbfa40d41cc28dc4a47c",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680012020",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_12020.ogg",
+    "output": "assets/audio/voice-680012020.ogg",
+    "sha256": "54c6ae208fefbb641d47c78f96c044ea45d2c350c1860801d624afd7fe88519d",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680012040",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_12040.ogg",
+    "output": "assets/audio/voice-680012040.ogg",
+    "sha256": "4b7fd79b897b4f27d7e78fb47f8b06c04979a82c1c92d96005f3387b8e9b2583",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680012060",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_12060.ogg",
+    "output": "assets/audio/voice-680012060.ogg",
+    "sha256": "ec6149794fb14c02b52c6194f736660ada5ff76da9c1cabbfea54d0b7332933c",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680012080",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_12080.ogg",
+    "output": "assets/audio/voice-680012080.ogg",
+    "sha256": "96ba67e4097fcbabe3cf7b61725c628db67a13e803f969d49070ec6fd088e029",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680012100",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_12100.ogg",
+    "output": "assets/audio/voice-680012100.ogg",
+    "sha256": "7e5752119754a3ecb7ce2bb06f0372fce0c97b75404e4187e487e0f211259eb0",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680012120",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_12120.ogg",
+    "output": "assets/audio/voice-680012120.ogg",
+    "sha256": "e934f6824318a5d39b8de8489235629f9bc24154888416b6eec13a9dfe844cf7",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680012140",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_12140.ogg",
+    "output": "assets/audio/voice-680012140.ogg",
+    "sha256": "131c8e2a2cd0867c93b4100080b251069466ce49c7b8e55bea1afa1b0d52567c",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680012160",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_12160.ogg",
+    "output": "assets/audio/voice-680012160.ogg",
+    "sha256": "aecebdd394afa24e3975495a2e499cb8dcbe1a6ab041085a058dfeafd1cdeaa7",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680012180",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_12180.ogg",
+    "output": "assets/audio/voice-680012180.ogg",
+    "sha256": "05c7fbaf56e84bc2a52aece33a4701a475b05cbcad59921cfe7892e3cd97f8b0",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680012200",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_12200.ogg",
+    "output": "assets/audio/voice-680012200.ogg",
+    "sha256": "5ee00ba9c078eed20d46ac23e4f6ff08f77161eaeb35d816ea94fa1837012265",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680012220",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_12220.ogg",
+    "output": "assets/audio/voice-680012220.ogg",
+    "sha256": "1794acd8a6a965ea1baa04cef1886356f174c1eb59ff18717df9dd6361102594",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680012240",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_12240.ogg",
+    "output": "assets/audio/voice-680012240.ogg",
+    "sha256": "6dc587df0ac49d22bc0cf6f8fef381edc16a98477de91f375269b3424cb38ef6",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original voice 680012260",
+    "source_audio": "koe/z6800.ovk",
+    "decoded_source": "reference/original/audio/voice/z6800_12260.ogg",
+    "output": "assets/audio/voice-680012260.ogg",
+    "sha256": "534dc6bd1f1b5515f872b682c4c81cc4f4da85998fc54f94c63705dbee127573",
+    "source_sha256": "bc671a5618fbc7fba44beecd981668f7aeb0ba9f4d9707efddd15ad2d28b916a"
+  },
+  {
+    "role": "original story sound effect",
+    "resource": "ENGINE",
+    "decoded_source": "reference/original/audio/sfx/ENGINE.wav",
+    "output": "assets/audio/effect-ENGINE.wav",
+    "sha256": "8383dcecb8f5e4e3dc8f4bc894e4b0c875af7624a645215fe10096fbf12e523c",
+    "source_audio": "wav/ENGINE.nwa",
+    "source_sha256": "a72c6080d7bc3b1d8345d1ddde5d53504a2944e6963e89b446b85ceb579f6b14"
   }
 ]

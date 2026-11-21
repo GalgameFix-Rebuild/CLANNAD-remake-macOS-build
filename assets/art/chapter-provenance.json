@@ -41929,5 +41929,115 @@
       "reference/original/images/BG044N1/BG044N1.png"
     ],
     "generation_reference": "assets/art/after13/BG044.png"
+  },
+  {
+    "resource": "BG044N1H",
+    "output": "assets/art/after14/BG044N1H.png",
+    "reference": "reference/original/images/BG044N1H/BG044N1H.png",
+    "alpha": false,
+    "prompt": "Use case: lighting-weather / precise-object-edit. Create BG044N1H, the early-morning variant of a furnished Japanese visual novel apartment. Image 1 is the edit target, our approved curtain-closed room. Image 2 is the original early-morning version and specifies its lighting. Change only illumination: use gentle cool-neutral morning daylight diffused through the fully closed pale lavender curtain, with soft indirect light on the cream walls and green tatami as in image 2. Keep the room bright enough to read, without a direct sunlight patch or night-blue darkness. Preserve image 1's exact widescreen camera, architecture, posts and beams, full curtain silhouette, tatami seams, wooden chest of drawers, CRT television and cabinet, pale green dango plush, low bookshelf, basket and white corded telephone, foreground low table, pink bolster, floor cushion, table lamp and all ornaments. Keep every object's position, scale, shape and surface detail. Retain the same polished hand-painted 2D anime environment style and matte materials. Only an authored lighting variant; no redesign or new objects. Empty room, no people, new writing, logos, watermark, border or interface. Opaque landscape PNG with the edit target's 16:9 frame.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after13/BG044N1.png",
+        "role": "edit target: approved furnished room with closed curtains, exact composition and all props",
+        "sha256": "14c5c7a4b3ae3a6eabc9f8b9b0885152d71c07feccac96c3d320cba90ed46bc8"
+      },
+      {
+        "path": "reference/original/images/BG044N1H/BG044N1H.png",
+        "role": "original early-morning lighting reference; curtain stays closed",
+        "sha256": "729a68d4bef14a232ca8a187b7198b1a08875dda455f72d83f7253b5d561aed3"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-42473f23-92ad-4d98-8dac-807a307d0e07.png",
+    "size": [
+      1671,
+      941
+    ],
+    "sha256": "0beae60afde96e88e82b3fd02e5ab5c89cfcb1a747e811f7e81feb5ac4ee6368",
+    "references": [
+      "assets/art/after13/BG044N1.png",
+      "reference/original/images/BG044N1H/BG044N1H.png"
+    ],
+    "generation_reference": "assets/art/after13/BG044N1.png"
+  },
+  {
+    "resource": "BG044Y",
+    "output": "assets/art/after14/BG044Y.png",
+    "reference": "reference/original/images/BG044Y/BG044Y.png",
+    "alpha": false,
+    "prompt": "Use case: lighting-weather / precise-object-edit. Create BG044Y, the sunset variant of the furnished Japanese visual novel apartment. Image 1 is the edit target, our approved furnished daytime room. Image 2 is the original sunset variant and specifies the warm light and curtain. Change only illumination to the original gentle golden late-afternoon sunlight entering from the left window, warm peach-gold reflected light on the cream walls, wood and tatami, and softly warm window glow. Keep the pale lavender curtain tied on the right side of the left window, as in the target and original. Preserve image 1's exact widescreen camera, room geometry, all posts and beams and material texture, wooden chest of drawers, CRT television and cabinet, pale green dango plush with two simple eyes, bookshelf, basket, white corded telephone and small personal objects, low table in the foreground, pink bolster and cushion, lamp, mirror, plants and ornaments. Do not change furniture position, silhouette, shape or proportions. Keep hand-painted 2D anime background drawing and restrained matte surfaces, with controlled warm highlights rather than orange haze or overexposure. Empty room: no people, extra objects, invented readable writing, logos, watermark, border or game interface. Opaque landscape PNG matching image 1's 16:9 frame.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after13/BG044.png",
+        "role": "edit target: approved furnished daytime room, exact camera, geometry, furniture and props",
+        "sha256": "f240d8c2115b94c7be9f666fdea3317717eb7923baa96f095ea4b7f2d69f91f5"
+      },
+      {
+        "path": "reference/original/images/BG044Y/BG044Y.png",
+        "role": "original sunset lighting and tied-back curtain reference",
+        "sha256": "d257fc9cfe81d2fd35b35694cb01351abd55aecfb9128ef5a54b86fbf17a2292"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-c8c10a58-1aa8-4c86-a5a2-d21b75e08669.png",
+    "size": [
+      1670,
+      941
+    ],
+    "sha256": "0c298d6ffd55c09af0c822703aa280469fea5c30a869add55ac2fba8e5eb9e1a",
+    "references": [
+      "assets/art/after13/BG044.png",
+      "reference/original/images/BG044Y/BG044Y.png"
+    ],
+    "generation_reference": "assets/art/after13/BG044.png"
+  },
+  {
+    "resource": "BG048",
+    "output": "assets/art/after14/BG048.png",
+    "reference": "reference/original/images/BG048/BG048.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Empty background painting for a Japanese visual novel remake, landscape 16:9. Faithfully redraw the original BG048 reference: a cramped, lived-in electrical contractor's office seen from the doorway at the same slightly elevated camera. Preserve the crowded gray metal desk across the left foreground with papers, stacked books, beige canvas work bag, pencil cup, practical stationery and corded white phone; gray drawers below; blue-gray wheeled office chair near center; low shelves and folders and tan cardboard boxes below a left window with green horizontal blinds and sunlit foliage outside. Retain the aluminum folding ladder leaning in the center-right, yellow tool tote, stacked orange traffic cones in front of it, gray wall cabinets, modest pinned calendars and paperwork, and the large dark CRT television cropped close on the right. Keep the original relative object positions, depth and practical clutter, with a narrow clear passage between desk and equipment. Gently adapt to widescreen by extending the sides while preserving landmarks and scale. Soft daytime window light, natural gray-green and cream tones, believable soft shadows, detailed polished hand-painted 2D anime environment art, matte materials and clean perspective, consistent with a visual novel. No people or faces on posters/screens; no new decorations or extra equipment. Treat tiny document/box markings as unobtrusive indistinct strokes, not invented readable words, logos or brands. No watermark, borders or interface.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG048/BG048.png",
+        "role": "original small electrical contractor office, exact arrangement and daytime lighting",
+        "sha256": "71a24499a6d186c802697e87857deeb4c86423b4ab15f70a22842c8265e27ff4"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-89f6485a-3d00-43bc-b11b-53afe8b4c15f.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "1408cced7fb08548b0f9b725b57dfd02e4dbc3d70101264e4e457eeeb863fb63",
+    "references": [
+      "reference/original/images/BG048/BG048.png"
+    ]
+  },
+  {
+    "resource": "BG049B",
+    "output": "assets/art/after14/BG049B.png",
+    "reference": "reference/original/images/BG049B/BG049B.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Empty neighborhood street background for a Japanese visual novel remake, landscape 16:9. Faithfully redraw the original BG049B reference from the exact same street-level view down a narrow Japanese shopping street. Preserve the road receding to the right-of-center vanishing point, traditional low two-story shops and residences close along the left, tiled eaves, muted cream and dark wood facades, vertical shop signboards, street lamps with square lanterns, concrete utility poles and dense but orderly overhead cables extending into the distance. Retain the parked light blue compact car cropped at lower-left, small white kei truck beyond it, yellow work van and small dark scooter farther up the left, and white van parked on the right, with their original positions and proportions. Preserve potted plants beside the left shops, narrow sidewalks, subtle curb details and the cool blue daytime sky with soft clouds. Adapt gently to widescreen by extending scene at the sides while keeping the original architecture, depth and main landmarks. Clear soft daytime light, restrained colors, believable building and vehicle perspective, polished detailed hand-painted 2D anime environment art with matte materials; no glossy 3D or photography. No pedestrians, people, faces, new cars, new buildings or new decorative objects. Signboards should retain the original size, color and placement; use discreet indistinct marks rather than invented readable brands or phone numbers. No watermark, borders or game interface.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG049B/BG049B.png",
+        "role": "original neighborhood shopping street viewpoint B, architecture, vehicles and road layout",
+        "sha256": "b1dacd4158549aa65731a20671a1c2cc7838e3e6ea9c76ecdf8cfa58ee715959"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b83961f4-660e-44c5-b7cc-3b7e95fbc609.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "657e2b0cfed76e9bb632c7c2afd5db28ee2032d3c5164c424be32489b8619e4b",
+    "references": [
+      "reference/original/images/BG049B/BG049B.png"
+    ]
   }
 ]
