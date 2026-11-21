@@ -156,6 +156,8 @@ impl ChoiceOption {
 }
 #[derive(Clone, Debug, Deserialize)]
 struct ReviewRoute {
+    #[serde(default)]
+    start_cursor: usize,
     initial_flags: HashMap<String, i32>,
     choices: Vec<usize>,
 }
@@ -415,6 +417,10 @@ pub struct VoiceSource {
 
 #[derive(Debug, Deserialize)]
 struct Score {
+    #[serde(default)]
+    entry_points: HashMap<String, EntryPoint>,
+    #[serde(default)]
+    persistent_flags: Vec<String>,
     steps: Vec<Step>,
     #[serde(default)]
     psc_definitions: Vec<PscDefinition>,
@@ -427,6 +433,13 @@ struct Score {
     #[serde(default)]
     terminal_messages: Vec<String>,
 }
+#[derive(Clone, Debug, Deserialize)]
+struct EntryPoint {
+    cursor: usize,
+    first_message: String,
+    title: String,
+}
+
 #[derive(Debug, Deserialize)]
 struct CompatibleRevision {
     fingerprint: String,
@@ -920,6 +933,8 @@ impl Director {
     pub fn parse(json: &str) -> Result<Self> {
         let score: Score = serde_json::from_str(json).context("演出时间轴格式无效")?;
         ensure!(!score.steps.is_empty(), "演出时间轴为空");
+        ensure!(score.review_routes.values().chain(score.dated_review_routes.values()).all(|r|r.start_cursor<score.steps.len()),"篇章检查起点无效");
+        ensure!(score.entry_points.values().all(|e|e.cursor<score.steps.len() && score.steps.iter().any(|s|matches!(s,Step::Message{node_id,..} if node_id==&e.first_message))),"篇章入口无效");
         for step in &score.steps {
             if let Step::Unsupported { classification } = step {
                 ensure!(
@@ -1141,14 +1156,28 @@ impl Director {
         Ok(())
     }
 
-    pub fn reset(&mut self) -> Vec<Cue> {
-        self.message_snapshots.clear();
-        self.seek_target = None;
-        self.cursor = 0;
-        self.now_ms = 0;
-        self.state = State::default();
-        self.gate = Gate::Ready;
-        self.pump()
+    pub fn reset(&mut self) -> Vec<Cue> { self.reset_with_flags(HashMap::new()) }
+
+    pub fn persistent_flags(&self) -> &[String] { &self.score.persistent_flags }
+
+    pub fn entry_first_message(&self, name: &str) -> Option<&str> {
+        self.score.entry_points.get(name).map(|e|e.first_message.as_str())
+    }
+
+    pub fn reset_with_flags(&mut self, flags: HashMap<String,i32>) -> Vec<Cue> {
+        self.begin_at(0, flags, None)
+    }
+
+    pub fn reset_entry(&mut self, name: &str, flags: HashMap<String,i32>) -> Result<Vec<Cue>> {
+        let entry=self.score.entry_points.get(name).context("当前尚未制作这一篇章")?.clone();
+        Ok(self.begin_at(entry.cursor, flags, Some(entry.title)))
+    }
+
+    fn begin_at(&mut self, cursor: usize, flags: HashMap<String,i32>, title: Option<String>) -> Vec<Cue> {
+        self.message_snapshots.clear();self.seek_target=None;
+        self.cursor=cursor;self.now_ms=0;self.state=State::default();self.state.flags=flags;
+        if let Some(title)=title { self.state.date=title; }
+        self.gate=Gate::Ready;self.pump()
     }
 
     /// Global preferences apply when the next transition or window animation
@@ -1971,7 +2000,7 @@ impl Director {
             .cloned();
         self.message_snapshots.clear();
         self.seek_target = Some(id.to_string());
-        self.cursor = 0;
+        self.cursor = route.as_ref().map_or(0, |r|r.start_cursor);
         self.now_ms = 0;
         self.state = State::default();
         self.gate = Gate::Ready;
@@ -2100,6 +2129,31 @@ impl Director {
         Ok(())
     }
 
+    fn before_first_message(&self, start: usize, target: usize, returns: &[usize]) -> bool {
+        let mut pending = vec![(start, Vec::new())];
+        let mut visited = std::collections::HashSet::new();
+        while let Some((cursor, mut stack)) = pending.pop() {
+            if cursor == target && stack == returns { return true; }
+            if stack.len() > 32 || !visited.insert((cursor, stack.clone())) { continue; }
+            match self.score.steps.get(cursor) {
+                None | Some(Step::Message { .. }) => (),
+                Some(Step::Goto { target }) => pending.push((*target, stack)),
+                Some(Step::Branch { false_target, .. }) => {
+                    pending.push((*false_target, stack.clone()));
+                    pending.push((cursor + 1, stack));
+                }
+                Some(Step::Call { target: Some(target) }) => {
+                    stack.push(cursor + 1); pending.push((*target, stack));
+                }
+                Some(Step::Return {}) => {
+                    if let Some(next) = stack.pop() { pending.push((next, stack)); }
+                }
+                Some(_) => pending.push((cursor + 1, stack)),
+            }
+        }
+        false
+    }
+
     pub fn validate_snapshot(&self, saved: &PlaybackSnapshot, node: &str) -> Result<()> {
         if let Some(c) = &saved.state.calendar {
             self.validate_calendar(c, saved.now_ms)?;
@@ -2157,13 +2211,15 @@ impl Director {
             Step::Message { node_id, .. } => Some(node_id.as_str()),
             _ => None,
         });
+        let pending_entry = saved.state.message.is_none() && self.score.entry_points.values().any(|entry|
+            entry.first_message == node && self.before_first_message(entry.cursor, saved.cursor, &saved.state.return_stack));
         ensure!(
             saved.state.message.as_deref() == Some(node)
-                || (saved.state.message.is_none()
-                    && initial_node == Some(node)
+                || (saved.state.message.is_none() && (pending_entry ||
+                    (initial_node == Some(node)
                     && self.score.steps[..saved.cursor]
                         .iter()
-                        .all(|s| !matches!(s, Step::Message { .. }))),
+                        .all(|s| !matches!(s, Step::Message { .. }))))),
             "演出位置和剧情位置不一致"
         );
         if saved.gate == Gate::Message {
@@ -2766,22 +2822,23 @@ mod tests {
             let mut paths = BTreeMap::new();
             for (id, route) in &base.score.review_routes {
                 let flags: BTreeMap<_,_> = route.initial_flags.iter().map(|(k,v)|(k.clone(),*v)).collect();
-                paths.entry((flags,route.choices.clone())).or_insert_with(BTreeSet::new)
+                paths.entry((route.start_cursor,flags,route.choices.clone())).or_insert_with(BTreeSet::new)
                     .insert((id.clone(), None));
             }
             for (key, route) in &base.score.dated_review_routes {
                 let (day,id) = key.split_once(':').unwrap();
                 let flags: BTreeMap<_,_> = route.initial_flags.iter().map(|(k,v)|(k.clone(),*v)).collect();
-                paths.entry((flags,route.choices.clone())).or_insert_with(BTreeSet::new)
+                paths.entry((route.start_cursor,flags,route.choices.clone())).or_insert_with(BTreeSet::new)
                     .insert((id.to_owned(), Some(day.parse::<i32>().unwrap())));
             }
             let mut covered = HashSet::new();
             let mut restored = 0;
             let mut dated = 0;
             let mut restore = base.clone();
-            for ((flags, inputs), mut needed) in paths {
+            for ((start_cursor,flags, inputs), mut needed) in paths {
                 let mut director = base.clone();
                 director.state.flags = flags.into_iter().collect();
+                director.cursor = start_cursor;
                 let mut choices = inputs.into_iter();
                 let mut cues = director.pump();
                 for _ in 0..90000 {
@@ -3180,3 +3237,6 @@ fn test_story_fixture(name: &str) -> String {
             .join("assets/story").join(name),
     ).expect("historical story fixture")
 }
+
+#[cfg(test)]
+mod tests_after01;

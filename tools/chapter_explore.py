@@ -91,7 +91,7 @@ def explore_python(steps,fixtures,conditional=False):
                     if not condition(step,flags):pc=step['false_target']
                 elif k=='goto':pc=step['target']
                 elif k=='assign':flags[step['variable']]=evaluate(step['value'],flags)
-                elif k=='chapter':day=parse_label(step['date'])
+                elif k=='chapter':day=step['review_day'] if 'review_day' in step else parse_label(step['date'])
                 elif k=='calendar_start':day=parse_id(step['id'])
                 elif k=='combo':apply_combo(flags,step['action'])
                 elif k=='call' and 'target' in step:stack.append(pc);pc=step['target']

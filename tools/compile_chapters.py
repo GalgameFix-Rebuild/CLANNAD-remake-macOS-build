@@ -55,7 +55,7 @@ def message_id(scene, ident):
                'seen6445': 'nagisa-may-departure',
                'seen4904': 'kotomi-bad-date', 'seen4999': 'kotomi-bad-epilogue',
                'seen6729': 'nagisa-mei29', 'seen1009': 'fuko-prank8',
-               'seen7300': 'yukimura-ending', 'seen7100': 'yoshino', 'seen7500': 'misae', 'seen7600': 'kappei', 'seen4800': 'kotomi-epilogue'}
+               'seen7300': 'yukimura-ending', 'seen6800': 'after-story', 'seen7100': 'yoshino', 'seen7500': 'misae', 'seen7600': 'kappei', 'seen4800': 'kotomi-epilogue'}
     if scene in special: return f'{special[scene]}.{ident:08d}'
     chapter = parse_id('0' + scene[-3:]) - 13
     if scene[4] == '0': return f'chapter{chapter}.{ident:05d}'
@@ -596,7 +596,7 @@ class Compiler:
 
 
 def main():
-    from school_routes import build_chapter
+    from after01 import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}
@@ -709,6 +709,10 @@ def main():
                     if not belongs(ident,day) or ident in selected:continue
                     selected.add(ident)
                     entries.append(dict(group=group,label='选项 · '+option['text'][:10],detail=date_label(day)+' · 选择后的剧情',node_id=ident))
+    for key, section in score.get('chapter_sections',{}).items():
+        for anchor in metadata['scenes']:
+            if anchor['date']==key:
+                entries.append(dict(group=section['review_group'],label=anchor['title'],detail=section['title'],node_id=anchor['entry_message']))
     art_entries=json.loads((BASE/'assets/story/art-review-checkpoints.json').read_text())
     by_id={n['id']:n for n in story['nodes']}
     for entry in art_entries:

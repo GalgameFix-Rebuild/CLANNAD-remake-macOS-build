@@ -29,3 +29,8 @@ def parse_label(text):
 
 def parse_id(text):
     return ordinal(int(text[:2]), int(text[2:]))
+
+
+def review_key(route):
+    """A separately entered story phase never borrows a school-calendar date."""
+    return route.get('chapter_key') or date_id(route['day'])

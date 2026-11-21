@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from chapter_dates import date_id, parse_label, parse_id, label as date_label
+from chapter_dates import date_id, parse_label, parse_id, label as date_label, review_key
 
 
 def chapter_dates(story, score):
@@ -17,9 +17,9 @@ def chapter_dates(story, score):
     """
     dates = defaultdict(set)
     for message, route in score['review_routes'].items():
-        dates[message].add(date_id(route['day']))
+        dates[message].add(review_key(route))
     for key, route in score.get('dated_review_routes', {}).items():
-        dates[key.split(':', 1)[1]].add(date_id(route['day']))
+        dates[key.split(':', 1)[1]].add(review_key(route))
     for node in story['nodes']:
         if node['id'].startswith('prologue.'):
             dates[node['id']] = {'prologue'}
@@ -31,7 +31,7 @@ def chapter_dates(story, score):
         elif step['kind'] == 'calendar_start':
             anchors[index] = {step['id']}
         elif step['kind'] == 'chapter':
-            anchors[index] = {date_id(parse_label(step['date']))}
+            anchors[index] = {step.get('chapter_key') or date_id(parse_label(step['date']))}
     # The entry sequence begins before the first dialogue anchor.
     anchors[0] = {'prologue'}
     contexts = [set() for _ in steps]
@@ -159,7 +159,8 @@ def build_chapters(game, result, prepare_image):
     order = {'cg': 0, 'background': 1, 'sprite': 2, 'calendar': 3}
     chapters = []
     for day in sorted(used, key=lambda value: '' if value == 'prologue' else value):
-        title = '雪原序章' if day == 'prologue' else f"第{parse_id(day) - 13}章 · {date_label(parse_id(day))}"
+        section=score.get('chapter_sections',{}).get(day)
+        title = section['title'] if section else '雪原序章' if day == 'prologue' else f"第{parse_id(day) - 13}章 · {date_label(parse_id(day))}"
         resources = sorted(used[day], key=lambda ident: (order[chapter_assets[ident]['kind']], ident))
         chapters.append(dict(id='chapter-' + day, date=day, name=title, resources=resources))
     result.update(chapters=chapters, chapterAssets=chapter_assets, defaultChapter=chapters[-1]['id'])

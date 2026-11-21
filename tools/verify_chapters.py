@@ -27,7 +27,7 @@ def main():
     entries=json.loads((BASE/'assets/story/checkpoints.json').read_text())
     groups=sorted({e['group'] for e in entries})
     dates={g:datetime(2003,4 if (g+14 if g<=4 else g+12)<=30 else 5,(g+14 if g<=4 else g+12) if (g+14 if g<=4 else g+12)<=30 else (g+12)-30).date()
-           for g in groups if g<=4 or g>=7}
+           for g in groups if g<=4 or 7<=g<=36}
     months=sorted({d.month for d in dates.values()})
     calendar_month=dates[0].month
     parser=argparse.ArgumentParser(description=__doc__)
@@ -44,12 +44,15 @@ def main():
     parser.add_argument('--release',action='store_true',help='Check the release executable explicitly.')
     parser.add_argument('--executable',type=Path,help='Check a pinned development executable during concurrent local builds.')
     parser.add_argument('--capture-delay',type=float,default=.35,help='Seconds to let the native frame settle before capture.')
+    parser.add_argument('--story-progress',type=Path,help='Seed an isolated normal-play profile for title entry checks.')
+    parser.add_argument('--start-after-story',action='store_true',help='Check the unlocked normal After Story entry before inspection.')
     args=parser.parse_args()
     if args.executable and args.release:parser.error('--executable and --release cannot be combined')
     if args.executable and not args.executable.is_file():parser.error('Missing pinned executable')
     if args.max_per_group is not None and args.max_per_group<1:parser.error('--max-per-group must be positive')
     if args.start_at<0:parser.error('--start-at must not be negative')
     if not 0<=args.capture_delay<=10:parser.error('--capture-delay must be between 0 and 10')
+    if args.start_after_story and not args.story_progress:parser.error('--start-after-story requires --story-progress')
     OUT=args.out.resolve()
     OUT.mkdir(parents=True,exist_ok=True)
     launch=[str(args.executable.resolve())] if args.executable else [str(BASE/'launch.sh')]
@@ -78,6 +81,13 @@ def main():
         if preferences.exists():
             target=Path(saves)/'clannad-remake/saves/font-settings.json';target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(preferences,target)
+        if args.story_progress:
+            profile=json.loads(args.story_progress.read_text())
+            target=Path(saves)/'clannad-remake/saves'/json.loads((BASE/'assets/story/opening.json').read_text())['id']/'story-progress.json'
+            target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_text(json.dumps(profile,ensure_ascii=False)+'\n')
+        continue_index=2 if args.story_progress else 1
+        continue_y=438 if args.story_progress else 384
         try:
             sink='clannad_chapters_'+str(os.getpid())
             sink_module=subprocess.check_output(['pactl','load-module','module-null-sink','sink_name='+sink,'rate=44100','channels=2'],text=True).strip()
@@ -141,8 +151,8 @@ def main():
                 time.sleep(args.capture_delay)
                 from x11_capture import capture_window
                 capture_window(display,int(window,16),target)
-            def wait_for_node(node):
-                deadline=time.monotonic()+8
+            def wait_for_node(node,timeout=8):
+                deadline=time.monotonic()+timeout
                 while True:
                     result=click(button=8)
                     if f'->"{node}"' in result:return result
@@ -155,10 +165,56 @@ def main():
                     if f'choice_count={count}' in result:return result
                     assert time.monotonic()<deadline,result
                     time.sleep(.05)
-            click();click(960,384);time.sleep(1.2)
-            assert 'view=Continue->Continue' in click(button=8)
-            capture('continue-first-chapter')
             evidence=[]
+            def return_to_hub():
+                key(0xff1b);time.sleep(.3)
+                returned=click(150,550);deadline=time.monotonic()+5
+                while 'view=Pause->Pause' in returned and 'action=none' in returned:
+                    assert time.monotonic()<deadline,returned
+                    time.sleep(.15);returned=click(150,550)
+                assert 'view=Pause->TitleConfirm' in returned,returned
+                deadline=time.monotonic()+15;returned=click(button=8)
+                while 'view=TitleConfirm->TitleConfirm' in returned:
+                    assert time.monotonic()<deadline,returned
+                    key(0xff53);key(0xff0d);time.sleep(.2);returned=click(button=8)
+                assert 'view=Title->Title' in returned,returned
+                deadline=time.monotonic()+15
+                while True:
+                    returned=click(960,continue_y)
+                    if f'action=TitleSelect({continue_index})' in returned:break
+                    assert 'view=Title->Title' in returned and time.monotonic()<deadline,returned
+                    time.sleep(.15)
+                deadline=time.monotonic()+15
+                while True:
+                    returned=click(button=8)
+                    if 'view=Continue->Continue' in returned:break
+                    assert time.monotonic()<deadline,returned
+                    time.sleep(.1)
+            click()
+            if args.start_after_story:
+                capture('title-after-story-unlocked')
+                selected=click(960,384)
+                assert 'action=TitleSelect(1)' in selected,selected
+                deadline=time.monotonic()+40
+                notice=title=False
+                while True:
+                    result=click(button=8)
+                    if not notice and 'source=_system_dialog.ss:83' in result:
+                        capture('normal-after-story-inherit-notice');notice=True
+                    if not title and 'fantasy=Some(FantasyTitle { number: 11' in result and 'text_started_ms: Some' in result:
+                        time.sleep(.7);capture('normal-after-story-fantasy-title');title=True
+                    if 'dialogue_message="fantasy.01007910"' in result and 'gate=Message' in result:break
+                    assert time.monotonic()<deadline,result
+                    time.sleep(.1)
+                assert notice and title,(notice,title)
+                assert 'review_mode=false' in result,result
+                capture('normal-after-story-entry')
+                evidence.append(dict(entry=dict(node_id='fantasy.01007910',normal_after_story=True),diagnostics=result,reading='normal-after-story-entry.png'))
+                return_to_hub()
+            else:
+                click(960,continue_y);time.sleep(1.2)
+                assert 'view=Continue->Continue' in click(button=8)
+            capture('continue-first-chapter')
             choices_verified=False
             quick_choice_owner=None
             for group in args.groups:
@@ -176,7 +232,7 @@ def main():
                     cell=date.replace(day=1).weekday()+date.day-1
                     result=click(105+(cell%7)*32,314+(cell//7)*33)
                 else:
-                    result=click(202,579 if group==5 else 620)
+                    result=click(245,537) if group==37 else click(202,579 if group==5 else 620)
                 assert f'action=ReviewGroup({group})' in result,result
                 time.sleep(.35)
                 page=0
@@ -208,7 +264,7 @@ def main():
                         time.sleep(.35)
                     result=click(button=8)
                     assert 'review_mode=true' in result
-                    day=14+group if group<=4 else 12+group if group>=7 else None
+                    day=14+group if group<=4 else 12+group if 7<=group<=36 else None
                     if day is not None and not entry.get('calendar'):
                         assert f'chapter={date_label(day)} ' in result,(entry,result)
                     assert 'dynamic:chapter_asset' not in result
@@ -302,39 +358,7 @@ def main():
                         key(0xffc2)
                         choices_verified=True
                         quick_choice_owner=entry['node_id']
-                    key(0xff1b)
-                    time.sleep(.3)
-                    # The inspection hub is available through Continue on the title screen.
-                    returned=click(150,550)
-                    deadline=time.monotonic()+5
-                    while 'view=Pause->Pause' in returned and 'action=none' in returned:
-                        assert time.monotonic()<deadline, returned
-                        time.sleep(.15)
-                        returned=click(150,550)
-                    assert 'view=Pause->TitleConfirm' in returned, returned
-                    # Wait for actual input acceptance: software renderers can
-                    # present the confirmation later than its animation duration.
-                    deadline=time.monotonic()+15
-                    returned=click(button=8)
-                    while 'view=TitleConfirm->TitleConfirm' in returned:
-                        assert time.monotonic()<deadline, returned
-                        key(0xff53) # Right selects the confirmation's accept button.
-                        key(0xff0d)
-                        time.sleep(.2)
-                        returned=click(button=8)
-                    assert 'view=Title->Title' in returned, returned
-                    deadline=time.monotonic()+15
-                    while True:
-                        returned=click(960,384)
-                        if 'action=TitleSelect(1)' in returned:break
-                        assert 'view=Title->Title' in returned and time.monotonic()<deadline, returned
-                        time.sleep(.15)
-                    deadline=time.monotonic()+15
-                    while True:
-                        returned=click(button=8)
-                        if 'view=Continue->Continue' in returned:break
-                        assert time.monotonic()<deadline, returned
-                        time.sleep(.1)
+                    return_to_hub()
                     (OUT/'checkpoints.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n')
                 print(f'CHECKPOINT_GROUP_OK group={group} count={len(group_entries)}',flush=True)
             if args.nodes:

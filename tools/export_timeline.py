@@ -12,7 +12,7 @@ import hashlib
 import json
 from collections import defaultdict
 from pathlib import Path
-from chapter_dates import date_id
+from chapter_dates import date_id, review_key
 
 BASE = Path(__file__).resolve().parents[1]
 TIMELINE_PATH = Path('assets/story/timeline.json')
@@ -61,11 +61,11 @@ def message_dates(score):
     """Dates observed by the compiler, independent of shared script names."""
     message_days = defaultdict(set)
     for message, route in score.get('review_routes', {}).items():
-        if 'day' in route:message_days[message].add(date_id(route['day']))
+        if 'day' in route:message_days[message].add(review_key(route))
     for key, route in score.get('dated_review_routes', {}).items():
         day, message = key.split(':', 1)
         assert int(day) == route['day'], f'Inconsistent dated route: {key}'
-        message_days[message].add(date_id(int(day)))
+        message_days[message].add(review_key(route))
     return message_days
 
 
@@ -191,6 +191,8 @@ def build_timeline(story, score, metadata, message_links):
         inputs={role: digest(data) for role, data in [('story', story), ('score', score), ('scenes', metadata)]},
         nodes=list(nodes.values()), links=[dict(source=a, target=b, **({'option_id': o} if o else {}))
             for a, b, o in sorted(links, key=lambda item: (item[0], item[1], item[2] or ''))])
+    if score.get('entry_points'):
+        timeline['entry_nodes']={'school':timeline['entry_node'],**{key:entry_nodes[entry['first_message']] for key,entry in score['entry_points'].items()}}
     validate_timeline(timeline, story, score, metadata)
     return timeline
 
@@ -202,6 +204,9 @@ def validate_timeline(timeline, story, score, metadata):
         assert timeline['inputs'][role] == digest(data), 'Timeline is stale; run tools/compile_chapters.py'
     nodes = {n['id']: n for n in timeline['nodes']}
     assert len(nodes) == len(timeline['nodes']) and timeline['entry_node'] in nodes
+    if score.get('entry_points'):
+        roots={key:next(n['id'] for n in nodes.values() if n.get('entry_message')==entry['first_message']) for key,entry in score['entry_points'].items()}
+        assert timeline.get('entry_nodes')=={'school':timeline['entry_node'],**roots},'Story entry points are stale'
     messages = {m['id'] for m in story['nodes']}
     menus = {choice_id(s): s for s in score['steps'] if s['kind'] == 'choice'}
     message_days = message_dates(score)
@@ -236,7 +241,7 @@ def validate_timeline(timeline, story, score, metadata):
             assert set(node['terminal_options'])=={o['id'] for o in node['options']}
             terminal_options.update(node['terminal_options'])
     assert reached_options | terminal_options == {o['id'] for n in nodes.values() for o in n.get('options', [])}
-    reached, work = set(), [timeline['entry_node']]
+    reached, work = set(), list(timeline.get('entry_nodes',{'school':timeline['entry_node']}).values())
     while work:
         node = work.pop()
         if node in reached: continue

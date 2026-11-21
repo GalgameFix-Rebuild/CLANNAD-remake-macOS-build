@@ -287,6 +287,7 @@ fn main() {
                     variables[s["variable"].as_str().unwrap()],
                     Expr::parse(&s["value"], &variables),
                 ),
+                "chapter" if s.get("review_day").is_some() => Instr::Day(s["review_day"].as_u64().unwrap() as u8),
                 "chapter" => {
                     let text = s["date"].as_str().unwrap();
                     let (month, rest) = text.split_once('月').unwrap();

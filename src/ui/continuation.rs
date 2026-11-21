@@ -5,7 +5,7 @@ use glyphon::Weight;
 use serde::Deserialize;
 use std::sync::LazyLock;
 
-pub(super) const REVIEW_GROUP_LABELS: [&str; 37] = [
+pub(super) const REVIEW_GROUP_LABELS: [&str; 38] = [
     "4月14日",
     "4月15日",
     "4月16日",
@@ -43,6 +43,7 @@ pub(super) const REVIEW_GROUP_LABELS: [&str; 37] = [
     "5月16日",
     "5月17日",
     "5月18日",
+    "After Story",
 ];
 
 pub(super) fn review_day(group: usize) -> Option<i32> {
@@ -322,10 +323,13 @@ impl Ui {
         f.text(
             "review_special",
             "专项检查",
-            [94., 525., 208., 32.],
+            [94., 525., 80., 32.],
             17.,
             QUIET,
         );
+        if !GROUPS[37].is_empty() {
+            self.review_group_button(f,37,"After Story",[180.,522.,130.,30.]);
+        }
         for (index, group) in [5, 6].into_iter().enumerate() {
             self.review_group_button(
                 f,

@@ -1,0 +1,158 @@
+{
+  "status": "completed",
+  "chapter_key": "after-01",
+  "title": "After Story · 开篇",
+  "score_fingerprint": "a5675eee8d1c19ee",
+  "user_art_acceptance": "pending",
+  "review_scope": "New opening content and affected entry/profile/save/navigation interfaces only; prior full school audit reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "909e6d5f9586f189172465944461f9e1e7573795",
+    "previous_fingerprint": "9bfc93434e425368",
+    "previous_events": 167559,
+    "previous_messages": 84034,
+    "previous_score": "assets/direction/opening-school-routes-complete-v5.json",
+    "previous_story": "assets/story/opening-school-routes-complete-v5.json",
+    "chapter_key": "after-01",
+    "title": "After Story · 开篇",
+    "source_ranges": {
+      "seen6800.ss": [
+        1,
+        389
+      ],
+      "seen6900.ss": [
+        1294,
+        1378
+      ]
+    },
+    "previous_art_count": 1220,
+    "previous_art_canonical_sha256": "0638c89e2cec13a420b6ac856feb936d02dd33cce99b96331ebf4ba35f79e97a",
+    "previous_scene_anchors": 2226,
+    "previous_scene_anchors_canonical_sha256": "90939a7988041c86b87d4cd59ca9c6fa6afee83828e78b6e306af79d788d72e2",
+    "scope_notes": [
+      "Separate After Story start; completed school endings stay closed.",
+      "Original title unlock requires ten school clears and the Yukine/Misae light flags.",
+      "Permanent G variables and saved Nagisa data persist across normal new games; inspection paths do not grant progress.",
+      "Two legal completed-school profiles reconstructed through original choices, including the April22 starfish donation.",
+      "Fantasy XI and 115 bakery messages; stop before the original April5 calendar, with no invented May19 date."
+    ]
+  },
+  "totals": {
+    "messages": 84184,
+    "events": 167885,
+    "original_voices": 36069,
+    "art": 1221,
+    "checkpoints": 4070,
+    "timeline_anchors": 2237,
+    "timeline_kinds": {
+      "scene": 3435,
+      "choice": 280
+    },
+    "timeline_links": 4607
+  },
+  "incremental": {
+    "messages": 150,
+    "events": 326,
+    "new_voices": 54,
+    "new_pngs": 1,
+    "new_backgrounds": 1,
+    "new_sprites": 0,
+    "new_event_cgs": 0,
+    "reused_art": 28,
+    "new_timeline_anchors": 11,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 5,
+    "rust_library": 4,
+    "rust_ui": 3,
+    "title_interface_regressions": 4,
+    "result": "passed",
+    "logs": [
+      "artifacts/after01/python-tests.log",
+      "artifacts/after01/rust-pending-save.log",
+      "artifacts/after01/rust-ui-final.log",
+      "artifacts/after01/rust-title-interface.log"
+    ],
+    "audio": "artifacts/after01/new-audio-verification.json",
+    "comparison": "artifacts/after01/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 12,
+      "record": "artifacts/after01/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 16,
+      "record": "artifacts/after01/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 28,
+  "manual_native_review": {
+    "scope": "After Story opening new art, reuse compositions and directly affected interfaces",
+    "reviewed": [
+      {
+        "path": "artifacts/after01/native-review/native-navigation-0.jpg",
+        "sha256": "3712bf46fceaede714f146b1a8596bafedbd8a6ab13eb144f481556728177596"
+      },
+      {
+        "path": "artifacts/after01/native-review/native-saves-0.jpg",
+        "sha256": "e7105fb31132991506f35ff97d259c067c377b0536c52637173309a3b143a156"
+      },
+      {
+        "path": "artifacts/after01/native-navigation/title-after-story-unlocked.png",
+        "sha256": "ad8c4aaa3ebdd25283e8e44587a9992dfcfacc9612c61e5cd5a1a830a53eac44"
+      },
+      {
+        "path": "artifacts/after01/native-navigation/normal-after-story-inherit-notice.png",
+        "sha256": "4b9ed0efad4038d4f310bca2040e181d8b2922a3dc1f0084139f53d3b2fa2d32"
+      },
+      {
+        "path": "artifacts/after01/native-navigation/normal-after-story-fantasy-title.png",
+        "sha256": "415f81c9bf9b4682425013a84c360607311a0b9b36b7a91a6512971791329386"
+      },
+      {
+        "path": "artifacts/after01/native-navigation/continue-group-37.png",
+        "sha256": "e4c0c2b76b98b0104c076fe726a60024d5f46c051e683d1260871875112a7c15"
+      }
+    ],
+    "notes": [
+      "Empty BG315 preserves diagonal drag trails, blizzard haze and low contrast without added people.",
+      "Bakery and living-room reuse compositions, Nagisa uniform and Akio apron preserve original staging.",
+      "Inherited-data notice and fantasy XI title are readable native text; title menu and After Story inspection group fit the window.",
+      "Sixteen restored saves include four closed original school endings, pending notice/title, both actual inheritance profiles and representative bakery states."
+    ]
+  },
+  "direction": {
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 2,
+    "all_previous_school_endings_kept_closed": true,
+    "before_first_message_save": "Verified across source calls during inherit notice and fantasy XI title; return stack retained",
+    "inspection_grants_progress": false,
+    "legacy_profile_migration": "Only normal saves, newest present flag assignments retained"
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "2322b9d478c73fe2189bb77b30a6fea5c317bc138e013a20799a6d74f56e9727",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "modified_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "art_provenance": "assets/art/after01/provenance.json",
+  "reuse": "assets/art/after01-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 1,
+    "page_png_copies": 0,
+    "raw_generated_bytes_preserved": true,
+    "generated_location_is_symlink": true,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}

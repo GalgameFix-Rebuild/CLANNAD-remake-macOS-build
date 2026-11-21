@@ -99,3 +99,6 @@ python3 tools/export_timeline.py --mermaid artifacts/timeline/preview.mmd
 
 
 2026-11-22 学园篇路线收尾：新增90处锚点，累计2,226处；导出3,424个场景、280处选择与4,596条连接。美佐枝回忆、胜平后半段及幸村结局已接入；保留此前的场景编号。后续继续 After Story。
+
+
+2026-11-22 After Story 开篇：新增11处锚点，累计2,237处；导出3,435个场景、280处选择及4,607条连接。`entry_node` 保留学园篇入口，`entry_nodes` 显式列出 `school` 与 `after-story` 两个根；校验从两个入口检查可达性。开篇使用独立日期键 `after-01`，不补造5月19日。学园篇原作结局没有连入新篇。

@@ -1,4 +1,4 @@
-//! Initial (locked) title menu, adapted from _system_title.ss to 16:9.
+//! Title menu with source-gated After Story access, adapted from _system_title.ss to 16:9.
 use super::*;
 use winit::keyboard::{Key, NamedKey};
 
@@ -15,7 +15,7 @@ pub(super) struct TitleState {
     pub selection: usize,
     pub pending: Option<(usize, u64)>,
     keyboard_focus: bool,
-    emphasis: [f32; 5],
+    emphasis: [f32; 6],
 }
 
 #[cfg(test)]
@@ -143,7 +143,7 @@ impl TitleState {
     fn phase(&self, start: u64, duration: u64) -> f32 {
         (self.elapsed_ms.saturating_sub(start) as f32 / duration as f32).min(1.)
     }
-    fn focused(&self, pointer: (f32, f32)) -> Option<usize> {
+    fn focused(&self, pointer: (f32, f32), count: usize) -> Option<usize> {
         if let Some((index, _)) = self.pending {
             Some(index)
         } else if !self.ready() {
@@ -151,20 +151,25 @@ impl TitleState {
         } else if self.keyboard_focus {
             Some(self.selection)
         } else {
-            (0..5).find(|i| contains(menu_rect(*i), pointer))
+            (0..count).find(|i| contains(menu_rect(*i), pointer))
         }
     }
 }
 
-fn menu_items() -> [(&'static str, &'static str, Action); 5] {
-    [
+fn menu_items(after: bool) -> Vec<(&'static str, &'static str, Action)> {
+    let mut items = vec![
         ("new_game", "开始游戏", Action::Start(false)),
         ("load_game", "继续游戏", Action::Open(View::Continue)),
         ("configuration", "环境设置", Action::Open(View::Settings)),
         ("credits", "制作人员", Action::Open(View::Credits)),
         ("quit_game", "退出游戏", Action::Open(View::QuitConfirm)),
-    ]
+    ];
+    if after {
+        items.insert(1, ("after_story", "After Story", Action::StartAfterStory));
+    }
+    items
 }
+
 fn menu_rect(index: usize) -> Rect {
     [
         MENU_X,
@@ -175,6 +180,9 @@ fn menu_rect(index: usize) -> Rect {
 }
 
 impl Ui {
+    fn title_menu_items(&self) -> Vec<(&'static str, &'static str, Action)> {
+        menu_items(self.after_story_available())
+    }
     pub(super) fn title_background(&self) -> bool {
         self.view == View::Title
             || (self.previous == View::Title
@@ -205,7 +213,9 @@ impl Ui {
         self.drag_slider();
         if self.view == View::Title && self.title.ready() {
             self.title.keyboard_focus = false;
-            if let Some(index) = (0..5).find(|i| contains(menu_rect(*i), pointer)) {
+            if let Some(index) =
+                (0..self.title_menu_items().len()).find(|i| contains(menu_rect(*i), pointer))
+            {
                 self.title.selection = index;
             }
         }
@@ -219,7 +229,7 @@ impl Ui {
         Signal::None
     }
     pub(super) fn select_title(&mut self, index: usize) {
-        if self.title.ready() && index < 5 {
+        if self.title.ready() && index < self.title_menu_items().len() {
             self.title.selection = index;
             self.title.pending = Some((index, 0));
             self.audio.play_title_select();
@@ -227,7 +237,8 @@ impl Ui {
     }
     pub(super) fn tick_title(&mut self, delta: u64) {
         self.title.elapsed_ms = self.title.elapsed_ms.saturating_add(delta).min(INTRO_MS);
-        let focused = self.title.focused(self.cursor);
+        let items = self.title_menu_items();
+        let focused = self.title.focused(self.cursor, items.len());
         let blend = 1. - (-(delta as f32) / 65.).exp();
         for (index, emphasis) in self.title.emphasis.iter_mut().enumerate() {
             let target = if focused == Some(index) { 1. } else { 0. };
@@ -241,7 +252,7 @@ impl Ui {
         if let Some((index, elapsed)) = self.title.pending.as_mut() {
             *elapsed = elapsed.saturating_add(delta);
             if *elapsed >= 1000 {
-                let action = menu_items()[*index].2.clone();
+                let action = items[*index].2.clone();
                 self.title.pending = None;
                 self.perform(action);
             }
@@ -285,12 +296,13 @@ impl Ui {
             Key::Named(NamedKey::ArrowUp | NamedKey::ArrowDown) => {
                 self.title.finish();
                 self.title.keyboard_focus = true;
+                let count = self.title_menu_items().len();
                 let offset = if matches!(key, Key::Named(NamedKey::ArrowUp)) {
-                    4
+                    count - 1
                 } else {
                     1
                 };
-                self.title.selection = (self.title.selection + offset) % 5;
+                self.title.selection = (self.title.selection + offset) % count;
                 Some(Signal::None)
             }
             Key::Named(NamedKey::Enter | NamedKey::Space) => {
@@ -317,7 +329,11 @@ impl Ui {
             .pending
             .map_or(0., |(_, elapsed)| (elapsed as f32 / 1000.).min(1.).powi(2));
         let logo = self.title.phase(2700, 1000)
-            * if self.title.pending.is_some_and(|(index, _)| index == 1) {
+            * if self.title.pending.is_some_and(|(index, _)| {
+                self.title_menu_items()
+                    .get(index)
+                    .is_some_and(|(_, _, action)| matches!(action, Action::Open(View::Continue)))
+            }) {
                 1. - leaving
             } else {
                 1.
@@ -339,7 +355,7 @@ impl Ui {
             logo,
         );
         let menu = self.title.phase(3700, 1500).powi(2) * (1. - leaving);
-        for (index, (id, label, _)) in menu_items().into_iter().enumerate() {
+        for (index, (id, label, _)) in self.title_menu_items().into_iter().enumerate() {
             let rect = menu_rect(index);
             let emphasis = self.title.emphasis[index];
             let color = std::array::from_fn(|channel| {

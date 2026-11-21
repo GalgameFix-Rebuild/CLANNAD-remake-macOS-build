@@ -1,3 +1,4 @@
+mod progress;
 use crate::{
     audio::{Audio, MusicContext},
     fonts::{DEFAULT_FAMILY, FontColor, FontPreferences, FontTarget, TextMode},
@@ -54,6 +55,7 @@ pub enum View {
 #[derive(Clone, Debug)]
 pub enum Action {
     Start(bool),
+    StartAfterStory,
     Jump(String),
     Calendar(String),
     Continue,
@@ -172,6 +174,8 @@ pub struct Ui {
     settings_design: settings_design::State,
     settings_preview_started: Instant,
     panel: settings_input::PanelState,
+    story_progress: clannad_remake::profile::Progress,
+    story_progress_path: PathBuf,
     read_progress: ReadProgress,
     read_progress_path: PathBuf,
     pub skipping: bool,
@@ -252,6 +256,8 @@ impl Ui {
             settings.no_transition_animation,
             settings.no_window_animation,
         );
+        let story_progress_path=save_dir.join("story-progress.json");
+        let story_progress=progress::load(&story_progress_path,&director);
         let mut audio = Audio::inactive();
         audio.apply_settings(&settings.audio);
         director.validate_nodes(
@@ -314,6 +320,8 @@ impl Ui {
             settings_design: settings_design::State::default(),
             settings_preview_started: Instant::now(),
             panel: settings_input::PanelState::default(),
+            story_progress,
+            story_progress_path,
             read_progress,
             read_progress_path,
             skipping: false,
@@ -424,6 +432,7 @@ impl Ui {
         self.audio
             .set_music_gain(self.director.state.music.gain(self.director.now_ms));
         self.sync_ambience();
+        self.sync_story_progress();
     }
     fn sync_ambience(&mut self) {
         // Only original PCM loop commands start ambient tracks. SIZEN is
@@ -521,6 +530,7 @@ impl Ui {
             Ok(review) => {
                 self.stop_skipping();
                 self.review_mode = review;
+                self.install_story_globals();
                 self.navigation.clear();
                 self.view = if self.director.gate == clannad_remake::direction::Gate::Finished {
                     View::End
@@ -560,6 +570,7 @@ impl Ui {
     }
     fn perform_inner(&mut self, action: Action) -> Signal {
         match action {
+            Action::StartAfterStory => return self.start_after_story(),
             Action::Start(preview) => {
                 self.stop_skipping();
                 self.review_mode = preview;
@@ -580,7 +591,7 @@ impl Ui {
                     self.line_changed();
                     self.sync_audio(true);
                 } else {
-                    let cues = self.director.reset();
+                    let cues = self.director.reset_with_flags(self.story_progress.start_flags());
                     self.apply_cues(cues);
                 }
             }
@@ -689,6 +700,7 @@ impl Ui {
                             .seek(&self.engine.node().id)
                             .expect("rollback entry");
                     }
+                    self.install_story_globals();
                     self.departure = None;
                     self.line_changed();
                     self.sync_audio(true);
@@ -1641,6 +1653,8 @@ impl Ui {
                                 "春原与芽衣的故事已结束。".into()
                             } else if self.completed_ending_title().is_some() {
                                 "这条路线的故事已结束。".into()
+                            } else if self.director.state.date.starts_with("After Story") {
+                                format!("已读完{}。",self.director.state.date)
                             } else {
                                 format!(
                                     "已读完当前路线截至{}的制作内容。",

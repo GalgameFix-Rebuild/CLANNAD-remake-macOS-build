@@ -1,0 +1,32 @@
+{
+  "scope": "After Story opening",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "assets": [
+    {
+      "resource": "BG315",
+      "output": "assets/art/after01/BG315.png",
+      "reference": "reference/original/images/BG315/BG315.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. Remake background BG315 from the supplied exact original. Wide 16:9 opaque contemporary anime visual-novel environment painting. A vast nearly featureless pale blue-lavender snowfield lost in a white blizzard. Preserve the original sparse composition and low contrast: two shallow irregular parallel drag trails cross the middle distance diagonally from the lower left toward the upper right, with small ridges of disturbed snow and soft cool blue shadows. These are dragged tracks, not neat tire ruts, footprints, a road, or railway. The upper half dissolves into diffuse white-gray overcast haze; soft falling snow crosses the whole frame. Refined natural snow texture and subtle depth, coherent diffuse overcast illumination, delicate painted edges, faithful melancholic empty atmosphere. Extend the original scene naturally to widescreen. EMPTY landscape, no people, no girl or robot, no animals, no buildings, trees, mountains, fences, vehicles, objects, UI, text, logos or watermark. Keep the desolate simplicity and recognizable diagonal trails; do not invent a scenic postcard or dramatic light.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG315/BG315.png",
+          "sha256": "87ca71627f1f8c48f524ab05d28770b353f60b152a79322e9c9b1c28a064229f",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-85bafc50-b94a-427d-b1f8-92e877119cd3.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "5a87c71d39d8539dd2047e8ac72931734db2f07d21121b3cefe59f13e1b5504d"
+    }
+  ],
+  "newly_generated_images": 1,
+  "native_verification": "assets/art/after01-verification.json"
+}

@@ -1,0 +1,248 @@
+use super::*;
+use clannad_remake::profile::Progress;
+
+pub(super) fn load(path: &std::path::Path, director: &Director) -> Progress {
+    let mut progress: Progress = crate::settings::read_json(path)
+        .ok()
+        .flatten()
+        .unwrap_or_default();
+    progress.normalize(director.persistent_flags());
+    if !path.exists() {
+        if let Some(parent) = path.parent() {
+            if let Ok(entries) = std::fs::read_dir(parent) {
+                let mut files: Vec<_> = entries.flatten().map(|entry| entry.path()).collect();
+                files.sort_by_key(|file| {
+                    (
+                        file.metadata().and_then(|m| m.modified()).ok(),
+                        file.clone(),
+                    )
+                });
+                for file in files {
+                    let name = file.file_name().unwrap_or_default().to_string_lossy();
+                    if name == "progress.json"
+                        || (name.starts_with("slot-") && name.ends_with(".json"))
+                    {
+                        if let Ok(saved) = clannad_remake::persistence::read_snapshot(&file) {
+                            if !saved.review {
+                                if let Some(stage) = saved.direction {
+                                    progress
+                                        .observe(&stage.state.flags, director.persistent_flags());
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if !path.exists() && !progress.flags.is_empty() {
+        let _ = crate::settings::write_json(path, &progress);
+    }
+    progress
+}
+impl Ui {
+    pub(super) fn install_story_globals(&mut self) {
+        if self.review_mode || self.story_progress.flags.is_empty() {
+            return;
+        }
+        self.director
+            .state
+            .flags
+            .extend(self.story_progress.start_flags());
+    }
+    pub(super) fn after_story_available(&self) -> bool {
+        self.director.entry_first_message("after-story").is_some()
+            && self.story_progress.after_story_unlocked()
+    }
+    pub(super) fn sync_story_progress(&mut self) {
+        if self.review_mode {
+            return;
+        }
+        if self
+            .story_progress
+            .observe(&self.director.state.flags, self.director.persistent_flags())
+        {
+            if let Err(error) =
+                crate::settings::write_json(&self.story_progress_path, &self.story_progress)
+            {
+                self.notify(format!("通关进度保存失败：{error}"));
+            }
+        }
+    }
+    pub(super) fn start_after_story(&mut self) -> Signal {
+        if !self.after_story_available() {
+            return Signal::None;
+        }
+        let first = self
+            .director
+            .entry_first_message("after-story")
+            .unwrap()
+            .to_owned();
+        self.stop_skipping();
+        self.review_mode = false;
+        self.automatic = false;
+        self.navigation.clear();
+        self.engine.seek(&first).expect("After Story entry");
+        self.direction_history.clear();
+        self.departure = None;
+        self.audio.play_voice(None);
+        self.audio.stop_ambient();
+        self.audio.stop_music();
+        self.hidden = false;
+        self.view = View::Play;
+        self.last_tick = Instant::now();
+        let cues = self
+            .director
+            .reset_entry("after-story", self.story_progress.start_flags())
+            .expect("After Story score");
+        self.apply_cues(cues);
+        Signal::None
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use clannad_remake::direction::Gate;
+    fn tick(ui: &mut Ui) {
+        let cues = match ui.director.gate {
+            Gate::Message => ui.director.advance(),
+            Gate::Time { until_ms, .. } => ui
+                .director
+                .tick(until_ms.saturating_sub(ui.director.now_ms)),
+            Gate::Ready => ui.director.tick(0),
+            ref g => panic!("Unexpected {g:?}"),
+        };
+        ui.apply_cues(cues);
+    }
+    #[test]
+    fn after01_title_unlock_inheritance_and_early_save_survive_restart() {
+        let path =
+            std::env::temp_dir().join(format!("clannad-after01-title-{}", std::process::id()));
+        let mut ui = Ui::new(path.clone()).unwrap();
+        assert!(!ui.after_story_available());
+        let mut profiles: Vec<Progress> = serde_json::from_str(include_str!(
+            "../../assets/direction/after01-review-profiles.json"
+        ))
+        .unwrap();
+        ui.story_progress = profiles.remove(1);
+        crate::settings::write_json(&ui.story_progress_path, &ui.story_progress).unwrap();
+        drop(ui);
+        let mut ui = Ui::new(path.clone()).unwrap();
+        assert!(ui.after_story_available());
+        ui.title.finish();
+        let f = ui.frame();
+        assert!(f.text.iter().any(|t| t.id == "title_after_story"));
+        assert_eq!(ui.buttons.len(), 6);
+        ui.perform(Action::TitleSelect(1));
+        ui.tick_title(1000);
+        assert_eq!(ui.view, View::Play);
+        assert!(!ui.review_mode);
+        assert!(ui.director.state.message.is_none());
+        let pending = ui.director.snapshot();
+        ui.save(1);
+        ui.load(1);
+        assert_eq!(ui.director.snapshot(), pending);
+        for _ in 0..1500 {
+            if ui.director.state.message.as_deref() == Some("after-story.19000030") {
+                break;
+            }
+            tick(&mut ui);
+        }
+        assert_eq!(ui.engine.node().id, "after-story.19000030");
+        assert_eq!(
+            ui.director.state.flags.get("@ヒトデは親父にあげた"),
+            Some(&1)
+        );
+        let saved = ui.director.snapshot();
+        ui.save(2);
+        ui.perform(Action::Start(false));
+        assert_eq!(
+            ui.director.state.flags.get("@美佐枝シナリオをクリアした"),
+            Some(&1)
+        );
+        ui.load(2);
+        assert_eq!(ui.director.snapshot(), saved);
+        for _ in 0..3 {
+            tick(&mut ui);
+        }
+        // A later original global assignment must survive a history rollback.
+        ui.director
+            .state
+            .flags
+            .insert("@ヒトデは親父にあげた".into(), 0);
+        ui.sync_story_progress();
+        ui.perform(Action::Rollback);
+        assert_eq!(
+            ui.director.state.flags.get("@ヒトデは親父にあげた"),
+            Some(&0)
+        );
+        assert_eq!(ui.story_progress.flags["@ヒトデは親父にあげた"], 0);
+        std::fs::remove_dir_all(path).unwrap();
+    }
+    #[test]
+    fn after01_inspection_does_not_grant_unlock_progress_and_sidebar_stays_inside() {
+        let path =
+            std::env::temp_dir().join(format!("clannad-after01-review-{}", std::process::id()));
+        let mut ui = Ui::new(path.clone()).unwrap();
+        ui.perform(Action::Open(View::Continue));
+        ui.perform(Action::ReviewGroup(37));
+        ui.menu.tick(1000, true);
+        let frame = ui.frame();
+        let button = ui
+            .buttons
+            .iter()
+            .find(|b| matches!(b.action, Action::ReviewGroup(37)))
+            .unwrap();
+        assert!(button.rect[1] + button.rect[3] <= 654.);
+        assert!(frame.text.iter().any(|t| t.value == "After Story"));
+        ui.perform(Action::Jump("fantasy.01007910".into()));
+        assert!(ui.review_mode);
+        for _ in 0..1500 {
+            if ui.director.gate == Gate::Finished {
+                break;
+            }
+            tick(&mut ui);
+        }
+        assert_eq!(ui.view, View::End);
+        assert!(ui.story_progress.flags.is_empty());
+        assert!(!ui.story_progress_path.exists());
+        ui.save(2);
+        drop(ui);
+        let ui = Ui::new(path.clone()).unwrap();
+        assert!(!ui.after_story_available());
+        assert!(ui.story_progress.flags.is_empty());
+        std::fs::remove_dir_all(path).unwrap();
+    }
+    #[test]
+    fn after01_legacy_migration_keeps_latest_normal_values_and_ignores_inspection() {
+        let path =
+            std::env::temp_dir().join(format!("clannad-after01-migrate-{}", std::process::id()));
+        let mut ui = Ui::new(path.clone()).unwrap();
+        ui.perform(Action::Jump("hill.question".into()));
+        let mut saved = ui.engine.snapshot();
+        let mut stage = ui.director.snapshot();
+        stage.state.flags.insert("@ヒトデは親父にあげた".into(), 1);
+        stage.state.flags.insert("@光".into(), 7);
+        saved.direction = Some(stage.clone());
+        saved.review = false;
+        clannad_remake::persistence::write_snapshot(&ui.save_dir.join("slot-1.json"), &saved)
+            .unwrap();
+        stage.state.flags.insert("@ヒトデは親父にあげた".into(), 0);
+        stage.state.flags.insert("@光".into(), 6);
+        saved.direction = Some(stage.clone());
+        clannad_remake::persistence::write_snapshot(&ui.save_dir.join("slot-2.json"), &saved)
+            .unwrap();
+        stage.state.flags.insert("@ヒトデは親父にあげた".into(), 1);
+        stage.state.flags.insert("@光".into(), 10);
+        saved.direction = Some(stage);
+        saved.review = true;
+        clannad_remake::persistence::write_snapshot(&ui.save_dir.join("slot-3.json"), &saved)
+            .unwrap();
+        let progress = load(&ui.story_progress_path, &ui.director);
+        assert_eq!(progress.flags["@ヒトデは親父にあげた"], 0);
+        assert_eq!(progress.flags["@光"], 6);
+        assert!(ui.story_progress_path.exists());
+        std::fs::remove_dir_all(path).unwrap();
+    }
+}

@@ -68,6 +68,8 @@ pub struct Story {
     pub title: String,
     pub start: String,
     pub preview: String,
+    #[serde(default)]
+    pub additional_starts: Vec<String>,
     pub nodes: Vec<Node>,
     #[serde(default)]
     pub node_aliases: HashMap<String, String>,
@@ -215,6 +217,9 @@ impl Engine {
         if !index.contains_key(&story.preview) {
             bail!("找不到预览起点");
         }
+        for root in &story.additional_starts {
+            if !index.contains_key(root) { bail!("找不到篇章起点：{root}"); }
+        }
         for node in &story.nodes {
             for target in node
                 .next
@@ -360,6 +365,7 @@ impl Engine {
     pub fn validate_reachable(&self) -> bool {
         let mut visited = HashSet::new();
         let mut pending = vec![self.story.start.clone()];
+        pending.extend(self.story.additional_starts.iter().cloned());
         while let Some(id) = pending.pop() {
             if !visited.insert(id.clone()) {
                 continue;

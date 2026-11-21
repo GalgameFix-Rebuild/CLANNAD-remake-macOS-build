@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "8f40bfe4e5ba4c66b6ca2edf896e5a79ba7b14851bd486cc3370bdfcee5242f4",
-    "score": "44aff7f9814d0e6f68981f275bce953ef588456aec43d91c0e53729e34473ced",
-    "scenes": "f371477ee5fae59d3836c145ac2d5fb9172bb91aff127fa66b08354d746e1858"
+    "story": "2b3f3dea02c73e040d57a67eb68b18c76f9fc30c7cac1d7b54cb0c2ce3a368ef",
+    "score": "26ef377c25321794dfa56fd4399512a6b86ef77a5187bbe1b9e5f4a07f54a8bd",
+    "scenes": "5b38bd57f59ab98560c20da1e86eb6abfa9ccc80aa3b5f99f04c16f31ba48407"
   },
   "nodes": [
     {
@@ -38355,6 +38355,138 @@
       ]
     },
     {
+      "id": "scene.after01.after-story.19000030",
+      "kind": "scene",
+      "title": "面包店的清晨",
+      "date": "after-01",
+      "section_id": "scene.after01.after-story.19000030",
+      "entry_message": "after-story.19000030",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after01.after-story.19000270",
+      "kind": "scene",
+      "title": "毕业之后",
+      "date": "after-01",
+      "section_id": "scene.after01.after-story.19000270",
+      "entry_message": "after-story.19000270",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after01.after-story.19000450",
+      "kind": "scene",
+      "title": "秋生的提议",
+      "date": "after-01",
+      "section_id": "scene.after01.after-story.19000450",
+      "entry_message": "after-story.19000450",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after01.after-story.19000590",
+      "kind": "scene",
+      "title": "开始在店里工作",
+      "date": "after-01",
+      "section_id": "scene.after01.after-story.19000590",
+      "entry_message": "after-story.19000590",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after01.after-story.19000750",
+      "kind": "scene",
+      "title": "春假结束后的安排",
+      "date": "after-01",
+      "section_id": "scene.after01.after-story.19000750",
+      "entry_message": "after-story.19000750",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after01.after-story.19000870",
+      "kind": "scene",
+      "title": "面包店里的渚",
+      "date": "after-01",
+      "section_id": "scene.after01.after-story.19000870",
+      "entry_message": "after-story.19000870",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after01.after-story.19001050",
+      "kind": "scene",
+      "title": "围裙与招呼",
+      "date": "after-01",
+      "section_id": "scene.after01.after-story.19001050",
+      "entry_message": "after-story.19001050",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after01.after-story.19001170",
+      "kind": "scene",
+      "title": "两个人一起工作的未来",
+      "date": "after-01",
+      "section_id": "scene.after01.after-story.19001170",
+      "entry_message": "after-story.19001170",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after01.fantasy.01007910",
+      "kind": "scene",
+      "title": "幻想世界 XI · 雪中的前行",
+      "date": "after-01",
+      "section_id": "scene.after01.fantasy.01007910",
+      "entry_message": "fantasy.01007910",
+      "route_tags": [
+        "after-story",
+        "fantasy"
+      ]
+    },
+    {
+      "id": "scene.after01.fantasy.01008100",
+      "kind": "scene",
+      "title": "幻想世界 XI · 小小生命的帮助",
+      "date": "after-01",
+      "section_id": "scene.after01.fantasy.01008100",
+      "entry_message": "fantasy.01008100",
+      "route_tags": [
+        "after-story",
+        "fantasy"
+      ]
+    },
+    {
+      "id": "scene.after01.fantasy.01008220",
+      "kind": "scene",
+      "title": "幻想世界 XI · 再迈出一步",
+      "date": "after-01",
+      "section_id": "scene.after01.fantasy.01008220",
+      "entry_message": "fantasy.01008220",
+      "route_tags": [
+        "after-story",
+        "fantasy"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -46991,6 +47123,50 @@
       "source": "choice.seen7600.11011250.11011260",
       "target": "scene.at.kappei.11011360",
       "option_id": "option.seen7600.11011260"
+    },
+    {
+      "source": "scene.after01.after-story.19000030",
+      "target": "scene.after01.after-story.19000270"
+    },
+    {
+      "source": "scene.after01.after-story.19000270",
+      "target": "scene.after01.after-story.19000450"
+    },
+    {
+      "source": "scene.after01.after-story.19000450",
+      "target": "scene.after01.after-story.19000590"
+    },
+    {
+      "source": "scene.after01.after-story.19000590",
+      "target": "scene.after01.after-story.19000750"
+    },
+    {
+      "source": "scene.after01.after-story.19000750",
+      "target": "scene.after01.after-story.19000870"
+    },
+    {
+      "source": "scene.after01.after-story.19000870",
+      "target": "scene.after01.after-story.19001050"
+    },
+    {
+      "source": "scene.after01.after-story.19001050",
+      "target": "scene.after01.after-story.19001170"
+    },
+    {
+      "source": "scene.after01.fantasy.01007910",
+      "target": "scene.after01.fantasy.01008100"
+    },
+    {
+      "source": "scene.after01.fantasy.01007910",
+      "target": "scene.after01.fantasy.01008220"
+    },
+    {
+      "source": "scene.after01.fantasy.01008100",
+      "target": "scene.after01.after-story.19000030"
+    },
+    {
+      "source": "scene.after01.fantasy.01008220",
+      "target": "scene.after01.after-story.19000030"
     },
     {
       "source": "scene.apr14.class",
@@ -62580,5 +62756,9 @@
       "source": "scene.school-routes.yukimura.09002420",
       "target": "scene.school-routes.yukimura.09002590"
     }
-  ]
+  ],
+  "entry_nodes": {
+    "school": "scene.prologue.snow",
+    "after-story": "scene.after01.fantasy.01007910"
+  }
 }

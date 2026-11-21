@@ -1,3 +1,4 @@
+pub mod profile;
 pub mod captions;
 pub mod direction;
 pub mod persistence;

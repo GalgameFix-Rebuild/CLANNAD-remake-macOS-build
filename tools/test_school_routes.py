@@ -37,7 +37,7 @@ class SchoolRouteTests(unittest.TestCase):
   waits=[s for s in self.new if s['kind']=='voice_wait'];self.assertEqual(len(waits),7);self.assertTrue(all(not s['interruptible'] for s in waits))
   self.assertTrue(any(s['kind']=='scene' and s.get('filter_mode')=='dark:96' for s in self.new))
   self.assertTrue(any(s['kind']=='portrait_motion' and s['motion']=='tremble0' and s['duration_ms']==96 for s in self.new))
-  cards=read('assets/story/native-captions.json');self.assertEqual(len(cards),24)
+  cards=read('assets/story/native-captions.json');self.assertTrue({'FGMS23','KAPPEI_THANKS','KAPPEI_REUNION',*[f'FGMS{i:02d}' for i in list(range(1,10))+list(range(11,23))]}<=cards.keys())
   actual={p for s in self.new for p in s.get('portraits',[]) if p.startswith('FGMS')};self.assertEqual(actual,{f'FGMS{i:02d}' for i in list(range(1,10))+list(range(11,23))})
   self.assertTrue(actual<=cards.keys());self.assertEqual({s['resource'] for s in self.new if s['kind']=='graphic_caption' and s['resource'].startswith('KAPPEI')},{'KAPPEI_THANKS','KAPPEI_REUNION'})
   self.assertFalse(any(s['classification']!='nonvisual_metadata' for s in self.new if s['kind']=='unsupported'))

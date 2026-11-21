@@ -38869,6 +38869,42 @@ window.ART_REVIEW_DATA = {
         "CGSH18",
         "CGSH20"
       ]
+    },
+    {
+      "id": "chapter-after-01",
+      "date": "after-01",
+      "name": "After Story · 开篇",
+      "resources": [
+        "BG002",
+        "BG007",
+        "BG315",
+        "CGAK11",
+        "CGAK11E",
+        "CGAK13",
+        "CGAK13E",
+        "CGAK14",
+        "CGAK14E",
+        "CGAK15E",
+        "CGAK18E",
+        "CGAK19",
+        "CGAK19E",
+        "CGAK20",
+        "CGAK23",
+        "CGAK23E",
+        "CGNG10A",
+        "CGNG10AZ",
+        "CGNG16A",
+        "CGNG23A",
+        "CGNG25A",
+        "CGSN10",
+        "CGSN10E",
+        "CGSN11",
+        "CGSN11E",
+        "CGSN12E",
+        "CGSN15",
+        "CGSN18E",
+        "CGSN19E"
+      ]
     }
   ],
   "chapterAssets": {
@@ -98927,7 +98963,57 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG315": {
+      "id": "BG315",
+      "resource": "BG315",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG315": {
+              "src": "../reference/original/images/BG315/BG315.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "87ca71627f1f8c48f524ab05d28770b353f60b152a79322e9c9b1c28a064229f",
+              "source": "reference/original/images/BG315/BG315.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG315": {
+              "src": "../assets/art/after01/BG315.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "5a87c71d39d8539dd2047e8ac72931734db2f07d21121b3cefe59f13e1b5504d",
+              "source": "assets/art/after01/BG315.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-0518"
+  "defaultChapter": "chapter-after-01"
 };
