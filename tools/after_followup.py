@@ -1,0 +1,51 @@
+"""Compile one bounded After Story day, retaining prior exports and real profiles."""
+import copy,hashlib,json,sys
+from pathlib import Path
+from collections import Counter
+from export_timeline import BASE
+
+def load(path):return json.loads(path.read_text())
+def build_chapter(compiler,spec):
+ epoch=spec['epoch'];previous=spec['previous_epoch'];key=spec['chapter_key'];title=spec['title'];ranges=spec['ranges']
+ base_score=BASE/f'assets/direction/opening-{previous}-complete-v5.json';base_story=BASE/f'assets/story/opening-{previous}-complete-v5.json';base_links=BASE/f'assets/direction/{previous}-message-links.json';profiles_path=BASE/spec['profiles']
+ inputs=[base_score,base_story,base_links,profiles_path,Path(__file__),BASE/f'tools/{epoch}.py',*[BASE/'tools'/name for name in ['compile_chapters.py','chapter_commands.py','chapter_explore.py','chapter_dates.py','chapter-explorer/src/main.rs']],BASE/'reference/original/scripts/source/_CL_forCLANNAD.ss',BASE/'reference/original/scripts/source/_CL_sys01.inc']
+ inputs += [BASE/f'reference/original/scripts/source/{scene}.ss' for scene in ranges]+[BASE/f'reference/original/scripts/dialogue-zh/{scene}.json' for scene in ranges]+sorted((BASE/'reference/original/localization').glob('text*.csv'))
+ h=hashlib.sha256()
+ for p in inputs:h.update(p.read_bytes())
+ cache=BASE/f'artifacts/{epoch}'/f'compiled-{h.hexdigest()}.json';cache.parent.mkdir(exist_ok=True)
+ if cache.exists():
+  r=load(cache);return r['story'],r['score'],{tuple(row) for row in r['message_links']}
+ story,score=load(base_story),load(base_score);old_end=len(score['steps']);old_count=len(story['nodes']);entry=score['entry_points']['after-story']['cursor']
+ compiler.story,compiler.score=story,score;compiler.nodes,compiler.steps=story['nodes'],score['steps'];compiler.coverage=copy.deepcopy(score['coverage']['active_source_lines']);compiler.reuse_message_ids=True;compiler.known_message_nodes={n['id']:n for n in story['nodes']};compiler.inline_message_tails=True;compiler.effect_only_combo_voices=True;compiler.bounded_next_scenes=set();compiler.resumable_pcm={'HOWACHA'};compiler.chapter_key=key
+ source=sys.modules[type(compiler).__module__]
+ for scene,(first,last) in ranges.items():
+  if scene not in source.SCENES:source.SCENES.append(scene)
+  compiler.rows[scene]={r['text_id']:r for r in load(BASE/f'reference/original/scripts/dialogue-zh/{scene}.json')['dialogue']};compiler.background='CURRENT';compiler.close=False;compiler.pending_voice=None;compiler.filter_mode,compiler.pending_filter='none',None
+  compiler.emit('chapter',scene,first,date=title,chapter_key=key,review_day=0);compiler.compile(scene,first=first,last=last)
+  compiler.ends.append(compiler.emit('goto',scene,last,target=0,next_scene=spec['next_jump']))
+ for step,label in compiler.fixups:step['target']=compiler.labels[label]
+ for step,scene,label in compiler.calls:step['target']=compiler.labels[(scene,f'#Z{label:02d}')]
+ for step in compiler.ends:step['target']=len(score['steps'])
+ resumed=0
+ for step in score['steps'][:old_end]:
+  for field in ['target','false_target']:
+   if step.get(field)==old_end:
+    active=step.get('next_scene')==spec['previous_jump'];step[field]=old_end if active else len(score['steps']);resumed+=int(active)
+ assert resumed==1
+ relative=copy.deepcopy(score['steps'][entry:])
+ for step in relative:
+  for field in ['target','false_target']:
+   if field in step:assert step[field]>=entry;step[field]-=entry
+ from chapter_explore import explore_native
+ profiles=load(profiles_path);fixtures=[dict(p['flags'],**{'@タイトル＿モード':2}) for p in profiles]
+ result=explore_native(relative,fixtures,observe_from=old_end-entry,conditional=False)
+ new=story['nodes'][old_count:];ids={n['id'] for n in new};assert len(new)==spec['message_count'];assert ids==result['routes'].keys()
+ for n in new:
+  id=n['id'];state=result['states'][id];n.update(background=state['background'],portraits=state['portraits'],music_resource=state['music']);n['alternatives']=sorted(result['edges'].get(id,()));n['next']=next(iter(n['alternatives']),None);score['review_routes'][id]=dict(result['routes'][id],start_cursor=entry,chapter_key=key)
+ previous_node=next(n for n in story['nodes'] if n['id']==spec['previous_boundary']);previous_node['alternatives']=sorted(result['edges'][spec['previous_boundary']]);previous_node['next']=previous_node['alternatives'][0]
+ assert not result['dated_routes'] and not result['menu_links'] and not result['menu_entries']
+ score['terminal_messages']=sorted((set(score['terminal_messages'])-{spec['previous_boundary']})|result['terminal_messages']);assert spec['last_message'] in score['terminal_messages']
+ score['compatible_revisions'].append(dict(fingerprint=spec['previous_fingerprint'],identity_through=old_end,finished_cursors={spec['previous_boundary']:old_end}));score['chapter_sections'][key]=dict(title=title,review_group=37,order=spec['order'],calendar=spec['calendar'],first_message=spec['first_message'])
+ score['coverage'][epoch+'_incremental']={k:result[k] for k in ['explored_states','executed_events','completed','maximum_choices']};score['coverage'].update(message_count=len(story['nodes']),event_count=len(score['steps']),by_kind=dict(Counter(s['kind'] for s in score['steps'])),active_source_lines=compiler.coverage)
+ score['scope']=spec['scope'];story.update(title='学园篇与 After Story',scope=score['scope']);score['review_routes']=dict(sorted(score['review_routes'].items()));links={tuple(row) for row in load(base_links)}|result['message_links']
+ r=dict(story=story,score=score,message_links=sorted(links,key=lambda r:(r[0],r[1],r[2] or -1)));cache.write_text(json.dumps(r,ensure_ascii=False)+'\n');return story,score,links

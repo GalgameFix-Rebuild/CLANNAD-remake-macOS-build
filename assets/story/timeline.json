@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "f3c9c8bd64b197290f780e32fe4e360e00cbda0b02a93f46cbf67e98747c6a34",
-    "score": "373b38f34772f8b01e7931f5a56432e7210adcdf66ce8fefdd1172450c6b7b42",
-    "scenes": "4d5f6034537d9c8b5c90606bbc633c4af5c02b2eec3e9f1fcaaec5ae5fe07e51"
+    "story": "442312c2142650c87d6cafb0ac43f6c86e423b4c6b4cc713f80fa92f3bc4dba5",
+    "score": "ef2cb45a0834b67a21178707fc6ff2f382af8a6699e71ae5c0ce82dc295a7ad5",
+    "scenes": "191c44176e27ebb02b7383ff2dcb0ef044d8d238832233b2503dabe9abaa1939"
   },
   "nodes": [
     {
@@ -38631,6 +38631,66 @@
       ]
     },
     {
+      "id": "scene.after03.after-story.19002550",
+      "kind": "scene",
+      "title": "演剧部顾问的消息",
+      "date": "after-03",
+      "section_id": "scene.after03.after-story.19002550",
+      "entry_message": "after-story.19002550",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after03.after-story.19002660",
+      "kind": "scene",
+      "title": "放学后的请求",
+      "date": "after-03",
+      "section_id": "scene.after03.after-story.19002660",
+      "entry_message": "after-story.19002660",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after03.after-story.19002690",
+      "kind": "scene",
+      "title": "不情愿的顾问",
+      "date": "after-03",
+      "section_id": "scene.after03.after-story.19002690",
+      "entry_message": "after-story.19002690",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after03.after-story.19002720",
+      "kind": "scene",
+      "title": "教头的任命",
+      "date": "after-03",
+      "section_id": "scene.after03.after-story.19002720",
+      "entry_message": "after-story.19002720",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after03.after-story.19002830",
+      "kind": "scene",
+      "title": "仍需招募新部员",
+      "date": "after-03",
+      "section_id": "scene.after03.after-story.19002830",
+      "entry_message": "after-story.19002830",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -47359,6 +47419,26 @@
     {
       "source": "scene.after02.after-story.19002300",
       "target": "scene.after02.after-story.19002530"
+    },
+    {
+      "source": "scene.after02.after-story.19002530",
+      "target": "scene.after03.after-story.19002550"
+    },
+    {
+      "source": "scene.after03.after-story.19002550",
+      "target": "scene.after03.after-story.19002660"
+    },
+    {
+      "source": "scene.after03.after-story.19002660",
+      "target": "scene.after03.after-story.19002690"
+    },
+    {
+      "source": "scene.after03.after-story.19002690",
+      "target": "scene.after03.after-story.19002720"
+    },
+    {
+      "source": "scene.after03.after-story.19002720",
+      "target": "scene.after03.after-story.19002830"
     },
     {
       "source": "scene.apr14.class",

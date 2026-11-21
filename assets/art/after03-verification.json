@@ -1,0 +1,157 @@
+{
+  "status": "completed",
+  "chapter_key": "after-03",
+  "title": "After Story · 4月6日",
+  "score_fingerprint": "f0abffd0fb3f104b",
+  "user_art_acceptance": "pending",
+  "review_scope": "New April6 content and affected previous/older save, calendar, navigation and stage interfaces only; earlier media verification reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "ba7568fd513b7d74b78f785cf618f0416623e228",
+    "previous_fingerprint": "593896ec016f9221",
+    "previous_events": 168133,
+    "previous_messages": 84317,
+    "previous_score": "assets/direction/opening-after02-complete-v5.json",
+    "previous_story": "assets/story/opening-after02-complete-v5.json",
+    "chapter_key": "after-03",
+    "title": "After Story · 4月6日",
+    "source_ranges": {
+      "seen6800.ss": [
+        724,
+        813
+      ]
+    },
+    "previous_art_count": 1223,
+    "previous_art_canonical_sha256": "21d945abe1dfdb46ad00e3e517dac824e1488230c6818be07a94c51a108570b8",
+    "previous_scene_anchors": 2248,
+    "previous_scene_anchors_canonical_sha256": "411fba414258b5cebbe4d26ae485b1d1441a35c851c14ee2335c2dfe77ab7b7e",
+    "scope_notes": [
+      "Complete original April6; stop before April7.",
+      "SDTB0406 uses B0406, Tuesday SCLBP01 and the existing native cohabitation calendar.",
+      "Reuse the four real inherited profiles from April5; only new-day observations collected.",
+      "BG004AN1 preserves the same bedroom viewpoint and adds the original green dango toy on the wicker chest.",
+      "Only the previous production boundary continues; original school endings stay closed."
+    ]
+  },
+  "totals": {
+    "messages": 84347,
+    "events": 168207,
+    "original_voices": 36138,
+    "art": 1225,
+    "checkpoints": 4090,
+    "timeline_anchors": 2253,
+    "timeline_kinds": {
+      "scene": 3452,
+      "choice": 280
+    },
+    "timeline_links": 4625
+  },
+  "incremental": {
+    "messages": 30,
+    "events": 74,
+    "new_voices": 14,
+    "new_pngs": 2,
+    "new_backgrounds": 1,
+    "new_calendar_illustrations": 1,
+    "new_sprites": 0,
+    "new_event_cgs": 0,
+    "reused_art": 3,
+    "new_timeline_anchors": 5,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after03/python-tests.log",
+      "artifacts/after03/rust-tests.log"
+    ],
+    "audio": "artifacts/after03/new-audio-verification.json",
+    "comparison": "artifacts/after03/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 6,
+      "record": "artifacts/after03/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 11,
+      "record": "artifacts/after03/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 17,
+  "manual_native_review": {
+    "scope": "After Story April6 new media and affected day/date/continuation interfaces",
+    "reviewed": [
+      {
+        "path": "artifacts/after03/native-review/native-navigation-0.jpg",
+        "sha256": "7999e0079a529b4cdd110ede086f73b5129095592248f5cd79ce4bb68422dfb8"
+      },
+      {
+        "path": "artifacts/after03/native-review/native-saves-0.jpg",
+        "sha256": "817f0e412c4734e3b9ec29c8e64b2470d7f771145c40ea2e41257c2f9e8678ee"
+      },
+      {
+        "path": "artifacts/after03/native-navigation/group-37/calendar-B0406.png",
+        "sha256": "73416e6cbac710f63bdf4ed15d0b821d0a2993d93b7efcfa0e1fa02762fe5834"
+      },
+      {
+        "path": "artifacts/after03/native-saves/saved-scenes/after-story.19002550-art.png",
+        "sha256": "fc3ef5866ec80abdd43776e8a032d36f88021283d98a6c9080acb3937dc13e17"
+      },
+      {
+        "path": "artifacts/after03/review-browser/after03-BG004AN1.png",
+        "sha256": "556ea75b1cb18043ab5be1e6e8407209ed979767e935a2cfca9fa6126d02b83f"
+      },
+      {
+        "path": "artifacts/after03/review-browser/after03-SCLBP01.png",
+        "sha256": "09e94bc327d267ef9c80977fdf684dfcb07eabaa055596e06e1f8b0a8be2ddc7"
+      }
+    ],
+    "notes": [
+      "BG004AN1 keeps the same empty-floor bedroom view, with the pale yellow-green two-eyed dango toy naturally resting on the wicker chest.",
+      "Tuesday SCLBP01 keeps the faded original parking space, cropped van, fence, guardrail and spring foliage without added people.",
+      "Native calendar, mid-animation restore, chapter hub and history retain April6 Tuesday in After Story.",
+      "Actual night composites preserve original Nagisa expressions and soft lighting.",
+      "Seventeen native checks cover six new navigation entries and eleven saved-scene/continuation cases."
+    ]
+  },
+  "direction": {
+    "calendar": "B0406",
+    "calendar_label": "4月6日（周二）",
+    "calendar_ui": "native SCLBB00 peach flower and leaf ornament",
+    "continued_previous_boundary": "after-story.19002530",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 4,
+    "all_previous_school_endings_kept_closed": true,
+    "calendar_save": "Mid-calendar save/restore, opening live save and completed-opening continuation verified",
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after02-verification.json"
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "ccb568369369b5b44d7fe00ddcf94cb93afb668305105f5135d4b6e937b140ce",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "modified_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "art_provenance": "assets/art/after03/provenance.json",
+  "reuse": "assets/art/after03-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 2,
+    "page_png_copies": 0,
+    "raw_generated_bytes_preserved": true,
+    "generated_location_is_symlink": true,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}

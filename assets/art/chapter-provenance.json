@@ -41597,5 +41597,52 @@
       941
     ],
     "sha256": "cfe3fbe21c218d9b9f9c7f990e56ab4cf13edf3ebb3ee0f458b2163595c5e913"
+  },
+  {
+    "resource": "SCLBP01",
+    "output": "assets/art/after03/SCLBP01.png",
+    "reference": "reference/original/images/SCLBP01/SCLBP01.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Redraw the supplied original SCLBP01 calendar vignette for an anime visual-novel remake. Original image is the strict scene, crop and composition reference. Very tall narrow portrait around 410:910 aspect ratio. Quiet empty Japanese neighborhood parking space in spring: the cropped rear of a small pale white boxy van occupies the lower right, a green chain-link fence crosses behind it in the middle, a white guardrail is visible farther back on the left, and pale cherry tree branches and soft foliage fade into white haze across the upper half. Retain the diagonal white parking-bay line on the dark asphalt foreground, correct rear vehicle perspective and simple window/taillight forms, with no readable license text. Delicate refined Japanese anime environment painting, softly painted coherent geometry and foliage, very fine printed ivory-paper grain. Extremely high-key, washed-out, low-contrast cream-white and muted sage-gray palette, almost white in the top and edges, matching the reference's quiet faded date-card appearance. Fill the complete narrow vertical artwork, no frame. No people, human figures, new objects, buildings invented outside the reference, UI, text, digits, logos, dates or watermark. Opaque PNG.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/SCLBP01/SCLBP01.png",
+        "sha256": "94c1b606f36e84cc7be60e771501512fcf2189535c17d5b5ca93eb35cd682b7a",
+        "role": "original-game variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-913a5cc4-909e-4658-8cac-194a495e1dd2.png",
+    "size": [
+      842,
+      1869
+    ],
+    "sha256": "4c5f4d06c7ca4710ae0e17678204a8b33bc2807b7cd0d65356d229cef3bc517c"
+  },
+  {
+    "resource": "BG004AN1",
+    "output": "assets/art/after03/BG004AN1.png",
+    "reference": "reference/original/images/BG004AN1/BG004AN1.png",
+    "alpha": false,
+    "prompt": "Use case: precise-edit. Create the BG004AN1 prop variant of our visual-novel bedroom background. Image 1 is the existing remake and the exact edit target; image 2 is the original-game BG004AN1 reference showing the required new prop. Keep image 1's exact wide framing, same camera and room layout, orange closed curtains, desk and chair, desk lamp and small objects, woven storage chests, dresser with curved mirror and cosmetics, patterned sliding closet doors, clear tatami floor, warm night interior illumination, paint style and colors. ADD ONLY the pale yellow-green dango-family stuffed toy seen in image 2, resting directly on the flat lid of the tall wicker storage chest between the desk and dresser. Correct scale relative to that basket: a squat rounded mochi dome plush with a softly flattened base, subtle curved stitching, two small parallel vertical black oval eyes on its front, and matte soft felt material. It has no mouth, arms, legs, ears, hair or added face detail. It must sit naturally on the lid with a soft contact shadow, not float or overlap the desk/dresser unnaturally. Keep all other objects, lighting, materials and architecture of image 1 unchanged as closely as possible. The original variant differs by this toy, not by a new camera angle. Do not add people, bedding, other toys, furniture, text, UI, logos or watermark. Same wide landscape composition, opaque PNG.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after02/BG003N1H.png",
+        "sha256": "cfe3fbe21c218d9b9f9c7f990e56ab4cf13edf3ebb3ee0f458b2163595c5e913",
+        "role": "existing room edit target"
+      },
+      {
+        "path": "reference/original/images/BG004AN1/BG004AN1.png",
+        "sha256": "742c84349bc52e1ea880c4c2cce9c7ae67918fcf1e4497bd7a4a4c06b244bad2",
+        "role": "original-game variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-c403abc7-c876-4c70-b241-2378deeb38e9.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "df0165effe96b59b75fbbbe4e8df55ed7ad1f5e0a9c8e4177bfbf14fbca2ee93"
   }
 ]

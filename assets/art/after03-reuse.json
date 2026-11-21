@@ -1,0 +1,39 @@
+{
+  "scope": "After Story April6; existing canonical assets reused",
+  "resources": 5,
+  "new": 2,
+  "reused": 3,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "BG004AN1",
+      "output": "assets/art/after03/BG004AN1.png",
+      "sha256": "df0165effe96b59b75fbbbe4e8df55ed7ad1f5e0a9c8e4177bfbf14fbca2ee93",
+      "new": true
+    },
+    {
+      "resource": "CGNG16A",
+      "output": "assets/art/april16-18/CGNG16A.png",
+      "sha256": "bd17d368acc97df197491f7401727d87f6fca7123d3948272319fac47e14baa7",
+      "new": false
+    },
+    {
+      "resource": "CGNG31A",
+      "output": "assets/art/april16-18/CGNG31A.png",
+      "sha256": "ca8c334a7f096bc84ba32d2eab925b6e3c97b5fe37187b73d59c5382249b65de",
+      "new": false
+    },
+    {
+      "resource": "CGNG32A",
+      "output": "assets/art/april16-18/CGNG32A.png",
+      "sha256": "9e35fb363d33590b9fa8315881bac69e6e982d035499ea7d24d570dac3ae5ad8",
+      "new": false
+    },
+    {
+      "resource": "SCLBP01",
+      "output": "assets/art/after03/SCLBP01.png",
+      "sha256": "4c5f4d06c7ca4710ae0e17678204a8b33bc2807b7cd0d65356d229cef3bc517c",
+      "new": true
+    }
+  ]
+}

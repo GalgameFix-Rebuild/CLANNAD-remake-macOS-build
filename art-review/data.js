@@ -38929,6 +38929,18 @@ window.ART_REVIEW_DATA = {
         "CGSN10E",
         "SCLBP00"
       ]
+    },
+    {
+      "id": "chapter-after-03",
+      "date": "after-03",
+      "name": "After Story · 4月6日",
+      "resources": [
+        "BG004AN1",
+        "CGNG16A",
+        "CGNG31A",
+        "CGNG32A",
+        "SCLBP01"
+      ]
     }
   ],
   "chapterAssets": {
@@ -99137,7 +99149,107 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG004AN1": {
+      "id": "BG004AN1",
+      "resource": "BG004AN1",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG004AN1": {
+              "src": "../reference/original/images/BG004AN1/BG004AN1.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "742c84349bc52e1ea880c4c2cce9c7ae67918fcf1e4497bd7a4a4c06b244bad2",
+              "source": "reference/original/images/BG004AN1/BG004AN1.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG004AN1": {
+              "src": "../assets/art/after03/BG004AN1.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "df0165effe96b59b75fbbbe4e8df55ed7ad1f5e0a9c8e4177bfbf14fbca2ee93",
+              "source": "assets/art/after03/BG004AN1.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "SCLBP01": {
+      "id": "SCLBP01",
+      "resource": "SCLBP01",
+      "label": "",
+      "kind": "calendar",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "SCLBP01": {
+              "src": "../reference/original/images/SCLBP01/SCLBP01.png",
+              "width": 410,
+              "height": 910,
+              "bounds": [
+                0,
+                0,
+                410,
+                910
+              ],
+              "sha256": "94c1b606f36e84cc7be60e771501512fcf2189535c17d5b5ca93eb35cd682b7a",
+              "source": "reference/original/images/SCLBP01/SCLBP01.png",
+              "presentation": "calendar"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "SCLBP01": {
+              "src": "../assets/art/after03/SCLBP01.png",
+              "width": 842,
+              "height": 1869,
+              "bounds": [
+                0,
+                0,
+                842,
+                1869
+              ],
+              "sha256": "4c5f4d06c7ca4710ae0e17678204a8b33bc2807b7cd0d65356d229cef3bc517c",
+              "source": "assets/art/after03/SCLBP01.png",
+              "presentation": "calendar"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-02"
+  "defaultChapter": "chapter-after-03"
 };

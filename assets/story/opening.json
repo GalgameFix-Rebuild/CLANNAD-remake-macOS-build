@@ -1802337,11 +1802337,667 @@
       "background": "KURO",
       "portraits": [],
       "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19002550"
+      ],
+      "next": "after-story.19002550"
+    },
+    {
+      "id": "after-story.19002550",
+      "text": "「顾问的事怎么样了？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 743,
+        "text_id": 19002550
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002560"
+      ],
+      "next": "after-story.19002560"
+    },
+    {
+      "id": "after-story.19002560",
+      "text": "第二天的夜里我照旧在渚的房间里。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 744,
+        "text_id": 19002560
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002570"
+      ],
+      "next": "after-story.19002570"
+    },
+    {
+      "id": "after-story.19002570",
+      "text": "「啊，嗯…」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002180",
+      "source": {
+        "scene": "seen6800",
+        "line": 749,
+        "text_id": 19002570
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002580"
+      ],
+      "next": "after-story.19002580"
+    },
+    {
+      "id": "after-story.19002580",
+      "text": "「会由昨天提到的那位新赴任的簑岛老师来接任。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002200",
+      "source": {
+        "scene": "seen6800",
+        "line": 751,
+        "text_id": 19002580
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002590"
+      ],
+      "next": "after-story.19002590"
+    },
+    {
+      "id": "after-story.19002590",
+      "text": "「哦？那挺好的呀。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 752,
+        "text_id": 19002590
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002600"
+      ],
+      "next": "after-story.19002600"
+    },
+    {
+      "id": "after-story.19002600",
+      "text": "「嗯，是挺好的。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002220",
+      "source": {
+        "scene": "seen6800",
+        "line": 754,
+        "text_id": 19002600
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002610"
+      ],
+      "next": "after-story.19002610"
+    },
+    {
+      "id": "after-story.19002610",
+      "text": "但从她的表情来看却不像是能够振臂欢呼的状况。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 755,
+        "text_id": 19002610
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002620"
+      ],
+      "next": "after-story.19002620"
+    },
+    {
+      "id": "after-story.19002620",
+      "text": "「怎么了，不顺利吗？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 756,
+        "text_id": 19002620
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002630"
+      ],
+      "next": "after-story.19002630"
+    },
+    {
+      "id": "after-story.19002630",
+      "text": "「呃…不，顺利倒是挺顺利，只是怎么说呢…」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002240",
+      "source": {
+        "scene": "seen6800",
+        "line": 761,
+        "text_id": 19002630
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG16A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002640"
+      ],
+      "next": "after-story.19002640"
+    },
+    {
+      "id": "after-story.19002640",
+      "text": "「直接说情况。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 762,
+        "text_id": 19002640
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG16A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002650"
+      ],
+      "next": "after-story.19002650"
+    },
+    {
+      "id": "after-story.19002650",
+      "text": "「好的。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002260",
+      "source": {
+        "scene": "seen6800",
+        "line": 767,
+        "text_id": 19002650
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002660"
+      ],
+      "next": "after-story.19002660"
+    },
+    {
+      "id": "after-story.19002660",
+      "text": "「放学后，我去办公室交涉。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002280",
+      "source": {
+        "scene": "seen6800",
+        "line": 769,
+        "text_id": 19002660
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002670"
+      ],
+      "next": "after-story.19002670"
+    },
+    {
+      "id": "after-story.19002670",
+      "text": "「簑岛老师也在办公室，我就当场跟他说了这些。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002300",
+      "source": {
+        "scene": "seen6800",
+        "line": 771,
+        "text_id": 19002670
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002680"
+      ],
+      "next": "after-story.19002680"
+    },
+    {
+      "id": "after-story.19002680",
+      "text": "「嗯。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 772,
+        "text_id": 19002680
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002690"
+      ],
+      "next": "after-story.19002690"
+    },
+    {
+      "id": "after-story.19002690",
+      "text": "「然后…他显得不是很感兴趣…」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002320",
+      "source": {
+        "scene": "seen6800",
+        "line": 777,
+        "text_id": 19002690
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002700"
+      ],
+      "next": "after-story.19002700"
+    },
+    {
+      "id": "after-story.19002700",
+      "text": "「这根本就不顺利嘛…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 778,
+        "text_id": 19002700
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002710"
+      ],
+      "next": "after-story.19002710"
+    },
+    {
+      "id": "after-story.19002710",
+      "text": "「但是，刚好在一旁的教导主任听到了我们谈话后…」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002340",
+      "source": {
+        "scene": "seen6800",
+        "line": 780,
+        "text_id": 19002710
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002720"
+      ],
+      "next": "after-story.19002720"
+    },
+    {
+      "id": "after-story.19002720",
+      "text": "「当场就任命簑岛老师为演剧部的顾问。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002360",
+      "source": {
+        "scene": "seen6800",
+        "line": 782,
+        "text_id": 19002720
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002730"
+      ],
+      "next": "after-story.19002730"
+    },
+    {
+      "id": "after-story.19002730",
+      "text": "「原来如此…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 783,
+        "text_id": 19002730
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002740"
+      ],
+      "next": "after-story.19002740"
+    },
+    {
+      "id": "after-story.19002740",
+      "text": "「那当时簑岛那家伙是什么表情。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 784,
+        "text_id": 19002740
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002750"
+      ],
+      "next": "after-story.19002750"
+    },
+    {
+      "id": "after-story.19002750",
+      "text": "「这…我不太想说。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002380",
+      "source": {
+        "scene": "seen6800",
+        "line": 789,
+        "text_id": 19002750
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002760"
+      ],
+      "next": "after-story.19002760"
+    },
+    {
+      "id": "after-story.19002760",
+      "text": "轻则咂嘴，重则…无从想象。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 790,
+        "text_id": 19002760
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002770"
+      ],
+      "next": "after-story.19002770"
+    },
+    {
+      "id": "after-story.19002770",
+      "text": "让体育系的老师当演剧部的顾问，肯定不会上心。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 791,
+        "text_id": 19002770
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002780"
+      ],
+      "next": "after-story.19002780"
+    },
+    {
+      "id": "after-story.19002780",
+      "text": "「不过簑岛老师还兼任了田径部的副顾问，应该不会有太多时间来管我这边。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002400",
+      "source": {
+        "scene": "seen6800",
+        "line": 796,
+        "text_id": 19002780
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002790"
+      ],
+      "next": "after-story.19002790"
+    },
+    {
+      "id": "after-story.19002790",
+      "text": "也不知道这是幸事还是憾事。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 797,
+        "text_id": 19002790
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002800"
+      ],
+      "next": "after-story.19002800"
+    },
+    {
+      "id": "after-story.19002800",
+      "text": "但按理说顾问不在的时候是不能进行社团活动的，所以自然不能算作幸事。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 798,
+        "text_id": 19002800
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002810"
+      ],
+      "next": "after-story.19002810"
+    },
+    {
+      "id": "after-story.19002810",
+      "text": "「而且…」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002420",
+      "source": {
+        "scene": "seen6800",
+        "line": 800,
+        "text_id": 19002810
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002820"
+      ],
+      "next": "after-story.19002820"
+    },
+    {
+      "id": "after-story.19002820",
+      "text": "坎坷还在继续。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 801,
+        "text_id": 19002820
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002830"
+      ],
+      "next": "after-story.19002830"
+    },
+    {
+      "id": "after-story.19002830",
+      "text": "「如果招募不到新部员的话，最终还是会废部的…」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002440",
+      "source": {
+        "scene": "seen6800",
+        "line": 806,
+        "text_id": 19002830
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002840"
+      ],
+      "next": "after-story.19002840"
+    },
+    {
+      "id": "after-story.19002840",
+      "text": "「嗯…也是啊…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 807,
+        "text_id": 19002840
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM08D",
       "alternatives": [],
       "next": null
     }
   ],
-  "scope": "Complete school routes; After Story opening and complete April5, stopping before April6.",
+  "scope": "Complete school routes; After Story through the complete April6 day, stopping before April7.",
   "credit_source": "reference/original/scripts/source/seen9076.ss:18",
   "source_tables": [
     {
