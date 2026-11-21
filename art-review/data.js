@@ -8463,6 +8463,10 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGNG25E",
           "label": ""
+        },
+        {
+          "id": "CGNG17EZ",
+          "label": "双手抱合"
         }
       ],
       "versions": [
@@ -9809,6 +9813,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "926cfd4a7a916c767747319dcc4cf6fe39e874d88aa6eb434a62d4dd43182e85",
               "source": "reference/original/images/cgng25e/cgng25e.png"
+            },
+            "CGNG17EZ": {
+              "src": "../reference/original/images/cgng17ez/cgng17ez.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                927,
+                960
+              ],
+              "sha256": "c51d820424e6c99b92844d910220c8b9effc37b1a1ed6a4c72002d875973a487",
+              "source": "reference/original/images/cgng17ez/cgng17ez.png"
             }
           }
         },
@@ -11155,6 +11172,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "c386f564eba3b300882e675499c6dbde7222be6418fbd1a9b1026c5ec1560876",
               "source": "assets/art/may17/CGNG25E.png"
+            },
+            "CGNG17EZ": {
+              "src": "../assets/art/after13/CGNG17EZ.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                399,
+                1,
+                1066,
+                1086
+              ],
+              "sha256": "6faaad74f2785c1874ce654d962d19f35e8a5057dc8469e291143630974ca646",
+              "source": "assets/art/after13/CGNG17EZ.png"
             }
           }
         }
@@ -39114,6 +39144,38 @@ window.ART_REVIEW_DATA = {
         "CGSN12E",
         "CGSN14E",
         "CGSN15E"
+      ]
+    },
+    {
+      "id": "chapter-after-13",
+      "date": "after-13",
+      "name": "After Story · 5月5日",
+      "resources": [
+        "BG041",
+        "BG044",
+        "BG044N1",
+        "BG044Z",
+        "BG090",
+        "CGAK13",
+        "CGAK14",
+        "CGAK19",
+        "CGNG10A",
+        "CGNG10AZ",
+        "CGNG10E",
+        "CGNG12A",
+        "CGNG13A",
+        "CGNG13E",
+        "CGNG14A",
+        "CGNG17A",
+        "CGNG17EZ",
+        "CGNG22A",
+        "CGNG23A",
+        "CGNG23E",
+        "CGNG30A",
+        "CGNG31A",
+        "CGNG31E",
+        "CGNG32A",
+        "SCLBP02"
       ]
     }
   ],
@@ -99723,7 +99785,255 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG044N1": {
+      "id": "BG044N1",
+      "resource": "BG044N1",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG044N1": {
+              "src": "../reference/original/images/BG044N1/BG044N1.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "90c16443d0786f3ec5dcfea51dc1e8a67378fdb24e962264a7a00e00ca9bac9b",
+              "source": "reference/original/images/BG044N1/BG044N1.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG044N1": {
+              "src": "../assets/art/after13/BG044N1.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "14c5c7a4b3ae3a6eabc9f8b9b0885152d71c07feccac96c3d320cba90ed46bc8",
+              "source": "assets/art/after13/BG044N1.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG17EZ": {
+      "id": "CGNG17EZ",
+      "resource": "CGNG17EZ",
+      "label": "",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG17EZ": {
+              "src": "../reference/original/images/cgng17ez/cgng17ez.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                927,
+                960
+              ],
+              "sha256": "c51d820424e6c99b92844d910220c8b9effc37b1a1ed6a4c72002d875973a487",
+              "source": "reference/original/images/cgng17ez/cgng17ez.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG17EZ": {
+              "src": "../assets/art/after13/CGNG17EZ.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                399,
+                1,
+                1066,
+                1086
+              ],
+              "sha256": "6faaad74f2785c1874ce654d962d19f35e8a5057dc8469e291143630974ca646",
+              "source": "assets/art/after13/CGNG17EZ.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG041": {
+      "id": "BG041",
+      "resource": "BG041",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG041": {
+              "src": "../reference/original/images/BG041/BG041.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "0245a1dee044b8ad167952908229c32e05afc10b4bc6971bb71f4962403e6ca4",
+              "source": "reference/original/images/BG041/BG041.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG041": {
+              "src": "../assets/art/after13/BG041.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "83b0f29347a0c129b175ad14003fb9885247f462f45b22cf4ff728029ac9adc5",
+              "source": "assets/art/after13/BG041.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "BG044": {
+      "id": "BG044",
+      "resource": "BG044",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG044": {
+              "src": "../reference/original/images/BG044/BG044.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "6831131d6f1dd786456c14f6a5fa0edf7bdea5f0418f929611c61c97d5658344",
+              "source": "reference/original/images/BG044/BG044.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG044": {
+              "src": "../assets/art/after13/BG044.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "f240d8c2115b94c7be9f666fdea3317717eb7923baa96f095ea4b7f2d69f91f5",
+              "source": "assets/art/after13/BG044.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "BG090": {
+      "id": "BG090",
+      "resource": "BG090",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG090": {
+              "src": "../reference/original/images/BG090/BG090.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "b8459bedb565c441f3e7ad90bfdc5aff63192cdae5994e2f1e97d4c008d85483",
+              "source": "reference/original/images/BG090/BG090.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG090": {
+              "src": "../assets/art/after13/BG090.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "15784963b9e085a1ee59cfa57d94ba5cbd2bcd7b18432eec430fde048dab0511",
+              "source": "assets/art/after13/BG090.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-12"
+  "defaultChapter": "chapter-after-13"
 };

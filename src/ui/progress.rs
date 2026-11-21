@@ -557,4 +557,31 @@ mod tests {
         std::fs::remove_dir_all(path).unwrap();
     }
 
+    #[test]
+    fn after13_calendar_choice_save_and_history_keep_wednesday() {
+        let path = std::env::temp_dir().join(format!("clannad-after13-ui-{}", std::process::id()));
+        let mut ui = Ui::new(path.clone()).unwrap();
+        ui.perform(Action::Open(View::Continue));
+        ui.perform(Action::ReviewGroup(37));
+        ui.perform(Action::Calendar("B0505".into()));
+        assert_eq!(ui.director.state.date, "After Story · 5月5日");
+        ui.director.tick(1370);
+        let saved = ui.director.snapshot(); ui.save(1); ui.load(1);
+        assert_eq!(ui.director.snapshot(), saved);
+        ui.perform(Action::Jump("after-story.19012370".into()));
+        ui.perform(Action::Advance);
+        ui.perform(Action::Advance);
+        assert_eq!(ui.director.gate, Gate::Choice);
+        let saved = ui.director.snapshot(); ui.save(1);
+        ui.perform(Action::Choice(1));
+        assert_eq!(ui.director.state.message.as_deref(), Some("after-story.19012620"));
+        ui.load(1); assert_eq!(ui.director.snapshot(), saved);
+        ui.perform(Action::Choice(0));
+        assert_eq!(ui.director.state.message.as_deref(), Some("after-story.19012420"));
+        ui.perform(Action::Open(View::History));
+        assert!(ui.frame().text.iter().any(|t| t.id == "history_date" && t.value.contains("5月5日") && t.value.contains("星期三")));
+        assert!(ui.story_progress.flags.is_empty());
+        std::fs::remove_dir_all(path).unwrap();
+    }
+
 }

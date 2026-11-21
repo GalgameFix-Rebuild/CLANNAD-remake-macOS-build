@@ -1,0 +1,159 @@
+{
+  "scope": "After Story May5 new art",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "assets": [
+    {
+      "resource": "BG041",
+      "output": "assets/art/after13/BG041.png",
+      "reference": "reference/original/images/BG041/BG041.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. Asset: empty background painting for a Japanese visual novel remake, landscape 16:9. Input image 1 is the original BG041 architectural and composition reference. Faithfully redraw this exact modest older two-story Japanese apartment block from the same street-level angle. Preserve the exterior metal stairs at the left, the long upper open walkway with brown railings, aligned small windows and plain muted brown apartment doors on both floors, worn pale stucco walls, gray pitched tile roof, drainpipes and simple rooftop antennas. Keep the thick concrete utility pole in the foreground just right of center with its small blue address plate and black/yellow lower protection stripes, the narrow white pole beside it, white steel guardrails angled across the bottom, green chain-link fence behind them and a little grass along the building. Bright soft daytime blue sky, restrained weathering and believable perspective. Adapt gently to widescreen by extending the scene at the sides while retaining the same landmarks, layout and scale. Polished hand-painted 2D anime environment art with clear architectural drawing and natural matte textures, coherent with a detailed visual novel background. Empty street and building: no people, vehicles, new buildings, logos, watermark or interface. Keep any address plate marks indistinct and non-readable, do not invent readable writing.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG041/BG041.png",
+          "role": "original apartment exterior, composition and architecture reference",
+          "sha256": "0245a1dee044b8ad167952908229c32e05afc10b4bc6971bb71f4962403e6ca4"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ff181f86-a761-40df-be52-cf5fd1e2c2da.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "83b0f29347a0c129b175ad14003fb9885247f462f45b22cf4ff728029ac9adc5",
+      "references": [
+        "reference/original/images/BG041/BG041.png"
+      ]
+    },
+    {
+      "resource": "BG044",
+      "output": "assets/art/after13/BG044.png",
+      "reference": "reference/original/images/BG044/BG044.png",
+      "alpha": false,
+      "prompt": "Use case: precise-object-edit. Asset: furnished daytime room background variant for a Japanese visual novel, landscape 16:9. Input image 1 is the edit target, the approved empty apartment room. Input image 2 is the original BG044 furnished version and specifies exactly which furniture and props to add. Preserve image 1's room geometry, seated camera, widescreen framing, dark wood posts and beams, cream plaster, frosted sliding window on the left and green tatami. Add the furnishings in the same relative positions and proportions as image 2: tall warm wooden chest of drawers at right; the old CRT television on a short cabinet immediately to its left; a round pale green dango plush with two simple vertical dark eyes on top of the television; small low bookcase below the left window with books, wicker basket, compact personal items and a white corded landline telephone; the low rectangular wooden table in the foreground; floor cushion and pink cylindrical bolster near the chest. On the chest retain the pinkish lamp shade and wooden lamp, wicker standing mirror, small flower vase, small plant and modest personal objects visible in the reference. A pale lavender sheer curtain is tied at the right side of the left window, leaving the left pane exposed, as in image 2. Retain the approved room's bright diffuse daylight from the left and gentle wall light. Match the polished hand-painted 2D anime background style and matte materials of image 1. Keep the exact room and camera; add only the authored furnishings and curtain arrangement. No people, extra furniture, posters, invented readable text, logos, watermark, borders or game interface.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after11/BG044Z.png",
+          "role": "edit target: approved empty room, exact camera, architecture, materials and framing",
+          "sha256": "3301f17c898a4ca0f5f4fcea72e822268760a452d32aba9309d54c236c9f8ff1"
+        },
+        {
+          "path": "reference/original/images/BG044/BG044.png",
+          "role": "original furnished daytime variant: furniture, props and curtain arrangement",
+          "sha256": "6831131d6f1dd786456c14f6a5fa0edf7bdea5f0418f929611c61c97d5658344"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-badc1172-4d4a-4ef4-89d1-fb996b04a488.png",
+      "size": [
+        1671,
+        941
+      ],
+      "sha256": "f240d8c2115b94c7be9f666fdea3317717eb7923baa96f095ea4b7f2d69f91f5",
+      "references": [
+        "assets/art/after11/BG044Z.png",
+        "reference/original/images/BG044/BG044.png"
+      ],
+      "generation_reference": "assets/art/after11/BG044Z.png"
+    },
+    {
+      "resource": "BG090",
+      "output": "assets/art/after13/BG090.png",
+      "reference": "reference/original/images/BG090/BG090.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. Asset: empty nighttime ceiling background for a Japanese visual novel remake, landscape 16:9. Input image 1 is the original BG090 composition and night-lighting reference. Faithfully redraw this exact upward view from a futon of a modest Japanese room ceiling at night. Preserve the subtle long wooden ceiling plank seams in perspective, the two dark timber beams joining near the lower-right region, the narrow pale wall strip along the bottom-right, and the square wooden-framed hanging ceiling light in the lower-left, with its circular fluorescent tube visible inside. The light is switched OFF. Keep the original quiet deep indigo-blue ambient night illumination, a faint cooler glow from the lower left and soft tonal separation sufficient to read the ceiling and fixture. The image should be dark and subdued like the reference, with delicate wood texture and clean architectural perspective. Adapt to widescreen without changing the viewpoint or adding new room features. Polished hand-painted 2D anime environment painting consistent with a visual novel. No people, stars, sky, moon, lit bulbs, new lamps, furniture, writing, logos, watermark or interface.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG090/BG090.png",
+          "role": "original ceiling view, night lighting and fixture reference",
+          "sha256": "b8459bedb565c441f3e7ad90bfdc5aff63192cdae5994e2f1e97d4c008d85483"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ecd54516-1384-4650-ac41-b4fb389418c0.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "15784963b9e085a1ee59cfa57d94ba5cbd2bcd7b18432eec430fde048dab0511",
+      "references": [
+        "reference/original/images/BG090/BG090.png"
+      ]
+    },
+    {
+      "resource": "CGNG17EZ",
+      "output": "assets/art/after13/CGNG17EZ.png",
+      "reference": "reference/original/images/cgng17ez/cgng17ez.png",
+      "alpha": true,
+      "prompt": "Use case: precise-object-edit / identity-preserve. Asset: one transparent PNG bust-up sprite variant for a visual novel. Input image 1 is the edit target: the existing approved adult Nagisa sprite. Input image 2 is the original CGNG17EZ gesture reference. Modify ONLY the lower forearms, sleeves and hands in image 1 to match image 2's authored gesture: both forearms brought inward at the lower chest, her hands resting gently together, one over the other, with the loose pajama cuffs partly covering them. Keep the hands anatomically natural, five plausible fingers per hand, relaxed contact and coherent overlap. Preserve image 1's face exactly, including open brown eyes, tiny round speaking mouth, eyebrows, blush and concerned yet gentle expression. Preserve the head angle, brown hair silhouette and large two hair strands, all existing facial and hair rendering, and the ivory buttoned pajama top with mustard-yellow collar and sleeves and tiny floral motifs. The top remains fully buttoned, loose, opaque and modest. Preserve the same bust-up framing, body scale, placement, canvas proportions and soft neutral lighting; do not redesign, beautify or restyle the face, hair or clothing. Use the reference only for the changed folded-arm/hand gesture. Keep matte cloth, clean anime drawing and the exact established character identity. Single clothed adult character only. Genuinely transparent background with alpha, preserving clean hair and sleeve edges; no solid backdrop, fake checkerboard, text, watermark, frame, extra body parts, props or additional character.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/CGNG17E.png",
+          "role": "edit target: existing approved Nagisa sprite; preserve head, identity, expression, hair, pajamas and framing",
+          "sha256": "cbebf5ed5c16f1bb21a1d44a7ba45a56581a0b2c0e2f6d6c416ac5cf8bb65345"
+        },
+        {
+          "path": "reference/original/images/cgng17ez/cgng17ez.png",
+          "role": "original gesture variant: folded forearms and clasped hands at the lower chest",
+          "sha256": "c51d820424e6c99b92844d910220c8b9effc37b1a1ed6a4c72002d875973a487"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7186a4c2-7b01-42a0-82db-375d240905fe.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "6faaad74f2785c1874ce654d962d19f35e8a5057dc8469e291143630974ca646",
+      "references": [
+        "assets/art/may14/CGNG17E.png",
+        "reference/original/images/cgng17ez/cgng17ez.png"
+      ],
+      "generation_reference": "assets/art/may14/CGNG17E.png",
+      "layout_reference": "CGNG17E",
+      "opaque_bounds": [
+        399,
+        1,
+        1066,
+        1086
+      ]
+    },
+    {
+      "resource": "BG044N1",
+      "output": "assets/art/after13/BG044N1.png",
+      "reference": "reference/original/images/BG044N1/BG044N1.png",
+      "alpha": false,
+      "prompt": "Use case: lighting-weather / precise-object-edit. Asset: nighttime variant of the same furnished apartment background for a Japanese visual novel. Input image 1 is the edit target, our approved furnished daytime room. Input image 2 is the original BG044N1 night variant. Change only the time-specific curtain and illumination to match image 2: fully close the pale lavender-white curtain across the entire left sliding window, remove the daylight rectangle and sunlight from the walls and floor, and use the original clear, gentle warm-neutral indoor ambient lighting. The room remains comfortably readable indoors, not dark blue or moonlit. Preserve image 1's exact widescreen camera and room geometry, wall and beam positions, wood and tatami textures, every piece of furniture, low table, chest of drawers, television and cabinet, green dango plush with its two eyes, bookcase, basket, white corded telephone, small personal items, lamp and ornaments, cushions and bolster. Keep their positions, silhouettes, relative proportions and surface detail unchanged. Keep the hand-painted 2D anime environment rendering and restrained matte materials. Do not add glow effects or new light sources; the small physical table lamp and its shade retain their original appearance. No people, rearranged objects, new furniture, new text, logos, watermark, border or interface. Opaque landscape PNG matching the target frame.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after13/BG044.png",
+          "role": "edit target: newly furnished daytime room, exact architecture, camera, furniture and props",
+          "sha256": "f240d8c2115b94c7be9f666fdea3317717eb7923baa96f095ea4b7f2d69f91f5"
+        },
+        {
+          "path": "reference/original/images/BG044N1/BG044N1.png",
+          "role": "original indoor-night variant: fully closed pale curtain and indoor lighting",
+          "sha256": "90c16443d0786f3ec5dcfea51dc1e8a67378fdb24e962264a7a00e00ca9bac9b"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-45376c8e-5eb5-4253-9c5f-b97a48c69099.png",
+      "size": [
+        1671,
+        941
+      ],
+      "sha256": "14c5c7a4b3ae3a6eabc9f8b9b0885152d71c07feccac96c3d320cba90ed46bc8",
+      "references": [
+        "assets/art/after13/BG044.png",
+        "reference/original/images/BG044N1/BG044N1.png"
+      ],
+      "generation_reference": "assets/art/after13/BG044.png"
+    }
+  ],
+  "newly_generated_images": 5,
+  "verification": "assets/art/after13-verification.json"
+}

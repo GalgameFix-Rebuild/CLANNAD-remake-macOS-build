@@ -42,8 +42,15 @@ def build_chapter(compiler,spec):
  new=story['nodes'][old_count:];ids={n['id'] for n in new};assert len(new)==spec['message_count'];assert ids==result['routes'].keys()
  for n in new:
   id=n['id'];state=result['states'][id];n.update(background=state['background'],portraits=state['portraits'],music_resource=state['music']);n['alternatives']=sorted(result['edges'].get(id,()));n['next']=next(iter(n['alternatives']),None);score['review_routes'][id]=dict(result['routes'][id],start_cursor=entry,chapter_key=key)
+  if id in result['choices_at']:
+   n['choices']=[dict(text=o['text'],target=sorted(result['choice_targets'][(id,ident)])[0]) for ident,o in result['choices_at'][id].items()];n['next']=None
  previous_node=next(n for n in story['nodes'] if n['id']==spec['previous_boundary']);previous_node['alternatives']=sorted(result['edges'][spec['previous_boundary']]);previous_node['next']=previous_node['alternatives'][0]
- assert not result['dated_routes'] and not result['menu_links'] and not result['menu_entries']
+ assert not result['dated_routes']
+ from export_timeline import choice_id
+ menu_options={(owner,option) for owner,option,_ in result['menu_links']}
+ assert all((owner,option) in result['choice_targets'] or (owner,option) in menu_options for owner,options in result['choices_at'].items() for option in options), 'Choice has no observed continuation'
+ score.setdefault('menu_entries',[]).extend(dict(owner=owner,menu_id=choice_id(relative[pc]),source=relative[pc]['source']) for owner,pc in sorted(result['menu_entries']))
+ score.setdefault('menu_links',[]).extend(dict(owner=owner,option_id=option,next_menu_id=choice_id(relative[pc]),next_source=relative[pc]['source']) for owner,option,pc in sorted(result['menu_links']))
  score['terminal_messages']=sorted((set(score['terminal_messages'])-{spec['previous_boundary']})|result['terminal_messages']);assert spec['last_message'] in score['terminal_messages']
  score['compatible_revisions'].append(dict(fingerprint=spec['previous_fingerprint'],identity_through=old_end,finished_cursors={spec['previous_boundary']:old_end}));score['chapter_sections'][key]=dict(title=title,review_group=37,order=spec['order'],calendar=spec['calendar'],first_message=spec['first_message'])
  score['coverage'][epoch+'_incremental']={k:result[k] for k in ['explored_states','executed_events','completed','maximum_choices']};score['coverage'].update(message_count=len(story['nodes']),event_count=len(score['steps']),by_kind=dict(Counter(s['kind'] for s in score['steps'])),active_source_lines=compiler.coverage)

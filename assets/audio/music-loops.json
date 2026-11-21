@@ -682,6 +682,23 @@
       "start_frame": 0,
       "end_frame": 13873083,
       "loop_frame": 0
+    },
+    {
+      "theme": "BGM19",
+      "resource": "BGM19",
+      "asset": "assets/audio/BGM19.ogg",
+      "asset_sha256": "9e7518a39c0884a717a3aedd51c6a58cebe379c4f6ea865ef195d7281c6f3856",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1305,
+        "text": "#BGM.032 = \"BGM19\"  , \"BGM19\"  , 00000000 , 99999999 , 00173807"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 4700946,
+      "start_frame": 0,
+      "end_frame": 4700946,
+      "loop_frame": 173807
     }
   ]
 }

@@ -306,6 +306,7 @@ def main():
                         key(0x0068)
                     # Check the lower option first, then restore and pick the upper one.
                     choice_targets={
+                        'after-story.19012370':('after-story.19012620','after-story.19012420'),
                         'chapter1.02520':('chapter1.02610','chapter1.02900'),
                         'chapter14.nagisa.18063710':('chapter14.nagisa.18064110','chapter14.nagisa.18063760'),
                         'chapter15.69880':('chapter15.71120','chapter15.69930'),
@@ -328,14 +329,14 @@ def main():
                     }.get(entry['node_id'])
                     if choice_targets and not entry.get('calendar'):
                         click();wait_for_choice(2)
-                        if group in [16, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 28, 29]:
+                        if group in [16, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 28, 29, 37]:
                             capture(f'group-{group}/choice')
                         key(0xffc2) # F5, explicit save at choice.
                         click(600,502);wait_for_node(choice_targets[0])
                         key(0xffc6) # F9, exact choice restored.
                         assert 'choice_count=2' in click(button=8)
                         click(600,454);wait_for_node(choice_targets[1])
-                        if group in [16, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 28, 29]:
+                        if group in [16, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 28, 29, 37]:
                             key(0xffc2) # Save a branch together with its rollback history.
                             key(0xff08) # Backspace returns to the line before the choice.
                             assert f'->"{entry["node_id"]}"' in click(button=8)

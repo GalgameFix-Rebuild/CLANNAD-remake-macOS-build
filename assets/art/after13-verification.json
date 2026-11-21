@@ -1,0 +1,162 @@
+{
+  "status": "completed",
+  "chapter_key": "after-13",
+  "title": "After Story · 5月5日",
+  "score_fingerprint": "fc289a604948b286",
+  "user_art_acceptance": "pending",
+  "review_scope": "Only new May5 content and affected previous save, choice, calendar, navigation and stage interfaces; earlier media and School witnesses reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "3b7f20d498b0a30304312225e7107cd3723ff7f4",
+    "previous_fingerprint": "a9fc632d81f41ddf",
+    "previous_events": 169805,
+    "previous_messages": 85150,
+    "previous_score": "assets/direction/opening-after12-complete-v5.json",
+    "previous_story": "assets/story/opening-after12-complete-v5.json",
+    "chapter_key": "after-13",
+    "title": "After Story · 5月5日",
+    "source_ranges": {
+      "seen6800.ss": [
+        3114,
+        3636
+      ]
+    },
+    "previous_art_count": 1231,
+    "previous_art_canonical_sha256": "ad816206a20f686eff8cf10db5a8bbd7a19714e083f8197876b2d8edd53a6661",
+    "previous_scene_anchors": 2320,
+    "previous_scene_anchors_canonical_sha256": "b759ef8c56d636b57b9401fed1d138ed88431e6bb17edd10b61513323dcd4f7b",
+    "scope_notes": [
+      "Complete original May5 move-in day, both choices and their convergence; stop before May6.",
+      "Calendar B0505 reuses the canonical Wednesday illustration SCLBP02; date title drawn natively.",
+      "Four new backgrounds and one genuine folded-hand pajama sprite; other art reads canonical sources.",
+      "Seven genuine inherited profiles reused; no repeat School ending or historical media sweep."
+    ]
+  },
+  "totals": {
+    "messages": 85373,
+    "events": 170181,
+    "original_voices": 36508,
+    "art": 1236,
+    "checkpoints": 4187,
+    "timeline_anchors": 2337,
+    "timeline_kinds": {
+      "scene": 3539,
+      "choice": 281
+    },
+    "timeline_links": 4717
+  },
+  "incremental": {
+    "messages": 223,
+    "events": 376,
+    "new_voices": 57,
+    "new_music": 1,
+    "new_pngs": 5,
+    "new_backgrounds": 4,
+    "new_calendar_illustrations": 0,
+    "new_sprites": 1,
+    "new_event_cgs": 0,
+    "reused_art": 20,
+    "new_timeline_anchors": 17,
+    "new_choices": 1
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after13/python-tests.log",
+      "artifacts/after13/rust-tests.log"
+    ],
+    "audio": "artifacts/after13/new-audio-verification.json",
+    "comparison": "artifacts/after13/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 23,
+      "record": "artifacts/after13/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 23,
+      "record": "artifacts/after13/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 46,
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "New May5 scenes, new art, first choice, calendar and previous-save interfaces only",
+    "native_cases": 46,
+    "contact_sheets": [
+      "artifacts/after13/native-review/native-navigation-0.jpg",
+      "artifacts/after13/native-review/native-navigation-1.jpg",
+      "artifacts/after13/native-review/native-saves-0.jpg",
+      "artifacts/after13/native-review/native-saves-1.jpg"
+    ],
+    "full_size_checks": [
+      "native-saves/saved-scenes/after-story.19011040-art.png",
+      "native-saves/saved-scenes/after-story.19011390-art.png",
+      "native-saves/saved-scenes/after-story.19012920-art.png",
+      "native-saves/saved-scenes/after-story.19012950-art.png",
+      "native-saves/saved-scenes/after13-choice.png"
+    ],
+    "art_findings": [
+      "Apartment architecture and daylight scene displayed; approved existing Akio sprite reused.",
+      "Furnished day and curtain-closed indoor-night room retain shared geometry, toy and furniture.",
+      "New folded-hand pajama sprite retains the approved face, hair and opaque clothing; hands and alpha edges read clearly under soft indoor lighting.",
+      "Ceiling is dark blue with an unlit fixture, consistent with the original night scene."
+    ],
+    "interface_findings": [
+      "Wednesday May5 calendar and native date text displayed with reused illustration.",
+      "Both menu choices, explicit save/load and rollback passed in the native window.",
+      "Previous completed save continues through the calendar; rollback recovers its actual Sanae shop shot.",
+      "Review mode did not grant normal story progress."
+    ],
+    "comparison": "review-browser/results.json",
+    "historical_art_review_repeated": false
+  },
+  "direction": {
+    "calendar": "B0505",
+    "calendar_label": "5月5日（周三）",
+    "calendar_illustration": "SCLBP02",
+    "calendar_ui": "native date drawing, existing Wednesday illustration",
+    "continued_previous_boundary": "after-story.19011010",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 7,
+    "choice_paths": 14,
+    "choice_owner": "after-story.19012370",
+    "choice_targets": [
+      "after-story.19012420",
+      "after-story.19012620"
+    ],
+    "convergence": "after-story.19012950",
+    "branch_flag": "@同棲編・パンツ取ろうとした",
+    "all_previous_school_endings_kept_closed": true,
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after11-verification.json",
+    "school_choice_witnesses_replayed_this_chapter": 0
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "57fadf74a9fb6c7720dcaf841ff7feae083623541459fcfe49ceaaf1fe7d12cb",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "modified_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "reuse": "assets/art/after13-reuse.json",
+  "provenance": "assets/art/after13/provenance.json",
+  "storage": {
+    "new_canonical_pngs": 5,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}
