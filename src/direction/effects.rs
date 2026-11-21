@@ -5,6 +5,7 @@ use std::collections::HashMap;
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct StageEffects {
+    pub composition: Composition,
     pub background_name: Option<String>,
     pub background_filter: String,
     pub background_changed: bool,
@@ -36,7 +37,7 @@ pub struct StageEffects {
     pub light_release: Option<u64>,
     pub movie: Option<Movie>,
     pub route_credits: Option<u64>,
-    pub real_clocks: HashMap<usize,u64>,
+    pub real_clocks: HashMap<usize, u64>,
     pub graphic_captions: Vec<GraphicCaption>,
     pub light_gain: Option<u64>,
     #[serde(default)]
@@ -184,4 +185,22 @@ pub struct GraphicCaption {
     pub started_ms: u64,
     pub duration_ms: u64,
     pub clearing_ms: Option<u64>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Composition {
+    pub portraits: Vec<PortraitPlacement>,
+    pub background_overlay: Option<BackgroundOverlay>,
+}
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct PortraitPlacement {
+    pub resource: String,
+    pub x: i32,
+    pub alpha: u8,
+}
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct BackgroundOverlay {
+    pub resource: String,
+    pub alpha: u8,
 }

@@ -21,7 +21,29 @@ def command(c,scene,line,text):
         getattr(c, 'pcm_loop_resources', {}).pop(channel, None)
         extra = dict(resumable=True) if resource in getattr(c, 'resumable_pcm', set()) else {}
         emit('sound', resource=resource, channel=channel, **extra)
-    if m:=re.fullmatch(r'@shake\((\d+)\)',text,re.I):
+    if m:=re.fullmatch(r'@BOXDARK\((\d+),(\d+)\)',text):
+        alpha=int(m[1])*int(m[2]);assert 0<=alpha<=255
+        emit('background_overlay',resource='KURO',alpha=alpha,macro_source=dict(file='_CL_forCLANNAD.inc',line=676))
+    elif m:=re.fullmatch(r'@BGCHR2?\(([^)]+)\)',text,re.I):
+        args=[a.strip() for a in m[1].split(',')]
+        count=2 if text.upper().startswith('@BGCHR2(') else 1
+        if count==2:
+            assert len(args)==10,(scene,line,text)
+            bg,effect,a,b,x1,y1,tr1,x2,y2,tr2=args
+            assert int(y1)==int(y2)==0,(scene,line,'Original macro ignores y parameters')
+            placements=[dict(resource=a.upper(),x=int(x1),alpha=int(tr1)),dict(resource=b.upper(),x=int(x2),alpha=int(tr2))]
+        else:
+            assert len(args)==5,(scene,line,text)
+            bg,effect,a,x,tr=args;placements=[dict(resource=a.upper(),x=int(x),alpha=int(tr))]
+        assert all(0<=p['alpha']<=255 for p in placements)
+        c.background=bg.upper()
+        c.scene(scene,line,int(effect),portraits=[p['resource'] for p in placements],resource=c.background,update_background=True)
+        c.steps[-1]['composition']=dict(portraits=placements)
+    elif m:=re.fullmatch(r'@BG_ON_BG\((\w+),(\d+),(\w+),(\d+)\)',text,re.I):
+        bg,effect,overlay,tr=m.groups();assert 0<=int(tr)<=255
+        c.background=bg.upper();c.scene(scene,line,int(effect),resource=c.background,update_background=True)
+        c.steps[-1]['composition']=dict(background_overlay=dict(resource=overlay.upper(),alpha=int(tr)))
+    elif m:=re.fullmatch(r'@shake\((\d+)\)',text,re.I):
         emit('shake',pattern=int(m[1]),macro_source=dict(file='_CL_forCLANNAD.inc',line=100))
     elif m:=re.fullmatch(r'@加算フェードアウト\((\d+)\)',text):
         duration=int(m[1])

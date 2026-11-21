@@ -1,0 +1,425 @@
+{
+  "scope": "Chapter 32 / May 16 only",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "assets": [
+    {
+      "resource": "BG023N",
+      "output": "assets/art/may16/BG023N.png",
+      "reference": "reference/original/images/BG023N/BG023N.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One complete opaque16:9 anime visual-novel background,1536x864. Image1 ORIGINAL is the composition and lighting reference. Redraw the empty old school classroom at night: rows of old wood-topped desks and slim steel tube chairs seen facing a broad blackboard, small teacher lectern toward centerleft, closed sliding door and upper glass panels at right. No people. Deep cool blue moonlight from left, natural subtle shadows and quiet unlit interior, no lamps or sunlight, no magical glow. Preserve original furniture positions, perspective and late-night mood; expand naturally to widescreen without stretching desks. Refined controlled anime environment painting with credible wood, metal and wall textures, crisp clean detail, no text, UI, logos or added props.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG023N/BG023N.png",
+          "sha256": "b1fe1c3e3c58dd7379b1b1824149cbf3ea7eb6f1cce591362be9c6a7bdd0b110",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-1d1317e2-1a35-4626-bb63-7728684607af.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "822c6d1aeb776038732034bbdad9c7b503fb0ef0baaaa524c1bd586855a2e6b3"
+    },
+    {
+      "resource": "CGFU12B",
+      "output": "assets/art/may16/CGFU12B.png",
+      "reference": "reference/original/images/cgfu12b/cgfu12b.png",
+      "alpha": true,
+      "prompt": "Use case: illustration-story. One isolated transparent4:3 CLANNAD remake character sprite,1448x1086, matching input1 ORIGINAL upper-body scale, pose and framing. Fuko Ibuki wears this exact red-and-green diagonal-striped conical party hat with small fluffy white pompom and thin pale hat string, cream sailor school uniform, white collar and burgundy trim, navy soft highneck undershirt and visible pale lavender back bow. Gray-brown shoulder/back-length hair with long side locks, recognizable petite youthful face and amber-brown eyes. This CGFU12B expression: front-three-quarter head gently tilted, both eyes OPEN looking forward, soft closed tiny smile, light natural blush; arms and hands below frame, no props. Rebuild continuous natural crown-to-fringe roots without a zigzag horizontal attachment seam, no cap-like hair patch or single-point whirl. Layered large and medium locks, selected tapered strand accents, soft varied low-contrast highlights; no dense parallel scratches, metallic white ribbons, glossy plastic or flat blurry mass. Clean confident variable contours, fine controlled face/eyes, moderate original facial proportions, believable shoulders and matte cloth folds. Neutral soft reusable lighting, do not bake moonlight or sunset into sprite. Original body stays cropped at lower canvas edge; retain full hat/pompom, original sideways placement and silhouette with small clear margin above. Genuine clean transparent alpha PNG, no painted checkerboard, scenery, shadow outside silhouette, text, watermark or collage.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgfu12b/cgfu12b.png",
+          "sha256": "2dae8349f3e8aa6de9bc76b988edcc7ec8b8826f9d5cfbb564658f4da6c530bb",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2943e0c9-e104-473b-97cc-1d27edf2b3fc.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "e01d93e40202a33b8e2a3ec74c4e343d28df4f38777a8b1b37f8ad998a1870e5",
+      "opaque_bounds": [
+        271,
+        13,
+        1036,
+        1086
+      ],
+      "source_opaque_bounds": [
+        248,
+        19,
+        927,
+        960
+      ]
+    },
+    {
+      "resource": "CGFU16B",
+      "output": "assets/art/may16/CGFU16B.png",
+      "reference": "reference/original/images/cgfu16b/cgfu16b.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. One transparent4:3 CLANNAD remake Fuko Ibuki sprite1448x1086. Image1 ORIGINAL defines this variant's exact face/pose/outfit; image2 SAME-BATCH MASTER CGFU12B defines consistent remake identity, clean hair/cloth rendering, party hat and body scale. Preserve red-green diagonal-striped conical party hat and white pompom, gray-brown hair, cream sailor uniform, burgundy collar edges, navy highneck and lavender back bow. Reconstruct continuous crown-to-fringe roots, no transverse zigzag join or cap seam; layered large/medium locks, selected tapered strands, soft varied highlights, no oily ribbons or dense fine scratches. Matte coherent cloth, clean variable contours, moderate recognizable youthful facial proportions, soft neutral reusable light. Original upper body cropped only at bottom canvas edge, full hat/pompom with30px clear margin above, hands out of frame, no extra props. Keep pose family consistent with input2 unless original turns to side. VARIANT: front-three-quarter head tilt as original; BOTH eyes tightly closed into sharp cheerful angled >< shapes (not round open eyes), eyebrows relaxed, small OPEN laughing mouth; happy blush. Genuine clean transparent alpha, no scenery, painted checkerboard, colored fringe, external shadow, bloom, text, watermark or collage.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgfu16b/cgfu16b.png",
+          "sha256": "48fba0edf40748cefce49a9ffeec5ef6307db635b586b115f3ddbbc1c4633b86",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may16/CGFU12B.png",
+          "sha256": "e01d93e40202a33b8e2a3ec74c4e343d28df4f38777a8b1b37f8ad998a1870e5",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-36d1ffdf-9dbf-4d1b-843b-4090f55c0b51.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "ae33c68302ff16beeb79e915cb8de4ce32fa1dbad00b1892a55eb33444095a07",
+      "opaque_bounds": [
+        262,
+        9,
+        1045,
+        1086
+      ],
+      "source_opaque_bounds": [
+        248,
+        19,
+        927,
+        960
+      ]
+    },
+    {
+      "resource": "CGFU17B",
+      "output": "assets/art/may16/CGFU17B.png",
+      "reference": "reference/original/images/cgfu17b/cgfu17b.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. One transparent4:3 CLANNAD remake Fuko Ibuki sprite1448x1086. Image1 ORIGINAL defines this variant's exact face/pose/outfit; image2 SAME-BATCH MASTER CGFU12B defines consistent remake identity, clean hair/cloth rendering, party hat and body scale. Preserve red-green diagonal-striped conical party hat and white pompom, gray-brown hair, cream sailor uniform, burgundy collar edges, navy highneck and lavender back bow. Reconstruct continuous crown-to-fringe roots, no transverse zigzag join or cap seam; layered large/medium locks, selected tapered strands, soft varied highlights, no oily ribbons or dense fine scratches. Matte coherent cloth, clean variable contours, moderate recognizable youthful facial proportions, soft neutral reusable light. Original upper body cropped only at bottom canvas edge, full hat/pompom with30px clear margin above, hands out of frame, no extra props. Keep pose family consistent with input2 unless original turns to side. VARIANT: front-three-quarter original head tilt; amber-brown eyes OPEN, neutral brows and a tiny OPEN round speaking/surprised mouth, light blush. No angry brow or smiling mouth. Genuine clean transparent alpha, no scenery, painted checkerboard, colored fringe, external shadow, bloom, text, watermark or collage.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgfu17b/cgfu17b.png",
+          "sha256": "5c80e37c0414724ae4426e18ec424a786911e2fc686f464a240119358bad5cb0",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may16/CGFU12B.png",
+          "sha256": "e01d93e40202a33b8e2a3ec74c4e343d28df4f38777a8b1b37f8ad998a1870e5",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-da9838f6-8d4c-43f1-ae06-72fa82a0f92c.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "82220dc667458c5cca077e3c2d658481679d7d59468d0d079347a981597d186a",
+      "opaque_bounds": [
+        268,
+        11,
+        1048,
+        1086
+      ],
+      "source_opaque_bounds": [
+        248,
+        19,
+        927,
+        960
+      ]
+    },
+    {
+      "resource": "CGFU19B",
+      "output": "assets/art/may16/CGFU19B.png",
+      "reference": "reference/original/images/cgfu19b/cgfu19b.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. One transparent4:3 CLANNAD remake Fuko Ibuki sprite1448x1086. Image1 ORIGINAL defines this variant's exact face/pose/outfit; image2 SAME-BATCH MASTER CGFU12B defines consistent remake identity, clean hair/cloth rendering, party hat and body scale. Preserve red-green diagonal-striped conical party hat and white pompom, gray-brown hair, cream sailor uniform, burgundy collar edges, navy highneck and lavender back bow. Reconstruct continuous crown-to-fringe roots, no transverse zigzag join or cap seam; layered large/medium locks, selected tapered strands, soft varied highlights, no oily ribbons or dense fine scratches. Matte coherent cloth, clean variable contours, moderate recognizable youthful facial proportions, soft neutral reusable light. Original upper body cropped only at bottom canvas edge, full hat/pompom with30px clear margin above, hands out of frame, no extra props. Keep pose family consistent with input2 unless original turns to side. VARIANT: front-three-quarter original head tilt; eyes OPEN with subtly worried/raised inner eyebrows, tiny OPEN speaking mouth, gentle concerned/questioning look, no broad grin. Genuine clean transparent alpha, no scenery, painted checkerboard, colored fringe, external shadow, bloom, text, watermark or collage.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgfu19b/cgfu19b.png",
+          "sha256": "1e479f32754e74a840878ab509ae927fb3a3eb42cc76f57c4aec496aba8ee59e",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may16/CGFU12B.png",
+          "sha256": "e01d93e40202a33b8e2a3ec74c4e343d28df4f38777a8b1b37f8ad998a1870e5",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a044ffab-13f0-4df5-857e-0905bcd842d8.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "3e74b7bf7fd8a0c656f02fdd62d34aa5998b05692daf567bf72fbb051cf4a5a5",
+      "opaque_bounds": [
+        271,
+        9,
+        1047,
+        1086
+      ],
+      "source_opaque_bounds": [
+        248,
+        19,
+        927,
+        960
+      ]
+    },
+    {
+      "resource": "CGFU20B",
+      "output": "assets/art/may16/CGFU20B.png",
+      "reference": "reference/original/images/cgfu20b/cgfu20b.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. One transparent4:3 CLANNAD remake Fuko Ibuki sprite1448x1086. Image1 ORIGINAL defines this variant's exact face/pose/outfit; image2 SAME-BATCH MASTER CGFU12B defines consistent remake identity, clean hair/cloth rendering, party hat and body scale. Preserve red-green diagonal-striped conical party hat and white pompom, gray-brown hair, cream sailor uniform, burgundy collar edges, navy highneck and lavender back bow. Reconstruct continuous crown-to-fringe roots, no transverse zigzag join or cap seam; layered large/medium locks, selected tapered strands, soft varied highlights, no oily ribbons or dense fine scratches. Matte coherent cloth, clean variable contours, moderate recognizable youthful facial proportions, soft neutral reusable light. Original upper body cropped only at bottom canvas edge, full hat/pompom with30px clear margin above, hands out of frame, no extra props. Keep pose family consistent with input2 unless original turns to side. VARIANT: front-three-quarter original head tilt; eyes OPEN, brows visibly knit DOWN inward in mild determined protest, small OPEN round mouth speaking. Keep original restrained anger, no broad smile. Genuine clean transparent alpha, no scenery, painted checkerboard, colored fringe, external shadow, bloom, text, watermark or collage.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgfu20b/cgfu20b.png",
+          "sha256": "0e14decb14bf6c182193fbbd0d10decbfe95f2f6bb7bca84948b54b445970b9a",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may16/CGFU12B.png",
+          "sha256": "e01d93e40202a33b8e2a3ec74c4e343d28df4f38777a8b1b37f8ad998a1870e5",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-6cd0f016-b096-479a-8470-379d27e0db78.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "2048bfe2678ef4b6f66d11be930e59bf8e268fdb22e62ec94bb9e6c94391fbff",
+      "opaque_bounds": [
+        265,
+        12,
+        1044,
+        1086
+      ],
+      "source_opaque_bounds": [
+        248,
+        19,
+        927,
+        960
+      ]
+    },
+    {
+      "resource": "CGFU21B",
+      "output": "assets/art/may16/CGFU21B.png",
+      "reference": "reference/original/images/cgfu21b/cgfu21b.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. One transparent4:3 CLANNAD remake Fuko Ibuki sprite1448x1086. Image1 ORIGINAL defines this variant's exact face/pose/outfit; image2 SAME-BATCH MASTER CGFU12B defines consistent remake identity, clean hair/cloth rendering, party hat and body scale. Preserve red-green diagonal-striped conical party hat and white pompom, gray-brown hair, cream sailor uniform, burgundy collar edges, navy highneck and lavender back bow. Reconstruct continuous crown-to-fringe roots, no transverse zigzag join or cap seam; layered large/medium locks, selected tapered strands, soft varied highlights, no oily ribbons or dense fine scratches. Matte coherent cloth, clean variable contours, moderate recognizable youthful facial proportions, soft neutral reusable light. Original upper body cropped only at bottom canvas edge, full hat/pompom with30px clear margin above, hands out of frame, no extra props. Keep pose family consistent with input2 unless original turns to side. VARIANT: front-three-quarter original head tilt; eyes gently CLOSED in curved eyelash arcs, tiny CLOSED sweet content smile, relaxed brows and soft blush; not the sharp >< laugh of16B. Genuine clean transparent alpha, no scenery, painted checkerboard, colored fringe, external shadow, bloom, text, watermark or collage.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgfu21b/cgfu21b.png",
+          "sha256": "a4e72f60da73a2b78b4597a790dc743d35dac7a29680c318c423ccbb900a357a",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may16/CGFU12B.png",
+          "sha256": "e01d93e40202a33b8e2a3ec74c4e343d28df4f38777a8b1b37f8ad998a1870e5",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ddb6ed09-8c4d-48c2-b7dd-20506621697c.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "6e0f6167b191856b201ac33baff0578d5c3b6d15276ef6366b494db6b6f031f7",
+      "opaque_bounds": [
+        267,
+        12,
+        1044,
+        1086
+      ],
+      "source_opaque_bounds": [
+        248,
+        19,
+        927,
+        960
+      ]
+    },
+    {
+      "resource": "CGFU31B",
+      "output": "assets/art/may16/CGFU31B.png",
+      "reference": "reference/original/images/cgfu31b/cgfu31b.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. One transparent4:3 CLANNAD remake Fuko Ibuki sprite1448x1086. Image1 ORIGINAL defines this variant's exact face/pose/outfit; image2 SAME-BATCH MASTER CGFU12B defines consistent remake identity, clean hair/cloth rendering, party hat and body scale. Preserve red-green diagonal-striped conical party hat and white pompom, gray-brown hair, cream sailor uniform, burgundy collar edges, navy highneck and lavender back bow. Reconstruct continuous crown-to-fringe roots, no transverse zigzag join or cap seam; layered large/medium locks, selected tapered strands, soft varied highlights, no oily ribbons or dense fine scratches. Matte coherent cloth, clean variable contours, moderate recognizable youthful facial proportions, soft neutral reusable light. Original upper body cropped only at bottom canvas edge, full hat/pompom with30px clear margin above, hands out of frame, no extra props. Keep pose family consistent with input2 unless original turns to side. VARIANT: TURNED three-quarter to viewer right with visible left ear and side shoulder, head slightly bowed, eyes gently CLOSED in relaxed curved arcs, tiny CLOSED slightly pouting mouth, soft blush. Keep side pose and fuller back hair/bow placement from original, not front pose. Genuine clean transparent alpha, no scenery, painted checkerboard, colored fringe, external shadow, bloom, text, watermark or collage.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgfu31b/cgfu31b.png",
+          "sha256": "c9e071d92100bb5e909d591236b5e4657e444ff4564f2c115211d87de841245b",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may16/CGFU12B.png",
+          "sha256": "e01d93e40202a33b8e2a3ec74c4e343d28df4f38777a8b1b37f8ad998a1870e5",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7cada8c0-4e62-438f-980c-224fc2bd5e01.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "c46cc28091ca916a055c9d980f9a2c1d31f57d3c26fb190a49aad766c74d14ac",
+      "opaque_bounds": [
+        244,
+        18,
+        1044,
+        1086
+      ],
+      "source_opaque_bounds": [
+        226,
+        32,
+        929,
+        960
+      ]
+    },
+    {
+      "resource": "CGFU34B",
+      "output": "assets/art/may16/CGFU34B.png",
+      "reference": "reference/original/images/cgfu34b/cgfu34b.png",
+      "alpha": true,
+      "prompt": "Use case: identity-preserve. One transparent4:3 CLANNAD remake Fuko Ibuki sprite1448x1086. Image1 ORIGINAL defines this variant's exact face/pose/outfit; image2 SAME-BATCH MASTER CGFU12B defines consistent remake identity, clean hair/cloth rendering, party hat and body scale. Preserve red-green diagonal-striped conical party hat and white pompom, gray-brown hair, cream sailor uniform, burgundy collar edges, navy highneck and lavender back bow. Reconstruct continuous crown-to-fringe roots, no transverse zigzag join or cap seam; layered large/medium locks, selected tapered strands, soft varied highlights, no oily ribbons or dense fine scratches. Matte coherent cloth, clean variable contours, moderate recognizable youthful facial proportions, soft neutral reusable light. Original upper body cropped only at bottom canvas edge, full hat/pompom with30px clear margin above, hands out of frame, no extra props. Keep pose family consistent with input2 unless original turns to side. VARIANT: TURNED three-quarter to viewer right, visible left ear and side shoulder as original, eyes CLOSED with intentional crosshatched/mesh comedy eyelid marks, OPEN exuberant laughing mouth with small tongue, warm blush. Preserve the comedy eye pattern; do not replace with normal open eyes or generic curved lashes. Genuine clean transparent alpha, no scenery, painted checkerboard, colored fringe, external shadow, bloom, text, watermark or collage.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgfu34b/cgfu34b.png",
+          "sha256": "c5648ae722a80d93310fc7d56bb827ff2c5245549cde32b89d800cdce51d4935",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may16/CGFU12B.png",
+          "sha256": "e01d93e40202a33b8e2a3ec74c4e343d28df4f38777a8b1b37f8ad998a1870e5",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-43f077e4-3d10-4e95-be27-1bf512d45373.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "5e29e93018e857c3f04c0af31c19adc974e3edcd3c3b25ae6f64ed3620f9e46f",
+      "opaque_bounds": [
+        225,
+        22,
+        1046,
+        1086
+      ],
+      "source_opaque_bounds": [
+        226,
+        32,
+        929,
+        960
+      ]
+    },
+    {
+      "resource": "FGFU05",
+      "output": "assets/art/may16/FGFU05.png",
+      "reference": "reference/original/images/FGFU05/FGFU05.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. One complete opaque16:9 CLANNAD remake event CG,1536x864, tender innocent fully clothed romantic scene. Input1 ORIGINAL defines exact camera tilt, character positions, faces, hands, clothes and blue night lighting. Character1 Fuko Ibuki at left foreground leaning over Tomoya, eyes gently CLOSED, relaxed small closed lips near his face but NOT yet touching his lips; gray-brown long hair with coherent natural roots flowing down the foreground, cream sailor uniform, white collar with burgundy edges, navy high-neck undershirt, lavender back bow. Character2 Tomoya Okazaki at upper right lying back, dark blue hair, one visible blue eye OPEN in surprise, tiny sweat bead, small parted mouth, cream school jacket over white thin-blue-striped shirt and burgundy tie. Fuko's visible hand rests on his fully clothed UPPER chest near lapel: five natural slender fingers with credible wrist and overlaps. No party hat, no wooden star, no exposed torso. CHARACTER RENDERING: recognizable youthful anime faces of moderate proportions, coherent neck/shoulders and hand anatomy, clean variable-weight contours and restrained internal detail. Fuko hair roots must flow continuously from skull into fringe, no transverse zigzag join or hair-cap seam; layered broad/medium locks, selected tapered strands and broad low-contrast highlights, no oily white scratches or plastic sheen. Matte soft uniforms with believable collar thickness and folds. BACKGROUND: same intimate tilted overhead closeup with classroom/night blue-purple ambient light, head and shoulder framing from original, extend edges naturally to widescreen; preserve skin warmth under cool light, do not make blue metallic skin. No additional characters, captions, watermark, bloom or erotic framing.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/FGFU05/FGFU05.png",
+          "sha256": "d1900dae94dc5db0710113094809a892a866a5168bafb327588727686a840137",
+          "role": "original-game identity, variant and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-0951f3ce-9446-43e8-b3b6-727ec9f770d9.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "9c29e0c3a89fa7386a553d71341bddf222b40504dd303c26aa1f7d7dc50006bc"
+    },
+    {
+      "resource": "FGFU06A",
+      "output": "assets/art/may16/FGFU06A.png",
+      "reference": "reference/original/images/FGFU06A/FGFU06A.png",
+      "alpha": false,
+      "prompt": "Use case: identity-preserve. One complete opaque16:9 CLANNAD remake event CG1536x864, tender innocent fully clothed kiss. Input1 ORIGINAL locks this exact expression/eye state and lip contact; input2 SAME-BATCH MASTER FGFU05 locks all character design, tilted closeup composition, body/hand anatomy, clothing, hair and blue-purple classroom night lighting. Preserve Fuko at left foreground leaning across Tomoya at upperright, her five-finger hand on his cream school jacket upper chest near burgundy tie, white thin-blue-striped shirt; cream sailor collar burgundy trim and lavender back bow. Gray-brown Fuko hair with continuous natural crown/fringe roots, layered broad/medium locks, selected strands and restrained varied highlights, no zigzag hair-cap seam, oily scratch ribbons or metallic shine. Tomoya has dark blue hair, coherent youthful male face and shoulders; both fully clothed, no party hat or wooden star. Background stays quiet close-up blue-purple night with original overlaps. Change expression/contact to ORIGINAL A: both Tomoya and Fuko eyes gently CLOSED, lips touch in a soft small CLOSED-mouth kiss, Fuko cheek blush but NO sweat bead. Keep body and hand identical to master. Clean expressive moderate anime facial proportions, matte uniform fabric and coherent natural skin under cool ambient light, no extra people, exposure, erotic framing, text, UI, bloom or watermark.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/FGFU06A/FGFU06A.png",
+          "sha256": "f2feb78b1ab501583d273c16f1a16cab45fd56dc6ab9fef0d4812e1b7900a7d3",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may16/FGFU05.png",
+          "sha256": "9c29e0c3a89fa7386a553d71341bddf222b40504dd303c26aa1f7d7dc50006bc",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-71dcd96e-a485-4181-8385-83da9e758a1d.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "cb4bfce34361a9ce0187a7d3b300a2bab25c75a55adaa476f11c894a159a0819"
+    },
+    {
+      "resource": "FGFU06B",
+      "output": "assets/art/may16/FGFU06B.png",
+      "reference": "reference/original/images/FGFU06B/FGFU06B.png",
+      "alpha": false,
+      "prompt": "Use case: identity-preserve. One complete opaque16:9 CLANNAD remake event CG1536x864, tender innocent fully clothed kiss. Input1 ORIGINAL locks this exact expression/eye state and lip contact; input2 SAME-BATCH MASTER FGFU05 locks all character design, tilted closeup composition, body/hand anatomy, clothing, hair and blue-purple classroom night lighting. Preserve Fuko at left foreground leaning across Tomoya at upperright, her five-finger hand on his cream school jacket upper chest near burgundy tie, white thin-blue-striped shirt; cream sailor collar burgundy trim and lavender back bow. Gray-brown Fuko hair with continuous natural crown/fringe roots, layered broad/medium locks, selected strands and restrained varied highlights, no zigzag hair-cap seam, oily scratch ribbons or metallic shine. Tomoya has dark blue hair, coherent youthful male face and shoulders; both fully clothed, no party hat or wooden star. Background stays quiet close-up blue-purple night with original overlaps. Change expression/contact to ORIGINAL B: Tomoya eyes stay CLOSED; Fuko's visible amber-brown eye HALF-OPEN looking toward him with embarrassment, faint blush and one tiny sweat bead by her cheek, lips still softly touching. Do NOT make Fuko eyes fully closed, and do not enlarge or redesign her face. Keep body and hand identical to master. Clean expressive moderate anime facial proportions, matte uniform fabric and coherent natural skin under cool ambient light, no extra people, exposure, erotic framing, text, UI, bloom or watermark.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/FGFU06B/FGFU06B.png",
+          "sha256": "e558396c5557ea0681403c25790afb900eed4503a7365396941794b3df98c09e",
+          "role": "original-game identity, variant and composition reference"
+        },
+        {
+          "path": "assets/art/may16/FGFU05.png",
+          "sha256": "9c29e0c3a89fa7386a553d71341bddf222b40504dd303c26aa1f7d7dc50006bc",
+          "role": "same-batch master for pose, costume and scene continuity"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8f64f196-9955-406c-af36-243698d5ecda.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "36a6d49446f25efddbacd6de3e518fc1ee0d7dd85ef32f0e3daf830eaa35df3d"
+    }
+  ],
+  "newly_generated_images": 12,
+  "characters_in_scope": [
+    {
+      "resources": "CGFU12B/16B/17B/19B/20B/21B/31B/34B",
+      "characters": [
+        "Fuko"
+      ],
+      "form": "transparent upper-body party-hat expressions",
+      "costume": "cream sailor uniform, navy highneck, lavender bow, striped red-green party hat and white pompom",
+      "variants": "soft open eyes; sharp laughing eyes; tiny round mouth; worried speaking; determined speaking; closed content eyes; turned closed-eye pout; turned crosshatched comedy laugh"
+    },
+    {
+      "resources": "FGFU05/06A/06B",
+      "characters": [
+        "Fuko",
+        "Tomoya"
+      ],
+      "form": "full opaque scene",
+      "costume": "school uniforms, no party hat",
+      "variants": "before kiss with Tomoya open eye; both eyes closed kiss; Fuko half-open eye and sweat bead while Tomoya eyes closed"
+    }
+  ],
+  "native_verification": "assets/art/may16-verification.json"
+}

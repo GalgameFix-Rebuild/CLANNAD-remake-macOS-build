@@ -1,5 +1,6 @@
 """Exercise the actual chapter hub in an isolated native X11 window and saves."""
 import ctypes
+from datetime import datetime
 import codecs
 import ctypes.util
 import argparse
@@ -16,10 +17,6 @@ from capture_opening import own_window
 
 BASE=Path(__file__).resolve().parents[1]
 OUT=BASE/'artifacts/april16-18/native'
-GROUP_ORDER=[*range(5), *range(7,34), 5, 6]
-REVIEW_Y_OFFSET=min(80,max(0,(len(GROUP_ORDER)+10)//11-2)*44)
-REVIEW_PAGE_OFFSET=min(52,REVIEW_Y_OFFSET)
-
 def read_runtime(path):
     # A live logger can end the current read between UTF-8 code units.
     # Buffer only that incomplete suffix; malformed completed text still fails.
@@ -27,8 +24,14 @@ def read_runtime(path):
 
 def main():
     global OUT
+    entries=json.loads((BASE/'assets/story/checkpoints.json').read_text())
+    groups=sorted({e['group'] for e in entries})
+    dates={e['group']:datetime.strptime('2003'+e['calendar'],'%Y%m%d').date()
+           for e in entries if e.get('calendar')}
+    months=sorted({d.month for d in dates.values()})
+    calendar_month=dates[0].month
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--groups',type=int,nargs='*',choices=range(len(GROUP_ORDER)),default=list(range(len(GROUP_ORDER))),
+    parser.add_argument('--groups',type=int,nargs='*',choices=groups,default=groups,
                         help='Check the selected groups. Pass no values to check only supplied saves.')
     parser.add_argument('--out',type=Path,default=OUT,help='New evidence directory for a focused check.')
     parser.add_argument('--max-per-group',type=int,help='Check only the first N entries in each selected group.')
@@ -154,7 +157,6 @@ def main():
             click();click(960,384);time.sleep(1.2)
             assert 'view=Continue->Continue' in click(button=8)
             capture('continue-first-chapter')
-            entries=json.loads((BASE/'assets/story/checkpoints.json').read_text())
             evidence=[]
             choices_verified=False
             quick_choice_owner=None
@@ -163,13 +165,23 @@ def main():
                 group_entries=list(enumerate(group_entries))[args.start_at:]
                 if args.nodes:group_entries=[(i,e) for i,e in group_entries if e['node_id'] in args.nodes]
                 if args.max_per_group is not None:group_entries=group_entries[:args.max_per_group]
-                position=GROUP_ORDER.index(group)
-                click(155+97*(position%11),254+44*(position//11))
-                time.sleep(.35) # Let the selected tab and its thumbnails reach the captured frame.
+                if group in dates:
+                    date=dates[group]
+                    while calendar_month!=date.month:
+                        forward=calendar_month<date.month
+                        result=click(291 if forward else 251,230)
+                        assert 'action=ReviewGroup(' in result,result
+                        calendar_month=months[months.index(calendar_month)+(1 if forward else -1)]
+                    cell=date.replace(day=1).weekday()+date.day-1
+                    result=click(105+(cell%7)*32,314+(cell//7)*33)
+                else:
+                    result=click(202,579 if group==5 else 620)
+                assert f'action=ReviewGroup({group})' in result,result
+                time.sleep(.35)
                 page=0
                 for ordinal,(index,entry) in enumerate(group_entries):
                     while page<index//6:
-                        click(1080,626+REVIEW_PAGE_OFFSET)
+                        click(1142,636)
                         page+=1
                         time.sleep(.15)
                     if ordinal and index//6!=group_entries[ordinal-1][0]//6:
@@ -177,7 +189,7 @@ def main():
                         capture(f'continue-group-{group}-page-{page+1}')
                     if ordinal==0:capture(f'continue-group-{group}')
                     pos=index%6
-                    result=click(350+535*(pos%2),368+REVIEW_Y_OFFSET+82*(pos//2))
+                    result=click(559+429*(pos%2),288+124*(pos//2))
                     if entry.get('calendar'):
                         assert f'calendar id={entry["calendar"]}' in result,result
                         deadline=time.monotonic()+20

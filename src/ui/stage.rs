@@ -3,6 +3,7 @@ use super::*;
 use clannad_remake::direction::{PortraitChange, PortraitMotion};
 
 pub(super) struct Effects<'a> {
+    pub composition: Option<&'a clannad_remake::direction::Composition>,
     pub filter: &'a str,
     pub tone: i32,
     pub motion: Option<&'a PortraitMotion>,
@@ -36,7 +37,32 @@ pub(super) fn draw(
             }
         })
         .collect();
-    super::draw_stage(f, resource, &variants, alpha);
+    let composition = effects.composition;
+    let custom =
+        composition.is_some_and(|c| !c.portraits.is_empty() || c.background_overlay.is_some());
+    let overlay = composition.and_then(|c| c.background_overlay.as_ref());
+    if custom {
+        super::draw_stage(f, resource, &[], alpha);
+        if let Some(layer) = overlay {
+            super::draw_stage(f, &layer.resource, &[], alpha * layer.alpha as f32 / 255.);
+        }
+        for id in &variants {
+            if let Some(art) = clannad_remake::assets::portrait_art(id, resource) {
+                let placement =
+                    composition.and_then(|c| c.portraits.iter().find(|p| p.resource == *id));
+                let mut rect = art.sprite_rect;
+                rect[0] += placement.map_or(0., |p| p.x as f32);
+                f.image(
+                    rect,
+                    art.texture,
+                    alpha * placement.map_or(1., |p| p.alpha as f32 / 255.),
+                );
+            }
+        }
+    } else {
+        super::draw_stage(f, resource, &variants, alpha);
+    }
+    let portrait_start = 1 + usize::from(overlay.is_some());
     let mut changed_start = None;
     if let Some(change) = effects.change {
         let t = if effects.now < change.started_ms {
@@ -64,7 +90,7 @@ pub(super) fn draw(
                 10.
             };
         }
-        if index > 0 && effects.filter != "sepia" && effects.filter != "negative" {
+        if index >= portrait_start && effects.filter != "sepia" && effects.filter != "negative" {
             quad.shape = match effects.tone {
                 1 => 40.,
                 2 => 41.,
@@ -82,7 +108,7 @@ pub(super) fn draw(
             .map(|(_, id)| id)
             .or_else(|| {
                 index
-                    .checked_sub(1)
+                    .checked_sub(portrait_start)
                     .and_then(|i| portraits.get(i))
                     .map(String::as_str)
             });
@@ -223,24 +249,48 @@ pub(super) fn overlays(
         }
     }
     for c in &effects.graphic_captions {
-        if c.resource=="KOTOMI_CARD" {
-            let text=if japanese {"みんなよりことみへ\n前よりいい音♪"} else {"大家送给琴美\n声音比以前更动听♪"};
-            f.game_text("kotomi-gift-card",text,[650.,325.,510.,150.],28.,[86,60,100,255]);
+        if c.resource == "KOTOMI_CARD" {
+            let text = if japanese {
+                "みんなよりことみへ\n前よりいい音♪"
+            } else {
+                "大家送给琴美\n声音比以前更动听♪"
+            };
+            f.game_text(
+                "kotomi-gift-card",
+                text,
+                [650., 325., 510., 150.],
+                28.,
+                [86, 60, 100, 255],
+            );
             continue;
         }
-        let resource=if japanese {c.resource.clone()} else {format!("{}_ZH",c.resource)};
-        if let Some(art)=clannad_remake::assets::art(&resource) {
-            let elapsed=now.saturating_sub(c.started_ms) as f32;
-            let alpha=if let Some(ms)=c.clearing_ms {1.-(elapsed/ms.max(1) as f32).min(1.)} else {(elapsed/c.duration_ms.max(1) as f32).min(1.)};
-            let [w,h]=[art.size[0]*0.75,art.size[1]*0.75];
+        let resource = if japanese {
+            c.resource.clone()
+        } else {
+            format!("{}_ZH", c.resource)
+        };
+        if let Some(art) = clannad_remake::assets::art(&resource) {
+            let elapsed = now.saturating_sub(c.started_ms) as f32;
+            let alpha = if let Some(ms) = c.clearing_ms {
+                1. - (elapsed / ms.max(1) as f32).min(1.)
+            } else {
+                (elapsed / c.duration_ms.max(1) as f32).min(1.)
+            };
+            let [w, h] = [art.size[0] * 0.75, art.size[1] * 0.75];
             // The source canvas is1280x960. Keep letter glyphs proportional,
             // map their centres into1280x720, and retain the original spread across x.
-            f.image([c.x-w*0.5,c.y*0.75-h*0.5,w,h],art.texture,alpha);
+            f.image(
+                [c.x - w * 0.5, c.y * 0.75 - h * 0.5, w, h],
+                art.texture,
+                alpha,
+            );
         }
     }
     if let Some(start) = effects.light_gain {
         let elapsed = now.saturating_sub(start) as f32;
-        if let Some(art) = clannad_remake::assets::art(effects.light_gain_resource.as_deref().unwrap_or("SHGET00")) {
+        if let Some(art) =
+            clannad_remake::assets::art(effects.light_gain_resource.as_deref().unwrap_or("SHGET00"))
+        {
             f.image(
                 [0., 0., 1280., 720.],
                 art.texture,
@@ -753,6 +803,7 @@ mod april30_tests {
                 &portraits,
                 1.,
                 Effects {
+                    composition: None,
                     filter: "none",
                     tone: 0,
                     motion: Some(&motion),
@@ -840,6 +891,7 @@ mod may03_tests {
                 &["CGBT11".into()],
                 1.,
                 Effects {
+                    composition: None,
                     filter: "none",
                     tone: 0,
                     motion: None,
@@ -904,6 +956,7 @@ mod may04_06_tests {
                 &[resource.into()],
                 1.,
                 Effects {
+                    composition: None,
                     filter: "none",
                     tone: 0,
                     motion: None,
@@ -944,5 +997,53 @@ mod may12_tests {
         let mut frame = Frame::default();
         overlays(&mut frame, &Default::default(), 1750, false);
         assert!(frame.quads.is_empty());
+    }
+}
+
+#[cfg(test)]
+mod may16_tests {
+    use super::*;
+    use clannad_remake::direction::Director;
+    #[test]
+    fn may16_composition_reaches_actual_quads_after_restore() {
+        let bank = AnimationBank::embedded().unwrap();
+        let base = Director::embedded().unwrap();
+        for id in [
+            "chapter31.ryou.02109530",
+            "chapter31.ryou.02111200",
+            "chapter31.ryou.02112970",
+        ] {
+            let mut d = base.clone();
+            d.seek(id).unwrap();
+            let saved = d.snapshot();
+            d.restore(saved, id).unwrap();
+            let c = &d.state.effects.composition;
+            let mut f = Frame::default();
+            draw(
+                &mut f,
+                &d.state.resource,
+                &d.state.portraits,
+                1.,
+                Effects {
+                    composition: Some(c),
+                    filter: &d.state.filter_mode,
+                    tone: 0,
+                    motion: None,
+                    change: None,
+                    now: d.now_ms,
+                    animations: &bank,
+                    botan: None,
+                },
+            );
+            if let Some(overlay) = &c.background_overlay {
+                assert!((f.quads[1].tint[3] - overlay.alpha as f32 / 255.).abs() < 0.001, "{id}: overlay={} actual={:?}",overlay.alpha,f.quads.iter().map(|q|(q.texture,q.tint[3])).collect::<Vec<_>>());
+            }
+            for (i, p) in c.portraits.iter().enumerate() {
+                let art = clannad_remake::assets::art(&p.resource).unwrap();
+                let q = &f.quads[1 + i];
+                assert_eq!(q.rect[0], art.sprite_rect[0] + p.x as f32);
+                assert!((q.tint[3] - p.alpha as f32 / 255.).abs() < 0.001);
+            }
+        }
     }
 }

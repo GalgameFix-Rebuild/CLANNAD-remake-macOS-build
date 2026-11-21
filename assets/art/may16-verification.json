@@ -1,0 +1,296 @@
+{
+  "date": "2026-11-21",
+  "chapter": "第三十三章 · 5月16日",
+  "status": "completed",
+  "user_art_acceptance": "pending",
+  "fingerprint": "123c35d2e6b74d96",
+  "verification_scope": "May16 original full Fuko script and exact Ryou/Kyou slice, new media and directly affected save/date/navigation/composition interfaces only. Historical verified witnesses reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "whole_game_completeness_inspection": "not_started; wait for explicit user confirmation after May18",
+  "source_scope": {
+    "previous_date": "0515",
+    "previous_git_commit": "e917f1c4e62b04f399333fced4220caef86ce468",
+    "previous_fingerprint": "e8b9605646dec80d",
+    "previous_events": 155075,
+    "previous_messages": 77793,
+    "previous_score": "assets/direction/opening-may15-complete-v5.json",
+    "previous_story": "assets/story/opening-may15-complete-v5.json",
+    "dates": [
+      "0516"
+    ],
+    "source_files": [
+      "seen1516.ss",
+      "seen3514.ss:1429-2846"
+    ],
+    "previous_art_count": 1112,
+    "previous_art_canonical_sha256": "0ed09a8226dab483250ac47aa92cb40282fe16b95d13006b6e1030abb7b078f1",
+    "previous_scene_anchors": 2015,
+    "previous_scene_anchors_canonical_sha256": "115d82471e1e8ae899ab53e158182f7004f6978b8780f01f77bccf04df5020ab",
+    "scope_notes": [
+      "Complete Fuko May16 with original two choices and parallel congratulation; Ryou/Kyou only1429–2846, bounded before May17.",
+      "Fuko original calendar macro is commented; chapter navigation supplies date context without inventing in-route calendar.",
+      "BGCHR2 positions/transparency, BOXDARK eight source levels and BG_ON_BG overlay use saved native composition.",
+      "Stop before After Story after May18 and audit game completeness, as requested by user."
+    ]
+  },
+  "totals": {
+    "messages": 78854,
+    "events": 157013,
+    "original_voices": 33278,
+    "art": 1124,
+    "checkpoints": 3796,
+    "timeline_anchors": 2067,
+    "timeline_kinds": {
+      "scene": 3246,
+      "choice": 279
+    },
+    "timeline_links": 4407,
+    "choice_options": 618,
+    "chapter_resources": 98
+  },
+  "incremental": {
+    "messages": 1061,
+    "events": 1938,
+    "new_voices": 379,
+    "new_music": 0,
+    "new_sound_effects": 0,
+    "new_pngs": 12,
+    "new_backgrounds": 1,
+    "new_event_cgs": 3,
+    "new_sprites": 8,
+    "new_timeline_anchors": 52,
+    "new_day_checkpoints": 57,
+    "new_art_checkpoints": 12,
+    "new_choices": 2,
+    "new_options": 4
+  },
+  "tests": {
+    "python": 5,
+    "rust_library": 3,
+    "rust_ui": 2,
+    "result": "passed",
+    "logs": [
+      "artifacts/may16/python-tests.log",
+      "artifacts/may16/rust-tests.log"
+    ],
+    "timeline": "artifacts/may16/timeline-check.log",
+    "audio": "artifacts/may16/new-audio-verification.json",
+    "comparison": "artifacts/may16/review-browser/results.json"
+  },
+  "native": {
+    "native-day": {
+      "count": 57,
+      "record": "artifacts/may16/native-day/checkpoints.json"
+    },
+    "native-art": {
+      "count": 12,
+      "record": "artifacts/may16/native-art/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 6,
+      "record": "artifacts/may16/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 75,
+  "manual_native_review": {
+    "status": "passed",
+    "evidence": [
+      "artifacts/may16/native-review/native-day-2.jpg",
+      "artifacts/may16/native-review/native-saves-0.jpg",
+      "artifacts/may16/native-review/native-day-1.jpg",
+      "artifacts/may16/native-review/native-art-0.jpg",
+      "artifacts/may16/native-review/native-day-0.jpg"
+    ],
+    "notes": [
+      "All12 originals and raw PNGs inspected, including party hat/pompom, continuous Fuko hair roots, exact eye/mouth comedy variants, three full CG variants with Tomoya.",
+      "Source BGCHR2 positions/opacity, eight BOXDARK levels and five BG_ON_BG overlays are saved and reach actual renderer quads; native new day entries inspected.",
+      "New chapter and art hub navigation fit the720px window. Two old boundaries continue; four completed route endings stay closed.",
+      "New-night sprites checked against the cool classroom via original character-tone state; reused scenes/actors only reviewed in representative new combinations.",
+      "Whole-game completeness inspection has NOT started and is held for explicit user confirmation after May18; this record is incremental May16 verification only."
+    ]
+  },
+  "raw_art_review": [
+    {
+      "resource": "BG023N",
+      "sha256": "822c6d1aeb776038732034bbdad9c7b503fb0ef0baaaa524c1bd586855a2e6b3",
+      "characters": [],
+      "original_variant_review": "passed",
+      "background_review": "passed",
+      "character_review": "no_characters",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGFU12B",
+      "sha256": "e01d93e40202a33b8e2a3ec74c4e343d28df4f38777a8b1b37f8ad998a1870e5",
+      "characters": [
+        "Fuko"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGFU16B",
+      "sha256": "ae33c68302ff16beeb79e915cb8de4ce32fa1dbad00b1892a55eb33444095a07",
+      "characters": [
+        "Fuko"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGFU17B",
+      "sha256": "82220dc667458c5cca077e3c2d658481679d7d59468d0d079347a981597d186a",
+      "characters": [
+        "Fuko"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGFU19B",
+      "sha256": "3e74b7bf7fd8a0c656f02fdd62d34aa5998b05692daf567bf72fbb051cf4a5a5",
+      "characters": [
+        "Fuko"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGFU20B",
+      "sha256": "2048bfe2678ef4b6f66d11be930e59bf8e268fdb22e62ec94bb9e6c94391fbff",
+      "characters": [
+        "Fuko"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGFU21B",
+      "sha256": "6e0f6167b191856b201ac33baff0578d5c3b6d15276ef6366b494db6b6f031f7",
+      "characters": [
+        "Fuko"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGFU31B",
+      "sha256": "c46cc28091ca916a055c9d980f9a2c1d31f57d3c26fb190a49aad766c74d14ac",
+      "characters": [
+        "Fuko"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGFU34B",
+      "sha256": "5e29e93018e857c3f04c0af31c19adc974e3edcd3c3b25ae6f64ed3620f9e46f",
+      "characters": [
+        "Fuko"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGFU05",
+      "sha256": "9c29e0c3a89fa7386a553d71341bddf222b40504dd303c26aa1f7d7dc50006bc",
+      "characters": [
+        "Fuko",
+        "Tomoya"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGFU06A",
+      "sha256": "cb4bfce34361a9ce0187a7d3b300a2bab25c75a55adaa476f11c894a159a0819",
+      "characters": [
+        "Fuko",
+        "Tomoya"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGFU06B",
+      "sha256": "36a6d49446f25efddbacd6de3e518fc1ee0d7dd85ef32f0e3daf830eaa35df3d",
+      "characters": [
+        "Fuko",
+        "Tomoya"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    }
+  ],
+  "art_provenance": "assets/art/may16/provenance.json",
+  "reuse": "assets/art/may16-reuse.json",
+  "direction": {
+    "boundaries": "seen3514 only1429–2846; Fuko1517/Ryou3514:0517 next. Existing completed route endings unchanged.",
+    "calendars": "Fuko source calendar commented, Ryou one original Friday calendar retained.",
+    "composition": "Source positions/alpha and background overlays are explicit typed state; preserved in snapshots and transition endpoints, reset by ordinary scenes; invalid resources/positions rejected.",
+    "exploration": {
+      "method": "Exact verified prior boundary witnesses, new suffix only.",
+      "explored_states": 60,
+      "executed_events": 12535,
+      "completed": 2,
+      "maximum_choices": 64
+    }
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "22b7e32d5be2fbd8a4f4e792600ce27dce9c29580b23698af81ae93313ceea4f",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "mtime_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "storage": {
+    "new_canonical_pngs": 12,
+    "page_png_copies": 0,
+    "raw_generated_bytes_preserved": true,
+    "generated_locations": "Symlinks to canonical project PNGs",
+    "unrelated_changes": "Concurrent settings/fonts/bindings/render/audio/history and older art edits remain outside this chapter commit; committed old art metadata and previews retained."
+  },
+  "limitations": [
+    "User art acceptance pending.",
+    "Windows/macOS native runtime checks deferred."
+  ]
+}

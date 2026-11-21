@@ -1244,6 +1244,7 @@ impl Ui {
                     },
                     1.,
                     stage::Effects {
+                        composition: Some(&transition.from_composition),
                         filter: &transition.from_filter,
                         tone: transition.from_tone,
                         motion: transition.from_motion.as_ref(),
@@ -1277,6 +1278,7 @@ impl Ui {
                     },
                     fade,
                     stage::Effects {
+                        composition: Some(&transition.to_composition),
                         filter: &transition.to_filter,
                         tone: transition.to_tone,
                         motion: None,
@@ -1297,6 +1299,7 @@ impl Ui {
                     },
                     1.,
                     stage::Effects {
+                        composition: Some(&self.director.state.effects.composition),
                         filter: &self.director.state.filter_mode,
                         tone: *self.director.state.flags.get("@キャラ色").unwrap_or(&0),
                         motion: self.director.state.portrait_motion.as_ref(),

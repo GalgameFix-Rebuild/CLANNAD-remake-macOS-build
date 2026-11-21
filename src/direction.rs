@@ -10,13 +10,13 @@ fn default_true() -> bool {
     true
 }
 mod effects;
-pub use effects::{Botan, Combo, FantasyTitle, Flash, Movie, StageEffects};
+pub use effects::{Botan, Combo, FantasyTitle, Flash, Movie, StageEffects, Composition, PortraitPlacement, BackgroundOverlay};
 
 const SCENE_RESOURCES: &[&str] = &[
     "SIRO", "KURO", "AKA", "BG300", "BG031", "BG033", "FGNG01A", "FGNG01B", "FGNG01C", "FGNG01D",
     "FGNG01E", "BG011",
 ];
-const CHAPTER_NUMERALS: [&str; 32] = [
+const CHAPTER_NUMERALS: [&str; 33] = [
     "一",
     "二",
     "三",
@@ -49,6 +49,7 @@ const CHAPTER_NUMERALS: [&str; 32] = [
     "三十",
     "三十一",
     "三十二",
+    "三十三",
 ];
 
 fn calendar_day(id: &str) -> Option<usize> {
@@ -87,6 +88,11 @@ fn valid_resource(resource: &str) -> bool {
         || SCENE_RESOURCES.contains(&resource.to_ascii_uppercase().as_str())
         || crate::assets::art(resource).is_some()
 }
+fn valid_composition(c: &Composition) -> bool {
+    c.portraits.len() <= 4 && c.portraits.iter().all(|p| valid_portrait(&p.resource) && p.x.unsigned_abs() <= 2560)
+        && c.background_overlay.as_ref().is_none_or(|p| valid_resource(&p.resource))
+}
+
 fn valid_portrait(resource: &str) -> bool {
     crate::assets::art(resource).is_some() || ["FGMS32", "FGMS33", "FGMS34"].contains(&resource)
 }
@@ -280,6 +286,8 @@ pub enum Step {
         close_window: bool,
     },
     Scene {
+        #[serde(default)]
+        composition: Composition,
         resource: String,
         #[serde(default)]
         inherit_filter: bool,
@@ -294,6 +302,10 @@ pub enum Step {
         close_window: bool,
         #[serde(default)]
         filter_mode: String,
+    },
+    BackgroundOverlay {
+        resource: String,
+        alpha: u8,
     },
     Music {
         resource: String,
@@ -489,6 +501,10 @@ pub struct LayerDefinition {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Transition {
+    #[serde(default)]
+    pub from_composition: Composition,
+    #[serde(default)]
+    pub to_composition: Composition,
     pub from: String,
     pub to: String,
     pub started_ms: u64,
@@ -934,7 +950,9 @@ impl Director {
                         && *duration_ms <= 3000,
                     "人物移动指令无效"
                 ),
-                Step::Scene { filter_mode, .. } => ensure!(
+                Step::BackgroundOverlay {resource,..} => ensure!(valid_resource(resource), "背景叠加资源无效"),
+                Step::Scene { filter_mode, composition, .. } => ensure!(
+                    valid_composition(composition) &&
                     ["", "none", "sepia", "negative"].contains(&filter_mode.as_str()),
                     "画面滤镜无效"
                 ),
@@ -1188,6 +1206,7 @@ impl Director {
                     cues.push(Cue::Message(node_id));
                 }
                 Step::Scene {
+                    composition,
                     resource,
                     inherit_filter,
                     update_background,
@@ -1238,6 +1257,8 @@ impl Director {
                         0
                     };
                     let transition = Transition {
+                        from_composition: self.state.effects.composition.clone(),
+                        to_composition: composition.clone(),
                         from: self.state.resource.clone(),
                         to: resource.clone(),
                         started_ms: self.now_ms + close_ms,
@@ -1251,12 +1272,16 @@ impl Director {
                         to_tone: *self.state.flags.get("@キャラ色").unwrap_or(&0),
                         from_motion: self.state.portrait_motion.take(),
                     };
+                    self.state.effects.composition = composition;
                     self.state.resource = resource;
                     self.state.portraits = portraits;
                     self.state.filter_mode = filter_mode;
                     self.state.portrait_change = None;
                     self.state.transition = Some(transition);
                     self.wait(duration_ms + close_ms, interruptible, Barrier::Transition);
+                }
+                Step::BackgroundOverlay { resource, alpha } => {
+                    self.state.effects.composition.background_overlay = Some(BackgroundOverlay {resource, alpha});
                 }
                 Step::Music {
                     resource,
@@ -2062,7 +2087,7 @@ impl Director {
             self.validate_calendar(c, saved.now_ms)?;
         }
         ensure!(
-            valid_resource(&saved.state.resource)
+            valid_composition(&saved.state.effects.composition) && valid_resource(&saved.state.resource)
                 && saved.state.portraits.iter().all(|r| valid_portrait(r)),
             "存档中的场景资源无效"
         );
@@ -2071,7 +2096,7 @@ impl Director {
                 self.validate_calendar(c, saved.now_ms)?;
             }
             ensure!(
-                valid_resource(&t.from)
+                valid_composition(&t.from_composition) && valid_composition(&t.to_composition) && valid_resource(&t.from)
                     && valid_resource(&t.to)
                     && t.from_portraits
                         .iter()
@@ -3127,3 +3152,6 @@ mod tests_may14;
 
 #[cfg(test)]
 mod tests_may15;
+
+#[cfg(test)]
+mod tests_may16;

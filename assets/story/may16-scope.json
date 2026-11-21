@@ -1,0 +1,26 @@
+{
+  "previous_date": "0515",
+  "previous_git_commit": "e917f1c4e62b04f399333fced4220caef86ce468",
+  "previous_fingerprint": "e8b9605646dec80d",
+  "previous_events": 155075,
+  "previous_messages": 77793,
+  "previous_score": "assets/direction/opening-may15-complete-v5.json",
+  "previous_story": "assets/story/opening-may15-complete-v5.json",
+  "dates": [
+    "0516"
+  ],
+  "source_files": [
+    "seen1516.ss",
+    "seen3514.ss:1429-2846"
+  ],
+  "previous_art_count": 1112,
+  "previous_art_canonical_sha256": "0ed09a8226dab483250ac47aa92cb40282fe16b95d13006b6e1030abb7b078f1",
+  "previous_scene_anchors": 2015,
+  "previous_scene_anchors_canonical_sha256": "115d82471e1e8ae899ab53e158182f7004f6978b8780f01f77bccf04df5020ab",
+  "scope_notes": [
+    "Complete Fuko May16 with original two choices and parallel congratulation; Ryou/Kyou only1429–2846, bounded before May17.",
+    "Fuko original calendar macro is commented; chapter navigation supplies date context without inventing in-route calendar.",
+    "BGCHR2 positions/transparency, BOXDARK eight source levels and BG_ON_BG overlay use saved native composition.",
+    "Stop before After Story after May18 and audit game completeness, as requested by user."
+  ]
+}
