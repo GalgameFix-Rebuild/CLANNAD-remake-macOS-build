@@ -41644,5 +41644,26 @@
       941
     ],
     "sha256": "df0165effe96b59b75fbbbe4e8df55ed7ad1f5e0a9c8e4177bfbf14fbca2ee93"
+  },
+  {
+    "resource": "SCLBP02",
+    "output": "assets/art/after04/SCLBP02.png",
+    "reference": "reference/original/images/SCLBP02/SCLBP02.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Create the Wednesday SCLBP02 calendar vignette for an anime visual-novel remake, faithfully redrawing the supplied original scene and viewpoint. Narrow tall portrait, approximately 410:910 aspect ratio. A quiet EMPTY Japanese residential lane: a tall slender utility pole stands in the left foreground, another pole and thin overhead wires recede into the distance, low neighborhood houses with simple sloping tiled roofs and concrete boundary walls occupy the right, a small hedge softens the wall, and the narrow paved lane recedes toward the lower-left middle. Preserve the original close crop of the nearest right-hand wall and house roof, the pole placement and understated street perspective. Delicate refined contemporary anime environment painting with coherent architecture and fine ivory printed-paper grain. Match the original extremely pale, almost white, washed-out cream-gray date-card palette and low contrast. Upper third dissolves into diffuse white daylight haze; no dramatic shadows, saturated colors or new scenic landmarks. Fill the whole tall narrow vignette without margins or border. No people, human figures, vehicles, signage, readable writing, text, numbers, dates, UI, logos or watermark. Opaque PNG.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/SCLBP02/SCLBP02.png",
+        "sha256": "6fc0680c6c30965745a56a6a51bc330c0b9f557d7e5f0f8e545963fe2c75c2ff",
+        "role": "original-game vignette scene and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-9a1ce107-d455-46b5-ade7-e0711d4f9de0.png",
+    "size": [
+      842,
+      1869
+    ],
+    "sha256": "71495f5f68dd168a0f5dd1f6e17e4b8c471d2348b41d4e4e12f4fa30e08c3bc1"
   }
 ]

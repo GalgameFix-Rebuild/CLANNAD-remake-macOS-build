@@ -1802993,11 +1802993,561 @@
         "CGNG32A"
       ],
       "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002860"
+      ],
+      "next": "after-story.19002860"
+    },
+    {
+      "id": "after-story.19002860",
+      "text": "「今天我做了社团招新的海报。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002460",
+      "source": {
+        "scene": "seen6800",
+        "line": 837,
+        "text_id": 19002860
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002870"
+      ],
+      "next": "after-story.19002870"
+    },
+    {
+      "id": "after-story.19002870",
+      "text": "「和去年一样，是用团子大家族来点缀的。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002480",
+      "source": {
+        "scene": "seen6800",
+        "line": 839,
+        "text_id": 19002870
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002880"
+      ],
+      "next": "after-story.19002880"
+    },
+    {
+      "id": "after-story.19002880",
+      "text": "「嗯。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 840,
+        "text_id": 19002880
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002890"
+      ],
+      "next": "after-story.19002890"
+    },
+    {
+      "id": "after-story.19002890",
+      "text": "「午休时张贴在了告示板上。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002500",
+      "source": {
+        "scene": "seen6800",
+        "line": 842,
+        "text_id": 19002890
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002900"
+      ],
+      "next": "after-story.19002900"
+    },
+    {
+      "id": "after-story.19002900",
+      "text": "「因为我是值日生，回来后打扫教室时…发现那张海报掉在了教室的地上。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002520",
+      "source": {
+        "scene": "seen6800",
+        "line": 847,
+        "text_id": 19002900
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002910"
+      ],
+      "next": "after-story.19002910"
+    },
+    {
+      "id": "after-story.19002910",
+      "text": "「我有些纳闷地把它捡起来。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002540",
+      "source": {
+        "scene": "seen6800",
+        "line": 849,
+        "text_id": 19002910
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002920"
+      ],
+      "next": "after-story.19002920"
+    },
+    {
+      "id": "after-story.19002920",
+      "text": "「这时，就听到周围就有人在说被我发现了…」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002560",
+      "source": {
+        "scene": "seen6800",
+        "line": 851,
+        "text_id": 19002920
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002930"
+      ],
+      "next": "after-story.19002930"
+    },
+    {
+      "id": "after-story.19002930",
+      "text": "「………」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 852,
+        "text_id": 19002930
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002940"
+      ],
+      "next": "after-story.19002940"
+    },
+    {
+      "id": "after-story.19002940",
+      "text": "「他们趁我不注意把它撕下来后在班上传阅。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002580",
+      "source": {
+        "scene": "seen6800",
+        "line": 857,
+        "text_id": 19002940
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002950"
+      ],
+      "next": "after-story.19002950"
+    },
+    {
+      "id": "after-story.19002950",
+      "text": "「…我到底做错什么了呢。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002600",
+      "source": {
+        "scene": "seen6800",
+        "line": 859,
+        "text_id": 19002950
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002960"
+      ],
+      "next": "after-story.19002960"
+    },
+    {
+      "id": "after-story.19002960",
+      "text": "作为留级两年的学生其本身就与众不同。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 860,
+        "text_id": 19002960
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002970"
+      ],
+      "next": "after-story.19002970"
+    },
+    {
+      "id": "after-story.19002970",
+      "text": "无论她做什么都会被人取笑。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 861,
+        "text_id": 19002970
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002980"
+      ],
+      "next": "after-story.19002980"
+    },
+    {
+      "id": "after-story.19002980",
+      "text": "如果我也在学校的话…就能当场安慰她…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 862,
+        "text_id": 19002980
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19002990"
+      ],
+      "next": "after-story.19002990"
+    },
+    {
+      "id": "after-story.19002990",
+      "text": "等到放学后，再陪她一起四处张贴海报。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 863,
+        "text_id": 19002990
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19003000"
+      ],
+      "next": "after-story.19003000"
+    },
+    {
+      "id": "after-story.19003000",
+      "text": "「是因为我画了团子大家族吗…」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002620",
+      "source": {
+        "scene": "seen6800",
+        "line": 865,
+        "text_id": 19003000
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19003010"
+      ],
+      "next": "after-story.19003010"
+    },
+    {
+      "id": "after-story.19003010",
+      "text": "「不，你没有任何错。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 866,
+        "text_id": 19003010
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19003020"
+      ],
+      "next": "after-story.19003020"
+    },
+    {
+      "id": "after-story.19003020",
+      "text": "「只是需要一些时间。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 867,
+        "text_id": 19003020
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19003030"
+      ],
+      "next": "after-story.19003030"
+    },
+    {
+      "id": "after-story.19003030",
+      "text": "「所以现在需要忍耐。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 868,
+        "text_id": 19003030
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19003040"
+      ],
+      "next": "after-story.19003040"
+    },
+    {
+      "id": "after-story.19003040",
+      "text": "「我怕到时候又被人撕掉…」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002640",
+      "source": {
+        "scene": "seen6800",
+        "line": 873,
+        "text_id": 19003040
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG34A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19003050"
+      ],
+      "next": "after-story.19003050"
+    },
+    {
+      "id": "after-story.19003050",
+      "text": "「表达自身的意见也是非常重要的，你有清楚地告知吗？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 874,
+        "text_id": 19003050
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG34A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19003060"
+      ],
+      "next": "after-story.19003060"
+    },
+    {
+      "id": "after-story.19003060",
+      "text": "「嗯…有的…」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002660",
+      "source": {
+        "scene": "seen6800",
+        "line": 879,
+        "text_id": 19003060
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG16A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19003070"
+      ],
+      "next": "after-story.19003070"
+    },
+    {
+      "id": "after-story.19003070",
+      "text": "「我对他们说请不要再撕掉了。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002680",
+      "source": {
+        "scene": "seen6800",
+        "line": 881,
+        "text_id": 19003070
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG16A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19003080"
+      ],
+      "next": "after-story.19003080"
+    },
+    {
+      "id": "after-story.19003080",
+      "text": "「嗯，那就行了，以后不会再被撕掉了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 882,
+        "text_id": 19003080
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG16A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19003090"
+      ],
+      "next": "after-story.19003090"
+    },
+    {
+      "id": "after-story.19003090",
+      "text": "「好吧…我相信你，明天我重新去贴。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680002700",
+      "source": {
+        "scene": "seen6800",
+        "line": 887,
+        "text_id": 19003090
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19003100"
+      ],
+      "next": "after-story.19003100"
+    },
+    {
+      "id": "after-story.19003100",
+      "text": "「嗯。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 888,
+        "text_id": 19003100
+      },
+      "text_size": 27,
+      "background": "BG004AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM08D",
       "alternatives": [],
       "next": null
     }
   ],
-  "scope": "Complete school routes; After Story through the complete April6 day, stopping before April7.",
+  "scope": "Complete school routes; After Story through the complete April7 day, stopping before April8.",
   "credit_source": "reference/original/scripts/source/seen9076.ss:18",
   "source_tables": [
     {

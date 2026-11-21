@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "442312c2142650c87d6cafb0ac43f6c86e423b4c6b4cc713f80fa92f3bc4dba5",
-    "score": "ef2cb45a0834b67a21178707fc6ff2f382af8a6699e71ae5c0ce82dc295a7ad5",
-    "scenes": "191c44176e27ebb02b7383ff2dcb0ef044d8d238832233b2503dabe9abaa1939"
+    "story": "19666a147163881eafbc7fe368d0cfa35fe711196ae3d0b7ba0ba9d33a74d979",
+    "score": "f0b50a985eb794d6050aa5cceeddb3a65b4f91fa82be10c39e5ef2516bf5ca35",
+    "scenes": "2340bc8622f70e686ad18931402fed2ee5c81d099bf02be37f57422e71a651d7"
   },
   "nodes": [
     {
@@ -38691,6 +38691,78 @@
       ]
     },
     {
+      "id": "scene.after04.after-story.19002860",
+      "kind": "scene",
+      "title": "制作招募部员的传单",
+      "date": "after-04",
+      "section_id": "scene.after04.after-story.19002860",
+      "entry_message": "after-story.19002860",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after04.after-story.19002900",
+      "kind": "scene",
+      "title": "掉在教室里的传单",
+      "date": "after-04",
+      "section_id": "scene.after04.after-story.19002900",
+      "entry_message": "after-story.19002900",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after04.after-story.19002940",
+      "kind": "scene",
+      "title": "被撕下并传看的传单",
+      "date": "after-04",
+      "section_id": "scene.after04.after-story.19002940",
+      "entry_message": "after-story.19002940",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after04.after-story.19003010",
+      "kind": "scene",
+      "title": "朋也的安慰",
+      "date": "after-04",
+      "section_id": "scene.after04.after-story.19003010",
+      "entry_message": "after-story.19003010",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after04.after-story.19003040",
+      "kind": "scene",
+      "title": "不愿再被撕下",
+      "date": "after-04",
+      "section_id": "scene.after04.after-story.19003040",
+      "entry_message": "after-story.19003040",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after04.after-story.19003090",
+      "kind": "scene",
+      "title": "明天再次张贴",
+      "date": "after-04",
+      "section_id": "scene.after04.after-story.19003090",
+      "entry_message": "after-story.19003090",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -47439,6 +47511,30 @@
     {
       "source": "scene.after03.after-story.19002720",
       "target": "scene.after03.after-story.19002830"
+    },
+    {
+      "source": "scene.after03.after-story.19002830",
+      "target": "scene.after04.after-story.19002860"
+    },
+    {
+      "source": "scene.after04.after-story.19002860",
+      "target": "scene.after04.after-story.19002900"
+    },
+    {
+      "source": "scene.after04.after-story.19002900",
+      "target": "scene.after04.after-story.19002940"
+    },
+    {
+      "source": "scene.after04.after-story.19002940",
+      "target": "scene.after04.after-story.19003010"
+    },
+    {
+      "source": "scene.after04.after-story.19003010",
+      "target": "scene.after04.after-story.19003040"
+    },
+    {
+      "source": "scene.after04.after-story.19003040",
+      "target": "scene.after04.after-story.19003090"
     },
     {
       "source": "scene.apr14.class",
