@@ -99,6 +99,17 @@ def tokens(scene, first=1, last=100000):
                 rebuilt.append(row)
             assert rebuilt.count(ending)==2
             result=rebuilt
+    if scene=='seen1518':
+        # Tomoya/Sunohara are shared; the third speaker is either Nagisa or Furukawa.
+        prefix=[row for row in result if row[0] in (1001,1002) and '@mes_par' in row[1]]
+        if prefix:
+            assert len(prefix)==2
+            rebuilt=[]
+            for row in result:
+                if row in prefix:continue
+                if row[0] in (1004,1007) and '@mes_par2' in row[1]:rebuilt.extend(prefix)
+                rebuilt.append(row)
+            result=rebuilt
     return result
 
 
@@ -308,7 +319,12 @@ class Compiler:
                     self.coverage.append(dict(source=dict(file=scene+'.ss',line=line),emitted_steps=0,classification='parallel_message_part'))
                     return
                 parts=self.parallel;self.parallel=[]
-                node=copy.deepcopy(parts[0]);node['parallel']=parts
+                # The second May18 variant shares its first two original serials.
+                # Give it the alternative third serial as primary ID; retain every part's source identity.
+                alternate=scene=='seen1518' and parts[-1]['source']['text_id']==4110580
+                if scene=='seen1518' and parts[-1]['source']['text_id'] in (4110560,4110580):
+                    for part in parts:part['voice']=self.last_voice_id
+                node=copy.deepcopy(parts[-1] if alternate else parts[0]);node['parallel']=parts
                 node['speaker']=' / '.join(p['speaker'] for p in parts)
                 node['text']='　　'.join(p['text'] for p in parts)
                 nodeid=node['id'];ident=node['source']['text_id']
@@ -397,7 +413,7 @@ class Compiler:
                       reason='Date resource name is resolved by the following calendar call.')
         elif text=='@カレンダー':
             ident=self.calendar_date[-4:]
-            day=parse_id(ident);assert day in range(14,48),ident
+            day=parse_id(ident);assert day in range(14,49),ident
             illustration=day-14 if day<=21 else (day-15)%7+1
             self.emit('calendar_start',scene,line,id=ident,illustration=f'SCLAP{illustration:02d}',
                       label=date_label(day)+'（周'+['一','二','三','四','五','六','日'][(day-14)%7]+'）',
@@ -580,7 +596,7 @@ class Compiler:
 
 
 def main():
-    from may17 import build_chapter
+    from may18 import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}
@@ -664,7 +680,8 @@ def main():
                       (44,'chapter31.fuko.04094180'),
                       (45,'chapter32.fuko.04096890'),
                       (46,'chapter33.fuko.04099360'),
-                      (47,'chapter34.fuko.04104980')]:
+                      (47,'chapter34.fuko.04104980'),
+                      (48,'chapter35.fuko.04106690')]:
         group=day-14 if day<=18 else day-12
         has_calendar=any(s['kind']=='calendar_start' and s['id']==date_id(day) for s in score['steps'])
         entries.append(dict(group=group,label=date_label(day)+(' · 日期标题' if has_calendar else ' · 开始当日剧情'),detail='完整日期过场，然后继续当天剧情' if has_calendar else '按原脚本进入当天剧情，无日期动画',node_id=first,**({'calendar':date_id(day)} if has_calendar else {})))

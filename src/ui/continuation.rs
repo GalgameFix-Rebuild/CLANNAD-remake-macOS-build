@@ -5,7 +5,7 @@ use glyphon::Weight;
 use serde::Deserialize;
 use std::sync::LazyLock;
 
-pub(super) const REVIEW_GROUP_LABELS: [&str; 36] = [
+pub(super) const REVIEW_GROUP_LABELS: [&str; 37] = [
     "4月14日",
     "4月15日",
     "4月16日",
@@ -42,12 +42,13 @@ pub(super) const REVIEW_GROUP_LABELS: [&str; 36] = [
     "5月15日",
     "5月16日",
     "5月17日",
+    "5月18日",
 ];
 
 pub(super) fn review_day(group: usize) -> Option<i32> {
     match group {
         0..=4 => Some(14 + group as i32),
-        7..=35 => Some(12 + group as i32),
+        7..=36 => Some(12 + group as i32),
         _ => None,
     }
 }
@@ -1515,6 +1516,36 @@ mod may17_tests {
         assert!(!f.text.iter().any(|t| t.id == "calendar_thumbnail0"));
         ui.perform(Action::Jump(first.node_id.clone()));
         assert!(ui.director.state.date.starts_with("5月17日"));
+        assert!(ui.director.state.calendar.is_none());
+        assert!(ui.review_mode);
+        std::fs::remove_dir_all(path).ok();
+    }
+}
+
+#[cfg(test)]
+mod may18_tests {
+    use super::*;
+    #[test]
+    fn may18_date_navigation_without_invented_calendar_keeps_live_progress() {
+        let path = std::env::temp_dir().join(format!("clannad-may18-ui-{}", std::process::id()));
+        let mut ui = Ui::new(path.clone()).unwrap();
+        assert_eq!(REVIEW_GROUP_LABELS[36], "5月18日");
+        assert_eq!(review_day(36), Some(48));
+        ui.perform(Action::Open(View::Continue));
+        ui.perform(Action::ReviewGroup(36));
+        let f = ui.frame();
+        assert_review_calendar(&ui, &f);
+        let first = GROUPS[36][0];
+        assert!(first.calendar.is_none());
+        assert_eq!(first.node_id, "chapter35.fuko.04106690");
+        assert!(
+            ui.buttons
+                .iter()
+                .any(|b| matches!(&b.action,Action::Jump(id) if id==&first.node_id))
+        );
+        assert!(!f.text.iter().any(|t| t.id == "calendar_thumbnail0"));
+        ui.perform(Action::Jump(first.node_id.clone()));
+        assert!(ui.director.state.date.starts_with("5月18日"));
         assert!(ui.director.state.calendar.is_none());
         assert!(ui.review_mode);
         std::fs::remove_dir_all(path).ok();

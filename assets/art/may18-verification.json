@@ -1,0 +1,261 @@
+{
+  "status": "completed",
+  "date": "0518",
+  "chapter": 35,
+  "score_fingerprint": "0f45722ec6f6bf0d",
+  "user_art_acceptance": "pending",
+  "review_scope": "New May18 content/media and affected previous-save/date/navigation interfaces only; verified old witnesses reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "whole_game_completeness_inspection": "not_started; awaits explicit user confirmation",
+  "after_story": "not_started; stopped at user requested boundary",
+  "source_scope": {
+    "previous_date": "0517",
+    "previous_git_commit": "b8006329b922d57e8a426f639c70dd155b4beb95",
+    "previous_fingerprint": "1f0f8b01696ea323",
+    "previous_events": 158357,
+    "previous_messages": 79571,
+    "previous_score": "assets/direction/opening-may17-complete-v5.json",
+    "previous_story": "assets/story/opening-may17-complete-v5.json",
+    "dates": [
+      "0518"
+    ],
+    "source_files": [
+      "seen1518.ss"
+    ],
+    "previous_art_count": 1155,
+    "previous_art_canonical_sha256": "509d0ae4edee7996dc03b4d5f1ee19b9043f607147bba35e34f0f957f73c9639",
+    "previous_scene_anchors": 2106,
+    "previous_scene_anchors_canonical_sha256": "f5d749e6aae0d71a35f561d4a4d2ee4f219fc73a2d193f8e87fb148c482d93ce",
+    "scope_notes": [
+      "Complete original Fuko May18, wedding, both epilogues, clear flag and credits.",
+      "Original first sentence inherits black from the explicit May17 fade; independent entry materializes that exact stage. Source calendar remains commented.",
+      "KOE2 is an effect-only voice; FGMS23 localized thank-you text is drawn natively, without bitmap duplication.",
+      "Six genuine earlier-choice boundary variants; two prior-credits profile states.",
+      "Stop before After Story and before whole-game completeness inspection; await explicit user confirmation."
+    ]
+  },
+  "totals": {
+    "messages": 79957,
+    "events": 159111,
+    "original_voices": 33651,
+    "art": 1165,
+    "checkpoints": 3906,
+    "timeline_anchors": 2136,
+    "timeline_kinds": {
+      "scene": 3324,
+      "choice": 279
+    },
+    "timeline_links": 4488,
+    "choice_options": 618,
+    "chapter_resources": 38
+  },
+  "incremental": {
+    "messages": 386,
+    "events": 754,
+    "new_voices": 160,
+    "new_music": 0,
+    "new_sound_effects": 0,
+    "new_pngs": 10,
+    "new_backgrounds": 0,
+    "new_event_cgs": 6,
+    "new_sprites": 4,
+    "new_timeline_anchors": 30,
+    "new_day_checkpoints": 31,
+    "new_art_checkpoints": 9,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 2,
+    "result": "passed",
+    "logs": [
+      "artifacts/may18/python-tests.log",
+      "artifacts/may18/rust-tests.log"
+    ],
+    "timeline": "artifacts/may18/timeline-check.log",
+    "audio": "artifacts/may18/new-audio-verification.json",
+    "comparison": "artifacts/may18/review-browser/results.json"
+  },
+  "native": {
+    "native-day": {
+      "count": 31,
+      "record": "artifacts/may18/native-day/checkpoints.json"
+    },
+    "native-art": {
+      "count": 9,
+      "record": "artifacts/may18/native-art/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 7,
+      "record": "artifacts/may18/native-saves/checkpoints.json"
+    },
+    "native-endings": {
+      "count": 8,
+      "record": "artifacts/may18/native-endings/checkpoints.json"
+    }
+  },
+  "native_total": 55,
+  "manual_native_review": {
+    "contacts": [
+      "artifacts/may18/native-review/native-art-0.jpg",
+      "artifacts/may18/native-review/native-day-0.jpg",
+      "artifacts/may18/native-review/native-day-1.jpg",
+      "artifacts/may18/native-review/native-endings-0.jpg",
+      "artifacts/may18/native-review/native-saves-0.jpg"
+    ],
+    "all_viewed": true,
+    "thank_you_full_frame": "artifacts/may18/native-endings/saved-scenes/may18-thank-you.png",
+    "comparison_page": "artifacts/may18/review-browser/chapter-0518.png",
+    "results": "All new art visible, hats/crowns within frame, veil transparency clean on actual backgrounds, full CG handovers distinct, localized thank-you centered, two parallel name variants correct; prior closed endings and final transition preserved."
+  },
+  "raw_art_review": [
+    {
+      "resource": "CGFU15B",
+      "sha256": "cfd8cccfdac5fd3b9db1bc897ad5de714f596c3d2a1372ee344d99c4a6474e91",
+      "viewed": true,
+      "checked": [
+        "identity, original expression and pose",
+        "natural layered hair and matte clothing",
+        "hands and wooden star where present",
+        "transparent edges and representative actual background"
+      ]
+    },
+    {
+      "resource": "CGKO10B",
+      "sha256": "92cd1d7306fc2f05336383ef5f0b0f85d34e495f46e5a96c0c66e8235e57797b",
+      "viewed": true,
+      "checked": [
+        "identity, original expression and pose",
+        "natural layered hair and matte clothing",
+        "hands and wooden star where present",
+        "transparent edges and representative actual background"
+      ]
+    },
+    {
+      "resource": "CGKO11B",
+      "sha256": "a95b0bfef88b29911a99a0a24404356a2435a9c029935cfa64e7393ad5636522",
+      "viewed": true,
+      "checked": [
+        "identity, original expression and pose",
+        "natural layered hair and matte clothing",
+        "hands and wooden star where present",
+        "transparent edges and representative actual background"
+      ]
+    },
+    {
+      "resource": "CGKO21",
+      "sha256": "eb4bbd676512699d6ec6d2c06bfcc3ab594688b0f2eabf230a09b5fad16836eb",
+      "viewed": true,
+      "checked": [
+        "identity, original expression and pose",
+        "natural layered hair and matte clothing",
+        "hands and wooden star where present",
+        "transparent edges and representative actual background"
+      ]
+    },
+    {
+      "resource": "FGFU02A",
+      "sha256": "44fe6b79e5b49e0efe9d204aca9d81a7b295a3817563d44008a257f4dc31397b",
+      "viewed": true,
+      "checked": [
+        "identity, original expression and pose",
+        "natural layered hair and matte clothing",
+        "hands and wooden star where present",
+        "scene background and lighting"
+      ]
+    },
+    {
+      "resource": "FGFU02B",
+      "sha256": "d41f0cf355348a205bfe17d65faf9ffce8295ec1e319c21779ec49fe93248f10",
+      "viewed": true,
+      "checked": [
+        "identity, original expression and pose",
+        "natural layered hair and matte clothing",
+        "hands and wooden star where present",
+        "scene background and lighting"
+      ]
+    },
+    {
+      "resource": "FGFU07A",
+      "sha256": "ab33cf37c908187a8a5e56717078a1008409837d2aed3ca40dc4651a010d817b",
+      "viewed": true,
+      "checked": [
+        "identity, original expression and pose",
+        "natural layered hair and matte clothing",
+        "hands and wooden star where present",
+        "scene background and lighting"
+      ]
+    },
+    {
+      "resource": "FGFU07B",
+      "sha256": "57b1c33412dbca1bb71863770f6e2fdb681ff8c761c04f1c643bbeb8fa6daa7d",
+      "viewed": true,
+      "checked": [
+        "identity, original expression and pose",
+        "natural layered hair and matte clothing",
+        "hands and wooden star where present",
+        "scene background and lighting"
+      ]
+    },
+    {
+      "resource": "FGFU08A",
+      "sha256": "193ec2d7163dc2a4bf2ef2010e7971b349718540a5038e279f6a80861b0d7eeb",
+      "viewed": true,
+      "checked": [
+        "identity, original expression and pose",
+        "natural layered hair and matte clothing",
+        "hands and wooden star where present",
+        "scene background and lighting"
+      ]
+    },
+    {
+      "resource": "FGFU08B",
+      "sha256": "152d49b6d656aa73b7a1356e43fd80d2aa40e5f0e7ca0df7cd14df9228426e8d",
+      "viewed": true,
+      "checked": [
+        "identity, original expression and pose",
+        "natural layered hair and matte clothing",
+        "hands and wooden star where present",
+        "scene background and lighting"
+      ]
+    }
+  ],
+  "art_provenance": "assets/art/may18/provenance.json",
+  "reuse": "assets/art/may18-reuse.json",
+  "direction": {
+    "boundaries": "One May17 good boundary resumes at first May18 sentence; six previously closed endings remain closed. Two Fuko May18 epilogues and original credits finish.",
+    "calendars": "Source calendar commented; chapter entry jumps directly. First sentence inherits original preceding black fade.",
+    "specials": "KOE2 thank-you voice is effect-only, native FGMS23 Chinese/Japanese/bilingual text, three-person simultaneous starfish speech retains Nagisa/Furukawa branch and original mixed audio.",
+    "exploration": {
+      "method": "Six concrete authored-choice prior boundaries crossed with existing credits-seen profile variants; observe new suffix only.",
+      "explored_states": 166,
+      "executed_events": 7312,
+      "completed": 2,
+      "maximum_choices": 0
+    }
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "14baf73f34830c747fc3a6d4aa92ce08ce5c4cc32daeec74ea99b9cb7b659111",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "modified_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "storage": {
+    "new_canonical_pngs": 10,
+    "page_png_copies": 0,
+    "raw_generated_bytes_preserved": true,
+    "generated_locations": "Symlinks to canonical project PNGs",
+    "scope": "Older art replacements/previews remain outside this chapter commit; their committed art metadata retained."
+  },
+  "limitations": [
+    "User art acceptance pending.",
+    "Windows/macOS native runtime checks deferred."
+  ]
+}

@@ -39329,5 +39329,288 @@
       941
     ],
     "sha256": "4b02dd2db965c1524a41928fca1eaee05c3ca4e84fc368c1de44f3eb077c1cdb"
+  },
+  {
+    "resource": "CGFU15B",
+    "output": "assets/art/may18/CGFU15B.png",
+    "reference": "reference/original/images/cgfu15b/cgfu15b.png",
+    "alpha": true,
+    "prompt": "Use case: precise-object-edit. Fix this exact transparent Fuko sprite only. Keep the same youthful amber-eyed worried surprise, tiny open round mouth, gray-brown layered hair with continuous natural roots, cream sailor jacket and navy neck, lavender back bow and red-green cone party hat. The pompom is clipped against the TOP edge: reduce/reposition the complete figure just enough so the WHOLE pompom has 24 pixels transparent breathing room above it. Keep original landscape aspect, natural anatomy and torso bottom crop. Clean any floating pixels and colored alpha fringe OUTSIDE the connected figure, preserve fine hair and soft fabric details. Genuine clean transparent alpha background; no painted solid backdrop, no new accessories, no changed eyes or smile.",
+    "reference_inputs": [
+      {
+        "path": "artifacts/may18/CGFU15B-first.png",
+        "sha256": "a26b72573dec4d3885676aadfb9ebffc7260aad659e44bd81c0352a65e7d53df",
+        "role": "existing remake character identity or setting; costume, expression, objects and lighting follow the original variant"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2ae221f8-fa49-4c22-9329-8cd69a194711.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "cfd8cccfdac5fd3b9db1bc897ad5de714f596c3d2a1372ee344d99c4a6474e91",
+    "opaque_bounds": [
+      294,
+      46,
+      1026,
+      1076
+    ],
+    "source_opaque_bounds": [
+      248,
+      19,
+      927,
+      960
+    ]
+  },
+  {
+    "resource": "CGKO10B",
+    "output": "assets/art/may18/CGKO10B.png",
+    "reference": "reference/original/images/cgko10b/cgko10b.png",
+    "alpha": true,
+    "prompt": "Use case: precise-object-edit. Clean ONLY the alpha of this exact transparent Kouko bridal-veil sprite. Remove the small detached floating WHITE patches above the crown and any stray disconnected pale/colored specks outside the veil silhouette. Retain all legitimate rose flowers, green leaves, fine hair, translucent pink veil material, soft veil edges, adult short-bob face with BOTH reddish-brown eyes OPEN, closed gentle smile, charcoal blouse, outlined collar, original pose and exact canvas/framing. Keep 20 pixels clear margin above the full rose crown. No repaint of face or expression. Genuine alpha transparency, no solid background, no fringe, no detached particles, no shadow.",
+    "reference_inputs": [
+      {
+        "path": "artifacts/may18/CGKO10B-first.png",
+        "sha256": "6f306750e58083f42ef7d04c9d68b6575a1c1639a8986e32dbd775f69bfe0b86",
+        "role": "existing remake character identity or setting; costume, expression, objects and lighting follow the original variant"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-abf6d5fe-ddac-453e-b913-10ae4f5c6451.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "92cd1d7306fc2f05336383ef5f0b0f85d34e495f46e5a96c0c66e8235e57797b",
+    "opaque_bounds": [
+      164,
+      35,
+      1294,
+      1086
+    ],
+    "source_opaque_bounds": [
+      208,
+      50,
+      1115,
+      960
+    ]
+  },
+  {
+    "resource": "CGKO11B",
+    "output": "assets/art/may18/CGKO11B.png",
+    "reference": "reference/original/images/cgko11b/cgko11b.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. One transparent Kouko Ibuki sprite CGKO11B. Image1 same-batch master, preserve EXACT character, head geometry, short brown hair, charcoal outlined-collar blouse, pink rose crown, pink translucent veil, pose, crop and lighting. Image2 original variant for expression only: both eyes gently CLOSED, small CLOSED content smile, slight blush. Change only eye/brow expression to match source; no enlarged face, no new accessories. Modern polished CLANNAD anime visual novel illustration, confident tapered contours, refined uncluttered interior lines, soft coherent cel shading, matte clothes, layered broad and medium hair locks with selected fine strands and broad restrained highlights. No oily narrow white hair ribbons, dense scratches, rigid plastic facets, blurry paint, text, UI or watermark. Genuine transparent alpha, original landscape framing with clear margin above crown. Clean alpha outside connected character: no floating white patches, specks, haze or checkerboard.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/may18/CGKO10B.png",
+        "sha256": "6f306750e58083f42ef7d04c9d68b6575a1c1639a8986e32dbd775f69bfe0b86",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgko11b/cgko11b.png",
+        "sha256": "2e19c8d7a55a96503f7f3e7a76552dc51b9e14f0a7ffd45b0348d380716fbf2f",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-6fad14d7-6c94-40d7-9b7a-c504075c06bd.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "a95b0bfef88b29911a99a0a24404356a2435a9c029935cfa64e7393ad5636522",
+    "opaque_bounds": [
+      166,
+      36,
+      1291,
+      1086
+    ],
+    "source_opaque_bounds": [
+      208,
+      50,
+      1115,
+      960
+    ]
+  },
+  {
+    "resource": "CGKO21",
+    "output": "assets/art/may18/CGKO21.png",
+    "reference": "reference/original/images/cgko21/cgko21.png",
+    "alpha": true,
+    "prompt": "Use case: illustration-story. One transparent Kouko Ibuki sprite CGKO21. Image1 same-batch identity/style master only; Image2 actual original pose, outfit and expression reference. Same adult face and short layered warm-brown bob, both eyes CLOSED, small OPEN happy speaking smile, blush. NO veil, NO roses or bridal accessories in THIS variant. Charcoal button-front blouse, pale gray outlined pointed collar. Preserve Image2 shoulder/crop and short hair silhouette, natural roots and layered locks. Modern polished CLANNAD anime visual novel illustration, confident tapered contours, refined uncluttered interior lines, soft coherent cel shading, matte clothes, layered broad and medium hair locks with selected fine strands and broad restrained highlights. No oily narrow white hair ribbons, dense scratches, rigid plastic facets, blurry paint, text, UI or watermark. Soft neutral light, full top of hair with margin, genuine transparent alpha PNG, landscape 1280x960 equivalent original framing, no hands or extra props.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/may18/CGKO10B.png",
+        "sha256": "6f306750e58083f42ef7d04c9d68b6575a1c1639a8986e32dbd775f69bfe0b86",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgko21/cgko21.png",
+        "sha256": "6761f5c87bb065f87018f21c53bedf8f594f1a2cf44b532cfd4d6a0c45f0bd38",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b643941f-9d23-4b7b-a076-ca356cda0e4d.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "eb4bbd676512699d6ec6d2c06bfcc3ab594688b0f2eabf230a09b5fad16836eb",
+    "opaque_bounds": [
+      398,
+      108,
+      1043,
+      1086
+    ],
+    "source_opaque_bounds": [
+      375,
+      107,
+      913,
+      960
+    ]
+  },
+  {
+    "resource": "FGFU02A",
+    "output": "assets/art/may18/FGFU02A.png",
+    "reference": "reference/original/images/FGFU02A/FGFU02A.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Asset: one full opaque 16:9 CLANNAD event CG FGFU02A, 1920x1080. Image1 is original composition, character, costume, hands and expression reference; adapt 4:3 camera to wide framing without distorting face. Modern polished CLANNAD anime visual novel illustration, confident tapered contours, refined uncluttered interior lines, soft coherent cel shading, matte clothes, layered broad and medium hair locks with selected fine strands and broad restrained highlights. No oily narrow white hair ribbons, dense scratches, rigid plastic facets, blurry paint, text, UI or watermark. CHARACTER REQUIREMENTS: Fuko: original youthful face and eye proportions, amber brown eyes, gray-brown long hair with original fringe and side locks. Rebuild continuous natural crown-to-fringe roots over the skull with staggered overlaps, no transverse scalloped seam or pasted-on hair cap. Cream sailor jacket, white collar and cuffs with burgundy double stripes, navy soft high neck, lavender back bow where visible. Preserve exact expression, pose, hands and prop for this variant. Close frontal view of Fuko with both amber eyes OPEN, shy earnest worried brows, tiny nearly closed mouth and blush, long bangs, NO party hat in this scene. Both hands naturally hold a large solid five-point wooden star at chest and mouth level; wood grain visible, complete coherent star silhouette, fingers anatomically correct and separately countable, no extra fingers. Preserve this exact tentative expression rather than a generic happy smile. BACKGROUND REQUIREMENTS: bright school window behind her, brick pillars, courtyard trees and pale school building visible outside; correct consistent window perspective and soft luminous midday light. Gentle highlights on hair, readable matte cream uniform, no overexposed face. Keep camera close, face upper center, wooden star lower center and both hands visible, opaque finished single scene.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGFU02A/FGFU02A.png",
+        "sha256": "fb1a5fa3ad22c5d2345488371412c9523219336a670d1aa16c4082e2c5106563",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a6725052-2d62-4fe0-99d0-f2188dd590a4.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "44fe6b79e5b49e0efe9d204aca9d81a7b295a3817563d44008a257f4dc31397b"
+  },
+  {
+    "resource": "FGFU02B",
+    "output": "assets/art/may18/FGFU02B.png",
+    "reference": "reference/original/images/FGFU02B/FGFU02B.png",
+    "alpha": false,
+    "prompt": "Use case: identity-preserve. Full opaque 16:9 FGFU02B CG. Image1 exact same-batch master: preserve composition, framing, character, clothing, window/courtyard, lighting, wooden star and both hands pixel-coherently as possible. Image2 original variant: Fuko has slightly stronger pink cheek blush, shy earnest open amber eyes and tiny closed mouth; retain that subtle variant without smiling or closing eyes. Modern polished CLANNAD anime visual novel illustration, confident tapered contours, refined uncluttered interior lines, soft coherent cel shading, matte clothes, layered broad and medium hair locks with selected fine strands and broad restrained highlights. No oily narrow white hair ribbons, dense scratches, rigid plastic facets, blurry paint, text, UI or watermark. Fuko: original youthful face and eye proportions, amber brown eyes, gray-brown long hair with original fringe and side locks. Rebuild continuous natural crown-to-fringe roots over the skull with staggered overlaps, no transverse scalloped seam or pasted-on hair cap. Cream sailor jacket, white collar and cuffs with burgundy double stripes, navy soft high neck, lavender back bow where visible. Preserve exact expression, pose, hands and prop for this variant. Keep five-point wooden star and natural grip, no party hat. Background window perspective and trees unchanged. Do not recompose, widen shot, change hair shape or add objects.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/may18/FGFU02A.png",
+        "sha256": "44fe6b79e5b49e0efe9d204aca9d81a7b295a3817563d44008a257f4dc31397b",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/FGFU02B/FGFU02B.png",
+        "sha256": "7939940277ffc89fb0a36f7ad8788bfecd00ddc50a741e7db65bde087001188b",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e6e693dd-4539-4093-b07d-ec712bc032fd.png",
+    "size": [
+      1671,
+      941
+    ],
+    "sha256": "d41f0cf355348a205bfe17d65faf9ffce8295ec1e319c21779ec49fe93248f10"
+  },
+  {
+    "resource": "FGFU07A",
+    "output": "assets/art/may18/FGFU07A.png",
+    "reference": "reference/original/images/FGFU07A/FGFU07A.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Asset: full opaque 16:9 1920x1080 CLANNAD wedding crowd CG FGFU07A. Image1 original composition, cast, costume, expression and occlusion reference, redraw at high modern anime quality, expand horizontally carefully. Modern polished CLANNAD anime visual novel illustration, confident tapered contours, refined uncluttered interior lines, soft coherent cel shading, matte clothes, layered broad and medium hair locks with selected fine strands and broad restrained highlights. No oily narrow white hair ribbons, dense scratches, rigid plastic facets, blurry paint, text, UI or watermark. CHARACTERS: Kouko Ibuki center foreground adult short light-brown bob, eyes gently CLOSED and small closed happy smile, pink rose crown and sheer pink veil, charcoal button-front shirt with pale outlined collar. Groom Yoshino Yusuke behind her left: ADULT man, short side-swept blue-black hair with naturally distributed roots and layered broad/medium locks, silver-blue visible lustre with differentiated highlights/midtones/deep occlusion; no single-point radial swirl, no complete bright ring, oily parallel scratch ribbons or matte blur. His eyes closed, calm affectionate smile, blue collared casual/denim jacket as source, hand/arm arrangement consistent with original. Keep age and male jaw distinct from the teenagers. Surrounding school friends preserve the original identities, locations and overlaps: Sunohara blond boy at far left, masculine face and closed grinning toothy mouth, cream school blazer, striped shirt and burgundy tie; Nagisa auburn-haired girl front-left laughing with closed eyes and raised open hand, cream sailor uniform; short lilac-haired open-eyed girl behind her and purple-haired girls partly visible behind groom/veil; golden-brown-haired girl with antenna strands at right laughing eyes closed. Foreground is only several guests' cropped BACKS OF HEADS framing bride, no duplicated faces or invented limbs. No need to show body parts hidden in original. Matte uniforms and translucent veil, anatomically connected shoulders, wrists and distinct fingers. BACKGROUND: school courtyard with brick-and-window facade and leafy trees, coherent sunlit spring daylight, readable window perspective; warm celebratory soft light matching all people. Preserve rose veil overlap without washing out faces; multiple unique guests, no crowd cloning. Single finished scene, no panels or text.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGFU07A/FGFU07A.png",
+        "sha256": "8d238b7e6b312305c309656ed09579b3209d6945f9b2a80f249c2ef3be2ce4c2",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8692f37f-e87d-48b6-829c-c1aa64b49d83.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "ab33cf37c908187a8a5e56717078a1008409837d2aed3ca40dc4651a010d817b"
+  },
+  {
+    "resource": "FGFU07B",
+    "output": "assets/art/may18/FGFU07B.png",
+    "reference": "reference/original/images/FGFU07B/FGFU07B.png",
+    "alpha": false,
+    "prompt": "Use case: identity-preserve. Full opaque 16:9 CLANNAD FGFU07B event CG. Image1 exact finished same-batch master wedding crowd; Image2 original expression variant. Change ONLY bride Kouko's eyes from closed to BOTH OPEN, reddish-brown eyes and tiny closed gentle happy smile as Image2. Lock her face geometry and all surrounding people, groom Yoshino's closed eyes and adult face, Sunohara's toothy masculine grin, clothes, rose crown, veil, every guest's pose, foreground backs of heads, courtyard trees and school facade, camera, framing and sunlight. No new smile, no duplicate faces, no changed costumes or rescaled heads. Preserve clean tapered linework, layered hair with restrained broad highlights, matte uniforms, Yoshino visible blue lustre with natural roots and no radial highlight ring. No text or watermark.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/may18/FGFU07A.png",
+        "sha256": "ab33cf37c908187a8a5e56717078a1008409837d2aed3ca40dc4651a010d817b",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/FGFU07B/FGFU07B.png",
+        "sha256": "0d6f985cbdd162eb1a5641b54cdd64ad32603a4ba319a3fbdc914611be59da23",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e5275363-6b95-4f4d-8f95-ee8f2078c04b.png",
+    "size": [
+      1671,
+      941
+    ],
+    "sha256": "57b1c33412dbca1bb71863770f6e2fdb681ff8c761c04f1c643bbeb8fa6daa7d"
+  },
+  {
+    "resource": "FGFU08A",
+    "output": "assets/art/may18/FGFU08A.png",
+    "reference": "reference/original/images/FGFU08A/FGFU08A.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Asset: full opaque 16:9 CLANNAD event CG FGFU08A 1920x1080. Image1 original scene, pose, scale difference and gift handover reference. Modern polished CLANNAD anime visual novel illustration, confident tapered contours, refined uncluttered interior lines, soft coherent cel shading, matte clothes, layered broad and medium hair locks with selected fine strands and broad restrained highlights. No oily narrow white hair ribbons, dense scratches, rigid plastic facets, blurry paint, text, UI or watermark. CHARACTERS: two sisters ONLY. Fuko: original youthful face and eye proportions, amber brown eyes, gray-brown long hair with original fringe and side locks. Rebuild continuous natural crown-to-fringe roots over the skull with staggered overlaps, no transverse scalloped seam or pasted-on hair cap. Cream sailor jacket, white collar and cuffs with burgundy double stripes, navy soft high neck, lavender back bow where visible. Preserve exact expression, pose, hands and prop for this variant. Fuko at LEFT in side profile facing right, SMALLER than adult Kouko; amber eye open, quiet earnest expression, long gray-brown hair, red-green spiral party hat with white pompom, lavender back bow, cream school uniform and navy skirt. Kouko at RIGHT, short warm-brown bob, reddish brown eye open, gentle surprised quiet look, black/charcoal blouse with outlined gray pointed collar and white turned cuffs, flowing gray skirt, pink rose crown and translucent pink veil. Four hands form a physically plausible handover of a wooden five-point star between their chests, Fuko arms extended, Kouko receiving at chest; clearly distinct wrists and fingers without fused hands. Preserve side profiles and substantial height difference. BACKGROUND: intentionally luminous empty WHITE dreamlike space, delicate soft pale shadows and drifting veil/skirt, no invented location or guests. Full two-character composition from heads to skirts, wide canvas, bright empty edges, no faded anatomy or text.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGFU08A/FGFU08A.png",
+        "sha256": "dd9ba8dbee6d9a284631493dff1ea42b95593fe9c0a6081d56b013e2cbb18572",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-423d49fc-83cd-4d50-8656-8f41a62ac19f.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "193ec2d7163dc2a4bf2ef2010e7971b349718540a5038e279f6a80861b0d7eeb"
+  },
+  {
+    "resource": "FGFU08B",
+    "output": "assets/art/may18/FGFU08B.png",
+    "reference": "reference/original/images/FGFU08B/FGFU08B.png",
+    "alpha": false,
+    "prompt": "Use case: precise-object-edit. Full opaque 16:9 FGFU08B CG. Image1 same-batch master, Image2 original end variant. Change ONLY this narrative beat: Fuko has vanished entirely from LEFT side, leaving luminous empty white space; remove her body, hat, hair, arms and shadow completely. Kouko remains at EXACT same right-side position, scale, side-profile gaze, rose crown, pink translucent veil, charcoal blouse and flowing gray skirt. She now holds the SAME wooden star alone between her TWO hands at her chest, fingers distinct and anatomically credible; remove Fuko's hands. Preserve Kouko expression, light and pose from master, as original2. Modern polished CLANNAD anime visual novel illustration, confident tapered contours, refined uncluttered interior lines, soft coherent cel shading, matte clothes, layered broad and medium hair locks with selected fine strands and broad restrained highlights. No oily narrow white hair ribbons, dense scratches, rigid plastic facets, blurry paint, text, UI or watermark. Background intentionally empty glowing WHITE, no extra people or location.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/may18/FGFU08A.png",
+        "sha256": "193ec2d7163dc2a4bf2ef2010e7971b349718540a5038e279f6a80861b0d7eeb",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/FGFU08B/FGFU08B.png",
+        "sha256": "b26de3ea8c052fe6ea1648bf7cbfe8cefa6e99e15c67999db7f1990b77468b97",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-6756890c-5c19-40c1-a603-571f3a38ef70.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "152d49b6d656aa73b7a1356e43fd80d2aa40e5f0e7ca0df7cd14df9228426e8d"
   }
 ]

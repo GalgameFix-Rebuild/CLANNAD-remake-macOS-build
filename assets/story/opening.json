@@ -1,6 +1,6 @@
 {
   "id": "clannad-april14-and-april15-two-scenes-v5",
-  "title": "四月十四日—五月十七日",
+  "title": "四月十四日—五月十八日",
   "start": "prologue.1000020",
   "preview": "hill.girl",
   "nodes": [
@@ -1689137,8 +1689137,10 @@
       "background": "BG023",
       "portraits": [],
       "music_resource": "BGM17A",
-      "alternatives": [],
-      "next": null
+      "alternatives": [
+        "chapter35.fuko.04106690"
+      ],
+      "next": "chapter35.fuko.04106690"
     },
     {
       "id": "chapter31.ryou.02114660",
@@ -1700675,9 +1700677,8032 @@
       "music_resource": "BGM15",
       "alternatives": [],
       "next": null
+    },
+    {
+      "id": "chapter35.fuko.04106690",
+      "text": "一夜未眠。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 19,
+        "text_id": 4106690
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106700"
+      ],
+      "next": "chapter35.fuko.04106700"
+    },
+    {
+      "id": "chapter35.fuko.04106700",
+      "text": "我和风子手牵着手。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 26,
+        "text_id": 4106700
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106710"
+      ],
+      "next": "chapter35.fuko.04106710"
+    },
+    {
+      "id": "chapter35.fuko.04106710",
+      "text": "仿佛一对等着家人回家的兄妹一般。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 27,
+        "text_id": 4106710
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106720"
+      ],
+      "next": "chapter35.fuko.04106720"
+    },
+    {
+      "id": "chapter35.fuko.04106720",
+      "text": "我们看到参加婚礼的人们慢慢聚集起来。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 28,
+        "text_id": 4106720
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106730"
+      ],
+      "next": "chapter35.fuko.04106730"
+    },
+    {
+      "id": "chapter35.fuko.04106730",
+      "text": "人们友好地谈笑起来。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 29,
+        "text_id": 4106730
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106740"
+      ],
+      "next": "chapter35.fuko.04106740"
+    },
+    {
+      "id": "chapter35.fuko.04106740",
+      "text": "但全都是大人…里面我没看见一位学生。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 30,
+        "text_id": 4106740
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106750"
+      ],
+      "next": "chapter35.fuko.04106750"
+    },
+    {
+      "id": "chapter35.fuko.04106750",
+      "text": "「………」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 35,
+        "text_id": 4106750
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU30B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106760"
+      ],
+      "next": "chapter35.fuko.04106760"
+    },
+    {
+      "id": "chapter35.fuko.04106760",
+      "text": "看着这一幕的风子是怎样一番心境呢。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 36,
+        "text_id": 4106760
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU30B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106770"
+      ],
+      "next": "chapter35.fuko.04106770"
+    },
+    {
+      "id": "chapter35.fuko.04106770",
+      "text": "可是我在这里。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 37,
+        "text_id": 4106770
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU30B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106780"
+      ],
+      "next": "chapter35.fuko.04106780"
+    },
+    {
+      "id": "chapter35.fuko.04106780",
+      "text": "只有我身上还带着风子的思念。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 38,
+        "text_id": 4106780
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU30B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106790"
+      ],
+      "next": "chapter35.fuko.04106790"
+    },
+    {
+      "id": "chapter35.fuko.04106790",
+      "text": "只有我能代她向公子老师传达这份祝福。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 39,
+        "text_id": 4106790
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU30B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106800"
+      ],
+      "next": "chapter35.fuko.04106800"
+    },
+    {
+      "id": "chapter35.fuko.04106800",
+      "text": "说一声，恭喜。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 40,
+        "text_id": 4106800
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU30B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106810"
+      ],
+      "next": "chapter35.fuko.04106810"
+    },
+    {
+      "id": "chapter35.fuko.04106810",
+      "text": "「快看…公子老师也在。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 42,
+        "text_id": 4106810
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU30B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106820"
+      ],
+      "next": "chapter35.fuko.04106820"
+    },
+    {
+      "id": "chapter35.fuko.04106820",
+      "text": "「是的。」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800020",
+      "source": {
+        "scene": "seen1518",
+        "line": 44,
+        "text_id": 4106820
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU30B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106840",
+        "chapter35.fuko.04106860"
+      ],
+      "next": "chapter35.fuko.04106840"
+    },
+    {
+      "id": "chapter35.fuko.04106840",
+      "text": "「身边还有她男朋友…芳野祐介。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 47,
+        "text_id": 4106840
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU30B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106880"
+      ],
+      "next": "chapter35.fuko.04106880"
+    },
+    {
+      "id": "chapter35.fuko.04106860",
+      "text": "「旁边那位就是她男朋友吧。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 51,
+        "text_id": 4106860
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU30B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106870"
+      ],
+      "next": "chapter35.fuko.04106870"
+    },
+    {
+      "id": "chapter35.fuko.04106870",
+      "text": "「他是祐介。」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800040",
+      "source": {
+        "scene": "seen1518",
+        "line": 53,
+        "text_id": 4106870
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU30B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106880"
+      ],
+      "next": "chapter35.fuko.04106880"
+    },
+    {
+      "id": "chapter35.fuko.04106880",
+      "text": "「比冈崎同学帅好几倍。」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800060",
+      "source": {
+        "scene": "seen1518",
+        "line": 59,
+        "text_id": 4106880
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU20B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106890"
+      ],
+      "next": "chapter35.fuko.04106890"
+    },
+    {
+      "id": "chapter35.fuko.04106890",
+      "text": "「这点自知之明我还是有的…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 60,
+        "text_id": 4106890
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU20B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106900"
+      ],
+      "next": "chapter35.fuko.04106900"
+    },
+    {
+      "id": "chapter35.fuko.04106900",
+      "text": "「不过冈崎同学也还算帅吧。」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800080",
+      "source": {
+        "scene": "seen1518",
+        "line": 65,
+        "text_id": 4106900
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU12B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106910"
+      ],
+      "next": "chapter35.fuko.04106910"
+    },
+    {
+      "id": "chapter35.fuko.04106910",
+      "text": "「那可真多谢了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 66,
+        "text_id": 4106910
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU12B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106920"
+      ],
+      "next": "chapter35.fuko.04106920"
+    },
+    {
+      "id": "chapter35.fuko.04106920",
+      "text": "「当然，还是祐介更帅一些。」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800100",
+      "source": {
+        "scene": "seen1518",
+        "line": 71,
+        "text_id": 4106920
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU20B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106930"
+      ],
+      "next": "chapter35.fuko.04106930"
+    },
+    {
+      "id": "chapter35.fuko.04106930",
+      "text": "「我心里有数，不用一再提醒我了…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 72,
+        "text_id": 4106930
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU20B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106940"
+      ],
+      "next": "chapter35.fuko.04106940"
+    },
+    {
+      "id": "chapter35.fuko.04106940",
+      "text": "「而且人非常好。」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800120",
+      "source": {
+        "scene": "seen1518",
+        "line": 77,
+        "text_id": 4106940
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU12B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106950"
+      ],
+      "next": "chapter35.fuko.04106950"
+    },
+    {
+      "id": "chapter35.fuko.04106950",
+      "text": "「嗯。毕竟是公子老师选中的人…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 78,
+        "text_id": 4106950
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU12B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106960"
+      ],
+      "next": "chapter35.fuko.04106960"
+    },
+    {
+      "id": "chapter35.fuko.04106960",
+      "text": "抬头望去，挂在教学楼窗口的垂幅正迎风飘扬。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 82,
+        "text_id": 4106960
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106970"
+      ],
+      "next": "chapter35.fuko.04106970"
+    },
+    {
+      "id": "chapter35.fuko.04106970",
+      "text": "再往上，则是一片青空。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 87,
+        "text_id": 4106970
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106980"
+      ],
+      "next": "chapter35.fuko.04106980"
+    },
+    {
+      "id": "chapter35.fuko.04106980",
+      "text": "天气真的非常好。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 88,
+        "text_id": 4106980
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04106990"
+      ],
+      "next": "chapter35.fuko.04106990"
+    },
+    {
+      "id": "chapter35.fuko.04106990",
+      "text": "会场选了一间没做任何装饰的教室。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 98,
+        "text_id": 4106990
+      },
+      "text_size": 27,
+      "background": "BG021D",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107000"
+      ],
+      "next": "chapter35.fuko.04107000"
+    },
+    {
+      "id": "chapter35.fuko.04107000",
+      "text": "仪式从简，在新郎、新娘和认识新娘的教师们之间完成了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 99,
+        "text_id": 4107000
+      },
+      "text_size": 27,
+      "background": "BG021D",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107010"
+      ],
+      "next": "chapter35.fuko.04107010"
+    },
+    {
+      "id": "chapter35.fuko.04107010",
+      "text": "在公子老师曾经执起教鞭的地方，这对新人互相许下永远的誓言。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 100,
+        "text_id": 4107010
+      },
+      "text_size": 27,
+      "background": "BG021D",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107020"
+      ],
+      "next": "chapter35.fuko.04107020"
+    },
+    {
+      "id": "chapter35.fuko.04107020",
+      "text": "公子老师非常漂亮。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 101,
+        "text_id": 4107020
+      },
+      "text_size": 27,
+      "background": "BG021D",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107040",
+        "chapter35.fuko.04107060"
+      ],
+      "next": "chapter35.fuko.04107040"
+    },
+    {
+      "id": "chapter35.fuko.04107040",
+      "text": "芳野祐介也帅得让人眼红。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 103,
+        "text_id": 4107040
+      },
+      "text_size": 27,
+      "background": "BG021D",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107070"
+      ],
+      "next": "chapter35.fuko.04107070"
+    },
+    {
+      "id": "chapter35.fuko.04107060",
+      "text": "她男朋友也帅得让人眼红。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 107,
+        "text_id": 4107060
+      },
+      "text_size": 27,
+      "background": "BG021D",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107070"
+      ],
+      "next": "chapter35.fuko.04107070"
+    },
+    {
+      "id": "chapter35.fuko.04107070",
+      "text": "真的是很般配的一对。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 110,
+        "text_id": 4107070
+      },
+      "text_size": 27,
+      "background": "BG021D",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107080"
+      ],
+      "next": "chapter35.fuko.04107080"
+    },
+    {
+      "id": "chapter35.fuko.04107080",
+      "text": "「非常感谢各位今日赏光…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151800140",
+      "source": {
+        "scene": "seen1518",
+        "line": 115,
+        "text_id": 4107080
+      },
+      "text_size": 27,
+      "background": "BG021D",
+      "portraits": [
+        "CGKO11B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107090"
+      ],
+      "next": "chapter35.fuko.04107090"
+    },
+    {
+      "id": "chapter35.fuko.04107090",
+      "text": "她向我们行了一礼。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 116,
+        "text_id": 4107090
+      },
+      "text_size": 27,
+      "background": "BG021D",
+      "portraits": [
+        "CGKO11B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107100"
+      ],
+      "next": "chapter35.fuko.04107100"
+    },
+    {
+      "id": "chapter35.fuko.04107100",
+      "text": "「还有幸村老师…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151800160",
+      "source": {
+        "scene": "seen1518",
+        "line": 118,
+        "text_id": 4107100
+      },
+      "text_size": 27,
+      "background": "BG021D",
+      "portraits": [
+        "CGKO11B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107110"
+      ],
+      "next": "chapter35.fuko.04107110"
+    },
+    {
+      "id": "chapter35.fuko.04107110",
+      "text": "「唔…」",
+      "speaker": "幸村",
+      "scene": "chapter",
+      "voice": "151800180",
+      "source": {
+        "scene": "seen1518",
+        "line": 120,
+        "text_id": 4107110
+      },
+      "text_size": 27,
+      "background": "BG021D",
+      "portraits": [
+        "CGKO11B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107120"
+      ],
+      "next": "chapter35.fuko.04107120"
+    },
+    {
+      "id": "chapter35.fuko.04107120",
+      "text": "「冈崎同学也是…非常感谢。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151800200",
+      "source": {
+        "scene": "seen1518",
+        "line": 125,
+        "text_id": 4107120
+      },
+      "text_size": 27,
+      "background": "BG021D",
+      "portraits": [
+        "CGKO10B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107130"
+      ],
+      "next": "chapter35.fuko.04107130"
+    },
+    {
+      "id": "chapter35.fuko.04107130",
+      "text": "公子老师看着我。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 126,
+        "text_id": 4107130
+      },
+      "text_size": 27,
+      "background": "BG021D",
+      "portraits": [
+        "CGKO10B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107140"
+      ],
+      "next": "chapter35.fuko.04107140"
+    },
+    {
+      "id": "chapter35.fuko.04107140",
+      "text": "「不，我没做什么…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 127,
+        "text_id": 4107140
+      },
+      "text_size": 27,
+      "background": "BG021D",
+      "portraits": [
+        "CGKO10B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107150"
+      ],
+      "next": "chapter35.fuko.04107150"
+    },
+    {
+      "id": "chapter35.fuko.04107150",
+      "text": "怪难为情的。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 128,
+        "text_id": 4107150
+      },
+      "text_size": 27,
+      "background": "BG021D",
+      "portraits": [
+        "CGKO10B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107160"
+      ],
+      "next": "chapter35.fuko.04107160"
+    },
+    {
+      "id": "chapter35.fuko.04107160",
+      "text": "而且，实际上我真没做什么。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 129,
+        "text_id": 4107160
+      },
+      "text_size": 27,
+      "background": "BG021D",
+      "portraits": [
+        "CGKO10B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107170"
+      ],
+      "next": "chapter35.fuko.04107170"
+    },
+    {
+      "id": "chapter35.fuko.04107170",
+      "text": "婚礼结束后…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 134,
+        "text_id": 4107170
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107180"
+      ],
+      "next": "chapter35.fuko.04107180"
+    },
+    {
+      "id": "chapter35.fuko.04107180",
+      "text": "大家离开了教室。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 135,
+        "text_id": 4107180
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107190"
+      ],
+      "next": "chapter35.fuko.04107190"
+    },
+    {
+      "id": "chapter35.fuko.04107190",
+      "text": "「走吧，风子。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 136,
+        "text_id": 4107190
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107200"
+      ],
+      "next": "chapter35.fuko.04107200"
+    },
+    {
+      "id": "chapter35.fuko.04107200",
+      "text": "「抄近路赶到校门那边去。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 137,
+        "text_id": 4107200
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107210"
+      ],
+      "next": "chapter35.fuko.04107210"
+    },
+    {
+      "id": "chapter35.fuko.04107210",
+      "text": "「然后用你最响亮的声音欢送他们。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 138,
+        "text_id": 4107210
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107220"
+      ],
+      "next": "chapter35.fuko.04107220"
+    },
+    {
+      "id": "chapter35.fuko.04107220",
+      "text": "「…好的。」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800220",
+      "source": {
+        "scene": "seen1518",
+        "line": 140,
+        "text_id": 4107220
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107230"
+      ],
+      "next": "chapter35.fuko.04107230"
+    },
+    {
+      "id": "chapter35.fuko.04107230",
+      "text": "我和风子在教师之中挤出一条路，来到走廊上。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 141,
+        "text_id": 4107230
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107240"
+      ],
+      "next": "chapter35.fuko.04107240"
+    },
+    {
+      "id": "chapter35.fuko.04107240",
+      "text": "两人手牵着手奔跑着…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 146,
+        "text_id": 4107240
+      },
+      "text_size": 27,
+      "background": "BG016",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107250"
+      ],
+      "next": "chapter35.fuko.04107250"
+    },
+    {
+      "id": "chapter35.fuko.04107250",
+      "text": "穿过楼梯口…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 147,
+        "text_id": 4107250
+      },
+      "text_size": 27,
+      "background": "BG016",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107260"
+      ],
+      "next": "chapter35.fuko.04107260"
+    },
+    {
+      "id": "chapter35.fuko.04107260",
+      "text": "正打算抢在别人之前，大声喊出祝福话语的时候…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 152,
+        "text_id": 4107260
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107270"
+      ],
+      "next": "chapter35.fuko.04107270"
+    },
+    {
+      "id": "chapter35.fuko.04107270",
+      "text": "听到一阵人声嘈杂。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 153,
+        "text_id": 4107270
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107280"
+      ],
+      "next": "chapter35.fuko.04107280"
+    },
+    {
+      "id": "chapter35.fuko.04107280",
+      "text": "回头一看…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 154,
+        "text_id": 4107280
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107290"
+      ],
+      "next": "chapter35.fuko.04107290"
+    },
+    {
+      "id": "chapter35.fuko.04107290",
+      "text": "…好多人在。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 155,
+        "text_id": 4107290
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107300"
+      ],
+      "next": "chapter35.fuko.04107300"
+    },
+    {
+      "id": "chapter35.fuko.04107300",
+      "text": "大家都穿着校服。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 156,
+        "text_id": 4107300
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107310"
+      ],
+      "next": "chapter35.fuko.04107310"
+    },
+    {
+      "id": "chapter35.fuko.04107310",
+      "text": "都是这所学校的学生。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 157,
+        "text_id": 4107310
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107320"
+      ],
+      "next": "chapter35.fuko.04107320"
+    },
+    {
+      "id": "chapter35.fuko.04107320",
+      "text": "「搞什么，你先来了啊。」",
+      "speaker": "春原",
+      "scene": "chapter",
+      "voice": "151800240",
+      "source": {
+        "scene": "seen1518",
+        "line": 162,
+        "text_id": 4107320
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGSH10"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107330"
+      ],
+      "next": "chapter35.fuko.04107330"
+    },
+    {
+      "id": "chapter35.fuko.04107330",
+      "text": "「春原…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 163,
+        "text_id": 4107330
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGSH10"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107340"
+      ],
+      "next": "chapter35.fuko.04107340"
+    },
+    {
+      "id": "chapter35.fuko.04107340",
+      "text": "「你…怎么会过来的。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 164,
+        "text_id": 4107340
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGSH10"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107350"
+      ],
+      "next": "chapter35.fuko.04107350"
+    },
+    {
+      "id": "chapter35.fuko.04107350",
+      "text": "「因为我闲啊ー」",
+      "speaker": "春原",
+      "scene": "chapter",
+      "voice": "151800260",
+      "source": {
+        "scene": "seen1518",
+        "line": 169,
+        "text_id": 4107350
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGSH13"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107360"
+      ],
+      "next": "chapter35.fuko.04107360"
+    },
+    {
+      "id": "chapter35.fuko.04107360",
+      "text": "「就这么简单。有意见？」",
+      "speaker": "春原",
+      "scene": "chapter",
+      "voice": "151800280",
+      "source": {
+        "scene": "seen1518",
+        "line": 171,
+        "text_id": 4107360
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGSH13"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107370"
+      ],
+      "next": "chapter35.fuko.04107370"
+    },
+    {
+      "id": "chapter35.fuko.04107370",
+      "text": "「不…还真没有。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 172,
+        "text_id": 4107370
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGSH13"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107380"
+      ],
+      "next": "chapter35.fuko.04107380"
+    },
+    {
+      "id": "chapter35.fuko.04107380",
+      "text": "环顾一圈，发现亲卫队那群人也在。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 176,
+        "text_id": 4107380
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107390"
+      ],
+      "next": "chapter35.fuko.04107390"
+    },
+    {
+      "id": "chapter35.fuko.04107390",
+      "text": "连那位让人不爽的班长三井都在。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 177,
+        "text_id": 4107390
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107400"
+      ],
+      "next": "chapter35.fuko.04107400"
+    },
+    {
+      "id": "chapter35.fuko.04107400",
+      "text": "我转头对风子说到。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 179,
+        "text_id": 4107400
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107410"
+      ],
+      "next": "chapter35.fuko.04107410"
+    },
+    {
+      "id": "chapter35.fuko.04107410",
+      "text": "「你的心意…传达到了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 180,
+        "text_id": 4107410
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107420"
+      ],
+      "next": "chapter35.fuko.04107420"
+    },
+    {
+      "id": "chapter35.fuko.04107420",
+      "text": "「留在大家心里了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 181,
+        "text_id": 4107420
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107430"
+      ],
+      "next": "chapter35.fuko.04107430"
+    },
+    {
+      "id": "chapter35.fuko.04107430",
+      "text": "「简直难以相信…」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800300",
+      "source": {
+        "scene": "seen1518",
+        "line": 186,
+        "text_id": 4107430
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU15B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107440"
+      ],
+      "next": "chapter35.fuko.04107440"
+    },
+    {
+      "id": "chapter35.fuko.04107440",
+      "text": "「太好了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 187,
+        "text_id": 4107440
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU15B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107450"
+      ],
+      "next": "chapter35.fuko.04107450"
+    },
+    {
+      "id": "chapter35.fuko.04107450",
+      "text": "「…是的。」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800320",
+      "source": {
+        "scene": "seen1518",
+        "line": 192,
+        "text_id": 4107450
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [
+        "CGFU21B"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107460"
+      ],
+      "next": "chapter35.fuko.04107460"
+    },
+    {
+      "id": "chapter35.fuko.04107460",
+      "text": "人群中突然爆发出一阵欢声。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 196,
+        "text_id": 4107460
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107470"
+      ],
+      "next": "chapter35.fuko.04107470"
+    },
+    {
+      "id": "chapter35.fuko.04107470",
+      "text": "「主角登场了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 197,
+        "text_id": 4107470
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107480"
+      ],
+      "next": "chapter35.fuko.04107480"
+    },
+    {
+      "id": "chapter35.fuko.04107480",
+      "text": "走过楼梯口的公子老师愣住了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 198,
+        "text_id": 4107480
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107490"
+      ],
+      "next": "chapter35.fuko.04107490"
+    },
+    {
+      "id": "chapter35.fuko.04107490",
+      "text": "脸上写满难以置信的神情。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 199,
+        "text_id": 4107490
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107500"
+      ],
+      "next": "chapter35.fuko.04107500"
+    },
+    {
+      "id": "chapter35.fuko.04107500",
+      "text": "她一定没想到会有这么多在校生为自己送上祝福。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 200,
+        "text_id": 4107500
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107510"
+      ],
+      "next": "chapter35.fuko.04107510"
+    },
+    {
+      "id": "chapter35.fuko.04107510",
+      "text": "「恭喜！」",
+      "speaker": "声音",
+      "scene": "chapter",
+      "voice": "151800340",
+      "source": {
+        "scene": "seen1518",
+        "line": 202,
+        "text_id": 4107510
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107520"
+      ],
+      "next": "chapter35.fuko.04107520"
+    },
+    {
+      "id": "chapter35.fuko.04107520",
+      "text": "大家此起彼伏地叫喊着。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 203,
+        "text_id": 4107520
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107530"
+      ],
+      "next": "chapter35.fuko.04107530"
+    },
+    {
+      "id": "chapter35.fuko.04107530",
+      "text": "「一定要幸福！」",
+      "speaker": "声音",
+      "scene": "chapter",
+      "voice": "151800360",
+      "source": {
+        "scene": "seen1518",
+        "line": 205,
+        "text_id": 4107530
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107540"
+      ],
+      "next": "chapter35.fuko.04107540"
+    },
+    {
+      "id": "chapter35.fuko.04107540",
+      "text": "公子老师马上露出了笑容。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 206,
+        "text_id": 4107540
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107550"
+      ],
+      "next": "chapter35.fuko.04107550"
+    },
+    {
+      "id": "chapter35.fuko.04107550",
+      "text": "谢谢大家。随着这句话，向大家深深行了一礼。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 207,
+        "text_id": 4107550
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107570",
+        "chapter35.fuko.04107600"
+      ],
+      "next": "chapter35.fuko.04107570"
+    },
+    {
+      "id": "chapter35.fuko.04107570",
+      "text": "「走吧…」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "151800380",
+      "source": {
+        "scene": "seen1518",
+        "line": 211,
+        "text_id": 4107570
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107580"
+      ],
+      "next": "chapter35.fuko.04107580"
+    },
+    {
+      "id": "chapter35.fuko.04107580",
+      "text": "芳野祐介拉起她的手。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 212,
+        "text_id": 4107580
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107620"
+      ],
+      "next": "chapter35.fuko.04107620"
+    },
+    {
+      "id": "chapter35.fuko.04107600",
+      "text": "「走吧…」",
+      "speaker": "祐介",
+      "scene": "chapter",
+      "voice": "151800400",
+      "source": {
+        "scene": "seen1518",
+        "line": 217,
+        "text_id": 4107600
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107610"
+      ],
+      "next": "chapter35.fuko.04107610"
+    },
+    {
+      "id": "chapter35.fuko.04107610",
+      "text": "他男朋友拉起她的手。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 218,
+        "text_id": 4107610
+      },
+      "text_size": 27,
+      "background": "BG015",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107620"
+      ],
+      "next": "chapter35.fuko.04107620"
+    },
+    {
+      "id": "chapter35.fuko.04107620",
+      "text": "这对新人走了起来。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 226,
+        "text_id": 4107620
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107630"
+      ],
+      "next": "chapter35.fuko.04107630"
+    },
+    {
+      "id": "chapter35.fuko.04107630",
+      "text": "夹杂在在一片莫名其妙的祝福和怒吼声中…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 227,
+        "text_id": 4107630
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107640"
+      ],
+      "next": "chapter35.fuko.04107640"
+    },
+    {
+      "id": "chapter35.fuko.04107640",
+      "text": "实在是一派幸福至极的光景…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 229,
+        "text_id": 4107640
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107650"
+      ],
+      "next": "chapter35.fuko.04107650"
+    },
+    {
+      "id": "chapter35.fuko.04107650",
+      "text": "正是这样的光景…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 230,
+        "text_id": 4107650
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107660"
+      ],
+      "next": "chapter35.fuko.04107660"
+    },
+    {
+      "id": "chapter35.fuko.04107660",
+      "text": "让她翘首以盼多时。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 231,
+        "text_id": 4107660
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107670"
+      ],
+      "next": "chapter35.fuko.04107670"
+    },
+    {
+      "id": "chapter35.fuko.04107670",
+      "text": "「太好了…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 232,
+        "text_id": 4107670
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107680"
+      ],
+      "next": "chapter35.fuko.04107680"
+    },
+    {
+      "id": "chapter35.fuko.04107680",
+      "text": "「是的…」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800420",
+      "source": {
+        "scene": "seen1518",
+        "line": 234,
+        "text_id": 4107680
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107690"
+      ],
+      "next": "chapter35.fuko.04107690"
+    },
+    {
+      "id": "chapter35.fuko.04107690",
+      "text": "她的声音细若游丝。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 235,
+        "text_id": 4107690
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107700"
+      ],
+      "next": "chapter35.fuko.04107700"
+    },
+    {
+      "id": "chapter35.fuko.04107700",
+      "text": "风子手上传来的触感也仿佛变得稀薄起来…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 236,
+        "text_id": 4107700
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107710"
+      ],
+      "next": "chapter35.fuko.04107710"
+    },
+    {
+      "id": "chapter35.fuko.04107710",
+      "text": "唯恐触感消失的我，多用上了几分力道。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 237,
+        "text_id": 4107710
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107720"
+      ],
+      "next": "chapter35.fuko.04107720"
+    },
+    {
+      "id": "chapter35.fuko.04107720",
+      "text": "「冈崎同学…」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800440",
+      "source": {
+        "scene": "seen1518",
+        "line": 239,
+        "text_id": 4107720
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107730"
+      ],
+      "next": "chapter35.fuko.04107730"
+    },
+    {
+      "id": "chapter35.fuko.04107730",
+      "text": "「我在…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 240,
+        "text_id": 4107730
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107740"
+      ],
+      "next": "chapter35.fuko.04107740"
+    },
+    {
+      "id": "chapter35.fuko.04107740",
+      "text": "「风子说过的，关于冈崎同学的梦…还记得吗？」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800460",
+      "source": {
+        "scene": "seen1518",
+        "line": 242,
+        "text_id": 4107740
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107750"
+      ],
+      "next": "chapter35.fuko.04107750"
+    },
+    {
+      "id": "chapter35.fuko.04107750",
+      "text": "「嗯…我还记得…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 243,
+        "text_id": 4107750
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107760"
+      ],
+      "next": "chapter35.fuko.04107760"
+    },
+    {
+      "id": "chapter35.fuko.04107760",
+      "text": "「是我裸着上半身的那个梦吧…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 244,
+        "text_id": 4107760
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107770"
+      ],
+      "next": "chapter35.fuko.04107770"
+    },
+    {
+      "id": "chapter35.fuko.04107770",
+      "text": "「是的…」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800480",
+      "source": {
+        "scene": "seen1518",
+        "line": 246,
+        "text_id": 4107770
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107780"
+      ],
+      "next": "chapter35.fuko.04107780"
+    },
+    {
+      "id": "chapter35.fuko.04107780",
+      "text": "「冈崎同学打扮得很有趣，跑了过来…」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800500",
+      "source": {
+        "scene": "seen1518",
+        "line": 248,
+        "text_id": 4107780
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107790"
+      ],
+      "next": "chapter35.fuko.04107790"
+    },
+    {
+      "id": "chapter35.fuko.04107790",
+      "text": "「把一个人在水边玩的风子拉了起来…」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800520",
+      "source": {
+        "scene": "seen1518",
+        "line": 250,
+        "text_id": 4107790
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107800"
+      ],
+      "next": "chapter35.fuko.04107800"
+    },
+    {
+      "id": "chapter35.fuko.04107800",
+      "text": "「问我一个人在搞什么…」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800540",
+      "source": {
+        "scene": "seen1518",
+        "line": 252,
+        "text_id": 4107800
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107810"
+      ],
+      "next": "chapter35.fuko.04107810"
+    },
+    {
+      "id": "chapter35.fuko.04107810",
+      "text": "「今天可是海星祭啊…」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800560",
+      "source": {
+        "scene": "seen1518",
+        "line": 254,
+        "text_id": 4107810
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107820"
+      ],
+      "next": "chapter35.fuko.04107820"
+    },
+    {
+      "id": "chapter35.fuko.04107820",
+      "text": "「一边说着，一边拉起风子的手…」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800580",
+      "source": {
+        "scene": "seen1518",
+        "line": 256,
+        "text_id": 4107820
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107830"
+      ],
+      "next": "chapter35.fuko.04107830"
+    },
+    {
+      "id": "chapter35.fuko.04107830",
+      "text": "「是啊…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 260,
+        "text_id": 4107830
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107840"
+      ],
+      "next": "chapter35.fuko.04107840"
+    },
+    {
+      "id": "chapter35.fuko.04107840",
+      "text": "「和冈崎同学相遇以后…」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800600",
+      "source": {
+        "scene": "seen1518",
+        "line": 262,
+        "text_id": 4107840
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04107850"
+      ],
+      "next": "chapter35.fuko.04107850"
+    },
+    {
+      "id": "chapter35.fuko.04107850",
+      "text": "「每天都像是这样子。」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800620",
+      "source": {
+        "scene": "seen1518",
+        "line": 269,
+        "text_id": 4107850
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04107860"
+      ],
+      "next": "chapter35.fuko.04107860"
+    },
+    {
+      "id": "chapter35.fuko.04107860",
+      "text": "「冈崎同学，总是会把风子带到快乐的地方…」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800640",
+      "source": {
+        "scene": "seen1518",
+        "line": 271,
+        "text_id": 4107860
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04107870"
+      ],
+      "next": "chapter35.fuko.04107870"
+    },
+    {
+      "id": "chapter35.fuko.04107870",
+      "text": "「每天都是…海星祭。」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800660",
+      "source": {
+        "scene": "seen1518",
+        "line": 273,
+        "text_id": 4107870
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04107880"
+      ],
+      "next": "chapter35.fuko.04107880"
+    },
+    {
+      "id": "chapter35.fuko.04107880",
+      "text": "「真的非常非常开心」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151800680",
+      "source": {
+        "scene": "seen1518",
+        "line": 275,
+        "text_id": 4107880
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04107890"
+      ],
+      "next": "chapter35.fuko.04107890"
+    },
+    {
+      "id": "chapter35.fuko.04107890",
+      "text": "「………」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 276,
+        "text_id": 4107890
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04107900"
+      ],
+      "next": "chapter35.fuko.04107900"
+    },
+    {
+      "id": "chapter35.fuko.04107900",
+      "text": "仿佛被众人的祝福声渐渐冲淡一般…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 280,
+        "text_id": 4107900
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04107910"
+      ],
+      "next": "chapter35.fuko.04107910"
+    },
+    {
+      "id": "chapter35.fuko.04107910",
+      "text": "她的声音变得越来越微弱…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 281,
+        "text_id": 4107910
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04107920"
+      ],
+      "next": "chapter35.fuko.04107920"
+    },
+    {
+      "id": "chapter35.fuko.04107920",
+      "text": "「真的…」",
+      "speaker": "風…",
+      "scene": "chapter",
+      "voice": "151800700",
+      "source": {
+        "scene": "seen1518",
+        "line": 285,
+        "text_id": 4107920
+      },
+      "text_size": 21.75,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04107930"
+      ],
+      "next": "chapter35.fuko.04107930"
+    },
+    {
+      "id": "chapter35.fuko.04107930",
+      "text": "手上的触感也是…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 289,
+        "text_id": 4107930
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04107940"
+      ],
+      "next": "chapter35.fuko.04107940"
+    },
+    {
+      "id": "chapter35.fuko.04107940",
+      "text": "「…非常开心。」",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": "151800720",
+      "source": {
+        "scene": "seen1518",
+        "line": 292,
+        "text_id": 4107940
+      },
+      "text_size": 20.25,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04107950"
+      ],
+      "next": "chapter35.fuko.04107950"
+    },
+    {
+      "id": "chapter35.fuko.04107950",
+      "text": "逐渐消失了…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 293,
+        "text_id": 4107950
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04107960"
+      ],
+      "next": "chapter35.fuko.04107960"
+    },
+    {
+      "id": "chapter35.fuko.04107960",
+      "text": "我想喊她…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 294,
+        "text_id": 4107960
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04107970"
+      ],
+      "next": "chapter35.fuko.04107970"
+    },
+    {
+      "id": "chapter35.fuko.04107970",
+      "text": "但就是喊不出那个名字…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 295,
+        "text_id": 4107970
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04107980"
+      ],
+      "next": "chapter35.fuko.04107980"
+    },
+    {
+      "id": "chapter35.fuko.04107980",
+      "text": "我哭了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 318,
+        "text_id": 4107980
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04107990"
+      ],
+      "next": "chapter35.fuko.04107990"
+    },
+    {
+      "id": "chapter35.fuko.04107990",
+      "text": "…独自一人留下眼泪。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 319,
+        "text_id": 4107990
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108000"
+      ],
+      "next": "chapter35.fuko.04108000"
+    },
+    {
+      "id": "chapter35.fuko.04108000",
+      "text": "不明所以，莫名其妙…但就是很悲伤。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 320,
+        "text_id": 4108000
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108010"
+      ],
+      "next": "chapter35.fuko.04108010"
+    },
+    {
+      "id": "chapter35.fuko.04108010",
+      "text": "明明在这么一个幸福洋溢的场景中…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 321,
+        "text_id": 4108010
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108020"
+      ],
+      "next": "chapter35.fuko.04108020"
+    },
+    {
+      "id": "chapter35.fuko.04108020",
+      "text": "在一群欢欣鼓舞的人之间…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 322,
+        "text_id": 4108020
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108030"
+      ],
+      "next": "chapter35.fuko.04108030"
+    },
+    {
+      "id": "chapter35.fuko.04108030",
+      "text": "我独自流着眼泪。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 323,
+        "text_id": 4108030
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108040"
+      ],
+      "next": "chapter35.fuko.04108040"
+    },
+    {
+      "id": "chapter35.fuko.04108040",
+      "text": "啊啊…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 324,
+        "text_id": 4108040
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108050"
+      ],
+      "next": "chapter35.fuko.04108050"
+    },
+    {
+      "id": "chapter35.fuko.04108050",
+      "text": "眼泪让眼前的一切都变得模糊。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 325,
+        "text_id": 4108050
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108060"
+      ],
+      "next": "chapter35.fuko.04108060"
+    },
+    {
+      "id": "chapter35.fuko.04108060",
+      "text": "即便这是没有第二次机会目睹的光景…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 326,
+        "text_id": 4108060
+      },
+      "text_size": 27,
+      "background": "FGFU07A",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108070"
+      ],
+      "next": "chapter35.fuko.04108070"
+    },
+    {
+      "id": "chapter35.fuko.04108070",
+      "text": "「冈崎同学。」",
+      "speaker": "声音",
+      "scene": "chapter",
+      "voice": "151800740",
+      "source": {
+        "scene": "seen1518",
+        "line": 336,
+        "text_id": 4108070
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108080"
+      ],
+      "next": "chapter35.fuko.04108080"
+    },
+    {
+      "id": "chapter35.fuko.04108080",
+      "text": "温柔的声音。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 337,
+        "text_id": 4108080
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108090"
+      ],
+      "next": "chapter35.fuko.04108090"
+    },
+    {
+      "id": "chapter35.fuko.04108090",
+      "text": "是公子老师的声音。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 338,
+        "text_id": 4108090
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108100"
+      ],
+      "next": "chapter35.fuko.04108100"
+    },
+    {
+      "id": "chapter35.fuko.04108100",
+      "text": "「你怎么了，冈崎同学。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151800760",
+      "source": {
+        "scene": "seen1518",
+        "line": 340,
+        "text_id": 4108100
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108110"
+      ],
+      "next": "chapter35.fuko.04108110"
+    },
+    {
+      "id": "chapter35.fuko.04108110",
+      "text": "「公子老师…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 345,
+        "text_id": 4108110
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108120"
+      ],
+      "next": "chapter35.fuko.04108120"
+    },
+    {
+      "id": "chapter35.fuko.04108120",
+      "text": "我哭着，顾不上擦干眼泪。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 346,
+        "text_id": 4108120
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108130"
+      ],
+      "next": "chapter35.fuko.04108130"
+    },
+    {
+      "id": "chapter35.fuko.04108130",
+      "text": "「嗯。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151800780",
+      "source": {
+        "scene": "seen1518",
+        "line": 348,
+        "text_id": 4108130
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108140"
+      ],
+      "next": "chapter35.fuko.04108140"
+    },
+    {
+      "id": "chapter35.fuko.04108140",
+      "text": "「你听我说。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 349,
+        "text_id": 4108140
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108150"
+      ],
+      "next": "chapter35.fuko.04108150"
+    },
+    {
+      "id": "chapter35.fuko.04108150",
+      "text": "「有一个人…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 350,
+        "text_id": 4108150
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108160"
+      ],
+      "next": "chapter35.fuko.04108160"
+    },
+    {
+      "id": "chapter35.fuko.04108160",
+      "text": "「一直在等待着这一天…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 351,
+        "text_id": 4108160
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108170"
+      ],
+      "next": "chapter35.fuko.04108170"
+    },
+    {
+      "id": "chapter35.fuko.04108170",
+      "text": "「有一个人…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 352,
+        "text_id": 4108170
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108180"
+      ],
+      "next": "chapter35.fuko.04108180"
+    },
+    {
+      "id": "chapter35.fuko.04108180",
+      "text": "「为了这一天，一直在努力…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 353,
+        "text_id": 4108180
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108190"
+      ],
+      "next": "chapter35.fuko.04108190"
+    },
+    {
+      "id": "chapter35.fuko.04108190",
+      "text": "「有一个人…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 354,
+        "text_id": 4108190
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108200"
+      ],
+      "next": "chapter35.fuko.04108200"
+    },
+    {
+      "id": "chapter35.fuko.04108200",
+      "text": "「凭一己之力收集到这么多的祝福…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 355,
+        "text_id": 4108200
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108210"
+      ],
+      "next": "chapter35.fuko.04108210"
+    },
+    {
+      "id": "chapter35.fuko.04108210",
+      "text": "「她一直在我身边…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 356,
+        "text_id": 4108210
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108220"
+      ],
+      "next": "chapter35.fuko.04108220"
+    },
+    {
+      "id": "chapter35.fuko.04108220",
+      "text": "「我…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 357,
+        "text_id": 4108220
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108230"
+      ],
+      "next": "chapter35.fuko.04108230"
+    },
+    {
+      "id": "chapter35.fuko.04108230",
+      "text": "「我和那家伙一起努力过…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 358,
+        "text_id": 4108230
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108240"
+      ],
+      "next": "chapter35.fuko.04108240"
+    },
+    {
+      "id": "chapter35.fuko.04108240",
+      "text": "但我现在还记得的，就只剩那点温暖的感觉了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 359,
+        "text_id": 4108240
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108250"
+      ],
+      "next": "chapter35.fuko.04108250"
+    },
+    {
+      "id": "chapter35.fuko.04108250",
+      "text": "「我们一直在努力…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 360,
+        "text_id": 4108250
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108260"
+      ],
+      "next": "chapter35.fuko.04108260"
+    },
+    {
+      "id": "chapter35.fuko.04108260",
+      "text": "发生了许多故事。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 362,
+        "text_id": 4108260
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108270"
+      ],
+      "next": "chapter35.fuko.04108270"
+    },
+    {
+      "id": "chapter35.fuko.04108270",
+      "text": "留下了许多回忆。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 363,
+        "text_id": 4108270
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108280"
+      ],
+      "next": "chapter35.fuko.04108280"
+    },
+    {
+      "id": "chapter35.fuko.04108280",
+      "text": "「然后…我…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 365,
+        "text_id": 4108280
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108290"
+      ],
+      "next": "chapter35.fuko.04108290"
+    },
+    {
+      "id": "chapter35.fuko.04108290",
+      "text": "「喜欢上了…那家伙…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 366,
+        "text_id": 4108290
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108300"
+      ],
+      "next": "chapter35.fuko.04108300"
+    },
+    {
+      "id": "chapter35.fuko.04108300",
+      "text": "「是吗…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151800800",
+      "source": {
+        "scene": "seen1518",
+        "line": 368,
+        "text_id": 4108300
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108310"
+      ],
+      "next": "chapter35.fuko.04108310"
+    },
+    {
+      "id": "chapter35.fuko.04108310",
+      "text": "「冈崎同学，你真的…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151800820",
+      "source": {
+        "scene": "seen1518",
+        "line": 373,
+        "text_id": 4108310
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108320"
+      ],
+      "next": "chapter35.fuko.04108320"
+    },
+    {
+      "id": "chapter35.fuko.04108320",
+      "text": "「一直和那孩子在一起呢。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151800840",
+      "source": {
+        "scene": "seen1518",
+        "line": 375,
+        "text_id": 4108320
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108330"
+      ],
+      "next": "chapter35.fuko.04108330"
+    },
+    {
+      "id": "chapter35.fuko.04108330",
+      "text": "「是的…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 376,
+        "text_id": 4108330
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108340"
+      ],
+      "next": "chapter35.fuko.04108340"
+    },
+    {
+      "id": "chapter35.fuko.04108340",
+      "text": "「非常感谢你。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151800860",
+      "source": {
+        "scene": "seen1518",
+        "line": 381,
+        "text_id": 4108340
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108350"
+      ],
+      "next": "chapter35.fuko.04108350"
+    },
+    {
+      "id": "chapter35.fuko.04108350",
+      "text": "「不…想要道谢的其实是我们…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 382,
+        "text_id": 4108350
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108360"
+      ],
+      "next": "chapter35.fuko.04108360"
+    },
+    {
+      "id": "chapter35.fuko.04108360",
+      "text": "「我们和那家伙在一起，也过得很开心…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 383,
+        "text_id": 4108360
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108370"
+      ],
+      "next": "chapter35.fuko.04108370"
+    },
+    {
+      "id": "chapter35.fuko.04108370",
+      "text": "「有的只是开心…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 384,
+        "text_id": 4108370
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108380"
+      ],
+      "next": "chapter35.fuko.04108380"
+    },
+    {
+      "id": "chapter35.fuko.04108380",
+      "text": "「聚集到这里的人们也都一样…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 385,
+        "text_id": 4108380
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108390"
+      ],
+      "next": "chapter35.fuko.04108390"
+    },
+    {
+      "id": "chapter35.fuko.04108390",
+      "text": "「大家都喜欢那家伙…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 386,
+        "text_id": 4108390
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108400"
+      ],
+      "next": "chapter35.fuko.04108400"
+    },
+    {
+      "id": "chapter35.fuko.04108400",
+      "text": "「是吗。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151800880",
+      "source": {
+        "scene": "seen1518",
+        "line": 388,
+        "text_id": 4108400
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108420",
+        "chapter35.fuko.04108440"
+      ],
+      "next": "chapter35.fuko.04108420"
+    },
+    {
+      "id": "chapter35.fuko.04108420",
+      "text": "芳野祐介在一边等着。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 390,
+        "text_id": 4108420
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108450"
+      ],
+      "next": "chapter35.fuko.04108450"
+    },
+    {
+      "id": "chapter35.fuko.04108440",
+      "text": "她男朋友在一边等着。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 393,
+        "text_id": 4108440
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108450"
+      ],
+      "next": "chapter35.fuko.04108450"
+    },
+    {
+      "id": "chapter35.fuko.04108450",
+      "text": "「所以，公子老师…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 396,
+        "text_id": 4108450
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108460"
+      ],
+      "next": "chapter35.fuko.04108460"
+    },
+    {
+      "id": "chapter35.fuko.04108460",
+      "text": "「连同她的那一份心意一起…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 397,
+        "text_id": 4108460
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108470"
+      ],
+      "next": "chapter35.fuko.04108470"
+    },
+    {
+      "id": "chapter35.fuko.04108470",
+      "text": "「请你一定要变得幸福。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 398,
+        "text_id": 4108470
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108480"
+      ],
+      "next": "chapter35.fuko.04108480"
+    },
+    {
+      "id": "chapter35.fuko.04108480",
+      "text": "「好的。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151800900",
+      "source": {
+        "scene": "seen1518",
+        "line": 403,
+        "text_id": 4108480
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108490"
+      ],
+      "next": "chapter35.fuko.04108490"
+    },
+    {
+      "id": "chapter35.fuko.04108490",
+      "text": "公子老师在坚定地回答后，便走开了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 407,
+        "text_id": 4108490
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108500"
+      ],
+      "next": "chapter35.fuko.04108500"
+    },
+    {
+      "id": "chapter35.fuko.04108500",
+      "text": "我目送他们离开…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 408,
+        "text_id": 4108500
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108510"
+      ],
+      "next": "chapter35.fuko.04108510"
+    },
+    {
+      "id": "chapter35.fuko.04108510",
+      "text": "在我的手中…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 409,
+        "text_id": 4108510
+      },
+      "text_size": 27,
+      "background": "FGFU07B",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108520"
+      ],
+      "next": "chapter35.fuko.04108520"
+    },
+    {
+      "id": "chapter35.fuko.04108520",
+      "text": "…是一个木制的星星。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 415,
+        "text_id": 4108520
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108530"
+      ],
+      "next": "chapter35.fuko.04108530"
+    },
+    {
+      "id": "chapter35.fuko.04108530",
+      "text": "「咦…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 416,
+        "text_id": 4108530
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108540"
+      ],
+      "next": "chapter35.fuko.04108540"
+    },
+    {
+      "id": "chapter35.fuko.04108540",
+      "text": "我抬起头来。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 417,
+        "text_id": 4108540
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM25B",
+      "alternatives": [
+        "chapter35.fuko.04108550"
+      ],
+      "next": "chapter35.fuko.04108550"
+    },
+    {
+      "id": "chapter35.fuko.04108550",
+      "text": "发现公子老师手里也有一个。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 426,
+        "text_id": 4108550
+      },
+      "text_size": 27,
+      "background": "FGFU08A",
+      "portraits": [],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108560"
+      ],
+      "next": "chapter35.fuko.04108560"
+    },
+    {
+      "id": "chapter35.fuko.04108560",
+      "text": "我好像看见她了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 431,
+        "text_id": 4108560
+      },
+      "text_size": 27,
+      "background": "FGFU08A",
+      "portraits": [],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108570"
+      ],
+      "next": "chapter35.fuko.04108570"
+    },
+    {
+      "id": "chapter35.fuko.04108570",
+      "text": "大家是不是也能看见呢…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 432,
+        "text_id": 4108570
+      },
+      "text_size": 27,
+      "background": "FGFU08A",
+      "portraits": [],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108580"
+      ],
+      "next": "chapter35.fuko.04108580"
+    },
+    {
+      "id": "chapter35.fuko.04108580",
+      "text": "她的身影…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 433,
+        "text_id": 4108580
+      },
+      "text_size": 27,
+      "background": "FGFU08A",
+      "portraits": [],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108590"
+      ],
+      "next": "chapter35.fuko.04108590"
+    },
+    {
+      "id": "chapter35.fuko.04108590",
+      "text": "那位和我在一起的女孩的身影。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 434,
+        "text_id": 4108590
+      },
+      "text_size": 27,
+      "background": "FGFU08A",
+      "portraits": [],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108600"
+      ],
+      "next": "chapter35.fuko.04108600"
+    },
+    {
+      "id": "chapter35.fuko.04108600",
+      "text": "大家应该都能看见。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 436,
+        "text_id": 4108600
+      },
+      "text_size": 27,
+      "background": "FGFU08A",
+      "portraits": [],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108610"
+      ],
+      "next": "chapter35.fuko.04108610"
+    },
+    {
+      "id": "chapter35.fuko.04108610",
+      "text": "因为，那是…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 437,
+        "text_id": 4108610
+      },
+      "text_size": 27,
+      "background": "FGFU08A",
+      "portraits": [],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108620"
+      ],
+      "next": "chapter35.fuko.04108620"
+    },
+    {
+      "id": "chapter35.fuko.04108620",
+      "text": "她收集起来的…思念的结晶。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 438,
+        "text_id": 4108620
+      },
+      "text_size": 27,
+      "background": "FGFU08A",
+      "portraits": [],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108630"
+      ],
+      "next": "chapter35.fuko.04108630"
+    },
+    {
+      "id": "chapter35.fuko.04108630",
+      "text": "她的身影…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 440,
+        "text_id": 4108630
+      },
+      "text_size": 27,
+      "background": "FGFU08A",
+      "portraits": [],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108640"
+      ],
+      "next": "chapter35.fuko.04108640"
+    },
+    {
+      "id": "chapter35.fuko.04108640",
+      "text": "正逐渐消失…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 441,
+        "text_id": 4108640
+      },
+      "text_size": 27,
+      "background": "FGFU08A",
+      "portraits": [],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108650"
+      ],
+      "next": "chapter35.fuko.04108650"
+    },
+    {
+      "id": "chapter35.fuko.04108650",
+      "text": "仿佛置身梦境一般…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 442,
+        "text_id": 4108650
+      },
+      "text_size": 27,
+      "background": "FGFU08A",
+      "portraits": [],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108660"
+      ],
+      "next": "chapter35.fuko.04108660"
+    },
+    {
+      "id": "chapter35.fuko.04108660",
+      "text": "恭喜你，姐姐。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": "151804000",
+      "source": {
+        "scene": "seen1518",
+        "line": 445,
+        "text_id": 4108660
+      },
+      "text_size": 21.75,
+      "background": "FGFU08A",
+      "portraits": [],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108670"
+      ],
+      "next": "chapter35.fuko.04108670"
+    },
+    {
+      "id": "chapter35.fuko.04108670",
+      "text": "请你永远，永远地幸福下去。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": "151804020",
+      "source": {
+        "scene": "seen1518",
+        "line": 447,
+        "text_id": 4108670
+      },
+      "text_size": 21.75,
+      "background": "FGFU08A",
+      "portraits": [],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108680"
+      ],
+      "next": "chapter35.fuko.04108680"
+    },
+    {
+      "id": "chapter35.fuko.04108680",
+      "text": "留下她的思念…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 449,
+        "text_id": 4108680
+      },
+      "text_size": 27,
+      "background": "FGFU08A",
+      "portraits": [],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108690"
+      ],
+      "next": "chapter35.fuko.04108690"
+    },
+    {
+      "id": "chapter35.fuko.04108690",
+      "text": "永远，永远地幸福下去。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": "151804040",
+      "source": {
+        "scene": "seen1518",
+        "line": 452,
+        "text_id": 4108690
+      },
+      "text_size": 21.75,
+      "background": "FGFU08A",
+      "portraits": [],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108700"
+      ],
+      "next": "chapter35.fuko.04108700"
+    },
+    {
+      "id": "chapter35.fuko.04108700",
+      "text": "为了说出这句话而一路走来的那些日子已成过去…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 454,
+        "text_id": 4108700
+      },
+      "text_size": 27,
+      "background": "FGFU08A",
+      "portraits": [],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108710"
+      ],
+      "next": "chapter35.fuko.04108710"
+    },
+    {
+      "id": "chapter35.fuko.04108710",
+      "text": "这段漫长的时光已成过去…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 455,
+        "text_id": 4108710
+      },
+      "text_size": 27,
+      "background": "FGFU08A",
+      "portraits": [],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108720"
+      ],
+      "next": "chapter35.fuko.04108720"
+    },
+    {
+      "id": "chapter35.fuko.04108720",
+      "text": "「小…风…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151800920",
+      "source": {
+        "scene": "seen1518",
+        "line": 459,
+        "text_id": 4108720
+      },
+      "text_size": 27,
+      "background": "FGFU08A",
+      "portraits": [],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108730"
+      ],
+      "next": "chapter35.fuko.04108730"
+    },
+    {
+      "id": "chapter35.fuko.04108730",
+      "text": "几多辛酸…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 461,
+        "text_id": 4108730
+      },
+      "text_size": 27,
+      "background": "FGFU08A",
+      "portraits": [],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108740"
+      ],
+      "next": "chapter35.fuko.04108740"
+    },
+    {
+      "id": "chapter35.fuko.04108740",
+      "text": "而又几多欢乐的日子已成过去。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 462,
+        "text_id": 4108740
+      },
+      "text_size": 27,
+      "background": "FGFU08A",
+      "portraits": [],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108750"
+      ],
+      "next": "chapter35.fuko.04108750"
+    },
+    {
+      "id": "chapter35.fuko.04108750",
+      "text": "「冈崎同学…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151800940",
+      "source": {
+        "scene": "seen1518",
+        "line": 505,
+        "text_id": 4108750
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO14"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108760"
+      ],
+      "next": "chapter35.fuko.04108760"
+    },
+    {
+      "id": "chapter35.fuko.04108760",
+      "text": "「小风…好像就在我身边。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151800960",
+      "source": {
+        "scene": "seen1518",
+        "line": 507,
+        "text_id": 4108760
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO14"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108770"
+      ],
+      "next": "chapter35.fuko.04108770"
+    },
+    {
+      "id": "chapter35.fuko.04108770",
+      "text": "「因为…这是…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151800980",
+      "source": {
+        "scene": "seen1518",
+        "line": 512,
+        "text_id": 4108770
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO13"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108780"
+      ],
+      "next": "chapter35.fuko.04108780"
+    },
+    {
+      "id": "chapter35.fuko.04108780",
+      "text": "「那孩子…亲手制作的…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801000",
+      "source": {
+        "scene": "seen1518",
+        "line": 514,
+        "text_id": 4108780
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO13"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108790"
+      ],
+      "next": "chapter35.fuko.04108790"
+    },
+    {
+      "id": "chapter35.fuko.04108790",
+      "text": "「是那孩子最喜欢的…海星。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801020",
+      "source": {
+        "scene": "seen1518",
+        "line": 516,
+        "text_id": 4108790
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO13"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108800"
+      ],
+      "next": "chapter35.fuko.04108800"
+    },
+    {
+      "id": "chapter35.fuko.04108800",
+      "text": "「是的…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 517,
+        "text_id": 4108800
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO13"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108810"
+      ],
+      "next": "chapter35.fuko.04108810"
+    },
+    {
+      "id": "chapter35.fuko.04108810",
+      "text": "「她说，姐姐，恭喜你…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801040",
+      "source": {
+        "scene": "seen1518",
+        "line": 522,
+        "text_id": 4108810
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO14"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108820"
+      ],
+      "next": "chapter35.fuko.04108820"
+    },
+    {
+      "id": "chapter35.fuko.04108820",
+      "text": "「要我永远幸福下去…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801060",
+      "source": {
+        "scene": "seen1518",
+        "line": 524,
+        "text_id": 4108820
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO14"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108830"
+      ],
+      "next": "chapter35.fuko.04108830"
+    },
+    {
+      "id": "chapter35.fuko.04108830",
+      "text": "「小风对我这么说…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801080",
+      "source": {
+        "scene": "seen1518",
+        "line": 526,
+        "text_id": 4108830
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO14"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108840"
+      ],
+      "next": "chapter35.fuko.04108840"
+    },
+    {
+      "id": "chapter35.fuko.04108840",
+      "text": "「我也听见了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 527,
+        "text_id": 4108840
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO14"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108850"
+      ],
+      "next": "chapter35.fuko.04108850"
+    },
+    {
+      "id": "chapter35.fuko.04108850",
+      "text": "「多半，她是在梦里…为我送上了祝福。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801100",
+      "source": {
+        "scene": "seen1518",
+        "line": 531,
+        "text_id": 4108850
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO14"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108860"
+      ],
+      "next": "chapter35.fuko.04108860"
+    },
+    {
+      "id": "chapter35.fuko.04108860",
+      "text": "「这份祝福一定传达到了。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801120",
+      "source": {
+        "scene": "seen1518",
+        "line": 533,
+        "text_id": 4108860
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO14"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108870"
+      ],
+      "next": "chapter35.fuko.04108870"
+    },
+    {
+      "id": "chapter35.fuko.04108870",
+      "text": "「所以我也要赶到那孩子身边。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801140",
+      "source": {
+        "scene": "seen1518",
+        "line": 538,
+        "text_id": 4108870
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO13"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108880"
+      ],
+      "next": "chapter35.fuko.04108880"
+    },
+    {
+      "id": "chapter35.fuko.04108880",
+      "text": "「去对她说声谢谢。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801160",
+      "source": {
+        "scene": "seen1518",
+        "line": 540,
+        "text_id": 4108880
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO13"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108890"
+      ],
+      "next": "chapter35.fuko.04108890"
+    },
+    {
+      "id": "chapter35.fuko.04108890",
+      "text": "「然后，我会永远…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801180",
+      "source": {
+        "scene": "seen1518",
+        "line": 542,
+        "text_id": 4108890
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO13"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108900"
+      ],
+      "next": "chapter35.fuko.04108900"
+    },
+    {
+      "id": "chapter35.fuko.04108900",
+      "text": "「和祐君两个人一起…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801200",
+      "source": {
+        "scene": "seen1518",
+        "line": 544,
+        "text_id": 4108900
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO13"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108910"
+      ],
+      "next": "chapter35.fuko.04108910"
+    },
+    {
+      "id": "chapter35.fuko.04108910",
+      "text": "「陪伴在那孩子身边…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801220",
+      "source": {
+        "scene": "seen1518",
+        "line": 546,
+        "text_id": 4108910
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO13"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108920"
+      ],
+      "next": "chapter35.fuko.04108920"
+    },
+    {
+      "id": "chapter35.fuko.04108920",
+      "text": "「我觉得，只要我们能够永远幸福下去…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801240",
+      "source": {
+        "scene": "seen1518",
+        "line": 551,
+        "text_id": 4108920
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO21"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108930"
+      ],
+      "next": "chapter35.fuko.04108930"
+    },
+    {
+      "id": "chapter35.fuko.04108930",
+      "text": "「那孩子一定也会觉得幸福…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801260",
+      "source": {
+        "scene": "seen1518",
+        "line": 553,
+        "text_id": 4108930
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO21"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108940"
+      ],
+      "next": "chapter35.fuko.04108940"
+    },
+    {
+      "id": "chapter35.fuko.04108940",
+      "text": "「是的…一定是这样。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 554,
+        "text_id": 4108940
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO21"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108950"
+      ],
+      "next": "chapter35.fuko.04108950"
+    },
+    {
+      "id": "chapter35.fuko.04108950",
+      "text": "「所以我会让那孩子幸福的。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801280",
+      "source": {
+        "scene": "seen1518",
+        "line": 559,
+        "text_id": 4108950
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO10"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108960"
+      ],
+      "next": "chapter35.fuko.04108960"
+    },
+    {
+      "id": "chapter35.fuko.04108960",
+      "text": "「无论发生什么…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801300",
+      "source": {
+        "scene": "seen1518",
+        "line": 561,
+        "text_id": 4108960
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO10"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108970"
+      ],
+      "next": "chapter35.fuko.04108970"
+    },
+    {
+      "id": "chapter35.fuko.04108970",
+      "text": "「嗯…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 562,
+        "text_id": 4108970
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO10"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108980"
+      ],
+      "next": "chapter35.fuko.04108980"
+    },
+    {
+      "id": "chapter35.fuko.04108980",
+      "text": "公子老师…一直望着远方。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 563,
+        "text_id": 4108980
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO10"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04108990"
+      ],
+      "next": "chapter35.fuko.04108990"
+    },
+    {
+      "id": "chapter35.fuko.04108990",
+      "text": "不是过去，而是未来。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 564,
+        "text_id": 4108990
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO10"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109000"
+      ],
+      "next": "chapter35.fuko.04109000"
+    },
+    {
+      "id": "chapter35.fuko.04109000",
+      "text": "「这座小镇…是个非常棒的小镇。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801320",
+      "source": {
+        "scene": "seen1518",
+        "line": 567,
+        "text_id": 4109000
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO10"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109010"
+      ],
+      "next": "chapter35.fuko.04109010"
+    },
+    {
+      "id": "chapter35.fuko.04109010",
+      "text": "「有朝一日，我们还会…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801340",
+      "source": {
+        "scene": "seen1518",
+        "line": 569,
+        "text_id": 4109010
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO10"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109020"
+      ],
+      "next": "chapter35.fuko.04109020"
+    },
+    {
+      "id": "chapter35.fuko.04109020",
+      "text": "「三个人一起回来的。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801360",
+      "source": {
+        "scene": "seen1518",
+        "line": 571,
+        "text_id": 4109020
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO10"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109030"
+      ],
+      "next": "chapter35.fuko.04109030"
+    },
+    {
+      "id": "chapter35.fuko.04109030",
+      "text": "「嗯…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 572,
+        "text_id": 4109030
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO10"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109040"
+      ],
+      "next": "chapter35.fuko.04109040"
+    },
+    {
+      "id": "chapter35.fuko.04109040",
+      "text": "「我会等着你们的。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 573,
+        "text_id": 4109040
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO10"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109050"
+      ],
+      "next": "chapter35.fuko.04109050"
+    },
+    {
+      "id": "chapter35.fuko.04109050",
+      "text": "「等着你们回来。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 574,
+        "text_id": 4109050
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO10"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109060"
+      ],
+      "next": "chapter35.fuko.04109060"
+    },
+    {
+      "id": "chapter35.fuko.04109060",
+      "text": "「还有…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 575,
+        "text_id": 4109060
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO10"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109070"
+      ],
+      "next": "chapter35.fuko.04109070"
+    },
+    {
+      "id": "chapter35.fuko.04109070",
+      "text": "「等着和公子老师的妹妹一起玩。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 576,
+        "text_id": 4109070
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO10"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109080"
+      ],
+      "next": "chapter35.fuko.04109080"
+    },
+    {
+      "id": "chapter35.fuko.04109080",
+      "text": "「和小风玩吗。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801380",
+      "source": {
+        "scene": "seen1518",
+        "line": 581,
+        "text_id": 4109080
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO19"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109090"
+      ],
+      "next": "chapter35.fuko.04109090"
+    },
+    {
+      "id": "chapter35.fuko.04109090",
+      "text": "「是的，就是她。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 582,
+        "text_id": 4109090
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO19"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109100"
+      ],
+      "next": "chapter35.fuko.04109100"
+    },
+    {
+      "id": "chapter35.fuko.04109100",
+      "text": "「肯定会很开心的。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 583,
+        "text_id": 4109100
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO19"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109110"
+      ],
+      "next": "chapter35.fuko.04109110"
+    },
+    {
+      "id": "chapter35.fuko.04109110",
+      "text": "「肯定会开心得不得了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 584,
+        "text_id": 4109110
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO19"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109120"
+      ],
+      "next": "chapter35.fuko.04109120"
+    },
+    {
+      "id": "chapter35.fuko.04109120",
+      "text": "「那么，那孩子就太幸福了…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801400",
+      "source": {
+        "scene": "seen1518",
+        "line": 589,
+        "text_id": 4109120
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO14"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109130"
+      ],
+      "next": "chapter35.fuko.04109130"
+    },
+    {
+      "id": "chapter35.fuko.04109130",
+      "text": "「明明只在这里上过一天学…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801420",
+      "source": {
+        "scene": "seen1518",
+        "line": 591,
+        "text_id": 4109130
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO14"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109140"
+      ],
+      "next": "chapter35.fuko.04109140"
+    },
+    {
+      "id": "chapter35.fuko.04109140",
+      "text": "「学校里却有朋友在等着她。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801440",
+      "source": {
+        "scene": "seen1518",
+        "line": 593,
+        "text_id": 4109140
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO14"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109150"
+      ],
+      "next": "chapter35.fuko.04109150"
+    },
+    {
+      "id": "chapter35.fuko.04109150",
+      "text": "「＄渚也是。还有，春原也是。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 594,
+        "text_id": 4109150
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO14"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109160"
+      ],
+      "next": "chapter35.fuko.04109160"
+    },
+    {
+      "id": "chapter35.fuko.04109160",
+      "text": "「大家都会等她。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 595,
+        "text_id": 4109160
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO14"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109170"
+      ],
+      "next": "chapter35.fuko.04109170"
+    },
+    {
+      "id": "chapter35.fuko.04109170",
+      "text": "「那么那孩子醒来也不会觉得寂寞了。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801460",
+      "source": {
+        "scene": "seen1518",
+        "line": 600,
+        "text_id": 4109170
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO10"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109180"
+      ],
+      "next": "chapter35.fuko.04109180"
+    },
+    {
+      "id": "chapter35.fuko.04109180",
+      "text": "「是的…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 601,
+        "text_id": 4109180
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO10"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109190"
+      ],
+      "next": "chapter35.fuko.04109190"
+    },
+    {
+      "id": "chapter35.fuko.04109190",
+      "text": "「我一直很担心。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801480",
+      "source": {
+        "scene": "seen1518",
+        "line": 606,
+        "text_id": 4109190
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO13"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109200"
+      ],
+      "next": "chapter35.fuko.04109200"
+    },
+    {
+      "id": "chapter35.fuko.04109200",
+      "text": "「开学典礼那一天…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801500",
+      "source": {
+        "scene": "seen1518",
+        "line": 611,
+        "text_id": 4109200
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO14"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109210"
+      ],
+      "next": "chapter35.fuko.04109210"
+    },
+    {
+      "id": "chapter35.fuko.04109210",
+      "text": "「说要交许多朋友…鼓起勇气走出门的那孩子…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801520",
+      "source": {
+        "scene": "seen1518",
+        "line": 613,
+        "text_id": 4109210
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO14"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109220"
+      ],
+      "next": "chapter35.fuko.04109220"
+    },
+    {
+      "id": "chapter35.fuko.04109220",
+      "text": "「一直以来都不太会和人打交道的那孩子…」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801540",
+      "source": {
+        "scene": "seen1518",
+        "line": 615,
+        "text_id": 4109220
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO14"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109230"
+      ],
+      "next": "chapter35.fuko.04109230"
+    },
+    {
+      "id": "chapter35.fuko.04109230",
+      "text": "「已经没问题了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 616,
+        "text_id": 4109230
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO14"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109240"
+      ],
+      "next": "chapter35.fuko.04109240"
+    },
+    {
+      "id": "chapter35.fuko.04109240",
+      "text": "「是吗。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801560",
+      "source": {
+        "scene": "seen1518",
+        "line": 621,
+        "text_id": 4109240
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO10"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109250"
+      ],
+      "next": "chapter35.fuko.04109250"
+    },
+    {
+      "id": "chapter35.fuko.04109250",
+      "text": "「那就此别过吧，冈崎同学。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801580",
+      "source": {
+        "scene": "seen1518",
+        "line": 624,
+        "text_id": 4109250
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO10"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109260"
+      ],
+      "next": "chapter35.fuko.04109260"
+    },
+    {
+      "id": "chapter35.fuko.04109260",
+      "text": "「好的。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 625,
+        "text_id": 4109260
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO10"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109270"
+      ],
+      "next": "chapter35.fuko.04109270"
+    },
+    {
+      "id": "chapter35.fuko.04109270",
+      "text": "「再会了。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801600",
+      "source": {
+        "scene": "seen1518",
+        "line": 627,
+        "text_id": 4109270
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO10"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109280"
+      ],
+      "next": "chapter35.fuko.04109280"
+    },
+    {
+      "id": "chapter35.fuko.04109280",
+      "text": "「嗯…后会有期。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 628,
+        "text_id": 4109280
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO10"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109290"
+      ],
+      "next": "chapter35.fuko.04109290"
+    },
+    {
+      "id": "chapter35.fuko.04109290",
+      "text": "「好的。」",
+      "speaker": "公子",
+      "scene": "chapter",
+      "voice": "151801620",
+      "source": {
+        "scene": "seen1518",
+        "line": 635,
+        "text_id": 4109290
+      },
+      "text_size": 27,
+      "background": "BG042Y",
+      "portraits": [
+        "CGKO11"
+      ],
+      "music_resource": "BGM32A",
+      "alternatives": [
+        "chapter35.fuko.04109310"
+      ],
+      "next": "chapter35.fuko.04109310"
+    },
+    {
+      "id": "chapter35.fuko.04109310",
+      "text": "课间休息。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 669,
+        "text_id": 4109310
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109320"
+      ],
+      "next": "chapter35.fuko.04109320"
+    },
+    {
+      "id": "chapter35.fuko.04109320",
+      "text": "我一如既往地趴在桌上。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 670,
+        "text_id": 4109320
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109330"
+      ],
+      "next": "chapter35.fuko.04109330"
+    },
+    {
+      "id": "chapter35.fuko.04109330",
+      "text": "「是我们学校的学生？」",
+      "speaker": "男子Ａ",
+      "scene": "chapter",
+      "voice": "151801640",
+      "source": {
+        "scene": "seen1518",
+        "line": 672,
+        "text_id": 4109330
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109340"
+      ],
+      "next": "chapter35.fuko.04109340"
+    },
+    {
+      "id": "chapter35.fuko.04109340",
+      "text": "前排有两个人开始聊了起来。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 673,
+        "text_id": 4109340
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109350"
+      ],
+      "next": "chapter35.fuko.04109350"
+    },
+    {
+      "id": "chapter35.fuko.04109350",
+      "text": "「是的。」",
+      "speaker": "男子Ｂ",
+      "scene": "chapter",
+      "voice": "151801660",
+      "source": {
+        "scene": "seen1518",
+        "line": 675,
+        "text_id": 4109350
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109360"
+      ],
+      "next": "chapter35.fuko.04109360"
+    },
+    {
+      "id": "chapter35.fuko.04109360",
+      "text": "「二年前遭遇了事故，然后就一直就昏迷不醒。」",
+      "speaker": "男子Ｂ",
+      "scene": "chapter",
+      "voice": "151801680",
+      "source": {
+        "scene": "seen1518",
+        "line": 679,
+        "text_id": 4109360
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109370"
+      ],
+      "next": "chapter35.fuko.04109370"
+    },
+    {
+      "id": "chapter35.fuko.04109370",
+      "text": "「啊，这事我也知道。」",
+      "speaker": "男子Ｃ",
+      "scene": "chapter",
+      "voice": "151801700",
+      "source": {
+        "scene": "seen1518",
+        "line": 681,
+        "text_id": 4109370
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109380"
+      ],
+      "next": "chapter35.fuko.04109380"
+    },
+    {
+      "id": "chapter35.fuko.04109380",
+      "text": "另外的学生也加入了话题。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 682,
+        "text_id": 4109380
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109390"
+      ],
+      "next": "chapter35.fuko.04109390"
+    },
+    {
+      "id": "chapter35.fuko.04109390",
+      "text": "「有人说，她是之前在我们学校上班的老师的妹妹。」",
+      "speaker": "男子Ｃ",
+      "scene": "chapter",
+      "voice": "151801720",
+      "source": {
+        "scene": "seen1518",
+        "line": 684,
+        "text_id": 4109390
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109400"
+      ],
+      "next": "chapter35.fuko.04109400"
+    },
+    {
+      "id": "chapter35.fuko.04109400",
+      "text": "「老师姓什么？」",
+      "speaker": "男子Ａ",
+      "scene": "chapter",
+      "voice": "151801740",
+      "source": {
+        "scene": "seen1518",
+        "line": 686,
+        "text_id": 4109400
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109410"
+      ],
+      "next": "chapter35.fuko.04109410"
+    },
+    {
+      "id": "chapter35.fuko.04109410",
+      "text": "「伊吹。」",
+      "speaker": "男子Ｃ",
+      "scene": "chapter",
+      "voice": "151801760",
+      "source": {
+        "scene": "seen1518",
+        "line": 688,
+        "text_id": 4109410
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109420"
+      ],
+      "next": "chapter35.fuko.04109420"
+    },
+    {
+      "id": "chapter35.fuko.04109420",
+      "text": "「好像是教美术的老师。」",
+      "speaker": "男子Ｃ",
+      "scene": "chapter",
+      "voice": "151801780",
+      "source": {
+        "scene": "seen1518",
+        "line": 690,
+        "text_id": 4109420
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109430"
+      ],
+      "next": "chapter35.fuko.04109430"
+    },
+    {
+      "id": "chapter35.fuko.04109430",
+      "text": "「是位女老师？」",
+      "speaker": "男子Ａ",
+      "scene": "chapter",
+      "voice": "151801800",
+      "source": {
+        "scene": "seen1518",
+        "line": 692,
+        "text_id": 4109430
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109440"
+      ],
+      "next": "chapter35.fuko.04109440"
+    },
+    {
+      "id": "chapter35.fuko.04109440",
+      "text": "「是的。不过好像３年前就离职了，所以也没人认识她。」",
+      "speaker": "男子Ｃ",
+      "scene": "chapter",
+      "voice": "151801820",
+      "source": {
+        "scene": "seen1518",
+        "line": 694,
+        "text_id": 4109440
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109450"
+      ],
+      "next": "chapter35.fuko.04109450"
+    },
+    {
+      "id": "chapter35.fuko.04109450",
+      "text": "「然后呢…？」",
+      "speaker": "男子Ａ",
+      "scene": "chapter",
+      "voice": "151801840",
+      "source": {
+        "scene": "seen1518",
+        "line": 696,
+        "text_id": 4109450
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109460"
+      ],
+      "next": "chapter35.fuko.04109460"
+    },
+    {
+      "id": "chapter35.fuko.04109460",
+      "text": "「然后什么？」",
+      "speaker": "男子Ｃ",
+      "scene": "chapter",
+      "voice": "151801860",
+      "source": {
+        "scene": "seen1518",
+        "line": 698,
+        "text_id": 4109460
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109470"
+      ],
+      "next": "chapter35.fuko.04109470"
+    },
+    {
+      "id": "chapter35.fuko.04109470",
+      "text": "「是不是美女。」",
+      "speaker": "男子Ａ",
+      "scene": "chapter",
+      "voice": "151801880",
+      "source": {
+        "scene": "seen1518",
+        "line": 700,
+        "text_id": 4109470
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109480"
+      ],
+      "next": "chapter35.fuko.04109480"
+    },
+    {
+      "id": "chapter35.fuko.04109480",
+      "text": "「我刚说没人认识她了吧？」",
+      "speaker": "男子Ｃ",
+      "scene": "chapter",
+      "voice": "151801900",
+      "source": {
+        "scene": "seen1518",
+        "line": 702,
+        "text_id": 4109480
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109490"
+      ],
+      "next": "chapter35.fuko.04109490"
+    },
+    {
+      "id": "chapter35.fuko.04109490",
+      "text": "「不过传说的确是位美女。」",
+      "speaker": "男子Ｃ",
+      "scene": "chapter",
+      "voice": "151801920",
+      "source": {
+        "scene": "seen1518",
+        "line": 704,
+        "text_id": 4109490
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109500"
+      ],
+      "next": "chapter35.fuko.04109500"
+    },
+    {
+      "id": "chapter35.fuko.04109500",
+      "text": "「原来如此…这样的话她那位妹妹应该也是美女吧。」",
+      "speaker": "男子Ａ",
+      "scene": "chapter",
+      "voice": "151801940",
+      "source": {
+        "scene": "seen1518",
+        "line": 706,
+        "text_id": 4109500
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109510"
+      ],
+      "next": "chapter35.fuko.04109510"
+    },
+    {
+      "id": "chapter35.fuko.04109510",
+      "text": "「就像是森林里的睡美人那样。」",
+      "speaker": "男子Ａ",
+      "scene": "chapter",
+      "voice": "151801960",
+      "source": {
+        "scene": "seen1518",
+        "line": 708,
+        "text_id": 4109510
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109520"
+      ],
+      "next": "chapter35.fuko.04109520"
+    },
+    {
+      "id": "chapter35.fuko.04109520",
+      "text": "「不过真要说的话，与其说漂亮，不如说很可爱。」",
+      "speaker": "男子Ｂ",
+      "scene": "chapter",
+      "voice": "151801980",
+      "source": {
+        "scene": "seen1518",
+        "line": 710,
+        "text_id": 4109520
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109530"
+      ],
+      "next": "chapter35.fuko.04109530"
+    },
+    {
+      "id": "chapter35.fuko.04109530",
+      "text": "「这是听谁说的。」",
+      "speaker": "男子Ａ",
+      "scene": "chapter",
+      "voice": "151802000",
+      "source": {
+        "scene": "seen1518",
+        "line": 712,
+        "text_id": 4109530
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109540"
+      ],
+      "next": "chapter35.fuko.04109540"
+    },
+    {
+      "id": "chapter35.fuko.04109540",
+      "text": "「传闻说的。」",
+      "speaker": "男子Ｂ",
+      "scene": "chapter",
+      "voice": "151802020",
+      "source": {
+        "scene": "seen1518",
+        "line": 714,
+        "text_id": 4109540
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109550"
+      ],
+      "next": "chapter35.fuko.04109550"
+    },
+    {
+      "id": "chapter35.fuko.04109550",
+      "text": "「又没亲眼见过，谁会相信啊。」",
+      "speaker": "男子Ａ",
+      "scene": "chapter",
+      "voice": "151802040",
+      "source": {
+        "scene": "seen1518",
+        "line": 716,
+        "text_id": 4109550
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109560"
+      ],
+      "next": "chapter35.fuko.04109560"
+    },
+    {
+      "id": "chapter35.fuko.04109560",
+      "text": "时隔几天，他们又聊起了同一个话题。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 724,
+        "text_id": 4109560
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109570"
+      ],
+      "next": "chapter35.fuko.04109570"
+    },
+    {
+      "id": "chapter35.fuko.04109570",
+      "text": "「又多知道了一点。」",
+      "speaker": "男子Ｂ",
+      "scene": "chapter",
+      "voice": "151802060",
+      "source": {
+        "scene": "seen1518",
+        "line": 726,
+        "text_id": 4109570
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109580"
+      ],
+      "next": "chapter35.fuko.04109580"
+    },
+    {
+      "id": "chapter35.fuko.04109580",
+      "text": "「怎么。」",
+      "speaker": "男子Ａ",
+      "scene": "chapter",
+      "voice": "151802080",
+      "source": {
+        "scene": "seen1518",
+        "line": 728,
+        "text_id": 4109580
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109590"
+      ],
+      "next": "chapter35.fuko.04109590"
+    },
+    {
+      "id": "chapter35.fuko.04109590",
+      "text": "「或许是受姐姐影响，她非常喜欢雕刻。」",
+      "speaker": "男子Ｂ",
+      "scene": "chapter",
+      "voice": "151802100",
+      "source": {
+        "scene": "seen1518",
+        "line": 730,
+        "text_id": 4109590
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109600"
+      ],
+      "next": "chapter35.fuko.04109600"
+    },
+    {
+      "id": "chapter35.fuko.04109600",
+      "text": "「哦，这兴趣真是太适合恬静的美少女了。」",
+      "speaker": "男子Ａ",
+      "scene": "chapter",
+      "voice": "151802120",
+      "source": {
+        "scene": "seen1518",
+        "line": 732,
+        "text_id": 4109600
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109610"
+      ],
+      "next": "chapter35.fuko.04109610"
+    },
+    {
+      "id": "chapter35.fuko.04109610",
+      "text": "「谁和你说恬静了。」",
+      "speaker": "男子Ｂ",
+      "scene": "chapter",
+      "voice": "151802140",
+      "source": {
+        "scene": "seen1518",
+        "line": 734,
+        "text_id": 4109610
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109620"
+      ],
+      "next": "chapter35.fuko.04109620"
+    },
+    {
+      "id": "chapter35.fuko.04109620",
+      "text": "「我。」",
+      "speaker": "男子Ａ",
+      "scene": "chapter",
+      "voice": "151802160",
+      "source": {
+        "scene": "seen1518",
+        "line": 736,
+        "text_id": 4109620
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109630"
+      ],
+      "next": "chapter35.fuko.04109630"
+    },
+    {
+      "id": "chapter35.fuko.04109630",
+      "text": "「你傻啊。人根本一点都不恬静好吗。」",
+      "speaker": "男子Ｂ",
+      "scene": "chapter",
+      "voice": "151802180",
+      "source": {
+        "scene": "seen1518",
+        "line": 738,
+        "text_id": 4109630
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109640"
+      ],
+      "next": "chapter35.fuko.04109640"
+    },
+    {
+      "id": "chapter35.fuko.04109640",
+      "text": "「有谁见过她吗？」",
+      "speaker": "男子Ａ",
+      "scene": "chapter",
+      "voice": "151802200",
+      "source": {
+        "scene": "seen1518",
+        "line": 740,
+        "text_id": 4109640
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109650"
+      ],
+      "next": "chapter35.fuko.04109650"
+    },
+    {
+      "id": "chapter35.fuko.04109650",
+      "text": "「怎么可能见过？人现在还躺着呢。」",
+      "speaker": "男子Ｂ",
+      "scene": "chapter",
+      "voice": "151802220",
+      "source": {
+        "scene": "seen1518",
+        "line": 742,
+        "text_id": 4109650
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109660"
+      ],
+      "next": "chapter35.fuko.04109660"
+    },
+    {
+      "id": "chapter35.fuko.04109660",
+      "text": "「传闻啦，传闻。」",
+      "speaker": "男子Ｂ",
+      "scene": "chapter",
+      "voice": "151802240",
+      "source": {
+        "scene": "seen1518",
+        "line": 744,
+        "text_id": 4109660
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109670"
+      ],
+      "next": "chapter35.fuko.04109670"
+    },
+    {
+      "id": "chapter35.fuko.04109670",
+      "text": "「不太可信啊。喜欢雕刻这个传闻也是空穴来风吧。」",
+      "speaker": "男子Ａ",
+      "scene": "chapter",
+      "voice": "151802260",
+      "source": {
+        "scene": "seen1518",
+        "line": 746,
+        "text_id": 4109670
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109680"
+      ],
+      "next": "chapter35.fuko.04109680"
+    },
+    {
+      "id": "chapter35.fuko.04109680",
+      "text": "「传得有鼻子有眼睛。错不了。」",
+      "speaker": "男子Ｂ",
+      "scene": "chapter",
+      "voice": "151802280",
+      "source": {
+        "scene": "seen1518",
+        "line": 748,
+        "text_id": 4109680
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109690"
+      ],
+      "next": "chapter35.fuko.04109690"
+    },
+    {
+      "id": "chapter35.fuko.04109690",
+      "text": "「连证据都没啊…」",
+      "speaker": "男子Ａ",
+      "scene": "chapter",
+      "voice": "151802300",
+      "source": {
+        "scene": "seen1518",
+        "line": 750,
+        "text_id": 4109690
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109700"
+      ],
+      "next": "chapter35.fuko.04109700"
+    },
+    {
+      "id": "chapter35.fuko.04109700",
+      "text": "第二天。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 758,
+        "text_id": 4109700
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109710"
+      ],
+      "next": "chapter35.fuko.04109710"
+    },
+    {
+      "id": "chapter35.fuko.04109710",
+      "text": "「终于知道她叫什么了。」",
+      "speaker": "男子Ｂ",
+      "scene": "chapter",
+      "voice": "151802320",
+      "source": {
+        "scene": "seen1518",
+        "line": 760,
+        "text_id": 4109710
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109720"
+      ],
+      "next": "chapter35.fuko.04109720"
+    },
+    {
+      "id": "chapter35.fuko.04109720",
+      "text": "「叫什么。」",
+      "speaker": "男子Ａ",
+      "scene": "chapter",
+      "voice": "151802340",
+      "source": {
+        "scene": "seen1518",
+        "line": 762,
+        "text_id": 4109720
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109730"
+      ],
+      "next": "chapter35.fuko.04109730"
+    },
+    {
+      "id": "chapter35.fuko.04109730",
+      "text": "「叫风子。」",
+      "speaker": "男子Ｂ",
+      "scene": "chapter",
+      "voice": "151802360",
+      "source": {
+        "scene": "seen1518",
+        "line": 764,
+        "text_id": 4109730
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109740"
+      ],
+      "next": "chapter35.fuko.04109740"
+    },
+    {
+      "id": "chapter35.fuko.04109740",
+      "text": "「这样一来，你的恬静说就不攻自破了。」",
+      "speaker": "男子Ｂ",
+      "scene": "chapter",
+      "voice": "151802380",
+      "source": {
+        "scene": "seen1518",
+        "line": 766,
+        "text_id": 4109740
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109750"
+      ],
+      "next": "chapter35.fuko.04109750"
+    },
+    {
+      "id": "chapter35.fuko.04109750",
+      "text": "「怎么说？」",
+      "speaker": "男子Ａ",
+      "scene": "chapter",
+      "voice": "151802400",
+      "source": {
+        "scene": "seen1518",
+        "line": 768,
+        "text_id": 4109750
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109760"
+      ],
+      "next": "chapter35.fuko.04109760"
+    },
+    {
+      "id": "chapter35.fuko.04109760",
+      "text": "「不觉得这个名字给人种毛毛躁躁，跑来跑去的印象吗。」",
+      "speaker": "男子Ｂ",
+      "scene": "chapter",
+      "voice": "151802420",
+      "source": {
+        "scene": "seen1518",
+        "line": 770,
+        "text_id": 4109760
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109770"
+      ],
+      "next": "chapter35.fuko.04109770"
+    },
+    {
+      "id": "chapter35.fuko.04109770",
+      "text": "「只是你个人的主观想法吧。」",
+      "speaker": "男子Ａ",
+      "scene": "chapter",
+      "voice": "151802440",
+      "source": {
+        "scene": "seen1518",
+        "line": 772,
+        "text_id": 4109770
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109780"
+      ],
+      "next": "chapter35.fuko.04109780"
+    },
+    {
+      "id": "chapter35.fuko.04109780",
+      "text": "「大家都这么说的。」",
+      "speaker": "男子Ｂ",
+      "scene": "chapter",
+      "voice": "151802460",
+      "source": {
+        "scene": "seen1518",
+        "line": 774,
+        "text_id": 4109780
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109790"
+      ],
+      "next": "chapter35.fuko.04109790"
+    },
+    {
+      "id": "chapter35.fuko.04109790",
+      "text": "「谁啊。」",
+      "speaker": "男子Ａ",
+      "scene": "chapter",
+      "voice": "151802480",
+      "source": {
+        "scene": "seen1518",
+        "line": 776,
+        "text_id": 4109790
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109800"
+      ],
+      "next": "chapter35.fuko.04109800"
+    },
+    {
+      "id": "chapter35.fuko.04109800",
+      "text": "「大家啊。」",
+      "speaker": "男子Ｂ",
+      "scene": "chapter",
+      "voice": "151802500",
+      "source": {
+        "scene": "seen1518",
+        "line": 778,
+        "text_id": 4109800
+      },
+      "text_size": 27,
+      "background": "BG021B",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109810"
+      ],
+      "next": "chapter35.fuko.04109810"
+    },
+    {
+      "id": "chapter35.fuko.04109810",
+      "text": "当我发觉时…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 786,
+        "text_id": 4109810
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109820"
+      ],
+      "next": "chapter35.fuko.04109820"
+    },
+    {
+      "id": "chapter35.fuko.04109820",
+      "text": "我发现这位还没见过面的女生已经成了学校的热门话题。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 787,
+        "text_id": 4109820
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109830"
+      ],
+      "next": "chapter35.fuko.04109830"
+    },
+    {
+      "id": "chapter35.fuko.04109830",
+      "text": "是个这样的女生，是个那样的女生，种种传言不绝于耳。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 788,
+        "text_id": 4109830
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109840"
+      ],
+      "next": "chapter35.fuko.04109840"
+    },
+    {
+      "id": "chapter35.fuko.04109840",
+      "text": "但没有一个是不好的传言。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 789,
+        "text_id": 4109840
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109850"
+      ],
+      "next": "chapter35.fuko.04109850"
+    },
+    {
+      "id": "chapter35.fuko.04109850",
+      "text": "传言说，她给人的印象是…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 790,
+        "text_id": 4109850
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109860"
+      ],
+      "next": "chapter35.fuko.04109860"
+    },
+    {
+      "id": "chapter35.fuko.04109860",
+      "text": "一个非常单纯，非常努力，在学校里跑来跑去的女孩。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 794,
+        "text_id": 4109860
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109870"
+      ],
+      "next": "chapter35.fuko.04109870"
+    },
+    {
+      "id": "chapter35.fuko.04109870",
+      "text": "不知不觉间…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 795,
+        "text_id": 4109870
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM15",
+      "alternatives": [
+        "chapter35.fuko.04109880"
+      ],
+      "next": "chapter35.fuko.04109880"
+    },
+    {
+      "id": "chapter35.fuko.04109880",
+      "text": "大家都期待了起来。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 802,
+        "text_id": 4109880
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04109890"
+      ],
+      "next": "chapter35.fuko.04109890"
+    },
+    {
+      "id": "chapter35.fuko.04109890",
+      "text": "期待着那位女孩醒来的一天。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 803,
+        "text_id": 4109890
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04109910",
+        "chapter35.fuko.04109990"
+      ],
+      "next": "chapter35.fuko.04109910"
+    },
+    {
+      "id": "chapter35.fuko.04109910",
+      "text": "毫无疑问，我也是其中之一。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 807,
+        "text_id": 4109910
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04109920"
+      ],
+      "next": "chapter35.fuko.04109920"
+    },
+    {
+      "id": "chapter35.fuko.04109920",
+      "text": "不知为何，我非常喜欢那位女孩。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 808,
+        "text_id": 4109920
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04109930"
+      ],
+      "next": "chapter35.fuko.04109930"
+    },
+    {
+      "id": "chapter35.fuko.04109930",
+      "text": "即便还未见过她。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 809,
+        "text_id": 4109930
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04109940"
+      ],
+      "next": "chapter35.fuko.04109940"
+    },
+    {
+      "id": "chapter35.fuko.04109940",
+      "text": "我自己也觉得很不可思议。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 810,
+        "text_id": 4109940
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04109950"
+      ],
+      "next": "chapter35.fuko.04109950"
+    },
+    {
+      "id": "chapter35.fuko.04109950",
+      "text": "所以我和大家一样，焦急地等着这一天尽快到来。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 811,
+        "text_id": 4109950
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04109960"
+      ],
+      "next": "chapter35.fuko.04109960"
+    },
+    {
+      "id": "chapter35.fuko.04109960",
+      "text": "这一天不会太晚的。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 812,
+        "text_id": 4109960
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04109970"
+      ],
+      "next": "chapter35.fuko.04109970"
+    },
+    {
+      "id": "chapter35.fuko.04109970",
+      "text": "肯定不会。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 813,
+        "text_id": 4109970
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110040",
+        "chapter35.fuko.04110340"
+      ],
+      "next": "chapter35.fuko.04110040"
+    },
+    {
+      "id": "chapter35.fuko.04109990",
+      "text": "毫无疑问，我也是其中之一。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 819,
+        "text_id": 4109990
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110000"
+      ],
+      "next": "chapter35.fuko.04110000"
+    },
+    {
+      "id": "chapter35.fuko.04110000",
+      "text": "所以我和大家一样，焦急地等着这一天尽快到来。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 820,
+        "text_id": 4110000
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110010"
+      ],
+      "next": "chapter35.fuko.04110010"
+    },
+    {
+      "id": "chapter35.fuko.04110010",
+      "text": "这一天不会太晚的。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 821,
+        "text_id": 4110010
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110020"
+      ],
+      "next": "chapter35.fuko.04110020"
+    },
+    {
+      "id": "chapter35.fuko.04110020",
+      "text": "肯定不会。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 822,
+        "text_id": 4110020
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110340"
+      ],
+      "next": "chapter35.fuko.04110340"
+    },
+    {
+      "id": "chapter35.fuko.04110040",
+      "text": "「请问…」",
+      "speaker": "声音",
+      "scene": "chapter",
+      "voice": "151802520",
+      "source": {
+        "scene": "seen1518",
+        "line": 852,
+        "text_id": 4110040
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110050"
+      ],
+      "next": "chapter35.fuko.04110050"
+    },
+    {
+      "id": "chapter35.fuko.04110050",
+      "text": "「啊？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 853,
+        "text_id": 4110050
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110060"
+      ],
+      "next": "chapter35.fuko.04110060"
+    },
+    {
+      "id": "chapter35.fuko.04110060",
+      "text": "听到有人向我搭话，我转过身去。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 854,
+        "text_id": 4110060
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110070"
+      ],
+      "next": "chapter35.fuko.04110070"
+    },
+    {
+      "id": "chapter35.fuko.04110070",
+      "text": "眼前站着一位从未见过的女生。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 855,
+        "text_id": 4110070
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110080"
+      ],
+      "next": "chapter35.fuko.04110080"
+    },
+    {
+      "id": "chapter35.fuko.04110080",
+      "text": "「怎么了。找我有事？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 856,
+        "text_id": 4110080
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110090"
+      ],
+      "next": "chapter35.fuko.04110090"
+    },
+    {
+      "id": "chapter35.fuko.04110090",
+      "text": "「是的。」",
+      "speaker": "女学生",
+      "scene": "chapter",
+      "voice": "151802540",
+      "source": {
+        "scene": "seen1518",
+        "line": 861,
+        "text_id": 4110090
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110100"
+      ],
+      "next": "chapter35.fuko.04110100"
+    },
+    {
+      "id": "chapter35.fuko.04110100",
+      "text": "「请收下这东西。」",
+      "speaker": "女学生",
+      "scene": "chapter",
+      "voice": "151802560",
+      "source": {
+        "scene": "seen1518",
+        "line": 863,
+        "text_id": 4110100
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110110"
+      ],
+      "next": "chapter35.fuko.04110110"
+    },
+    {
+      "id": "chapter35.fuko.04110110",
+      "text": "她递来一个木制的雕刻。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 867,
+        "text_id": 4110110
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110120"
+      ],
+      "next": "chapter35.fuko.04110120"
+    },
+    {
+      "id": "chapter35.fuko.04110120",
+      "text": "「这是啥？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 868,
+        "text_id": 4110120
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110130"
+      ],
+      "next": "chapter35.fuko.04110130"
+    },
+    {
+      "id": "chapter35.fuko.04110130",
+      "text": "「你不知道吗？」",
+      "speaker": "女学生",
+      "scene": "chapter",
+      "voice": "151802580",
+      "source": {
+        "scene": "seen1518",
+        "line": 873,
+        "text_id": 4110130
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110140"
+      ],
+      "next": "chapter35.fuko.04110140"
+    },
+    {
+      "id": "chapter35.fuko.04110140",
+      "text": "「呃，这个呀…」",
+      "speaker": "女学生",
+      "scene": "chapter",
+      "voice": "151802600",
+      "source": {
+        "scene": "seen1518",
+        "line": 875,
+        "text_id": 4110140
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110150"
+      ],
+      "next": "chapter35.fuko.04110150"
+    },
+    {
+      "id": "chapter35.fuko.04110150",
+      "text": "「是海星。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 876,
+        "text_id": 4110150
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110160"
+      ],
+      "next": "chapter35.fuko.04110160"
+    },
+    {
+      "id": "chapter35.fuko.04110160",
+      "text": "少女甜甜地笑了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 880,
+        "text_id": 4110160
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110170"
+      ],
+      "next": "chapter35.fuko.04110170"
+    },
+    {
+      "id": "chapter35.fuko.04110170",
+      "text": "「挺诡异的。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 881,
+        "text_id": 4110170
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110180"
+      ],
+      "next": "chapter35.fuko.04110180"
+    },
+    {
+      "id": "chapter35.fuko.04110180",
+      "text": "「简直可爱到犯规。」",
+      "speaker": "女学生",
+      "scene": "chapter",
+      "voice": "151802620",
+      "source": {
+        "scene": "seen1518",
+        "line": 883,
+        "text_id": 4110180
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110190"
+      ],
+      "next": "chapter35.fuko.04110190"
+    },
+    {
+      "id": "chapter35.fuko.04110190",
+      "text": "「不是吧…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 884,
+        "text_id": 4110190
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110200"
+      ],
+      "next": "chapter35.fuko.04110200"
+    },
+    {
+      "id": "chapter35.fuko.04110200",
+      "text": "「这东西送给你。」",
+      "speaker": "女学生",
+      "scene": "chapter",
+      "voice": "151802640",
+      "source": {
+        "scene": "seen1518",
+        "line": 889,
+        "text_id": 4110200
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110210"
+      ],
+      "next": "chapter35.fuko.04110210"
+    },
+    {
+      "id": "chapter35.fuko.04110210",
+      "text": "「那可多谢了…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 890,
+        "text_id": 4110210
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110220"
+      ],
+      "next": "chapter35.fuko.04110220"
+    },
+    {
+      "id": "chapter35.fuko.04110220",
+      "text": "「啊，还有…」",
+      "speaker": "女学生",
+      "scene": "chapter",
+      "voice": "151802660",
+      "source": {
+        "scene": "seen1518",
+        "line": 893,
+        "text_id": 4110220
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110230"
+      ],
+      "next": "chapter35.fuko.04110230"
+    },
+    {
+      "id": "chapter35.fuko.04110230",
+      "text": "少女继续往下说着。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 894,
+        "text_id": 4110230
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110240"
+      ],
+      "next": "chapter35.fuko.04110240"
+    },
+    {
+      "id": "chapter35.fuko.04110240",
+      "text": "「还有一个请求。」",
+      "speaker": "女学生",
+      "scene": "chapter",
+      "voice": "151802680",
+      "source": {
+        "scene": "seen1518",
+        "line": 896,
+        "text_id": 4110240
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110250"
+      ],
+      "next": "chapter35.fuko.04110250"
+    },
+    {
+      "id": "chapter35.fuko.04110250",
+      "text": "「什么。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 897,
+        "text_id": 4110250
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110260"
+      ],
+      "next": "chapter35.fuko.04110260"
+    },
+    {
+      "id": "chapter35.fuko.04110260",
+      "text": "「如果可以的话…」",
+      "speaker": "女学生",
+      "scene": "chapter",
+      "voice": "151802700",
+      "source": {
+        "scene": "seen1518",
+        "line": 899,
+        "text_id": 4110260
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110270"
+      ],
+      "next": "chapter35.fuko.04110270"
+    },
+    {
+      "id": "chapter35.fuko.04110270",
+      "text": "少女…将从这里开始。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 900,
+        "text_id": 4110270
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110280"
+      ],
+      "next": "chapter35.fuko.04110280"
+    },
+    {
+      "id": "chapter35.fuko.04110280",
+      "text": "这次是，为了自己鼓起勇气。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 901,
+        "text_id": 4110280
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110290"
+      ],
+      "next": "chapter35.fuko.04110290"
+    },
+    {
+      "id": "chapter35.fuko.04110290",
+      "text": "「请和风子交往吧！」",
+      "speaker": "風子",
+      "scene": "chapter",
+      "voice": "151802720",
+      "source": {
+        "scene": "seen1518",
+        "line": 909,
+        "text_id": 4110290
+      },
+      "text_size": 27,
+      "background": "FGFU02B",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110300"
+      ],
+      "next": "chapter35.fuko.04110300"
+    },
+    {
+      "id": "chapter35.fuko.04110300",
+      "text": "「………」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 911,
+        "text_id": 4110300
+      },
+      "text_size": 27,
+      "background": "FGFU02B",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110310"
+      ],
+      "next": "chapter35.fuko.04110310"
+    },
+    {
+      "id": "chapter35.fuko.04110310",
+      "text": "「…好啊。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 912,
+        "text_id": 4110310
+      },
+      "text_size": 27,
+      "background": "FGFU02B",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110320"
+      ],
+      "next": "chapter35.fuko.04110320"
+    },
+    {
+      "id": "chapter35.fuko.04110320",
+      "text": "…为了度过快乐的校园生活。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 916,
+        "text_id": 4110320
+      },
+      "text_size": 27,
+      "background": "FGFU02B",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [],
+      "next": null
+    },
+    {
+      "id": "chapter35.fuko.04110340",
+      "text": "「请问…」",
+      "speaker": "女学生",
+      "scene": "chapter",
+      "voice": "151802740",
+      "source": {
+        "scene": "seen1518",
+        "line": 938,
+        "text_id": 4110340
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110350"
+      ],
+      "next": "chapter35.fuko.04110350"
+    },
+    {
+      "id": "chapter35.fuko.04110350",
+      "text": "一位没见过的女生出现在我们眼前。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 939,
+        "text_id": 4110350
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110360"
+      ],
+      "next": "chapter35.fuko.04110360"
+    },
+    {
+      "id": "chapter35.fuko.04110360",
+      "text": "「这家伙是谁呀？」",
+      "speaker": "春原",
+      "scene": "chapter",
+      "voice": "151802760",
+      "source": {
+        "scene": "seen1518",
+        "line": 944,
+        "text_id": 4110360
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [
+        "CGSH18"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110370"
+      ],
+      "next": "chapter35.fuko.04110370"
+    },
+    {
+      "id": "chapter35.fuko.04110370",
+      "text": "春原发出惊讶的声音。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 945,
+        "text_id": 4110370
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [
+        "CGSH18"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110380"
+      ],
+      "next": "chapter35.fuko.04110380"
+    },
+    {
+      "id": "chapter35.fuko.04110380",
+      "text": "「春原同学，不可以露出那么吓人的表情。」",
+      "speaker": "＄渚",
+      "scene": "chapter",
+      "voice": "151802780",
+      "source": {
+        "scene": "seen1518",
+        "line": 950,
+        "text_id": 4110380
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [
+        "CGNG16Z"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110390"
+      ],
+      "next": "chapter35.fuko.04110390"
+    },
+    {
+      "id": "chapter35.fuko.04110390",
+      "text": "「嘁…」",
+      "speaker": "春原",
+      "scene": "chapter",
+      "voice": "151802800",
+      "source": {
+        "scene": "seen1518",
+        "line": 952,
+        "text_id": 4110390
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [
+        "CGNG16Z"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110400"
+      ],
+      "next": "chapter35.fuko.04110400"
+    },
+    {
+      "id": "chapter35.fuko.04110400",
+      "text": "「这位同学真的好可爱。」",
+      "speaker": "＄渚",
+      "scene": "chapter",
+      "voice": "151802820",
+      "source": {
+        "scene": "seen1518",
+        "line": 957,
+        "text_id": 4110400
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [
+        "CGNG23Z"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110410"
+      ],
+      "next": "chapter35.fuko.04110410"
+    },
+    {
+      "id": "chapter35.fuko.04110410",
+      "text": "「怎么了。找我们有事吗？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 958,
+        "text_id": 4110410
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [
+        "CGNG23Z"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110420"
+      ],
+      "next": "chapter35.fuko.04110420"
+    },
+    {
+      "id": "chapter35.fuko.04110420",
+      "text": "「是的。」",
+      "speaker": "女学生",
+      "scene": "chapter",
+      "voice": "151802840",
+      "source": {
+        "scene": "seen1518",
+        "line": 963,
+        "text_id": 4110420
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110430"
+      ],
+      "next": "chapter35.fuko.04110430"
+    },
+    {
+      "id": "chapter35.fuko.04110430",
+      "text": "「请收下这东西。」",
+      "speaker": "女学生",
+      "scene": "chapter",
+      "voice": "151802860",
+      "source": {
+        "scene": "seen1518",
+        "line": 965,
+        "text_id": 4110430
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110440"
+      ],
+      "next": "chapter35.fuko.04110440"
+    },
+    {
+      "id": "chapter35.fuko.04110440",
+      "text": "她递来一个木制的雕刻。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 966,
+        "text_id": 4110440
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110450"
+      ],
+      "next": "chapter35.fuko.04110450"
+    },
+    {
+      "id": "chapter35.fuko.04110450",
+      "text": "「这是啥？」",
+      "speaker": "春原",
+      "scene": "chapter",
+      "voice": "151802880",
+      "source": {
+        "scene": "seen1518",
+        "line": 971,
+        "text_id": 4110450
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [
+        "CGSH20"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110460"
+      ],
+      "next": "chapter35.fuko.04110460"
+    },
+    {
+      "id": "chapter35.fuko.04110460",
+      "text": "「你不知道吗？」",
+      "speaker": "女学生",
+      "scene": "chapter",
+      "voice": "151802900",
+      "source": {
+        "scene": "seen1518",
+        "line": 973,
+        "text_id": 4110460
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [
+        "CGSH20"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110470"
+      ],
+      "next": "chapter35.fuko.04110470"
+    },
+    {
+      "id": "chapter35.fuko.04110470",
+      "text": "「好可爱呀。」",
+      "speaker": "＄渚",
+      "scene": "chapter",
+      "voice": "151802920",
+      "source": {
+        "scene": "seen1518",
+        "line": 978,
+        "text_id": 4110470
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [
+        "CGNG23Z"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110480"
+      ],
+      "next": "chapter35.fuko.04110480"
+    },
+    {
+      "id": "chapter35.fuko.04110480",
+      "text": "「你其实不知道这是什么吧。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 979,
+        "text_id": 4110480
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [
+        "CGNG23Z"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110490"
+      ],
+      "next": "chapter35.fuko.04110490"
+    },
+    {
+      "id": "chapter35.fuko.04110490",
+      "text": "「没有，我知道的。」",
+      "speaker": "＄渚",
+      "scene": "chapter",
+      "voice": "151802940",
+      "source": {
+        "scene": "seen1518",
+        "line": 984,
+        "text_id": 4110490
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [
+        "CGNG10Z"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110500"
+      ],
+      "next": "chapter35.fuko.04110500"
+    },
+    {
+      "id": "chapter35.fuko.04110500",
+      "text": "「真知道？这不就是那个吗？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 985,
+        "text_id": 4110500
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [
+        "CGNG10Z"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110510"
+      ],
+      "next": "chapter35.fuko.04110510"
+    },
+    {
+      "id": "chapter35.fuko.04110510",
+      "text": "「嗯，就是那个。」",
+      "speaker": "春原",
+      "scene": "chapter",
+      "voice": "151802960",
+      "source": {
+        "scene": "seen1518",
+        "line": 990,
+        "text_id": 4110510
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [
+        "CGSH18"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110520"
+      ],
+      "next": "chapter35.fuko.04110520"
+    },
+    {
+      "id": "chapter35.fuko.04110520",
+      "text": "我们异口同声地答到。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 991,
+        "text_id": 4110520
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [
+        "CGSH18"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110530",
+        "chapter35.fuko.04110580"
+      ],
+      "next": "chapter35.fuko.04110530"
+    },
+    {
+      "id": "chapter35.fuko.04110530",
+      "text": "「海星。」　　「海星。」　　「海星。」",
+      "speaker": "朋也 / 春原 / 渚",
+      "scene": "chapter",
+      "voice": "151803000",
+      "source": {
+        "scene": "seen1518",
+        "line": 1001,
+        "text_id": 4110530
+      },
+      "text_size": 27,
+      "parallel": [
+        {
+          "id": "chapter35.fuko.04110530",
+          "text": "「海星。」",
+          "speaker": "朋也",
+          "scene": "chapter",
+          "voice": "151803000",
+          "source": {
+            "scene": "seen1518",
+            "line": 1001,
+            "text_id": 4110530
+          },
+          "text_size": 27
+        },
+        {
+          "id": "chapter35.fuko.04110540",
+          "text": "「海星。」",
+          "speaker": "春原",
+          "scene": "chapter",
+          "voice": "151803000",
+          "source": {
+            "scene": "seen1518",
+            "line": 1002,
+            "text_id": 4110540
+          },
+          "text_size": 27
+        },
+        {
+          "id": "chapter35.fuko.04110560",
+          "text": "「海星。」",
+          "speaker": "渚",
+          "scene": "chapter",
+          "voice": "151803000",
+          "source": {
+            "scene": "seen1518",
+            "line": 1004,
+            "text_id": 4110560
+          },
+          "text_size": 27
+        }
+      ],
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110590"
+      ],
+      "next": "chapter35.fuko.04110590"
+    },
+    {
+      "id": "chapter35.fuko.04110580",
+      "text": "「海星。」　　「海星。」　　「海星。」",
+      "speaker": "朋也 / 春原 / 古河",
+      "scene": "chapter",
+      "voice": "151803000",
+      "source": {
+        "scene": "seen1518",
+        "line": 1007,
+        "text_id": 4110580
+      },
+      "text_size": 27,
+      "parallel": [
+        {
+          "id": "chapter35.fuko.04110530",
+          "text": "「海星。」",
+          "speaker": "朋也",
+          "scene": "chapter",
+          "voice": "151803000",
+          "source": {
+            "scene": "seen1518",
+            "line": 1001,
+            "text_id": 4110530
+          },
+          "text_size": 27
+        },
+        {
+          "id": "chapter35.fuko.04110540",
+          "text": "「海星。」",
+          "speaker": "春原",
+          "scene": "chapter",
+          "voice": "151803000",
+          "source": {
+            "scene": "seen1518",
+            "line": 1002,
+            "text_id": 4110540
+          },
+          "text_size": 27
+        },
+        {
+          "id": "chapter35.fuko.04110580",
+          "text": "「海星。」",
+          "speaker": "古河",
+          "scene": "chapter",
+          "voice": "151803000",
+          "source": {
+            "scene": "seen1518",
+            "line": 1007,
+            "text_id": 4110580
+          },
+          "text_size": 27
+        }
+      ],
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110590"
+      ],
+      "next": "chapter35.fuko.04110590"
+    },
+    {
+      "id": "chapter35.fuko.04110590",
+      "text": "少女甜甜地笑了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 1012,
+        "text_id": 4110590
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110600"
+      ],
+      "next": "chapter35.fuko.04110600"
+    },
+    {
+      "id": "chapter35.fuko.04110600",
+      "text": "「挺诡异的。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 1013,
+        "text_id": 4110600
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110610"
+      ],
+      "next": "chapter35.fuko.04110610"
+    },
+    {
+      "id": "chapter35.fuko.04110610",
+      "text": "「没有，海星很可爱的。」",
+      "speaker": "＄渚",
+      "scene": "chapter",
+      "voice": "151803060",
+      "source": {
+        "scene": "seen1518",
+        "line": 1018,
+        "text_id": 4110610
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [
+        "CGNG23"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110620"
+      ],
+      "next": "chapter35.fuko.04110620"
+    },
+    {
+      "id": "chapter35.fuko.04110620",
+      "text": "「和手里剑似的，很帅气。」",
+      "speaker": "春原",
+      "scene": "chapter",
+      "voice": "151803080",
+      "source": {
+        "scene": "seen1518",
+        "line": 1023,
+        "text_id": 4110620
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [
+        "CGSH12"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110630"
+      ],
+      "next": "chapter35.fuko.04110630"
+    },
+    {
+      "id": "chapter35.fuko.04110630",
+      "text": "「没有，都说是可爱啦。」",
+      "speaker": "＄渚",
+      "scene": "chapter",
+      "voice": "151803100",
+      "source": {
+        "scene": "seen1518",
+        "line": 1028,
+        "text_id": 4110630
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [
+        "CGNG17Z"
+      ],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110640"
+      ],
+      "next": "chapter35.fuko.04110640"
+    },
+    {
+      "id": "chapter35.fuko.04110640",
+      "text": "「对了，还有…」",
+      "speaker": "女学生",
+      "scene": "chapter",
+      "voice": "151803120",
+      "source": {
+        "scene": "seen1518",
+        "line": 1033,
+        "text_id": 4110640
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110650"
+      ],
+      "next": "chapter35.fuko.04110650"
+    },
+    {
+      "id": "chapter35.fuko.04110650",
+      "text": "我们争辩起来，而少女继续往下说到。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 1034,
+        "text_id": 4110650
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110660"
+      ],
+      "next": "chapter35.fuko.04110660"
+    },
+    {
+      "id": "chapter35.fuko.04110660",
+      "text": "「还有一个请求。」",
+      "speaker": "女学生",
+      "scene": "chapter",
+      "voice": "151803140",
+      "source": {
+        "scene": "seen1518",
+        "line": 1036,
+        "text_id": 4110660
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110670"
+      ],
+      "next": "chapter35.fuko.04110670"
+    },
+    {
+      "id": "chapter35.fuko.04110670",
+      "text": "「如果可以的话…」",
+      "speaker": "女学生",
+      "scene": "chapter",
+      "voice": "151803160",
+      "source": {
+        "scene": "seen1518",
+        "line": 1038,
+        "text_id": 4110670
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110680"
+      ],
+      "next": "chapter35.fuko.04110680"
+    },
+    {
+      "id": "chapter35.fuko.04110680",
+      "text": "少女将再一次…从这里开始。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 1039,
+        "text_id": 4110680
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110690"
+      ],
+      "next": "chapter35.fuko.04110690"
+    },
+    {
+      "id": "chapter35.fuko.04110690",
+      "text": "这次是，为了自己鼓起勇气。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 1040,
+        "text_id": 4110690
+      },
+      "text_size": 27,
+      "background": "BG018",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110700"
+      ],
+      "next": "chapter35.fuko.04110700"
+    },
+    {
+      "id": "chapter35.fuko.04110700",
+      "text": "「请和风子做朋友吧！」",
+      "speaker": "女学生",
+      "scene": "chapter",
+      "voice": "151803180",
+      "source": {
+        "scene": "seen1518",
+        "line": 1048,
+        "text_id": 4110700
+      },
+      "text_size": 27,
+      "background": "FGFU02A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [
+        "chapter35.fuko.04110710"
+      ],
+      "next": "chapter35.fuko.04110710"
+    },
+    {
+      "id": "chapter35.fuko.04110710",
+      "text": "…为了和我们共度快乐的校园生活。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen1518",
+        "line": 1056,
+        "text_id": 4110710
+      },
+      "text_size": 27,
+      "background": "FGFU02A",
+      "portraits": [],
+      "music_resource": "BGM17A",
+      "alternatives": [],
+      "next": null
     }
   ],
-  "scope": "Complete April14–May17; Fuko stops before May18 with its original conditional bad ending; Ryou/Kyou reaches its original ending. Kotomi, Tomoyo and Nagisa original endings stay closed.",
+  "scope": "Dated scope through May18; Fuko original endings reach file end. Ryou/Kyou, Kotomi, Tomoyo and Nagisa original endings stay closed. Stop before After Story and await explicit user confirmation before whole-game completeness inspection.",
   "credit_source": "reference/original/scripts/source/seen9076.ss:18",
   "source_tables": [
     {

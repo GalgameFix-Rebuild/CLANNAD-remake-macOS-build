@@ -131,3 +131,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - [5月16日增量验证](may16-verification.json)：第三十三章、12张新图、379段原配音、风子条件选择及场景半透明合成。提示词见 [may16/provenance.json](may16/provenance.json)，复用见 [may16-reuse.json](may16-reuse.json)。
 
 - [5月17日增量验证](may17-verification.json)：第三十四章、31张新图、213段原配音、风子条件结局及杏原作结尾。提示词见 [may17/provenance.json](may17/provenance.json)，复用见 [may17-reuse.json](may17-reuse.json)。
+
+- [5月18日增量验证](may18-verification.json)：第三十五章、10张新图、160段原配音、风子婚礼与原作结尾。提示词见 [may18/provenance.json](may18/provenance.json)，复用见 [may18-reuse.json](may18-reuse.json)。

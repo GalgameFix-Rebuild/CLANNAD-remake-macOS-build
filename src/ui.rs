@@ -1719,6 +1719,13 @@ fn draw_stage(f: &mut Frame, resource: &str, portraits: &[String], alpha: f32) {
     for portrait in portraits {
         if let Some(art) = clannad_remake::assets::portrait_art(portrait, resource) {
             f.image(art.sprite_rect, art.texture, alpha);
+        } else if portrait=="FGMS23" {
+            // Source-localized thank-you bitmap is typeset natively, like the opening title cards.
+            let lines=if f.text_mode.bilingual() {vec![("…谢谢你。",FontTarget::Game,312.,28.),("…ありがとうございました。",FontTarget::Japanese,360.,24.)]} else if f.text_mode.primary()==FontTarget::Japanese {vec![("…ありがとうございました。",FontTarget::Japanese,342.,28.)]} else {vec![("…谢谢你。",FontTarget::Game,342.,28.)]};
+            for (i,(text,font,y,size)) in lines.into_iter().enumerate() {
+                f.styled_text(format!("card.FGMS23.{i}"),text,[0.,y,1280.,52.],size,[0,0,0,(255.*alpha) as u8],TextStyle {centered:true,..Default::default()});
+                f.text.last_mut().unwrap().font=font;
+            }
         } else if let Some((chinese, japanese)) = match portrait.as_str() {
             "FGMS32" => Some(("我们开始一起攀登。", "俺たちは登り始める。")),
             "FGMS33" => Some(("这长长的，", "長い、")),
@@ -2084,5 +2091,23 @@ mod tests {
         let card = frame.text.iter().find(|t| t.id == "card.FGMS32").unwrap();
         assert_eq!(card.value, "我们开始一起攀登。");
         assert!((120..=135).contains(&card.color[3]));
+    }
+}
+
+#[cfg(test)]
+mod may18_card_tests {
+    use super::*;
+    #[test]
+    fn may18_localized_thank_you_card_is_centered_and_bilingual() {
+        for mode in TextMode::ALL {
+            let mut frame=Frame {text_mode:mode,..Frame::default()};
+            draw_stage(&mut frame,"SIRO",&["FGMS23".to_string()],1.);
+            let cards:Vec<_>=frame.text.iter().filter(|t|t.id.starts_with("card.FGMS23.")).collect();
+            assert_eq!(cards.len(),if mode.bilingual(){2}else{1});
+            assert!(cards.iter().all(|t|t.style.centered && t.color[3]==255));
+            assert!(cards.iter().any(|t|t.value=="…ありがとうございました。") == (mode.bilingual()||mode==TextMode::Japanese));
+            assert!(cards.iter().any(|t|t.value=="…谢谢你。") == (mode.bilingual()||mode==TextMode::Chinese));
+            if mode.bilingual(){assert_eq!(cards[0].font,FontTarget::Game);assert_eq!(cards[1].font,FontTarget::Japanese);}
+        }
     }
 }

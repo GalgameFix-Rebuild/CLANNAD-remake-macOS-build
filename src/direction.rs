@@ -16,7 +16,7 @@ const SCENE_RESOURCES: &[&str] = &[
     "SIRO", "KURO", "AKA", "BG300", "BG031", "BG033", "FGNG01A", "FGNG01B", "FGNG01C", "FGNG01D",
     "FGNG01E", "BG011",
 ];
-const CHAPTER_NUMERALS: [&str; 34] = [
+const CHAPTER_NUMERALS: [&str; 35] = [
     "一",
     "二",
     "三",
@@ -51,6 +51,7 @@ const CHAPTER_NUMERALS: [&str; 34] = [
     "三十二",
     "三十三",
     "三十四",
+    "三十五",
 ];
 
 fn calendar_day(id: &str) -> Option<usize> {
@@ -95,7 +96,7 @@ fn valid_composition(c: &Composition) -> bool {
 }
 
 fn valid_portrait(resource: &str) -> bool {
-    crate::assets::art(resource).is_some() || ["FGMS32", "FGMS33", "FGMS34"].contains(&resource)
+    crate::assets::art(resource).is_some() || ["FGMS23", "FGMS32", "FGMS33", "FGMS34"].contains(&resource)
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -3159,3 +3160,6 @@ mod tests_may16;
 
 #[cfg(test)]
 mod tests_may17;
+
+#[cfg(test)]
+mod tests_may18;

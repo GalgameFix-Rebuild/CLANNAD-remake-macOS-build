@@ -21,7 +21,10 @@ def command(c,scene,line,text):
         getattr(c, 'pcm_loop_resources', {}).pop(channel, None)
         extra = dict(resumable=True) if resource in getattr(c, 'resumable_pcm', set()) else {}
         emit('sound', resource=resource, channel=channel, **extra)
-    if m:=re.fullmatch(r'@BOXDARK\((\d+),(\d+)\)',text):
+    if m:=re.fullmatch(r'@KOE2\((\d+),(\d+)\)',text):
+        ident=f'{int(m[1]):09d}';c.pending_voice=None;c.last_voice_id=ident
+        emit('voice',clip_id=ident,voice_id=ident,actor_code=int(m[2]),effect_only=True,macro_source=dict(file='seen9600.ss',entry=1))
+    elif m:=re.fullmatch(r'@BOXDARK\((\d+),(\d+)\)',text):
         alpha=int(m[1])*int(m[2]);assert 0<=alpha<=255
         emit('background_overlay',resource='KURO',alpha=alpha,macro_source=dict(file='_CL_forCLANNAD.inc',line=676))
     elif m:=re.fullmatch(r'@BGCHR2?\(([^)]+)\)',text,re.I):
