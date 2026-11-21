@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "19666a147163881eafbc7fe368d0cfa35fe711196ae3d0b7ba0ba9d33a74d979",
-    "score": "f0b50a985eb794d6050aa5cceeddb3a65b4f91fa82be10c39e5ef2516bf5ca35",
-    "scenes": "2340bc8622f70e686ad18931402fed2ee5c81d099bf02be37f57422e71a651d7"
+    "story": "687a39ea159c885f22be8276dad4ec067f1176da68be89804940af4919049724",
+    "score": "045af69bb41a75d2beccbda3bea29ed45cd9c7ba2426eb34bdcb847efe0686fd",
+    "scenes": "f26ace86b9e80e3a17c5a3ee340124ca20172e28b371c7c449fcb9a6736a214e"
   },
   "nodes": [
     {
@@ -38763,6 +38763,90 @@
       ]
     },
     {
+      "id": "scene.after05.after-story.19003120",
+      "kind": "scene",
+      "title": "继续听渚说学校的事",
+      "date": "after-05",
+      "section_id": "scene.after05.after-story.19003120",
+      "entry_message": "after-story.19003120",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after05.after-story.19003150",
+      "kind": "scene",
+      "title": "留下来的招募传单",
+      "date": "after-05",
+      "section_id": "scene.after05.after-story.19003150",
+      "entry_message": "after-story.19003150",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after05.after-story.19003160",
+      "kind": "scene",
+      "title": "新生停在告示板前",
+      "date": "after-05",
+      "section_id": "scene.after05.after-story.19003160",
+      "entry_message": "after-story.19003160",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after05.after-story.19003220",
+      "kind": "scene",
+      "title": "周六的社团说明会",
+      "date": "after-05",
+      "section_id": "scene.after05.after-story.19003220",
+      "entry_message": "after-story.19003220",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after05.after-story.19003270",
+      "kind": "scene",
+      "title": "登台前的不安",
+      "date": "after-05",
+      "section_id": "scene.after05.after-story.19003270",
+      "entry_message": "after-story.19003270",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after05.after-story.19003360",
+      "kind": "scene",
+      "title": "想要朋也陪在身边",
+      "date": "after-05",
+      "section_id": "scene.after05.after-story.19003360",
+      "entry_message": "after-story.19003360",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after05.after-story.19003440",
+      "kind": "scene",
+      "title": "独自努力的决心",
+      "date": "after-05",
+      "section_id": "scene.after05.after-story.19003440",
+      "entry_message": "after-story.19003440",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -47535,6 +47619,34 @@
     {
       "source": "scene.after04.after-story.19003040",
       "target": "scene.after04.after-story.19003090"
+    },
+    {
+      "source": "scene.after04.after-story.19003090",
+      "target": "scene.after05.after-story.19003120"
+    },
+    {
+      "source": "scene.after05.after-story.19003120",
+      "target": "scene.after05.after-story.19003150"
+    },
+    {
+      "source": "scene.after05.after-story.19003150",
+      "target": "scene.after05.after-story.19003160"
+    },
+    {
+      "source": "scene.after05.after-story.19003160",
+      "target": "scene.after05.after-story.19003220"
+    },
+    {
+      "source": "scene.after05.after-story.19003220",
+      "target": "scene.after05.after-story.19003270"
+    },
+    {
+      "source": "scene.after05.after-story.19003270",
+      "target": "scene.after05.after-story.19003360"
+    },
+    {
+      "source": "scene.after05.after-story.19003360",
+      "target": "scene.after05.after-story.19003440"
     },
     {
       "source": "scene.apr14.class",

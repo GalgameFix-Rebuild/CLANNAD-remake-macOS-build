@@ -1,0 +1,32 @@
+{
+  "scope": "After Story April8",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "assets": [
+    {
+      "resource": "SCLBP03",
+      "output": "assets/art/after05/SCLBP03.png",
+      "reference": "reference/original/images/SCLBP03/SCLBP03.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. Faithfully redraw the supplied original SCLBP03 Thursday calendar vignette for our anime visual-novel remake. Very tall narrow portrait, approximately 410:910 aspect ratio. A quiet EMPTY paved neighborhood forecourt/parking area. Preserve the sparse original crop: broad unoccupied pale gray asphalt fills the lower half, a low white metal guardrail runs horizontally across the middle distance from the left, dense soft green hedge and foliage fill the upper middle and right, one pale utility pole stands farther back on the left, and a tiny cropped portion of a simple pale building with horizontal trim is visible at the extreme upper right. Correct understated ground perspective, no added path or scenic landmarks. Delicate contemporary Japanese anime environment painting, soft watercolor-like edges and fine ivory printed-paper grain. Match the reference's extremely high-key washed-out near-white cream and muted sage-green palette, very low contrast, with diffuse white haze in the upper part and a gentle fading paper appearance across the foreground. Fill the complete tall narrow artwork without border or margins. No people, figures, vehicles or parked cars, animals, new objects, signs, text, dates, UI, logos, numbers or watermark. Opaque PNG.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/SCLBP03/SCLBP03.png",
+          "sha256": "fed5f13b27ed717269bd8eedb8267b20b64b00487db9d95f3c003bf0c64e4640",
+          "role": "original-game vignette scene and composition reference"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a1915663-0693-4b89-b314-d7bc204564ae.png",
+      "size": [
+        842,
+        1868
+      ],
+      "sha256": "75b650c2a1e13106f485795e2f340311b6dba137eb8ff0480d350cb2eb656578"
+    }
+  ],
+  "newly_generated_images": 1,
+  "native_verification": "assets/art/after05-verification.json"
+}

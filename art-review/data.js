@@ -38955,6 +38955,21 @@ window.ART_REVIEW_DATA = {
         "CGNG34A",
         "SCLBP02"
       ]
+    },
+    {
+      "id": "chapter-after-05",
+      "date": "after-05",
+      "name": "After Story · 4月8日",
+      "resources": [
+        "BG004AN1",
+        "CGNG10A",
+        "CGNG16A",
+        "CGNG18A",
+        "CGNG23A",
+        "CGNG31A",
+        "CGNG32A",
+        "SCLBP03"
+      ]
     }
   ],
   "chapterAssets": {
@@ -99313,7 +99328,57 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "SCLBP03": {
+      "id": "SCLBP03",
+      "resource": "SCLBP03",
+      "label": "",
+      "kind": "calendar",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "SCLBP03": {
+              "src": "../reference/original/images/SCLBP03/SCLBP03.png",
+              "width": 410,
+              "height": 910,
+              "bounds": [
+                0,
+                0,
+                410,
+                910
+              ],
+              "sha256": "fed5f13b27ed717269bd8eedb8267b20b64b00487db9d95f3c003bf0c64e4640",
+              "source": "reference/original/images/SCLBP03/SCLBP03.png",
+              "presentation": "calendar"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "SCLBP03": {
+              "src": "../assets/art/after05/SCLBP03.png",
+              "width": 842,
+              "height": 1868,
+              "bounds": [
+                0,
+                0,
+                842,
+                1868
+              ],
+              "sha256": "75b650c2a1e13106f485795e2f340311b6dba137eb8ff0480d350cb2eb656578",
+              "source": "assets/art/after05/SCLBP03.png",
+              "presentation": "calendar"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-04"
+  "defaultChapter": "chapter-after-05"
 };

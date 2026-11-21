@@ -143,3 +143,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 4月6日：`after03/` 新增周二插画 `SCLBP01` 和加入团子玩偶的卧室差分 `BG004AN1`；其余3项立绘复用已有源文件。来源见 [after03/provenance.json](after03/provenance.json)，检查见 [after03-verification.json](after03-verification.json)。
 
 - After Story 4月7日：`after04/SCLBP02.png` 为唯一新图，其余6项人物／房间资源直接复用已有文件。来源见 [after04/provenance.json](after04/provenance.json)，检查见 [after04-verification.json](after04-verification.json)。
+
+- After Story 4月8日：`after05/SCLBP03.png` 为唯一新图，其余7项人物／卧室资源读取已有文件。来源见 [after05/provenance.json](after05/provenance.json)，检查见 [after05-verification.json](after05-verification.json)。

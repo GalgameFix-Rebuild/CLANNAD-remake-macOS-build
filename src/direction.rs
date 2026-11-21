@@ -3262,3 +3262,6 @@ mod tests_after03;
 
 #[cfg(test)]
 mod tests_after04;
+
+#[cfg(test)]
+mod tests_after05;
