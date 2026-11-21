@@ -52,9 +52,6 @@ impl Ui {
             ContinueVoice => {
                 self.settings.audio.continue_voice = !self.settings.audio.continue_voice
             }
-            KeepDeviceAlive => {
-                self.settings.audio.keep_device_alive = !self.settings.audio.keep_device_alive
-            }
             CharacterVolume(character, delta) => {
                 if let Some(volume) = self.settings.audio.character_volumes.get_mut(character) {
                     *volume += delta;
@@ -119,6 +116,7 @@ impl Ui {
     }
 
     pub(super) fn stop_skipping(&mut self) {
+        self.inputs.held.clear();
         self.skipping = false;
         self.skip_held = false;
         self.skip_blocked = false;
@@ -178,12 +176,18 @@ impl Ui {
         }
     }
 
-    pub fn wheel(&mut self, y: f32) {
+    pub fn wheel(&mut self, y: f32) -> Signal {
         if y == 0. {
-            return;
+            return Signal::None;
+        }
+        let input = if y > 0. { "WheelUp" } else { "WheelDown" };
+        if self.inputs.edit.is_some() {
+            return self.perform(Action::Binding(super::BindingAction::Input(input.into())));
         }
         if matches!(self.view, View::Fonts | View::Settings) && self.font_dropdown.is_some() {
-            self.perform(Action::FontDropdownScroll(if y > 0. { -1 } else { 1 }));
+            if self.pointer_in_font_list() {
+                self.perform(Action::FontDropdownScroll(if y > 0. { -1 } else { 1 }));
+            }
         } else if self.view == View::Settings
             && self.settings_tab == 3
             && self.panel.reset.is_none()
@@ -191,14 +195,13 @@ impl Ui {
         {
             self.perform(Action::ScrollVoice(if y > 0. { -38. } else { 38. }));
         } else if self.view == View::History {
-            self.perform(Action::Scroll(if y > 0. { 1 } else { -1 }));
+            self.perform(Action::Scroll(if y > 0. { -52 } else { 52 }));
         } else if self.view == View::Play {
-            if y < 0. && self.settings.wheel_advance {
-                self.perform(Action::Advance);
-            } else if y > 0. {
-                self.perform(Action::Rollback);
+            if let Some(action) = self.mapped_action(input) {
+                return self.perform(action);
             }
         }
+        Signal::None
     }
 }
 

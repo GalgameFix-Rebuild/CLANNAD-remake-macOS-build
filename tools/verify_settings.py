@@ -101,7 +101,7 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
 
 
         def open_settings():
-            assert 'view=Play->Settings' in click(1030, 696)
+            assert 'view=Play->Settings' in click(1074, 704)
 
         def tab(index):
             click(195 + 175 * [0,5,1,2,3,4].index(index), 197)
@@ -155,7 +155,9 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
             time.sleep(.5)
 
         start('native')
-        open_settings()
+        assert 'view=Play->Pause' in click(1158,704)
+        time.sleep(.45)
+        assert 'view=Pause->Settings' in click(160,495)
         capture('01-display')
         record_transitions()
         click(704,316)
@@ -171,6 +173,8 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
         key(0xff53)
         key(0xff0d)
         assert not prefs()['no_transition_animation']
+        click(418,556)
+        assert prefs()['reduce_cpu']
         tab(1)
         capture('04-reading')
         click(418,306)
@@ -179,15 +183,24 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
         click(1000,460)
         tab(2)
         capture('05-sound')
+        drag(570,256,463,256)
         drag(410,310,496,310)
-        assert .6 < prefs()['audio']['volumes'][1] < .7
+        master, music = prefs()['audio']['volumes'][:2]
+        assert abs(master - .5) < .01 and .6 < music < .7
         audition=click(980,390)
         assert 'audio preview_music id=' in audition
         assert 'audio preview id=' in audition
-        assert 'state=paused' in audition.split('audio bgm ',1)[1].splitlines()[0]
+        assert 'state=playing' in audition.split('audio bgm ',1)[1].splitlines()[0]
         capture('06-audition')
+        during_preview = click(197,142)
+        scene_track = during_preview.split('audio bgm ',1)[1].splitlines()[0]
+        assert 'state=playing' in scene_track and 'volume=0.000' in scene_track
         stopped=click(980,390)
         assert 'audio preview=none' in stopped and 'audio preview_music=none' in stopped
+        time.sleep(.3)
+        restored_track = click(197,142).split('audio bgm ',1)[1].splitlines()[0]
+        assert 'state=playing' in restored_track
+        assert abs(float(restored_track.split('volume=')[1]) - master * music) < .001
         click(921,485)
         assert prefs()['audio']['mute_unfocused']
         click(1058,485)
@@ -209,11 +222,9 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
         capture('08-character-placeholder')
         tab(4)
         capture('09-system')
-        click(465,571)
-        click(915,571)
-        assert prefs()['reduce_cpu'] and prefs()['audio']['keep_device_alive']
+        assert prefs()['reduce_cpu']
         before=prefs()
-        click(1070,572)
+        click(580,643)
         capture('10-reset-all')
         key(0xff1b)
         assert prefs()==before
@@ -240,7 +251,7 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
         assert json.loads(font_path.read_text())['game_bold']
         open_settings()
         tab(4)
-        click(1070,572)
+        click(580,643)
         key(0xff53)
         key(0xff0d)
         assert prefs()['audio']['character_enabled']==[True]*20

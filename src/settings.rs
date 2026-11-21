@@ -20,6 +20,7 @@ pub struct Settings {
     pub show_date: bool,
     pub skip_unread: bool,
     pub wheel_advance: bool,
+    pub bindings: crate::bindings::Bindings,
     pub click_skip_transitions: bool,
     pub reduce_cpu: bool,
     pub fullscreen: bool,
@@ -40,6 +41,7 @@ impl Default for Settings {
             show_date: true,
             skip_unread: false,
             wheel_advance: true,
+            bindings: Default::default(),
             click_skip_transitions: false,
             reduce_cpu: false,
             fullscreen: false,
@@ -65,6 +67,7 @@ impl Settings {
         }
         self.window_size = self.window_size.min(WINDOW_SIZES.len() - 1);
         self.audio.normalize();
+        self.bindings.normalize();
     }
     pub fn auto_wait_ms(&self, characters: usize) -> u64 {
         let (per_char, minimum) = [(140, 600), (70, 300), (0, 100)][self.auto_speed.min(2)];

@@ -491,6 +491,30 @@ window.ART_REVIEW_DATA = {
         {
           "id": "FGFU06B",
           "label": "风子与朋也 · 害羞睁眼"
+        },
+        {
+          "id": "FGKY08",
+          "label": "杏 · 短发的决心"
+        },
+        {
+          "id": "FGKY09A",
+          "label": "杏与朋也 · 惊讶的吻"
+        },
+        {
+          "id": "FGKY09B",
+          "label": "杏与朋也 · 回应的吻"
+        },
+        {
+          "id": "FGKY10A",
+          "label": "杏 · 靠在手臂上"
+        },
+        {
+          "id": "FGKY10B",
+          "label": "杏 · 闭眼笑容"
+        },
+        {
+          "id": "FGKY10C",
+          "label": "杏 · 结尾淡出"
         }
       ],
       "versions": [
@@ -2192,6 +2216,90 @@ window.ART_REVIEW_DATA = {
               "sha256": "d1900dae94dc5db0710113094809a892a866a5168bafb327588727686a840137",
               "source": "reference/original/images/FGFU05/FGFU05.png",
               "presentation": "scene"
+            },
+            "FGKY10B": {
+              "src": "../reference/original/images/FGKY10B/FGKY10B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "84e368823d43193c6dc67811cba5e91c84a7a665050478a95851889079a8b509",
+              "source": "reference/original/images/FGKY10B/FGKY10B.png",
+              "presentation": "scene"
+            },
+            "FGKY10A": {
+              "src": "../reference/original/images/FGKY10A/FGKY10A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "af6212e534362e5b724dc4c13c8f4148973795dc42e4234579520a21812e5ee2",
+              "source": "reference/original/images/FGKY10A/FGKY10A.png",
+              "presentation": "scene"
+            },
+            "FGKY09B": {
+              "src": "../reference/original/images/FGKY09B/FGKY09B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "d23814cd9cc593d7c2401395171570b902d8def21664c219be259728f8c3921f",
+              "source": "reference/original/images/FGKY09B/FGKY09B.png",
+              "presentation": "scene"
+            },
+            "FGKY09A": {
+              "src": "../reference/original/images/FGKY09A/FGKY09A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "bb1a563db391c8b8a000f9089ffc4dabea881e59017779d2d55a24fcd66b1247",
+              "source": "reference/original/images/FGKY09A/FGKY09A.png",
+              "presentation": "scene"
+            },
+            "FGKY08": {
+              "src": "../reference/original/images/FGKY08/FGKY08.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "ba9262b0752ffcd4943c1adf0e404fd2f7e7cf883a0a0996631e59a5eddf4920",
+              "source": "reference/original/images/FGKY08/FGKY08.png",
+              "presentation": "scene"
+            },
+            "FGKY10C": {
+              "src": "../reference/original/images/FGKY10C/FGKY10C.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "cc956795ca7a54479c40d115cb1f06f432b08739ecd3bf93c7ad6c34d01c4151",
+              "source": "reference/original/images/FGKY10C/FGKY10C.png",
+              "presentation": "scene"
             }
           }
         },
@@ -2385,7 +2493,13 @@ window.ART_REVIEW_DATA = {
             "FGTM08": null,
             "FGFU06B": null,
             "FGFU06A": null,
-            "FGFU05": null
+            "FGFU05": null,
+            "FGKY10B": null,
+            "FGKY10A": null,
+            "FGKY09B": null,
+            "FGKY09A": null,
+            "FGKY08": null,
+            "FGKY10C": null
           }
         },
         {
@@ -2643,7 +2757,13 @@ window.ART_REVIEW_DATA = {
             "FGTM08": null,
             "FGFU06B": null,
             "FGFU06A": null,
-            "FGFU05": null
+            "FGFU05": null,
+            "FGKY10B": null,
+            "FGKY10A": null,
+            "FGKY09B": null,
+            "FGKY09A": null,
+            "FGKY08": null,
+            "FGKY10C": null
           }
         },
         {
@@ -2797,7 +2917,13 @@ window.ART_REVIEW_DATA = {
             "FGTM08": null,
             "FGFU06B": null,
             "FGFU06A": null,
-            "FGFU05": null
+            "FGFU05": null,
+            "FGKY10B": null,
+            "FGKY10A": null,
+            "FGKY09B": null,
+            "FGKY09A": null,
+            "FGKY08": null,
+            "FGKY10C": null
           }
         },
         {
@@ -4512,6 +4638,90 @@ window.ART_REVIEW_DATA = {
               "sha256": "9c29e0c3a89fa7386a553d71341bddf222b40504dd303c26aa1f7d7dc50006bc",
               "source": "assets/art/may16/FGFU05.png",
               "presentation": "scene"
+            },
+            "FGKY10B": {
+              "src": "../assets/art/may17/FGKY10B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "53d060efd921aad0291a60ae39e48742c7357d6314af9512153bca377cb9740e",
+              "source": "assets/art/may17/FGKY10B.png",
+              "presentation": "scene"
+            },
+            "FGKY10A": {
+              "src": "../assets/art/may17/FGKY10A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "f28dc756554c4925951208128fad2e4526e725f8d600339470e90435c2399205",
+              "source": "assets/art/may17/FGKY10A.png",
+              "presentation": "scene"
+            },
+            "FGKY09B": {
+              "src": "../assets/art/may17/FGKY09B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "aadfe73885ee5df735905b54eea7e43228665d05461d87f9e1f6ada9efb6dc8d",
+              "source": "assets/art/may17/FGKY09B.png",
+              "presentation": "scene"
+            },
+            "FGKY09A": {
+              "src": "../assets/art/may17/FGKY09A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "c21c785e7cff2d4e011ece78a732ffa53cb342a0c64b351023d23904b8dd21c1",
+              "source": "assets/art/may17/FGKY09A.png",
+              "presentation": "scene"
+            },
+            "FGKY08": {
+              "src": "../assets/art/may17/FGKY08.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "ee3b88ba4885e8ded60dadb63881dfd7b4e9b95ec1d14533d1e3aecc21f2e7b7",
+              "source": "assets/art/may17/FGKY08.png",
+              "presentation": "scene"
+            },
+            "FGKY10C": {
+              "src": "../assets/art/may17/FGKY10C.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "4b02dd2db965c1524a41928fca1eaee05c3ca4e84fc368c1de44f3eb077c1cdb",
+              "source": "assets/art/may17/FGKY10C.png",
+              "presentation": "scene"
             }
           }
         },
@@ -4654,7 +4864,13 @@ window.ART_REVIEW_DATA = {
             "FGTM08": null,
             "FGFU06B": null,
             "FGFU06A": null,
-            "FGFU05": null
+            "FGFU05": null,
+            "FGKY10B": null,
+            "FGKY10A": null,
+            "FGKY09B": null,
+            "FGKY09A": null,
+            "FGKY08": null,
+            "FGKY10C": null
           }
         },
         {
@@ -4822,7 +5038,13 @@ window.ART_REVIEW_DATA = {
             "FGTM08": null,
             "FGFU06B": null,
             "FGFU06A": null,
-            "FGFU05": null
+            "FGFU05": null,
+            "FGKY10B": null,
+            "FGKY10A": null,
+            "FGKY09B": null,
+            "FGKY09A": null,
+            "FGKY08": null,
+            "FGKY10C": null
           }
         },
         {
@@ -4964,7 +5186,13 @@ window.ART_REVIEW_DATA = {
             "FGTM08": null,
             "FGFU06B": null,
             "FGFU06A": null,
-            "FGFU05": null
+            "FGFU05": null,
+            "FGKY10B": null,
+            "FGKY10A": null,
+            "FGKY09B": null,
+            "FGKY09A": null,
+            "FGKY08": null,
+            "FGKY10C": null
           }
         },
         {
@@ -5106,7 +5334,13 @@ window.ART_REVIEW_DATA = {
             "FGTM08": null,
             "FGFU06B": null,
             "FGFU06A": null,
-            "FGFU05": null
+            "FGFU05": null,
+            "FGKY10B": null,
+            "FGKY10A": null,
+            "FGKY09B": null,
+            "FGKY09A": null,
+            "FGKY08": null,
+            "FGKY10C": null
           }
         }
       ]
@@ -7796,6 +8030,10 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGNG35E",
           "label": ""
+        },
+        {
+          "id": "CGNG25E",
+          "label": ""
         }
       ],
       "versions": [
@@ -9129,6 +9367,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "2715a1170c930adf4b09427a536f8498825f48be63354276aa531355437072cf",
               "source": "reference/original/images/cgng25b/cgng25b.png"
+            },
+            "CGNG25E": {
+              "src": "../reference/original/images/cgng25e/cgng25e.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                927,
+                960
+              ],
+              "sha256": "926cfd4a7a916c767747319dcc4cf6fe39e874d88aa6eb434a62d4dd43182e85",
+              "source": "reference/original/images/cgng25e/cgng25e.png"
             }
           }
         },
@@ -10462,6 +10713,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "933c69d323299aeae1bb0f32f32cef2c1afe9bd648c1698aee1b0ffcf12184c1",
               "source": "assets/art/may14/CGNG25B.png"
+            },
+            "CGNG25E": {
+              "src": "../assets/art/may17/CGNG25E.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                417,
+                96,
+                1052,
+                1086
+              ],
+              "sha256": "c386f564eba3b300882e675499c6dbde7222be6418fbd1a9b1026c5ec1560876",
+              "source": "assets/art/may17/CGNG25E.png"
             }
           }
         }
@@ -10866,6 +11130,94 @@ window.ART_REVIEW_DATA = {
         },
         {
           "id": "CGKY33E",
+          "label": ""
+        },
+        {
+          "id": "CGKY10F",
+          "label": ""
+        },
+        {
+          "id": "CGKY10G",
+          "label": ""
+        },
+        {
+          "id": "CGKY11F",
+          "label": ""
+        },
+        {
+          "id": "CGKY12F",
+          "label": ""
+        },
+        {
+          "id": "CGKY15F",
+          "label": ""
+        },
+        {
+          "id": "CGKY16G",
+          "label": ""
+        },
+        {
+          "id": "CGKY17F",
+          "label": ""
+        },
+        {
+          "id": "CGKY18F",
+          "label": ""
+        },
+        {
+          "id": "CGKY18G",
+          "label": ""
+        },
+        {
+          "id": "CGKY18H",
+          "label": ""
+        },
+        {
+          "id": "CGKY19F",
+          "label": ""
+        },
+        {
+          "id": "CGKY19G",
+          "label": ""
+        },
+        {
+          "id": "CGKY20F",
+          "label": ""
+        },
+        {
+          "id": "CGKY20G",
+          "label": ""
+        },
+        {
+          "id": "CGKY21F",
+          "label": ""
+        },
+        {
+          "id": "CGKY21H",
+          "label": ""
+        },
+        {
+          "id": "CGKY22G",
+          "label": ""
+        },
+        {
+          "id": "CGKY23G",
+          "label": ""
+        },
+        {
+          "id": "CGKY24F",
+          "label": ""
+        },
+        {
+          "id": "CGKY25F",
+          "label": ""
+        },
+        {
+          "id": "CGKY25H",
+          "label": ""
+        },
+        {
+          "id": "CGKY26F",
           "label": ""
         }
       ],
@@ -12161,6 +12513,292 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "3589aad24940126ac7806a12a1aa6a12c1b818d3d387e8be4f7faa308a6e911c",
               "source": "reference/original/images/cgky33e/cgky33e.png"
+            },
+            "CGKY23G": {
+              "src": "../reference/original/images/cgky23g/cgky23g.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                323,
+                74,
+                929,
+                960
+              ],
+              "sha256": "3b4e37548f223a1de863ba086d6673a79f9a31ef63fd505c7f4c2e936a280aeb",
+              "source": "reference/original/images/cgky23g/cgky23g.png"
+            },
+            "CGKY21F": {
+              "src": "../reference/original/images/cgky21f/cgky21f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "836947a89bc68a91ebdf4ade9645cd3d65dafc2513901673334060f46ff15777",
+              "source": "reference/original/images/cgky21f/cgky21f.png"
+            },
+            "CGKY11F": {
+              "src": "../reference/original/images/cgky11f/cgky11f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "5fd22ac7326e3a80476c2dc992c2bded574c7fb6a226af79bef962026d71247b",
+              "source": "reference/original/images/cgky11f/cgky11f.png"
+            },
+            "CGKY19G": {
+              "src": "../reference/original/images/cgky19g/cgky19g.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                323,
+                74,
+                929,
+                960
+              ],
+              "sha256": "d9f57baac35ed457a1a162717edca0f9c96ee2b5a199537e2a72b397e09a2214",
+              "source": "reference/original/images/cgky19g/cgky19g.png"
+            },
+            "CGKY16G": {
+              "src": "../reference/original/images/cgky16g/cgky16g.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                323,
+                74,
+                929,
+                960
+              ],
+              "sha256": "bffdd3656c8ce15a6e97e3cb8a4f7452736c5c6ff83deed188f6da4a15aca053",
+              "source": "reference/original/images/cgky16g/cgky16g.png"
+            },
+            "CGKY19F": {
+              "src": "../reference/original/images/cgky19f/cgky19f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "c8c9da76631e8bd11d2dd1a48329e4f1e9a2dbcbe0163aaa6ff147f8efb84a4a",
+              "source": "reference/original/images/cgky19f/cgky19f.png"
+            },
+            "CGKY10F": {
+              "src": "../reference/original/images/cgky10f/cgky10f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "caf53eaff25eb9b45da2587da03ca50b7a424fe7fac5ef6f699791830005c967",
+              "source": "reference/original/images/cgky10f/cgky10f.png"
+            },
+            "CGKY10G": {
+              "src": "../reference/original/images/cgky10g/cgky10g.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                323,
+                74,
+                929,
+                960
+              ],
+              "sha256": "2a2aa127d3d04841fd1fdb57fd377373683fef116a8e3294e0353ddb180c3943",
+              "source": "reference/original/images/cgky10g/cgky10g.png"
+            },
+            "CGKY20F": {
+              "src": "../reference/original/images/cgky20f/cgky20f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "3960b60d326f6aff12f3e150818830ace9268cc6054b17e73dcc1494bf61fa3e",
+              "source": "reference/original/images/cgky20f/cgky20f.png"
+            },
+            "CGKY18H": {
+              "src": "../reference/original/images/cgky18h/cgky18h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                323,
+                74,
+                929,
+                960
+              ],
+              "sha256": "fc991e458cf17c23b2ad21956a87ee872469fa6b6abbf8eef01ba6801f1044a2",
+              "source": "reference/original/images/cgky18h/cgky18h.png"
+            },
+            "CGKY17F": {
+              "src": "../reference/original/images/cgky17f/cgky17f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "6a5c42f71dcf01b076cb3befba2b4f46709af93829e3da99b1c5ced1381f2110",
+              "source": "reference/original/images/cgky17f/cgky17f.png"
+            },
+            "CGKY26F": {
+              "src": "../reference/original/images/cgky26f/cgky26f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "fee7b5a23a629f2493ea40e5a5b91ae22821229ba6ee4669fad68beca6e386bc",
+              "source": "reference/original/images/cgky26f/cgky26f.png"
+            },
+            "CGKY15F": {
+              "src": "../reference/original/images/cgky15f/cgky15f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "7163f7f48cf634344bee99aa0b83ce190654649562f36b8d4408a3cd8c388355",
+              "source": "reference/original/images/cgky15f/cgky15f.png"
+            },
+            "CGKY22G": {
+              "src": "../reference/original/images/cgky22g/cgky22g.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                323,
+                74,
+                929,
+                960
+              ],
+              "sha256": "cc380af48e7c0d8f39fbb68086cf3c19c7cb7af84df0dfefbef6f26f35f001c7",
+              "source": "reference/original/images/cgky22g/cgky22g.png"
+            },
+            "CGKY18G": {
+              "src": "../reference/original/images/cgky18g/cgky18g.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                323,
+                74,
+                929,
+                960
+              ],
+              "sha256": "38e34d86bbfffd84a613a89c1b1015081493f82e0f9b2600251d1af20bbd1c90",
+              "source": "reference/original/images/cgky18g/cgky18g.png"
+            },
+            "CGKY25H": {
+              "src": "../reference/original/images/cgky25h/cgky25h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                323,
+                74,
+                929,
+                960
+              ],
+              "sha256": "6d18919660c27c04cc4b0da9145c410b0f81f9b8e4342950ce32bcf95bbb743a",
+              "source": "reference/original/images/cgky25h/cgky25h.png"
+            },
+            "CGKY21H": {
+              "src": "../reference/original/images/cgky21h/cgky21h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                323,
+                74,
+                929,
+                960
+              ],
+              "sha256": "b850db1c11ae10dba8f0ac964dba14bb70d431f68b1b7add7d22faf68e358bc1",
+              "source": "reference/original/images/cgky21h/cgky21h.png"
+            },
+            "CGKY12F": {
+              "src": "../reference/original/images/cgky12f/cgky12f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "f38b5a86e7b511a44bf2a9bd407b3cadd271216eab153e0fc71020e0bd528cd5",
+              "source": "reference/original/images/cgky12f/cgky12f.png"
+            },
+            "CGKY24F": {
+              "src": "../reference/original/images/cgky24f/cgky24f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "2767325fbd020e4636aeb9208b2a89633aa1bb883669fe87184c3395d707a889",
+              "source": "reference/original/images/cgky24f/cgky24f.png"
+            },
+            "CGKY20G": {
+              "src": "../reference/original/images/cgky20g/cgky20g.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                323,
+                74,
+                929,
+                960
+              ],
+              "sha256": "e13ef0b28a72f390cd6067bd58fa615613a6a72c77c1b2b022cd9bc906745a5e",
+              "source": "reference/original/images/cgky20g/cgky20g.png"
+            },
+            "CGKY25F": {
+              "src": "../reference/original/images/cgky25f/cgky25f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "3dde0a077c4c274b45d5a3223ffe08b8a52149d11854c115b554406299949b4a",
+              "source": "reference/original/images/cgky25f/cgky25f.png"
+            },
+            "CGKY18F": {
+              "src": "../reference/original/images/cgky18f/cgky18f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "e635082b4d1e12e2cfed9e22dc1a87260b4414271889fa3a308479b67eee88da",
+              "source": "reference/original/images/cgky18f/cgky18f.png"
             }
           }
         },
@@ -13455,6 +14093,292 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "78dfbcf7a1e9ad70fc7de6e90a9e699e2e7f24bdf1421981ff5a4ef4d2e1dd89",
               "source": "assets/art/may04-06/CGKY33E.png"
+            },
+            "CGKY23G": {
+              "src": "../assets/art/may17/CGKY23G.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                377,
+                63,
+                1058,
+                1086
+              ],
+              "sha256": "0674467a2fd5836c70d669ff90188a1f24f51439255c7b37f809aed6ca7ad538",
+              "source": "assets/art/may17/CGKY23G.png"
+            },
+            "CGKY21F": {
+              "src": "../assets/art/may17/CGKY21F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                77,
+                1052,
+                1086
+              ],
+              "sha256": "ef1c3215419cefe6c8fcab302553c188915a9d44bebafe4e85f23350b11d2822",
+              "source": "assets/art/may17/CGKY21F.png"
+            },
+            "CGKY11F": {
+              "src": "../assets/art/may17/CGKY11F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                74,
+                1058,
+                1086
+              ],
+              "sha256": "15e01962d615337c57c511f3d6ea0cdeaededdeeeb6db4e20ce024516e7834fa",
+              "source": "assets/art/may17/CGKY11F.png"
+            },
+            "CGKY19G": {
+              "src": "../assets/art/may17/CGKY19G.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                375,
+                66,
+                1050,
+                1086
+              ],
+              "sha256": "4fe8a95ebbc8f90ab6f250d371ea425ad59d090b1671c9aa1b228068afa7983e",
+              "source": "assets/art/may17/CGKY19G.png"
+            },
+            "CGKY16G": {
+              "src": "../assets/art/may17/CGKY16G.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                369,
+                65,
+                1037,
+                1086
+              ],
+              "sha256": "bddbfa89fa7074bd445a51832e7bb7d68aa503602e7cd21975f94dbc292655ea",
+              "source": "assets/art/may17/CGKY16G.png"
+            },
+            "CGKY19F": {
+              "src": "../assets/art/may17/CGKY19F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                80,
+                1054,
+                1086
+              ],
+              "sha256": "975a9ee445170fdcd63da46ca08258c6330ce9a8c6e242891a5061c3b38a060a",
+              "source": "assets/art/may17/CGKY19F.png"
+            },
+            "CGKY10F": {
+              "src": "../assets/art/may17/CGKY10F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                378,
+                78,
+                1044,
+                1086
+              ],
+              "sha256": "6ba8d60ffb6996057f8bda906d91e0357d984bc3609e15e7589f3da154421b66",
+              "source": "assets/art/may17/CGKY10F.png"
+            },
+            "CGKY10G": {
+              "src": "../assets/art/may17/CGKY10G.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                379,
+                69,
+                1046,
+                1086
+              ],
+              "sha256": "2274be651be4ef3eb975d4b7ecbdbdc92ae32c187b7aae70538bdc4dc3d7750e",
+              "source": "assets/art/may17/CGKY10G.png"
+            },
+            "CGKY20F": {
+              "src": "../assets/art/may17/CGKY20F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                373,
+                79,
+                1044,
+                1086
+              ],
+              "sha256": "64dd6a2921070e83cbb1178255f89540bcb47d4c7ebb9d5702a0d8cd1733e5e0",
+              "source": "assets/art/may17/CGKY20F.png"
+            },
+            "CGKY18H": {
+              "src": "../assets/art/may17/CGKY18H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                362,
+                76,
+                1041,
+                1086
+              ],
+              "sha256": "73cf90015d3c4264f6cb1753c8835566a00de0edc0ddb8cd6831cf1609229124",
+              "source": "assets/art/may17/CGKY18H.png"
+            },
+            "CGKY17F": {
+              "src": "../assets/art/may17/CGKY17F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                75,
+                1052,
+                1086
+              ],
+              "sha256": "944600ff4397ec985a31ee5eac5bb79b2899e01ff7e7271f506d529740805300",
+              "source": "assets/art/may17/CGKY17F.png"
+            },
+            "CGKY26F": {
+              "src": "../assets/art/may17/CGKY26F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                70,
+                1058,
+                1086
+              ],
+              "sha256": "a267850c4a3762a3f6fcde1de61ef3761e93f043b5fa19c2eeae2557b3259ec8",
+              "source": "assets/art/may17/CGKY26F.png"
+            },
+            "CGKY15F": {
+              "src": "../assets/art/may17/CGKY15F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                367,
+                74,
+                1045,
+                1086
+              ],
+              "sha256": "3556a06e35a0f7ce504cdcbce33bdfe441afa9a189b3754c632a9942f241e1b0",
+              "source": "assets/art/may17/CGKY15F.png"
+            },
+            "CGKY22G": {
+              "src": "../assets/art/may17/CGKY22G.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                373,
+                61,
+                1051,
+                1086
+              ],
+              "sha256": "1b62d466ebb6d2b6fac4f4846866595e7fe39d500a117d06088937ca03162a29",
+              "source": "assets/art/may17/CGKY22G.png"
+            },
+            "CGKY18G": {
+              "src": "../assets/art/may17/CGKY18G.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                376,
+                68,
+                1042,
+                1086
+              ],
+              "sha256": "b1bdbbdafca5b52c8992ee34df464a07d35830419e7649b30a87cafaac7bef99",
+              "source": "assets/art/may17/CGKY18G.png"
+            },
+            "CGKY25H": {
+              "src": "../assets/art/may17/CGKY25H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                363,
+                78,
+                1059,
+                1086
+              ],
+              "sha256": "f6f2a0215ee4d98e7bda21e05e5932d82f693efc89f5f6a6ebe662d485d25de3",
+              "source": "assets/art/may17/CGKY25H.png"
+            },
+            "CGKY21H": {
+              "src": "../assets/art/may17/CGKY21H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                360,
+                75,
+                1047,
+                1086
+              ],
+              "sha256": "bb269af4ace6969e75bc08ef1b538d09d102839dce60135bed2e31c447e72e89",
+              "source": "assets/art/may17/CGKY21H.png"
+            },
+            "CGKY12F": {
+              "src": "../assets/art/may17/CGKY12F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                367,
+                74,
+                1050,
+                1086
+              ],
+              "sha256": "d70e3296a719e01a9f602ab518a7f859972babb14255120ed1451a74cf3217c9",
+              "source": "assets/art/may17/CGKY12F.png"
+            },
+            "CGKY24F": {
+              "src": "../assets/art/may17/CGKY24F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                79,
+                1054,
+                1086
+              ],
+              "sha256": "67beeee8a386a0dbd4926b2b23ac74b4dfb7fd9780992099c647acd1b2c45493",
+              "source": "assets/art/may17/CGKY24F.png"
+            },
+            "CGKY20G": {
+              "src": "../assets/art/may17/CGKY20G.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                378,
+                68,
+                1045,
+                1086
+              ],
+              "sha256": "ce3ee84c7852e0f298100ff0e3abbae33d6ae5939f71bbaace1b01c902c3d25d",
+              "source": "assets/art/may17/CGKY20G.png"
+            },
+            "CGKY25F": {
+              "src": "../assets/art/may17/CGKY25F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                70,
+                1046,
+                1086
+              ],
+              "sha256": "0f8f2ea9f317fa6673e1c7d45c1f746ab28d6807f47335f79311394e677f9ca6",
+              "source": "assets/art/may17/CGKY25F.png"
+            },
+            "CGKY18F": {
+              "src": "../assets/art/may17/CGKY18F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                376,
+                74,
+                1061,
+                1086
+              ],
+              "sha256": "c2fc0a11238e44d19f7b4b8aaf8a0362950585e7307874b028c9e9d05837be20",
+              "source": "assets/art/may17/CGKY18F.png"
             }
           }
         }
@@ -17564,6 +18488,14 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGFU34B",
           "label": ""
+        },
+        {
+          "id": "CGFU24B",
+          "label": ""
+        },
+        {
+          "id": "CGFU30B",
+          "label": ""
         }
       ],
       "versions": [
@@ -18169,6 +19101,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "0e14decb14bf6c182193fbbd0d10decbfe95f2f6bb7bca84948b54b445970b9a",
               "source": "reference/original/images/cgfu20b/cgfu20b.png"
+            },
+            "CGFU30B": {
+              "src": "../reference/original/images/cgfu30b/cgfu30b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                226,
+                32,
+                929,
+                960
+              ],
+              "sha256": "587712f049aa95153800f81a09c0804d777a01dc4786d783336694563c9b53fe",
+              "source": "reference/original/images/cgfu30b/cgfu30b.png"
+            },
+            "CGFU24B": {
+              "src": "../reference/original/images/cgfu24b/cgfu24b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                19,
+                927,
+                960
+              ],
+              "sha256": "3553497651263a0c496e3da978e0f275c8a12830e6f0e022eeda83c4733fcf8f",
+              "source": "reference/original/images/cgfu24b/cgfu24b.png"
             }
           }
         },
@@ -18774,6 +19732,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "2048bfe2678ef4b6f66d11be930e59bf8e268fdb22e62ec94bb9e6c94391fbff",
               "source": "assets/art/may16/CGFU20B.png"
+            },
+            "CGFU30B": {
+              "src": "../assets/art/may17/CGFU30B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                249,
+                19,
+                1056,
+                1086
+              ],
+              "sha256": "b7df2177b160abe5f8a29241ec8af8a0fdea02d9ab43c83693ae3288e9e994b0",
+              "source": "assets/art/may17/CGFU30B.png"
+            },
+            "CGFU24B": {
+              "src": "../assets/art/may17/CGFU24B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                273,
+                14,
+                1042,
+                1086
+              ],
+              "sha256": "7bbf7e657b680e342c56061c6473cafb1dfc6cbd41781e91e269acec8e22b888",
+              "source": "assets/art/may17/CGFU24B.png"
             }
           }
         }
@@ -35643,6 +36627,98 @@ window.ART_REVIEW_DATA = {
         "CGSN18",
         "CGSN22",
         "SCLAP04"
+      ]
+    },
+    {
+      "id": "chapter-0517",
+      "date": "0517",
+      "name": "第34章 · 5月17日",
+      "resources": [
+        "FGKY02I",
+        "FGKY03A",
+        "FGKY04B",
+        "FGKY08",
+        "FGKY09A",
+        "FGKY09B",
+        "FGKY10A",
+        "FGKY10B",
+        "FGKY10C",
+        "SHGET00",
+        "BG003",
+        "BG007",
+        "BG015",
+        "BG016",
+        "BG017",
+        "BG018",
+        "BG018Y",
+        "BG020",
+        "BG021A",
+        "BG021D",
+        "BG021Y",
+        "BG023",
+        "BG024",
+        "BG024Y",
+        "BG025B",
+        "BG030",
+        "BG033",
+        "BG033A",
+        "BG046",
+        "BG057",
+        "BG080",
+        "BG084",
+        "CGBT11",
+        "CGFU24B",
+        "CGFU30B",
+        "CGKY10F",
+        "CGKY10G",
+        "CGKY11F",
+        "CGKY12F",
+        "CGKY15F",
+        "CGKY16G",
+        "CGKY17F",
+        "CGKY18F",
+        "CGKY18G",
+        "CGKY18H",
+        "CGKY19F",
+        "CGKY19G",
+        "CGKY20F",
+        "CGKY20G",
+        "CGKY21F",
+        "CGKY21H",
+        "CGKY22",
+        "CGKY22G",
+        "CGKY23G",
+        "CGKY24F",
+        "CGKY25F",
+        "CGKY25H",
+        "CGKY26F",
+        "CGNG10E",
+        "CGNG13E",
+        "CGNG23E",
+        "CGNG25E",
+        "CGNG31E",
+        "CGNG32E",
+        "CGRY11",
+        "CGRY12",
+        "CGRY15",
+        "CGRY18",
+        "CGRY25",
+        "CGRY26",
+        "CGSH13",
+        "CGSH14",
+        "CGSH15",
+        "CGSH16",
+        "CGSH18",
+        "CGSH19",
+        "CGSH23",
+        "CGSH24",
+        "CGSH25",
+        "CGSH27",
+        "CGSN10E",
+        "CGSN11E",
+        "CGSN12E",
+        "CGTS10",
+        "CGTS11"
       ]
     }
   ],
@@ -91052,7 +92128,1507 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "CGKY23G": {
+      "id": "CGKY23G",
+      "resource": "CGKY23G",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY23G": {
+              "src": "../reference/original/images/cgky23g/cgky23g.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                323,
+                74,
+                929,
+                960
+              ],
+              "sha256": "3b4e37548f223a1de863ba086d6673a79f9a31ef63fd505c7f4c2e936a280aeb",
+              "source": "reference/original/images/cgky23g/cgky23g.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY23G": {
+              "src": "../assets/art/may17/CGKY23G.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                377,
+                63,
+                1058,
+                1086
+              ],
+              "sha256": "0674467a2fd5836c70d669ff90188a1f24f51439255c7b37f809aed6ca7ad538",
+              "source": "assets/art/may17/CGKY23G.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY21F": {
+      "id": "CGKY21F",
+      "resource": "CGKY21F",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY21F": {
+              "src": "../reference/original/images/cgky21f/cgky21f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "836947a89bc68a91ebdf4ade9645cd3d65dafc2513901673334060f46ff15777",
+              "source": "reference/original/images/cgky21f/cgky21f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY21F": {
+              "src": "../assets/art/may17/CGKY21F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                77,
+                1052,
+                1086
+              ],
+              "sha256": "ef1c3215419cefe6c8fcab302553c188915a9d44bebafe4e85f23350b11d2822",
+              "source": "assets/art/may17/CGKY21F.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY11F": {
+      "id": "CGKY11F",
+      "resource": "CGKY11F",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY11F": {
+              "src": "../reference/original/images/cgky11f/cgky11f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "5fd22ac7326e3a80476c2dc992c2bded574c7fb6a226af79bef962026d71247b",
+              "source": "reference/original/images/cgky11f/cgky11f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY11F": {
+              "src": "../assets/art/may17/CGKY11F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                74,
+                1058,
+                1086
+              ],
+              "sha256": "15e01962d615337c57c511f3d6ea0cdeaededdeeeb6db4e20ce024516e7834fa",
+              "source": "assets/art/may17/CGKY11F.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGKY09B": {
+      "id": "FGKY09B",
+      "resource": "FGKY09B",
+      "label": "杏与朋也 · 回应的吻",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGKY09B": {
+              "src": "../reference/original/images/FGKY09B/FGKY09B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "d23814cd9cc593d7c2401395171570b902d8def21664c219be259728f8c3921f",
+              "source": "reference/original/images/FGKY09B/FGKY09B.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGKY09B": {
+              "src": "../assets/art/may17/FGKY09B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "aadfe73885ee5df735905b54eea7e43228665d05461d87f9e1f6ada9efb6dc8d",
+              "source": "assets/art/may17/FGKY09B.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY19G": {
+      "id": "CGKY19G",
+      "resource": "CGKY19G",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY19G": {
+              "src": "../reference/original/images/cgky19g/cgky19g.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                323,
+                74,
+                929,
+                960
+              ],
+              "sha256": "d9f57baac35ed457a1a162717edca0f9c96ee2b5a199537e2a72b397e09a2214",
+              "source": "reference/original/images/cgky19g/cgky19g.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY19G": {
+              "src": "../assets/art/may17/CGKY19G.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                375,
+                66,
+                1050,
+                1086
+              ],
+              "sha256": "4fe8a95ebbc8f90ab6f250d371ea425ad59d090b1671c9aa1b228068afa7983e",
+              "source": "assets/art/may17/CGKY19G.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGKY08": {
+      "id": "FGKY08",
+      "resource": "FGKY08",
+      "label": "杏 · 短发的决心",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGKY08": {
+              "src": "../reference/original/images/FGKY08/FGKY08.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "ba9262b0752ffcd4943c1adf0e404fd2f7e7cf883a0a0996631e59a5eddf4920",
+              "source": "reference/original/images/FGKY08/FGKY08.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGKY08": {
+              "src": "../assets/art/may17/FGKY08.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "ee3b88ba4885e8ded60dadb63881dfd7b4e9b95ec1d14533d1e3aecc21f2e7b7",
+              "source": "assets/art/may17/FGKY08.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY16G": {
+      "id": "CGKY16G",
+      "resource": "CGKY16G",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY16G": {
+              "src": "../reference/original/images/cgky16g/cgky16g.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                323,
+                74,
+                929,
+                960
+              ],
+              "sha256": "bffdd3656c8ce15a6e97e3cb8a4f7452736c5c6ff83deed188f6da4a15aca053",
+              "source": "reference/original/images/cgky16g/cgky16g.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY16G": {
+              "src": "../assets/art/may17/CGKY16G.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                369,
+                65,
+                1037,
+                1086
+              ],
+              "sha256": "bddbfa89fa7074bd445a51832e7bb7d68aa503602e7cd21975f94dbc292655ea",
+              "source": "assets/art/may17/CGKY16G.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY19F": {
+      "id": "CGKY19F",
+      "resource": "CGKY19F",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY19F": {
+              "src": "../reference/original/images/cgky19f/cgky19f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "c8c9da76631e8bd11d2dd1a48329e4f1e9a2dbcbe0163aaa6ff147f8efb84a4a",
+              "source": "reference/original/images/cgky19f/cgky19f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY19F": {
+              "src": "../assets/art/may17/CGKY19F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                80,
+                1054,
+                1086
+              ],
+              "sha256": "975a9ee445170fdcd63da46ca08258c6330ce9a8c6e242891a5061c3b38a060a",
+              "source": "assets/art/may17/CGKY19F.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGKY10A": {
+      "id": "FGKY10A",
+      "resource": "FGKY10A",
+      "label": "杏 · 靠在手臂上",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGKY10A": {
+              "src": "../reference/original/images/FGKY10A/FGKY10A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "af6212e534362e5b724dc4c13c8f4148973795dc42e4234579520a21812e5ee2",
+              "source": "reference/original/images/FGKY10A/FGKY10A.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGKY10A": {
+              "src": "../assets/art/may17/FGKY10A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "f28dc756554c4925951208128fad2e4526e725f8d600339470e90435c2399205",
+              "source": "assets/art/may17/FGKY10A.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY10F": {
+      "id": "CGKY10F",
+      "resource": "CGKY10F",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY10F": {
+              "src": "../reference/original/images/cgky10f/cgky10f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "caf53eaff25eb9b45da2587da03ca50b7a424fe7fac5ef6f699791830005c967",
+              "source": "reference/original/images/cgky10f/cgky10f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY10F": {
+              "src": "../assets/art/may17/CGKY10F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                378,
+                78,
+                1044,
+                1086
+              ],
+              "sha256": "6ba8d60ffb6996057f8bda906d91e0357d984bc3609e15e7589f3da154421b66",
+              "source": "assets/art/may17/CGKY10F.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY10G": {
+      "id": "CGKY10G",
+      "resource": "CGKY10G",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY10G": {
+              "src": "../reference/original/images/cgky10g/cgky10g.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                323,
+                74,
+                929,
+                960
+              ],
+              "sha256": "2a2aa127d3d04841fd1fdb57fd377373683fef116a8e3294e0353ddb180c3943",
+              "source": "reference/original/images/cgky10g/cgky10g.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY10G": {
+              "src": "../assets/art/may17/CGKY10G.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                379,
+                69,
+                1046,
+                1086
+              ],
+              "sha256": "2274be651be4ef3eb975d4b7ecbdbdc92ae32c187b7aae70538bdc4dc3d7750e",
+              "source": "assets/art/may17/CGKY10G.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY20F": {
+      "id": "CGKY20F",
+      "resource": "CGKY20F",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY20F": {
+              "src": "../reference/original/images/cgky20f/cgky20f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "3960b60d326f6aff12f3e150818830ace9268cc6054b17e73dcc1494bf61fa3e",
+              "source": "reference/original/images/cgky20f/cgky20f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY20F": {
+              "src": "../assets/art/may17/CGKY20F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                373,
+                79,
+                1044,
+                1086
+              ],
+              "sha256": "64dd6a2921070e83cbb1178255f89540bcb47d4c7ebb9d5702a0d8cd1733e5e0",
+              "source": "assets/art/may17/CGKY20F.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY18H": {
+      "id": "CGKY18H",
+      "resource": "CGKY18H",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY18H": {
+              "src": "../reference/original/images/cgky18h/cgky18h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                323,
+                74,
+                929,
+                960
+              ],
+              "sha256": "fc991e458cf17c23b2ad21956a87ee872469fa6b6abbf8eef01ba6801f1044a2",
+              "source": "reference/original/images/cgky18h/cgky18h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY18H": {
+              "src": "../assets/art/may17/CGKY18H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                362,
+                76,
+                1041,
+                1086
+              ],
+              "sha256": "73cf90015d3c4264f6cb1753c8835566a00de0edc0ddb8cd6831cf1609229124",
+              "source": "assets/art/may17/CGKY18H.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY17F": {
+      "id": "CGKY17F",
+      "resource": "CGKY17F",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY17F": {
+              "src": "../reference/original/images/cgky17f/cgky17f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "6a5c42f71dcf01b076cb3befba2b4f46709af93829e3da99b1c5ced1381f2110",
+              "source": "reference/original/images/cgky17f/cgky17f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY17F": {
+              "src": "../assets/art/may17/CGKY17F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                75,
+                1052,
+                1086
+              ],
+              "sha256": "944600ff4397ec985a31ee5eac5bb79b2899e01ff7e7271f506d529740805300",
+              "source": "assets/art/may17/CGKY17F.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY26F": {
+      "id": "CGKY26F",
+      "resource": "CGKY26F",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY26F": {
+              "src": "../reference/original/images/cgky26f/cgky26f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "fee7b5a23a629f2493ea40e5a5b91ae22821229ba6ee4669fad68beca6e386bc",
+              "source": "reference/original/images/cgky26f/cgky26f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY26F": {
+              "src": "../assets/art/may17/CGKY26F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                70,
+                1058,
+                1086
+              ],
+              "sha256": "a267850c4a3762a3f6fcde1de61ef3761e93f043b5fa19c2eeae2557b3259ec8",
+              "source": "assets/art/may17/CGKY26F.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY15F": {
+      "id": "CGKY15F",
+      "resource": "CGKY15F",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY15F": {
+              "src": "../reference/original/images/cgky15f/cgky15f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "7163f7f48cf634344bee99aa0b83ce190654649562f36b8d4408a3cd8c388355",
+              "source": "reference/original/images/cgky15f/cgky15f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY15F": {
+              "src": "../assets/art/may17/CGKY15F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                367,
+                74,
+                1045,
+                1086
+              ],
+              "sha256": "3556a06e35a0f7ce504cdcbce33bdfe441afa9a189b3754c632a9942f241e1b0",
+              "source": "assets/art/may17/CGKY15F.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY22G": {
+      "id": "CGKY22G",
+      "resource": "CGKY22G",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY22G": {
+              "src": "../reference/original/images/cgky22g/cgky22g.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                323,
+                74,
+                929,
+                960
+              ],
+              "sha256": "cc380af48e7c0d8f39fbb68086cf3c19c7cb7af84df0dfefbef6f26f35f001c7",
+              "source": "reference/original/images/cgky22g/cgky22g.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY22G": {
+              "src": "../assets/art/may17/CGKY22G.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                373,
+                61,
+                1051,
+                1086
+              ],
+              "sha256": "1b62d466ebb6d2b6fac4f4846866595e7fe39d500a117d06088937ca03162a29",
+              "source": "assets/art/may17/CGKY22G.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY18G": {
+      "id": "CGKY18G",
+      "resource": "CGKY18G",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY18G": {
+              "src": "../reference/original/images/cgky18g/cgky18g.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                323,
+                74,
+                929,
+                960
+              ],
+              "sha256": "38e34d86bbfffd84a613a89c1b1015081493f82e0f9b2600251d1af20bbd1c90",
+              "source": "reference/original/images/cgky18g/cgky18g.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY18G": {
+              "src": "../assets/art/may17/CGKY18G.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                376,
+                68,
+                1042,
+                1086
+              ],
+              "sha256": "b1bdbbdafca5b52c8992ee34df464a07d35830419e7649b30a87cafaac7bef99",
+              "source": "assets/art/may17/CGKY18G.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY25H": {
+      "id": "CGKY25H",
+      "resource": "CGKY25H",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY25H": {
+              "src": "../reference/original/images/cgky25h/cgky25h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                323,
+                74,
+                929,
+                960
+              ],
+              "sha256": "6d18919660c27c04cc4b0da9145c410b0f81f9b8e4342950ce32bcf95bbb743a",
+              "source": "reference/original/images/cgky25h/cgky25h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY25H": {
+              "src": "../assets/art/may17/CGKY25H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                363,
+                78,
+                1059,
+                1086
+              ],
+              "sha256": "f6f2a0215ee4d98e7bda21e05e5932d82f693efc89f5f6a6ebe662d485d25de3",
+              "source": "assets/art/may17/CGKY25H.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY21H": {
+      "id": "CGKY21H",
+      "resource": "CGKY21H",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY21H": {
+              "src": "../reference/original/images/cgky21h/cgky21h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                323,
+                74,
+                929,
+                960
+              ],
+              "sha256": "b850db1c11ae10dba8f0ac964dba14bb70d431f68b1b7add7d22faf68e358bc1",
+              "source": "reference/original/images/cgky21h/cgky21h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY21H": {
+              "src": "../assets/art/may17/CGKY21H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                360,
+                75,
+                1047,
+                1086
+              ],
+              "sha256": "bb269af4ace6969e75bc08ef1b538d09d102839dce60135bed2e31c447e72e89",
+              "source": "assets/art/may17/CGKY21H.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY12F": {
+      "id": "CGKY12F",
+      "resource": "CGKY12F",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY12F": {
+              "src": "../reference/original/images/cgky12f/cgky12f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "f38b5a86e7b511a44bf2a9bd407b3cadd271216eab153e0fc71020e0bd528cd5",
+              "source": "reference/original/images/cgky12f/cgky12f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY12F": {
+              "src": "../assets/art/may17/CGKY12F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                367,
+                74,
+                1050,
+                1086
+              ],
+              "sha256": "d70e3296a719e01a9f602ab518a7f859972babb14255120ed1451a74cf3217c9",
+              "source": "assets/art/may17/CGKY12F.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY24F": {
+      "id": "CGKY24F",
+      "resource": "CGKY24F",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY24F": {
+              "src": "../reference/original/images/cgky24f/cgky24f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "2767325fbd020e4636aeb9208b2a89633aa1bb883669fe87184c3395d707a889",
+              "source": "reference/original/images/cgky24f/cgky24f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY24F": {
+              "src": "../assets/art/may17/CGKY24F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                79,
+                1054,
+                1086
+              ],
+              "sha256": "67beeee8a386a0dbd4926b2b23ac74b4dfb7fd9780992099c647acd1b2c45493",
+              "source": "assets/art/may17/CGKY24F.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY20G": {
+      "id": "CGKY20G",
+      "resource": "CGKY20G",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY20G": {
+              "src": "../reference/original/images/cgky20g/cgky20g.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                323,
+                74,
+                929,
+                960
+              ],
+              "sha256": "e13ef0b28a72f390cd6067bd58fa615613a6a72c77c1b2b022cd9bc906745a5e",
+              "source": "reference/original/images/cgky20g/cgky20g.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY20G": {
+              "src": "../assets/art/may17/CGKY20G.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                378,
+                68,
+                1045,
+                1086
+              ],
+              "sha256": "ce3ee84c7852e0f298100ff0e3abbae33d6ae5939f71bbaace1b01c902c3d25d",
+              "source": "assets/art/may17/CGKY20G.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGKY10B": {
+      "id": "FGKY10B",
+      "resource": "FGKY10B",
+      "label": "杏 · 闭眼笑容",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGKY10B": {
+              "src": "../reference/original/images/FGKY10B/FGKY10B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "84e368823d43193c6dc67811cba5e91c84a7a665050478a95851889079a8b509",
+              "source": "reference/original/images/FGKY10B/FGKY10B.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGKY10B": {
+              "src": "../assets/art/may17/FGKY10B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "53d060efd921aad0291a60ae39e48742c7357d6314af9512153bca377cb9740e",
+              "source": "assets/art/may17/FGKY10B.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY25F": {
+      "id": "CGKY25F",
+      "resource": "CGKY25F",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY25F": {
+              "src": "../reference/original/images/cgky25f/cgky25f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "3dde0a077c4c274b45d5a3223ffe08b8a52149d11854c115b554406299949b4a",
+              "source": "reference/original/images/cgky25f/cgky25f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY25F": {
+              "src": "../assets/art/may17/CGKY25F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                70,
+                1046,
+                1086
+              ],
+              "sha256": "0f8f2ea9f317fa6673e1c7d45c1f746ab28d6807f47335f79311394e677f9ca6",
+              "source": "assets/art/may17/CGKY25F.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY18F": {
+      "id": "CGKY18F",
+      "resource": "CGKY18F",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY18F": {
+              "src": "../reference/original/images/cgky18f/cgky18f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                337,
+                74,
+                924,
+                960
+              ],
+              "sha256": "e635082b4d1e12e2cfed9e22dc1a87260b4414271889fa3a308479b67eee88da",
+              "source": "reference/original/images/cgky18f/cgky18f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY18F": {
+              "src": "../assets/art/may17/CGKY18F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                376,
+                74,
+                1061,
+                1086
+              ],
+              "sha256": "c2fc0a11238e44d19f7b4b8aaf8a0362950585e7307874b028c9e9d05837be20",
+              "source": "assets/art/may17/CGKY18F.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGFU30B": {
+      "id": "CGFU30B",
+      "resource": "CGFU30B",
+      "label": "伊吹风子",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGFU30B": {
+              "src": "../reference/original/images/cgfu30b/cgfu30b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                226,
+                32,
+                929,
+                960
+              ],
+              "sha256": "587712f049aa95153800f81a09c0804d777a01dc4786d783336694563c9b53fe",
+              "source": "reference/original/images/cgfu30b/cgfu30b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGFU30B": {
+              "src": "../assets/art/may17/CGFU30B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                249,
+                19,
+                1056,
+                1086
+              ],
+              "sha256": "b7df2177b160abe5f8a29241ec8af8a0fdea02d9ab43c83693ae3288e9e994b0",
+              "source": "assets/art/may17/CGFU30B.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGKY09A": {
+      "id": "FGKY09A",
+      "resource": "FGKY09A",
+      "label": "杏与朋也 · 惊讶的吻",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGKY09A": {
+              "src": "../reference/original/images/FGKY09A/FGKY09A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "bb1a563db391c8b8a000f9089ffc4dabea881e59017779d2d55a24fcd66b1247",
+              "source": "reference/original/images/FGKY09A/FGKY09A.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGKY09A": {
+              "src": "../assets/art/may17/FGKY09A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "c21c785e7cff2d4e011ece78a732ffa53cb342a0c64b351023d23904b8dd21c1",
+              "source": "assets/art/may17/FGKY09A.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG25E": {
+      "id": "CGNG25E",
+      "resource": "CGNG25E",
+      "label": "古河渚",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG25E": {
+              "src": "../reference/original/images/cgng25e/cgng25e.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                927,
+                960
+              ],
+              "sha256": "926cfd4a7a916c767747319dcc4cf6fe39e874d88aa6eb434a62d4dd43182e85",
+              "source": "reference/original/images/cgng25e/cgng25e.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG25E": {
+              "src": "../assets/art/may17/CGNG25E.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                417,
+                96,
+                1052,
+                1086
+              ],
+              "sha256": "c386f564eba3b300882e675499c6dbde7222be6418fbd1a9b1026c5ec1560876",
+              "source": "assets/art/may17/CGNG25E.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGFU24B": {
+      "id": "CGFU24B",
+      "resource": "CGFU24B",
+      "label": "伊吹风子",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGFU24B": {
+              "src": "../reference/original/images/cgfu24b/cgfu24b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                19,
+                927,
+                960
+              ],
+              "sha256": "3553497651263a0c496e3da978e0f275c8a12830e6f0e022eeda83c4733fcf8f",
+              "source": "reference/original/images/cgfu24b/cgfu24b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGFU24B": {
+              "src": "../assets/art/may17/CGFU24B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                273,
+                14,
+                1042,
+                1086
+              ],
+              "sha256": "7bbf7e657b680e342c56061c6473cafb1dfc6cbd41781e91e269acec8e22b888",
+              "source": "assets/art/may17/CGFU24B.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGKY10C": {
+      "id": "FGKY10C",
+      "resource": "FGKY10C",
+      "label": "杏 · 结尾淡出",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGKY10C": {
+              "src": "../reference/original/images/FGKY10C/FGKY10C.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "cc956795ca7a54479c40d115cb1f06f432b08739ecd3bf93c7ad6c34d01c4151",
+              "source": "reference/original/images/FGKY10C/FGKY10C.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGKY10C": {
+              "src": "../assets/art/may17/FGKY10C.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "4b02dd2db965c1524a41928fca1eaee05c3ca4e84fc368c1de44f3eb077c1cdb",
+              "source": "assets/art/may17/FGKY10C.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-0516"
+  "defaultChapter": "chapter-0517"
 };

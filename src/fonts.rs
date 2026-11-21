@@ -4,7 +4,13 @@ use glyphon::{
     cosmic_text::skrifa::{FontRef, MetadataProvider},
 };
 use serde::{Deserialize, Serialize};
-use std::{collections::BTreeSet, fs, io::Write, path::Path, sync::Arc};
+use std::{
+    collections::{BTreeSet, HashMap},
+    fs,
+    io::Write,
+    path::Path,
+    sync::Arc,
+};
 
 pub const DEFAULT_FAMILY: &str = "Noto Sans CJK SC";
 
@@ -274,42 +280,203 @@ pub fn font_system() -> FontSystem {
     fonts
 }
 
-/// Read the renderer's existing database once; avoid scanning/loading fonts per frame.
-pub fn available_families(fonts: &FontSystem) -> Vec<String> {
+/// cosmic-text can skip a named family entirely when the requested weight is unavailable.
+/// Cache the family's static weights and variable ranges for the lifetime of the font database.
+#[derive(Default)]
+pub struct FamilyWeights {
+    ranges: HashMap<String, Vec<(u16, u16)>>,
+}
+
+impl FamilyWeights {
+    pub fn resolve(
+        &mut self,
+        fonts: &FontSystem,
+        family: &str,
+        requested: glyphon::Weight,
+    ) -> glyphon::Weight {
+        if !self.ranges.contains_key(family) {
+            let db = fonts.db();
+            let mut ranges = Vec::new();
+            for face in db
+                .faces()
+                .filter(|face| face.families.iter().any(|(name, _)| name == family))
+            {
+                let range = db
+                    .with_face_data(face.id, |data, index| {
+                        let font = FontRef::from_index(data, index).ok()?;
+                        let axis = font
+                            .axes()
+                            .get_by_tag(glyphon::cosmic_text::skrifa::Tag::new(b"wght"))?;
+                        Some((
+                            axis.min_value().ceil() as u16,
+                            axis.max_value().floor() as u16,
+                        ))
+                    })
+                    .flatten()
+                    .filter(|(lo, hi)| lo <= hi)
+                    .unwrap_or((face.weight.0, face.weight.0));
+                if !ranges.contains(&range) {
+                    ranges.push(range);
+                }
+            }
+            self.ranges.insert(family.to_owned(), ranges);
+        }
+        let weight = self.ranges[family]
+            .iter()
+            .map(|&(lo, hi)| requested.0.clamp(lo, hi))
+            .min_by_key(|&w| {
+                (
+                    w.abs_diff(requested.0),
+                    if requested.0 > 500 {
+                        w < requested.0
+                    } else {
+                        w > requested.0
+                    },
+                )
+            });
+        weight.map(glyphon::Weight).unwrap_or(requested)
+    }
+}
+
+pub const PICKER_SAMPLES: [&str; 3] = [
+    "「你喜欢这所学校吗？」",
+    "「この学校は、好きですか」",
+    "存档　读档　返回",
+];
+
+#[derive(Clone, Debug)]
+pub struct FontFamily {
+    pub name: String,
+    pub label: String,
+    pub search: String,
+    pub missing: [String; 3],
+}
+
+pub fn search_key(name: &str) -> String {
+    name.to_lowercase()
+        .chars()
+        .filter(|c| !c.is_whitespace() && !matches!(c, '-' | '_'))
+        .collect()
+}
+
+impl From<&str> for FontFamily {
+    fn from(name: &str) -> Self {
+        let label = match name {
+            DEFAULT_FAMILY => "思源黑体",
+            "Noto Serif CJK SC" => "思源宋体",
+            "Noto Sans CJK JP" => "思源黑体（日文）",
+            "Noto Serif CJK JP" => "思源宋体（日文）",
+            _ => name.trim_end_matches(" (Authorization Required)"),
+        };
+        Self {
+            name: name.into(),
+            label: label.into(),
+            search: search_key(&format!("{label} {name}")),
+            missing: Default::default(),
+        }
+    }
+}
+
+/// Inspect the regular face used for the specimen once, including families that need fallback.
+pub fn available_families(fonts: &FontSystem) -> Vec<FontFamily> {
+    use glyphon::fontdb::{Family, Query};
     let db = fonts.db();
-    let mut families = BTreeSet::new();
-    for face in db.faces() {
-        let Some((family, _)) = face.families.first() else {
+    let names: BTreeSet<_> = db
+        .faces()
+        .filter_map(|face| face.families.first().map(|(name, _)| name))
+        .collect();
+    let mut families = Vec::new();
+    for name in names {
+        let Some(id) = db.query(&Query {
+            families: &[Family::Name(name)],
+            ..Default::default()
+        }) else {
             continue;
         };
-        if families.contains(family) {
-            continue;
-        }
-        let chinese = db
-            .with_face_data(face.id, |data, index| {
-                FontRef::from_index(data, index).is_ok_and(|font| {
-                    let map = font.charmap();
-                    "中文故事".chars().all(|ch| map.map(ch).is_some())
-                })
+        let Some(missing) = db
+            .with_face_data(id, |data, index| {
+                let font = FontRef::from_index(data, index).ok()?;
+                let map = font.charmap();
+                Some(PICKER_SAMPLES.map(|sample| {
+                    let mut missing = String::new();
+                    for c in sample.chars().filter(|c| !c.is_whitespace()) {
+                        if map.map(c).is_none() && !missing.contains(c) {
+                            missing.push(c);
+                        }
+                    }
+                    missing
+                }))
             })
-            .unwrap_or(false);
-        if chinese {
-            families.insert(family.clone());
+            .flatten()
+        else {
+            continue;
+        };
+        let mut family = FontFamily::from(name.as_str());
+        family.missing = missing;
+        if let Some(face) = db.face(id) {
+            for (alias, _) in &face.families {
+                family.search.push(' ');
+                family.search.push_str(&search_key(alias));
+            }
+            if family.label == *name
+                || family.label == name.trim_end_matches(" (Authorization Required)")
+            {
+                if let Some((alias, _)) = face
+                    .families
+                    .iter()
+                    .find(|(alias, _)| alias.chars().any(|c| ('一'..='鿿').contains(&c)))
+                {
+                    family.label = alias
+                        .trim_end_matches(" (Authorization Required)")
+                        .trim_end_matches("（须授权）")
+                        .to_owned();
+                }
+            }
         }
+        families.push(family);
     }
-    families.remove(DEFAULT_FAMILY);
-    let mut result = vec![DEFAULT_FAMILY.into()];
-    // Keep the previously bundled serif alternative near the default.
-    if families.remove("Noto Serif CJK SC") {
-        result.push("Noto Serif CJK SC".into());
-    }
-    result.extend(families);
-    result
+    families.sort_by_key(|f| match f.name.as_str() {
+        DEFAULT_FAMILY => 0,
+        "Noto Serif CJK SC" => 1,
+        _ => 2,
+    });
+    families
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn shaping_keeps_the_selected_family_when_a_weight_is_missing() {
+        use glyphon::{Attrs, Buffer, Family, Metrics, Shaping, Weight, fontdb};
+        let mut db = fontdb::Database::new();
+        db.load_font_data(include_bytes!("../assets/fonts/NotoSerifSC.otf").to_vec());
+        db.load_font_data(include_bytes!("../assets/fonts/NotoSansSC-Bold.otf").to_vec());
+        let mut fonts = FontSystem::new_with_locale_and_db("zh-CN".into(), db);
+        let mut weights = FamilyWeights::default();
+        for (name, requested, expected) in [
+            ("Noto Serif CJK SC", Weight::BOLD, Weight::NORMAL),
+            ("Noto Serif CJK SC", Weight::MEDIUM, Weight::NORMAL),
+            (DEFAULT_FAMILY, Weight::BOLD, Weight::BOLD),
+        ] {
+            let weight = weights.resolve(&fonts, name, requested);
+            assert_eq!(weight, expected);
+            let mut buffer = Buffer::new(&mut fonts, Metrics::new(24., 36.));
+            buffer.set_text(
+                "这所学校",
+                &Attrs::new().family(Family::Name(name)).weight(weight),
+                Shaping::Advanced,
+                None,
+            );
+            buffer.shape_until_scroll(&mut fonts, false);
+            let glyphs: Vec<_> = buffer.layout_runs().flat_map(|run| run.glyphs).collect();
+            assert_eq!(glyphs.len(), 4);
+            for glyph in glyphs {
+                assert_eq!(fonts.db().face(glyph.font_id).unwrap().families[0].0, name);
+            }
+        }
+    }
 
     #[test]
     fn preferences_survive_replacement_and_missing_fields_use_defaults() {

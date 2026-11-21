@@ -397,7 +397,7 @@ class Compiler:
                       reason='Date resource name is resolved by the following calendar call.')
         elif text=='@カレンダー':
             ident=self.calendar_date[-4:]
-            day=parse_id(ident);assert day in range(14,47),ident
+            day=parse_id(ident);assert day in range(14,48),ident
             illustration=day-14 if day<=21 else (day-15)%7+1
             self.emit('calendar_start',scene,line,id=ident,illustration=f'SCLAP{illustration:02d}',
                       label=date_label(day)+'（周'+['一','二','三','四','五','六','日'][(day-14)%7]+'）',
@@ -580,7 +580,7 @@ class Compiler:
 
 
 def main():
-    from may16 import build_chapter
+    from may17 import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}
@@ -663,9 +663,11 @@ def main():
                       (43,'chapter30.fuko.04092400'),
                       (44,'chapter31.fuko.04094180'),
                       (45,'chapter32.fuko.04096890'),
-                      (46,'chapter33.fuko.04099360')]:
+                      (46,'chapter33.fuko.04099360'),
+                      (47,'chapter34.fuko.04104980')]:
         group=day-14 if day<=18 else day-12
-        entries.append(dict(group=group,label=date_label(day)+' · 日期标题',detail='完整日期过场，然后继续当天剧情',node_id=first,calendar=date_id(day)))
+        has_calendar=any(s['kind']=='calendar_start' and s['id']==date_id(day) for s in score['steps'])
+        entries.append(dict(group=group,label=date_label(day)+(' · 日期标题' if has_calendar else ' · 开始当日剧情'),detail='完整日期过场，然后继续当天剧情' if has_calendar else '按原脚本进入当天剧情，无日期动画',node_id=first,**({'calendar':date_id(day)} if has_calendar else {})))
         selected=set()
         for section in sorted(metadata['scenes'],key=lambda s:0 if 'fantasy' in s['route_tags'] else 1):
             ident=section['entry_message']

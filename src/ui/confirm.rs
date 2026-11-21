@@ -366,7 +366,12 @@ impl Ui {
                 });
                 return Some(Signal::None);
             }
-            Key::Named(NamedKey::F11) => return None,
+            _ if crate::bindings::keyboard(key)
+                .and_then(|input| self.settings.bindings.owner(&input))
+                .is_some_and(|(group, _)| group == crate::bindings::Shortcut::Fullscreen) =>
+            {
+                return None;
+            }
             _ => return Some(Signal::None),
         };
         Some(self.perform(action))
@@ -380,6 +385,12 @@ impl Ui {
                 "恢复语音设置",
                 self.confirmation.portrait,
             ),
+            ResetScope::Bindings => (
+                "恢复默认键位？".into(),
+                "键盘和鼠标将恢复默认分配。",
+                "恢复键位",
+                None,
+            ),
             ResetScope::All => (
                 "恢复所有设置？".into(),
                 "所有环境设置、文字样式和窗口模式将恢复默认。\n存档和已读记录会保留。",
@@ -388,7 +399,7 @@ impl Ui {
             ),
             ResetScope::Page(i) => {
                 let (name, detail) = match i {
-                    0 => ("显示", "窗口模式、动画和不透明度将恢复默认。"),
+                    0 => ("显示", "窗口模式、动画、不透明度和帧率限制将恢复默认。"),
                     1 => ("阅读", "文字速度、自动阅读、快进等选项将恢复默认。"),
                     2 => (
                         "声音",
@@ -402,7 +413,7 @@ impl Ui {
                         "文本与字体",
                         "将恢复中文、日文和界面的默认文字样式，\n并切回仅中文模式。",
                     ),
-                    _ => ("系统", "低 CPU 占用和音频设备设置将恢复默认。"),
+                    _ => ("系统", "键盘和鼠标将恢复默认分配。"),
                 };
                 (
                     format!("恢复「{name}」默认设置？"),

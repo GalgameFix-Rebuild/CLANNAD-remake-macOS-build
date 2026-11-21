@@ -104,7 +104,7 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
 
 
         def open_settings():
-            assert 'view=Play->Settings' in click(1030, 696)
+            assert 'view=Play->Settings' in click(1074, 704)
 
         def prefs():
             paths = list(Path(data).rglob('settings.json'))
@@ -113,7 +113,7 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
 
 
         def open_fonts():
-            assert 'view=Play->Settings' in click(1030, 696)
+            assert 'view=Play->Settings' in click(1074, 704)
             click(370, 197)
 
         def fonts_saved():
@@ -195,7 +195,7 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
         assert 'Choice(0)' in result, result
         time.sleep(.4)
         capture('after-bilingual-choice')
-        result = click(465, 696)
+        result = click(570, 704)
         assert 'view=Play->History' in result, result
         capture('bilingual-history')
         click(1115, 111)

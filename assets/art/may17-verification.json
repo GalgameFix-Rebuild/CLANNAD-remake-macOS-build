@@ -1,0 +1,532 @@
+{
+  "date": "2026-11-21",
+  "chapter": "第三十四章 · 5月17日",
+  "status": "completed",
+  "user_art_acceptance": "pending",
+  "fingerprint": "1f0f8b01696ea323",
+  "verification_scope": "May17 full Fuko and exact shared Ryou/Kyou suffix through original ending and undated autumn epilogue; new media and affected save/date/navigation interfaces only. Old verified witnesses reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "whole_game_completeness_inspection": "not_started; requires explicit user confirmation after May18",
+  "source_scope": {
+    "previous_date": "0516",
+    "previous_git_commit": "5343a98e1088eb64f7736b05d03e20020b7257d5",
+    "previous_fingerprint": "123c35d2e6b74d96",
+    "previous_events": 157013,
+    "previous_messages": 78854,
+    "previous_score": "assets/direction/opening-may16-complete-v5.json",
+    "previous_story": "assets/story/opening-may16-complete-v5.json",
+    "dates": [
+      "0517"
+    ],
+    "source_files": [
+      "seen1517.ss",
+      "seen3514.ss:2847-4271"
+    ],
+    "previous_art_count": 1124,
+    "previous_art_canonical_sha256": "b183ad7e6a8c5661058d1264aba2367b683bbf68ba6cdb98de1bcefae7d527e6",
+    "previous_scene_anchors": 2067,
+    "previous_scene_anchors_canonical_sha256": "5dfa8a1322842a3c672e4a4f4ec65d71cc081778d8efbae02deb942575a69071",
+    "scope_notes": [
+      "Full Fuko May17 including original conditional bad ending; shared Ryou/Kyou May17 through original ending and undated autumn epilogue at file end.",
+      "Both source calendars commented; chapter context retained without inserting calendar animations into story.",
+      "BGCHR single-character source alpha retained; Kyou original credits, uniform light gain and clear flag preserved.",
+      "Whole-game completeness inspection held for explicit user confirmation after May18; do not start After Story."
+    ]
+  },
+  "totals": {
+    "messages": 79571,
+    "events": 158357,
+    "original_voices": 33491,
+    "art": 1155,
+    "checkpoints": 3866,
+    "timeline_anchors": 2106,
+    "timeline_kinds": {
+      "scene": 3287,
+      "choice": 279
+    },
+    "timeline_links": 4449,
+    "choice_options": 618,
+    "chapter_resources": 85
+  },
+  "incremental": {
+    "messages": 717,
+    "events": 1344,
+    "new_voices": 213,
+    "new_music": 0,
+    "new_sound_effects": 0,
+    "new_pngs": 31,
+    "new_backgrounds": 0,
+    "new_event_cgs": 6,
+    "new_sprites": 25,
+    "new_timeline_anchors": 39,
+    "new_day_checkpoints": 40,
+    "new_art_checkpoints": 30,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/may17/python-tests.log",
+      "artifacts/may17/rust-tests.log"
+    ],
+    "timeline": "artifacts/may17/timeline-check.log",
+    "audio": "artifacts/may17/new-audio-verification.json",
+    "comparison": "artifacts/may17/review-browser/results.json"
+  },
+  "native": {
+    "native-day": {
+      "count": 40,
+      "record": "artifacts/may17/native-day/checkpoints.json"
+    },
+    "native-art": {
+      "count": 30,
+      "record": "artifacts/may17/native-art/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 6,
+      "record": "artifacts/may17/native-saves/checkpoints.json"
+    },
+    "native-endings": {
+      "count": 5,
+      "record": "artifacts/may17/native-endings/checkpoints.json"
+    }
+  },
+  "native_total": 81,
+  "manual_native_review": {
+    "status": "passed",
+    "evidence": [
+      "artifacts/may17/native-review/native-endings-0.jpg",
+      "artifacts/may17/native-review/native-saves-0.jpg",
+      "artifacts/may17/native-review/native-day-1.jpg",
+      "artifacts/may17/native-review/native-art-1.jpg",
+      "artifacts/may17/native-review/native-art-0.jpg",
+      "artifacts/may17/native-review/native-day-0.jpg"
+    ],
+    "notes": [
+      "All31 original variants and raw PNGs inspected;22 shortened-hair Kyou expressions preserve arms-down/folded/chin-touch pose families and violet eyes; Fuko party hats and Nagisa pajamas checked.",
+      "Six full CGs checked separately for characters, hands, clothing, scene lighting and background: courtyard bob has no ribbon; first/returned kiss differ in Tomoya eye state and his responding hand; arm clasp and final whitening retained.",
+      "Non-message FGKY10C, original credits, uniform light gain, clear flag and Fuko conditional bad ending checked using real saved states.",
+      "Two prior boundaries continue; previous route endings stay closed. Date-only navigation uses real chapter entries without invented calendar animation; calendar sidebar can select dates without an in-story calendar.",
+      "Current interface/audio/fonts/settings source changes included at user direct-submit request. Whole-game completeness inspection NOT started; held for explicit confirmation after May18."
+    ]
+  },
+  "raw_art_review": [
+    {
+      "resource": "CGFU24B",
+      "sha256": "7bbf7e657b680e342c56061c6473cafb1dfc6cbd41781e91e269acec8e22b888",
+      "characters": [
+        "Fuko"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGFU30B",
+      "sha256": "b7df2177b160abe5f8a29241ec8af8a0fdea02d9ab43c83693ae3288e9e994b0",
+      "characters": [
+        "Fuko"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY10F",
+      "sha256": "6ba8d60ffb6996057f8bda906d91e0357d984bc3609e15e7589f3da154421b66",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY10G",
+      "sha256": "2274be651be4ef3eb975d4b7ecbdbdc92ae32c187b7aae70538bdc4dc3d7750e",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY11F",
+      "sha256": "15e01962d615337c57c511f3d6ea0cdeaededdeeeb6db4e20ce024516e7834fa",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY12F",
+      "sha256": "d70e3296a719e01a9f602ab518a7f859972babb14255120ed1451a74cf3217c9",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY15F",
+      "sha256": "3556a06e35a0f7ce504cdcbce33bdfe441afa9a189b3754c632a9942f241e1b0",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY16G",
+      "sha256": "bddbfa89fa7074bd445a51832e7bb7d68aa503602e7cd21975f94dbc292655ea",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY17F",
+      "sha256": "944600ff4397ec985a31ee5eac5bb79b2899e01ff7e7271f506d529740805300",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY18F",
+      "sha256": "c2fc0a11238e44d19f7b4b8aaf8a0362950585e7307874b028c9e9d05837be20",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY18G",
+      "sha256": "b1bdbbdafca5b52c8992ee34df464a07d35830419e7649b30a87cafaac7bef99",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY18H",
+      "sha256": "73cf90015d3c4264f6cb1753c8835566a00de0edc0ddb8cd6831cf1609229124",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY19F",
+      "sha256": "975a9ee445170fdcd63da46ca08258c6330ce9a8c6e242891a5061c3b38a060a",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY19G",
+      "sha256": "4fe8a95ebbc8f90ab6f250d371ea425ad59d090b1671c9aa1b228068afa7983e",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY20F",
+      "sha256": "64dd6a2921070e83cbb1178255f89540bcb47d4c7ebb9d5702a0d8cd1733e5e0",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY20G",
+      "sha256": "ce3ee84c7852e0f298100ff0e3abbae33d6ae5939f71bbaace1b01c902c3d25d",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY21F",
+      "sha256": "ef1c3215419cefe6c8fcab302553c188915a9d44bebafe4e85f23350b11d2822",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY21H",
+      "sha256": "bb269af4ace6969e75bc08ef1b538d09d102839dce60135bed2e31c447e72e89",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY22G",
+      "sha256": "1b62d466ebb6d2b6fac4f4846866595e7fe39d500a117d06088937ca03162a29",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY23G",
+      "sha256": "0674467a2fd5836c70d669ff90188a1f24f51439255c7b37f809aed6ca7ad538",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY24F",
+      "sha256": "67beeee8a386a0dbd4926b2b23ac74b4dfb7fd9780992099c647acd1b2c45493",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY25F",
+      "sha256": "0f8f2ea9f317fa6673e1c7d45c1f746ab28d6807f47335f79311394e677f9ca6",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY25H",
+      "sha256": "f6f2a0215ee4d98e7bda21e05e5932d82f693efc89f5f6a6ebe662d485d25de3",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGKY26F",
+      "sha256": "a267850c4a3762a3f6fcde1de61ef3761e93f043b5fa19c2eeae2557b3259ec8",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "CGNG25E",
+      "sha256": "c386f564eba3b300882e675499c6dbde7222be6418fbd1a9b1026c5ec1560876",
+      "characters": [
+        "Nagisa"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "not_applicable",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGKY08",
+      "sha256": "ee3b88ba4885e8ded60dadb63881dfd7b4e9b95ec1d14533d1e3aecc21f2e7b7",
+      "characters": [
+        "Kyou"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGKY09A",
+      "sha256": "c21c785e7cff2d4e011ece78a732ffa53cb342a0c64b351023d23904b8dd21c1",
+      "characters": [
+        "Kyou",
+        "Tomoya"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGKY09B",
+      "sha256": "aadfe73885ee5df735905b54eea7e43228665d05461d87f9e1f6ada9efb6dc8d",
+      "characters": [
+        "Kyou",
+        "Tomoya"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGKY10A",
+      "sha256": "f28dc756554c4925951208128fad2e4526e725f8d600339470e90435c2399205",
+      "characters": [
+        "Kyou",
+        "Tomoya"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGKY10B",
+      "sha256": "53d060efd921aad0291a60ae39e48742c7357d6314af9512153bca377cb9740e",
+      "characters": [
+        "Kyou",
+        "Tomoya"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    },
+    {
+      "resource": "FGKY10C",
+      "sha256": "4b02dd2db965c1524a41928fca1eaee05c3ca4e84fc368c1de44f3eb077c1cdb",
+      "characters": [
+        "Kyou",
+        "Tomoya"
+      ],
+      "original_variant_review": "passed",
+      "background_review": "passed",
+      "character_review": "passed",
+      "raw_art_review": "passed",
+      "native_review": "passed"
+    }
+  ],
+  "art_provenance": "assets/art/may17/provenance.json",
+  "reuse": "assets/art/may17-reuse.json",
+  "direction": {
+    "boundaries": "Fuko original bad ending closes; good path next1518. Ryou/Kyou reaches original file-ending, retains undated autumn epilogue in current source context.",
+    "calendars": "Both source calendars commented. Chapter entry jumps into story; calendar sidebar dates are chapter selectors.",
+    "ending": "Original credits, closing friendship conversation, FGKY10C fade frame and uniform light gain preserved; clear flag/light count survive saved ending.",
+    "exploration": {
+      "method": "Exact verified prior boundary witnesses, new suffix only.",
+      "explored_states": 57,
+      "executed_events": 5466,
+      "completed": 3,
+      "maximum_choices": 0
+    }
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "52333ed8ebe62506685a652d04de6937c1e6a2686374e00d83e1bfbae5193949",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "mtime_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "storage": {
+    "new_canonical_pngs": 31,
+    "page_png_copies": 0,
+    "raw_generated_bytes_preserved": true,
+    "generated_locations": "Symlinks to canonical project PNGs",
+    "included_interface_changes": "Current interface/audio/font/settings code submitted per user request. Older art replacements and previews remain outside this chapter commit; old committed art metadata retained."
+  },
+  "limitations": [
+    "User art acceptance pending.",
+    "Windows/macOS native runtime checks deferred."
+  ]
+}

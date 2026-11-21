@@ -1,8 +1,11 @@
+use super::settings_design::{color, line, rounded_all_corners};
 use super::*;
+use chrono::{Datelike, NaiveDate};
+use glyphon::Weight;
 use serde::Deserialize;
 use std::sync::LazyLock;
 
-pub(super) const REVIEW_GROUP_LABELS: [&str; 35] = [
+pub(super) const REVIEW_GROUP_LABELS: [&str; 36] = [
     "4月14日",
     "4月15日",
     "4月16日",
@@ -38,12 +41,13 @@ pub(super) const REVIEW_GROUP_LABELS: [&str; 35] = [
     "5月14日",
     "5月15日",
     "5月16日",
+    "5月17日",
 ];
 
 pub(super) fn review_day(group: usize) -> Option<i32> {
     match group {
         0..=4 => Some(14 + group as i32),
-        7..=34 => Some(12 + group as i32),
+        7..=35 => Some(12 + group as i32),
         _ => None,
     }
 }
@@ -62,8 +66,88 @@ static CHECKPOINTS: LazyLock<Vec<Checkpoint>> = LazyLock::new(|| {
         .expect("chapter checkpoints")
 });
 
-pub(super) fn review_layout_offset() -> f32 {
-    (REVIEW_GROUP_LABELS.len().div_ceil(11).saturating_sub(2) as f32 * 44.).min(80.)
+const PAGE_SIZE: usize = 6;
+const SHEET: Rect = [50., 38., 1180., 644.];
+const LEAF: [u8; 3] = [46, 108, 83];
+const DARK: [u8; 4] = [35, 63, 53, 255];
+const QUIET: [u8; 4] = [82, 104, 93, 255];
+const GREEN: [u8; 4] = [30, 98, 72, 255];
+const DISABLED: [u8; 4] = [136, 152, 143, 215];
+
+struct ReviewMonth {
+    first: NaiveDate,
+    groups: [Option<usize>; 31],
+}
+
+static GROUPS: LazyLock<Vec<Vec<&Checkpoint>>> = LazyLock::new(|| {
+    let mut groups = vec![vec![]; REVIEW_GROUP_LABELS.len()];
+    for entry in CHECKPOINTS.iter() {
+        groups[entry.group].push(entry);
+    }
+    groups
+});
+
+static MONTHS: LazyLock<Vec<ReviewMonth>> = LazyLock::new(|| {
+    let mut months = std::collections::BTreeMap::new();
+    for group in 0..REVIEW_GROUP_LABELS.len() {
+        let Some(day) = review_day(group) else {
+            continue;
+        };
+        if GROUPS[group].is_empty() {
+            continue;
+        }
+        let (month, day) = if day <= 30 { (4, day) } else { (5, day - 30) };
+        let date = NaiveDate::from_ymd_opt(2003, month, day as u32).expect("story chapter date");
+        let first = date.with_day(1).unwrap();
+        months.entry(first).or_insert([None; 31])[date.day0() as usize] = Some(group);
+    }
+    months
+        .into_iter()
+        .map(|(first, groups)| ReviewMonth { first, groups })
+        .collect()
+});
+
+fn heading(
+    f: &mut Frame,
+    id: impl Into<String>,
+    value: impl Into<String>,
+    rect: Rect,
+    size: f32,
+    ink: [u8; 4],
+) {
+    f.styled_text(
+        id,
+        value,
+        rect,
+        size,
+        ink,
+        TextStyle {
+            weight: Weight::SEMIBOLD,
+            ..Default::default()
+        },
+    );
+}
+
+fn centered(
+    f: &mut Frame,
+    id: impl Into<String>,
+    value: impl Into<String>,
+    rect: Rect,
+    size: f32,
+    ink: [u8; 4],
+) {
+    let [x, y, w, h] = rect;
+    f.styled_text(
+        id,
+        value,
+        [x, y + (h - size * 1.5) / 2., w, size * 1.5 + 1.],
+        size,
+        ink,
+        TextStyle {
+            centered: true,
+            ..Default::default()
+        },
+    );
 }
 
 impl Ui {
@@ -76,166 +160,403 @@ impl Ui {
         }
     }
 
-    pub(super) fn review_page_count(&self) -> usize {
-        CHECKPOINTS
-            .iter()
-            .filter(|c| c.group == self.review_group)
-            .count()
-            .div_ceil(6)
+    pub(super) fn select_review_group(&mut self, group: usize) {
+        if GROUPS.get(group).is_none_or(Vec::is_empty) {
+            return;
+        }
+        self.review_group = group;
+        self.review_page = 0;
+        if let Some(month) = MONTHS.iter().position(|m| m.groups.contains(&Some(group))) {
+            self.review_month = month;
+        }
     }
 
-    pub(super) fn draw_continuation(&mut self, f: &mut Frame) {
-        self.button(
-            f,
-            "resume_last",
-            "继续上次",
-            [110., 175., 220., 46.],
-            Action::Continue,
-            self.slot(0).exists(),
-            true,
-        );
-        self.button(
-            f,
-            "browse_saves",
-            "读取存档",
-            [350., 175., 190., 46.],
-            Action::Open(View::Load),
-            true,
-            false,
-        );
-        f.text(
-            "review_note",
-            "选择下方段落检查；正常游戏进度会保留。",
-            [600., 184., 550., 32.],
-            17.,
-            MUTED,
-        );
-        for (position, i) in (0..=4)
-            .chain(7..REVIEW_GROUP_LABELS.len())
-            .chain(5..=6)
-            .enumerate()
-        {
-            let label = REVIEW_GROUP_LABELS[i];
-            let rect = [
-                110. + (position % 11) as f32 * 97.,
-                235. + (position / 11) as f32 * 44.,
-                91.,
-                39.,
-            ];
-            if self.review_group == i {
-                f.rect(rect, [0.72, 0.80, 0.82, 0.35]);
-            }
-            self.button(
+    pub(super) fn review_page_count(&self) -> usize {
+        GROUPS[self.review_group].len().div_ceil(PAGE_SIZE)
+    }
+
+    fn review_control(
+        &mut self,
+        f: &mut Frame,
+        id: &str,
+        label: &str,
+        rect: Rect,
+        action: Option<Action>,
+    ) {
+        let hover = action.is_some() && contains(rect, self.menu.local_point(false, self.cursor));
+        let ink = if action.is_none() {
+            DISABLED
+        } else if hover {
+            GREEN
+        } else {
+            DARK
+        };
+        centered(f, id, label, rect, 17., ink);
+        if hover {
+            let [x, y, w, h] = rect;
+            f.rect([x + w * 0.36, y + h - 3., w * 0.28, 2.], color(LEAF, 0.8));
+        }
+        if let Some(action) = action {
+            self.buttons.push(Button { rect, action });
+        }
+    }
+
+    fn review_group_button(&mut self, f: &mut Frame, group: usize, label: &str, rect: Rect) {
+        let selected = group == self.review_group;
+        let hover = contains(rect, self.menu.local_point(false, self.cursor));
+        let [x, y, _, h] = rect;
+        if selected || hover {
+            rounded_all_corners(
                 f,
-                &format!("review_group{i}"),
-                label,
                 rect,
-                Action::ReviewGroup(i),
-                true,
-                false,
+                color(LEAF, if selected { 0.32 } else { 0.08 }),
+                5.,
+                0.,
             );
         }
-        let entries: Vec<_> = CHECKPOINTS
-            .iter()
-            .filter(|c| c.group == self.review_group)
-            .skip(self.review_page * 6)
-            .take(6)
-            .collect();
-        for (i, entry) in entries.iter().enumerate() {
-            let x = 110. + (i % 2) as f32 * 535.;
-            let y = 332. + review_layout_offset() + (i / 2) as f32 * 82.;
-            let rect = [x, y, 515., 72.];
-            let hover = contains(rect, self.menu.local_point(false, self.cursor));
-            f.rect(rect, [0.17, 0.31, 0.40, if hover { 0.17 } else { 0.065 }]);
+        if selected {
+            f.rect([x, y + 5., 3., h - 10.], color(LEAF, 1.));
+        }
+        centered(
+            f,
+            format!("review_group{group}"),
+            label,
+            rect,
+            17.,
+            if selected { GREEN } else { DARK },
+        );
+        self.buttons.push(Button {
+            rect,
+            action: Action::ReviewGroup(group),
+        });
+    }
+
+    fn draw_review_sidebar(&mut self, f: &mut Frame) {
+        rounded_all_corners(
+            f,
+            [77., 163., 250., 491.],
+            color([229, 239, 228], 0.90),
+            10.,
+            0.,
+        );
+        f.text(
+            "review_dates",
+            "剧情日期",
+            [94., 177., 205., 31.],
+            17.,
+            QUIET,
+        );
+        let month = &MONTHS[self.review_month];
+        heading(
+            f,
+            "review_month",
+            format!("{}月", month.first.month()),
+            [94., 208., 125., 44.],
+            28.,
+            DARK,
+        );
+        for (x, direction, target) in [
+            (233., -1., self.review_month.checked_sub(1)),
+            (273., 1., Some(self.review_month + 1)),
+        ] {
+            let rect = [x, 212., 36., 36.];
+            let group = target
+                .and_then(|i| MONTHS.get(i))
+                .and_then(|m| m.groups.iter().flatten().next());
+            if let Some(&group) = group {
+                if contains(rect, self.menu.local_point(false, self.cursor)) {
+                    rounded_all_corners(f, rect, color(LEAF, 0.10), 6., 0.);
+                }
+                self.buttons.push(Button {
+                    rect,
+                    action: Action::ReviewGroup(group),
+                });
+            }
+            let ink = color(LEAF, if group.is_some() { 1. } else { 0.27 });
+            let tip = [x + 18. + 3. * direction, 230.];
+            let tail_x = x + 18. - 3. * direction;
+            line(f, [tail_x, 224.], tip, ink);
+            line(f, tip, [tail_x, 236.], ink);
+        }
+        for (col, weekday) in ["一", "二", "三", "四", "五", "六", "日"]
+            .into_iter()
+            .enumerate()
+        {
+            centered(
+                f,
+                format!("review_weekday{col}"),
+                weekday,
+                [90. + 32. * col as f32, 259., 32., 26.],
+                13.,
+                QUIET,
+            );
+        }
+        f.rect([93., 289., 218., 1.], color(LEAF, 0.20));
+        let mut date = month.first;
+        while date.month() == month.first.month() {
+            let day = date.day0() as usize;
+            let index = month.first.weekday().num_days_from_monday() as usize + day;
+            let rect = [
+                90. + 32. * (index % 7) as f32,
+                299. + 33. * (index / 7) as f32,
+                31.,
+                31.,
+            ];
+            let label = date.day().to_string();
+            if let Some(group) = month.groups[day] {
+                self.review_group_button(f, group, &label, rect);
+            } else {
+                centered(
+                    f,
+                    format!("review_unavailable{day}"),
+                    label,
+                    rect,
+                    16.,
+                    DISABLED,
+                );
+            }
+            date = date.succ_opt().unwrap();
+        }
+        f.rect([93., 512., 218., 1.], color(LEAF, 0.20));
+        f.text(
+            "review_special",
+            "专项检查",
+            [94., 525., 208., 32.],
+            17.,
+            QUIET,
+        );
+        for (index, group) in [5, 6].into_iter().enumerate() {
+            self.review_group_button(
+                f,
+                group,
+                REVIEW_GROUP_LABELS[group],
+                [93., 561. + 41. * index as f32, 218., 36.],
+            );
+        }
+    }
+
+    fn draw_review_card(&mut self, f: &mut Frame, slot: usize, entry: &Checkpoint) {
+        let x = 352. + (slot % 2) as f32 * 429.;
+        let y = 232. + (slot / 2) as f32 * 124.;
+        let rect = [x, y, 414., 112.];
+        let hover = contains(rect, self.menu.local_point(false, self.cursor));
+        rounded_all_corners(
+            f,
+            rect,
+            color(
+                if hover {
+                    [232, 243, 231]
+                } else {
+                    [254, 255, 250]
+                },
+                0.98,
+            ),
+            7.,
+            0.,
+        );
+        rounded_all_corners(
+            f,
+            rect,
+            color(LEAF, if hover { 0.46 } else { 0.16 }),
+            7.,
+            1.,
+        );
+        let picture = [x + 10., y + 13., 152., 86.];
+        if let Some(id) = &entry.calendar {
+            f.rect(picture, color([226, 237, 224], 1.));
+            f.rect([picture[0], picture[1], picture[2], 3.], color(LEAF, 0.75));
+            let date = NaiveDate::parse_from_str(&format!("2003{id}"), "%Y%m%d")
+                .expect("story calendar date");
+            centered(
+                f,
+                format!("calendar_thumbnail{slot}"),
+                format!("{} / {}", date.month(), date.day()),
+                picture,
+                25.,
+                GREEN,
+            );
+        } else {
             let node = self
                 .engine
-                .story
-                .nodes
-                .iter()
-                .find(|n| n.id == entry.node_id)
+                .node_by_id(&entry.node_id)
                 .expect("checkpoint node");
-            if entry.calendar.is_some() {
-                f.rect([x + 8., y + 6., 112., 60.], [1., 1., 1., 1.]);
-                f.text(
-                    format!("calendar_thumbnail{i}"),
-                    format!(
-                        "{} / {}",
-                        entry.calendar.as_deref().unwrap_or("0414")[..2]
-                            .parse::<u32>()
-                            .unwrap_or(4),
-                        entry.calendar.as_deref().unwrap_or("0414")[2..]
-                            .parse::<u32>()
-                            .unwrap_or(14)
-                    ),
-                    [x + 24., y + 24., 96., 36.],
-                    22.,
-                    MUTED,
-                );
-            } else if node.background == "AKA" {
-                f.rect([x + 8., y + 6., 112., 60.], [1., 0., 0., 1.]);
+            if node.background == "AKA" {
+                f.rect(picture, [1., 0., 0., 1.]);
             } else if let Some(art) = clannad_remake::assets::art(&node.background) {
-                f.image([x + 8., y + 6., 112., 60.], art.texture, 1.);
+                f.image(picture, art.texture, 1.);
             } else {
                 let scene = if node.background.is_empty() {
                     node.scene
                 } else {
                     resource_scene(&node.background)
                 };
-                f.image(
-                    [x + 8., y + 6., 112., 60.],
-                    crate::render::scene_texture(scene),
-                    1.,
-                );
+                f.image(picture, crate::render::scene_texture(scene), 1.);
             }
-            f.text(
-                format!("checkpoint{i}"),
-                &entry.label,
-                [x + 138., y + 6., 365., 32.],
-                21.,
-                if hover { ROSE } else { INK },
-            );
-            f.text(
-                format!("checkpoint_detail{i}"),
-                &entry.detail,
-                [x + 138., y + 39., 365., 27.],
-                15.,
-                MUTED,
-            );
-            self.buttons.push(Button {
-                rect,
-                action: entry.calendar.as_ref().map_or_else(
-                    || Action::Jump(entry.node_id.clone()),
-                    |id| Action::Calendar(id.clone()),
-                ),
-            });
+            rounded_all_corners(f, picture, color(LEAF, 0.20), 1., 1.);
         }
-        let pages = self.review_page_count();
-        self.button(
+        let width = 230.;
+        let title_size = 20.;
+        let title_height =
+            (text::lines(&entry.label, width, title_size).min(2) as f32) * title_size * 1.5;
+        let detail_size = 14.;
+        let detail_height =
+            (text::lines(&entry.detail, width, detail_size).min(2) as f32) * detail_size * 1.5;
+        let text_y = y + (rect[3] - title_height - detail_height - 4.) / 2.;
+        heading(
             f,
-            "review_prev",
-            "上一页",
-            [110., 605. + review_layout_offset().min(52.), 160., 43.],
-            Action::ReviewPage(-1),
-            self.review_page > 0,
-            false,
+            format!("checkpoint{slot}"),
+            &entry.label,
+            [x + 174., text_y, width, title_height + 1.],
+            title_size,
+            if hover { GREEN } else { DARK },
         );
         f.text(
+            format!("checkpoint_detail{slot}"),
+            &entry.detail,
+            [
+                x + 174.,
+                text_y + title_height + 4.,
+                width,
+                detail_height + 1.,
+            ],
+            detail_size,
+            QUIET,
+        );
+        self.buttons.push(Button {
+            rect,
+            action: entry.calendar.as_ref().map_or_else(
+                || Action::Jump(entry.node_id.clone()),
+                |id| Action::Calendar(id.clone()),
+            ),
+        });
+    }
+
+    pub(super) fn draw_continuation(&mut self, f: &mut Frame) {
+        self.menu_surface(f, SHEET);
+        f.rect(SHEET, color([246, 249, 241], 0.91));
+        f.quads.last_mut().unwrap().rounding = [30., 0.];
+
+        self.review_control(
+            f,
+            "back",
+            "‹ 返回",
+            [78., 73., 78., 43.],
+            Some(Action::Back),
+        );
+        f.rect([169., 68., 1., 61.], color(LEAF, 0.28));
+        heading(
+            f,
+            "panel_heading",
+            "继续游戏",
+            [192., 56., 420., 57.],
+            35.,
+            DARK,
+        );
+        f.text(
+            "review_note",
+            "选择片段进行检查，正常游戏进度会保留。",
+            [194., 112., 580., 26.],
+            15.,
+            QUIET,
+        );
+        self.review_control(
+            f,
+            "resume_last",
+            "继续上次",
+            [921., 74., 117., 40.],
+            self.slot(0).exists().then_some(Action::Continue),
+        );
+        f.rect([1048., 83., 1., 22.], color(LEAF, 0.24));
+        self.review_control(
+            f,
+            "browse_saves",
+            "读取存档",
+            [1060., 74., 129., 40.],
+            Some(Action::Open(View::Load)),
+        );
+        f.rect([78., 149., 1117., 1.], color(LEAF, 0.24));
+
+        self.draw_review_sidebar(f);
+        let group = GROUPS[self.review_group].as_slice();
+        heading(
+            f,
+            "review_selected_group",
+            REVIEW_GROUP_LABELS[self.review_group],
+            [352., 169., 520., 54.],
+            31.,
+            DARK,
+        );
+        f.styled_text(
+            "review_count",
+            format!("{} 个片段", group.len()),
+            [973., 184., 222., 32.],
+            16.,
+            QUIET,
+            TextStyle {
+                right_aligned: true,
+                ..Default::default()
+            },
+        );
+        for (slot, entry) in group
+            .iter()
+            .skip(self.review_page * PAGE_SIZE)
+            .take(PAGE_SIZE)
+            .enumerate()
+        {
+            self.draw_review_card(f, slot, entry);
+        }
+        f.rect([352., 610., 843., 1.], color(LEAF, 0.20));
+        let pages = self.review_page_count();
+        centered(
+            f,
             "review_page",
             format!("{} / {}", self.review_page + 1, pages),
-            [545., 615. + review_layout_offset().min(52.), 160., 30.],
-            18.,
-            MUTED,
+            [352., 616., 83., 40.],
+            17.,
+            QUIET,
         );
-        self.button(
+        self.review_control(
+            f,
+            "review_prev",
+            "‹ 上一页",
+            [978., 616., 102., 40.],
+            (self.review_page > 0).then_some(Action::ReviewPage(-1)),
+        );
+        self.review_control(
             f,
             "review_next",
-            "下一页",
-            [1000., 605. + review_layout_offset().min(52.), 160., 43.],
-            Action::ReviewPage(1),
-            self.review_page + 1 < pages,
-            false,
+            "下一页 ›",
+            [1090., 616., 105., 40.],
+            (self.review_page + 1 < pages).then_some(Action::ReviewPage(1)),
         );
     }
+}
+
+#[cfg(test)]
+fn assert_review_calendar(ui: &Ui, frame: &Frame) {
+    let month = &MONTHS[ui.review_month];
+    for entry in CHECKPOINTS.iter().filter(|entry| entry.calendar.is_some()) {
+        let calendar = entry.calendar.as_ref().unwrap();
+        let date = NaiveDate::parse_from_str(&format!("2003{calendar}"), "%Y%m%d").unwrap();
+        let id = format!("review_group{}", entry.group);
+        assert_eq!(
+            frame.text.iter().any(|t| t.id == id),
+            date.month() == month.first.month()
+        );
+    }
+    for group in [5, 6, ui.review_group] {
+        assert!(
+            ui.buttons
+                .iter()
+                .any(|b| matches!(b.action, Action::ReviewGroup(g) if g == group))
+        );
+    }
+    let heading = frame
+        .text
+        .iter()
+        .find(|t| t.id == "review_selected_group")
+        .unwrap();
+    assert_eq!(heading.value, REVIEW_GROUP_LABELS[ui.review_group]);
 }
 
 #[cfg(test)]
@@ -625,7 +946,6 @@ mod may_tests {
                     .any(|t| t.id == "calendar_thumbnail0" && t.value == thumbnail)
             );
         }
-        assert_eq!(REVIEW_GROUP_LABELS.len(), 28);
         if path.exists() {
             std::fs::remove_dir_all(path).unwrap();
         }
@@ -670,11 +990,9 @@ mod may_tests {
 mod may04_06_tests {
     use super::*;
     #[test]
-    fn may04_06_three_date_rows_cards_and_pager_do_not_overlap() {
+    fn may04_06_date_sidebar_cards_and_pager_do_not_overlap() {
         let path = std::env::temp_dir().join(format!("clannad-may04-06-ui-{}", std::process::id()));
         let mut ui = Ui::new(path.clone()).unwrap();
-        assert_eq!(REVIEW_GROUP_LABELS.len(), 28);
-        assert_eq!(review_layout_offset(), 44.);
         for (group, day, thumbnail) in [(22, 34, "5 / 4"), (23, 35, "5 / 5"), (24, 36, "5 / 6")] {
             assert_eq!(review_day(group), Some(day));
             ui.perform(Action::Open(View::Continue));
@@ -697,14 +1015,13 @@ mod may04_06_tests {
                 .iter()
                 .filter(|b| matches!(b.action, Action::Jump(_) | Action::Calendar(_)))
                 .collect();
-            assert_eq!(labels.len(), 25);
+            assert_review_calendar(&ui, &frame);
             assert_eq!(cards.len(), 6);
-            let bottom = labels
+            let sidebar_right = labels
                 .iter()
-                .map(|b| b.rect[1] + b.rect[3])
+                .map(|b| b.rect[0] + b.rect[2])
                 .fold(0., f32::max);
-            let first = cards.iter().map(|b| b.rect[1]).fold(720., f32::min);
-            assert!(bottom < first);
+            assert!(cards.iter().all(|b| b.rect[0] > sidebar_right));
             let bottom = cards
                 .iter()
                 .map(|b| b.rect[1] + b.rect[3])
@@ -737,7 +1054,6 @@ mod may07_tests {
                 std::fs::read(path).unwrap()
             );
         }
-        assert_eq!(REVIEW_GROUP_LABELS.len(), 28);
         assert_eq!(REVIEW_GROUP_LABELS[25], "5月7日");
         assert_eq!(review_day(25), Some(37));
         ui.perform(Action::Open(View::Continue));
@@ -750,14 +1066,7 @@ mod may07_tests {
                 .iter()
                 .any(|t| t.id == "calendar_thumbnail0" && t.value == "5 / 7")
         );
-        assert_eq!(
-            ui.buttons
-                .iter()
-                .filter(|b| matches!(b.action, Action::ReviewGroup(_)))
-                .count(),
-            28
-        );
-        assert_eq!(review_layout_offset(), 44.);
+        assert_review_calendar(&ui, &frame);
         ui.perform(Action::Calendar("0507".into()));
         let cues = ui.director.tick(2400);
         ui.apply_cues(cues);
@@ -787,7 +1096,6 @@ mod may08_tests {
                 std::fs::read(path).unwrap()
             );
         }
-        assert_eq!(REVIEW_GROUP_LABELS.len(), 28);
         assert_eq!(REVIEW_GROUP_LABELS[26], "5月8日");
         assert_eq!(review_day(26), Some(38));
         ui.perform(Action::Open(View::Continue));
@@ -800,14 +1108,7 @@ mod may08_tests {
                 .iter()
                 .any(|t| t.id == "calendar_thumbnail0" && t.value == "5 / 8")
         );
-        assert_eq!(
-            ui.buttons
-                .iter()
-                .filter(|b| matches!(b.action, Action::ReviewGroup(_)))
-                .count(),
-            28
-        );
-        assert_eq!(review_layout_offset(), 44.);
+        assert_review_calendar(&ui, &frame);
         ui.perform(Action::Calendar("0508".into()));
         let cues = ui.director.tick(2400);
         ui.apply_cues(cues);
@@ -837,7 +1138,6 @@ mod may09_tests {
                 std::fs::read(path).unwrap()
             );
         }
-        assert_eq!(REVIEW_GROUP_LABELS.len(), 28);
         assert_eq!(REVIEW_GROUP_LABELS[27], "5月9日");
         assert_eq!(review_day(27), Some(39));
         ui.perform(Action::Open(View::Continue));
@@ -850,14 +1150,7 @@ mod may09_tests {
                 .iter()
                 .any(|t| t.id == "calendar_thumbnail0" && t.value == "5 / 9")
         );
-        assert_eq!(
-            ui.buttons
-                .iter()
-                .filter(|b| matches!(b.action, Action::ReviewGroup(_)))
-                .count(),
-            28
-        );
-        assert_eq!(review_layout_offset(), 44.);
+        assert_review_calendar(&ui, &frame);
         ui.perform(Action::Calendar("0509".into()));
         let cues = ui.director.tick(2400);
         ui.apply_cues(cues);
@@ -887,7 +1180,6 @@ mod may10_tests {
                 std::fs::read(path).unwrap()
             );
         }
-        assert_eq!(REVIEW_GROUP_LABELS.len(), 29);
         assert_eq!(REVIEW_GROUP_LABELS[28], "5月10日");
         assert_eq!(review_day(28), Some(40));
         ui.perform(Action::Open(View::Continue));
@@ -900,14 +1192,7 @@ mod may10_tests {
                 .iter()
                 .any(|t| t.id == "calendar_thumbnail0" && t.value == "5 / 10")
         );
-        assert_eq!(
-            ui.buttons
-                .iter()
-                .filter(|b| matches!(b.action, Action::ReviewGroup(_)))
-                .count(),
-            29
-        );
-        assert_eq!(review_layout_offset(), 44.);
+        assert_review_calendar(&ui, &frame);
         ui.perform(Action::Calendar("0510".into()));
         let cues = ui.director.tick(2400);
         ui.apply_cues(cues);
@@ -937,7 +1222,6 @@ mod may11_tests {
                 std::fs::read(path).unwrap()
             );
         }
-        assert_eq!(REVIEW_GROUP_LABELS.len(), 30);
         assert_eq!(REVIEW_GROUP_LABELS[29], "5月11日");
         assert_eq!(review_day(29), Some(41));
         ui.perform(Action::Open(View::Continue));
@@ -950,14 +1234,7 @@ mod may11_tests {
                 .iter()
                 .any(|t| t.id == "calendar_thumbnail0" && t.value == "5 / 11")
         );
-        assert_eq!(
-            ui.buttons
-                .iter()
-                .filter(|b| matches!(b.action, Action::ReviewGroup(_)))
-                .count(),
-            30
-        );
-        assert_eq!(review_layout_offset(), 44.);
+        assert_review_calendar(&ui, &frame);
         ui.perform(Action::Calendar("0511".into()));
         let cues = ui.director.tick(2400);
         ui.apply_cues(cues);
@@ -987,7 +1264,6 @@ mod may12_tests {
                 std::fs::read(path).unwrap()
             );
         }
-        assert_eq!(REVIEW_GROUP_LABELS.len(), 31);
         assert_eq!(REVIEW_GROUP_LABELS[30], "5月12日");
         assert_eq!(review_day(30), Some(42));
         ui.perform(Action::Open(View::Continue));
@@ -1000,14 +1276,7 @@ mod may12_tests {
                 .iter()
                 .any(|t| t.id == "calendar_thumbnail0" && t.value == "5 / 12")
         );
-        assert_eq!(
-            ui.buttons
-                .iter()
-                .filter(|b| matches!(b.action, Action::ReviewGroup(_)))
-                .count(),
-            31
-        );
-        assert_eq!(review_layout_offset(), 44.);
+        assert_review_calendar(&ui, &frame);
         ui.perform(Action::Calendar("0512".into()));
         let cues = ui.director.tick(2400);
         ui.apply_cues(cues);
@@ -1037,7 +1306,6 @@ mod may13_tests {
                 std::fs::read(path).unwrap()
             );
         }
-        assert_eq!(REVIEW_GROUP_LABELS.len(), 32);
         assert_eq!(REVIEW_GROUP_LABELS[31], "5月13日");
         assert_eq!(review_day(31), Some(43));
         ui.perform(Action::Open(View::Continue));
@@ -1050,14 +1318,7 @@ mod may13_tests {
                 .iter()
                 .any(|t| t.id == "calendar_thumbnail0" && t.value == "5 / 13")
         );
-        assert_eq!(
-            ui.buttons
-                .iter()
-                .filter(|b| matches!(b.action, Action::ReviewGroup(_)))
-                .count(),
-            32
-        );
-        assert_eq!(review_layout_offset(), 44.);
+        assert_review_calendar(&ui, &frame);
         ui.perform(Action::Calendar("0513".into()));
         let cues = ui.director.tick(2400);
         ui.apply_cues(cues);
@@ -1087,7 +1348,6 @@ mod may14_tests {
                 std::fs::read(path).unwrap()
             );
         }
-        assert_eq!(REVIEW_GROUP_LABELS.len(), 33);
         assert_eq!(REVIEW_GROUP_LABELS[32], "5月14日");
         assert_eq!(review_day(32), Some(44));
         ui.perform(Action::Open(View::Continue));
@@ -1100,14 +1360,7 @@ mod may14_tests {
                 .iter()
                 .any(|t| t.id == "calendar_thumbnail0" && t.value == "5 / 14")
         );
-        assert_eq!(
-            ui.buttons
-                .iter()
-                .filter(|b| matches!(b.action, Action::ReviewGroup(_)))
-                .count(),
-            33
-        );
-        assert_eq!(review_layout_offset(), 44.);
+        assert_review_calendar(&ui, &frame);
         ui.perform(Action::Calendar("0514".into()));
         let cues = ui.director.tick(2400);
         ui.apply_cues(cues);
@@ -1137,7 +1390,6 @@ mod may15_tests {
                 std::fs::read(path).unwrap()
             );
         }
-        assert_eq!(REVIEW_GROUP_LABELS.len(), 34);
         assert_eq!(REVIEW_GROUP_LABELS[33], "5月15日");
         assert_eq!(review_day(33), Some(45));
         ui.perform(Action::Open(View::Continue));
@@ -1150,14 +1402,7 @@ mod may15_tests {
                 .iter()
                 .any(|t| t.id == "calendar_thumbnail0" && t.value == "5 / 15")
         );
-        assert_eq!(
-            ui.buttons
-                .iter()
-                .filter(|b| matches!(b.action, Action::ReviewGroup(_)))
-                .count(),
-            34
-        );
-        assert_eq!(review_layout_offset(), 80.);
+        assert_review_calendar(&ui, &frame);
         let content_bottom = ui
             .buttons
             .iter()
@@ -1203,7 +1448,6 @@ mod may16_tests {
                 std::fs::read(path).unwrap()
             );
         }
-        assert_eq!(REVIEW_GROUP_LABELS.len(), 35);
         assert_eq!(REVIEW_GROUP_LABELS[34], "5月16日");
         assert_eq!(review_day(34), Some(46));
         ui.perform(Action::Open(View::Continue));
@@ -1216,14 +1460,7 @@ mod may16_tests {
                 .iter()
                 .any(|t| t.id == "calendar_thumbnail0" && t.value == "5 / 16")
         );
-        assert_eq!(
-            ui.buttons
-                .iter()
-                .filter(|b| matches!(b.action, Action::ReviewGroup(_)))
-                .count(),
-            35
-        );
-        assert_eq!(review_layout_offset(), 80.);
+        assert_review_calendar(&ui, &frame);
         let content_bottom = ui
             .buttons
             .iter()
@@ -1249,6 +1486,36 @@ mod may16_tests {
                 .iter()
                 .any(|t| t.id == "calendar.date" && t.value == "5月16日（周五）")
         );
+        assert!(ui.review_mode);
+        std::fs::remove_dir_all(path).ok();
+    }
+}
+
+#[cfg(test)]
+mod may17_tests {
+    use super::*;
+    #[test]
+    fn may17_date_navigation_without_invented_calendar_keeps_live_progress() {
+        let path = std::env::temp_dir().join(format!("clannad-may17-ui-{}", std::process::id()));
+        let mut ui = Ui::new(path.clone()).unwrap();
+        assert_eq!(REVIEW_GROUP_LABELS[35], "5月17日");
+        assert_eq!(review_day(35), Some(47));
+        ui.perform(Action::Open(View::Continue));
+        ui.perform(Action::ReviewGroup(35));
+        let f = ui.frame();
+        assert_review_calendar(&ui, &f);
+        let first = GROUPS[35][0];
+        assert!(first.calendar.is_none());
+        assert_eq!(first.node_id, "chapter34.fuko.04104980");
+        assert!(
+            ui.buttons
+                .iter()
+                .any(|b| matches!(&b.action,Action::Jump(id) if id==&first.node_id))
+        );
+        assert!(!f.text.iter().any(|t| t.id == "calendar_thumbnail0"));
+        ui.perform(Action::Jump(first.node_id.clone()));
+        assert!(ui.director.state.date.starts_with("5月17日"));
+        assert!(ui.director.state.calendar.is_none());
         assert!(ui.review_mode);
         std::fs::remove_dir_all(path).ok();
     }

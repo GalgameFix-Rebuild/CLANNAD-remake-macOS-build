@@ -196,6 +196,7 @@ impl Ui {
             self.menu.keyboard = false;
             self.pause_pointer_moved(pointer);
             self.choice_pointer_moved(pointer);
+            self.hover_font_result(pointer);
             if self.panel.reset.is_none() {
                 self.panel.focus = None;
             }
@@ -253,18 +254,23 @@ impl Ui {
         if matches!(self.view, View::Save | View::Load) {
             return self.archive_key(key);
         }
+        if self.view == View::History {
+            return self.history_key(key);
+        }
         if let Some(signal) = self.pause_key(key) {
             return Some(signal);
         }
-        if self.view == View::Play
-            && (matches!(key, Key::Named(NamedKey::Space))
-                || matches!(key, Key::Character(k) if k.eq_ignore_ascii_case("h")))
-        {
-            self.toggle_dialogue();
-            return Some(Signal::None);
-        }
-        if self.view == View::Play && !self.director.choice_options().is_empty() {
-            return self.choice_key(key);
+        if self.view == View::Play {
+            let choices = !self.director.choice_options().is_empty();
+            if choices && matches!(key, Key::Named(NamedKey::ArrowUp | NamedKey::ArrowDown)) {
+                return self.choice_key(key);
+            }
+            let input = crate::bindings::keyboard(key)?;
+            let action = self.mapped_action(&input)?;
+            if choices && matches!(action, Action::Advance) {
+                return self.choice_key(&Key::Named(NamedKey::Enter));
+            }
+            return Some(self.perform(action));
         }
         if matches!(self.view, View::Settings | View::Fonts) {
             return self.settings_key(key);

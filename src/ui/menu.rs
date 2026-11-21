@@ -552,13 +552,16 @@ impl Ui {
             self.menu.stationary_start = None;
             self.open_navigation_confirmation();
         }
+        if self.view == View::History {
+            self.menu.stationary_start = None;
+        }
         if matches!(self.view, View::Save | View::Load) {
             self.refresh_archive();
         }
         self.menu
             .change(self.view, !self.settings.no_window_animation);
         if self.menu.closing() {
-            self.audio.pause();
+            self.audio.pause_scene_audio();
         }
     }
     pub(super) fn menu_scene_art(&self) -> (usize, Rect) {
@@ -620,6 +623,13 @@ impl Ui {
         );
     }
     pub(super) fn pause_menu(&mut self, f: &mut Frame) {
+        // The backdrop stays fixed while the drawer moves. Its controls take hit priority.
+        self.buttons.push(Button {
+            rect: self
+                .menu
+                .local_rect(true, [0., 0., crate::render::W, crate::render::H]),
+            action: Action::Back,
+        });
         self.menu_surface(f, PANEL);
         let p = self.menu.palette;
         f.image(
@@ -776,7 +786,12 @@ impl Ui {
             for (index, text) in f.text[start.1..].iter_mut().enumerate() {
                 if matches!(
                     self.view,
-                    View::Save | View::Load | View::TitleConfirm | View::QuitConfirm
+                    View::Save
+                        | View::Load
+                        | View::Continue
+                        | View::History
+                        | View::TitleConfirm
+                        | View::QuitConfirm
                 ) || text.id.starts_with("confirm_")
                     || (self.panel.reset.is_some() && start.1 + index >= overlay_text)
                 {
@@ -788,7 +803,7 @@ impl Ui {
                     continue;
                 }
                 if text.font != FontTarget::Ui {
-                    if text.id.starts_with("history_") || text.id.starts_with("slot_") {
+                    if text.id.starts_with("slot_") {
                         let alpha = text.color[3];
                         text.color = p.ink;
                         text.color[3] = alpha;
@@ -958,7 +973,9 @@ mod tests {
         ui.menu.tick(440, true);
         ui.frame();
         let before = ui.director.snapshot();
-        ui.perform(Action::Back);
+        ui.pointer_moved((900., 360.));
+        ui.mouse_released(winit::event::MouseButton::Left);
+        assert_eq!(ui.view, View::Play);
         assert!(ui.menu.closing());
         ui.update();
         ui.perform(Action::Advance);

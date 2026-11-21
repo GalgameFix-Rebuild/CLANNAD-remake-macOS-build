@@ -29,12 +29,12 @@ pub enum SettingChange {
     DuckVolume(f32),
     MuteUnfocused,
     ContinueVoice,
-    KeepDeviceAlive,
     CharacterVolume(usize, f32),
     CharacterEnabled(usize),
 }
 
 const SAMPLE: &str = "这条长长的坡道，\n我们一起攀登吧。";
+pub(super) const TAB_RAIL: Rect = [110., 174., 1060., 46.];
 pub(super) const SETTINGS_TABS: [(usize, &str); 6] = [
     (0, "显示与画面"),
     (5, "文本与字体"),
@@ -67,7 +67,9 @@ impl Ui {
             .iter()
             .position(|&(id, _)| id == tab)
             .unwrap_or(0);
-        [115. + position as f32 * 175., 176., 160., 42.]
+        let [x, y, width, height] = TAB_RAIL;
+        let cell = width / SETTINGS_TABS.len() as f32;
+        [x + position as f32 * cell, y + 2., cell, height - 4.]
     }
     pub(super) fn settings_toggle(
         &mut self,
@@ -245,6 +247,15 @@ impl Ui {
             SliderTarget::Opacity,
             true,
         );
+        Self::settings_label(f, "reduce_cpu_label", "限制帧率（30 FPS）", 536.);
+        self.settings_toggle(
+            f,
+            "reduce_cpu",
+            375.,
+            536.,
+            self.settings.reduce_cpu,
+            SettingChange::ReduceCpu,
+        );
         let preview = [835., 236., 310., 310. * 9. / 16.];
         self.settings_preview(f, "display", preview, false);
         if !self.settings.fullscreen {
@@ -328,16 +339,33 @@ impl Ui {
             Self::settings_label(f, &format!("{id}_label"), label, y);
             self.settings_toggle(f, id, 375., y, value, change);
         }
+        let skip = self.settings.bindings.get(crate::bindings::Shortcut::Skip);
         f.text(
             "skip_help",
-            "按住 Ctrl 快进",
+            if skip.is_empty() {
+                "快进尚未绑定键位".into()
+            } else {
+                format!(
+                    "按住 {} 快进",
+                    skip.iter()
+                        .map(|s| crate::bindings::label(s))
+                        .collect::<Vec<_>>()
+                        .join(" / ")
+                )
+            },
             [510., 394., 280., 30.],
             18.,
             MUTED,
         );
         f.text(
             "wheel_help",
-            "向上滚动回看上一句",
+            match self.settings.bindings.owner("WheelDown") {
+                Some((crate::bindings::Shortcut::Advance, _)) => {
+                    "控制向下滚动是否推进对话。".into()
+                }
+                Some((group, _)) => format!("向下滚动可{}", group.title()),
+                None => "滚轮向下未绑定".into(),
+            },
             [510., 444., 290., 30.],
             18.,
             MUTED,
@@ -366,11 +394,8 @@ impl Ui {
             MUTED,
         );
     }
-    pub(super) fn settings_preview(&self, f: &mut Frame, id: &str, rect: Rect, animated: bool) {
-        let [x, y, w, _] = rect;
-        let h = w * 9. / 16.;
-        // Preserve the scene's aspect ratio; the lower reading band uses the
-        // same colors, opacity and soft edge as the actual story window.
+    pub(super) fn settings_scene_image(&self, f: &mut Frame, rect: Rect) {
+        let [x, y, w, h] = rect;
         let scene = if self.title_background() {
             clannad_remake::story::Scene::Hill
         } else {
@@ -386,8 +411,19 @@ impl Ui {
         match scene {
             clannad_remake::story::Scene::Black => f.rect([x, y, w, h], [0., 0., 0., 1.]),
             clannad_remake::story::Scene::White => f.rect([x, y, w, h], [1., 1., 1., 1.]),
-            _ => f.image([x, y, w, h], texture, 1.),
+            _ => {
+                f.image(rect, texture, 1.);
+                let visible = (h / (w * 9. / 16.)).min(1.);
+                f.quads.last_mut().unwrap().uv = [0., (1. - visible) / 2., 1., visible];
+            }
         }
+    }
+    pub(super) fn settings_preview(&self, f: &mut Frame, id: &str, rect: Rect, animated: bool) {
+        let [x, y, w, _] = rect;
+        let h = w * 9. / 16.;
+        // Preserve the scene's aspect ratio; the lower reading band uses the
+        // same colors, opacity and soft edge as the actual story window.
+        self.settings_scene_image(f, [x, y, w, h]);
         let blocks = super::text::language_blocks(
             SAMPLE,
             "この長い坂道を、\n一緒に登っていこう。",

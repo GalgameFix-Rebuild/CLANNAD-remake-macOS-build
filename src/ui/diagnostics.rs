@@ -99,10 +99,28 @@ impl Logger {
 
 impl Ui {
     pub fn mouse_pressed(&mut self, button: MouseButton) {
-        match button {
-            MouseButton::Left => self.slider_pressed(),
-            MouseButton::Middle => self.toggle_dialogue(),
-            _ => {}
+        if button == MouseButton::Left {
+            if self
+                .font_search_rect()
+                .is_some_and(|rect| !contains(rect, self.cursor))
+            {
+                self.blur_font_search();
+            }
+            self.slider_pressed();
+        }
+        if self.view != View::Play
+            || (button == MouseButton::Left
+                && self.buttons.iter().any(|b| contains(b.rect, self.cursor)))
+        {
+            return;
+        }
+        if let Some(input) = crate::bindings::mouse(button) {
+            if self.hold_skip_input(input, super::HeldInput::Mouse(button)) {
+                return;
+            }
+            if matches!(self.mapped_action(input), Some(Action::ToggleDialogue)) {
+                self.toggle_dialogue();
+            }
         }
     }
 
@@ -119,21 +137,55 @@ impl Ui {
         let before_complete = self.complete();
         let slider_target = self.panel.dragging.map(|slider| slider.target);
         let slider_released = button == MouseButton::Left && self.finish_slider();
+        self.release_input(super::HeldInput::Mouse(button));
+        let hit = (button == MouseButton::Left && self.menu.pointer_ready())
+            .then(|| {
+                self.buttons
+                    .iter()
+                    .rev()
+                    .find(|b| contains(b.rect, self.cursor))
+                    .map(|b| b.action.clone())
+            })
+            .flatten();
+        let input = crate::bindings::mouse(button);
         let action = match button {
             MouseButton::Left if slider_released => slider_target.map(Action::Slider),
             MouseButton::Left if self.view == View::Title && !self.title.ready() => {
                 Some(Action::SkipTitle)
             }
             MouseButton::Left if !self.menu.pointer_ready() => None,
-            MouseButton::Left => self
-                .buttons
-                .iter()
-                .rev()
-                .find(|b| contains(b.rect, self.cursor))
-                .map(|b| b.action.clone())
-                .or_else(|| (self.view == View::Play).then_some(Action::Advance)),
-            MouseButton::Right if self.view == View::Play => Some(Action::Open(View::Pause)),
-            MouseButton::Right if self.view != View::Title => Some(Action::Back),
+            _ if self.inputs.edit.is_some() => {
+                let edit = self.inputs.edit.as_ref().unwrap();
+                match hit {
+                    Some(Action::Binding(super::BindingAction::Edit(group, slot)))
+                        if group == edit.group && slot == edit.slot =>
+                    {
+                        Some(Action::Binding(super::BindingAction::Input(
+                            "MouseLeft".into(),
+                        )))
+                    }
+                    Some(action) => Some(action),
+                    None => input.map(|i| Action::Binding(super::BindingAction::Input(i.into()))),
+                }
+            }
+            _ if hit.is_some() => hit,
+            _ if self.view == View::Play => match input.and_then(|i| self.mapped_action(i)) {
+                Some(Action::ToggleDialogue) => None, // Already handled on press.
+                Some(Action::Advance)
+                    if button != MouseButton::Left
+                        && !self.director.choice_options().is_empty() =>
+                {
+                    self.choices.focused(self.cursor).map(Action::Choice)
+                }
+                mapped => mapped,
+            },
+            _ if self.view != View::Title
+                && input
+                    .and_then(|i| self.settings.bindings.owner(i))
+                    .is_some_and(|(group, _)| group == crate::bindings::Shortcut::Pause) =>
+            {
+                Some(Action::Back)
+            }
             _ => None,
         };
         if self.view == View::Load && !matches!(action, Some(Action::PickArchive(_))) {

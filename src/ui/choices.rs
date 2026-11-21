@@ -33,7 +33,7 @@ impl ChoiceState {
             };
         }
     }
-    fn focused(&self, pointer: (f32, f32)) -> Option<usize> {
+    pub(super) fn focused(&self, pointer: (f32, f32)) -> Option<usize> {
         if self.keyboard_focus {
             self.selection
         } else {

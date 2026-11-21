@@ -20,7 +20,7 @@ pub(super) fn source_text(node: &Node, target: FontTarget) -> &str {
     }
 }
 
-fn lines(text: &str, width: f32, size: f32) -> usize {
+pub(super) fn lines(text: &str, width: f32, size: f32) -> usize {
     // Leave a little room for font-specific punctuation and word boundaries.
     let capacity = width * 0.92 / size;
     text.split('\n')
@@ -242,13 +242,7 @@ impl Ui {
             main.to_string()
         }
     }
-    pub(super) fn history_page_size(&self) -> usize {
-        if self.settings.text_mode.bilingual() {
-            3
-        } else {
-            5
-        }
-    }
+
 }
 
 #[cfg(test)]

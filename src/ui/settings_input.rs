@@ -19,6 +19,7 @@ pub enum SliderTarget {
 pub enum ResetScope {
     Page(usize),
     Character(usize),
+    Bindings,
     All,
 }
 #[derive(Clone, Copy)]
@@ -120,12 +121,19 @@ impl Ui {
         true
     }
     pub(super) fn settings_key(&mut self, key: &Key) -> Option<Signal> {
+        if self.capture_key(key) {
+            return Some(Signal::None);
+        }
         if self.font_color_picker.is_some() && matches!(key, Key::Named(NamedKey::Escape)) {
             self.perform(Action::CloseFontColor);
             return Some(Signal::None);
         }
         if self.font_dropdown.is_some() {
             if matches!(key, Key::Named(NamedKey::Tab)) {
+                if !self.font_search_active() && !self.panel.shift {
+                    self.focus_font_search();
+                    return Some(Signal::None);
+                }
                 self.font_dropdown = None;
             } else {
                 return self.font_dropdown_key(key).or(Some(Signal::None));
@@ -269,6 +277,7 @@ impl Ui {
         let d = Settings::default();
         match scope {
             ResetScope::All => return self.perform(Action::ResetSettings),
+            ResetScope::Bindings => self.settings.bindings = d.bindings,
             ResetScope::Character(i) => {
                 self.settings.audio.character_volumes[i] = 1.;
                 self.settings.audio.character_enabled[i] = true;
@@ -285,6 +294,7 @@ impl Ui {
                 self.settings.no_window_animation = d.no_window_animation;
                 self.settings.click_skip_transitions = d.click_skip_transitions;
                 self.settings.window_opacity = d.window_opacity;
+                self.settings.reduce_cpu = d.reduce_cpu;
             }
             ResetScope::Page(1) => {
                 self.reveal_all |= self.complete();
@@ -308,10 +318,7 @@ impl Ui {
                 self.settings.audio.character_volumes = d.audio.character_volumes;
                 self.settings.audio.character_enabled = d.audio.character_enabled;
             }
-            ResetScope::Page(_) => {
-                self.settings.reduce_cpu = d.reduce_cpu;
-                self.settings.audio.keep_device_alive = d.audio.keep_device_alive;
-            }
+            ResetScope::Page(_) => self.settings.bindings = d.bindings,
         }
         self.apply_settings();
         self.save_settings();
@@ -366,7 +373,6 @@ mod tests {
         ui.change_setting(SettingChange::AudioVolume(AudioBus::Music, 0.2));
         ui.change_setting(SettingChange::CharacterVolume(0, -0.4));
         ui.change_setting(SettingChange::ContinueVoice);
-        ui.change_setting(SettingChange::KeepDeviceAlive);
         ui.change_setting(SettingChange::TextSpeed(30.));
         ui.font_preferences.game_bold = true;
         ui.perform(Action::RequestReset(ResetScope::Page(2)));
@@ -374,7 +380,7 @@ mod tests {
         assert_eq!(ui.settings.audio.volumes, Settings::default().audio.volumes);
         assert_eq!(ui.settings.text_speed, 57.);
         assert!((ui.settings.audio.character_volumes[0] - 0.6).abs() < 0.001);
-        assert!(ui.settings.audio.continue_voice && ui.settings.audio.keep_device_alive);
+        assert!(ui.settings.audio.continue_voice);
         assert!(ui.font_preferences.game_bold);
         assert_eq!(ui.director.snapshot(), story);
         std::fs::remove_dir_all(path).unwrap();
@@ -416,9 +422,17 @@ mod tests {
     fn keyboard_reaches_tabs_sliders_fonts_and_returns_by_layer() {
         let (mut ui, path) = temporary_ui("settings-keyboard");
         ui.perform(Action::Open(View::Settings));
-        for _ in 0..5 {
+        // Reach the reading tab by focus, regardless of how many header controls precede it.
+        for _ in 0..8 {
             ui.menu.tick(37, true);
             ui.settings_key(&Key::Named(NamedKey::Tab));
+            if ui
+                .panel
+                .focus
+                .is_some_and(|r| same_rect(r, Ui::settings_tab_rect(1)))
+            {
+                break;
+            }
         }
         ui.settings_key(&Key::Named(NamedKey::Enter));
         assert_eq!(ui.settings_tab, 1);

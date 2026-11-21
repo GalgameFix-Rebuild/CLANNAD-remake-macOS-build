@@ -1,28 +1,37 @@
 use super::settings_design::{color, rounded_all_corners};
 use super::settings_input::SliderTarget;
 use super::{Action, Button, DEFAULT_FAMILY, FontTarget, Frame, INK, MUTED, Signal, Ui};
-use crate::fonts::{FontColor, TextMode};
+use crate::fonts::{FontColor, FontFamily, PICKER_SAMPLES, TextMode, search_key};
 use crate::render::Rect;
+use std::time::Instant;
 use winit::keyboard::{Key, NamedKey};
 
-const VISIBLE_FONTS: usize = 7;
-const OPTION_HEIGHT: f32 = 33.;
+const VISIBLE_FONTS: usize = 5;
+const OPTION_HEIGHT: f32 = 31.;
 const FONT_SELECTOR: Rect = [248., 346., 365., 39.];
 const FONT_EDITOR: Rect = [116., 279., 1048., 174.];
 
-const FONT_SAMPLE: &str = "一期一会 春日物语 Aa123";
+#[derive(Default)]
+pub(super) struct Browser {
+    query: String,
+    preedit: String,
+    caret_started: Option<Instant>,
+    all: bool,
+    matches: Vec<usize>,
+}
 
 impl Ui {
-    pub fn set_available_fonts(&mut self, mut families: Vec<String>) {
-        families.retain(|family| family != DEFAULT_FAMILY);
-        families.insert(0, DEFAULT_FAMILY.into());
+    pub fn set_available_fonts(&mut self, mut families: Vec<FontFamily>) {
+        if !families.iter().any(|family| family.name == DEFAULT_FAMILY) {
+            families.insert(0, DEFAULT_FAMILY.into());
+        }
         self.available_fonts = families;
         let mut missing = false;
         for target in [FontTarget::Game, FontTarget::Japanese, FontTarget::Ui] {
             if !self
                 .available_fonts
                 .iter()
-                .any(|family| family == self.font_preferences.family(target))
+                .any(|family| family.name == self.font_preferences.family(target))
             {
                 self.font_preferences.set(target, DEFAULT_FAMILY.into());
                 missing = true;
@@ -46,42 +55,203 @@ impl Ui {
             self.font_dropdown = None;
             return;
         }
+        self.open_font_browser(target);
+        if self.panel.focus.is_some() {
+            self.focus_font_search();
+        }
+    }
+
+    pub(super) fn open_font_browser(&mut self, target: FontTarget) {
         self.font_dropdown = Some(target);
-        self.font_dropdown_focus = self
+        self.font_browser = Browser::default();
+        let saved = self.font_preferences.family(target);
+        self.font_browser.all = self
             .available_fonts
             .iter()
-            .position(|family| family == self.font_preferences.family(target))
+            .any(|f| f.name == saved && !f.missing[target.index()].is_empty());
+        self.filter_fonts();
+    }
+
+    fn filter_fonts(&mut self) {
+        let Some(target) = self.font_dropdown else {
+            return;
+        };
+        let current = self.candidate_font().map(|f| f.name.clone());
+        let query = search_key(&self.font_browser.query);
+        self.font_browser.matches = self
+            .available_fonts
+            .iter()
+            .enumerate()
+            .filter(|(_, f)| {
+                (self.font_browser.all || f.missing[target.index()].is_empty())
+                    && f.search.contains(&query)
+            })
+            .map(|(index, _)| index)
+            .collect();
+        let recommended: &[&str] = match target {
+            FontTarget::Game => &[
+                DEFAULT_FAMILY,
+                "Noto Serif CJK SC",
+                "WenYue XinQingNianTi (Authorization Required)",
+                "AR PL KaitiM GB",
+                "FZFangSong-Z02",
+            ],
+            FontTarget::Japanese => &[
+                "Noto Sans CJK JP",
+                "Noto Serif CJK JP",
+                "IPAexMincho",
+                "IPAexGothic",
+                DEFAULT_FAMILY,
+            ],
+            FontTarget::Ui => &[
+                DEFAULT_FAMILY,
+                "WenYue XinQingNianTi (Authorization Required)",
+                "Noto Serif CJK SC",
+                "AR PL UKai CN",
+            ],
+        };
+        self.font_browser.matches.sort_by_key(|&i| {
+            recommended
+                .iter()
+                .position(|&name| name == self.available_fonts[i].name)
+                .unwrap_or(recommended.len())
+        });
+        let preferred = current
+            .as_deref()
+            .unwrap_or(self.font_preferences.family(target));
+        self.font_dropdown_focus = self
+            .font_browser
+            .matches
+            .iter()
+            .position(|&i| self.available_fonts[i].name == preferred)
             .unwrap_or(0);
-        self.font_dropdown_offset = self
-            .font_dropdown_focus
-            .min(self.available_fonts.len().saturating_sub(VISIBLE_FONTS));
+        self.font_dropdown_offset = self.font_dropdown_focus.min(
+            self.font_browser
+                .matches
+                .len()
+                .saturating_sub(VISIBLE_FONTS),
+        );
+    }
+
+    pub(super) fn set_font_scope(&mut self, all: bool) {
+        self.font_browser.all = all;
+        self.filter_fonts();
+    }
+
+    fn candidate_font(&self) -> Option<&FontFamily> {
+        self.font_browser
+            .matches
+            .get(self.font_dropdown_focus)
+            .map(|&i| &self.available_fonts[i])
+    }
+
+    pub fn font_search_active(&self) -> bool {
+        self.font_dropdown.is_some()
+            && self.font_browser.caret_started.is_some()
+            && self.panel.reset.is_none()
+            && matches!(self.view, super::View::Fonts | super::View::Settings)
+    }
+
+    pub fn font_search_rect(&self) -> Option<Rect> {
+        if !self.font_search_active() {
+            return None;
+        }
+        self.buttons
+            .iter()
+            .find(|b| matches!(b.action, Action::FontSearch))
+            .map(|b| b.rect)
+    }
+
+    pub(super) fn focus_font_search(&mut self) {
+        self.font_browser.caret_started = Some(Instant::now());
+    }
+
+    pub fn blur_font_search(&mut self) {
+        self.font_browser.caret_started = None;
+        self.font_browser.preedit.clear();
+    }
+
+    pub fn font_search_preedit(&mut self, text: String) {
+        if self.font_search_active() && self.font_browser.preedit != text {
+            self.font_browser.preedit = text;
+            self.focus_font_search();
+        }
+    }
+
+    pub fn type_font_query(&mut self, text: &str) {
+        if self.font_search_active() {
+            self.focus_font_search();
+            self.font_browser.preedit.clear();
+            self.font_browser
+                .query
+                .extend(text.chars().filter(|c| !c.is_control()));
+            self.filter_fonts();
+        }
+    }
+
+    pub(super) fn hover_font_result(&mut self, pointer: (f32, f32)) {
+        if self.font_dropdown.is_some() && self.menu.pointer_ready() {
+            if let Some(Button {
+                action: Action::SelectFont(_, name),
+                ..
+            }) = self
+                .buttons
+                .iter()
+                .rev()
+                .find(|b| super::contains(b.rect, pointer))
+            {
+                if let Some(index) = self
+                    .font_browser
+                    .matches
+                    .iter()
+                    .position(|&i| self.available_fonts[i].name == *name)
+                {
+                    self.font_dropdown_focus = index;
+                }
+            }
+        }
+    }
+
+    pub(super) fn pointer_in_font_list(&self) -> bool {
+        let point = self.menu.local_point(false, self.cursor);
+        let top = 496. - 44. * self.settings_design.font_picker.value;
+        super::contains([116., top, 546., 608. - top], point)
     }
 
     pub(super) fn scroll_font_dropdown(&mut self, delta: i32) {
-        if self.font_dropdown.is_none() {
-            return;
+        if self.font_dropdown.is_some() {
+            self.font_dropdown_offset = self
+                .font_dropdown_offset
+                .saturating_add_signed(delta as isize)
+                .min(
+                    self.font_browser
+                        .matches
+                        .len()
+                        .saturating_sub(VISIBLE_FONTS),
+                );
         }
-        self.font_dropdown_offset = (self.font_dropdown_offset as i64 + i64::from(delta)).clamp(
-            0,
-            self.available_fonts.len().saturating_sub(VISIBLE_FONTS) as i64,
-        ) as usize;
-        self.font_dropdown_focus = self.font_dropdown_focus.clamp(
-            self.font_dropdown_offset,
-            (self.font_dropdown_offset + VISIBLE_FONTS - 1).min(self.available_fonts.len() - 1),
-        );
     }
 
     pub(super) fn font_dropdown_key(&mut self, key: &Key) -> Option<Signal> {
         let target = self.font_dropdown?;
-        let last = self.available_fonts.len() - 1;
+        let last = self.font_browser.matches.len().saturating_sub(1);
         match key {
             Key::Named(NamedKey::Escape) => self.font_dropdown = None,
-            Key::Named(NamedKey::Enter | NamedKey::Space) => {
-                self.select_font(
-                    target,
-                    self.available_fonts[self.font_dropdown_focus].clone(),
-                );
+            Key::Named(NamedKey::Enter) => {
+                if let Some(family) = self.candidate_font() {
+                    self.select_font(target, family.name.clone());
+                }
             }
+            Key::Named(NamedKey::Backspace) if self.font_search_active() => {
+                use unicode_segmentation::UnicodeSegmentation;
+                if let Some((end, _)) = self.font_browser.query.grapheme_indices(true).next_back() {
+                    self.font_browser.query.truncate(end);
+                    self.focus_font_search();
+                    self.filter_fonts();
+                }
+            }
+            Key::Named(NamedKey::Space) => self.type_font_query(" "),
+            Key::Character(text) => self.type_font_query(text),
             Key::Named(NamedKey::ArrowUp) => {
                 self.font_dropdown_focus = self.font_dropdown_focus.saturating_sub(1)
             }
@@ -98,16 +268,15 @@ impl Ui {
             }
             _ => return None,
         }
-        if self.font_dropdown_focus < self.font_dropdown_offset {
-            self.font_dropdown_offset = self.font_dropdown_focus;
-        } else if self.font_dropdown_focus >= self.font_dropdown_offset + VISIBLE_FONTS {
-            self.font_dropdown_offset = self.font_dropdown_focus + 1 - VISIBLE_FONTS;
-        }
+        self.font_dropdown_offset = self.font_dropdown_offset.clamp(
+            (self.font_dropdown_focus + 1).saturating_sub(VISIBLE_FONTS),
+            self.font_dropdown_focus,
+        );
         Some(Signal::None)
     }
 
     pub(super) fn select_font(&mut self, target: FontTarget, family: String) {
-        if self.available_fonts.contains(&family) {
+        if self.available_fonts.iter().any(|f| f.name == family) {
             self.font_preview_target = Some(target);
             self.font_preferences.set(target, family);
             self.font_dropdown = None;
@@ -123,6 +292,23 @@ impl Ui {
 
     pub(super) fn draw_font_settings(&mut self, frame: &mut Frame) {
         let animated = !self.settings.no_window_animation;
+        let open = self.font_dropdown.is_some();
+        let (slide, _) = self
+            .settings_design
+            .font_picker
+            .selection_sample(usize::from(open), animated);
+        let selector = [
+            FONT_SELECTOR[0],
+            FONT_SELECTOR[1] - 23. * slide,
+            FONT_SELECTOR[2],
+            FONT_SELECTOR[3],
+        ];
+        let editor = [
+            FONT_EDITOR[0],
+            FONT_EDITOR[1] - 10. * slide,
+            FONT_EDITOR[2],
+            FONT_EDITOR[3] - 33. * slide,
+        ];
         let selected = TextMode::ALL
             .iter()
             .position(|&mode| mode == self.settings.text_mode)
@@ -134,25 +320,25 @@ impl Ui {
         frame.text(
             "text_mode_label",
             "字幕模式",
-            [117., 242., 120., 30.],
+            [117., 242. - 6. * slide, 120., 30.],
             20.,
             INK,
         );
         self.draw_segmented_choices(
             frame,
             "text_mode",
-            [230., 232., 934., 41.],
+            [230., 232. - 6. * slide, 934., 41.],
             TextMode::ALL.map(|mode| (mode.label(), Action::TextMode(mode))),
             selected,
             position,
         );
 
-        rounded_all_corners(frame, FONT_EDITOR, color([247, 254, 240], 0.22), 14., 0.);
-        rounded_all_corners(frame, FONT_EDITOR, color([64, 122, 91], 0.20), 14., 1.);
+        rounded_all_corners(frame, editor, color([247, 254, 240], 0.22), 14., 0.);
+        rounded_all_corners(frame, editor, color([64, 122, 91], 0.20), 14., 1.);
         frame.text(
             "font_target_label",
             "字体设置",
-            [130., 298., 110., 30.],
+            [130., 298. - 13. * slide, 110., 30.],
             20.,
             INK,
         );
@@ -164,7 +350,7 @@ impl Ui {
         self.draw_segmented_choices(
             frame,
             "font_target",
-            [248., 289., 462., 40.],
+            [248., 289. - 13. * slide, 462., 40.],
             [
                 ("中文", Action::FontEditTarget(FontTarget::Game)),
                 ("日文", Action::FontEditTarget(FontTarget::Japanese)),
@@ -182,29 +368,20 @@ impl Ui {
         frame.text(
             "font_family_label",
             label,
-            [130., 355., 110., 30.],
+            [130., 355. - 23. * slide, 110., 30.],
             18.,
             INK,
         );
-        let [x, y, w, h] = FONT_SELECTOR;
-        rounded_all_corners(
-            frame,
-            FONT_SELECTOR,
-            color([240, 249, 238], 0.60),
-            h / 2.,
-            0.,
-        );
-        rounded_all_corners(
-            frame,
-            FONT_SELECTOR,
-            color([74, 130, 99], 0.25),
-            h / 2.,
-            0.8,
-        );
-        let (ink, _, lift) = self.settings_hover_style(FONT_SELECTOR);
+        let [x, y, w, h] = selector;
+        rounded_all_corners(frame, selector, color([240, 249, 238], 0.60), h / 2., 0.);
+        rounded_all_corners(frame, selector, color([74, 130, 99], 0.25), h / 2., 0.8);
+        let (ink, _, lift) = self.settings_hover_style(selector);
         frame.text(
             format!("font_selector{}", target.index()),
-            display_family(self.font_preferences.family(target)),
+            self.available_fonts
+                .iter()
+                .find(|f| f.name == self.font_preferences.family(target))
+                .map_or(DEFAULT_FAMILY, |f| f.label.as_str()),
             [x + 14., y + 9. - lift, w - 53., 23.],
             16.,
             ink,
@@ -221,7 +398,7 @@ impl Ui {
             ink,
         );
         self.buttons.push(Button {
-            rect: FONT_SELECTOR,
+            rect: selector,
             action: Action::FontDropdown(target),
         });
         for (index, (label, enabled, action)) in [
@@ -247,7 +424,7 @@ impl Ui {
             self.labeled_settings_toggle(
                 frame,
                 &format!("font_effect{index}"),
-                [815. + index as f32 * 115., 345., 108., 40.],
+                [815. + index as f32 * 115., 345. - 23. * slide, 108., 40.],
                 label,
                 enabled,
                 action,
@@ -257,8 +434,19 @@ impl Ui {
             .into_iter()
             .enumerate()
         {
-            self.draw_font_color_control(frame, index, target, kind);
+            self.draw_font_color_control(frame, index, target, kind, slide);
         }
+        if let Some(target) = self.font_dropdown {
+            self.draw_font_browser(frame, target, slide);
+        } else {
+            self.draw_closed_preview(frame, slide);
+        }
+        if let Some(kind) = self.font_color_picker {
+            self.draw_font_color_picker(frame, kind);
+        }
+    }
+
+    fn draw_closed_preview(&self, frame: &mut Frame, slide: f32) {
         let (label, dialogue_mode) = match self.font_preview_target {
             Some(FontTarget::Game) => ("中文字体", Some(TextMode::Chinese)),
             Some(FontTarget::Japanese) => ("日文字体", Some(TextMode::Japanese)),
@@ -271,14 +459,14 @@ impl Ui {
         frame.text(
             "font_preview_label",
             format!("文本效果预览 · {label}"),
-            [116., 469., 1048., 27.],
+            [116., 469. - 43. * slide, 1048., 27.],
             18.,
             MUTED,
         );
         if let Some(mode) = dialogue_mode {
             rounded_all_corners(
                 frame,
-                [116., 501., 1048., 110.],
+                [116., 501. - 43. * slide, 1048., 110.],
                 color([62, 98, 82], self.settings.window_opacity),
                 8.,
                 0.,
@@ -294,7 +482,7 @@ impl Ui {
             let first_y = blocks[0].rect[1];
             let last = blocks.last().unwrap();
             let text_height = last.rect[1] + last.rect[3] - first_y;
-            let speaker_y = 501. + (110. - 31. - text_height) * 0.5;
+            let speaker_y = 501. - 43. * slide + (110. - 31. - text_height) * 0.5;
             for block in &mut blocks {
                 block.rect[1] += speaker_y + 31. - first_y;
             }
@@ -314,7 +502,7 @@ impl Ui {
         } else {
             rounded_all_corners(
                 frame,
-                [116., 501., 1048., 110.],
+                [116., 501. - 43. * slide, 1048., 110.],
                 color([229, 242, 232], 0.94),
                 8.,
                 0.,
@@ -322,16 +510,10 @@ impl Ui {
             frame.text(
                 "font_preview1",
                 "开始游戏　继续游戏　环境设置\n保存故事　返回　CLANNAD 123",
-                [136., 518., 1008., 78.],
+                [136., 518. - 43. * slide, 1008., 78.],
                 26.,
                 INK,
             );
-        }
-        if let Some(target) = self.font_dropdown {
-            self.draw_font_dropdown(frame, target);
-        }
-        if let Some(kind) = self.font_color_picker {
-            self.draw_font_color_picker(frame, kind);
         }
     }
 
@@ -341,8 +523,9 @@ impl Ui {
         index: usize,
         target: FontTarget,
         kind: FontColor,
+        slide: f32,
     ) {
-        let hit = [131. + index as f32 * 342., 398., 321., 42.];
+        let hit = [131. + index as f32 * 342., 398. - 35. * slide, 321., 42.];
         let [x, y, w, _] = hit;
         let (ink, scale, lift) = self.settings_hover_style(hit);
         let rgb = self.font_preferences.color(target, kind);
@@ -483,106 +666,292 @@ impl Ui {
         );
     }
 
-    fn draw_font_dropdown(&mut self, frame: &mut Frame, target: FontTarget) {
-        // The popup is modal for pointer hits and is composited above both previews.
-        self.buttons
-            .retain(|button| matches!(button.action, Action::FontDropdown(_)));
-        self.buttons.insert(
-            0,
-            Button {
-                rect: [0., 0., 1280., 720.],
-                action: Action::CloseFontDropdown,
-            },
-        );
-        let x = FONT_SELECTOR[0];
-        let y = FONT_SELECTOR[1] + FONT_SELECTOR[3] + 2.;
-        let count = self.available_fonts.len().min(VISIBLE_FONTS);
-        let height = count as f32 * OPTION_HEIGHT;
-        frame.begin_overlay();
-        frame.rect(
-            [x + 4., y + 4., 490., height + 32.],
-            [0.08, 0.15, 0.17, 0.2],
-        );
-        frame.rect([x, y, 490., height + 32.], [0.98, 0.98, 0.95, 1.]);
-        frame.rect([x, y, 490., 1.], [0.56, 0.61, 0.55, 0.6]);
-        let choices: Vec<_> = self
+    fn draw_font_browser(&mut self, f: &mut Frame, target: FontTarget, slide: f32) {
+        let y = 460. - 44. * slide;
+        let bottom = 608.;
+        let panel = [116., y, 546., bottom - y];
+        rounded_all_corners(f, panel, color([237, 246, 235], 0.89), 10., 0.);
+        rounded_all_corners(f, panel, color([94, 138, 113], 0.42), 10., 1.);
+        let fit = self
             .available_fonts
             .iter()
-            .enumerate()
+            .filter(|family| family.missing[target.index()].is_empty())
+            .count();
+        for (all, x, width, label, count) in [
+            (false, 126., 137., "适合当前用途", fit),
+            (true, 270., 111., "全部字体", self.available_fonts.len()),
+        ] {
+            let selected = self.font_browser.all == all;
+            f.text(
+                format!("font_scope{all}"),
+                format!("{label}  {count}"),
+                [x + 4., y + 8., width - 4., 24.],
+                14.,
+                if selected { INK } else { MUTED },
+            );
+            if selected {
+                f.rect([x, y + 32., width, 2.], color([54, 114, 88], 0.92));
+            }
+            self.buttons.push(Button {
+                rect: [x, y, width, 35.],
+                action: Action::FontScope(all),
+            });
+        }
+        let search = [485., y + 4., 168., 27.];
+        rounded_all_corners(f, search, color([249, 253, 247], 0.94), 7., 0.);
+        rounded_all_corners(f, search, color([90, 140, 110], 0.55), 7., 1.);
+        let typed = format!("{}{}", self.font_browser.query, self.font_browser.preedit);
+        let placeholder = typed.is_empty() && !self.font_search_active();
+        let text = if placeholder {
+            "搜索中文名或英文名".into()
+        } else {
+            // Keep the caret and the end of a long query inside the compact field.
+            let mut tail = String::new();
+            let mut width = 0;
+            for c in typed.chars().rev() {
+                width += if c.is_ascii() { 1 } else { 2 };
+                if width > 20 {
+                    break;
+                }
+                tail.push(c);
+            }
+            let mut text: String = tail.chars().rev().collect();
+            if self
+                .font_browser
+                .caret_started
+                .is_some_and(|start| start.elapsed().as_millis() % 1000 < 500)
+            {
+                text.push('|');
+            }
+            text
+        };
+        f.text(
+            "font_search",
+            text,
+            [search[0] + 9., search[1] + 4., 151., 22.],
+            14.,
+            if placeholder { MUTED } else { INK },
+        );
+        self.buttons.push(Button {
+            rect: search,
+            action: Action::FontSearch,
+        });
+        let list_y = y + 36.;
+        f.rect([117., list_y, 544., 1.], color([104, 144, 120], 0.34));
+        let row_h = ((bottom - list_y - 1.) / VISIBLE_FONTS as f32).min(OPTION_HEIGHT);
+        for (row, &index) in self
+            .font_browser
+            .matches
+            .iter()
             .skip(self.font_dropdown_offset)
             .take(VISIBLE_FONTS)
-            .map(|(index, family)| (index, family.clone()))
-            .collect();
-        for (row, (index, family)) in choices.into_iter().enumerate() {
-            let selected = self.font_preferences.family(target) == family;
-            let rect = [
-                x + 4.,
-                y + 4. + row as f32 * OPTION_HEIGHT,
-                472.,
-                OPTION_HEIGHT,
-            ];
-            if selected || index == self.font_dropdown_focus {
-                frame.rect(rect, [0.76, 0.83, 0.77, if selected { 0.7 } else { 0.35 }]);
+            .enumerate()
+        {
+            let family = &self.available_fonts[index];
+            let pos = self.font_dropdown_offset + row;
+            let top = list_y + 1. + row as f32 * row_h;
+            let rect = [120., top, 534., row_h];
+            if pos == self.font_dropdown_focus {
+                rounded_all_corners(f, rect, color([176, 210, 186], 0.7), 4., 0.);
+                f.rect([120., top + 3., 2., row_h - 6.], color([56, 117, 86], 0.94));
             }
-            self.button(
-                frame,
-                &format!("font_option{index}"),
-                &format!(
-                    "{}{}",
-                    if selected { "● " } else { "　" },
-                    display_family(&family)
-                ),
-                rect,
-                Action::SelectFont(target, family.clone()),
-                true,
-                false,
+            let text_y = top + (row_h - 21.) * 0.5;
+            let alias = family.label != family.name && row_h >= 29.;
+            f.text(
+                format!("font_option{row}"),
+                &family.label,
+                [130., if alias { top } else { text_y }, 224., 23.],
+                if alias { 14. } else { 15. },
+                INK,
             );
-            frame
-                .text
+            f.text.last_mut().unwrap().clip =
+                Some([130., top, 222., if alias { 18. } else { row_h }]);
+            if alias {
+                f.text(
+                    format!("font_alias{row}"),
+                    family.name.trim_end_matches(" (Authorization Required)"),
+                    [130., top + 16., 224., 15.],
+                    10.,
+                    MUTED,
+                );
+                f.text.last_mut().unwrap().clip = Some([130., top + 16., 222., row_h - 16.]);
+            }
+            f.text(
+                format!("font_sample{row}"),
+                PICKER_SAMPLES[target.index()],
+                [365., text_y, 252., 24.],
+                16.,
+                INK,
+            );
+            f.text
                 .last_mut()
                 .unwrap()
-                .append_font_sample(font_sample(target), &family);
-            frame.text.last_mut().unwrap().size = 18.;
+                .set_sample_family(&family.name, target);
+            if family.name == self.font_preferences.family(target) {
+                f.text("font_saved_mark", "✓", [628., text_y, 22., 24.], 15., INK);
+            }
+            self.buttons.push(Button {
+                rect,
+                action: Action::SelectFont(target, family.name.clone()),
+            });
         }
-        if self.available_fonts.len() > VISIBLE_FONTS {
-            let track = count as f32 * OPTION_HEIGHT;
-            let thumb = track * VISIBLE_FONTS as f32 / self.available_fonts.len() as f32;
-            let top = self.font_dropdown_offset as f32
-                / (self.available_fonts.len() - VISIBLE_FONTS) as f32
-                * (track - thumb);
-            frame.rect([x + 481., y + 4., 4., track], [0.69, 0.74, 0.69, 0.35]);
-            frame.rect([x + 481., y + 4. + top, 4., thumb], [0.38, 0.47, 0.41, 0.8]);
+        let count = self.font_browser.matches.len();
+        if count == 0 {
+            f.text(
+                "font_empty",
+                "没有匹配的字体",
+                [136., list_y + 14., 390., 30.],
+                16.,
+                MUTED,
+            );
+            if !self.font_browser.all
+                && self
+                    .available_fonts
+                    .iter()
+                    .any(|f| f.search.contains(&search_key(&self.font_browser.query)))
+            {
+                let rect = [133., list_y + 48., 170., 30.];
+                f.text("font_search_all", "在全部字体中查找", rect, 15., INK);
+                self.buttons.push(Button {
+                    rect,
+                    action: Action::FontScope(true),
+                });
+            }
+        } else if count > VISIBLE_FONTS {
+            let track = row_h * VISIBLE_FONTS as f32;
+            let thumb = (track * VISIBLE_FONTS as f32 / count as f32).max(10.);
+            let offset =
+                self.font_dropdown_offset as f32 / (count - VISIBLE_FONTS) as f32 * (track - thumb);
+            f.rect(
+                [656., list_y + 1. + offset, 3., thumb],
+                color([89, 133, 104], 0.65),
+            );
         }
-        frame.text(
-            "font_dropdown_position",
-            format!(
-                "{}–{} / {}",
-                self.font_dropdown_offset + 1,
-                self.font_dropdown_offset + count,
-                self.available_fonts.len()
-            ),
-            [x + 14., y + 6. + height, 460., 25.],
-            14.,
+
+        self.draw_candidate_preview(f, target, y);
+    }
+
+    fn draw_candidate_preview(&mut self, f: &mut Frame, target: FontTarget, y: f32) {
+        let candidate = self.candidate_font();
+        let language = ["中文示例", "日文示例", "UI 文字"][target.index()];
+        f.text(
+            "font_preview_label",
+            format!("文本效果预览 · {language}"),
+            [684., y, 470., 24.],
+            16.,
             MUTED,
         );
-    }
-}
-
-fn font_sample(target: FontTarget) -> &'static str {
-    if target == FontTarget::Japanese {
-        "一期一会 春日物語 Aa123"
-    } else {
-        FONT_SAMPLE
-    }
-}
-
-fn display_family(family: &str) -> &str {
-    if family == DEFAULT_FAMILY {
-        "默认 · 思源黑体"
-    } else {
-        family
-            .strip_suffix(" (Authorization Required)")
-            .unwrap_or(family)
+        let scene = [684., y + 26., 480., 544. - y - 26.];
+        self.settings_scene_image(f, scene);
+        let ui_sample = target == FontTarget::Ui;
+        f.rect(
+            [684., 496., 480., 48.],
+            if ui_sample {
+                color([231, 243, 231], 0.94)
+            } else {
+                color([31, 57, 48], 0.88)
+            },
+        );
+        let name = candidate.map_or(self.font_preferences.family(target), |family| {
+            family.name.as_str()
+        });
+        f.text(
+            "font_picker_speaker",
+            ["女孩", "少女", "菜单"][target.index()],
+            [698., 498., 440., 16.],
+            12.,
+            if ui_sample {
+                MUTED
+            } else {
+                [229, 241, 230, 255]
+            },
+        );
+        let speaker = f.text.last_mut().unwrap();
+        speaker.font = target;
+        speaker.set_sample_family(name, target);
+        f.text(
+            "font_picker_sample",
+            PICKER_SAMPLES[target.index()],
+            [698., 514., 453., 28.],
+            21.,
+            if ui_sample { INK } else { [242, 246, 254, 255] },
+        );
+        let sample = f.text.last_mut().unwrap();
+        sample.font = target;
+        sample.set_sample_family(name, target);
+        let choice = candidate.map(|f| {
+            (
+                f.name.clone(),
+                f.label.clone(),
+                f.missing[target.index()].clone(),
+            )
+        });
+        if let Some((_, label, missing)) = &choice {
+            f.text(
+                "font_candidate_name",
+                label,
+                [684., 551., 296., 25.],
+                15.,
+                INK,
+            );
+            f.text.last_mut().unwrap().clip = Some([684., 549., 295., 26.]);
+            if !missing.is_empty() {
+                f.text(
+                    "font_fallback",
+                    format!("使用备用字体的字：{missing}"),
+                    [684., 578., 480., 26.],
+                    13.,
+                    MUTED,
+                );
+            }
+        }
+        if choice
+            .as_ref()
+            .is_none_or(|(_, _, missing)| missing.is_empty())
+        {
+            f.text(
+                "font_picker_keys",
+                "↑ ↓ 预览　Enter 选用　Esc 取消",
+                [684., 578., 480., 26.],
+                13.,
+                MUTED,
+            );
+        }
+        for (apply, x, width, label) in
+            [(false, 984., 69., "取消"), (true, 1061., 103., "选用字体")]
+        {
+            let rect = [x, 550., width, 31.];
+            rounded_all_corners(
+                f,
+                rect,
+                if apply {
+                    color([49, 108, 83], if choice.is_some() { 0.96 } else { 0.42 })
+                } else {
+                    color([240, 247, 237], 0.85)
+                },
+                7.,
+                0.,
+            );
+            f.text(
+                format!("font_picker_action{apply}"),
+                label,
+                [x, 555., width, 25.],
+                15.,
+                if apply { [245, 252, 244, 255] } else { INK },
+            );
+            f.text.last_mut().unwrap().style.centered = true;
+            if !apply {
+                self.buttons.push(Button {
+                    rect,
+                    action: Action::CloseFontDropdown,
+                });
+            } else if let Some((name, _, _)) = &choice {
+                self.buttons.push(Button {
+                    rect,
+                    action: Action::SelectFont(target, name.clone()),
+                });
+            }
+        }
     }
 }
 
@@ -725,16 +1094,78 @@ mod tests {
     }
 
     #[test]
-    fn dropdown_scroll_keyboard_selection_and_outside_click_are_independent() {
+    fn search_and_preview_do_not_write_until_a_font_is_chosen() {
+        let (mut ui, path) = temporary_ui("font-browser-search");
+        let mut latin = FontFamily::from("Latin Example");
+        latin.search.push_str(" 西文字体");
+        latin.missing = ["你".into(), "好".into(), "档".into()];
+        ui.set_available_fonts(vec![latin]);
+        ui.perform(Action::Open(View::Fonts));
+        ui.settings.no_window_animation = true;
+        ui.frame();
+        ui.perform(Action::FontDropdown(FontTarget::Game));
+        assert_eq!(ui.font_browser.matches.len(), 1);
+        ui.perform(Action::FontSearch);
+        ui.type_font_query("西文字体");
+        assert!(ui.candidate_font().is_none());
+        ui.perform(Action::FontScope(true));
+        assert_eq!(ui.candidate_font().unwrap().name, "Latin Example");
+        assert!(
+            ui.frame()
+                .text
+                .iter()
+                .any(|t| t.id == "font_fallback" && t.value.contains("你"))
+        );
+        ui.font_dropdown_key(&Key::Named(NamedKey::Escape));
+        assert_eq!(ui.font_preferences.game, DEFAULT_FAMILY);
+        assert!(!ui.font_preferences_path.exists());
+        ui.perform(Action::FontDropdown(FontTarget::Game));
+        ui.perform(Action::FontEditTarget(FontTarget::Japanese));
+        ui.perform(Action::FontScope(true));
+        ui.perform(Action::FontSearch);
+        ui.font_search_preedit("西".into());
+        assert!(ui.font_browser.query.is_empty());
+        ui.type_font_query("latin ex");
+        assert_eq!(ui.candidate_font().unwrap().name, "Latin Example");
+        ui.font_dropdown_key(&Key::Named(NamedKey::Enter));
+        let saved = FontPreferences::load(&ui.font_preferences_path).unwrap();
+        assert_eq!(saved.game, DEFAULT_FAMILY);
+        assert_eq!(saved.japanese, "Latin Example");
+        ui.perform(Action::FontDropdown(FontTarget::Japanese));
+        assert!(ui.font_browser.all);
+        std::fs::remove_dir_all(path).unwrap();
+    }
+    #[test]
+    fn inline_browser_scroll_keyboard_selection_and_back_are_independent() {
         let (mut ui, path) = temporary_ui("font-dropdown");
         ui.font_preferences.game = "Missing".into();
-        ui.set_available_fonts((0..20).map(|i| format!("Test {i}")).collect());
+        ui.set_available_fonts(
+            (0..20)
+                .map(|i| FontFamily::from(format!("Test {i}").as_str()))
+                .collect(),
+        );
         assert_eq!(ui.font_preferences.game, DEFAULT_FAMILY);
         ui.perform(Action::Open(View::Settings));
         ui.perform(Action::Open(View::Fonts));
+        ui.settings_design.tick(400, true);
+        ui.menu.tick(400, true);
+        let subtitle_y = |ui: &mut Ui| {
+            ui.frame()
+                .text
+                .into_iter()
+                .find(|t| t.id == "text_mode_label")
+                .unwrap()
+                .rect[1]
+        };
+        let closed = subtitle_y(&mut ui);
         ui.perform(Action::FontDropdown(FontTarget::Game));
+        assert_eq!(subtitle_y(&mut ui), closed);
+        ui.settings_design.tick(140, true);
+        let middle = subtitle_y(&mut ui);
+        ui.settings_design.tick(140, true);
+        assert!(closed > middle && middle > subtitle_y(&mut ui));
         ui.perform(Action::FontDropdownScroll(100));
-        assert_eq!(ui.font_dropdown_offset, 14);
+        assert_eq!(ui.font_dropdown_offset, 21 - VISIBLE_FONTS);
         ui.perform(Action::FontDropdownScroll(-100));
         assert_eq!(ui.font_dropdown_offset, 0);
         ui.font_dropdown_key(&Key::Named(NamedKey::End));
@@ -745,10 +1176,16 @@ mod tests {
         assert_eq!(ui.font_dropdown, None);
         ui.perform(Action::FontDropdown(FontTarget::Ui));
         ui.frame();
-        assert!(ui.buttons.iter().all(|button| matches!(
-            button.action,
-            Action::FontDropdown(_) | Action::CloseFontDropdown | Action::SelectFont(_, _)
-        )));
+        assert!(
+            ui.buttons
+                .iter()
+                .any(|button| matches!(button.action, Action::FontScope(true)))
+        );
+        assert!(
+            ui.buttons
+                .iter()
+                .any(|button| matches!(button.action, Action::FontEditTarget(_)))
+        );
         ui.perform(Action::Back);
         assert_eq!(ui.view, View::Settings);
         assert_eq!(ui.font_dropdown, None);

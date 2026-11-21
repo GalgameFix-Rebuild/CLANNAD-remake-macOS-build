@@ -104,6 +104,10 @@ impl Archive {
         ))
     }
 
+    pub(super) fn scene_title(&self, node: &Node) -> Option<&str> {
+        self.section(node).map(|section| section.title.as_str())
+    }
+
     pub(super) fn scene_entry(&self, node: &Node) -> Option<&str> {
         self.section(node)
             .map(|section| section.entry_message.as_str())
@@ -163,10 +167,10 @@ fn card_rect(index: usize) -> Rect {
 }
 
 // Crop all stage layers through the same camera so portraits stay in their original positions.
-fn thumbnail_quad(mut q: Quad, [x, y, w, h]: Rect) -> Option<Quad> {
+fn thumbnail_quad(mut q: Quad, [x, y, w, h]: Rect, focus: f32) -> Option<Quad> {
     let scale = (w / 1280.).max(h / 720.);
     let top = (720. - h / scale) * 0.25;
-    let left = (1280. - w / scale) * 0.5;
+    let left = (1280. - w / scale) * focus;
     let [qx, qy, qw, qh] = q.rect;
     let x0 = qx.max(left);
     let y0 = qy.max(top);
@@ -189,6 +193,46 @@ fn thumbnail_quad(mut q: Quad, [x, y, w, h]: Rect) -> Option<Quad> {
         (y1 - y0) * scale,
     ];
     Some(q)
+}
+
+pub(super) fn scene_picture(
+    node: &Node,
+    state: &clannad_remake::direction::State,
+    now_ms: u64,
+    rect: Rect,
+    focus: f32,
+) -> Vec<Quad> {
+    let transition = state
+        .transition
+        .as_ref()
+        .filter(|t| t.progress(now_ms) < 0.5);
+    let mut frame = Frame::default();
+    let (resource, portraits) = if let Some(t) = transition {
+        (t.from.as_str(), t.from_portraits.as_slice())
+    } else if state.resource != "CURRENT" {
+        (state.resource.as_str(), state.portraits.as_slice())
+    } else {
+        (node.background.as_str(), node.portraits.as_slice())
+    };
+    if resource.is_empty() || resource == "CURRENT" {
+        draw_scene(&mut frame, node.scene, 1.);
+    } else {
+        draw_stage(&mut frame, resource, portraits, 1.);
+    }
+    let calendar = transition.map_or_else(|| state.calendar.as_ref(), |t| t.from_calendar.as_ref());
+    if let Some(art) = calendar.and_then(|c| clannad_remake::assets::art(&c.illustration)) {
+        frame.rect([0., 0., 1280., 720.], [1.; 4]);
+        frame.image(
+            [25., 20., 682. * art.size[0] / art.size[1], 682.],
+            art.texture,
+            1.,
+        );
+    }
+    frame
+        .quads
+        .into_iter()
+        .filter_map(|q| thumbnail_quad(q, rect, focus))
+        .collect()
 }
 
 impl Ui {
@@ -218,39 +262,14 @@ impl Ui {
             }
         };
         let state = &direction.state;
-        let transition = state
-            .transition
-            .as_ref()
-            .filter(|t| t.progress(direction.now_ms) < 0.5);
-        let mut frame = Frame::default();
-        let (resource, portraits) = if let Some(t) = transition {
-            (t.from.as_str(), t.from_portraits.as_slice())
-        } else if state.resource != "CURRENT" {
-            (state.resource.as_str(), state.portraits.as_slice())
-        } else {
-            (node.background.as_str(), node.portraits.as_slice())
-        };
-        if resource.is_empty() || resource == "CURRENT" {
-            draw_scene(&mut frame, node.scene, 1.);
-        } else {
-            draw_stage(&mut frame, resource, portraits, 1.);
-        }
-        let calendar =
-            transition.map_or_else(|| state.calendar.as_ref(), |t| t.from_calendar.as_ref());
-        if let Some(art) = calendar.and_then(|c| clannad_remake::assets::art(&c.illustration)) {
-            frame.rect([0., 0., 1280., 720.], [1.; 4]);
-            frame.image(
-                [25., 20., 682. * art.size[0] / art.size[1], 682.],
-                art.texture,
-                1.,
-            );
-        }
         let [x, y, w, _] = card_rect((slot - 1) % SLOTS_PER_PAGE);
-        let picture = frame
-            .quads
-            .into_iter()
-            .filter_map(|q| thumbnail_quad(q, [x + 1., y + 1., w - 2., 107.]))
-            .collect();
+        let picture = scene_picture(
+            node,
+            state,
+            direction.now_ms,
+            [x + 1., y + 1., w - 2., 107.],
+            0.5,
+        );
         let line = text::source_text(node, primary);
         let line = text::resolve_names(line, primary == FontTarget::Japanese, &state.flags);
         let date = if section.is_some_and(|s| s.date == "prologue") {

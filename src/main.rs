@@ -3,6 +3,7 @@
     windows_subsystem = "windows"
 )]
 mod audio;
+mod bindings;
 mod fonts;
 mod render;
 mod settings;
@@ -17,7 +18,7 @@ use ui::{Action, Signal, Ui, View};
 use winit::{
     application::ApplicationHandler,
     dpi::LogicalSize,
-    event::{ElementState, MouseScrollDelta, WindowEvent},
+    event::{ElementState, Ime, MouseScrollDelta, WindowEvent},
     event_loop::{ActiveEventLoop, ControlFlow, EventLoop},
     keyboard::{Key, NamedKey},
     window::{Fullscreen, Window, WindowId},
@@ -33,6 +34,7 @@ struct App {
     smoke_position: String,
     error: Option<String>,
     occluded: bool,
+    font_ime: Option<[i32; 4]>,
 }
 impl App {
     fn signal(&mut self, signal: Signal, events: &ActiveEventLoop) {
@@ -209,7 +211,8 @@ impl ApplicationHandler for App {
             WindowEvent::Focused(focused) => {
                 self.ui.audio.set_focused(focused);
                 if !focused {
-                    self.ui.set_skip_held(false);
+                    self.ui.blur_font_search();
+                    self.ui.clear_held_inputs();
                     self.ui.finish_slider();
                     self.ui.set_settings_shift(false);
                 }
@@ -244,60 +247,65 @@ impl ApplicationHandler for App {
                     MouseScrollDelta::LineDelta(_, y) => y,
                     MouseScrollDelta::PixelDelta(p) => p.y as f32,
                 };
-                self.ui.wheel(y);
+                let signal = self.ui.wheel(y);
+                self.signal(signal, events);
             }
-            WindowEvent::KeyboardInput { event, .. }
-                if event.logical_key == Key::Named(NamedKey::Control) =>
-            {
-                self.ui.set_skip_held(event.state == ElementState::Pressed);
-            }
-            WindowEvent::KeyboardInput { event, .. }
-                if event.state == ElementState::Pressed
-                    && (!event.repeat
-                        || matches!(self.ui.view, View::Settings | View::Fonts)
-                            && matches!(
-                                event.logical_key,
-                                Key::Named(
-                                    NamedKey::ArrowLeft
-                                        | NamedKey::ArrowRight
-                                        | NamedKey::ArrowUp
-                                        | NamedKey::ArrowDown
-                                        | NamedKey::Home
-                                        | NamedKey::End
-                                )
-                            )) =>
-            {
-                if let Some(signal) = self.ui.menu_key(&event.logical_key) {
-                    self.signal(signal, events);
+            WindowEvent::Ime(Ime::Commit(text)) => self.ui.type_font_query(&text),
+            WindowEvent::Ime(Ime::Preedit(text, _)) => self.ui.font_search_preedit(text),
+            WindowEvent::Ime(Ime::Disabled) => self.ui.font_search_preedit(String::new()),
+            WindowEvent::KeyboardInput { event, .. } => {
+                let held = ui::HeldInput::Key(event.physical_key);
+                if event.state == ElementState::Released {
+                    self.ui.release_input(held);
                     return;
                 }
-                let action = match event.logical_key {
-                    Key::Named(NamedKey::Enter) => Some(Action::Advance),
-                    Key::Named(NamedKey::ArrowLeft | NamedKey::Backspace) => Some(Action::Rollback),
-                    Key::Named(NamedKey::Escape) => {
-                        self.ui.escape();
-                        None
-                    }
-                    Key::Named(NamedKey::F5) => {
-                        if self.ui.view == View::Play {
-                            Some(Action::Save(0))
-                        } else {
-                            None
-                        }
-                    }
-                    Key::Named(NamedKey::F9) => Some(Action::Load(0)),
-                    Key::Named(NamedKey::F11) => Some(Action::Fullscreen),
-                    _ => None,
-                };
-                if let Some(action) = action {
-                    let signal = self.ui.perform(action);
-                    self.signal(signal, events);
+                if event.repeat
+                    && !self.ui.font_search_active()
+                    && !(matches!(self.ui.view, View::Settings | View::Fonts)
+                        && matches!(
+                            event.logical_key,
+                            Key::Named(
+                                NamedKey::ArrowLeft
+                                    | NamedKey::ArrowRight
+                                    | NamedKey::ArrowUp
+                                    | NamedKey::ArrowDown
+                                    | NamedKey::Home
+                                    | NamedKey::End
+                            )
+                        ))
+                {
+                    return;
                 }
+                if !event.repeat
+                    && let Some(name) = bindings::keyboard(&event.logical_key)
+                    && self.ui.hold_skip_input(&name, held)
+                {
+                    return;
+                }
+                let signal = self.ui.key_pressed(&event.logical_key);
+                self.signal(signal, events);
             }
             WindowEvent::RedrawRequested => {
                 self.ui.update();
                 let frame = self.ui.frame();
                 if let Some(renderer) = &mut self.renderer {
+                    let ime_rect = self.ui.font_search_rect().map(|[x, y, w, h]| {
+                        let (scale, ox, oy) = renderer.geometry();
+                        [ox + x * scale, oy + y * scale, w * scale, h * scale]
+                            .map(|v| v.round() as i32)
+                    });
+                    if self.font_ime != ime_rect {
+                        if self.font_ime.is_some() != ime_rect.is_some() {
+                            renderer.window.set_ime_allowed(ime_rect.is_some());
+                        }
+                        if let Some([x, y, w, h]) = ime_rect {
+                            renderer.window.set_ime_cursor_area(
+                                winit::dpi::PhysicalPosition::new(x, y),
+                                winit::dpi::PhysicalSize::new(w as u32, h as u32),
+                            );
+                        }
+                        self.font_ime = ime_rect;
+                    }
                     renderer.window.set_cursor_visible(self.ui.cursor_visible());
                     if let Err(error) = renderer.draw(&frame) {
                         self.error = Some(format!("{error:#}"));
@@ -394,6 +402,7 @@ fn main() -> Result<()> {
         smoke_position: String::new(),
         error: None,
         occluded: false,
+        font_ime: None,
     };
     event_loop.run_app(&mut app)?;
     if smoke {

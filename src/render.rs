@@ -72,8 +72,9 @@ pub struct Text {
     pub presentation_scale: f32,
     /// Logical viewport, transformed together with the containing menu.
     pub clip: Option<Rect>,
-    /// UTF-8 byte offset and family for an inline font sample after the label.
-    font_sample: Option<(usize, String)>,
+    sample_family: Option<(String, FontTarget)>,
+    /// UTF-8 byte offset and text size of a trailing caption.
+    caption: Option<(usize, f32)>,
 }
 impl Text {
     fn effective_color(&self, fonts: &FontPreferences) -> [u8; 4] {
@@ -81,15 +82,25 @@ impl Text {
             .text_color(self.font)
             .map_or(self.color, |[r, g, b]| [r, g, b, self.color[3]])
     }
-    pub fn append_font_sample(&mut self, sample: &str, family: &str) {
-        self.value.push('　');
-        self.font_sample = Some((self.value.len(), family.to_owned()));
-        self.value.push_str(sample);
+    pub fn set_sample_family(&mut self, family: &str, target: FontTarget) {
+        self.sample_family = Some((family.to_owned(), target));
+    }
+    fn uses_bold(&self, fonts: &FontPreferences) -> bool {
+        fonts.bold(
+            self.sample_family
+                .as_ref()
+                .map_or(self.font, |(_, target)| *target),
+        )
+    }
+    pub fn append_caption(&mut self, caption: &str, size: f32) {
+        self.value.push(' '); // An en space at the heading size.
+        self.caption = Some((self.value.len(), size));
+        self.value.push_str(caption);
     }
     /// Resolve user typography per role without changing authored title treatments.
     fn effective_style(&self, fonts: &FontPreferences) -> TextStyle {
         let mut style = self.style;
-        if fonts.bold(self.font) {
+        if self.uses_bold(fonts) {
             style.weight = Weight::BOLD;
         }
         if fonts.outline(self.font) && style.outline.is_none() {
@@ -275,7 +286,8 @@ impl Frame {
             font: FontTarget::Ui,
             presentation_scale: 1.,
             clip: None,
-            font_sample: None,
+            sample_family: None,
+            caption: None,
         });
     }
     pub fn game_text(
@@ -312,7 +324,9 @@ struct CachedText {
     right_aligned: bool,
     weight: Weight,
     family: String,
-    font_sample: Option<(usize, String)>,
+    resolved_weight: Weight,
+    single_line: bool,
+    caption: Option<(usize, f32, Weight)>,
 }
 
 pub struct Renderer {
@@ -327,6 +341,7 @@ pub struct Renderer {
     vertices: wgpu::Buffer,
     capacity: usize,
     fonts: FontSystem,
+    family_weights: fonts::FamilyWeights,
     swash: SwashCache,
     viewport: Viewport,
     atlas: TextAtlas,
@@ -509,6 +524,7 @@ impl Renderer {
             vertices,
             capacity,
             fonts,
+            family_weights: Default::default(),
             swash: SwashCache::new(),
             viewport,
             atlas,
@@ -522,7 +538,7 @@ impl Renderer {
             window,
         })
     }
-    pub fn font_families(&self) -> Vec<String> {
+    pub fn font_families(&self) -> Vec<fonts::FontFamily> {
         fonts::available_families(&self.fonts)
     }
     pub fn resize(&mut self, width: u32, height: u32) {
@@ -537,7 +553,7 @@ impl Renderer {
         let (scale, ox, oy) = self.geometry();
         ((x - ox) / scale, (y - oy) / scale)
     }
-    fn geometry(&self) -> (f32, f32, f32) {
+    pub fn geometry(&self) -> (f32, f32, f32) {
         let scale = (self.config.width as f32 / W).min(self.config.height as f32 / H);
         (
             scale,
@@ -594,7 +610,19 @@ impl Renderer {
             self.queue.write_buffer(&self.vertices, 0, bytes);
         }
         for text in &frame.text {
-            let family = frame.fonts.family(text.font);
+            let family = text
+                .sample_family
+                .as_ref()
+                .map_or_else(|| frame.fonts.family(text.font), |(name, _)| name.as_str());
+            let caption = text.caption.map(|(start, size)| {
+                let weight = if text.uses_bold(&frame.fonts) {
+                    Weight::BOLD
+                } else {
+                    Weight::NORMAL
+                };
+                (start, size, weight)
+            });
+            let single_line = text.sample_family.is_some() || caption.is_some();
             let style = text.effective_style(&frame.fonts);
             let size = text.size * scale;
             let width = text.rect[2] * scale;
@@ -613,7 +641,9 @@ impl Renderer {
                     right_aligned: false,
                     weight: Weight::NORMAL,
                     family: String::new(),
-                    font_sample: None,
+                    resolved_weight: Weight::NORMAL,
+                    single_line: false,
+                    caption: None,
                 });
             if cached.text != text.value
                 || cached.size != size
@@ -624,34 +654,45 @@ impl Renderer {
                 || cached.right_aligned != style.right_aligned
                 || cached.weight != style.weight
                 || cached.family != family
-                || cached.font_sample != text.font_sample
+                || cached.single_line != single_line
+                || cached.caption != caption
             {
                 cached.buffer.set_metrics_and_size(
                     Metrics::new(size, size * 1.5),
                     Some(width),
                     Some(height),
                 );
+                let resolved_weight =
+                    self.family_weights
+                        .resolve(&self.fonts, family, style.weight);
                 let attrs = Attrs::new()
                     .family(Family::Name(family))
-                    .weight(style.weight)
+                    .weight(resolved_weight)
                     .letter_spacing(style.tracking);
                 let alignment = if style.right_aligned {
                     Some(Align::Right)
                 } else {
                     style.centered.then_some(Align::Center)
                 };
-                cached.buffer.set_wrap(if text.font_sample.is_some() {
+                cached.buffer.set_wrap(if single_line {
                     Wrap::None
                 } else {
                     Wrap::WordOrGlyph
                 });
-                if let Some((start, sample_family)) = &text.font_sample {
-                    let (label, sample) = text.value.split_at(*start);
+                if let Some((start, caption_size, caption_weight)) = caption {
+                    let (label, span) = text.value.split_at(start);
+                    let span_attrs = attrs
+                        .clone()
+                        .metrics(Metrics::new(
+                            caption_size * scale,
+                            caption_size * scale * 1.5,
+                        ))
+                        .weight(
+                            self.family_weights
+                                .resolve(&self.fonts, family, caption_weight),
+                        );
                     cached.buffer.set_rich_text(
-                        [
-                            (label, attrs.clone()),
-                            (sample, attrs.clone().family(Family::Name(sample_family))),
-                        ],
+                        [(label, attrs.clone()), (span, span_attrs)],
                         &attrs,
                         Shaping::Advanced,
                         alignment,
@@ -671,7 +712,9 @@ impl Renderer {
                 cached.right_aligned = style.right_aligned;
                 cached.weight = style.weight;
                 cached.family = family.into();
-                cached.font_sample = text.font_sample.clone();
+                cached.resolved_weight = resolved_weight;
+                cached.single_line = single_line;
+                cached.caption = caption;
             }
         }
         self.viewport.update(
@@ -687,102 +730,94 @@ impl Renderer {
         let (scene_quad, scene_text, frost_amount) = frame.frost.unwrap_or((0, 0, 0.));
         let (underlay_quad, underlay_text) =
             frame.menu_underlay_end.unwrap_or((scene_quad, scene_text));
-        let area_count = |end| {
-            frame.text[..end]
-                .iter()
-                .map(|text| {
-                    let style = text.effective_style(&frame.fonts);
-                    (if style.outline.is_some() { 13 } else { 1 })
-                        + usize::from(style.shadow.is_some())
-                })
-                .sum::<usize>()
-        };
-        let underlay_area_count = area_count(underlay_text);
-        let scene_area_count: usize = frame.text[..scene_text]
-            .iter()
-            .map(|text| {
-                let style = text.effective_style(&frame.fonts);
-                (if style.outline.is_some() { 13 } else { 1 }) + usize::from(style.shadow.is_some())
-            })
-            .sum();
-        let main_area_count: usize = frame.text[..overlay_text]
-            .iter()
-            .map(|text| {
-                let style = text.effective_style(&frame.fonts);
-                (if style.outline.is_some() { 13 } else { 1 }) + usize::from(style.shadow.is_some())
-            })
-            .sum();
-        let areas: Vec<_> = frame
-            .text
-            .iter()
-            .flat_map(|text| {
-                let style = text.effective_style(&frame.fonts);
-                // Scale around the label's center without reshaping the font on every
-                // hover frame. The same shaped buffer serves every outline sample.
-                let text_scale = style.scale * text.presentation_scale;
-                let x = ox
-                    + (text.rect[0]
-                        + text.rect[2] * text.presentation_scale * (1. - style.scale) * 0.5)
-                        * scale;
-                let y = oy
-                    + (text.rect[1]
-                        + text.rect[3] * text.presentation_scale * (1. - style.scale) * 0.5)
-                        * scale;
-                let decoration_scale = scale * text.presentation_scale;
-                let padding = style
-                    .outline
-                    .map_or(0., |(_, radius)| radius * decoration_scale)
-                    .max(style.shadow.map_or(0., |(_, [dx, dy])| {
-                        dx.abs().max(dy.abs()) * decoration_scale
-                    }));
-                let clip = text.clip.map(|[cx, cy, cw, ch]| {
-                    [
-                        ox + cx * scale,
-                        oy + cy * scale,
-                        ox + (cx + cw) * scale,
-                        oy + (cy + ch) * scale,
-                    ]
-                });
-                let area = |dx: f32, dy: f32, color: [u8; 4]| TextArea {
-                    buffer: &self.buffers[&text.id].buffer,
-                    left: x + dx,
-                    top: y + dy,
-                    scale: text_scale,
-                    bounds: TextBounds {
-                        left: (x - padding)
-                            .max(clip.map_or(f32::NEG_INFINITY, |c| c[0]))
-                            .floor() as i32,
-                        top: (y - padding)
-                            .max(clip.map_or(f32::NEG_INFINITY, |c| c[1]))
-                            .floor() as i32,
-                        right: (x + text.rect[2] * scale * text_scale + padding)
-                            .min(clip.map_or(f32::INFINITY, |c| c[2]))
-                            .ceil() as i32,
-                        bottom: (y + text.rect[3] * scale * text_scale + padding)
-                            .min(clip.map_or(f32::INFINITY, |c| c[3]))
-                            .ceil() as i32,
-                    },
-                    default_color: Color::rgba(color[0], color[1], color[2], color[3]),
-                    custom_glyphs: &[],
-                };
-                let mut layers = Vec::with_capacity(14);
-                if let Some((color, [dx, dy])) = style.shadow {
-                    layers.push(area(dx * decoration_scale, dy * decoration_scale, color));
+        let mut areas = Vec::with_capacity(frame.text.len());
+        let mut area_offsets = Vec::with_capacity(frame.text.len() + 1);
+        for text in &frame.text {
+            area_offsets.push(areas.len());
+            let cached = &self.buffers[&text.id];
+            let style = text.effective_style(&frame.fonts);
+            // Scale around the label's center without reshaping the font on every
+            // hover frame. The same shaped buffer serves every outline sample.
+            let text_scale = style.scale * text.presentation_scale;
+            let x = ox
+                + (text.rect[0]
+                    + text.rect[2] * text.presentation_scale * (1. - style.scale) * 0.5)
+                    * scale;
+            let y = oy
+                + (text.rect[1]
+                    + text.rect[3] * text.presentation_scale * (1. - style.scale) * 0.5)
+                    * scale;
+            let decoration_scale = scale * text.presentation_scale;
+            // A family with only a regular face still honors the player's bold switch.
+            let extra_ink = if text.uses_bold(&frame.fonts) {
+                let deficit = Weight::BOLD
+                    .0
+                    .saturating_sub(cached.resolved_weight.0)
+                    .min(300);
+                text.size * f32::from(deficit) / 9000. * scale * text_scale
+            } else {
+                0.
+            };
+            let padding = style
+                .outline
+                .map_or(0., |(_, radius)| radius * decoration_scale)
+                .max(style.shadow.map_or(0., |(_, [dx, dy])| {
+                    dx.abs().max(dy.abs()) * decoration_scale
+                }))
+                .max(extra_ink);
+            let clip = text.clip.map(|[cx, cy, cw, ch]| {
+                [
+                    ox + cx * scale,
+                    oy + cy * scale,
+                    ox + (cx + cw) * scale,
+                    oy + (cy + ch) * scale,
+                ]
+            });
+            let area = |dx: f32, dy: f32, color: [u8; 4]| TextArea {
+                buffer: &cached.buffer,
+                left: x + dx,
+                top: y + dy,
+                scale: text_scale,
+                bounds: TextBounds {
+                    left: (x - padding)
+                        .max(clip.map_or(f32::NEG_INFINITY, |c| c[0]))
+                        .floor() as i32,
+                    top: (y - padding)
+                        .max(clip.map_or(f32::NEG_INFINITY, |c| c[1]))
+                        .floor() as i32,
+                    right: (x + text.rect[2] * scale * text_scale + padding)
+                        .min(clip.map_or(f32::INFINITY, |c| c[2]))
+                        .ceil() as i32,
+                    bottom: (y + text.rect[3] * scale * text_scale + padding)
+                        .min(clip.map_or(f32::INFINITY, |c| c[3]))
+                        .ceil() as i32,
+                },
+                default_color: Color::rgba(color[0], color[1], color[2], color[3]),
+                custom_glyphs: &[],
+            };
+            if let Some((color, [dx, dy])) = style.shadow {
+                areas.push(area(dx * decoration_scale, dy * decoration_scale, color));
+            }
+            if let Some((color, radius)) = style.outline {
+                for i in 0..12 {
+                    let angle = std::f32::consts::TAU * i as f32 / 12.;
+                    areas.push(area(
+                        angle.cos() * radius * decoration_scale,
+                        angle.sin() * radius * decoration_scale,
+                        color,
+                    ));
                 }
-                if let Some((color, radius)) = style.outline {
-                    for i in 0..12 {
-                        let angle = std::f32::consts::TAU * i as f32 / 12.;
-                        layers.push(area(
-                            angle.cos() * radius * decoration_scale,
-                            angle.sin() * radius * decoration_scale,
-                            color,
-                        ));
-                    }
-                }
-                layers.push(area(0., 0., text.effective_color(&frame.fonts)));
-                layers
-            })
-            .collect();
+            }
+            let ink = text.effective_color(&frame.fonts);
+            if extra_ink > 0. {
+                areas.push(area(extra_ink, 0., ink));
+            }
+            areas.push(area(0., 0., ink));
+        }
+        area_offsets.push(areas.len());
+        let underlay_area_count = area_offsets[underlay_text];
+        let scene_area_count = area_offsets[scene_text];
+        let main_area_count = area_offsets[overlay_text];
         self.text_renderer.prepare(
             &self.device,
             &self.queue,

@@ -26,8 +26,8 @@ def main():
     global OUT
     entries=json.loads((BASE/'assets/story/checkpoints.json').read_text())
     groups=sorted({e['group'] for e in entries})
-    dates={e['group']:datetime.strptime('2003'+e['calendar'],'%Y%m%d').date()
-           for e in entries if e.get('calendar')}
+    dates={g:datetime(2003,4 if (g+14 if g<=4 else g+12)<=30 else 5,(g+14 if g<=4 else g+12) if (g+14 if g<=4 else g+12)<=30 else (g+12)-30).date()
+           for g in groups if g<=4 or g>=7}
     months=sorted({d.month for d in dates.values()})
     calendar_month=dates[0].month
     parser=argparse.ArgumentParser(description=__doc__)

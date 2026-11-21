@@ -1,7 +1,7 @@
 use crate::{
-    audio::Audio,
+    audio::{Audio, MusicContext},
     fonts::{DEFAULT_FAMILY, FontColor, FontPreferences, FontTarget, TextMode},
-    render::{Frame, Rect},
+    render::{Frame, Rect, TextStyle},
     settings::{ReadProgress, Settings},
 };
 use clannad_remake::{
@@ -11,12 +11,16 @@ use clannad_remake::{
 };
 use std::{path::PathBuf, time::Instant};
 mod archive;
+mod bindings;
+use bindings::BindingAction;
+pub use bindings::HeldInput;
 mod calendar;
 mod choices;
 mod confirm;
 mod continuation;
 mod diagnostics;
 mod fonts;
+mod history;
 mod menu;
 mod preferences;
 mod settings;
@@ -66,6 +70,8 @@ pub enum Action {
     SelectFont(FontTarget, String),
     FontDropdown(FontTarget),
     FontDropdownScroll(i32),
+    FontScope(bool),
+    FontSearch,
     CloseFontDropdown,
     ResetFonts,
     FontStyle(FontTarget, bool),
@@ -81,6 +87,8 @@ pub enum Action {
     SelectVoice(usize),
     ScrollVoice(f32),
     SettingsShortcut(usize),
+    Binding(BindingAction),
+    ToggleDialogue,
     ReturnFromSettings,
     VoicePreview(usize),
     ResetSettings,
@@ -91,6 +99,10 @@ pub enum Action {
     AudioPreview(crate::audio::PreviewMix),
     ReplayPreview,
     Skip,
+    HistoryVoice(String),
+    CloseHistory,
+    HistoryLanguages,
+    HistoryLanguage(TextMode),
     Scroll(i32),
     Choice(usize),
     Quit,
@@ -124,7 +136,7 @@ pub struct Ui {
     line_started: Instant,
     reveal_all: bool,
     line_completed_ms: Option<u64>,
-    history_offset: usize,
+    history: history::History,
     save_dir: PathBuf,
     archive: archive::Archive,
     toast: Option<(String, Instant)>,
@@ -142,10 +154,12 @@ pub struct Ui {
     navigation: Vec<View>,
     review_mode: bool,
     review_group: usize,
+    review_month: usize,
     review_page: usize,
     font_preferences: FontPreferences,
     font_preferences_path: PathBuf,
-    available_fonts: Vec<String>,
+    available_fonts: Vec<crate::fonts::FontFamily>,
+    font_browser: fonts::Browser,
     font_dropdown: Option<FontTarget>,
     font_dropdown_offset: usize,
     font_dropdown_focus: usize,
@@ -161,6 +175,7 @@ pub struct Ui {
     read_progress: ReadProgress,
     read_progress_path: PathBuf,
     pub skipping: bool,
+    inputs: bindings::InputState,
     skip_held: bool,
     skip_blocked: bool,
     read_dirty: bool,
@@ -239,7 +254,7 @@ impl Ui {
             line_started: Instant::now(),
             reveal_all: false,
             line_completed_ms: None,
-            history_offset: 0,
+            history: history::History::default(),
             save_dir,
             toast: font_error
                 .or(settings_error)
@@ -258,10 +273,12 @@ impl Ui {
             navigation: Vec::new(),
             review_mode: false,
             review_group: 0,
+            review_month: 0,
             review_page: 0,
             font_preferences,
             font_preferences_path,
             available_fonts: vec![DEFAULT_FAMILY.into()],
+            font_browser: Default::default(),
             font_dropdown: None,
             font_dropdown_offset: 0,
             font_dropdown_focus: 0,
@@ -277,6 +294,7 @@ impl Ui {
             read_progress,
             read_progress_path,
             skipping: false,
+            inputs: Default::default(),
             skip_held: false,
             skip_blocked: false,
             read_dirty: false,
@@ -488,7 +506,7 @@ impl Ui {
                 };
                 self.line_changed();
                 self.sync_audio(true);
-                self.audio.resume();
+                self.audio.resume_scene_audio();
                 self.last_tick = Instant::now();
                 self.notify("已回到存档位置");
             }
@@ -511,15 +529,8 @@ impl Ui {
         let before = self.view;
         let signal = self.perform_inner(action);
         if before != self.view {
-            if matches!(
-                before,
-                View::Save | View::Load | View::TitleConfirm | View::QuitConfirm
-            ) || matches!(
-                self.view,
-                View::Save | View::Load | View::TitleConfirm | View::QuitConfirm
-            ) {
-                self.buttons.clear();
-            }
+            self.inputs.edit = None;
+            self.buttons.clear();
             self.menu_view_changed();
         }
         signal
@@ -536,7 +547,7 @@ impl Ui {
                 self.departure = None;
                 self.last_tick = Instant::now();
                 self.reveal_all = false;
-                self.audio.resume();
+                self.audio.resume_scene_audio();
                 self.audio.play_voice(None);
                 self.audio.stop_music();
                 if preview {
@@ -571,7 +582,7 @@ impl Ui {
                     self.line_changed();
                     self.sync_audio(true);
                     self.last_tick = Instant::now();
-                    self.audio.resume();
+                    self.audio.resume_scene_audio();
                     self.reveal_all = true;
                 }
                 Err(error) => self.notify(error.to_string()),
@@ -595,7 +606,7 @@ impl Ui {
                     self.view = View::Play;
                     self.line_changed();
                     self.sync_audio(false);
-                    self.audio.resume();
+                    self.audio.resume_scene_audio();
                     self.last_tick = Instant::now();
                 }
                 Err(error) => self.notify(error.to_string()),
@@ -685,7 +696,7 @@ impl Ui {
                 if (self.view == View::Play && view != View::Title)
                     || matches!(view, View::Settings | View::Fonts)
                 {
-                    self.audio.pause();
+                    self.audio.pause_scene_audio();
                 }
                 if view == View::Title {
                     self.autosave();
@@ -694,7 +705,7 @@ impl Ui {
                     self.audio.set_music_gain(1.);
                     self.audio.set_theme("title");
                     self.audio.play_voice(None);
-                    self.audio.resume();
+                    self.audio.resume_scene_audio();
                     self.title.finish();
                 }
                 if matches!(self.view, View::Title | View::Play | View::End) {
@@ -707,9 +718,14 @@ impl Ui {
                 if view == View::Fonts {
                     self.show_selected_fonts();
                 }
-                self.history_offset = 0;
+                if view == View::History {
+                    self.open_history();
+                }
             }
             Action::Back => {
+                if self.view == View::History && self.history.close_languages() {
+                    return Signal::None;
+                }
                 self.finish_slider();
                 if self.font_color_picker.take().is_some() {
                     self.panel.focus = None;
@@ -736,9 +752,9 @@ impl Ui {
                         || self.previous == View::Title
                         || matches!(self.view, View::Title | View::End))
                 {
-                    self.audio.resume();
+                    self.audio.resume_scene_audio();
                 } else {
-                    self.audio.pause();
+                    self.audio.pause_scene_audio();
                 }
             }
             Action::ArchivePage(page) => self.set_archive_page(page),
@@ -763,10 +779,11 @@ impl Ui {
             }
             Action::SelectFont(target, family) => self.select_font(target, family),
             Action::FontDropdown(target) => {
-                self.settings_design.tick(0, false);
                 self.toggle_font_dropdown(target);
             }
             Action::FontDropdownScroll(delta) => self.scroll_font_dropdown(delta),
+            Action::FontScope(all) => self.set_font_scope(all),
+            Action::FontSearch => self.focus_font_search(),
             Action::CloseFontDropdown => self.font_dropdown = None,
             Action::ResetFonts => {
                 self.font_preview_target = None;
@@ -787,14 +804,15 @@ impl Ui {
                 self.font_preview_target = None;
                 self.reveal_all |= self.complete();
                 self.settings.text_mode = mode;
-                self.history_offset = 0;
                 self.save_settings();
             }
             Action::FontEditTarget(target) => {
                 self.font_preview_target = Some(target);
                 self.finish_slider();
                 self.font_edit_target = target;
-                self.font_dropdown = None;
+                if self.font_dropdown.is_some() {
+                    self.open_font_browser(target);
+                }
                 self.font_color_picker = None;
                 self.panel.focus = None;
             }
@@ -824,6 +842,7 @@ impl Ui {
             }
             Action::Ignore => {}
             Action::SettingsTab(tab) => {
+                self.inputs.edit = None;
                 let tab = tab.min(5);
                 self.finish_slider();
                 if self.panel.focus.is_some() {
@@ -855,7 +874,12 @@ impl Ui {
                     self.settings_design.character = character;
                 }
             }
-            Action::SettingsShortcut(index) => self.settings_design.select_shortcut(index),
+            Action::SettingsShortcut(index) => {
+                self.inputs.edit = None;
+                self.settings_design.select_shortcut(index);
+            }
+            Action::Binding(action) => self.edit_binding(action),
+            Action::ToggleDialogue => self.toggle_dialogue(),
             Action::ReturnFromSettings => {
                 self.font_dropdown = None;
                 self.font_color_picker = None;
@@ -873,6 +897,8 @@ impl Ui {
                 }
             }
             Action::RequestReset(scope) => {
+                self.inputs.edit = None;
+                self.font_dropdown = None;
                 self.finish_slider();
                 self.audio.stop_preview();
                 self.buttons.clear();
@@ -912,15 +938,20 @@ impl Ui {
                     self.automatic = false;
                 }
             }
-            Action::Scroll(delta) => {
-                let max = self
-                    .engine
-                    .history_nodes()
-                    .count()
-                    .saturating_sub(self.history_page_size());
-                self.history_offset =
-                    (self.history_offset as i32 + delta).clamp(0, max as i32) as usize;
+            Action::HistoryVoice(id) => {
+                if self.audio.previewing_clip(&id) {
+                    self.audio.stop_preview();
+                } else {
+                    self.audio.preview_clip(&id);
+                }
             }
+            Action::CloseHistory => {
+                self.history.close_languages();
+                return self.perform_inner(Action::Back);
+            }
+            Action::HistoryLanguages => self.history.toggle_languages(),
+            Action::HistoryLanguage(mode) => self.history.select_language(mode),
+            Action::Scroll(delta) => self.history.scroll(delta),
             Action::Choice(i) => {
                 if self.view == View::Play {
                     if let Ok(cues) = self.director.choose(i) {
@@ -931,10 +962,7 @@ impl Ui {
                     }
                 }
             }
-            Action::ReviewGroup(group) => {
-                self.review_group = group.min(continuation::REVIEW_GROUP_LABELS.len() - 1);
-                self.review_page = 0;
-            }
+            Action::ReviewGroup(group) => self.select_review_group(group),
             Action::ReviewPage(delta) => {
                 let max = self.review_page_count().saturating_sub(1);
                 self.review_page = (self.review_page as i32 + delta).clamp(0, max as i32) as usize;
@@ -973,12 +1001,26 @@ impl Ui {
         }
         let closing = self.menu.closing();
         if self.menu.tick(delta, !self.settings.no_window_animation) && self.view == View::Play {
-            self.audio.resume();
+            self.audio.resume_scene_audio();
         }
         self.settings_design
             .tick(delta, !self.settings.no_window_animation);
         self.tick_settings_hover(delta);
-        self.audio.update_mix(delta);
+        if self.view == View::History {
+            self.history.tick_navigation(
+                delta,
+                self.menu.local_point(false, self.cursor),
+                self.menu.pointer_ready(),
+                !self.settings.no_window_animation,
+            );
+        }
+        let music_context = match self.view {
+            View::Settings | View::Fonts => MusicContext::Settings,
+            View::Pause => MusicContext::Pause,
+            _ if self.navigation.contains(&View::Pause) => MusicContext::Pause,
+            _ => MusicContext::Scene,
+        };
+        self.audio.update_mix(delta, music_context);
         if self.view == View::Play && !closing {
             let cues = self.director.tick(delta);
             self.apply_cues(cues);
@@ -1111,15 +1153,22 @@ impl Ui {
         if hover {
             f.rect(rect, [0.56, 0.71, 0.92, 0.16]);
         }
-        f.text(
+        let [x, y, width, height] = rect;
+        let size = 16.;
+        let line_height = size * 1.5;
+        f.styled_text(
             id,
             label,
-            [rect[0] + 10., rect[1] + 2., rect[2] - 14., 29.],
-            16.,
+            [x, y + (height - line_height) * 0.5, width, line_height],
+            size,
             if hover {
                 [255, 255, 255, 255]
             } else {
                 [190, 209, 236, 255]
+            },
+            TextStyle {
+                centered: true,
+                ..Default::default()
             },
         );
         self.buttons.push(Button { rect, action });
@@ -1458,12 +1507,16 @@ impl Ui {
                     ("menu", "菜单", Action::Open(View::Pause)),
                 ];
                 f.rect([80., 688., 1120., 1.], [0.68, 0.79, 0.96, 0.15]);
+                let button_width = 83.;
+                let gap = 1.;
+                let step = button_width + gap;
+                let left = 1200. - (step * labels.len() as f32 - gap);
                 for (i, (id, label, action)) in labels.into_iter().enumerate() {
                     self.reading_button(
                         &mut f,
                         id,
                         label,
-                        [432. + i as f32 * 96., 689., 94., 31.],
+                        [left + i as f32 * step, 689., button_width, 31.],
                         action,
                     );
                 }
@@ -1490,23 +1543,20 @@ impl Ui {
                 self.draw_archive(&mut f);
             } else if matches!(self.view, View::QuitConfirm | View::TitleConfirm) {
                 self.draw_navigation_confirmation(&mut f);
+            } else if self.view == View::History {
+                self.draw_history(&mut f);
+            } else if self.view == View::Continue {
+                self.draw_continuation(&mut f);
             } else if self.view != View::Play {
-                let panel_height = if self.view == View::Continue {
-                    610. + continuation::review_layout_offset()
-                } else {
-                    610.
-                };
-                self.menu_surface(&mut f, [70., 55., 1140., panel_height]);
+                self.menu_surface(&mut f, [70., 55., 1140., 610.]);
                 let heading = match self.view {
                     View::Pause => "暂停片刻",
-                    View::History => "沿途的话语",
                     View::Settings => "环境设置",
                     View::Fonts => "文本与字体",
                     View::Scenes => "开场场景",
                     View::End if self.mei_ending() => "春原与芽衣 · 结局",
                     View::End => "章节结束",
                     View::Credits => "制作人员",
-                    View::Continue => "继续游戏",
                     _ => "",
                 };
                 if matches!(self.view, View::Settings | View::Fonts) {
@@ -1526,85 +1576,7 @@ impl Ui {
                 }
                 match self.view {
                     View::Fonts => self.draw_font_settings(&mut f),
-                    View::Continue => self.draw_continuation(&mut f),
                     View::Credits => self.draw_title_credits(&mut f),
-                    View::History => {
-                        let history: Vec<_> = self
-                            .engine
-                            .history_nodes()
-                            .rev()
-                            .skip(self.history_offset)
-                            .take(self.history_page_size())
-                            .cloned()
-                            .collect();
-                        if history.is_empty() {
-                            f.text(
-                                "empty_history",
-                                "故事开始后，对话会留在这里。",
-                                [115., 210., 980., 60.],
-                                25.,
-                                MUTED,
-                            );
-                        }
-                        for (i, node) in history.into_iter().rev().enumerate() {
-                            let row_height = if self.settings.text_mode.bilingual() {
-                                132.
-                            } else {
-                                81.
-                            };
-                            let y = 190. + i as f32 * row_height;
-                            let name = self.dialogue_speaker(&node);
-                            f.text(
-                                format!("history_name{i}"),
-                                if name.is_empty() {
-                                    if self.settings.text_mode.primary() == FontTarget::Japanese {
-                                        "地の文".into()
-                                    } else {
-                                        "旁白".into()
-                                    }
-                                } else {
-                                    name
-                                },
-                                [115., y, 112., 72.],
-                                18.,
-                                ROSE,
-                            );
-                            f.text.last_mut().unwrap().font = self.settings.text_mode.primary();
-                            let blocks = text::language_blocks(
-                                &self.resolve_node_names(&node, &node.text, false),
-                                &self.resolve_node_names(&node, node.japanese(), true),
-                                self.settings.text_mode,
-                                [235., y, 900., row_height - 4.],
-                                20.,
-                                1,
-                            );
-                            text::draw_blocks(
-                                &mut f,
-                                &format!("history_text{i}"),
-                                &blocks,
-                                None,
-                                INK,
-                            );
-                        }
-                        self.button(
-                            &mut f,
-                            "history_older",
-                            "较早的话语",
-                            [750., 610., 190., 42.],
-                            Action::Scroll(self.history_page_size() as i32),
-                            true,
-                            false,
-                        );
-                        self.button(
-                            &mut f,
-                            "history_newer",
-                            "较近的话语",
-                            [965., 610., 190., 42.],
-                            Action::Scroll(-(self.history_page_size() as i32)),
-                            true,
-                            false,
-                        );
-                    }
                     View::Scenes => {
                         for (i, (_, label, id)) in OPENING_SHOTS.iter().enumerate() {
                             let x = if i % 2 == 0 { 145. } else { 670. };

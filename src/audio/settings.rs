@@ -141,7 +141,6 @@ pub struct AudioSettings {
     pub bgm_duck_volume: f32,
     pub mute_unfocused: bool,
     pub continue_voice: bool,
-    pub keep_device_alive: bool,
     pub character_volumes: [f32; 20],
     pub character_enabled: [bool; 20],
 }
@@ -155,7 +154,6 @@ impl Default for AudioSettings {
             bgm_duck_volume: 192. / 255.,
             mute_unfocused: false,
             continue_voice: false,
-            keep_device_alive: false,
             character_volumes: [1.; 20],
             character_enabled: [true; 20],
         }

@@ -1,8 +1,10 @@
 //! Native presentation for the settings design, sharing the real preferences and audio paths.
-use super::settings::{SETTINGS_TABS, SettingChange};
+use super::BindingAction;
+use super::settings::{SETTINGS_TABS, SettingChange, TAB_RAIL};
 use super::settings_input::{ResetScope, SLIDER_END_INSET, SliderHit, SliderTarget};
 use super::{Action, Button, Frame, Rect, Ui, View, contains};
 use crate::audio::{PreviewMix, VOICE_CHARACTERS};
+use crate::bindings::{self, Shortcut};
 use crate::render::{Quad, TITLE_WORDMARK_TEXTURE, Text, TextStyle};
 use glyphon::Weight;
 
@@ -28,7 +30,7 @@ pub(super) fn control(selected: bool) -> [f32; 4] {
         color([253, 255, 247], 0.38)
     }
 }
-fn line(f: &mut Frame, a: [f32; 2], b: [f32; 2], tint: [f32; 4]) {
+pub(super) fn line(f: &mut Frame, a: [f32; 2], b: [f32; 2], tint: [f32; 4]) {
     let dx = b[0] - a[0];
     let dy = b[1] - a[1];
     f.rect([a[0], a[1], dx.hypot(dy), 1.4], tint);
@@ -58,7 +60,7 @@ fn label(f: &mut Frame, id: &str, value: &str, rect: Rect, size: f32, bold: bool
     );
 }
 
-fn tab_icon(f: &mut Frame, index: usize, x: f32, y: f32, ink: [f32; 4]) {
+pub(super) fn tab_icon(f: &mut Frame, index: usize, x: f32, y: f32, ink: [f32; 4]) {
     let paths: &[&[[f32; 2]]] = match index {
         0 => &[
             &[[0., 0.], [15., 0.], [15., 11.], [0., 11.], [0., 0.]],
@@ -124,7 +126,6 @@ fn tab_icon(f: &mut Frame, index: usize, x: f32, y: f32, ink: [f32; 4]) {
     }
 }
 
-const TAB_RAIL: Rect = [110., 174., 1060., 46.];
 const GLASS_RAIL_SHAPE: f32 = 12.;
 const GLASS_LENS_SHAPE: f32 = 13.;
 const GLASS_INK: [u8; 4] = [21, 62, 50, 255];
@@ -173,13 +174,12 @@ fn keyboard_rect(x: f32, y: f32, width: f32, height: f32) -> Rect {
         height * KEYBOARD_SCALE,
     ]
 }
-const MOUSE_WHEEL_DOWN: usize = 11;
-const MOUSE_AREAS: [(Rect, usize); 5] = [
-    ([710., 333., 34., 54.], 0),
-    ([758., 333., 34., 54.], 4),
-    ([742., 342., 19., 17.], 1),
-    ([742., 327., 19., 15.], 2),
-    ([742., 359., 19., 14.], MOUSE_WHEEL_DOWN),
+const MOUSE_AREAS: [(Rect, &str); 5] = [
+    ([710., 333., 34., 54.], "MouseLeft"),
+    ([758., 333., 34., 54.], "MouseRight"),
+    ([742., 342., 19., 17.], "MouseMiddle"),
+    ([742., 327., 19., 15.], "WheelUp"),
+    ([742., 359., 19., 14.], "WheelDown"),
 ];
 pub(super) fn rounded_all_corners(
     f: &mut Frame,
@@ -209,14 +209,16 @@ fn mouse_curve(f: &mut Frame, points: [[f32; 2]; 4], tint: [f32; 4]) {
 fn mouse_reference_point([x, y]: [f32; 2]) -> [f32; 2] {
     [751. + (x - 205.) * 0.7, 316. + (y - 189.) * 0.7]
 }
-fn draw_mouse_guide(f: &mut Frame, active: usize) {
+fn draw_mouse_guide(f: &mut Frame, selected: impl Fn(&str) -> bool) {
     let [x, y] = mouse_reference_point([131., 187.]);
     f.rect([x, y, 149. * 0.7, 218. * 0.7], color(INPUT_SELECTED, 1.));
     let shell = f.quads.last_mut().unwrap();
-    shell.shape = match active {
-        0 => 6.,
-        4 => 7.,
-        _ => 5.,
+    shell.shape = if selected("MouseLeft") {
+        6.
+    } else if selected("MouseRight") {
+        7.
+    } else {
+        5.
     };
     shell.rounding = [1.5, 0.];
     for points in [
@@ -238,7 +240,9 @@ fn draw_mouse_guide(f: &mut Frame, active: usize) {
         1.5,
     );
     let [x, y] = mouse_reference_point([199., 211.]);
-    let wheel_selected = matches!(active, 1 | 2 | MOUSE_WHEEL_DOWN);
+    let wheel_selected = ["MouseMiddle", "WheelUp", "WheelDown"]
+        .into_iter()
+        .any(&selected);
     rounded_all_corners(
         f,
         [x, y, 12. * 0.7, 38. * 0.7],
@@ -253,6 +257,11 @@ fn draw_mouse_guide(f: &mut Frame, active: usize) {
         3.,
         if wheel_selected { 0. } else { 1.2 },
     );
+    for (part, y, dy) in [("WheelUp", 334., -4.), ("WheelDown", 365., 4.)] {
+        let tint = color(INPUT_SELECTED, if selected(part) { 1. } else { 0.55 });
+        line(f, [747., y], [751., y + dy], tint);
+        line(f, [751., y + dy], [755., y], tint);
+    }
 }
 
 #[derive(Clone, Default)]
@@ -393,18 +402,21 @@ impl ValueMotion {
         self.elapsed = 0;
     }
     fn tick(&mut self, delta: u64, animated: bool) {
+        self.tick_duration(delta, animated, Self::DURATION);
+    }
+    fn tick_duration(&mut self, delta: u64, animated: bool, duration: u64) {
         if !self.initialized {
             return;
         }
         self.elapsed = if animated {
-            self.elapsed.saturating_add(delta).min(Self::DURATION)
+            self.elapsed.saturating_add(delta).min(duration)
         } else {
-            Self::DURATION
+            duration
         };
-        let t = self.elapsed as f32 / Self::DURATION as f32;
+        let t = self.elapsed as f32 / duration as f32;
         let amount = t * t * (3. - 2. * t);
         self.value = self.from + (self.target - self.from) * amount;
-        if self.elapsed == Self::DURATION {
+        if self.elapsed == duration {
             self.value = self.target;
         }
     }
@@ -475,6 +487,7 @@ pub(super) struct State {
     pub volume: ValueMotion,
     pub subtitle_selection: ValueMotion,
     pub font_selection: ValueMotion,
+    pub font_picker: ValueMotion,
     pub display_mode_selection: ValueMotion,
     pub transition_selection: ValueMotion,
     pub reading_wait_selection: ValueMotion,
@@ -494,6 +507,7 @@ impl Default for State {
             volume: ValueMotion::default(),
             subtitle_selection: ValueMotion::default(),
             font_selection: ValueMotion::default(),
+            font_picker: ValueMotion::default(),
             display_mode_selection: ValueMotion::default(),
             transition_selection: ValueMotion::default(),
             reading_wait_selection: ValueMotion::default(),
@@ -513,7 +527,7 @@ impl State {
     }
 
     pub fn select_shortcut(&mut self, index: usize) {
-        self.shortcut = index.min(SHORTCUTS.len() - 1);
+        self.shortcut = index.min(Shortcut::ALL.len() + FIXED_GUIDE.len() - 1);
     }
     pub fn scroll_voices(&mut self, delta: f32) {
         let target = (self.voice_scroll_target + delta).clamp(0., 38.);
@@ -537,6 +551,7 @@ impl State {
         self.volume.tick(delta, animated);
         self.subtitle_selection.tick(delta, animated);
         self.font_selection.tick(delta, animated);
+        self.font_picker.tick_duration(delta, animated, 280);
         self.display_mode_selection.tick(delta, animated);
         self.transition_selection.tick(delta, animated);
         self.reading_wait_selection.tick(delta, animated);
@@ -554,7 +569,6 @@ impl Ui {
 
     fn settings_hover_pointer(&self) -> Option<(f32, f32)> {
         (self.settings_hover_ready()
-            && self.font_dropdown.is_none()
             && self.font_color_picker.is_none()
             && self.menu.pointer_ready()
             && self.panel.reset.is_none()
@@ -707,9 +721,14 @@ impl Ui {
         let stretch = ease_between(progress, 0., 0.30) * (1. - ease_between(progress, 0.47, 0.82));
         let travel = motion.target() - motion.from;
         let direction = travel.signum();
-        let center = motion.center();
-        let width = 152. * (1. + 0.13 * stretch);
-        let height = 41. * (1. - 0.13 * stretch);
+        let inset = 2.;
+        let cell = Self::settings_tab_rect(motion.selected);
+        let width = (cell[2] - 2. * inset) * (1. + 0.13 * stretch);
+        let height = (TAB_RAIL[3] - 2. * inset) * (1. - 0.13 * stretch);
+        let center = motion.center().clamp(
+            TAB_RAIL[0] + inset + width * 0.5,
+            TAB_RAIL[0] + TAB_RAIL[2] - inset - width * 0.5,
+        );
         let middle = TAB_RAIL[1] + TAB_RAIL[3] * 0.5;
         let lens = [center - width * 0.5, middle - height * 0.5, width, height];
         let pointer = self.menu.local_point(false, self.cursor);
@@ -751,7 +770,7 @@ impl Ui {
         for (position, (index, title)) in SETTINGS_TABS.into_iter().enumerate() {
             let rect @ [x, y, width, height] = Self::settings_tab_rect(index);
             let selected = self.settings_tab == index;
-            let divider = x - 7.5;
+            let divider = x;
             if position > 0 && (divider - center).abs() > lens[2] * 0.5 + 9. {
                 f.rect([divider, y + 13., 1., 16.], color([98, 128, 105], 0.33));
             }
@@ -1215,19 +1234,39 @@ impl Ui {
             false,
         );
         f.rect([317., 635., 1., 19.], color([47, 121, 91], 0.22));
-        let rect = [337., 626., 204., 34.];
-        let hover = contains(rect, self.menu.local_point(false, self.cursor));
-        f.text(
-            "settings_page_reset",
-            "↶  恢复本页默认",
-            [345., 633., 195., 28.],
-            16.,
-            if hover { ACCENT } else { MUTED },
-        );
-        self.buttons.push(Button {
-            rect,
-            action: Action::RequestReset(ResetScope::Page(self.settings_tab)),
-        });
+        let pointer = self.menu.local_point(false, self.cursor);
+        for (id, caption, x, scope) in [
+            (
+                "settings_page_reset",
+                "↶  恢复本页默认",
+                337.,
+                ResetScope::Page(self.settings_tab),
+            ),
+            ("settings_reset", "恢复全部设置…", 510., ResetScope::All),
+        ] {
+            if matches!(scope, ResetScope::All) {
+                if self.settings_tab != 4 {
+                    continue;
+                }
+                f.rect([496., 635., 1., 19.], tint);
+            }
+            let rect = [x, 626., 148., 34.];
+            f.text(
+                id,
+                caption,
+                [x + 8., 633., 140., 28.],
+                16.,
+                if contains(rect, pointer) {
+                    ACCENT
+                } else {
+                    MUTED
+                },
+            );
+            self.buttons.push(Button {
+                rect,
+                action: Action::RequestReset(scope),
+            });
+        }
         let rect = [948., 623., 212., 40.];
         let hover = contains(rect, self.menu.local_point(false, self.cursor));
         rounded(
@@ -1580,18 +1619,32 @@ impl Ui {
             f,
             "system_heading",
             "键盘与鼠标说明",
-            [120., 235., 320., 35.],
+            [120., 235., 885., 36.],
             24.,
             true,
         );
-        label(
-            f,
-            "keyboard_hint",
-            "悬停或点击键盘、鼠标查看功能",
-            [450., 242., 340., 26.],
-            14.,
-            false,
+        f.text.last_mut().unwrap().append_caption(
+            "点选键位，再按新键、点击鼠标或滚动滚轮。点「＋」可增加键位。",
+            13.,
         );
+        let reset = [1017., 235., 132., 31.];
+        let modified = !self.settings.bindings.is_default();
+        f.text(
+            "reset_bindings",
+            "恢复默认键位",
+            [1040., 241., 110., 24.],
+            14.,
+            if modified { INK } else { [84, 113, 102, 160] },
+        );
+        if modified {
+            if contains(reset, self.menu.local_point(false, self.cursor)) {
+                f.rect([1040., 262., 86., 1.], color(INPUT_SELECTED, 0.8));
+            }
+            self.buttons.push(Button {
+                rect: reset,
+                action: Action::RequestReset(ResetScope::Bindings),
+            });
+        }
         let mut keys = Vec::new();
         keys.push(("Esc".to_owned(), 10., 5., 40., 27.));
         for n in 1..=12 {
@@ -1710,29 +1763,93 @@ impl Ui {
             keys.push((name.into(), 700. + i as f32 * 44., 205., 40., 36.));
         }
         let pointer = self.menu.local_point(false, self.cursor);
-        let mut active = self.settings_design.shortcut;
-        for (name, x, y, w, h) in &keys {
-            let rect = keyboard_rect(*x, *y, *w, *h);
-            if contains(rect, pointer) {
-                if let Some(index) = key_mapping(name) {
-                    active = index;
-                }
-            }
+        let edit = self.inputs.edit.clone();
+        let mapping = &self.settings.bindings;
+        let group_for = |name: &str| {
+            mapping
+                .owner(name)
+                .map(|(g, _)| g as usize)
+                .or_else(|| fixed_group(name))
+        };
+        let hovered = keys
+            .iter()
+            .find(|(_, x, y, w, h)| contains(keyboard_rect(*x, *y, *w, *h), pointer))
+            .map(|(s, ..)| s.as_str())
+            .or_else(|| {
+                MOUSE_AREAS
+                    .iter()
+                    .rev()
+                    .find(|(r, _)| contains(*r, pointer))
+                    .map(|(_, s)| *s)
+            });
+        rounded_all_corners(
+            f,
+            [114., 276., 688., 318.],
+            color([244, 251, 238], 0.26),
+            12.,
+            0.,
+        );
+        for (i, (x, caption, fill)) in [
+            (128., "当前操作", color(INPUT_SELECTED, 1.)),
+            (218., "已绑定", color([247, 255, 243], 0.65)),
+            (296., "未绑定", color([247, 255, 243], 0.2)),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let swatch = [x, 289., 10., 10.];
+            rounded_all_corners(f, swatch, fill, 2., 0.);
+            rounded_all_corners(f, swatch, color([56, 123, 91], 0.45), 2., 1.);
+            f.text(
+                format!("keyboard_legend{i}"),
+                caption,
+                [x + 15., 283., 68., 23.],
+                12.,
+                MUTED,
+            );
         }
-        for (rect, shortcut) in MOUSE_AREAS {
-            if contains(rect, pointer) {
-                active = shortcut;
-            }
-        }
-        for i in 0..SHORTCUTS.len() {
-            if contains([817., 274. + i as f32 * 21., 330., 21.], pointer) {
-                active = i;
-            }
-        }
+        f.text(
+            "shortcut_action_column",
+            "操作",
+            [820., 278., 115., 20.],
+            13.,
+            MUTED,
+        );
+        f.text(
+            "shortcut_key_column",
+            "键位",
+            [945., 278., 155., 20.],
+            13.,
+            MUTED,
+        );
+        let row_rect = |i: usize| {
+            let gap = if i >= Shortcut::ALL.len() { 5. } else { 0. };
+            [813., 302. + i as f32 * 26. + gap, 339., 26.]
+        };
+        f.rect(
+            [817., row_rect(Shortcut::ALL.len())[1] - 3., 332., 1.],
+            color([32, 105, 81], 0.18),
+        );
+        let row_count = Shortcut::ALL.len() + FIXED_GUIDE.len();
+        let active = edit
+            .as_ref()
+            .map(|e| e.group as usize)
+            .or_else(|| hovered.and_then(group_for))
+            .or_else(|| (0..row_count).find(|i| contains(row_rect(*i), pointer)))
+            .unwrap_or(self.settings_design.shortcut);
+        let specific = match &edit {
+            Some(e) => e
+                .conflict
+                .as_deref()
+                .or_else(|| mapping.get(e.group).get(e.slot).map(String::as_str)),
+            None => hovered,
+        };
+        let selected_input =
+            |input: &str| specific.map_or_else(|| group_for(input) == Some(active), |s| s == input);
         for (n, (name, x, y, w, h)) in keys.iter().enumerate() {
             let rect = keyboard_rect(*x, *y, *w, *h);
-            let used = key_mapping(name);
-            let selected = used == Some(active) || active == 10 && name == "←";
+            let used = group_for(name);
+            let selected = selected_input(name);
             rounded(
                 f,
                 rect,
@@ -1781,157 +1898,275 @@ impl Ui {
                     ..Default::default()
                 },
             );
-            if let Some(index) = used {
+            if bindings::supported(name) && (mapping.owner(name).is_some() || edit.is_some()) {
+                self.buttons.push(Button {
+                    rect,
+                    action: Action::Binding(BindingAction::Input(name.clone())),
+                });
+            } else if let Some(index) = used {
                 self.buttons.push(Button {
                     rect,
                     action: Action::SettingsShortcut(index),
                 });
             }
         }
-        draw_mouse_guide(f, active);
-        for (rect, shortcut) in MOUSE_AREAS {
+        draw_mouse_guide(f, selected_input);
+        for (rect, input) in MOUSE_AREAS {
             self.buttons.push(Button {
                 rect,
-                action: Action::SettingsShortcut(shortcut),
+                action: Action::Binding(BindingAction::Input(input.into())),
             });
         }
-        for (i, (key, title, _)) in SHORTCUTS.iter().enumerate() {
-            let rect = [817., 274. + i as f32 * 21., 330., 21.];
+        for i in 0..row_count {
+            let rect = row_rect(i);
+            let y = rect[1];
             if i == active {
-                f.rect(rect, control(true));
+                rounded_all_corners(f, rect, control(true), 5., 0.);
+                f.rect([rect[0], y + 6., 2., 14.], color(INPUT_SELECTED, 0.9));
             }
-            label(
-                f,
-                &format!("shortcut_key{i}"),
-                key,
-                [824., rect[1] + 5., 139., 24.],
-                12.,
-                true,
-            );
-            label(
-                f,
-                &format!("shortcut_title{i}"),
-                if i == MOUSE_WHEEL_DOWN && !self.settings.wheel_advance {
-                    "推进对话（已关闭）"
-                } else {
-                    title
-                },
-                [966., rect[1] + 4., 182., 25.],
-                14.,
-                false,
-            );
             self.buttons.push(Button {
                 rect,
                 action: Action::SettingsShortcut(i),
             });
-        }
-        label(
-            f,
-            "keyboard_detail_key",
-            SHORTCUTS[active].0,
-            [120., 493., 190., 25.],
-            14.,
-            true,
-        );
-        label(
-            f,
-            "keyboard_detail",
-            if active == MOUSE_WHEEL_DOWN && !self.settings.wheel_advance {
-                "当前已关闭滚轮向下推进，可在「阅读与操作」中开启。"
+            if let Some(&group) = Shortcut::ALL.get(i) {
+                let inputs = mapping.get(group);
+                let captions: Vec<_> = inputs
+                    .iter()
+                    .enumerate()
+                    .map(|(slot, input)| {
+                        if edit
+                            .as_ref()
+                            .is_some_and(|e| e.group == group && slot == e.slot)
+                        {
+                            "录入中"
+                        } else if input == "WheelDown"
+                            && group == Shortcut::Advance
+                            && !self.settings.wheel_advance
+                        {
+                            "滚轮↓(关)"
+                        } else {
+                            bindings::label(input)
+                        }
+                    })
+                    .collect();
+                let widths: Vec<f32> = captions
+                    .iter()
+                    .map(|s| {
+                        s.chars()
+                            .map(|c| if c.is_ascii() { 8. } else { 13. })
+                            .sum::<f32>()
+                            + 8.
+                    })
+                    .collect();
+                let scale = (180. / widths.iter().sum::<f32>().max(1.)).min(1.);
+                let mut x = 943.;
+                for (slot, (caption, width)) in captions.iter().zip(widths).enumerate() {
+                    let w = width * scale;
+                    let hit = [x, y, w, rect[3]];
+                    label(
+                        f,
+                        &format!("shortcut_{i}_slot{slot}"),
+                        caption,
+                        [x + 2., y + 5., w - 2., 20.],
+                        12. * scale,
+                        true,
+                    );
+                    f.rect(
+                        [x + 2., y + 21., (w - 5.).max(3.), 0.75],
+                        color(INPUT_SELECTED, 0.65),
+                    );
+                    self.buttons.push(Button {
+                        rect: hit,
+                        action: Action::Binding(BindingAction::Edit(group, slot)),
+                    });
+                    x += w;
+                }
+                if inputs.is_empty() {
+                    label(
+                        f,
+                        &format!("shortcut_empty{i}"),
+                        "未绑定",
+                        [945., y + 5., 100., 19.],
+                        12.,
+                        false,
+                    );
+                }
+                label(
+                    f,
+                    &format!("shortcut_title{i}"),
+                    group.title(),
+                    [820., y + 4., 121., 22.],
+                    13.,
+                    false,
+                );
+                let add = [1126., y, 26., rect[3]];
+                let full = inputs.len() >= bindings::LIMIT;
+                label(
+                    f,
+                    &format!("shortcut_add{i}"),
+                    if full { "5/5" } else { "＋" },
+                    [1128., y + 3., 24., 22.],
+                    if full { 12. } else { 16. },
+                    false,
+                );
+                if !full {
+                    self.buttons.push(Button {
+                        rect: add,
+                        action: Action::Binding(BindingAction::Edit(group, inputs.len())),
+                    });
+                }
             } else {
-                SHORTCUTS[active].2
-            },
-            [303., 493., 485., 35.],
-            13.,
-            false,
-        );
-        f.rect([120., 537., 1025., 1.], color([32, 105, 81], 0.22));
-        label(
-            f,
-            "reduce_cpu_label",
-            "节能模式",
-            [120., 552., 270., 30.],
-            18.,
-            true,
-        );
-        label(
-            f,
-            "reduce_cpu_note",
-            "降低资源占用，动画帧率降至 30 帧。",
-            [120., 582., 285., 28.],
-            13.,
-            false,
-        );
-        self.settings_toggle(
-            f,
-            "reduce_cpu",
-            420.,
-            551.,
-            self.settings.reduce_cpu,
-            SettingChange::ReduceCpu,
-        );
-        label(
-            f,
-            "keep_audio_alive_label",
-            "保持音频设备唤醒",
-            [560., 552., 290., 30.],
-            18.,
-            true,
-        );
-        label(
-            f,
-            "keep_audio_alive_note",
-            "声音启动有延迟或杂音时可尝试开启。",
-            [560., 582., 300., 28.],
-            13.,
-            false,
-        );
-        self.settings_toggle(
-            f,
-            "keep_audio_alive",
-            870.,
-            551.,
-            self.settings.audio.keep_device_alive,
-            SettingChange::KeepDeviceAlive,
-        );
-        self.button(
-            f,
-            "settings_reset",
-            "恢复全部设置…",
-            [996., 552., 150., 40.],
-            Action::RequestReset(ResetScope::All),
-            true,
-            false,
-        );
-        f.text.last_mut().unwrap().size = 15.;
+                let (key, title, _) = FIXED_GUIDE[i - Shortcut::ALL.len()];
+                label(
+                    f,
+                    &format!("shortcut_key{i}"),
+                    key,
+                    [945., y + 5., 202., 21.],
+                    12.,
+                    true,
+                );
+                label(
+                    f,
+                    &format!("shortcut_title{i}"),
+                    title,
+                    [820., y + 4., 121., 22.],
+                    13.,
+                    false,
+                );
+            }
+        }
+        f.rect([127., 507., 661., 1.], color([32, 105, 81], 0.2));
+        if let Some(edit) = edit {
+            let old = mapping.get(edit.group).get(edit.slot);
+            let mut tools = vec![("取消", BindingAction::Cancel)];
+            let (title, hint) = if let Some(input) = edit.conflict.as_ref() {
+                let (other, _) = mapping.owner(input).unwrap();
+                let hint = if let Some(old) = old.filter(|s| other.accepts(s)) {
+                    tools.push(("交换按键", BindingAction::Confirm));
+                    format!(
+                        "交换后，「{}」改用 {}。",
+                        other.title(),
+                        bindings::label(old)
+                    )
+                } else {
+                    tools.push(("改绑到这里", BindingAction::Confirm));
+                    format!("改绑后，这个键将用于「{}」。", edit.group.title())
+                };
+                (
+                    format!("{} 已用于「{}」", bindings::label(input), other.title()),
+                    hint,
+                )
+            } else {
+                if old.is_some() {
+                    tools.push(("解除绑定", BindingAction::Remove));
+                }
+                (
+                    format!("为「{}」设置键位", edit.group.title()),
+                    edit.hint.into(),
+                )
+            };
+            label(
+                f,
+                "keyboard_detail_key",
+                &title,
+                [129., 517., 485., 29.],
+                18.,
+                true,
+            );
+            label(
+                f,
+                "keyboard_detail",
+                &hint,
+                [129., 552., 485., 28.],
+                14.,
+                false,
+            );
+            for (i, (text, action)) in tools.into_iter().enumerate() {
+                let rect = [
+                    740. - i as f32 * 87.,
+                    534.,
+                    if i == 0 { 54. } else { 81. },
+                    30.,
+                ];
+                rounded(f, rect, control(false), 4., 0.);
+                if edit.focused_tool == Some(i) {
+                    rounded(f, rect, color(INPUT_SELECTED, 0.85), 4., 1.);
+                }
+                label(
+                    f,
+                    &format!("binding_tool{i}"),
+                    text,
+                    [rect[0] + 9., rect[1] + 4., rect[2] - 9., 24.],
+                    14.,
+                    true,
+                );
+                self.buttons.push(Button {
+                    rect,
+                    action: Action::Binding(action),
+                });
+            }
+        } else {
+            let (key, description) = if let Some(input) = hovered.filter(|s| group_for(s).is_none())
+            {
+                (
+                    bindings::label(input).to_owned(),
+                    "未绑定。点目标操作旁的「＋」可增加键位。",
+                )
+            } else if let Some(&group) = Shortcut::ALL.get(active) {
+                let inputs = mapping.get(group);
+                let key = hovered
+                    .map(|s| bindings::label(s).to_owned())
+                    .unwrap_or_else(|| {
+                        inputs
+                            .iter()
+                            .map(|s| bindings::label(s))
+                            .collect::<Vec<_>>()
+                            .join(" / ")
+                    });
+                let note = if hovered == Some("WheelDown")
+                    && group == Shortcut::Advance
+                    && !self.settings.wheel_advance
+                {
+                    "当前已关闭滚轮向下推进，可在「阅读与操作」中开启。"
+                } else {
+                    GROUP_NOTES[active]
+                };
+                (key, note)
+            } else {
+                let (k, _, desc) = FIXED_GUIDE[active - Shortcut::ALL.len()];
+                (k.into(), desc)
+            };
+            label(
+                f,
+                "keyboard_detail_key",
+                &key,
+                [129., 517., 651., 31.],
+                18.,
+                true,
+            );
+            label(
+                f,
+                "keyboard_detail",
+                description,
+                [129., 552., 651., 32.],
+                14.,
+                false,
+            );
+        }
     }
 }
 
-const SHORTCUTS: [(&str, &str, &str); 12] = [
-    (
-        "Enter / 左键",
-        "推进对话 / 确认",
-        "回车或左键可推进对话，也可确认菜单和剧情选项。",
-    ),
-    (
-        "Space / H / 中键",
-        "隐藏 / 显示对话框",
-        "阅读时，空格、H 或鼠标中键可隐藏或显示对话框。",
-    ),
-    (
-        "← / 退格 / 滚轮↑",
-        "回看上一句",
-        "阅读时，←、退格或上滚可回看上一句对话。",
-    ),
-    ("Ctrl", "按住快进", "按住 Ctrl 快进，松开后恢复正常阅读。"),
-    (
-        "Esc / 右键",
-        "暂停菜单 / 返回",
-        "阅读时打开暂停菜单，在其他界面返回。",
-    ),
-    ("F5", "快速存档", "阅读时保存到快速存档位置。"),
-    ("F9", "读取快速存档", "读取最近一次快速存档。"),
-    ("F11", "切换全屏", "在窗口与全屏显示之间切换。"),
+const GROUP_NOTES: [&str; 8] = [
+    "显示本句全文，再次使用时进入下一句。",
+    "隐藏对话框，再次使用时重新显示。",
+    "回到上一句对话。",
+    "按住时连续快进，松开后恢复正常阅读。",
+    "阅读时打开暂停菜单。",
+    "将当前进度写入快速存档位。",
+    "回到最近一次快速存档的位置。",
+    "在窗口与全屏之间切换。",
+];
+const FIXED_GUIDE: [(&str, &str, &str); 3] = [
     ("↑ / ↓", "选择选项或菜单", "在剧情选项和菜单之间移动选择。"),
     (
         "Tab / Shift+Tab",
@@ -1943,27 +2178,17 @@ const SHORTCUTS: [(&str, &str, &str); 12] = [
         "调整设置滑块",
         "左右键调整滑块，Home / End 移到两端。",
     ),
-    (
-        "滚轮↓",
-        "推进对话",
-        "阅读时下滚推进对话，可在「阅读与操作」中开关。",
-    ),
 ];
-fn key_mapping(key: &str) -> Option<usize> {
-    Some(match key {
-        "Enter" => 0,
-        "Space" | "H" => 1,
-        "←" | "Backspace" => 2,
-        "Ctrl" => 3,
-        "Esc" => 4,
-        "F5" => 5,
-        "F9" => 6,
-        "F11" => 7,
-        "↑" | "↓" => 8,
-        "Tab" | "Shift" => 9,
-        "→" | "Home" | "End" => 10,
-        _ => return None,
-    })
+fn fixed_group(input: &str) -> Option<usize> {
+    Some(
+        Shortcut::ALL.len()
+            + match input {
+                "↑" | "↓" => 0,
+                "Tab" | "Shift" => 1,
+                "←" | "→" | "Home" | "End" => 2,
+                _ => return None,
+            },
+    )
 }
 // Approved canonical sprites, cropped in UV space without modifying artwork.
 pub(super) const PORTRAITS: [(&str, [f32; 4]); 18] = [
@@ -2004,11 +2229,11 @@ mod tests {
         let before = ui.director.snapshot();
         let node = ui.engine.node().id.clone();
         for (point, shortcut, keys) in [
-            ((730., 350.), 0, "Enter / 左键"),
-            ((772., 350.), 4, "Esc / 右键"),
-            ((751., 345.), 1, "Space / H / 中键"),
-            ((751., 327.), 2, "← / 退格 / 滚轮↑"),
-            ((751., 366.), 11, "滚轮↓"),
+            ((730., 350.), 0, "左键"),
+            ((772., 350.), 4, "右键"),
+            ((751., 345.), 1, "中键"),
+            ((751., 327.), 2, "滚轮↑"),
+            ((751., 366.), 0, "滚轮↓"),
         ] {
             ui.pointer_moved(point);
             let frame = ui.frame();
@@ -2024,6 +2249,8 @@ mod tests {
             ui.mouse_pressed(winit::event::MouseButton::Left);
             ui.mouse_released(winit::event::MouseButton::Left);
             assert_eq!(ui.settings_design.shortcut, shortcut);
+            assert!(ui.inputs.edit.is_some());
+            ui.key_pressed(&Key::Named(NamedKey::Escape));
             assert_eq!(ui.view, View::Settings);
             assert!(!ui.hidden);
             assert_eq!(ui.engine.node().id, node);
@@ -2044,10 +2271,10 @@ mod tests {
             frame
                 .text
                 .iter()
-                .find(|t| t.id == "shortcut_title11")
+                .find(|t| t.id == "shortcut_0_slot2")
                 .unwrap()
                 .value
-                .contains("已关闭")
+                .contains("(关)")
         );
         ui.settings.wheel_advance = true;
         let frame = ui.frame();
