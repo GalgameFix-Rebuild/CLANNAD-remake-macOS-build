@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "a1fd47a922aa8c12dbf36d99710be357211ef9ad022a22c1cba6d043b68807b6",
-    "score": "1d48ed1d401d40eb857bec6b3558f5e059dd7549d1a4ce7e426aaca67b0fe8fc",
-    "scenes": "17ddfa3457b0d6a5784b911963eacf613925cc1348aeb62a743069dccf55a786"
+    "story": "283304cea5c8d6ba6584e995df1f38edc6877ba92aea3f5d6f9364f6846aac5a",
+    "score": "9f0c98b447850dd9b8f15ca6dd4c11afbd7e26dc48b39d2b31ab3be5e1eb4c21",
+    "scenes": "4948c0e47c8f78a90ed7bd9126759f098f7a8f191cf35f4060edbcd58b506128"
   },
   "nodes": [
     {
@@ -39039,6 +39039,42 @@
       ]
     },
     {
+      "id": "scene.after10.after-story.19004650",
+      "kind": "scene",
+      "title": "面包店里的送别",
+      "date": "after-10",
+      "section_id": "scene.after10.after-story.19004650",
+      "entry_message": "after-story.19004650",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after10.after-story.19004770",
+      "kind": "scene",
+      "title": "追出去再道一路平安",
+      "date": "after-10",
+      "section_id": "scene.after10.after-story.19004770",
+      "entry_message": "after-story.19004770",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after10.after-story.19004860",
+      "kind": "scene",
+      "title": "想靠自己的力量守护渚",
+      "date": "after-10",
+      "section_id": "scene.after10.after-story.19004860",
+      "entry_message": "after-story.19004860",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -47903,6 +47939,18 @@
     {
       "source": "scene.after09.after-story.19004520",
       "target": "scene.after09.after-story.19004580"
+    },
+    {
+      "source": "scene.after09.after-story.19004580",
+      "target": "scene.after10.after-story.19004650"
+    },
+    {
+      "source": "scene.after10.after-story.19004650",
+      "target": "scene.after10.after-story.19004770"
+    },
+    {
+      "source": "scene.after10.after-story.19004770",
+      "target": "scene.after10.after-story.19004860"
     },
     {
       "source": "scene.apr14.class",

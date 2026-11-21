@@ -39023,6 +39023,20 @@ window.ART_REVIEW_DATA = {
         "CGNG32A",
         "CGNG34A"
       ]
+    },
+    {
+      "id": "chapter-after-10",
+      "date": "after-10",
+      "name": "After Story · 渚·后日",
+      "resources": [
+        "BG001",
+        "BG007",
+        "CGNG10",
+        "CGNG12",
+        "CGNG13",
+        "CGNG16",
+        "CGNG23"
+      ]
     }
   ],
   "chapterAssets": {
@@ -99533,5 +99547,5 @@ window.ART_REVIEW_DATA = {
       ]
     }
   },
-  "defaultChapter": "chapter-after-09"
+  "defaultChapter": "chapter-after-10"
 };

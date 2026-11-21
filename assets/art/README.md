@@ -153,3 +153,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 4月13日：原作纯黑场旁白，无图片或配音；素材目录保留零图片章节，不复制原件。见 [after08-reuse.json](after08-reuse.json) 与 [after08-verification.json](after08-verification.json)。
 
 - After Story 4月14日：夕景、夜间卧室和渚的4项表情差分共6项，全部读取已有原件，无新增图片。见 [after09-reuse.json](after09-reuse.json) 与 [after09-verification.json](after09-verification.json)。
+
+- After Story 渚·后日：店内、古河家外景和渚的5项表情差分共7项，全部读取已有原件，无新增图片。见 [after10-reuse.json](after10-reuse.json) 与 [after10-verification.json](after10-verification.json)。

@@ -1806739,11 +1806739,521 @@
       "background": "KURO",
       "portraits": [],
       "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004650"
+      ],
+      "next": "after-story.19004650"
+    },
+    {
+      "id": "after-story.19004650",
+      "text": "「朋也君…你在吗？」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680003940",
+      "source": {
+        "scene": "seen6800",
+        "line": 1369,
+        "text_id": 19004650
+      },
+      "text_size": 27,
+      "background": "BG007",
+      "portraits": [
+        "CGNG16"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004660"
+      ],
+      "next": "after-story.19004660"
+    },
+    {
+      "id": "after-story.19004660",
+      "text": "是渚的声音。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 1370,
+        "text_id": 19004660
+      },
+      "text_size": 27,
+      "background": "BG007",
+      "portraits": [
+        "CGNG16"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004670"
+      ],
+      "next": "after-story.19004670"
+    },
+    {
+      "id": "after-story.19004670",
+      "text": "「怎么了？要迟到了哦。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 1371,
+        "text_id": 19004670
+      },
+      "text_size": 27,
+      "background": "BG007",
+      "portraits": [
+        "CGNG16"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004680"
+      ],
+      "next": "after-story.19004680"
+    },
+    {
+      "id": "after-story.19004680",
+      "text": "我停下手上的工作，抬起头看向她。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 1372,
+        "text_id": 19004680
+      },
+      "text_size": 27,
+      "background": "BG007",
+      "portraits": [
+        "CGNG16"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004690"
+      ],
+      "next": "after-story.19004690"
+    },
+    {
+      "id": "after-story.19004690",
+      "text": "「因为我今天没见你有来到店门口。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680003960",
+      "source": {
+        "scene": "seen6800",
+        "line": 1377,
+        "text_id": 19004690
+      },
+      "text_size": 27,
+      "background": "BG007",
+      "portraits": [
+        "CGNG12"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004700"
+      ],
+      "next": "after-story.19004700"
+    },
+    {
+      "id": "after-story.19004700",
+      "text": "「哦…不好意思。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 1378,
+        "text_id": 19004700
+      },
+      "text_size": 27,
+      "background": "BG007",
+      "portraits": [
+        "CGNG12"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004710"
+      ],
+      "next": "after-story.19004710"
+    },
+    {
+      "id": "after-story.19004710",
+      "text": "「没事的，在这里就行了。你看起来好像很忙。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680003980",
+      "source": {
+        "scene": "seen6800",
+        "line": 1383,
+        "text_id": 19004710
+      },
+      "text_size": 27,
+      "background": "BG007",
+      "portraits": [
+        "CGNG16"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004720"
+      ],
+      "next": "after-story.19004720"
+    },
+    {
+      "id": "after-story.19004720",
+      "text": "「那我走了。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680004000",
+      "source": {
+        "scene": "seen6800",
+        "line": 1388,
+        "text_id": 19004720
+      },
+      "text_size": 27,
+      "background": "BG007",
+      "portraits": [
+        "CGNG10"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004730"
+      ],
+      "next": "after-story.19004730"
+    },
+    {
+      "id": "after-story.19004730",
+      "text": "「嗯，一路走好。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 1389,
+        "text_id": 19004730
+      },
+      "text_size": 27,
+      "background": "BG007",
+      "portraits": [
+        "CGNG10"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004740"
+      ],
+      "next": "after-story.19004740"
+    },
+    {
+      "id": "after-story.19004740",
+      "text": "渚听到我的声音后才安心地走出了家门。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 1393,
+        "text_id": 19004740
+      },
+      "text_size": 27,
+      "background": "BG007",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004750"
+      ],
+      "next": "after-story.19004750"
+    },
+    {
+      "id": "after-story.19004750",
+      "text": "「………」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 1394,
+        "text_id": 19004750
+      },
+      "text_size": 27,
+      "background": "BG007",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004760"
+      ],
+      "next": "after-story.19004760"
+    },
+    {
+      "id": "after-story.19004760",
+      "text": "我重新想了一下后，追着她来到了店外。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 1395,
+        "text_id": 19004760
+      },
+      "text_size": 27,
+      "background": "BG007",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004770"
+      ],
+      "next": "after-story.19004770"
+    },
+    {
+      "id": "after-story.19004770",
+      "text": "「渚。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 1400,
+        "text_id": 19004770
+      },
+      "text_size": 27,
+      "background": "BG001",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004780"
+      ],
+      "next": "after-story.19004780"
+    },
+    {
+      "id": "after-story.19004780",
+      "text": "「嗯？」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680004020",
+      "source": {
+        "scene": "seen6800",
+        "line": 1402,
+        "text_id": 19004780
+      },
+      "text_size": 27,
+      "background": "BG001",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004790"
+      ],
+      "next": "after-story.19004790"
+    },
+    {
+      "id": "after-story.19004790",
+      "text": "渚在路上停下脚步回过头来。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 1403,
+        "text_id": 19004790
+      },
+      "text_size": 27,
+      "background": "BG001",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004800"
+      ],
+      "next": "after-story.19004800"
+    },
+    {
+      "id": "after-story.19004800",
+      "text": "「朋也君，怎么了？」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680004040",
+      "source": {
+        "scene": "seen6800",
+        "line": 1408,
+        "text_id": 19004800
+      },
+      "text_size": 27,
+      "background": "BG001",
+      "portraits": [
+        "CGNG13"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004810"
+      ],
+      "next": "after-story.19004810"
+    },
+    {
+      "id": "after-story.19004810",
+      "text": "「一路走好。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 1409,
+        "text_id": 19004810
+      },
+      "text_size": 27,
+      "background": "BG001",
+      "portraits": [
+        "CGNG13"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004820"
+      ],
+      "next": "after-story.19004820"
+    },
+    {
+      "id": "after-story.19004820",
+      "text": "仅仅是重复了这句话。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 1410,
+        "text_id": 19004820
+      },
+      "text_size": 27,
+      "background": "BG001",
+      "portraits": [
+        "CGNG13"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004830"
+      ],
+      "next": "after-story.19004830"
+    },
+    {
+      "id": "after-story.19004830",
+      "text": "「啊，好的。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680004060",
+      "source": {
+        "scene": "seen6800",
+        "line": 1415,
+        "text_id": 19004830
+      },
+      "text_size": 27,
+      "background": "BG001",
+      "portraits": [
+        "CGNG10"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004840"
+      ],
+      "next": "after-story.19004840"
+    },
+    {
+      "id": "after-story.19004840",
+      "text": "「我走了。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680004080",
+      "source": {
+        "scene": "seen6800",
+        "line": 1420,
+        "text_id": 19004840
+      },
+      "text_size": 27,
+      "background": "BG001",
+      "portraits": [
+        "CGNG23"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004850"
+      ],
+      "next": "after-story.19004850"
+    },
+    {
+      "id": "after-story.19004850",
+      "text": "渚在阳光的照耀下笑着回应到。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 1421,
+        "text_id": 19004850
+      },
+      "text_size": 27,
+      "background": "BG001",
+      "portraits": [
+        "CGNG23"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004860"
+      ],
+      "next": "after-story.19004860"
+    },
+    {
+      "id": "after-story.19004860",
+      "text": "总有一天…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 1425,
+        "text_id": 19004860
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004870"
+      ],
+      "next": "after-story.19004870"
+    },
+    {
+      "id": "after-story.19004870",
+      "text": "要凭自己的力量守护好渚。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 1429,
+        "text_id": 19004870
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19004880"
+      ],
+      "next": "after-story.19004880"
+    },
+    {
+      "id": "after-story.19004880",
+      "text": "我不禁如此想到。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 1430,
+        "text_id": 19004880
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
       "alternatives": [],
       "next": null
     }
   ],
-  "scope": "Complete school routes; After Story through the original April14 deadline and its family-support narration, stopping before the undated Nagisa-later heading. No invented calendar animation or new artwork.",
+  "scope": "Complete school routes; After Story through the undated Nagisa-later farewell and wish for independence, stopping before the original work-introduction heading. Date display remains disabled exactly as authored; no invented date or artwork.",
   "credit_source": "reference/original/scripts/source/seen9076.ss:18",
   "source_tables": [
     {

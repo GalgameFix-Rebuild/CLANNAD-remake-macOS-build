@@ -1,0 +1,149 @@
+{
+  "status": "completed",
+  "chapter_key": "after-10",
+  "title": "After Story · 渚·后日",
+  "score_fingerprint": "4d17653389de16e9",
+  "user_art_acceptance": "not applicable; no new artwork",
+  "review_scope": "New undated Nagisa-later content and affected previous/older save, calendar, navigation and stage interfaces only; earlier media verification reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "4b69dcf42f308f35736cf009007b9ac1193f5969",
+    "previous_fingerprint": "e6be1b840981d242",
+    "previous_events": 168621,
+    "previous_messages": 84520,
+    "previous_score": "assets/direction/opening-after09-complete-v5.json",
+    "previous_story": "assets/story/opening-after09-complete-v5.json",
+    "chapter_key": "after-10",
+    "title": "After Story · 渚·后日",
+    "source_ranges": {
+      "seen6800.ss": [
+        1358,
+        1433
+      ]
+    },
+    "previous_art_count": 1229,
+    "previous_art_canonical_sha256": "8b1e54c528f33aaba9c86e207d08e2078d0701b0f4a2ce40432bfd73f211ff2e",
+    "previous_scene_anchors": 2282,
+    "previous_scene_anchors_canonical_sha256": "17ddfa3457b0d6a5784b911963eacf613925cc1348aeb62a743069dccf55a786",
+    "scope_notes": [
+      "Complete undated Nagisa-later farewell, ending before the work-introduction heading.",
+      "Original date-display disable assignment retained; no April15 or other date invented.",
+      "Seven canonical images reused without copies; eight original voices newly retained.",
+      "Original music fade and all four real inherited profiles preserved."
+    ]
+  },
+  "totals": {
+    "messages": 84544,
+    "events": 168671,
+    "original_voices": 36220,
+    "art": 1229,
+    "checkpoints": 4127,
+    "timeline_anchors": 2285,
+    "timeline_kinds": {
+      "scene": 3484,
+      "choice": 280
+    },
+    "timeline_links": 4657
+  },
+  "incremental": {
+    "messages": 24,
+    "events": 50,
+    "new_voices": 8,
+    "new_pngs": 0,
+    "new_backgrounds": 0,
+    "new_calendar_illustrations": 0,
+    "new_sprites": 0,
+    "new_event_cgs": 0,
+    "reused_art": 7,
+    "new_timeline_anchors": 3,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after10/python-tests.log",
+      "artifacts/after10/rust-tests.log"
+    ],
+    "audio": "artifacts/after10/new-audio-verification.json",
+    "comparison": "artifacts/after10/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 3,
+      "record": "artifacts/after10/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 9,
+      "record": "artifacts/after10/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 12,
+  "manual_native_review": {
+    "scope": "Only undated Nagisa-later scenes, original new audio and affected adjacent-save/navigation/date-display interfaces",
+    "reviewed": [
+      {
+        "path": "artifacts/after10/native-review/native-navigation-0.jpg",
+        "sha256": "3f434ef5b78f8f61689b606948ea51efc9334f4395ca0c0f47119194c3680ea5"
+      },
+      {
+        "path": "artifacts/after10/native-review/native-saves-0.jpg",
+        "sha256": "f744cc18b52d1e1955099a4373629e5664293a43537a189807b96ab52e1ab05b"
+      },
+      {
+        "path": "artifacts/after10/native-saves/resumed-saves/after10-old-finished-opening-rollback.png",
+        "sha256": "ae51ea3269a9967d0dd237c5fa8f0d302b40077e719404bfd40d0110ed38c99d"
+      },
+      {
+        "path": "artifacts/after10/review-browser/after10-BG007.png",
+        "sha256": "ec00133042d405f8fee4d9afd4a00289d385f37ab66287e1517a7ec813c61fba"
+      },
+      {
+        "path": "artifacts/after10/review-browser/after10-CGNG23.png",
+        "sha256": "ed9cd73584af0451228240d959d8401496113f5ce9b438f9cd9cbad50aecd854"
+      }
+    ],
+    "notes": [
+      "Indoor and outdoor uniform scenes reuse coherent daytime soft-light resources.",
+      "Both environments correctly hide the previous April14 badge, preserving the original undated heading.",
+      "Black narration, music fade and all four inherited profile endings match this chapter.",
+      "Previous completed-save continuation reaches the shop farewell; rollback restores the readable April14 final sentence.",
+      "Twelve native cases passed; no historical chapter or media sweep."
+    ]
+  },
+  "direction": {
+    "calendar": null,
+    "calendar_label": null,
+    "calendar_ui": "not called by original source",
+    "continued_previous_boundary": "after-story.19004630",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 4,
+    "all_previous_school_endings_kept_closed": true,
+    "calendar_save": "No calendar; shop, daytime exterior and black narration save/restore plus previous completed-save continuation and rollback verified",
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after02-verification.json"
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "618bc78f07fa0d888ddf45d0a9fe04bed3c5aa988d71004fc55d5e2d5e00deda",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "modified_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "reuse": "assets/art/after10-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 0,
+    "page_png_copies": 0,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}
