@@ -155,3 +155,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 4月14日：夕景、夜间卧室和渚的4项表情差分共6项，全部读取已有原件，无新增图片。见 [after09-reuse.json](after09-reuse.json) 与 [after09-verification.json](after09-verification.json)。
 
 - After Story 渚·后日：店内、古河家外景和渚的5项表情差分共7项，全部读取已有原件，无新增图片。见 [after10-reuse.json](after10-reuse.json) 与 [after10-verification.json](after10-verification.json)。
+
+- After Story 开始工作的契机：新增公园 `after11/BG038.png` 与空房近景 `after11/BG044Z.png`，保留原始PNG；其余40项读取已有原件。来源和提示词见 [after11/provenance.json](after11/provenance.json)，增量检查见 [after11-verification.json](after11-verification.json)。

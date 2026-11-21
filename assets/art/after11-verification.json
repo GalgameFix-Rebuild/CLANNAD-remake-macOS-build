@@ -1,0 +1,206 @@
+{
+  "status": "completed",
+  "chapter_key": "after-11",
+  "title": "After Story · 开始工作的契机",
+  "score_fingerprint": "968d84c6dff4aaaf",
+  "user_art_acceptance": "pending",
+  "review_scope": "New work-introduction content, three selected genuine School ending choice witnesses for inheritance, and affected saves/navigation/new-background compositions only; earlier media verification reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "a5578b2fd527a07ad4cfcf15c3a3003729e87620",
+    "previous_fingerprint": "4d17653389de16e9",
+    "previous_events": 168671,
+    "previous_messages": 84544,
+    "previous_score": "assets/direction/opening-after10-complete-v5.json",
+    "previous_story": "assets/story/opening-after10-complete-v5.json",
+    "chapter_key": "after-11",
+    "title": "After Story · 开始工作的契机",
+    "source_ranges": {
+      "seen6800.ss": [
+        1434,
+        2516
+      ]
+    },
+    "previous_art_count": 1229,
+    "previous_art_canonical_sha256": "8b1e54c528f33aaba9c86e207d08e2078d0701b0f4a2ce40432bfd73f211ff2e",
+    "previous_scene_anchors": 2285,
+    "previous_scene_anchors_canonical_sha256": "4948c0e47c8f78a90ed7bd9126759f098f7a8f191cf35f4060edbcd58b506128",
+    "scope_notes": [
+      "Complete original work-introduction section, ending before the next-day heading.",
+      "Seven genuine inherited profiles cover never met, declined to help, helped, and played basketball with Yoshino; no local route flags synthesized.",
+      "Two new canonical empty backgrounds; forty existing art resources reused.",
+      "No invented date; original music changes, fades, original voices and family conversations retained."
+    ]
+  },
+  "totals": {
+    "messages": 84955,
+    "events": 169415,
+    "original_voices": 36362,
+    "art": 1231,
+    "checkpoints": 4150,
+    "timeline_anchors": 2306,
+    "timeline_kinds": {
+      "scene": 3508,
+      "choice": 280
+    },
+    "timeline_links": 4684
+  },
+  "incremental": {
+    "messages": 411,
+    "events": 744,
+    "new_voices": 142,
+    "new_pngs": 2,
+    "new_backgrounds": 2,
+    "new_calendar_illustrations": 0,
+    "new_sprites": 0,
+    "new_event_cgs": 0,
+    "reused_art": 40,
+    "new_timeline_anchors": 21,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 5,
+    "rust_library": 4,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after11/python-tests.log",
+      "artifacts/after11/python-media-recheck.log",
+      "artifacts/after11/rust-tests.log"
+    ],
+    "audio": "artifacts/after11/new-audio-verification.json",
+    "comparison": "artifacts/after11/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 21,
+      "record": "artifacts/after11/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 14,
+      "record": "artifacts/after11/native-saves/checkpoints.json"
+    },
+    "native-composition": {
+      "count": 2,
+      "record": "artifacts/after11/native-composition/checkpoints.json"
+    }
+  },
+  "native_total": 37,
+  "manual_native_review": {
+    "scope": "Only work-introduction new branches/media, selected inherited School choice witnesses, and affected saves/navigation/new-background compositions",
+    "reviewed": [
+      {
+        "path": "artifacts/after11/native-review/native-navigation-0.jpg",
+        "sha256": "80650f71078a6a7af317daa2aa352db73f691f16c1c7b59fa36d12c9a5206624"
+      },
+      {
+        "path": "artifacts/after11/native-review/native-navigation-1.jpg",
+        "sha256": "65a1f42da48b82ae33449dfdedf41babb50c59300c188635cbe26556b64dce54"
+      },
+      {
+        "path": "artifacts/after11/native-review/native-saves-0.jpg",
+        "sha256": "f80e4625d6457bbd7762f8c4ca79dfb3ccba2d3041ddb447739b5615c843d5d3"
+      },
+      {
+        "path": "artifacts/after11/native-saves/saved-scenes/after-story.19005210.png",
+        "sha256": "8667ea858d435ed37bdbabc4999854c6ad11e9f20e800c31b8f495f3ff44e90f"
+      },
+      {
+        "path": "artifacts/after11/native-composition/saved-scenes/after11-room-with-nagisa-art.png",
+        "sha256": "29dc308ac5b259a7a431b770ba6dc94e170a867a35158446d79e27d8b9a2ddd3"
+      },
+      {
+        "path": "artifacts/after11/native-saves/resumed-saves/after11-old-finished-opening-rollback.png",
+        "sha256": "8ebe499614f92790fac2ade3d8aec60a031c177145f13a199146ea840230ad9c"
+      },
+      {
+        "path": "artifacts/after11/review-browser/after11-BG038.png",
+        "sha256": "da5bd71254c572db44d219c5bb0455cd4796c513625ad08dcaeb6abd4c8fe957"
+      },
+      {
+        "path": "artifacts/after11/review-browser/after11-BG044Z.png",
+        "sha256": "ef59f592f3b0cdc767e258688bf26b2a3918bc42686a5d4c66b0da306da6ca71"
+      }
+    ],
+    "lighting": [
+      {
+        "node": "after-story.19005210",
+        "background": {
+          "resource": "BG038",
+          "sha256": "8e3247292feaa0e4acf2a951d1944c8f2fd3e5a959f5410b8c83310c9e71ef32"
+        },
+        "portraits": [
+          {
+            "resource": "CGYS17H",
+            "sha256": "20f491d7f3ad537319da1db85808e102341131307ff8f4e9fa7ef207f5c9e016"
+          }
+        ],
+        "native_image": "artifacts/after11/native-saves/saved-scenes/after-story.19005210.png",
+        "result": "Coherent soft daylight; original pose, expression, clothing and framing retained. Existing portraits reused."
+      },
+      {
+        "node": "after-story.19007600",
+        "background": {
+          "resource": "BG044Z",
+          "sha256": "3301f17c898a4ca0f5f4fcea72e822268760a452d32aba9309d54c236c9f8ff1"
+        },
+        "portraits": [
+          {
+            "resource": "CGNG16AZ",
+            "sha256": "6c4c036e28564f426ad6bbf9687706ed3cb3159a441c217f14b9d00fa6b5cb09"
+          }
+        ],
+        "native_image": "artifacts/after11/native-composition/saved-scenes/after11-room-with-nagisa-art.png",
+        "result": "Coherent soft daylight; original pose, expression, clothing and framing retained. Existing portraits reused."
+      }
+    ],
+    "notes": [
+      "BG038 preserves streetlight, swings, foreground bars, hedge and pergola with coherent daylight.",
+      "BG044Z preserves the empty tatami room, frosted left window, timber corner and diffuse left-side light. Neither new background contains a painted person.",
+      "Existing capped Yoshino portraits retain his adult face, hair and helmet occlusion, expression and workwear; their previous asset checks are reused. New park composition checked in the actual game.",
+      "Nagisa in the new apartment room was reached by advancing the actual scene, saved/restored and inspected with the dialogue window hidden.",
+      "All seven inherited profile endings and four Yoshino source contexts were checked.",
+      "Previous completed-save continuation enters the new shop scene and rolls back to the readable undated farewell last sentence.",
+      "Thirty-seven native checks passed; no full historical chapter, art or audio sweep."
+    ]
+  },
+  "direction": {
+    "calendar": null,
+    "calendar_label": null,
+    "calendar_ui": "not called by original source",
+    "continued_previous_boundary": "after-story.19004880",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 7,
+    "school_choice_witnesses": 3,
+    "new_local_route_flags_synthesized": false,
+    "profile_witnesses": "assets/direction/after11-profile-witnesses.json",
+    "all_previous_school_endings_kept_closed": true,
+    "calendar_save": "No calendar; new scene saves and previous live/completed-save continuation and rollback verified",
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after02-verification.json"
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "a6a50e71bbbe2a42618457fe2075ab883f254b6a6ff41e6083cfcf2cf64b566e",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "modified_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "art_provenance": "assets/art/after11/provenance.json",
+  "reuse": "assets/art/after11-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 2,
+    "page_png_copies": 0,
+    "raw_generated_bytes_preserved": true,
+    "generated_location_is_symlink": true,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}

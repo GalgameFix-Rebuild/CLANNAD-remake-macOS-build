@@ -39037,6 +39037,55 @@ window.ART_REVIEW_DATA = {
         "CGNG16",
         "CGNG23"
       ]
+    },
+    {
+      "id": "chapter-after-11",
+      "date": "after-11",
+      "name": "After Story · 开始工作的契机",
+      "resources": [
+        "BG001",
+        "BG002",
+        "BG002N1",
+        "BG004AN1",
+        "BG007",
+        "BG033Y",
+        "BG038",
+        "BG044Z",
+        "CGAK11E",
+        "CGAK12E",
+        "CGAK13E",
+        "CGAK14E",
+        "CGAK15E",
+        "CGAK17E",
+        "CGAK18E",
+        "CGAK19E",
+        "CGAK20E",
+        "CGAK22E",
+        "CGNG10A",
+        "CGNG10AZ",
+        "CGNG12A",
+        "CGNG13A",
+        "CGNG14A",
+        "CGNG16A",
+        "CGNG16AZ",
+        "CGNG18A",
+        "CGNG23A",
+        "CGNG31A",
+        "CGNG32A",
+        "CGNG34A",
+        "CGSN10",
+        "CGSN11",
+        "CGSN11H",
+        "CGSN12",
+        "CGSN14",
+        "CGYS10H",
+        "CGYS11H",
+        "CGYS12H",
+        "CGYS13H",
+        "CGYS15H",
+        "CGYS16H",
+        "CGYS17H"
+      ]
     }
   ],
   "chapterAssets": {
@@ -99545,7 +99594,107 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG044Z": {
+      "id": "BG044Z",
+      "resource": "BG044Z",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG044Z": {
+              "src": "../reference/original/images/BG044Z/BG044Z.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "c0e9d74835138b9b5bd2b454989b23fd16cb6c7c6ce3806c8fcac8d54bac7e2b",
+              "source": "reference/original/images/BG044Z/BG044Z.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG044Z": {
+              "src": "../assets/art/after11/BG044Z.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "3301f17c898a4ca0f5f4fcea72e822268760a452d32aba9309d54c236c9f8ff1",
+              "source": "assets/art/after11/BG044Z.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "BG038": {
+      "id": "BG038",
+      "resource": "BG038",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG038": {
+              "src": "../reference/original/images/BG038/BG038.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "09ae081e3d2321692a9697b493ad654b999b4c036dff55dfd2a789fb4d919ff4",
+              "source": "reference/original/images/BG038/BG038.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG038": {
+              "src": "../assets/art/after11/BG038.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "8e3247292feaa0e4acf2a951d1944c8f2fd3e5a959f5410b8c83310c9e71ef32",
+              "source": "assets/art/after11/BG038.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-10"
+  "defaultChapter": "chapter-after-11"
 };

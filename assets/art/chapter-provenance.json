@@ -41733,5 +41733,53 @@
       941
     ],
     "sha256": "5d690ce51a1324bed514ca0472a4b4c7c283b96526e56bc0a4e509e448cf890c"
+  },
+  {
+    "resource": "BG038",
+    "output": "assets/art/after11/BG038.png",
+    "reference": "reference/original/images/BG038/BG038.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Asset type: finished empty background painting for a Japanese visual-novel remake. Input image 1 is the original BG038 composition and scene reference, not a finished art asset to copy. Redraw this exact sunny neighborhood playground as a polished detailed hand-painted 2D anime background, landscape 16:9. Preserve the ground-level camera, sandy open playground, the metal square-lantern streetlight just left of center with its base visible, two horizontal-bar posts close to the lower left, the blue swing frame behind them on the left, dense leafy green trees and low hedge across the middle, utility pole and fine overhead wires behind the foliage, and the simple pergola with benches at the right edge. Retain the original clear afternoon blue sky and soft natural sun shadows. Adapt gently to widescreen by extending scenery at the sides; preserve all story landmarks, structural positions, depth and perspective rather than inventing another park. Fine clean background drawing, painterly foliage organized in natural masses, believable matte materials, moderate texture, bright but controlled greens, crisp enough for a game at native display size. Empty environment: no people, no workers, no ladder, no vehicles, no text, no logos, no watermark, no dialogue UI. Do not render as a photograph or glossy 3D scene.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG038/BG038.png",
+        "sha256": "09ae081e3d2321692a9697b493ad654b999b4c036dff55dfd2a789fb4d919ff4",
+        "role": "Original scene composition and architectural reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-950e4b1e-823a-4f0c-b3d9-fbb01933c6b8.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "8e3247292feaa0e4acf2a951d1944c8f2fd3e5a959f5410b8c83310c9e71ef32",
+    "references": [
+      "reference/original/images/BG038/BG038.png"
+    ]
+  },
+  {
+    "resource": "BG044Z",
+    "output": "assets/art/after11/BG044Z.png",
+    "reference": "reference/original/images/BG044Z/BG044Z.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Asset type: finished empty room background painting for a Japanese visual-novel remake. Input image 1 is the original BG044Z composition and architectural reference. Faithfully redraw this exact close view of a modest unfurnished Japanese tatami room corner as a polished detailed hand-painted 2D anime background, landscape 16:9. Preserve the original low seated camera and perspective, large pale frosted-glass sliding window on the left, its simple dark wooden frame and horizontal top rail, cream plaster walls with dark brown timber framing, vertical room-corner post slightly right of center, dark ceiling beam and a small visible wooden ceiling strip, pale green tatami floor along the bottom with its dark woven border lines. Keep the room completely empty. Preserve bright diffuse daylight entering from the left and the large softly edged patch of sunlight on the right wall, with gentle cooler shadows and restrained warm wood. Adapt to widescreen without changing the room geometry, window design, relative architectural landmarks or close framing; extend the view subtly at the sides if required. Delicate plaster and woven-tatami textures, clear architectural edges and soft painted light, coherent with detailed visual novel background art. No furniture, no curtains, no bedding, no props, no people, no text, no logos, no watermark, no interface. Do not turn this into a photorealistic room or glossy 3D render.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG044Z/BG044Z.png",
+        "sha256": "c0e9d74835138b9b5bd2b454989b23fd16cb6c7c6ce3806c8fcac8d54bac7e2b",
+        "role": "Original scene composition and architectural reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b0670207-25cd-4853-ac45-a6eb057209ed.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "3301f17c898a4ca0f5f4fcea72e822268760a452d32aba9309d54c236c9f8ff1",
+    "references": [
+      "reference/original/images/BG044Z/BG044Z.png"
+    ]
   }
 ]

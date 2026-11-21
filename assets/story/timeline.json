@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "283304cea5c8d6ba6584e995df1f38edc6877ba92aea3f5d6f9364f6846aac5a",
-    "score": "9f0c98b447850dd9b8f15ca6dd4c11afbd7e26dc48b39d2b31ab3be5e1eb4c21",
-    "scenes": "4948c0e47c8f78a90ed7bd9126759f098f7a8f191cf35f4060edbcd58b506128"
+    "story": "fff27b5611d3928683ee24d19433d123cfa7904c52aa9edff530655705b437e3",
+    "score": "9d5d7d9625df3a1a13bfb7dc1dea5e6943f4c63911f79fe270d46b1c2aecc617",
+    "scenes": "33140718f24a97172221742fec545cbeeb6146fc7da5d1bbf61728608ed78889"
   },
   "nodes": [
     {
@@ -39075,6 +39075,294 @@
       ]
     },
     {
+      "id": "scene.after11.after-story.19004900",
+      "kind": "scene",
+      "title": "午后的面包店",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19004900",
+      "entry_message": "after-story.19004900",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after11.after-story.19005010",
+      "kind": "scene",
+      "title": "曾帮芳野工作的回忆",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19005010",
+      "entry_message": "after-story.19005010",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after11.after-story.19005290",
+      "kind": "scene",
+      "title": "一起打过篮球的旧事",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19005290",
+      "entry_message": "after-story.19005290",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.at.after-story.19005300",
+      "kind": "scene",
+      "title": "一起打过篮球的旧事 · 「我叫冈崎。」",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19005290",
+      "entry_message": "after-story.19005300",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after11.after-story.19005530",
+      "kind": "scene",
+      "title": "公园里的路灯",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19005530",
+      "entry_message": "after-story.19005530",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after11.after-story.19005920",
+      "kind": "scene",
+      "title": "想起曾经没有帮忙的相遇",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19005920",
+      "entry_message": "after-story.19005920",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after11.after-story.19006100",
+      "kind": "scene",
+      "title": "第一次帮忙安装路灯",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19006100",
+      "entry_message": "after-story.19006100",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.at.after-story.19006150",
+      "kind": "scene",
+      "title": "第一次帮忙安装路灯 · 「我会付你工钱的。」",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19006100",
+      "entry_message": "after-story.19006150",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after11.after-story.19006510",
+      "kind": "scene",
+      "title": "工作的辛苦与报酬",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19006510",
+      "entry_message": "after-story.19006510",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.at.after-story.19006580",
+      "kind": "scene",
+      "title": "工作的辛苦与报酬 · 「是嘛…」",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19006510",
+      "entry_message": "after-story.19006580",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after11.after-story.19006880",
+      "kind": "scene",
+      "title": "请求正式雇用",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19006880",
+      "entry_message": "after-story.19006880",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after11.after-story.19006970",
+      "kind": "scene",
+      "title": "与渚商量新工作",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19006970",
+      "entry_message": "after-story.19006970",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after11.after-story.19007120",
+      "kind": "scene",
+      "title": "想要独立生活",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19007120",
+      "entry_message": "after-story.19007120",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after11.after-story.19007360",
+      "kind": "scene",
+      "title": "生活有了动力",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19007360",
+      "entry_message": "after-story.19007360",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after11.after-story.19007440",
+      "kind": "scene",
+      "title": "一起看公寓",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19007440",
+      "entry_message": "after-story.19007440",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after11.after-story.19007640",
+      "kind": "scene",
+      "title": "还要说服她的父母",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19007640",
+      "entry_message": "after-story.19007640",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after11.after-story.19007780",
+      "kind": "scene",
+      "title": "先向早苗摊牌",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19007780",
+      "entry_message": "after-story.19007780",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after11.after-story.19007960",
+      "kind": "scene",
+      "title": "结婚的误会",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19007960",
+      "entry_message": "after-story.19007960",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after11.after-story.19008220",
+      "kind": "scene",
+      "title": "难以开口的下午",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19008220",
+      "entry_message": "after-story.19008220",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after11.after-story.19008320",
+      "kind": "scene",
+      "title": "占卜带来的坏心情",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19008320",
+      "entry_message": "after-story.19008320",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after11.after-story.19008580",
+      "kind": "scene",
+      "title": "早苗的追问",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19008580",
+      "entry_message": "after-story.19008580",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after11.after-story.19008680",
+      "kind": "scene",
+      "title": "秋生心情大好",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19008680",
+      "entry_message": "after-story.19008680",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after11.after-story.19008800",
+      "kind": "scene",
+      "title": "抓住开口的机会",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19008800",
+      "entry_message": "after-story.19008800",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after11.after-story.19008970",
+      "kind": "scene",
+      "title": "坦诚面对父母",
+      "date": "after-11",
+      "section_id": "scene.after11.after-story.19008970",
+      "entry_message": "after-story.19008970",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -47953,6 +48241,102 @@
       "target": "scene.after10.after-story.19004860"
     },
     {
+      "source": "scene.after10.after-story.19004860",
+      "target": "scene.after11.after-story.19004900"
+    },
+    {
+      "source": "scene.after11.after-story.19004900",
+      "target": "scene.after11.after-story.19005010"
+    },
+    {
+      "source": "scene.after11.after-story.19004900",
+      "target": "scene.after11.after-story.19005530"
+    },
+    {
+      "source": "scene.after11.after-story.19005010",
+      "target": "scene.after11.after-story.19005290"
+    },
+    {
+      "source": "scene.after11.after-story.19005010",
+      "target": "scene.at.after-story.19005300"
+    },
+    {
+      "source": "scene.after11.after-story.19005290",
+      "target": "scene.at.after-story.19005300"
+    },
+    {
+      "source": "scene.after11.after-story.19005530",
+      "target": "scene.after11.after-story.19005920"
+    },
+    {
+      "source": "scene.after11.after-story.19005530",
+      "target": "scene.after11.after-story.19006100"
+    },
+    {
+      "source": "scene.after11.after-story.19005920",
+      "target": "scene.at.after-story.19006150"
+    },
+    {
+      "source": "scene.after11.after-story.19006100",
+      "target": "scene.at.after-story.19006150"
+    },
+    {
+      "source": "scene.after11.after-story.19006510",
+      "target": "scene.at.after-story.19006580"
+    },
+    {
+      "source": "scene.after11.after-story.19006880",
+      "target": "scene.after11.after-story.19006970"
+    },
+    {
+      "source": "scene.after11.after-story.19006970",
+      "target": "scene.after11.after-story.19007120"
+    },
+    {
+      "source": "scene.after11.after-story.19007120",
+      "target": "scene.after11.after-story.19007360"
+    },
+    {
+      "source": "scene.after11.after-story.19007360",
+      "target": "scene.after11.after-story.19007440"
+    },
+    {
+      "source": "scene.after11.after-story.19007440",
+      "target": "scene.after11.after-story.19007640"
+    },
+    {
+      "source": "scene.after11.after-story.19007640",
+      "target": "scene.after11.after-story.19007780"
+    },
+    {
+      "source": "scene.after11.after-story.19007780",
+      "target": "scene.after11.after-story.19007960"
+    },
+    {
+      "source": "scene.after11.after-story.19007960",
+      "target": "scene.after11.after-story.19008220"
+    },
+    {
+      "source": "scene.after11.after-story.19008220",
+      "target": "scene.after11.after-story.19008320"
+    },
+    {
+      "source": "scene.after11.after-story.19008320",
+      "target": "scene.after11.after-story.19008580"
+    },
+    {
+      "source": "scene.after11.after-story.19008580",
+      "target": "scene.after11.after-story.19008680"
+    },
+    {
+      "source": "scene.after11.after-story.19008680",
+      "target": "scene.after11.after-story.19008800"
+    },
+    {
+      "source": "scene.after11.after-story.19008800",
+      "target": "scene.after11.after-story.19008970"
+    },
+    {
       "source": "scene.apr14.class",
       "target": "scene.apr14.dismissal"
     },
@@ -53715,6 +54099,18 @@
     {
       "source": "scene.at.after-story.19001930",
       "target": "scene.after02.after-story.19002100"
+    },
+    {
+      "source": "scene.at.after-story.19005300",
+      "target": "scene.after11.after-story.19006970"
+    },
+    {
+      "source": "scene.at.after-story.19006150",
+      "target": "scene.after11.after-story.19006510"
+    },
+    {
+      "source": "scene.at.after-story.19006580",
+      "target": "scene.after11.after-story.19006880"
     },
     {
       "source": "scene.at.chapter1.02440",
