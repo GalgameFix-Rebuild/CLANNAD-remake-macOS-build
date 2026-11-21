@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "2b3f3dea02c73e040d57a67eb68b18c76f9fc30c7cac1d7b54cb0c2ce3a368ef",
-    "score": "26ef377c25321794dfa56fd4399512a6b86ef77a5187bbe1b9e5f4a07f54a8bd",
-    "scenes": "5b38bd57f59ab98560c20da1e86eb6abfa9ccc80aa3b5f99f04c16f31ba48407"
+    "story": "f3c9c8bd64b197290f780e32fe4e360e00cbda0b02a93f46cbf67e98747c6a34",
+    "score": "373b38f34772f8b01e7931f5a56432e7210adcdf66ce8fefdd1172450c6b7b42",
+    "scenes": "4d5f6034537d9c8b5c90606bbc633c4af5c02b2eec3e9f1fcaaec5ae5fe07e51"
   },
   "nodes": [
     {
@@ -38487,6 +38487,150 @@
       ]
     },
     {
+      "id": "scene.after02.after-story.19001190",
+      "kind": "scene",
+      "title": "开学典礼的早上",
+      "date": "after-02",
+      "section_id": "scene.after02.after-story.19001190",
+      "entry_message": "after-story.19001190",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after02.after-story.19001300",
+      "kind": "scene",
+      "title": "目送渚独自返校",
+      "date": "after-02",
+      "section_id": "scene.after02.after-story.19001300",
+      "entry_message": "after-story.19001300",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after02.after-story.19001350",
+      "kind": "scene",
+      "title": "夜间的担心",
+      "date": "after-02",
+      "section_id": "scene.after02.after-story.19001350",
+      "entry_message": "after-story.19001350",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after02.after-story.19001420",
+      "kind": "scene",
+      "title": "抱着团子玩偶的渚",
+      "date": "after-02",
+      "section_id": "scene.after02.after-story.19001420",
+      "entry_message": "after-story.19001420",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after02.after-story.19001520",
+      "kind": "scene",
+      "title": "留级后的新班级",
+      "date": "after-02",
+      "section_id": "scene.after02.after-story.19001520",
+      "entry_message": "after-story.19001520",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after02.after-story.19001740",
+      "kind": "scene",
+      "title": "与智代相识的继承对话",
+      "date": "after-02",
+      "section_id": "scene.after02.after-story.19001740",
+      "entry_message": "after-story.19001740",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after02.after-story.19001910",
+      "kind": "scene",
+      "title": "没有与智代相识的对话",
+      "date": "after-02",
+      "section_id": "scene.after02.after-story.19001910",
+      "entry_message": "after-story.19001910",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.at.after-story.19001930",
+      "kind": "scene",
+      "title": "没有与智代相识的对话 · 「你性格这么好，主动去接近人家，别人也不…",
+      "date": "after-02",
+      "section_id": "scene.after02.after-story.19001910",
+      "entry_message": "after-story.19001930",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after02.after-story.19002100",
+      "kind": "scene",
+      "title": "寻找新的演剧部顾问",
+      "date": "after-02",
+      "section_id": "scene.after02.after-story.19002100",
+      "entry_message": "after-story.19002100",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after02.after-story.19002250",
+      "kind": "scene",
+      "title": "新的朋友与社团",
+      "date": "after-02",
+      "section_id": "scene.after02.after-story.19002250",
+      "entry_message": "after-story.19002250",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after02.after-story.19002300",
+      "kind": "scene",
+      "title": "倾听与陪伴",
+      "date": "after-02",
+      "section_id": "scene.after02.after-story.19002300",
+      "entry_message": "after-story.19002300",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after02.after-story.19002530",
+      "kind": "scene",
+      "title": "没能听到的校园趣事",
+      "date": "after-02",
+      "section_id": "scene.after02.after-story.19002530",
+      "entry_message": "after-story.19002530",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -47153,6 +47297,10 @@
       "target": "scene.after01.after-story.19001170"
     },
     {
+      "source": "scene.after01.after-story.19001170",
+      "target": "scene.after02.after-story.19001190"
+    },
+    {
       "source": "scene.after01.fantasy.01007910",
       "target": "scene.after01.fantasy.01008100"
     },
@@ -47167,6 +47315,50 @@
     {
       "source": "scene.after01.fantasy.01008220",
       "target": "scene.after01.after-story.19000030"
+    },
+    {
+      "source": "scene.after02.after-story.19001190",
+      "target": "scene.after02.after-story.19001300"
+    },
+    {
+      "source": "scene.after02.after-story.19001300",
+      "target": "scene.after02.after-story.19001350"
+    },
+    {
+      "source": "scene.after02.after-story.19001350",
+      "target": "scene.after02.after-story.19001420"
+    },
+    {
+      "source": "scene.after02.after-story.19001420",
+      "target": "scene.after02.after-story.19001520"
+    },
+    {
+      "source": "scene.after02.after-story.19001520",
+      "target": "scene.after02.after-story.19001740"
+    },
+    {
+      "source": "scene.after02.after-story.19001520",
+      "target": "scene.after02.after-story.19001910"
+    },
+    {
+      "source": "scene.after02.after-story.19001740",
+      "target": "scene.at.after-story.19001930"
+    },
+    {
+      "source": "scene.after02.after-story.19001910",
+      "target": "scene.at.after-story.19001930"
+    },
+    {
+      "source": "scene.after02.after-story.19002100",
+      "target": "scene.after02.after-story.19002250"
+    },
+    {
+      "source": "scene.after02.after-story.19002250",
+      "target": "scene.after02.after-story.19002300"
+    },
+    {
+      "source": "scene.after02.after-story.19002300",
+      "target": "scene.after02.after-story.19002530"
     },
     {
       "source": "scene.apr14.class",
@@ -52927,6 +53119,10 @@
     {
       "source": "scene.apr30.seen7400.7043210",
       "target": "scene.may01.mei.07044390"
+    },
+    {
+      "source": "scene.at.after-story.19001930",
+      "target": "scene.after02.after-story.19002100"
     },
     {
       "source": "scene.at.chapter1.02440",

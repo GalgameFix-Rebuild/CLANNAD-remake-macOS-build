@@ -41550,5 +41550,52 @@
       941
     ],
     "sha256": "5a87c71d39d8539dd2047e8ac72931734db2f07d21121b3cefe59f13e1b5504d"
+  },
+  {
+    "resource": "SCLBP00",
+    "output": "assets/art/after02/SCLBP00.png",
+    "reference": "reference/original/images/SCLBP00/SCLBP00.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Create a faithful new anime visual-novel calendar vignette SCLBP00 from the supplied original-game reference. The reference is the composition and environment reference, not an edit target to preserve its old pixels. Narrow tall portrait composition, approximately 410:910 aspect ratio. EMPTY covered entrance of a modest Japanese neighborhood bakery/home. Preserve the exact recognizable crop: the dark wooden canopy and horizontal beam across the upper part, the open tiled walkway receding on the lower left, soft green shrubs and trees beyond the opening, and a tall slender square wooden-and-paper porch lamp or lantern post along the right center, with a pale rectangular paper panel. A pale building/door frame is cropped by the extreme right edge. Gently painted architectural forms with correct straight beams, tiled ground perspective, restrained natural foliage, fine ivory paper grain. Warm neutral cream and pale muted sage colors, extremely softly faded and low contrast, as if a delicate watercolor environment printed on off-white calendar paper, matching the reference's quiet washed-out appearance. Diffuse soft daylight. Clean refined contemporary anime environment painting, preserve the sparse intimate entrance view without adding scenery. Fill the complete narrow vertical artwork; no border or typography. No characters, faces, people, animals, text, dates, UI, signs, logos, watermarks, decorative new objects, dramatic lighting or heavy saturation. Opaque image.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/SCLBP00/SCLBP00.png",
+        "sha256": "5b322c58138c66062a65f67f3781bfde040e6eca1fa67dc2614e47f7829e843a",
+        "role": "original-game composition, scene and faded calendar colors"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-941dce27-83c8-403e-9805-4d8d3a3989f9.png",
+    "size": [
+      842,
+      1869
+    ],
+    "sha256": "cceb952dc0453a5436638892299a1fcc862972f01d4761bca499b8d35af3e728"
+  },
+  {
+    "resource": "BG003N1H",
+    "output": "assets/art/after02/BG003N1H.png",
+    "reference": "reference/original/images/BG003N1H/BG003N1H.png",
+    "alpha": false,
+    "prompt": "Use case: precise-edit. Make the BG003N1H background variant for our visual-novel game. Image 1 is the existing remake and is the edit target: retain its wide composition, viewpoint, exact room layout, desk and chair, orange closed curtains, lamp, small desk objects, woven storage baskets, dresser and curved mirror, cosmetics, patterned sliding closet doors, wood colors, tatami perspective, warm interior lighting and refined anime painting style. Image 2 is the original-game BG003N1H variant and is the reference for the one required difference. REMOVE ONLY the small cream-and-orange floral futon/bedding visible along the bottom foreground of image 1. Replace that foreground bedding footprint with a natural continuation of the SAME empty tatami floor, matching its straw texture, seams, perspective, color and illumination. Keep every other part of image 1 unchanged as closely as possible. The H variant has clear tatami in front of the dresser; it is not a horizontal mirror variant. Do not add any bed, cushions, people, toys, new furniture, objects, text, UI, logos or watermark. Same wide landscape framing, opaque PNG.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/may15/BG003N1.png",
+        "sha256": "2646ac339abe52607a2d77bb1a0c3d27eafafd69570aaaaa6b881d8d467105fa",
+        "role": "existing remake edit target"
+      },
+      {
+        "path": "reference/original/images/BG003N1H/BG003N1H.png",
+        "sha256": "a8201891cc911332e8dcb055389af964c69e9fb83528928ab6a9ada7ef88137a",
+        "role": "original H variant foreground reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-27e8b118-03e0-4764-9adb-c3204c04ec10.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "cfe3fbe21c218d9b9f9c7f990e56ab4cf13edf3ebb3ee0f458b2163595c5e913"
   }
 ]

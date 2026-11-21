@@ -3,7 +3,8 @@ import copy,csv,hashlib,json,re,unittest
 from pathlib import Path
 from after01 import BASE,RANGES,PREVIOUS_FINGERPRINT,CHAPTER_KEY,TITLE
 
-def read(path):return json.loads((BASE/path).read_text())
+from chapter_test_fixture import fixture_reader
+read=fixture_reader('after01')
 class AfterOpeningTests(unittest.TestCase):
  @classmethod
  def setUpClass(c):

@@ -168,6 +168,7 @@ fn main() {
         "assets/art/may18",
         "assets/art/school-routes",
         "assets/art/after01",
+        "assets/art/after02",
         "assets/cinematics/credits",
         "assets/cinematics/kotomi-letter",
         "assets/art/scene-lighting",

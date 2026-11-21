@@ -336,8 +336,13 @@ impl Ui {
                     .map_or("missing", |a| a.path);
                 let _ = writeln!(
                     out,
-                    "  calendar id={} background=SCLAB00 binding=procedural:calendar_paper illustration={} asset={} date_resource={} label={:?} paper_alpha={:.3} illustration_alpha={:.3} date_x={:.1} date_visible={} source=_CL_forCLANNAD.ss:600",
+                    "  calendar id={} background={} binding=procedural:calendar_paper illustration={} asset={} date_resource={} label={:?} paper_alpha={:.3} illustration_alpha={:.3} date_x={:.1} date_visible={} source=_CL_forCLANNAD.ss:600",
                     calendar.id,
+                    if calendar.id.starts_with('B') {
+                        "SCLBB00"
+                    } else {
+                        "SCLAB00"
+                    },
                     calendar.illustration,
                     asset,
                     calendar.date_resource,
@@ -423,7 +428,11 @@ impl Ui {
                 }
             }
             if effects.light_gain.is_some() {
-                let _ = writeln!(out, "  render overlay {}", resource(effects.light_gain_resource.as_deref().unwrap_or("SHGET00")));
+                let _ = writeln!(
+                    out,
+                    "  render overlay {}",
+                    resource(effects.light_gain_resource.as_deref().unwrap_or("SHGET00"))
+                );
             }
             if effects.combo.visible {
                 let _ = writeln!(out, "  performance portrait {}", resource("CGSH30"));

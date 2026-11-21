@@ -76,6 +76,19 @@ fn calendar_day(id: &str) -> Option<usize> {
         .then_some(day)
 }
 
+fn after_calendar_date(id: &str) -> Option<(u32, u32)> {
+    let date = id.strip_prefix('B')?;
+    if date.len() != 4 || !date.bytes().all(|c| c.is_ascii_digit()) { return None; }
+    let month = date[..2].parse().ok()?;
+    let day = date[2..].parse().ok()?;
+    chrono::NaiveDate::from_ymd_opt(2004, month, day)?;
+    Some((month, day))
+}
+
+fn valid_calendar_id(id: &str) -> bool {
+    calendar_day(id).is_some() || after_calendar_date(id).is_some()
+}
+
 /// Stable review-day ordinals retain existing April save keys across months.
 pub fn date_label(day: i32) -> String {
     if day > 30 {
@@ -1038,7 +1051,7 @@ impl Director {
                     )
                 }
                 Step::CalendarStart { id, .. } => {
-                    ensure!(calendar_day(id).is_some(), "日期超出当前章节范围")
+                    ensure!(valid_calendar_id(id), "日期超出当前章节范围")
                 }
                 Step::CalendarPhase { phase } => ensure!(
                     ["background", "parts"].contains(&phase.as_str()),
@@ -1135,7 +1148,7 @@ impl Director {
                     id, illustration, ..
                 } => {
                     ensure!(
-                        calendar_day(id).is_some() && crate::assets::art(illustration).is_some(),
+                        valid_calendar_id(id) && crate::assets::art(illustration).is_some(),
                         "日期图片未绑定"
                     );
                 }
@@ -1432,12 +1445,12 @@ impl Director {
                 } => {
                     // Route-specific files can jump directly to their next
                     // day's calendar without passing a main-script Chapter.
-                    let day = calendar_day(&id).expect("validated calendar date");
-                    self.state.date = format!(
-                        "{} · 第{}章",
-                        date_label(day as i32),
-                        CHAPTER_NUMERALS[day - 14]
-                    );
+                    self.state.date = if let Some((month, day)) = after_calendar_date(&id) {
+                        format!("After Story · {month}月{day}日")
+                    } else {
+                        let day = calendar_day(&id).expect("validated calendar date");
+                        format!("{} · 第{}章", date_label(day as i32), CHAPTER_NUMERALS[day - 14])
+                    };
                     self.show_window(false);
                     self.state.window.duration_ms = 0;
                     self.state.transition = None;
@@ -3240,3 +3253,6 @@ fn test_story_fixture(name: &str) -> String {
 
 #[cfg(test)]
 mod tests_after01;
+
+#[cfg(test)]
+mod tests_after02;

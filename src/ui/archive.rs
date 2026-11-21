@@ -274,6 +274,8 @@ impl Ui {
         let line = text::resolve_names(line, primary == FontTarget::Japanese, &state.flags);
         let date = if section.is_some_and(|s| s.date == "prologue") {
             "序章"
+        } else if state.date.starts_with("After Story") {
+            &state.date
         } else {
             state.date.split('·').next().unwrap_or("").trim()
         };

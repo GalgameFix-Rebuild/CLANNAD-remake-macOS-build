@@ -137,3 +137,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - 学园篇路线收尾：55张新PNG位于 `school-routes/`；4背景、46立绘与5完整CG，原生字幕直接排字。来源见 [school-routes/provenance.json](school-routes/provenance.json)，检查记录见 [school-routes-verification.json](school-routes-verification.json)。
 
 - After Story 开篇：新增空雪地背景 `after01/BG315.png`，另28项直接复用现有路径。来源见 [after01/provenance.json](after01/provenance.json)，增量检查见 [after01-verification.json](after01-verification.json)。
+
+- After Story 4月5日：`after02/` 新增周一日期插画 `SCLBP00` 与卧室空前景差分 `BG003N1H`，另15项复用旧路径。来源见 [after02/provenance.json](after02/provenance.json)，检查见 [after02-verification.json](after02-verification.json)。

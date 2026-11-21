@@ -102,3 +102,6 @@ python3 tools/export_timeline.py --mermaid artifacts/timeline/preview.mmd
 
 
 2026-11-22 After Story 开篇：新增11处锚点，累计2,237处；导出3,435个场景、280处选择及4,607条连接。`entry_node` 保留学园篇入口，`entry_nodes` 显式列出 `school` 与 `after-story` 两个根；校验从两个入口检查可达性。开篇使用独立日期键 `after-01`，不补造5月19日。学园篇原作结局没有连入新篇。
+
+
+2026-11-22 After Story 4月5日：新增11处锚点，累计2,248处；导出3,447个场景、280处选择与4,620条连接。开篇最后一句接入新日，保留学园篇原作结局。日期键 `after-02` 与日历编号 `B0405` 区分同居篇上下文，渚／智代的继承条件保留各自原台词锚点与合流。

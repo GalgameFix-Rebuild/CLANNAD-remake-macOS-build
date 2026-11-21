@@ -245,4 +245,32 @@ mod tests {
         assert!(ui.story_progress_path.exists());
         std::fs::remove_dir_all(path).unwrap();
     }
+    #[test]
+    fn after02_calendar_thumbnail_history_and_save_keep_the_after_story_date() {
+        let path = std::env::temp_dir().join(format!("clannad-after02-ui-{}", std::process::id()));
+        let mut ui = Ui::new(path.clone()).unwrap();
+        ui.perform(Action::Open(View::Continue));
+        ui.perform(Action::ReviewGroup(37));
+        ui.perform(Action::ReviewPage(1));
+        ui.menu.tick(1000, true);
+        let f = ui.frame();
+        assert!(f.text.iter().any(|t| t.value == "4 / 5"));
+        ui.perform(Action::Calendar("B0405".into()));
+        assert!(ui.review_mode);
+        assert_eq!(ui.director.state.date, "After Story · 4月5日");
+        ui.director.tick(1370);
+        let saved = ui.director.snapshot();
+        ui.save(1);
+        ui.load(1);
+        assert_eq!(ui.director.snapshot(), saved);
+        ui.perform(Action::Jump("after-story.19001740".into()));
+        ui.perform(Action::Open(View::History));
+        let f = ui.frame();
+        assert!(f.text.iter().any(|t| t.id == "history_date"
+            && t.value.contains("4月5日")
+            && t.value.contains("星期一")));
+        assert!(ui.story_progress.flags.is_empty());
+        assert!(!ui.story_progress_path.exists());
+        std::fs::remove_dir_all(path).unwrap();
+    }
 }

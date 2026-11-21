@@ -407,17 +407,27 @@ class Compiler:
         elif m := re.fullmatch(r'(@[^=]+)=(@[^=]+|\d+)',text):
             raw=m[2].strip()
             self.emit('assign',scene,line,variable=m[1],value=value(str(self.constants.get(raw,raw))))
-        elif m := re.fullmatch(r'@日付データ\((SDTA\d+)\)',text):
+            if m[1]=='@日付曜日':self.calendar_weekday=int(self.constants.get(raw,raw))
+        elif m := re.fullmatch(r'@日付データ\((SDT[AB]\d+)\)',text):
             self.calendar_date=m[1]
             self.emit('unsupported',scene,line,classification='nonvisual_metadata',command=text,
                       reason='Date resource name is resolved by the following calendar call.')
         elif text=='@カレンダー':
             ident=self.calendar_date[-4:]
-            day=parse_id(ident);assert day in range(14,49),ident
-            illustration=day-14 if day<=21 else (day-15)%7+1
-            self.emit('calendar_start',scene,line,id=ident,illustration=f'SCLAP{illustration:02d}',
-                      label=date_label(day)+'（周'+['一','二','三','四','五','六','日'][(day-14)%7]+'）',
-                      background='SCLAB00',date_resource='SCLA'+ident+'_ZH',creates_savepoint=True,
+            day=parse_id(ident);after=self.calendar_date.startswith('SDTB')
+            if after:
+                weekday=self.calendar_weekday-1;assert 0<=weekday<=6
+                illustration=7 if weekday==1 and ident not in ['0406','0413'] else weekday
+                fields=dict(id='B'+ident,illustration=f'SCLBP{illustration:02d}',
+                            label=date_label(day)+'（周'+['一','二','三','四','五','六','日'][weekday]+'）',
+                            background='SCLBB00',date_resource='SCLB'+ident+'_ZH',review_day=0,chapter_key=self.chapter_key)
+            else:
+                assert day in range(14,49),ident
+                illustration=day-14 if day<=21 else (day-15)%7+1
+                fields=dict(id=ident,illustration=f'SCLAP{illustration:02d}',
+                            label=date_label(day)+'（周'+['一','二','三','四','五','六','日'][(day-14)%7]+'）',
+                            background='SCLAB00',date_resource='SCLA'+ident+'_ZH')
+            self.emit('calendar_start',scene,line,**fields,creates_savepoint=True,
                       macro_source=dict(file='_CL_forCLANNAD.ss',line=600))
             for kind,fields,source_line in [
                 ('wait',dict(duration_ms=1000,interruptible=True),689),
@@ -596,7 +606,7 @@ class Compiler:
 
 
 def main():
-    from after01 import build_chapter
+    from after02 import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}
@@ -710,6 +720,8 @@ def main():
                     selected.add(ident)
                     entries.append(dict(group=group,label='选项 · '+option['text'][:10],detail=date_label(day)+' · 选择后的剧情',node_id=ident))
     for key, section in score.get('chapter_sections',{}).items():
+        if section.get('calendar'):
+            entries.append(dict(group=section['review_group'],label=section['title']+' · 日期标题',detail='原作日期过场',node_id=section['first_message'],calendar=section['calendar']))
         for anchor in metadata['scenes']:
             if anchor['date']==key:
                 entries.append(dict(group=section['review_group'],label=anchor['title'],detail=section['title'],node_id=anchor['entry_message']))

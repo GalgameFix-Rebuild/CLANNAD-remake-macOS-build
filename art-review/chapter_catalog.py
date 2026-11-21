@@ -29,7 +29,7 @@ def chapter_dates(story, score):
         if step['kind'] == 'message':
             anchors[index] = dates[step['node_id']]
         elif step['kind'] == 'calendar_start':
-            anchors[index] = {step['id']}
+            anchors[index] = {step.get('chapter_key') or step['id']}
         elif step['kind'] == 'chapter':
             anchors[index] = {step.get('chapter_key') or date_id(parse_label(step['date']))}
     # The entry sequence begins before the first dialogue anchor.
@@ -141,7 +141,7 @@ def build_chapters(game, result, prepare_image):
         row = assets[ident]
         resource = row.get('canonical_resource', row.get('original_resource', ident))
         kind = ('sprite' if ident.startswith('CG') else 'cg' if ident.startswith('FG') or row.get('runtime_effect')=='light_gain'
-                else 'calendar' if ident.startswith('SCLAP') else 'background')
+                else 'calendar' if ident.startswith(('SCLAP','SCLBP')) else 'background')
         presentation = kind if kind in ('sprite', 'calendar') else 'scene'
         source = game / row['reference']
         original = prepare_image(source, kind=presentation)

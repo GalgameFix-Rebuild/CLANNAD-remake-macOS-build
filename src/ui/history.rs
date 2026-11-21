@@ -39,18 +39,19 @@ pub(super) struct History {
 
 fn date_caption(label: &str) -> String {
     use chrono::{Datelike, NaiveDate};
-    let day = label.split('·').next().unwrap_or("").trim();
+    let after = label.strip_prefix("After Story · ");
+    let day = after.unwrap_or_else(|| label.split('·').next().unwrap_or("")).trim();
     let parsed = day
         .strip_suffix('日')
         .and_then(|s| s.split_once('月'))
         .and_then(|(month, date)| {
-            // The story calendar uses the same 2003 epoch as the chapter compiler.
-            NaiveDate::from_ymd_opt(2003, month.parse().ok()?, date.parse().ok()?)
+            // School uses 2003; After Story begins with April 5, Monday, in 2004.
+            NaiveDate::from_ymd_opt(if after.is_some() {2004} else {2003}, month.parse().ok()?, date.parse().ok()?)
         });
     if let Some(parsed) = parsed {
         let weekday = ["一", "二", "三", "四", "五", "六", "日"]
             [parsed.weekday().num_days_from_monday() as usize];
-        format!("{day}　·　星期{weekday}")
+        if after.is_some() {format!("After Story · {day}　·　星期{weekday}")} else {format!("{day}　·　星期{weekday}")}
     } else {
         day.to_owned()
     }

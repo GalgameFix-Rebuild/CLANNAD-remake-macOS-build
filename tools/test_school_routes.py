@@ -3,7 +3,8 @@ import csv,hashlib,json,re,unittest
 from pathlib import Path
 from school_routes import BASE,RANGES,NEW_SCENES,MAY18_FINGERPRINT
 
-def read(path):return json.loads((BASE/path).read_text())
+from chapter_test_fixture import fixture_reader
+read=fixture_reader('school-routes')
 class SchoolRouteTests(unittest.TestCase):
  @classmethod
  def setUpClass(c):

@@ -1,0 +1,158 @@
+{
+  "status": "completed",
+  "chapter_key": "after-02",
+  "title": "After Story · 4月5日",
+  "score_fingerprint": "593896ec016f9221",
+  "user_art_acceptance": "pending",
+  "review_scope": "New April5 content/media and directly affected inherited-profile, continuation, calendar, navigation and save interfaces; prior school and opening validation reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "2aff889afbebb3df23a5d5af8fd6b65756e750b2",
+    "previous_fingerprint": "a5675eee8d1c19ee",
+    "previous_events": 167885,
+    "previous_messages": 84184,
+    "previous_score": "assets/direction/opening-after01-complete-v5.json",
+    "previous_story": "assets/story/opening-after01-complete-v5.json",
+    "chapter_key": "after-02",
+    "title": "After Story · 4月5日",
+    "source_ranges": {
+      "seen6800.ss": [
+        390,
+        723
+      ]
+    },
+    "previous_art_count": 1221,
+    "previous_art_canonical_sha256": "be8149a553a88485f14d6a0611822eb416d58b237152877a433dc11065d4dfaf",
+    "previous_scene_anchors": 2237,
+    "previous_scene_anchors_canonical_sha256": "6c1162bcbfb2782cd5a5f4a583ab8d91eb731ab76651a9e2f8a7f6c290683323",
+    "scope_notes": [
+      "Complete original April5; stop before April6.",
+      "Original SDTB0405 date uses separate B0405 identity, Monday SCLBP00 vignette and native paper typography.",
+      "Four legal inherited profiles reconstructed through original Nagisa choices and save-data confirmation.",
+      "Both Tomoyo-acquaintance passages are covered without setting local route flags.",
+      "BG003N1H is the original empty-tatami foreground variant; BG003N1 with bedding remains unchanged.",
+      "Only After Story entry and directly affected continuation/date interfaces are replayed; school audit reused."
+    ]
+  },
+  "totals": {
+    "messages": 84317,
+    "events": 168133,
+    "original_voices": 36124,
+    "art": 1223,
+    "checkpoints": 4083,
+    "timeline_anchors": 2248,
+    "timeline_kinds": {
+      "scene": 3447,
+      "choice": 280
+    },
+    "timeline_links": 4620
+  },
+  "incremental": {
+    "messages": 133,
+    "events": 248,
+    "new_voices": 55,
+    "new_pngs": 2,
+    "new_backgrounds": 1,
+    "new_calendar_illustrations": 1,
+    "new_sprites": 0,
+    "new_event_cgs": 0,
+    "reused_art": 15,
+    "new_timeline_anchors": 11,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 5,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after02/python-tests.log",
+      "artifacts/after02/rust-tests.log"
+    ],
+    "audio": "artifacts/after02/new-audio-verification.json",
+    "comparison": "artifacts/after02/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 12,
+      "record": "artifacts/after02/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 13,
+      "record": "artifacts/after02/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 25,
+  "manual_native_review": {
+    "scope": "After Story April5 new media, actual inherited branches and affected continuation/date interfaces",
+    "reviewed": [
+      {
+        "path": "artifacts/after02/native-review/native-navigation-0.jpg",
+        "sha256": "05d570e61a693e9d8b2feb5af51d786a35427e43c51daf386bd9e8c3c0689425"
+      },
+      {
+        "path": "artifacts/after02/native-review/native-saves-0.jpg",
+        "sha256": "23fb75ed5d9dc276c1c6cc2e5d2ef34017f0a7ff2141b83fa3f47af8f9880276"
+      },
+      {
+        "path": "artifacts/after02/native-navigation/group-37/calendar-B0405.png",
+        "sha256": "25ebd9b93bd9a7eefedf01b32444f9079d5af2082952e4408a9ea01f2519fbab"
+      },
+      {
+        "path": "artifacts/after02/native-saves/saved-scenes/after-story.19001420-art.png",
+        "sha256": "fdf2f3f37468bcbe63a7a4c95966eea91a288c12e1b1c4b0f982365583013323"
+      },
+      {
+        "path": "artifacts/after02/review-browser/after02-BG003N1H.png",
+        "sha256": "fbaa8bff23ec68f1ad42b7b34fb20eb442026fdb258ecd5bc4dd4e857a2ed98b"
+      },
+      {
+        "path": "artifacts/after02/review-browser/after02-SCLBP00.png",
+        "sha256": "53ef40fcf8416e9402a5a01ab831db11ca2f388f918b5333ec20adf4ca4834f2"
+      }
+    ],
+    "notes": [
+      "New SCLBP00 keeps the original narrow, pale empty bakery entrance with paper texture.",
+      "BG003N1H retains the prior room layout and warm illumination while removing foreground bedding; actual native scene has continuous empty tatami.",
+      "Calendar uses B0405, Monday label, native peach flower/leaf ornament and distinct After Story context.",
+      "Night dialogue portraits retain their original expressions and readable soft lighting.",
+      "Twelve chapter/date entries and thirteen saved-scene/continuation checks include both Tomoyo branches and all four real inherited profiles."
+    ]
+  },
+  "direction": {
+    "calendar": "B0405",
+    "calendar_label": "4月5日（周一）",
+    "calendar_ui": "native SCLBB00 peach flower and leaf ornament",
+    "continued_previous_boundary": "after-story.19001170",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 4,
+    "all_previous_school_endings_kept_closed": true,
+    "calendar_save": "Mid-calendar save/restore, opening live save and completed-opening continuation verified",
+    "inspection_grants_progress": false
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "31679a64f00cd815147635746038bf900d86a8fdefd97753114497ee25bb3eb4",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "modified_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "art_provenance": "assets/art/after02/provenance.json",
+  "reuse": "assets/art/after02-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 2,
+    "page_png_copies": 0,
+    "raw_generated_bytes_preserved": true,
+    "generated_location_is_symlink": true,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  },
+  "inherited_validation": "assets/art/after01-verification.json"
+}

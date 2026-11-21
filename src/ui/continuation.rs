@@ -370,8 +370,8 @@ impl Ui {
         if let Some(id) = &entry.calendar {
             f.rect(picture, color([226, 237, 224], 1.));
             f.rect([picture[0], picture[1], picture[2], 3.], color(LEAF, 0.75));
-            let date = NaiveDate::parse_from_str(&format!("2003{id}"), "%Y%m%d")
-                .expect("story calendar date");
+            let stamp = id.strip_prefix('B').map_or_else(|| format!("2003{id}"), |date| format!("2004{date}"));
+            let date = NaiveDate::parse_from_str(&stamp, "%Y%m%d").expect("story calendar date");
             centered(
                 f,
                 format!("calendar_thumbnail{slot}"),
@@ -540,7 +540,7 @@ impl Ui {
 #[cfg(test)]
 fn assert_review_calendar(ui: &Ui, frame: &Frame) {
     let month = &MONTHS[ui.review_month];
-    for entry in CHECKPOINTS.iter().filter(|entry| entry.calendar.is_some()) {
+    for entry in CHECKPOINTS.iter().filter(|entry| entry.calendar.is_some() && entry.group <= 36) {
         let calendar = entry.calendar.as_ref().unwrap();
         let date = NaiveDate::parse_from_str(&format!("2003{calendar}"), "%Y%m%d").unwrap();
         let id = format!("review_group{}", entry.group);

@@ -294,6 +294,7 @@ fn main() {
                     let day = rest.split_once('日').unwrap().0.parse::<u8>().unwrap();
                     Instr::Day(day + if month == "5" { 30 } else { 0 })
                 }
+                "calendar_start" if s.get("review_day").is_some() => Instr::Day(s["review_day"].as_u64().unwrap() as u8),
                 "calendar_start" => {
                     let id = s["id"].as_str().unwrap();
                     Instr::Day(
