@@ -24,7 +24,7 @@ fn export_old(d: &Director, pending: PlaybackSnapshot, name: &str) {
         std::fs::create_dir_all(folder).unwrap();
         let id = d.state.message.as_ref().unwrap();
         let mut engine =
-            crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+            crate::story::Engine::parse(&test_story_fixture("opening-may11-complete-v5.json")).unwrap();
         engine.seek(id).unwrap();
         let mut slot = engine.snapshot();
         slot.direction = Some(d.snapshot());
@@ -34,10 +34,10 @@ fn export_old(d: &Director, pending: PlaybackSnapshot, name: &str) {
 }
 #[test]
 fn may11_all_2566_messages_and_seven_choices_execute_and_restore() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may11-complete-v5.json")).unwrap();
     println!("MAY11_FINGERPRINT {}", base.fingerprint);
     let story =
-        crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+        crate::story::Engine::parse(&test_story_fixture("opening-may11-complete-v5.json")).unwrap();
     base.validate_nodes(
         &story
             .story
@@ -119,7 +119,7 @@ fn may11_all_2566_messages_and_seven_choices_execute_and_restore() {
 fn may11_five_previous_boundaries_continue_and_closed_path_stay_finished() {
     let old = Director::parse(&test_fixture("opening-may10-complete-v5.json")).unwrap();
     assert_eq!(old.fingerprint, "875e3c2fe2cb5f4f");
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may11-complete-v5.json")).unwrap();
     let revision = base
         .score
         .compatible_revisions
@@ -168,7 +168,7 @@ fn may11_five_previous_boundaries_continue_and_closed_path_stay_finished() {
 
 #[test]
 fn may11_earlier_fuko_skips_resume_from_both_builds() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may11-complete-v5.json")).unwrap();
     for (file, name) in [
         ("opening-may08-complete-v5.json", "fuko-may08-skip"),
         ("opening-may09-complete-v5.json", "fuko-may09-skip"),
@@ -195,7 +195,7 @@ fn may11_earlier_fuko_skips_resume_from_both_builds() {
 }
 #[test]
 fn may11_clear_paths_ambient_clocks_and_automatic_fantasy_return_restore() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may11-complete-v5.json")).unwrap();
     let mut d = base.clone();
     for (id, name, resource, looping) in [
         (
@@ -253,7 +253,7 @@ fn may11_clear_paths_ambient_clocks_and_automatic_fantasy_return_restore() {
 }
 #[test]
 fn may11_conditional_garden_menu_uses_the_authored_encouragement_path() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may11-complete-v5.json")).unwrap();
     let route = base
         .score
         .review_routes

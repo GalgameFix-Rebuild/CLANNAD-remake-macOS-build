@@ -24,7 +24,7 @@ fn export_old(d: &Director, pending: PlaybackSnapshot, name: &str) {
         std::fs::create_dir_all(folder).unwrap();
         let id = d.state.message.as_ref().unwrap();
         let mut engine =
-            crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+            crate::story::Engine::parse(&test_story_fixture("opening-may17-complete-v5.json")).unwrap();
         engine.seek(id).unwrap();
         let mut slot = engine.snapshot();
         slot.direction = Some(d.snapshot());
@@ -34,10 +34,10 @@ fn export_old(d: &Director, pending: PlaybackSnapshot, name: &str) {
 }
 #[test]
 fn may17_all_717_messages_and_default_story_paths_execute_and_restore() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may17-complete-v5.json")).unwrap();
     println!("MAY17_FINGERPRINT {}", base.fingerprint);
     let story =
-        crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+        crate::story::Engine::parse(&test_story_fixture("opening-may17-complete-v5.json")).unwrap();
     base.validate_nodes(
         &story
             .story
@@ -155,7 +155,7 @@ fn may17_all_717_messages_and_default_story_paths_execute_and_restore() {
 fn may17_two_previous_boundaries_continue_and_closed_paths_stay_finished() {
     let old = Director::parse(&test_fixture("opening-may16-complete-v5.json")).unwrap();
     assert_eq!(old.fingerprint, "123c35d2e6b74d96");
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may17-complete-v5.json")).unwrap();
     let revision = base
         .score
         .compatible_revisions
@@ -209,7 +209,7 @@ fn may17_two_previous_boundaries_continue_and_closed_paths_stay_finished() {
 
 #[test]
 fn may17_original_fuko_bad_ending_kyou_credits_epilogue_and_light_restore() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may17-complete-v5.json")).unwrap();
     let mut bad = base.clone();
     bad.seek("chapter34.fuko.04105720").unwrap();
     until(&mut bad, |d| d.gate == Gate::Finished);

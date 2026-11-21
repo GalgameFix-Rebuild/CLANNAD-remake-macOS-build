@@ -24,7 +24,7 @@ fn export_old(d: &Director, pending: PlaybackSnapshot, name: &str) {
         std::fs::create_dir_all(folder).unwrap();
         let id = d.state.message.as_ref().unwrap();
         let mut engine =
-            crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+            crate::story::Engine::parse(&test_story_fixture("opening-may12-complete-v5.json")).unwrap();
         engine.seek(id).unwrap();
         let mut slot = engine.snapshot();
         slot.direction = Some(d.snapshot());
@@ -34,10 +34,10 @@ fn export_old(d: &Director, pending: PlaybackSnapshot, name: &str) {
 }
 #[test]
 fn may12_all_1158_messages_and_without_new_choices_execute_and_restore() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may12-complete-v5.json")).unwrap();
     println!("MAY12_FINGERPRINT {}", base.fingerprint);
     let story =
-        crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+        crate::story::Engine::parse(&test_story_fixture("opening-may12-complete-v5.json")).unwrap();
     base.validate_nodes(
         &story
             .story
@@ -119,7 +119,7 @@ fn may12_all_1158_messages_and_without_new_choices_execute_and_restore() {
 fn may12_five_previous_boundaries_continue_and_two_closed_paths_stay_finished() {
     let old = Director::parse(&test_fixture("opening-may11-complete-v5.json")).unwrap();
     assert_eq!(old.fingerprint, "9bba79ac825b1c40");
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may12-complete-v5.json")).unwrap();
     let revision = base
         .score
         .compatible_revisions
@@ -168,7 +168,7 @@ fn may12_five_previous_boundaries_continue_and_two_closed_paths_stay_finished() 
 
 #[test]
 fn may12_original_additive_white_directions_restore_the_exact_clock() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may12-complete-v5.json")).unwrap();
     for (id, reverse, target, name) in [
         (
             "chapter29.kotomi.03107350",

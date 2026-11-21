@@ -539,6 +539,26 @@ window.ART_REVIEW_DATA = {
         {
           "id": "FGFU08B",
           "label": "公子 · 留下的木海星"
+        },
+        {
+          "id": "FGKY11A",
+          "label": "椋与朋也 · 白天的依靠"
+        },
+        {
+          "id": "FGKY11B",
+          "label": "椋与朋也 · 夜晚的依靠"
+        },
+        {
+          "id": "FGSB10",
+          "label": "幸村 · 留在记忆中的学生"
+        },
+        {
+          "id": "FGSB13A",
+          "label": "胜平 · 病房中的约定"
+        },
+        {
+          "id": "FGSB13B",
+          "label": "胜平 · 光中的约定"
         }
       ],
       "versions": [
@@ -2408,6 +2428,76 @@ window.ART_REVIEW_DATA = {
               "sha256": "dd9ba8dbee6d9a284631493dff1ea42b95593fe9c0a6081d56b013e2cbb18572",
               "source": "reference/original/images/FGFU08A/FGFU08A.png",
               "presentation": "scene"
+            },
+            "FGSB10": {
+              "src": "../reference/original/images/FGSB10/FGSB10.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "b95262e6f83f52ba6dbefa218d35db1006da14c00d9393429859ffab3b52b13a",
+              "source": "reference/original/images/FGSB10/FGSB10.png",
+              "presentation": "scene"
+            },
+            "FGSB13B": {
+              "src": "../reference/original/images/FGSB13B/FGSB13B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "f702b03d24410fdaccb8f100cc4bd4ec5db2b7be8a3f4a30a0f147baf5ca73e7",
+              "source": "reference/original/images/FGSB13B/FGSB13B.png",
+              "presentation": "scene"
+            },
+            "FGSB13A": {
+              "src": "../reference/original/images/FGSB13A/FGSB13A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "96d272a05ccbdaf764e6b8cc44dd180c41a9ab618d6dae27d0abcddeb011466e",
+              "source": "reference/original/images/FGSB13A/FGSB13A.png",
+              "presentation": "scene"
+            },
+            "FGKY11A": {
+              "src": "../reference/original/images/FGKY11A/FGKY11A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "c432be753447675407649b9d731b67cd86b62847b922eb0bbf052e7246680891",
+              "source": "reference/original/images/FGKY11A/FGKY11A.png",
+              "presentation": "scene"
+            },
+            "FGKY11B": {
+              "src": "../reference/original/images/FGKY11B/FGKY11B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "3c095da09cce0c0d3f1942a9a3275d01132bcc14dd158636ff5d861db8738b57",
+              "source": "reference/original/images/FGKY11B/FGKY11B.png",
+              "presentation": "scene"
             }
           }
         },
@@ -2613,7 +2703,12 @@ window.ART_REVIEW_DATA = {
             "FGFU07A": null,
             "FGFU08B": null,
             "FGFU02B": null,
-            "FGFU08A": null
+            "FGFU08A": null,
+            "FGSB10": null,
+            "FGSB13B": null,
+            "FGSB13A": null,
+            "FGKY11A": null,
+            "FGKY11B": null
           }
         },
         {
@@ -2883,7 +2978,12 @@ window.ART_REVIEW_DATA = {
             "FGFU07A": null,
             "FGFU08B": null,
             "FGFU02B": null,
-            "FGFU08A": null
+            "FGFU08A": null,
+            "FGSB10": null,
+            "FGSB13B": null,
+            "FGSB13A": null,
+            "FGKY11A": null,
+            "FGKY11B": null
           }
         },
         {
@@ -3049,7 +3149,12 @@ window.ART_REVIEW_DATA = {
             "FGFU07A": null,
             "FGFU08B": null,
             "FGFU02B": null,
-            "FGFU08A": null
+            "FGFU08A": null,
+            "FGSB10": null,
+            "FGSB13B": null,
+            "FGSB13A": null,
+            "FGKY11A": null,
+            "FGKY11B": null
           }
         },
         {
@@ -4932,6 +5037,76 @@ window.ART_REVIEW_DATA = {
               "sha256": "193ec2d7163dc2a4bf2ef2010e7971b349718540a5038e279f6a80861b0d7eeb",
               "source": "assets/art/may18/FGFU08A.png",
               "presentation": "scene"
+            },
+            "FGSB10": {
+              "src": "../assets/art/school-routes/FGSB10.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "83bfd21ed189136b2c31f41c07a7909bfee9ca5ed7adca05771124816cfbcd36",
+              "source": "assets/art/school-routes/FGSB10.png",
+              "presentation": "scene"
+            },
+            "FGSB13B": {
+              "src": "../assets/art/school-routes/FGSB13B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "988dc4a2f93f62fdcbae33734c86859be5198901e6bf0fd49b90c70701ab8748",
+              "source": "assets/art/school-routes/FGSB13B.png",
+              "presentation": "scene"
+            },
+            "FGSB13A": {
+              "src": "../assets/art/school-routes/FGSB13A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "28990429ecd5b6a1b5ce4e3436fb5cf3061dd06e35cca71fdb1c22af2c95e87c",
+              "source": "assets/art/school-routes/FGSB13A.png",
+              "presentation": "scene"
+            },
+            "FGKY11A": {
+              "src": "../assets/art/school-routes/FGKY11A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "f2ea34ef53dfd9317bd42ce2b563e5a70b3d32251c423e4f5d7e63a4740e7dcb",
+              "source": "assets/art/school-routes/FGKY11A.png",
+              "presentation": "scene"
+            },
+            "FGKY11B": {
+              "src": "../assets/art/school-routes/FGKY11B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "2793807b37800212286ff0526325a122943af78c9893a601b5176e55c55348b6",
+              "source": "assets/art/school-routes/FGKY11B.png",
+              "presentation": "scene"
             }
           }
         },
@@ -5086,7 +5261,12 @@ window.ART_REVIEW_DATA = {
             "FGFU07A": null,
             "FGFU08B": null,
             "FGFU02B": null,
-            "FGFU08A": null
+            "FGFU08A": null,
+            "FGSB10": null,
+            "FGSB13B": null,
+            "FGSB13A": null,
+            "FGKY11A": null,
+            "FGKY11B": null
           }
         },
         {
@@ -5266,7 +5446,12 @@ window.ART_REVIEW_DATA = {
             "FGFU07A": null,
             "FGFU08B": null,
             "FGFU02B": null,
-            "FGFU08A": null
+            "FGFU08A": null,
+            "FGSB10": null,
+            "FGSB13B": null,
+            "FGSB13A": null,
+            "FGKY11A": null,
+            "FGKY11B": null
           }
         },
         {
@@ -5420,7 +5605,12 @@ window.ART_REVIEW_DATA = {
             "FGFU07A": null,
             "FGFU08B": null,
             "FGFU02B": null,
-            "FGFU08A": null
+            "FGFU08A": null,
+            "FGSB10": null,
+            "FGSB13B": null,
+            "FGSB13A": null,
+            "FGKY11A": null,
+            "FGKY11B": null
           }
         },
         {
@@ -5574,7 +5764,12 @@ window.ART_REVIEW_DATA = {
             "FGFU07A": null,
             "FGFU08B": null,
             "FGFU02B": null,
-            "FGFU08A": null
+            "FGFU08A": null,
+            "FGSB10": null,
+            "FGSB13B": null,
+            "FGSB13A": null,
+            "FGKY11A": null,
+            "FGKY11B": null
           }
         }
       ]
@@ -11453,6 +11648,10 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGKY26F",
           "label": ""
+        },
+        {
+          "id": "CGKY20B",
+          "label": ""
         }
       ],
       "versions": [
@@ -13033,6 +13232,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "e635082b4d1e12e2cfed9e22dc1a87260b4414271889fa3a308479b67eee88da",
               "source": "reference/original/images/cgky18f/cgky18f.png"
+            },
+            "CGKY20B": {
+              "src": "../reference/original/images/cgky20b/cgky20b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "078aed487fb5ec3ff5fca14822b047b0f0a0ac5025d42dbba165e2fcb368bad8",
+              "source": "reference/original/images/cgky20b/cgky20b.png"
             }
           }
         },
@@ -14613,6 +14825,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "c2fc0a11238e44d19f7b4b8aaf8a0362950585e7307874b028c9e9d05837be20",
               "source": "assets/art/may17/CGKY18F.png"
+            },
+            "CGKY20B": {
+              "src": "../assets/art/school-routes/CGKY20B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                269,
+                70,
+                1258,
+                1086
+              ],
+              "sha256": "441e7ed18376441985745ef54ecebbc3deb8a25569801e5e14d3390d708e6830",
+              "source": "assets/art/school-routes/CGKY20B.png"
             }
           }
         }
@@ -14889,6 +15114,58 @@ window.ART_REVIEW_DATA = {
         },
         {
           "id": "CGRY17D",
+          "label": ""
+        },
+        {
+          "id": "CGRY11H",
+          "label": ""
+        },
+        {
+          "id": "CGRY12H",
+          "label": ""
+        },
+        {
+          "id": "CGRY15H",
+          "label": ""
+        },
+        {
+          "id": "CGRY17H",
+          "label": ""
+        },
+        {
+          "id": "CGRY18H",
+          "label": ""
+        },
+        {
+          "id": "CGRY19H",
+          "label": ""
+        },
+        {
+          "id": "CGRY20I",
+          "label": ""
+        },
+        {
+          "id": "CGRY21H",
+          "label": ""
+        },
+        {
+          "id": "CGRY21I",
+          "label": ""
+        },
+        {
+          "id": "CGRY22H",
+          "label": ""
+        },
+        {
+          "id": "CGRY22I",
+          "label": ""
+        },
+        {
+          "id": "CGRY26D",
+          "label": ""
+        },
+        {
+          "id": "CGRY26H",
           "label": ""
         }
       ],
@@ -15768,6 +16045,175 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "a858562d4742ced2cf8732385ba9536264f811347ddb85da12d33ba2cb81467d",
               "source": "reference/original/images/cgry17d/cgry17d.png"
+            },
+            "CGRY26D": {
+              "src": "../reference/original/images/cgry26d/cgry26d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                375,
+                97,
+                896,
+                960
+              ],
+              "sha256": "c808b2a79131f4a776c8126eb2390087657b24a915293fd9bd25f5eb069f2088",
+              "source": "reference/original/images/cgry26d/cgry26d.png"
+            },
+            "CGRY15H": {
+              "src": "../reference/original/images/cgry15h/cgry15h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "39df084043bf5ef09c52e5e4a6e9c64cf0ee07837ffea35f0626f64233f6986d",
+              "source": "reference/original/images/cgry15h/cgry15h.png"
+            },
+            "CGRY20I": {
+              "src": "../reference/original/images/cgry20i/cgry20i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "3103f78d8ab4a2bf893df188657626127dea495628d921540ed227a0ceb8b81b",
+              "source": "reference/original/images/cgry20i/cgry20i.png"
+            },
+            "CGRY21H": {
+              "src": "../reference/original/images/cgry21h/cgry21h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "a30bdda32787d6b85777befb7e9f7c4cf9ceace8861f97dd40ec6602fd4100e5",
+              "source": "reference/original/images/cgry21h/cgry21h.png"
+            },
+            "CGRY12H": {
+              "src": "../reference/original/images/cgry12h/cgry12h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "8d17cfe2fd8de218c0fc478b1a11d9fbe47f46957fb785b50cae7c53808bb434",
+              "source": "reference/original/images/cgry12h/cgry12h.png"
+            },
+            "CGRY19H": {
+              "src": "../reference/original/images/cgry19h/cgry19h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "a8e21927aef5dd8ab217aca9adcd4bdce014a67688fd9ae36641a485b8ea6b73",
+              "source": "reference/original/images/cgry19h/cgry19h.png"
+            },
+            "CGRY26H": {
+              "src": "../reference/original/images/cgry26h/cgry26h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "58c053c70f850aaf0f7b2c8c9fa1a328d1a74d078454f41c864c81b61f46f66a",
+              "source": "reference/original/images/cgry26h/cgry26h.png"
+            },
+            "CGRY21I": {
+              "src": "../reference/original/images/cgry21i/cgry21i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "c5f83735d60dc8f0945e8f21d13e458705a5243f9dd363f5403716ff55abc11b",
+              "source": "reference/original/images/cgry21i/cgry21i.png"
+            },
+            "CGRY22H": {
+              "src": "../reference/original/images/cgry22h/cgry22h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "5475eceb81d86d9f94f76efaa876eb54b102208c9646a41b5d09c7aee745db3a",
+              "source": "reference/original/images/cgry22h/cgry22h.png"
+            },
+            "CGRY17H": {
+              "src": "../reference/original/images/cgry17h/cgry17h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "5dce80a6baabb1db2926132bca516051ce4327979acc7c7fb5f8a510fbaf7788",
+              "source": "reference/original/images/cgry17h/cgry17h.png"
+            },
+            "CGRY18H": {
+              "src": "../reference/original/images/cgry18h/cgry18h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "b865484b2a9d33b35ab20b2c9983b1fee0e007fba40df2ff30b04602473f3375",
+              "source": "reference/original/images/cgry18h/cgry18h.png"
+            },
+            "CGRY22I": {
+              "src": "../reference/original/images/cgry22i/cgry22i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "c1c9289625132c59fd87d3e9db66978420ca32db8530f986b778a478135b749b",
+              "source": "reference/original/images/cgry22i/cgry22i.png"
+            },
+            "CGRY11H": {
+              "src": "../reference/original/images/cgry11h/cgry11h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "b47227688db78c95ca0ad2cf1595b98d4e44f04623a0f21fcd6c6a9f3b993d47",
+              "source": "reference/original/images/cgry11h/cgry11h.png"
             }
           }
         },
@@ -16646,6 +17092,175 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "107318043bb5039bd685d3ca46add5b2d51531cd69b50112b0be1286705e3186",
               "source": "assets/art/may12/CGRY17D.png"
+            },
+            "CGRY26D": {
+              "src": "../assets/art/school-routes/CGRY26D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                419,
+                105,
+                1011,
+                1086
+              ],
+              "sha256": "33f8e125b067b6d3c558da39e18ae25f18d33704ca625c790b730b00e67fc292",
+              "source": "assets/art/school-routes/CGRY26D.png"
+            },
+            "CGRY15H": {
+              "src": "../assets/art/school-routes/CGRY15H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                361,
+                12,
+                1019,
+                1086
+              ],
+              "sha256": "16ed786d83d9713a55007ca600aa9526eca14f6a2da989c8ac790ee1c9a02ac3",
+              "source": "assets/art/school-routes/CGRY15H.png"
+            },
+            "CGRY20I": {
+              "src": "../assets/art/school-routes/CGRY20I.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                358,
+                16,
+                1028,
+                1086
+              ],
+              "sha256": "5da5b2b5439272311bc111903fb0ed605772c2127ccdf4101c820d86af06196f",
+              "source": "assets/art/school-routes/CGRY20I.png"
+            },
+            "CGRY21H": {
+              "src": "../assets/art/school-routes/CGRY21H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                360,
+                15,
+                1020,
+                1086
+              ],
+              "sha256": "c86ca0c6f73558ebbcce6be634e0767e697f0292c24528a4488536b5889f5620",
+              "source": "assets/art/school-routes/CGRY21H.png"
+            },
+            "CGRY12H": {
+              "src": "../assets/art/school-routes/CGRY12H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                365,
+                16,
+                1015,
+                1086
+              ],
+              "sha256": "e5362c92913ccf5c50e28743bb45aa26a50d111700a23f2114d7a563d98894fb",
+              "source": "assets/art/school-routes/CGRY12H.png"
+            },
+            "CGRY19H": {
+              "src": "../assets/art/school-routes/CGRY19H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                365,
+                13,
+                1016,
+                1086
+              ],
+              "sha256": "291ace87a3b3f5f932dea7ec139e75821409cf3fbf6e6d3bfe68d31f1322bfe7",
+              "source": "assets/art/school-routes/CGRY19H.png"
+            },
+            "CGRY26H": {
+              "src": "../assets/art/school-routes/CGRY26H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                365,
+                15,
+                1017,
+                1086
+              ],
+              "sha256": "8a581c81bf89d305c3230cc142dabf26e96cb3a02b87f37cd274d6e13256109c",
+              "source": "assets/art/school-routes/CGRY26H.png"
+            },
+            "CGRY21I": {
+              "src": "../assets/art/school-routes/CGRY21I.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                352,
+                12,
+                1033,
+                1086
+              ],
+              "sha256": "794457911294ff1ad6166beecc26158840ae493942ddd6997740d953002237b0",
+              "source": "assets/art/school-routes/CGRY21I.png"
+            },
+            "CGRY22H": {
+              "src": "../assets/art/school-routes/CGRY22H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                365,
+                19,
+                1019,
+                1086
+              ],
+              "sha256": "b501db063db768d792820cde0648ebadaf2b1a2dffabe838b26057043f9254d6",
+              "source": "assets/art/school-routes/CGRY22H.png"
+            },
+            "CGRY17H": {
+              "src": "../assets/art/school-routes/CGRY17H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                363,
+                16,
+                1016,
+                1086
+              ],
+              "sha256": "ae568da4048b6e8290d7d6550d7f000a2c3cd3f48884bf234345cfa7cb1978c9",
+              "source": "assets/art/school-routes/CGRY17H.png"
+            },
+            "CGRY18H": {
+              "src": "../assets/art/school-routes/CGRY18H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                360,
+                17,
+                1022,
+                1086
+              ],
+              "sha256": "a6a84ed948ffcdb3008a93ce841ec44020de44258b4c6acdbd916a3c57d7bc21",
+              "source": "assets/art/school-routes/CGRY18H.png"
+            },
+            "CGRY22I": {
+              "src": "../assets/art/school-routes/CGRY22I.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                354,
+                13,
+                1034,
+                1086
+              ],
+              "sha256": "ba044857dd571feae500ba9d3b48a366267aa651d23456607fbc559f13a29b68",
+              "source": "assets/art/school-routes/CGRY22I.png"
+            },
+            "CGRY11H": {
+              "src": "../assets/art/school-routes/CGRY11H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                367,
+                19,
+                1012,
+                1086
+              ],
+              "sha256": "82da1a88ddcea2b6e21f6809df37d3201b57eb5395f571f686c26a932d420f29",
+              "source": "assets/art/school-routes/CGRY11H.png"
             }
           }
         }
@@ -21606,6 +22221,82 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGMS21E",
           "label": ""
+        },
+        {
+          "id": "CGMS12",
+          "label": ""
+        },
+        {
+          "id": "CGMS31",
+          "label": ""
+        },
+        {
+          "id": "CGMS31H",
+          "label": ""
+        },
+        {
+          "id": "CGMS33",
+          "label": ""
+        },
+        {
+          "id": "CGMS33H",
+          "label": ""
+        },
+        {
+          "id": "CGMS34",
+          "label": ""
+        },
+        {
+          "id": "CGMS34H",
+          "label": ""
+        },
+        {
+          "id": "CGMS35",
+          "label": ""
+        },
+        {
+          "id": "CGMS36",
+          "label": ""
+        },
+        {
+          "id": "CGMS37",
+          "label": ""
+        },
+        {
+          "id": "CGMS38",
+          "label": ""
+        },
+        {
+          "id": "CGMS38H",
+          "label": ""
+        },
+        {
+          "id": "CGMS39",
+          "label": ""
+        },
+        {
+          "id": "CGMS39H",
+          "label": ""
+        },
+        {
+          "id": "CGMS40",
+          "label": ""
+        },
+        {
+          "id": "CGMS40H",
+          "label": ""
+        },
+        {
+          "id": "CGMS41",
+          "label": ""
+        },
+        {
+          "id": "CGMS42",
+          "label": ""
+        },
+        {
+          "id": "CGMS42H",
+          "label": ""
         }
       ],
       "versions": [
@@ -22172,6 +22863,253 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "ad1da3e996fa5e324c3e544208cb051af32d54041b796c14f90b41285376c3cb",
               "source": "reference/original/images/cgms21e/cgms21e.png"
+            },
+            "CGMS31H": {
+              "src": "../reference/original/images/cgms31h/cgms31h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                190,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "8152733fe945b970db412ab39c70bff25e5b826970545bf04cd8a61bb0496efd",
+              "source": "reference/original/images/cgms31h/cgms31h.png"
+            },
+            "CGMS42": {
+              "src": "../reference/original/images/cgms42/cgms42.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "edf7dc41a9244b752e364456c1e25652501fbfd5746c1df3eb3573b9c2234f88",
+              "source": "reference/original/images/cgms42/cgms42.png"
+            },
+            "CGMS37": {
+              "src": "../reference/original/images/cgms37/cgms37.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "2d5f5aeb8a42b329698ac52c6e573275c52a0d8604ed30d2554f054631d4b634",
+              "source": "reference/original/images/cgms37/cgms37.png"
+            },
+            "CGMS41": {
+              "src": "../reference/original/images/cgms41/cgms41.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "b85fca7521fd670538b7edaf921c4136958fa4c3b0880cba2d79664ae1578411",
+              "source": "reference/original/images/cgms41/cgms41.png"
+            },
+            "CGMS40H": {
+              "src": "../reference/original/images/cgms40h/cgms40h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                190,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "543719c15d7bd649dbae7d39c1aab2e108e0eae9839955f0b8adc9c18fa2cc4f",
+              "source": "reference/original/images/cgms40h/cgms40h.png"
+            },
+            "CGMS36": {
+              "src": "../reference/original/images/cgms36/cgms36.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "72231c966d8ec2caead18b36f8ce276ce403e69cde72546a45a16f5b2731c0cc",
+              "source": "reference/original/images/cgms36/cgms36.png"
+            },
+            "CGMS34H": {
+              "src": "../reference/original/images/cgms34h/cgms34h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                190,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "e2291a4f898843065f2d3bff93df13afbee1b15e0fbd8e13e5e4b7cf7b659316",
+              "source": "reference/original/images/cgms34h/cgms34h.png"
+            },
+            "CGMS39H": {
+              "src": "../reference/original/images/cgms39h/cgms39h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                190,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "c454b1726452cd90d4dbaf28c47a2d855a4876207c6d84287b1d3ab5b5d56dbf",
+              "source": "reference/original/images/cgms39h/cgms39h.png"
+            },
+            "CGMS42H": {
+              "src": "../reference/original/images/cgms42h/cgms42h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                190,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "b2faa759d083916be7d07e1b681e9d8f6626ca74c6735ae2f8a78ed5682cfbb1",
+              "source": "reference/original/images/cgms42h/cgms42h.png"
+            },
+            "CGMS38": {
+              "src": "../reference/original/images/cgms38/cgms38.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "7a239e752a4d452673ca038dece7eac3d817c4c97d8ead3559c00989f4ac74ec",
+              "source": "reference/original/images/cgms38/cgms38.png"
+            },
+            "CGMS40": {
+              "src": "../reference/original/images/cgms40/cgms40.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "b8916dff2f951fccda4aad07f4dd30ef7b118b50a1ab42ff4d008eb1a70d1c4a",
+              "source": "reference/original/images/cgms40/cgms40.png"
+            },
+            "CGMS35": {
+              "src": "../reference/original/images/cgms35/cgms35.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "a261a909bfb8f3493986e5b1204aaed592eebdc42bd1a954e8ec471c3036fa0b",
+              "source": "reference/original/images/cgms35/cgms35.png"
+            },
+            "CGMS39": {
+              "src": "../reference/original/images/cgms39/cgms39.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "9af47d4a6bc625fe676bb896b1919b076607bb92f15acf240b08e6053a961adc",
+              "source": "reference/original/images/cgms39/cgms39.png"
+            },
+            "CGMS31": {
+              "src": "../reference/original/images/cgms31/cgms31.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "82dbd676c198afdab6bb14f6c3337f2c46ee72f9cb1a9489c71e30cb4f726272",
+              "source": "reference/original/images/cgms31/cgms31.png"
+            },
+            "CGMS12": {
+              "src": "../reference/original/images/cgms12/cgms12.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                250,
+                36,
+                1070,
+                960
+              ],
+              "sha256": "bed97b048d8e5a528b2526309d70b915d0a5c3c4174297eebf2e731748b20c25",
+              "source": "reference/original/images/cgms12/cgms12.png"
+            },
+            "CGMS38H": {
+              "src": "../reference/original/images/cgms38h/cgms38h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                190,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "77aa8bb7f740f35610f9b944b7f4ff306f3c5672b1f221f3a527369dd436628d",
+              "source": "reference/original/images/cgms38h/cgms38h.png"
+            },
+            "CGMS33": {
+              "src": "../reference/original/images/cgms33/cgms33.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "5f28324b99168a8b8cc19c73d94a3a0cb783d2934b7965d02ce0e31be93024a7",
+              "source": "reference/original/images/cgms33/cgms33.png"
+            },
+            "CGMS33H": {
+              "src": "../reference/original/images/cgms33h/cgms33h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                190,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "2e5ba5cf31bc33ae148b4cb313c66e8c3b34a8aa31f666349eb6bd8cbdcdbdcd",
+              "source": "reference/original/images/cgms33h/cgms33h.png"
+            },
+            "CGMS34": {
+              "src": "../reference/original/images/cgms34/cgms34.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "45c692bb7e916cd949dd0b18ca496888a8522c7595852826c489972d3f56e96c",
+              "source": "reference/original/images/cgms34/cgms34.png"
             }
           }
         },
@@ -22738,6 +23676,253 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "11c81514e24d0bec08c5e2e4359a8a921a96ff2b21c7641a67396945038ed5cd",
               "source": "assets/art/april19-21/CGMS21E.png"
+            },
+            "CGMS31H": {
+              "src": "../assets/art/school-routes/CGMS31H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                183,
+                88,
+                1193,
+                1086
+              ],
+              "sha256": "3263763e17bdd3049b71126041110a35cf0e332735e3f66a95b6c4d5da34b338",
+              "source": "assets/art/school-routes/CGMS31H.png"
+            },
+            "CGMS42": {
+              "src": "../assets/art/school-routes/CGMS42.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                352,
+                88,
+                1190,
+                1086
+              ],
+              "sha256": "e05ce62feb423fb892111677f909afdf765515f215e2df559f4af4d1b0ac94ee",
+              "source": "assets/art/school-routes/CGMS42.png"
+            },
+            "CGMS37": {
+              "src": "../assets/art/school-routes/CGMS37.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                353,
+                90,
+                1193,
+                1086
+              ],
+              "sha256": "4d77bd80363ebc600c255173887ae5d4913a17a3c8bec1e9f5a3eea735e3cac4",
+              "source": "assets/art/school-routes/CGMS37.png"
+            },
+            "CGMS41": {
+              "src": "../assets/art/school-routes/CGMS41.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                351,
+                90,
+                1190,
+                1086
+              ],
+              "sha256": "a3d10d4c8df0fe1e8712a780bef4c5461dc4670febca4cb25169d7b2d6b1fd6c",
+              "source": "assets/art/school-routes/CGMS41.png"
+            },
+            "CGMS40H": {
+              "src": "../assets/art/school-routes/CGMS40H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                183,
+                88,
+                1193,
+                1086
+              ],
+              "sha256": "a7d5510401e028b31181285080f675a1a865ed2c25a2440e2062c3dc53948fc3",
+              "source": "assets/art/school-routes/CGMS40H.png"
+            },
+            "CGMS36": {
+              "src": "../assets/art/school-routes/CGMS36.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                352,
+                87,
+                1191,
+                1086
+              ],
+              "sha256": "df5a43f36bc7c455f36a757005b4abf96836b24ecdf8a926975e1f1176785242",
+              "source": "assets/art/school-routes/CGMS36.png"
+            },
+            "CGMS34H": {
+              "src": "../assets/art/school-routes/CGMS34H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                186,
+                91,
+                1191,
+                1086
+              ],
+              "sha256": "42d86237b22088a4e747820111f49550200bd4c90493803577e7e0bf379c4fe2",
+              "source": "assets/art/school-routes/CGMS34H.png"
+            },
+            "CGMS39H": {
+              "src": "../assets/art/school-routes/CGMS39H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                187,
+                89,
+                1191,
+                1086
+              ],
+              "sha256": "697c9eeb027db9d73b55353e37fba3e82d49c7fca567249ba3b87a4c6867969e",
+              "source": "assets/art/school-routes/CGMS39H.png"
+            },
+            "CGMS42H": {
+              "src": "../assets/art/school-routes/CGMS42H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                187,
+                87,
+                1191,
+                1086
+              ],
+              "sha256": "caa93d5cdaae23616872703e0e1706680db3336e8a75f455115f4471dcb4d4b1",
+              "source": "assets/art/school-routes/CGMS42H.png"
+            },
+            "CGMS38": {
+              "src": "../assets/art/school-routes/CGMS38.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                351,
+                88,
+                1192,
+                1086
+              ],
+              "sha256": "8ab21df60ad7e8cf146d78c01b9f5e8d4f837b6ff74b617dc18437830e2f604a",
+              "source": "assets/art/school-routes/CGMS38.png"
+            },
+            "CGMS40": {
+              "src": "../assets/art/school-routes/CGMS40.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                356,
+                89,
+                1193,
+                1086
+              ],
+              "sha256": "0ffec912b4108f373f5f71a369b63f0dd35ee3673f800e8541e04bf8c7dc5496",
+              "source": "assets/art/school-routes/CGMS40.png"
+            },
+            "CGMS35": {
+              "src": "../assets/art/school-routes/CGMS35.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                352,
+                91,
+                1193,
+                1086
+              ],
+              "sha256": "ba19e32f896cffe9d193dd67cf6ad7d4e4a8c5e6980013a126bdf883a9613367",
+              "source": "assets/art/school-routes/CGMS35.png"
+            },
+            "CGMS39": {
+              "src": "../assets/art/school-routes/CGMS39.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                351,
+                90,
+                1189,
+                1086
+              ],
+              "sha256": "0cf68f4e595d35a835f40d1fbd203f91fb552f8e53eaefcc1fe9ac306dd91a89",
+              "source": "assets/art/school-routes/CGMS39.png"
+            },
+            "CGMS31": {
+              "src": "../assets/art/school-routes/CGMS31.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                352,
+                89,
+                1195,
+                1086
+              ],
+              "sha256": "7af9cb5fd9f45723722cbb005221f062d4b792338754b65989477067ac1e89d4",
+              "source": "assets/art/school-routes/CGMS31.png"
+            },
+            "CGMS12": {
+              "src": "../assets/art/school-routes/CGMS12.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                281,
+                30,
+                1211,
+                1086
+              ],
+              "sha256": "edc3ce2f72c228daaeead486e9ad23fc5610c41b5d88e9b892969bf9fe3c4ad2",
+              "source": "assets/art/school-routes/CGMS12.png"
+            },
+            "CGMS38H": {
+              "src": "../assets/art/school-routes/CGMS38H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                183,
+                88,
+                1191,
+                1086
+              ],
+              "sha256": "9fc55712d51dc266a48cfc17e80dd77752cda68faf989e3419ef096cdc6cfa87",
+              "source": "assets/art/school-routes/CGMS38H.png"
+            },
+            "CGMS33": {
+              "src": "../assets/art/school-routes/CGMS33.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                350,
+                88,
+                1188,
+                1086
+              ],
+              "sha256": "32e33c174e5fc2975c562ccc26bbdff30e76a814eb4bd2842bd677520d2e6b28",
+              "source": "assets/art/school-routes/CGMS33.png"
+            },
+            "CGMS33H": {
+              "src": "../assets/art/school-routes/CGMS33H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                174,
+                90,
+                1194,
+                1086
+              ],
+              "sha256": "830887b5dcd44fa8fc556ca7e7e314d8f1bcb59f7fbdb83ebbb6a58fe1f164d1",
+              "source": "assets/art/school-routes/CGMS33H.png"
+            },
+            "CGMS34": {
+              "src": "../assets/art/school-routes/CGMS34.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                354,
+                94,
+                1190,
+                1086
+              ],
+              "sha256": "a532e68566d96d8dc176bdd1245aefc91d9e50c9c916fff002023f2bf2716cfe",
+              "source": "assets/art/school-routes/CGMS34.png"
             }
           }
         }
@@ -28673,6 +29858,58 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGKP21A",
           "label": ""
+        },
+        {
+          "id": "CGKP10B",
+          "label": ""
+        },
+        {
+          "id": "CGKP11B",
+          "label": ""
+        },
+        {
+          "id": "CGKP12B",
+          "label": ""
+        },
+        {
+          "id": "CGKP13B",
+          "label": ""
+        },
+        {
+          "id": "CGKP15",
+          "label": ""
+        },
+        {
+          "id": "CGKP15B",
+          "label": ""
+        },
+        {
+          "id": "CGKP16B",
+          "label": ""
+        },
+        {
+          "id": "CGKP17B",
+          "label": ""
+        },
+        {
+          "id": "CGKP18B",
+          "label": ""
+        },
+        {
+          "id": "CGKP19",
+          "label": ""
+        },
+        {
+          "id": "CGKP19B",
+          "label": ""
+        },
+        {
+          "id": "CGKP20B",
+          "label": ""
+        },
+        {
+          "id": "CGKP21B",
+          "label": ""
         }
       ],
       "versions": [
@@ -28966,6 +30203,175 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "f0e81e97efc44e52ca0082a9c3128bc8cb19d0d3b203b48c03d34360f5031543",
               "source": "reference/original/images/cgkp21a/cgkp21a.png"
+            },
+            "CGKP15": {
+              "src": "../reference/original/images/cgkp15/cgkp15.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                306,
+                31,
+                1010,
+                960
+              ],
+              "sha256": "ef2d67ddeb861a0f9b89fa8d3486a927040ea09296fed093cc18d20c3dcdb081",
+              "source": "reference/original/images/cgkp15/cgkp15.png"
+            },
+            "CGKP16B": {
+              "src": "../reference/original/images/cgkp16b/cgkp16b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "b427fb60d742d7bd1f013be7f82b544f2ecca358ffcfc71fb8f1e8f26b0a3241",
+              "source": "reference/original/images/cgkp16b/cgkp16b.png"
+            },
+            "CGKP12B": {
+              "src": "../reference/original/images/cgkp12b/cgkp12b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "c4b1c6f17f3db101f78c85d9c77c85d228bd6b9ad860cd3c9e1c1fe4604fba25",
+              "source": "reference/original/images/cgkp12b/cgkp12b.png"
+            },
+            "CGKP21B": {
+              "src": "../reference/original/images/cgkp21b/cgkp21b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "51ce4cb1fd66e310b0bfcd813d804a0672864f96638496512a36a0dd341c83d6",
+              "source": "reference/original/images/cgkp21b/cgkp21b.png"
+            },
+            "CGKP13B": {
+              "src": "../reference/original/images/cgkp13b/cgkp13b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "ec9e90f062754a2cdae31e94ea33b9513fb47dadd0cb62d155bc950d82a4e50b",
+              "source": "reference/original/images/cgkp13b/cgkp13b.png"
+            },
+            "CGKP17B": {
+              "src": "../reference/original/images/cgkp17b/cgkp17b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "e8f8491b94b001fb79b3b830b08ee4203935fab3bee96eda670b1f48e505a533",
+              "source": "reference/original/images/cgkp17b/cgkp17b.png"
+            },
+            "CGKP11B": {
+              "src": "../reference/original/images/cgkp11b/cgkp11b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "2c82fe0b629865e13b1e09709935407d399991b6d13934ab31d73077202ccde4",
+              "source": "reference/original/images/cgkp11b/cgkp11b.png"
+            },
+            "CGKP10B": {
+              "src": "../reference/original/images/cgkp10b/cgkp10b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "3acae73c38ef9207f9557e1dea2040d38983d8954ddb2bffc9da54ad1b62f567",
+              "source": "reference/original/images/cgkp10b/cgkp10b.png"
+            },
+            "CGKP15B": {
+              "src": "../reference/original/images/cgkp15b/cgkp15b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "9b467f22d23cceb1681b55aabe5aa6100f351633db89d1a5190fa165643b183c",
+              "source": "reference/original/images/cgkp15b/cgkp15b.png"
+            },
+            "CGKP20B": {
+              "src": "../reference/original/images/cgkp20b/cgkp20b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "41a1f12044897fb3000098f16c1f9920d2d6f218b4cc5a5d97cd14aee927c5d5",
+              "source": "reference/original/images/cgkp20b/cgkp20b.png"
+            },
+            "CGKP19": {
+              "src": "../reference/original/images/cgkp19/cgkp19.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                306,
+                31,
+                1010,
+                960
+              ],
+              "sha256": "f057c7a1957f6f281950d00d819c408f8dd05ec0992fce8996172c304565b550",
+              "source": "reference/original/images/cgkp19/cgkp19.png"
+            },
+            "CGKP19B": {
+              "src": "../reference/original/images/cgkp19b/cgkp19b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "4a3908e8d034f4a50b82bde56dca589315ddaff3246e5a1afe0c4ec7daa1a8a0",
+              "source": "reference/original/images/cgkp19b/cgkp19b.png"
+            },
+            "CGKP18B": {
+              "src": "../reference/original/images/cgkp18b/cgkp18b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "5c99834d642a27740e9227181a2be869a1903a3f769648974d82935961f2165d",
+              "source": "reference/original/images/cgkp18b/cgkp18b.png"
             }
           }
         },
@@ -29259,6 +30665,175 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "1c1693dbbfb0842f0f070553bb0933f9f15ed05a1b67648767402956022c9e40",
               "source": "assets/art/april22/CGKP21A.png"
+            },
+            "CGKP15": {
+              "src": "../assets/art/school-routes/CGKP15.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                340,
+                23,
+                1166,
+                1086
+              ],
+              "sha256": "dab26a441035bb804ee777d43a9799010d48ec8a7d7e3212e5dae6c2f91a926e",
+              "source": "assets/art/school-routes/CGKP15.png"
+            },
+            "CGKP16B": {
+              "src": "../assets/art/school-routes/CGKP16B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                375,
+                23,
+                1132,
+                1086
+              ],
+              "sha256": "1dd7f87ee847902900b8b44f2b53cc11a32f441f83328c08b0aea2b5e4f53147",
+              "source": "assets/art/school-routes/CGKP16B.png"
+            },
+            "CGKP12B": {
+              "src": "../assets/art/school-routes/CGKP12B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                370,
+                18,
+                1135,
+                1086
+              ],
+              "sha256": "49297a098b60c911b86a86d9f03ddf27498b85ba4a0aed1d1ada9efa2db77e64",
+              "source": "assets/art/school-routes/CGKP12B.png"
+            },
+            "CGKP21B": {
+              "src": "../assets/art/school-routes/CGKP21B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                371,
+                21,
+                1131,
+                1086
+              ],
+              "sha256": "b3acccb0ffdec2ad9f3d0c20d8ff541bf188109e4c82a3e6018dfd8d5316813b",
+              "source": "assets/art/school-routes/CGKP21B.png"
+            },
+            "CGKP13B": {
+              "src": "../assets/art/school-routes/CGKP13B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                23,
+                1133,
+                1086
+              ],
+              "sha256": "b23e9ebf522d7b9217d8115a0f523751938e008ac1ea5c8fa8b0376c993a6bcf",
+              "source": "assets/art/school-routes/CGKP13B.png"
+            },
+            "CGKP17B": {
+              "src": "../assets/art/school-routes/CGKP17B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                24,
+                1132,
+                1086
+              ],
+              "sha256": "713743b5aef7790a8618ad6c02f9d2ee6366b0939837a3aa92b5a7fed31a6dcf",
+              "source": "assets/art/school-routes/CGKP17B.png"
+            },
+            "CGKP11B": {
+              "src": "../assets/art/school-routes/CGKP11B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                372,
+                21,
+                1130,
+                1086
+              ],
+              "sha256": "e8f88b1b4ba1dc6ca60e3c0d692cc05efb1d92a828df19235eb2c839042e4fb4",
+              "source": "assets/art/school-routes/CGKP11B.png"
+            },
+            "CGKP10B": {
+              "src": "../assets/art/school-routes/CGKP10B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                25,
+                1129,
+                1086
+              ],
+              "sha256": "67a00574601d92f017ee51c09c3b4fc92a7b5cf33688a02d15586246d66d2042",
+              "source": "assets/art/school-routes/CGKP10B.png"
+            },
+            "CGKP15B": {
+              "src": "../assets/art/school-routes/CGKP15B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                19,
+                1131,
+                1086
+              ],
+              "sha256": "9601e087ae2299412a6ea3ed287e3919b29c9b08e67fdb49e4038629daf62a25",
+              "source": "assets/art/school-routes/CGKP15B.png"
+            },
+            "CGKP20B": {
+              "src": "../assets/art/school-routes/CGKP20B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                373,
+                22,
+                1132,
+                1086
+              ],
+              "sha256": "6fec6f32b37372319289b012ff3820ce1af1d8d110b45b614bf4921e9c6e5093",
+              "source": "assets/art/school-routes/CGKP20B.png"
+            },
+            "CGKP19": {
+              "src": "../assets/art/school-routes/CGKP19.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                338,
+                0,
+                1169,
+                1086
+              ],
+              "sha256": "9d5598e4636ba84cf03a56e3f3180deda0cff08d430100579f8fc79926fe9a7c",
+              "source": "assets/art/school-routes/CGKP19.png"
+            },
+            "CGKP19B": {
+              "src": "../assets/art/school-routes/CGKP19B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                370,
+                22,
+                1132,
+                1086
+              ],
+              "sha256": "c46b8b2015b043b1cadbd2545d06b6d0a20c9cd50583358876e1783838d74eb8",
+              "source": "assets/art/school-routes/CGKP19B.png"
+            },
+            "CGKP18B": {
+              "src": "../assets/art/school-routes/CGKP18B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                375,
+                22,
+                1131,
+                1086
+              ],
+              "sha256": "44150ddc9731c4ad9896aa54500346fa3abd802ffe7db902b311831d447f8091",
+              "source": "assets/art/school-routes/CGKP18B.png"
             }
           }
         }
@@ -32926,6 +34501,9 @@ window.ART_REVIEW_DATA = {
         "BG011",
         "BG012",
         "BG012Y",
+        "BG014",
+        "BG014R",
+        "BG014Y",
         "BG015",
         "BG015Y",
         "BG016",
@@ -32957,11 +34535,15 @@ window.ART_REVIEW_DATA = {
         "BG034",
         "BG034Y",
         "BG035Y",
+        "BG037Y",
         "BG043",
+        "BG043A",
+        "BG043B",
         "BG045",
         "BG046",
         "BG046N",
         "BG057",
+        "BG080",
         "BG084",
         "BG300",
         "CGAK11H",
@@ -32992,6 +34574,11 @@ window.ART_REVIEW_DATA = {
         "CGFU33A",
         "CGFU34",
         "CGFU34A",
+        "CGKO10",
+        "CGKO11",
+        "CGKO12",
+        "CGKO13",
+        "CGKO19",
         "CGKP10",
         "CGKP10A",
         "CGKP11",
@@ -33065,9 +34652,12 @@ window.ART_REVIEW_DATA = {
         "CGKY32",
         "CGKY33",
         "CGKY33B",
+        "CGMS10",
         "CGMS10E",
         "CGMS10EH",
+        "CGMS11",
         "CGMS11EH",
+        "CGMS12",
         "CGMS12EH",
         "CGMS13E",
         "CGMS15E",
@@ -33080,6 +34670,24 @@ window.ART_REVIEW_DATA = {
         "CGMS19E",
         "CGMS19EH",
         "CGMS20E",
+        "CGMS31",
+        "CGMS31H",
+        "CGMS33",
+        "CGMS33H",
+        "CGMS34",
+        "CGMS34H",
+        "CGMS35",
+        "CGMS36",
+        "CGMS37",
+        "CGMS38",
+        "CGMS38H",
+        "CGMS39",
+        "CGMS39H",
+        "CGMS40",
+        "CGMS40H",
+        "CGMS41",
+        "CGMS42",
+        "CGMS42H",
         "CGNG10",
         "CGNG10Z",
         "CGNG12",
@@ -33200,7 +34808,10 @@ window.ART_REVIEW_DATA = {
         "FGKY01A",
         "FGKY01B",
         "FGKY01C",
+        "BG001",
         "BG001Y",
+        "BG003",
+        "BG006N1",
         "BG007",
         "BG007Y",
         "BG009",
@@ -33424,6 +35035,7 @@ window.ART_REVIEW_DATA = {
         "CGNG32",
         "CGNG33",
         "CGNG34",
+        "CGNG34E",
         "CGNG35",
         "CGRY11",
         "CGRY11A",
@@ -34829,9 +36441,14 @@ window.ART_REVIEW_DATA = {
         "FGKY04H",
         "FGKY04I",
         "FGKY04J",
+        "FGKY11A",
+        "FGKY11B",
         "FGSB01A",
         "FGSB01B",
+        "FGSB13A",
+        "FGSB13B",
         "SHGET00",
+        "SHGET01",
         "BG001",
         "BG002Y",
         "BG005",
@@ -34841,7 +36458,9 @@ window.ART_REVIEW_DATA = {
         "BG007Y",
         "BG008",
         "BG009",
+        "BG009Y",
         "BG010",
+        "BG010Y",
         "BG012",
         "BG012Y",
         "BG015",
@@ -34862,15 +36481,28 @@ window.ART_REVIEW_DATA = {
         "BG026",
         "BG027",
         "BG028",
+        "BG031",
+        "BG033",
         "BG033A",
         "BG033Y",
+        "BG034",
         "BG034Y",
+        "BG035",
+        "BG035N",
+        "BG035Y",
         "BG037N",
         "BG042Y",
+        "BG045Y",
         "BG046",
         "BG046N",
+        "BG046Y",
+        "BG053",
+        "BG054",
         "BG057E",
         "BG080",
+        "BG080N",
+        "BG085",
+        "BG300",
         "BG304",
         "BG310",
         "CGAK10E",
@@ -34883,6 +36515,7 @@ window.ART_REVIEW_DATA = {
         "CGAK18E",
         "CGAK19E",
         "CGAK23E",
+        "CGBT14",
         "CGFU12A",
         "CGFU16",
         "CGFU18A",
@@ -34901,6 +36534,40 @@ window.ART_REVIEW_DATA = {
         "CGKO12",
         "CGKO13",
         "CGKO19",
+        "CGKP10",
+        "CGKP10A",
+        "CGKP10B",
+        "CGKP11",
+        "CGKP11A",
+        "CGKP11B",
+        "CGKP12",
+        "CGKP12A",
+        "CGKP12B",
+        "CGKP13",
+        "CGKP13A",
+        "CGKP13B",
+        "CGKP14",
+        "CGKP15",
+        "CGKP15A",
+        "CGKP15B",
+        "CGKP16",
+        "CGKP16A",
+        "CGKP16B",
+        "CGKP17",
+        "CGKP17A",
+        "CGKP17B",
+        "CGKP18",
+        "CGKP18A",
+        "CGKP18B",
+        "CGKP19",
+        "CGKP19A",
+        "CGKP19B",
+        "CGKP20",
+        "CGKP20A",
+        "CGKP20B",
+        "CGKP21",
+        "CGKP21A",
+        "CGKP21B",
         "CGKT10A",
         "CGKT11A",
         "CGKT12A",
@@ -34936,20 +36603,30 @@ window.ART_REVIEW_DATA = {
         "CGKY13B",
         "CGKY14",
         "CGKY15",
+        "CGKY16",
+        "CGKY16A",
         "CGKY16B",
         "CGKY17",
         "CGKY17B",
         "CGKY18",
+        "CGKY18B",
+        "CGKY19",
+        "CGKY19A",
         "CGKY20",
         "CGKY20A",
+        "CGKY20B",
         "CGKY21",
         "CGKY21A",
+        "CGKY22",
         "CGKY22A",
+        "CGKY23",
         "CGKY23A",
         "CGKY24",
         "CGKY25",
         "CGKY26",
+        "CGKY30",
         "CGKY31",
+        "CGKY32",
         "CGME10",
         "CGME10H",
         "CGME11",
@@ -34960,6 +36637,10 @@ window.ART_REVIEW_DATA = {
         "CGME17",
         "CGME19",
         "CGME22",
+        "CGMS10",
+        "CGMS15",
+        "CGMS17",
+        "CGMS18",
         "CGNG10",
         "CGNG10A",
         "CGNG10AZ",
@@ -34996,48 +36677,88 @@ window.ART_REVIEW_DATA = {
         "CGNY12",
         "CGRY11",
         "CGRY11A",
+        "CGRY11D",
+        "CGRY11H",
         "CGRY12",
+        "CGRY12D",
+        "CGRY12H",
         "CGRY14",
         "CGRY14A",
+        "CGRY14D",
         "CGRY15",
         "CGRY15A",
+        "CGRY15D",
+        "CGRY15H",
+        "CGRY17D",
+        "CGRY17H",
         "CGRY18",
+        "CGRY18D",
+        "CGRY18H",
         "CGRY19",
         "CGRY19A",
+        "CGRY19D",
+        "CGRY19H",
         "CGRY20",
         "CGRY20A",
+        "CGRY20D",
+        "CGRY20I",
         "CGRY21",
         "CGRY21A",
+        "CGRY21D",
+        "CGRY21H",
+        "CGRY21I",
         "CGRY22",
         "CGRY22A",
+        "CGRY22D",
+        "CGRY22H",
+        "CGRY22I",
         "CGRY23",
         "CGRY23A",
+        "CGRY23D",
         "CGRY24",
         "CGRY24A",
+        "CGRY24D",
         "CGRY25",
         "CGRY25A",
+        "CGRY25D",
+        "CGRY26",
+        "CGRY26D",
+        "CGRY26H",
         "CGSH10",
+        "CGSH11",
         "CGSH12",
         "CGSH12B",
         "CGSH13",
         "CGSH13B",
+        "CGSH14",
+        "CGSH14B",
         "CGSH15",
         "CGSH15B",
         "CGSH16",
         "CGSH16B",
+        "CGSH17",
         "CGSH18",
         "CGSH18B",
+        "CGSH19",
         "CGSH19B",
         "CGSH20",
         "CGSH20B",
+        "CGSH21",
         "CGSH21B",
+        "CGSH22",
+        "CGSH22B",
         "CGSH23",
+        "CGSH23B",
         "CGSH24",
         "CGSH24B",
         "CGSH25",
         "CGSH25B",
+        "CGSH26",
+        "CGSH26B",
         "CGSH27",
         "CGSH27B",
+        "CGSH28",
+        "CGSH28B",
         "CGSN10",
         "CGSN10E",
         "CGSN10HE",
@@ -35074,6 +36795,16 @@ window.ART_REVIEW_DATA = {
         "CGYK16",
         "CGYK16A",
         "CGYK17A",
+        "CGYS10",
+        "CGYS10H",
+        "CGYS11",
+        "CGYS12",
+        "CGYS12H",
+        "CGYS13H",
+        "CGYS15",
+        "CGYS15H",
+        "CGYS16",
+        "CGYS18H",
         "SCLAP04"
       ]
     },
@@ -35626,13 +37357,17 @@ window.ART_REVIEW_DATA = {
         "FGKY03A",
         "FGKY03C",
         "FGKY05C",
+        "FGSB10",
+        "SHGET01",
         "BG001",
         "BG002",
         "BG002N1",
+        "BG003",
         "BG006",
         "BG006N1",
         "BG007",
         "BG009",
+        "BG010",
         "BG012",
         "BG012Y",
         "BG015",
@@ -35647,6 +37382,7 @@ window.ART_REVIEW_DATA = {
         "BG021H",
         "BG021Y",
         "BG022",
+        "BG023",
         "BG024",
         "BG026",
         "BG030A",
@@ -35655,8 +37391,12 @@ window.ART_REVIEW_DATA = {
         "BG033A",
         "BG033Y",
         "BG034Y",
+        "BG037",
         "BG042",
+        "BG046N",
+        "BG057",
         "BG080",
+        "BG215",
         "BG311",
         "CGAK11E",
         "CGAK12E",
@@ -35675,6 +37415,7 @@ window.ART_REVIEW_DATA = {
         "CGFU31A",
         "CGKO10",
         "CGKO11",
+        "CGKO12",
         "CGKO13",
         "CGKO14",
         "CGKT10A",
@@ -35750,6 +37491,7 @@ window.ART_REVIEW_DATA = {
         "CGNG32",
         "CGNG32A",
         "CGNG33",
+        "CGNG34E",
         "CGNG35A",
         "CGRY10",
         "CGRY11",
@@ -35777,20 +37519,28 @@ window.ART_REVIEW_DATA = {
         "CGSH11",
         "CGSH12",
         "CGSH13",
+        "CGSH13B",
         "CGSH14",
         "CGSH15",
+        "CGSH15B",
         "CGSH16",
+        "CGSH16B",
         "CGSH17",
         "CGSH18",
+        "CGSH18B",
         "CGSH19",
         "CGSH20",
+        "CGSH20B",
         "CGSH21",
         "CGSH23",
         "CGSH24",
+        "CGSH24B",
         "CGSH25",
         "CGSH26",
         "CGSH27",
+        "CGSN10",
         "CGSN10E",
+        "CGSN11",
         "CGSN11E",
         "CGSN11HE",
         "CGSN12HE",
@@ -94515,6 +96265,2664 @@ window.ART_REVIEW_DATA = {
               "sha256": "193ec2d7163dc2a4bf2ef2010e7971b349718540a5038e279f6a80861b0d7eeb",
               "source": "assets/art/may18/FGFU08A.png",
               "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "BG054": {
+      "id": "BG054",
+      "resource": "BG054",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG054": {
+              "src": "../reference/original/images/BG054/BG054.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "d61e7b00666e715b7fa0aa8f3df2076eb2935ac8ee91d7ebe34f41989e37ee99",
+              "source": "reference/original/images/BG054/BG054.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG054": {
+              "src": "../assets/art/school-routes/BG054.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "6dfd71075aa349464280ae131446719a6f7afdf14d00ddf71adf661546c0870e",
+              "source": "assets/art/school-routes/BG054.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "CGRY26D": {
+      "id": "CGRY26D",
+      "resource": "CGRY26D",
+      "label": "藤林椋",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGRY26D": {
+              "src": "../reference/original/images/cgry26d/cgry26d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                375,
+                97,
+                896,
+                960
+              ],
+              "sha256": "c808b2a79131f4a776c8126eb2390087657b24a915293fd9bd25f5eb069f2088",
+              "source": "reference/original/images/cgry26d/cgry26d.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGRY26D": {
+              "src": "../assets/art/school-routes/CGRY26D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                419,
+                105,
+                1011,
+                1086
+              ],
+              "sha256": "33f8e125b067b6d3c558da39e18ae25f18d33704ca625c790b730b00e67fc292",
+              "source": "assets/art/school-routes/CGRY26D.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGMS31H": {
+      "id": "CGMS31H",
+      "resource": "CGMS31H",
+      "label": "相乐美佐枝",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGMS31H": {
+              "src": "../reference/original/images/cgms31h/cgms31h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                190,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "8152733fe945b970db412ab39c70bff25e5b826970545bf04cd8a61bb0496efd",
+              "source": "reference/original/images/cgms31h/cgms31h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGMS31H": {
+              "src": "../assets/art/school-routes/CGMS31H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                183,
+                88,
+                1193,
+                1086
+              ],
+              "sha256": "3263763e17bdd3049b71126041110a35cf0e332735e3f66a95b6c4d5da34b338",
+              "source": "assets/art/school-routes/CGMS31H.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGMS42": {
+      "id": "CGMS42",
+      "resource": "CGMS42",
+      "label": "相乐美佐枝",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGMS42": {
+              "src": "../reference/original/images/cgms42/cgms42.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "edf7dc41a9244b752e364456c1e25652501fbfd5746c1df3eb3573b9c2234f88",
+              "source": "reference/original/images/cgms42/cgms42.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGMS42": {
+              "src": "../assets/art/school-routes/CGMS42.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                352,
+                88,
+                1190,
+                1086
+              ],
+              "sha256": "e05ce62feb423fb892111677f909afdf765515f215e2df559f4af4d1b0ac94ee",
+              "source": "assets/art/school-routes/CGMS42.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGMS37": {
+      "id": "CGMS37",
+      "resource": "CGMS37",
+      "label": "相乐美佐枝",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGMS37": {
+              "src": "../reference/original/images/cgms37/cgms37.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "2d5f5aeb8a42b329698ac52c6e573275c52a0d8604ed30d2554f054631d4b634",
+              "source": "reference/original/images/cgms37/cgms37.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGMS37": {
+              "src": "../assets/art/school-routes/CGMS37.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                353,
+                90,
+                1193,
+                1086
+              ],
+              "sha256": "4d77bd80363ebc600c255173887ae5d4913a17a3c8bec1e9f5a3eea735e3cac4",
+              "source": "assets/art/school-routes/CGMS37.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGRY19H": {
+      "id": "CGRY19H",
+      "resource": "CGRY19H",
+      "label": "藤林椋",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGRY19H": {
+              "src": "../reference/original/images/cgry19h/cgry19h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "a8e21927aef5dd8ab217aca9adcd4bdce014a67688fd9ae36641a485b8ea6b73",
+              "source": "reference/original/images/cgry19h/cgry19h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGRY19H": {
+              "src": "../assets/art/school-routes/CGRY19H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                365,
+                13,
+                1016,
+                1086
+              ],
+              "sha256": "291ace87a3b3f5f932dea7ec139e75821409cf3fbf6e6d3bfe68d31f1322bfe7",
+              "source": "assets/art/school-routes/CGRY19H.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKP13B": {
+      "id": "CGKP13B",
+      "resource": "CGKP13B",
+      "label": "柊胜平",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKP13B": {
+              "src": "../reference/original/images/cgkp13b/cgkp13b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "ec9e90f062754a2cdae31e94ea33b9513fb47dadd0cb62d155bc950d82a4e50b",
+              "source": "reference/original/images/cgkp13b/cgkp13b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKP13B": {
+              "src": "../assets/art/school-routes/CGKP13B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                23,
+                1133,
+                1086
+              ],
+              "sha256": "b23e9ebf522d7b9217d8115a0f523751938e008ac1ea5c8fa8b0376c993a6bcf",
+              "source": "assets/art/school-routes/CGKP13B.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGKY11A": {
+      "id": "FGKY11A",
+      "resource": "FGKY11A",
+      "label": "椋与朋也 · 白天的依靠",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGKY11A": {
+              "src": "../reference/original/images/FGKY11A/FGKY11A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "c432be753447675407649b9d731b67cd86b62847b922eb0bbf052e7246680891",
+              "source": "reference/original/images/FGKY11A/FGKY11A.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGKY11A": {
+              "src": "../assets/art/school-routes/FGKY11A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "f2ea34ef53dfd9317bd42ce2b563e5a70b3d32251c423e4f5d7e63a4740e7dcb",
+              "source": "assets/art/school-routes/FGKY11A.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "CGMS41": {
+      "id": "CGMS41",
+      "resource": "CGMS41",
+      "label": "相乐美佐枝",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGMS41": {
+              "src": "../reference/original/images/cgms41/cgms41.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "b85fca7521fd670538b7edaf921c4136958fa4c3b0880cba2d79664ae1578411",
+              "source": "reference/original/images/cgms41/cgms41.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGMS41": {
+              "src": "../assets/art/school-routes/CGMS41.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                351,
+                90,
+                1190,
+                1086
+              ],
+              "sha256": "a3d10d4c8df0fe1e8712a780bef4c5461dc4670febca4cb25169d7b2d6b1fd6c",
+              "source": "assets/art/school-routes/CGMS41.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGMS40H": {
+      "id": "CGMS40H",
+      "resource": "CGMS40H",
+      "label": "相乐美佐枝",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGMS40H": {
+              "src": "../reference/original/images/cgms40h/cgms40h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                190,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "543719c15d7bd649dbae7d39c1aab2e108e0eae9839955f0b8adc9c18fa2cc4f",
+              "source": "reference/original/images/cgms40h/cgms40h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGMS40H": {
+              "src": "../assets/art/school-routes/CGMS40H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                183,
+                88,
+                1193,
+                1086
+              ],
+              "sha256": "a7d5510401e028b31181285080f675a1a865ed2c25a2440e2062c3dc53948fc3",
+              "source": "assets/art/school-routes/CGMS40H.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGMS36": {
+      "id": "CGMS36",
+      "resource": "CGMS36",
+      "label": "相乐美佐枝",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGMS36": {
+              "src": "../reference/original/images/cgms36/cgms36.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "72231c966d8ec2caead18b36f8ce276ce403e69cde72546a45a16f5b2731c0cc",
+              "source": "reference/original/images/cgms36/cgms36.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGMS36": {
+              "src": "../assets/art/school-routes/CGMS36.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                352,
+                87,
+                1191,
+                1086
+              ],
+              "sha256": "df5a43f36bc7c455f36a757005b4abf96836b24ecdf8a926975e1f1176785242",
+              "source": "assets/art/school-routes/CGMS36.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGRY18H": {
+      "id": "CGRY18H",
+      "resource": "CGRY18H",
+      "label": "藤林椋",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGRY18H": {
+              "src": "../reference/original/images/cgry18h/cgry18h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "b865484b2a9d33b35ab20b2c9983b1fee0e007fba40df2ff30b04602473f3375",
+              "source": "reference/original/images/cgry18h/cgry18h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGRY18H": {
+              "src": "../assets/art/school-routes/CGRY18H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                360,
+                17,
+                1022,
+                1086
+              ],
+              "sha256": "a6a84ed948ffcdb3008a93ce841ec44020de44258b4c6acdbd916a3c57d7bc21",
+              "source": "assets/art/school-routes/CGRY18H.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKP19B": {
+      "id": "CGKP19B",
+      "resource": "CGKP19B",
+      "label": "柊胜平",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKP19B": {
+              "src": "../reference/original/images/cgkp19b/cgkp19b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "4a3908e8d034f4a50b82bde56dca589315ddaff3246e5a1afe0c4ec7daa1a8a0",
+              "source": "reference/original/images/cgkp19b/cgkp19b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKP19B": {
+              "src": "../assets/art/school-routes/CGKP19B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                370,
+                22,
+                1132,
+                1086
+              ],
+              "sha256": "c46b8b2015b043b1cadbd2545d06b6d0a20c9cd50583358876e1783838d74eb8",
+              "source": "assets/art/school-routes/CGKP19B.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG053": {
+      "id": "BG053",
+      "resource": "BG053",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG053": {
+              "src": "../reference/original/images/BG053/BG053.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "7dac6829111fe732d341290a13d5d1412ca47a06eccf95a4e79f7ff2f71b8f33",
+              "source": "reference/original/images/BG053/BG053.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG053": {
+              "src": "../assets/art/school-routes/BG053.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "c2dc6120f8b0247ec316bd2dc97f4242e9afdbe652296178c29817de69a06e46",
+              "source": "assets/art/school-routes/BG053.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "CGRY26H": {
+      "id": "CGRY26H",
+      "resource": "CGRY26H",
+      "label": "藤林椋",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGRY26H": {
+              "src": "../reference/original/images/cgry26h/cgry26h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "58c053c70f850aaf0f7b2c8c9fa1a328d1a74d078454f41c864c81b61f46f66a",
+              "source": "reference/original/images/cgry26h/cgry26h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGRY26H": {
+              "src": "../assets/art/school-routes/CGRY26H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                365,
+                15,
+                1017,
+                1086
+              ],
+              "sha256": "8a581c81bf89d305c3230cc142dabf26e96cb3a02b87f37cd274d6e13256109c",
+              "source": "assets/art/school-routes/CGRY26H.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGMS34H": {
+      "id": "CGMS34H",
+      "resource": "CGMS34H",
+      "label": "相乐美佐枝",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGMS34H": {
+              "src": "../reference/original/images/cgms34h/cgms34h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                190,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "e2291a4f898843065f2d3bff93df13afbee1b15e0fbd8e13e5e4b7cf7b659316",
+              "source": "reference/original/images/cgms34h/cgms34h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGMS34H": {
+              "src": "../assets/art/school-routes/CGMS34H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                186,
+                91,
+                1191,
+                1086
+              ],
+              "sha256": "42d86237b22088a4e747820111f49550200bd4c90493803577e7e0bf379c4fe2",
+              "source": "assets/art/school-routes/CGMS34H.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGMS39H": {
+      "id": "CGMS39H",
+      "resource": "CGMS39H",
+      "label": "相乐美佐枝",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGMS39H": {
+              "src": "../reference/original/images/cgms39h/cgms39h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                190,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "c454b1726452cd90d4dbaf28c47a2d855a4876207c6d84287b1d3ab5b5d56dbf",
+              "source": "reference/original/images/cgms39h/cgms39h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGMS39H": {
+              "src": "../assets/art/school-routes/CGMS39H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                187,
+                89,
+                1191,
+                1086
+              ],
+              "sha256": "697c9eeb027db9d73b55353e37fba3e82d49c7fca567249ba3b87a4c6867969e",
+              "source": "assets/art/school-routes/CGMS39H.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGMS42H": {
+      "id": "CGMS42H",
+      "resource": "CGMS42H",
+      "label": "相乐美佐枝",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGMS42H": {
+              "src": "../reference/original/images/cgms42h/cgms42h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                190,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "b2faa759d083916be7d07e1b681e9d8f6626ca74c6735ae2f8a78ed5682cfbb1",
+              "source": "reference/original/images/cgms42h/cgms42h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGMS42H": {
+              "src": "../assets/art/school-routes/CGMS42H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                187,
+                87,
+                1191,
+                1086
+              ],
+              "sha256": "caa93d5cdaae23616872703e0e1706680db3336e8a75f455115f4471dcb4d4b1",
+              "source": "assets/art/school-routes/CGMS42H.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGMS38": {
+      "id": "CGMS38",
+      "resource": "CGMS38",
+      "label": "相乐美佐枝",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGMS38": {
+              "src": "../reference/original/images/cgms38/cgms38.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "7a239e752a4d452673ca038dece7eac3d817c4c97d8ead3559c00989f4ac74ec",
+              "source": "reference/original/images/cgms38/cgms38.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGMS38": {
+              "src": "../assets/art/school-routes/CGMS38.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                351,
+                88,
+                1192,
+                1086
+              ],
+              "sha256": "8ab21df60ad7e8cf146d78c01b9f5e8d4f837b6ff74b617dc18437830e2f604a",
+              "source": "assets/art/school-routes/CGMS38.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGRY21I": {
+      "id": "CGRY21I",
+      "resource": "CGRY21I",
+      "label": "藤林椋",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGRY21I": {
+              "src": "../reference/original/images/cgry21i/cgry21i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "c5f83735d60dc8f0945e8f21d13e458705a5243f9dd363f5403716ff55abc11b",
+              "source": "reference/original/images/cgry21i/cgry21i.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGRY21I": {
+              "src": "../assets/art/school-routes/CGRY21I.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                352,
+                12,
+                1033,
+                1086
+              ],
+              "sha256": "794457911294ff1ad6166beecc26158840ae493942ddd6997740d953002237b0",
+              "source": "assets/art/school-routes/CGRY21I.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKP17B": {
+      "id": "CGKP17B",
+      "resource": "CGKP17B",
+      "label": "柊胜平",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKP17B": {
+              "src": "../reference/original/images/cgkp17b/cgkp17b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "e8f8491b94b001fb79b3b830b08ee4203935fab3bee96eda670b1f48e505a533",
+              "source": "reference/original/images/cgkp17b/cgkp17b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKP17B": {
+              "src": "../assets/art/school-routes/CGKP17B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                24,
+                1132,
+                1086
+              ],
+              "sha256": "713743b5aef7790a8618ad6c02f9d2ee6366b0939837a3aa92b5a7fed31a6dcf",
+              "source": "assets/art/school-routes/CGKP17B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGMS40": {
+      "id": "CGMS40",
+      "resource": "CGMS40",
+      "label": "相乐美佐枝",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGMS40": {
+              "src": "../reference/original/images/cgms40/cgms40.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "b8916dff2f951fccda4aad07f4dd30ef7b118b50a1ab42ff4d008eb1a70d1c4a",
+              "source": "reference/original/images/cgms40/cgms40.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGMS40": {
+              "src": "../assets/art/school-routes/CGMS40.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                356,
+                89,
+                1193,
+                1086
+              ],
+              "sha256": "0ffec912b4108f373f5f71a369b63f0dd35ee3673f800e8541e04bf8c7dc5496",
+              "source": "assets/art/school-routes/CGMS40.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGRY22I": {
+      "id": "CGRY22I",
+      "resource": "CGRY22I",
+      "label": "藤林椋",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGRY22I": {
+              "src": "../reference/original/images/cgry22i/cgry22i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "c1c9289625132c59fd87d3e9db66978420ca32db8530f986b778a478135b749b",
+              "source": "reference/original/images/cgry22i/cgry22i.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGRY22I": {
+              "src": "../assets/art/school-routes/CGRY22I.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                354,
+                13,
+                1034,
+                1086
+              ],
+              "sha256": "ba044857dd571feae500ba9d3b48a366267aa651d23456607fbc559f13a29b68",
+              "source": "assets/art/school-routes/CGRY22I.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGMS35": {
+      "id": "CGMS35",
+      "resource": "CGMS35",
+      "label": "相乐美佐枝",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGMS35": {
+              "src": "../reference/original/images/cgms35/cgms35.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "a261a909bfb8f3493986e5b1204aaed592eebdc42bd1a954e8ec471c3036fa0b",
+              "source": "reference/original/images/cgms35/cgms35.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGMS35": {
+              "src": "../assets/art/school-routes/CGMS35.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                352,
+                91,
+                1193,
+                1086
+              ],
+              "sha256": "ba19e32f896cffe9d193dd67cf6ad7d4e4a8c5e6980013a126bdf883a9613367",
+              "source": "assets/art/school-routes/CGMS35.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKP18B": {
+      "id": "CGKP18B",
+      "resource": "CGKP18B",
+      "label": "柊胜平",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKP18B": {
+              "src": "../reference/original/images/cgkp18b/cgkp18b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "5c99834d642a27740e9227181a2be869a1903a3f769648974d82935961f2165d",
+              "source": "reference/original/images/cgkp18b/cgkp18b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKP18B": {
+              "src": "../assets/art/school-routes/CGKP18B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                375,
+                22,
+                1131,
+                1086
+              ],
+              "sha256": "44150ddc9731c4ad9896aa54500346fa3abd802ffe7db902b311831d447f8091",
+              "source": "assets/art/school-routes/CGKP18B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGMS39": {
+      "id": "CGMS39",
+      "resource": "CGMS39",
+      "label": "相乐美佐枝",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGMS39": {
+              "src": "../reference/original/images/cgms39/cgms39.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "9af47d4a6bc625fe676bb896b1919b076607bb92f15acf240b08e6053a961adc",
+              "source": "reference/original/images/cgms39/cgms39.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGMS39": {
+              "src": "../assets/art/school-routes/CGMS39.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                351,
+                90,
+                1189,
+                1086
+              ],
+              "sha256": "0cf68f4e595d35a835f40d1fbd203f91fb552f8e53eaefcc1fe9ac306dd91a89",
+              "source": "assets/art/school-routes/CGMS39.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGRY11H": {
+      "id": "CGRY11H",
+      "resource": "CGRY11H",
+      "label": "藤林椋",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGRY11H": {
+              "src": "../reference/original/images/cgry11h/cgry11h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "b47227688db78c95ca0ad2cf1595b98d4e44f04623a0f21fcd6c6a9f3b993d47",
+              "source": "reference/original/images/cgry11h/cgry11h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGRY11H": {
+              "src": "../assets/art/school-routes/CGRY11H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                367,
+                19,
+                1012,
+                1086
+              ],
+              "sha256": "82da1a88ddcea2b6e21f6809df37d3201b57eb5395f571f686c26a932d420f29",
+              "source": "assets/art/school-routes/CGRY11H.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGMS31": {
+      "id": "CGMS31",
+      "resource": "CGMS31",
+      "label": "相乐美佐枝",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGMS31": {
+              "src": "../reference/original/images/cgms31/cgms31.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "82dbd676c198afdab6bb14f6c3337f2c46ee72f9cb1a9489c71e30cb4f726272",
+              "source": "reference/original/images/cgms31/cgms31.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGMS31": {
+              "src": "../assets/art/school-routes/CGMS31.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                352,
+                89,
+                1195,
+                1086
+              ],
+              "sha256": "7af9cb5fd9f45723722cbb005221f062d4b792338754b65989477067ac1e89d4",
+              "source": "assets/art/school-routes/CGMS31.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKP15": {
+      "id": "CGKP15",
+      "resource": "CGKP15",
+      "label": "柊胜平",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKP15": {
+              "src": "../reference/original/images/cgkp15/cgkp15.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                306,
+                31,
+                1010,
+                960
+              ],
+              "sha256": "ef2d67ddeb861a0f9b89fa8d3486a927040ea09296fed093cc18d20c3dcdb081",
+              "source": "reference/original/images/cgkp15/cgkp15.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKP15": {
+              "src": "../assets/art/school-routes/CGKP15.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                340,
+                23,
+                1166,
+                1086
+              ],
+              "sha256": "dab26a441035bb804ee777d43a9799010d48ec8a7d7e3212e5dae6c2f91a926e",
+              "source": "assets/art/school-routes/CGKP15.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGSB10": {
+      "id": "FGSB10",
+      "resource": "FGSB10",
+      "label": "幸村 · 留在记忆中的学生",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGSB10": {
+              "src": "../reference/original/images/FGSB10/FGSB10.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "b95262e6f83f52ba6dbefa218d35db1006da14c00d9393429859ffab3b52b13a",
+              "source": "reference/original/images/FGSB10/FGSB10.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGSB10": {
+              "src": "../assets/art/school-routes/FGSB10.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "83bfd21ed189136b2c31f41c07a7909bfee9ca5ed7adca05771124816cfbcd36",
+              "source": "assets/art/school-routes/FGSB10.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "BG043B": {
+      "id": "BG043B",
+      "resource": "BG043B",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG043B": {
+              "src": "../reference/original/images/BG043B/BG043B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "ce398d174205ebde5d56655964326ecd0c676c12223f20ff0b064476b11adce7",
+              "source": "reference/original/images/BG043B/BG043B.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG043B": {
+              "src": "../assets/art/school-routes/BG043B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "debc80bceec7e12a4f2f4938d2cedafe963b39a5a91a1f1b81d4b78482dbe9bc",
+              "source": "assets/art/school-routes/BG043B.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "FGSB13B": {
+      "id": "FGSB13B",
+      "resource": "FGSB13B",
+      "label": "胜平 · 光中的约定",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGSB13B": {
+              "src": "../reference/original/images/FGSB13B/FGSB13B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "f702b03d24410fdaccb8f100cc4bd4ec5db2b7be8a3f4a30a0f147baf5ca73e7",
+              "source": "reference/original/images/FGSB13B/FGSB13B.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGSB13B": {
+              "src": "../assets/art/school-routes/FGSB13B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "988dc4a2f93f62fdcbae33734c86859be5198901e6bf0fd49b90c70701ab8748",
+              "source": "assets/art/school-routes/FGSB13B.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "CGKP12B": {
+      "id": "CGKP12B",
+      "resource": "CGKP12B",
+      "label": "柊胜平",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKP12B": {
+              "src": "../reference/original/images/cgkp12b/cgkp12b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "c4b1c6f17f3db101f78c85d9c77c85d228bd6b9ad860cd3c9e1c1fe4604fba25",
+              "source": "reference/original/images/cgkp12b/cgkp12b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKP12B": {
+              "src": "../assets/art/school-routes/CGKP12B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                370,
+                18,
+                1135,
+                1086
+              ],
+              "sha256": "49297a098b60c911b86a86d9f03ddf27498b85ba4a0aed1d1ada9efa2db77e64",
+              "source": "assets/art/school-routes/CGKP12B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY20B": {
+      "id": "CGKY20B",
+      "resource": "CGKY20B",
+      "label": "藤林杏",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY20B": {
+              "src": "../reference/original/images/cgky20b/cgky20b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "078aed487fb5ec3ff5fca14822b047b0f0a0ac5025d42dbba165e2fcb368bad8",
+              "source": "reference/original/images/cgky20b/cgky20b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY20B": {
+              "src": "../assets/art/school-routes/CGKY20B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                269,
+                70,
+                1258,
+                1086
+              ],
+              "sha256": "441e7ed18376441985745ef54ecebbc3deb8a25569801e5e14d3390d708e6830",
+              "source": "assets/art/school-routes/CGKY20B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGRY12H": {
+      "id": "CGRY12H",
+      "resource": "CGRY12H",
+      "label": "藤林椋",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGRY12H": {
+              "src": "../reference/original/images/cgry12h/cgry12h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "8d17cfe2fd8de218c0fc478b1a11d9fbe47f46957fb785b50cae7c53808bb434",
+              "source": "reference/original/images/cgry12h/cgry12h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGRY12H": {
+              "src": "../assets/art/school-routes/CGRY12H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                365,
+                16,
+                1015,
+                1086
+              ],
+              "sha256": "e5362c92913ccf5c50e28743bb45aa26a50d111700a23f2114d7a563d98894fb",
+              "source": "assets/art/school-routes/CGRY12H.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG043A": {
+      "id": "BG043A",
+      "resource": "BG043A",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG043A": {
+              "src": "../reference/original/images/BG043A/BG043A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "9a6b3cc9af29b7e5ee24fd677372d04ed5674ba0cb172e4ac190c90d57677e1f",
+              "source": "reference/original/images/BG043A/BG043A.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG043A": {
+              "src": "../assets/art/school-routes/BG043A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "e52f03e5bc4b1f590050eecd1cb6c33c419be0b6a79520833a1df61a3fe73db0",
+              "source": "assets/art/school-routes/BG043A.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "CGRY21H": {
+      "id": "CGRY21H",
+      "resource": "CGRY21H",
+      "label": "藤林椋",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGRY21H": {
+              "src": "../reference/original/images/cgry21h/cgry21h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "a30bdda32787d6b85777befb7e9f7c4cf9ceace8861f97dd40ec6602fd4100e5",
+              "source": "reference/original/images/cgry21h/cgry21h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGRY21H": {
+              "src": "../assets/art/school-routes/CGRY21H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                360,
+                15,
+                1020,
+                1086
+              ],
+              "sha256": "c86ca0c6f73558ebbcce6be634e0767e697f0292c24528a4488536b5889f5620",
+              "source": "assets/art/school-routes/CGRY21H.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGMS12": {
+      "id": "CGMS12",
+      "resource": "CGMS12",
+      "label": "相乐美佐枝",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGMS12": {
+              "src": "../reference/original/images/cgms12/cgms12.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                250,
+                36,
+                1070,
+                960
+              ],
+              "sha256": "bed97b048d8e5a528b2526309d70b915d0a5c3c4174297eebf2e731748b20c25",
+              "source": "reference/original/images/cgms12/cgms12.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGMS12": {
+              "src": "../assets/art/school-routes/CGMS12.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                281,
+                30,
+                1211,
+                1086
+              ],
+              "sha256": "edc3ce2f72c228daaeead486e9ad23fc5610c41b5d88e9b892969bf9fe3c4ad2",
+              "source": "assets/art/school-routes/CGMS12.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGSB13A": {
+      "id": "FGSB13A",
+      "resource": "FGSB13A",
+      "label": "胜平 · 病房中的约定",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGSB13A": {
+              "src": "../reference/original/images/FGSB13A/FGSB13A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "96d272a05ccbdaf764e6b8cc44dd180c41a9ab618d6dae27d0abcddeb011466e",
+              "source": "reference/original/images/FGSB13A/FGSB13A.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGSB13A": {
+              "src": "../assets/art/school-routes/FGSB13A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "28990429ecd5b6a1b5ce4e3436fb5cf3061dd06e35cca71fdb1c22af2c95e87c",
+              "source": "assets/art/school-routes/FGSB13A.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "CGMS38H": {
+      "id": "CGMS38H",
+      "resource": "CGMS38H",
+      "label": "相乐美佐枝",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGMS38H": {
+              "src": "../reference/original/images/cgms38h/cgms38h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                190,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "77aa8bb7f740f35610f9b944b7f4ff306f3c5672b1f221f3a527369dd436628d",
+              "source": "reference/original/images/cgms38h/cgms38h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGMS38H": {
+              "src": "../assets/art/school-routes/CGMS38H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                183,
+                88,
+                1191,
+                1086
+              ],
+              "sha256": "9fc55712d51dc266a48cfc17e80dd77752cda68faf989e3419ef096cdc6cfa87",
+              "source": "assets/art/school-routes/CGMS38H.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGRY22H": {
+      "id": "CGRY22H",
+      "resource": "CGRY22H",
+      "label": "藤林椋",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGRY22H": {
+              "src": "../reference/original/images/cgry22h/cgry22h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "5475eceb81d86d9f94f76efaa876eb54b102208c9646a41b5d09c7aee745db3a",
+              "source": "reference/original/images/cgry22h/cgry22h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGRY22H": {
+              "src": "../assets/art/school-routes/CGRY22H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                365,
+                19,
+                1019,
+                1086
+              ],
+              "sha256": "b501db063db768d792820cde0648ebadaf2b1a2dffabe838b26057043f9254d6",
+              "source": "assets/art/school-routes/CGRY22H.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKP11B": {
+      "id": "CGKP11B",
+      "resource": "CGKP11B",
+      "label": "柊胜平",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKP11B": {
+              "src": "../reference/original/images/cgkp11b/cgkp11b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "2c82fe0b629865e13b1e09709935407d399991b6d13934ab31d73077202ccde4",
+              "source": "reference/original/images/cgkp11b/cgkp11b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKP11B": {
+              "src": "../assets/art/school-routes/CGKP11B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                372,
+                21,
+                1130,
+                1086
+              ],
+              "sha256": "e8f88b1b4ba1dc6ca60e3c0d692cc05efb1d92a828df19235eb2c839042e4fb4",
+              "source": "assets/art/school-routes/CGKP11B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGRY17H": {
+      "id": "CGRY17H",
+      "resource": "CGRY17H",
+      "label": "藤林椋",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGRY17H": {
+              "src": "../reference/original/images/cgry17h/cgry17h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "5dce80a6baabb1db2926132bca516051ce4327979acc7c7fb5f8a510fbaf7788",
+              "source": "reference/original/images/cgry17h/cgry17h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGRY17H": {
+              "src": "../assets/art/school-routes/CGRY17H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                363,
+                16,
+                1016,
+                1086
+              ],
+              "sha256": "ae568da4048b6e8290d7d6550d7f000a2c3cd3f48884bf234345cfa7cb1978c9",
+              "source": "assets/art/school-routes/CGRY17H.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKP10B": {
+      "id": "CGKP10B",
+      "resource": "CGKP10B",
+      "label": "柊胜平",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKP10B": {
+              "src": "../reference/original/images/cgkp10b/cgkp10b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "3acae73c38ef9207f9557e1dea2040d38983d8954ddb2bffc9da54ad1b62f567",
+              "source": "reference/original/images/cgkp10b/cgkp10b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKP10B": {
+              "src": "../assets/art/school-routes/CGKP10B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                25,
+                1129,
+                1086
+              ],
+              "sha256": "67a00574601d92f017ee51c09c3b4fc92a7b5cf33688a02d15586246d66d2042",
+              "source": "assets/art/school-routes/CGKP10B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKP15B": {
+      "id": "CGKP15B",
+      "resource": "CGKP15B",
+      "label": "柊胜平",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKP15B": {
+              "src": "../reference/original/images/cgkp15b/cgkp15b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "9b467f22d23cceb1681b55aabe5aa6100f351633db89d1a5190fa165643b183c",
+              "source": "reference/original/images/cgkp15b/cgkp15b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKP15B": {
+              "src": "../assets/art/school-routes/CGKP15B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                374,
+                19,
+                1131,
+                1086
+              ],
+              "sha256": "9601e087ae2299412a6ea3ed287e3919b29c9b08e67fdb49e4038629daf62a25",
+              "source": "assets/art/school-routes/CGKP15B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGMS33": {
+      "id": "CGMS33",
+      "resource": "CGMS33",
+      "label": "相乐美佐枝",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGMS33": {
+              "src": "../reference/original/images/cgms33/cgms33.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "5f28324b99168a8b8cc19c73d94a3a0cb783d2934b7965d02ce0e31be93024a7",
+              "source": "reference/original/images/cgms33/cgms33.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGMS33": {
+              "src": "../assets/art/school-routes/CGMS33.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                350,
+                88,
+                1188,
+                1086
+              ],
+              "sha256": "32e33c174e5fc2975c562ccc26bbdff30e76a814eb4bd2842bd677520d2e6b28",
+              "source": "assets/art/school-routes/CGMS33.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGMS33H": {
+      "id": "CGMS33H",
+      "resource": "CGMS33H",
+      "label": "相乐美佐枝",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGMS33H": {
+              "src": "../reference/original/images/cgms33h/cgms33h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                190,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "2e5ba5cf31bc33ae148b4cb313c66e8c3b34a8aa31f666349eb6bd8cbdcdbdcd",
+              "source": "reference/original/images/cgms33h/cgms33h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGMS33H": {
+              "src": "../assets/art/school-routes/CGMS33H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                174,
+                90,
+                1194,
+                1086
+              ],
+              "sha256": "830887b5dcd44fa8fc556ca7e7e314d8f1bcb59f7fbdb83ebbb6a58fe1f164d1",
+              "source": "assets/art/school-routes/CGMS33H.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGMS34": {
+      "id": "CGMS34",
+      "resource": "CGMS34",
+      "label": "相乐美佐枝",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGMS34": {
+              "src": "../reference/original/images/cgms34/cgms34.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                317,
+                87,
+                1045,
+                960
+              ],
+              "sha256": "45c692bb7e916cd949dd0b18ca496888a8522c7595852826c489972d3f56e96c",
+              "source": "reference/original/images/cgms34/cgms34.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGMS34": {
+              "src": "../assets/art/school-routes/CGMS34.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                354,
+                94,
+                1190,
+                1086
+              ],
+              "sha256": "a532e68566d96d8dc176bdd1245aefc91d9e50c9c916fff002023f2bf2716cfe",
+              "source": "assets/art/school-routes/CGMS34.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGRY15H": {
+      "id": "CGRY15H",
+      "resource": "CGRY15H",
+      "label": "藤林椋",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGRY15H": {
+              "src": "../reference/original/images/cgry15h/cgry15h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "39df084043bf5ef09c52e5e4a6e9c64cf0ee07837ffea35f0626f64233f6986d",
+              "source": "reference/original/images/cgry15h/cgry15h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGRY15H": {
+              "src": "../assets/art/school-routes/CGRY15H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                361,
+                12,
+                1019,
+                1086
+              ],
+              "sha256": "16ed786d83d9713a55007ca600aa9526eca14f6a2da989c8ac790ee1c9a02ac3",
+              "source": "assets/art/school-routes/CGRY15H.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGRY20I": {
+      "id": "CGRY20I",
+      "resource": "CGRY20I",
+      "label": "藤林椋",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGRY20I": {
+              "src": "../reference/original/images/cgry20i/cgry20i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                327,
+                23,
+                896,
+                960
+              ],
+              "sha256": "3103f78d8ab4a2bf893df188657626127dea495628d921540ed227a0ceb8b81b",
+              "source": "reference/original/images/cgry20i/cgry20i.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGRY20I": {
+              "src": "../assets/art/school-routes/CGRY20I.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                358,
+                16,
+                1028,
+                1086
+              ],
+              "sha256": "5da5b2b5439272311bc111903fb0ed605772c2127ccdf4101c820d86af06196f",
+              "source": "assets/art/school-routes/CGRY20I.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKP16B": {
+      "id": "CGKP16B",
+      "resource": "CGKP16B",
+      "label": "柊胜平",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKP16B": {
+              "src": "../reference/original/images/cgkp16b/cgkp16b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "b427fb60d742d7bd1f013be7f82b544f2ecca358ffcfc71fb8f1e8f26b0a3241",
+              "source": "reference/original/images/cgkp16b/cgkp16b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKP16B": {
+              "src": "../assets/art/school-routes/CGKP16B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                375,
+                23,
+                1132,
+                1086
+              ],
+              "sha256": "1dd7f87ee847902900b8b44f2b53cc11a32f441f83328c08b0aea2b5e4f53147",
+              "source": "assets/art/school-routes/CGKP16B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKP21B": {
+      "id": "CGKP21B",
+      "resource": "CGKP21B",
+      "label": "柊胜平",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKP21B": {
+              "src": "../reference/original/images/cgkp21b/cgkp21b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "51ce4cb1fd66e310b0bfcd813d804a0672864f96638496512a36a0dd341c83d6",
+              "source": "reference/original/images/cgkp21b/cgkp21b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKP21B": {
+              "src": "../assets/art/school-routes/CGKP21B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                371,
+                21,
+                1131,
+                1086
+              ],
+              "sha256": "b3acccb0ffdec2ad9f3d0c20d8ff541bf188109e4c82a3e6018dfd8d5316813b",
+              "source": "assets/art/school-routes/CGKP21B.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGKY11B": {
+      "id": "FGKY11B",
+      "resource": "FGKY11B",
+      "label": "椋与朋也 · 夜晚的依靠",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGKY11B": {
+              "src": "../reference/original/images/FGKY11B/FGKY11B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "3c095da09cce0c0d3f1942a9a3275d01132bcc14dd158636ff5d861db8738b57",
+              "source": "reference/original/images/FGKY11B/FGKY11B.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGKY11B": {
+              "src": "../assets/art/school-routes/FGKY11B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "2793807b37800212286ff0526325a122943af78c9893a601b5176e55c55348b6",
+              "source": "assets/art/school-routes/FGKY11B.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "CGKP20B": {
+      "id": "CGKP20B",
+      "resource": "CGKP20B",
+      "label": "柊胜平",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKP20B": {
+              "src": "../reference/original/images/cgkp20b/cgkp20b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                335,
+                31,
+                995,
+                960
+              ],
+              "sha256": "41a1f12044897fb3000098f16c1f9920d2d6f218b4cc5a5d97cd14aee927c5d5",
+              "source": "reference/original/images/cgkp20b/cgkp20b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKP20B": {
+              "src": "../assets/art/school-routes/CGKP20B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                373,
+                22,
+                1132,
+                1086
+              ],
+              "sha256": "6fec6f32b37372319289b012ff3820ce1af1d8d110b45b614bf4921e9c6e5093",
+              "source": "assets/art/school-routes/CGKP20B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKP19": {
+      "id": "CGKP19",
+      "resource": "CGKP19",
+      "label": "柊胜平",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKP19": {
+              "src": "../reference/original/images/cgkp19/cgkp19.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                306,
+                31,
+                1010,
+                960
+              ],
+              "sha256": "f057c7a1957f6f281950d00d819c408f8dd05ec0992fce8996172c304565b550",
+              "source": "reference/original/images/cgkp19/cgkp19.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKP19": {
+              "src": "../assets/art/school-routes/CGKP19.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                338,
+                0,
+                1169,
+                1086
+              ],
+              "sha256": "9d5598e4636ba84cf03a56e3f3180deda0cff08d430100579f8fc79926fe9a7c",
+              "source": "assets/art/school-routes/CGKP19.png"
             }
           }
         }

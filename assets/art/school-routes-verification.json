@@ -1,0 +1,492 @@
+{
+  "status": "completed",
+  "scope": "School route closure and explicitly authorized completeness-regression repairs",
+  "score_fingerprint": "9bfc93434e425368",
+  "user_art_acceptance": "pending",
+  "source_scope": {
+    "previous_date": "0518",
+    "previous_git_commit": "d7d04dbf2426c2f63d23d02ead7966492f42416d",
+    "previous_fingerprint": "0f45722ec6f6bf0d",
+    "previous_events": 159111,
+    "previous_messages": 79957,
+    "previous_score": "assets/direction/opening-may18-complete-v5.json",
+    "previous_story": "assets/story/opening-may18-complete-v5.json",
+    "source_ranges": {
+      "seen7500.ss": [
+        4386,
+        7998
+      ],
+      "seen7600.ss": [
+        2147,
+        9708
+      ],
+      "seen6444.ss": [
+        529,
+        792
+      ],
+      "seen7300.ss": [
+        1,
+        667
+      ]
+    },
+    "previous_art_count": 1165,
+    "previous_art_canonical_sha256": "4d658aa91cf31ba5e3e7e951c8baeb113c5dd027f5023541429d9d124a062ada",
+    "previous_scene_anchors": 2136,
+    "previous_scene_anchors_canonical_sha256": "778df4b4b39c866c0952e4acdf6c2b6e11bff7a2bc38e142dfacce11ea45e98b",
+    "scope_notes": [
+      "Finish the three school-route truncations identified by the completeness inspection.",
+      "Preserve all old message IDs and event ordinals; only three formerly finished saves resume. Other original endings remain closed.",
+      "Kappei/Yoshino variant follows real earlier choices, without injecting encounter flags.",
+      "Native localized ending cards retain source timings; no bitmap copies.",
+      "After Story follows after these route closures and regression repairs, as authorized by the user."
+    ]
+  },
+  "totals": {
+    "messages": 84034,
+    "events": 167559,
+    "original_voices": 36015,
+    "art": 1220,
+    "checkpoints": 4058,
+    "timeline_anchors": 2226,
+    "timeline_kinds": {
+      "scene": 3424,
+      "choice": 280
+    },
+    "timeline_links": 4596
+  },
+  "incremental": {
+    "messages": 4077,
+    "events": 8448,
+    "new_voices": 2364,
+    "new_music": 0,
+    "new_sound_effects": 0,
+    "new_pngs": 55,
+    "new_backgrounds": 4,
+    "new_sprites": 46,
+    "new_event_cgs": 5,
+    "new_timeline_anchors": 90
+  },
+  "tests": {
+    "python": 189,
+    "python_files": 32,
+    "rust_library": 116,
+    "rust_ui_audio": 118,
+    "result": "passed after resolving reported failures; only affected cases rerun",
+    "full_runs": [
+      "artifacts/school-routes/rust-lib-full.log",
+      "artifacts/school-routes/rust-ui-full.log"
+    ],
+    "resolved_cases": [
+      "artifacts/school-routes/rust-school-routes.log",
+      "artifacts/school-routes/rust-lib-failed-retry.log",
+      "artifacts/school-routes/rust-ui-retry-0.log",
+      "artifacts/school-routes/rust-ui-retry-1.log",
+      "artifacts/school-routes/rust-ui-retry-2.log"
+    ],
+    "timeline": "artifacts/school-routes/timeline-check.log",
+    "new_audio": "artifacts/school-routes/new-audio-verification.json",
+    "comparison": "artifacts/school-routes/review-browser/results.json"
+  },
+  "native": {
+    "native-saves": {
+      "count": 23,
+      "record": "artifacts/school-routes/native-saves/checkpoints.json"
+    },
+    "native-art": {
+      "count": 55,
+      "record": "artifacts/school-routes/native-art/checkpoints.json"
+    },
+    "native-endings": {
+      "count": 30,
+      "record": "artifacts/school-routes/native-endings/checkpoints.json"
+    },
+    "native-navigation": {
+      "count": 10,
+      "record": "artifacts/school-routes/native-navigation/checkpoints.json"
+    }
+  },
+  "native_total": 118,
+  "manual_native_review": {
+    "contact_sheets": [
+      "artifacts/school-routes/native-review/native-art-0.jpg",
+      "artifacts/school-routes/native-review/native-art-1.jpg",
+      "artifacts/school-routes/native-review/native-art-2.jpg",
+      "artifacts/school-routes/native-review/native-endings-0.jpg",
+      "artifacts/school-routes/native-review/native-endings-1.jpg",
+      "artifacts/school-routes/native-review/native-navigation-0.jpg",
+      "artifacts/school-routes/native-review/native-saves-0.jpg",
+      "artifacts/school-routes/native-review/native-saves-1.jpg"
+    ],
+    "full_frames": [
+      "artifacts/school-routes/native-art/saved-scenes/school-art-CGRY21I-art.png"
+    ],
+    "comparison_pages": [
+      "artifacts/school-routes/review-browser/CGMS31H.png",
+      "artifacts/school-routes/review-browser/FGSB13A.png",
+      "artifacts/school-routes/review-browser/FGSB10.png"
+    ],
+    "results": "All 55 new assets visible at their real story stages, including the final CG sampled inside its continuous white fade. Alpha, hats, expressions, nurse costume/ring variants, hands and room lighting checked. Localized ending cards remain readable and centered; completed endings and the three resumed saves display correctly. Existing chapter navigation retains its dates.",
+    "all_native_checkpoints_reviewed": true
+  },
+  "raw_art_review": [
+    {
+      "resource": "BG043A",
+      "path": "assets/art/school-routes/BG043A.png",
+      "sha256": "e52f03e5bc4b1f590050eecd1cb6c33c419be0b6a79520833a1df61a3fe73db0",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "BG043B",
+      "path": "assets/art/school-routes/BG043B.png",
+      "sha256": "debc80bceec7e12a4f2f4938d2cedafe963b39a5a91a1f1b81d4b78482dbe9bc",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "BG053",
+      "path": "assets/art/school-routes/BG053.png",
+      "sha256": "c2dc6120f8b0247ec316bd2dc97f4242e9afdbe652296178c29817de69a06e46",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "BG054",
+      "path": "assets/art/school-routes/BG054.png",
+      "sha256": "6dfd71075aa349464280ae131446719a6f7afdf14d00ddf71adf661546c0870e",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGKP10B",
+      "path": "assets/art/school-routes/CGKP10B.png",
+      "sha256": "67a00574601d92f017ee51c09c3b4fc92a7b5cf33688a02d15586246d66d2042",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGKP11B",
+      "path": "assets/art/school-routes/CGKP11B.png",
+      "sha256": "e8f88b1b4ba1dc6ca60e3c0d692cc05efb1d92a828df19235eb2c839042e4fb4",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGKP12B",
+      "path": "assets/art/school-routes/CGKP12B.png",
+      "sha256": "49297a098b60c911b86a86d9f03ddf27498b85ba4a0aed1d1ada9efa2db77e64",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGKP13B",
+      "path": "assets/art/school-routes/CGKP13B.png",
+      "sha256": "b23e9ebf522d7b9217d8115a0f523751938e008ac1ea5c8fa8b0376c993a6bcf",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGKP15",
+      "path": "assets/art/school-routes/CGKP15.png",
+      "sha256": "dab26a441035bb804ee777d43a9799010d48ec8a7d7e3212e5dae6c2f91a926e",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGKP15B",
+      "path": "assets/art/school-routes/CGKP15B.png",
+      "sha256": "9601e087ae2299412a6ea3ed287e3919b29c9b08e67fdb49e4038629daf62a25",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGKP16B",
+      "path": "assets/art/school-routes/CGKP16B.png",
+      "sha256": "1dd7f87ee847902900b8b44f2b53cc11a32f441f83328c08b0aea2b5e4f53147",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGKP17B",
+      "path": "assets/art/school-routes/CGKP17B.png",
+      "sha256": "713743b5aef7790a8618ad6c02f9d2ee6366b0939837a3aa92b5a7fed31a6dcf",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGKP18B",
+      "path": "assets/art/school-routes/CGKP18B.png",
+      "sha256": "44150ddc9731c4ad9896aa54500346fa3abd802ffe7db902b311831d447f8091",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGKP19",
+      "path": "assets/art/school-routes/CGKP19.png",
+      "sha256": "9d5598e4636ba84cf03a56e3f3180deda0cff08d430100579f8fc79926fe9a7c",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGKP19B",
+      "path": "assets/art/school-routes/CGKP19B.png",
+      "sha256": "c46b8b2015b043b1cadbd2545d06b6d0a20c9cd50583358876e1783838d74eb8",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGKP20B",
+      "path": "assets/art/school-routes/CGKP20B.png",
+      "sha256": "6fec6f32b37372319289b012ff3820ce1af1d8d110b45b614bf4921e9c6e5093",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGKP21B",
+      "path": "assets/art/school-routes/CGKP21B.png",
+      "sha256": "b3acccb0ffdec2ad9f3d0c20d8ff541bf188109e4c82a3e6018dfd8d5316813b",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGKY20B",
+      "path": "assets/art/school-routes/CGKY20B.png",
+      "sha256": "441e7ed18376441985745ef54ecebbc3deb8a25569801e5e14d3390d708e6830",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGMS12",
+      "path": "assets/art/school-routes/CGMS12.png",
+      "sha256": "edc3ce2f72c228daaeead486e9ad23fc5610c41b5d88e9b892969bf9fe3c4ad2",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGMS31",
+      "path": "assets/art/school-routes/CGMS31.png",
+      "sha256": "7af9cb5fd9f45723722cbb005221f062d4b792338754b65989477067ac1e89d4",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGMS31H",
+      "path": "assets/art/school-routes/CGMS31H.png",
+      "sha256": "3263763e17bdd3049b71126041110a35cf0e332735e3f66a95b6c4d5da34b338",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGMS33",
+      "path": "assets/art/school-routes/CGMS33.png",
+      "sha256": "32e33c174e5fc2975c562ccc26bbdff30e76a814eb4bd2842bd677520d2e6b28",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGMS33H",
+      "path": "assets/art/school-routes/CGMS33H.png",
+      "sha256": "830887b5dcd44fa8fc556ca7e7e314d8f1bcb59f7fbdb83ebbb6a58fe1f164d1",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGMS34",
+      "path": "assets/art/school-routes/CGMS34.png",
+      "sha256": "a532e68566d96d8dc176bdd1245aefc91d9e50c9c916fff002023f2bf2716cfe",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGMS34H",
+      "path": "assets/art/school-routes/CGMS34H.png",
+      "sha256": "42d86237b22088a4e747820111f49550200bd4c90493803577e7e0bf379c4fe2",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGMS35",
+      "path": "assets/art/school-routes/CGMS35.png",
+      "sha256": "ba19e32f896cffe9d193dd67cf6ad7d4e4a8c5e6980013a126bdf883a9613367",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGMS36",
+      "path": "assets/art/school-routes/CGMS36.png",
+      "sha256": "df5a43f36bc7c455f36a757005b4abf96836b24ecdf8a926975e1f1176785242",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGMS37",
+      "path": "assets/art/school-routes/CGMS37.png",
+      "sha256": "4d77bd80363ebc600c255173887ae5d4913a17a3c8bec1e9f5a3eea735e3cac4",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGMS38",
+      "path": "assets/art/school-routes/CGMS38.png",
+      "sha256": "8ab21df60ad7e8cf146d78c01b9f5e8d4f837b6ff74b617dc18437830e2f604a",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGMS38H",
+      "path": "assets/art/school-routes/CGMS38H.png",
+      "sha256": "9fc55712d51dc266a48cfc17e80dd77752cda68faf989e3419ef096cdc6cfa87",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGMS39",
+      "path": "assets/art/school-routes/CGMS39.png",
+      "sha256": "0cf68f4e595d35a835f40d1fbd203f91fb552f8e53eaefcc1fe9ac306dd91a89",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGMS39H",
+      "path": "assets/art/school-routes/CGMS39H.png",
+      "sha256": "697c9eeb027db9d73b55353e37fba3e82d49c7fca567249ba3b87a4c6867969e",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGMS40",
+      "path": "assets/art/school-routes/CGMS40.png",
+      "sha256": "0ffec912b4108f373f5f71a369b63f0dd35ee3673f800e8541e04bf8c7dc5496",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGMS40H",
+      "path": "assets/art/school-routes/CGMS40H.png",
+      "sha256": "a7d5510401e028b31181285080f675a1a865ed2c25a2440e2062c3dc53948fc3",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGMS41",
+      "path": "assets/art/school-routes/CGMS41.png",
+      "sha256": "a3d10d4c8df0fe1e8712a780bef4c5461dc4670febca4cb25169d7b2d6b1fd6c",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGMS42",
+      "path": "assets/art/school-routes/CGMS42.png",
+      "sha256": "e05ce62feb423fb892111677f909afdf765515f215e2df559f4af4d1b0ac94ee",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGMS42H",
+      "path": "assets/art/school-routes/CGMS42H.png",
+      "sha256": "caa93d5cdaae23616872703e0e1706680db3336e8a75f455115f4471dcb4d4b1",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGRY11H",
+      "path": "assets/art/school-routes/CGRY11H.png",
+      "sha256": "82da1a88ddcea2b6e21f6809df37d3201b57eb5395f571f686c26a932d420f29",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGRY12H",
+      "path": "assets/art/school-routes/CGRY12H.png",
+      "sha256": "e5362c92913ccf5c50e28743bb45aa26a50d111700a23f2114d7a563d98894fb",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGRY15H",
+      "path": "assets/art/school-routes/CGRY15H.png",
+      "sha256": "16ed786d83d9713a55007ca600aa9526eca14f6a2da989c8ac790ee1c9a02ac3",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGRY17H",
+      "path": "assets/art/school-routes/CGRY17H.png",
+      "sha256": "ae568da4048b6e8290d7d6550d7f000a2c3cd3f48884bf234345cfa7cb1978c9",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGRY18H",
+      "path": "assets/art/school-routes/CGRY18H.png",
+      "sha256": "a6a84ed948ffcdb3008a93ce841ec44020de44258b4c6acdbd916a3c57d7bc21",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGRY19H",
+      "path": "assets/art/school-routes/CGRY19H.png",
+      "sha256": "291ace87a3b3f5f932dea7ec139e75821409cf3fbf6e6d3bfe68d31f1322bfe7",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGRY20I",
+      "path": "assets/art/school-routes/CGRY20I.png",
+      "sha256": "5da5b2b5439272311bc111903fb0ed605772c2127ccdf4101c820d86af06196f",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGRY21H",
+      "path": "assets/art/school-routes/CGRY21H.png",
+      "sha256": "c86ca0c6f73558ebbcce6be634e0767e697f0292c24528a4488536b5889f5620",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGRY21I",
+      "path": "assets/art/school-routes/CGRY21I.png",
+      "sha256": "794457911294ff1ad6166beecc26158840ae493942ddd6997740d953002237b0",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGRY22H",
+      "path": "assets/art/school-routes/CGRY22H.png",
+      "sha256": "b501db063db768d792820cde0648ebadaf2b1a2dffabe838b26057043f9254d6",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGRY22I",
+      "path": "assets/art/school-routes/CGRY22I.png",
+      "sha256": "ba044857dd571feae500ba9d3b48a366267aa651d23456607fbc559f13a29b68",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGRY26D",
+      "path": "assets/art/school-routes/CGRY26D.png",
+      "sha256": "33f8e125b067b6d3c558da39e18ae25f18d33704ca625c790b730b00e67fc292",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "CGRY26H",
+      "path": "assets/art/school-routes/CGRY26H.png",
+      "sha256": "8a581c81bf89d305c3230cc142dabf26e96cb3a02b87f37cd274d6e13256109c",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "FGKY11A",
+      "path": "assets/art/school-routes/FGKY11A.png",
+      "sha256": "f2ea34ef53dfd9317bd42ce2b563e5a70b3d32251c423e4f5d7e63a4740e7dcb",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "FGKY11B",
+      "path": "assets/art/school-routes/FGKY11B.png",
+      "sha256": "2793807b37800212286ff0526325a122943af78c9893a601b5176e55c55348b6",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "FGSB10",
+      "path": "assets/art/school-routes/FGSB10.png",
+      "sha256": "83bfd21ed189136b2c31f41c07a7909bfee9ca5ed7adca05771124816cfbcd36",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "FGSB13A",
+      "path": "assets/art/school-routes/FGSB13A.png",
+      "sha256": "28990429ecd5b6a1b5ce4e3436fb5cf3061dd06e35cca71fdb1c22af2c95e87c",
+      "generated_location_is_symlink": true
+    },
+    {
+      "resource": "FGSB13B",
+      "path": "assets/art/school-routes/FGSB13B.png",
+      "sha256": "988dc4a2f93f62fdcbae33734c86859be5198901e6bf0fd49b90c70701ab8748",
+      "generated_location_is_symlink": true
+    }
+  ],
+  "art_provenance": "assets/art/school-routes/provenance.json",
+  "reuse": "assets/art/school-routes-reuse.json",
+  "direction": {
+    "continuations": 3,
+    "previous_original_endings_kept_closed": 20,
+    "older_finished_revisions": "Newest logical continuation chosen for the same message, preserving old flags and clocks",
+    "specials": "KOEWAIT barrier; dark96 stage tint; tremble0 GAN; native localized ending cards; source automatic segment; BC00 delayed actor clearing"
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "41d62b8b4e16d467fb42d9ba3bedc7e4b46845981b41f1d4f04266be1e2facdc",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "modified_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "storage": {
+    "new_canonical_pngs": 55,
+    "page_png_copies": 0,
+    "raw_generated_bytes_preserved": true,
+    "generated_locations": "Symlinks to canonical project PNGs",
+    "unrelated_older_art_edits_excluded_from_commit": true
+  },
+  "limitations": [
+    "Art has been inspected by the agent; user art acceptance remains pending.",
+    "Native checks performed on Linux; Windows and macOS remain deferred."
+  ]
+}

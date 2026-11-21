@@ -6,8 +6,8 @@ from collections import Counter
 from april28 import APRIL27_FINGERPRINT, BASE, BASE_SCORE, DATE_ID, NEW_SCENES, RANGES
 
 
-def read(path):
-    return json.loads((BASE/path).read_text())
+from chapter_test_fixture import fixture_reader
+read = fixture_reader('april28')
 
 
 class April28Tests(unittest.TestCase):

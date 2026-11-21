@@ -24,7 +24,7 @@ fn export_old(d: &Director, pending: PlaybackSnapshot, name: &str) {
         std::fs::create_dir_all(folder).unwrap();
         let id = d.state.message.as_ref().unwrap();
         let mut engine =
-            crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+            crate::story::Engine::parse(&test_story_fixture("opening-may07-complete-v5.json")).unwrap();
         engine.seek(id).unwrap();
         let mut slot = engine.snapshot();
         slot.direction = Some(d.snapshot());
@@ -34,10 +34,10 @@ fn export_old(d: &Director, pending: PlaybackSnapshot, name: &str) {
 }
 #[test]
 fn may07_all_1017_messages_and_the_choice_execute_and_restore() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may07-complete-v5.json")).unwrap();
     println!("MAY07_FINGERPRINT {}", base.fingerprint);
     let story =
-        crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+        crate::story::Engine::parse(&test_story_fixture("opening-may07-complete-v5.json")).unwrap();
     base.validate_nodes(
         &story
             .story
@@ -114,7 +114,7 @@ fn may07_all_1017_messages_and_the_choice_execute_and_restore() {
 fn may07_six_previous_finished_saves_continue_and_two_skipped_days_stay_closed() {
     let old = Director::parse(&test_fixture("opening-may06-complete-v5.json")).unwrap();
     assert_eq!(old.fingerprint, "6ed313a3ca6fa895");
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may07-complete-v5.json")).unwrap();
     let revision = base
         .score
         .compatible_revisions
@@ -194,7 +194,7 @@ fn may07_six_previous_finished_saves_continue_and_two_skipped_days_stay_closed()
 }
 #[test]
 fn may07_two_sports_hits_keep_effect_voices_and_saved_clocks_separate_from_narration() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may07-complete-v5.json")).unwrap();
     let hits: Vec<_> = (OLD_END..base.score.steps.len())
         .filter(|&i| matches!(&base.score.steps[i],Step::Combo{action,..} if action=="medium"))
         .collect();

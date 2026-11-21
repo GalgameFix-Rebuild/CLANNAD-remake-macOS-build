@@ -55,7 +55,7 @@ def message_id(scene, ident):
                'seen6445': 'nagisa-may-departure',
                'seen4904': 'kotomi-bad-date', 'seen4999': 'kotomi-bad-epilogue',
                'seen6729': 'nagisa-mei29', 'seen1009': 'fuko-prank8',
-               'seen7100': 'yoshino', 'seen7500': 'misae', 'seen7600': 'kappei', 'seen4800': 'kotomi-epilogue'}
+               'seen7300': 'yukimura-ending', 'seen7100': 'yoshino', 'seen7500': 'misae', 'seen7600': 'kappei', 'seen4800': 'kotomi-epilogue'}
     if scene in special: return f'{special[scene]}.{ident:08d}'
     chapter = parse_id('0' + scene[-3:]) - 13
     if scene[4] == '0': return f'chapter{chapter}.{ident:05d}'
@@ -347,8 +347,8 @@ class Compiler:
                           macro_source=dict(file='seen0001.ss',line=20))
             inline_book = re.findall(r'@(?:PCMPLAY|TIMEWAIT)\([^)]*\)',text) if scene=='seen0555' or getattr(self,'inline_message_tails',False) else []
             self.emit('message', scene,line,node_id=nodeid,text_id=ident,scene_file=scene,
-                      **({'wait_for_input':False} if inline_book or self.message_nowait or ((scene=='seen0001' or getattr(self,'inline_message_tails',False)) and '@RET' not in text) else {}))
-            if '@par_end' in text:self.steps[-1].pop('wait_for_input',None) # Original multi_msg ends in @RET.
+                      **({'wait_for_input':False} if inline_book or self.message_nowait or getattr(self,'source_auto_mode',False) or ((scene=='seen0001' or getattr(self,'inline_message_tails',False)) and '@RET' not in text) else {}))
+            if '@par_end' in text and not getattr(self,'source_auto_mode',False):self.steps[-1].pop('wait_for_input',None) # Original multi_msg ends in @RET.
             # Authored sounds/waits can follow the text macro. Keep
             # their authored order, rather than silently dropping the tail.
             for inline in inline_book:self.statement(scene,line,inline)
@@ -596,7 +596,7 @@ class Compiler:
 
 
 def main():
-    from may18 import build_chapter
+    from school_routes import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}

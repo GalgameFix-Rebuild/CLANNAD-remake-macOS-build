@@ -39612,5 +39612,1922 @@
       941
     ],
     "sha256": "152d49b6d656aa73b7a1356e43fd80d2aa40e5f0e7ca0df7cd14df9228426e8d"
+  },
+  {
+    "resource": "BG043A",
+    "output": "assets/art/school-routes/BG043A.png",
+    "reference": "reference/original/images/BG043A/BG043A.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Resource BG043A. Full opaque 16:9 interior, 1920x1080. Image1 source floor plan and furniture reference. Quiet feminine sitting room, pale floral sofa at left, wheelchair near left foreground, low rectangular reddish wooden table, large rear window with curtains, brown wooden dressing chest at right with oval mirror and small houseplant and boxes. Soft pale morning window daylight, coherent furniture perspective and wheelchair structure, calm modest domestic space, no people, no added objects. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG043A/BG043A.png",
+        "sha256": "9a6b3cc9af29b7e5ee24fd677372d04ed5674ba0cb172e4ac190c90d57677e1f",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-1ba08e0f-ab40-4d54-9d89-28001ebeb8ca.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "e52f03e5bc4b1f590050eecd1cb6c33c419be0b6a79520833a1df61a3fe73db0"
+  },
+  {
+    "resource": "BG043B",
+    "output": "assets/art/school-routes/BG043B.png",
+    "reference": "reference/original/images/BG043B/BG043B.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Asset BG043B.  Image1 is the ORIGINAL BACKGROUND ONLY reference. Make a full opaque16:9 1920x1080 EMPTY WHITE abstract transition with only the few soft pale pink blurred petals from this exact reference. Fill the whole canvas with white and sparse petal shapes. ABSOLUTELY NO PERSON, NO FACE, NO BODY, NO PORTRAIT OR SILHOUETTE. No place, scenery, text, frame or invented objects. Preserve sparse layout and subtle pink softness. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Full opaque16:9 scene, same wide framing as master when supplied.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG043B/BG043B.png",
+        "sha256": "ce398d174205ebde5d56655964326ecd0c676c12223f20ff0b064476b11adce7",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b32be156-0f3c-4ccd-bd6b-21dc7fdec495.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "debc80bceec7e12a4f2f4938d2cedafe963b39a5a91a1f1b81d4b78482dbe9bc"
+  },
+  {
+    "resource": "BG053",
+    "output": "assets/art/school-routes/BG053.png",
+    "reference": "reference/original/images/BG053/BG053.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Resource BG053. Full opaque 16:9 hospital hallway,1920x1080. Image1 source architectural composition reference. Empty corridor leading toward a broad window at far end, white clinical walls with wooden handrails, several closed doors, a green chair near end, pale blue reflective floor, plain fluorescent fixtures. Bright soft clinical daylight, precise believable corridor perspective, clean everyday Japanese hospital, no people, text, signs with lettering or medical drama additions. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG053/BG053.png",
+        "sha256": "7dac6829111fe732d341290a13d5d1412ca47a06eccf95a4e79f7ff2f71b8f33",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-55c6c988-049e-4e46-96dc-2f22df2e2fc9.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "c2dc6120f8b0247ec316bd2dc97f4242e9afdbe652296178c29817de69a06e46"
+  },
+  {
+    "resource": "BG054",
+    "output": "assets/art/school-routes/BG054.png",
+    "reference": "reference/original/images/BG054/BG054.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Resource BG054. Full opaque 16:9 hospital patient room,1920x1080. Image1 source layout/reference. Empty single bed with white bedding against rear wall, bedhead clinical panel, simple overhead trapeze support for rehabilitation, bedside cabinet and a small wheeled tray at left, black round visitor chair at right, tall bright window with pale blue curtains. Keep coherent room geometry and gravity, reassuring neutral soft daylight, quiet lived-in hospital, no people or added writing. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG054/BG054.png",
+        "sha256": "d61e7b00666e715b7fa0aa8f3df2076eb2935ac8ee91d7ebe34f41989e37ee99",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-4421c470-c650-4c16-8aa8-c059611844d3.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "6dfd71075aa349464280ae131446719a6f7afdf14d00ddf71adf661546c0870e"
+  },
+  {
+    "resource": "CGKP10B",
+    "output": "assets/art/school-routes/CGKP10B.png",
+    "reference": "reference/original/images/cgkp10b/cgkp10b.png",
+    "alpha": true,
+    "prompt": "Use case: illustration-story. Resource CGKP10B. One isolated transparent Kappei Hiiragi sprite. Image1 exact original variant/identity/framing reference. Young adult male with delicate recognizable face, short tousled light golden-brown hair and amber-brown open eyes, relaxed small closed smile, slight blush. Preserve narrow male shoulders and boyish identity. Light blue long-sleeve hospital pajama shirt with dark blue vertical stripes, open collar and correct button front. Arms down and lower torso cropped at bottom as source. Soft neutral illumination. Landscape1280x960-equivalent canvas, same original portrait scale and centered placement, full hair with transparent top margin. Genuine clean transparent alpha, no floating specks, background, haze, fringe or external shadow. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgkp10b/cgkp10b.png",
+        "sha256": "3acae73c38ef9207f9557e1dea2040d38983d8954ddb2bffc9da54ad1b62f567",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-013a271d-79c5-4056-864b-b620e67ae516.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "67a00574601d92f017ee51c09c3b4fc92a7b5cf33688a02d15586246d66d2042",
+    "opaque_bounds": [
+      374,
+      25,
+      1129,
+      1086
+    ],
+    "source_opaque_bounds": [
+      335,
+      31,
+      995,
+      960
+    ]
+  },
+  {
+    "resource": "CGKP11B",
+    "output": "assets/art/school-routes/CGKP11B.png",
+    "reference": "reference/original/images/cgkp11b/cgkp11b.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGKP11B. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Both eyes gently CLOSED, small CLOSED content smile, subtle blush, arms down, same striped pajamas. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGKP10B.png",
+        "sha256": "67a00574601d92f017ee51c09c3b4fc92a7b5cf33688a02d15586246d66d2042",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgkp11b/cgkp11b.png",
+        "sha256": "2c82fe0b629865e13b1e09709935407d399991b6d13934ab31d73077202ccde4",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-fa42c3c6-bf29-4340-b9e0-5d09fb1806a0.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "e8f88b1b4ba1dc6ca60e3c0d692cc05efb1d92a828df19235eb2c839042e4fb4",
+    "opaque_bounds": [
+      372,
+      21,
+      1130,
+      1086
+    ],
+    "source_opaque_bounds": [
+      335,
+      31,
+      995,
+      960
+    ]
+  },
+  {
+    "resource": "CGKP12B",
+    "output": "assets/art/school-routes/CGKP12B.png",
+    "reference": "reference/original/images/cgkp12b/cgkp12b.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGKP12B. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Both eyes CLOSED in happiness, mouth OPEN in a small cheerful laugh, slight blush, same striped pajamas. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGKP10B.png",
+        "sha256": "67a00574601d92f017ee51c09c3b4fc92a7b5cf33688a02d15586246d66d2042",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgkp12b/cgkp12b.png",
+        "sha256": "c4b1c6f17f3db101f78c85d9c77c85d228bd6b9ad860cd3c9e1c1fe4604fba25",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-25f1a2e4-0810-4617-961b-1ed27d8ff4cb.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "49297a098b60c911b86a86d9f03ddf27498b85ba4a0aed1d1ada9efa2db77e64",
+    "opaque_bounds": [
+      370,
+      18,
+      1135,
+      1086
+    ],
+    "source_opaque_bounds": [
+      335,
+      31,
+      995,
+      960
+    ]
+  },
+  {
+    "resource": "CGKP13B",
+    "output": "assets/art/school-routes/CGKP13B.png",
+    "reference": "reference/original/images/cgkp13b/cgkp13b.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGKP13B. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Both amber-brown eyes OPEN, brows slightly serious, tiny CLOSED neutral mouth, faint blush, same striped pajamas. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGKP10B.png",
+        "sha256": "67a00574601d92f017ee51c09c3b4fc92a7b5cf33688a02d15586246d66d2042",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgkp13b/cgkp13b.png",
+        "sha256": "ec9e90f062754a2cdae31e94ea33b9513fb47dadd0cb62d155bc950d82a4e50b",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f5ee1771-acb9-4444-acf6-35addee55a34.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "b23e9ebf522d7b9217d8115a0f523751938e008ac1ea5c8fa8b0376c993a6bcf",
+    "opaque_bounds": [
+      374,
+      23,
+      1133,
+      1086
+    ],
+    "source_opaque_bounds": [
+      335,
+      31,
+      995,
+      960
+    ]
+  },
+  {
+    "resource": "CGKP15",
+    "output": "assets/art/school-routes/CGKP15.png",
+    "reference": "reference/original/images/cgkp15/cgkp15.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGKP15. Image1 is the approved same-batch identity/pose/style master, Image2 is the original exact variant reference. Kappei same short golden-brown hair and youthful MALE face. Image2 defines OPEN amber-brown eyes, small OPEN hesitant speaking mouth and concern. Replace striped pajamas with original short-sleeved pale mint-green zip-neck casual top with raised collar, light gray shoulder panel, small chest tag. Preserve original cropped arms-down pose, soft neutral light, no hospital shirt in this variant. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Output one isolated character on genuine transparent alpha, landscape1280x960-equivalent original framing, complete top of hair/accessories with margin and lower torso crop. No floating specks, colored fringe, haze or shadow outside the silhouette.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGKP10B.png",
+        "sha256": "67a00574601d92f017ee51c09c3b4fc92a7b5cf33688a02d15586246d66d2042",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgkp15/cgkp15.png",
+        "sha256": "ef2d67ddeb861a0f9b89fa8d3486a927040ea09296fed093cc18d20c3dcdb081",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f612848b-acae-42c1-bc2e-3b4e9d391a45.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "dab26a441035bb804ee777d43a9799010d48ec8a7d7e3212e5dae6c2f91a926e",
+    "opaque_bounds": [
+      340,
+      23,
+      1166,
+      1086
+    ],
+    "source_opaque_bounds": [
+      306,
+      31,
+      1010,
+      960
+    ]
+  },
+  {
+    "resource": "CGKP15B",
+    "output": "assets/art/school-routes/CGKP15B.png",
+    "reference": "reference/original/images/cgkp15b/cgkp15b.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGKP15B. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Both eyes OPEN with worried brows, small OPEN speaking mouth, same striped hospital pajamas as master, no green casual top. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGKP10B.png",
+        "sha256": "67a00574601d92f017ee51c09c3b4fc92a7b5cf33688a02d15586246d66d2042",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgkp15b/cgkp15b.png",
+        "sha256": "9b467f22d23cceb1681b55aabe5aa6100f351633db89d1a5190fa165643b183c",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-fad1e43f-fc64-42f3-ab11-90f32b575f1c.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "9601e087ae2299412a6ea3ed287e3919b29c9b08e67fdb49e4038629daf62a25",
+    "opaque_bounds": [
+      374,
+      19,
+      1131,
+      1086
+    ],
+    "source_opaque_bounds": [
+      335,
+      31,
+      995,
+      960
+    ]
+  },
+  {
+    "resource": "CGKP16B",
+    "output": "assets/art/school-routes/CGKP16B.png",
+    "reference": "reference/original/images/cgkp16b/cgkp16b.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGKP16B. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Both eyes gently CLOSED, OPEN soft laughing mouth and blush, head slightly tilted down and turned as original2, same striped pajamas. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGKP10B.png",
+        "sha256": "67a00574601d92f017ee51c09c3b4fc92a7b5cf33688a02d15586246d66d2042",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgkp16b/cgkp16b.png",
+        "sha256": "b427fb60d742d7bd1f013be7f82b544f2ecca358ffcfc71fb8f1e8f26b0a3241",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-5102fab3-43ab-410d-a97e-1c7e8229ca18.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "1dd7f87ee847902900b8b44f2b53cc11a32f441f83328c08b0aea2b5e4f53147",
+    "opaque_bounds": [
+      375,
+      23,
+      1132,
+      1086
+    ],
+    "source_opaque_bounds": [
+      335,
+      31,
+      995,
+      960
+    ]
+  },
+  {
+    "resource": "CGKP17B",
+    "output": "assets/art/school-routes/CGKP17B.png",
+    "reference": "reference/original/images/cgkp17b/cgkp17b.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGKP17B. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Eyes HALF-LIDDED with a tired amused look, tiny CLOSED smile, same striped pajamas, head angle follows original2. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGKP10B.png",
+        "sha256": "67a00574601d92f017ee51c09c3b4fc92a7b5cf33688a02d15586246d66d2042",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgkp17b/cgkp17b.png",
+        "sha256": "e8f8491b94b001fb79b3b830b08ee4203935fab3bee96eda670b1f48e505a533",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-6b692173-46d8-452a-8a96-1e7d6ef64217.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "713743b5aef7790a8618ad6c02f9d2ee6366b0939837a3aa92b5a7fed31a6dcf",
+    "opaque_bounds": [
+      374,
+      24,
+      1132,
+      1086
+    ],
+    "source_opaque_bounds": [
+      335,
+      31,
+      995,
+      960
+    ]
+  },
+  {
+    "resource": "CGKP18B",
+    "output": "assets/art/school-routes/CGKP18B.png",
+    "reference": "reference/original/images/cgkp18b/cgkp18b.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGKP18B. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Eyes HALF-LIDDED, mildly annoyed brows and tiny CLOSED pouting mouth, same striped pajamas, exact original expression. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGKP10B.png",
+        "sha256": "67a00574601d92f017ee51c09c3b4fc92a7b5cf33688a02d15586246d66d2042",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgkp18b/cgkp18b.png",
+        "sha256": "5c99834d642a27740e9227181a2be869a1903a3f769648974d82935961f2165d",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-3332428b-6391-4986-85f8-7b35d41009a5.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "44150ddc9731c4ad9896aa54500346fa3abd802ffe7db902b311831d447f8091",
+    "opaque_bounds": [
+      375,
+      22,
+      1131,
+      1086
+    ],
+    "source_opaque_bounds": [
+      335,
+      31,
+      995,
+      960
+    ]
+  },
+  {
+    "resource": "CGKP19",
+    "output": "assets/art/school-routes/CGKP19.png",
+    "reference": "reference/original/images/cgkp19/cgkp19.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGKP19. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Both eyes HALF-LIDDED and a tiny CLOSED easy smile. Same pale mint-green short-sleeved zip-neck casual top as master, original2 head angle. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGKP15.png",
+        "sha256": "dab26a441035bb804ee777d43a9799010d48ec8a7d7e3212e5dae6c2f91a926e",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgkp19/cgkp19.png",
+        "sha256": "f057c7a1957f6f281950d00d819c408f8dd05ec0992fce8996172c304565b550",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-70115c58-636d-4698-8bdf-0c30018a977f.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "9d5598e4636ba84cf03a56e3f3180deda0cff08d430100579f8fc79926fe9a7c",
+    "opaque_bounds": [
+      338,
+      0,
+      1169,
+      1086
+    ],
+    "source_opaque_bounds": [
+      306,
+      31,
+      1010,
+      960
+    ]
+  },
+  {
+    "resource": "CGKP19B",
+    "output": "assets/art/school-routes/CGKP19B.png",
+    "reference": "reference/original/images/cgkp19b/cgkp19b.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGKP19B. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Both eyes HALF-LIDDED and tiny CLOSED gentle smile, same striped hospital pajamas, original2 head angle. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGKP10B.png",
+        "sha256": "67a00574601d92f017ee51c09c3b4fc92a7b5cf33688a02d15586246d66d2042",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgkp19b/cgkp19b.png",
+        "sha256": "4a3908e8d034f4a50b82bde56dca589315ddaff3246e5a1afe0c4ec7daa1a8a0",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8380278b-5174-42f8-a57a-9591808f7876.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "c46b8b2015b043b1cadbd2545d06b6d0a20c9cd50583358876e1783838d74eb8",
+    "opaque_bounds": [
+      370,
+      22,
+      1132,
+      1086
+    ],
+    "source_opaque_bounds": [
+      335,
+      31,
+      995,
+      960
+    ]
+  },
+  {
+    "resource": "CGKP20B",
+    "output": "assets/art/school-routes/CGKP20B.png",
+    "reference": "reference/original/images/cgkp20b/cgkp20b.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGKP20B. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Eyes HALF-LIDDED with raised worried brows, tiny slightly OPEN uncertain mouth and blush, same striped pajamas. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGKP10B.png",
+        "sha256": "67a00574601d92f017ee51c09c3b4fc92a7b5cf33688a02d15586246d66d2042",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgkp20b/cgkp20b.png",
+        "sha256": "41a1f12044897fb3000098f16c1f9920d2d6f218b4cc5a5d97cd14aee927c5d5",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-256a8e60-8002-439c-9252-6ee28aee83af.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "6fec6f32b37372319289b012ff3820ce1af1d8d110b45b614bf4921e9c6e5093",
+    "opaque_bounds": [
+      373,
+      22,
+      1132,
+      1086
+    ],
+    "source_opaque_bounds": [
+      335,
+      31,
+      995,
+      960
+    ]
+  },
+  {
+    "resource": "CGKP21B",
+    "output": "assets/art/school-routes/CGKP21B.png",
+    "reference": "reference/original/images/cgkp21b/cgkp21b.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGKP21B. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Both eyes CLOSED, brows inward and small OPEN subdued speaking mouth, original2 slight downward head tilt, same striped pajamas. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGKP10B.png",
+        "sha256": "67a00574601d92f017ee51c09c3b4fc92a7b5cf33688a02d15586246d66d2042",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgkp21b/cgkp21b.png",
+        "sha256": "51ce4cb1fd66e310b0bfcd813d804a0672864f96638496512a36a0dd341c83d6",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-63241e35-be03-4305-97af-759ab8e0e72e.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "b3acccb0ffdec2ad9f3d0c20d8ff541bf188109e4c82a3e6018dfd8d5316813b",
+    "opaque_bounds": [
+      371,
+      21,
+      1131,
+      1086
+    ],
+    "source_opaque_bounds": [
+      335,
+      31,
+      995,
+      960
+    ]
+  },
+  {
+    "resource": "CGKY20B",
+    "output": "assets/art/school-routes/CGKY20B.png",
+    "reference": "reference/original/images/cgky20b/cgky20b.png",
+    "alpha": true,
+    "prompt": "Use case: illustration-story. Asset CGKY20B. Image1 is the original identity, pose, costume and framing reference. Kyou Fujibayashi as Image1, long purple hair and white lace ribbon, VIOLET eyes both open, slightly amused curved speaking mouth, light blush, RIGHT hand lightly under chin with correct separate fingers. Cream sailor school uniform, white collar with burgundy edge and navy high neck. Preserve pose and expression rather than generic smile. No short hairstyle. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Output one isolated character on genuine transparent alpha, landscape1280x960-equivalent original framing, complete top of hair/accessories with margin and lower torso crop. No floating specks, colored fringe, haze or shadow outside the silhouette.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgky20b/cgky20b.png",
+        "sha256": "078aed487fb5ec3ff5fca14822b047b0f0a0ac5025d42dbba165e2fcb368bad8",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-6cb0b6f1-1e72-4dd3-ad46-8803f1206b4f.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "441e7ed18376441985745ef54ecebbc3deb8a25569801e5e14d3390d708e6830",
+    "opaque_bounds": [
+      269,
+      70,
+      1258,
+      1086
+    ],
+    "source_opaque_bounds": [
+      251,
+      71,
+      1100,
+      960
+    ]
+  },
+  {
+    "resource": "CGMS12",
+    "output": "assets/art/school-routes/CGMS12.png",
+    "reference": "reference/original/images/cgms12/cgms12.png",
+    "alpha": true,
+    "prompt": "Use case: illustration-story. Resource CGMS12. One isolated transparent adult Misae Sagara sprite CGMS12. Image1 source exact identity/outfit/pose reference. Adult woman with navy-blue hair in an elaborate loosely pinned bun, original swept bangs and long face-framing side locks. BOTH eyes CLOSED and mouth OPEN in a broad joyful laugh, blushing cheeks, original mature face and head tilt. White collared long-sleeve blouse with folded collar, butter-yellow apron with brown straps and edge trim, original body proportions and lower crop. Soft neutral daylight suitable for reuse. Landscape1280x960-equivalent composition, full hair with clear top margin, clean genuine transparent alpha, no specks, shadow or extra accessories. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgms12/cgms12.png",
+        "sha256": "bed97b048d8e5a528b2526309d70b915d0a5c3c4174297eebf2e731748b20c25",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a8558f28-b2b9-4fa1-b3d2-04c999158089.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "edc3ce2f72c228daaeead486e9ad23fc5610c41b5d88e9b892969bf9fe3c4ad2",
+    "opaque_bounds": [
+      281,
+      30,
+      1211,
+      1086
+    ],
+    "source_opaque_bounds": [
+      250,
+      36,
+      1070,
+      960
+    ]
+  },
+  {
+    "resource": "CGMS31",
+    "output": "assets/art/school-routes/CGMS31.png",
+    "reference": "reference/original/images/cgms31/cgms31.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGMS31. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Eyes CLOSED in contentment, tiny CLOSED smile, original youthful Misae head tilt and navy hair/burgundy ribbon; arms DOWN. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGMS34.png",
+        "sha256": "a532e68566d96d8dc176bdd1245aefc91d9e50c9c916fff002023f2bf2716cfe",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgms31/cgms31.png",
+        "sha256": "82dbd676c198afdab6bb14f6c3337f2c46ee72f9cb1a9489c71e30cb4f726272",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2bf5783f-7a6d-49a1-aee1-39388f65b982.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "7af9cb5fd9f45723722cbb005221f062d4b792338754b65989477067ac1e89d4",
+    "opaque_bounds": [
+      352,
+      89,
+      1195,
+      1086
+    ],
+    "source_opaque_bounds": [
+      317,
+      87,
+      1045,
+      960
+    ]
+  },
+  {
+    "resource": "CGMS31H",
+    "output": "assets/art/school-routes/CGMS31H.png",
+    "reference": "reference/original/images/cgms31h/cgms31h.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGMS31H. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Eyes CLOSED, tiny CLOSED happy smile. Preserve raised palm-up right hand at viewer left and exact fingers as master and source2. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGMS34H.png",
+        "sha256": "42d86237b22088a4e747820111f49550200bd4c90493803577e7e0bf379c4fe2",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgms31h/cgms31h.png",
+        "sha256": "8152733fe945b970db412ab39c70bff25e5b826970545bf04cd8a61bb0496efd",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2b1d0661-1e62-4114-9039-2b6a00b7f0f0.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "3263763e17bdd3049b71126041110a35cf0e332735e3f66a95b6c4d5da34b338",
+    "opaque_bounds": [
+      183,
+      88,
+      1193,
+      1086
+    ],
+    "source_opaque_bounds": [
+      190,
+      87,
+      1045,
+      960
+    ]
+  },
+  {
+    "resource": "CGMS33",
+    "output": "assets/art/school-routes/CGMS33.png",
+    "reference": "reference/original/images/cgms33/cgms33.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGMS33. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Eyes CLOSED, brows relaxed, small OPEN calm speaking mouth; arms DOWN. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGMS34.png",
+        "sha256": "a532e68566d96d8dc176bdd1245aefc91d9e50c9c916fff002023f2bf2716cfe",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgms33/cgms33.png",
+        "sha256": "5f28324b99168a8b8cc19c73d94a3a0cb783d2934b7965d02ce0e31be93024a7",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-12502a57-bc44-401e-8e07-d31f92635cc5.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "32e33c174e5fc2975c562ccc26bbdff30e76a814eb4bd2842bd677520d2e6b28",
+    "opaque_bounds": [
+      350,
+      88,
+      1188,
+      1086
+    ],
+    "source_opaque_bounds": [
+      317,
+      87,
+      1045,
+      960
+    ]
+  },
+  {
+    "resource": "CGMS33H",
+    "output": "assets/art/school-routes/CGMS33H.png",
+    "reference": "reference/original/images/cgms33h/cgms33h.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGMS33H. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Eyes CLOSED, small OPEN speaking mouth; palm-up hand at viewer left unchanged. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGMS34H.png",
+        "sha256": "42d86237b22088a4e747820111f49550200bd4c90493803577e7e0bf379c4fe2",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgms33h/cgms33h.png",
+        "sha256": "2e5ba5cf31bc33ae148b4cb313c66e8c3b34a8aa31f666349eb6bd8cbdcdbdcd",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-9c67cbfe-5652-41b6-8552-1df1564212c4.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "830887b5dcd44fa8fc556ca7e7e314d8f1bcb59f7fbdb83ebbb6a58fe1f164d1",
+    "opaque_bounds": [
+      174,
+      90,
+      1194,
+      1086
+    ],
+    "source_opaque_bounds": [
+      190,
+      87,
+      1045,
+      960
+    ]
+  },
+  {
+    "resource": "CGMS34",
+    "output": "assets/art/school-routes/CGMS34.png",
+    "reference": "reference/original/images/cgms34/cgms34.png",
+    "alpha": true,
+    "prompt": "Use case: illustration-story. Resource CGMS34. One isolated transparent teenage Misae Sagara sprite, CGMS34. Image1 original exact variant reference. Long layered navy-blue hair tied back with burgundy ribbon and long ribbon ends, heavy swept bangs, golden-green eyes both open with gently concerned drooping brows, small OPEN thoughtful speaking mouth, subtle blush, head tilted as source, arms DOWN. Cream school sailor jacket, white collar with burgundy double stripes, navy soft high-neck layer, green/yellow school badge. Preserve youthful original face proportions and original torso crop. Soft neutral light. Landscape1280x960 equivalent centered framing, full crown/ribbon margin and natural connected hair roots, genuine clean transparent alpha, no floating specks, background, shadow or added accessories. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgms34/cgms34.png",
+        "sha256": "45c692bb7e916cd949dd0b18ca496888a8522c7595852826c489972d3f56e96c",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e04805e9-6484-46b6-bcf1-0122575284fa.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "a532e68566d96d8dc176bdd1245aefc91d9e50c9c916fff002023f2bf2716cfe",
+    "opaque_bounds": [
+      354,
+      94,
+      1190,
+      1086
+    ],
+    "source_opaque_bounds": [
+      317,
+      87,
+      1045,
+      960
+    ]
+  },
+  {
+    "resource": "CGMS34H",
+    "output": "assets/art/school-routes/CGMS34H.png",
+    "reference": "reference/original/images/cgms34h/cgms34h.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGMS34H. Image1 is the approved same-batch identity/pose/style master, Image2 is the original exact variant reference. Teenage Misae, same original thoughtful open golden-green eyes and small open mouth as master. Change ONLY pose to Image2: raise her RIGHT hand (on viewer left) palm up at chest level, slightly spread natural fingers, correct sleeve and shoulder connections. Same sailor uniform, navy hair and burgundy ribbon. Preserve hand scale and shoulder tilt, no props. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Output one isolated character on genuine transparent alpha, landscape1280x960-equivalent original framing, complete top of hair/accessories with margin and lower torso crop. No floating specks, colored fringe, haze or shadow outside the silhouette.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGMS34.png",
+        "sha256": "a532e68566d96d8dc176bdd1245aefc91d9e50c9c916fff002023f2bf2716cfe",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgms34h/cgms34h.png",
+        "sha256": "e2291a4f898843065f2d3bff93df13afbee1b15e0fbd8e13e5e4b7cf7b659316",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-c6736023-d6f4-4d76-aa8b-ebabc2b61804.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "42d86237b22088a4e747820111f49550200bd4c90493803577e7e0bf379c4fe2",
+    "opaque_bounds": [
+      186,
+      91,
+      1191,
+      1086
+    ],
+    "source_opaque_bounds": [
+      190,
+      87,
+      1045,
+      960
+    ]
+  },
+  {
+    "resource": "CGMS35",
+    "output": "assets/art/school-routes/CGMS35.png",
+    "reference": "reference/original/images/cgms35/cgms35.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGMS35. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Golden-green eyes OPEN and brows raised, slightly larger OPEN surprised talking mouth; arms DOWN. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGMS34.png",
+        "sha256": "a532e68566d96d8dc176bdd1245aefc91d9e50c9c916fff002023f2bf2716cfe",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgms35/cgms35.png",
+        "sha256": "a261a909bfb8f3493986e5b1204aaed592eebdc42bd1a954e8ec471c3036fa0b",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-223ba59c-d038-43cb-9316-47abcece60c4.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "ba19e32f896cffe9d193dd67cf6ad7d4e4a8c5e6980013a126bdf883a9613367",
+    "opaque_bounds": [
+      352,
+      91,
+      1193,
+      1086
+    ],
+    "source_opaque_bounds": [
+      317,
+      87,
+      1045,
+      960
+    ]
+  },
+  {
+    "resource": "CGMS36",
+    "output": "assets/art/school-routes/CGMS36.png",
+    "reference": "reference/original/images/cgms36/cgms36.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGMS36. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Golden-green eyes OPEN, gentle inward brows, tiny CLOSED shy mouth; arms DOWN. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGMS34.png",
+        "sha256": "a532e68566d96d8dc176bdd1245aefc91d9e50c9c916fff002023f2bf2716cfe",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgms36/cgms36.png",
+        "sha256": "72231c966d8ec2caead18b36f8ce276ce403e69cde72546a45a16f5b2731c0cc",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-56bbf124-f93b-488c-90ee-256a7476dc18.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "df5a43f36bc7c455f36a757005b4abf96836b24ecdf8a926975e1f1176785242",
+    "opaque_bounds": [
+      352,
+      87,
+      1191,
+      1086
+    ],
+    "source_opaque_bounds": [
+      317,
+      87,
+      1045,
+      960
+    ]
+  },
+  {
+    "resource": "CGMS37",
+    "output": "assets/art/school-routes/CGMS37.png",
+    "reference": "reference/original/images/cgms37/cgms37.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGMS37. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Golden-green eyes OPEN, mildly stern brows and tiny CLOSED serious mouth; arms DOWN. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGMS34.png",
+        "sha256": "a532e68566d96d8dc176bdd1245aefc91d9e50c9c916fff002023f2bf2716cfe",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgms37/cgms37.png",
+        "sha256": "2d5f5aeb8a42b329698ac52c6e573275c52a0d8604ed30d2554f054631d4b634",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-3059a1ce-4ff9-4144-8301-2f8d8af4cf90.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "4d77bd80363ebc600c255173887ae5d4913a17a3c8bec1e9f5a3eea735e3cac4",
+    "opaque_bounds": [
+      353,
+      90,
+      1193,
+      1086
+    ],
+    "source_opaque_bounds": [
+      317,
+      87,
+      1045,
+      960
+    ]
+  },
+  {
+    "resource": "CGMS38",
+    "output": "assets/art/school-routes/CGMS38.png",
+    "reference": "reference/original/images/cgms38/cgms38.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGMS38. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Eyes CLOSED with cheerful arched brows, mouth widely OPEN in bright joyful laugh, blush; arms DOWN. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGMS34.png",
+        "sha256": "a532e68566d96d8dc176bdd1245aefc91d9e50c9c916fff002023f2bf2716cfe",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgms38/cgms38.png",
+        "sha256": "7a239e752a4d452673ca038dece7eac3d817c4c97d8ead3559c00989f4ac74ec",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-70638585-c082-45a2-ae05-369cecf834ef.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "8ab21df60ad7e8cf146d78c01b9f5e8d4f837b6ff74b617dc18437830e2f604a",
+    "opaque_bounds": [
+      351,
+      88,
+      1192,
+      1086
+    ],
+    "source_opaque_bounds": [
+      317,
+      87,
+      1045,
+      960
+    ]
+  },
+  {
+    "resource": "CGMS38H",
+    "output": "assets/art/school-routes/CGMS38H.png",
+    "reference": "reference/original/images/cgms38h/cgms38h.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGMS38H. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Eyes CLOSED and mouth widely OPEN laughing joyfully, blush; keep raised palm-up hand at viewer left. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGMS34H.png",
+        "sha256": "42d86237b22088a4e747820111f49550200bd4c90493803577e7e0bf379c4fe2",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgms38h/cgms38h.png",
+        "sha256": "77aa8bb7f740f35610f9b944b7f4ff306f3c5672b1f221f3a527369dd436628d",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-54753a55-b1c8-497d-acb3-8d9baaa08c7e.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "9fc55712d51dc266a48cfc17e80dd77752cda68faf989e3419ef096cdc6cfa87",
+    "opaque_bounds": [
+      183,
+      88,
+      1191,
+      1086
+    ],
+    "source_opaque_bounds": [
+      190,
+      87,
+      1045,
+      960
+    ]
+  },
+  {
+    "resource": "CGMS39",
+    "output": "assets/art/school-routes/CGMS39.png",
+    "reference": "reference/original/images/cgms39/cgms39.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGMS39. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Golden-green eyes OPEN, clearly worried inward brows, small CLOSED restrained mouth and light blush; arms DOWN. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGMS34.png",
+        "sha256": "a532e68566d96d8dc176bdd1245aefc91d9e50c9c916fff002023f2bf2716cfe",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgms39/cgms39.png",
+        "sha256": "9af47d4a6bc625fe676bb896b1919b076607bb92f15acf240b08e6053a961adc",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8c298724-c523-44bc-b200-e909b3e9581f.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "0cf68f4e595d35a835f40d1fbd203f91fb552f8e53eaefcc1fe9ac306dd91a89",
+    "opaque_bounds": [
+      351,
+      90,
+      1189,
+      1086
+    ],
+    "source_opaque_bounds": [
+      317,
+      87,
+      1045,
+      960
+    ]
+  },
+  {
+    "resource": "CGMS39H",
+    "output": "assets/art/school-routes/CGMS39H.png",
+    "reference": "reference/original/images/cgms39h/cgms39h.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGMS39H. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Golden-green eyes OPEN and worried brows, small CLOSED restrained mouth; keep palm-up hand at viewer left. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGMS34H.png",
+        "sha256": "42d86237b22088a4e747820111f49550200bd4c90493803577e7e0bf379c4fe2",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgms39h/cgms39h.png",
+        "sha256": "c454b1726452cd90d4dbaf28c47a2d855a4876207c6d84287b1d3ab5b5d56dbf",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-791d03cf-1313-42bc-a707-3990f960ef9b.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "697c9eeb027db9d73b55353e37fba3e82d49c7fca567249ba3b87a4c6867969e",
+    "opaque_bounds": [
+      187,
+      89,
+      1191,
+      1086
+    ],
+    "source_opaque_bounds": [
+      190,
+      87,
+      1045,
+      960
+    ]
+  },
+  {
+    "resource": "CGMS40",
+    "output": "assets/art/school-routes/CGMS40.png",
+    "reference": "reference/original/images/cgms40/cgms40.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGMS40. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Eyes CLOSED, tiny CLOSED content smile with subtle blush, slight head tilt; arms DOWN. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGMS34.png",
+        "sha256": "a532e68566d96d8dc176bdd1245aefc91d9e50c9c916fff002023f2bf2716cfe",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgms40/cgms40.png",
+        "sha256": "b8916dff2f951fccda4aad07f4dd30ef7b118b50a1ab42ff4d008eb1a70d1c4a",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-38cd2e6a-e48a-4213-b780-714c949990eb.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "0ffec912b4108f373f5f71a369b63f0dd35ee3673f800e8541e04bf8c7dc5496",
+    "opaque_bounds": [
+      356,
+      89,
+      1193,
+      1086
+    ],
+    "source_opaque_bounds": [
+      317,
+      87,
+      1045,
+      960
+    ]
+  },
+  {
+    "resource": "CGMS40H",
+    "output": "assets/art/school-routes/CGMS40H.png",
+    "reference": "reference/original/images/cgms40h/cgms40h.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGMS40H. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Eyes CLOSED, tiny CLOSED content smile, original2 tilt; preserve raised palm-up hand and fingers. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGMS34H.png",
+        "sha256": "42d86237b22088a4e747820111f49550200bd4c90493803577e7e0bf379c4fe2",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgms40h/cgms40h.png",
+        "sha256": "543719c15d7bd649dbae7d39c1aab2e108e0eae9839955f0b8adc9c18fa2cc4f",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-53b315bf-f735-42e6-b892-c0d6e0232ac4.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "a7d5510401e028b31181285080f675a1a865ed2c25a2440e2062c3dc53948fc3",
+    "opaque_bounds": [
+      183,
+      88,
+      1193,
+      1086
+    ],
+    "source_opaque_bounds": [
+      190,
+      87,
+      1045,
+      960
+    ]
+  },
+  {
+    "resource": "CGMS41",
+    "output": "assets/art/school-routes/CGMS41.png",
+    "reference": "reference/original/images/cgms41/cgms41.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGMS41. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Golden-green eyes WIDE OPEN, lifted brows and large OPEN alarmed exclamation mouth; arms DOWN. Preserve original surprise without changing identity. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGMS34.png",
+        "sha256": "a532e68566d96d8dc176bdd1245aefc91d9e50c9c916fff002023f2bf2716cfe",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgms41/cgms41.png",
+        "sha256": "b85fca7521fd670538b7edaf921c4136958fa4c3b0880cba2d79664ae1578411",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ff37b8d5-a087-4a82-9649-c2d37792a550.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "a3d10d4c8df0fe1e8712a780bef4c5461dc4670febca4cb25169d7b2d6b1fd6c",
+    "opaque_bounds": [
+      351,
+      90,
+      1190,
+      1086
+    ],
+    "source_opaque_bounds": [
+      317,
+      87,
+      1045,
+      960
+    ]
+  },
+  {
+    "resource": "CGMS42",
+    "output": "assets/art/school-routes/CGMS42.png",
+    "reference": "reference/original/images/cgms42/cgms42.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGMS42. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Golden-green eyes OPEN, small CLOSED sly smile and slightly confident brows; arms DOWN. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGMS34.png",
+        "sha256": "a532e68566d96d8dc176bdd1245aefc91d9e50c9c916fff002023f2bf2716cfe",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgms42/cgms42.png",
+        "sha256": "edf7dc41a9244b752e364456c1e25652501fbfd5746c1df3eb3573b9c2234f88",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-02bb1e4b-ec89-46d9-896e-d19b9ceb57f5.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "e05ce62feb423fb892111677f909afdf765515f215e2df559f4af4d1b0ac94ee",
+    "opaque_bounds": [
+      352,
+      88,
+      1190,
+      1086
+    ],
+    "source_opaque_bounds": [
+      317,
+      87,
+      1045,
+      960
+    ]
+  },
+  {
+    "resource": "CGMS42H",
+    "output": "assets/art/school-routes/CGMS42H.png",
+    "reference": "reference/original/images/cgms42h/cgms42h.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGMS42H. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Golden-green eyes OPEN, tiny CLOSED confident smile and relaxed brows; preserve palm-up hand at viewer left. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGMS34H.png",
+        "sha256": "42d86237b22088a4e747820111f49550200bd4c90493803577e7e0bf379c4fe2",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgms42h/cgms42h.png",
+        "sha256": "b2faa759d083916be7d07e1b681e9d8f6626ca74c6735ae2f8a78ed5682cfbb1",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2909dc57-9335-495e-9ab7-009bd3962023.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "caa93d5cdaae23616872703e0e1706680db3336e8a75f455115f4471dcb4d4b1",
+    "opaque_bounds": [
+      187,
+      87,
+      1191,
+      1086
+    ],
+    "source_opaque_bounds": [
+      190,
+      87,
+      1045,
+      960
+    ]
+  },
+  {
+    "resource": "CGRY11H",
+    "output": "assets/art/school-routes/CGRY11H.png",
+    "reference": "reference/original/images/cgry11h/cgry11h.png",
+    "alpha": true,
+    "prompt": "Use case: illustration-story. Resource CGRY11H. One isolated transparent Ryou Fujibayashi nurse-outfit sprite CGRY11H. Image1 exact original identity, expression, pose and costume reference. Short lilac-purple bob with original white lace ribbon at left, large BLUE eyes both open, gentle tiny closed smile, blush, same small head tilt and quiet face. White nurse cap with pink cross and gray trim, light blue plaid short-sleeved blouse with white pointed collar, white frilled bib apron and pink cross. Preserve the plaid pattern as deliberate fabric design, head/torso proportions and arms behind body. Soft neutral light. Landscape1280x960 equivalent original framing with full cap visible and transparent margin, genuine clean transparent alpha, no floating specks, background, external shadow or props. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgry11h/cgry11h.png",
+        "sha256": "b47227688db78c95ca0ad2cf1595b98d4e44f04623a0f21fcd6c6a9f3b993d47",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-6f17b0e0-3854-46a6-9e0d-b4e6f5cd2f56.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "82da1a88ddcea2b6e21f6809df37d3201b57eb5395f571f686c26a932d420f29",
+    "opaque_bounds": [
+      367,
+      19,
+      1012,
+      1086
+    ],
+    "source_opaque_bounds": [
+      327,
+      23,
+      896,
+      960
+    ]
+  },
+  {
+    "resource": "CGRY12H",
+    "output": "assets/art/school-routes/CGRY12H.png",
+    "reference": "reference/original/images/cgry12h/cgry12h.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGRY12H. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Both eyes CLOSED, small OPEN happy laughing mouth, slight blush, same nurse cap/plaid/white frilled bib; arms behind. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGRY11H.png",
+        "sha256": "82da1a88ddcea2b6e21f6809df37d3201b57eb5395f571f686c26a932d420f29",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgry12h/cgry12h.png",
+        "sha256": "8d17cfe2fd8de218c0fc478b1a11d9fbe47f46957fb785b50cae7c53808bb434",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-be2c6280-4c11-4dda-b28e-d4f8e527d672.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "e5362c92913ccf5c50e28743bb45aa26a50d111700a23f2114d7a563d98894fb",
+    "opaque_bounds": [
+      365,
+      16,
+      1015,
+      1086
+    ],
+    "source_opaque_bounds": [
+      327,
+      23,
+      896,
+      960
+    ]
+  },
+  {
+    "resource": "CGRY15H",
+    "output": "assets/art/school-routes/CGRY15H.png",
+    "reference": "reference/original/images/cgry15h/cgry15h.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGRY15H. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Blue eyes OPEN looking slightly aside with worried brows, tiny CLOSED tense mouth, original head tilt, same nurse outfit. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGRY11H.png",
+        "sha256": "82da1a88ddcea2b6e21f6809df37d3201b57eb5395f571f686c26a932d420f29",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgry15h/cgry15h.png",
+        "sha256": "39df084043bf5ef09c52e5e4a6e9c64cf0ee07837ffea35f0626f64233f6986d",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7f815313-c365-422d-9f3d-de07a1f50ee4.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "16ed786d83d9713a55007ca600aa9526eca14f6a2da989c8ac790ee1c9a02ac3",
+    "opaque_bounds": [
+      361,
+      12,
+      1019,
+      1086
+    ],
+    "source_opaque_bounds": [
+      327,
+      23,
+      896,
+      960
+    ]
+  },
+  {
+    "resource": "CGRY17H",
+    "output": "assets/art/school-routes/CGRY17H.png",
+    "reference": "reference/original/images/cgry17h/cgry17h.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGRY17H. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Both eyes CLOSED with subdued inward brows and tiny CLOSED pouting mouth, same nurse outfit, no smile added. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGRY11H.png",
+        "sha256": "82da1a88ddcea2b6e21f6809df37d3201b57eb5395f571f686c26a932d420f29",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgry17h/cgry17h.png",
+        "sha256": "5dce80a6baabb1db2926132bca516051ce4327979acc7c7fb5f8a510fbaf7788",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-290f772d-fb66-41a0-ac92-3108488d9398.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "ae568da4048b6e8290d7d6550d7f000a2c3cd3f48884bf234345cfa7cb1978c9",
+    "opaque_bounds": [
+      363,
+      16,
+      1016,
+      1086
+    ],
+    "source_opaque_bounds": [
+      327,
+      23,
+      896,
+      960
+    ]
+  },
+  {
+    "resource": "CGRY18H",
+    "output": "assets/art/school-routes/CGRY18H.png",
+    "reference": "reference/original/images/cgry18h/cgry18h.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGRY18H. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Blue eyes OPEN, worried raised brows, small OPEN uncertain speaking mouth and blush, same nurse outfit. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGRY11H.png",
+        "sha256": "82da1a88ddcea2b6e21f6809df37d3201b57eb5395f571f686c26a932d420f29",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgry18h/cgry18h.png",
+        "sha256": "b865484b2a9d33b35ab20b2c9983b1fee0e007fba40df2ff30b04602473f3375",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d5b9858e-80d0-4bcf-93dc-67fe18aeaed5.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "a6a84ed948ffcdb3008a93ce841ec44020de44258b4c6acdbd916a3c57d7bc21",
+    "opaque_bounds": [
+      360,
+      17,
+      1022,
+      1086
+    ],
+    "source_opaque_bounds": [
+      327,
+      23,
+      896,
+      960
+    ]
+  },
+  {
+    "resource": "CGRY19H",
+    "output": "assets/art/school-routes/CGRY19H.png",
+    "reference": "reference/original/images/cgry19h/cgry19h.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGRY19H. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Blue eyes OPEN, neutral straight brows, tiny CLOSED neutral mouth, same nurse outfit. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGRY11H.png",
+        "sha256": "82da1a88ddcea2b6e21f6809df37d3201b57eb5395f571f686c26a932d420f29",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgry19h/cgry19h.png",
+        "sha256": "a8e21927aef5dd8ab217aca9adcd4bdce014a67688fd9ae36641a485b8ea6b73",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-492afe26-6f5f-406a-a95f-c0776fa148a0.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "291ace87a3b3f5f932dea7ec139e75821409cf3fbf6e6d3bfe68d31f1322bfe7",
+    "opaque_bounds": [
+      365,
+      13,
+      1016,
+      1086
+    ],
+    "source_opaque_bounds": [
+      327,
+      23,
+      896,
+      960
+    ]
+  },
+  {
+    "resource": "CGRY20I",
+    "output": "assets/art/school-routes/CGRY20I.png",
+    "reference": "reference/original/images/cgry20i/cgry20i.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGRY20I. Image1 is the approved same-batch identity/pose/style master, Image2 is the original exact variant reference. Ryou same nurse costume/cap/plaid/white frilled bib. Image2 defines both eyes WIDE OPEN in surprise, small OPEN mouth and flushed cheeks, RIGHT index fingertip lightly at her chin with other fingers naturally folded. Preserve exact source hand and forearm, head tilt, no extra fingers or added props. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Output one isolated character on genuine transparent alpha, landscape1280x960-equivalent original framing, complete top of hair/accessories with margin and lower torso crop. No floating specks, colored fringe, haze or shadow outside the silhouette.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGRY11H.png",
+        "sha256": "82da1a88ddcea2b6e21f6809df37d3201b57eb5395f571f686c26a932d420f29",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgry20i/cgry20i.png",
+        "sha256": "3103f78d8ab4a2bf893df188657626127dea495628d921540ed227a0ceb8b81b",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-43257b5b-979f-48c2-a256-e02cd9f4f82f.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "5da5b2b5439272311bc111903fb0ed605772c2127ccdf4101c820d86af06196f",
+    "opaque_bounds": [
+      358,
+      16,
+      1028,
+      1086
+    ],
+    "source_opaque_bounds": [
+      327,
+      23,
+      896,
+      960
+    ]
+  },
+  {
+    "resource": "CGRY21H",
+    "output": "assets/art/school-routes/CGRY21H.png",
+    "reference": "reference/original/images/cgry21h/cgry21h.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGRY21H. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Both eyes CLOSED and mouth OPEN in bright gentle laugh, blush, same nurse outfit, arms behind. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGRY11H.png",
+        "sha256": "82da1a88ddcea2b6e21f6809df37d3201b57eb5395f571f686c26a932d420f29",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgry21h/cgry21h.png",
+        "sha256": "a30bdda32787d6b85777befb7e9f7c4cf9ceace8861f97dd40ec6602fd4100e5",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-9f06cad2-d9d7-47ce-8d59-7b310f542ffa.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "c86ca0c6f73558ebbcce6be634e0767e697f0292c24528a4488536b5889f5620",
+    "opaque_bounds": [
+      360,
+      15,
+      1020,
+      1086
+    ],
+    "source_opaque_bounds": [
+      327,
+      23,
+      896,
+      960
+    ]
+  },
+  {
+    "resource": "CGRY21I",
+    "output": "assets/art/school-routes/CGRY21I.png",
+    "reference": "reference/original/images/cgry21i/cgry21i.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGRY21I. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Both eyes CLOSED, mouth OPEN happy laugh, preserve chin-touching right hand, source2 ring/accessories and same nurse outfit. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGRY20I.png",
+        "sha256": "5da5b2b5439272311bc111903fb0ed605772c2127ccdf4101c820d86af06196f",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgry21i/cgry21i.png",
+        "sha256": "c5f83735d60dc8f0945e8f21d13e458705a5243f9dd363f5403716ff55abc11b",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-54510c18-3f49-4225-96b5-f0acc7ad35b4.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "794457911294ff1ad6166beecc26158840ae493942ddd6997740d953002237b0",
+    "opaque_bounds": [
+      352,
+      12,
+      1033,
+      1086
+    ],
+    "source_opaque_bounds": [
+      327,
+      23,
+      896,
+      960
+    ]
+  },
+  {
+    "resource": "CGRY22H",
+    "output": "assets/art/school-routes/CGRY22H.png",
+    "reference": "reference/original/images/cgry22h/cgry22h.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGRY22H. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Blue eyes OPEN, gentle small CLOSED smile, faint blush and source2 head tilt, same nurse outfit. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGRY11H.png",
+        "sha256": "82da1a88ddcea2b6e21f6809df37d3201b57eb5395f571f686c26a932d420f29",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgry22h/cgry22h.png",
+        "sha256": "5475eceb81d86d9f94f76efaa876eb54b102208c9646a41b5d09c7aee745db3a",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-30083718-d6a0-4a2e-9942-81131f77bd06.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "b501db063db768d792820cde0648ebadaf2b1a2dffabe838b26057043f9254d6",
+    "opaque_bounds": [
+      365,
+      19,
+      1019,
+      1086
+    ],
+    "source_opaque_bounds": [
+      327,
+      23,
+      896,
+      960
+    ]
+  },
+  {
+    "resource": "CGRY22I",
+    "output": "assets/art/school-routes/CGRY22I.png",
+    "reference": "reference/original/images/cgry22i/cgry22i.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGRY22I. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Blue eyes OPEN, tiny CLOSED gentle smile, preserve original chin-touching hand and source2 ring/accessories, same nurse outfit. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGRY20I.png",
+        "sha256": "5da5b2b5439272311bc111903fb0ed605772c2127ccdf4101c820d86af06196f",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgry22i/cgry22i.png",
+        "sha256": "c1c9289625132c59fd87d3e9db66978420ca32db8530f986b778a478135b749b",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-580c3646-ed2a-401f-ab14-c735ba556df6.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "ba044857dd571feae500ba9d3b48a366267aa651d23456607fbc559f13a29b68",
+    "opaque_bounds": [
+      354,
+      13,
+      1034,
+      1086
+    ],
+    "source_opaque_bounds": [
+      327,
+      23,
+      896,
+      960
+    ]
+  },
+  {
+    "resource": "CGRY26D",
+    "output": "assets/art/school-routes/CGRY26D.png",
+    "reference": "reference/original/images/cgry26d/cgry26d.png",
+    "alpha": true,
+    "prompt": "Use case: illustration-story. Asset CGRY26D. Image1 is the original identity, pose, costume and framing reference. Ryou Fujibayashi as Image1, short purple bob and white lace ribbon, BLUE eyes both open, reserved tiny closed mouth with quiet downward look and blush. White long-sleeved shirt with tall pointed collar and brown/gold fine edging, navy sleeveless school jumper pinafore over it, same exact angle and original crop. NO nurse cap, no frills or crosses. Genuine isolated alpha. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Output one isolated character on genuine transparent alpha, landscape1280x960-equivalent original framing, complete top of hair/accessories with margin and lower torso crop. No floating specks, colored fringe, haze or shadow outside the silhouette.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgry26d/cgry26d.png",
+        "sha256": "c808b2a79131f4a776c8126eb2390087657b24a915293fd9bd25f5eb069f2088",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-392c7b4d-b362-43e2-b377-58003554c134.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "33f8e125b067b6d3c558da39e18ae25f18d33704ca625c790b730b00e67fc292",
+    "opaque_bounds": [
+      419,
+      105,
+      1011,
+      1086
+    ],
+    "source_opaque_bounds": [
+      375,
+      97,
+      896,
+      960
+    ]
+  },
+  {
+    "resource": "CGRY26H",
+    "output": "assets/art/school-routes/CGRY26H.png",
+    "reference": "reference/original/images/cgry26h/cgry26h.png",
+    "alpha": true,
+    "prompt": "Use case: identity-preserve. Asset CGRY26H. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Blue eyes OPEN, calm reserved tiny CLOSED mouth, slightly lowered gaze and original2 head tilt, same nurse cap/outfit, arms behind. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Same landscape1280x960-equivalent composition, exactly ONE character isolated on genuine transparent alpha. Full cap/hair/ribbons with clear top margin, original lower crop. Match source2 all accessories, avoid additional jewelry. Keep soft neutral light, no background, floating specks, colored fringe or external shadow.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/CGRY11H.png",
+        "sha256": "82da1a88ddcea2b6e21f6809df37d3201b57eb5395f571f686c26a932d420f29",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/cgry26h/cgry26h.png",
+        "sha256": "58c053c70f850aaf0f7b2c8c9fa1a328d1a74d078454f41c864c81b61f46f66a",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2c0d0b14-d7bb-4a38-a43d-95b58fdab270.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "8a581c81bf89d305c3230cc142dabf26e96cb3a02b87f37cd274d6e13256109c",
+    "opaque_bounds": [
+      365,
+      15,
+      1017,
+      1086
+    ],
+    "source_opaque_bounds": [
+      327,
+      23,
+      896,
+      960
+    ]
+  },
+  {
+    "resource": "FGKY11A",
+    "output": "assets/art/school-routes/FGKY11A.png",
+    "reference": "reference/original/images/FGKY11A/FGKY11A.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Asset FGKY11A. Image1 is the original identity, pose, costume and framing reference. Full opaque16:9 event CG,1920x1080. Image1 character/composition/acting reference. CHARACTERS: Ryou (not her long-haired sister), short lilac-purple bob and white lace hair ribbon, face in side profile pressed into Tomoya's chest, eyes squeezed nearly shut and TEARS flowing down visible cheek, small distressed sobbing mouth. White and navy school pinafore with brown-trim collar. Her right hand naturally grips folds of Tomoya's dark olive-green ribbed high-neck knit sweater, his hand gently holds her shoulder from lower left. Tomoya's face cropped above mouth as source, do not invent face or extra arms. Hands have natural separate fingers and believable fabric contact. Hair layers softly defined without oil lines, matte sweater and shirt. BACKGROUND: soft bright hospital window daylight, pale blurred room edges, no added props, preserve intimate close framing and crying emotion. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. ",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGKY11A/FGKY11A.png",
+        "sha256": "c432be753447675407649b9d731b67cd86b62847b922eb0bbf052e7246680891",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-63f37e74-5bf6-4589-bb5e-4c853b793f32.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "f2ea34ef53dfd9317bd42ce2b563e5a70b3d32251c423e4f5d7e63a4740e7dcb"
+  },
+  {
+    "resource": "FGKY11B",
+    "output": "assets/art/school-routes/FGKY11B.png",
+    "reference": "reference/original/images/FGKY11B/FGKY11B.png",
+    "alpha": false,
+    "prompt": "Use case: identity-preserve. Asset FGKY11B. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Change lighting ONLY to the original2 cold BLUE NIGHT variation. Preserve exactly Ryou's short purple bob, white ribbon, crying closed eyes and tears, face pressed against Tomoya's olive-green ribbed sweater, both distinct gripping/supporting hands, white/navy school pinafore, scene geometry and close framing. Background remains softly blurred hospital-window area at night. No moon, extra people, altered expression, wardrobe or new props. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Full opaque16:9 scene, same wide framing as master when supplied.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/FGKY11A.png",
+        "sha256": "f2ea34ef53dfd9317bd42ce2b563e5a70b3d32251c423e4f5d7e63a4740e7dcb",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/FGKY11B/FGKY11B.png",
+        "sha256": "3c095da09cce0c0d3f1942a9a3275d01132bcc14dd158636ff5d861db8738b57",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-754433d3-d89c-40fa-8fef-81668e040de1.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "2793807b37800212286ff0526325a122943af78c9893a601b5176e55c55348b6"
+  },
+  {
+    "resource": "FGSB10",
+    "output": "assets/art/school-routes/FGSB10.png",
+    "reference": "reference/original/images/FGSB10/FGSB10.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Asset FGSB10. Image1 is the original identity, pose, costume and framing reference. Full opaque16:9 event CG,1920x1080. Image1 EXACT reference for deliberate pale MEMORY SKETCH aesthetic and composition. Preserve elderly Yukimura Koumura in center background, gray neatly parted hair, mustache/beard, kind CLOSED smiling eyes, beige cardigan/jacket, white trousers, both hands resting atop his walking cane. Three younger people in foreground as original: dark green-haired youth left in blue garment mostly seen from behind; golden-brown-haired girl in center from BACK with two small green ribbons; dark spiky-haired laughing boy right wearing dark top. These are past students seen in a remembered scene. Retain their distinct hair, exact angles and occlusion, connected hands and cane. BACKGROUND: intentionally mostly WHITE with extremely pale warm peach vignette; soft colored pencil/graphite crosshatching and delicate pastel lines, gently fading edges. Do not replace the memory sketch with a realistic scene or invent a schoolyard. No sharp oily highlights, text or logos. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. ",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGSB10/FGSB10.png",
+        "sha256": "b95262e6f83f52ba6dbefa218d35db1006da14c00d9393429859ffab3b52b13a",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f5a598b9-d3c0-467c-a980-cb820da9ed37.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "83bfd21ed189136b2c31f41c07a7909bfee9ca5ed7adca05771124816cfbcd36"
+  },
+  {
+    "resource": "FGSB13A",
+    "output": "assets/art/school-routes/FGSB13A.png",
+    "reference": "reference/original/images/FGSB13A/FGSB13A.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Asset FGSB13A. Image1 is the original identity, pose, costume and framing reference. Full opaque16:9 event CG,1920x1080. Image1 exact composition and pose reference. CHARACTER: Kappei Hiiragi, youthful young ADULT MALE, short tousled golden-brown hair, large soft brown-gray eyes OPEN, gentle slightly shy closed smile and blush. Seated supported by white pillow in hospital bed, light blue pajama shirt with dark blue vertical stripes and button front. His RIGHT arm reaches toward camera in strong gentle foreshortening; viewer's hand clasps it at lower left, preserve two distinct wrists and credible fingers, no fused or surplus fingers. Natural layered hair, matte soft pajama fabric, preserve original male identity. BACKGROUND: understated pale clinical hospital room with white bedding, pillow and bedside cabinet at left, soft calm window daylight. Keep original intimate slightly elevated camera; expand to wide framing without stretching face or cutting the handshake. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. ",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGSB13A/FGSB13A.png",
+        "sha256": "96d272a05ccbdaf764e6b8cc44dd180c41a9ab618d6dae27d0abcddeb011466e",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-24eb82f0-6e29-47fd-8ad8-67d612ebe406.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "28990429ecd5b6a1b5ce4e3436fb5cf3061dd06e35cca71fdb1c22af2c95e87c"
+  },
+  {
+    "resource": "FGSB13B",
+    "output": "assets/art/school-routes/FGSB13B.png",
+    "reference": "reference/original/images/FGSB13B/FGSB13B.png",
+    "alpha": false,
+    "prompt": "Use case: identity-preserve. Asset FGSB13B. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Original2 is the softly FADING TO WHITE ending variant. Preserve exact Kappei brown-gray eyes OPEN and small gentle smile, same original face and layered golden-brown hair, striped pajamas, bed pose, foreshortened arm and natural handshake. Add the original luminous pale WHITE veil/fade across hospital room and character while keeping eyes, face and fingers readable. Do not change pose, framing, identity or add characters. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Full opaque16:9 scene, same wide framing as master when supplied.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/school-routes/FGSB13A.png",
+        "sha256": "28990429ecd5b6a1b5ce4e3436fb5cf3061dd06e35cca71fdb1c22af2c95e87c",
+        "role": "same-batch master for pose, costume and scene continuity"
+      },
+      {
+        "path": "reference/original/images/FGSB13B/FGSB13B.png",
+        "sha256": "f702b03d24410fdaccb8f100cc4bd4ec5db2b7be8a3f4a30a0f147baf5ca73e7",
+        "role": "original-game identity, variant and composition reference"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-149b98ee-55ab-4625-9a10-c5b41ad52f95.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "988dc4a2f93f62fdcbae33734c86859be5198901e6bf0fd49b90c70701ab8748"
   }
 ]

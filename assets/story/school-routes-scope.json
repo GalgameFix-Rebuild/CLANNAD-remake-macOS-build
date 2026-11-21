@@ -1,0 +1,38 @@
+{
+  "previous_date": "0518",
+  "previous_git_commit": "d7d04dbf2426c2f63d23d02ead7966492f42416d",
+  "previous_fingerprint": "0f45722ec6f6bf0d",
+  "previous_events": 159111,
+  "previous_messages": 79957,
+  "previous_score": "assets/direction/opening-may18-complete-v5.json",
+  "previous_story": "assets/story/opening-may18-complete-v5.json",
+  "source_ranges": {
+    "seen7500.ss": [
+      4386,
+      7998
+    ],
+    "seen7600.ss": [
+      2147,
+      9708
+    ],
+    "seen6444.ss": [
+      529,
+      792
+    ],
+    "seen7300.ss": [
+      1,
+      667
+    ]
+  },
+  "previous_art_count": 1165,
+  "previous_art_canonical_sha256": "4d658aa91cf31ba5e3e7e951c8baeb113c5dd027f5023541429d9d124a062ada",
+  "previous_scene_anchors": 2136,
+  "previous_scene_anchors_canonical_sha256": "778df4b4b39c866c0952e4acdf6c2b6e11bff7a2bc38e142dfacce11ea45e98b",
+  "scope_notes": [
+    "Finish the three school-route truncations identified by the completeness inspection.",
+    "Preserve all old message IDs and event ordinals; only three formerly finished saves resume. Other original endings remain closed.",
+    "Kappei/Yoshino variant follows real earlier choices, without injecting encounter flags.",
+    "Native localized ending cards retain source timings; no bitmap copies.",
+    "After Story follows after these route closures and regression repairs, as authorized by the user."
+  ]
+}

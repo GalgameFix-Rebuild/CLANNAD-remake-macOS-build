@@ -1,7 +1,8 @@
 """Incremental May12 source, retained old cursor interfaces and new media only."""
 import hashlib,json,re,unittest
 from may12 import BASE,NEW_SCENES,MAY11_FINGERPRINT
-read=lambda p:json.loads((BASE/p).read_text())
+from chapter_test_fixture import fixture_reader
+read = fixture_reader('may12')
 class May12Tests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):

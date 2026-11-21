@@ -3,6 +3,9 @@ import json
 import unittest
 from compile_chapters import Compiler, SCENES, SOURCE_RANGES, BASE, condition, evaluate, tokens
 
+from chapter_test_fixture import fixture_reader
+read = fixture_reader('april28')
+
 class ChapterCompilerTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -60,8 +63,8 @@ class ChapterCompilerTests(unittest.TestCase):
     def test_existing_export_is_reproducible_and_assets_present(self):
         from april28 import build_chapter
         story,score,_=build_chapter(Compiler())
-        self.assertEqual(story,json.loads((BASE/'assets/story/opening.json').read_text()))
-        self.assertEqual(score,json.loads((BASE/'assets/direction/opening.json').read_text()))
+        self.assertEqual(story,read('assets/story/opening.json'))
+        self.assertEqual(score,read('assets/direction/opening.json'))
         from pathlib import Path
         assets={p.stem for d in ['chapter-one','chapter-two','april16-18','april19-21','april22','april23-25','april26','april27','april28'] for p in (BASE/'assets/art'/d).glob('*.png')}
         import re
@@ -75,8 +78,8 @@ class ChapterCompilerTests(unittest.TestCase):
             for p in step.get('portraits',[]):self.assertTrue(p in assets or p.startswith('FGMS'))
             if step['kind']=='voice':self.assertTrue((BASE/f"assets/audio/voice-{step['clip_id']}.ogg").is_file())
         by_id={n['id']:n for n in self.story['nodes']}
-        art_entries=json.loads((BASE/'assets/story/art-review-checkpoints.json').read_text())
-        checkpoints=json.loads((BASE/'assets/story/checkpoints.json').read_text())
+        art_entries=read('assets/story/art-review-checkpoints.json')
+        checkpoints=read('assets/story/checkpoints.json')
         for entry in art_entries:
             self.assertIn(entry,checkpoints)
             node=by_id[entry['node_id']]
@@ -90,8 +93,8 @@ class ChapterCompilerTests(unittest.TestCase):
         self.assertIn('savepoint',inc[index][1])
         self.assertEqual(inc[index+1][1],'$calendar')
         starts=[i for i,s in enumerate(self.score['steps']) if s['kind']=='calendar_start']
-        self.assertEqual(len(starts),31)
-        self.assertEqual({self.score['steps'][i]['id'] for i in starts},{f'04{day}' for day in range(14,28)})
+        self.assertEqual(len(starts),39)
+        self.assertEqual({self.score['steps'][i]['id'] for i in starts},{f'04{day}' for day in range(14,29)})
         for i in starts:
             ident=self.score['steps'][i]['id']
             block=self.score['steps'][i:i+7]
@@ -102,7 +105,7 @@ class ChapterCompilerTests(unittest.TestCase):
             self.assertTrue(all(s['source']==block[0]['source'] for s in block))
 
     def test_daily_checkpoints_have_replay_routes_for_the_selected_day(self):
-        checkpoints=json.loads((BASE/'assets/story/checkpoints.json').read_text())
+        checkpoints=read('assets/story/checkpoints.json')
         for entry in checkpoints:
             group=entry['group']
             day=14+group if group<=4 else 12+group if group>=7 else None
@@ -117,12 +120,14 @@ class ChapterCompilerTests(unittest.TestCase):
 
     def test_legacy_cursor_mapping_preserves_source_events_after_insertions(self):
         records=json.loads((BASE/'assets/direction/legacy-v5-fingerprints.json').read_text())
-        for revision,record in zip(self.score['compatible_revisions'],records,strict=True):
+        revisions={r['fingerprint']:r for r in self.score['compatible_revisions']}
+        for record in records:
+            revision=revisions[record['fingerprint']]
             old=json.loads((BASE/'assets/direction'/record['baseline']).read_text())
             for i,step in enumerate(old['steps'],1):
                 cursor=revision['cursors'][i]
                 self.assertEqual(self.score['steps'][cursor-1]['source'],step['source'])
-        self.assertEqual(len(self.score['compatible_revisions']),11)
+        self.assertTrue(set(r['fingerprint'] for r in records) <= revisions.keys())
 
     def test_shared_kotomi_calls_and_early_tomoyo_returns_are_real_control_flow(self):
         steps=self.score['steps']
@@ -132,14 +137,14 @@ class ChapterCompilerTests(unittest.TestCase):
         self.assertEqual(steps[calls[0]['target']]['source']['file'],'seen4415.ss')
         self.assertEqual(sum(s['kind']=='return' and s['source']['file']=='seen2415.ss' for s in steps),3)
         end=next(s for s in steps if s.get('next_scene')=='seen0428')
-        self.assertEqual(end['target'],len(steps))
+        self.assertEqual(steps[end['target']]['source']['file'],'seen0428.ss')
         self.assertIn('seen0418.ss',{s['source']['file'] for s in steps})
         self.assertIn('seen0421.ss',{s['source']['file'] for s in steps})
         self.assertNotIn('seen0427.ss',{s['source']['file'] for s in steps})
 
     def test_new_shared_routes_keep_source_day_boundaries_and_rain_commands(self):
         steps=self.score['steps']
-        for script,last in [('seen6900',735),('seen7100',1595),('seen7500',4385),('seen7600',2146),('seen7400',8116)]:
+        for script,last in [('seen6900',853),('seen7100',1595),('seen7500',4385),('seen7600',2146),('seen7400',8879)]:
             self.assertLessEqual(max(s['source']['line'] for s in steps if s['source']['file']==script+'.ss'),last)
         self.assertTrue(any(s.get('next_scene')=='seen7500:bounded-end' and s['target']==len(steps) for s in steps))
         self.assertEqual(sum(s['kind']=='ambient' and s['resource']=='AME' for s in steps),5)

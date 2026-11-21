@@ -122,6 +122,7 @@ def main():
                 nonlocal seq
                 seq+=1
                 xt.XTestFakeMotionEvent(connection,-1,x+px,y+py,0)
+                x11.XFlush(connection);time.sleep(.07)
                 xt.XTestFakeButtonEvent(connection,button,1,0);xt.XTestFakeButtonEvent(connection,button,0,0)
                 x11.XFlush(connection)
                 marker=f'[CLICK #{seq}]';deadline=time.monotonic()+5

@@ -1168,7 +1168,7 @@ mod tests {
             let back = ui
                 .buttons
                 .iter()
-                .find(|b| matches!(b.action, Action::Back))
+                .find(|b| matches!(b.action, Action::Back | Action::ReturnFromSettings | Action::CloseHistory))
                 .unwrap();
             let local = ui.menu.local_rect(false, back.rect);
             let screen = ui.menu.transform(false).rect(local);

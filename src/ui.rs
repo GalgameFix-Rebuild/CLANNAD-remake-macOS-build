@@ -191,6 +191,29 @@ impl Ui {
                 .get("@春原・芽衣シナリオをクリアした")
                 == Some(&1)
     }
+    fn completed_ending_title(&self) -> Option<&'static str> {
+        use clannad_remake::direction::Gate;
+        if self.director.gate != Gate::Finished { return None; }
+        Some(match self.engine.node().id.as_str() {
+            "mei.07054750" => "春原与芽衣 · 结局",
+            "misae.10027710" => "美佐枝 · 结局",
+            "kappei.11032260" => "胜平 · 结局",
+            "yukimura-ending.09002590" => "幸村 · 结局",
+            "chapter17.yukine.08054380" => "有纪宁 · 结局",
+            "chapter22.ryou.02074410" | "chapter31.ryou.02120220" => "藤林姐妹 · 结局",
+            "chapter31.tomoyo.05090490" => "智代 · 结局",
+            "chapter31.nagisa.18149930" => "渚 · 学园篇结局",
+            "kotomi-epilogue.03115110" => "琴美 · 结局",
+            "chapter35.fuko.04110320" | "chapter35.fuko.04110710" => "风子 · 结局",
+            "chapter16.79760" | "chapter16.89270" | "chapter16.90400"
+            | "chapter25.tomoyo.05066580" | "chapter28.nagisa.18143250"
+            | "chapter28.nagisa.18143950" | "chapter34.fuko.04105720"
+            | "kotomi-bad-epilogue.03117710" | "misae.10014620"
+            | "nagisa-departure.18110330" | "school-ending.00091040"
+            | "sunohara-ending.06001960" => "故事结束",
+            _ => return None,
+        })
+    }
     pub fn cursor_visible(&self) -> bool {
         self.view != View::Play || !self.director.state.effects.cursor_hidden
     }
@@ -1554,8 +1577,7 @@ impl Ui {
                     View::Settings => "环境设置",
                     View::Fonts => "文本与字体",
                     View::Scenes => "开场场景",
-                    View::End if self.mei_ending() => "春原与芽衣 · 结局",
-                    View::End => "章节结束",
+                    View::End => self.completed_ending_title().unwrap_or("章节结束"),
                     View::Credits => "制作人员",
                     _ => "",
                 };
@@ -1617,6 +1639,8 @@ impl Ui {
                             "end_note",
                             if self.mei_ending() {
                                 "春原与芽衣的故事已结束。".into()
+                            } else if self.completed_ending_title().is_some() {
+                                "这条路线的故事已结束。".into()
                             } else {
                                 format!(
                                     "已读完当前路线截至{}的制作内容。",
@@ -1708,6 +1732,24 @@ impl Ui {
         f
     }
 }
+fn draw_native_caption(frame: &mut Frame, resource: &str, alpha: f32, center_y: f32) {
+    let Some(caption) = clannad_remake::captions::get(resource) else { return };
+    let lines = if frame.text_mode.bilingual() {
+        vec![(caption.chinese.as_str(), FontTarget::Game, center_y - 56., 28.),
+             (caption.japanese.as_str(), FontTarget::Japanese, center_y - 8., 24.)]
+    } else if frame.text_mode.primary() == FontTarget::Japanese {
+        vec![(caption.japanese.as_str(), FontTarget::Japanese, center_y - 26., 28.)]
+    } else {
+        vec![(caption.chinese.as_str(), FontTarget::Game, center_y - 26., 28.)]
+    };
+    for (index, (text, font, y, size)) in lines.into_iter().enumerate() {
+        frame.styled_text(format!("card.{resource}.{index}"), text,
+            [0., y, 1280., 52.], size, [0, 0, 0, (255. * alpha) as u8],
+            TextStyle { centered: true, ..Default::default() });
+        frame.text.last_mut().unwrap().font = font;
+    }
+}
+
 fn draw_stage(f: &mut Frame, resource: &str, portraits: &[String], alpha: f32) {
     if resource == "AKA" {
         f.rect([0., 0., 1280., 720.], [1., 0., 0., alpha]);
@@ -1719,13 +1761,10 @@ fn draw_stage(f: &mut Frame, resource: &str, portraits: &[String], alpha: f32) {
     for portrait in portraits {
         if let Some(art) = clannad_remake::assets::portrait_art(portrait, resource) {
             f.image(art.sprite_rect, art.texture, alpha);
-        } else if portrait=="FGMS23" {
-            // Source-localized thank-you bitmap is typeset natively, like the opening title cards.
-            let lines=if f.text_mode.bilingual() {vec![("…谢谢你。",FontTarget::Game,312.,28.),("…ありがとうございました。",FontTarget::Japanese,360.,24.)]} else if f.text_mode.primary()==FontTarget::Japanese {vec![("…ありがとうございました。",FontTarget::Japanese,342.,28.)]} else {vec![("…谢谢你。",FontTarget::Game,342.,28.)]};
-            for (i,(text,font,y,size)) in lines.into_iter().enumerate() {
-                f.styled_text(format!("card.FGMS23.{i}"),text,[0.,y,1280.,52.],size,[0,0,0,(255.*alpha) as u8],TextStyle {centered:true,..Default::default()});
-                f.text.last_mut().unwrap().font=font;
-            }
+        } else if ["KURO", "SIRO", "AKA"].contains(&portrait.as_str()) {
+            draw_stage(f, portrait, &[], alpha);
+        } else if clannad_remake::captions::get(portrait).is_some() {
+            draw_native_caption(f, portrait, alpha, 368.);
         } else if let Some((chinese, japanese)) = match portrait.as_str() {
             "FGMS32" => Some(("我们开始一起攀登。", "俺たちは登り始める。")),
             "FGMS33" => Some(("这长长的，", "長い、")),
@@ -2044,7 +2083,7 @@ mod tests {
     #[test]
     fn end_save_and_back_keep_the_end_view_and_pause_keeps_the_clock() {
         let (mut ui, path) = temporary_ui("end");
-        let final_node = "misae.10014760".to_owned();
+        let final_node = "misae.10014620".to_owned();
         ui.perform(Action::Jump(final_node));
         ui.perform(Action::Advance);
         let cues = ui.director.tick(10000);
@@ -2109,5 +2148,54 @@ mod may18_card_tests {
             assert!(cards.iter().any(|t|t.value=="…谢谢你。") == (mode.bilingual()||mode==TextMode::Chinese));
             if mode.bilingual(){assert_eq!(cards[0].font,FontTarget::Game);assert_eq!(cards[1].font,FontTarget::Japanese);}
         }
+    }
+}
+
+#[cfg(test)]
+mod school_route_ui_tests {
+    use super::*;
+    use clannad_remake::direction::Gate;
+    #[test]
+    fn school_routes_completed_endings_show_conclusions_after_real_playback() {
+        let path=std::env::temp_dir().join(format!("clannad-school-end-{}",std::process::id()));
+        let mut ui=Ui::new(path.clone()).unwrap();
+        for (id,title) in [("misae.10027710","美佐枝 · 结局"),("kappei.11032260","胜平 · 结局"),("yukimura-ending.09002590","幸村 · 结局"),("nagisa-departure.18110330","故事结束")] {
+            ui.perform(Action::Jump(id.into()));
+            for _ in 0..2500 {
+                let cues=match ui.director.gate {
+                    Gate::Finished=>break,
+                    Gate::Message=>ui.director.advance(),
+                    Gate::Time{until_ms,..}=>ui.director.tick(until_ms.saturating_sub(ui.director.now_ms)),
+                    Gate::Ready=>ui.director.tick(0),
+                    Gate::Choice=>panic!("Unexpected ending choice"),
+                };ui.apply_cues(cues);
+            }
+            assert_eq!(ui.view,View::End);
+            let f=ui.frame();
+            assert_eq!(f.text.iter().find(|t|t.id=="panel_heading").unwrap().value,title);
+            assert_eq!(f.text.iter().find(|t|t.id=="end_note").unwrap().value,"这条路线的故事已结束。");
+        }
+        if path.exists() { std::fs::remove_dir_all(path).unwrap(); }
+    }
+    #[test]
+    fn school_routes_native_cards_follow_language_font_and_fade_settings() {
+        for resource in ["FGMS01","FGMS16","KAPPEI_THANKS","KAPPEI_REUNION"] {
+            for mode in TextMode::ALL {
+                let mut f=Frame{text_mode:mode,..Default::default()};
+                draw_native_caption(&mut f,resource,0.5,360.);
+                assert_eq!(f.text.len(),if mode.bilingual(){2}else{1});
+                assert!(f.text.iter().all(|t|t.style.centered && t.color[3]==127));
+                if mode.bilingual(){assert_eq!(f.text[0].font,FontTarget::Game);assert_eq!(f.text[1].font,FontTarget::Japanese);}
+                else {assert_eq!(f.text[0].font,mode.primary());}
+            }
+        }
+    }
+    #[test]
+    fn school_routes_dark_filter_changes_stage_colors_and_preserves_ui() {
+        let mut f=Frame::default();f.rect([1.,2.,3.,4.],[1.,1.,1.,1.]);let ui=f.quads[0].clone();
+        let animations=AnimationBank::embedded().unwrap();
+        stage::draw(&mut f,"BG054",&["CGKP10B".into()],1.,stage::Effects{composition:None,filter:"dark:96",tone:0,motion:None,change:None,now:0,animations:&animations,botan:None});
+        assert_eq!(f.quads[0].tint,ui.tint);assert_eq!(f.quads[0].bottom_tint,ui.bottom_tint);
+        for q in &f.quads[1..] {for i in 0..3 {assert!((q.tint[i]-159./255.).abs()<0.001);assert!((q.bottom_tint[i]-159./255.).abs()<0.001);}}
     }
 }

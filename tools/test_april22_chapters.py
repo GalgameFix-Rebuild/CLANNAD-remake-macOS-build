@@ -5,11 +5,14 @@ from pathlib import Path
 
 BASE=Path(__file__).resolve().parents[1]
 
+from chapter_test_fixture import fixture_reader
+read = fixture_reader('april26')
+
 class April22Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.score=json.loads((BASE/'assets/direction/opening.json').read_text())
-        cls.story=json.loads((BASE/'assets/story/opening.json').read_text())
+        cls.score=read('assets/direction/opening-april26-complete-v5.json')
+        cls.story=read('assets/story/opening-april26-complete-v5.json')
 
     def test_shared_content_and_later_days_have_explicit_boundaries(self):
         nodes={n['id']:n for n in self.story['nodes']}
@@ -52,7 +55,7 @@ class April22Tests(unittest.TestCase):
             self.assertIn(row['resource'],resources)
             self.assertTrue((BASE/row['output']).is_file())
             self.assertTrue(row['reference_inputs'])
-        entries=json.loads((BASE/'assets/story/checkpoints.json').read_text())
+        entries=read('assets/story/checkpoints.json')
         self.assertEqual(sum(e['group']==10 for e in entries),153)
         art={e['resource'] for e in entries if e['group']==6}
         self.assertTrue({r['resource'] for r in records if r['alpha']}<=art)

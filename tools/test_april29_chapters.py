@@ -3,7 +3,8 @@ import hashlib,json,re,unittest
 from pathlib import Path
 from april29 import BASE,BASE_SCORE,NEW_SCENES,RANGES,APRIL28_FINGERPRINT
 
-def read(path):return json.loads((BASE/path).read_text())
+from chapter_test_fixture import fixture_reader
+read = fixture_reader('april29')
 
 class April29Tests(unittest.TestCase):
     @classmethod

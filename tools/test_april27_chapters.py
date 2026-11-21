@@ -5,7 +5,8 @@ import re
 import unittest
 from pathlib import Path
 BASE=Path(__file__).resolve().parents[1]
-def read(p):return json.loads((BASE/p).read_text())
+from chapter_test_fixture import fixture_reader
+read = fixture_reader('april27')
 
 class April27Tests(unittest.TestCase):
     @classmethod

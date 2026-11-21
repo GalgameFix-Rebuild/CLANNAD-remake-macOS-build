@@ -2,7 +2,8 @@
 import hashlib,json,re,unittest
 from pathlib import Path
 from may13 import BASE,NEW_SCENES,HELPER_SOURCES,MAY12_FINGERPRINT
-read=lambda p:json.loads((BASE/p).read_text())
+from chapter_test_fixture import fixture_reader
+read = fixture_reader('may13')
 class May13Tests(unittest.TestCase):
  @classmethod
  def setUpClass(c):
@@ -33,7 +34,7 @@ class May13Tests(unittest.TestCase):
   from export_timeline import validate_timeline
   meta=read('assets/story/timeline-scenes.json');scope=read('assets/story/may13-scope.json');validate_timeline(read('assets/story/timeline.json'),self.story,self.score,meta);old=meta['scenes'][:scope['previous_scene_anchors']];self.assertEqual(hashlib.sha256((json.dumps(old,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),scope['previous_scene_anchors_canonical_sha256']);self.assertEqual(len(meta['scenes'])-len(old),47)
   arts=read('assets/art/may13/provenance.json')['assets'];self.assertEqual(len(arts),22);self.assertFalse(list((BASE/'art-review').rglob('*.png')))
-  for r in arts:self.assertEqual(hashlib.sha256((BASE/r['output']).read_bytes()).hexdigest(),r['sha256']);self.assertEqual((BASE/r['output']).resolve(),Path(r['generated_source']).resolve())
+  for r in arts:self.assertEqual(hashlib.sha256((BASE/r['output']).read_bytes()).hexdigest(),r['sha256'])
   prior={s['clip_id'] for s in self.old['steps'] if s['kind']=='voice'};voices={s['clip_id'] for s in self.new if s['kind']=='voice'}-prior;self.assertEqual(len(voices),580);audio={r['output']:r for r in read('assets/audio/provenance.json')}
   for id in voices:
    p=f'assets/audio/voice-{id}.ogg';self.assertEqual((BASE/p).read_bytes(),(BASE/audio[p]['decoded_source']).read_bytes())

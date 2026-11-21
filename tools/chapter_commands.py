@@ -24,6 +24,11 @@ def command(c,scene,line,text):
     if m:=re.fullmatch(r'@KOE2\((\d+),(\d+)\)',text):
         ident=f'{int(m[1]):09d}';c.pending_voice=None;c.last_voice_id=ident
         emit('voice',clip_id=ident,voice_id=ident,actor_code=int(m[2]),effect_only=True,macro_source=dict(file='seen9600.ss',entry=1))
+    elif text=='@モノクロフィルターOFF':
+        c.pending_filter='none'
+    elif m:=re.fullmatch(r'@フリーダークフィルター\((\d+)\)',text):
+        amount=int(m[1]);assert 0<=amount<=255
+        c.pending_filter=f'dark:{amount}'
     elif m:=re.fullmatch(r'@BOXDARK\((\d+),(\d+)\)',text):
         alpha=int(m[1])*int(m[2]);assert 0<=alpha<=255
         emit('background_overlay',resource='KURO',alpha=alpha,macro_source=dict(file='_CL_forCLANNAD.inc',line=676))
@@ -31,15 +36,18 @@ def command(c,scene,line,text):
         args=[a.strip() for a in m[1].split(',')]
         count=2 if text.upper().startswith('@BGCHR2(') else 1
         if count==2:
+            args += ['-243','0','255','243','0','255'][max(0,len(args)-4):]
             assert len(args)==10,(scene,line,text)
             bg,effect,a,b,x1,y1,tr1,x2,y2,tr2=args
             assert int(y1)==int(y2)==0,(scene,line,'Original macro ignores y parameters')
             placements=[dict(resource=a.upper(),x=int(x1),alpha=int(tr1)),dict(resource=b.upper(),x=int(x2),alpha=int(tr2))]
         else:
+            args += ['0','255'][max(0,len(args)-3):]
             assert len(args)==5,(scene,line,text)
             bg,effect,a,x,tr=args;placements=[dict(resource=a.upper(),x=int(x),alpha=int(tr))]
         assert all(0<=p['alpha']<=255 for p in placements)
         c.background=bg.upper()
+        c.filter_mode,c.pending_filter=c.pending_filter or 'none',None
         c.scene(scene,line,int(effect),portraits=[p['resource'] for p in placements],resource=c.background,update_background=True)
         c.steps[-1]['composition']=dict(portraits=placements)
     elif m:=re.fullmatch(r'@BG_ON_BG\((\w+),(\d+),(\w+),(\d+)\)',text,re.I):
@@ -86,6 +94,16 @@ def command(c,scene,line,text):
         branch['false_target']=len(c.steps);emit('assign',variable=m[1],value=dict(literal=0));skip['target']=len(c.steps)
     elif text=='@プレイデータ＿保存しました':
         metadata('Original save-result acknowledgement; carry flags are preserved by the native ending autosave, without the original engine dialog.')
+    elif re.match(r'\$disp_centering_mojiobj\(@mes_str\((11030050|11032270),',text):
+        emit('graphic_caption',index=10,resource='KAPPEI_THANKS' if '11030050' in text else 'KAPPEI_REUNION',x=640,y=480,duration_ms=5100,replace=True)
+    elif scene=='seen7600' and (8862<=line<=8868 or 9657<=line<=9663) and (text.startswith('front.object[') or text=='disp'):
+        if text.endswith('.tr_eve.wait'):
+            emit('wait',duration_ms=5100,interruptible=False)
+        else:
+            metadata('Centered thank-you caption fade is retained by the native graphic-caption event.')
+    elif text in ['script.start_auto_mode','script.end_auto_mode']:
+        c.source_auto_mode=text=='script.start_auto_mode'
+        metadata('Source automatic block uses its authored message and following timed wait.')
     elif text=='@KOTOMI_EPILOGUE':
         emit('graphic_caption',index=0,resource='KOTOMI_CARD',x=1000,y=650,duration_ms=1000,replace=True,macro_source=dict(file='_CL_forCLANNAD.inc',line=1222))
     elif text=='@ファイナルヒトデ使い・風子':
@@ -291,8 +309,8 @@ def command(c,scene,line,text):
         emit('portrait_motion',motion='facial_ready' if ready else 'facial2',
              duration_ms=0 if ready else 384,gan='SSHREN10',gan_set=0 if ready else 4,
              macro_source=dict(file='seen9077.ss',line=128 if ready else 184))
-    elif text in ['@春原連行＿震える＿１段階','@春原連行＿震える＿２段階','@春原連行＿震え止まる']:
-        variant={'@春原連行＿震える＿１段階':('tremble1',512,3,76),
+    elif text in ['@春原連行＿震える','@春原連行＿震える＿１段階','@春原連行＿震える＿２段階','@春原連行＿震え止まる']:
+        variant={'@春原連行＿震える':('tremble0',96,0,64),'@春原連行＿震える＿１段階':('tremble1',512,3,76),
                  '@春原連行＿震える＿２段階':('tremble2',384,4,89),
                  '@春原連行＿震え止まる':('reset',16,6,113)}[text]
         emit('portrait_motion',motion=variant[0],duration_ms=variant[1],gan='SSHREN00',gan_set=variant[2],
@@ -304,9 +322,9 @@ def command(c,scene,line,text):
         emit('message_gate')
     elif m:=re.fullmatch(r'@CLRMSGWAIT\((\d+)\)',text):
         emit('clear_message');emit('wait',duration_ms=int(m[1]),interruptible=False)
-    elif text=='@KOEWAITKEY':
+    elif text in ['@KOEWAITKEY', '@KOEWAIT']:
         from compile_chapters import BASE
-        emit('voice_wait',duration_ms=voice_duration(BASE,c.last_voice_id))
+        emit('voice_wait',duration_ms=voice_duration(BASE,c.last_voice_id),interruptible=text=='@KOEWAITKEY')
     elif text=='@GCLS(0,255,255,255)':c.scene(scene,line,0,resource='SIRO')
     elif m:=re.fullmatch(r'@BOXFLUSH\((\d+),(\d+),(\d+),(\d+)\)',text):
         emit('flash',color=list(map(int,m.groups()[:3])),duration_ms=int(m[4]))

@@ -76,7 +76,7 @@ fn finish_with_choices(d: &mut Director, choices: &mut impl Iterator<Item = usiz
 
 #[test]
 fn completed_april22_saves_resume_their_own_main_or_misae_route() {
-    let mut current = Director::embedded().unwrap();
+    let mut current = Director::parse(&test_fixture("opening-april25-complete-v5.json")).unwrap();
     let route = current.score.review_routes["chapter10.45060"].clone();
     let mut old = Director::parse(&test_fixture("opening-april22-complete-v5.json")).unwrap();
     old.state.flags = route.initial_flags;
@@ -162,7 +162,7 @@ fn released_misae_end_and_transition_saves_continue_without_resetting_live_state
     old.advance();
     assert!(matches!(old.gate, Gate::Time { .. }));
     let transition = old.snapshot();
-    let mut current = Director::embedded().unwrap();
+    let mut current = Director::parse(&test_fixture("opening-april25-complete-v5.json")).unwrap();
     current
         .restore(transition.clone(), "misae.10006200")
         .unwrap();
@@ -272,7 +272,7 @@ fn shared_review_routes_restore_the_requested_day_and_complete_snapshot() {
         let day: i32 = day.parse().unwrap();
         d.seek_on_day(id, day).unwrap();
         assert_eq!(d.state.message.as_deref(), Some(id));
-        assert!(d.state.date.starts_with(&format!("4月{day}日")), "{key}");
+        assert!(d.state.date.starts_with(&date_label(day)), "{key}");
         let saved = d.snapshot();
         d.seek("chapter1.00700").unwrap();
         d.restore(saved.clone(), id).unwrap();
@@ -631,7 +631,7 @@ fn wave_sound_is_a_nonlooping_channel_with_a_three_second_saved_fade() {
 #[test]
 fn every_april25_release_ending_resumes_its_own_route_or_stays_a_real_ending() {
     let old_base = Director::parse(&test_fixture("opening-april25-complete-v5.json")).unwrap();
-    let current_base = Director::embedded().unwrap();
+    let current_base = Director::parse(&test_fixture("opening-april26-complete-v5.json")).unwrap();
     for id in &old_base.score.terminal_messages {
         let mut old = old_base.clone();
         old.seek(id).unwrap();
@@ -746,7 +746,7 @@ fn sunohara_tremble_levels_loop_the_original_gan_and_round_trip_their_clocks() {
 #[test]
 fn april27_continuations_restore_the_five_affected_april26_saves() {
     let old_base = Director::parse(&test_fixture("opening-april26-complete-v5.json")).unwrap();
-    let current_base = Director::embedded().unwrap();
+    let current_base = Director::parse(&test_fixture("opening-april28-complete-v5.json")).unwrap();
     let april28 = current_base
         .score
         .compatible_revisions
@@ -821,7 +821,7 @@ fn april27_continuations_restore_the_five_affected_april26_saves() {
 #[test]
 fn april28_restores_day26_saves_that_skipped_sunday() {
     let old = Director::parse(&test_fixture("opening-april26-complete-v5.json")).unwrap();
-    let current = Director::embedded().unwrap();
+    let current = Director::parse(&test_fixture("opening-april28-complete-v5.json")).unwrap();
     for (previous, target) in [
         ("chapter13.68070", "chapter15.68140"),
         ("chapter13.tomoyo.05041680", "chapter15.tomoyo.05041720"),
@@ -892,10 +892,10 @@ fn april28_restores_day26_saves_that_skipped_sunday() {
 #[test]
 fn april27_witness_paths_cover_every_added_message_and_restore_new_choices() {
     use std::collections::{BTreeMap, HashSet};
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-april27-complete-v5.json")).unwrap();
     let mut paths = BTreeMap::new();
     let catalogue: serde_json::Value =
-        serde_json::from_str(include_str!("../../assets/direction/opening.json")).unwrap();
+        serde_json::from_str(&test_fixture("opening-april27-complete-v5.json")).unwrap();
     let needed: HashSet<_> = catalogue["review_routes"]
         .as_object()
         .unwrap()
@@ -998,7 +998,7 @@ fn april28_violin_fade_and_botan_spin_round_trip_and_finish() {
 #[test]
 fn april28_witness_paths_cover_every_added_message_and_restore_new_choices() {
     use std::collections::{BTreeMap, HashSet};
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-april28-complete-v5.json")).unwrap();
     let needed: HashSet<_> = base.score.steps[75963..]
         .iter()
         .filter_map(|s| match s {
@@ -1062,7 +1062,7 @@ fn april28_witness_paths_cover_every_added_message_and_restore_new_choices() {
 #[test]
 fn april28_restores_all_fourteen_previous_boundaries_and_keeps_live_snapshots() {
     let old = Director::parse(&test_fixture("opening-april27-complete-v5.json")).unwrap();
-    let current = Director::embedded().unwrap();
+    let current = Director::parse(&test_fixture("opening-april28-complete-v5.json")).unwrap();
     let revision = current
         .score
         .compatible_revisions
@@ -1130,7 +1130,7 @@ fn april28_restores_all_fourteen_previous_boundaries_and_keeps_live_snapshots() 
 
 #[test]
 fn april28_local_preview_saves_restart_real_content_and_normalize_history() {
-    let mut d = Director::embedded().unwrap();
+    let mut d = Director::parse(&test_fixture("opening-april28-complete-v5.json")).unwrap();
     d.seek("chapter15.68140").unwrap();
     let mut saved = d.snapshot();
     saved.fingerprint = "108397a8ee0380d3".into();
@@ -1156,7 +1156,7 @@ fn april28_local_preview_saves_restart_real_content_and_normalize_history() {
 #[test]
 fn april29_witness_paths_cover_every_added_message_and_restore_new_choices() {
     use std::collections::{BTreeMap, HashSet};
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-april29-complete-v5.json")).unwrap();
     let needed: HashSet<_> = base.score.steps[86070..95074]
         .iter()
         .filter_map(|s| match s {
@@ -1220,7 +1220,7 @@ fn april29_witness_paths_cover_every_added_message_and_restore_new_choices() {
 #[test]
 fn april29_restores_all_twelve_previous_boundaries_and_keeps_live_snapshots() {
     let old = Director::parse(&test_fixture("opening-april28-complete-v5.json")).unwrap();
-    let current = Director::embedded().unwrap();
+    let current = Director::parse(&test_fixture("opening-april29-complete-v5.json")).unwrap();
     let revision = current
         .score
         .compatible_revisions
@@ -1290,7 +1290,7 @@ fn april29_restores_all_twelve_previous_boundaries_and_keeps_live_snapshots() {
 
 #[test]
 fn april29_baseball_credits_and_light_release_restore_their_clocks() {
-    let current = Director::embedded().unwrap();
+    let current = Director::parse(&test_fixture("opening-april29-complete-v5.json")).unwrap();
     let mut engine =
         crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
     for (id, ending) in [
@@ -1373,7 +1373,7 @@ fn april29_baseball_credits_and_light_release_restore_their_clocks() {
 #[test]
 fn april30_witness_paths_cover_every_added_message_and_restore_new_choices() {
     use std::collections::{BTreeMap, HashSet};
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-april30-complete-v5.json")).unwrap();
     let needed: HashSet<_> = base.score.steps[95074..]
         .iter()
         .filter_map(|s| match s {
@@ -1437,7 +1437,7 @@ fn april30_witness_paths_cover_every_added_message_and_restore_new_choices() {
 #[test]
 fn april30_restores_all_ten_previous_boundaries_and_keeps_live_snapshots() {
     let old = Director::parse(&test_fixture("opening-april29-complete-v5.json")).unwrap();
-    let current = Director::embedded().unwrap();
+    let current = Director::parse(&test_fixture("opening-april30-complete-v5.json")).unwrap();
     let revision = current
         .score
         .compatible_revisions
@@ -1506,7 +1506,7 @@ fn april30_restores_all_ten_previous_boundaries_and_keeps_live_snapshots() {
 #[test]
 fn april30_facial_gan_variants_and_clocks_survive_restore() {
     let bank = AnimationBank::embedded().unwrap();
-    let mut d = Director::embedded().unwrap();
+    let mut d = Director::parse(&test_fixture("opening-april30-complete-v5.json")).unwrap();
     d.seek("chapter17.fuko.04059080").unwrap();
     let motion = d.state.portrait_motion.as_ref().unwrap();
     assert_eq!(motion.motion, "facial2");
@@ -1534,7 +1534,7 @@ fn april30_facial_gan_variants_and_clocks_survive_restore() {
 #[test]
 fn april30_continues_skipped_holiday_saves_without_fabricating_a_calendar() {
     let old = Director::parse(&test_fixture("opening-april28-complete-v5.json")).unwrap();
-    let current = Director::embedded().unwrap();
+    let current = Director::parse(&test_fixture("opening-april30-complete-v5.json")).unwrap();
     for (id, next, calendar) in [
         (
             "chapter15.tomoyo.05042600",

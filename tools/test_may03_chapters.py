@@ -4,7 +4,8 @@ from collections import Counter
 from pathlib import Path
 from may03 import BASE,BASE_SCORE,BASE_STORY,NEW_SCENES,MAY02_FINGERPRINT
 
-def read(p):return json.loads((BASE/p).read_text())
+from chapter_test_fixture import fixture_reader
+read = fixture_reader('may03')
 def sha(p):return hashlib.sha256((BASE/p).read_bytes()).hexdigest()
 
 class May03Tests(unittest.TestCase):

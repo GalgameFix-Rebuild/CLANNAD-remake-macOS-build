@@ -5,7 +5,8 @@ from pathlib import Path
 
 BASE=Path(__file__).resolve().parents[1]
 
-def read(path):return json.loads((BASE/path).read_text())
+from chapter_test_fixture import fixture_reader
+read = fixture_reader('april25')
 
 class MisaeContinuationTests(unittest.TestCase):
     @classmethod

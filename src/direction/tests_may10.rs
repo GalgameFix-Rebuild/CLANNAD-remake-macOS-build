@@ -24,7 +24,7 @@ fn export_old(d: &Director, pending: PlaybackSnapshot, name: &str) {
         std::fs::create_dir_all(folder).unwrap();
         let id = d.state.message.as_ref().unwrap();
         let mut engine =
-            crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+            crate::story::Engine::parse(&test_story_fixture("opening-may10-complete-v5.json")).unwrap();
         engine.seek(id).unwrap();
         let mut slot = engine.snapshot();
         slot.direction = Some(d.snapshot());
@@ -34,10 +34,10 @@ fn export_old(d: &Director, pending: PlaybackSnapshot, name: &str) {
 }
 #[test]
 fn may10_all_1074_messages_and_two_choices_execute_and_restore() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may10-complete-v5.json")).unwrap();
     println!("MAY10_FINGERPRINT {}", base.fingerprint);
     let story =
-        crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+        crate::story::Engine::parse(&test_story_fixture("opening-may10-complete-v5.json")).unwrap();
     base.validate_nodes(
         &story
             .story
@@ -115,7 +115,7 @@ fn may10_all_1074_messages_and_two_choices_execute_and_restore() {
 fn may10_four_previous_boundaries_continue_and_two_closed_paths_stay_finished() {
     let old = Director::parse(&test_fixture("opening-may09-complete-v5.json")).unwrap();
     assert_eq!(old.fingerprint, "e29bd1f1f7331744");
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may10-complete-v5.json")).unwrap();
     let revision = base
         .score
         .compatible_revisions
@@ -167,7 +167,7 @@ fn may10_four_previous_boundaries_continue_and_two_closed_paths_stay_finished() 
 
 #[test]
 fn may10_earlier_nagisa_skip_and_new_choices_and_tone_keep_their_state() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may10-complete-v5.json")).unwrap();
     let old = Director::parse(&test_fixture("opening-may08-complete-v5.json")).unwrap();
     let id = "chapter25.nagisa.18136200";
     let mut before = old.clone();

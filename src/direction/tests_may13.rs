@@ -24,7 +24,7 @@ fn export_old(d: &Director, pending: PlaybackSnapshot, name: &str) {
         std::fs::create_dir_all(folder).unwrap();
         let id = d.state.message.as_ref().unwrap();
         let mut engine =
-            crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+            crate::story::Engine::parse(&test_story_fixture("opening-may13-complete-v5.json")).unwrap();
         engine.seek(id).unwrap();
         let mut slot = engine.snapshot();
         slot.direction = Some(d.snapshot());
@@ -34,10 +34,10 @@ fn export_old(d: &Director, pending: PlaybackSnapshot, name: &str) {
 }
 #[test]
 fn may13_all_1470_messages_and_without_new_choices_execute_and_restore() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may13-complete-v5.json")).unwrap();
     println!("MAY13_FINGERPRINT {}", base.fingerprint);
     let story =
-        crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+        crate::story::Engine::parse(&test_story_fixture("opening-may13-complete-v5.json")).unwrap();
     base.validate_nodes(
         &story
             .story
@@ -134,7 +134,7 @@ fn may13_all_1470_messages_and_without_new_choices_execute_and_restore() {
 fn may13_five_previous_boundaries_continue_and_closed_paths_stay_finished() {
     let old = Director::parse(&test_fixture("opening-may12-complete-v5.json")).unwrap();
     assert_eq!(old.fingerprint, "7f2a613ed05e24c0");
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may13-complete-v5.json")).unwrap();
     let revision = base
         .score
         .compatible_revisions
@@ -184,7 +184,7 @@ fn may13_five_previous_boundaries_continue_and_closed_paths_stay_finished() {
 
 #[test]
 fn may13_letter_absolute_clock_hand_variant_and_earlier_skipped_save_restore() {
-    let base=Director::embedded().unwrap();
+    let base=Director::parse(&test_fixture("opening-may13-complete-v5.json")).unwrap();
     let mut d=base.clone();d.seek("chapter30.kotomi.03114630").unwrap();
     until(&mut d,|d| !d.state.effects.graphic_captions.is_empty());
     let start=d.state.effects.real_clocks[&4];assert!(d.now_ms>=start+6000);

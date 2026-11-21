@@ -2,7 +2,8 @@
 import hashlib,json,re,unittest
 from may11 import BASE,NEW_SCENES,RANGES,MAY10_FINGERPRINT
 
-def read(p):return json.loads((BASE/p).read_text())
+from chapter_test_fixture import fixture_reader
+read = fixture_reader('may11')
 def digest(p):return hashlib.sha256((BASE/p).read_bytes()).hexdigest()
 class May11Tests(unittest.TestCase):
  @classmethod

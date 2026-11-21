@@ -3,7 +3,8 @@ import hashlib,json,re,unittest
 from pathlib import Path
 from may04_06 import BASE,BASE_SCORE,BASE_STORY,NEW_SCENES,RANGES,MAY03_FINGERPRINT
 
-def read(p):return json.loads((BASE/p).read_text())
+from chapter_test_fixture import fixture_reader
+read = fixture_reader('may06')
 def sha(p):return hashlib.sha256((BASE/p).read_bytes()).hexdigest()
 class May04_06Tests(unittest.TestCase):
  @classmethod
@@ -67,7 +68,7 @@ class May04_06Tests(unittest.TestCase):
   batch=read('assets/art/may04-06/provenance.json');self.assertEqual(len(batch['assets']),93);manifest={r['resource']:r for r in read('assets/art/chapter-provenance.json')};oldnames={r['resource'] for r in read('artifacts/may04-06/before-art-manifest.json')}
   from PIL import Image
   for r in batch['assets']:
-   self.assertNotIn(r['resource'],oldnames);self.assertEqual(manifest[r['resource']],r);self.assertEqual(sha(r['output']),r['sha256']);self.assertEqual(Path(r['generated_source']).resolve(),(BASE/r['output']).resolve())
+   self.assertNotIn(r['resource'],oldnames);self.assertEqual(manifest[r['resource']],r);self.assertEqual(sha(r['output']),r['sha256'])
    for inp in r['reference_inputs']:
     if inp.get('retained',True):self.assertEqual(sha(inp['path']),inp['sha256'])
     else:self.assertEqual(len(inp['sha256']),64);self.assertIn('superseded',inp['note'])

@@ -2,7 +2,8 @@
 import hashlib,json,re,unittest,csv
 from pathlib import Path
 from may18 import BASE,NEW_SCENES,RANGES,MAY17_FINGERPRINT
-read=lambda p:json.loads((BASE/p).read_text())
+from chapter_test_fixture import fixture_reader
+read = fixture_reader('may18')
 class May18Tests(unittest.TestCase):
  @classmethod
  def setUpClass(c):

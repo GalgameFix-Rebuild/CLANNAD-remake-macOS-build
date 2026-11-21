@@ -2,7 +2,8 @@
 import hashlib,json,re,unittest
 from pathlib import Path
 from may07 import BASE,NEW_SCENES,MAY06_FINGERPRINT
-def read(p):return json.loads((BASE/p).read_text())
+from chapter_test_fixture import fixture_reader
+read = fixture_reader('may07')
 def sha(p):return hashlib.sha256((BASE/p).read_bytes()).hexdigest()
 class May07Tests(unittest.TestCase):
  @classmethod

@@ -95,8 +95,18 @@ fn valid_composition(c: &Composition) -> bool {
         && c.background_overlay.as_ref().is_none_or(|p| valid_resource(&p.resource))
 }
 
+// The two authored BC00 bust-up cues have no image resource; they clear the actor.
+fn valid_scheduled_portrait(resource: &str) -> bool {
+    resource == "BC00" || valid_portrait(resource)
+}
+
+fn valid_filter(mode: &str) -> bool {
+    ["", "none", "sepia", "negative"].contains(&mode)
+        || mode.strip_prefix("dark:").and_then(|s|s.parse::<u8>().ok()).is_some()
+}
+
 fn valid_portrait(resource: &str) -> bool {
-    crate::assets::art(resource).is_some() || ["FGMS23", "FGMS32", "FGMS33", "FGMS34"].contains(&resource)
+    crate::assets::art(resource).is_some() || crate::captions::get(resource).is_some() || ["KURO", "SIRO", "AKA", "FGMS23", "FGMS32", "FGMS33", "FGMS34"].contains(&resource)
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -279,6 +289,8 @@ pub enum Step {
     },
     VoiceWait {
         duration_ms: u64,
+        #[serde(default = "default_true")]
+        interruptible: bool,
     },
     PrepareScene {
         resource: String,
@@ -548,6 +560,7 @@ impl PortraitMotion {
         match self.motion.as_str() {
             "drag" => (1, elapsed),
             "dropkick" => (7, elapsed),
+            "tremble0" => (0, elapsed % 96),
             "tremble1" => (3, elapsed % 512),
             "tremble2" => (4, elapsed % 384),
             "facial_ready" => (6, 0),
@@ -935,7 +948,8 @@ impl Director {
                     [
                         "reset",
                         "sway",
-                        "tremble1",
+                        "tremble0",
+                "tremble1",
                         "tremble2",
                         "facial_ready",
                         "facial2",
@@ -955,8 +969,8 @@ impl Director {
                 Step::BackgroundOverlay {resource,..} => ensure!(valid_resource(resource), "背景叠加资源无效"),
                 Step::Scene { filter_mode, composition, .. } => ensure!(
                     valid_composition(composition) &&
-                    ["", "none", "sepia", "negative"].contains(&filter_mode.as_str()),
-                    "画面滤镜无效"
+                    valid_filter(filter_mode),
+                    "画面滤镜或构图无效：{filter_mode} {composition:?}"
                 ),
                 Step::DiagonalBeam {
                     direction,
@@ -1111,7 +1125,7 @@ impl Director {
                     );
                 }
                 Step::PortraitSchedule { resource, .. } => {
-                    ensure!(valid_portrait(resource), "延时人物资源未绑定")
+                    ensure!(valid_scheduled_portrait(resource), "延时人物资源未绑定")
                 }
                 Step::Botan {
                     resource, gan_set, ..
@@ -1219,7 +1233,7 @@ impl Director {
                     filter_mode,
                 } => {
                     self.state.effects.additive_white = None;
-                    self.state.effects.graphic_captions.clear();
+                    self.state.effects.graphic_captions.retain(|c| crate::captions::get(&c.resource).is_some_and(|c| c.preserve_on_scene));
                     let pending = resource == "CURRENT" && self.state.effects.background_changed;
                     let resource = if resource == "CURRENT" {
                         self.state
@@ -1745,13 +1759,13 @@ impl Director {
                         }
                     }
                 }
-                Step::VoiceWait { duration_ms } => {
+                Step::VoiceWait { duration_ms, interruptible } => {
                     let end = self
                         .state
                         .effects
                         .voice_started_ms
                         .saturating_add(duration_ms);
-                    self.wait(end.saturating_sub(self.now_ms), true, Barrier::Wait);
+                    self.wait(end.saturating_sub(self.now_ms), interruptible, Barrier::Wait);
                 }
                 Step::Assign { variable, value } => {
                     let v = value.get(&self.state.flags);
@@ -1773,6 +1787,7 @@ impl Director {
             }
         }
         if self.cursor == self.score.steps.len() && self.gate == Gate::Ready {
+            self.state.effects.graphic_captions.clear();
             self.gate = Gate::Finished;
             cues.push(Cue::End);
         }
@@ -1840,7 +1855,7 @@ impl Director {
             .is_some_and(|c| force || self.now_ms >= c.started_ms + c.duration_ms)
         {
             let change = self.state.portrait_change.take().unwrap();
-            self.state.portraits = vec![change.resource];
+            self.state.portraits = if change.resource == "BC00" { Vec::new() } else { vec![change.resource] };
         }
     }
 
@@ -2039,7 +2054,8 @@ impl Director {
                     .state
                     .message
                     .as_ref()
-                    .and_then(|id| revision.finished_cursors.get(id))
+                    .and_then(|id| self.score.compatible_revisions.iter().rev()
+                        .find_map(|r| r.finished_cursors.get(id)))
             {
                 *cursor
             } else if saved.gate == Gate::Finished && revision.finished_cursor.is_some() {
@@ -2182,7 +2198,7 @@ impl Director {
             "存档调用栈无效"
         );
         ensure!(
-            ["", "none", "sepia", "negative"].contains(&saved.state.filter_mode.as_str()),
+            valid_filter(&saved.state.filter_mode),
             "存档滤镜无效"
         );
         ensure!(
@@ -2190,7 +2206,7 @@ impl Director {
                 .state
                 .portrait_change
                 .as_ref()
-                .is_none_or(|c| valid_portrait(&c.resource)
+                .is_none_or(|c| valid_scheduled_portrait(&c.resource)
                     && c.duration_ms <= 2000
                     && c.started_ms <= saved.now_ms + 10000),
             "延时表情状态无效"
@@ -2198,6 +2214,7 @@ impl Director {
         ensure!(
             saved.state.portrait_motion.as_ref().is_none_or(|m| [
                 "sway",
+                "tremble0",
                 "tremble1",
                 "tremble2",
                 "facial_ready",
@@ -2369,7 +2386,7 @@ impl Director {
             "影片或结局演出时钟无效"
         );
         ensure!(saved.state.effects.real_clocks.len()<=16 && saved.state.effects.real_clocks.iter().all(|(i,t)| *i<16 && *t<=saved.now_ms), "演出绝对时钟无效");
-        ensure!(saved.state.effects.graphic_captions.len()<=16 && saved.state.effects.graphic_captions.iter().all(|c| c.index<16 && c.started_ms<=saved.now_ms && c.duration_ms<=10000 && c.clearing_ms.is_none_or(|t|t<=10000) && c.x.is_finite() && c.y.is_finite() && c.x>=0. && c.x<=1600. && c.y>=0. && c.y<=1200. && (c.resource=="KOTOMI_CARD" || (crate::assets::art(&format!("{}_ZH",c.resource)).is_some() && crate::assets::art(&c.resource).is_some()))), "图形文字状态无效");
+        ensure!(saved.state.effects.graphic_captions.len()<=16 && saved.state.effects.graphic_captions.iter().all(|c| c.index<16 && c.started_ms<=saved.now_ms && c.duration_ms<=10000 && c.clearing_ms.is_none_or(|t|t<=10000) && c.x.is_finite() && c.y.is_finite() && c.x>=0. && c.x<=1600. && c.y>=0. && c.y<=1200. && (c.resource=="KOTOMI_CARD" || crate::captions::get(&c.resource).is_some() || (crate::assets::art(&format!("{}_ZH",c.resource)).is_some() && crate::assets::art(&c.resource).is_some()))), "图形文字状态无效");
         ensure!(saved.state.effects.light_gain_resource.as_deref().is_none_or(|r|["SHGET00","SHGET01","SHGET02"].contains(&r) && crate::assets::art(r).is_some()), "光玉手部资源无效");
         Ok(())
     }
@@ -2735,96 +2752,95 @@ mod tests {
         assert_eq!(before, d.snapshot());
     }
 
+    struct ReviewWalk {
+        covered: std::collections::HashSet<String>,
+        restored: usize,
+        dated: usize,
+    }
+
+    fn current_review_walk() -> &'static ReviewWalk {
+        use std::collections::{BTreeMap, BTreeSet, HashSet};
+        static RESULT: std::sync::OnceLock<ReviewWalk> = std::sync::OnceLock::new();
+        RESULT.get_or_init(|| {
+            let base = Director::embedded().unwrap();
+            let mut paths = BTreeMap::new();
+            for (id, route) in &base.score.review_routes {
+                let flags: BTreeMap<_,_> = route.initial_flags.iter().map(|(k,v)|(k.clone(),*v)).collect();
+                paths.entry((flags,route.choices.clone())).or_insert_with(BTreeSet::new)
+                    .insert((id.clone(), None));
+            }
+            for (key, route) in &base.score.dated_review_routes {
+                let (day,id) = key.split_once(':').unwrap();
+                let flags: BTreeMap<_,_> = route.initial_flags.iter().map(|(k,v)|(k.clone(),*v)).collect();
+                paths.entry((flags,route.choices.clone())).or_insert_with(BTreeSet::new)
+                    .insert((id.to_owned(), Some(day.parse::<i32>().unwrap())));
+            }
+            let mut covered = HashSet::new();
+            let mut restored = 0;
+            let mut dated = 0;
+            let mut restore = base.clone();
+            for ((flags, inputs), mut needed) in paths {
+                let mut director = base.clone();
+                director.state.flags = flags.into_iter().collect();
+                let mut choices = inputs.into_iter();
+                let mut cues = director.pump();
+                for _ in 0..90000 {
+                    for cue in cues {
+                        if let Cue::Message(id) = cue {
+                            needed.remove(&(id.clone(),None));
+                            if let Some(snapshot) = director.take_message_snapshot(&id) {
+                                let matching = needed.iter().find(|(node,day)| node==&id && day.is_some_and(|day|snapshot.state.date.starts_with(&date_label(day)))).cloned();
+                                if let Some(key) = matching {needed.remove(&key);dated += 1;}
+                                if covered.insert(id.clone()) {
+                                    restore.restore(snapshot.clone(),&id).unwrap();
+                                    assert_eq!(restore.snapshot(),snapshot,"{id}");
+                                    restored += 1;
+                                }
+                            }
+                        }
+                    }
+                    cues = match director.gate {
+                        Gate::Finished => break,
+                        Gate::Message => director.advance(),
+                        Gate::Time {until_ms,..} => director.tick(until_ms.saturating_sub(director.now_ms)),
+                        Gate::Ready => director.pump(),
+                        Gate::Choice => {
+                            let selected = choices.next();
+                            if selected.is_none() && needed.is_empty() {break;}
+                            let options = director.choice_options();
+                            let fallback = options.iter().position(|o|o.text_id==Some(4013310))
+                                .or_else(||options.iter().position(|o|o.level_variable.as_ref().is_some_and(|v|director.state.flags.get(v).copied().unwrap_or(0)<2)))
+                                .unwrap_or_else(||usize::from(options[0].text=="重来"));
+                            director.choose(selected.unwrap_or(fallback)).unwrap()
+                        }
+                    };
+                }
+                assert!(needed.is_empty(),"Unreached review entries {needed:?}");
+            }
+            for terminal in &base.score.terminal_messages {
+                let mut director = base.clone();
+                director.seek(terminal).unwrap();
+                for _ in 0..4000 {
+                    match director.gate {
+                        Gate::Finished => break,
+                        Gate::Message => {director.advance();}
+                        Gate::Time {until_ms,..} => {director.tick(until_ms.saturating_sub(director.now_ms));}
+                        Gate::Ready => {director.pump();}
+                        Gate::Choice => panic!("Ending unexpectedly requires choices: {terminal}"),
+                    }
+                }
+                assert_eq!(director.gate,Gate::Finished,"{terminal}");
+                assert_eq!(director.state.message.as_deref(),Some(terminal.as_str()));
+            }
+            ReviewWalk {covered,restored,dated}
+        })
+    }
+
     #[test]
     fn chapter_control_flow_covers_all_exported_paths() {
-        use std::collections::{BTreeMap, HashSet};
-        let base = Director::embedded().unwrap();
-        let story =
-            crate::story::Engine::parse(include_str!("../assets/story/opening.json")).unwrap();
-        let ids: Vec<_> = story.story.nodes.iter().map(|n| n.id.clone()).collect();
-        base.validate_nodes(&ids).unwrap();
-        let mut routes = BTreeMap::new();
-        for route in base.score.review_routes.values() {
-            let mut flags: Vec<_> = route
-                .initial_flags
-                .iter()
-                .map(|(k, v)| (k.clone(), *v))
-                .collect();
-            flags.sort();
-            routes.insert((flags, route.choices.clone()), route.clone());
-        }
-        let mut seen = HashSet::new();
-        for route in routes.values() {
-            let mut d = base.clone();
-            d.state.flags = route.initial_flags.clone();
-            let mut choices = route.choices.iter().copied();
-            let mut cues = d.pump();
-            for _ in 0..30000 {
-                for cue in cues {
-                    if let Cue::Message(id) = cue {
-                        seen.insert(id);
-                    }
-                }
-                cues = match d.gate {
-                    Gate::Message => d.advance(),
-                    Gate::Time { until_ms, .. } => d.tick(until_ms - d.now_ms),
-                    Gate::Choice => {
-                        // Complete the recorded witness, then leave the sixth
-                        // prank through its authored cancel option. Earlier
-                        // menus finish by training an unmastered skill.
-                        let fallback = d
-                            .choice_options()
-                            .iter()
-                            .position(|o| o.text_id == Some(4013310))
-                            .or_else(|| {
-                                d.choice_options().iter().position(|o| {
-                                    o.level_variable
-                                        .as_ref()
-                                        .is_some_and(|v| *d.state.flags.get(v).unwrap_or(&0) < 2)
-                                })
-                            })
-                            .unwrap_or_else(|| {
-                                usize::from(
-                                    d.choice_options().first().is_some_and(|o| o.text == "重来"),
-                                )
-                            });
-                        d.choose(choices.next().unwrap_or(fallback)).unwrap()
-                    }
-                    Gate::Ready => d.pump(),
-                    Gate::Finished => break,
-                };
-            }
-            assert_eq!(
-                d.gate,
-                Gate::Finished,
-                "Unfinished witness: {route:?}; last={:?}",
-                d.state.message
-            );
-            let last = d.state.message.as_ref().unwrap();
-            assert!(
-                base.score.terminal_messages.contains(last),
-                "Unexpected ending: {last}"
-            );
-            let day = *d.state.flags.get("@日付日").unwrap();
-            assert!(
-                [23, 25, 26, 27, 28].contains(&day),
-                "Unexpected ending date: {day}: {last}"
-            );
-            assert!(d.state.date.starts_with(&format!("4月{day}日")));
-            assert_eq!(d.state.flags.get("@日付曜日"), Some(&((day - 13) % 7)));
-            if last.starts_with("school-ending.") {
-                assert_eq!(d.state.flags.get("@日付表示"), Some(&0));
-            }
-            assert_eq!(
-                d.state.flags.get("@オリジナルラップを歌った"),
-                if route.choices.first().copied().unwrap_or(0) == 0 {
-                    Some(&1)
-                } else {
-                    None
-                }
-            );
-        }
-        assert_eq!(seen, ids.into_iter().collect());
+        let story = crate::story::Engine::parse(include_str!("../assets/story/opening.json")).unwrap();
+        let ids = story.story.nodes.iter().map(|n|n.id.clone()).collect();
+        assert_eq!(current_review_walk().covered,ids);
     }
 
     #[test]
@@ -2951,22 +2967,12 @@ mod tests {
         let base = Director::embedded().unwrap();
         let mut d = base.clone();
         let ids: Vec<_> = d.score.review_routes.keys().cloned().collect();
-        assert_eq!(
-            ids.len(),
-            base.score
-                .steps
-                .iter()
-                .filter(|s| matches!(s, Step::Message { .. }))
-                .count()
-        );
-        for id in ids {
-            d.seek(&id).unwrap();
-            assert_eq!(d.state.message.as_deref(), Some(id.as_str()));
-            let saved = d.snapshot();
-            let mut restored = base.clone();
-            restored.restore(saved.clone(), &id).unwrap();
-            assert_eq!(restored.snapshot(), saved);
-        }
+        let unique: std::collections::HashSet<_> = base.score.steps.iter().filter_map(|step|match step {
+            Step::Message {node_id,..} => Some(node_id), _ => None
+        }).collect();
+        assert_eq!(ids.len(),unique.len());
+        assert_eq!(current_review_walk().restored,ids.len());
+        assert_eq!(current_review_walk().dated,base.score.dated_review_routes.len());
         d.seek("chapter1.02520").unwrap();
         d.advance();
         assert_eq!(d.gate, Gate::Choice);
@@ -3163,3 +3169,14 @@ mod tests_may17;
 
 #[cfg(test)]
 mod tests_may18;
+
+#[cfg(test)]
+mod tests_school_routes;
+
+#[cfg(test)]
+fn test_story_fixture(name: &str) -> String {
+    std::fs::read_to_string(
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("assets/story").join(name),
+    ).expect("historical story fixture")
+}

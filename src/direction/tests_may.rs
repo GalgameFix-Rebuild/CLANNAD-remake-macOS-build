@@ -16,7 +16,7 @@ fn export_scene(d: &Director, name: &str) {
         std::fs::create_dir_all(folder).unwrap();
         let id = d.state.message.as_ref().unwrap();
         let mut engine =
-            crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+            crate::story::Engine::parse(&test_story_fixture("opening-may02-complete-v5.json")).unwrap();
         engine.seek(id).unwrap();
         let mut slot = engine.snapshot();
         slot.direction = Some(d.snapshot());
@@ -36,7 +36,7 @@ fn until(d: &mut Director, test: impl Fn(&Director) -> bool) {
 
 #[test]
 fn may01_02_witnesses_execute_all_new_messages_and_restore_each_new_menu() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may02-complete-v5.json")).unwrap();
     let needed: HashSet<_> = base.score.steps[OLD_END..]
         .iter()
         .filter_map(|s| {
@@ -102,7 +102,7 @@ fn may01_02_witnesses_execute_all_new_messages_and_restore_each_new_menu() {
 #[test]
 fn may01_02_april30_finished_saves_continue_with_their_live_state() {
     let old = Director::parse(&test_fixture("opening-april30-complete-v5.json")).unwrap();
-    let current = Director::embedded().unwrap();
+    let current = Director::parse(&test_fixture("opening-may02-complete-v5.json")).unwrap();
     let revision = current
         .score
         .compatible_revisions
@@ -133,7 +133,7 @@ fn may01_02_april30_finished_saves_continue_with_their_live_state() {
             let folder = std::path::Path::new(&folder);
             std::fs::create_dir_all(folder).unwrap();
             let mut engine =
-                crate::story::Engine::parse(include_str!("../../assets/story/opening.json"))
+                crate::story::Engine::parse(&test_story_fixture("opening-may02-complete-v5.json"))
                     .unwrap();
             engine.seek(id).unwrap();
             let mut slot = engine.snapshot();
@@ -147,7 +147,7 @@ fn may01_02_april30_finished_saves_continue_with_their_live_state() {
 
 #[test]
 fn may01_02_op_first_view_rewatch_and_saved_clock_return_to_fantasy_viii() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may02-complete-v5.json")).unwrap();
     let movie_pc = base
         .score
         .steps
@@ -208,7 +208,7 @@ fn may01_02_op_first_view_rewatch_and_saved_clock_return_to_fantasy_viii() {
 
 #[test]
 fn may01_02_mei_credits_light_and_completion_survive_save_restore() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may02-complete-v5.json")).unwrap();
     let id = "mei.07054750";
     for watched in [false, true] {
         let mut d = base.clone();
@@ -281,7 +281,7 @@ fn may01_02_calendar_and_hidden_yukine_days_restore_their_actual_month() {
     assert_eq!(calendar_day("0502"), Some(32));
     assert_eq!(calendar_day("0503"), Some(33));
     assert_eq!(calendar_day("😭"), None);
-    let mut d = Director::embedded().unwrap();
+    let mut d = Director::parse(&test_fixture("opening-may02-complete-v5.json")).unwrap();
     for (calendar, id, day) in [
         ("0501", "chapter18.fuko.04063990", 1),
         ("0502", "chapter19.fuko.04067910", 2),

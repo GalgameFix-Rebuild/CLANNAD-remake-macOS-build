@@ -57,6 +57,11 @@ pub(super) fn draw(
                     art.texture,
                     alpha * placement.map_or(1., |p| p.alpha as f32 / 255.),
                 );
+            } else if ["KURO", "SIRO", "AKA"].contains(&id.as_str()) {
+                let placement=composition.and_then(|c|c.portraits.iter().find(|p|p.resource==*id));
+                let start=f.quads.len();
+                super::draw_stage(f,id,&[],alpha*placement.map_or(1.,|p|p.alpha as f32/255.));
+                for q in &mut f.quads[start..] {q.rect[0]+=placement.map_or(0.,|p|p.x as f32);}
             }
         }
     } else {
@@ -82,7 +87,13 @@ pub(super) fn draw(
             }
         }
     }
+    let darkness = effects.filter.strip_prefix("dark:")
+        .and_then(|s|s.parse::<u8>().ok()).unwrap_or(0);
     for (index, quad) in f.quads[start..].iter_mut().enumerate() {
+        for channel in 0..3 {
+            quad.tint[channel] *= 1. - darkness as f32 / 255.;
+            quad.bottom_tint[channel] *= 1. - darkness as f32 / 255.;
+        }
         if effects.filter == "sepia" || effects.filter == "negative" {
             quad.shape = if effects.filter == "negative" {
                 11.
@@ -249,6 +260,14 @@ pub(super) fn overlays(
         }
     }
     for c in &effects.graphic_captions {
+        if clannad_remake::captions::get(&c.resource).is_some() {
+            let elapsed = now.saturating_sub(c.started_ms) as f32;
+            let alpha = if let Some(duration) = c.clearing_ms {
+                1. - (elapsed / duration.max(1) as f32).min(1.)
+            } else { (elapsed / c.duration_ms.max(1) as f32).min(1.) };
+            super::draw_native_caption(f, &c.resource, alpha, c.y * 0.75);
+            continue;
+        }
         if c.resource == "KOTOMI_CARD" {
             let text = if japanese {
                 "みんなよりことみへ\n前よりいい音♪"

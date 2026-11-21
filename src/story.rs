@@ -405,11 +405,11 @@ mod tests {
             };
         }
         assert_eq!(director.gate, Gate::Finished);
-        // Misae's shared route continues through the authored April 25 end.
-        assert!(["misae.10014620", "misae.10014760"].contains(&e.node().id.as_str()));
+        // Misae's shared route now includes the complete original dream and ending.
+        assert!(["misae.10014620", "misae.10027710"].contains(&e.node().id.as_str()));
         assert_eq!(director.state.flags.get("@日付日"), Some(&25));
         assert_eq!(director.state.flags.get("@日付曜日"), Some(&5));
-        assert_eq!(e.story.nodes.len(), 42033);
+        director.validate_nodes(&e.story.nodes.iter().map(|n| n.id.clone()).collect::<Vec<_>>()).unwrap();
         assert!(count > 350);
     }
     #[test]

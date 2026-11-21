@@ -6,7 +6,8 @@ import unittest
 
 BASE=Path(__file__).resolve().parents[1]
 
-def read(path):return json.loads((BASE/path).read_text())
+from chapter_test_fixture import fixture_reader
+read = fixture_reader('april25')
 
 class April23To25Tests(unittest.TestCase):
     @classmethod
@@ -28,7 +29,7 @@ class April23To25Tests(unittest.TestCase):
             self.assertTrue(calendars)
             self.assertEqual({s['illustration'] for s in calendars},{picture})
         self.assertFalse(any(s['source']['file'].removesuffix('.ss') in {f'seen{i}428' for i in range(7)} for s in steps))
-        for scene,last in [('seen7400',8116),('seen7600',2146)]:
+        for scene,last in [('seen7400',3934),('seen7600',1787)]:
             local=[s for s in steps if s['source']['file']==scene+'.ss']
             self.assertEqual(max(s['source']['line'] for s in local),last)
             self.assertTrue(any(s.get('next_scene')==scene+':bounded-end' and s['target']==len(steps) for s in local))

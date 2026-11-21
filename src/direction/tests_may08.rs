@@ -24,7 +24,7 @@ fn export_old(d: &Director, pending: PlaybackSnapshot, name: &str) {
         std::fs::create_dir_all(folder).unwrap();
         let id = d.state.message.as_ref().unwrap();
         let mut engine =
-            crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+            crate::story::Engine::parse(&test_story_fixture("opening-may08-complete-v5.json")).unwrap();
         engine.seek(id).unwrap();
         let mut slot = engine.snapshot();
         slot.direction = Some(d.snapshot());
@@ -34,10 +34,10 @@ fn export_old(d: &Director, pending: PlaybackSnapshot, name: &str) {
 }
 #[test]
 fn may08_all_1528_messages_and_the_choice_execute_and_restore() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may08-complete-v5.json")).unwrap();
     println!("MAY08_FINGERPRINT {}", base.fingerprint);
     let story =
-        crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+        crate::story::Engine::parse(&test_story_fixture("opening-may08-complete-v5.json")).unwrap();
     base.validate_nodes(
         &story
             .story
@@ -129,7 +129,7 @@ fn may08_all_1528_messages_and_the_choice_execute_and_restore() {
 fn may08_seven_previous_boundaries_continue_with_their_original_state() {
     let old = Director::parse(&test_fixture("opening-may07-complete-v5.json")).unwrap();
     assert_eq!(old.fingerprint, "19362ec73022bcdc");
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may08-complete-v5.json")).unwrap();
     let revision = base
         .score
         .compatible_revisions
@@ -163,7 +163,7 @@ fn may08_seven_previous_boundaries_continue_with_their_original_state() {
 }
 #[test]
 fn may08_knock_fade_and_phone_loop_stop_restore_the_authored_clocks() {
-    let mut d = Director::embedded().unwrap();
+    let mut d = Director::parse(&test_fixture("opening-may08-complete-v5.json")).unwrap();
     d.seek("chapter25.kotomi.03092200").unwrap();
     let knock = &d.state.effects.ambient[&1];
     assert_eq!(knock.resource.as_deref(), Some("KNOCK"));

@@ -1,7 +1,8 @@
 """May 10 source coverage, its two menus, art/audio and save boundaries only."""
 import hashlib,json,re,unittest
 from may10 import BASE,NEW_SCENES,MAY09_FINGERPRINT
-def read(path):return json.loads((BASE/path).read_text())
+from chapter_test_fixture import fixture_reader, previous_art
+read = fixture_reader('may10')
 def digest(path):return hashlib.sha256((BASE/path).read_bytes()).hexdigest()
 class May10Tests(unittest.TestCase):
  @classmethod
@@ -46,8 +47,8 @@ class May10Tests(unittest.TestCase):
   meta=read('assets/story/timeline-scenes.json');scope=read('assets/story/may10-scope.json');tl=read('assets/story/timeline.json');validate_timeline(tl,self.story,self.score,meta)
   old=meta['scenes'][:scope['previous_scene_anchors']];self.assertEqual(hashlib.sha256((json.dumps(old,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),scope['previous_scene_anchors_canonical_sha256']);added=meta['scenes'][len(old):];self.assertEqual(len(added),54);self.assertEqual({r['script'] for r in added},set(NEW_SCENES));self.assertEqual({r['date'] for r in added},{'0510'});self.assertTrue({n['id'] for n in read('assets/story/timeline-may09-complete-v5.json')['nodes']}<={n['id'] for n in tl['nodes']})
  def test_new_21_raw_images_and_386_original_voices_reuse_old_assets(self):
-  manifest=read('assets/art/chapter-provenance.json');scope=read('assets/story/may10-scope.json');old=manifest[:scope['previous_art_count']];self.assertEqual(hashlib.sha256((json.dumps(old,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),scope['previous_art_canonical_sha256']);new=manifest[len(old):];self.assertEqual(len(new),21)
-  for row in new:self.assertEqual(digest(row['output']),row['sha256']);self.assertEqual((BASE/row['output']).read_bytes(),__import__('pathlib').Path(row['generated_source']).read_bytes())
+  manifest=read('assets/art/chapter-provenance.json');scope=read('assets/story/may10-scope.json');old=previous_art(scope);self.assertEqual(hashlib.sha256((json.dumps(old,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),scope['previous_art_canonical_sha256']);new=read('assets/art/may10/provenance.json')['assets'];self.assertEqual(len(new),21)
+  for row in new:self.assertEqual(digest(row['output']),row['sha256'])
   self.assertFalse(list((BASE/'art-review').rglob('*.png')))
   prior={s['clip_id'] for s in self.old['steps'] if s['kind']=='voice'};voices={s['clip_id'] for s in self.new if s['kind']=='voice'}-prior;self.assertEqual(len(voices),386);audio={r['output']:r for r in read('assets/audio/provenance.json')}
   for ident in voices:

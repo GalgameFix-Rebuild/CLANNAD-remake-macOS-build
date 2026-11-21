@@ -24,7 +24,7 @@ fn export_old(d: &Director, pending: PlaybackSnapshot, name: &str) {
         std::fs::create_dir_all(folder).unwrap();
         let id = d.state.message.as_ref().unwrap();
         let mut engine =
-            crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+            crate::story::Engine::parse(&test_story_fixture("opening-may16-complete-v5.json")).unwrap();
         engine.seek(id).unwrap();
         let mut slot = engine.snapshot();
         slot.direction = Some(d.snapshot());
@@ -34,10 +34,10 @@ fn export_old(d: &Director, pending: PlaybackSnapshot, name: &str) {
 }
 #[test]
 fn may16_all_1061_messages_and_default_story_paths_execute_and_restore() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may16-complete-v5.json")).unwrap();
     println!("MAY16_FINGERPRINT {}", base.fingerprint);
     let story =
-        crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+        crate::story::Engine::parse(&test_story_fixture("opening-may16-complete-v5.json")).unwrap();
     base.validate_nodes(
         &story
             .story
@@ -155,7 +155,7 @@ fn may16_all_1061_messages_and_default_story_paths_execute_and_restore() {
 fn may16_two_previous_boundaries_continue_and_closed_paths_stay_finished() {
     let old = Director::parse(&test_fixture("opening-may15-complete-v5.json")).unwrap();
     assert_eq!(old.fingerprint, "e8b9605646dec80d");
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may16-complete-v5.json")).unwrap();
     let revision = base
         .score
         .compatible_revisions
@@ -209,7 +209,7 @@ fn may16_two_previous_boundaries_continue_and_closed_paths_stay_finished() {
 
 #[test]
 fn may16_source_composition_snapshot_transition_and_clear() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may16-complete-v5.json")).unwrap();
     for (id, alpha) in [
         ("chapter31.ryou.02109520", 255),
         ("chapter31.ryou.02109530", 185),

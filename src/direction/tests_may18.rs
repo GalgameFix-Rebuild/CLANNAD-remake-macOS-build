@@ -24,7 +24,7 @@ fn export_old(d: &Director, pending: PlaybackSnapshot, name: &str) {
         std::fs::create_dir_all(folder).unwrap();
         let id = d.state.message.as_ref().unwrap();
         let mut engine =
-            crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+            crate::story::Engine::parse(&test_story_fixture("opening-may18-complete-v5.json")).unwrap();
         engine.seek(id).unwrap();
         let mut slot = engine.snapshot();
         slot.direction = Some(d.snapshot());
@@ -34,10 +34,10 @@ fn export_old(d: &Director, pending: PlaybackSnapshot, name: &str) {
 }
 #[test]
 fn may18_all_386_messages_and_default_story_paths_execute_and_restore() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may18-complete-v5.json")).unwrap();
     println!("MAY18_FINGERPRINT {}", base.fingerprint);
     let story =
-        crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+        crate::story::Engine::parse(&test_story_fixture("opening-may18-complete-v5.json")).unwrap();
     base.validate_nodes(
         &story
             .story
@@ -155,7 +155,7 @@ fn may18_all_386_messages_and_default_story_paths_execute_and_restore() {
 fn may18_one_previous_boundaries_continue_and_closed_paths_stay_finished() {
     let old = Director::parse(&test_fixture("opening-may17-complete-v5.json")).unwrap();
     assert_eq!(old.fingerprint, "1f0f8b01696ea323");
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may18-complete-v5.json")).unwrap();
     let revision = base
         .score
         .compatible_revisions
@@ -211,7 +211,7 @@ fn may18_one_previous_boundaries_continue_and_closed_paths_stay_finished() {
 
 #[test]
 fn may18_thank_you_card_two_epilogues_and_credits_restore() {
-    let base=Director::embedded().unwrap();
+    let base=Director::parse(&test_fixture("opening-may18-complete-v5.json")).unwrap();
     let mut card=base.clone();card.seek("chapter35.fuko.04107970").unwrap();
     until(&mut card,|d|d.state.portraits.contains(&"FGMS23".to_string()) && d.state.transition.as_ref().is_none_or(|t|t.progress(d.now_ms)>=1.));
     assert!(card.state.effects.pending_voice.is_none());

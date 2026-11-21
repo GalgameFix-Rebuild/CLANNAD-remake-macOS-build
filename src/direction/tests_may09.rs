@@ -24,7 +24,7 @@ fn export_old(d: &Director, pending: PlaybackSnapshot, name: &str) {
         std::fs::create_dir_all(folder).unwrap();
         let id = d.state.message.as_ref().unwrap();
         let mut engine =
-            crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+            crate::story::Engine::parse(&test_story_fixture("opening-may09-complete-v5.json")).unwrap();
         engine.seek(id).unwrap();
         let mut slot = engine.snapshot();
         slot.direction = Some(d.snapshot());
@@ -34,10 +34,10 @@ fn export_old(d: &Director, pending: PlaybackSnapshot, name: &str) {
 }
 #[test]
 fn may09_all_647_messages_and_the_choice_execute_and_restore() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may09-complete-v5.json")).unwrap();
     println!("MAY09_FINGERPRINT {}", base.fingerprint);
     let story =
-        crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+        crate::story::Engine::parse(&test_story_fixture("opening-may09-complete-v5.json")).unwrap();
     base.validate_nodes(
         &story
             .story
@@ -108,7 +108,7 @@ fn may09_all_647_messages_and_the_choice_execute_and_restore() {
 fn may09_three_previous_boundaries_continue_and_three_closed_paths_stay_finished() {
     let old = Director::parse(&test_fixture("opening-may08-complete-v5.json")).unwrap();
     assert_eq!(old.fingerprint, "5f3141aedf064086");
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may09-complete-v5.json")).unwrap();
     let revision = base
         .score
         .compatible_revisions
@@ -160,7 +160,7 @@ fn may09_three_previous_boundaries_continue_and_three_closed_paths_stay_finished
 }
 #[test]
 fn may09_collision_delayed_expression_and_parallel_dialogue_keep_saved_state() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may09-complete-v5.json")).unwrap();
     let mut d = base.clone();
     let collision = "chapter26.ryou.02086250";
     d.seek(collision).unwrap();
@@ -171,7 +171,7 @@ fn may09_collision_delayed_expression_and_parallel_dialogue_keep_saved_state() {
     assert_eq!(d.snapshot(), saved);
     export_old(&d, d.snapshot(), "ryou-collision");
     let story =
-        crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+        crate::story::Engine::parse(&test_story_fixture("opening-may09-complete-v5.json")).unwrap();
     let n = story
         .story
         .nodes

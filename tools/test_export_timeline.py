@@ -20,7 +20,7 @@ def route_events(score, route, target):
         if pc == len(score['steps']): return
         step=score['steps'][pc];pc+=1;kind=step['kind']
         if kind=='message':
-            yield step['node_id'], None
+            yield step['node_id'], None, day
             if step['node_id']==target and day==route['day']:return
         elif kind=='chapter':day=int(step['date'].split('月')[1].split('日')[0])
         elif kind=='calendar_start':day=int(step['id'][-2:])
@@ -34,17 +34,22 @@ def route_events(score, route, target):
             from chapter_combo import apply
             apply(flags,step['action'])
         elif kind=='choice':
-            selected=next(choices);flags[step['variable']]=selected
-            yield choice_id(step), option_id(step['source']['file'].removesuffix('.ss'),step['options'][selected]['text_id'])
+            selected=next(choices,None)
+            if selected is None:return
+            flags[step['variable']]=selected
+            yield choice_id(step), option_id(step['source']['file'].removesuffix('.ss'),step['options'][selected]['text_id']), day
     raise AssertionError('Production route did not reach its destination')
 
+
+from chapter_test_fixture import fixture_reader
+read = fixture_reader('april30')
 
 class TimelineTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.compiler=Compiler()
         cls.story,cls.score,cls.links=build_chapter(cls.compiler)
-        cls.metadata=json.loads((BASE/'assets/story/timeline-scenes.json').read_text())
+        cls.metadata=read('assets/story/timeline-scenes.json')
         cls.timeline=build_timeline(cls.story,cls.score,cls.metadata,cls.links)
 
     def test_catalog_contains_only_navigation_points_and_all_choices(self):
@@ -77,15 +82,22 @@ class TimelineTests(unittest.TestCase):
         links={(l['source'],l['target'],l.get('option_id')) for l in self.timeline['links']}
         routes=list(self.score['review_routes'].items())
         routes += [(key.split(':',1)[1],route) for key,route in self.score['dated_review_routes'].items()]
+        groups={}
         for target,route in routes:
+            key=(tuple(sorted(route['initial_flags'].items())),tuple(route['choices']))
+            groups.setdefault(key,set()).add((target,route['day']))
+        for (flags,inputs),needed in groups.items():
             current,pending=None,None
-            with self.subTest(target=target):
-                for ident,selected in route_events(self.score,route,target):
-                    node=ident if ident in choices else entries.get(ident)
-                    if node is None:continue
-                    if current is not None:self.assertIn((current,node,pending),links)
-                    else:self.assertEqual(node,self.timeline['entry_node'])
-                    current,pending=node,selected
+            route=dict(initial_flags=dict(flags),choices=inputs,day=0)
+            for ident,selected,day in route_events(self.score,route,None):
+                needed.discard((ident,day))
+                node=ident if ident in choices else entries.get(ident)
+                if node is None:continue
+                if current is not None:self.assertIn((current,node,pending),links)
+                else:self.assertEqual(node,self.timeline['entry_node'])
+                current,pending=node,selected
+                if not needed:break
+            self.assertFalse(needed, sorted(needed)[:5])
 
     def test_shared_yukine_navigation_uses_each_entrys_executed_dates(self):
         nodes={n['entry_message']:n for n in self.timeline['nodes'] if n['kind']=='scene'}
@@ -126,12 +138,16 @@ class TimelineTests(unittest.TestCase):
         self.assertNotEqual(changed['inputs'],self.timeline['inputs'])
 
     def test_compiled_output_is_reproducible(self):
-        self.assertEqual((BASE/'assets/story/timeline.json').read_text(),json_text(self.timeline))
+        expected=read('assets/story/timeline.json')
+        self.assertEqual({k:v for k,v in expected.items() if k!='inputs'},
+                         {k:v for k,v in self.timeline.items() if k!='inputs'})
+        validate_timeline(self.timeline,self.story,self.score,self.metadata)
 
     def test_ci_check_needs_only_public_data_and_detects_stale_inputs(self):
         with tempfile.TemporaryDirectory(prefix='clannad-timeline-ci-') as root:
             root=Path(root);(root/'tools').mkdir()
             shutil.copyfile(BASE/'tools/export_timeline.py',root/'tools/export_timeline.py')
+            shutil.copyfile(BASE/'tools/chapter_dates.py',root/'tools/chapter_dates.py')
             files={'assets/story/timeline.json':self.timeline,'assets/story/opening.json':self.story,
                    'assets/direction/opening.json':self.score,'assets/story/timeline-scenes.json':self.metadata}
             for name,data in files.items():

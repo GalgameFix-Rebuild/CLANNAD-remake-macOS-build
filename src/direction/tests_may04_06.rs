@@ -34,7 +34,7 @@ fn export(d: &Director, name: &str) {
         std::fs::create_dir_all(folder).unwrap();
         let id = d.state.message.as_ref().unwrap();
         let mut engine =
-            crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+            crate::story::Engine::parse(&test_story_fixture("opening-may06-complete-v5.json")).unwrap();
         engine.seek(id).unwrap();
         let mut slot = engine.snapshot();
         slot.direction = Some(d.snapshot());
@@ -44,10 +44,10 @@ fn export(d: &Director, name: &str) {
 }
 #[test]
 fn may04_06_all_added_witnesses_and_twelve_reachable_menus_execute_and_restore() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may06-complete-v5.json")).unwrap();
     println!("MAY04_06_FINGERPRINT {}", base.fingerprint);
     let story =
-        crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+        crate::story::Engine::parse(&test_story_fixture("opening-may06-complete-v5.json")).unwrap();
     let mut ids: Vec<_> = story.story.nodes.iter().map(|n| n.id.clone()).collect();
     base.validate_nodes(&ids).unwrap();
     let count = ids.len();
@@ -160,7 +160,7 @@ fn may04_06_ten_previous_finished_saves_and_live_tomoyo_dispatch_continue() {
         &std::fs::read_to_string("assets/direction/opening-may03-complete-v5.json").unwrap(),
     )
     .unwrap();
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may06-complete-v5.json")).unwrap();
     assert_eq!(old.fingerprint, "2b19d53e9a250b9f");
     let revision = base
         .score
@@ -190,7 +190,7 @@ fn may04_06_ten_previous_finished_saves_and_live_tomoyo_dispatch_continue() {
             let folder = std::path::Path::new(&folder);
             std::fs::create_dir_all(folder).unwrap();
             let mut e =
-                crate::story::Engine::parse(include_str!("../../assets/story/opening.json"))
+                crate::story::Engine::parse(&test_story_fixture("opening-may06-complete-v5.json"))
                     .unwrap();
             e.seek(id).unwrap();
             let mut slot = e.snapshot();
@@ -229,7 +229,7 @@ fn may04_06_older_may02_nagisa_loss_save_keeps_route_and_clock() {
     let pending = old.snapshot();
     until(&mut old, |d| d.gate == Gate::Finished);
     let saved = old.snapshot();
-    let mut now = Director::embedded().unwrap();
+    let mut now = Director::parse(&test_fixture("opening-may06-complete-v5.json")).unwrap();
     now.restore(saved.clone(), id).unwrap();
     assert_eq!(now.state, saved.state);
     assert_eq!(now.now_ms, saved.now_ms);
@@ -242,7 +242,7 @@ fn may04_06_older_may02_nagisa_loss_save_keeps_route_and_clock() {
         let folder = std::path::Path::new(&folder);
         std::fs::create_dir_all(folder).unwrap();
         let mut e =
-            crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+            crate::story::Engine::parse(&test_story_fixture("opening-may06-complete-v5.json")).unwrap();
         e.seek(id).unwrap();
         let mut slot = e.snapshot();
         slot.direction = Some(saved);
@@ -253,7 +253,7 @@ fn may04_06_older_may02_nagisa_loss_save_keeps_route_and_clock() {
 }
 #[test]
 fn may04_06_fuko_teaser_and_finite_violin_shake_keep_saved_clocks() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may06-complete-v5.json")).unwrap();
     let mut d = base.clone();
     let pc = (OLD_END..base.score.steps.len())
         .find(|&i| matches!(base.score.steps[i], Step::FukoTeaser { show: true, .. }))
@@ -312,7 +312,7 @@ fn may04_06_fuko_teaser_and_finite_violin_shake_keep_saved_clocks() {
 }
 #[test]
 fn may04_06_ghost_sound_envelopes_and_fantasy_ix_restore() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may06-complete-v5.json")).unwrap();
     let mut d = base.clone();
     for resource in ["SENRITU", "KYOFU", "UOO"] {
         let pc = (OLD_END..base.score.steps.len())
@@ -396,7 +396,7 @@ fn may04_06_ghost_sound_envelopes_and_fantasy_ix_restore() {
 }
 #[test]
 fn may04_06_yukine_light_is_once_only_and_both_route_credits_restore() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may06-complete-v5.json")).unwrap();
     for (id, route) in [
         ("chapter22.ryou.02073920", "ryou"),
         ("chapter17.yukine.08052890", "yukine"),

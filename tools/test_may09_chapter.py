@@ -2,7 +2,8 @@
 import csv,hashlib,json,re,unittest
 from pathlib import Path
 from may09 import BASE,NEW_SCENES,MAY08_FINGERPRINT
-def read(p):return json.loads((BASE/p).read_text())
+from chapter_test_fixture import fixture_reader, previous_art
+read = fixture_reader('may09')
 def sha(p):return hashlib.sha256((BASE/p).read_bytes()).hexdigest()
 class May09Tests(unittest.TestCase):
  @classmethod
@@ -49,7 +50,7 @@ class May09Tests(unittest.TestCase):
   old=meta['scenes'][:scope['previous_scene_anchors']];self.assertEqual(hashlib.sha256((json.dumps(old,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),scope['previous_scene_anchors_canonical_sha256']);added=meta['scenes'][len(old):];self.assertEqual(len(added),36);self.assertEqual({r['script'] for r in added},set(NEW_SCENES));self.assertEqual({r['date'] for r in added},{'0509'})
   self.assertTrue({n['id'] for n in read('assets/story/timeline-may08-complete-v5.json')['nodes']}<={n['id'] for n in tl['nodes']})
  def test_all_art_reuses_unchanged_manifest_and_paths(self):
-  manifest=read('assets/art/chapter-provenance.json');scope=read('assets/story/may09-scope.json');self.assertEqual(len(manifest),scope['previous_art_count']);self.assertEqual(hashlib.sha256((json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),scope['previous_art_canonical_sha256']);known={r['resource'] for r in manifest}
+  manifest=read('assets/art/chapter-provenance.json');scope=read('assets/story/may09-scope.json');manifest=previous_art(scope);self.assertEqual(len(manifest),scope['previous_art_count']);self.assertEqual(hashlib.sha256((json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest(),scope['previous_art_canonical_sha256']);known={r['resource'] for r in manifest}
   resources={r for n in self.newnodes for r in [n['background'],*n.get('portraits',[])] if r not in ['KURO','SIRO','AKA']};resources|={s['resource'] for s in self.new if s['kind']=='portrait_schedule'};self.assertTrue(resources<=known,resources-known);self.assertFalse(list((BASE/'art-review').rglob('*.png')));self.assertFalse(list((BASE/'assets/art/may09').glob('*.png')))
  def test_only_212_new_original_voices_no_new_music_or_effects(self):
   prior={s['clip_id'] for s in self.old['steps'] if s['kind']=='voice'};new={s['clip_id'] for s in self.new if s['kind']=='voice'}-prior;self.assertEqual(len(new),212);audio={r['output']:r for r in read('assets/audio/provenance.json')}

@@ -16,7 +16,7 @@ fn export_scene(d: &Director, name: &str) {
         std::fs::create_dir_all(folder).unwrap();
         let id = d.state.message.as_ref().unwrap();
         let mut engine =
-            crate::story::Engine::parse(include_str!("../../assets/story/opening.json")).unwrap();
+            crate::story::Engine::parse(&test_story_fixture("opening-may03-complete-v5.json")).unwrap();
         engine.seek(id).unwrap();
         let mut slot = engine.snapshot();
         slot.direction = Some(d.snapshot());
@@ -36,7 +36,7 @@ fn until(d: &mut Director, test: impl Fn(&Director) -> bool) {
 
 #[test]
 fn may03_witnesses_execute_all_new_messages_and_restore_each_new_menu() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may03-complete-v5.json")).unwrap();
     let needed: HashSet<_> = base.score.steps[OLD_END..]
         .iter()
         .filter_map(|s| {
@@ -99,7 +99,7 @@ fn may03_witnesses_execute_all_new_messages_and_restore_each_new_menu() {
 #[test]
 fn may03_may02_finished_saves_continue_with_their_live_state() {
     let old = Director::parse(&test_fixture("opening-may02-complete-v5.json")).unwrap();
-    let current = Director::embedded().unwrap();
+    let current = Director::parse(&test_fixture("opening-may03-complete-v5.json")).unwrap();
     let revision = current
         .score
         .compatible_revisions
@@ -130,7 +130,7 @@ fn may03_may02_finished_saves_continue_with_their_live_state() {
             let folder = std::path::Path::new(&folder);
             std::fs::create_dir_all(folder).unwrap();
             let mut engine =
-                crate::story::Engine::parse(include_str!("../../assets/story/opening.json"))
+                crate::story::Engine::parse(&test_story_fixture("opening-may03-complete-v5.json"))
                     .unwrap();
             engine.seek(id).unwrap();
             let mut slot = engine.snapshot();
@@ -144,7 +144,7 @@ fn may03_may02_finished_saves_continue_with_their_live_state() {
 
 #[test]
 fn may03_death_title_and_looping_botan_restore_and_continue() {
-    let base = Director::embedded().unwrap();
+    let base = Director::parse(&test_fixture("opening-may03-complete-v5.json")).unwrap();
     let pc = base
         .score
         .steps
@@ -215,7 +215,7 @@ fn may03_death_title_and_looping_botan_restore_and_continue() {
 fn may03_calendar_hidden_day_and_future_boundary() {
     assert_eq!(calendar_day("0503"), Some(33));
     assert_eq!(calendar_day("0504"), Some(34));
-    let mut d = Director::embedded().unwrap();
+    let mut d = Director::parse(&test_fixture("opening-may03-complete-v5.json")).unwrap();
     d.seek_calendar("0503").unwrap();
     assert_eq!(d.state.flags["@日付月"], 5);
     assert_eq!(d.state.flags["@日付日"], 3);
