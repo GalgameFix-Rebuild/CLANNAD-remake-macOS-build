@@ -24807,6 +24807,10 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGSN23",
           "label": ""
+        },
+        {
+          "id": "CGSN25E",
+          "label": ""
         }
       ],
       "versions": [
@@ -25243,6 +25247,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "776fbcf1fd3d489a887f483ce6a13b653b3f76eb20716c9fc4db6d3e71b6b91b",
               "source": "reference/original/images/cgsn23/cgsn23.png"
+            },
+            "CGSN25E": {
+              "src": "../reference/original/images/cgsn25e/cgsn25e.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "44ef0370d2f52082d27d601ef6b68022f2214f46329879c973a871ef9507806e",
+              "source": "reference/original/images/cgsn25e/cgsn25e.png"
             }
           }
         },
@@ -25679,6 +25696,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "84db37b0d70b3546348d74d2042dd020a1a88e188f7d60379fdc0b5b58937cef",
               "source": "assets/art/april16-18/CGSN23.png"
+            },
+            "CGSN25E": {
+              "src": "../assets/art/after24/CGSN25E.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                25,
+                20,
+                1372,
+                1086
+              ],
+              "sha256": "f9c19f9134500f2c9c3a0b039ad23e8fe50b1317b2f97e5caef4b0c043853c7f",
+              "source": "assets/art/after24/CGSN25E.png"
             }
           }
         }
@@ -39575,6 +39605,43 @@ window.ART_REVIEW_DATA = {
         "CGYS11",
         "CGYS16",
         "SCLBP05"
+      ]
+    },
+    {
+      "id": "chapter-after-24",
+      "date": "after-24",
+      "name": "After Story · 5月16日",
+      "resources": [
+        "BG001",
+        "BG033",
+        "BG035A",
+        "BG044",
+        "BG044N1",
+        "CGAK10",
+        "CGAK11",
+        "CGAK13",
+        "CGAK14",
+        "CGAK15",
+        "CGAK17",
+        "CGAK18",
+        "CGAK19",
+        "CGAK22",
+        "CGAK23",
+        "CGNG10",
+        "CGNG10A",
+        "CGNG17A",
+        "CGNG18A",
+        "CGNG23A",
+        "CGNG25A",
+        "CGNG31A",
+        "CGNG32A",
+        "CGSN10E",
+        "CGSN12E",
+        "CGSN14E",
+        "CGSN18E",
+        "CGSN22E",
+        "CGSN25E",
+        "SCLBP06"
       ]
     }
   ],
@@ -101672,7 +101739,105 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "CGSN25E": {
+      "id": "CGSN25E",
+      "resource": "CGSN25E",
+      "label": "古河早苗",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN25E": {
+              "src": "../reference/original/images/cgsn25e/cgsn25e.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "44ef0370d2f52082d27d601ef6b68022f2214f46329879c973a871ef9507806e",
+              "source": "reference/original/images/cgsn25e/cgsn25e.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN25E": {
+              "src": "../assets/art/after24/CGSN25E.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                25,
+                20,
+                1372,
+                1086
+              ],
+              "sha256": "f9c19f9134500f2c9c3a0b039ad23e8fe50b1317b2f97e5caef4b0c043853c7f",
+              "source": "assets/art/after24/CGSN25E.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG035A": {
+      "id": "BG035A",
+      "resource": "BG035A",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG035A": {
+              "src": "../reference/original/images/BG035A/BG035A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "a9bf70b2258b22807128253fe6638d8b9cf9a5846ed0c9cffca5063a1a2704b6",
+              "source": "reference/original/images/BG035A/BG035A.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG035A": {
+              "src": "../assets/art/after24/BG035A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "6343262460d8f0a29ca2c9218d6d26c5b96270da2d880e4563671652861cb72c",
+              "source": "assets/art/after24/BG035A.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-23"
+  "defaultChapter": "chapter-after-24"
 };

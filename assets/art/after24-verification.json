@@ -1,0 +1,176 @@
+{
+  "status": "completed",
+  "chapter_key": "after-24",
+  "title": "After Story · 5月16日",
+  "score_fingerprint": "51039a4e09c6af70",
+  "user_art_acceptance": "pending",
+  "review_scope": "Only new May16 content and affected previous save, calendar, history and navigation interfaces; earlier media and School witnesses reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "d06f49e26c04e2e4deca946de42640f23f3bf195",
+    "previous_fingerprint": "ee8c2fa04168768d",
+    "previous_events": 172951,
+    "previous_messages": 86774,
+    "previous_score": "assets/direction/opening-after23-complete-v5.json",
+    "previous_story": "assets/story/opening-after23-complete-v5.json",
+    "chapter_key": "after-24",
+    "title": "After Story · 5月16日",
+    "source_ranges": {
+      "seen6800.ss": [
+        7615,
+        8475
+      ]
+    },
+    "previous_art_count": 1261,
+    "previous_art_canonical_sha256": "917a9ca3364522445a3c974176784ef802550c3f9d059c6e66e0e16093f30dfd",
+    "previous_scene_anchors": 2518,
+    "previous_scene_anchors_canonical_sha256": "aab11be7a6b977fa1c8b028d322fcb317f4eef2f4fb453e12c923cd06540aa12",
+    "scope_notes": [
+      "Complete original Sunday mock-exam day, Akio visit and outing, spider-prank choice and founding-festival promise, stopping before May17.",
+      "One two-option menu retains the original opposition flag and three later conditional reactions.",
+      "New BG035A retains original construction scaffolds, not a toy-shop interior; new CGSN25E is Sanae, not Sunohara. No Kotomi, Sunohara, Fuko or Yoshino drawn in new assets.",
+      "All remaining media reused. Sunday calendar reuses SCLBP06; original Sunday flag0 and neutral character tone0 retained.",
+      "Seven genuine profiles and 432 inherited paths each take both new options; earlier School/media records reused."
+    ]
+  },
+  "totals": {
+    "messages": 87082,
+    "events": 173563,
+    "original_voices": 37173,
+    "art": 1263,
+    "checkpoints": 4439,
+    "timeline_anchors": 2554,
+    "timeline_kinds": {
+      "scene": 3764,
+      "choice": 290
+    },
+    "timeline_links": 4969
+  },
+  "incremental": {
+    "messages": 308,
+    "events": 612,
+    "new_voices": 145,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 2,
+    "new_backgrounds": 1,
+    "new_sprites": 1,
+    "reused_art": 28,
+    "new_timeline_anchors": 36,
+    "new_choices": 1
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after24/python-tests.log",
+      "artifacts/after24/rust-tests.log"
+    ],
+    "audio": "artifacts/after24/new-audio-verification.json",
+    "comparison": "artifacts/after24/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 39,
+      "record": "artifacts/after24/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 13,
+      "record": "artifacts/after24/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 52,
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "New May16 content and the affected previous-save, calendar, history and navigation interfaces only.",
+    "screenshots_reviewed": [
+      "native-review/native-navigation-0.jpg",
+      "native-review/native-navigation-1.jpg",
+      "native-review/native-navigation-2.jpg",
+      "native-review/native-saves-0.jpg",
+      "native-navigation/group-6/after-story.19029220-art.png",
+      "native-navigation/group-6/after-story.19030250-art.png",
+      "native-navigation/group-6/after-story.19030250.png"
+    ],
+    "new_art_review": {
+      "status": "passed",
+      "scope": "Only two new assets; reused portraits and backgrounds are not a new whole-library art review.",
+      "resources": [
+        {
+          "resource": "BG035A",
+          "sha256": "6343262460d8f0a29ca2c9218d6d26c5b96270da2d880e4563671652861cb72c",
+          "actual_people": [],
+          "background": "Original shopping-street viewpoint retained; green safety mesh and scaffolding visible behind the left and central roofs, existing arch, clock, vending machines, roads and pavement coherent; no added figures.",
+          "native": "native-navigation/group-6/after-story.19029220-art.png",
+          "lighting": "Dry midday street and existing Akio under neutral tone0 remain coherent; previous portrait framing retained."
+        },
+        {
+          "resource": "CGSN25E",
+          "sha256": "f9c19f9134500f2c9c3a0b039ad23e8fe50b1317b2f97e5caef4b0c043853c7f",
+          "actual_people": [
+            "Sanae Furukawa"
+          ],
+          "character": "Open brown eyes, raised inner brows, small open questioning mouth and slight head tilt retained. Continuous chestnut hair with both complete loop strands, lavender bow, cream turtleneck, argyle panel, gingham apron and bird brooch preserved. No added hands or spider prop.",
+          "background": "Existing daytime bakery exterior BG001 reused.",
+          "native": "native-navigation/group-6/after-story.19030250-art.png",
+          "reading": "native-navigation/group-6/after-story.19030250.png",
+          "lighting": "Soft neutral portrait illumination works against the bright bakery frontage; no visible opaque rectangle or objectionable alpha fringe in actual display; layout follows existing Sanae family. Full top and source-visible torso fit, dialogue panel intentionally overlays lower torso."
+        }
+      ]
+    },
+    "findings": [
+      "All 36 scene anchors, Sunday calendar and both new-art entrances display the new day; 39 navigation and 13 saved-state checks passed.",
+      "The new two-option menu is tested in the native window with F5/F9 restoration and message rollback, both target messages match the original script.",
+      "Both option-dependent later dialogue sets and the final festival promise retain the authored expressions and location changes.",
+      "Collision uses original pattern1 shake and preserves its saved clock; no invented impact audio.",
+      "Old finished save continues to 19028060; calendar, live scenes, finished states and the choice restore without granting normal progress.",
+      "Review browser points directly to BG035A and CGSN25E canonical PNGs; no review image copies or page implementation changes."
+    ],
+    "earlier_media_validation_reused": true
+  },
+  "direction": {
+    "calendar": "B0516",
+    "calendar_label": "5月16日（周日）",
+    "calendar_illustration": "SCLBP06",
+    "continued_previous_boundaries": [
+      "after-story.19028040"
+    ],
+    "first_message": "after-story.19028060",
+    "terminal_message": "after-story.19031230",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 7,
+    "inherited_choice_combinations": 432,
+    "paths": 6048,
+    "new_choice_combinations": 2,
+    "new_choices": 1,
+    "all_previous_school_endings_kept_closed": true,
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after11-verification.json",
+    "art_lighting_validation_reused": [
+      "assets/art/after13-verification.json",
+      "assets/art/after17-verification.json"
+    ],
+    "school_choice_witnesses_replayed_this_chapter": 0
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "7ba18f72b67fca8e6027618e3c40cb4aef03bb78061e6517ff0ab7c48b6aa4a9",
+    "release_rebuilt": false
+  },
+  "reuse": "assets/art/after24-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 2,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "scope": "After Story May16: original scaffold street and one Sanae expression; remaining assets reused",
+  "resources": 30,
+  "new": 2,
+  "reused": 28,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "BG001",
+      "output": "assets/art/april19-21/BG001.png",
+      "sha256": "e49f63792e357dd2e0eb57e94c8b44cd23bccb34e95ef01ceaec643bd6b01f27",
+      "new": false
+    },
+    {
+      "resource": "BG033",
+      "output": "assets/art/opening-v3/gate.png",
+      "sha256": "62307f1079c0c059ee7405927d459f04425f33382b66c53da303dfa5a9cf1002",
+      "new": false
+    },
+    {
+      "resource": "BG035A",
+      "output": "assets/art/after24/BG035A.png",
+      "sha256": "6343262460d8f0a29ca2c9218d6d26c5b96270da2d880e4563671652861cb72c",
+      "new": true
+    },
+    {
+      "resource": "BG044",
+      "output": "assets/art/after13/BG044.png",
+      "sha256": "f240d8c2115b94c7be9f666fdea3317717eb7923baa96f095ea4b7f2d69f91f5",
+      "new": false
+    },
+    {
+      "resource": "BG044N1",
+      "output": "assets/art/after13/BG044N1.png",
+      "sha256": "14c5c7a4b3ae3a6eabc9f8b9b0885152d71c07feccac96c3d320cba90ed46bc8",
+      "new": false
+    },
+    {
+      "resource": "CGAK10",
+      "output": "assets/art/april16-18/CGAK10.png",
+      "sha256": "253f7323fb0ad30f57e5fbf38b42856f6fb12faa8496184b16dc023a5c67aa50",
+      "new": false
+    },
+    {
+      "resource": "CGAK11",
+      "output": "assets/art/april27/CGAK11.png",
+      "sha256": "edf748332327d82f7c7a7114ecd80fe71b07b7d5766abc8b1456d0ab4936297f",
+      "new": false
+    },
+    {
+      "resource": "CGAK13",
+      "output": "assets/art/april16-18/CGAK13.png",
+      "sha256": "3e0b0e2b7e0a489e53aa1440b157ac6da5877edd6ba26f4a385c81c154b79761",
+      "new": false
+    },
+    {
+      "resource": "CGAK14",
+      "output": "assets/art/april26/CGAK14.png",
+      "sha256": "09c96ae93b7951e510a6219558907bdfc8cb722487aa3f8331fd087e50fb9175",
+      "new": false
+    },
+    {
+      "resource": "CGAK15",
+      "output": "assets/art/april16-18/CGAK15.png",
+      "sha256": "b00fc7cf97249e3f054f7c6409759623e9f09084ee21d31578a828e6c51c5c67",
+      "new": false
+    },
+    {
+      "resource": "CGAK17",
+      "output": "assets/art/april16-18/CGAK17.png",
+      "sha256": "30afb52f73feb118dfea4e3520d727c4c2f4cca795fdab25d551b816bee1acd3",
+      "new": false
+    },
+    {
+      "resource": "CGAK18",
+      "output": "assets/art/after17/CGAK18.png",
+      "sha256": "c06d35d55b23cfa6b3cc34e4f0f9610b02b2629e2f0a6f2d9cd3fe897bba8962",
+      "new": false
+    },
+    {
+      "resource": "CGAK19",
+      "output": "assets/art/april16-18/CGAK19.png",
+      "sha256": "bb4886de81947819a55fec5ac6ff84ea953127ff0a714ab0391b665781173818",
+      "new": false
+    },
+    {
+      "resource": "CGAK22",
+      "output": "assets/art/april16-18/CGAK22.png",
+      "sha256": "c52f850556c9ccea4575393b89f7285aadf3fa286aef920885e7f510069f40a9",
+      "new": false
+    },
+    {
+      "resource": "CGAK23",
+      "output": "assets/art/april16-18/CGAK23.png",
+      "sha256": "c00525644dc095d0aaa93a7d1826c1ec679a0f9128c7455d6694267a1a407d07",
+      "new": false
+    },
+    {
+      "resource": "CGNG10",
+      "output": "assets/art/chapter-two/CGNG10.png",
+      "sha256": "be5852712bd9056f607c1a5b7a83e539ecc6a271a32ad7e5c45c96821596fb55",
+      "new": false
+    },
+    {
+      "resource": "CGNG10A",
+      "output": "assets/art/april16-18/CGNG10A.png",
+      "sha256": "b662a4c05f405c464fac627884993d14240873c268401f8b809b775a10555a87",
+      "new": false
+    },
+    {
+      "resource": "CGNG17A",
+      "output": "assets/art/april16-18/CGNG17A.png",
+      "sha256": "cdc32fd9a6cfe9ac3a869439e877bfecaf1b0c68a59564894f0bdbce4538db9f",
+      "new": false
+    },
+    {
+      "resource": "CGNG18A",
+      "output": "assets/art/april16-18/CGNG18A.png",
+      "sha256": "0814ee10d92567957b6e85618e9ab3fae4b6dd06f71552374b27637bc6e9890d",
+      "new": false
+    },
+    {
+      "resource": "CGNG23A",
+      "output": "assets/art/april16-18/CGNG23A.png",
+      "sha256": "cf398bb1adb2ddd8c9da4d71583d3940dff41da3148ca4d1836d5595af2d4443",
+      "new": false
+    },
+    {
+      "resource": "CGNG25A",
+      "output": "assets/art/april16-18/CGNG25A.png",
+      "sha256": "7b913298ad95f0722ea7a852e2b9755061c41218ee24e0579eccdd2889641190",
+      "new": false
+    },
+    {
+      "resource": "CGNG31A",
+      "output": "assets/art/april16-18/CGNG31A.png",
+      "sha256": "ca8c334a7f096bc84ba32d2eab925b6e3c97b5fe37187b73d59c5382249b65de",
+      "new": false
+    },
+    {
+      "resource": "CGNG32A",
+      "output": "assets/art/april16-18/CGNG32A.png",
+      "sha256": "9e35fb363d33590b9fa8315881bac69e6e982d035499ea7d24d570dac3ae5ad8",
+      "new": false
+    },
+    {
+      "resource": "CGSN10E",
+      "output": "assets/art/april16-18/CGSN10E.png",
+      "sha256": "c38fb1f438d35964f1c33f32960f0095e3ccc1c198fbd55c22a251463f95d253",
+      "new": false
+    },
+    {
+      "resource": "CGSN12E",
+      "output": "assets/art/april16-18/CGSN12E.png",
+      "sha256": "fcaa16d4d115a82cf305c40f593134ccc6b2c6dd0ae344ddd2f4c6a9fe5c92bd",
+      "new": false
+    },
+    {
+      "resource": "CGSN14E",
+      "output": "assets/art/april16-18/CGSN14E.png",
+      "sha256": "7dfeb485010f9de7d51553398c76c83a08567d9671adf1cf0884d3903ee330e1",
+      "new": false
+    },
+    {
+      "resource": "CGSN18E",
+      "output": "assets/art/april16-18/CGSN18E.png",
+      "sha256": "51e84c89e9578683d632b41e22e78b6d2498970084a8e31fd8e612c31874371b",
+      "new": false
+    },
+    {
+      "resource": "CGSN22E",
+      "output": "assets/art/april16-18/CGSN22E.png",
+      "sha256": "4076296f376eaba5f1be44615a60f9a12d52a573fd475e4e41b3f3f24de7ef50",
+      "new": false
+    },
+    {
+      "resource": "CGSN25E",
+      "output": "assets/art/after24/CGSN25E.png",
+      "sha256": "f9c19f9134500f2c9c3a0b039ad23e8fe50b1317b2f97e5caef4b0c043853c7f",
+      "new": true
+    },
+    {
+      "resource": "SCLBP06",
+      "output": "assets/art/after17/SCLBP06.png",
+      "sha256": "de26b48a5c68843ed660a52d741e9831faa4c8cb7d6d276c040a2fb306d2e703",
+      "new": false
+    }
+  ]
+}

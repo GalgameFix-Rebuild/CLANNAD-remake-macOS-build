@@ -716,4 +716,20 @@ mod tests {
         assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
 
+    #[test]
+    fn after24_sunday_spider_choice_saves_scaffolds_and_sanae_history_restore() {
+        let path=std::env::temp_dir().join(format!("clannad-after24-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();
+        ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));ui.perform(Action::Calendar("B0516".into()));ui.director.tick(1370);
+        let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);
+        ui.perform(Action::Jump("after-story.19028880".into()));ui.perform(Action::Advance);ui.perform(Action::Advance);assert_eq!(ui.director.gate,Gate::Choice);let saved=ui.director.snapshot();ui.save(1);
+        for (option,target) in ["after-story.19028930","after-story.19028970"].iter().enumerate() {
+            ui.load(1);assert_eq!(ui.director.snapshot(),saved);ui.perform(Action::Choice(option));for _ in 0..24 {if !matches!(ui.director.gate,Gate::Time{..}|Gate::Ready){break;}tick(&mut ui);}assert_eq!(ui.director.state.message.as_deref(),Some(*target));
+        }
+        for (id,bg) in [("after-story.19029220","BG035A"),("after-story.19030250","BG001")] {
+            ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert_eq!(ui.director.state.resource,bg);
+        }
+        ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("5月16日")&&t.value.contains("星期日")));
+        assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
+
 }

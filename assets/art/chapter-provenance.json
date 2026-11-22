@@ -42728,5 +42728,96 @@
     ],
     "actual_people": [],
     "generation_reference": "assets/art/after14/BG048.png"
+  },
+  {
+    "resource": "BG035A",
+    "output": "assets/art/after24/BG035A.png",
+    "reference": "reference/original/images/BG035A/BG035A.png",
+    "alpha": false,
+    "prompt": "Create production background BG035A for a CLANNAD visual novel remake. Image 1 is the existing canonical daytime shopping-street background and is the EDIT TARGET / composition and painting master. Image 2 is the corresponding ORIGINAL BG035A, used only to locate the specific construction scaffolding that distinguishes this scene from the earlier street. Keep the exact wide 16:9 composition, eye-level camera, all architecture, street corner, red-roof liquor shop, red and white vending machines, green blank signboards and clock on the gold overhead arch, tactile yellow pavement, road markings, trees and mountains from image 1. Add the construction scaffolding and translucent green safety mesh shown in image 2: the construction structure behind the low left-hand white buildings, and the larger scaffold structures behind the central red roof, with upright metal poles and horizontal braces inside soft green mesh. Do not rebuild or move the existing storefronts. Retain clear dry midday weather, natural blue sky and existing sun direction. Crisp, detailed anime background painting, restrained natural lighting. No people, no characters, no toy-shop interior, no added vehicles, no UI, no watermark. Keep existing blank signboards, do not introduce illegible lettering. Full-frame opaque background, landscape 16:9 around 1920x1080.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/april27/BG035.png",
+        "role": "edit target and composition master",
+        "sha256": "5d19c6a73053918f1122de36bd1fa463de0d89ae73ae438d2ea7e540121f2bdd"
+      },
+      {
+        "path": "reference/original/images/BG035A/BG035A.png",
+        "role": "original scaffolding placement",
+        "sha256": "a9bf70b2258b22807128253fe6638d8b9cf9a5846ed0c9cffca5063a1a2704b6"
+      }
+    ],
+    "references": [
+      "assets/art/april27/BG035.png",
+      "reference/original/images/BG035A/BG035A.png"
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-c1abf7d1-b69a-405c-b8c6-14ea7700f7c9.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "6343262460d8f0a29ca2c9218d6d26c5b96270da2d880e4563671652861cb72c",
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ],
+    "actual_people": [],
+    "visual_intent": "Existing shopping street with original green construction scaffolds behind left and central roofs"
+  },
+  {
+    "resource": "CGSN25E",
+    "output": "assets/art/after24/CGSN25E.png",
+    "reference": "reference/original/images/cgsn25e/cgsn25e.png",
+    "alpha": true,
+    "prompt": "Create the new production sprite CGSN25E, Sanae Furukawa from CLANNAD, on a genuinely transparent background. Image 1 is the EXACT ORIGINAL for this expression, head angle, pose, outfit, accessories and visible framing. Image 2 is the existing canonical Sanae sprite, used for character identity, body placement, canvas framing and cohesive painting only; DO NOT copy its closed-eye happy expression. Reproduce image 1 expression: head slightly tilted toward viewer left, both warm brown eyes OPEN with raised inner brows, a small surprised/questioning softly open round mouth, delicate blush, looking toward the viewer. Preserve her adult/maternal identity and original face proportions; do not enlarge eyes or sharpen chin. Long chestnut hair and the two tall curved antenna strands, large pale lavender-blue bow visible behind the head on viewer right, continuous naturally rooted hair with overlapping large/medium locks, modest fine strands and soft varied highlights. Cream/yellow soft turtleneck sleeves, gray/taupe argyle chest panel, pink gingham apron with white zigzag trim and the small yellow bird-shaped brooch, exactly as image 1. Keep both hair lengths, all original visible upper torso, no new hand gesture, no spider prop, no nudity. Clean varied outlines, precise eyes, natural soft cloth, coherent soft neutral reusable illumination; avoid plastic fabric and metallic dense white hair streaks. Match image 2 wide transparent canvas and similar character occupancy, approximately 1448x1086 (4:3), upper body down to the lower edge, leave clear margins around the COMPLETE top hair loops and side hair. Transparent alpha only outside character, including gaps between hair loops; no black/white rectangle, checkerboard, scenery, cast shadow, frame, text, UI, watermark, collage or additional person.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgsn25e/cgsn25e.png",
+        "role": "exact original expression and costume",
+        "sha256": "44ef0370d2f52082d27d601ef6b68022f2214f46329879c973a871ef9507806e"
+      },
+      {
+        "path": "assets/art/april16-18/CGSN12E.png",
+        "role": "existing identity, composition and painting reference",
+        "sha256": "fcaa16d4d115a82cf305c40f593134ccc6b2c6dd0ae344ddd2f4c6a9fe5c92bd"
+      }
+    ],
+    "references": [
+      "reference/original/images/cgsn25e/cgsn25e.png",
+      "assets/art/april16-18/CGSN12E.png"
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ec21580e-096b-4ca1-96e0-0805f7a45507.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "f9c19f9134500f2c9c3a0b039ad23e8fe50b1317b2f97e5caef4b0c043853c7f",
+    "opaque_bounds": [
+      326,
+      24,
+      1093,
+      1086
+    ],
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "actual_people": [
+      "Sanae Furukawa"
+    ],
+    "visual_intent": "Open questioning eyes, raised inner brows, small open mouth and slight head tilt; existing argyle/gingham apron costume",
+    "layout_reference": "CGSN12E"
   }
 ]

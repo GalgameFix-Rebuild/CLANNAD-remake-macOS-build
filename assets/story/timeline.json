@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "f59e48641a4b38453d192cfcc457bc6b755334a22f07e89e2338af1ef30f3516",
-    "score": "df27eed660933f4285c527a0c5a4dd4b7bdc0908c49b768f9299e873666fd76f",
-    "scenes": "e62e33de5891af6ae51a87fc255cdea3cc301f316e79da3fa987d790ce33c868"
+    "story": "60057901b1a8ae82ac96974aced9ce016446c0e43c03cf6c4e945044a41eccb2",
+    "score": "312a238f117c388a290e619db2549e8607ff45815c4b434956b04949aa6b128f",
+    "scenes": "8c9670b001dd132abc1533920a31862c5bce429f1d3ca6e19e2a511c4103e840"
   },
   "nodes": [
     {
@@ -41967,6 +41967,474 @@
       ]
     },
     {
+      "id": "scene.after24.after-story.19028060",
+      "kind": "scene",
+      "title": "目送渚去参加模考",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19028060",
+      "entry_message": "after-story.19028060",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19028140",
+      "kind": "scene",
+      "title": "独自在家的家务",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19028140",
+      "entry_message": "after-story.19028140",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19028220",
+      "kind": "scene",
+      "title": "照着电视学炒饭",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19028220",
+      "entry_message": "after-story.19028220",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19028300",
+      "kind": "scene",
+      "title": "秋生突然来访",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19028300",
+      "entry_message": "after-story.19028300",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19028450",
+      "kind": "scene",
+      "title": "一起出去玩的邀请",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19028450",
+      "entry_message": "after-story.19028450",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19028610",
+      "kind": "scene",
+      "title": "思考怎么玩也是玩",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19028610",
+      "entry_message": "after-story.19028610",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19028760",
+      "kind": "scene",
+      "title": "秋生的恶作剧提案",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19028760",
+      "entry_message": "after-story.19028760",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19028880",
+      "kind": "scene",
+      "title": "是否赞同蜘蛛玩具恶作剧",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19028880",
+      "entry_message": "after-story.19028880",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19028930",
+      "kind": "scene",
+      "title": "顺势答应秋生",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19028930",
+      "entry_message": "after-story.19028930",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19028970",
+      "kind": "scene",
+      "title": "明确反对恶作剧",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19028970",
+      "entry_message": "after-story.19028970",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19029160",
+      "kind": "scene",
+      "title": "被拉着离开房间",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19029160",
+      "entry_message": "after-story.19029160",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.at.after-story.19029210",
+      "kind": "scene",
+      "title": "被拉着离开房间 · 我被他拖拽着出了房间。",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19029160",
+      "entry_message": "after-story.19029210",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19029220",
+      "kind": "scene",
+      "title": "秋生常来的玩具店",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19029220",
+      "entry_message": "after-story.19029220",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19029280",
+      "kind": "scene",
+      "title": "避开玩具店的突袭",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19029280",
+      "entry_message": "after-story.19029280",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19029410",
+      "kind": "scene",
+      "title": "朋也意外挨打",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19029410",
+      "entry_message": "after-story.19029410",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19029490",
+      "kind": "scene",
+      "title": "找到蜘蛛玩具",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19029490",
+      "entry_message": "after-story.19029490",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19029510",
+      "kind": "scene",
+      "title": "分配恶作剧的任务",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19029510",
+      "entry_message": "after-story.19029510",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19029550",
+      "kind": "scene",
+      "title": "反对后仍被说成共犯",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19029550",
+      "entry_message": "after-story.19029550",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19029690",
+      "kind": "scene",
+      "title": "担心自己放蜘蛛的后果",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19029690",
+      "entry_message": "after-story.19029690",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.at.after-story.19029790",
+      "kind": "scene",
+      "title": "担心自己放蜘蛛的后果 · 虽然总觉得是中了他的激将法，但我实在不想…",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19029690",
+      "entry_message": "after-story.19029790",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19029810",
+      "kind": "scene",
+      "title": "猜拳决定任务",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19029810",
+      "entry_message": "after-story.19029810",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19029920",
+      "kind": "scene",
+      "title": "不想被早苗讨厌",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19029920",
+      "entry_message": "after-story.19029920",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19030020",
+      "kind": "scene",
+      "title": "来到古河面包店前",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19030020",
+      "entry_message": "after-story.19030020",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19030170",
+      "kind": "scene",
+      "title": "早苗从店里出来",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19030170",
+      "entry_message": "after-story.19030170",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19030250",
+      "kind": "scene",
+      "title": "早苗寻找蜘蛛",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19030250",
+      "entry_message": "after-story.19030250",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19030320",
+      "kind": "scene",
+      "title": "悄悄放入蜘蛛玩具",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19030320",
+      "entry_message": "after-story.19030320",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19030360",
+      "kind": "scene",
+      "title": "早苗害怕的反应",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19030360",
+      "entry_message": "after-story.19030360",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19030390",
+      "kind": "scene",
+      "title": "早苗逃跑了",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19030390",
+      "entry_message": "after-story.19030390",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19030460",
+      "kind": "scene",
+      "title": "分头追赶早苗",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19030460",
+      "entry_message": "after-story.19030460",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19030590",
+      "kind": "scene",
+      "title": "边道歉边追上去",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19030590",
+      "entry_message": "after-story.19030590",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19030620",
+      "kind": "scene",
+      "title": "向渚解释白天的经过",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19030620",
+      "entry_message": "after-story.19030620",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19030690",
+      "kind": "scene",
+      "title": "承认参与了恶作剧",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19030690",
+      "entry_message": "after-story.19030690",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19030710",
+      "kind": "scene",
+      "title": "反省自己的坏心眼",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19030710",
+      "entry_message": "after-story.19030710",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.at.after-story.19030720",
+      "kind": "scene",
+      "title": "反省自己的坏心眼 · 「但是，总觉得，你们很开心。」",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19030710",
+      "entry_message": "after-story.19030720",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19030880",
+      "kind": "scene",
+      "title": "询问渚的模考",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19030880",
+      "entry_message": "after-story.19030880",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19030920",
+      "kind": "scene",
+      "title": "下周日的创立者祭",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19030920",
+      "entry_message": "after-story.19030920",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19031010",
+      "kind": "scene",
+      "title": "渚希望两个人一起去",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19031010",
+      "entry_message": "after-story.19031010",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19031120",
+      "kind": "scene",
+      "title": "确认创立者祭的约定",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19031120",
+      "entry_message": "after-story.19031120",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after24.after-story.19031230",
+      "kind": "scene",
+      "title": "再一次答应渚",
+      "date": "after-24",
+      "section_id": "scene.after24.after-story.19031230",
+      "entry_message": "after-story.19031230",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -47251,6 +47719,23 @@
       ]
     },
     {
+      "id": "choice.seen6800.19028900.19028910",
+      "kind": "choice",
+      "title": "「什么嘛，这你也反对？」",
+      "date": "after-24",
+      "entry_message": "after-story.19028880",
+      "options": [
+        {
+          "id": "option.seen6800.19028900",
+          "text": "无所谓"
+        },
+        {
+          "id": "option.seen6800.19028910",
+          "text": "反对"
+        }
+      ]
+    },
+    {
       "id": "choice.seen6514.99005141.99005142",
       "kind": "choice",
       "title": "保存学园篇继承数据",
@@ -50545,6 +51030,16 @@
       "option_id": "option.seen6800.19025770"
     },
     {
+      "source": "choice.seen6800.19028900.19028910",
+      "target": "scene.after24.after-story.19028930",
+      "option_id": "option.seen6800.19028900"
+    },
+    {
+      "source": "choice.seen6800.19028900.19028910",
+      "target": "scene.after24.after-story.19028970",
+      "option_id": "option.seen6800.19028910"
+    },
+    {
       "source": "choice.seen7100.14000270.14000280",
       "target": "scene.at.yoshino.14000300",
       "option_id": "option.seen7100.14000270"
@@ -52073,6 +52568,158 @@
     {
       "source": "scene.after23.after-story.19028010",
       "target": "scene.after23.after-story.19028040"
+    },
+    {
+      "source": "scene.after23.after-story.19028040",
+      "target": "scene.after24.after-story.19028060"
+    },
+    {
+      "source": "scene.after24.after-story.19028060",
+      "target": "scene.after24.after-story.19028140"
+    },
+    {
+      "source": "scene.after24.after-story.19028140",
+      "target": "scene.after24.after-story.19028220"
+    },
+    {
+      "source": "scene.after24.after-story.19028220",
+      "target": "scene.after24.after-story.19028300"
+    },
+    {
+      "source": "scene.after24.after-story.19028300",
+      "target": "scene.after24.after-story.19028450"
+    },
+    {
+      "source": "scene.after24.after-story.19028450",
+      "target": "scene.after24.after-story.19028610"
+    },
+    {
+      "source": "scene.after24.after-story.19028610",
+      "target": "scene.after24.after-story.19028760"
+    },
+    {
+      "source": "scene.after24.after-story.19028760",
+      "target": "scene.after24.after-story.19028880"
+    },
+    {
+      "source": "scene.after24.after-story.19028880",
+      "target": "choice.seen6800.19028900.19028910"
+    },
+    {
+      "source": "scene.after24.after-story.19028930",
+      "target": "scene.after24.after-story.19029160"
+    },
+    {
+      "source": "scene.after24.after-story.19028970",
+      "target": "scene.after24.after-story.19029160"
+    },
+    {
+      "source": "scene.after24.after-story.19029160",
+      "target": "scene.at.after-story.19029210"
+    },
+    {
+      "source": "scene.after24.after-story.19029220",
+      "target": "scene.after24.after-story.19029280"
+    },
+    {
+      "source": "scene.after24.after-story.19029280",
+      "target": "scene.after24.after-story.19029410"
+    },
+    {
+      "source": "scene.after24.after-story.19029410",
+      "target": "scene.after24.after-story.19029490"
+    },
+    {
+      "source": "scene.after24.after-story.19029490",
+      "target": "scene.after24.after-story.19029510"
+    },
+    {
+      "source": "scene.after24.after-story.19029510",
+      "target": "scene.after24.after-story.19029550"
+    },
+    {
+      "source": "scene.after24.after-story.19029510",
+      "target": "scene.after24.after-story.19029690"
+    },
+    {
+      "source": "scene.after24.after-story.19029550",
+      "target": "scene.at.after-story.19029790"
+    },
+    {
+      "source": "scene.after24.after-story.19029690",
+      "target": "scene.at.after-story.19029790"
+    },
+    {
+      "source": "scene.after24.after-story.19029810",
+      "target": "scene.after24.after-story.19029920"
+    },
+    {
+      "source": "scene.after24.after-story.19029920",
+      "target": "scene.after24.after-story.19030020"
+    },
+    {
+      "source": "scene.after24.after-story.19030020",
+      "target": "scene.after24.after-story.19030170"
+    },
+    {
+      "source": "scene.after24.after-story.19030170",
+      "target": "scene.after24.after-story.19030250"
+    },
+    {
+      "source": "scene.after24.after-story.19030250",
+      "target": "scene.after24.after-story.19030320"
+    },
+    {
+      "source": "scene.after24.after-story.19030320",
+      "target": "scene.after24.after-story.19030360"
+    },
+    {
+      "source": "scene.after24.after-story.19030360",
+      "target": "scene.after24.after-story.19030390"
+    },
+    {
+      "source": "scene.after24.after-story.19030390",
+      "target": "scene.after24.after-story.19030460"
+    },
+    {
+      "source": "scene.after24.after-story.19030460",
+      "target": "scene.after24.after-story.19030590"
+    },
+    {
+      "source": "scene.after24.after-story.19030590",
+      "target": "scene.after24.after-story.19030620"
+    },
+    {
+      "source": "scene.after24.after-story.19030620",
+      "target": "scene.after24.after-story.19030690"
+    },
+    {
+      "source": "scene.after24.after-story.19030620",
+      "target": "scene.after24.after-story.19030710"
+    },
+    {
+      "source": "scene.after24.after-story.19030690",
+      "target": "scene.at.after-story.19030720"
+    },
+    {
+      "source": "scene.after24.after-story.19030710",
+      "target": "scene.at.after-story.19030720"
+    },
+    {
+      "source": "scene.after24.after-story.19030880",
+      "target": "scene.after24.after-story.19030920"
+    },
+    {
+      "source": "scene.after24.after-story.19030920",
+      "target": "scene.after24.after-story.19031010"
+    },
+    {
+      "source": "scene.after24.after-story.19031010",
+      "target": "scene.after24.after-story.19031120"
+    },
+    {
+      "source": "scene.after24.after-story.19031120",
+      "target": "scene.after24.after-story.19031230"
     },
     {
       "source": "scene.apr14.class",
@@ -57869,6 +58516,18 @@
     {
       "source": "scene.at.after-story.19026200",
       "target": "scene.after21.after-story.19026270"
+    },
+    {
+      "source": "scene.at.after-story.19029210",
+      "target": "scene.after24.after-story.19029220"
+    },
+    {
+      "source": "scene.at.after-story.19029790",
+      "target": "scene.after24.after-story.19029810"
+    },
+    {
+      "source": "scene.at.after-story.19030720",
+      "target": "scene.after24.after-story.19030880"
     },
     {
       "source": "scene.at.chapter1.02440",
