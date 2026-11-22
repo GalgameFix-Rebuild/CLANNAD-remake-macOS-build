@@ -29,11 +29,12 @@ def build_chapter(compiler,spec):
  for step,label in compiler.fixups:step['target']=compiler.labels[label]
  for step,scene,label in compiler.calls:step['target']=compiler.labels[(scene,f'#Z{label:02d}')]
  for step in compiler.ends:step['target']=len(score['steps'])
- resumed=0
- for step in score['steps'][:old_end]:
+ resumed=0;resume_at=None
+ for pc,step in enumerate(score['steps'][:old_end]):
   for field in ['target','false_target']:
    if step.get(field)==old_end:
     active=step.get('next_scene')==spec['previous_jump'];step[field]=old_end if active else len(score['steps']);resumed+=int(active)
+    if active:resume_at=pc
  assert resumed==1
  relative=copy.deepcopy(score['steps'][entry:])
  for step in relative:
@@ -41,7 +42,9 @@ def build_chapter(compiler,spec):
    if field in step:assert step[field]>=entry;step[field]-=entry
  from chapter_explore import explore_native
  profiles=load(profiles_path);fixtures=[dict(p['flags'],**{'@タイトル＿モード':2}) for p in profiles]
- result=explore_native(relative,fixtures,observe_from=old_end-entry,conditional=False)
+ # Observe the shared exit itself so prefix memoization retains every old
+ # last-message identity when multiple authored endings join at that exit.
+ result=explore_native(relative,fixtures,observe_from=resume_at-entry,conditional=False)
  new=story['nodes'][old_count:];ids={n['id'] for n in new};assert len(new)==spec['message_count'];assert ids==result['routes'].keys()
  for n in new:
   id=n['id'];state=result['states'][id];n.update(background=state['background'],portraits=state['portraits'],music_resource=state['music']);n['alternatives']=sorted(result['edges'].get(id,()));n['next']=next(iter(n['alternatives']),None);score['review_routes'][id]=dict(result['routes'][id],start_cursor=entry,chapter_key=key)

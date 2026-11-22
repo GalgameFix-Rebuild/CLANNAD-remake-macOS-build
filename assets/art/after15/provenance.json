@@ -1,0 +1,97 @@
+{
+  "scope": "After Story May7: sunset exterior, unlit room and Friday vignette",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "newly_generated_images": 3,
+  "assets": [
+    {
+      "resource": "BG041Y",
+      "output": "assets/art/after15/BG041Y.png",
+      "reference": "reference/original/images/BG041Y/BG041Y.png",
+      "alpha": false,
+      "prompt": "Use case: lighting-weather / precise-object-edit. Create the sunset variant BG041Y for this Japanese visual novel apartment exterior. Image 1 is the edit target, the approved daytime apartment. Image 2 is the original sunset version, used only for the time-of-day color and illumination. Preserve image 1's exact architecture, widescreen framing and perspective: two-story older apartment, left metal stairs, long brown upper walkway and railings, tiled roof, windows and doors, walls, rooftop antennas, central-right concrete utility pole and blue plate with yellow-black base bands, slender white signpost, white guardrails, green chain-link fence, small grass, neighboring buildings, trees and street markings. Change only lighting and sky to the warm, quiet late-afternoon sunset of image 2: pale gold light on stucco, warm peach and rose clouds, amber sunlit foliage and soft long shadows, with controlled readable contrast. Retain surface texture, object shapes, positions and details exactly. Same polished hand-painted 2D anime environment, matte materials. Empty street with no people or added objects, vehicles, text, logos, watermark, border or interface. Opaque landscape PNG matching image 1's 16:9 camera.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after13/BG041.png",
+          "role": "edit target: approved apartment exterior and exact widescreen camera",
+          "sha256": "83b0f29347a0c129b175ad14003fb9885247f462f45b22cf4ff728029ac9adc5"
+        },
+        {
+          "path": "reference/original/images/BG041Y/BG041Y.png",
+          "role": "original apartment sunset lighting and sky color reference",
+          "sha256": "60e404a033372cd6e5a0343b8a34549427477812f5dec6b8a436a9da653006f7"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ea2422d3-6d53-4421-8902-d36df6b901eb.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "46c0ef0a0e5149020f6e2280e351b0954afd474c0c97a240a14ecd65ab0ea406",
+      "references": [
+        "assets/art/after13/BG041.png",
+        "reference/original/images/BG041Y/BG041Y.png"
+      ],
+      "generation_reference": "assets/art/after13/BG041.png"
+    },
+    {
+      "resource": "BG044N2",
+      "output": "assets/art/after15/BG044N2.png",
+      "reference": "reference/original/images/BG044N2/BG044N2.png",
+      "alpha": false,
+      "prompt": "Use case: lighting-weather / precise-object-edit. Create BG044N2, the lights-out night variant of our furnished Japanese visual novel room. Image 1 is the edit target, the approved furnished room with a closed curtain. Image 2 is the original lights-out variant and specifies its deep indigo-blue darkness. Change only illumination: all room lights are switched OFF, with faint cool blue ambient light diffused through the fully closed pale curtain, very subdued cobalt-blue walls and furniture, deep dark timber and gentle tonal separation. Match the original quiet dark night, retaining enough low-contrast detail to recognize the room. Do not make a brightly lit blue room. Preserve image 1's exact widescreen camera, architecture, beams, curtain folds, tatami seams, wooden chest, CRT television and cabinet, green dango plush, bookshelf, basket, telephone, low table, cushions, pink bolster and all small ornaments in exactly their current positions and proportions. Keep the physical table lamp unlit, television screen dark and no new light sources, moon, stars or dramatic beams. Keep the same hand-painted 2D anime background style and matte surfaces. No people, rearranged objects, new details, readable writing, watermark, border or interface. Opaque landscape PNG with image 1's 16:9 frame.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after13/BG044N1.png",
+          "role": "edit target: approved furnished apartment with closed curtain, exact geometry and props",
+          "sha256": "14c5c7a4b3ae3a6eabc9f8b9b0885152d71c07feccac96c3d320cba90ed46bc8"
+        },
+        {
+          "path": "reference/original/images/BG044N2/BG044N2.png",
+          "role": "original lights-out room, deep indigo-blue night atmosphere",
+          "sha256": "1eec03488d5e88b2ed6c9ed30f55de04db5a56c116945442284d28a48a861e50"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-774ddf78-6a27-48fe-92fe-999778abfe52.png",
+      "size": [
+        1671,
+        941
+      ],
+      "sha256": "e017604a3621e223be18f65c838cd0d064904328908c6da39a45a4c8912cbbad",
+      "references": [
+        "assets/art/after13/BG044N1.png",
+        "reference/original/images/BG044N2/BG044N2.png"
+      ],
+      "generation_reference": "assets/art/after13/BG044N1.png"
+    },
+    {
+      "resource": "SCLBP04",
+      "output": "assets/art/after15/SCLBP04.png",
+      "reference": "reference/original/images/SCLBP04/SCLBP04.png",
+      "alpha": false,
+      "prompt": "Use case: illustration-story. A narrow vertical calendar vignette for a Japanese visual novel, matching the original SCLBP04 reference composition and tall 410:910 aspect ratio. Faithfully redraw a quiet residential corner in very pale, airy, almost white washed watercolor-like 2D anime environment painting. Keep the cropped thick tree trunk rising at the right edge, the gray city bicycle leaning against it across the lower half with its rear wheel partly cut by the left edge, curved handlebars near the center-right and a small dark saddle near lower center-left. Behind it retain the cream stucco garden wall with a sloping dark tiled cap across the middle-left, faint sunlit foliage above, small grass around the wheels and delicate light at the ground. The top half and corners dissolve softly into warm off-white daylight haze, exactly like the original calendar art; restrained low contrast, subtle paper-like grain and barely visible cool green-gray leaves, still enough linework to recognize the bicycle structure and tree. Preserve the original narrow vertical composition and crop rather than expanding into a landscape. No people, faces, characters, date, numerals, calendar grid, letters, logos, game interface, borders or watermark. This is only the background illustration; the game draws the calendar text separately. Opaque PNG, not transparent.",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/SCLBP04/SCLBP04.png",
+          "role": "original Friday calendar vignette, narrow portrait framing, bicycle/tree/wall composition and near-white fade",
+          "sha256": "cf273a26a8d79571e0e0f021d6b981d22371f212c97c398911c3770aeb7a250c"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b3c978b5-b389-4b60-a268-6e1c178d02f5.png",
+      "size": [
+        842,
+        1869
+      ],
+      "sha256": "d91e7199dc883ef9324cfdb48a902505489f1142cd2eb78d67343d9115b6d90c",
+      "references": [
+        "reference/original/images/SCLBP04/SCLBP04.png"
+      ]
+    }
+  ],
+  "verification": "assets/art/after15-verification.json"
+}

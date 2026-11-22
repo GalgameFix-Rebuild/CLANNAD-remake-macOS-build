@@ -1,0 +1,53 @@
+"""Complete Friday and both genuine prior chapter endings, without new choices."""
+import copy,csv,json,re,hashlib,unittest
+from pathlib import Path
+from after15 import BASE,RANGES,PREVIOUS_FINGERPRINT,CHAPTER_KEY
+def read(p):return json.loads((BASE/p).read_text())
+class AfterFridayTests(unittest.TestCase):
+ @classmethod
+ def setUpClass(c):
+  c.old=read('assets/direction/opening-after14-complete-v5.json');c.old_story=read('assets/story/opening-after14-complete-v5.json');c.score=read('assets/direction/opening-after15-complete-v5.json');c.story=read('assets/story/opening-after15-complete-v5.json');c.steps=c.score['steps'][len(c.old['steps']):];c.nodes=c.story['nodes'][len(c.old_story['nodes']):]
+ def test_all_117_original_messages_and_226_events(self):
+  from compile_chapters import tokens,message_id
+  rows={}
+  for p in (BASE/'reference/original/localization').glob('text*.csv'):
+   with p.open(encoding='utf-8-sig') as f:
+    for r in csv.reader(f):
+     if len(r)>=5 and r[-1].isdigit():rows[int(r[-1])]=r
+  expected={}
+  for scene,bounds in RANGES.items():
+   for line,text in tokens(scene,*bounds):
+    if m:=re.search(r'@mes\(\s*(\d+)',text):expected[message_id(scene,int(m[1]))]=(line,int(m[1]))
+  self.assertEqual((len(self.nodes),len(self.steps)),(117,226));self.assertEqual(set(expected),{n['id'] for n in self.nodes})
+  for n in self.nodes:
+   line,tid=expected[n['id']];self.assertEqual(n['source']['line'],line);self.assertEqual(n['text'],rows[tid][3] or rows[tid][2])
+  self.assertFalse(any(s['kind']=='unsupported' and s['classification']!='nonvisual_metadata' for s in self.steps));self.assertFalse(any(s['kind']=='choice' for s in self.steps))
+ def test_both_previous_endings_continue_and_old_true_endings_stay_closed(self):
+  for a,b in zip(self.old['steps'],self.score['steps']):
+   expected=copy.deepcopy(a)
+   for key in ['target','false_target']:
+    if a.get(key)==len(self.old['steps']) and a.get('next_scene')!='seen6800:0507':expected[key]=len(self.score['steps'])
+   self.assertEqual(expected,b)
+  boundaries={'after-story.19016080','after-story.19016650'}
+  for a,b in zip(self.old_story['nodes'],self.story['nodes']):
+   if a['id'] in boundaries:self.assertEqual(b['next'],'after-story.19016670');self.assertEqual(b['alternatives'],['after-story.19016670'])
+   else:self.assertEqual(a,b)
+  rev=next(r for r in self.score['compatible_revisions'] if r['fingerprint']==PREVIOUS_FINGERPRINT);self.assertEqual(rev['finished_cursors'],{id:len(self.old['steps']) for id in boundaries})
+  self.assertEqual(set(self.old['terminal_messages'])-set(self.score['terminal_messages']),boundaries);self.assertEqual(set(self.score['terminal_messages'])-set(self.old['terminal_messages']),{'after-story.19017830'});self.assertEqual(self.score['menu_entries'],self.old['menu_entries']);self.assertEqual(self.score['menu_links'],self.old['menu_links'])
+ def test_friday_calendar_and_all_new_navigation(self):
+  from export_timeline import validate_timeline
+  cal=next(s for s in self.steps if s['kind']=='calendar_start');self.assertEqual((cal['id'],cal['illustration'],cal['label'],cal['date_resource']),('B0507','SCLBP04','5月7日（周五）','SCLB0507_ZH'))
+  meta=read('assets/story/timeline-scenes.json');tl=read('assets/story/timeline-after15-complete-v5.json');validate_timeline(tl,self.story,self.score,meta);added=[r for r in meta['scenes'] if r['date']==CHAPTER_KEY];self.assertEqual(len(added),14)
+ def test_three_raw_pngs_17_reused_resources_and_31_original_voices(self):
+  from PIL import Image
+  rows=read('assets/art/after15/provenance.json')['assets'];self.assertEqual({r['resource'] for r in rows},{'BG041Y','BG044N2','SCLBP04'})
+  for r in rows:
+   p=BASE/r['output'];self.assertEqual(hashlib.sha256(p.read_bytes()).hexdigest(),r['sha256'])
+   with Image.open(p) as im:self.assertEqual(list(im.size),r['size']);self.assertAlmostEqual(im.width/im.height,410/910 if r['resource']=='SCLBP04' else 16/9,delta=.005)
+   if Path(r['generated_source']).exists():self.assertTrue(Path(r['generated_source']).is_symlink());self.assertEqual(Path(r['generated_source']).resolve(),p)
+  reuse=read('assets/art/after15-reuse.json');self.assertEqual((reuse['resources'],reuse['new'],reuse['reused']),(20,3,17));self.assertFalse(list((BASE/'art-review').rglob('*.png')))
+  from compile_chapters import tokens
+  expected={m[1] for _,text in tokens('seen6800',*RANGES['seen6800']) if (m:=re.search(r'@KOE\(\s*(\d+)',text))};voices={s['clip_id'] for s in self.steps if s['kind']=='voice'};self.assertEqual(voices,expected);self.assertEqual(len(voices),31);audio={r['output']:r for r in read('assets/audio/provenance.json')}
+  for id in voices:
+   p=f'assets/audio/voice-{id}.ogg';self.assertEqual((BASE/p).read_bytes(),(BASE/audio[p]['decoded_source']).read_bytes())
+if __name__=='__main__':unittest.main()

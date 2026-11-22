@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "4f3baf3212acc3184e4e7ddd1976a43bb162948ebe7e2c68c207a0d1d970660f",
-    "score": "b6301269847252fd75f5d2923b722e915400bc5ad0cbf129870e152b0ef9fca5",
-    "scenes": "c0d2f5d1b65c27df27d70aea41307ebf46477412c11e3d0b5de87dab36a12430"
+    "story": "e0b69e565e29462453e1a16ced5081d40d6c918bc63952541ff41d45bfcfbc32",
+    "score": "f3d24a10f2971679b910476970d683124c0ae9d4f668af456ede4f65fc7c83fd",
+    "scenes": "910b0b95e3d6eeef288157a06860154940f1b637ffc1831ce63585a74ce140a4"
   },
   "nodes": [
     {
@@ -40119,6 +40119,174 @@
       ]
     },
     {
+      "id": "scene.after15.after-story.19016670",
+      "kind": "scene",
+      "title": "第二个工作日清晨",
+      "date": "after-15",
+      "section_id": "scene.after15.after-story.19016670",
+      "entry_message": "after-story.19016670",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after15.after-story.19016700",
+      "kind": "scene",
+      "title": "疲惫中闭上眼睛",
+      "date": "after-15",
+      "section_id": "scene.after15.after-story.19016700",
+      "entry_message": "after-story.19016700",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after15.after-story.19016900",
+      "kind": "scene",
+      "title": "再次来到事务所",
+      "date": "after-15",
+      "section_id": "scene.after15.after-story.19016900",
+      "entry_message": "after-story.19016900",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after15.after-story.19017000",
+      "kind": "scene",
+      "title": "直属上司的距离",
+      "date": "after-15",
+      "section_id": "scene.after15.after-story.19017000",
+      "entry_message": "after-story.19017000",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after15.after-story.19017100",
+      "kind": "scene",
+      "title": "芳野的回应",
+      "date": "after-15",
+      "section_id": "scene.after15.after-story.19017100",
+      "entry_message": "after-story.19017100",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after15.after-story.19017200",
+      "kind": "scene",
+      "title": "肌肉酸痛中的工作",
+      "date": "after-15",
+      "section_id": "scene.after15.after-story.19017200",
+      "entry_message": "after-story.19017200",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after15.after-story.19017300",
+      "kind": "scene",
+      "title": "专心施工",
+      "date": "after-15",
+      "section_id": "scene.after15.after-story.19017300",
+      "entry_message": "after-story.19017300",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after15.after-story.19017400",
+      "kind": "scene",
+      "title": "夕阳下想着能否习惯",
+      "date": "after-15",
+      "section_id": "scene.after15.after-story.19017400",
+      "entry_message": "after-story.19017400",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after15.after-story.19017500",
+      "kind": "scene",
+      "title": "渚担心身体",
+      "date": "after-15",
+      "section_id": "scene.after15.after-story.19017500",
+      "entry_message": "after-story.19017500",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after15.after-story.19017600",
+      "kind": "scene",
+      "title": "新居厨房边的交谈",
+      "date": "after-15",
+      "section_id": "scene.after15.after-story.19017600",
+      "entry_message": "after-story.19017600",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after15.after-story.19017700",
+      "kind": "scene",
+      "title": "听我说话的渚",
+      "date": "after-15",
+      "section_id": "scene.after15.after-story.19017700",
+      "entry_message": "after-story.19017700",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after15.after-story.19017800",
+      "kind": "scene",
+      "title": "互道晚安",
+      "date": "after-15",
+      "section_id": "scene.after15.after-story.19017800",
+      "entry_message": "after-story.19017800",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after15.after-story.19017820",
+      "kind": "scene",
+      "title": "比昨日早一小时熄灯",
+      "date": "after-15",
+      "section_id": "scene.after15.after-story.19017820",
+      "entry_message": "after-story.19017820",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after15.after-story.19017830",
+      "kind": "scene",
+      "title": "沉沉入睡",
+      "date": "after-15",
+      "section_id": "scene.after15.after-story.19017830",
+      "entry_message": "after-story.19017830",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -49402,6 +49570,10 @@
       "target": "scene.at.after-story.19016640"
     },
     {
+      "source": "scene.after14.after-story.19016080",
+      "target": "scene.after15.after-story.19016670"
+    },
+    {
       "source": "scene.after14.after-story.19016110",
       "target": "scene.after14.after-story.19016140"
     },
@@ -49416,6 +49588,62 @@
     {
       "source": "scene.after14.after-story.19016590",
       "target": "scene.after14.after-story.19015880"
+    },
+    {
+      "source": "scene.after14.after-story.19016650",
+      "target": "scene.after15.after-story.19016670"
+    },
+    {
+      "source": "scene.after15.after-story.19016670",
+      "target": "scene.after15.after-story.19016700"
+    },
+    {
+      "source": "scene.after15.after-story.19016700",
+      "target": "scene.after15.after-story.19016900"
+    },
+    {
+      "source": "scene.after15.after-story.19016900",
+      "target": "scene.after15.after-story.19017000"
+    },
+    {
+      "source": "scene.after15.after-story.19017000",
+      "target": "scene.after15.after-story.19017100"
+    },
+    {
+      "source": "scene.after15.after-story.19017100",
+      "target": "scene.after15.after-story.19017200"
+    },
+    {
+      "source": "scene.after15.after-story.19017200",
+      "target": "scene.after15.after-story.19017300"
+    },
+    {
+      "source": "scene.after15.after-story.19017300",
+      "target": "scene.after15.after-story.19017400"
+    },
+    {
+      "source": "scene.after15.after-story.19017400",
+      "target": "scene.after15.after-story.19017500"
+    },
+    {
+      "source": "scene.after15.after-story.19017500",
+      "target": "scene.after15.after-story.19017600"
+    },
+    {
+      "source": "scene.after15.after-story.19017600",
+      "target": "scene.after15.after-story.19017700"
+    },
+    {
+      "source": "scene.after15.after-story.19017700",
+      "target": "scene.after15.after-story.19017800"
+    },
+    {
+      "source": "scene.after15.after-story.19017800",
+      "target": "scene.after15.after-story.19017820"
+    },
+    {
+      "source": "scene.after15.after-story.19017820",
+      "target": "scene.after15.after-story.19017830"
     },
     {
       "source": "scene.apr14.class",
