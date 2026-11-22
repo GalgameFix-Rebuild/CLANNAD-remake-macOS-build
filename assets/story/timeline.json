@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "90de22a0471f576b5cc72e6b50db162f7c2da1d98037777d1b402edc8b688700",
-    "score": "ee0894ae221432256a664681c94ac55a1b06968acecd8f0db77672457277f7a1",
-    "scenes": "b0618fa3a09d13b32af3695ce9fc5d9a50616dce223b834e4a88c381048421e5"
+    "story": "210e884e3723465bf9c4054d8d579f8aebe57133f0aed59e68609e65c0d91caa",
+    "score": "7a1eab6fdac6f82732047fa22b4f70f27d4e5e4f996922a99a1134aa3d71b46c",
+    "scenes": "892f4073a73ead3c02ca3f9095ac64dc8b63377eacaadd24b14c8c6e59633adc"
   },
   "nodes": [
     {
@@ -41235,6 +41235,390 @@
       ]
     },
     {
+      "id": "scene.after21.after-story.19024630",
+      "kind": "scene",
+      "title": "晴天恢复工作",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19024630",
+      "entry_message": "after-story.19024630",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19024680",
+      "kind": "scene",
+      "title": "迟来的午饭时间",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19024680",
+      "entry_message": "after-story.19024680",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19024740",
+      "kind": "scene",
+      "title": "还剩五个工作现场",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19024740",
+      "entry_message": "after-story.19024740",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19024820",
+      "kind": "scene",
+      "title": "调换顺序准备加班",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19024820",
+      "entry_message": "after-story.19024820",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19024950",
+      "kind": "scene",
+      "title": "先观察芳野的工作",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19024950",
+      "entry_message": "after-story.19024950",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19025010",
+      "kind": "scene",
+      "title": "天黑后的施工街道",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19025010",
+      "entry_message": "after-story.19025010",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19025070",
+      "kind": "scene",
+      "title": "夜里的工作结束",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19025070",
+      "entry_message": "after-story.19025070",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19025080",
+      "kind": "scene",
+      "title": "夜间返回事务所",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19025080",
+      "entry_message": "after-story.19025080",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19025090",
+      "kind": "scene",
+      "title": "芳野提出送回家",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19025090",
+      "entry_message": "after-story.19025090",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19025120",
+      "kind": "scene",
+      "title": "不必客气的关照",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19025120",
+      "entry_message": "after-story.19025120",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19025140",
+      "kind": "scene",
+      "title": "归途中的自责",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19025140",
+      "entry_message": "after-story.19025140",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19025190",
+      "kind": "scene",
+      "title": "晚饭时仍挂念工作",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19025190",
+      "entry_message": "after-story.19025190",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19025250",
+      "kind": "scene",
+      "title": "星期日是什么日子",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19025250",
+      "entry_message": "after-story.19025250",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19025310",
+      "kind": "scene",
+      "title": "先猜创立者祭",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19025310",
+      "entry_message": "after-story.19025310",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19025330",
+      "kind": "scene",
+      "title": "今年的安排是什么",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19025330",
+      "entry_message": "after-story.19025330",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19025390",
+      "kind": "scene",
+      "title": "猜出学校模考",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19025390",
+      "entry_message": "after-story.19025390",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19025450",
+      "kind": "scene",
+      "title": "关于梦话的玩笑",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19025450",
+      "entry_message": "after-story.19025450",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19025580",
+      "kind": "scene",
+      "title": "谈起渚的升学打算",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19025580",
+      "entry_message": "after-story.19025580",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19025650",
+      "kind": "scene",
+      "title": "牛追祭的玩笑",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19025650",
+      "entry_message": "after-story.19025650",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19025730",
+      "kind": "scene",
+      "title": "再想一想真正的安排",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19025730",
+      "entry_message": "after-story.19025730",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19025810",
+      "kind": "scene",
+      "title": "团子追逐祭的玩笑",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19025810",
+      "entry_message": "after-story.19025810",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19025930",
+      "kind": "scene",
+      "title": "渚认真解释团子",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19025930",
+      "entry_message": "after-story.19025930",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19026020",
+      "kind": "scene",
+      "title": "围裙话题的玩笑",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19026020",
+      "entry_message": "after-story.19026020",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19026120",
+      "kind": "scene",
+      "title": "重新回到正题",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19026120",
+      "entry_message": "after-story.19026120",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19026140",
+      "kind": "scene",
+      "title": "一再猜错的回应",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19026140",
+      "entry_message": "after-story.19026140",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19026170",
+      "kind": "scene",
+      "title": "完全没听进去",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19026170",
+      "entry_message": "after-story.19026170",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19026190",
+      "kind": "scene",
+      "title": "听到一半就走神",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19026190",
+      "entry_message": "after-story.19026190",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.at.after-story.19026200",
+      "kind": "scene",
+      "title": "听到一半就走神 · 「嗯，抱歉，实话说，我刚才在出神，想着工…",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19026190",
+      "entry_message": "after-story.19026200",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19026270",
+      "kind": "scene",
+      "title": "星期日学校有模考",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19026270",
+      "entry_message": "after-story.19026270",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19026350",
+      "kind": "scene",
+      "title": "是否准备升学",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19026350",
+      "entry_message": "after-story.19026350",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19026400",
+      "kind": "scene",
+      "title": "想和大家一起参加",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19026400",
+      "entry_message": "after-story.19026400",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after21.after-story.19026510",
+      "kind": "scene",
+      "title": "模考后再一起回家",
+      "date": "after-21",
+      "section_id": "scene.after21.after-story.19026510",
+      "entry_message": "after-story.19026510",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -46456,6 +46840,69 @@
       ]
     },
     {
+      "id": "choice.seen6800.19025270.19025280.19025290",
+      "kind": "choice",
+      "title": "下一个周日，我记得是…",
+      "date": "after-21",
+      "entry_message": "after-story.19025250",
+      "options": [
+        {
+          "id": "option.seen6800.19025270",
+          "text": "创立者祭"
+        },
+        {
+          "id": "option.seen6800.19025280",
+          "text": "奔牛节"
+        },
+        {
+          "id": "option.seen6800.19025290",
+          "text": "裸体围裙节"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen6800.19025350.19025360.19025370",
+      "kind": "choice",
+      "title": "今年…对了。",
+      "date": "after-21",
+      "entry_message": "after-story.19025330",
+      "options": [
+        {
+          "id": "option.seen6800.19025350",
+          "text": "模拟考"
+        },
+        {
+          "id": "option.seen6800.19025360",
+          "text": "奔牛节"
+        },
+        {
+          "id": "option.seen6800.19025370",
+          "text": "裸体围裙节"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen6800.19025750.19025760.19025770",
+      "kind": "choice",
+      "title": "「哎…」",
+      "date": "after-21",
+      "entry_message": "after-story.19025730",
+      "options": [
+        {
+          "id": "option.seen6800.19025750",
+          "text": "模拟考"
+        },
+        {
+          "id": "option.seen6800.19025760",
+          "text": "奔团子节"
+        },
+        {
+          "id": "option.seen6800.19025770",
+          "text": "裸体围裙节"
+        }
+      ]
+    },
+    {
       "id": "choice.seen6514.99005141.99005142",
       "kind": "choice",
       "title": "保存学园篇继承数据",
@@ -49705,6 +50152,51 @@
       "option_id": "option.seen6800.19023980"
     },
     {
+      "source": "choice.seen6800.19025270.19025280.19025290",
+      "target": "scene.after21.after-story.19025310",
+      "option_id": "option.seen6800.19025270"
+    },
+    {
+      "source": "choice.seen6800.19025270.19025280.19025290",
+      "target": "scene.after21.after-story.19025650",
+      "option_id": "option.seen6800.19025280"
+    },
+    {
+      "source": "choice.seen6800.19025270.19025280.19025290",
+      "target": "scene.after21.after-story.19026020",
+      "option_id": "option.seen6800.19025290"
+    },
+    {
+      "source": "choice.seen6800.19025350.19025360.19025370",
+      "target": "scene.after21.after-story.19025390",
+      "option_id": "option.seen6800.19025350"
+    },
+    {
+      "source": "choice.seen6800.19025350.19025360.19025370",
+      "target": "scene.after21.after-story.19025650",
+      "option_id": "option.seen6800.19025360"
+    },
+    {
+      "source": "choice.seen6800.19025350.19025360.19025370",
+      "target": "scene.after21.after-story.19026020",
+      "option_id": "option.seen6800.19025370"
+    },
+    {
+      "source": "choice.seen6800.19025750.19025760.19025770",
+      "target": "scene.after21.after-story.19025390",
+      "option_id": "option.seen6800.19025750"
+    },
+    {
+      "source": "choice.seen6800.19025750.19025760.19025770",
+      "target": "scene.after21.after-story.19025810",
+      "option_id": "option.seen6800.19025760"
+    },
+    {
+      "source": "choice.seen6800.19025750.19025760.19025770",
+      "target": "scene.after21.after-story.19026020",
+      "option_id": "option.seen6800.19025770"
+    },
+    {
       "source": "choice.seen7100.14000270.14000280",
       "target": "scene.at.yoshino.14000300",
       "option_id": "option.seen7100.14000270"
@@ -50985,6 +51477,138 @@
     {
       "source": "scene.after20.after-story.19024580",
       "target": "scene.after20.after-story.19024610"
+    },
+    {
+      "source": "scene.after20.after-story.19024610",
+      "target": "scene.after21.after-story.19024630"
+    },
+    {
+      "source": "scene.after21.after-story.19024630",
+      "target": "scene.after21.after-story.19024680"
+    },
+    {
+      "source": "scene.after21.after-story.19024680",
+      "target": "scene.after21.after-story.19024740"
+    },
+    {
+      "source": "scene.after21.after-story.19024740",
+      "target": "scene.after21.after-story.19024820"
+    },
+    {
+      "source": "scene.after21.after-story.19024820",
+      "target": "scene.after21.after-story.19024950"
+    },
+    {
+      "source": "scene.after21.after-story.19024950",
+      "target": "scene.after21.after-story.19025010"
+    },
+    {
+      "source": "scene.after21.after-story.19025010",
+      "target": "scene.after21.after-story.19025070"
+    },
+    {
+      "source": "scene.after21.after-story.19025070",
+      "target": "scene.after21.after-story.19025080"
+    },
+    {
+      "source": "scene.after21.after-story.19025080",
+      "target": "scene.after21.after-story.19025090"
+    },
+    {
+      "source": "scene.after21.after-story.19025090",
+      "target": "scene.after21.after-story.19025120"
+    },
+    {
+      "source": "scene.after21.after-story.19025120",
+      "target": "scene.after21.after-story.19025140"
+    },
+    {
+      "source": "scene.after21.after-story.19025140",
+      "target": "scene.after21.after-story.19025190"
+    },
+    {
+      "source": "scene.after21.after-story.19025190",
+      "target": "scene.after21.after-story.19025250"
+    },
+    {
+      "source": "scene.after21.after-story.19025250",
+      "target": "choice.seen6800.19025270.19025280.19025290"
+    },
+    {
+      "source": "scene.after21.after-story.19025310",
+      "target": "scene.after21.after-story.19025330"
+    },
+    {
+      "source": "scene.after21.after-story.19025330",
+      "target": "choice.seen6800.19025350.19025360.19025370"
+    },
+    {
+      "source": "scene.after21.after-story.19025390",
+      "target": "scene.after21.after-story.19025450"
+    },
+    {
+      "source": "scene.after21.after-story.19025450",
+      "target": "scene.after21.after-story.19025580"
+    },
+    {
+      "source": "scene.after21.after-story.19025580",
+      "target": "scene.after21.after-story.19026350"
+    },
+    {
+      "source": "scene.after21.after-story.19025650",
+      "target": "scene.after21.after-story.19025730"
+    },
+    {
+      "source": "scene.after21.after-story.19025730",
+      "target": "choice.seen6800.19025750.19025760.19025770"
+    },
+    {
+      "source": "scene.after21.after-story.19025810",
+      "target": "scene.after21.after-story.19025930"
+    },
+    {
+      "source": "scene.after21.after-story.19025930",
+      "target": "scene.after21.after-story.19026120"
+    },
+    {
+      "source": "scene.after21.after-story.19026020",
+      "target": "scene.after21.after-story.19026120"
+    },
+    {
+      "source": "scene.after21.after-story.19026120",
+      "target": "scene.after21.after-story.19026140"
+    },
+    {
+      "source": "scene.after21.after-story.19026120",
+      "target": "scene.after21.after-story.19026170"
+    },
+    {
+      "source": "scene.after21.after-story.19026120",
+      "target": "scene.after21.after-story.19026190"
+    },
+    {
+      "source": "scene.after21.after-story.19026140",
+      "target": "scene.at.after-story.19026200"
+    },
+    {
+      "source": "scene.after21.after-story.19026170",
+      "target": "scene.at.after-story.19026200"
+    },
+    {
+      "source": "scene.after21.after-story.19026190",
+      "target": "scene.at.after-story.19026200"
+    },
+    {
+      "source": "scene.after21.after-story.19026270",
+      "target": "scene.after21.after-story.19026350"
+    },
+    {
+      "source": "scene.after21.after-story.19026350",
+      "target": "scene.after21.after-story.19026400"
+    },
+    {
+      "source": "scene.after21.after-story.19026400",
+      "target": "scene.after21.after-story.19026510"
     },
     {
       "source": "scene.apr14.class",
@@ -56777,6 +57401,10 @@
     {
       "source": "scene.at.after-story.19020490",
       "target": "scene.after17.after-story.19020590"
+    },
+    {
+      "source": "scene.at.after-story.19026200",
+      "target": "scene.after21.after-story.19026270"
     },
     {
       "source": "scene.at.chapter1.02440",

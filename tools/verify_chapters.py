@@ -353,6 +353,26 @@ def main():
                             key(0xffc2)
                         choices_verified=True
                         quick_choice_owner=entry['node_id']
+                    three_choice_targets={
+                        'after-story.19025250':('after-story.19026020','after-story.19025650','after-story.19025310'),
+                        'after-story.19025330':('after-story.19026020','after-story.19025650','after-story.19025390'),
+                        'after-story.19025730':('after-story.19026020','after-story.19025810','after-story.19025390'),
+                    }.get(entry['node_id'])
+                    if three_choice_targets and not entry.get('calendar'):
+                        click();wait_for_choice(3)
+                        capture(f'group-{group}/choice-three-{entry["node_id"]}')
+                        key(0xffc2)
+                        for option,(choice_y,target) in enumerate(zip([502,454,406],three_choice_targets)):
+                            if option:
+                                key(0xffc6);wait_for_choice(3)
+                            click(600,choice_y);wait_for_node(target)
+                        key(0xffc2) # Keep the upper branch and its actual rollback stage.
+                        key(0xff08);assert f'->"{entry["node_id"]}"' in click(button=8)
+                        key(0xffc6);assert three_choice_targets[2] in click(button=8)
+                        key(0xff08);assert f'->"{entry["node_id"]}"' in click(button=8)
+                        click();wait_for_choice(3);key(0xffc2)
+                        choices_verified=True
+                        quick_choice_owner=entry['node_id']
                     if entry['node_id']=='fuko-prank8.04016280' and not entry.get('calendar'):
                         click();assert 'choice_count=5' in click(button=8)
                         capture('group-17/choice-five')

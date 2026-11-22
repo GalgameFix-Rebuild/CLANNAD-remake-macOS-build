@@ -42568,5 +42568,101 @@
     ],
     "actual_people": [],
     "generation_reference": "assets/art/after20/BG044C.png"
+  },
+  {
+    "resource": "BG049",
+    "output": "assets/art/after21/BG049.png",
+    "reference": "reference/original/images/BG049/BG049.png",
+    "alpha": false,
+    "prompt": "Use case: precise-object-edit. Production CLANNAD visual-novel background BG049, the completed-lantern daytime street variant. Image 1 is the exact edit target. Keep its wide camera, road perspective, shops, rooftops, signboards, utility poles/cables, vehicles, scooter, plants and all nearest existing square lanterns. Image 2 is the original completed variant: compared with BG049B, the original adds the receding sequence of small square street lanterns and their brackets on the middle-distance roadside poles beyond the red vertical storefront sign and toward the bend. Restore the corresponding missing lanterns/brackets to match image 2, with correct decreasing scale, alignment and depth; do not duplicate any lantern already present. Retain the same soft clear daytime lighting, dry road, blue sky, matte materials and refined hand-painted anime background rendering from image 1. Change only the required lantern installation state, not building/vehicle geometry, camera or season. No people, workers, new cars, extra decorations, text overlay, UI, logo, watermark or collage. Opaque wide 16:9 PNG, preserve image-1 framing.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after14/BG049B.png",
+        "role": "Edit target; existing wide daytime street, exact camera and all buildings/vehicles.",
+        "sha256": "657e2b0cfed76e9bb632c7c2afd5db28ee2032d3c5164c424be32489b8619e4b"
+      },
+      {
+        "path": "reference/original/images/BG049/BG049.png",
+        "role": "Original completed street-lantern variant; placement of additional middle-distance lanterns.",
+        "sha256": "814c81e6dd8e39b596012f5db7528f59c368a473f7f31d903b9e4a91cc72958f"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7bf89b45-5032-4b7c-9b92-cee9de7fdf78.png",
+    "size": [
+      1671,
+      941
+    ],
+    "sha256": "23fd1b36abb7c40e311fc6fabbf999021542ad3f5664b426d2cd08a859677049",
+    "references": [
+      "assets/art/after14/BG049B.png",
+      "reference/original/images/BG049/BG049.png"
+    ],
+    "actual_people": [],
+    "generation_reference": "assets/art/after14/BG049B.png"
+  },
+  {
+    "resource": "BG048N1",
+    "output": "assets/art/after21/BG048N1.png",
+    "reference": "reference/original/images/BG048N1/BG048N1.png",
+    "alpha": false,
+    "prompt": "Use case: lighting-weather. Production CLANNAD visual-novel background BG048N1, the illuminated contractor office at night. Image 1 is the exact edit target: preserve its wide camera, desks, papers, books, work bag, corded phone, chair, filing cabinets, boxes, ladder, orange cones, toolboxes, green horizontal window blinds and cropped dark CRT television at right. Image 2 provides only original nighttime illumination, not its 4:3 crop or old rendering. Change only time and light: clear deep blue night sky and dark foliage outside the window, soft pale warm-white indoor fluorescent light keeps the office readable. Remove daylight and all striped sun patches from desk/floor; keep natural gentle indoor shadows and matte surfaces. Keep the blinds at the same height and angle, all props fixed, TV off. No rain on window, no sunset orange wash, no nighttime-blue tint over the whole interior. Preserve clean detailed hand-painted anime environment style. Empty office, no people, new props, altered documents, text overlay, UI, logo or watermark. Opaque wide 16:9 PNG, preserve image-1 composition.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after14/BG048.png",
+        "role": "Edit target; canonical wide electrical contractor office and exact prop layout.",
+        "sha256": "1408cced7fb08548b0f9b725b57dfd02e4dbc3d70101264e4e457eeeb863fb63"
+      },
+      {
+        "path": "reference/original/images/BG048N1/BG048N1.png",
+        "role": "Original night office; indoor light and blue night beyond the window.",
+        "sha256": "e522993e9e7c774f247845f04c6338d24160c4fe8bf02b1dc3f666d5bad44ab3"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-828065e7-395e-411c-823d-9a2c51913841.png",
+    "size": [
+      1671,
+      941
+    ],
+    "sha256": "59ad25cb5f81c21ed2518adb47ca7e4b526a709e8060b498c8d35b5171d7776f",
+    "references": [
+      "assets/art/after14/BG048.png",
+      "reference/original/images/BG048N1/BG048N1.png"
+    ],
+    "actual_people": [],
+    "generation_reference": "assets/art/after14/BG048.png"
+  },
+  {
+    "resource": "BG049N",
+    "output": "assets/art/after21/BG049N.png",
+    "reference": "reference/original/images/BG049N/BG049N.png",
+    "alpha": false,
+    "prompt": "Use case: lighting-weather. Production CLANNAD visual-novel background BG049N, dry nighttime version of the completed-lantern street. Image 1 is the exact edit target: lock the wide camera, buildings, roofs, road, curb, signboards, utility poles/cables, every square street-lantern fixture and bracket, all parked vehicles, scooter and plants. Image 2 supplies only original nighttime light and atmosphere, not its 4:3 crop or older rendering. Change only time/illumination to a clear deep indigo-blue evening after 8pm. All installed square lanterns along the receding street now glow soft warm-neutral white and cast believable gentle light pools on the DRY asphalt. Selected upper windows and existing shop signs glow subtly like the original. Preserve dark readable facades, cool ambient night shadows, restrained localized glow and coherent light falloff; no excessive bloom or lens flare. Parked-car headlights off. No rain, puddles, wet-road mirror reflections, sunset or daylight patches. Keep polished detailed hand-painted anime environment rendering and exact scene geometry, no new or moved objects. Empty street, no people, workers, moving cars, text overlay, UI, logo, watermark or collage. Opaque wide 16:9 PNG, preserve image-1 framing.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after21/BG049.png",
+        "role": "Edit target; completed-lantern street, exact wide scene and installed fixture positions.",
+        "sha256": "23fd1b36abb7c40e311fc6fabbf999021542ad3f5664b426d2cd08a859677049"
+      },
+      {
+        "path": "reference/original/images/BG049N/BG049N.png",
+        "role": "Original dry nighttime street; lighted lanterns, night colors and lit-window pattern.",
+        "sha256": "9c79d6fca408d1a051ae12ddd98a8e45b35fca6eefea3fe07410ee5f1f63f7de"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-9282b830-9e1d-4629-ac25-722eedffa684.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "24e464c43348a3f60707fefd15026d7882bbb0ad9a548d6407f9bc63117ac950",
+    "references": [
+      "assets/art/after21/BG049.png",
+      "reference/original/images/BG049N/BG049N.png"
+    ],
+    "actual_people": [],
+    "generation_reference": "assets/art/after21/BG049.png"
   }
 ]

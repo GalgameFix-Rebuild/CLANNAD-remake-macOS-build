@@ -1,0 +1,230 @@
+{
+  "status": "completed",
+  "chapter_key": "after-21",
+  "title": "After Story · 5月13日",
+  "score_fingerprint": "875a928c3eb619e8",
+  "user_art_acceptance": "pending",
+  "review_scope": "Only new May13 content and affected previous save, calendar, history and navigation interfaces; earlier media and School witnesses reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "13a5e85c6590f2dd810782621fa51c609807e6b1",
+    "previous_fingerprint": "dda1d7dc833e2455",
+    "previous_events": 172310,
+    "previous_messages": 86465,
+    "previous_score": "assets/direction/opening-after20-complete-v5.json",
+    "previous_story": "assets/story/opening-after20-complete-v5.json",
+    "chapter_key": "after-21",
+    "title": "After Story · 5月13日",
+    "source_ranges": {
+      "seen6800.ss": [
+        6693,
+        7229
+      ]
+    },
+    "previous_art_count": 1256,
+    "previous_art_canonical_sha256": "cd3e484e48f31258e524a78a0e33162efe95b7d13fa749885279e39e33e05ce9",
+    "previous_scene_anchors": 2458,
+    "previous_scene_anchors_canonical_sha256": "54280e528dfbed2cec27b1d60cbb31ba61d38cd736853c058cf7ae7358a92297",
+    "scope_notes": [
+      "Complete original Thursday overtime, night drive and all nine dinner-menu paths, stopping before May14.",
+      "B0513 reuses Thursday SCLBP03.",
+      "Three genuine new backgrounds, all without people; eighteen other resources and all characters reused.",
+      "Original BG049 differs from BG049B only in middle-distance lantern installation; original decoded difference bbox is [845,201,1168,488]. New day/night variants retain the completed fixtures and existing camera.",
+      "Three three-option menus, shared source labels and both authored response flags retained.",
+      "Original nonlooping ENGINE and 100ms stop clock retained; original character night tone9 and reset0 retained.",
+      "Seven genuine profiles and 48 inherited choices combined with all nine new paths; earlier School/media checks reused."
+    ]
+  },
+  "totals": {
+    "messages": 86623,
+    "events": 172659,
+    "original_voices": 36975,
+    "art": 1259,
+    "checkpoints": 4367,
+    "timeline_anchors": 2489,
+    "timeline_kinds": {
+      "scene": 3696,
+      "choice": 289
+    },
+    "timeline_links": 4897
+  },
+  "incremental": {
+    "messages": 158,
+    "events": 349,
+    "new_voices": 68,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 3,
+    "new_backgrounds": 3,
+    "new_calendar_illustrations": 0,
+    "reused_art": 18,
+    "new_timeline_anchors": 31,
+    "new_choices": 3
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after21/python-tests.log",
+      "artifacts/after21/rust-tests.log"
+    ],
+    "audio": "artifacts/after21/new-audio-verification.json",
+    "comparison": "artifacts/after21/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 32,
+      "record": "artifacts/after21/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 22,
+      "record": "artifacts/after21/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 54,
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "New May13 chapter, completed-lantern/day-night backgrounds and affected three-option menus, saves, calendar, history and navigation interfaces only.",
+    "native_cases": 54,
+    "navigation_cases": 32,
+    "saved_scene_cases": 22,
+    "images_reviewed": [
+      "native-review/native-navigation-0.jpg",
+      "native-review/native-navigation-1.jpg",
+      "native-review/native-saves-0.jpg",
+      "native-review/native-saves-1.jpg",
+      "native-navigation/group-37/choice-three-after-story.19025250.png",
+      "native-saves/saved-scenes/after-story.19024680-art.png",
+      "native-saves/saved-scenes/after-story.19024740-art.png",
+      "native-saves/saved-scenes/after-story.19025070-art.png",
+      "native-saves/saved-scenes/after-story.19025090-art.png",
+      "native-saves/saved-scenes/after-story.19025120-art.png"
+    ],
+    "new_backgrounds": {
+      "BG049": "Existing camera, street, buildings and parked vehicles preserved; original completed middle-distance square lanterns correctly added. Source BG049/BG049B difference confirmed; new image contains no people.",
+      "BG049N": "Same completed street and fixtures; dry night asphalt, localized lantern light pools, cool readable facades and selected illuminated windows; no rain or people.",
+      "BG048N1": "Existing office props and frame retained; dark blue clear night beyond green blinds, readable soft warm indoor light, television off; no figures."
+    },
+    "lighting_checks": [
+      {
+        "message": "after-story.19024680",
+        "background": "BG049",
+        "background_sha256": "23fd1b36abb7c40e311fc6fabbf999021542ad3f5664b426d2cd08a859677049",
+        "sprite": "CGYS16H",
+        "sprite_sha256": "3e544c4df016e526088988614503b0935381732ab0ebb483d74afbbd15510a6e",
+        "tone": 0,
+        "screenshot": "native-saves/saved-scenes/after-story.19024680-art.png",
+        "result": "passed"
+      },
+      {
+        "message": "after-story.19024740",
+        "background": "BG049",
+        "background_sha256": "23fd1b36abb7c40e311fc6fabbf999021542ad3f5664b426d2cd08a859677049",
+        "sprite": "CGYS10H",
+        "sprite_sha256": "0d722a44d1ce128b26eba3c4792c4a863276932d278b9cd9085bbd61f87b8e87",
+        "tone": 0,
+        "screenshot": "native-saves/saved-scenes/after-story.19024740-art.png",
+        "result": "passed"
+      },
+      {
+        "message": "after-story.19025070",
+        "background": "BG049N",
+        "background_sha256": "24e464c43348a3f60707fefd15026d7882bbb0ad9a548d6407f9bc63117ac950",
+        "sprite": "CGYS12H",
+        "sprite_sha256": "81c30dfc25d62efe5e72906d1f80e4599f59012b9733aa336f72c5a074956509",
+        "tone": 9,
+        "screenshot": "native-saves/saved-scenes/after-story.19025070-art.png",
+        "result": "passed"
+      },
+      {
+        "message": "after-story.19025090",
+        "background": "BG048N1",
+        "background_sha256": "59ad25cb5f81c21ed2518adb47ca7e4b526a709e8060b498c8d35b5171d7776f",
+        "sprite": "CGYS12A",
+        "sprite_sha256": "e4d43e3a4ea96fadda1483d3018c099ec35abe2b4ac633ef41b1a52170ed1412",
+        "tone": 0,
+        "screenshot": "native-saves/saved-scenes/after-story.19025090-art.png",
+        "result": "passed"
+      },
+      {
+        "message": "after-story.19025120",
+        "background": "BG048N1",
+        "background_sha256": "59ad25cb5f81c21ed2518adb47ca7e4b526a709e8060b498c8d35b5171d7776f",
+        "sprite": "CGYS16A",
+        "sprite_sha256": "4e678634d3515217fc8f3e41979c2da51b5a14640185ac427de555a2171a702d",
+        "tone": 0,
+        "screenshot": "native-saves/saved-scenes/after-story.19025120-art.png",
+        "result": "passed"
+      }
+    ],
+    "character_review": "Reused helmeted Yoshino work clothes retain closed/open eyes and distinct expressions under daytime0 and night9. Night-office CGYS12A/16A retain their blue denim jackets, light crew-neck shirts, folded arms, distinct eye/mouth states and visible blue-black hair highlights. Existing source framing retained. No character redraw.",
+    "reused_room": "Existing BG044N1 and casual Nagisa variants retain their warm indoor appearance through all nine menu paths; earlier media validation reused.",
+    "calendar": "B0513 Thursday date and reused SCLBP03 display correctly.",
+    "menus": "Actual native game checks all three options for each of the three menus with F5/F9 restore and Backspace rollback. Nine completed-route snapshots display the same May13 boundary, and runtime tests preserve both authored response flags over 3024 genuine inherited/new runs.",
+    "audio": "Original nonlooping ENGINE restores after 743ms and retains the authored 100ms stop; native engine-driving save restores black narration correctly.",
+    "continuation": "Previous Wednesday live and completed saves restore; completed save resumes Thursday and rolls back to the prior actual final-message stage.",
+    "navigation_retry": "Initial driver loop shadowed the X11 window y coordinate. Renamed its local choice_y and reran only the new chapter navigation; the separately passed 22 saved-scene checks were reused.",
+    "comparison": "Three new backgrounds read direct canonical files; eighteen other resources retain existing sources; no review PNG copies.",
+    "progress": "Isolated native inspection grants no normal progress.",
+    "historical_media_reswept": false
+  },
+  "direction": {
+    "calendar": "B0513",
+    "calendar_label": "5月13日（周四）",
+    "calendar_illustration": "SCLBP03",
+    "continued_previous_boundaries": [
+      "after-story.19024610"
+    ],
+    "first_message": "after-story.19024630",
+    "terminal_message": "after-story.19026510",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 7,
+    "inherited_choice_combinations": 48,
+    "new_choice_paths": 9,
+    "paths": 3024,
+    "new_choices": 3,
+    "choice_owners": [
+      "after-story.19025250",
+      "after-story.19025330",
+      "after-story.19025730"
+    ],
+    "branch_flags": [
+      "@同棲編・創立者祭までは当てた",
+      "@同棲編・先に牛追い祭りを選択した"
+    ],
+    "all_previous_school_endings_kept_closed": true,
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after11-verification.json",
+    "art_lighting_validation_reused": [
+      "assets/art/after14-verification.json"
+    ],
+    "school_choice_witnesses_replayed_this_chapter": 0,
+    "character_tones": [
+      9,
+      0
+    ],
+    "resumable_engine": "Original nonlooping ENGINE and authored 100ms stop",
+    "new_art_lighting": "Completed-lantern street in daylight, illuminated dry night street with helmeted Yoshino under tone9, and night office with existing casual Yoshino under tone0; no figures in new backgrounds"
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "cb970f6340179fd9cdb53ca40f9763c2c7502c51f7a49f9eac8429d4f9ee0bc3",
+    "release_rebuilt": false
+  },
+  "reuse": "assets/art/after21-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 3,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}

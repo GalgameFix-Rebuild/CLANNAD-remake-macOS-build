@@ -1,0 +1,135 @@
+{
+  "scope": "After Story May13: completed-lantern street and night variants; all sprites and remaining art reused",
+  "resources": 21,
+  "new": 3,
+  "reused": 18,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "BG044N1",
+      "output": "assets/art/after13/BG044N1.png",
+      "sha256": "14c5c7a4b3ae3a6eabc9f8b9b0885152d71c07feccac96c3d320cba90ed46bc8",
+      "new": false
+    },
+    {
+      "resource": "BG048",
+      "output": "assets/art/after14/BG048.png",
+      "sha256": "1408cced7fb08548b0f9b725b57dfd02e4dbc3d70101264e4e457eeeb863fb63",
+      "new": false
+    },
+    {
+      "resource": "BG048N1",
+      "output": "assets/art/after21/BG048N1.png",
+      "sha256": "59ad25cb5f81c21ed2518adb47ca7e4b526a709e8060b498c8d35b5171d7776f",
+      "new": true
+    },
+    {
+      "resource": "BG049",
+      "output": "assets/art/after21/BG049.png",
+      "sha256": "23fd1b36abb7c40e311fc6fabbf999021542ad3f5664b426d2cd08a859677049",
+      "new": true
+    },
+    {
+      "resource": "BG049N",
+      "output": "assets/art/after21/BG049N.png",
+      "sha256": "24e464c43348a3f60707fefd15026d7882bbb0ad9a548d6407f9bc63117ac950",
+      "new": true
+    },
+    {
+      "resource": "CGNG10A",
+      "output": "assets/art/april16-18/CGNG10A.png",
+      "sha256": "b662a4c05f405c464fac627884993d14240873c268401f8b809b775a10555a87",
+      "new": false
+    },
+    {
+      "resource": "CGNG10AZ",
+      "output": "assets/art/april16-18/CGNG10AZ.png",
+      "sha256": "72fbe8feef7a1532a4a93013a3ab3cfa6ba1263a017776d728251a9631b695e4",
+      "new": false
+    },
+    {
+      "resource": "CGNG14A",
+      "output": "assets/art/april16-18/CGNG14A.png",
+      "sha256": "ec5d1883dde7febea01e540e66e0120d1133fd266ce56d6779e3eb5f7121ea91",
+      "new": false
+    },
+    {
+      "resource": "CGNG16A",
+      "output": "assets/art/april16-18/CGNG16A.png",
+      "sha256": "bd17d368acc97df197491f7401727d87f6fca7123d3948272319fac47e14baa7",
+      "new": false
+    },
+    {
+      "resource": "CGNG17A",
+      "output": "assets/art/april16-18/CGNG17A.png",
+      "sha256": "cdc32fd9a6cfe9ac3a869439e877bfecaf1b0c68a59564894f0bdbce4538db9f",
+      "new": false
+    },
+    {
+      "resource": "CGNG18A",
+      "output": "assets/art/april16-18/CGNG18A.png",
+      "sha256": "0814ee10d92567957b6e85618e9ab3fae4b6dd06f71552374b27637bc6e9890d",
+      "new": false
+    },
+    {
+      "resource": "CGNG31A",
+      "output": "assets/art/april16-18/CGNG31A.png",
+      "sha256": "ca8c334a7f096bc84ba32d2eab925b6e3c97b5fe37187b73d59c5382249b65de",
+      "new": false
+    },
+    {
+      "resource": "CGNG32A",
+      "output": "assets/art/april16-18/CGNG32A.png",
+      "sha256": "9e35fb363d33590b9fa8315881bac69e6e982d035499ea7d24d570dac3ae5ad8",
+      "new": false
+    },
+    {
+      "resource": "CGNG33A",
+      "output": "assets/art/april16-18/CGNG33A.png",
+      "sha256": "91e361bd4f2b3fb46fda4a788f22272c57b7f9c5c99f6aef9d0051d6951141fd",
+      "new": false
+    },
+    {
+      "resource": "CGYS10H",
+      "output": "assets/art/april19-21/CGYS10H.png",
+      "sha256": "0d722a44d1ce128b26eba3c4792c4a863276932d278b9cd9085bbd61f87b8e87",
+      "new": false
+    },
+    {
+      "resource": "CGYS11H",
+      "output": "assets/art/april19-21/CGYS11H.png",
+      "sha256": "181dec8f16451a83753420fcd52a6078348dbb61ff32b32a7a1ca647e8acee4c",
+      "new": false
+    },
+    {
+      "resource": "CGYS12A",
+      "output": "assets/art/april29/CGYS12A.png",
+      "sha256": "e4d43e3a4ea96fadda1483d3018c099ec35abe2b4ac633ef41b1a52170ed1412",
+      "new": false
+    },
+    {
+      "resource": "CGYS12H",
+      "output": "assets/art/april19-21/CGYS12H.png",
+      "sha256": "81c30dfc25d62efe5e72906d1f80e4599f59012b9733aa336f72c5a074956509",
+      "new": false
+    },
+    {
+      "resource": "CGYS16A",
+      "output": "assets/art/april29/CGYS16A.png",
+      "sha256": "4e678634d3515217fc8f3e41979c2da51b5a14640185ac427de555a2171a702d",
+      "new": false
+    },
+    {
+      "resource": "CGYS16H",
+      "output": "assets/art/april19-21/CGYS16H.png",
+      "sha256": "3e544c4df016e526088988614503b0935381732ab0ebb483d74afbbd15510a6e",
+      "new": false
+    },
+    {
+      "resource": "SCLBP03",
+      "output": "assets/art/after05/SCLBP03.png",
+      "sha256": "75b650c2a1e13106f485795e2f340311b6dba137eb8ff0480d350cb2eb656578",
+      "new": false
+    }
+  ]
+}
