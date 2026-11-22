@@ -173,3 +173,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 5月10日：4项美术全部读取已有原件，周一日历复用 `SCLBP00`，无新增图片。见 [after18-reuse.json](after18-reuse.json) 与 [after18-verification.json](after18-verification.json)。
 
 - After Story 5月11日：新增3张天气背景 `BG049C/BG049R/BG048C` 与周二停车场历图 `SCLBP07`，其余12项及全部人物立绘直接复用。天气差分保留现有构图，所有新图均无人，无审阅页PNG副本。见 [provenance.json](after19/provenance.json)、[after19-reuse.json](after19-reuse.json) 与 [after19-verification.json](after19-verification.json)。
+
+- After Story 5月12日：新增阴雨新居 `BG044C`、收起低桌的 `BG044CH` 与雨天坂道 `BG012R`，其余5项及全部人物立绘直接复用。两张新居都保留右侧扎起的窗帘；新图均无人，无审阅页PNG副本。见 [provenance.json](after20/provenance.json)、[after20-reuse.json](after20-reuse.json) 与 [after20-verification.json](after20-verification.json)。

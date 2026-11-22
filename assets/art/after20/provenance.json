@@ -1,0 +1,107 @@
+{
+  "scope": "After Story May12: three authored rainy backgrounds, including the table-cleared room; no figures drawn.",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "newly_generated_images": 3,
+  "assets": [
+    {
+      "resource": "BG044C",
+      "output": "assets/art/after20/BG044C.png",
+      "reference": "reference/original/images/BG044C/BG044C.png",
+      "alpha": false,
+      "prompt": "Use case: lighting-weather. Production CLANNAD visual-novel background BG044C, new overcast rainy-day version of the furnished apartment. Image 1 is the exact edit target: preserve the wide camera, posts and beams, sliding window at left, pale lavender curtain tied on its RIGHT side, wooden dresser, CRT TV/cabinet, pale green dango plush with two small vertical eyes, low bookshelf, woven basket, small objects, white corded phone, foreground LOW WOODEN TABLE and left striped floor cushion, pink bolster at right, unlit lamp and all decor. Image 2 supplies only the original overcast atmosphere and object state, not its 4:3 crop or older rendering. Change only illumination: dim cool-neutral diffuse daylight through the frosted window on a rainy overcast late morning; no direct sun patches on wall, tatami or table, no warm sunset rim. Keep materials, wood grain and objects legible, subdued soft shadows and a naturally gray exterior glow, not night-blue darkness. The curtain remains tied to the right; do not close it. Keep the polished restrained hand-painted anime background style. Empty room, no people, new objects, indoor rain, text overlay, UI, logos or watermark. Opaque wide 16:9 PNG, retain full image-1 framing.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after13/BG044.png",
+          "role": "Edit target; canonical furnished daytime apartment with low table.",
+          "sha256": "f240d8c2115b94c7be9f666fdea3317717eb7923baa96f095ea4b7f2d69f91f5"
+        },
+        {
+          "path": "reference/original/images/BG044C/BG044C.png",
+          "role": "Original cloudy apartment; lighting, tied-right curtain and furniture state.",
+          "sha256": "7f4af6ef074722cb2260534b084d7b4eec1d261aef1d197a1a88f7840fd832fc"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-eecc617d-c0ab-41ed-97db-e2f5bf0da558.png",
+      "size": [
+        1671,
+        941
+      ],
+      "sha256": "607fe2d1744b0d18a85c4e1ca0d60770b1b9e9f2baa2358b6c6dd9bf6b7cc5b3",
+      "references": [
+        "assets/art/after13/BG044.png",
+        "reference/original/images/BG044C/BG044C.png"
+      ],
+      "actual_people": [],
+      "generation_reference": "assets/art/after13/BG044.png"
+    },
+    {
+      "resource": "BG012R",
+      "output": "assets/art/after20/BG012R.png",
+      "reference": "reference/original/images/BG012R/BG012R.png",
+      "alpha": false,
+      "prompt": "Use case: lighting-weather. Production CLANNAD visual-novel background BG012R, rainy school approach. Image 1 is the exact edit target: keep the whole wide camera, rightward receding sloping paved path, large mature trees and curved trunks, dense summer-green canopy, low hedges, stone school boundary wall on the left, curb and foreground drain. Image 2 is only the original rain and ambient-weather reference, not its 4:3 crop or old rendering. Change only weather to steady heavy daytime rain beneath a gray overcast sky: visible fine rain streaks, wet darkened path with shallow soft reflections and small rain splashes, wet leaves and tree bark, distant slope softened by rain mist. Remove sunny dappled spots and hard sun shadows. Keep the greens muted and cool, scene dark but clearly readable, without nighttime blue, lightning, flooding or dramatic storm effects. Preserve coherent refined hand-painted anime environment detail and exact architecture/vegetation positions. Empty environment: no people, schoolchildren, umbrellas, vehicles or new objects; no text overlay, UI, watermark or logo. Opaque wide 16:9 PNG preserving the full image-1 scene.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/april19-21/BG012.png",
+          "role": "Edit target; canonical wide school approach with tree canopy and stone wall.",
+          "sha256": "d798e45abc8d3f24b3666f3e1d2d30cf671914042ad4ed2145e59f3bc7686e94"
+        },
+        {
+          "path": "reference/original/images/BG012R/BG012R.png",
+          "role": "Original rainy school approach; rain strength, dark cloud light and wet pavement.",
+          "sha256": "d37c48ed6eb56d8b9c04f0f165182a8489776443f299a3a8d6f2830e7f8dc57e"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-fc6ab977-4c1d-4f53-8ecd-4fbabe4618cb.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "c75e1b6da33a6b71a829b9001e61ea7fe9e9647d96d18155ddb7fc959cee4b4f",
+      "references": [
+        "assets/art/april19-21/BG012.png",
+        "reference/original/images/BG012R/BG012R.png"
+      ],
+      "actual_people": [],
+      "generation_reference": "assets/art/april19-21/BG012.png"
+    },
+    {
+      "resource": "BG044CH",
+      "output": "assets/art/after20/BG044CH.png",
+      "reference": "reference/original/images/BG044CH/BG044CH.png",
+      "alpha": false,
+      "prompt": "Use case: precise-object-edit. Production CLANNAD visual-novel background BG044CH, the table-cleared variant of the same rainy late-morning apartment. Image 1 is the exact edit target. Image 2 specifies the original foreground/table state only, not its 4:3 crop or old rendering. Remove the low wooden table from the foreground and the pink/white striped floor cushion at lower left, including their legs, tabletop, residual silhouettes and cast shadows; expose the correctly continued green tatami floor and existing seam perspective. Keep the pink cylindrical bolster at the dresser's lower right. Preserve EVERYTHING ELSE from image 1: exact wide camera, wall posts and beams, window and raindrops, pale lavender curtain tied on the right (not closed), bookshelf, basket, stationery, white corded phone, CRT TV/cabinet, pale green dango plush and its two small vertical eyes, dresser/drawer knobs, lamp and decor. Keep identical cool-neutral dim diffuse rainy-day illumination, matte materials and clean detailed hand-painted anime rendering. Do not brighten to sunshine or darken to night. No people, futons, bedding, new furniture, moved props, text overlay, UI, logo or watermark. Opaque wide 16:9 PNG, preserve image-1 framing and all unchanged pixels as closely as possible.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after20/BG044C.png",
+          "role": "Edit target; matching new cloudy apartment, exact composition and light.",
+          "sha256": "607fe2d1744b0d18a85c4e1ca0d60770b1b9e9f2baa2358b6c6dd9bf6b7cc5b3"
+        },
+        {
+          "path": "reference/original/images/BG044CH/BG044CH.png",
+          "role": "Original table-cleared variant; floor/foreground state only.",
+          "sha256": "5bd86e0eaa77aee16779f5681853daea79d1b61f09d3e840a55a0af9c90fda98"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a2b847d0-22b0-42da-9041-75601d9fd991.png",
+      "size": [
+        1670,
+        942
+      ],
+      "sha256": "c22cb1c0207e571d9675c9320bcaf230c4accff415740f0f4d54c0b2bc1d542a",
+      "references": [
+        "assets/art/after20/BG044C.png",
+        "reference/original/images/BG044CH/BG044CH.png"
+      ],
+      "actual_people": [],
+      "generation_reference": "assets/art/after20/BG044C.png"
+    }
+  ],
+  "verification": "assets/art/after20-verification.json"
+}
