@@ -1,0 +1,190 @@
+{
+  "status": "completed",
+  "chapter_key": "after-31",
+  "title": "After Story · 5月23日",
+  "score_fingerprint": "d8bbb05f4447507a",
+  "user_art_acceptance": "not applicable; all art reused",
+  "review_scope": "Only new May23 content and affected previous save, calendar, history and navigation interfaces; earlier media and School witnesses reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "572100c120a46e185c2a3e1874d210744ced849f",
+    "previous_fingerprint": "50556b3edae31eac",
+    "previous_events": 174439,
+    "previous_messages": 87535,
+    "previous_score": "assets/direction/opening-after30-complete-v5.json",
+    "previous_story": "assets/story/opening-after30-complete-v5.json",
+    "chapter_key": "after-31",
+    "title": "After Story · 5月23日",
+    "source_ranges": {
+      "seen6800.ss": [
+        9629,
+        10035
+      ]
+    },
+    "previous_art_count": 1265,
+    "previous_art_canonical_sha256": "a849a36093cfbaf3c52b843bc3c051c2f4e893b0fb07dbdaeff9165da224be59",
+    "previous_scene_anchors": 2668,
+    "previous_scene_anchors_canonical_sha256": "256b184fb0ea1119603ebda36b05b5123e25828e2f82057379130b28eec3325b",
+    "scope_notes": [
+      "Complete original Sunday festival day, urgent work call, taking responsibility and sunset reunion with shared corn, stopping before May24. No new choices.",
+      "All twenty-two art resources use existing canonical files; Sunday SCLBP06 reused.",
+      "Original instant breakfast expression transition20 and sunset-bright tone3 on uniform Nagisa, followed by reset0, are retained. The narrated phone call has no authored telephone sound or ENGINE command.",
+      "Seven genuine profiles and all 864 inherited choice combinations; previous School/media verification reused."
+    ]
+  },
+  "totals": {
+    "messages": 87687,
+    "events": 174726,
+    "original_voices": 37373,
+    "art": 1265,
+    "checkpoints": 4593,
+    "timeline_anchors": 2699,
+    "timeline_kinds": {
+      "scene": 3909,
+      "choice": 290
+    },
+    "timeline_links": 5114
+  },
+  "incremental": {
+    "messages": 152,
+    "events": 287,
+    "new_voices": 54,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 0,
+    "reused_art": 22,
+    "new_timeline_anchors": 31,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after31/python-tests.log",
+      "artifacts/after31/rust-tests.log"
+    ],
+    "audio": "artifacts/after31/new-audio-verification.json",
+    "comparison": "artifacts/after31/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 32,
+      "record": "artifacts/after31/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 20,
+      "record": "artifacts/after31/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 52,
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "New May23 content and affected previous save/calendar/history/navigation interfaces only.",
+    "screenshots_reviewed": [
+      "native-review/native-navigation-0.jpg",
+      "native-review/native-navigation-1.jpg",
+      "native-review/native-saves-0.jpg",
+      "native-review/native-saves-1.jpg",
+      "native-saves/saved-scenes/after-story.19037040-art.png",
+      "native-saves/saved-scenes/after-story.19037240-art.png",
+      "native-saves/saved-scenes/after-story.19036130.png"
+    ],
+    "findings": [
+      "All 31 scene anchors and Sunday calendar display the authored day. All32 navigation and20 saved-state checks passed.",
+      "Breakfast keeps the existing pajamas and original CGNG33E closed-eye embarrassed expression; source effect20 is an instantaneous expression transition with engine wipe1 and duration0, not an added shake.",
+      "The work site retains existing helmeted Yoshino expressions in neutral daylight; no phone effect or ENGINE was added where the original only narrates the call.",
+      "Full native sunset school-gate representatives CGNG16 and CGNG17Z under original tone3 were viewed: warm coherent face, hair and uniform illumination, complete crown and existing hand pose. Other existing uniform expressions retain their differences. CGNG17Z is not replaced by an invented corn prop.",
+      "The missed festival remains narration and the school-gate reunion; no invented festival scene or CG.",
+      "Chinese 老板 and original 親方 are preserved. Previous live terminal save remains at its message; the previous finished save correctly resumes the next day at19035840. Review grants no normal story progress.",
+      "Comparison entries directly load existing canonical sources; no new PNGs or duplicated page images."
+    ],
+    "lighting_resources": [
+      {
+        "resource": "BG015Y",
+        "output": "assets/art/april16-18/BG015Y.png",
+        "sha256": "887cba4a3698190cb10e65f94c18c189b1507cf4c42de4c775ab72fad61633f8"
+      },
+      {
+        "resource": "CGNG16",
+        "output": "assets/art/april16-18/CGNG16.png",
+        "sha256": "1136ba4225f840432ad5accfc39e4758a7fc1c8c8136eff435467a580c236714"
+      },
+      {
+        "resource": "CGNG17Z",
+        "output": "assets/art/chapter-two/CGNG17Z.png",
+        "sha256": "f8c1e5b626465037fc8ef4e71deaca8819330387680c69e687a5b5a187e704cb"
+      },
+      {
+        "resource": "CGNG34",
+        "output": "assets/art/chapter-two/CGNG34.png",
+        "sha256": "96e797a32f02760be7812abcc6d2eff594df615aa305dc7c01b34a98a43dc5b1"
+      },
+      {
+        "resource": "CGNG23",
+        "output": "assets/art/april16-18/CGNG23.png",
+        "sha256": "1f484362d2de9eb443289c9b5ef317aa2533c9df85fb4d9a077a75fb0c19b9af"
+      },
+      {
+        "resource": "BG044",
+        "output": "assets/art/after13/BG044.png",
+        "sha256": "f240d8c2115b94c7be9f666fdea3317717eb7923baa96f095ea4b7f2d69f91f5"
+      },
+      {
+        "resource": "CGNG33E",
+        "output": "assets/art/may14/CGNG33E.png",
+        "sha256": "9d53fb83b94448a78a1ba41c7718f5a1c8155cb0ce8700f8d13852139e4b915f"
+      }
+    ],
+    "earlier_media_validation_reused": [
+      "assets/art/after21-verification.json",
+      "assets/art/may14-verification.json"
+    ]
+  },
+  "direction": {
+    "calendar": "B0523",
+    "calendar_label": "5月23日（周日）",
+    "calendar_illustration": "SCLBP06",
+    "continued_previous_boundaries": [
+      "after-story.19035820"
+    ],
+    "first_message": "after-story.19035840",
+    "terminal_message": "after-story.19037350",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 7,
+    "inherited_choice_combinations": 864,
+    "paths": 6048,
+    "new_choices": 0,
+    "all_previous_school_endings_kept_closed": true,
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after11-verification.json",
+    "art_lighting_validation_reused": [
+      "assets/art/after21-verification.json"
+    ],
+    "school_choice_witnesses_replayed_this_chapter": 0,
+    "character_tones": [
+      3,
+      0
+    ],
+    "instant_scene_effect20": "CGNG33E, original engine wipe1, duration0; not a shake",
+    "new_art_lighting": "Representative existing uniform Nagisa at sunset school gate BG015Y under original bright evening tone3; no new PNGs. Narrated telephone has no authored sound effect."
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "0370bb917bb7f143a8af4549a935d41c2cfc8a2d63c5a8a414d1c730e37101ce",
+    "release_rebuilt": false
+  },
+  "reuse": "assets/art/after31-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 0,
+    "page_png_copies": 0,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}

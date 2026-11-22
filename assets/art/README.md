@@ -195,3 +195,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 5月21日：街道、芳野六张戴帽工作差分与周五历图 `SCLBP04` 共8项，全部直接读取已有正式源文件；没有新增PNG和审阅页图片副本。见 [after29-reuse.json](after29-reuse.json) 与 [after29-verification.json](after29-verification.json)。
 
 - After Story 5月22日：新增日间点灯 `BG049D` 与夕阳点灯 `BG049E`，沿用现有街道母图和原路灯位置；其余8项与全部人物立绘直接复用，周六历图沿用 `SCLBP05`，无审阅页PNG副本。见 [provenance.json](after30/provenance.json)、[after30-reuse.json](after30-reuse.json) 与 [after30-verification.json](after30-verification.json)。
+
+- After Story 5月23日：22项美术全部直接读取已有正式源文件，周日历图复用 `SCLBP06`；没有新增PNG和审阅页图片副本。早餐沿用原即时表情切换20，夕阳校门渚使用原明色调3及归零。见 [after31-reuse.json](after31-reuse.json) 与 [after31-verification.json](after31-verification.json)。
