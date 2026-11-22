@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "f802efcedc8dff12d94bf98b1f976ca65514ebad5ffe1493e3867d5edd9090ca",
-    "score": "f04d13b07178649b7792e92a5dbfa503d31f27a72d0fa9dffc845c1028c3e040",
-    "scenes": "09ce9667ef8ffe040306add48d4f5eacd7a2d3b794f09182633873c0fae3f15b"
+    "story": "ac7ec99d3ab2765340d1432aec7422aee0702deece03e3f1c9206041aac95144",
+    "score": "b3cd7fe26a11978780bb4d18319c906c84e6ebe73d24061ddf6b194eb4cf62bf",
+    "scenes": "2637f06b43095aab1af06ed2aa417f70190a19cb8a9a87fa247369d492fc676f"
   },
   "nodes": [
     {
@@ -43527,6 +43527,282 @@
       ]
     },
     {
+      "id": "scene.after30.after-story.19034940",
+      "kind": "scene",
+      "title": "换衣时被老板叫住",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19034940",
+      "entry_message": "after-story.19034940",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19034950",
+      "kind": "scene",
+      "title": "等待芳野回到事务所",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19034950",
+      "entry_message": "after-story.19034950",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19035020",
+      "kind": "scene",
+      "title": "暂时没有工作可做",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19035020",
+      "entry_message": "after-story.19035020",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19035070",
+      "kind": "scene",
+      "title": "老板再次叫住朋也",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19035070",
+      "entry_message": "after-story.19035070",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19035110",
+      "kind": "scene",
+      "title": "确认已经熟悉零件型号",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19035110",
+      "entry_message": "after-story.19035110",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19035160",
+      "kind": "scene",
+      "title": "决定让朋也独自先去现场",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19035160",
+      "entry_message": "after-story.19035160",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19035210",
+      "kind": "scene",
+      "title": "得到独当一面的信任",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19035210",
+      "entry_message": "after-story.19035210",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19035250",
+      "kind": "scene",
+      "title": "来到已经立好路灯的现场",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19035250",
+      "entry_message": "after-story.19035250",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19035290",
+      "kind": "scene",
+      "title": "回忆并确认施工顺序",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19035290",
+      "entry_message": "after-story.19035290",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19035350",
+      "kind": "scene",
+      "title": "过去学过的步骤连在一起",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19035350",
+      "entry_message": "after-story.19035350",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19035380",
+      "kind": "scene",
+      "title": "试着用测试开关通电",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19035380",
+      "entry_message": "after-story.19035380",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19035390",
+      "kind": "scene",
+      "title": "阳光下亮起的路灯",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19035390",
+      "entry_message": "after-story.19035390",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19035420",
+      "kind": "scene",
+      "title": "夕阳下芳野赶到现场",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19035420",
+      "entry_message": "after-story.19035420",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19035450",
+      "kind": "scene",
+      "title": "芳野确认独自完成的工作",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19035450",
+      "entry_message": "after-story.19035450",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19035550",
+      "kind": "scene",
+      "title": "得到做得不错的评价",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19035550",
+      "entry_message": "after-story.19035550",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19035610",
+      "kind": "scene",
+      "title": "收拾完毕后再次交谈",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19035610",
+      "entry_message": "after-story.19035610",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19035650",
+      "kind": "scene",
+      "title": "担心自己是否遗漏问题",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19035650",
+      "entry_message": "after-story.19035650",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19035690",
+      "kind": "scene",
+      "title": "明天要赴的重要约会",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19035690",
+      "entry_message": "after-story.19035690",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19035730",
+      "kind": "scene",
+      "title": "和女朋友一起逛学园祭",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19035730",
+      "entry_message": "after-story.19035730",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19035750",
+      "kind": "scene",
+      "title": "芳野让朋也好好放松",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19035750",
+      "entry_message": "after-story.19035750",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19035770",
+      "kind": "scene",
+      "title": "准备一起回去",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19035770",
+      "entry_message": "after-story.19035770",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19035800",
+      "kind": "scene",
+      "title": "久违的充实感",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19035800",
+      "entry_message": "after-story.19035800",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after30.after-story.19035820",
+      "kind": "scene",
+      "title": "期待明天的创立者祭",
+      "date": "after-30",
+      "section_id": "scene.after30.after-story.19035820",
+      "entry_message": "after-story.19035820",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -54176,6 +54452,98 @@
     {
       "source": "scene.after29.after-story.19034900",
       "target": "scene.after29.after-story.19034920"
+    },
+    {
+      "source": "scene.after29.after-story.19034920",
+      "target": "scene.after30.after-story.19034940"
+    },
+    {
+      "source": "scene.after30.after-story.19034940",
+      "target": "scene.after30.after-story.19034950"
+    },
+    {
+      "source": "scene.after30.after-story.19034950",
+      "target": "scene.after30.after-story.19035020"
+    },
+    {
+      "source": "scene.after30.after-story.19035020",
+      "target": "scene.after30.after-story.19035070"
+    },
+    {
+      "source": "scene.after30.after-story.19035070",
+      "target": "scene.after30.after-story.19035110"
+    },
+    {
+      "source": "scene.after30.after-story.19035110",
+      "target": "scene.after30.after-story.19035160"
+    },
+    {
+      "source": "scene.after30.after-story.19035160",
+      "target": "scene.after30.after-story.19035210"
+    },
+    {
+      "source": "scene.after30.after-story.19035210",
+      "target": "scene.after30.after-story.19035250"
+    },
+    {
+      "source": "scene.after30.after-story.19035250",
+      "target": "scene.after30.after-story.19035290"
+    },
+    {
+      "source": "scene.after30.after-story.19035290",
+      "target": "scene.after30.after-story.19035350"
+    },
+    {
+      "source": "scene.after30.after-story.19035350",
+      "target": "scene.after30.after-story.19035380"
+    },
+    {
+      "source": "scene.after30.after-story.19035380",
+      "target": "scene.after30.after-story.19035390"
+    },
+    {
+      "source": "scene.after30.after-story.19035390",
+      "target": "scene.after30.after-story.19035420"
+    },
+    {
+      "source": "scene.after30.after-story.19035420",
+      "target": "scene.after30.after-story.19035450"
+    },
+    {
+      "source": "scene.after30.after-story.19035450",
+      "target": "scene.after30.after-story.19035550"
+    },
+    {
+      "source": "scene.after30.after-story.19035550",
+      "target": "scene.after30.after-story.19035610"
+    },
+    {
+      "source": "scene.after30.after-story.19035610",
+      "target": "scene.after30.after-story.19035650"
+    },
+    {
+      "source": "scene.after30.after-story.19035650",
+      "target": "scene.after30.after-story.19035690"
+    },
+    {
+      "source": "scene.after30.after-story.19035690",
+      "target": "scene.after30.after-story.19035730"
+    },
+    {
+      "source": "scene.after30.after-story.19035730",
+      "target": "scene.after30.after-story.19035750"
+    },
+    {
+      "source": "scene.after30.after-story.19035750",
+      "target": "scene.after30.after-story.19035770"
+    },
+    {
+      "source": "scene.after30.after-story.19035770",
+      "target": "scene.after30.after-story.19035800"
+    },
+    {
+      "source": "scene.after30.after-story.19035800",
+      "target": "scene.after30.after-story.19035820"
     },
     {
       "source": "scene.apr14.class",

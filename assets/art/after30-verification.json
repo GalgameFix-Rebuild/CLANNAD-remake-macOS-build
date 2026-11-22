@@ -1,0 +1,167 @@
+{
+  "status": "completed",
+  "chapter_key": "after-30",
+  "title": "After Story · 5月22日",
+  "score_fingerprint": "50556b3edae31eac",
+  "user_art_acceptance": "pending",
+  "review_scope": "Only new May22 content and affected previous save, calendar, history and navigation interfaces; earlier media and School witnesses reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "c34d49c68c73395bc97c2652df1900a190fd44bd",
+    "previous_fingerprint": "cb163ca47302d64f",
+    "previous_events": 174276,
+    "previous_messages": 87446,
+    "previous_score": "assets/direction/opening-after29-complete-v5.json",
+    "previous_story": "assets/story/opening-after29-complete-v5.json",
+    "chapter_key": "after-30",
+    "title": "After Story · 5月22日",
+    "source_ranges": {
+      "seen6800.ss": [
+        9420,
+        9628
+      ]
+    },
+    "previous_art_count": 1263,
+    "previous_art_canonical_sha256": "828a39f338a65d4a67bac6acfd39e25024bf21968a1a847973312fa34cb1dba6",
+    "previous_scene_anchors": 2645,
+    "previous_scene_anchors_canonical_sha256": "b1b489536047004de29f55e80d6412c20a2a40af43506b12cfe7aad64191da7c",
+    "scope_notes": [
+      "Complete original Saturday independent work, successful lamp test and sunset praise, stopping before May23. No new choices.",
+      "Two genuine lit-lantern backgrounds, with no figures, preserve current street geometry and original lamp states. Eight remaining resources reused; Saturday SCLBP05 reused.",
+      "Original sunset-dark tone5 on existing unhelmeted work-clothes Yoshino and reset0 retained. No new sound effect or ENGINE command authored in this day.",
+      "New boss speaker labels use the existing official Chinese mapping.",
+      "Seven genuine profiles and 864 inherited combinations; previous School and media validation reused."
+    ]
+  },
+  "totals": {
+    "messages": 87535,
+    "events": 174439,
+    "original_voices": 37319,
+    "art": 1265,
+    "checkpoints": 4561,
+    "timeline_anchors": 2668,
+    "timeline_kinds": {
+      "scene": 3878,
+      "choice": 290
+    },
+    "timeline_links": 5083
+  },
+  "incremental": {
+    "messages": 89,
+    "events": 163,
+    "new_voices": 25,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 2,
+    "new_backgrounds": 2,
+    "new_calendar_illustrations": 0,
+    "reused_art": 8,
+    "new_timeline_anchors": 23,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after30/python-tests.log",
+      "artifacts/after30/rust-tests.log"
+    ],
+    "audio": "artifacts/after30/new-audio-verification.json",
+    "comparison": "artifacts/after30/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 26,
+      "record": "artifacts/after30/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 16,
+      "record": "artifacts/after30/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 42,
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "New May22 content, two new lamp-state backgrounds and affected previous save/calendar/history/navigation interfaces only.",
+    "screenshots_reviewed": [
+      "native-review/native-navigation-0.jpg",
+      "native-review/native-navigation-1.jpg",
+      "native-review/native-saves-0.jpg",
+      "native-navigation/group-6/after-story.19035390-art.png",
+      "native-navigation/group-6/after-story.19035420-art.png",
+      "native-saves/saved-scenes/after-story.19035450.png",
+      "native-saves/saved-scenes/after-story.19035750.png"
+    ],
+    "findings": [
+      "All 23 anchors, Saturday calendar, 26 navigation checks and 16 saved scenes passed. Both new backgrounds retain existing street, building, car, pole, cable and lantern positions.",
+      "The original BG049 is unlit; BG049D visibly lights existing lantern panels during the daytime test; BG049E retains lit panels with restrained local illumination in the sunset scene. Both new backgrounds contain no people.",
+      "Existing unhelmeted Yoshino CGYS10/11/12/13/15 under original tone5 fit the sunset and lamp lighting; representative full-size native CGYS10 and CGYS13 combinations were viewed. Previously accepted source framing is retained. Original tone resets to0 before the terminal message.",
+      "The boss displays Chinese 老板 while preserving Japanese 親方; previous save continuation, calendar/history and inherited progress isolation remain correct.",
+      "Comparison entries read canonical PNGs directly; generator output paths are symlinks to those PNGs, without duplicate image storage."
+    ],
+    "new_art": [
+      {
+        "resource": "BG049D",
+        "path": "assets/art/after30/BG049D.png",
+        "sha256": "78f2b68c45adbb258ce82131bba01e85e34703d509df7ebb3484856be048aacb",
+        "people": []
+      },
+      {
+        "resource": "BG049E",
+        "path": "assets/art/after30/BG049E.png",
+        "sha256": "337e4e6db30b36a86f20ca28445870f3b696d3c9014ef806d3cf7be526a1b513",
+        "people": []
+      }
+    ],
+    "earlier_media_validation_reused": [
+      "assets/art/after21-verification.json",
+      "assets/art/after22-verification.json"
+    ]
+  },
+  "direction": {
+    "calendar": "B0522",
+    "calendar_label": "5月22日（周六）",
+    "calendar_illustration": "SCLBP05",
+    "continued_previous_boundaries": [
+      "after-story.19034920"
+    ],
+    "first_message": "after-story.19034940",
+    "terminal_message": "after-story.19035820",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 7,
+    "inherited_choice_combinations": 864,
+    "paths": 6048,
+    "new_choices": 0,
+    "all_previous_school_endings_kept_closed": true,
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after11-verification.json",
+    "art_lighting_validation_reused": [],
+    "school_choice_witnesses_replayed_this_chapter": 0,
+    "character_tones": [
+      5,
+      0
+    ],
+    "new_art_lighting": "Original unlit daylight street, lit daytime lamp test and lit sunset street; existing unhelmeted work-clothes Yoshino uses original tone5, then reset0. No figures in new backgrounds."
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "07882b6b79d61397302cc4dca73364507afd91a82a6ba46b1f5ebe446609c2a4",
+    "release_rebuilt": false
+  },
+  "reuse": "assets/art/after30-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 2,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}

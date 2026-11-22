@@ -1,0 +1,75 @@
+{
+  "scope": "After Story May22: original lit street lanterns in daylight and sunset, with no figures",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "newly_generated_images": 2,
+  "assets": [
+    {
+      "resource": "BG049D",
+      "output": "assets/art/after30/BG049D.png",
+      "reference": "reference/original/images/BG049D/BG049D.png",
+      "alpha": false,
+      "prompt": "Create production background BG049D for this CLANNAD remake. Image 1 is the EDIT TARGET: the existing canonical completed street in clear daylight. Image 2 is the original BG049D and is ONLY the reference for the switched-on street lanterns and the strength of their visible glow during the daylight electrical test. Keep the exact wide 16:9 camera, composition and painting from image 1: all houses, shopfronts, lettering, tiled roofs, parked blue hatchback/white mini truck/yellow car/right white van, motorcycle, plants, bollards, road markings, overhead cables and poles. Switch ON the EXISTING small square lanterns, including the partly top-cropped large near-left lantern and the existing paired lanterns receding down both sides. Their glass panels should have luminous warm-white centers, softly cream-yellow glowing edges and a restrained local physical halo. The lights must be visibly on even in daylight, as in image 2, while their frames and brackets remain precisely in place. Keep the current blue sky, clear dry midday exposure, sun direction, street surface and shadows from image 1. Do not turn this into night or sunset and do not relight the whole street green. Crisp detailed natural anime background painting. No people or figures; no new lamps, poles, cars, labels or signs; no fantasy sparkle, lens-flare circles, bokeh, UI, watermark or collage. Landscape 16:9 around 1920x1080, opaque full-frame PNG.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after21/BG049.png",
+          "role": "Exact existing canonical daytime composition and painting; edit target",
+          "sha256": "23fd1b36abb7c40e311fc6fabbf999021542ad3f5664b426d2cd08a859677049"
+        },
+        {
+          "path": "reference/original/images/BG049D/BG049D.png",
+          "role": "Original reference for which existing lanterns light up and the visible daytime test glow",
+          "sha256": "2ca2cba2beed02dd9020eef2ac9545f6e03f05fccab5161c5ce2f804ac5ace0f"
+        }
+      ],
+      "references": [
+        "assets/art/after21/BG049.png",
+        "reference/original/images/BG049D/BG049D.png"
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e44fed02-e2a6-4089-8cb0-ab4f91189a12.png",
+      "generation_reference": "assets/art/after21/BG049.png",
+      "size": [
+        1671,
+        941
+      ],
+      "sha256": "78f2b68c45adbb258ce82131bba01e85e34703d509df7ebb3484856be048aacb",
+      "actual_people": []
+    },
+    {
+      "resource": "BG049E",
+      "output": "assets/art/after30/BG049E.png",
+      "reference": "reference/original/images/BG049E/BG049E.png",
+      "alpha": false,
+      "prompt": "Create production background BG049E for this CLANNAD remake. Image 1 is the EDIT TARGET: the existing canonical sunset version of the completed street. Image 2 is the original BG049E and is ONLY the reference for the existing switched-on street lanterns and their warm glow at sunset. Preserve the exact wide 16:9 composition, all geometry, camera and painting from image 1: houses, shopfronts, existing lettering, roof tiles, parked blue hatchback/white mini truck/yellow car/right white van, motorcycle, plants, bollards, lane markings, the dense overhead cables and poles. Preserve its existing low sun at the far-right street vanishing point, orange-pink sky, long diagonal shadows and warm reflections on the dry road. Switch ON the EXISTING small square lanterns along the street, including the partly top-cropped large near-left lantern and the existing paired lanterns receding down both sides. Keep all lantern frames/brackets exactly in place, add luminous warm-white glass panels, cream-yellow edges and soft LOCAL light halos as shown in image 2. Their glow remains distinct from the sunset. Do not add new lamps or alter existing architecture, street objects or weather. Detailed natural anime background painting; coherent physical sunset and lamp illumination, restrained glow, no global haze wash. No people or characters, no fantasy sparkle or lens-flare circles, no added text, UI, watermark or collage. Landscape 16:9 around 1920x1080, opaque full-frame PNG.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after22/BG049Y.png",
+          "role": "Exact existing canonical sunset composition and lighting; edit target",
+          "sha256": "11eacbb347bd182840515d483b01612c41840d2dd55a7ad218ab6ee0e6a83c11"
+        },
+        {
+          "path": "reference/original/images/BG049E/BG049E.png",
+          "role": "Original reference for which existing lanterns light up and their sunset glow",
+          "sha256": "ec54dac9377da66572f9d9a40f82b37781c26b0af386ac4045f2037f14a52462"
+        }
+      ],
+      "references": [
+        "assets/art/after22/BG049Y.png",
+        "reference/original/images/BG049E/BG049E.png"
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d4b38c85-cf7d-41f1-a0e6-af32179b0215.png",
+      "generation_reference": "assets/art/after22/BG049Y.png",
+      "size": [
+        1671,
+        941
+      ],
+      "sha256": "337e4e6db30b36a86f20ca28445870f3b696d3c9014ef806d3cf7be526a1b513",
+      "actual_people": []
+    }
+  ],
+  "verification": "assets/art/after30-verification.json"
+}

@@ -1,0 +1,69 @@
+{
+  "scope": "After Story May22: daytime and sunset lit-lantern variants; all sprites and remaining art reused",
+  "resources": 10,
+  "new": 2,
+  "reused": 8,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "BG048",
+      "output": "assets/art/after14/BG048.png",
+      "sha256": "1408cced7fb08548b0f9b725b57dfd02e4dbc3d70101264e4e457eeeb863fb63",
+      "new": false
+    },
+    {
+      "resource": "BG049",
+      "output": "assets/art/after21/BG049.png",
+      "sha256": "23fd1b36abb7c40e311fc6fabbf999021542ad3f5664b426d2cd08a859677049",
+      "new": false
+    },
+    {
+      "resource": "BG049D",
+      "output": "assets/art/after30/BG049D.png",
+      "sha256": "78f2b68c45adbb258ce82131bba01e85e34703d509df7ebb3484856be048aacb",
+      "new": true
+    },
+    {
+      "resource": "BG049E",
+      "output": "assets/art/after30/BG049E.png",
+      "sha256": "337e4e6db30b36a86f20ca28445870f3b696d3c9014ef806d3cf7be526a1b513",
+      "new": true
+    },
+    {
+      "resource": "CGYS10",
+      "output": "assets/art/april19-21/CGYS10.png",
+      "sha256": "69ebfbd9e338a4d34f77937b35fef7ae6d0758824cfee53909591750cc850b64",
+      "new": false
+    },
+    {
+      "resource": "CGYS11",
+      "output": "assets/art/april19-21/CGYS11.png",
+      "sha256": "41797b7290515881146742748e660e0397b3bc8a675186ccd39a5104a26b282d",
+      "new": false
+    },
+    {
+      "resource": "CGYS12",
+      "output": "assets/art/april19-21/CGYS12.png",
+      "sha256": "c56b1db36e7073b931860446313db08ca0e097a8d7416ff0240b53f83c71decc",
+      "new": false
+    },
+    {
+      "resource": "CGYS13",
+      "output": "assets/art/april29/CGYS13.png",
+      "sha256": "be739027a7357527144f0ca446f20556a0a6a81647ae0d4e32522751d53e3271",
+      "new": false
+    },
+    {
+      "resource": "CGYS15",
+      "output": "assets/art/april19-21/CGYS15.png",
+      "sha256": "af327ad7124f323991b6956c952f44a173d51bd23d2346b88cdefeb850158efe",
+      "new": false
+    },
+    {
+      "resource": "SCLBP05",
+      "output": "assets/art/after06/SCLBP05.png",
+      "sha256": "925c15a021c33c4045906600fb2196ba4c8cc0c861b5408af4f59d00143dd714",
+      "new": false
+    }
+  ]
+}

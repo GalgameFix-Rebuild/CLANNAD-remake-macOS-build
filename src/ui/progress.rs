@@ -796,4 +796,17 @@ mod tests {
         assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
 
+    #[test]
+    fn after30_saturday_boss_name_lamp_states_sunset_and_history_saves_restore() {
+        let path=std::env::temp_dir().join(format!("clannad-after30-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();
+        ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));ui.perform(Action::Calendar("B0522".into()));ui.director.tick(1370);
+        let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);
+        ui.settings.text_mode=crate::fonts::TextMode::Chinese;ui.perform(Action::Jump("after-story.19034950".into()));ui.save(1);ui.load(1);ui.director.tick(500);assert_eq!(ui.engine.node().speaker,"老板");assert_eq!(ui.engine.node().speaker_japanese(),"親方");assert!(ui.frame().text.iter().any(|t|t.id=="speaker"&&t.value=="老板"));
+        for (id,bg,tone) in [("after-story.19035380","BG049",0),("after-story.19035390","BG049D",0),("after-story.19035450","BG049E",5),("after-story.19035750","BG049E",5)] {
+            ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert_eq!(ui.director.state.resource,bg);assert_eq!(ui.director.state.flags.get("@キャラ色").copied().unwrap_or(0),tone);
+        }
+        ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("5月22日")&&t.value.contains("星期六")));
+        assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
+
 }
