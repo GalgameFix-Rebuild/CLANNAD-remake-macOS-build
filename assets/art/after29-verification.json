@@ -1,0 +1,140 @@
+{
+  "status": "completed",
+  "chapter_key": "after-29",
+  "title": "After Story · 5月21日",
+  "score_fingerprint": "cb163ca47302d64f",
+  "user_art_acceptance": "not applicable; all art reused",
+  "review_scope": "Only new May21 content and affected previous save, calendar, history and navigation interfaces; earlier media and School witnesses reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "f212dee0bdc86850b6d49273a0cff689660e6623",
+    "previous_fingerprint": "d6e83d791d6cb820",
+    "previous_events": 174176,
+    "previous_messages": 87404,
+    "previous_score": "assets/direction/opening-after28-complete-v5.json",
+    "previous_story": "assets/story/opening-after28-complete-v5.json",
+    "chapter_key": "after-29",
+    "title": "After Story · 5月21日",
+    "source_ranges": {
+      "seen6800.ss": [
+        9278,
+        9419
+      ]
+    },
+    "previous_art_count": 1263,
+    "previous_art_canonical_sha256": "828a39f338a65d4a67bac6acfd39e25024bf21968a1a847973312fa34cb1dba6",
+    "previous_scene_anchors": 2630,
+    "previous_scene_anchors_canonical_sha256": "2375b92b94b0de2bc333e5dc7309b957817855f140820cf77606c57d9f114896",
+    "scope_notes": [
+      "Complete original Friday waterproof-box repair assistance and return-trip conversation about gaining skill, stopping before May22. No new choices.",
+      "All eight art resources use existing canonical files; Friday SCLBP04 reused.",
+      "Truck conversation remains original black narration, with authored nonlooping ENGINE and 100ms fade/stop.",
+      "Seven genuine profiles and all 864 inherited choice combinations; previous School/media verification reused."
+    ]
+  },
+  "totals": {
+    "messages": 87446,
+    "events": 174276,
+    "original_voices": 37294,
+    "art": 1263,
+    "checkpoints": 4535,
+    "timeline_anchors": 2645,
+    "timeline_kinds": {
+      "scene": 3855,
+      "choice": 290
+    },
+    "timeline_links": 5060
+  },
+  "incremental": {
+    "messages": 42,
+    "events": 100,
+    "new_voices": 14,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 0,
+    "reused_art": 8,
+    "new_timeline_anchors": 15,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after29/python-tests.log",
+      "artifacts/after29/rust-tests.log"
+    ],
+    "audio": "artifacts/after29/new-audio-verification.json",
+    "comparison": "artifacts/after29/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 16,
+      "record": "artifacts/after29/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 13,
+      "record": "artifacts/after29/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 29,
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "New May21 story, six existing work expressions, and affected previous hidden-date save/calendar/history/navigation interfaces only.",
+    "screenshots_reviewed": [
+      "native-review/native-navigation-0.jpg",
+      "native-review/native-saves-0.jpg"
+    ],
+    "findings": [
+      "All 15 scene anchors and Friday calendar display the new day; 16 navigation and 13 saved-state checks passed.",
+      "Existing CGYS10H/11H/12H/15H/16H/17H preserve their original expression and work-clothes differences against BG049 under neutral tone0. Existing helmet framing is retained from earlier validated assets.",
+      "The return ride stays authored black narration. Nonlooping ENGINE and the original 100ms stop preserve their clocks through save/load.",
+      "The previous live sky save remains date-hidden, while the previous finished save resumes at 19034510 with Friday date visibility restored by the original new-day commands.",
+      "All inherited flags and normal-progress isolation remain intact.",
+      "CGYS15H/CGYS17H/SCLBP04 comparison entries load existing canonical sources directly; no PNG copies."
+    ],
+    "earlier_media_validation_reused": [
+      "assets/art/after21-verification.json"
+    ]
+  },
+  "direction": {
+    "calendar": "B0521",
+    "calendar_label": "5月21日（周五）",
+    "calendar_illustration": "SCLBP04",
+    "continued_previous_boundaries": [
+      "after-story.19034490"
+    ],
+    "first_message": "after-story.19034510",
+    "terminal_message": "after-story.19034920",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 7,
+    "inherited_choice_combinations": 864,
+    "paths": 6048,
+    "new_choices": 0,
+    "all_previous_school_endings_kept_closed": true,
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after11-verification.json",
+    "art_lighting_validation_reused": [
+      "assets/art/after21-verification.json"
+    ],
+    "school_choice_witnesses_replayed_this_chapter": 0
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "9f364efb286c57fae50ccd3598ffc9ce5b0deab84c8b843802e88b72531a44ae",
+    "release_rebuilt": false
+  },
+  "reuse": "assets/art/after29-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 0,
+    "page_png_copies": 0,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}

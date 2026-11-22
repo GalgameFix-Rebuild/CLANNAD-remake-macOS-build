@@ -1867789,11 +1867789,895 @@
       "background": "BG080",
       "portraits": [],
       "music_resource": "BGM25B",
+      "alternatives": [
+        "after-story.19034510"
+      ],
+      "next": "after-story.19034510"
+    },
+    {
+      "id": "after-story.19034510",
+      "text": "「那就开工吧。刚才和你说明的顺序，没忘吧。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680025380",
+      "source": {
+        "scene": "seen6800",
+        "line": 9302,
+        "text_id": 19034510
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS10H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034520"
+      ],
+      "next": "after-story.19034520"
+    },
+    {
+      "id": "after-story.19034520",
+      "text": "我在脑中过了一遍作业的流程。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9303,
+        "text_id": 19034520
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS10H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034530"
+      ],
+      "next": "after-story.19034530"
+    },
+    {
+      "id": "after-story.19034530",
+      "text": "「没问题。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9304,
+        "text_id": 19034530
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS10H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034540"
+      ],
+      "next": "after-story.19034540"
+    },
+    {
+      "id": "after-story.19034540",
+      "text": "「很好。然后，今天接下来帮我打打下手。要修理防水箱。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680025400",
+      "source": {
+        "scene": "seen6800",
+        "line": 9309,
+        "text_id": 19034540
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS11H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034550"
+      ],
+      "next": "after-story.19034550"
+    },
+    {
+      "id": "after-story.19034550",
+      "text": "「好的，明白了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9310,
+        "text_id": 19034550
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS11H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034560"
+      ],
+      "next": "after-story.19034560"
+    },
+    {
+      "id": "after-story.19034560",
+      "text": "「帮我拿下斜口钳。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680025420",
+      "source": {
+        "scene": "seen6800",
+        "line": 9320,
+        "text_id": 19034560
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS10H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034570"
+      ],
+      "next": "after-story.19034570"
+    },
+    {
+      "id": "after-story.19034570",
+      "text": "「好。……咦，芳野哥没有吗？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9321,
+        "text_id": 19034570
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS10H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034580"
+      ],
+      "next": "after-story.19034580"
+    },
+    {
+      "id": "after-story.19034580",
+      "text": "「腾不出手拿。递到我左手上。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680025440",
+      "source": {
+        "scene": "seen6800",
+        "line": 9326,
+        "text_id": 19034580
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS16H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034590"
+      ],
+      "next": "after-story.19034590"
+    },
+    {
+      "id": "after-story.19034590",
+      "text": "「好。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9327,
+        "text_id": 19034590
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS16H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034600"
+      ],
+      "next": "after-story.19034600"
+    },
+    {
+      "id": "after-story.19034600",
+      "text": "「还有，三芯的VVF电缆２１０毫米，剥好两端的外皮给我。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680025460",
+      "source": {
+        "scene": "seen6800",
+        "line": 9334,
+        "text_id": 19034600
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS17H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034610"
+      ],
+      "next": "after-story.19034610"
+    },
+    {
+      "id": "after-story.19034610",
+      "text": "「要多少厘米。压接的话我切２厘米。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9335,
+        "text_id": 19034610
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS17H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034620"
+      ],
+      "next": "after-story.19034620"
+    },
+    {
+      "id": "after-story.19034620",
+      "text": "「如果留出４厘米的话，怎么用都可以。记牢了。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680025480",
+      "source": {
+        "scene": "seen6800",
+        "line": 9340,
+        "text_id": 19034620
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS11H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034630"
+      ],
+      "next": "after-story.19034630"
+    },
+    {
+      "id": "after-story.19034630",
+      "text": "「给我拿２５…不对３８的套管。长度要…」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680025500",
+      "source": {
+        "scene": "seen6800",
+        "line": 9348,
+        "text_id": 19034630
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS15H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034640"
+      ],
+      "next": "after-story.19034640"
+    },
+    {
+      "id": "after-story.19034640",
+      "text": "芳野哥测量着导线的长度。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9349,
+        "text_id": 19034640
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS15H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034650"
+      ],
+      "next": "after-story.19034650"
+    },
+    {
+      "id": "after-story.19034650",
+      "text": "「是保护管吧。是标准的吗，还是阻燃的？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9353,
+        "text_id": 19034650
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034660"
+      ],
+      "next": "after-story.19034660"
+    },
+    {
+      "id": "after-story.19034660",
+      "text": "套管就是汇集电线的保护管。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9354,
+        "text_id": 19034660
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034670"
+      ],
+      "next": "after-story.19034670"
+    },
+    {
+      "id": "after-story.19034670",
+      "text": "材质种类繁多，也有阻燃的。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9355,
+        "text_id": 19034670
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034680"
+      ],
+      "next": "after-story.19034680"
+    },
+    {
+      "id": "after-story.19034680",
+      "text": "「还是给我阻燃的吧。烧起来了可是大事故。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680025520",
+      "source": {
+        "scene": "seen6800",
+        "line": 9360,
+        "text_id": 19034680
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS11H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034690"
+      ],
+      "next": "after-story.19034690"
+    },
+    {
+      "id": "after-story.19034690",
+      "text": "「１２厘米左右够吗？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9361,
+        "text_id": 19034690
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS11H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034700"
+      ],
+      "next": "after-story.19034700"
+    },
+    {
+      "id": "after-story.19034700",
+      "text": "「嗯，差不多就这么长。亏你知道呢。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680025540",
+      "source": {
+        "scene": "seen6800",
+        "line": 9366,
+        "text_id": 19034700
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS12H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034710"
+      ],
+      "next": "after-story.19034710"
+    },
+    {
+      "id": "after-story.19034710",
+      "text": "「隐约感觉的。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9367,
+        "text_id": 19034710
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS12H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034720"
+      ],
+      "next": "after-story.19034720"
+    },
+    {
+      "id": "after-story.19034720",
+      "text": "「黑的衬套，先切一下。切口要配合线框，长度随便你。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680025560",
+      "source": {
+        "scene": "seen6800",
+        "line": 9374,
+        "text_id": 19034720
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS17H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034730"
+      ],
+      "next": "after-story.19034730"
+    },
+    {
+      "id": "after-story.19034730",
+      "text": "「明白。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9375,
+        "text_id": 19034730
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS17H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034740"
+      ],
+      "next": "after-story.19034740"
+    },
+    {
+      "id": "after-story.19034740",
+      "text": "我量了量配电箱入口的切口尺寸。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9379,
+        "text_id": 19034740
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034750"
+      ],
+      "next": "after-story.19034750"
+    },
+    {
+      "id": "after-story.19034750",
+      "text": "切完的金属板就这么一直放着会被腐蚀，导致穿过的电线也损坏。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9380,
+        "text_id": 19034750
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034760"
+      ],
+      "next": "after-story.19034760"
+    },
+    {
+      "id": "after-story.19034760",
+      "text": "为了保护电线需要的就是塑料的衬套来做保护。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9381,
+        "text_id": 19034760
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034770"
+      ],
+      "next": "after-story.19034770"
+    },
+    {
+      "id": "after-story.19034770",
+      "text": "我把刀顶上衬套。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9382,
+        "text_id": 19034770
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034780"
+      ],
+      "next": "after-story.19034780"
+    },
+    {
+      "id": "after-story.19034780",
+      "text": "刀上有厘米为单位的刻印。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9383,
+        "text_id": 19034780
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034790"
+      ],
+      "next": "after-story.19034790"
+    },
+    {
+      "id": "after-story.19034790",
+      "text": "这也是节约时间的智慧，老用卷尺来量太没效率了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9384,
+        "text_id": 19034790
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034800"
+      ],
+      "next": "after-story.19034800"
+    },
+    {
+      "id": "after-story.19034800",
+      "text": "差不多以厘米单位切下来，装上衬套。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9385,
+        "text_id": 19034800
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034810"
+      ],
+      "next": "after-story.19034810"
+    },
+    {
+      "id": "after-story.19034810",
+      "text": "因为也做了好多次了，没出什么岔子就装上了切口。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9386,
+        "text_id": 19034810
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034820"
+      ],
+      "next": "after-story.19034820"
+    },
+    {
+      "id": "after-story.19034820",
+      "text": "「搞定了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9387,
+        "text_id": 19034820
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034830"
+      ],
+      "next": "after-story.19034830"
+    },
+    {
+      "id": "after-story.19034830",
+      "text": "「哦。那你收拾下。我也好了。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680025580",
+      "source": {
+        "scene": "seen6800",
+        "line": 9392,
+        "text_id": 19034830
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS12H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034840"
+      ],
+      "next": "after-story.19034840"
+    },
+    {
+      "id": "after-story.19034840",
+      "text": "「好的，明白了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9393,
+        "text_id": 19034840
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS12H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034850"
+      ],
+      "next": "after-story.19034850"
+    },
+    {
+      "id": "after-story.19034850",
+      "text": "在回去的车上。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9401,
+        "text_id": 19034850
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034860"
+      ],
+      "next": "after-story.19034860"
+    },
+    {
+      "id": "after-story.19034860",
+      "text": "「今天表现得娴熟呢。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680025600",
+      "source": {
+        "scene": "seen6800",
+        "line": 9403,
+        "text_id": 19034860
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034870"
+      ],
+      "next": "after-story.19034870"
+    },
+    {
+      "id": "after-story.19034870",
+      "text": "「是吗。谢谢您。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9404,
+        "text_id": 19034870
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034880"
+      ],
+      "next": "after-story.19034880"
+    },
+    {
+      "id": "after-story.19034880",
+      "text": "「不过，记不住我是会骂你的。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680025620",
+      "source": {
+        "scene": "seen6800",
+        "line": 9406,
+        "text_id": 19034880
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034890"
+      ],
+      "next": "after-story.19034890"
+    },
+    {
+      "id": "after-story.19034890",
+      "text": "我只能苦笑。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9407,
+        "text_id": 19034890
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034900"
+      ],
+      "next": "after-story.19034900"
+    },
+    {
+      "id": "after-story.19034900",
+      "text": "「好啊，你尽管骂吧。我还完全不行呢。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9408,
+        "text_id": 19034900
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034910"
+      ],
+      "next": "after-story.19034910"
+    },
+    {
+      "id": "after-story.19034910",
+      "text": "「你说的啊。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680025640",
+      "source": {
+        "scene": "seen6800",
+        "line": 9410,
+        "text_id": 19034910
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19034920"
+      ],
+      "next": "after-story.19034920"
+    },
+    {
+      "id": "after-story.19034920",
+      "text": "芳野哥看了我一会，笑了。是男子气十足的笑。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9411,
+        "text_id": 19034920
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM14",
       "alternatives": [],
       "next": null
     }
   ],
-  "scope": "Complete school routes; After Story through complete original Thursday May20 new tool belt, independent maintenance work and belonging among colleagues, stopping before May21. All art reused; original first truck ENGINE and stop, silent later truck narration and blue sky with the date hidden retained.",
+  "scope": "Complete school routes; After Story through complete original Friday May21 assisting with waterproof-box repairs and the return-trip conversation about gaining skill, stopping before May22. All art reused; original daytime work stage and black truck narration, nonlooping ENGINE and 100ms stop retained.",
   "credit_source": "reference/original/scripts/source/seen9076.ss:18",
   "source_tables": [
     {

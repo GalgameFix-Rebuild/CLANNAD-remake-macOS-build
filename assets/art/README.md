@@ -191,3 +191,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 5月19日：街道 `BG049`、芳野戴帽立绘 `CGYS10H` 和周三历图 `SCLBP02` 共3项，全部直接读取已有正式源文件；没有新增PNG和审阅页图片副本。见 [after27-reuse.json](after27-reuse.json) 与 [after27-verification.json](after27-verification.json)。
 
 - After Story 5月20日：11项美术全部直接读取已有正式源文件，周四历图复用 `SCLBP03`，章末蓝天复用 `BG080`；没有新增PNG和审阅页图片副本。见 [after28-reuse.json](after28-reuse.json) 与 [after28-verification.json](after28-verification.json)。
+
+- After Story 5月21日：街道、芳野六张戴帽工作差分与周五历图 `SCLBP04` 共8项，全部直接读取已有正式源文件；没有新增PNG和审阅页图片副本。见 [after29-reuse.json](after29-reuse.json) 与 [after29-verification.json](after29-verification.json)。

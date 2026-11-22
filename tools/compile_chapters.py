@@ -607,7 +607,7 @@ class Compiler:
 
 
 def main():
-    from after28 import build_chapter
+    from after29 import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}
