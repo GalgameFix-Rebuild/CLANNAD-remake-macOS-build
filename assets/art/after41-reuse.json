@@ -1,0 +1,40 @@
+{
+  "scope": "Autumn and winter: three raw new backgrounds and two unchanged backgrounds reused directly.",
+  "resources": 5,
+  "new": 3,
+  "reused": 2,
+  "new_physical_pngs": 3,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "BG044",
+      "output": "assets/art/after13/BG044.png",
+      "sha256": "f240d8c2115b94c7be9f666fdea3317717eb7923baa96f095ea4b7f2d69f91f5",
+      "new": false
+    },
+    {
+      "resource": "BG144",
+      "output": "assets/art/after36/BG144.png",
+      "sha256": "fb1d1cd617bc8dbb0d9f20bbcd0cf3362a22d9b039a0fa23189ea049d6fa3052",
+      "new": false
+    },
+    {
+      "resource": "BG235",
+      "output": "assets/art/after41/BG235.png",
+      "sha256": "9e974faf86e78a320aa17c231b4de2d3b6c607221b7943368bfb7fcb6a1421c2",
+      "new": true
+    },
+    {
+      "resource": "BG244",
+      "output": "assets/art/after41/BG244.png",
+      "sha256": "8b095f4bec465bfdc524215637edf4c0288199c3e2922bcc4445d61eb5dbbfc4",
+      "new": true
+    },
+    {
+      "resource": "BG244AT",
+      "output": "assets/art/after41/BG244AT.png",
+      "sha256": "df95e53cac50d1d96465c458dfd56fa44267351aa885d2eedfb4475089d7f94f",
+      "new": true
+    }
+  ]
+}

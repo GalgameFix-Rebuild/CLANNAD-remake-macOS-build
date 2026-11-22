@@ -1,0 +1,186 @@
+{
+  "status": "completed",
+  "chapter_key": "after-41",
+  "title": "After Story · 秋冬的日常",
+  "score_fingerprint": "9b79eda53994511b",
+  "user_art_acceptance": "pending",
+  "review_scope": "New second-term/autumn/winter montage, Christmas birthday, watches and second dango toy, plus directly affected prior save/history/navigation interfaces. Historical media evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "11745d02d3c150ce3deb1d0a9d7082085b0edff3",
+    "previous_fingerprint": "db30a774978b7173",
+    "previous_events": 182881,
+    "previous_messages": 91990,
+    "previous_score": "assets/direction/opening-after40-complete-v5.json",
+    "previous_story": "assets/story/opening-after40-complete-v5.json",
+    "chapter_key": "after-41",
+    "title": "After Story · 秋冬的日常",
+    "source_ranges": {
+      "seen6800.ss": [
+        16053,
+        16126
+      ]
+    },
+    "previous_art_count": 1343,
+    "previous_art_canonical_sha256": "165358cbd73a01cd736822dcd815ac9946992b62a9d1ba5ac87a22640506bdbc",
+    "previous_scene_anchors": 3067,
+    "previous_scene_anchors_canonical_sha256": "0c53804a5079ab202e3bed369665c2b79075a98819c253175f524ff3ceac1316",
+    "scope_notes": [
+      "Original undated autumn/winter transition, Christmas and birthday watches, second dango toy and full room closing. Stop before19061270 New Year.",
+      "Reuse the nine actual father-menu prefix choice sequences from after40, which adds no choices; no duplicate witness file or synthetic state overrides.",
+      "Previous live and finished summer-close saves resume at19061020, with the existing father-related bad ending still closed.",
+      "Three new raw background PNGs and two unchanged backgrounds reused directly; no PNG copies or new portraits.",
+      "Only two new original voice clips checked; existing music and historical media evidence reused.",
+      "Incremental new content/media and directly affected save/history/navigation interfaces only."
+    ]
+  },
+  "totals": {
+    "messages": 92015,
+    "events": 182929,
+    "original_voices": 39307,
+    "logical_art_resources": 1346,
+    "canonical_art_pngs": 1340,
+    "checkpoints": 5051,
+    "timeline_anchors": 3075,
+    "timeline_kinds": {
+      "scene": 4323,
+      "choice": 303
+    },
+    "timeline_links": 5576
+  },
+  "incremental": {
+    "messages": 25,
+    "events": 48,
+    "original_voices_used": 2,
+    "new_voice_files": 2,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 3,
+    "new_portraits": 0,
+    "new_backgrounds": 3,
+    "new_logical_resources": 3,
+    "reused_art": 2,
+    "new_timeline_anchors": 8,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after41/python-tests.log",
+      "artifacts/after41/rust-tests.log",
+      "artifacts/after41/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after41/new-audio-verification.json",
+    "comparison": "artifacts/after41/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 11,
+      "record": "artifacts/after41/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 7,
+      "record": "artifacts/after41/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 18,
+  "native_temporary_storage": "Native runtime and short Chrome socket temporary directories isolated within this chapter workspace and cleaned after verification.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "Only the new autumn/winter montage and directly affected prior-save/navigation/history interfaces.",
+    "raw_backgrounds": [
+      "BG235",
+      "BG244",
+      "BG244AT"
+    ],
+    "contact_sheets": [
+      "artifacts/after41/native-review/native-navigation-0.jpg",
+      "artifacts/after41/native-review/native-saves-0.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after41/native-saves/saved-scenes/after41-art-BG235.png",
+      "artifacts/after41/native-saves/saved-scenes/after41-art-BG244.png",
+      "artifacts/after41/native-saves/saved-scenes/after41-art-BG244AT.png"
+    ],
+    "checks": [
+      "All11 navigation and7 saved-scene/resumption screenshots viewed through two contact sheets; all three new backgrounds viewed full-size in native game.",
+      "Winter street preserves adopted geometry, grey overcast light, winter vegetation and bare right branches; no invented snow or decorations.",
+      "Winter room preserves source heater, burgundy plaid kotatsu, tied curtain, original furniture and single green plush.",
+      "Second-dango variant adds the smaller orange plush stacked on the green one, with consistent layout/light; no duplicate toy or extra character.",
+      "Source background order summer room, autumn room, winter room, winter street and second-plush room retained, without added portraits or calendar dates.",
+      "Previous summer-close live and finished saves retain/continue correctly, old father bad ending remains closed, and save/load/rollback/history remain isolated from player progress.",
+      "All images remain raw generated PNGs at canonical paths; review page directly references originals/current source files."
+    ],
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19061010"
+    ],
+    "first_message": "after-story.19061020",
+    "terminal_messages": [
+      "after-story.19061260"
+    ],
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19061270",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 9,
+    "authored_prefix_witnesses": "assets/direction/after40-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 9,
+    "deduplicated_entry_states": 9,
+    "predicate_only_fixtures": 0,
+    "new_choice_paths": 9,
+    "branch_message_counts": [
+      25
+    ],
+    "all_new_node_snapshots_restored": 25,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [],
+    "prior_routes_and_menus_unchanged": true,
+    "original_visual_props": [
+      "winter space heater",
+      "burgundy plaid kotatsu quilt",
+      "golden-orange second dango stacked on pale-green first plush"
+    ]
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after41/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "13812d930731a08aba7d7d75d8078699c42b6e3961911425ac9964d3afbfd3b6",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "11745d02d3c150ce3deb1d0a9d7082085b0edff3",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after41/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after41.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after41-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 3,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

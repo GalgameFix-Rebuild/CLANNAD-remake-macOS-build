@@ -928,4 +928,11 @@ mod tests {
         for id in ["after-story.19057530","after-story.19057650","after-story.19059000","after-story.19059500","after-story.19059800","after-story.19060860","after-story.19060920","after-story.19061010"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert!(ui.director.state.return_stack.is_empty());}
         ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("秋生的考验")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
+
+    #[test]
+    fn after41_winter_room_dango_save_history_and_inspection_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after41-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["after-story.19061020","after-story.19061060","after-story.19061140","after-story.19061190","after-story.19061220","after-story.19061260"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert!(ui.director.state.portraits.is_empty());}
+        ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("秋冬的日常")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
 }

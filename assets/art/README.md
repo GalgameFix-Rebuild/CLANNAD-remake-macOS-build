@@ -215,3 +215,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 风波与求婚：新增夏季商店街 `BG135`、拘置所外景 `BG155` 与会面室隔板近景 `BG056` 三张原始PNG，保留原地点布局、夏季绿叶和实际照明。隔板为原作空景，不添加人物；其余13项背景／渚差分直接复用，安慰和求婚不添加额外CG。审阅页直接引用正式源文件，生成位置为符号链接。见 [provenance.json](after39/provenance.json)、[after39-reuse.json](after39-reuse.json) 与 [after39-verification.json](after39-verification.json)。
 
 - After Story 秋生的考验：新增早苗八张夏装差分（五张格纹围裙、三张无围裙），以及夏季面包店外晴天／夕阳、公园晴天／雨天、熄灯电风扇房间和夏末晚霞六张背景，共14张原始PNG；其余13项直接复用。保留围裙小鸡、格纹、白色折线带及含泪／开闭眼／不同口型，通用图按原夕阳与阴雨色调显示。游戏和审阅页直接引用正式源文件，生成位置为符号链接。见 [provenance.json](after40/provenance.json)、[after40-reuse.json](after40-reuse.json) 与 [after40-verification.json](after40-verification.json)。
+
+- After Story 秋冬的日常：新增冬季阴天商店街 `BG235`、带暖炉和格纹被炉的房间 `BG244`、叠放第二只橙色团子的 `BG244AT` 三张原始PNG；其余两项背景直接复用。保持同地点布局与冬季日照，不新增人物立绘或生日CG；游戏和审阅页直接引用正式源文件，生成位置为符号链接。见 [provenance.json](after41/provenance.json)、[after41-reuse.json](after41-reuse.json) 与 [after41-verification.json](after41-verification.json)。

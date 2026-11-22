@@ -41980,6 +41980,18 @@ window.ART_REVIEW_DATA = {
         "CGSN20A",
         "CGSN21AE"
       ]
+    },
+    {
+      "id": "chapter-after-41",
+      "date": "after-41",
+      "name": "After Story · 秋冬的日常",
+      "resources": [
+        "BG044",
+        "BG144",
+        "BG235",
+        "BG244",
+        "BG244AT"
+      ]
     }
   ],
   "chapterAssets": {
@@ -108018,7 +108030,151 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG235": {
+      "id": "BG235",
+      "resource": "BG235",
+      "label": "商店街 · 冬季阴天",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG235": {
+              "src": "../reference/original/images/BG235/BG235.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "3e561bac117c916e6a4fbc49f5fb7c31c2fe9e601e0b1991b402b83efeb2062a",
+              "source": "reference/original/images/BG235/BG235.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG235": {
+              "src": "../assets/art/after41/BG235.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "9e974faf86e78a320aa17c231b4de2d3b6c607221b7943368bfb7fcb6a1421c2",
+              "source": "assets/art/after41/BG235.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG244": {
+      "id": "BG244",
+      "resource": "BG244",
+      "label": "冬季房间 · 暖炉与被炉",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG244": {
+              "src": "../reference/original/images/BG244/BG244.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "451a66467c9054dfaa2d92617ec9746cbf80cfccdfc3942912e52a87cd74b57c",
+              "source": "reference/original/images/BG244/BG244.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG244": {
+              "src": "../assets/art/after41/BG244.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "8b095f4bec465bfdc524215637edf4c0288199c3e2922bcc4445d61eb5dbbfc4",
+              "source": "assets/art/after41/BG244.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG244AT": {
+      "id": "BG244AT",
+      "resource": "BG244AT",
+      "label": "冬季房间 · 第二只团子",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG244AT": {
+              "src": "../reference/original/images/BG244AT/BG244AT.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "4052189e19db136a40ac0065ad997f420ff54f613689f72f09fd2fdf960c749c",
+              "source": "reference/original/images/BG244AT/BG244AT.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG244AT": {
+              "src": "../assets/art/after41/BG244AT.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "df95e53cac50d1d96465c458dfd56fa44267351aa885d2eedfb4475089d7f94f",
+              "source": "assets/art/after41/BG244AT.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-40"
+  "defaultChapter": "chapter-after-41"
 };

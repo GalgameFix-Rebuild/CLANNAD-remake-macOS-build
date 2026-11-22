@@ -46596,5 +46596,131 @@
     ],
     "screen_top": 26.25,
     "screen_bottom": 720.0
+  },
+  {
+    "resource": "BG235",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after41/BG235.png",
+    "reference": "reference/original/images/BG235/BG235.png",
+    "prompt": "Use case: lighting-weather. One opaque16:9 WINTER shopping street BG235. IMAGE1 is the adopted same-location EDIT TARGET; IMAGE2 is ONLY the original winter season/weather/light reference. Keep IMAGE1's exact wide street architecture and camera: golden entrance arch with central analog clock and four blank turquoise sign panels, shop corner with red awnings, red and white vending machines, station/low building left, paved foreground and yellow tactile strips, narrow road receding right, poles/wires/lamps, hedges, distant buildings and hills. Change only season/light to quiet cold WINTER OVERCAST: dense muted grey cloud cover, cool diffuse daylight with no direct sun or sharp cast sun-shadows, right foreground canopy replaced by matching bare deciduous branches like IMAGE2, left tall tree subdued dark evergreen, other plants winter-dull sparse muted green/brown, distant hills grey. No snow accumulation, rain streaks, Christmas decorations, warm sunset, invented text or changed clock/sign geometry. Empty street, no people, vehicles or new objects. Same detailed matte hand-painted anime background and16:9 composition; no UI, logos, borders, watermark or collage.",
+    "people": [],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-66dc2799-2145-4e01-887e-8f3858403c22.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/april27/BG035.png",
+        "role": "adopted same-location EDIT TARGET, preserve exact wide geometry and identity",
+        "sha256": "5d19c6a73053918f1122de36bd1fa463de0d89ae73ae438d2ea7e540121f2bdd"
+      },
+      {
+        "path": "reference/original/images/BG235/BG235.png",
+        "role": "original exact winter light/props/season reference",
+        "sha256": "3e561bac117c916e6a4fbc49f5fb7c31c2fe9e601e0b1991b402b83efeb2062a"
+      }
+    ],
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "9e974faf86e78a320aa17c231b4de2d3b6c607221b7943368bfb7fcb6a1421c2",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "BG244",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after41/BG244.png",
+    "reference": "reference/original/images/BG244/BG244.png",
+    "prompt": "Use case: precise-object-edit. One opaque16:9 winter apartment room background BG244. IMAGE1 is the adopted exact-room EDIT TARGET; IMAGE2 is the original winter furnishing/light reference. Preserve IMAGE1's exact wide room camera, tatami floor, pale plaster and dark wood beams, sliding frosted window at left with lavender curtain tied at right, phone table/basket/books, CRT television and SINGLE pale-green dango plush on top, tall chest/drawer layout, lamp/wicker ornament/plants on top, pink rolled bedding at floor right, and every unchanged object. Change ONLY these source winter details: turn the existing low wooden table into a KOTATSU with the same tabletop position and a thick deep burgundy-red/dark plaid quilt draped naturally around its sides and onto the floor as in IMAGE2; add the original black rectangular electric space heater at FAR LEFT in front of the window, partly cropped by the frame, horizontal silver protective grille and restrained red glowing heating element, round control below. No summer fan. Keep just ONE green dango plush here, no second toy yet. Clear cold-white winter daylight from upper LEFT through window with soft matching wall/furniture highlights; warm heater glow remains localized. Room is empty, no people, new furniture, altered framing, added text/UI, borders, watermark or collage. Same polished detailed matte hand-painted anime style and16:9 composition.",
+    "people": [],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-40b96ef7-abcc-4837-93e0-41dc6229523d.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after13/BG044.png",
+        "role": "adopted same-location EDIT TARGET, preserve exact wide geometry and identity",
+        "sha256": "f240d8c2115b94c7be9f666fdea3317717eb7923baa96f095ea4b7f2d69f91f5"
+      },
+      {
+        "path": "reference/original/images/BG244/BG244.png",
+        "role": "original exact winter light/props/season reference",
+        "sha256": "451a66467c9054dfaa2d92617ec9746cbf80cfccdfc3942912e52a87cd74b57c"
+      }
+    ],
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "8b095f4bec465bfdc524215637edf4c0288199c3e2922bcc4445d61eb5dbbfc4",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "BG244AT",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after41/BG244AT.png",
+    "reference": "reference/original/images/BG244AT/BG244AT.png",
+    "prompt": "Use case: precise-object-edit. One opaque16:9 winter apartment background BG244AT. IMAGE1 is the newly adopted exact winter-room EDIT TARGET; IMAGE2 is ONLY the original two-dango arrangement reference. Change exactly ONE thing: add the second golden-orange dango PLUSH cushion stacked directly ON TOP of the existing pale-green dango on the television, like IMAGE2. The new orange plush is slightly smaller than the green base, a soft broad rounded dumpling form with subtle stitched seam/cloth texture and just TWO short dark vertical oval sewn eyes, no mouth, arms or legs. It rests naturally on and lightly compresses the green plush, coherent small contact shadow; it is a stuffed toy, not food. Keep the existing green plush position/size/eyes unchanged. Preserve EVERY other pixel-level visual relationship from IMAGE1: exact wide camera/room layout, cold-white winter daylight, tied lavender curtain, tatami/wood beams, glowing black heater and grille at far left, burgundy plaid kotatsu quilt/table, television, phone table/basket/books, tall dresser/drawer arrangement, pink lamp, wicker ornament and small objects, rolled pink bedding. No additional changes, characters, extra toys, decoration, text/UI, logo, borders, watermark or collage. Same detailed matte anime16:9 background and framing.",
+    "people": [],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-53f2d258-e13b-4212-b2ea-9f19f47d94b9.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after41/BG244.png",
+        "role": "adopted exact winter-room EDIT TARGET, preserve all except second plush",
+        "sha256": "8b095f4bec465bfdc524215637edf4c0288199c3e2922bcc4445d61eb5dbbfc4"
+      },
+      {
+        "path": "reference/original/images/BG244AT/BG244AT.png",
+        "role": "original exact second plush color, scale and stacked arrangement",
+        "sha256": "4052189e19db136a40ac0065ad997f420ff54f613689f72f09fd2fdf960c749c"
+      }
+    ],
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "df95e53cac50d1d96465c458dfd56fa44267351aa885d2eedfb4475089d7f94f",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
   }
 ]

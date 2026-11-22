@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "f9f1e46e8d17d52197be79096feb5ced1b1b811a165a809a3a525e230c92b64d",
-    "score": "cfc85aa2a384395225537567a5501b72c489971101c6fa7756476ffd96c5a7ac",
-    "scenes": "5b79d1b14cd6e9f14918e726aa48636816aa18bfd8de050b60acfec4ecb6ee61"
+    "story": "ee18d9e948c26bc3eaca13b2b2f09528aa44e22b3138966ce4d31ecd5c4ce1f7",
+    "score": "3db2d8c2525c232bf8e774a7f193950bb87d1258973c937b188ba72f51a297a0",
+    "scenes": "e8590993bcb550c264f159785dfc020ef7a1cdc9621d6adac028818019a15617"
   },
   "nodes": [
     {
@@ -49047,6 +49047,102 @@
       ]
     },
     {
+      "id": "scene.after41.after-story.19061020",
+      "kind": "scene",
+      "title": "第二学期开始了，渚也开始去上学。",
+      "date": "after-41",
+      "section_id": "scene.after41.after-story.19061020",
+      "entry_message": "after-story.19061020",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after41.after-story.19061040",
+      "kind": "scene",
+      "title": "渚的校服换上了冬服，让我有了秋意渐凉的实感。",
+      "date": "after-41",
+      "section_id": "scene.after41.after-story.19061040",
+      "entry_message": "after-story.19061040",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after41.after-story.19061060",
+      "kind": "scene",
+      "title": "刚感觉到天气的寒冷，原来已到冬季了。",
+      "date": "after-41",
+      "section_id": "scene.after41.after-story.19061060",
+      "entry_message": "after-story.19061060",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after41.after-story.19061090",
+      "kind": "scene",
+      "title": "圣诞节和渚的生日。",
+      "date": "after-41",
+      "section_id": "scene.after41.after-story.19061090",
+      "entry_message": "after-story.19061090",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after41.after-story.19061140",
+      "kind": "scene",
+      "title": "然后，我们经过某条人烟稀少的小路的一家玩具店前。",
+      "date": "after-41",
+      "section_id": "scene.after41.after-story.19061140",
+      "entry_message": "after-story.19061140",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after41.after-story.19061190",
+      "kind": "scene",
+      "title": "「那个，朋也君。」",
+      "date": "after-41",
+      "section_id": "scene.after41.after-story.19061190",
+      "entry_message": "after-story.19061190",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after41.after-story.19061220",
+      "kind": "scene",
+      "title": "就这样，房间的角落入驻了第二只团子。",
+      "date": "after-41",
+      "section_id": "scene.after41.after-story.19061220",
+      "entry_message": "after-story.19061220",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after41.after-story.19061260",
+      "kind": "scene",
+      "title": "但是，那才是我认识的渚。",
+      "date": "after-41",
+      "section_id": "scene.after41.after-story.19061260",
+      "entry_message": "after-story.19061260",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -61816,6 +61912,38 @@
     {
       "source": "scene.after40.after-story.19060920",
       "target": "scene.after40.after-story.19061010"
+    },
+    {
+      "source": "scene.after40.after-story.19061010",
+      "target": "scene.after41.after-story.19061020"
+    },
+    {
+      "source": "scene.after41.after-story.19061020",
+      "target": "scene.after41.after-story.19061040"
+    },
+    {
+      "source": "scene.after41.after-story.19061040",
+      "target": "scene.after41.after-story.19061060"
+    },
+    {
+      "source": "scene.after41.after-story.19061060",
+      "target": "scene.after41.after-story.19061090"
+    },
+    {
+      "source": "scene.after41.after-story.19061090",
+      "target": "scene.after41.after-story.19061140"
+    },
+    {
+      "source": "scene.after41.after-story.19061140",
+      "target": "scene.after41.after-story.19061190"
+    },
+    {
+      "source": "scene.after41.after-story.19061190",
+      "target": "scene.after41.after-story.19061220"
+    },
+    {
+      "source": "scene.after41.after-story.19061220",
+      "target": "scene.after41.after-story.19061260"
     },
     {
       "source": "scene.apr14.class",

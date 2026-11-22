@@ -1965686,11 +1965686,511 @@
       "background": "KURO",
       "portraits": [],
       "music_resource": "BGM25B",
+      "alternatives": [
+        "after-story.19061020"
+      ],
+      "next": "after-story.19061020"
+    },
+    {
+      "id": "after-story.19061020",
+      "text": "第二学期开始了，渚也开始去上学。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16062,
+        "text_id": 19061020
+      },
+      "text_size": 27,
+      "background": "BG144",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061030"
+      ],
+      "next": "after-story.19061030"
+    },
+    {
+      "id": "after-story.19061030",
+      "text": "虽然在学校似乎还是没有交到朋友的样子，但回到家我们会开心地聊天。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16063,
+        "text_id": 19061030
+      },
+      "text_size": 27,
+      "background": "BG144",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061040"
+      ],
+      "next": "after-story.19061040"
+    },
+    {
+      "id": "after-story.19061040",
+      "text": "渚的校服换上了冬服，让我有了秋意渐凉的实感。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16071,
+        "text_id": 19061040
+      },
+      "text_size": 27,
+      "background": "BG044",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061050"
+      ],
+      "next": "after-story.19061050"
+    },
+    {
+      "id": "after-story.19061050",
+      "text": "秋天也转眼即逝。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16076,
+        "text_id": 19061050
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061060"
+      ],
+      "next": "after-story.19061060"
+    },
+    {
+      "id": "after-story.19061060",
+      "text": "刚感觉到天气的寒冷，原来已到冬季了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16081,
+        "text_id": 19061060
+      },
+      "text_size": 27,
+      "background": "BG244",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061070"
+      ],
+      "next": "after-story.19061070"
+    },
+    {
+      "id": "after-story.19061070",
+      "text": "然后…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16088,
+        "text_id": 19061070
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061080"
+      ],
+      "next": "after-story.19061080"
+    },
+    {
+      "id": "after-story.19061080",
+      "text": "一年之中，最期待的日子终于到来了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16089,
+        "text_id": 19061080
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061090"
+      ],
+      "next": "after-story.19061090"
+    },
+    {
+      "id": "after-story.19061090",
+      "text": "圣诞节和渚的生日。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16090,
+        "text_id": 19061090
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061100"
+      ],
+      "next": "after-story.19061100"
+    },
+    {
+      "id": "after-story.19061100",
+      "text": "今年由我们单独庆祝。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16091,
+        "text_id": 19061100
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061110"
+      ],
+      "next": "after-story.19061110"
+    },
+    {
+      "id": "after-story.19061110",
+      "text": "在百货超市，我们买了情侣的对表。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16092,
+        "text_id": 19061110
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061120"
+      ],
+      "next": "after-story.19061120"
+    },
+    {
+      "id": "after-story.19061120",
+      "text": "不知道是不是因为太高兴，渚握着我的手，大步地走着。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16093,
+        "text_id": 19061120
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061130"
+      ],
+      "next": "after-story.19061130"
+    },
+    {
+      "id": "after-story.19061130",
+      "text": "仿佛就像是刚开始交往的高中生情侣似的。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16094,
+        "text_id": 19061130
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061140"
+      ],
+      "next": "after-story.19061140"
+    },
+    {
+      "id": "after-story.19061140",
+      "text": "然后，我们经过某条人烟稀少的小路的一家玩具店前。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16099,
+        "text_id": 19061140
+      },
+      "text_size": 27,
+      "background": "BG235",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061150"
+      ],
+      "next": "after-story.19061150"
+    },
+    {
+      "id": "after-story.19061150",
+      "text": "发现了那个东西。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16100,
+        "text_id": 19061150
+      },
+      "text_size": 27,
+      "background": "BG235",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061160"
+      ],
+      "next": "after-story.19061160"
+    },
+    {
+      "id": "after-story.19061160",
+      "text": "透过脏兮兮的橱窗，圆滚滚地端坐着。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16101,
+        "text_id": 19061160
+      },
+      "text_size": 27,
+      "background": "BG235",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061170"
+      ],
+      "next": "after-story.19061170"
+    },
+    {
+      "id": "after-story.19061170",
+      "text": "团子大家族的玩偶。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16102,
+        "text_id": 19061170
+      },
+      "text_size": 27,
+      "background": "BG235",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061180"
+      ],
+      "next": "after-story.19061180"
+    },
+    {
+      "id": "after-story.19061180",
+      "text": "和去年买的不是同一款。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16103,
+        "text_id": 19061180
+      },
+      "text_size": 27,
+      "background": "BG235",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061190"
+      ],
+      "next": "after-story.19061190"
+    },
+    {
+      "id": "after-story.19061190",
+      "text": "「那个，朋也君。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680044880",
+      "source": {
+        "scene": "seen6800",
+        "line": 16105,
+        "text_id": 19061190
+      },
+      "text_size": 27,
+      "background": "BG235",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061200"
+      ],
+      "next": "after-story.19061200"
+    },
+    {
+      "id": "after-story.19061200",
+      "text": "「放在家里的团子，一直孤孤单单的…我想给它找个伴。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680044900",
+      "source": {
+        "scene": "seen6800",
+        "line": 16107,
+        "text_id": 19061200
+      },
+      "text_size": 27,
+      "background": "BG235",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061210"
+      ],
+      "next": "after-story.19061210"
+    },
+    {
+      "id": "after-story.19061210",
+      "text": "渚说着，握住的手加重了力气。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16108,
+        "text_id": 19061210
+      },
+      "text_size": 27,
+      "background": "BG235",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061220"
+      ],
+      "next": "after-story.19061220"
+    },
+    {
+      "id": "after-story.19061220",
+      "text": "就这样，房间的角落入驻了第二只团子。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16118,
+        "text_id": 19061220
+      },
+      "text_size": 27,
+      "background": "BG244AT",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061230"
+      ],
+      "next": "after-story.19061230"
+    },
+    {
+      "id": "after-story.19061230",
+      "text": "渚是不是已经把买了对表的事情抛诸脑后了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16119,
+        "text_id": 19061230
+      },
+      "text_size": 27,
+      "background": "BG244AT",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061240"
+      ],
+      "next": "after-story.19061240"
+    },
+    {
+      "id": "after-story.19061240",
+      "text": "一直来回抱着两个团子，很高兴的样子。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16120,
+        "text_id": 19061240
+      },
+      "text_size": 27,
+      "background": "BG244AT",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061250"
+      ],
+      "next": "after-story.19061250"
+    },
+    {
+      "id": "after-story.19061250",
+      "text": "都让我无语了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16121,
+        "text_id": 19061250
+      },
+      "text_size": 27,
+      "background": "BG244AT",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19061260"
+      ],
+      "next": "after-story.19061260"
+    },
+    {
+      "id": "after-story.19061260",
+      "text": "但是，那才是我认识的渚。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 16122,
+        "text_id": 19061260
+      },
+      "text_size": 27,
+      "background": "BG244AT",
+      "portraits": [],
+      "music_resource": "BGM01",
       "alternatives": [],
       "next": null
     }
   ],
-  "scope": "Original Saturday marriage request at Furukawa bakery, Akio baseball trial and subsequent practice days, Sanae help, parental blessing and engagement, and full summer-closing home montage. Preserve original music, tones and weather without inventing calendar dates. Continue only the prior proposal exit; inherited father-related bad ending remains terminal. Stop before the second school term at19061020. Genuine prior profiles and authored choices only; incremental content/media and directly affected prior save/history/navigation interfaces, with prior evidence reused.",
+  "scope": "Original undated second-term opening, transition through autumn and winter, Christmas/Nagisa birthday, paired watches and second dango toy, including full return-home montage. Stop before the New Year opening at19061270. Reuse the nine genuine authored father-menu prefix witnesses from after40 because that chapter adds no choices; no synthetic flags or future progress granted. Only new content/media and directly affected prior save/history/navigation interfaces checked; prior evidence reused.",
   "credit_source": "reference/original/scripts/source/seen9076.ss:18",
   "source_tables": [
     {
