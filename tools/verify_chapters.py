@@ -322,6 +322,8 @@ def main():
                         'yoshino.14006120':('yoshino.14006240','yoshino.14006170'),
                         'yoshino.14009210':('yoshino.14009330','yoshino.14009260'),
                         'yoshino.14010560':('yoshino.14010620','yoshino.14010940'),
+                        'after-story.19040820':('after-story.19041600','after-story.19040870'),
+                        'after-story.19043950':('after-story.19044390','after-story.19044000'),
                         'chapter1.02520':('chapter1.02610','chapter1.02900'),
                         'chapter14.nagisa.18063710':('chapter14.nagisa.18064110','chapter14.nagisa.18063760'),
                         'chapter15.69880':('chapter15.71120','chapter15.69930'),

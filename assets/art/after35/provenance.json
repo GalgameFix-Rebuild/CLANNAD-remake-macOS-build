@@ -1,0 +1,750 @@
+{
+  "scope": "Undated father visit: fifteen missing pink floral Nagisa casual-clothing variants. Lowered arms, clasped hands, raised fists and quarter-turn groups preserve their original distinctions.",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "newly_generated_images": 15,
+  "assets": [
+    {
+      "resource": "CGNG10D",
+      "output": "assets/art/after35/CGNG10D.png",
+      "reference": "reference/original/images/cgng10d/cgng10d.png",
+      "alpha": true,
+      "kind": "sprite",
+      "presentation": "portrait",
+      "actual_people": [
+        "古河渚"
+      ],
+      "layout_reference": "CGNG10B",
+      "prompt": "Use case: identity-preserve. Asset type: CGNG10D, one transparent visual-novel character sprite of adult Nagisa Furukawa. IMAGE1 is the adopted project sprite and the EDIT TARGET: preserve its exact identifiable face and large warm-brown eyes, tiny closed-mouth gentle smile, eyebrows, chestnut bob, two long ahoge loops and red side hairclips, clean drawing style, head/body proportions, centered upper-body pose and crop. IMAGE2 is ONLY the original CGNG10D costume/expression reference. Primary request: change IMAGE1's mint outfit into the pink floral casual blouse and silver necklace shown in IMAGE2. Remove the large white collar and dark bow. Replace them with the original modest opaque pale-pink short-sleeved blouse: softly gathered round/scoop neckline, small narrow neckline ruffle and thin tied front ribbon, short gently puffed sleeves with narrow ruffled cuffs, muted pink flower buds and green stems/leaves printed on soft cotton. Match the original print scale and placement naturally, without adding unrelated symbols. Add the delicate silver chain and small silver pendant with the recognizable outline visible in IMAGE2; do not invent a new emblem or enlarge it. Keep the same lowered-arm pose with hands outside the bottom crop. Preserve the face/hair/pose and framing of IMAGE1; only the outfit and necklace change. This is an adult in ordinary modest casual clothes. Soft neutral diffuse portrait light suitable for reuse indoors, with coherent matte fabric folds and restrained hair detail. Keep the complete crown and both ahoge inside the canvas. Maintain IMAGE1's 4:3 canvas and exact upper-body scale/position, approximately1448x1086; do not add legs or zoom out to a full-body shot. One sprite only, genuine clean transparent alpha everywhere outside the character, antialiased edges, no room, white rectangle, checkerboard, external shadow, captions, logos, comparison panels or other people. Do not leave any mint fabric, large white collar or dark neck bow.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-be6a0d1c-c06d-4e9f-a4a6-9eb3bca22f18.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/CGNG10B.png",
+          "role": "Adopted project sprite: edit target for exact Nagisa identity, face, hair, proportions, pose, neutral soft light and 4:3 upper-body layout.",
+          "sha256": "e7aaabd4ac4ff718f871f9213768986c74b15b7a98a1a79d4ad51046180fe72f"
+        },
+        {
+          "path": "reference/original/images/cgng10d/cgng10d.png",
+          "role": "Original CGNG10D costume and expression reference only: pink floral short-sleeved blouse, neckline/cuff details and silver necklace; not the rendering-quality target.",
+          "sha256": "b0480a48e7c4c31aa424ef314961fa59c5305b38635da7e1d9bf68f9d9bbcb0c"
+        }
+      ],
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        407,
+        9,
+        1043,
+        1086
+      ],
+      "sha256": "89bed6b2a612e73ac2885c685a97b0c5e50a51292e74bbbcee74a20968243da4",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Generated raw PNG viewed before adoption; expression, pose, original blouse details, necklace, transparency and unchanged group identity checked.",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "source_opaque_bounds": [
+        380,
+        112,
+        916,
+        960
+      ]
+    },
+    {
+      "alpha": true,
+      "kind": "sprite",
+      "presentation": "portrait",
+      "actual_people": [
+        "古河渚"
+      ],
+      "resource": "CGNG16DZ",
+      "output": "assets/art/after35/CGNG16DZ.png",
+      "reference": "reference/original/images/cgng16dz/cgng16dz.png",
+      "layout_reference": "CGNG10D",
+      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual-novel sprite, CGNG16DZ. IMAGE1 is the EDIT TARGET and adopted new costume mother. IMAGE2 is ONLY the original expression and hand-pose reference. Keep IMAGE1's exact face proportions and large warm brown eyes, chestnut bob, ahoge loops, red clips, pale-pink floral cotton blouse, print placement, gathered/ruffled neckline and thin tied ribbon, short puffed sleeves and ruffled cuffs, silver chain and small pendant, soft neutral light, clean drawing style,4:3 canvas and upper-body scale/crop. Change only the expression and arms/hands to match IMAGE2: worried/hesitant raised inner brows, eyes open, a tiny rounded open mouth and gentle blush; both hands gently clasped in front of the lower chest, one hand loosely covering the other, with coherent wrists and plausible fingers. Preserve the original hand ownership and overlaps, not a prayer pose or interlaced finger knot. Hands fit naturally inside the existing lower crop; no extra hands/fingers. Do not change the blouse fabric or necklace, do not alter the head size or enlarge the eyes, do not change to a smile. Keep the crown and both ahoge inside the frame. Same1448x1086-style4:3 canvas, no zooming, no legs, no extra people, no text or labels. Preserve genuine transparent alpha outside the character; no baked white/room/checkerboard background or shadow.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d9aa2241-9f9d-474b-a83c-dd720b213280.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after35/CGNG10D.png",
+          "role": "Newly adopted pink floral costume mother and exact identity/style/layout edit target.",
+          "sha256": "89bed6b2a612e73ac2885c685a97b0c5e50a51292e74bbbcee74a20968243da4"
+        },
+        {
+          "path": "reference/original/images/cgng16dz/cgng16dz.png",
+          "role": "Original expression and clasped-hand pose reference only.",
+          "sha256": "13de9f19a4c37d678e52548f398673c5ac936802011bacf1432c0bf351656938"
+        }
+      ],
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        406,
+        7,
+        1045,
+        1086
+      ],
+      "sha256": "b3b4b95510bb576a7a817fdba045a987c9271e0cdbe9b458b18d1032a382dd5c",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Generated raw PNG viewed before adoption; expression, pose, original blouse details, necklace, transparency and unchanged group identity checked.",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "source_opaque_bounds": [
+        380,
+        112,
+        916,
+        960
+      ]
+    },
+    {
+      "alpha": true,
+      "kind": "sprite",
+      "presentation": "portrait",
+      "actual_people": [
+        "古河渚"
+      ],
+      "resource": "CGNG17DY",
+      "output": "assets/art/after35/CGNG17DY.png",
+      "reference": "reference/original/images/cgng17dy/cgng17dy.png",
+      "layout_reference": "CGNG10D",
+      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual-novel sprite, CGNG17DY. IMAGE1 is the EDIT TARGET and adopted pink-costume mother. IMAGE2 is ONLY the original expression and hand-pose reference. Keep IMAGE1's exact face proportions, large warm brown eyes, chestnut bob, two ahoge loops and red hairclips; preserve its pink floral cotton blouse with the same flower print, gathered ruffled neckline/thin front tie, short puffed sleeves and ruffled cuffs, silver chain and small pendant, style, soft neutral light,4:3 canvas, head scale and upper-body crop. Change only the expression and arms/hands to match IMAGE2: worried/earnest inner brows, eyes open and a tiny rounded open mouth, light blush; two separate loosely closed fists lifted beside the upper chest/collarbone, slightly asymmetric as in the original, thumbs and wrists plausible. Keep a clear gap between both fists; do not clasp the hands together, do not put the fists against the cheeks, and do not add fingers or hands. The short blouse sleeves and natural bare forearms remain coherent with the pose. No head/eye enlargement, no reframing or costume replacement. Keep crown and ahoge fully inside. One sprite, same approximately1448x1086-style4:3 framing, genuinely transparent outside the character, clean antialiased alpha, no room, solid rectangle, checkerboard, external shadow, typography, logos or other people.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a06b9799-8d22-4a52-80ce-9aeb449163e8.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after35/CGNG10D.png",
+          "role": "Adopted pink floral costume mother and identity/style/layout edit target.",
+          "sha256": "89bed6b2a612e73ac2885c685a97b0c5e50a51292e74bbbcee74a20968243da4"
+        },
+        {
+          "path": "reference/original/images/cgng17dy/cgng17dy.png",
+          "role": "Original worried open-mouth expression and two separate raised fists.",
+          "sha256": "99acf3707caa466953b38040fdd395accbbb656e75840303f39a4d583c1f4691"
+        }
+      ],
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        401,
+        7,
+        1056,
+        1086
+      ],
+      "sha256": "613ee66f29f144cbe435805b72d34dd80906e1ba31b352e4fca4c04f2d5269be",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Generated raw PNG viewed before adoption; expression, pose, original blouse details, necklace, transparency and unchanged group identity checked.",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "source_opaque_bounds": [
+        380,
+        112,
+        916,
+        960
+      ]
+    },
+    {
+      "alpha": true,
+      "kind": "sprite",
+      "presentation": "portrait",
+      "actual_people": [
+        "古河渚"
+      ],
+      "resource": "CGNG31D",
+      "output": "assets/art/after35/CGNG31D.png",
+      "reference": "reference/original/images/cgng31d/cgng31d.png",
+      "layout_reference": "CGNG31B",
+      "prompt": "Use case: identity-preserve. Asset type: CGNG31D, one transparent adult Nagisa Furukawa visual-novel sprite. IMAGE1 is the adopted quarter-turn project sprite: keep its exact face proportions, open brown eyes looking viewer-left/down, tiny quiet neutral mouth, blush, chestnut bob, tilted ahoge, red clips, visible ear and quarter-turn torso/lowered arms. IMAGE2 is the adopted pink floral costume mother and the required4:3 UPPER-BODY FRAMING reference. IMAGE3 is the original CGNG31D costume, pose and upper-body crop. Create the matching pink-costume side-view sprite with the same large upper-body shot scale as IMAGE2/3: output approximately1448x1086 in4:3 landscape, centered character with broad transparent side margins, entire crown and ahoge just inside the top margin, and the lower crop at the lower chest/upper waist. Keep the head at its existing pixel scale from IMAGE1; expand the transparent side margins and crop the lower body to this upper-body frame. Do not shrink the figure to include hips or make a full-body/three-quarter-body portrait. Preserve IMAGE1's quarter-turn geometry rather than copying IMAGE2's front-facing head. Costume: the same modest opaque pale-pink floral cotton blouse as IMAGE2/3, muted pink buds and green leaves/stems, gathered round neckline with narrow ruffle and thin tied front ribbon, short puffed sleeves with ruffled cuffs, delicate silver chain and the same small silver pendant. All mint dress fabric, large white collar and dark bow are replaced. Natural bare arms follow the same lowered-arm pose, hands below the requested upper-body crop. Soft neutral diffuse portrait light, same clean project drawing style. Keep face/hair identity and expression exact. Genuine transparent alpha outside the character, clean antialiased edges; one sprite only, no room, white rectangle, checkerboard, shadow, text, logos or extra people.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f4bd5f9e-65eb-45cc-9c66-c1ab4e0915e2.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may12/CGNG31B.png",
+          "role": "Adopted same-pose project sprite: exact quarter-turn identity, face, hair and body angle; source for an upper-body crop with new4:3 framing.",
+          "sha256": "116fe10ca6cd62a3b9b18d2d868731280e4d5cda397061d252bcecff14368411"
+        },
+        {
+          "path": "assets/art/after35/CGNG10D.png",
+          "role": "Adopted pink blouse/necklace mother and4:3 upper-body framing/head-scale reference; preserve the quarter-turn identity from image1.",
+          "sha256": "89bed6b2a612e73ac2885c685a97b0c5e50a51292e74bbbcee74a20968243da4"
+        },
+        {
+          "path": "reference/original/images/cgng31d/cgng31d.png",
+          "role": "Original CGNG31D costume, quiet expression and quarter-turn orientation reference.",
+          "sha256": "8e283141d53813cb6fc129f44a76026c93cec42b3affd28f00b1f72108cc1d7d"
+        }
+      ],
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        446,
+        15,
+        1035,
+        1086
+      ],
+      "sha256": "e3a7a123582ded42fb18bae7e8b6662242a85eeb2d602c8a2ad985da9b9bd958",
+      "raw_generated_png_preserved": true,
+      "source_opaque_bounds": [
+        356,
+        73,
+        915,
+        960
+      ],
+      "screen_top": 55.5,
+      "screen_bottom": 720.0,
+      "framing": "Upper-body4:3 composition consistent with the new costume family; original quarter-turn retained",
+      "visual_review": "Raw generated upper-body image viewed: same quarter-turn identity, pink blouse and necklace, original expression and coherent group framing."
+    },
+    {
+      "resource": "CGNG13D",
+      "output": "assets/art/after35/CGNG13D.png",
+      "reference": "reference/original/images/cgng13d/cgng13d.png",
+      "alpha": true,
+      "kind": "sprite",
+      "presentation": "portrait",
+      "actual_people": [
+        "古河渚"
+      ],
+      "layout_reference": "CGNG10D",
+      "expression": "Open eyes, subtly worried raised inner brows and a tiny hesitant/pouting mouth, exactly as the original; no smile.",
+      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual-novel sprite, CGNG13D. IMAGE1 is the adopted same-pose pink-costume mother and EDIT TARGET. IMAGE2 is ONLY the original expression reference, not a new style or body template. Change only facial expression to match IMAGE2: Open eyes, subtly worried raised inner brows and a tiny hesitant/pouting mouth, exactly as the original; no smile. Preserve IMAGE1's exact identifiable face proportions, eye size and color when open, chestnut bob and hair flow, ahoge and red clips, head angle and position, body scale/pose, hands and wrist ownership, crop, entire pink floral cotton blouse and print placement, gathered ruffled neckline with thin front tie, short puffed sleeves/ruffled cuffs, silver chain and small pendant, soft neutral light and clean drawing style. For closed eyes use natural eyelid arcs with the original expression, without changing face width, jaw or head size. Keep every existing arm/hand/finger in the same place; do not add or remove hands, clasped fingers or raised fists. Do not alter fabric folds, flowers, neckline or necklace. Preserve the same canvas aspect and exact sprite framing as IMAGE1, with crown and ahoge fully inside. One sprite only, genuine transparent alpha outside the character and antialiased edges; no room, opaque rectangle, checkerboard, external shadow, text, labels, logos or other people. The expression must follow IMAGE2 rather than defaulting to IMAGE1's mouth/brows.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f2fc2894-4658-4e82-896f-646ec91fcbfd.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after35/CGNG10D.png",
+          "role": "Adopted same-pose new costume mother and edit target: exact identity, hair, outfit/print/necklace, hands/body pose and framing.",
+          "sha256": "89bed6b2a612e73ac2885c685a97b0c5e50a51292e74bbbcee74a20968243da4"
+        },
+        {
+          "path": "reference/original/images/cgng13d/cgng13d.png",
+          "role": "Original expression reference only; retain the specific eye, brow and mouth differences.",
+          "sha256": "d6bc6b19338ec755f2c1585fe3a3feab033b653d161f7aef515ed17407c528eb"
+        }
+      ],
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        406,
+        7,
+        1047,
+        1086
+      ],
+      "sha256": "eb1aa906ad9fae67aa5ddaff45e30823de4f3e50d42d26110060467be7fe2828",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Generated raw PNG viewed before adoption; expression, pose, original blouse details, necklace, transparency and unchanged group identity checked.",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "source_opaque_bounds": [
+        380,
+        112,
+        916,
+        960
+      ]
+    },
+    {
+      "resource": "CGNG14D",
+      "output": "assets/art/after35/CGNG14D.png",
+      "reference": "reference/original/images/cgng14d/cgng14d.png",
+      "alpha": true,
+      "kind": "sprite",
+      "presentation": "portrait",
+      "actual_people": [
+        "古河渚"
+      ],
+      "layout_reference": "CGNG10D",
+      "expression": "Open eyes and the original small surprised/questioning open mouth and brows; preserve the subtle difference from worried16D/17D.",
+      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual-novel sprite, CGNG14D. IMAGE1 is the adopted same-pose pink-costume mother and EDIT TARGET. IMAGE2 is ONLY the original expression reference, not a new style or body template. Change only facial expression to match IMAGE2: Open eyes and the original small surprised/questioning open mouth and brows; preserve the subtle difference from worried16D/17D. Preserve IMAGE1's exact identifiable face proportions, eye size and color when open, chestnut bob and hair flow, ahoge and red clips, head angle and position, body scale/pose, hands and wrist ownership, crop, entire pink floral cotton blouse and print placement, gathered ruffled neckline with thin front tie, short puffed sleeves/ruffled cuffs, silver chain and small pendant, soft neutral light and clean drawing style. For closed eyes use natural eyelid arcs with the original expression, without changing face width, jaw or head size. Keep every existing arm/hand/finger in the same place; do not add or remove hands, clasped fingers or raised fists. Do not alter fabric folds, flowers, neckline or necklace. Preserve the same canvas aspect and exact sprite framing as IMAGE1, with crown and ahoge fully inside. One sprite only, genuine transparent alpha outside the character and antialiased edges; no room, opaque rectangle, checkerboard, external shadow, text, labels, logos or other people. The expression must follow IMAGE2 rather than defaulting to IMAGE1's mouth/brows.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-5c94f9d4-001d-4eaf-974b-37b259f4d657.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after35/CGNG10D.png",
+          "role": "Adopted same-pose new costume mother and edit target: exact identity, hair, outfit/print/necklace, hands/body pose and framing.",
+          "sha256": "89bed6b2a612e73ac2885c685a97b0c5e50a51292e74bbbcee74a20968243da4"
+        },
+        {
+          "path": "reference/original/images/cgng14d/cgng14d.png",
+          "role": "Original expression reference only; retain the specific eye, brow and mouth differences.",
+          "sha256": "d039b7ba4575b2d472fd67c866e49eda1e5f9f3178fa0213c50dc96077ae4d35"
+        }
+      ],
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        405,
+        7,
+        1047,
+        1086
+      ],
+      "sha256": "4dc699a8913adb72a0d0fa272ac33610713783bb68f9ec686da01d40b9848925",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Generated raw PNG viewed before adoption; expression, pose, original blouse details, necklace, transparency and unchanged group identity checked.",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "source_opaque_bounds": [
+        380,
+        112,
+        916,
+        960
+      ]
+    },
+    {
+      "resource": "CGNG16D",
+      "output": "assets/art/after35/CGNG16D.png",
+      "reference": "reference/original/images/cgng16d/cgng16d.png",
+      "alpha": true,
+      "kind": "sprite",
+      "presentation": "portrait",
+      "actual_people": [
+        "古河渚"
+      ],
+      "layout_reference": "CGNG10D",
+      "expression": "Open eyes, concerned/hesitant inner brows, gentle blush and the original small rounded open mouth; lowered arms.",
+      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual-novel sprite, CGNG16D. IMAGE1 is the adopted same-pose pink-costume mother and EDIT TARGET. IMAGE2 is ONLY the original expression reference, not a new style or body template. Change only facial expression to match IMAGE2: Open eyes, concerned/hesitant inner brows, gentle blush and the original small rounded open mouth; lowered arms. Preserve IMAGE1's exact identifiable face proportions, eye size and color when open, chestnut bob and hair flow, ahoge and red clips, head angle and position, body scale/pose, hands and wrist ownership, crop, entire pink floral cotton blouse and print placement, gathered ruffled neckline with thin front tie, short puffed sleeves/ruffled cuffs, silver chain and small pendant, soft neutral light and clean drawing style. For closed eyes use natural eyelid arcs with the original expression, without changing face width, jaw or head size. Keep every existing arm/hand/finger in the same place; do not add or remove hands, clasped fingers or raised fists. Do not alter fabric folds, flowers, neckline or necklace. Preserve the same canvas aspect and exact sprite framing as IMAGE1, with crown and ahoge fully inside. One sprite only, genuine transparent alpha outside the character and antialiased edges; no room, opaque rectangle, checkerboard, external shadow, text, labels, logos or other people. The expression must follow IMAGE2 rather than defaulting to IMAGE1's mouth/brows.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-1c3ac3c4-a4eb-4ab8-8f2d-235f34464881.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after35/CGNG10D.png",
+          "role": "Adopted same-pose new costume mother and edit target: exact identity, hair, outfit/print/necklace, hands/body pose and framing.",
+          "sha256": "89bed6b2a612e73ac2885c685a97b0c5e50a51292e74bbbcee74a20968243da4"
+        },
+        {
+          "path": "reference/original/images/cgng16d/cgng16d.png",
+          "role": "Original expression reference only; retain the specific eye, brow and mouth differences.",
+          "sha256": "377c3fcdc341e9f7eaf3c91a52e42130b01bff2171a41a901d004629d642da20"
+        }
+      ],
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        403,
+        7,
+        1046,
+        1086
+      ],
+      "sha256": "0b142e74e1c58864e0328231d6bd596151b1bba850f2ca26bfb689a04808a366",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Generated raw PNG viewed before adoption; expression, pose, original blouse details, necklace, transparency and unchanged group identity checked.",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "source_opaque_bounds": [
+        380,
+        112,
+        916,
+        960
+      ]
+    },
+    {
+      "resource": "CGNG17D",
+      "output": "assets/art/after35/CGNG17D.png",
+      "reference": "reference/original/images/cgng17d/cgng17d.png",
+      "alpha": true,
+      "kind": "sprite",
+      "presentation": "portrait",
+      "actual_people": [
+        "古河渚"
+      ],
+      "layout_reference": "CGNG10D",
+      "expression": "Open eyes, earnest/worried brows and the original tiny rounded open mouth; preserve its exact mouth/brow difference from16D.",
+      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual-novel sprite, CGNG17D. IMAGE1 is the adopted same-pose pink-costume mother and EDIT TARGET. IMAGE2 is ONLY the original expression reference, not a new style or body template. Change only facial expression to match IMAGE2: Open eyes, earnest/worried brows and the original tiny rounded open mouth; preserve its exact mouth/brow difference from16D. Preserve IMAGE1's exact identifiable face proportions, eye size and color when open, chestnut bob and hair flow, ahoge and red clips, head angle and position, body scale/pose, hands and wrist ownership, crop, entire pink floral cotton blouse and print placement, gathered ruffled neckline with thin front tie, short puffed sleeves/ruffled cuffs, silver chain and small pendant, soft neutral light and clean drawing style. For closed eyes use natural eyelid arcs with the original expression, without changing face width, jaw or head size. Keep every existing arm/hand/finger in the same place; do not add or remove hands, clasped fingers or raised fists. Do not alter fabric folds, flowers, neckline or necklace. Preserve the same canvas aspect and exact sprite framing as IMAGE1, with crown and ahoge fully inside. One sprite only, genuine transparent alpha outside the character and antialiased edges; no room, opaque rectangle, checkerboard, external shadow, text, labels, logos or other people. The expression must follow IMAGE2 rather than defaulting to IMAGE1's mouth/brows.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-670f2917-e5a8-428b-9463-dcfdb569bcfa.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after35/CGNG10D.png",
+          "role": "Adopted same-pose new costume mother and edit target: exact identity, hair, outfit/print/necklace, hands/body pose and framing.",
+          "sha256": "89bed6b2a612e73ac2885c685a97b0c5e50a51292e74bbbcee74a20968243da4"
+        },
+        {
+          "path": "reference/original/images/cgng17d/cgng17d.png",
+          "role": "Original expression reference only; retain the specific eye, brow and mouth differences.",
+          "sha256": "0b7967d9b09a5db45c4e46e2314ab10f54724165f9d0b9efbe9553f2378507c6"
+        }
+      ],
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        406,
+        7,
+        1046,
+        1086
+      ],
+      "sha256": "5959130595349d1635a03c43266121366faffcba87ec647c8ea99a586b19ee9f",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Generated raw PNG viewed before adoption; expression, pose, original blouse details, necklace, transparency and unchanged group identity checked.",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "source_opaque_bounds": [
+        380,
+        112,
+        916,
+        960
+      ]
+    },
+    {
+      "resource": "CGNG18D",
+      "output": "assets/art/after35/CGNG18D.png",
+      "reference": "reference/original/images/cgng18d/cgng18d.png",
+      "alpha": true,
+      "kind": "sprite",
+      "presentation": "portrait",
+      "actual_people": [
+        "古河渚"
+      ],
+      "layout_reference": "CGNG10D",
+      "expression": "Open eyes, the original serious/slightly lowered brows and tiny straight closed mouth; no smile.",
+      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual-novel sprite, CGNG18D. IMAGE1 is the adopted same-pose pink-costume mother and EDIT TARGET. IMAGE2 is ONLY the original expression reference, not a new style or body template. Change only facial expression to match IMAGE2: Open eyes, the original serious/slightly lowered brows and tiny straight closed mouth; no smile. Preserve IMAGE1's exact identifiable face proportions, eye size and color when open, chestnut bob and hair flow, ahoge and red clips, head angle and position, body scale/pose, hands and wrist ownership, crop, entire pink floral cotton blouse and print placement, gathered ruffled neckline with thin front tie, short puffed sleeves/ruffled cuffs, silver chain and small pendant, soft neutral light and clean drawing style. For closed eyes use natural eyelid arcs with the original expression, without changing face width, jaw or head size. Keep every existing arm/hand/finger in the same place; do not add or remove hands, clasped fingers or raised fists. Do not alter fabric folds, flowers, neckline or necklace. Preserve the same canvas aspect and exact sprite framing as IMAGE1, with crown and ahoge fully inside. One sprite only, genuine transparent alpha outside the character and antialiased edges; no room, opaque rectangle, checkerboard, external shadow, text, labels, logos or other people. The expression must follow IMAGE2 rather than defaulting to IMAGE1's mouth/brows.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-496e6c52-89aa-4821-9c15-81cc42d8d009.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after35/CGNG10D.png",
+          "role": "Adopted same-pose new costume mother and edit target: exact identity, hair, outfit/print/necklace, hands/body pose and framing.",
+          "sha256": "89bed6b2a612e73ac2885c685a97b0c5e50a51292e74bbbcee74a20968243da4"
+        },
+        {
+          "path": "reference/original/images/cgng18d/cgng18d.png",
+          "role": "Original expression reference only; retain the specific eye, brow and mouth differences.",
+          "sha256": "cf5bce5014fb36b359fa36176bbec80a6d80a8af0e20f7d3967c359b57cc717c"
+        }
+      ],
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        405,
+        8,
+        1046,
+        1086
+      ],
+      "sha256": "0a03796b2aaa26d9353748687b2e0506feaf46bf02f546b3733284e1c0dac4ea",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Generated raw PNG viewed before adoption; expression, pose, original blouse details, necklace, transparency and unchanged group identity checked.",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "source_opaque_bounds": [
+        380,
+        112,
+        916,
+        960
+      ]
+    },
+    {
+      "resource": "CGNG23D",
+      "output": "assets/art/after35/CGNG23D.png",
+      "reference": "reference/original/images/cgng23d/cgng23d.png",
+      "alpha": true,
+      "kind": "sprite",
+      "presentation": "portrait",
+      "actual_people": [
+        "古河渚"
+      ],
+      "layout_reference": "CGNG10D",
+      "expression": "Both eyes closed in the original gentle happy arcs, tiny closed-mouth smile, lowered arms; mouth remains closed.",
+      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual-novel sprite, CGNG23D. IMAGE1 is the adopted same-pose pink-costume mother and EDIT TARGET. IMAGE2 is ONLY the original expression reference, not a new style or body template. Change only facial expression to match IMAGE2: Both eyes closed in the original gentle happy arcs, tiny closed-mouth smile, lowered arms; mouth remains closed. Preserve IMAGE1's exact identifiable face proportions, eye size and color when open, chestnut bob and hair flow, ahoge and red clips, head angle and position, body scale/pose, hands and wrist ownership, crop, entire pink floral cotton blouse and print placement, gathered ruffled neckline with thin front tie, short puffed sleeves/ruffled cuffs, silver chain and small pendant, soft neutral light and clean drawing style. For closed eyes use natural eyelid arcs with the original expression, without changing face width, jaw or head size. Keep every existing arm/hand/finger in the same place; do not add or remove hands, clasped fingers or raised fists. Do not alter fabric folds, flowers, neckline or necklace. Preserve the same canvas aspect and exact sprite framing as IMAGE1, with crown and ahoge fully inside. One sprite only, genuine transparent alpha outside the character and antialiased edges; no room, opaque rectangle, checkerboard, external shadow, text, labels, logos or other people. The expression must follow IMAGE2 rather than defaulting to IMAGE1's mouth/brows.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b026b0c2-ecf9-4f12-bb59-c0f0cac1edc0.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after35/CGNG10D.png",
+          "role": "Adopted same-pose new costume mother and edit target: exact identity, hair, outfit/print/necklace, hands/body pose and framing.",
+          "sha256": "89bed6b2a612e73ac2885c685a97b0c5e50a51292e74bbbcee74a20968243da4"
+        },
+        {
+          "path": "reference/original/images/cgng23d/cgng23d.png",
+          "role": "Original expression reference only; retain the specific eye, brow and mouth differences.",
+          "sha256": "6a737f0939316c025912a3b6214618c35039abad1d2f366e6c33bb16f872dd48"
+        }
+      ],
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        405,
+        7,
+        1046,
+        1086
+      ],
+      "sha256": "4fc452fed6cece8ea3ec2b89b43979b7541554853f5ead52bae003d4c5a8e8da",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Generated raw PNG viewed before adoption; expression, pose, original blouse details, necklace, transparency and unchanged group identity checked.",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "source_opaque_bounds": [
+        380,
+        112,
+        916,
+        960
+      ]
+    },
+    {
+      "resource": "CGNG25D",
+      "output": "assets/art/after35/CGNG25D.png",
+      "reference": "reference/original/images/cgng25d/cgng25d.png",
+      "alpha": true,
+      "kind": "sprite",
+      "presentation": "portrait",
+      "actual_people": [
+        "古河渚"
+      ],
+      "layout_reference": "CGNG10D",
+      "expression": "Both eyes closed in happy arcs and the original small open smiling mouth; do not turn it into closed-mouth23D.",
+      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual-novel sprite, CGNG25D. IMAGE1 is the adopted same-pose pink-costume mother and EDIT TARGET. IMAGE2 is ONLY the original expression reference, not a new style or body template. Change only facial expression to match IMAGE2: Both eyes closed in happy arcs and the original small open smiling mouth; do not turn it into closed-mouth23D. Preserve IMAGE1's exact identifiable face proportions, eye size and color when open, chestnut bob and hair flow, ahoge and red clips, head angle and position, body scale/pose, hands and wrist ownership, crop, entire pink floral cotton blouse and print placement, gathered ruffled neckline with thin front tie, short puffed sleeves/ruffled cuffs, silver chain and small pendant, soft neutral light and clean drawing style. For closed eyes use natural eyelid arcs with the original expression, without changing face width, jaw or head size. Keep every existing arm/hand/finger in the same place; do not add or remove hands, clasped fingers or raised fists. Do not alter fabric folds, flowers, neckline or necklace. Preserve the same canvas aspect and exact sprite framing as IMAGE1, with crown and ahoge fully inside. One sprite only, genuine transparent alpha outside the character and antialiased edges; no room, opaque rectangle, checkerboard, external shadow, text, labels, logos or other people. The expression must follow IMAGE2 rather than defaulting to IMAGE1's mouth/brows.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d2bc5898-22da-4f95-81d5-6bf1255d6576.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after35/CGNG10D.png",
+          "role": "Adopted same-pose new costume mother and edit target: exact identity, hair, outfit/print/necklace, hands/body pose and framing.",
+          "sha256": "89bed6b2a612e73ac2885c685a97b0c5e50a51292e74bbbcee74a20968243da4"
+        },
+        {
+          "path": "reference/original/images/cgng25d/cgng25d.png",
+          "role": "Original expression reference only; retain the specific eye, brow and mouth differences.",
+          "sha256": "53a32368fc6d1c7337c051c4cfd67f97dbee52123203be6677920c48118d92d6"
+        }
+      ],
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        406,
+        6,
+        1048,
+        1086
+      ],
+      "sha256": "2d8586e9145ef23c3600063ef2596ba1a5a4c16df236dfbd5157a99899e47d3c",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Generated raw PNG viewed before adoption; expression, pose, original blouse details, necklace, transparency and unchanged group identity checked.",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "source_opaque_bounds": [
+        380,
+        112,
+        916,
+        960
+      ]
+    },
+    {
+      "resource": "CGNG22DZ",
+      "output": "assets/art/after35/CGNG22DZ.png",
+      "reference": "reference/original/images/cgng22dz/cgng22dz.png",
+      "alpha": true,
+      "kind": "sprite",
+      "presentation": "portrait",
+      "actual_people": [
+        "古河渚"
+      ],
+      "layout_reference": "CGNG16DZ",
+      "expression": "Both eyes closed cheerfully, original tiny open smiling mouth and blush; preserve the clasped hands and both wrists exactly.",
+      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual-novel sprite, CGNG22DZ. IMAGE1 is the adopted same-pose pink-costume mother and EDIT TARGET. IMAGE2 is ONLY the original expression reference, not a new style or body template. Change only facial expression to match IMAGE2: Both eyes closed cheerfully, original tiny open smiling mouth and blush; preserve the clasped hands and both wrists exactly. Preserve IMAGE1's exact identifiable face proportions, eye size and color when open, chestnut bob and hair flow, ahoge and red clips, head angle and position, body scale/pose, hands and wrist ownership, crop, entire pink floral cotton blouse and print placement, gathered ruffled neckline with thin front tie, short puffed sleeves/ruffled cuffs, silver chain and small pendant, soft neutral light and clean drawing style. For closed eyes use natural eyelid arcs with the original expression, without changing face width, jaw or head size. Keep every existing arm/hand/finger in the same place; do not add or remove hands, clasped fingers or raised fists. Do not alter fabric folds, flowers, neckline or necklace. Preserve the same canvas aspect and exact sprite framing as IMAGE1, with crown and ahoge fully inside. One sprite only, genuine transparent alpha outside the character and antialiased edges; no room, opaque rectangle, checkerboard, external shadow, text, labels, logos or other people. The expression must follow IMAGE2 rather than defaulting to IMAGE1's mouth/brows.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-79228423-d8d4-4e81-b433-48f43cfaf628.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after35/CGNG16DZ.png",
+          "role": "Adopted same-pose new costume mother and edit target: exact identity, hair, outfit/print/necklace, hands/body pose and framing.",
+          "sha256": "b3b4b95510bb576a7a817fdba045a987c9271e0cdbe9b458b18d1032a382dd5c"
+        },
+        {
+          "path": "reference/original/images/cgng22dz/cgng22dz.png",
+          "role": "Original expression reference only; retain the specific eye, brow and mouth differences.",
+          "sha256": "dba54c7eedcc7eb887a66284f6178d87137acaee41f0087d664923ce288ba6d1"
+        }
+      ],
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        403,
+        4,
+        1048,
+        1086
+      ],
+      "sha256": "032288fe5d219dc5da3d267b8d5af3d424d829418cc5483f6106bbb50c89af73",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Generated raw PNG viewed before adoption; expression, pose, original blouse details, necklace, transparency and unchanged group identity checked.",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "source_opaque_bounds": [
+        380,
+        112,
+        916,
+        960
+      ]
+    },
+    {
+      "resource": "CGNG23DZ",
+      "output": "assets/art/after35/CGNG23DZ.png",
+      "reference": "reference/original/images/cgng23dz/cgng23dz.png",
+      "alpha": true,
+      "kind": "sprite",
+      "presentation": "portrait",
+      "actual_people": [
+        "古河渚"
+      ],
+      "layout_reference": "CGNG16DZ",
+      "expression": "Both eyes closed gently and a tiny closed-mouth smile; preserve the clasped hands exactly. Do not use the open mouth of22DZ.",
+      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual-novel sprite, CGNG23DZ. IMAGE1 is the adopted same-pose pink-costume mother and EDIT TARGET. IMAGE2 is ONLY the original expression reference, not a new style or body template. Change only facial expression to match IMAGE2: Both eyes closed gently and a tiny closed-mouth smile; preserve the clasped hands exactly. Do not use the open mouth of22DZ. Preserve IMAGE1's exact identifiable face proportions, eye size and color when open, chestnut bob and hair flow, ahoge and red clips, head angle and position, body scale/pose, hands and wrist ownership, crop, entire pink floral cotton blouse and print placement, gathered ruffled neckline with thin front tie, short puffed sleeves/ruffled cuffs, silver chain and small pendant, soft neutral light and clean drawing style. For closed eyes use natural eyelid arcs with the original expression, without changing face width, jaw or head size. Keep every existing arm/hand/finger in the same place; do not add or remove hands, clasped fingers or raised fists. Do not alter fabric folds, flowers, neckline or necklace. Preserve the same canvas aspect and exact sprite framing as IMAGE1, with crown and ahoge fully inside. One sprite only, genuine transparent alpha outside the character and antialiased edges; no room, opaque rectangle, checkerboard, external shadow, text, labels, logos or other people. The expression must follow IMAGE2 rather than defaulting to IMAGE1's mouth/brows.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-72bc8352-5a52-4501-9062-39f60b3dbbdc.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after35/CGNG16DZ.png",
+          "role": "Adopted same-pose new costume mother and edit target: exact identity, hair, outfit/print/necklace, hands/body pose and framing.",
+          "sha256": "b3b4b95510bb576a7a817fdba045a987c9271e0cdbe9b458b18d1032a382dd5c"
+        },
+        {
+          "path": "reference/original/images/cgng23dz/cgng23dz.png",
+          "role": "Original expression reference only; retain the specific eye, brow and mouth differences.",
+          "sha256": "692b4ac1f96b6f94e08a1640d622a7c45f76a07faaa2c684838dcc321f709507"
+        }
+      ],
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        406,
+        5,
+        1048,
+        1086
+      ],
+      "sha256": "7ca7c5c6027738bb466a77c2308b43b9bb3300a51dcfbc3c74361c6b6bf351fc",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Generated raw PNG viewed before adoption; expression, pose, original blouse details, necklace, transparency and unchanged group identity checked.",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "source_opaque_bounds": [
+        380,
+        112,
+        916,
+        960
+      ]
+    },
+    {
+      "resource": "CGNG32D",
+      "output": "assets/art/after35/CGNG32D.png",
+      "reference": "reference/original/images/cgng32d/cgng32d.png",
+      "alpha": true,
+      "kind": "sprite",
+      "presentation": "portrait",
+      "actual_people": [
+        "古河渚"
+      ],
+      "layout_reference": "CGNG31D",
+      "expression": "Keep the quarter-turn head and open eyes; match the original shy soft responding brows, blush and small open mouth, distinct from the quiet31D.",
+      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual-novel sprite, CGNG32D. IMAGE1 is the adopted same-pose pink-costume mother and EDIT TARGET. IMAGE2 is ONLY the original expression reference, not a new style or body template. Change only facial expression to match IMAGE2: Keep the quarter-turn head and open eyes; match the original shy soft responding brows, blush and small open mouth, distinct from the quiet31D. Preserve IMAGE1's exact identifiable face proportions, eye size and color when open, chestnut bob and hair flow, ahoge and red clips, head angle and position, body scale/pose, hands and wrist ownership, crop, entire pink floral cotton blouse and print placement, gathered ruffled neckline with thin front tie, short puffed sleeves/ruffled cuffs, silver chain and small pendant, soft neutral light and clean drawing style. For closed eyes use natural eyelid arcs with the original expression, without changing face width, jaw or head size. Keep every existing arm/hand/finger in the same place; do not add or remove hands, clasped fingers or raised fists. Do not alter fabric folds, flowers, neckline or necklace. Preserve the same canvas aspect and exact sprite framing as IMAGE1, with crown and ahoge fully inside. One sprite only, genuine transparent alpha outside the character and antialiased edges; no room, opaque rectangle, checkerboard, external shadow, text, labels, logos or other people. The expression must follow IMAGE2 rather than defaulting to IMAGE1's mouth/brows.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-dbeec9ac-cc9c-4231-80bb-4ca867b89309.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after35/CGNG31D.png",
+          "role": "Adopted same-pose new costume mother and edit target: exact identity, hair, outfit/print/necklace, hands/body pose and framing.",
+          "sha256": "e3a7a123582ded42fb18bae7e8b6662242a85eeb2d602c8a2ad985da9b9bd958"
+        },
+        {
+          "path": "reference/original/images/cgng32d/cgng32d.png",
+          "role": "Original expression reference only; retain the specific eye, brow and mouth differences.",
+          "sha256": "63dcbca59c7994fc234616176d8a94c71de0853935b5703418b9d24c18ee7b2d"
+        }
+      ],
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        444,
+        13,
+        1038,
+        1086
+      ],
+      "sha256": "07d8d8c248f390361e1f5ac850d4d1d8c2c6ec0a7d504c9cce95a2c89acbd751",
+      "raw_generated_png_preserved": true,
+      "source_opaque_bounds": [
+        356,
+        73,
+        915,
+        960
+      ],
+      "screen_top": 55.5,
+      "screen_bottom": 720.0,
+      "framing": "Upper-body4:3 composition consistent with the new costume family; original quarter-turn retained",
+      "visual_review": "Raw generated upper-body image viewed: same quarter-turn identity, pink blouse and necklace, original expression and coherent group framing."
+    },
+    {
+      "resource": "CGNG33D",
+      "output": "assets/art/after35/CGNG33D.png",
+      "reference": "reference/original/images/cgng33d/cgng33d.png",
+      "alpha": true,
+      "kind": "sprite",
+      "presentation": "portrait",
+      "actual_people": [
+        "古河渚"
+      ],
+      "layout_reference": "CGNG31D",
+      "expression": "Keep the quarter-turn head and exact torso orientation; close both eyes in the original cheerful arcs and use its small open smiling mouth.",
+      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual-novel sprite, CGNG33D. IMAGE1 is the adopted same-pose pink-costume mother and EDIT TARGET. IMAGE2 is ONLY the original expression reference, not a new style or body template. Change only facial expression to match IMAGE2: Keep the quarter-turn head and exact torso orientation; close both eyes in the original cheerful arcs and use its small open smiling mouth. Preserve IMAGE1's exact identifiable face proportions, eye size and color when open, chestnut bob and hair flow, ahoge and red clips, head angle and position, body scale/pose, hands and wrist ownership, crop, entire pink floral cotton blouse and print placement, gathered ruffled neckline with thin front tie, short puffed sleeves/ruffled cuffs, silver chain and small pendant, soft neutral light and clean drawing style. For closed eyes use natural eyelid arcs with the original expression, without changing face width, jaw or head size. Keep every existing arm/hand/finger in the same place; do not add or remove hands, clasped fingers or raised fists. Do not alter fabric folds, flowers, neckline or necklace. Preserve the same canvas aspect and exact sprite framing as IMAGE1, with crown and ahoge fully inside. One sprite only, genuine transparent alpha outside the character and antialiased edges; no room, opaque rectangle, checkerboard, external shadow, text, labels, logos or other people. The expression must follow IMAGE2 rather than defaulting to IMAGE1's mouth/brows.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2d64eea5-84b9-4054-8f44-435f68cc518a.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after35/CGNG31D.png",
+          "role": "Adopted same-pose new costume mother and edit target: exact identity, hair, outfit/print/necklace, hands/body pose and framing.",
+          "sha256": "e3a7a123582ded42fb18bae7e8b6662242a85eeb2d602c8a2ad985da9b9bd958"
+        },
+        {
+          "path": "reference/original/images/cgng33d/cgng33d.png",
+          "role": "Original expression reference only; retain the specific eye, brow and mouth differences.",
+          "sha256": "cb713c8959fccd7362b3030e814d0da7573c1c67945f6867bb8f4a0dc85cde0e"
+        }
+      ],
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        445,
+        14,
+        1038,
+        1086
+      ],
+      "sha256": "efbc0087697678b5d9172e5b7e951775ff0a4e10e9ea070df996d143162a4b7d",
+      "raw_generated_png_preserved": true,
+      "source_opaque_bounds": [
+        356,
+        73,
+        915,
+        960
+      ],
+      "screen_top": 55.5,
+      "screen_bottom": 720.0,
+      "framing": "Upper-body4:3 composition consistent with the new costume family; original quarter-turn retained",
+      "visual_review": "Raw generated upper-body image viewed: same quarter-turn identity, pink blouse and necklace, original expression and coherent group framing."
+    }
+  ],
+  "verification": "assets/art/after35-verification.json"
+}

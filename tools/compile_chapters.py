@@ -310,7 +310,7 @@ class Compiler:
             speaker = row['speaker_original'].strip('【】')
             speaker = {'女の子':'女孩','女生徒':'女学生','生徒':'学生','教師':'教师','声':'声音',
                        'ことみ':'琴美','親方':'老板','作業員':'施工员','ジョニー':'乔尼',
-                       'ガキども':'小孩','主婦':'主妇'}.get(speaker,speaker)
+                       'ガキども':'小孩','主婦':'主妇','親父':'父亲'}.get(speaker,speaker)
             node=dict(id=nodeid, text=row['chinese'], speaker=speaker, scene='chapter',
                                    voice=self.pending_voice, source=dict(scene=scene,line=line,text_id=ident),
                                    text_size=min(34.125, (int(re.search(r'@SIZE\((\d+)\)',text)[1])+5)*.75) if '@SIZE(' in text else 27)
@@ -613,7 +613,7 @@ class Compiler:
 
 
 def main():
-    from after34 import build_chapter
+    from after35 import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}
@@ -745,6 +745,8 @@ def main():
     from import_bilingual_text import write_catalogue
     write_catalogue(story, score)
     for path,data in [('assets/story/opening.json',story),('assets/direction/opening.json',score),('assets/story/checkpoints.json',entries)]:
+        # Keep new active scores below GitHub's per-file limit; older frozen
+        # chapter exports retain their original bytes and formatting.
         options=dict(ensure_ascii=False,separators=(',',':')) if path=='assets/direction/opening.json' else dict(ensure_ascii=False,indent=2)
         (BASE/path).write_text(json.dumps(data,**options)+'\n')
     write_timeline(timeline)

@@ -1,0 +1,281 @@
+{
+  "status": "completed",
+  "chapter_key": "after-35",
+  "title": "After Story · 拜访父亲",
+  "score_fingerprint": "b67df793c1d2e72e",
+  "user_art_acceptance": "pending",
+  "review_scope": "Only new undated dinner/optional father visit/return-home conversation, new art/audio and affected old save/history/navigation interfaces. Earlier called-story routes and menus retained; completed prior chapter/media evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "8638dc58d851e9dcb6f596801c98683743a4c360",
+    "previous_fingerprint": "08aa91b0e1b89b97",
+    "previous_events": 178890,
+    "previous_messages": 89808,
+    "previous_score": "assets/direction/opening-after34-complete-v5.json",
+    "previous_story": "assets/story/opening-after34-complete-v5.json",
+    "chapter_key": "after-35",
+    "title": "After Story · 拜访父亲",
+    "source_ranges": {
+      "seen6800.ss": [
+        10819,
+        12066
+      ]
+    },
+    "previous_art_count": 1280,
+    "previous_art_canonical_sha256": "56da5286754c6fee8586d5124b497b8cd1d00bff99a102e16d5f5bda70881d43",
+    "previous_scene_anchors": 2813,
+    "previous_scene_anchors_canonical_sha256": "ee19e474d97714a87b5a5b789685c4ebca4fc6a0827b9be06d256a8f39ba19b9",
+    "scope_notes": [
+      "Original undated dinner and optional next-day father visit. Two hierarchical menus yield three authored endings: decline the visit, leave after the outburst, or endure and finish the return-home conversation.",
+      "Both original GOTO(#NATU) exits join the single bounded production exit before the following mid-July heading. All three final-message identities remain distinct.",
+      "Nine genuine inherited profiles reused from the preceding chapter; no synthetic future-child fixture is needed for this new content.",
+      "Earlier called-story definitions are physically stored after their caller exit. Preserve their existing routes and menu records while appending only the two genuinely new menus.",
+      "Fifteen raw PNGs retain the same original pink floral blouse, short sleeves, silver necklace and four pose groups. Twenty unchanged art resources are reused directly.",
+      "New dialogue, choices, audio, art and affected previous save/history/navigation interfaces only; previous complete-chapter/media records reused."
+    ]
+  },
+  "totals": {
+    "messages": 90350,
+    "events": 179801,
+    "original_voices": 38651,
+    "logical_art_resources": 1295,
+    "canonical_art_pngs": 1290,
+    "checkpoints": 4789,
+    "timeline_anchors": 2864,
+    "timeline_kinds": {
+      "scene": 4102,
+      "choice": 298
+    },
+    "timeline_links": 5334
+  },
+  "incremental": {
+    "messages": 542,
+    "events": 911,
+    "new_voice_files": 181,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 15,
+    "new_portraits": 15,
+    "reused_art": 20,
+    "new_timeline_anchors": 51,
+    "new_choices": 2
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after35/python-tests.log",
+      "artifacts/after35/rust-tests.log"
+    ],
+    "audio": "artifacts/after35/new-audio-verification.json",
+    "comparison": "artifacts/after35/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 66,
+      "record": "artifacts/after35/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 25,
+      "record": "artifacts/after35/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 91,
+  "manual_native_review": {
+    "status": "passed",
+    "raw_new_pngs_viewed": 15,
+    "canonical_assets": [
+      {
+        "output": "assets/art/after35/CGNG10D.png",
+        "sha256": "89bed6b2a612e73ac2885c685a97b0c5e50a51292e74bbbcee74a20968243da4"
+      },
+      {
+        "output": "assets/art/after35/CGNG16DZ.png",
+        "sha256": "b3b4b95510bb576a7a817fdba045a987c9271e0cdbe9b458b18d1032a382dd5c"
+      },
+      {
+        "output": "assets/art/after35/CGNG17DY.png",
+        "sha256": "613ee66f29f144cbe435805b72d34dd80906e1ba31b352e4fca4c04f2d5269be"
+      },
+      {
+        "output": "assets/art/after35/CGNG31D.png",
+        "sha256": "e3a7a123582ded42fb18bae7e8b6662242a85eeb2d602c8a2ad985da9b9bd958"
+      },
+      {
+        "output": "assets/art/after35/CGNG13D.png",
+        "sha256": "eb1aa906ad9fae67aa5ddaff45e30823de4f3e50d42d26110060467be7fe2828"
+      },
+      {
+        "output": "assets/art/after35/CGNG14D.png",
+        "sha256": "4dc699a8913adb72a0d0fa272ac33610713783bb68f9ec686da01d40b9848925"
+      },
+      {
+        "output": "assets/art/after35/CGNG16D.png",
+        "sha256": "0b142e74e1c58864e0328231d6bd596151b1bba850f2ca26bfb689a04808a366"
+      },
+      {
+        "output": "assets/art/after35/CGNG17D.png",
+        "sha256": "5959130595349d1635a03c43266121366faffcba87ec647c8ea99a586b19ee9f"
+      },
+      {
+        "output": "assets/art/after35/CGNG18D.png",
+        "sha256": "0a03796b2aaa26d9353748687b2e0506feaf46bf02f546b3733284e1c0dac4ea"
+      },
+      {
+        "output": "assets/art/after35/CGNG23D.png",
+        "sha256": "4fc452fed6cece8ea3ec2b89b43979b7541554853f5ead52bae003d4c5a8e8da"
+      },
+      {
+        "output": "assets/art/after35/CGNG25D.png",
+        "sha256": "2d8586e9145ef23c3600063ef2596ba1a5a4c16df236dfbd5157a99899e47d3c"
+      },
+      {
+        "output": "assets/art/after35/CGNG22DZ.png",
+        "sha256": "032288fe5d219dc5da3d267b8d5af3d424d829418cc5483f6106bbb50c89af73"
+      },
+      {
+        "output": "assets/art/after35/CGNG23DZ.png",
+        "sha256": "7ca7c5c6027738bb466a77c2308b43b9bb3300a51dcfbc3c74361c6b6bf351fc"
+      },
+      {
+        "output": "assets/art/after35/CGNG32D.png",
+        "sha256": "07d8d8c248f390361e1f5ac850d4d1d8c2c6ec0a7d504c9cce95a2c89acbd751"
+      },
+      {
+        "output": "assets/art/after35/CGNG33D.png",
+        "sha256": "efbc0087697678b5d9172e5b7e951775ff0a4e10e9ea070df996d143162a4b7d"
+      }
+    ],
+    "native_contact_sheets_viewed": [
+      "artifacts/after35/native-review/native-navigation-0.jpg",
+      "artifacts/after35/native-review/native-navigation-1.jpg",
+      "artifacts/after35/native-review/native-navigation-2.jpg",
+      "artifacts/after35/native-review/native-navigation-3.jpg",
+      "artifacts/after35/native-review/native-navigation-4.jpg",
+      "artifacts/after35/native-review/native-saves-0.jpg",
+      "artifacts/after35/native-review/native-saves-1.jpg"
+    ],
+    "full_native_frames_viewed": [
+      "artifacts/after35/native-saves/saved-scenes/after-story.19040000-art.png",
+      "artifacts/after35/native-saves/saved-scenes/after-story.19040090-art.png",
+      "artifacts/after35/native-saves/saved-scenes/after-story.19041390-art.png",
+      "artifacts/after35/native-saves/saved-scenes/after-story.19042150.png"
+    ],
+    "checks": [
+      {
+        "resources": [
+          "CGNG10D",
+          "CGNG16DZ",
+          "CGNG17DY",
+          "CGNG31D",
+          "CGNG13D",
+          "CGNG14D",
+          "CGNG16D",
+          "CGNG17D",
+          "CGNG18D",
+          "CGNG23D",
+          "CGNG25D",
+          "CGNG22DZ",
+          "CGNG23DZ",
+          "CGNG32D",
+          "CGNG33D"
+        ],
+        "result": "Original pink floral short-sleeved blouse, neckline tie and silver necklace retained. Lowered-arm, clasped-hand, separate raised-fist and quarter-turn groups remain distinct. Native night-room upper-body framing stays consistent across pose changes; transparent edges and soft neutral light are coherent with BG044N1."
+      },
+      {
+        "resources": [
+          "CGNY10",
+          "CGNY11",
+          "CGNY12"
+        ],
+        "result": "Existing three father poses display from prior canonical files in the original daylight room. Chinese name is 父亲; Japanese source naming and history/save restoration verified in Rust."
+      },
+      {
+        "resources": [
+          "BG033Y",
+          "BG090"
+        ],
+        "result": "Authored sunset street, source tone4 and subsequent tone0, night ceiling and all three separate terminal scenes retained. Two native menus readable; previous live save and completed-save continuation reach their expected nodes without changing inspection progress."
+      }
+    ],
+    "review_scope": "New chapter art and affected combinations/interfaces only; unchanged prior media checks reused.",
+    "raw_png_bytes_unchanged": true,
+    "review_png_copies": 0,
+    "user_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19039960"
+    ],
+    "first_message": "after-story.19039970",
+    "terminal_messages": [
+      "after-story.19041570",
+      "after-story.19044370",
+      "after-story.19045490"
+    ],
+    "next_original_label": "#NATU",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 9,
+    "predicate_only_fixtures": 0,
+    "old_prefix_witnesses": 9,
+    "new_choice_paths": 27,
+    "branch_message_counts": [
+      157,
+      360,
+      433
+    ],
+    "all_new_node_snapshots_restored": 542,
+    "new_local_flags": [
+      "@同棲編・親父に会わなかった",
+      "@同棲編・親父に会ったけど途中で帰った"
+    ],
+    "inherited_light_counts": [
+      7,
+      8
+    ],
+    "light_count_changed_by_this_chapter": false,
+    "inspection_grants_progress": false,
+    "prior_callee_routes_and_menus_unchanged": true,
+    "new_father_names": {
+      "chinese": "父亲",
+      "japanese": "親父"
+    },
+    "character_tones": [
+      4,
+      0
+    ],
+    "new_art_lighting": "Fifteen soft-neutral pink floral Nagisa variants in the original indoor/night room; original lowered arms, clasped hands, raised fists and quarter-turn groups, consistent upper-body framing. Existing daylight father/green-clothing and sunset combinations reuse accepted art/source tone."
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after35/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "951feb8d9b35ee5336e94c88963ab07aa489f929b6ae72e700b356f29348f3bb",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes while leaving unrelated private UI and art work untouched.",
+      "base_commit": "8638dc58d851e9dcb6f596801c98683743a4c360",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after35/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after35.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after35-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 15,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

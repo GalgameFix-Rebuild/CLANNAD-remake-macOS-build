@@ -8735,6 +8735,66 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGNG19BZ",
           "label": ""
+        },
+        {
+          "id": "CGNG10D",
+          "label": ""
+        },
+        {
+          "id": "CGNG13D",
+          "label": ""
+        },
+        {
+          "id": "CGNG14D",
+          "label": ""
+        },
+        {
+          "id": "CGNG16D",
+          "label": ""
+        },
+        {
+          "id": "CGNG16DZ",
+          "label": ""
+        },
+        {
+          "id": "CGNG17D",
+          "label": ""
+        },
+        {
+          "id": "CGNG17DY",
+          "label": ""
+        },
+        {
+          "id": "CGNG18D",
+          "label": ""
+        },
+        {
+          "id": "CGNG22DZ",
+          "label": ""
+        },
+        {
+          "id": "CGNG23D",
+          "label": ""
+        },
+        {
+          "id": "CGNG23DZ",
+          "label": ""
+        },
+        {
+          "id": "CGNG25D",
+          "label": ""
+        },
+        {
+          "id": "CGNG31D",
+          "label": ""
+        },
+        {
+          "id": "CGNG32D",
+          "label": ""
+        },
+        {
+          "id": "CGNG33D",
+          "label": ""
         }
       ],
       "versions": [
@@ -10185,6 +10245,201 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "02a252f138977466ddb0fff8e61e1787d48370f4cef4172a57d5f5a3098bef69",
               "source": "reference/original/images/cgng19bz/cgng19bz.png"
+            },
+            "CGNG10D": {
+              "src": "../reference/original/images/cgng10d/cgng10d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "b0480a48e7c4c31aa424ef314961fa59c5305b38635da7e1d9bf68f9d9bbcb0c",
+              "source": "reference/original/images/cgng10d/cgng10d.png"
+            },
+            "CGNG13D": {
+              "src": "../reference/original/images/cgng13d/cgng13d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "d6bc6b19338ec755f2c1585fe3a3feab033b653d161f7aef515ed17407c528eb",
+              "source": "reference/original/images/cgng13d/cgng13d.png"
+            },
+            "CGNG14D": {
+              "src": "../reference/original/images/cgng14d/cgng14d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "d039b7ba4575b2d472fd67c866e49eda1e5f9f3178fa0213c50dc96077ae4d35",
+              "source": "reference/original/images/cgng14d/cgng14d.png"
+            },
+            "CGNG16D": {
+              "src": "../reference/original/images/cgng16d/cgng16d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "377c3fcdc341e9f7eaf3c91a52e42130b01bff2171a41a901d004629d642da20",
+              "source": "reference/original/images/cgng16d/cgng16d.png"
+            },
+            "CGNG16DZ": {
+              "src": "../reference/original/images/cgng16dz/cgng16dz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "13de9f19a4c37d678e52548f398673c5ac936802011bacf1432c0bf351656938",
+              "source": "reference/original/images/cgng16dz/cgng16dz.png"
+            },
+            "CGNG17D": {
+              "src": "../reference/original/images/cgng17d/cgng17d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "0b7967d9b09a5db45c4e46e2314ab10f54724165f9d0b9efbe9553f2378507c6",
+              "source": "reference/original/images/cgng17d/cgng17d.png"
+            },
+            "CGNG17DY": {
+              "src": "../reference/original/images/cgng17dy/cgng17dy.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "99acf3707caa466953b38040fdd395accbbb656e75840303f39a4d583c1f4691",
+              "source": "reference/original/images/cgng17dy/cgng17dy.png"
+            },
+            "CGNG18D": {
+              "src": "../reference/original/images/cgng18d/cgng18d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "cf5bce5014fb36b359fa36176bbec80a6d80a8af0e20f7d3967c359b57cc717c",
+              "source": "reference/original/images/cgng18d/cgng18d.png"
+            },
+            "CGNG22DZ": {
+              "src": "../reference/original/images/cgng22dz/cgng22dz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "dba54c7eedcc7eb887a66284f6178d87137acaee41f0087d664923ce288ba6d1",
+              "source": "reference/original/images/cgng22dz/cgng22dz.png"
+            },
+            "CGNG23D": {
+              "src": "../reference/original/images/cgng23d/cgng23d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "6a737f0939316c025912a3b6214618c35039abad1d2f366e6c33bb16f872dd48",
+              "source": "reference/original/images/cgng23d/cgng23d.png"
+            },
+            "CGNG23DZ": {
+              "src": "../reference/original/images/cgng23dz/cgng23dz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "692b4ac1f96b6f94e08a1640d622a7c45f76a07faaa2c684838dcc321f709507",
+              "source": "reference/original/images/cgng23dz/cgng23dz.png"
+            },
+            "CGNG25D": {
+              "src": "../reference/original/images/cgng25d/cgng25d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "53a32368fc6d1c7337c051c4cfd67f97dbee52123203be6677920c48118d92d6",
+              "source": "reference/original/images/cgng25d/cgng25d.png"
+            },
+            "CGNG31D": {
+              "src": "../reference/original/images/cgng31d/cgng31d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                356,
+                73,
+                915,
+                960
+              ],
+              "sha256": "8e283141d53813cb6fc129f44a76026c93cec42b3affd28f00b1f72108cc1d7d",
+              "source": "reference/original/images/cgng31d/cgng31d.png"
+            },
+            "CGNG32D": {
+              "src": "../reference/original/images/cgng32d/cgng32d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                356,
+                73,
+                915,
+                960
+              ],
+              "sha256": "63dcbca59c7994fc234616176d8a94c71de0853935b5703418b9d24c18ee7b2d",
+              "source": "reference/original/images/cgng32d/cgng32d.png"
+            },
+            "CGNG33D": {
+              "src": "../reference/original/images/cgng33d/cgng33d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                356,
+                73,
+                915,
+                960
+              ],
+              "sha256": "cb713c8959fccd7362b3030e814d0da7573c1c67945f6867bb8f4a0dc85cde0e",
+              "source": "reference/original/images/cgng33d/cgng33d.png"
             }
           }
         },
@@ -11635,6 +11890,201 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "00e464fd281e395d7b9bf4e9d6174debbe2210263cc42ebee7503186e273b621",
               "source": "assets/art/after34/CGNG19BZ.png"
+            },
+            "CGNG10D": {
+              "src": "../assets/art/after35/CGNG10D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                59,
+                0,
+                1406,
+                1086
+              ],
+              "sha256": "89bed6b2a612e73ac2885c685a97b0c5e50a51292e74bbbcee74a20968243da4",
+              "source": "assets/art/after35/CGNG10D.png"
+            },
+            "CGNG13D": {
+              "src": "../assets/art/after35/CGNG13D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                59,
+                0,
+                1402,
+                1086
+              ],
+              "sha256": "eb1aa906ad9fae67aa5ddaff45e30823de4f3e50d42d26110060467be7fe2828",
+              "source": "assets/art/after35/CGNG13D.png"
+            },
+            "CGNG14D": {
+              "src": "../assets/art/after35/CGNG14D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                43,
+                0,
+                1150,
+                1086
+              ],
+              "sha256": "4dc699a8913adb72a0d0fa272ac33610713783bb68f9ec686da01d40b9848925",
+              "source": "assets/art/after35/CGNG14D.png"
+            },
+            "CGNG16D": {
+              "src": "../assets/art/after35/CGNG16D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                49,
+                0,
+                1428,
+                1086
+              ],
+              "sha256": "0b142e74e1c58864e0328231d6bd596151b1bba850f2ca26bfb689a04808a366",
+              "source": "assets/art/after35/CGNG16D.png"
+            },
+            "CGNG16DZ": {
+              "src": "../assets/art/after35/CGNG16DZ.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                57,
+                0,
+                1426,
+                1086
+              ],
+              "sha256": "b3b4b95510bb576a7a817fdba045a987c9271e0cdbe9b458b18d1032a382dd5c",
+              "source": "assets/art/after35/CGNG16DZ.png"
+            },
+            "CGNG17D": {
+              "src": "../assets/art/after35/CGNG17D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                25,
+                0,
+                1428,
+                1086
+              ],
+              "sha256": "5959130595349d1635a03c43266121366faffcba87ec647c8ea99a586b19ee9f",
+              "source": "assets/art/after35/CGNG17D.png"
+            },
+            "CGNG17DY": {
+              "src": "../assets/art/after35/CGNG17DY.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                33,
+                1,
+                1400,
+                1086
+              ],
+              "sha256": "613ee66f29f144cbe435805b72d34dd80906e1ba31b352e4fca4c04f2d5269be",
+              "source": "assets/art/after35/CGNG17DY.png"
+            },
+            "CGNG18D": {
+              "src": "../assets/art/after35/CGNG18D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                1,
+                1402,
+                1086
+              ],
+              "sha256": "0a03796b2aaa26d9353748687b2e0506feaf46bf02f546b3733284e1c0dac4ea",
+              "source": "assets/art/after35/CGNG18D.png"
+            },
+            "CGNG22DZ": {
+              "src": "../assets/art/after35/CGNG22DZ.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                49,
+                0,
+                1410,
+                1086
+              ],
+              "sha256": "032288fe5d219dc5da3d267b8d5af3d424d829418cc5483f6106bbb50c89af73",
+              "source": "assets/art/after35/CGNG22DZ.png"
+            },
+            "CGNG23D": {
+              "src": "../assets/art/after35/CGNG23D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                55,
+                1,
+                1211,
+                1086
+              ],
+              "sha256": "4fc452fed6cece8ea3ec2b89b43979b7541554853f5ead52bae003d4c5a8e8da",
+              "source": "assets/art/after35/CGNG23D.png"
+            },
+            "CGNG23DZ": {
+              "src": "../assets/art/after35/CGNG23DZ.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                49,
+                0,
+                1295,
+                1086
+              ],
+              "sha256": "7ca7c5c6027738bb466a77c2308b43b9bb3300a51dcfbc3c74361c6b6bf351fc",
+              "source": "assets/art/after35/CGNG23DZ.png"
+            },
+            "CGNG25D": {
+              "src": "../assets/art/after35/CGNG25D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                81,
+                0,
+                1078,
+                1086
+              ],
+              "sha256": "2d8586e9145ef23c3600063ef2596ba1a5a4c16df236dfbd5157a99899e47d3c",
+              "source": "assets/art/after35/CGNG25D.png"
+            },
+            "CGNG31D": {
+              "src": "../assets/art/after35/CGNG31D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                12,
+                1428,
+                1086
+              ],
+              "sha256": "e3a7a123582ded42fb18bae7e8b6662242a85eeb2d602c8a2ad985da9b9bd958",
+              "source": "assets/art/after35/CGNG31D.png"
+            },
+            "CGNG32D": {
+              "src": "../assets/art/after35/CGNG32D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                220,
+                10,
+                1372,
+                1086
+              ],
+              "sha256": "07d8d8c248f390361e1f5ac850d4d1d8c2c6ec0a7d504c9cce95a2c89acbd751",
+              "source": "assets/art/after35/CGNG32D.png"
+            },
+            "CGNG33D": {
+              "src": "../assets/art/after35/CGNG33D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                11,
+                1406,
+                1086
+              ],
+              "sha256": "efbc0087697678b5d9172e5b7e951775ff0a4e10e9ea070df996d143162a4b7d",
+              "source": "assets/art/after35/CGNG33D.png"
             }
           }
         }
@@ -40353,6 +40803,48 @@ window.ART_REVIEW_DATA = {
         "FGCD06_ZH",
         "FGSB03",
         "FGSB06"
+      ]
+    },
+    {
+      "id": "chapter-after-35",
+      "date": "after-35",
+      "name": "After Story · 拜访父亲",
+      "resources": [
+        "BG008",
+        "BG010",
+        "BG033Y",
+        "BG044N1",
+        "BG090",
+        "CGNG10B",
+        "CGNG10BZ",
+        "CGNG10D",
+        "CGNG12B",
+        "CGNG13B",
+        "CGNG13D",
+        "CGNG14D",
+        "CGNG16B",
+        "CGNG16D",
+        "CGNG16DZ",
+        "CGNG17B",
+        "CGNG17BZ",
+        "CGNG17D",
+        "CGNG17DY",
+        "CGNG18B",
+        "CGNG18D",
+        "CGNG22DZ",
+        "CGNG23B",
+        "CGNG23D",
+        "CGNG23DZ",
+        "CGNG25D",
+        "CGNG31B",
+        "CGNG31D",
+        "CGNG32B",
+        "CGNG32D",
+        "CGNG33B",
+        "CGNG33D",
+        "CGNY10",
+        "CGNY11",
+        "CGNY12"
       ]
     }
   ],
@@ -103368,7 +103860,727 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "CGNG10D": {
+      "id": "CGNG10D",
+      "resource": "CGNG10D",
+      "label": "古河渚 · 粉色花纹居家服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG10D": {
+              "src": "../reference/original/images/cgng10d/cgng10d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "b0480a48e7c4c31aa424ef314961fa59c5305b38635da7e1d9bf68f9d9bbcb0c",
+              "source": "reference/original/images/cgng10d/cgng10d.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG10D": {
+              "src": "../assets/art/after35/CGNG10D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                59,
+                0,
+                1406,
+                1086
+              ],
+              "sha256": "89bed6b2a612e73ac2885c685a97b0c5e50a51292e74bbbcee74a20968243da4",
+              "source": "assets/art/after35/CGNG10D.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG13D": {
+      "id": "CGNG13D",
+      "resource": "CGNG13D",
+      "label": "古河渚 · 粉色花纹居家服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG13D": {
+              "src": "../reference/original/images/cgng13d/cgng13d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "d6bc6b19338ec755f2c1585fe3a3feab033b653d161f7aef515ed17407c528eb",
+              "source": "reference/original/images/cgng13d/cgng13d.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG13D": {
+              "src": "../assets/art/after35/CGNG13D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                59,
+                0,
+                1402,
+                1086
+              ],
+              "sha256": "eb1aa906ad9fae67aa5ddaff45e30823de4f3e50d42d26110060467be7fe2828",
+              "source": "assets/art/after35/CGNG13D.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG14D": {
+      "id": "CGNG14D",
+      "resource": "CGNG14D",
+      "label": "古河渚 · 粉色花纹居家服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG14D": {
+              "src": "../reference/original/images/cgng14d/cgng14d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "d039b7ba4575b2d472fd67c866e49eda1e5f9f3178fa0213c50dc96077ae4d35",
+              "source": "reference/original/images/cgng14d/cgng14d.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG14D": {
+              "src": "../assets/art/after35/CGNG14D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                43,
+                0,
+                1150,
+                1086
+              ],
+              "sha256": "4dc699a8913adb72a0d0fa272ac33610713783bb68f9ec686da01d40b9848925",
+              "source": "assets/art/after35/CGNG14D.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG16D": {
+      "id": "CGNG16D",
+      "resource": "CGNG16D",
+      "label": "古河渚 · 粉色花纹居家服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG16D": {
+              "src": "../reference/original/images/cgng16d/cgng16d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "377c3fcdc341e9f7eaf3c91a52e42130b01bff2171a41a901d004629d642da20",
+              "source": "reference/original/images/cgng16d/cgng16d.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG16D": {
+              "src": "../assets/art/after35/CGNG16D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                49,
+                0,
+                1428,
+                1086
+              ],
+              "sha256": "0b142e74e1c58864e0328231d6bd596151b1bba850f2ca26bfb689a04808a366",
+              "source": "assets/art/after35/CGNG16D.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG16DZ": {
+      "id": "CGNG16DZ",
+      "resource": "CGNG16DZ",
+      "label": "古河渚 · 粉色花纹居家服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG16DZ": {
+              "src": "../reference/original/images/cgng16dz/cgng16dz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "13de9f19a4c37d678e52548f398673c5ac936802011bacf1432c0bf351656938",
+              "source": "reference/original/images/cgng16dz/cgng16dz.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG16DZ": {
+              "src": "../assets/art/after35/CGNG16DZ.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                57,
+                0,
+                1426,
+                1086
+              ],
+              "sha256": "b3b4b95510bb576a7a817fdba045a987c9271e0cdbe9b458b18d1032a382dd5c",
+              "source": "assets/art/after35/CGNG16DZ.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG17D": {
+      "id": "CGNG17D",
+      "resource": "CGNG17D",
+      "label": "古河渚 · 粉色花纹居家服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG17D": {
+              "src": "../reference/original/images/cgng17d/cgng17d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "0b7967d9b09a5db45c4e46e2314ab10f54724165f9d0b9efbe9553f2378507c6",
+              "source": "reference/original/images/cgng17d/cgng17d.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG17D": {
+              "src": "../assets/art/after35/CGNG17D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                25,
+                0,
+                1428,
+                1086
+              ],
+              "sha256": "5959130595349d1635a03c43266121366faffcba87ec647c8ea99a586b19ee9f",
+              "source": "assets/art/after35/CGNG17D.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG17DY": {
+      "id": "CGNG17DY",
+      "resource": "CGNG17DY",
+      "label": "古河渚 · 粉色花纹居家服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG17DY": {
+              "src": "../reference/original/images/cgng17dy/cgng17dy.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "99acf3707caa466953b38040fdd395accbbb656e75840303f39a4d583c1f4691",
+              "source": "reference/original/images/cgng17dy/cgng17dy.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG17DY": {
+              "src": "../assets/art/after35/CGNG17DY.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                33,
+                1,
+                1400,
+                1086
+              ],
+              "sha256": "613ee66f29f144cbe435805b72d34dd80906e1ba31b352e4fca4c04f2d5269be",
+              "source": "assets/art/after35/CGNG17DY.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG18D": {
+      "id": "CGNG18D",
+      "resource": "CGNG18D",
+      "label": "古河渚 · 粉色花纹居家服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG18D": {
+              "src": "../reference/original/images/cgng18d/cgng18d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "cf5bce5014fb36b359fa36176bbec80a6d80a8af0e20f7d3967c359b57cc717c",
+              "source": "reference/original/images/cgng18d/cgng18d.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG18D": {
+              "src": "../assets/art/after35/CGNG18D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                1,
+                1402,
+                1086
+              ],
+              "sha256": "0a03796b2aaa26d9353748687b2e0506feaf46bf02f546b3733284e1c0dac4ea",
+              "source": "assets/art/after35/CGNG18D.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG22DZ": {
+      "id": "CGNG22DZ",
+      "resource": "CGNG22DZ",
+      "label": "古河渚 · 粉色花纹居家服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG22DZ": {
+              "src": "../reference/original/images/cgng22dz/cgng22dz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "dba54c7eedcc7eb887a66284f6178d87137acaee41f0087d664923ce288ba6d1",
+              "source": "reference/original/images/cgng22dz/cgng22dz.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG22DZ": {
+              "src": "../assets/art/after35/CGNG22DZ.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                49,
+                0,
+                1410,
+                1086
+              ],
+              "sha256": "032288fe5d219dc5da3d267b8d5af3d424d829418cc5483f6106bbb50c89af73",
+              "source": "assets/art/after35/CGNG22DZ.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG23D": {
+      "id": "CGNG23D",
+      "resource": "CGNG23D",
+      "label": "古河渚 · 粉色花纹居家服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG23D": {
+              "src": "../reference/original/images/cgng23d/cgng23d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "6a737f0939316c025912a3b6214618c35039abad1d2f366e6c33bb16f872dd48",
+              "source": "reference/original/images/cgng23d/cgng23d.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG23D": {
+              "src": "../assets/art/after35/CGNG23D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                55,
+                1,
+                1211,
+                1086
+              ],
+              "sha256": "4fc452fed6cece8ea3ec2b89b43979b7541554853f5ead52bae003d4c5a8e8da",
+              "source": "assets/art/after35/CGNG23D.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG23DZ": {
+      "id": "CGNG23DZ",
+      "resource": "CGNG23DZ",
+      "label": "古河渚 · 粉色花纹居家服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG23DZ": {
+              "src": "../reference/original/images/cgng23dz/cgng23dz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "692b4ac1f96b6f94e08a1640d622a7c45f76a07faaa2c684838dcc321f709507",
+              "source": "reference/original/images/cgng23dz/cgng23dz.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG23DZ": {
+              "src": "../assets/art/after35/CGNG23DZ.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                49,
+                0,
+                1295,
+                1086
+              ],
+              "sha256": "7ca7c5c6027738bb466a77c2308b43b9bb3300a51dcfbc3c74361c6b6bf351fc",
+              "source": "assets/art/after35/CGNG23DZ.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG25D": {
+      "id": "CGNG25D",
+      "resource": "CGNG25D",
+      "label": "古河渚 · 粉色花纹居家服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG25D": {
+              "src": "../reference/original/images/cgng25d/cgng25d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                916,
+                960
+              ],
+              "sha256": "53a32368fc6d1c7337c051c4cfd67f97dbee52123203be6677920c48118d92d6",
+              "source": "reference/original/images/cgng25d/cgng25d.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG25D": {
+              "src": "../assets/art/after35/CGNG25D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                81,
+                0,
+                1078,
+                1086
+              ],
+              "sha256": "2d8586e9145ef23c3600063ef2596ba1a5a4c16df236dfbd5157a99899e47d3c",
+              "source": "assets/art/after35/CGNG25D.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG31D": {
+      "id": "CGNG31D",
+      "resource": "CGNG31D",
+      "label": "古河渚 · 粉色花纹居家服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG31D": {
+              "src": "../reference/original/images/cgng31d/cgng31d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                356,
+                73,
+                915,
+                960
+              ],
+              "sha256": "8e283141d53813cb6fc129f44a76026c93cec42b3affd28f00b1f72108cc1d7d",
+              "source": "reference/original/images/cgng31d/cgng31d.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG31D": {
+              "src": "../assets/art/after35/CGNG31D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                12,
+                1428,
+                1086
+              ],
+              "sha256": "e3a7a123582ded42fb18bae7e8b6662242a85eeb2d602c8a2ad985da9b9bd958",
+              "source": "assets/art/after35/CGNG31D.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG32D": {
+      "id": "CGNG32D",
+      "resource": "CGNG32D",
+      "label": "古河渚 · 粉色花纹居家服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG32D": {
+              "src": "../reference/original/images/cgng32d/cgng32d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                356,
+                73,
+                915,
+                960
+              ],
+              "sha256": "63dcbca59c7994fc234616176d8a94c71de0853935b5703418b9d24c18ee7b2d",
+              "source": "reference/original/images/cgng32d/cgng32d.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG32D": {
+              "src": "../assets/art/after35/CGNG32D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                220,
+                10,
+                1372,
+                1086
+              ],
+              "sha256": "07d8d8c248f390361e1f5ac850d4d1d8c2c6ec0a7d504c9cce95a2c89acbd751",
+              "source": "assets/art/after35/CGNG32D.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG33D": {
+      "id": "CGNG33D",
+      "resource": "CGNG33D",
+      "label": "古河渚 · 粉色花纹居家服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG33D": {
+              "src": "../reference/original/images/cgng33d/cgng33d.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                356,
+                73,
+                915,
+                960
+              ],
+              "sha256": "cb713c8959fccd7362b3030e814d0da7573c1c67945f6867bb8f4a0dc85cde0e",
+              "source": "reference/original/images/cgng33d/cgng33d.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG33D": {
+              "src": "../assets/art/after35/CGNG33D.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                11,
+                1406,
+                1086
+              ],
+              "sha256": "efbc0087697678b5d9172e5b7e951775ff0a4e10e9ea070df996d143162a4b7d",
+              "source": "assets/art/after35/CGNG33D.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-34"
+  "defaultChapter": "chapter-after-35"
 };
