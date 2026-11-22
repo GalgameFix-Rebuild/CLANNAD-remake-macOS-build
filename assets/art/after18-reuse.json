@@ -1,0 +1,33 @@
+{
+  "scope": "After Story May10 return to work; existing canonical assets reused",
+  "resources": 4,
+  "new": 0,
+  "reused": 4,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "BG048",
+      "output": "assets/art/after14/BG048.png",
+      "sha256": "1408cced7fb08548b0f9b725b57dfd02e4dbc3d70101264e4e457eeeb863fb63",
+      "new": false
+    },
+    {
+      "resource": "CGYS10",
+      "output": "assets/art/april19-21/CGYS10.png",
+      "sha256": "69ebfbd9e338a4d34f77937b35fef7ae6d0758824cfee53909591750cc850b64",
+      "new": false
+    },
+    {
+      "resource": "CGYS17",
+      "output": "assets/art/april29/CGYS17.png",
+      "sha256": "2f16c0b0c434a52d9317e0ecf38457b2a73beaacf25da8333126f5359246da99",
+      "new": false
+    },
+    {
+      "resource": "SCLBP00",
+      "output": "assets/art/after02/SCLBP00.png",
+      "sha256": "cceb952dc0453a5436638892299a1fcc862972f01d4761bca499b8d35af3e728",
+      "new": false
+    }
+  ]
+}

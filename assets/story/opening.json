@@ -1843306,8 +1843306,10 @@
       "background": "BG090",
       "portraits": [],
       "music_resource": "BGM08D",
-      "alternatives": [],
-      "next": null
+      "alternatives": [
+        "after-story.19022740"
+      ],
+      "next": "after-story.19022740"
     },
     {
       "id": "after-story.19022300",
@@ -1844164,11 +1844166,243 @@
       "background": "BG090",
       "portraits": [],
       "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19022740"
+      ],
+      "next": "after-story.19022740"
+    },
+    {
+      "id": "after-story.19022740",
+      "text": "新的一周开始了，又是努力上班的日子。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6230,
+        "text_id": 19022740
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19022750"
+      ],
+      "next": "after-story.19022750"
+    },
+    {
+      "id": "after-story.19022750",
+      "text": "「早上好。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6240,
+        "text_id": 19022750
+      },
+      "text_size": 27,
+      "background": "BG048",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19022760"
+      ],
+      "next": "after-story.19022760"
+    },
+    {
+      "id": "after-story.19022760",
+      "text": "「哦。」",
+      "speaker": "作業員",
+      "scene": "chapter",
+      "voice": "680017200",
+      "source": {
+        "scene": "seen6800",
+        "line": 6242,
+        "text_id": 19022760
+      },
+      "text_size": 27,
+      "background": "BG048",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19022770"
+      ],
+      "next": "after-story.19022770"
+    },
+    {
+      "id": "after-story.19022770",
+      "text": "大家都打了声招呼，但也依然是仅此而已。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6243,
+        "text_id": 19022770
+      },
+      "text_size": 27,
+      "background": "BG048",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19022780"
+      ],
+      "next": "after-story.19022780"
+    },
+    {
+      "id": "after-story.19022780",
+      "text": "我觉得这里还没有我的位置。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6244,
+        "text_id": 19022780
+      },
+      "text_size": 27,
+      "background": "BG048",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19022790"
+      ],
+      "next": "after-story.19022790"
+    },
+    {
+      "id": "after-story.19022790",
+      "text": "「冈崎，你拿着这个。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680017220",
+      "source": {
+        "scene": "seen6800",
+        "line": 6249,
+        "text_id": 19022790
+      },
+      "text_size": 27,
+      "background": "BG048",
+      "portraits": [
+        "CGYS17"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19022800"
+      ],
+      "next": "after-story.19022800"
+    },
+    {
+      "id": "after-story.19022800",
+      "text": "「这是什么？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6250,
+        "text_id": 19022800
+      },
+      "text_size": 27,
+      "background": "BG048",
+      "portraits": [
+        "CGYS17"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19022810"
+      ],
+      "next": "after-story.19022810"
+    },
+    {
+      "id": "after-story.19022810",
+      "text": "芳野哥交给我一叠纸。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6251,
+        "text_id": 19022810
+      },
+      "text_size": 27,
+      "background": "BG048",
+      "portraits": [
+        "CGYS17"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19022820"
+      ],
+      "next": "after-story.19022820"
+    },
+    {
+      "id": "after-story.19022820",
+      "text": "上面打印着字母和数字。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6252,
+        "text_id": 19022820
+      },
+      "text_size": 27,
+      "background": "BG048",
+      "portraits": [
+        "CGYS17"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19022830"
+      ],
+      "next": "after-story.19022830"
+    },
+    {
+      "id": "after-story.19022830",
+      "text": "「都是些单据。这是绝缘管的，这是防水套的…」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680017240",
+      "source": {
+        "scene": "seen6800",
+        "line": 6257,
+        "text_id": 19022830
+      },
+      "text_size": 27,
+      "background": "BG048",
+      "portraits": [
+        "CGYS10"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19022840"
+      ],
+      "next": "after-story.19022840"
+    },
+    {
+      "id": "after-story.19022840",
+      "text": "芳野哥一件件向我说明，但我依然完全不懂。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6258,
+        "text_id": 19022840
+      },
+      "text_size": 27,
+      "background": "BG048",
+      "portraits": [
+        "CGYS10"
+      ],
+      "music_resource": "BGM08D",
       "alternatives": [],
       "next": null
     }
   ],
-  "scope": "Complete school routes; After Story through the complete original Sunday May9 first day off and both authored choices, stopping before May10. Existing canonical art reused; genuine expression, folded-hand and clothing differences retained.",
+  "scope": "Complete school routes; After Story through the complete original Monday May10 return to work and invoice lesson, stopping before May11. Both Sunday endings continue; all art reused.",
   "credit_source": "reference/original/scripts/source/seen9076.ss:18",
   "source_tables": [
     {

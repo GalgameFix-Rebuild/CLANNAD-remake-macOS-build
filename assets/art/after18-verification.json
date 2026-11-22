@@ -1,0 +1,143 @@
+{
+  "status": "completed",
+  "chapter_key": "after-18",
+  "title": "After Story · 5月10日",
+  "score_fingerprint": "10192f75477791cb",
+  "user_art_acceptance": "not applicable; all art reused",
+  "review_scope": "Only new May10 content and affected previous save, calendar, history and navigation interfaces; earlier media and School witnesses reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "6fa5d98cd9186c003f046e99f50c36ab363ffabc",
+    "previous_fingerprint": "e4e7e29d3a3a7eef",
+    "previous_events": 171955,
+    "previous_messages": 86284,
+    "previous_score": "assets/direction/opening-after17-complete-v5.json",
+    "previous_story": "assets/story/opening-after17-complete-v5.json",
+    "chapter_key": "after-18",
+    "title": "After Story · 5月10日",
+    "source_ranges": {
+      "seen6800.ss": [
+        6215,
+        6265
+      ]
+    },
+    "previous_art_count": 1249,
+    "previous_art_canonical_sha256": "3de1360f8eaae5e660e3677e957c3d0c3dc9f5066e3d71bf6357b007c9aeb727",
+    "previous_scene_anchors": 2422,
+    "previous_scene_anchors_canonical_sha256": "da1629b08255dd815d53041f251943b531960c3dac10631fa0dcbe985062654a",
+    "scope_notes": [
+      "Complete original Monday return to work and invoice lesson, stopping before May11. No new choices.",
+      "Both Sunday final messages resume into May10 with previous choice flags retained.",
+      "All four resources reuse existing canonical art, including Monday SCLBP00, the work office and both Yoshino expressions.",
+      "Seven genuine profiles and all 24 inherited choice combinations; no historical School/media sweep."
+    ]
+  },
+  "totals": {
+    "messages": 86295,
+    "events": 171994,
+    "original_voices": 36874,
+    "art": 1249,
+    "checkpoints": 4292,
+    "timeline_anchors": 2426,
+    "timeline_kinds": {
+      "scene": 3632,
+      "choice": 285
+    },
+    "timeline_links": 4820
+  },
+  "incremental": {
+    "messages": 11,
+    "events": 39,
+    "new_voices": 3,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 0,
+    "reused_art": 4,
+    "new_timeline_anchors": 4,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after18/python-tests.log",
+      "artifacts/after18/rust-tests.log"
+    ],
+    "audio": "artifacts/after18/new-audio-verification.json",
+    "comparison": "artifacts/after18/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 5,
+      "record": "artifacts/after18/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 12,
+      "record": "artifacts/after18/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 17,
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "New May10 chapter and directly affected previous save, calendar, history and navigation interfaces only.",
+    "native_cases": 17,
+    "navigation_cases": 5,
+    "saved_scene_cases": 12,
+    "images_reviewed": [
+      "native-review/native-navigation-0.jpg",
+      "native-review/native-saves-0.jpg"
+    ],
+    "calendar": "B0510 correctly displays 5月10日（周一） with reused SCLBP00.",
+    "opening": "Original black narration is retained without a date bar; entering BG048 office restores the date bar.",
+    "stage": "Existing BG048 office and CGYS17/CGYS10 expressions display at the expected placement with clear contours. Their established artwork and indoor-lighting validation is reused.",
+    "continuation": "Both Sunday live final-message saves are retained; both completed saves resume May10 and roll back to their original final-message stage.",
+    "choices": "All 24 inherited choice combinations across seven genuine profiles reach the same complete Monday chapter with original flags retained.",
+    "end": "Four representative inherited Sunday combinations reach the Monday production boundary without entering May11.",
+    "comparison": "Four chapter resources point directly to existing original/canonical paths; no PNG copies for the review page.",
+    "progress": "Native inspection uses isolated saves and grants no normal progress.",
+    "historical_media_reswept": false
+  },
+  "direction": {
+    "calendar": "B0510",
+    "calendar_label": "5月10日（周一）",
+    "calendar_illustration": "SCLBP00",
+    "continued_previous_boundaries": [
+      "after-story.19022280",
+      "after-story.19022720"
+    ],
+    "first_message": "after-story.19022740",
+    "terminal_message": "after-story.19022840",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 7,
+    "inherited_choice_combinations": 24,
+    "paths": 168,
+    "new_choices": 0,
+    "all_previous_school_endings_kept_closed": true,
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after11-verification.json",
+    "art_lighting_validation_reused": [
+      "assets/art/after14-verification.json",
+      "assets/art/after16-verification.json"
+    ],
+    "school_choice_witnesses_replayed_this_chapter": 0
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "1848a7ad06ed2cdc06b379d4e5da03bdeb863300eb989345352922e87a6c7f96",
+    "release_rebuilt": false
+  },
+  "reuse": "assets/art/after18-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 0,
+    "page_png_copies": 0,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}

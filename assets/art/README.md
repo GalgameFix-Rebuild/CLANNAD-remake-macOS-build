@@ -169,3 +169,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 5月8日：15项美术全部读取已有原件，周六日历复用 `SCLBP05`，无新增图片。见 [after16-reuse.json](after16-reuse.json) 与 [after16-verification.json](after16-verification.json)。
 
 - After Story 5月9日：新增 `after17` 的秋生两张表情、渚三张真实差分及周日日历插画 `SCLBP06`，其余40项直接复用。B组保持统一竖幅，抱手差分共用姿势母图，无审阅页图片副本。见 [provenance.json](after17/provenance.json)、[after17-reuse.json](after17-reuse.json) 与 [after17-verification.json](after17-verification.json)。
+
+- After Story 5月10日：4项美术全部读取已有原件，周一日历复用 `SCLBP00`，无新增图片。见 [after18-reuse.json](after18-reuse.json) 与 [after18-verification.json](after18-verification.json)。

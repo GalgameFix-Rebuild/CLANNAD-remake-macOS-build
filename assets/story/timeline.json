@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "8e4e1e074e2b3c4344ce8ef67c0a6c06a2098a7ce001b15da08959722fb8bcdc",
-    "score": "ceb271046430b0fc05aea75a79a2c71d56768b2618bf22673b5f1d54537533db",
-    "scenes": "0829f50fc56a871c5e19eeee9c3c1ec11dc224d087a8c1929790aabd2e930426"
+    "story": "288a9d53be6859a9ddc7e6c7142a0512ae991afd8d0a90122dce3954e6d38897",
+    "score": "082b6521ed18673582ad44dc4d0542fff6f3fb044924e39e4f252e3ad1da3748",
+    "scenes": "e9cfdd548651f530e32bf0c6a9ec5c8dddbc42cc1f34e7c5cd1e960bfde9ea13"
   },
   "nodes": [
     {
@@ -40803,6 +40803,54 @@
       ]
     },
     {
+      "id": "scene.after18.after-story.19022740",
+      "kind": "scene",
+      "title": "新的一周开始",
+      "date": "after-18",
+      "section_id": "scene.after18.after-story.19022740",
+      "entry_message": "after-story.19022740",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after18.after-story.19022750",
+      "kind": "scene",
+      "title": "再次向同事问候",
+      "date": "after-18",
+      "section_id": "scene.after18.after-story.19022750",
+      "entry_message": "after-story.19022750",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after18.after-story.19022790",
+      "kind": "scene",
+      "title": "芳野交来工作传票",
+      "date": "after-18",
+      "section_id": "scene.after18.after-story.19022790",
+      "entry_message": "after-story.19022790",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after18.after-story.19022840",
+      "kind": "scene",
+      "title": "开始学习辨认物料",
+      "date": "after-18",
+      "section_id": "scene.after18.after-story.19022840",
+      "entry_message": "after-story.19022840",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -50368,6 +50416,10 @@
       "target": "scene.after17.after-story.19022280"
     },
     {
+      "source": "scene.after17.after-story.19022280",
+      "target": "scene.after18.after-story.19022740"
+    },
+    {
       "source": "scene.after17.after-story.19022300",
       "target": "scene.after17.after-story.19022400"
     },
@@ -50378,6 +50430,22 @@
     {
       "source": "scene.after17.after-story.19022600",
       "target": "scene.after17.after-story.19022720"
+    },
+    {
+      "source": "scene.after17.after-story.19022720",
+      "target": "scene.after18.after-story.19022740"
+    },
+    {
+      "source": "scene.after18.after-story.19022740",
+      "target": "scene.after18.after-story.19022750"
+    },
+    {
+      "source": "scene.after18.after-story.19022750",
+      "target": "scene.after18.after-story.19022790"
+    },
+    {
+      "source": "scene.after18.after-story.19022790",
+      "target": "scene.after18.after-story.19022840"
     },
     {
       "source": "scene.apr14.class",
