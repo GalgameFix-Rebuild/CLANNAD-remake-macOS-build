@@ -1,0 +1,153 @@
+{
+  "status": "completed",
+  "chapter_key": "after-16",
+  "title": "After Story · 5月8日",
+  "score_fingerprint": "6d31eee13ee663e0",
+  "user_art_acceptance": "not applicable; no new artwork",
+  "review_scope": "Only new May8 content and affected previous save, choice, calendar, navigation and stage interfaces; earlier media and School witnesses reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "836a857d3bd534dc3cd2a2caff20e36460a48b11",
+    "previous_fingerprint": "4480df88309122bc",
+    "previous_events": 171022,
+    "previous_messages": 85807,
+    "previous_score": "assets/direction/opening-after15-complete-v5.json",
+    "previous_story": "assets/story/opening-after15-complete-v5.json",
+    "chapter_key": "after-16",
+    "title": "After Story · 5月8日",
+    "source_ranges": {
+      "seen6800.ss": [
+        4879,
+        5096
+      ]
+    },
+    "previous_art_count": 1243,
+    "previous_art_canonical_sha256": "b9d6ae68ca6fd9eaf34a8f905e6a3acca82cb996b34e3caca066a0e777ed9d0f",
+    "previous_scene_anchors": 2380,
+    "previous_scene_anchors_canonical_sha256": "25d3a1b2af509f5dc4b60d45610879f4cff2c3a6a1efa067b95b3df15ccffb59",
+    "scope_notes": [
+      "Complete original Saturday workday and evening conversation, stopping before May9. No new choices.",
+      "All 15 resources read existing canonical art, including Saturday SCLBP05 and the recent work street, apartment and room variants.",
+      "Commented original engine commands stay inactive; no invented vehicle sound.",
+      "Seven genuine profiles and prior choices reused; no historical School/media sweep."
+    ]
+  },
+  "totals": {
+    "messages": 85884,
+    "events": 171179,
+    "original_voices": 36681,
+    "art": 1243,
+    "checkpoints": 4251,
+    "timeline_anchors": 2392,
+    "timeline_kinds": {
+      "scene": 3597,
+      "choice": 283
+    },
+    "timeline_links": 4781
+  },
+  "incremental": {
+    "messages": 77,
+    "events": 157,
+    "new_voices": 25,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 0,
+    "new_backgrounds": 0,
+    "new_calendar_illustrations": 0,
+    "new_sprites": 0,
+    "new_event_cgs": 0,
+    "reused_art": 15,
+    "new_timeline_anchors": 12,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after16/python-tests.log",
+      "artifacts/after16/rust-tests.log"
+    ],
+    "audio": "artifacts/after16/new-audio-verification.json",
+    "comparison": "artifacts/after16/review-browser/results.json",
+    "fixture_export": "artifacts/after16/rust-export.log"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 13,
+      "record": "artifacts/after16/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 14,
+      "record": "artifacts/after16/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 27,
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "Only new May8 content and affected previous-save, Saturday date, navigation and stage interfaces",
+    "native_cases": 27,
+    "contact_sheets": [
+      "artifacts/after16/native-review/native-navigation-0.jpg",
+      "artifacts/after16/native-review/native-saves-0.jpg"
+    ],
+    "new_art": false,
+    "art_findings": [
+      "All fifteen resources remain existing canonical files.",
+      "Work street, apartment exterior and room lighting reuse earlier verification; no old picture optimization or full art review."
+    ],
+    "interface_findings": [
+      "Saturday B0508 shows the existing SCLBP05 vignette and the correct new native date.",
+      "Previous completed Friday save continues to the first work scene; rollback recovers its actual lights-out last message in Gate::Message.",
+      "All 77 original messages are covered across seven genuine profiles and six inherited choice combinations.",
+      "Source-commented engine commands remain inactive.",
+      "Scene snapshots and six resulting progress states load correctly; review actions do not grant normal progress."
+    ],
+    "comparison": "review-browser/results.json",
+    "historical_art_review_repeated": false
+  },
+  "direction": {
+    "calendar": "B0508",
+    "calendar_label": "5月8日（周六）",
+    "calendar_illustration": "SCLBP05",
+    "calendar_ui": "native date drawing with existing Saturday illustration",
+    "continued_previous_boundary": "after-story.19017830",
+    "first_message": "after-story.19017850",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 7,
+    "inherited_choice_combinations": 6,
+    "paths": 42,
+    "new_choices": 0,
+    "previous_finished_save_paths": 1,
+    "all_previous_school_endings_kept_closed": true,
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after11-verification.json",
+    "art_lighting_validation_reused": [
+      "assets/art/after14-verification.json",
+      "assets/art/after15-verification.json"
+    ],
+    "school_choice_witnesses_replayed_this_chapter": 0
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "c8d2713f74f1a701c41b44fa8a374a16ddba72e1f1ef3419acdb2473a96118bd",
+    "release_rebuilt": false,
+    "existing_release": {
+      "bytes": 1915289344,
+      "modified_utc": "2026-11-18T03:17:49.814747+00:00"
+    }
+  },
+  "reuse": "assets/art/after16-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 0,
+    "page_png_copies": 0,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}

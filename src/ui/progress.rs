@@ -614,4 +614,14 @@ mod tests {
         assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
 
+    #[test]
+    fn after16_saturday_calendar_and_history_keep_the_new_date() {
+        let path=std::env::temp_dir().join(format!("clannad-after16-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();
+        ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));ui.perform(Action::Calendar("B0508".into()));ui.director.tick(1370);
+        let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);
+        ui.perform(Action::Jump("after-story.19018610".into()));ui.save(1);ui.load(1);assert_eq!(ui.director.state.resource,"BG044N1");
+        ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("5月8日")&&t.value.contains("星期六")));
+        assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
+
 }

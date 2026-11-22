@@ -39240,6 +39240,28 @@ window.ART_REVIEW_DATA = {
         "CGYS17H",
         "SCLBP04"
       ]
+    },
+    {
+      "id": "chapter-after-16",
+      "date": "after-16",
+      "name": "After Story · 5月8日",
+      "resources": [
+        "BG041Y",
+        "BG044N1",
+        "BG044Y",
+        "BG049B",
+        "CGNG10A",
+        "CGNG13A",
+        "CGNG14A",
+        "CGNG17A",
+        "CGNG23A",
+        "CGNG31A",
+        "CGYS10",
+        "CGYS11H",
+        "CGYS16",
+        "CGYS17H",
+        "SCLBP05"
+      ]
     }
   ],
   "chapterAssets": {
@@ -100448,5 +100470,5 @@ window.ART_REVIEW_DATA = {
       ]
     }
   },
-  "defaultChapter": "chapter-after-14"
+  "defaultChapter": "chapter-after-12"
 };

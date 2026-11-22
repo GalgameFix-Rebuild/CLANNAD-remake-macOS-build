@@ -165,3 +165,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 5月6日：新增 `after14` 的清晨／夕阳房间、事务所与工作街道4张背景，其余25项直接复用已有原件，周四日历读取 `SCLBP03`；人物夕阳使用原24号色调曲线。见 [provenance.json](after14/provenance.json)、[after14-reuse.json](after14-reuse.json) 与 [after14-verification.json](after14-verification.json)。
 
 - After Story 5月7日：新增 `after15` 的公寓夕阳外观、熄灯房间及周五日历插画 `SCLBP04`，其余17项复用已有原件。见 [provenance.json](after15/provenance.json)、[after15-reuse.json](after15-reuse.json) 与 [after15-verification.json](after15-verification.json)。
+
+- After Story 5月8日：15项美术全部读取已有原件，周六日历复用 `SCLBP05`，无新增图片。见 [after16-reuse.json](after16-reuse.json) 与 [after16-verification.json](after16-verification.json)。

@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "e0b69e565e29462453e1a16ced5081d40d6c918bc63952541ff41d45bfcfbc32",
-    "score": "f3d24a10f2971679b910476970d683124c0ae9d4f668af456ede4f65fc7c83fd",
-    "scenes": "910b0b95e3d6eeef288157a06860154940f1b637ffc1831ce63585a74ce140a4"
+    "story": "b91647655b4e68360174ffc9534141b78bf729b3ea55cc746a5407f75008db23",
+    "score": "902cc46caab83aca64aa9624462b4dbeccca2b71e10a9890554835b081707ba8",
+    "scenes": "7db8e63761aeef420184dac03bd718bf9dc939605f60315aed6e44e172b1e99b"
   },
   "nodes": [
     {
@@ -40287,6 +40287,150 @@
       ]
     },
     {
+      "id": "scene.after16.after-story.19017850",
+      "kind": "scene",
+      "title": "周六也要上班",
+      "date": "after-16",
+      "section_id": "scene.after16.after-story.19017850",
+      "entry_message": "after-story.19017850",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after16.after-story.19017900",
+      "kind": "scene",
+      "title": "右肩和工作的速度",
+      "date": "after-16",
+      "section_id": "scene.after16.after-story.19017900",
+      "entry_message": "after-story.19017900",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after16.after-story.19018000",
+      "kind": "scene",
+      "title": "芳野要求立即下来",
+      "date": "after-16",
+      "section_id": "scene.after16.after-story.19018000",
+      "entry_message": "after-story.19018000",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after16.after-story.19018020",
+      "kind": "scene",
+      "title": "对工作动作的疑问",
+      "date": "after-16",
+      "section_id": "scene.after16.after-story.19018020",
+      "entry_message": "after-story.19018020",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after16.after-story.19018070",
+      "kind": "scene",
+      "title": "归途的车内",
+      "date": "after-16",
+      "section_id": "scene.after16.after-story.19018070",
+      "entry_message": "after-story.19018070",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after16.after-story.19018110",
+      "kind": "scene",
+      "title": "芳野再次确认",
+      "date": "after-16",
+      "section_id": "scene.after16.after-story.19018110",
+      "entry_message": "after-story.19018110",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after16.after-story.19018210",
+      "kind": "scene",
+      "title": "终于恢复了一些体力",
+      "date": "after-16",
+      "section_id": "scene.after16.after-story.19018210",
+      "entry_message": "after-story.19018210",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after16.after-story.19018240",
+      "kind": "scene",
+      "title": "回家帮忙准备晚饭",
+      "date": "after-16",
+      "section_id": "scene.after16.after-story.19018240",
+      "entry_message": "after-story.19018240",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after16.after-story.19018300",
+      "kind": "scene",
+      "title": "两个人的餐桌",
+      "date": "after-16",
+      "section_id": "scene.after16.after-story.19018300",
+      "entry_message": "after-story.19018300",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after16.after-story.19018400",
+      "kind": "scene",
+      "title": "给渚的新拖鞋",
+      "date": "after-16",
+      "section_id": "scene.after16.after-story.19018400",
+      "entry_message": "after-story.19018400",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after16.after-story.19018500",
+      "kind": "scene",
+      "title": "逐渐习惯的生活",
+      "date": "after-16",
+      "section_id": "scene.after16.after-story.19018500",
+      "entry_message": "after-story.19018500",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after16.after-story.19018610",
+      "kind": "scene",
+      "title": "继续一起生活的希望",
+      "date": "after-16",
+      "section_id": "scene.after16.after-story.19018610",
+      "entry_message": "after-story.19018610",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -49644,6 +49788,54 @@
     {
       "source": "scene.after15.after-story.19017820",
       "target": "scene.after15.after-story.19017830"
+    },
+    {
+      "source": "scene.after15.after-story.19017830",
+      "target": "scene.after16.after-story.19017850"
+    },
+    {
+      "source": "scene.after16.after-story.19017850",
+      "target": "scene.after16.after-story.19017900"
+    },
+    {
+      "source": "scene.after16.after-story.19017900",
+      "target": "scene.after16.after-story.19018000"
+    },
+    {
+      "source": "scene.after16.after-story.19018000",
+      "target": "scene.after16.after-story.19018020"
+    },
+    {
+      "source": "scene.after16.after-story.19018020",
+      "target": "scene.after16.after-story.19018070"
+    },
+    {
+      "source": "scene.after16.after-story.19018070",
+      "target": "scene.after16.after-story.19018110"
+    },
+    {
+      "source": "scene.after16.after-story.19018110",
+      "target": "scene.after16.after-story.19018210"
+    },
+    {
+      "source": "scene.after16.after-story.19018210",
+      "target": "scene.after16.after-story.19018240"
+    },
+    {
+      "source": "scene.after16.after-story.19018240",
+      "target": "scene.after16.after-story.19018300"
+    },
+    {
+      "source": "scene.after16.after-story.19018300",
+      "target": "scene.after16.after-story.19018400"
+    },
+    {
+      "source": "scene.after16.after-story.19018400",
+      "target": "scene.after16.after-story.19018500"
+    },
+    {
+      "source": "scene.after16.after-story.19018500",
+      "target": "scene.after16.after-story.19018610"
     },
     {
       "source": "scene.apr14.class",
