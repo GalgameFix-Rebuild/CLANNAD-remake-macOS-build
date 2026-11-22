@@ -1,0 +1,166 @@
+{
+  "status": "completed",
+  "chapter_key": "after-26",
+  "title": "After Story · 5月18日",
+  "score_fingerprint": "c869b689053f91e1",
+  "user_art_acceptance": "not applicable; all art reused",
+  "review_scope": "Only new May18 content and affected previous save, calendar, history and navigation interfaces; earlier media and School witnesses reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "bd00119ffe0aa0f4608a9bb9257a49281338a848",
+    "previous_fingerprint": "66a4e0c8d7e481ab",
+    "previous_events": 173724,
+    "previous_messages": 87165,
+    "previous_score": "assets/direction/opening-after25-complete-v5.json",
+    "previous_story": "assets/story/opening-after25-complete-v5.json",
+    "chapter_key": "after-26",
+    "title": "After Story · 5月18日",
+    "source_ranges": {
+      "seen6800.ss": [
+        8689,
+        8870
+      ]
+    },
+    "previous_art_count": 1263,
+    "previous_art_canonical_sha256": "828a39f338a65d4a67bac6acfd39e25024bf21968a1a847973312fa34cb1dba6",
+    "previous_scene_anchors": 2572,
+    "previous_scene_anchors_canonical_sha256": "b3c547db6dcc6c76651c9079881fdcf9f1371ee7194d0b41d2b9c68409f196d1",
+    "scope_notes": [
+      "Complete original Tuesday residential wiring, black attic repair narration, office schedule discussion and Sunday-off confirmation, stopping before May19. No new choices.",
+      "All eleven art resources use existing canonical files; Tuesday SCLBP07 reused.",
+      "Attic work remains original black narration. Evening office uses original tone3 on casual Yoshino, then resets0 for home; existing closeup Nagisa retained.",
+      "Seven genuine profiles and all 864 inherited choice combinations; previous School/media verification reused."
+    ]
+  },
+  "totals": {
+    "messages": 87224,
+    "events": 173857,
+    "original_voices": 37224,
+    "art": 1263,
+    "checkpoints": 4478,
+    "timeline_anchors": 2591,
+    "timeline_kinds": {
+      "scene": 3801,
+      "choice": 290
+    },
+    "timeline_links": 5006
+  },
+  "incremental": {
+    "messages": 59,
+    "events": 133,
+    "new_voices": 21,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 0,
+    "reused_art": 11,
+    "new_timeline_anchors": 19,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after26/python-tests.log",
+      "artifacts/after26/rust-tests.log"
+    ],
+    "audio": "artifacts/after26/new-audio-verification.json",
+    "comparison": "artifacts/after26/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 20,
+      "record": "artifacts/after26/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 14,
+      "record": "artifacts/after26/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 34,
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "New May18 story and affected save/date/navigation interfaces, including the newly used sunset-office and casual-Yoshino combination; all art reused.",
+    "screenshots_reviewed": [
+      "native-review/native-navigation-0.jpg",
+      "native-review/native-navigation-1.jpg",
+      "native-review/native-saves-0.jpg",
+      "native-navigation/group-37/after-story.19032470.png",
+      "native-navigation/group-37/after-story.19032530.png",
+      "native-saves/saved-scenes/after-story.19032610.png"
+    ],
+    "findings": [
+      "All 19 scene anchors and Tuesday calendar display the new day; 20 navigation and 14 saved-state checks passed.",
+      "Residential daytime work uses BG033 and existing work-clothes Yoshino. The attic repair remains the original black narration with no invented flashlight flash or repair CG.",
+      "Original CGYS10A/11A references were viewed to confirm the blue denim jacket, light crew-neck shirt, folded arms and the neutral/open versus closed-eye expressions. These exact reused sprites appear under original tone3 in the sunset office.",
+      "Native sunset composition preserves coherent warm skin and cloth shading alongside the left-window illumination. The two existing expression/framing variants are retained; no old art or layout replacement made.",
+      "At home tone resets to0 and existing CGNG23AZ displays the authored smiling closeup, complete loop strands and clasped hands against BG044N1. No office sunset tint leaks into the home scene.",
+      "Old finished save resumes at 19032090; inherited flags, calendar, live scenes and finished saves restore without granting normal progress.",
+      "All comparison cases read existing BG048Y/CGYS10A/CGNG23AZ/SCLBP07 canonical files directly; no PNG copies."
+    ],
+    "new_lighting_checks": [
+      {
+        "background": "BG048Y",
+        "portraits": [
+          {
+            "resource": "CGYS10A",
+            "sha256": "f4ac88423f04ee7f25cd2bb4c92aafeaa4adc0b5eab2544dce49a77fd0645ffb"
+          },
+          {
+            "resource": "CGYS11A",
+            "sha256": "398ab19ec3cabdbfbef74947e7ae48a2df2e10b64470a9312b44a2070e60486b"
+          }
+        ],
+        "character_tone": 3,
+        "status": "passed",
+        "screenshots": [
+          "native-navigation/group-37/after-story.19032470.png",
+          "native-navigation/group-37/after-story.19032530.png"
+        ],
+        "scene_lighting_variant_needed": false
+      }
+    ],
+    "earlier_media_validation_reused": true
+  },
+  "direction": {
+    "calendar": "B0518",
+    "calendar_label": "5月18日（周二）",
+    "calendar_illustration": "SCLBP07",
+    "continued_previous_boundaries": [
+      "after-story.19032070"
+    ],
+    "first_message": "after-story.19032090",
+    "terminal_message": "after-story.19032670",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 7,
+    "inherited_choice_combinations": 864,
+    "paths": 6048,
+    "new_choices": 0,
+    "all_previous_school_endings_kept_closed": true,
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after11-verification.json",
+    "art_lighting_validation_reused": [
+      "assets/art/after13-verification.json",
+      "assets/art/after22-verification.json"
+    ],
+    "school_choice_witnesses_replayed_this_chapter": 0
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "cbca6283945bbc1101e6e1a17c15c6b35d657c14154ab6d5b061c1f7d94eeb60",
+    "release_rebuilt": false
+  },
+  "reuse": "assets/art/after26-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 0,
+    "page_png_copies": 0,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}
