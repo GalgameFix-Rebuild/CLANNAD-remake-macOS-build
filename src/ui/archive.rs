@@ -14,6 +14,14 @@ use winit::keyboard::{Key, NamedKey};
 const PAGES: usize = 10;
 const SLOTS_PER_PAGE: usize = 8;
 const COLUMNS: usize = 4;
+const MANUAL_SLOTS: std::ops::RangeInclusive<usize> = 1..=PAGES * SLOTS_PER_PAGE;
+const PAGE_RAIL: Rect = [748., 107., 432., 44.];
+
+fn page_button(page: usize) -> Rect {
+    let [x, y, w, h] = PAGE_RAIL;
+    let width = w / PAGES as f32;
+    [x + page as f32 * width, y, width, h]
+}
 
 #[derive(Deserialize)]
 struct Section {
@@ -43,6 +51,8 @@ pub(super) struct Archive {
     sections: HashMap<String, BTreeMap<u32, Section>>,
     page: usize,
     slots: [Slot; SLOTS_PER_PAGE],
+    marker: settings_design::ValueMotion,
+    page_hover: [f32; PAGES],
     quick: bool,
     selection: Option<usize>,
     last_click: Option<(usize, Instant, (f32, f32))>,
@@ -120,6 +130,20 @@ impl Archive {
     fn visible_slots(&self) -> Range<usize> {
         let first = self.page * SLOTS_PER_PAGE + 1;
         first..first + SLOTS_PER_PAGE
+    }
+
+    pub(super) fn tick_pages(&mut self, delta: u64, pointer: Option<(f32, f32)>, animated: bool) {
+        self.marker.tick_duration(delta, animated, 260);
+        let blend = if animated {
+            1. - (-(delta as f32) / 48.).exp()
+        } else {
+            1.
+        };
+        for (page, hover) in self.page_hover.iter_mut().enumerate() {
+            let over = pointer.is_some_and(|point| contains(page_button(page), point));
+            let target = if over { 1. } else { 0. };
+            *hover += (target - *hover) * blend;
+        }
     }
 
     fn activate_on_second_click(&mut self, slot: usize, now: Instant, pos: (f32, f32)) -> bool {
@@ -300,7 +324,8 @@ impl Ui {
     fn read_archive_slot(&self, slot: usize) -> Slot {
         let path = self.slot(slot);
         let meta = match std::fs::metadata(&path) {
-            Ok(meta) => meta,
+            Ok(meta) if meta.is_file() => meta,
+            Ok(_) => return Slot::Unavailable,
             Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Slot::Empty,
             Err(_) => return Slot::Unavailable,
         };
@@ -310,9 +335,48 @@ impl Ui {
             .map_or(Slot::Unavailable, Slot::Saved)
     }
 
-    pub(super) fn refresh_archive(&mut self) {
+    fn newest_archive_slot(&self) -> Option<(usize, Slot)> {
+        // Rank by the same file timestamp shown on each card. Decode newest first so
+        // a damaged or incompatible slot cannot hide an older readable save.
+        let mut candidates: Vec<_> = MANUAL_SLOTS
+            .filter_map(|slot| {
+                let meta = std::fs::metadata(self.slot(slot)).ok()?;
+                meta.is_file()
+                    .then(|| (std::cmp::Reverse(meta.modified().ok()), slot))
+            })
+            .collect();
+        candidates.sort_unstable();
+        candidates.into_iter().find_map(|(_, slot)| {
+            let entry = self.read_archive_slot(slot);
+            matches!(entry, Slot::Saved(_)).then_some((slot, entry))
+        })
+    }
+
+    pub(super) fn open_archive(&mut self) {
+        let latest = (self.view == View::Load)
+            .then(|| self.newest_archive_slot())
+            .flatten();
+        let target = if self.view == View::Save {
+            MANUAL_SLOTS
+                .into_iter()
+                .find(|&slot| matches!(self.slot(slot).try_exists(), Ok(false)))
+        } else {
+            latest.as_ref().map(|(slot, _)| *slot)
+        };
+        self.archive.page = (target.unwrap_or(1) - 1) / SLOTS_PER_PAGE;
+        self.archive.marker.snap(self.archive.page as f32);
+        self.archive.page_hover.fill(0.);
+        self.refresh_archive(latest);
+    }
+
+    fn refresh_archive(&mut self, mut cached: Option<(usize, Slot)>) {
         let first = self.archive.visible_slots().start;
-        self.archive.slots = std::array::from_fn(|i| self.read_archive_slot(first + i));
+        self.archive.slots = std::array::from_fn(|i| {
+            let slot = first + i;
+            cached
+                .take_if(|(id, _)| *id == slot)
+                .map_or_else(|| self.read_archive_slot(slot), |(_, entry)| entry)
+        });
         self.archive.quick = self.slot(0).is_file();
         self.archive.selection = None;
         self.archive.cancel_double_click();
@@ -321,10 +385,17 @@ impl Ui {
     pub(super) fn set_archive_page(&mut self, page: usize) {
         if matches!(self.view, View::Save | View::Load) && page < PAGES && page != self.archive.page
         {
+            if self.settings.no_window_animation {
+                self.archive.marker.snap(page as f32);
+            } else {
+                self.archive
+                    .marker
+                    .select(self.archive.page as f32, page as f32);
+            }
             self.archive.page = page;
             // Discard old hit targets until the next frame builds this page's targets.
             self.buttons.clear();
-            self.refresh_archive();
+            self.refresh_archive(None);
         }
     }
 
@@ -445,47 +516,53 @@ impl Ui {
             15.,
             muted,
         );
-        let [tabs_x, tabs_y, tabs_width, tabs_height] = [610., 84., 570., 48.];
-        f.rect(
-            [tabs_x, tabs_y, tabs_width, tabs_height],
-            self.menu_control(false),
-        );
-        f.quads.last_mut().unwrap().rounding = [6., 0.];
-        let tab_width = (tabs_width - 10.) / PAGES as f32;
+        let baseline = PAGE_RAIL[1] + PAGE_RAIL[3] - 1.;
+        f.rect([100., baseline, 1080., 1.], self.menu_accent(0.6));
+        let page_ink = if p.dark {
+            [179, 214, 232, 255]
+        } else {
+            [63, 101, 124, 255]
+        };
         for page in 0..PAGES {
-            let x = tabs_x + 5. + page as f32 * tab_width;
-            let rect = [x + 2., tabs_y + 4., tab_width - 4., tabs_height - 8.];
+            let rect = page_button(page);
+            let [x, y, w, _] = rect;
             let selected = page == self.archive.page;
-            if selected || contains(rect, pointer) {
-                f.rect(rect, self.menu_control(true));
-                f.quads.last_mut().unwrap().rounding = [4., 0.];
-            }
+            let hover = self.archive.page_hover[page];
+            let ink = if selected { p.ink } else { muted };
+            let ink = std::array::from_fn(|i| {
+                (ink[i] as f32 + (page_ink[i] as f32 - ink[i] as f32) * hover).round() as u8
+            });
             f.styled_text(
                 format!("archive_page_{page}"),
                 (page + 1).to_string(),
-                [x, tabs_y + 8., tab_width, 31.],
-                18.,
-                if selected { p.ink } else { muted },
+                [x, y + 6. - 2. * hover, w, 29.],
+                17.,
+                ink,
                 TextStyle {
                     centered: true,
                     weight: if selected {
-                        Weight::SEMIBOLD
+                        Weight::BOLD
                     } else {
-                        Weight::NORMAL
+                        Weight::MEDIUM
                     },
                     ..Default::default()
                 },
             );
-            if selected {
-                f.rect([x + (tab_width - 18.) * 0.5, tabs_y + 38., 18., 2.], accent);
-            } else {
+            if !selected {
                 self.buttons.push(Button {
                     rect,
                     action: Action::ArchivePage(page),
                 });
             }
         }
-        f.rect([100., 150., 1080., 1.], self.menu_accent(0.6));
+        let width = PAGE_RAIL[2] / PAGES as f32;
+        let center = PAGE_RAIL[0] + (self.archive.marker.value + 0.5) * width;
+        let bookmark = settings_design::color([page_ink[0], page_ink[1], page_ink[2]], 1.);
+        f.rect(
+            [center - width * 0.37, baseline - 5., width * 0.74, 6.],
+            bookmark,
+        );
+        f.quads.last_mut().unwrap().shape = 14.;
         for (index, (slot, entry)) in self
             .archive
             .visible_slots()
@@ -670,6 +747,55 @@ mod tests {
         assert!(!click(8, 730, 80.));
         assert!(click(8, 770, 83.));
         assert!(!click(8, 800, 83.));
+    }
+
+    #[test]
+    fn reopening_archive_locates_the_latest_manual_save_or_first_free_slot() {
+        use std::fs::{self, File};
+        use std::time::SystemTime;
+        let (mut ui, path) = super::super::tests::temporary_ui("archive-entry-pages");
+        ui.settings.no_window_animation = true;
+        ui.perform(Action::Jump("hill.question".into()));
+        ui.perform(Action::Open(View::Load));
+        assert_eq!(ui.archive.page, 0);
+
+        let snapshot = ui.engine.snapshot();
+        for (slot, seconds) in [(0, 500), (9, 100), (74, 200)] {
+            persistence::write_snapshot(&ui.slot(slot), &snapshot).unwrap();
+            File::open(ui.slot(slot))
+                .unwrap()
+                .set_modified(SystemTime::UNIX_EPOCH + Duration::from_secs(seconds))
+                .unwrap();
+        }
+        for slot in 1..=8 {
+            fs::write(ui.slot(slot), "invalid").unwrap();
+        }
+        ui.perform(Action::Open(View::Save));
+        assert_eq!(ui.archive.page, 1); // Slot 10 is the first free position.
+        ui.set_archive_page(7);
+        assert_eq!(ui.archive.page, 7);
+        ui.perform(Action::Open(View::Load));
+        assert_eq!(ui.archive.page, 9);
+        assert_eq!(ui.archive.marker.value, 9.);
+        assert!(matches!(ui.archive.slots[1], Slot::Saved(_)));
+        // Overwriting an earlier slot should move the next entry back to its page.
+        ui.perform(Action::Open(View::Save));
+        ui.perform(Action::Save(9));
+        assert_eq!(ui.archive.page, 1);
+        ui.perform(Action::Open(View::Load));
+        assert_eq!(ui.archive.page, 1);
+        fs::remove_file(ui.slot(3)).unwrap();
+        ui.perform(Action::Open(View::Save));
+        assert_eq!(ui.archive.page, 0);
+        for slot in MANUAL_SLOTS {
+            if !ui.slot(slot).exists() {
+                fs::write(ui.slot(slot), "occupied").unwrap();
+            }
+        }
+        ui.perform(Action::Open(View::Load));
+        ui.perform(Action::Open(View::Save));
+        assert_eq!(ui.archive.page, 0);
+        fs::remove_dir_all(path).unwrap();
     }
 
     #[test]

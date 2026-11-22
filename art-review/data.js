@@ -8467,6 +8467,18 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGNG17EZ",
           "label": "双手抱合"
+        },
+        {
+          "id": "CGNG16BZ",
+          "label": ""
+        },
+        {
+          "id": "CGNG17BZ",
+          "label": ""
+        },
+        {
+          "id": "CGNG19B",
+          "label": ""
         }
       ],
       "versions": [
@@ -9826,6 +9838,45 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "c51d820424e6c99b92844d910220c8b9effc37b1a1ed6a4c72002d875973a487",
               "source": "reference/original/images/cgng17ez/cgng17ez.png"
+            },
+            "CGNG16BZ": {
+              "src": "../reference/original/images/cgng16bz/cgng16bz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "7e47c89c2acd30d59ded9090d1b793e97cfd9fa233cef466d0f14a3c7344cd72",
+              "source": "reference/original/images/cgng16bz/cgng16bz.png"
+            },
+            "CGNG17BZ": {
+              "src": "../reference/original/images/cgng17bz/cgng17bz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "64f173d1b79f8f2c4096afebfba43b2707a87d7b8e50150e76d2b53cbc724f21",
+              "source": "reference/original/images/cgng17bz/cgng17bz.png"
+            },
+            "CGNG19B": {
+              "src": "../reference/original/images/cgng19b/cgng19b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "772df8373e8c7ac549eb283e5d31eae6a3bcb834b8ab0a15736892e5e0f641ec",
+              "source": "reference/original/images/cgng19b/cgng19b.png"
             }
           }
         },
@@ -11185,6 +11236,45 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "6faaad74f2785c1874ce654d962d19f35e8a5057dc8469e291143630974ca646",
               "source": "assets/art/after13/CGNG17EZ.png"
+            },
+            "CGNG16BZ": {
+              "src": "../assets/art/after17/CGNG16BZ.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                239,
+                27,
+                872,
+                1448
+              ],
+              "sha256": "eedbdb1762e1cacfe0a676a0c1a305943f11bbd3b88253900929f0ee10970df9",
+              "source": "assets/art/after17/CGNG16BZ.png"
+            },
+            "CGNG17BZ": {
+              "src": "../assets/art/after17/CGNG17BZ.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                238,
+                24,
+                874,
+                1448
+              ],
+              "sha256": "3b51eabc50a6f2688ae09f92fae1c88b3ba431d8f450b70c09b68ab501324468",
+              "source": "assets/art/after17/CGNG17BZ.png"
+            },
+            "CGNG19B": {
+              "src": "../assets/art/after17/CGNG19B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                205,
+                25,
+                897,
+                1448
+              ],
+              "sha256": "8518684ab595ca74ea80c8bb8452c2bd27cf70f90c56ce92ce2a84f166a3bb39",
+              "source": "assets/art/after17/CGNG19B.png"
             }
           }
         }
@@ -25982,6 +26072,14 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGAK15T",
           "label": ""
+        },
+        {
+          "id": "CGAK18",
+          "label": ""
+        },
+        {
+          "id": "CGAK21E",
+          "label": ""
         }
       ],
       "versions": [
@@ -27237,6 +27335,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "cba18f2a1da123f05976c36eee384314c34ad48c6d98b8f5cb54e09cd01b57db",
               "source": "reference/original/images/cgak12t/cgak12t.png"
+            },
+            "CGAK18": {
+              "src": "../reference/original/images/cgak18/cgak18.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                197,
+                0,
+                1088,
+                960
+              ],
+              "sha256": "d4de31d3fcea97b9ac22e70a9893cc1906ec166236f9c3a1b3ba70c82bbc917b",
+              "source": "reference/original/images/cgak18/cgak18.png"
+            },
+            "CGAK21E": {
+              "src": "../reference/original/images/cgak21e/cgak21e.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                197,
+                0,
+                1088,
+                960
+              ],
+              "sha256": "b612899122158c9dccb5bcfb5818456bbaa42d632cad71eca05c625feb38c211",
+              "source": "reference/original/images/cgak21e/cgak21e.png"
             }
           }
         },
@@ -28492,6 +28616,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "8f50eac323428f28f50675d81f9cbf973b6eff82d0d7f5fd3e7a397af2105bf9",
               "source": "assets/art/may11/CGAK12T.png"
+            },
+            "CGAK18": {
+              "src": "../assets/art/after17/CGAK18.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                222,
+                0,
+                1222,
+                1086
+              ],
+              "sha256": "c06d35d55b23cfa6b3cc34e4f0f9610b02b2629e2f0a6f2d9cd3fe897bba8962",
+              "source": "assets/art/after17/CGAK18.png"
+            },
+            "CGAK21E": {
+              "src": "../assets/art/after17/CGAK21E.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                243,
+                0,
+                1217,
+                1086
+              ],
+              "sha256": "36c61cb6c85c77190e81ca5e98f19712680915b15936496dbb244335fc3cd3ca",
+              "source": "assets/art/after17/CGAK21E.png"
             }
           }
         }
@@ -39261,6 +39411,59 @@ window.ART_REVIEW_DATA = {
         "CGYS16",
         "CGYS17H",
         "SCLBP05"
+      ]
+    },
+    {
+      "id": "chapter-after-17",
+      "date": "after-17",
+      "name": "After Story · 5月9日",
+      "resources": [
+        "BG001",
+        "BG002",
+        "BG007",
+        "BG033N",
+        "BG090",
+        "CGAK11E",
+        "CGAK12",
+        "CGAK12E",
+        "CGAK13",
+        "CGAK13E",
+        "CGAK14",
+        "CGAK14E",
+        "CGAK15",
+        "CGAK15E",
+        "CGAK17E",
+        "CGAK18",
+        "CGAK18E",
+        "CGAK19",
+        "CGAK19E",
+        "CGAK21E",
+        "CGAK22",
+        "CGAK22E",
+        "CGAK23",
+        "CGAK26E",
+        "CGNG10B",
+        "CGNG12B",
+        "CGNG13B",
+        "CGNG16B",
+        "CGNG16BZ",
+        "CGNG17B",
+        "CGNG17BZ",
+        "CGNG19B",
+        "CGNG23B",
+        "CGNG23BZ",
+        "CGNG31B",
+        "CGNG33B",
+        "CGSN10E",
+        "CGSN11E",
+        "CGSN11HE",
+        "CGSN12HE",
+        "CGSN14",
+        "CGSN15E",
+        "CGSN20",
+        "CGSN20E",
+        "CGSN21",
+        "SCLBP06"
       ]
     }
   ],
@@ -100468,7 +100671,297 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "CGNG16BZ": {
+      "id": "CGNG16BZ",
+      "resource": "CGNG16BZ",
+      "label": "",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG16BZ": {
+              "src": "../reference/original/images/cgng16bz/cgng16bz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "7e47c89c2acd30d59ded9090d1b793e97cfd9fa233cef466d0f14a3c7344cd72",
+              "source": "reference/original/images/cgng16bz/cgng16bz.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG16BZ": {
+              "src": "../assets/art/after17/CGNG16BZ.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                239,
+                27,
+                872,
+                1448
+              ],
+              "sha256": "eedbdb1762e1cacfe0a676a0c1a305943f11bbd3b88253900929f0ee10970df9",
+              "source": "assets/art/after17/CGNG16BZ.png"
+            }
+          }
+        }
+      ]
+    },
+    "SCLBP06": {
+      "id": "SCLBP06",
+      "resource": "SCLBP06",
+      "label": "",
+      "kind": "calendar",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "SCLBP06": {
+              "src": "../reference/original/images/SCLBP06/SCLBP06.png",
+              "width": 410,
+              "height": 910,
+              "bounds": [
+                0,
+                0,
+                410,
+                910
+              ],
+              "sha256": "fbfb5a542233a4f76788f9bff792381a4db953b16f607d48baad5cf7dd7bdb2c",
+              "source": "reference/original/images/SCLBP06/SCLBP06.png",
+              "presentation": "calendar"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "SCLBP06": {
+              "src": "../assets/art/after17/SCLBP06.png",
+              "width": 842,
+              "height": 1869,
+              "bounds": [
+                0,
+                0,
+                842,
+                1869
+              ],
+              "sha256": "de26b48a5c68843ed660a52d741e9831faa4c8cb7d6d276c040a2fb306d2e703",
+              "source": "assets/art/after17/SCLBP06.png",
+              "presentation": "calendar"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK21E": {
+      "id": "CGAK21E",
+      "resource": "CGAK21E",
+      "label": "",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK21E": {
+              "src": "../reference/original/images/cgak21e/cgak21e.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                197,
+                0,
+                1088,
+                960
+              ],
+              "sha256": "b612899122158c9dccb5bcfb5818456bbaa42d632cad71eca05c625feb38c211",
+              "source": "reference/original/images/cgak21e/cgak21e.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK21E": {
+              "src": "../assets/art/after17/CGAK21E.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                243,
+                0,
+                1217,
+                1086
+              ],
+              "sha256": "36c61cb6c85c77190e81ca5e98f19712680915b15936496dbb244335fc3cd3ca",
+              "source": "assets/art/after17/CGAK21E.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG19B": {
+      "id": "CGNG19B",
+      "resource": "CGNG19B",
+      "label": "",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG19B": {
+              "src": "../reference/original/images/cgng19b/cgng19b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "772df8373e8c7ac549eb283e5d31eae6a3bcb834b8ab0a15736892e5e0f641ec",
+              "source": "reference/original/images/cgng19b/cgng19b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG19B": {
+              "src": "../assets/art/after17/CGNG19B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                205,
+                25,
+                897,
+                1448
+              ],
+              "sha256": "8518684ab595ca74ea80c8bb8452c2bd27cf70f90c56ce92ce2a84f166a3bb39",
+              "source": "assets/art/after17/CGNG19B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG17BZ": {
+      "id": "CGNG17BZ",
+      "resource": "CGNG17BZ",
+      "label": "",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG17BZ": {
+              "src": "../reference/original/images/cgng17bz/cgng17bz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                381,
+                113,
+                917,
+                960
+              ],
+              "sha256": "64f173d1b79f8f2c4096afebfba43b2707a87d7b8e50150e76d2b53cbc724f21",
+              "source": "reference/original/images/cgng17bz/cgng17bz.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG17BZ": {
+              "src": "../assets/art/after17/CGNG17BZ.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                238,
+                24,
+                874,
+                1448
+              ],
+              "sha256": "3b51eabc50a6f2688ae09f92fae1c88b3ba431d8f450b70c09b68ab501324468",
+              "source": "assets/art/after17/CGNG17BZ.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK18": {
+      "id": "CGAK18",
+      "resource": "CGAK18",
+      "label": "",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK18": {
+              "src": "../reference/original/images/cgak18/cgak18.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                197,
+                0,
+                1088,
+                960
+              ],
+              "sha256": "d4de31d3fcea97b9ac22e70a9893cc1906ec166236f9c3a1b3ba70c82bbc917b",
+              "source": "reference/original/images/cgak18/cgak18.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK18": {
+              "src": "../assets/art/after17/CGAK18.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                222,
+                0,
+                1222,
+                1086
+              ],
+              "sha256": "c06d35d55b23cfa6b3cc34e4f0f9610b02b2629e2f0a6f2d9cd3fe897bba8962",
+              "source": "assets/art/after17/CGAK18.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-12"
+  "defaultChapter": "chapter-after-17"
 };

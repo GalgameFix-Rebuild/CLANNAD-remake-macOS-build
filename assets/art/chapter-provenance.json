@@ -42125,5 +42125,231 @@
     "references": [
       "reference/original/images/SCLBP04/SCLBP04.png"
     ]
+  },
+  {
+    "resource": "CGAK18",
+    "output": "assets/art/after17/CGAK18.png",
+    "reference": "reference/original/images/cgak18/cgak18.png",
+    "alpha": true,
+    "prompt": "Use case: precise-object-edit / identity-preserve. Create one transparent visual novel sprite variant CGAK18. Image 1 is the edit target, the approved adult Akio sprite. Image 2 specifies ONLY the authored facial expression. Change the eyebrows, eyelids and mouth to image 2's flustered expression: slightly raised uneven brows, brown eyes with the same original gaze, an open wavy speaking mouth and one small sweat droplet on the screen-right cheek. Preserve image 1's mature face shape, nose, head angle, burgundy hair silhouette, individual hair rendering, skin shading, cream pullover, blue plaid inner collar, posture, shoulders, soft neutral lighting, canvas proportions and placement. Keep the same cigarette at the left corner of his mouth and the existing fine translucent smoke; only adjust its mouth contact if needed. No new cigarette or extra smoke. Match the established polished 2D anime drawing; do not beautify, restyle or change identity. Only the original expression difference. Genuine transparent alpha, preserving clean hair, clothing and smoke edges; no solid backdrop, checkerboard, text, watermark, border, extra figure or prop.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/april16-18/CGAK19.png",
+        "role": "edit target: approved Akio identity, body, hair, costume, cigarette and canvas",
+        "sha256": "bb4886de81947819a55fec5ac6ff84ea953127ff0a714ab0391b665781173818"
+      },
+      {
+        "path": "reference/original/images/cgak18/cgak18.png",
+        "role": "original flustered open-mouth expression and single cheek sweat mark",
+        "sha256": "d4de31d3fcea97b9ac22e70a9893cc1906ec166236f9c3a1b3ba70c82bbc917b"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-58d7ced4-3605-4a47-bced-0afa07097a68.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "c06d35d55b23cfa6b3cc34e4f0f9610b02b2629e2f0a6f2d9cd3fe897bba8962",
+    "references": [
+      "assets/art/april16-18/CGAK19.png",
+      "reference/original/images/cgak18/cgak18.png"
+    ],
+    "generation_reference": "assets/art/april16-18/CGAK19.png",
+    "layout_reference": "CGAK19",
+    "opaque_bounds": [
+      222,
+      0,
+      1222,
+      1086
+    ]
+  },
+  {
+    "resource": "CGAK21E",
+    "output": "assets/art/after17/CGAK21E.png",
+    "reference": "reference/original/images/cgak21e/cgak21e.png",
+    "alpha": true,
+    "prompt": "Use case: precise-object-edit / identity-preserve. Create CGAK21E, a transparent expression variant of the approved adult Akio sprite in image 1. Image 2 is the original expression reference. Change ONLY the eyes, brows and mouth to the relaxed confident expression in image 2: gently open brown eyes, subtly raised relaxed brows and a small closed-mouth smile. Preserve image 1's exact mature facial proportions, nose, head angle, burgundy hair silhouette and highlights, ear, cream shirt and blue plaid collar, green striped/check apron, white straps and knots, frog oval badge including its existing lettering, cigarette and fine smoke, shoulders, body posture, material texture, soft neutral lighting and canvas placement. Keep his established adult identity and anime drawing. Do not redesign the face, hair, clothes, frog emblem or framing. The cigarette still sits naturally at the left mouth corner with the same angle and scale. Single fully clothed adult only, genuine transparent background and clean alpha including fine smoke; no solid backdrop, checkerboard, new text, watermark, border or extra elements.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/april16-18/CGAK20E.png",
+        "role": "edit target: approved apron Akio, exact body, hair, outfit and frog badge",
+        "sha256": "19f9bf69fe44694368f02eb354daaa19b192373501509fd1822967c403ef59dc"
+      },
+      {
+        "path": "reference/original/images/cgak21e/cgak21e.png",
+        "role": "original relaxed confident closed-mouth smile and eye/brow expression",
+        "sha256": "b612899122158c9dccb5bcfb5818456bbaa42d632cad71eca05c625feb38c211"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-1b4bbf58-d008-4bb1-b9d8-6ec541b4497f.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "36c61cb6c85c77190e81ca5e98f19712680915b15936496dbb244335fc3cd3ca",
+    "references": [
+      "assets/art/april16-18/CGAK20E.png",
+      "reference/original/images/cgak21e/cgak21e.png"
+    ],
+    "generation_reference": "assets/art/april16-18/CGAK20E.png",
+    "layout_reference": "CGAK20E",
+    "opaque_bounds": [
+      243,
+      0,
+      1217,
+      1086
+    ]
+  },
+  {
+    "resource": "CGNG16BZ",
+    "output": "assets/art/after17/CGNG16BZ.png",
+    "reference": "reference/original/images/cgng16bz/cgng16bz.png",
+    "alpha": true,
+    "prompt": "Use case: precise-object-edit / identity-preserve. Create the transparent visual novel sprite CGNG16BZ. Image 1 is the edit target, the approved fully clothed adult Nagisa portrait. Image 2 specifies ONLY the changed hand gesture. Bring both lower forearms inward and rest her hands gently together at the lower chest, one over the other, with long mint-green cuffs partly covering the wrists, matching image 2. Draw natural relaxed fingers and coherent sleeve/hand overlap, with no extra digits or fused hands. Preserve image 1's exact face and expression: round open brown eyes, brows, small round speaking mouth, blush, head angle, brown hair and two large strands, pink side clips and all hair rendering. Preserve the mint-green modest long-sleeved dress, broad pale collar with decorative points and shoulder loops, dark blue-green neck bow and long ribbon tails, waist and skirt, matte cloth and soft neutral lighting. Keep image 1's tall portrait canvas proportions, body scale and placement; do not change to the wider reference crop. Change only forearms, hands and necessary adjacent sleeve folds; do not restyle the head or outfit. Single clothed adult, genuine transparent alpha with clean hair and garment edges; no solid background, checkerboard, writing, watermark, border, props or extra figure.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/may12/CGNG16B.png",
+        "role": "edit target: approved Nagisa face, hair, mint-green dress, portrait canvas and body",
+        "sha256": "f8e9457728bddc5cb1a640b6e37242b4500d94b3bc4360000b5a5ad4dadb83bd"
+      },
+      {
+        "path": "reference/original/images/cgng16bz/cgng16bz.png",
+        "role": "original gently folded lower-chest hand gesture",
+        "sha256": "7e47c89c2acd30d59ded9090d1b793e97cfd9fa233cef466d0f14a3c7344cd72"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-fba9d9d1-9690-43ca-8123-a07fcce879a0.png",
+    "size": [
+      1086,
+      1448
+    ],
+    "sha256": "eedbdb1762e1cacfe0a676a0c1a305943f11bbd3b88253900929f0ee10970df9",
+    "references": [
+      "assets/art/may12/CGNG16B.png",
+      "reference/original/images/cgng16bz/cgng16bz.png"
+    ],
+    "generation_reference": "assets/art/may12/CGNG16B.png",
+    "layout_reference": "CGNG16B",
+    "opaque_bounds": [
+      239,
+      27,
+      872,
+      1448
+    ]
+  },
+  {
+    "resource": "CGNG17BZ",
+    "output": "assets/art/after17/CGNG17BZ.png",
+    "reference": "reference/original/images/cgng17bz/cgng17bz.png",
+    "alpha": true,
+    "prompt": "Use case: precise-object-edit / identity-preserve. Create transparent CGNG17BZ from image 1, our new approved folded-hand mother CGNG16BZ. Change ONLY the facial expression to the original worried variant shown by images 2 and 3: inner brows raised with gentle worry, open brown eyes and a small open speaking mouth. Image 2 is the approved expression drawing reference; image 3 confirms the original intended expression. Preserve image 1's face shape, proportions, eye shape and highlights, nose, blush, head angle, every part of the brown hair, silhouette, two long strands, pink clips and drawing style. In particular preserve the EXACT folded forearms, hand positions, finger overlaps, cuffs, sleeves, bow, collar, dress, waist, skirt and body shape of image 1. Do not lower the hands or change the gesture, sleeves, framing or body scale. The two variants must switch expressions without changing their hand/body pose. Keep the tall portrait canvas, soft neutral light, matte opaque mint-green clothing and all original rendering. Single fully clothed adult only, no extra fingers or body parts, no props. Genuine transparent alpha, preserve clean edges; no solid backdrop, checkerboard, text, watermark or border.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after17/CGNG16BZ.png",
+        "role": "edit target: new shared folded-hand mother; preserve exact hands, sleeves, body, hair, frame and rendering",
+        "sha256": "eedbdb1762e1cacfe0a676a0c1a305943f11bbd3b88253900929f0ee10970df9"
+      },
+      {
+        "path": "assets/art/may12/CGNG17B.png",
+        "role": "approved worried expression reference only; no transfer of pose or body",
+        "sha256": "ee68df994a058932e40526ff3696f341265517e9917fe73d2f3efb66a2c3ef2a"
+      },
+      {
+        "path": "reference/original/images/cgng17bz/cgng17bz.png",
+        "role": "original authored worried eyebrow/mouth expression",
+        "sha256": "64f173d1b79f8f2c4096afebfba43b2707a87d7b8e50150e76d2b53cbc724f21"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e47a189a-9769-4545-a7d1-079ddb34ab5e.png",
+    "size": [
+      1086,
+      1448
+    ],
+    "sha256": "3b51eabc50a6f2688ae09f92fae1c88b3ba431d8f450b70c09b68ab501324468",
+    "references": [
+      "assets/art/after17/CGNG16BZ.png",
+      "assets/art/may12/CGNG17B.png",
+      "reference/original/images/cgng17bz/cgng17bz.png"
+    ],
+    "generation_reference": "assets/art/after17/CGNG16BZ.png",
+    "layout_reference": "CGNG16BZ",
+    "opaque_bounds": [
+      238,
+      24,
+      874,
+      1448
+    ]
+  },
+  {
+    "resource": "CGNG19B",
+    "output": "assets/art/after17/CGNG19B.png",
+    "reference": "reference/original/images/cgng19b/cgng19b.png",
+    "alpha": true,
+    "prompt": "Use case: precise-object-edit / identity-preserve. Create transparent CGNG19B from image 1, the approved B-group fully clothed adult Nagisa sprite. Change ONLY the facial expression to the worried, blushing 19B expression confirmed by original image 3 and the approved expression drawing in image 2: gently raised inner eyebrows, open brown eyes, a small round open mouth and slightly stronger cheek blush. Keep the face proportions, eye shape and gaze, nose, head angle, exact brown hair silhouette and rendering, two large strands and pink clips of image 1. Preserve image 1's complete mint-green modest long-sleeved dress, broad pale decorative collar and shoulder loops, dark blue-green bow with long ribbon tails, opaque matte cloth, arms-down pose, waist, skirt, lighting and every body detail. Keep image 1's TALL 1086:1448 portrait proportions, full body crop, body/head scale and placement so it switches with CGNG16B at the same size. Image 2 is ONLY an expression reference: do not import its wide bust-up crop, turtleneck, jumper, hair style or body proportions. Do not fold the hands or change clothing, posture, frame or art style. Single clothed adult only, no extra body parts, props or figures. Genuine transparent alpha with clean hair and dress edges; no solid backdrop, fake checkerboard, text, watermark or border.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/may12/CGNG16B.png",
+        "role": "edit target: approved B-group identity, full outfit, arms-down pose and tall portrait framing",
+        "sha256": "f8e9457728bddc5cb1a640b6e37242b4500d94b3bc4360000b5a5ad4dadb83bd"
+      },
+      {
+        "path": "assets/art/april29/CGNG19A.png",
+        "role": "approved worried/blushing expression drawing reference only; do not transfer wide bust framing or clothes",
+        "sha256": "7a59edc3d1c15479b077b114527e5732ab25a29ef40aa20049cd5f694fd40442"
+      },
+      {
+        "path": "reference/original/images/cgng19b/cgng19b.png",
+        "role": "original B-outfit worried/blushing expression reference",
+        "sha256": "772df8373e8c7ac549eb283e5d31eae6a3bcb834b8ab0a15736892e5e0f641ec"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-3e1807fd-3f4e-40e4-b11a-f222fd9b20ba.png",
+    "size": [
+      1086,
+      1448
+    ],
+    "sha256": "8518684ab595ca74ea80c8bb8452c2bd27cf70f90c56ce92ce2a84f166a3bb39",
+    "references": [
+      "assets/art/may12/CGNG16B.png",
+      "assets/art/april29/CGNG19A.png",
+      "reference/original/images/cgng19b/cgng19b.png"
+    ],
+    "generation_reference": "assets/art/may12/CGNG16B.png",
+    "layout_reference": "CGNG16B",
+    "opaque_bounds": [
+      205,
+      25,
+      897,
+      1448
+    ]
+  },
+  {
+    "resource": "SCLBP06",
+    "output": "assets/art/after17/SCLBP06.png",
+    "reference": "reference/original/images/SCLBP06/SCLBP06.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. A narrow vertical calendar background vignette for a Japanese visual novel, matching the original SCLBP06 image's tall 410:910 proportions and exact composition. Faithfully redraw the extremely pale sunlit close view of a partially open Japanese sliding window or glass door: tall parallel light brown-gray frame strips along the right, meeting the diagonal wooden sill and fine parallel tracks that run from the lower-left toward the mid-right. The lower-right is a warm pale beige inner sill/floor plane. Through the opening on the left, keep only very softly blurred hints of green-gray foliage and small pale flowers; the entire upper-left dissolves into almost white daylight. Preserve the original geometry, crop and diagonal/vertical intersections, not a new room or full outdoor scene. Low-contrast airy off-white and light warm gray watercolor-like 2D anime environment painting with delicate paper-like grain and soft sun haze, consistent with the original calendar illustrations. No people, silhouettes, faces, characters, added objects, furniture, date, numerals, letters, calendar grid, logos, interface, watermark or border. This is only the background illustration; the game draws its date text separately. Opaque narrow portrait PNG.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/SCLBP06/SCLBP06.png",
+        "role": "original Sunday narrow calendar vignette: sunlit open sliding window/door frame, sill tracks and pale outdoor foliage",
+        "sha256": "fbfb5a542233a4f76788f9bff792381a4db953b16f607d48baad5cf7dd7bdb2c"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-25f065ce-1a33-4cf7-a1fb-b2eefaccb638.png",
+    "size": [
+      842,
+      1869
+    ],
+    "sha256": "de26b48a5c68843ed660a52d741e9831faa4c8cb7d6d276c040a2fb306d2e703",
+    "references": [
+      "reference/original/images/SCLBP06/SCLBP06.png"
+    ]
   }
 ]

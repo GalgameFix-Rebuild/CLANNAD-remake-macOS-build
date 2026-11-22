@@ -309,6 +309,8 @@ def main():
                         'after-story.19012370':('after-story.19012620','after-story.19012420'),
                         'after-story.19015810':('after-story.19016110','after-story.19015860'),
                         'after-story.19016140':('after-story.19016590','after-story.19016190'),
+                        'after-story.19019730':('after-story.19020210','after-story.19019780'),
+                        'after-story.19021420':('after-story.19022300','after-story.19021470'),
                         'chapter1.02520':('chapter1.02610','chapter1.02900'),
                         'chapter14.nagisa.18063710':('chapter14.nagisa.18064110','chapter14.nagisa.18063760'),
                         'chapter15.69880':('chapter15.71120','chapter15.69930'),

@@ -1041,6 +1041,14 @@ impl Ui {
         self.settings_design
             .tick(delta, !self.settings.no_window_animation);
         self.tick_settings_hover(delta);
+        if matches!(self.view, View::Save | View::Load) {
+            let pointer = self
+                .menu
+                .pointer_ready()
+                .then(|| self.menu.local_point(false, self.cursor));
+            self.archive
+                .tick_pages(delta, pointer, !self.settings.no_window_animation);
+        }
         if self.view == View::History {
             self.history.tick_navigation(
                 delta,

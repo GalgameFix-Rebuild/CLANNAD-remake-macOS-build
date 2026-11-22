@@ -1,0 +1,166 @@
+{
+  "status": "completed",
+  "chapter_key": "after-17",
+  "title": "After Story · 5月9日",
+  "score_fingerprint": "e4e7e29d3a3a7eef",
+  "user_art_acceptance": "pending",
+  "review_scope": "Only new May9 content and affected previous save, choice, calendar, navigation and stage interfaces; earlier media and School witnesses reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "e9f55e7085e11e1ba46501fd9a40ce3b3db85bb9",
+    "previous_fingerprint": "6d31eee13ee663e0",
+    "previous_events": 171179,
+    "previous_messages": 85884,
+    "previous_score": "assets/direction/opening-after16-complete-v5.json",
+    "previous_story": "assets/story/opening-after16-complete-v5.json",
+    "chapter_key": "after-17",
+    "title": "After Story · 5月9日",
+    "source_ranges": {
+      "seen6800.ss": [
+        5097,
+        6214
+      ]
+    },
+    "previous_art_count": 1243,
+    "previous_art_canonical_sha256": "b9d6ae68ca6fd9eaf34a8f905e6a3acca82cb996b34e3caca066a0e777ed9d0f",
+    "previous_scene_anchors": 2392,
+    "previous_scene_anchors_canonical_sha256": "c3828046a31886021f5fd2b9129fd6c3b0528a65436e72d55b417c3095dbc56e",
+    "scope_notes": [
+      "Complete original first day off, return to the Furukawa family and bedtime conversation; both choices and both authored endings preserved.",
+      "Original Sunday flag 0 maps to Sunday SCLBP06 and the correct B0509 label.",
+      "Five genuine sprite differences and Sunday vignette; forty other art resources reused.",
+      "B-group portrait framing retained, folded-hand expressions share one gesture mother; no duplicate PNGs in review pages.",
+      "Seven genuine inherited profiles and prior route choices; earlier School/media verification reused."
+    ]
+  },
+  "totals": {
+    "messages": 86284,
+    "events": 171955,
+    "original_voices": 36871,
+    "art": 1249,
+    "checkpoints": 4287,
+    "timeline_anchors": 2422,
+    "timeline_kinds": {
+      "scene": 3628,
+      "choice": 285
+    },
+    "timeline_links": 4815
+  },
+  "incremental": {
+    "messages": 400,
+    "events": 776,
+    "new_voices": 190,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 6,
+    "new_backgrounds": 0,
+    "new_calendar_illustrations": 1,
+    "new_sprites": 5,
+    "new_event_cgs": 0,
+    "reused_art": 40,
+    "new_timeline_anchors": 30,
+    "new_choices": 2
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after17/python-tests.log",
+      "artifacts/after17/rust-tests.log"
+    ],
+    "audio": "artifacts/after17/new-audio-verification.json",
+    "comparison": "artifacts/after17/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 31,
+      "record": "artifacts/after17/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 15,
+      "record": "artifacts/after17/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 46,
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "New May9 chapter and directly affected save/calendar/navigation interfaces only.",
+    "native_cases": 46,
+    "navigation_cases": 31,
+    "saved_scene_cases": 15,
+    "images_reviewed": [
+      "native-review/native-navigation-0.jpg",
+      "native-review/native-navigation-1.jpg",
+      "native-review/native-saves-0.jpg",
+      "native-saves/saved-scenes/after-story.19019060-art.png",
+      "native-saves/saved-scenes/after17-night-walk-art.png"
+    ],
+    "new_sprites": {
+      "CGAK18": "Flustered open-mouth expression and sweat; preserved face, hair, light shirt and cigarette; clean alpha in BG002 Furukawa living room.",
+      "CGAK21E": "Small closed smile; apron and green frog badge retained; clean compositing in BG007 bakery interior.",
+      "CGNG16BZ": "Folded hands at lower chest, consistent mint dress and tall B framing; clean on BG002 living room.",
+      "CGNG17BZ": "Worried expression preserved on the same folded-hand mother pose and framing; natural hands and clean alpha on BG007 bakery.",
+      "CGNG19B": "Shy worried expression and blush; same B framing, mint dress and face identity; clean on BG007 bakery."
+    },
+    "calendar": "B0509 displays 5月9日（周日）, original Sunday0 mapping and SCLBP06 window vignette.",
+    "lighting": "New sprites checked on their authored daylight indoor backgrounds. Reused CGNG23B on BG033N uses original tone9 and is coherent with blue night scene.",
+    "continuation": "Previous live and completed saves resume the new opening; completed-save rollback retained.",
+    "choices": "Two authored choices, four combinations, choice save/load/rollback and distinct final messages retained.",
+    "progress": "Inspection isolated; no normal progress granted.",
+    "historical_media_reswept": false
+  },
+  "direction": {
+    "calendar": "B0509",
+    "calendar_label": "5月9日（周日）",
+    "calendar_illustration": "SCLBP06",
+    "original_weekday": 0,
+    "sunday_zero_mapping_verified": true,
+    "calendar_ui": "native date drawing and original Sunday vignette",
+    "continued_previous_boundary": "after-story.19018610",
+    "first_message": "after-story.19018630",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 7,
+    "inherited_choice_combinations": 6,
+    "new_choice_combinations": 4,
+    "paths": 168,
+    "choice_owners": [
+      "after-story.19019730",
+      "after-story.19021420"
+    ],
+    "terminal_messages": [
+      "after-story.19022280",
+      "after-story.19022720"
+    ],
+    "branch_flag": "@同棲編・不能疑惑好きに思わせておいた",
+    "all_previous_school_endings_kept_closed": true,
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after11-verification.json",
+    "school_choice_witnesses_replayed_this_chapter": 0
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "919a2fa81db2033dfc610d51f4ce3b8cef337c63b74ddada868e5b58fd6e5a08",
+    "release_rebuilt": false,
+    "existing_release": {
+      "present": false,
+      "observation": "Previously recorded release is absent at final verification; no release command was run and no replacement built."
+    }
+  },
+  "reuse": "assets/art/after17-reuse.json",
+  "provenance": "assets/art/after17/provenance.json",
+  "storage": {
+    "new_canonical_pngs": 6,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}

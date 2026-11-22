@@ -556,7 +556,7 @@ impl Ui {
             self.menu.stationary_start = None;
         }
         if matches!(self.view, View::Save | View::Load) {
-            self.refresh_archive();
+            self.open_archive();
         }
         self.menu
             .change(self.view, !self.settings.no_window_animation);

@@ -416,7 +416,8 @@ class Compiler:
             ident=self.calendar_date[-4:]
             day=parse_id(ident);after=self.calendar_date.startswith('SDTB')
             if after:
-                weekday=self.calendar_weekday-1;assert 0<=weekday<=6
+                assert 0<=self.calendar_weekday<=6
+                weekday=(self.calendar_weekday-1)%7
                 illustration=7 if weekday==1 and ident not in ['0406','0413'] else weekday
                 fields=dict(id='B'+ident,illustration=f'SCLBP{illustration:02d}',
                             label=date_label(day)+'（周'+['一','二','三','四','五','六','日'][weekday]+'）',
@@ -606,7 +607,7 @@ class Compiler:
 
 
 def main():
-    from after16 import build_chapter
+    from after17 import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}

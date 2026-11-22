@@ -138,6 +138,12 @@ fn glass_tabs(in: VertexOut, lens: bool) -> vec4<f32> {
         let notch=1.0-0.18*(1.0-abs(2.0*in.local.x-1.0));
         return vec4<f32>(in.tint.rgb,in.tint.a*(1.0-smoothstep(notch-0.02,notch+0.02,in.local.y)));
     }
+    if (in.shape == 14.0) {
+        // A narrow underline with a single raised point at its center.
+        let top = min(abs(in.local.x - 0.5) / 0.12, 1.0) * 0.68;
+        let coverage = smoothstep(-0.08, 0.08, in.local.y - top);
+        return vec4<f32>(in.tint.rgb, in.tint.a * coverage);
+    }
     var color=textureSample(picture,picture_sampler,in.uv)*in.tint;
     // Fade the finished surface, not its artwork and veil independently. Otherwise
     // the thinning veil exposes a saturated copy of the scene halfway through a fade.

@@ -369,7 +369,7 @@ pub(super) struct ValueMotion {
 }
 impl ValueMotion {
     const DURATION: u64 = 240;
-    fn snap(&mut self, value: f32) {
+    pub(super) fn snap(&mut self, value: f32) {
         self.value = value;
         self.from = value;
         self.target = value;
@@ -404,7 +404,7 @@ impl ValueMotion {
     fn tick(&mut self, delta: u64, animated: bool) {
         self.tick_duration(delta, animated, Self::DURATION);
     }
-    fn tick_duration(&mut self, delta: u64, animated: bool, duration: u64) {
+    pub(super) fn tick_duration(&mut self, delta: u64, animated: bool, duration: u64) {
         if !self.initialized {
             return;
         }
