@@ -199,3 +199,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 5月23日：22项美术全部直接读取已有正式源文件，周日历图复用 `SCLBP06`；没有新增PNG和审阅页图片副本。早餐沿用原即时表情切换20，夕阳校门渚使用原明色调3及归零。见 [after31-reuse.json](after31-reuse.json) 与 [after31-verification.json](after31-verification.json)。
 
 - After Story 5月24日：上班路、办公室、芳野五张工作表情与周一历图 `SCLBP00` 共8项，全部直接读取已有正式源文件；没有新增PNG和审阅页图片副本。见 [after32-reuse.json](after32-reuse.json) 与 [after32-verification.json](after32-verification.json)。
+
+- After Story 父亲的舞台：新增渚便服闭嘴垂手 `CGNG18B` 与闭嘴双手交叠 `CGNG18BZ`，两张原始生成PNG保留各自姿势；其余26项直接读取已有源文件。原作不显示日期，无新日历及审阅页PNG副本。见 [provenance.json](after33/provenance.json)、[after33-reuse.json](after33-reuse.json) 与 [after33-verification.json](after33-verification.json)。

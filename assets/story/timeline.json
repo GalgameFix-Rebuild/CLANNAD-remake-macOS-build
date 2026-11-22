@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "088bb99c0877ea7f44d764b73fa6c4ab4b62d9590e054fa274c6336e5c73a154",
-    "score": "85bec6ea0e3acfcd8515d12292ed74714bf485fa78fb732b6ef10961076cf300",
-    "scenes": "96f4067e5afb4234135f171bf826d9813577d0d5c91de8b1813c1415bb793396"
+    "story": "906f7458e826fd537f17e02defd2ffe0a8d1909e81ab61371ab9767358f15986",
+    "score": "a3eba3cfcf4ffcf9ee31ead2aa1aa4f9bc37551c57f14bf51afbb25862f41b46",
+    "scenes": "8e0336397a58692b4e01c9524e6768a7aa476fa0b7ba4567df33e708216d9779"
   },
   "nodes": [
     {
@@ -44379,6 +44379,342 @@
       ]
     },
     {
+      "id": "scene.after33.after-story.19038010",
+      "kind": "scene",
+      "title": "两个人的生活渐渐走上轨道",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19038010",
+      "entry_message": "after-story.19038010",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19038080",
+      "kind": "scene",
+      "title": "每周探望古河家的路上",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19038080",
+      "entry_message": "after-story.19038080",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19038160",
+      "kind": "scene",
+      "title": "秋生旧友剧团的首演",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19038160",
+      "entry_message": "after-story.19038160",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19038240",
+      "kind": "scene",
+      "title": "因面包店工作无法离开",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19038240",
+      "entry_message": "after-story.19038240",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19038280",
+      "kind": "scene",
+      "title": "去九州看演出需要两天",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19038280",
+      "entry_message": "after-story.19038280",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19038370",
+      "kind": "scene",
+      "title": "渚希望父亲去看演出",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19038370",
+      "entry_message": "after-story.19038370",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19038400",
+      "kind": "scene",
+      "title": "请求朋也代替秋生烤面包",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19038400",
+      "entry_message": "after-story.19038400",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19038580",
+      "kind": "scene",
+      "title": "是否答应渚的请求",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19038580",
+      "entry_message": "after-story.19038580",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19038630",
+      "kind": "scene",
+      "title": "不是不行而是办不到",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19038630",
+      "entry_message": "after-story.19038630",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19038690",
+      "kind": "scene",
+      "title": "劝渚不要勉强秋生",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19038690",
+      "entry_message": "after-story.19038690",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19038770",
+      "kind": "scene",
+      "title": "渚不再提起这件事",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19038770",
+      "entry_message": "after-story.19038770",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19038790",
+      "kind": "scene",
+      "title": "答应尝试替秋生守店",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19038790",
+      "entry_message": "after-story.19038790",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19038830",
+      "kind": "scene",
+      "title": "途中看见公园里的秋生",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19038830",
+      "entry_message": "after-story.19038830",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19038880",
+      "kind": "scene",
+      "title": "向秋生打招呼",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19038880",
+      "entry_message": "after-story.19038880",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19039070",
+      "kind": "scene",
+      "title": "替朋也辩解的渚",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19039070",
+      "entry_message": "after-story.19039070",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19039140",
+      "kind": "scene",
+      "title": "早苗也走了过来",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19039140",
+      "entry_message": "after-story.19039140",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19039260",
+      "kind": "scene",
+      "title": "无聊就没办法了",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19039260",
+      "entry_message": "after-story.19039260",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19039310",
+      "kind": "scene",
+      "title": "一起劝秋生去看演出",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19039310",
+      "entry_message": "after-story.19039310",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19039350",
+      "kind": "scene",
+      "title": "渚认真提起邀请函",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19039350",
+      "entry_message": "after-story.19039350",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19039370",
+      "kind": "scene",
+      "title": "诚实的早苗",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19039370",
+      "entry_message": "after-story.19039370",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19039400",
+      "kind": "scene",
+      "title": "不能把工作交给外行",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19039400",
+      "entry_message": "after-story.19039400",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19039500",
+      "kind": "scene",
+      "title": "请父亲自然地面对演剧",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19039500",
+      "entry_message": "after-story.19039500",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19039570",
+      "kind": "scene",
+      "title": "给父女留下谈话的空间",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19039570",
+      "entry_message": "after-story.19039570",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19039590",
+      "kind": "scene",
+      "title": "渚还是没能说服秋生",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19039590",
+      "entry_message": "after-story.19039590",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19039610",
+      "kind": "scene",
+      "title": "回家路上气鼓鼓的渚",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19039610",
+      "entry_message": "after-story.19039610",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19039690",
+      "kind": "scene",
+      "title": "突然被说表情很有趣",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19039690",
+      "entry_message": "after-story.19039690",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19039730",
+      "kind": "scene",
+      "title": "害羞起来的渚",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19039730",
+      "entry_message": "after-story.19039730",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after33.after-story.19039750",
+      "kind": "scene",
+      "title": "见到了渚少见的一面",
+      "date": "after-33",
+      "section_id": "scene.after33.after-story.19039750",
+      "entry_message": "after-story.19039750",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -49680,6 +50016,23 @@
       ]
     },
     {
+      "id": "choice.seen6800.19038600.19038610",
+      "kind": "choice",
+      "title": "「不行吗…」",
+      "date": "after-33",
+      "entry_message": "after-story.19038580",
+      "options": [
+        {
+          "id": "option.seen6800.19038600",
+          "text": "不是不行而是办不到"
+        },
+        {
+          "id": "option.seen6800.19038610",
+          "text": "拿你没办法…"
+        }
+      ]
+    },
+    {
       "id": "choice.seen6514.99005141.99005142",
       "kind": "choice",
       "title": "保存学园篇继承数据",
@@ -52984,6 +53337,16 @@
       "option_id": "option.seen6800.19028910"
     },
     {
+      "source": "choice.seen6800.19038600.19038610",
+      "target": "scene.after33.after-story.19038630",
+      "option_id": "option.seen6800.19038600"
+    },
+    {
+      "source": "choice.seen6800.19038600.19038610",
+      "target": "scene.after33.after-story.19038790",
+      "option_id": "option.seen6800.19038610"
+    },
+    {
       "source": "choice.seen7100.14000270.14000280",
       "target": "scene.at.yoshino.14000300",
       "option_id": "option.seen7100.14000270"
@@ -55312,6 +55675,114 @@
     {
       "source": "scene.after32.after-story.19037970",
       "target": "scene.after32.after-story.19037990"
+    },
+    {
+      "source": "scene.after32.after-story.19037990",
+      "target": "scene.after33.after-story.19038010"
+    },
+    {
+      "source": "scene.after33.after-story.19038010",
+      "target": "scene.after33.after-story.19038080"
+    },
+    {
+      "source": "scene.after33.after-story.19038080",
+      "target": "scene.after33.after-story.19038160"
+    },
+    {
+      "source": "scene.after33.after-story.19038160",
+      "target": "scene.after33.after-story.19038240"
+    },
+    {
+      "source": "scene.after33.after-story.19038240",
+      "target": "scene.after33.after-story.19038280"
+    },
+    {
+      "source": "scene.after33.after-story.19038280",
+      "target": "scene.after33.after-story.19038370"
+    },
+    {
+      "source": "scene.after33.after-story.19038370",
+      "target": "scene.after33.after-story.19038400"
+    },
+    {
+      "source": "scene.after33.after-story.19038400",
+      "target": "scene.after33.after-story.19038580"
+    },
+    {
+      "source": "scene.after33.after-story.19038580",
+      "target": "choice.seen6800.19038600.19038610"
+    },
+    {
+      "source": "scene.after33.after-story.19038630",
+      "target": "scene.after33.after-story.19038690"
+    },
+    {
+      "source": "scene.after33.after-story.19038690",
+      "target": "scene.after33.after-story.19038770"
+    },
+    {
+      "source": "scene.after33.after-story.19038790",
+      "target": "scene.after33.after-story.19038830"
+    },
+    {
+      "source": "scene.after33.after-story.19038830",
+      "target": "scene.after33.after-story.19038880"
+    },
+    {
+      "source": "scene.after33.after-story.19038880",
+      "target": "scene.after33.after-story.19039070"
+    },
+    {
+      "source": "scene.after33.after-story.19039070",
+      "target": "scene.after33.after-story.19039140"
+    },
+    {
+      "source": "scene.after33.after-story.19039140",
+      "target": "scene.after33.after-story.19039260"
+    },
+    {
+      "source": "scene.after33.after-story.19039260",
+      "target": "scene.after33.after-story.19039310"
+    },
+    {
+      "source": "scene.after33.after-story.19039310",
+      "target": "scene.after33.after-story.19039350"
+    },
+    {
+      "source": "scene.after33.after-story.19039350",
+      "target": "scene.after33.after-story.19039370"
+    },
+    {
+      "source": "scene.after33.after-story.19039370",
+      "target": "scene.after33.after-story.19039400"
+    },
+    {
+      "source": "scene.after33.after-story.19039400",
+      "target": "scene.after33.after-story.19039500"
+    },
+    {
+      "source": "scene.after33.after-story.19039500",
+      "target": "scene.after33.after-story.19039570"
+    },
+    {
+      "source": "scene.after33.after-story.19039570",
+      "target": "scene.after33.after-story.19039590"
+    },
+    {
+      "source": "scene.after33.after-story.19039590",
+      "target": "scene.after33.after-story.19039610"
+    },
+    {
+      "source": "scene.after33.after-story.19039610",
+      "target": "scene.after33.after-story.19039690"
+    },
+    {
+      "source": "scene.after33.after-story.19039690",
+      "target": "scene.after33.after-story.19039730"
+    },
+    {
+      "source": "scene.after33.after-story.19039730",
+      "target": "scene.after33.after-story.19039750"
     },
     {
       "source": "scene.apr14.class",

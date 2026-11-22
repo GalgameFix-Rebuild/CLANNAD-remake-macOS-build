@@ -8479,6 +8479,14 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGNG19B",
           "label": ""
+        },
+        {
+          "id": "CGNG18B",
+          "label": ""
+        },
+        {
+          "id": "CGNG18BZ",
+          "label": ""
         }
       ],
       "versions": [
@@ -9877,6 +9885,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "772df8373e8c7ac549eb283e5d31eae6a3bcb834b8ab0a15736892e5e0f641ec",
               "source": "reference/original/images/cgng19b/cgng19b.png"
+            },
+            "CGNG18B": {
+              "src": "../reference/original/images/cgng18b/cgng18b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                918,
+                960
+              ],
+              "sha256": "4bf6cda8422cc9ebcc41dd9d8df22e952abb863fd109708b8ebdbe8d3f3b030d",
+              "source": "reference/original/images/cgng18b/cgng18b.png"
+            },
+            "CGNG18BZ": {
+              "src": "../reference/original/images/cgng18bz/cgng18bz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                918,
+                960
+              ],
+              "sha256": "8fd088babd49fcf5cdcdb061530ce60e01134a1d6b5c6769ac3f35a5421005dc",
+              "source": "reference/original/images/cgng18bz/cgng18bz.png"
             }
           }
         },
@@ -11275,6 +11309,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "8518684ab595ca74ea80c8bb8452c2bd27cf70f90c56ce92ce2a84f166a3bb39",
               "source": "assets/art/after17/CGNG19B.png"
+            },
+            "CGNG18B": {
+              "src": "../assets/art/after33/CGNG18B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                0,
+                23,
+                1066,
+                1448
+              ],
+              "sha256": "3dfd101fd5169b245f768f7deeac930777d59375e2aaf3492e8ba581e23445cd",
+              "source": "assets/art/after33/CGNG18B.png"
+            },
+            "CGNG18BZ": {
+              "src": "../assets/art/after33/CGNG18BZ.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                104,
+                16,
+                1064,
+                1448
+              ],
+              "sha256": "2a99764dca4eea05f29ecb8ddaa35cf1134d027b953132d5239d6a8929a6cdc4",
+              "source": "assets/art/after33/CGNG18BZ.png"
             }
           }
         }
@@ -39782,6 +39842,41 @@ window.ART_REVIEW_DATA = {
         "CGYS13",
         "CGYS18",
         "SCLBP00"
+      ]
+    },
+    {
+      "id": "chapter-after-33",
+      "date": "after-33",
+      "name": "After Story · 父亲的舞台",
+      "resources": [
+        "BG001",
+        "BG007",
+        "BG033",
+        "BG033Y",
+        "BG038",
+        "BG080",
+        "CGAK10E",
+        "CGAK11E",
+        "CGAK13E",
+        "CGAK14E",
+        "CGAK19E",
+        "CGAK23E",
+        "CGNG10B",
+        "CGNG12B",
+        "CGNG16B",
+        "CGNG16BZ",
+        "CGNG17B",
+        "CGNG17BZ",
+        "CGNG18B",
+        "CGNG18BZ",
+        "CGNG30B",
+        "CGNG32B",
+        "CGNG33B",
+        "CGSN11E",
+        "CGSN12HE",
+        "CGSN15E",
+        "CGSN20E",
+        "CGSN21E"
       ]
     }
   ],
@@ -102077,7 +102172,103 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "CGNG18B": {
+      "id": "CGNG18B",
+      "resource": "CGNG18B",
+      "label": "古河渚",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG18B": {
+              "src": "../reference/original/images/cgng18b/cgng18b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                918,
+                960
+              ],
+              "sha256": "4bf6cda8422cc9ebcc41dd9d8df22e952abb863fd109708b8ebdbe8d3f3b030d",
+              "source": "reference/original/images/cgng18b/cgng18b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG18B": {
+              "src": "../assets/art/after33/CGNG18B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                0,
+                23,
+                1066,
+                1448
+              ],
+              "sha256": "3dfd101fd5169b245f768f7deeac930777d59375e2aaf3492e8ba581e23445cd",
+              "source": "assets/art/after33/CGNG18B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG18BZ": {
+      "id": "CGNG18BZ",
+      "resource": "CGNG18BZ",
+      "label": "古河渚",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG18BZ": {
+              "src": "../reference/original/images/cgng18bz/cgng18bz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                918,
+                960
+              ],
+              "sha256": "8fd088babd49fcf5cdcdb061530ce60e01134a1d6b5c6769ac3f35a5421005dc",
+              "source": "reference/original/images/cgng18bz/cgng18bz.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG18BZ": {
+              "src": "../assets/art/after33/CGNG18BZ.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                104,
+                16,
+                1064,
+                1448
+              ],
+              "sha256": "2a99764dca4eea05f29ecb8ddaa35cf1134d027b953132d5239d6a8929a6cdc4",
+              "source": "assets/art/after33/CGNG18BZ.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-32"
+  "defaultChapter": "chapter-after-33"
 };

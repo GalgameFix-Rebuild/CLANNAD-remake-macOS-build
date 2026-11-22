@@ -1,0 +1,121 @@
+{
+  "scope": "Undated latter cohabitation: two original casual Nagisa closed-mouth expressions",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "newly_generated_images": 2,
+  "assets": [
+    {
+      "resource": "CGNG18B",
+      "output": "assets/art/after33/CGNG18B.png",
+      "reference": "reference/original/images/cgng18b/cgng18b.png",
+      "alpha": true,
+      "prompt": "Use case: precise-object-edit / identity-preserve. Create one new transparent CLANNAD visual-novel sprite, CGNG18B, an adult Nagisa casual-clothes expression variant. IMAGE ROLES: Image1 is the edit target: the existing approved CGNG16B master defines the exact face proportions, eyes, head angle, brown hair, pink side clips, two complete long ahoge strands, mint-green long-sleeved dress, pale decorative-point collar with shoulder loops, dark blue-green bow and long ribbon tails, body, arms lowered, framing and painting. Image2 is the original-game CGNG18B reference and specifies ONLY the intended facial expression: open amber-brown eyes, quiet attentive neutral brows, and a very small CLOSED mouth. CHANGE ONLY the mouth from image1's round open speaking mouth to the tiny neutral closed mouth shown in image2; make only any absolutely necessary adjacent lip/chin shading adjustment. Preserve the exact rest of image1, including identity, age, eye shapes and highlights, eyebrows, blush, nose, hair locks and sheen, silhouette, head angle, complete ahoge, costume and arms-down pose. Do not beautify again, enlarge eyes, shrink chin, smile, frown dramatically, add tears, or transfer image2's low-resolution crop. Maintain clean thick-to-thin contours, restrained fine inner detail, layered broad and medium hair locks, soft low-contrast volume, matte opaque cloth, and soft neutral reusable lighting. No new props, gestures, uniform, jewelry or figure. Keep image1's tall 1086x1448 portrait canvas proportions, character scale and placement, full crown and ahoge with top margin, and same lower-body crop. One fully clothed adult sprite on genuine transparent alpha with clean antialiased edges. No background, checkerboard, text, logos, watermark, bloom, external shadow or colored matte fringe.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may12/CGNG16B.png",
+          "role": "edit target: preserve exact accepted Nagisa master, body, costume, pose and framing",
+          "sha256": "f8e9457728bddc5cb1a640b6e37242b4500d94b3bc4360000b5a5ad4dadb83bd"
+        },
+        {
+          "path": "reference/original/images/cgng18b/cgng18b.png",
+          "role": "original-game tiny closed-mouth expression reference",
+          "sha256": "4bf6cda8422cc9ebcc41dd9d8df22e952abb863fd109708b8ebdbe8d3f3b030d"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-594d7c79-38f0-44b6-9f4e-bf009b938eff.png",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "3dfd101fd5169b245f768f7deeac930777d59375e2aaf3492e8ba581e23445cd",
+      "references": [
+        "assets/art/may12/CGNG16B.png",
+        "reference/original/images/cgng18b/cgng18b.png"
+      ],
+      "layout_reference": "CGNG16B",
+      "opaque_bounds": [
+        206,
+        27,
+        898,
+        1448
+      ],
+      "actual_people": [
+        "古河渚"
+      ],
+      "picture_form": "independent transparent portrait",
+      "variant": "Original tiny closed mouth and attentive neutral brows; arms lowered",
+      "lighting": "Soft neutral reusable sprite lighting; original scene tone applied by the game",
+      "raw_generated_png_preserved": true,
+      "source_opaque_bounds": [
+        380,
+        112,
+        918,
+        960
+      ],
+      "screen_top": 84.75,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGNG18BZ",
+      "output": "assets/art/after33/CGNG18BZ.png",
+      "reference": "reference/original/images/cgng18bz/cgng18bz.png",
+      "alpha": true,
+      "prompt": "Use case: precise-object-edit / identity-preserve. Create one new transparent CLANNAD visual-novel sprite CGNG18BZ, an adult Nagisa casual-clothes expression variant. IMAGE ROLES: Image1 is the EDIT TARGET, our approved folded-hand master CGNG16BZ. Its head, hair, identity, costume, exact folded arms and hand/finger overlaps, cuffs, body, rendering and framing must be preserved. Image2 is the newly prepared CGNG18B and specifies ONLY the tiny neutral CLOSED mouth for this shared expression. Image3 is the original-game CGNG18BZ reference confirming the closed-mouth expression and folded-hand pose; do not transfer its low resolution or crop. CHANGE ONLY image1's round open speaking mouth to the tiny closed neutral mouth matching image2 and the original. Only necessary adjacent lip shading may change. Preserve the exact eyes, brow shapes, blush, face proportions, age, head angle, amber-brown eyes/highlights, chestnut hair, pink side clips, two complete ahoge strands, hair volume and every other part of image1. Preserve the EXACT folded forearms, one hand resting over the other at lower chest, relaxed fingers and their overlaps, mint-green cuffs, long sleeves, broad pale decorative-point collar and shoulder loops, dark blue-green bow and long tails, dress and waist. Do not lower hands, add gestures, invent fingers, change costume, recenter, reframe or enlarge the head. Matte opaque cloth, clean thick-to-thin contours, restrained fine internal details, broad and medium hair locks, coherent soft shading and neutral reusable illumination. Same tall1086x1448 canvas proportions, character scale and placement, full crown and ahoge with margin, same lower crop. One fully clothed adult character on genuine transparent alpha; clean antialiased edges. No background, checkerboard, props, text, logo, watermark, glow, external shadow or colored matte fringe.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after17/CGNG16BZ.png",
+          "role": "edit target: preserve exact accepted folded-hand master, body, costume, pose and framing",
+          "sha256": "eedbdb1762e1cacfe0a676a0c1a305943f11bbd3b88253900929f0ee10970df9"
+        },
+        {
+          "path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-594d7c79-38f0-44b6-9f4e-bf009b938eff.png",
+          "role": "same new closed-mouth expression only; no pose transfer",
+          "sha256": "3dfd101fd5169b245f768f7deeac930777d59375e2aaf3492e8ba581e23445cd"
+        },
+        {
+          "path": "reference/original/images/cgng18bz/cgng18bz.png",
+          "role": "original-game closed-mouth expression and folded-hand pose reference",
+          "sha256": "8fd088babd49fcf5cdcdb061530ce60e01134a1d6b5c6769ac3f35a5421005dc"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2de81d1d-fba2-49b4-bc48-10f544af35b9.png",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "2a99764dca4eea05f29ecb8ddaa35cf1134d027b953132d5239d6a8929a6cdc4",
+      "references": [
+        "assets/art/after17/CGNG16BZ.png",
+        "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-594d7c79-38f0-44b6-9f4e-bf009b938eff.png",
+        "reference/original/images/cgng18bz/cgng18bz.png"
+      ],
+      "layout_reference": "CGNG16BZ",
+      "opaque_bounds": [
+        237,
+        18,
+        875,
+        1448
+      ],
+      "actual_people": [
+        "古河渚"
+      ],
+      "picture_form": "independent transparent portrait",
+      "variant": "Original tiny closed mouth and attentive neutral brows; hands gently folded at lower chest",
+      "lighting": "Soft neutral reusable sprite lighting; original scene tone applied by the game",
+      "raw_generated_png_preserved": true,
+      "source_opaque_bounds": [
+        380,
+        112,
+        918,
+        960
+      ],
+      "screen_top": 84.75,
+      "screen_bottom": 720.0
+    }
+  ],
+  "verification": "assets/art/after33-verification.json"
+}

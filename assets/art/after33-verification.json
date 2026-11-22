@@ -1,0 +1,222 @@
+{
+  "status": "completed",
+  "chapter_key": "after-33",
+  "title": "After Story · 父亲的舞台",
+  "score_fingerprint": "57473853a76c5354",
+  "user_art_acceptance": "pending",
+  "review_scope": "Only new undated latter-cohabitation family request, both new answers, two new portraits, and affected previous save/history/navigation interfaces. Previous School/media records reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "0358881f306580e031cbfd6ca4c1e0091c80a0cd",
+    "previous_fingerprint": "3386ab4db55e2c84",
+    "previous_events": 174857,
+    "previous_messages": 87750,
+    "previous_score": "assets/direction/opening-after32-complete-v5.json",
+    "previous_story": "assets/story/opening-after32-complete-v5.json",
+    "chapter_key": "after-33",
+    "title": "After Story · 父亲的舞台",
+    "source_ranges": {
+      "seen6800.ss": [
+        10218,
+        10734
+      ]
+    },
+    "previous_art_count": 1265,
+    "previous_art_canonical_sha256": "a849a36093cfbaf3c52b843bc3c051c2f4e893b0fb07dbdaeff9165da224be59",
+    "previous_scene_anchors": 2716,
+    "previous_scene_anchors_canonical_sha256": "6e5832813e79a335f6c94c0ddd6de1340692cf29a7a068f5a59c863d098f7172",
+    "scope_notes": [
+      "Complete original undated latter-cohabitation opening and both answers to helping Akio see his old theatre friends; stops before the subsequent Sanae/Yoshino calls and June transitions.",
+      "Original two-option request and light-count condition retained. The independently authored Akio route seen7200 remains a production boundary at its original gate; seven genuine current profiles retain original light counts.",
+      "Two missing casual Nagisa closed-mouth variants retain the original lowered-arm and folded-hand poses respectively; the remaining twenty-six art resources are reused.",
+      "No invented date or calendar. Original date display is hidden; sunset-dark tone4 and reset0 retained.",
+      "Seven genuine profiles and all864 inherited combinations each take both new options; previous School/media records reused."
+    ]
+  },
+  "totals": {
+    "messages": 87919,
+    "events": 175210,
+    "original_voices": 37488,
+    "art": 1267,
+    "checkpoints": 4641,
+    "timeline_anchors": 2744,
+    "timeline_kinds": {
+      "scene": 3954,
+      "choice": 291
+    },
+    "timeline_links": 5160
+  },
+  "incremental": {
+    "messages": 169,
+    "events": 353,
+    "new_voices": 88,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 2,
+    "new_portraits": 2,
+    "reused_art": 26,
+    "new_timeline_anchors": 28,
+    "new_choices": 1
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after33/python-tests.log",
+      "artifacts/after33/rust-tests.log"
+    ],
+    "audio": "artifacts/after33/new-audio-verification.json",
+    "comparison": "artifacts/after33/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 30,
+      "record": "artifacts/after33/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 24,
+      "record": "artifacts/after33/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 54,
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "New undated family-request chapter, both choice paths, two new portraits and affected previous save/history/navigation interfaces only.",
+    "screenshots_reviewed": [
+      "native-review/native-navigation-0.jpg",
+      "native-review/native-navigation-1.jpg",
+      "native-review/native-saves-0.jpg",
+      "native-review/native-saves-1.jpg",
+      "native-saves/saved-scenes/after-story.19038280-art.png",
+      "native-saves/saved-scenes/after-story.19039350-art.png",
+      "native-saves/saved-scenes/after-story.19039610-art.png",
+      "native-navigation/group-37/choice.png"
+    ],
+    "findings": [
+      "All28 story anchors,2 new-art entries and24 saved scenes passed,54 native checks total. Original date display remains hidden throughout, without an invented May25 calendar.",
+      "Full native CGNG18B on daylight BG033 preserves the tiny closed mouth, lowered arms, complete crown and ahoge, mint dress, collar, bow and accepted master proportions. Soft neutral face/hair/cloth lighting fits the daylight.",
+      "Full native CGNG18BZ in BG007 bakery preserves the same closed-mouth identity with both forearms and hands gently folded at lower chest; finger/cuff overlaps remain coherent, crown and complete ahoge fit the frame, and soft-neutral light fits the window-lit interior. No extra object or invented cooking prop.",
+      "Existing turned casual Nagisa CGNG33B/16B/32B keep their expression/pose distinctions against BG033Y with original sunset-dark tone4 and reset0. The full CGNG33B representative was viewed; existing accepted image framing is retained.",
+      "Both original answer labels render clearly. Native navigation chooses the lower option, restores the saved menu, chooses the upper option, saves a branch and rolls back to the pre-choice line. The exported menu and four spider/bread ending combinations also restore.",
+      "The previous live Monday terminal remains intact; the previous finished save resumes at19038010 with the new title and hidden date. Both current real branches keep original light7; no normal progress is granted by inspection. The separate light11 Akio gate is preserved as a future production boundary.",
+      "All four contact sheets were reviewed; reused Akio and Sanae expressions remain distinct in park and bakery scenes. The opening remains the existing empty blue sky, not an invented full CG.",
+      "The comparison page loads canonical files directly. New raw PNGs are stored once under assets/art/after33 and generator paths are symlinks, without page copies."
+    ],
+    "new_art": [
+      {
+        "resource": "CGNG18B",
+        "output": "assets/art/after33/CGNG18B.png",
+        "sha256": "3dfd101fd5169b245f768f7deeac930777d59375e2aaf3492e8ba581e23445cd",
+        "actual_people": [
+          "古河渚"
+        ],
+        "layout_reference": "CGNG16B"
+      },
+      {
+        "resource": "CGNG18BZ",
+        "output": "assets/art/after33/CGNG18BZ.png",
+        "sha256": "2a99764dca4eea05f29ecb8ddaa35cf1134d027b953132d5239d6a8929a6cdc4",
+        "actual_people": [
+          "古河渚"
+        ],
+        "layout_reference": "CGNG16BZ"
+      }
+    ],
+    "lighting_resources": [
+      {
+        "resource": "BG033",
+        "output": "assets/art/opening-v3/gate.png",
+        "sha256": "62307f1079c0c059ee7405927d459f04425f33382b66c53da303dfa5a9cf1002"
+      },
+      {
+        "resource": "BG007",
+        "output": "assets/art/april19-21/BG007.png",
+        "sha256": "6adfe4169d1035cae316e49e2fd1cf5c441412bb836c73e410d170409b26bb91"
+      },
+      {
+        "resource": "BG033Y",
+        "output": "assets/art/chapter-one/BG033Y.png",
+        "sha256": "388ef506ef648b9117734dc97023178bf909ad4368797c799ae75e2a18d47fd7"
+      },
+      {
+        "resource": "CGNG16B",
+        "output": "assets/art/may12/CGNG16B.png",
+        "sha256": "f8e9457728bddc5cb1a640b6e37242b4500d94b3bc4360000b5a5ad4dadb83bd"
+      },
+      {
+        "resource": "CGNG16BZ",
+        "output": "assets/art/after17/CGNG16BZ.png",
+        "sha256": "eedbdb1762e1cacfe0a676a0c1a305943f11bbd3b88253900929f0ee10970df9"
+      },
+      {
+        "resource": "CGNG33B",
+        "output": "assets/art/may12/CGNG33B.png",
+        "sha256": "6169b1c65ddd365e065ec12d13594ec9e1d886f0ad9df127542af7a1c3a78ae8"
+      }
+    ],
+    "earlier_media_validation_reused": [
+      "assets/art/after17-verification.json",
+      "assets/art/after24-verification.json"
+    ]
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19037990"
+    ],
+    "first_message": "after-story.19038010",
+    "terminal_messages": [
+      "after-story.19038770",
+      "after-story.19039750"
+    ],
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 7,
+    "inherited_choice_combinations": 864,
+    "new_options": 2,
+    "new_choice_paths_per_profile": 1728,
+    "paths": 12096,
+    "new_choices": 1,
+    "option_message_counts": [
+      73,
+      154
+    ],
+    "all_previous_school_endings_kept_closed": true,
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after11-verification.json",
+    "school_choice_witnesses_replayed_this_chapter": 0,
+    "character_tones": [
+      4,
+      0
+    ],
+    "production_boundary": {
+      "original_script": "seen7200",
+      "minimum_light": 11,
+      "current_genuine_profile_light": 7,
+      "light_count_modified": false,
+      "scope": "Original independently authored Akio route gate preserved for later integration; this chapter stops before subsequent Sanae/Yoshino calls."
+    },
+    "new_art_lighting": "Two new soft-neutral Nagisa closed-mouth variants in daylight street and bakery; existing casual expression group on sunset road uses source tone4 then reset0."
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "49a49c4defda17b2b50e26f8bc8611e47b55143464090a792d8474653d438d8a",
+    "release_rebuilt": false
+  },
+  "reuse": "assets/art/after33-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 2,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}

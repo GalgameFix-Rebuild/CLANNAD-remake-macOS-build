@@ -838,4 +838,18 @@ mod tests {
         assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
 
+    #[test]
+    fn after33_undated_request_choice_new_portraits_and_history_saves_restore() {
+        let path=std::env::temp_dir().join(format!("clannad-after33-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        ui.perform(Action::Jump("after-story.19038580".into()));ui.perform(Action::Advance);ui.perform(Action::Advance);assert_eq!(ui.director.gate,Gate::Choice);let saved=ui.director.snapshot();ui.save(1);
+        for (option,target) in ["after-story.19038630","after-story.19038790"].iter().enumerate() {
+            ui.load(1);assert_eq!(ui.director.snapshot(),saved);ui.perform(Action::Choice(option));for _ in 0..24 {if !matches!(ui.director.gate,Gate::Time{..}|Gate::Ready){break;}tick(&mut ui);}assert_eq!(ui.director.state.message.as_deref(),Some(*target));
+        }
+        for (id,bg,tone) in [("after-story.19038280","BG033",0),("after-story.19039350","BG007",0),("after-story.19039610","BG033Y",4)] {
+            ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert_eq!(ui.director.state.resource,bg);assert_eq!(ui.director.state.flags.get("@キャラ色").copied().unwrap_or(0),tone);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());
+        }
+        ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("父亲的舞台")&&!t.value.contains("星期")));
+        assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
+
 }
