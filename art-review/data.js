@@ -41683,6 +41683,29 @@ window.ART_REVIEW_DATA = {
         "CGYS10",
         "CGYS11"
       ]
+    },
+    {
+      "id": "chapter-after-39",
+      "date": "after-39",
+      "name": "After Story · 风波与求婚",
+      "resources": [
+        "BG056",
+        "BG133",
+        "BG135",
+        "BG144",
+        "BG148",
+        "BG155",
+        "CGNG10D",
+        "CGNG10DZ",
+        "CGNG16D",
+        "CGNG16DZ",
+        "CGNG17D",
+        "CGNG18D",
+        "CGNG18DZ",
+        "CGNG23D",
+        "CGNG32D",
+        "CGNG33D"
+      ]
     }
   ],
   "chapterAssets": {
@@ -106905,7 +106928,151 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG056": {
+      "id": "BG056",
+      "resource": "BG056",
+      "label": "拘置所会面室隔板",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG056": {
+              "src": "../reference/original/images/BG056/BG056.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "5fde0c8dff7825da3f03b25bb4814ac422772a0713e4e6302223db1c56684515",
+              "source": "reference/original/images/BG056/BG056.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG056": {
+              "src": "../assets/art/after39/BG056.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "1542558ee6cd4696fcfcf424e2c4627bbcdb4d971846a7cde7646f4a163fe192",
+              "source": "assets/art/after39/BG056.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG135": {
+      "id": "BG135",
+      "resource": "BG135",
+      "label": "商店街 · 盛夏",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG135": {
+              "src": "../reference/original/images/BG135/BG135.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "771e3374151f87bc516ba5497d21e05265b79b60341fdb2261433edb611840d6",
+              "source": "reference/original/images/BG135/BG135.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG135": {
+              "src": "../assets/art/after39/BG135.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "f470ed34a88da0a330a2f97dadaaee35b2a620efc3df3e0ab841bbc78aa22957",
+              "source": "assets/art/after39/BG135.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG155": {
+      "id": "BG155",
+      "resource": "BG155",
+      "label": "拘置所外景 · 盛夏",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG155": {
+              "src": "../reference/original/images/BG155/BG155.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "cf94cf7639fae1f621f4c3fde772bfead7d28815fbb7836b5a030271730860f3",
+              "source": "reference/original/images/BG155/BG155.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG155": {
+              "src": "../assets/art/after39/BG155.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "f396f46bb536bc773ed6900313134e650d177c2e65c13ce64385a28078fa1e38",
+              "source": "assets/art/after39/BG155.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-38"
+  "defaultChapter": "chapter-after-39"
 };

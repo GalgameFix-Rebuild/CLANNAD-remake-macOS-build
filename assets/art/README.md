@@ -211,3 +211,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 盛夏的日常：新增早苗四张薄荷色无袖夏装差分、秋生一张闭眼表情、渚五张粉色居家服差分和盛夏面包店背景，共11张原始PNG；其余31项直接复用。交握双手与垂手、闭眼与开口、含羞和汗滴分别保留，人物按原剧情夜间色调显示。审阅页直接引用正式源文件，生成位置为符号链接。见 [provenance.json](after37/provenance.json)、[after37-reuse.json](after37-reuse.json) 与 [after37-verification.json](after37-verification.json)。
 
 - After Story 暑假的来电：新增盛夏校门街道 `BG133` 与盛夏事务所 `BG148`，沿用同地点布局并按原图保留成熟绿叶、夏季窗外景色和日照。其余13项美术及全部人物立绘直接复用；泳池按原作使用过场叙述，无额外CG。审阅页直接引用两张原始生成PNG，生成位置为符号链接。见 [provenance.json](after38/provenance.json)、[after38-reuse.json](after38-reuse.json) 与 [after38-verification.json](after38-verification.json)。
+
+- After Story 风波与求婚：新增夏季商店街 `BG135`、拘置所外景 `BG155` 与会面室隔板近景 `BG056` 三张原始PNG，保留原地点布局、夏季绿叶和实际照明。隔板为原作空景，不添加人物；其余13项背景／渚差分直接复用，安慰和求婚不添加额外CG。审阅页直接引用正式源文件，生成位置为符号链接。见 [provenance.json](after39/provenance.json)、[after39-reuse.json](after39-reuse.json) 与 [after39-verification.json](after39-verification.json)。

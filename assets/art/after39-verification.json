@@ -1,0 +1,201 @@
+{
+  "status": "completed",
+  "chapter_key": "after-39",
+  "title": "After Story · 风波与求婚",
+  "score_fingerprint": "eae3b9ed3a7a2152",
+  "user_art_acceptance": "pending",
+  "review_scope": "New job setback, both inherited father predicates and source bad ending, otherwise detention visit, conflict, reconciliation and proposal; directly affected prior save/history/navigation and inline music interfaces only. Prior evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "65d122ae7700ef6b82d80559292d7ebe991c2b2f",
+    "previous_fingerprint": "ce17b27f5d86c881",
+    "previous_events": 181829,
+    "previous_messages": 91393,
+    "previous_score": "assets/direction/opening-after38-complete-v5.json",
+    "previous_story": "assets/story/opening-after38-complete-v5.json",
+    "chapter_key": "after-39",
+    "title": "After Story · 风波与求婚",
+    "source_ranges": {
+      "seen6800.ss": [
+        14548,
+        15075
+      ]
+    },
+    "previous_art_count": 1326,
+    "previous_art_canonical_sha256": "c188b0962cbee7ab836ba33274b2d87eb4a79f036db851c81879fc74fe8feaad",
+    "previous_scene_anchors": 2985,
+    "previous_scene_anchors_canonical_sha256": "03f69a1a7a57a8e622a9d06a559d62c53e62f44da83270da31a60ec034105375",
+    "scope_notes": [
+      "Original job-offer withdrawal, full source bad ending controlled by the two earlier father-visit flags, otherwise full detention visit, street reconciliation and proposal.",
+      "Recover both bad predicates and the good path through authored original menus and genuine profiles only. The two bad predicates share all new messages, so an additional actual abandoned-visit prefix witnesses the second predicate.",
+      "The previous live and finished phone-call saves resume at19055030; unrelated terminal endings remain finished.",
+      "The source inline MPLAY before message19056900 executes first; BGM25B and its original PCM loop metadata retained.",
+      "Three new raw background PNGs and thirteen existing art resources reused directly; no PNG copies.",
+      "Only new content/media and directly affected save/history/navigation interfaces checked; old evidence reused."
+    ]
+  },
+  "totals": {
+    "messages": 91641,
+    "events": 182237,
+    "original_voices": 39178,
+    "logical_art_resources": 1329,
+    "canonical_art_pngs": 1323,
+    "checkpoints": 4981,
+    "timeline_anchors": 3022,
+    "timeline_kinds": {
+      "scene": 4270,
+      "choice": 303
+    },
+    "timeline_links": 5523
+  },
+  "incremental": {
+    "messages": 248,
+    "events": 408,
+    "original_voices_used": 78,
+    "new_voice_files": 77,
+    "reused_voice_ids": [
+      "643013320"
+    ],
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 3,
+    "new_portraits": 0,
+    "new_backgrounds": 3,
+    "new_logical_resources": 3,
+    "reused_art": 13,
+    "new_timeline_anchors": 37,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after39/python-tests.log",
+      "artifacts/after39/rust-tests.log",
+      "artifacts/after39/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after39/new-audio-verification.json",
+    "comparison": "artifacts/after39/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 40,
+      "record": "artifacts/after39/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 8,
+      "record": "artifacts/after39/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 48,
+  "native_temporary_storage": "Native runtime temporary files and shorter Chrome socket temporary directory are isolated within this chapter workspace and cleaned after verification.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "New chapter and affected prior-save/navigation/history interfaces only.",
+    "raw_backgrounds": [
+      "BG056",
+      "BG135",
+      "BG155"
+    ],
+    "contact_sheets": [
+      "artifacts/after39/native-review/native-navigation-0.jpg",
+      "artifacts/after39/native-review/native-navigation-1.jpg",
+      "artifacts/after39/native-review/native-navigation-2.jpg",
+      "artifacts/after39/native-review/native-saves-0.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after39/native-navigation/group-6/after-story.19055850.png",
+      "artifacts/after39/native-navigation/group-6/after-story.19056070.png",
+      "artifacts/after39/native-navigation/group-6/after-story.19056110.png",
+      "artifacts/after39/native-navigation/group-37/after-story.19056900.png",
+      "artifacts/after39/native-navigation/group-37/after-story.19057210.png"
+    ],
+    "checks": [
+      "All40 new navigation and8 relevant save frames viewed through four contact sheets; five focused full native frames inspected.",
+      "Shopping street preserves existing adopted geometry with summer clouds and green foliage; exterior preserves gate, trees, institution, postbox and approach in summer daylight.",
+      "Visitation partition preserves the source empty close-up, frosted window, circular speaking holes and sill; no invented father portrait.",
+      "Inherited bad ending checked for both unvisited and abandoned father visits, independently exported through actual old choices.",
+      "Proposal route retains original Nagisa homewear and expressions, with soft reusable portrait lighting in new daylight backgrounds.",
+      "Inline BGM25B cue occurs before19056900; actual native audio log confirms BGM25B.ogg playing during this sequence.",
+      "Old phone live save retains its last-message stage; old finished save resumes on source black narration; rollback and isolation passed.",
+      "No invented calendar date, pool/proposal CG or duplicate review PNGs. Raw generated bytes preserved."
+    ],
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19055020"
+    ],
+    "first_message": "after-story.19055030",
+    "terminal_messages": [
+      "after-story.19055830",
+      "after-story.19057520"
+    ],
+    "bad_exit": {
+      "message": "after-story.19055830",
+      "source_line": 14725,
+      "next_scene": "seen6800:ending"
+    },
+    "production_exit": {
+      "message": "after-story.19057520",
+      "source_line": 15075,
+      "next_scene": "seen6800:after-proposal"
+    },
+    "next_original_message": "after-story.19057530",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 9,
+    "authored_prefix_witnesses": "assets/direction/after39-prefix-witnesses.json",
+    "prefix_witness_count": 3,
+    "deduplicated_entry_states": 11,
+    "predicate_only_fixtures": 0,
+    "new_choice_paths": 11,
+    "branch_message_counts": [
+      80,
+      188
+    ],
+    "all_new_node_snapshots_restored": 248,
+    "light_count_changed_by_this_chapter": false,
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [],
+    "prior_routes_and_menus_unchanged": true,
+    "inline_music": {
+      "resource": "BGM25B",
+      "source_line": 14940,
+      "before_message": "after-story.19056900",
+      "existing_audio_and_loop_metadata_reused": true
+    }
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after39/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "86350af596fc5c927b4102ef1d1593947f194e9ccac22fbac25575905cc98245",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "65d122ae7700ef6b82d80559292d7ebe991c2b2f",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after39/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after39.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after39-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 3,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

@@ -290,7 +290,7 @@ class Compiler:
             return
         # These authored prefixes execute before the message/CLEAR on the
         # same source line. Do not let the text parser swallow their audio.
-        if m:=re.fullmatch(r'(@(?:PCMPLAY|MFADE)\([^)]*\))(.+)',text,re.I):
+        if m:=re.fullmatch(r'(@(?:PCMPLAY|MFADE|MPLAY)\([^)]*\))(.+)',text,re.I):
             self.statement(scene,line,m[1]);self.statement(scene,line,m[2].strip())
             return
         from chapter_commands import command
@@ -613,7 +613,7 @@ class Compiler:
 
 
 def main():
-    from after38 import build_chapter
+    from after39 import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}
