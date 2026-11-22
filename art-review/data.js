@@ -41661,6 +41661,28 @@ window.ART_REVIEW_DATA = {
         "CGSN12A",
         "CGSN12AH"
       ]
+    },
+    {
+      "id": "chapter-after-38",
+      "date": "after-38",
+      "name": "After Story · 暑假的来电",
+      "resources": [
+        "BG133",
+        "BG144N1",
+        "BG148",
+        "BG180",
+        "CGNG10D",
+        "CGNG10DZ",
+        "CGNG13D",
+        "CGNG17D",
+        "CGNG17DY",
+        "CGNG23D",
+        "CGNG23DZ",
+        "CGNG31D",
+        "CGNG32D",
+        "CGYS10",
+        "CGYS11"
+      ]
     }
   ],
   "chapterAssets": {
@@ -106787,7 +106809,103 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG133": {
+      "id": "BG133",
+      "resource": "BG133",
+      "label": "学校门前道路 · 盛夏",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG133": {
+              "src": "../reference/original/images/BG133/BG133.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "446f30251c2de43beb2385bb58d6fae6682fbd578c0f0209520637b29a2af97b",
+              "source": "reference/original/images/BG133/BG133.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG133": {
+              "src": "../assets/art/after38/BG133.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "93d56e073d05cf2513d4981516cec68ee17b07812027d4fee52b411a7570c78b",
+              "source": "assets/art/after38/BG133.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG148": {
+      "id": "BG148",
+      "resource": "BG148",
+      "label": "电气公司事务所 · 盛夏",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG148": {
+              "src": "../reference/original/images/BG148/BG148.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "42b8cf2021c378b441c88d61642c9ac08661455b303563ba73c38364f4ea7533",
+              "source": "reference/original/images/BG148/BG148.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG148": {
+              "src": "../assets/art/after38/BG148.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "ca928c36d091e13dcdecbc95e9e96cc86887d8f8ae03f6ba7b54b0916ee28633",
+              "source": "assets/art/after38/BG148.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-37"
+  "defaultChapter": "chapter-after-38"
 };

@@ -45773,5 +45773,89 @@
     ],
     "screen_top": 26.25,
     "screen_bottom": 720.0
+  },
+  {
+    "resource": "BG133",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after38/BG133.png",
+    "reference": "reference/original/images/BG133/BG133.png",
+    "prompt": "Use case: lighting-weather. Asset: one opaque16:9 visual novel summer school-gate street background BG133. IMAGE1 is the adopted same-location EDIT TARGET, preserving its exact wide camera, architecture, curved asphalt road/white lane edge, school gate and concrete walls on the right, foreground tree on the left, green railings, striped bollard, manhole, power poles/wires and distant city. IMAGE2 is ONLY the original summer reference for season and lighting. Change only spring to mature midsummer: saturated natural green foliage/hedges, NO pink flowers, NO cherry blossoms or fallen petals anywhere, bright blue sky and compact white summer clouds. Strong clean white midsummer sun from upper left; leafy dappled shadows and sunlit street remain geometrically coherent, no orange sunset or haze filter. Keep buildings, road and gate proportions and all existing structural objects, hand-painted anime background detail, no people, swimmers, cars, new buildings or invented props. Same16:9 composition and detailed matte painting as IMAGE1, no borders, UI, text overlays, logo or watermark.",
+    "people": [],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-270928b2-274a-4215-88ee-2885ec08eb9b.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/opening-v3/gate.png",
+        "role": "adopted same-location edit target; lock wide geometry",
+        "sha256": "62307f1079c0c059ee7405927d459f04425f33382b66c53da303dfa5a9cf1002"
+      },
+      {
+        "path": "reference/original/images/BG133/BG133.png",
+        "role": "original summer season and light reference",
+        "sha256": "446f30251c2de43beb2385bb58d6fae6682fbd578c0f0209520637b29a2af97b"
+      }
+    ],
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "93d56e073d05cf2513d4981516cec68ee17b07812027d4fee52b411a7570c78b",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "BG148",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after38/BG148.png",
+    "reference": "reference/original/images/BG148/BG148.png",
+    "prompt": "Use case: lighting-weather. Asset: one opaque16:9 empty electrical-contractor office background BG148. IMAGE1 is the adopted office EDIT TARGET; IMAGE2 is ONLY the original summer daylight reference. Keep IMAGE1's exact wide camera, window/green horizontal blinds, desk arrangement, grey storage cabinets, CRT screen at right, metal ladder, orange traffic cone on black base, blue toolbox, yellow work bag, rotating blue-grey chair, beige floor, telephone and its cord, binders, stacked papers/books, pliers/stationery, boxes and charts exactly in place. Change only window scenery and light to bright hot midsummer morning: mature green leaves visible between blinds, strong warm-white sunlight from upper LEFT makes crisp but soft-edged blind highlights across desks and warm readable floor light, no dramatic overexposure, orange sunset or overall yellow wash. Retain clear perspective and all practical office geometry; empty office with no people. Polished detailed hand-painted anime visual-novel backdrop, exact16:9 composition as IMAGE1, no invented readable writing or props, no UI, border, watermark or logo overlays.",
+    "people": [],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-0c52123a-0b53-47d8-8961-c1c37d08da86.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after14/BG048.png",
+        "role": "adopted same-location edit target; lock wide geometry",
+        "sha256": "1408cced7fb08548b0f9b725b57dfd02e4dbc3d70101264e4e457eeeb863fb63"
+      },
+      {
+        "path": "reference/original/images/BG148/BG148.png",
+        "role": "original summer season and light reference",
+        "sha256": "42b8cf2021c378b441c88d61642c9ac08661455b303563ba73c38364f4ea7533"
+      }
+    ],
+    "size": [
+      1671,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1671,
+      941
+    ],
+    "sha256": "ca928c36d091e13dcdecbc95e9e96cc86887d8f8ae03f6ba7b54b0916ee28633",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
   }
 ]

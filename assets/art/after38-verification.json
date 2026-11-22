@@ -1,0 +1,217 @@
+{
+  "status": "completed",
+  "chapter_key": "after-38",
+  "title": "After Story · 暑假的来电",
+  "score_fingerprint": "ce17b27f5d86c881",
+  "user_art_acceptance": "pending",
+  "review_scope": "New summer-vacation narrative, pool-trip narration and return, work holiday plans, inherited Yoshino dialogue and full phone call, plus directly affected prior save/history/navigation interfaces. Prior evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "4782867223e6f134297cd654f0f2d9bd8c7bef03",
+    "previous_fingerprint": "fa1663a21242818b",
+    "previous_events": 181529,
+    "previous_messages": 91225,
+    "previous_score": "assets/direction/opening-after37-complete-v5.json",
+    "previous_story": "assets/story/opening-after37-complete-v5.json",
+    "chapter_key": "after-38",
+    "title": "After Story · 暑假的来电",
+    "source_ranges": {
+      "seen6800.ss": [
+        14133,
+        14547
+      ]
+    },
+    "previous_art_count": 1324,
+    "previous_art_canonical_sha256": "55749cc6400a714d07450d443eb3662ef331976eaf0d9415694cec155a2345c7",
+    "previous_scene_anchors": 2958,
+    "previous_scene_anchors_canonical_sha256": "af3b6573fc2595e8ffd8bf383c1378c12f7ae1b8ef957fa024be88ddcc661c40",
+    "scope_notes": [
+      "Original undated summer vacation, pool visit narration, work holiday plans and full phone call; ends before following days at19055030.",
+      "Three inherited Yoshino relationship/CD condition states reproduced using original prior menus and genuine profiles only; no synthetic clear flags or progress granted.",
+      "All four preceding family-visit terminal messages resume at19053320; unaffected routes and menus reused.",
+      "Two new raw PNGs and thirteen existing resources reused directly, with no review or chapter PNG copies.",
+      "Incremental new content/media and affected previous-save/navigation/history interfaces only; historical chapter/media evidence reused."
+    ]
+  },
+  "totals": {
+    "messages": 91393,
+    "events": 181829,
+    "original_voices": 39101,
+    "logical_art_resources": 1326,
+    "canonical_art_pngs": 1320,
+    "checkpoints": 4941,
+    "timeline_anchors": 2985,
+    "timeline_kinds": {
+      "scene": 4233,
+      "choice": 303
+    },
+    "timeline_links": 5486
+  },
+  "incremental": {
+    "messages": 168,
+    "events": 300,
+    "new_voice_files": 55,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 2,
+    "new_portraits": 0,
+    "new_backgrounds": 2,
+    "new_logical_resources": 2,
+    "reused_art": 13,
+    "new_timeline_anchors": 27,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after38/python-tests.log",
+      "artifacts/after38/rust-tests.log",
+      "artifacts/after38/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after38/new-audio-verification.json",
+    "comparison": "artifacts/after38/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 29,
+      "record": "artifacts/after38/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 14,
+      "record": "artifacts/after38/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 43,
+  "native_temporary_storage": "All native and browser temporary runtime files live in this epoch workspace and are cleaned after verification.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "Only new chapter scenes and directly affected prior-save interfaces; reused characters and media not re-reviewed as an entire library.",
+    "raw_backgrounds": [
+      "BG133",
+      "BG148"
+    ],
+    "contact_sheets": [
+      "artifacts/after38/native-review/native-navigation-0.jpg",
+      "artifacts/after38/native-review/native-navigation-1.jpg",
+      "artifacts/after38/native-review/native-saves-0.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after38/native-navigation/group-6/after-story.19053810.png",
+      "artifacts/after38/native-navigation/group-6/after-story.19054040.png",
+      "artifacts/after38/native-saves/saved-scenes/after-story.19054210.png",
+      "artifacts/after38/native-saves/saved-scenes/after38-finished.png",
+      "artifacts/after38/native-navigation/group-37/after-story.19055020.png"
+    ],
+    "checks": [
+      "Summer green school-gate street preserves composition; no spring flowers or petals.",
+      "Summer office preserves layout, practical props, window/blind light and empty scene; reused Yoshino portrait remains readable.",
+      "Home fan scene, phone call, source clothing/poses and three inherited dialogue variants checked.",
+      "All29 navigation and14 save screenshots viewed through contact sheets; focused full-size images checked.",
+      "Four old finished saves resume on source BG180 summer-sky narration; four actual terminal-path live saves retain their own prior scene, with rollback verified.",
+      "No calendar badge for undated chapter; phone closing narration and final chapter boundary readable.",
+      "Raw generator PNG bytes unchanged and canonical paths reused by game and review page."
+    ],
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19051160",
+      "after-story.19052970",
+      "after-story.19053170",
+      "after-story.19053310"
+    ],
+    "shared_previous_message": "19051160 retains its existing nonterminal alternative as well as the new continuation for its terminal path.",
+    "first_message": "after-story.19053320",
+    "terminal_messages": [
+      "after-story.19055020"
+    ],
+    "next_original_message": "after-story.19055030",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 9,
+    "authored_prefix_witnesses": "assets/direction/after38-prefix-witnesses.json",
+    "prefix_witness_count": 3,
+    "deduplicated_entry_states": 11,
+    "predicate_only_fixtures": 0,
+    "new_choice_paths": 11,
+    "branch_message_counts": [
+      166,
+      165,
+      165
+    ],
+    "all_new_node_snapshots_restored": 168,
+    "light_count_changed_by_this_chapter": false,
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [],
+    "prior_routes_and_menus_unchanged": true
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after38/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "93f7f10a9e5591a4fc9c566e2fc0c72c6bd20012f96044dc0545843e1c88a59f",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "4782867223e6f134297cd654f0f2d9bd8c7bef03",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after38/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after38.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after38-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 2,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  },
+  "corrected_music_loop_metadata": [
+    {
+      "theme": "BGM20B",
+      "resource": "BGM20B",
+      "asset": "assets/audio/BGM20B.ogg",
+      "asset_sha256": "245e172acfcee2f1cb6622de96057fcb1d7229832b39a9aafaf489ef94c347ed",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1307,
+        "text": "#BGM.034 = \"BGM20B\" , \"BGM20B\" , 00000000 , 99999999 , 00008952"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 4996849,
+      "start_frame": 0,
+      "end_frame": 4996849,
+      "loop_frame": 8952
+    },
+    {
+      "theme": "BGM21",
+      "resource": "BGM21",
+      "asset": "assets/audio/BGM21.ogg",
+      "asset_sha256": "6164888a906dbe16727b57cb4360b71e5e8901d588f604965c99e4605ef788c3",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1308,
+        "text": "#BGM.035 = \"BGM21\"  , \"BGM21\"  , 00000000 , 99999999 , 00112052"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 3412431,
+      "start_frame": 0,
+      "end_frame": 3412431,
+      "loop_frame": 112052
+    }
+  ]
+}
