@@ -704,4 +704,16 @@ mod tests {
         assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
 
+    #[test]
+    fn after23_saturday_work_photographs_car_narration_and_home_history_restore() {
+        let path=std::env::temp_dir().join(format!("clannad-after23-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();
+        ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));ui.perform(Action::Calendar("B0515".into()));ui.director.tick(1370);
+        let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);
+        for (id,bg) in [("after-story.19027290","BG049"),("after-story.19027460","KURO"),("after-story.19028010","BG044N1")] {
+            ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert_eq!(ui.director.state.resource,bg);assert_eq!(ui.director.state.flags.get("@キャラ色").copied().unwrap_or(0),0);
+        }
+        ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("5月15日")&&t.value.contains("星期六")));
+        assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
+
 }

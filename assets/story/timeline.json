@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "43ac855f3730bbd99941f9299ae36b952d1dc4f4d5f4dc78af16f5bf56cc3f52",
-    "score": "917664f2347ac85b1fcba2d22ba5be68cb5ea0b275e7b33a7b16b4138a3c2972",
-    "scenes": "925682b7e4805505147ee85a3bdf8307316ddfabf05fa9e97a1ab6970e58cd91"
+    "story": "f59e48641a4b38453d192cfcc457bc6b755334a22f07e89e2338af1ef30f3516",
+    "score": "df27eed660933f4285c527a0c5a4dd4b7bdc0908c49b768f9299e873666fd76f",
+    "scenes": "e62e33de5891af6ae51a87fc255cdea3cc301f316e79da3fa987d790ce33c868"
   },
   "nodes": [
     {
@@ -41799,6 +41799,174 @@
       ]
     },
     {
+      "id": "scene.after23.after-story.19027290",
+      "kind": "scene",
+      "title": "芳野递来工地黑板",
+      "date": "after-23",
+      "section_id": "scene.after23.after-story.19027290",
+      "entry_message": "after-story.19027290",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after23.after-story.19027360",
+      "kind": "scene",
+      "title": "施工现场的照片记录",
+      "date": "after-23",
+      "section_id": "scene.after23.after-story.19027360",
+      "entry_message": "after-story.19027360",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after23.after-story.19027440",
+      "kind": "scene",
+      "title": "认真配合拍照",
+      "date": "after-23",
+      "section_id": "scene.after23.after-story.19027440",
+      "entry_message": "after-story.19027440",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after23.after-story.19027460",
+      "kind": "scene",
+      "title": "助手席上的数码相机",
+      "date": "after-23",
+      "section_id": "scene.after23.after-story.19027460",
+      "entry_message": "after-story.19027460",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after23.after-story.19027500",
+      "kind": "scene",
+      "title": "第一次接触数码相机",
+      "date": "after-23",
+      "section_id": "scene.after23.after-story.19027500",
+      "entry_message": "after-story.19027500",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after23.after-story.19027580",
+      "kind": "scene",
+      "title": "便宜又方便的记录",
+      "date": "after-23",
+      "section_id": "scene.after23.after-story.19027580",
+      "entry_message": "after-story.19027580",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after23.after-story.19027630",
+      "kind": "scene",
+      "title": "外面的风景在变化",
+      "date": "after-23",
+      "section_id": "scene.after23.after-story.19027630",
+      "entry_message": "after-story.19027630",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after23.after-story.19027720",
+      "kind": "scene",
+      "title": "照片将交到哪里",
+      "date": "after-23",
+      "section_id": "scene.after23.after-story.19027720",
+      "entry_message": "after-story.19027720",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after23.after-story.19027770",
+      "kind": "scene",
+      "title": "偷偷按下快门",
+      "date": "after-23",
+      "section_id": "scene.after23.after-story.19027770",
+      "entry_message": "after-story.19027770",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after23.after-story.19027860",
+      "kind": "scene",
+      "title": "芳野的回敬",
+      "date": "after-23",
+      "section_id": "scene.after23.after-story.19027860",
+      "entry_message": "after-story.19027860",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after23.after-story.19027920",
+      "kind": "scene",
+      "title": "把白天的事讲给渚听",
+      "date": "after-23",
+      "section_id": "scene.after23.after-story.19027920",
+      "entry_message": "after-story.19027920",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after23.after-story.19027960",
+      "kind": "scene",
+      "title": "渚惊讶的追问",
+      "date": "after-23",
+      "section_id": "scene.after23.after-story.19027960",
+      "entry_message": "after-story.19027960",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after23.after-story.19028010",
+      "kind": "scene",
+      "title": "被逗笑的渚",
+      "date": "after-23",
+      "section_id": "scene.after23.after-story.19028010",
+      "entry_message": "after-story.19028010",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after23.after-story.19028040",
+      "kind": "scene",
+      "title": "一起笑着度过夜晚",
+      "date": "after-23",
+      "section_id": "scene.after23.after-story.19028040",
+      "entry_message": "after-story.19028040",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -51849,6 +52017,62 @@
     {
       "source": "scene.after22.after-story.19027240",
       "target": "scene.after22.after-story.19027270"
+    },
+    {
+      "source": "scene.after22.after-story.19027270",
+      "target": "scene.after23.after-story.19027290"
+    },
+    {
+      "source": "scene.after23.after-story.19027290",
+      "target": "scene.after23.after-story.19027360"
+    },
+    {
+      "source": "scene.after23.after-story.19027360",
+      "target": "scene.after23.after-story.19027440"
+    },
+    {
+      "source": "scene.after23.after-story.19027440",
+      "target": "scene.after23.after-story.19027460"
+    },
+    {
+      "source": "scene.after23.after-story.19027460",
+      "target": "scene.after23.after-story.19027500"
+    },
+    {
+      "source": "scene.after23.after-story.19027500",
+      "target": "scene.after23.after-story.19027580"
+    },
+    {
+      "source": "scene.after23.after-story.19027580",
+      "target": "scene.after23.after-story.19027630"
+    },
+    {
+      "source": "scene.after23.after-story.19027630",
+      "target": "scene.after23.after-story.19027720"
+    },
+    {
+      "source": "scene.after23.after-story.19027720",
+      "target": "scene.after23.after-story.19027770"
+    },
+    {
+      "source": "scene.after23.after-story.19027770",
+      "target": "scene.after23.after-story.19027860"
+    },
+    {
+      "source": "scene.after23.after-story.19027860",
+      "target": "scene.after23.after-story.19027920"
+    },
+    {
+      "source": "scene.after23.after-story.19027920",
+      "target": "scene.after23.after-story.19027960"
+    },
+    {
+      "source": "scene.after23.after-story.19027960",
+      "target": "scene.after23.after-story.19028010"
+    },
+    {
+      "source": "scene.after23.after-story.19028010",
+      "target": "scene.after23.after-story.19028040"
     },
     {
       "source": "scene.apr14.class",

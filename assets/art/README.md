@@ -179,3 +179,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 5月13日：新增安装后路灯街道 `BG049`、对应夜景 `BG049N` 与夜间事务所 `BG048N1`，保留原作中远处路灯安装的真实差异；其余18项及全部人物立绘直接复用。新图均无人，无审阅页PNG副本。见 [provenance.json](after21/provenance.json)、[after21-reuse.json](after21-reuse.json) 与 [after21-verification.json](after21-verification.json)。
 
 - After Story 5月14日：新增夕阳街道 `BG049Y` 与夕阳事务所 `BG048Y`，其余8项及全部人物立绘直接复用。原人物夕阳色调5与3分别核对，新图均无人，无审阅页PNG副本。见 [provenance.json](after22/provenance.json)、[after22-reuse.json](after22-reuse.json) 与 [after22-verification.json](after22-verification.json)。
+
+- After Story 5月15日：10项美术全部直接读取已有正式源文件，周六日历复用 `SCLBP05`；无新增PNG和审阅页图片副本。见 [after23-reuse.json](after23-reuse.json) 与 [after23-verification.json](after23-verification.json)。
