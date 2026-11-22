@@ -1,0 +1,142 @@
+{
+  "status": "completed",
+  "chapter_key": "after-27",
+  "title": "After Story · 5月19日",
+  "score_fingerprint": "5f237e1ec6807a8d",
+  "user_art_acceptance": "not applicable; all art reused",
+  "review_scope": "Only new May19 content and affected previous save, calendar, history and navigation interfaces; earlier media and School witnesses reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "f1e4ac52926278634c8b87187b2a9e3f6a15a3db",
+    "previous_fingerprint": "c869b689053f91e1",
+    "previous_events": 173857,
+    "previous_messages": 87224,
+    "previous_score": "assets/direction/opening-after26-complete-v5.json",
+    "previous_story": "assets/story/opening-after26-complete-v5.json",
+    "chapter_key": "after-27",
+    "title": "After Story · 5月19日",
+    "source_ranges": {
+      "seen6800.ss": [
+        8871,
+        9037
+      ]
+    },
+    "previous_art_count": 1263,
+    "previous_art_canonical_sha256": "828a39f338a65d4a67bac6acfd39e25024bf21968a1a847973312fa34cb1dba6",
+    "previous_scene_anchors": 2591,
+    "previous_scene_anchors_canonical_sha256": "1c78fc0010ba7a6c3867bd7a770f39bd8692e4f35b04622eddf8f98647b33af2",
+    "scope_notes": [
+      "Complete original Wednesday lamp maintenance, shoulder limitation and relying on colleagues conversation, stopping before May20. No new choices.",
+      "All three art resources use existing canonical files; Wednesday SCLBP02 reused.",
+      "Work keeps the original daytime street stage and helmeted Yoshino, then original black truck narration. Nonlooping ENGINE and the authored 100ms stop retained.",
+      "Seven genuine profiles and all 864 inherited choice combinations; previous School/media verification reused."
+    ]
+  },
+  "totals": {
+    "messages": 87307,
+    "events": 174000,
+    "original_voices": 37253,
+    "art": 1263,
+    "checkpoints": 4496,
+    "timeline_anchors": 2608,
+    "timeline_kinds": {
+      "scene": 3818,
+      "choice": 290
+    },
+    "timeline_links": 5023
+  },
+  "incremental": {
+    "messages": 83,
+    "events": 143,
+    "new_voices": 29,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 0,
+    "reused_art": 3,
+    "new_timeline_anchors": 17,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after27/python-tests.log",
+      "artifacts/after27/rust-tests.log"
+    ],
+    "audio": "artifacts/after27/new-audio-verification.json",
+    "comparison": "artifacts/after27/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 18,
+      "record": "artifacts/after27/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 11,
+      "record": "artifacts/after27/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 29,
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "Only new May19 story and affected previous-save/date/navigation interfaces; all media reused.",
+    "screenshots_reviewed": [
+      "native-review/native-navigation-0.jpg",
+      "native-review/native-navigation-1.jpg",
+      "native-review/native-saves-0.jpg"
+    ],
+    "findings": [
+      "All 17 scene anchors and Wednesday calendar display the new day; 18 navigation and 11 saved-state checks passed.",
+      "The daytime work stage remains BG049, with existing CGYS10H at the opening and no portraits during the narrated shoulder difficulty. Existing helmeted close framing, including the original cropped upper helmet edge, is retained from earlier chapters.",
+      "The truck conversation remains authored black narration, with all new dialogue and original voice cues retained. No invented injury CG or portrait overlay.",
+      "Nonlooping ENGINE playback and the original 100ms stop clocks both restore, including the completed-state fixture.",
+      "The previous finished save resumes at 19032690; inherited flags and normal progress isolation remain intact.",
+      "BG049/CGYS10H/SCLBP02 comparison cases read their existing canonical sources directly; no PNG copies."
+    ],
+    "earlier_media_validation_reused": [
+      "assets/art/after21-verification.json"
+    ]
+  },
+  "direction": {
+    "calendar": "B0519",
+    "calendar_label": "5月19日（周三）",
+    "calendar_illustration": "SCLBP02",
+    "continued_previous_boundaries": [
+      "after-story.19032670"
+    ],
+    "first_message": "after-story.19032690",
+    "terminal_message": "after-story.19033510",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 7,
+    "inherited_choice_combinations": 864,
+    "paths": 6048,
+    "new_choices": 0,
+    "all_previous_school_endings_kept_closed": true,
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after11-verification.json",
+    "art_lighting_validation_reused": [
+      "assets/art/after13-verification.json",
+      "assets/art/after21-verification.json"
+    ],
+    "school_choice_witnesses_replayed_this_chapter": 0
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "40b77e6a535ce4beee357154914549a02a6c866f1040a0a4957aaa60c8ddd25e",
+    "release_rebuilt": false
+  },
+  "reuse": "assets/art/after27-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 0,
+    "page_png_copies": 0,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}

@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "8ba2870a032560e77915aa70286babc0e68382f9ff4ebcd5714725b7645a6e26",
-    "score": "7e9e5e8713ea524319400ab34459c2a8a9a66b4f446df073449cdb62e7cad429",
-    "scenes": "24d6e909ccbc375ef551ce9c245913663c4ec6a1d8ba2e77160527edfd710cf3"
+    "story": "71ab4e8dcb2c7348374debd4a7d5155a1e6312e8d7187223863b58e7d55440b8",
+    "score": "420ec3662ae8b89ede87278bcb11cadf93a66430ecbe1092a848df332b44e7be",
+    "scenes": "bc8db2c35e853252fb4a93527193db7f859b19a1ce1402f2661755aed15d4404"
   },
   "nodes": [
     {
@@ -42879,6 +42879,210 @@
       ]
     },
     {
+      "id": "scene.after27.after-story.19032690",
+      "kind": "scene",
+      "title": "更换灯泡与清扫的工作",
+      "date": "after-27",
+      "section_id": "scene.after27.after-story.19032690",
+      "entry_message": "after-story.19032690",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after27.after-story.19032730",
+      "kind": "scene",
+      "title": "准备拆下灯泡",
+      "date": "after-27",
+      "section_id": "scene.after27.after-story.19032730",
+      "entry_message": "after-story.19032730",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after27.after-story.19032780",
+      "kind": "scene",
+      "title": "今天不巧的施工条件",
+      "date": "after-27",
+      "section_id": "scene.after27.after-story.19032780",
+      "entry_message": "after-story.19032780",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after27.after-story.19032820",
+      "kind": "scene",
+      "title": "无法从右边架梯子",
+      "date": "after-27",
+      "section_id": "scene.after27.after-story.19032820",
+      "entry_message": "after-story.19032820",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after27.after-story.19032870",
+      "kind": "scene",
+      "title": "勉强伸展身体",
+      "date": "after-27",
+      "section_id": "scene.after27.after-story.19032870",
+      "entry_message": "after-story.19032870",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after27.after-story.19032920",
+      "kind": "scene",
+      "title": "拉长安全带固定梯子",
+      "date": "after-27",
+      "section_id": "scene.after27.after-story.19032920",
+      "entry_message": "after-story.19032920",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after27.after-story.19032970",
+      "kind": "scene",
+      "title": "芳野叫住朋也",
+      "date": "after-27",
+      "section_id": "scene.after27.after-story.19032970",
+      "entry_message": "after-story.19032970",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after27.after-story.19033030",
+      "kind": "scene",
+      "title": "芳野指出肩膀的问题",
+      "date": "after-27",
+      "section_id": "scene.after27.after-story.19033030",
+      "entry_message": "after-story.19033030",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after27.after-story.19033080",
+      "kind": "scene",
+      "title": "芳野独自完成施工",
+      "date": "after-27",
+      "section_id": "scene.after27.after-story.19033080",
+      "entry_message": "after-story.19033080",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after27.after-story.19033110",
+      "kind": "scene",
+      "title": "车内问出心中的疑问",
+      "date": "after-27",
+      "section_id": "scene.after27.after-story.19033110",
+      "entry_message": "after-story.19033110",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after27.after-story.19033170",
+      "kind": "scene",
+      "title": "芳野早已看出来",
+      "date": "after-27",
+      "section_id": "scene.after27.after-story.19033170",
+      "entry_message": "after-story.19033170",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after27.after-story.19033250",
+      "kind": "scene",
+      "title": "芳野肯定一直以来的努力",
+      "date": "after-27",
+      "section_id": "scene.after27.after-story.19033250",
+      "entry_message": "after-story.19033250",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after27.after-story.19033300",
+      "kind": "scene",
+      "title": "付出的努力都被看见",
+      "date": "after-27",
+      "section_id": "scene.after27.after-story.19033300",
+      "entry_message": "after-story.19033300",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after27.after-story.19033370",
+      "kind": "scene",
+      "title": "默不作声反而没法帮忙",
+      "date": "after-27",
+      "section_id": "scene.after27.after-story.19033370",
+      "entry_message": "after-story.19033370",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after27.after-story.19033420",
+      "kind": "scene",
+      "title": "从未觉得朋也是麻烦",
+      "date": "after-27",
+      "section_id": "scene.after27.after-story.19033420",
+      "entry_message": "after-story.19033420",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after27.after-story.19033460",
+      "kind": "scene",
+      "title": "做不了的事情就拜托大家",
+      "date": "after-27",
+      "section_id": "scene.after27.after-story.19033460",
+      "entry_message": "after-story.19033460",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after27.after-story.19033510",
+      "kind": "scene",
+      "title": "点头回应芳野",
+      "date": "after-27",
+      "section_id": "scene.after27.after-story.19033510",
+      "entry_message": "after-story.19033510",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -53312,6 +53516,74 @@
     {
       "source": "scene.after26.after-story.19032640",
       "target": "scene.after26.after-story.19032670"
+    },
+    {
+      "source": "scene.after26.after-story.19032670",
+      "target": "scene.after27.after-story.19032690"
+    },
+    {
+      "source": "scene.after27.after-story.19032690",
+      "target": "scene.after27.after-story.19032730"
+    },
+    {
+      "source": "scene.after27.after-story.19032730",
+      "target": "scene.after27.after-story.19032780"
+    },
+    {
+      "source": "scene.after27.after-story.19032780",
+      "target": "scene.after27.after-story.19032820"
+    },
+    {
+      "source": "scene.after27.after-story.19032820",
+      "target": "scene.after27.after-story.19032870"
+    },
+    {
+      "source": "scene.after27.after-story.19032870",
+      "target": "scene.after27.after-story.19032920"
+    },
+    {
+      "source": "scene.after27.after-story.19032920",
+      "target": "scene.after27.after-story.19032970"
+    },
+    {
+      "source": "scene.after27.after-story.19032970",
+      "target": "scene.after27.after-story.19033030"
+    },
+    {
+      "source": "scene.after27.after-story.19033030",
+      "target": "scene.after27.after-story.19033080"
+    },
+    {
+      "source": "scene.after27.after-story.19033080",
+      "target": "scene.after27.after-story.19033110"
+    },
+    {
+      "source": "scene.after27.after-story.19033110",
+      "target": "scene.after27.after-story.19033170"
+    },
+    {
+      "source": "scene.after27.after-story.19033170",
+      "target": "scene.after27.after-story.19033250"
+    },
+    {
+      "source": "scene.after27.after-story.19033250",
+      "target": "scene.after27.after-story.19033300"
+    },
+    {
+      "source": "scene.after27.after-story.19033300",
+      "target": "scene.after27.after-story.19033370"
+    },
+    {
+      "source": "scene.after27.after-story.19033370",
+      "target": "scene.after27.after-story.19033420"
+    },
+    {
+      "source": "scene.after27.after-story.19033420",
+      "target": "scene.after27.after-story.19033460"
+    },
+    {
+      "source": "scene.after27.after-story.19033460",
+      "target": "scene.after27.after-story.19033510"
     },
     {
       "source": "scene.apr14.class",

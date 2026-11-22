@@ -1864117,11 +1864117,1683 @@
       "background": "BG044N1",
       "portraits": [],
       "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19032690"
+      ],
+      "next": "after-story.19032690"
+    },
+    {
+      "id": "after-story.19032690",
+      "text": "「这里只要换灯泡和打扫就行。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024260",
+      "source": {
+        "scene": "seen6800",
+        "line": 8897,
+        "text_id": 19032690
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS10H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19032700"
+      ],
+      "next": "after-story.19032700"
+    },
+    {
+      "id": "after-story.19032700",
+      "text": "「嗯，没错呢。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8898,
+        "text_id": 19032700
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS10H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19032710"
+      ],
+      "next": "after-story.19032710"
+    },
+    {
+      "id": "after-story.19032710",
+      "text": "我确认着凭证说到。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8899,
+        "text_id": 19032710
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS10H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19032720"
+      ],
+      "next": "after-story.19032720"
+    },
+    {
+      "id": "after-story.19032720",
+      "text": "为了不影响作业我们停下了小货车，确认了材料和工具。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8900,
+        "text_id": 19032720
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS10H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19032730"
+      ],
+      "next": "after-story.19032730"
+    },
+    {
+      "id": "after-story.19032730",
+      "text": "「冈崎，你先去拆灯泡。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024280",
+      "source": {
+        "scene": "seen6800",
+        "line": 8902,
+        "text_id": 19032730
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS10H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19032740"
+      ],
+      "next": "after-story.19032740"
+    },
+    {
+      "id": "after-story.19032740",
+      "text": "「好的，明白了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8903,
+        "text_id": 19032740
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [
+        "CGYS10H"
+      ],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19032750"
+      ],
+      "next": "after-story.19032750"
+    },
+    {
+      "id": "after-story.19032750",
+      "text": "我开始解开货箱上梯子的绳子。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8907,
+        "text_id": 19032750
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19032760"
+      ],
+      "next": "after-story.19032760"
+    },
+    {
+      "id": "after-story.19032760",
+      "text": "这是已经做惯了的工作。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8909,
+        "text_id": 19032760
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19032770"
+      ],
+      "next": "after-story.19032770"
+    },
+    {
+      "id": "after-story.19032770",
+      "text": "步骤也好，清扫也好，我觉得我自己一个人能搞定。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8910,
+        "text_id": 19032770
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19032780"
+      ],
+      "next": "after-story.19032780"
+    },
+    {
+      "id": "after-story.19032780",
+      "text": "只是，今天的运气欠佳。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8914,
+        "text_id": 19032780
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19032790"
+      ],
+      "next": "after-story.19032790"
+    },
+    {
+      "id": "after-story.19032790",
+      "text": "「…怎么办啊。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8915,
+        "text_id": 19032790
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19032800"
+      ],
+      "next": "after-story.19032800"
+    },
+    {
+      "id": "after-story.19032800",
+      "text": "让人无可奈何的施工现场。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8916,
+        "text_id": 19032800
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19032810"
+      ],
+      "next": "after-story.19032810"
+    },
+    {
+      "id": "after-story.19032810",
+      "text": "在除我之外的工程人员看来，这个施工点没有什么奇怪的。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8920,
+        "text_id": 19032810
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19032820"
+      ],
+      "next": "after-story.19032820"
+    },
+    {
+      "id": "after-story.19032820",
+      "text": "只是立足点不好无法从右边架梯子。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8921,
+        "text_id": 19032820
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19032830"
+      ],
+      "next": "after-story.19032830"
+    },
+    {
+      "id": "after-story.19032830",
+      "text": "架在左边，伸出右手操作的话是很简单的作业。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8922,
+        "text_id": 19032830
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19032840"
+      ],
+      "next": "after-story.19032840"
+    },
+    {
+      "id": "after-story.19032840",
+      "text": "至今为止都是特意从反方向绕过去，单用左手来操作的。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8923,
+        "text_id": 19032840
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19032850"
+      ],
+      "next": "after-story.19032850"
+    },
+    {
+      "id": "after-story.19032850",
+      "text": "实在没办法的情况下只能用勉强自己来操作。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8924,
+        "text_id": 19032850
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19032860"
+      ],
+      "next": "after-story.19032860"
+    },
+    {
+      "id": "after-story.19032860",
+      "text": "可是现在却连灯泡的外壳都够不到。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8925,
+        "text_id": 19032860
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19032870"
+      ],
+      "next": "after-story.19032870"
+    },
+    {
+      "id": "after-story.19032870",
+      "text": "如果要拆开的话，就需要用安全带把梯子固定在电线杆上，然后探出身体。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8926,
+        "text_id": 19032870
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19032880"
+      ],
+      "next": "after-story.19032880"
+    },
+    {
+      "id": "after-story.19032880",
+      "text": "「怎么了。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024300",
+      "source": {
+        "scene": "seen6800",
+        "line": 8928,
+        "text_id": 19032880
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19032890"
+      ],
+      "next": "after-story.19032890"
+    },
+    {
+      "id": "after-story.19032890",
+      "text": "「没，没什么。没事。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8929,
+        "text_id": 19032890
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19032900"
+      ],
+      "next": "after-story.19032900"
+    },
+    {
+      "id": "after-story.19032900",
+      "text": "对于在梯子上踌躇不已的我，芳野哥看来肯定觉得无法理解吧。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8930,
+        "text_id": 19032900
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19032910"
+      ],
+      "next": "after-story.19032910"
+    },
+    {
+      "id": "after-story.19032910",
+      "text": "我下定了决心。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8931,
+        "text_id": 19032910
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19032920"
+      ],
+      "next": "after-story.19032920"
+    },
+    {
+      "id": "after-story.19032920",
+      "text": "把穿过口袋里面的安全带拉到最长，将梯子固定在电线杆上。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8932,
+        "text_id": 19032920
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19032930"
+      ],
+      "next": "after-story.19032930"
+    },
+    {
+      "id": "after-story.19032930",
+      "text": "再将我腹部的挂钩打上死结。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8933,
+        "text_id": 19032930
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19032940"
+      ],
+      "next": "after-story.19032940"
+    },
+    {
+      "id": "after-story.19032940",
+      "text": "这么一来，最坏的状况也就是我吊在空中。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8934,
+        "text_id": 19032940
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19032950"
+      ],
+      "next": "after-story.19032950"
+    },
+    {
+      "id": "after-story.19032950",
+      "text": "「…好了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8935,
+        "text_id": 19032950
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19032960"
+      ],
+      "next": "after-story.19032960"
+    },
+    {
+      "id": "after-story.19032960",
+      "text": "接下来，只要最大限度伸展身体。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8936,
+        "text_id": 19032960
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19032970"
+      ],
+      "next": "after-story.19032970"
+    },
+    {
+      "id": "after-story.19032970",
+      "text": "「冈崎，你等一下。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024320",
+      "source": {
+        "scene": "seen6800",
+        "line": 8938,
+        "text_id": 19032970
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19032980"
+      ],
+      "next": "after-story.19032980"
+    },
+    {
+      "id": "after-story.19032980",
+      "text": "「怎，怎么了？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8939,
+        "text_id": 19032980
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19032990"
+      ],
+      "next": "after-story.19032990"
+    },
+    {
+      "id": "after-story.19032990",
+      "text": "「你的脚要是踩空了的话腰部就完了。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024340",
+      "source": {
+        "scene": "seen6800",
+        "line": 8941,
+        "text_id": 19032990
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19033000"
+      ],
+      "next": "after-story.19033000"
+    },
+    {
+      "id": "after-story.19033000",
+      "text": "「啥？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8942,
+        "text_id": 19033000
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19033010"
+      ],
+      "next": "after-story.19033010"
+    },
+    {
+      "id": "after-story.19033010",
+      "text": "「现在立马下来。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024360",
+      "source": {
+        "scene": "seen6800",
+        "line": 8944,
+        "text_id": 19033010
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19033020"
+      ],
+      "next": "after-story.19033020"
+    },
+    {
+      "id": "after-story.19033020",
+      "text": "「哎？这是什么意思？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8945,
+        "text_id": 19033020
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19033030"
+      ],
+      "next": "after-story.19033030"
+    },
+    {
+      "id": "after-story.19033030",
+      "text": "「右肩抬不起来吧。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024380",
+      "source": {
+        "scene": "seen6800",
+        "line": 8947,
+        "text_id": 19033030
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19033040"
+      ],
+      "next": "after-story.19033040"
+    },
+    {
+      "id": "after-story.19033040",
+      "text": "我一瞬间没能理解他说的话。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8948,
+        "text_id": 19033040
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19033050"
+      ],
+      "next": "after-story.19033050"
+    },
+    {
+      "id": "after-story.19033050",
+      "text": "「快下来。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024400",
+      "source": {
+        "scene": "seen6800",
+        "line": 8950,
+        "text_id": 19033050
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19033060"
+      ],
+      "next": "after-story.19033060"
+    },
+    {
+      "id": "after-story.19033060",
+      "text": "「好，好的…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8951,
+        "text_id": 19033060
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19033070"
+      ],
+      "next": "after-story.19033070"
+    },
+    {
+      "id": "after-story.19033070",
+      "text": "我听从芳野哥的话从梯子上下来了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8952,
+        "text_id": 19033070
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19033080"
+      ],
+      "next": "after-story.19033080"
+    },
+    {
+      "id": "after-story.19033080",
+      "text": "结果，芳野哥一个人就完成了施工作业。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8956,
+        "text_id": 19033080
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19033090"
+      ],
+      "next": "after-story.19033090"
+    },
+    {
+      "id": "after-story.19033090",
+      "text": "我只是把材料拿给他，搬搬工具而已。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8957,
+        "text_id": 19033090
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19033100"
+      ],
+      "next": "after-story.19033100"
+    },
+    {
+      "id": "after-story.19033100",
+      "text": "在去下一个施工现场的途中…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8965,
+        "text_id": 19033100
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19033110"
+      ],
+      "next": "after-story.19033110"
+    },
+    {
+      "id": "after-story.19033110",
+      "text": "「…为什么，你会知道？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8969,
+        "text_id": 19033110
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033120"
+      ],
+      "next": "after-story.19033120"
+    },
+    {
+      "id": "after-story.19033120",
+      "text": "我尝试着问出口。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8970,
+        "text_id": 19033120
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033130"
+      ],
+      "next": "after-story.19033130"
+    },
+    {
+      "id": "after-story.19033130",
+      "text": "「知道什么。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024420",
+      "source": {
+        "scene": "seen6800",
+        "line": 8972,
+        "text_id": 19033130
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033140"
+      ],
+      "next": "after-story.19033140"
+    },
+    {
+      "id": "after-story.19033140",
+      "text": "「就是…我右肩抬不起来的事。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8973,
+        "text_id": 19033140
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033150"
+      ],
+      "next": "after-story.19033150"
+    },
+    {
+      "id": "after-story.19033150",
+      "text": "我想这时候就算叫我辞职也没办法。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8974,
+        "text_id": 19033150
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033160"
+      ],
+      "next": "after-story.19033160"
+    },
+    {
+      "id": "after-story.19033160",
+      "text": "但是，我还是想知道芳野哥为什么一直没说。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8975,
+        "text_id": 19033160
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033170"
+      ],
+      "next": "after-story.19033170"
+    },
+    {
+      "id": "after-story.19033170",
+      "text": "「看了就知道了。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024440",
+      "source": {
+        "scene": "seen6800",
+        "line": 8977,
+        "text_id": 19033170
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033180"
+      ],
+      "next": "after-story.19033180"
+    },
+    {
+      "id": "after-story.19033180",
+      "text": "「那为什么没有说出去呢。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8978,
+        "text_id": 19033180
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033190"
+      ],
+      "next": "after-story.19033190"
+    },
+    {
+      "id": "after-story.19033190",
+      "text": "「我说了就有用吗。还是说有治好的希望？」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024460",
+      "source": {
+        "scene": "seen6800",
+        "line": 8980,
+        "text_id": 19033190
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033200"
+      ],
+      "next": "after-story.19033200"
+    },
+    {
+      "id": "after-story.19033200",
+      "text": "「不，没有。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8981,
+        "text_id": 19033200
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033210"
+      ],
+      "next": "after-story.19033210"
+    },
+    {
+      "id": "after-story.19033210",
+      "text": "「那不就得了。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024480",
+      "source": {
+        "scene": "seen6800",
+        "line": 8983,
+        "text_id": 19033210
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033220"
+      ],
+      "next": "after-story.19033220"
+    },
+    {
+      "id": "after-story.19033220",
+      "text": "「一点都不好。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8984,
+        "text_id": 19033220
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033230"
+      ],
+      "next": "after-story.19033230"
+    },
+    {
+      "id": "after-story.19033230",
+      "text": "「冷静点。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024500",
+      "source": {
+        "scene": "seen6800",
+        "line": 8986,
+        "text_id": 19033230
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033240"
+      ],
+      "next": "after-story.19033240"
+    },
+    {
+      "id": "after-story.19033240",
+      "text": "「我一直隐瞒着自己肩膀的问题，一直没有说出来。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8987,
+        "text_id": 19033240
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033250"
+      ],
+      "next": "after-story.19033250"
+    },
+    {
+      "id": "after-story.19033250",
+      "text": "「但是，你很努力了吧。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024520",
+      "source": {
+        "scene": "seen6800",
+        "line": 8989,
+        "text_id": 19033250
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033260"
+      ],
+      "next": "after-story.19033260"
+    },
+    {
+      "id": "after-story.19033260",
+      "text": "我抬起头。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8990,
+        "text_id": 19033260
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033270"
+      ],
+      "next": "after-story.19033270"
+    },
+    {
+      "id": "after-story.19033270",
+      "text": "听起来只像是安慰。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8991,
+        "text_id": 19033270
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033280"
+      ],
+      "next": "after-story.19033280"
+    },
+    {
+      "id": "after-story.19033280",
+      "text": "「确实抬不起肩膀这一点，不太适合这份工作。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024540",
+      "source": {
+        "scene": "seen6800",
+        "line": 8993,
+        "text_id": 19033280
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033290"
+      ],
+      "next": "after-story.19033290"
+    },
+    {
+      "id": "after-story.19033290",
+      "text": "「但是，你一直都在努力，无可奈何的时候也是自己想办法撑过去。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024560",
+      "source": {
+        "scene": "seen6800",
+        "line": 8995,
+        "text_id": 19033290
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033300"
+      ],
+      "next": "after-story.19033300"
+    },
+    {
+      "id": "after-story.19033300",
+      "text": "「我一直都看在眼里。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024580",
+      "source": {
+        "scene": "seen6800",
+        "line": 8997,
+        "text_id": 19033300
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033310"
+      ],
+      "next": "after-story.19033310"
+    },
+    {
+      "id": "after-story.19033310",
+      "text": "连那种细节…都看在眼里啊…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8998,
+        "text_id": 19033310
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033320"
+      ],
+      "next": "after-story.19033320"
+    },
+    {
+      "id": "after-story.19033320",
+      "text": "「谢谢您。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 8999,
+        "text_id": 19033320
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033330"
+      ],
+      "next": "after-story.19033330"
+    },
+    {
+      "id": "after-story.19033330",
+      "text": "我带着哭腔道谢。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9000,
+        "text_id": 19033330
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033340"
+      ],
+      "next": "after-story.19033340"
+    },
+    {
+      "id": "after-story.19033340",
+      "text": "「笨蛋。你谢什么。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024600",
+      "source": {
+        "scene": "seen6800",
+        "line": 9002,
+        "text_id": 19033340
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033350"
+      ],
+      "next": "after-story.19033350"
+    },
+    {
+      "id": "after-story.19033350",
+      "text": "「我也没做什么值得你道谢的事。不，应该说是没法做。因为你的原因。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024620",
+      "source": {
+        "scene": "seen6800",
+        "line": 9004,
+        "text_id": 19033350
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033360"
+      ],
+      "next": "after-story.19033360"
+    },
+    {
+      "id": "after-story.19033360",
+      "text": "「…哎？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9005,
+        "text_id": 19033360
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033370"
+      ],
+      "next": "after-story.19033370"
+    },
+    {
+      "id": "after-story.19033370",
+      "text": "「就算我想帮你，你也是默不作声地，自己一个人就做完，结果我都没帮上。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024640",
+      "source": {
+        "scene": "seen6800",
+        "line": 9007,
+        "text_id": 19033370
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033380"
+      ],
+      "next": "after-story.19033380"
+    },
+    {
+      "id": "after-story.19033380",
+      "text": "「但是，今后希望，你能依赖我。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024660",
+      "source": {
+        "scene": "seen6800",
+        "line": 9009,
+        "text_id": 19033380
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033390"
+      ],
+      "next": "after-story.19033390"
+    },
+    {
+      "id": "after-story.19033390",
+      "text": "「可是…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9010,
+        "text_id": 19033390
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033400"
+      ],
+      "next": "after-story.19033400"
+    },
+    {
+      "id": "after-story.19033400",
+      "text": "「你觉得我为什么要带你？」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024680",
+      "source": {
+        "scene": "seen6800",
+        "line": 9012,
+        "text_id": 19033400
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033410"
+      ],
+      "next": "after-story.19033410"
+    },
+    {
+      "id": "after-story.19033410",
+      "text": "「我不想再继续给你添麻烦了…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9013,
+        "text_id": 19033410
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033420"
+      ],
+      "next": "after-story.19033420"
+    },
+    {
+      "id": "after-story.19033420",
+      "text": "「先说好，我没有觉得你是个麻烦。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024700",
+      "source": {
+        "scene": "seen6800",
+        "line": 9015,
+        "text_id": 19033420
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033430"
+      ],
+      "next": "after-story.19033430"
+    },
+    {
+      "id": "after-story.19033430",
+      "text": "「所以，你也别客气。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024720",
+      "source": {
+        "scene": "seen6800",
+        "line": 9017,
+        "text_id": 19033430
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033440"
+      ],
+      "next": "after-story.19033440"
+    },
+    {
+      "id": "after-story.19033440",
+      "text": "「我独自一人也什么都做不好。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024740",
+      "source": {
+        "scene": "seen6800",
+        "line": 9019,
+        "text_id": 19033440
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033450"
+      ],
+      "next": "after-story.19033450"
+    },
+    {
+      "id": "after-story.19033450",
+      "text": "「所以才有老板，同事们，还有你在这里。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024760",
+      "source": {
+        "scene": "seen6800",
+        "line": 9021,
+        "text_id": 19033450
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033460"
+      ],
+      "next": "after-story.19033460"
+    },
+    {
+      "id": "after-story.19033460",
+      "text": "「正因为是工作。所以做不了的事情就拜托大家。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024780",
+      "source": {
+        "scene": "seen6800",
+        "line": 9023,
+        "text_id": 19033460
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033470"
+      ],
+      "next": "after-story.19033470"
+    },
+    {
+      "id": "after-story.19033470",
+      "text": "「然后，就留到那时你再说吧。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024800",
+      "source": {
+        "scene": "seen6800",
+        "line": 9025,
+        "text_id": 19033470
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033480"
+      ],
+      "next": "after-story.19033480"
+    },
+    {
+      "id": "after-story.19033480",
+      "text": "「道谢的话语。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680024820",
+      "source": {
+        "scene": "seen6800",
+        "line": 9027,
+        "text_id": 19033480
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033490"
+      ],
+      "next": "after-story.19033490"
+    },
+    {
+      "id": "after-story.19033490",
+      "text": "我小声地，回答了一声好。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9028,
+        "text_id": 19033490
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033500"
+      ],
+      "next": "after-story.19033500"
+    },
+    {
+      "id": "after-story.19033500",
+      "text": "不知道有没有传达到他的耳朵里。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9029,
+        "text_id": 19033500
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19033510"
+      ],
+      "next": "after-story.19033510"
+    },
+    {
+      "id": "after-story.19033510",
+      "text": "但是，我似乎看到了芳野哥点点头。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 9030,
+        "text_id": 19033510
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
       "alternatives": [],
       "next": null
     }
   ],
-  "scope": "Complete school routes; After Story through complete original Tuesday May18 residential wiring, attic repairs, schedule discussion and confirming Sunday off, stopping before May19. All art reused; preserve original black attic narration, evening character tone3 and reset0.",
+  "scope": "Complete school routes; After Story through complete original Wednesday May19 lamp maintenance, Yoshino noticing the shoulder injury and the truck conversation about relying on colleagues, stopping before May20. All art reused; retain original work stage and black truck narration with nonlooping ENGINE.",
   "credit_source": "reference/original/scripts/source/seen9076.ss:18",
   "source_tables": [
     {
