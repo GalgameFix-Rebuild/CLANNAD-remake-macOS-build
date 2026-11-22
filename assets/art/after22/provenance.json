@@ -1,0 +1,75 @@
+{
+  "scope": "After Story May14: street and office sunset variants, no figures drawn.",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "newly_generated_images": 2,
+  "assets": [
+    {
+      "resource": "BG049Y",
+      "output": "assets/art/after22/BG049Y.png",
+      "reference": "reference/original/images/BG049Y/BG049Y.png",
+      "alpha": false,
+      "prompt": "Use case: lighting-weather. Production CLANNAD visual-novel background BG049Y, sunset version of the completed-lantern work street. Image 1 is the exact edit target: preserve its wide camera, road perspective, every building, signboard, utility pole, cable, installed square lantern/bracket, parked vehicle, scooter and plant. Image 2 supplies only original sunset illumination, not its 4:3 crop or older rendering. Change only time/light to late afternoon with a low warm golden sun near the distant right-of-center end of the street. Warm amber-peach sky, luminous distant horizon, warm reflected light on right facades and road, deeper warm-brown shade under left eaves and softly lengthened shadows. Keep readable dry asphalt, restrained atmospheric depth and natural material colors; no rain, puddles, night-blue tint or lit-night lantern light pools. Existing lanterns remain as installed fixtures, no new lights or objects. Preserve refined clean hand-painted anime environment rendering and exact geometry; control glare rather than washing the scene in orange haze. Empty street, no people or moving cars, text overlay, UI, watermark or logo. Opaque wide 16:9 PNG, keep the entire image-1 framing.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after21/BG049.png",
+          "role": "Edit target; canonical completed-lantern street and exact wide camera.",
+          "sha256": "23fd1b36abb7c40e311fc6fabbf999021542ad3f5664b426d2cd08a859677049"
+        },
+        {
+          "path": "reference/original/images/BG049Y/BG049Y.png",
+          "role": "Original sunset light, sun direction and dry street atmosphere.",
+          "sha256": "0e1f81fe6f6b01f96cd91646c348bf34b193c4b514ecbb4bd67a5080b0c02bd2"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e14a1989-56bd-4e21-b88a-b027e5e60193.png",
+      "size": [
+        1671,
+        941
+      ],
+      "sha256": "11eacbb347bd182840515d483b01612c41840d2dd55a7ad218ab6ee0e6a83c11",
+      "references": [
+        "assets/art/after21/BG049.png",
+        "reference/original/images/BG049Y/BG049Y.png"
+      ],
+      "actual_people": [],
+      "generation_reference": "assets/art/after21/BG049.png"
+    },
+    {
+      "resource": "BG048Y",
+      "output": "assets/art/after22/BG048Y.png",
+      "reference": "reference/original/images/BG048Y/BG048Y.png",
+      "alpha": false,
+      "prompt": "Use case: lighting-weather. Production CLANNAD visual-novel background BG048Y, sunset version of the electrical contractor office. Image 1 is the exact edit target: keep its wide camera, desks, books and papers, work bag, white corded phone, chair, shelves, boxes, ladder, orange cone stack, toolboxes, green horizontal blinds and the cropped dark CRT television at right. Image 2 specifies only the original warm low-sun illumination and blind-shadow direction, not its 4:3 crop or old rendering. Change only light/time: strong but controlled late-afternoon golden window light from the LEFT window, warm amber reflections on wall, boxes and desk, soft long shadows and horizontal bands from the blinds crossing the desk and the right television casing as in the original. Keep the green blinds at the same angle/height, foliage visible beyond warm bright glass, TV screen off. Detailed matte materials, readable midtones and coherent restrained hand-painted anime background style; no plastic glare, overexposure, night-blue cast or rain. All objects and documents remain fixed; no people, added equipment, new boxes, readable text overlay, UI, watermark or logo. Opaque wide 16:9 PNG, preserve the full image-1 composition.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after14/BG048.png",
+          "role": "Edit target; canonical wide contractor office with fixed furniture and props.",
+          "sha256": "1408cced7fb08548b0f9b725b57dfd02e4dbc3d70101264e4e457eeeb863fb63"
+        },
+        {
+          "path": "reference/original/images/BG048Y/BG048Y.png",
+          "role": "Original warm sunset window light and horizontal blind shadows.",
+          "sha256": "d6c49ccc44ee1b124d693d7d30fb591edbc217ddab78db01c90d5fcaabb3dcd9"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-3d66aef4-57fc-44d6-8749-c8fa6263fa65.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "e9d71ee4c3a7a1cee5c67a82539ce501118e8913227fb3f68caf18bebffc1ac5",
+      "references": [
+        "assets/art/after14/BG048.png",
+        "reference/original/images/BG048Y/BG048Y.png"
+      ],
+      "actual_people": [],
+      "generation_reference": "assets/art/after14/BG048.png"
+    }
+  ],
+  "verification": "assets/art/after22-verification.json"
+}

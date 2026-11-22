@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "210e884e3723465bf9c4054d8d579f8aebe57133f0aed59e68609e65c0d91caa",
-    "score": "7a1eab6fdac6f82732047fa22b4f70f27d4e5e4f996922a99a1134aa3d71b46c",
-    "scenes": "892f4073a73ead3c02ca3f9095ac64dc8b63377eacaadd24b14c8c6e59633adc"
+    "story": "43ac855f3730bbd99941f9299ae36b952d1dc4f4d5f4dc78af16f5bf56cc3f52",
+    "score": "917664f2347ac85b1fcba2d22ba5be68cb5ea0b275e7b33a7b16b4138a3c2972",
+    "scenes": "925682b7e4805505147ee85a3bdf8307316ddfabf05fa9e97a1ab6970e58cd91"
   },
   "nodes": [
     {
@@ -41619,6 +41619,186 @@
       ]
     },
     {
+      "id": "scene.after22.after-story.19026530",
+      "kind": "scene",
+      "title": "原本即将结束的工作",
+      "date": "after-22",
+      "section_id": "scene.after22.after-story.19026530",
+      "entry_message": "after-story.19026530",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after22.after-story.19026540",
+      "kind": "scene",
+      "title": "芳野接到急电",
+      "date": "after-22",
+      "section_id": "scene.after22.after-story.19026540",
+      "entry_message": "after-story.19026540",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after22.after-story.19026590",
+      "kind": "scene",
+      "title": "临时增加的工作",
+      "date": "after-22",
+      "section_id": "scene.after22.after-story.19026590",
+      "entry_message": "after-story.19026590",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after22.after-story.19026680",
+      "kind": "scene",
+      "title": "接过老板的电话",
+      "date": "after-22",
+      "section_id": "scene.after22.after-story.19026680",
+      "entry_message": "after-story.19026680",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after22.after-story.19026720",
+      "kind": "scene",
+      "title": "需要两个人的安装",
+      "date": "after-22",
+      "section_id": "scene.after22.after-story.19026720",
+      "entry_message": "after-story.19026720",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after22.after-story.19026750",
+      "kind": "scene",
+      "title": "回到事务所换车",
+      "date": "after-22",
+      "section_id": "scene.after22.after-story.19026750",
+      "entry_message": "after-story.19026750",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after22.after-story.19026780",
+      "kind": "scene",
+      "title": "什么是室内机",
+      "date": "after-22",
+      "section_id": "scene.after22.after-story.19026780",
+      "entry_message": "after-story.19026780",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after22.after-story.19026840",
+      "kind": "scene",
+      "title": "决定一起去加班",
+      "date": "after-22",
+      "section_id": "scene.after22.after-story.19026840",
+      "entry_message": "after-story.19026840",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after22.after-story.19026870",
+      "kind": "scene",
+      "title": "车内接过手机",
+      "date": "after-22",
+      "section_id": "scene.after22.after-story.19026870",
+      "entry_message": "after-story.19026870",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after22.after-story.19026970",
+      "kind": "scene",
+      "title": "给渚打电话",
+      "date": "after-22",
+      "section_id": "scene.after22.after-story.19026970",
+      "entry_message": "after-story.19026970",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after22.after-story.19027040",
+      "kind": "scene",
+      "title": "渚的鼓励",
+      "date": "after-22",
+      "section_id": "scene.after22.after-story.19027040",
+      "entry_message": "after-story.19027040",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after22.after-story.19027110",
+      "kind": "scene",
+      "title": "开始更换室内机",
+      "date": "after-22",
+      "section_id": "scene.after22.after-story.19027110",
+      "entry_message": "after-story.19027110",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after22.after-story.19027170",
+      "kind": "scene",
+      "title": "看见天花板内的世界",
+      "date": "after-22",
+      "section_id": "scene.after22.after-story.19027170",
+      "entry_message": "after-story.19027170",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after22.after-story.19027240",
+      "kind": "scene",
+      "title": "支柱与承重的讲解",
+      "date": "after-22",
+      "section_id": "scene.after22.after-story.19027240",
+      "entry_message": "after-story.19027240",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after22.after-story.19027270",
+      "kind": "scene",
+      "title": "又学到了一些工作",
+      "date": "after-22",
+      "section_id": "scene.after22.after-story.19027270",
+      "entry_message": "after-story.19027270",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -51609,6 +51789,66 @@
     {
       "source": "scene.after21.after-story.19026400",
       "target": "scene.after21.after-story.19026510"
+    },
+    {
+      "source": "scene.after21.after-story.19026510",
+      "target": "scene.after22.after-story.19026530"
+    },
+    {
+      "source": "scene.after22.after-story.19026530",
+      "target": "scene.after22.after-story.19026540"
+    },
+    {
+      "source": "scene.after22.after-story.19026540",
+      "target": "scene.after22.after-story.19026590"
+    },
+    {
+      "source": "scene.after22.after-story.19026590",
+      "target": "scene.after22.after-story.19026680"
+    },
+    {
+      "source": "scene.after22.after-story.19026680",
+      "target": "scene.after22.after-story.19026720"
+    },
+    {
+      "source": "scene.after22.after-story.19026720",
+      "target": "scene.after22.after-story.19026750"
+    },
+    {
+      "source": "scene.after22.after-story.19026750",
+      "target": "scene.after22.after-story.19026780"
+    },
+    {
+      "source": "scene.after22.after-story.19026780",
+      "target": "scene.after22.after-story.19026840"
+    },
+    {
+      "source": "scene.after22.after-story.19026840",
+      "target": "scene.after22.after-story.19026870"
+    },
+    {
+      "source": "scene.after22.after-story.19026870",
+      "target": "scene.after22.after-story.19026970"
+    },
+    {
+      "source": "scene.after22.after-story.19026970",
+      "target": "scene.after22.after-story.19027040"
+    },
+    {
+      "source": "scene.after22.after-story.19027040",
+      "target": "scene.after22.after-story.19027110"
+    },
+    {
+      "source": "scene.after22.after-story.19027110",
+      "target": "scene.after22.after-story.19027170"
+    },
+    {
+      "source": "scene.after22.after-story.19027170",
+      "target": "scene.after22.after-story.19027240"
+    },
+    {
+      "source": "scene.after22.after-story.19027240",
+      "target": "scene.after22.after-story.19027270"
     },
     {
       "source": "scene.apr14.class",
