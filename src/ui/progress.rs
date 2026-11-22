@@ -732,4 +732,16 @@ mod tests {
         assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
 
+    #[test]
+    fn after25_monday_invoice_car_and_festival_history_saves_restore() {
+        let path=std::env::temp_dir().join(format!("clannad-after25-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();
+        ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));ui.perform(Action::Calendar("B0517".into()));ui.director.tick(1370);
+        let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);
+        for (id,bg) in [("after-story.19031410","BG048"),("after-story.19031550","KURO"),("after-story.19031970","BG044N1")] {
+            ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert_eq!(ui.director.state.resource,bg);
+        }
+        ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("5月17日")&&t.value.contains("星期一")));
+        assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
+
 }

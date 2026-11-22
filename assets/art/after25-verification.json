@@ -1,0 +1,144 @@
+{
+  "status": "completed",
+  "chapter_key": "after-25",
+  "title": "After Story · 5月17日",
+  "score_fingerprint": "66a4e0c8d7e481ab",
+  "user_art_acceptance": "not applicable; all art reused",
+  "review_scope": "Only new May17 content and affected previous save, calendar, history and navigation interfaces; earlier media and School witnesses reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "2b9de8da49f6c087c223570ba50f6582cb72b3c6",
+    "previous_fingerprint": "51039a4e09c6af70",
+    "previous_events": 173563,
+    "previous_messages": 87082,
+    "previous_score": "assets/direction/opening-after24-complete-v5.json",
+    "previous_story": "assets/story/opening-after24-complete-v5.json",
+    "chapter_key": "after-25",
+    "title": "After Story · 5月17日",
+    "source_ranges": {
+      "seen6800.ss": [
+        8476,
+        8688
+      ]
+    },
+    "previous_art_count": 1263,
+    "previous_art_canonical_sha256": "828a39f338a65d4a67bac6acfd39e25024bf21968a1a847973312fa34cb1dba6",
+    "previous_scene_anchors": 2554,
+    "previous_scene_anchors_canonical_sha256": "05568e438e8ac2a2d3dbd8dbe652950486d8868d0dfbd36f2ee7bd5c9713a56c",
+    "scope_notes": [
+      "Complete original Monday invoice sorting, large-contract conversation and concern about attending the founding festival, stopping before May18. No new choices.",
+      "All eleven art resources use existing canonical files; Monday SCLBP00 reused.",
+      "Truck conversation remains original black narration, with authored nonlooping ENGINE and 100ms fade/stop.",
+      "Seven genuine profiles and all 864 inherited choice combinations; previous School/media verification reused."
+    ]
+  },
+  "totals": {
+    "messages": 87165,
+    "events": 173724,
+    "original_voices": 37203,
+    "art": 1263,
+    "checkpoints": 4458,
+    "timeline_anchors": 2572,
+    "timeline_kinds": {
+      "scene": 3782,
+      "choice": 290
+    },
+    "timeline_links": 4987
+  },
+  "incremental": {
+    "messages": 83,
+    "events": 161,
+    "new_voices": 30,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 0,
+    "reused_art": 11,
+    "new_timeline_anchors": 18,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after25/python-tests.log",
+      "artifacts/after25/rust-tests.log"
+    ],
+    "audio": "artifacts/after25/new-audio-verification.json",
+    "comparison": "artifacts/after25/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 19,
+      "record": "artifacts/after25/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 14,
+      "record": "artifacts/after25/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 33,
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "New May17 story and affected previous-save, calendar, history and navigation interfaces; all art reused.",
+    "screenshots_reviewed": [
+      "native-review/native-navigation-0.jpg",
+      "native-review/native-navigation-1.jpg",
+      "native-review/native-saves-0.jpg"
+    ],
+    "findings": [
+      "All 18 new anchors and Monday calendar display the correct day; 19 navigation and 14 saved-state checks passed.",
+      "Existing work-clothes Yoshino appears in the daytime office, and the authored truck conversation remains black narration with no portraits. Neutral tone0 and earlier source framing retained.",
+      "Home conversation keeps the original smiling, concerned and averted expressions as the festival concern develops; existing soft portrait lighting and apartment background remain coherent.",
+      "Nonlooping ENGINE clock restores, and the original 100ms stop is retained; both earlier spider-choice outcomes preserve their flags through the complete new chapter.",
+      "Old live and finished saves remain valid; the finished May16 state resumes at 19031250, without granting normal progress.",
+      "BG048, CGNG32A and SCLBP00 comparison entries read existing canonical files directly; no PNG copies."
+    ],
+    "earlier_media_validation_reused": [
+      "assets/art/after13-verification.json",
+      "assets/art/after14-verification.json",
+      "assets/art/after23-verification.json"
+    ]
+  },
+  "direction": {
+    "calendar": "B0517",
+    "calendar_label": "5月17日（周一）",
+    "calendar_illustration": "SCLBP00",
+    "continued_previous_boundaries": [
+      "after-story.19031230"
+    ],
+    "first_message": "after-story.19031250",
+    "terminal_message": "after-story.19032070",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 7,
+    "inherited_choice_combinations": 864,
+    "paths": 6048,
+    "new_choices": 0,
+    "all_previous_school_endings_kept_closed": true,
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after11-verification.json",
+    "art_lighting_validation_reused": [
+      "assets/art/after13-verification.json",
+      "assets/art/after14-verification.json"
+    ],
+    "school_choice_witnesses_replayed_this_chapter": 0
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "b0e37482d5b6c53dfcfade9048c21cf96caf219c1f2d3e975eec44870b734e95",
+    "release_rebuilt": false
+  },
+  "reuse": "assets/art/after25-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 0,
+    "page_png_copies": 0,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}

@@ -183,3 +183,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 5月15日：10项美术全部直接读取已有正式源文件，周六日历复用 `SCLBP05`；无新增PNG和审阅页图片副本。见 [after23-reuse.json](after23-reuse.json) 与 [after23-verification.json](after23-verification.json)。
 
 - After Story 5月16日：新增商店街施工脚手架背景 `BG035A` 与早苗疑问差分 `CGSN25E`，其余28项读取已有正式源文件；周日历图复用 `SCLBP06`，没有审阅页PNG副本。见 [provenance.json](after24/provenance.json)、[after24-reuse.json](after24-reuse.json) 与 [after24-verification.json](after24-verification.json)。
+
+- After Story 5月17日：11项美术全部直接读取已有正式源文件，周一历图复用 `SCLBP00`；无新增PNG和审阅页图片副本。见 [after25-reuse.json](after25-reuse.json) 与 [after25-verification.json](after25-verification.json)。
