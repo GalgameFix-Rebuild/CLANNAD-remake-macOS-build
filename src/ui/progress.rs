@@ -822,4 +822,20 @@ mod tests {
         assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
 
+    #[test]
+    fn after32_monday_localized_names_office_work_and_history_saves_restore() {
+        let path=std::env::temp_dir().join(format!("clannad-after32-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();
+        ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));ui.perform(Action::Calendar("B0524".into()));ui.director.tick(1370);
+        let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);
+        ui.settings.text_mode=crate::fonts::TextMode::Chinese;
+        for (id,zh,jp) in [("after-story.19037450","老板","親方"),("after-story.19037460","施工员","作業員"),("after-story.19037510","乔尼","ジョニー")] {
+            ui.perform(Action::Jump(id.into()));ui.save(1);ui.load(1);ui.director.tick(500);assert_eq!(ui.engine.node().speaker,zh);assert_eq!(ui.engine.node().speaker_japanese(),jp);assert!(ui.frame().text.iter().any(|t|t.id=="speaker"&&t.value==zh));
+        }
+        for id in ["after-story.19037560","after-story.19037640","after-story.19037880"] {
+            ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert_eq!(ui.director.state.resource,"BG048");assert_eq!(ui.director.state.flags.get("@キャラ色").copied().unwrap_or(0),0);
+        }
+        ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("5月24日")&&t.value.contains("星期一")));
+        assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
+
 }

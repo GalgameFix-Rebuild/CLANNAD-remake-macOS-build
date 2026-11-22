@@ -39768,6 +39768,21 @@ window.ART_REVIEW_DATA = {
         "CGYS17H",
         "SCLBP06"
       ]
+    },
+    {
+      "id": "chapter-after-32",
+      "date": "after-32",
+      "name": "After Story · 5月24日",
+      "resources": [
+        "BG033",
+        "BG048",
+        "CGYS10",
+        "CGYS11",
+        "CGYS12",
+        "CGYS13",
+        "CGYS18",
+        "SCLBP00"
+      ]
     }
   ],
   "chapterAssets": {
@@ -102064,5 +102079,5 @@ window.ART_REVIEW_DATA = {
       ]
     }
   },
-  "defaultChapter": "chapter-after-31"
+  "defaultChapter": "chapter-after-32"
 };
