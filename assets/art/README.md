@@ -219,3 +219,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 秋冬的日常：新增冬季阴天商店街 `BG235`、带暖炉和格纹被炉的房间 `BG244`、叠放第二只橙色团子的 `BG244AT` 三张原始PNG；其余两项背景直接复用。保持同地点布局与冬季日照，不新增人物立绘或生日CG；游戏和审阅页直接引用正式源文件，生成位置为符号链接。见 [provenance.json](after41/provenance.json)、[after41-reuse.json](after41-reuse.json) 与 [after41-verification.json](after41-verification.json)。
 
 - After Story 新年的家人：新增秋生10张冬季高领衫、早苗11张冬季毛衣差分与古河家冬季起居室，共22张原始PNG；其余15项直接复用。保留香烟／汗滴、垂手／交握双手、含泪及各眼口表情，背景保留暖炉与叶纹被炉被。游戏和审阅页直接引用正式源文件，生成位置为符号链接。见 [provenance.json](after42/provenance.json)、[after42-reuse.json](after42-reuse.json) 与 [after42-verification.json](after42-verification.json)。
+
+- After Story 冬日的守候：新增收起被炉桌的冬季房间 `BG244A`、闭帘夜间开灯 `BG244AN1`、夕阳 `BG244AY` 和冬季夜间公寓外景 `BG241N` 四张原始PNG；八项人物立绘直接复用。保留暖炉、双团子和卷起寝具，按原公寓夕阳色调7与夜间色调9显示；游戏和审阅页直接引用正式源文件，生成位置为符号链接。见 [provenance.json](after43/provenance.json)、[after43-reuse.json](after43-reuse.json) 与 [after43-verification.json](after43-verification.json)。

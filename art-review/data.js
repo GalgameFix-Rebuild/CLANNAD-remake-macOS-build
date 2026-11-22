@@ -42666,6 +42666,25 @@ window.ART_REVIEW_DATA = {
         "CGSN22B",
         "CGSN23B"
       ]
+    },
+    {
+      "id": "chapter-after-43",
+      "date": "after-43",
+      "name": "After Story · 冬日的守候",
+      "resources": [
+        "BG241N",
+        "BG244A",
+        "BG244AN1",
+        "BG244AY",
+        "CGNG16EZ",
+        "CGNG18E",
+        "CGNG32E",
+        "CGSN10B",
+        "CGSN11B",
+        "CGSN11BH",
+        "CGSN12B",
+        "CGSN12BH"
+      ]
     }
   ],
   "chapterAssets": {
@@ -109904,7 +109923,199 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG241N": {
+      "id": "BG241N",
+      "resource": "BG241N",
+      "label": "冬季公寓外景 · 夜晚",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG241N": {
+              "src": "../reference/original/images/BG241N/BG241N.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "72f5c981cfadfaa0b174d65c67cc456edcc0d0ec74af055de66f0437a753ac07",
+              "source": "reference/original/images/BG241N/BG241N.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG241N": {
+              "src": "../assets/art/after43/BG241N.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "17c5ed387b89dea63c916a2914092a9bd217a54d0d7d1c85202f2da6d7f8e0fe",
+              "source": "assets/art/after43/BG241N.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG244A": {
+      "id": "BG244A",
+      "resource": "BG244A",
+      "label": "冬季房间 · 收起被炉桌",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG244A": {
+              "src": "../reference/original/images/BG244A/BG244A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "6cd0b7d8c7d68ebcabac512d3e13cfd088def8c94640f6b00a89a036662e4d35",
+              "source": "reference/original/images/BG244A/BG244A.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG244A": {
+              "src": "../assets/art/after43/BG244A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "3edf0cd470e14e0c7cbabe1d8df77e69e6d76b8d4103eb26abd72d79b07eb630",
+              "source": "assets/art/after43/BG244A.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG244AN1": {
+      "id": "BG244AN1",
+      "resource": "BG244AN1",
+      "label": "冬季房间 · 闭帘夜间开灯",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG244AN1": {
+              "src": "../reference/original/images/BG244AN1/BG244AN1.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "1887f7217751cabcf2c89be15a230e325ba43cd2c7ec53429a0f6c4b02857077",
+              "source": "reference/original/images/BG244AN1/BG244AN1.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG244AN1": {
+              "src": "../assets/art/after43/BG244AN1.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "95724c82e1f961e8d69bfceac66d2131f3e88ff31bf0743769f134a9d28bed6e",
+              "source": "assets/art/after43/BG244AN1.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG244AY": {
+      "id": "BG244AY",
+      "resource": "BG244AY",
+      "label": "冬季房间 · 夕阳",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG244AY": {
+              "src": "../reference/original/images/BG244AY/BG244AY.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "de41f02f67ae6766e2313d5be1aed9f16c5479989ed35088b939d0b2d203feb2",
+              "source": "reference/original/images/BG244AY/BG244AY.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG244AY": {
+              "src": "../assets/art/after43/BG244AY.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "9ddd6727e2ccb59f1b5c6d4b09ba0e9ffbbcf357199412eb0805819353322a4e",
+              "source": "assets/art/after43/BG244AY.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-42"
+  "defaultChapter": "chapter-after-43"
 };

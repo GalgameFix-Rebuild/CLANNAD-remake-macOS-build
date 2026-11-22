@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "2c3bfb8288b9b92c27c949e22d1fb0583aa66a9b0073de6c7102bfa6f77da098",
-    "score": "49203282808466324f85b3deff2a6fe4d65584f217956d4f81d4614d5fcfe2a6",
-    "scenes": "e3db45f40326cb9bd16fd9ffef04515e095966e5e0b76fad9e9b6e9d5db945df"
+    "story": "69a994a6f2078e228043415ce09ef1be187fee6371a7e169dae334cf5d705254",
+    "score": "adedd38f1766d1825d5a2caccbc027acd6ab4fe3a17a76abb5b34eebb0770977",
+    "scenes": "dea1f9a843bba734b68c3f6b292ef8d4da840a6cd367ef389d1ebab6d8392f49"
   },
   "nodes": [
     {
@@ -49803,6 +49803,258 @@
       ]
     },
     {
+      "id": "scene.after43.after-story.19064930",
+      "kind": "scene",
+      "title": "在休假快要结束的时候，渚的身体开始出问题了。",
+      "date": "after-43",
+      "section_id": "scene.after43.after-story.19064930",
+      "entry_message": "after-story.19064930",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after43.after-story.19064990",
+      "kind": "scene",
+      "title": "「麻烦您了…」",
+      "date": "after-43",
+      "section_id": "scene.after43.after-story.19064990",
+      "entry_message": "after-story.19064990",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after43.after-story.19065000",
+      "kind": "scene",
+      "title": "「没事，我是早上烤完面包才出来的，不用担心店里的哦。」",
+      "date": "after-43",
+      "section_id": "scene.after43.after-story.19065000",
+      "entry_message": "after-story.19065000",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after43.after-story.19065060",
+      "kind": "scene",
+      "title": "「你还是…不想回到自己家里吗？」",
+      "date": "after-43",
+      "section_id": "scene.after43.after-story.19065060",
+      "entry_message": "after-story.19065060",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after43.after-story.19065080",
+      "kind": "scene",
+      "title": "「嗯。就算我生病了，这里也还是我的家。我想要睡在自己家里。」",
+      "date": "after-43",
+      "section_id": "scene.after43.after-story.19065080",
+      "entry_message": "after-story.19065080",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after43.after-story.19065110",
+      "kind": "scene",
+      "title": "「身体好点我会帮忙的。」",
+      "date": "after-43",
+      "section_id": "scene.after43.after-story.19065110",
+      "entry_message": "after-story.19065110",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after43.after-story.19065160",
+      "kind": "scene",
+      "title": "和以前一样，渚一直低烧不退。",
+      "date": "after-43",
+      "section_id": "scene.after43.after-story.19065160",
+      "entry_message": "after-story.19065160",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after43.after-story.19065180",
+      "kind": "scene",
+      "title": "有一天我回家的时候，早苗阿姨正在做着晚饭等我回来。",
+      "date": "after-43",
+      "section_id": "scene.after43.after-story.19065180",
+      "entry_message": "after-story.19065180",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after43.after-story.19065270",
+      "kind": "scene",
+      "title": "「那我要赶紧做饭了呢。在做好之前，你可以先陪渚说说话。」",
+      "date": "after-43",
+      "section_id": "scene.after43.after-story.19065270",
+      "entry_message": "after-story.19065270",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after43.after-story.19065390",
+      "kind": "scene",
+      "title": "但是足以让我获得一些宽慰…。",
+      "date": "after-43",
+      "section_id": "scene.after43.after-story.19065390",
+      "entry_message": "after-story.19065390",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after43.after-story.19065470",
+      "kind": "scene",
+      "title": "「今天，我和渚的班主任老师聊过了。」",
+      "date": "after-43",
+      "section_id": "scene.after43.after-story.19065470",
+      "entry_message": "after-story.19065470",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after43.after-story.19065490",
+      "kind": "scene",
+      "title": "「据说，即使第三学期继续请假下去，似乎也能毕业。」",
+      "date": "after-43",
+      "section_id": "scene.after43.after-story.19065490",
+      "entry_message": "after-story.19065490",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after43.after-story.19065530",
+      "kind": "scene",
+      "title": "「啊，是的…好高兴。」",
+      "date": "after-43",
+      "section_id": "scene.after43.after-story.19065530",
+      "entry_message": "after-story.19065530",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after43.after-story.19065580",
+      "kind": "scene",
+      "title": "「嗯…」",
+      "date": "after-43",
+      "section_id": "scene.after43.after-story.19065580",
+      "entry_message": "after-story.19065580",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after43.after-story.19065640",
+      "kind": "scene",
+      "title": "一个月后，便是毕业典礼。",
+      "date": "after-43",
+      "section_id": "scene.after43.after-story.19065640",
+      "entry_message": "after-story.19065640",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after43.after-story.19065690",
+      "kind": "scene",
+      "title": "我把早苗阿姨送到了公寓门口。",
+      "date": "after-43",
+      "section_id": "scene.after43.after-story.19065690",
+      "entry_message": "after-story.19065690",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after43.after-story.19065760",
+      "kind": "scene",
+      "title": "「渚是个身体孱弱的孩子，但我希望你能一直和她在一起。就麻烦你了。」",
+      "date": "after-43",
+      "section_id": "scene.after43.after-story.19065760",
+      "entry_message": "after-story.19065760",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after43.after-story.19065790",
+      "kind": "scene",
+      "title": "「是啊。」",
+      "date": "after-43",
+      "section_id": "scene.after43.after-story.19065790",
+      "entry_message": "after-story.19065790",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after43.after-story.19065840",
+      "kind": "scene",
+      "title": "「不存在。」",
+      "date": "after-43",
+      "section_id": "scene.after43.after-story.19065840",
+      "entry_message": "after-story.19065840",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after43.after-story.19065890",
+      "kind": "scene",
+      "title": "就算过了一周，两周，渚的低烧也没有消退。",
+      "date": "after-43",
+      "section_id": "scene.after43.after-story.19065890",
+      "entry_message": "after-story.19065890",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after43.after-story.19065900",
+      "kind": "scene",
+      "title": "接着，毕业典礼那天也是。",
+      "date": "after-43",
+      "section_id": "scene.after43.after-story.19065900",
+      "entry_message": "after-story.19065900",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -62840,6 +63092,10 @@
       "target": "scene.after42.after-story.19064360"
     },
     {
+      "source": "scene.after42.after-story.19064360",
+      "target": "scene.after43.after-story.19064930"
+    },
+    {
       "source": "scene.after42.after-story.19064390",
       "target": "scene.after42.after-story.19064410"
     },
@@ -62866,6 +63122,90 @@
     {
       "source": "scene.after42.after-story.19064880",
       "target": "scene.after42.after-story.19064920"
+    },
+    {
+      "source": "scene.after42.after-story.19064920",
+      "target": "scene.after43.after-story.19064930"
+    },
+    {
+      "source": "scene.after43.after-story.19064930",
+      "target": "scene.after43.after-story.19064990"
+    },
+    {
+      "source": "scene.after43.after-story.19064990",
+      "target": "scene.after43.after-story.19065000"
+    },
+    {
+      "source": "scene.after43.after-story.19065000",
+      "target": "scene.after43.after-story.19065060"
+    },
+    {
+      "source": "scene.after43.after-story.19065060",
+      "target": "scene.after43.after-story.19065080"
+    },
+    {
+      "source": "scene.after43.after-story.19065080",
+      "target": "scene.after43.after-story.19065110"
+    },
+    {
+      "source": "scene.after43.after-story.19065110",
+      "target": "scene.after43.after-story.19065160"
+    },
+    {
+      "source": "scene.after43.after-story.19065160",
+      "target": "scene.after43.after-story.19065180"
+    },
+    {
+      "source": "scene.after43.after-story.19065180",
+      "target": "scene.after43.after-story.19065270"
+    },
+    {
+      "source": "scene.after43.after-story.19065270",
+      "target": "scene.after43.after-story.19065390"
+    },
+    {
+      "source": "scene.after43.after-story.19065390",
+      "target": "scene.after43.after-story.19065470"
+    },
+    {
+      "source": "scene.after43.after-story.19065470",
+      "target": "scene.after43.after-story.19065490"
+    },
+    {
+      "source": "scene.after43.after-story.19065490",
+      "target": "scene.after43.after-story.19065530"
+    },
+    {
+      "source": "scene.after43.after-story.19065530",
+      "target": "scene.after43.after-story.19065580"
+    },
+    {
+      "source": "scene.after43.after-story.19065580",
+      "target": "scene.after43.after-story.19065640"
+    },
+    {
+      "source": "scene.after43.after-story.19065640",
+      "target": "scene.after43.after-story.19065690"
+    },
+    {
+      "source": "scene.after43.after-story.19065690",
+      "target": "scene.after43.after-story.19065760"
+    },
+    {
+      "source": "scene.after43.after-story.19065760",
+      "target": "scene.after43.after-story.19065790"
+    },
+    {
+      "source": "scene.after43.after-story.19065790",
+      "target": "scene.after43.after-story.19065840"
+    },
+    {
+      "source": "scene.after43.after-story.19065840",
+      "target": "scene.after43.after-story.19065890"
+    },
+    {
+      "source": "scene.after43.after-story.19065890",
+      "target": "scene.after43.after-story.19065900"
     },
     {
       "source": "scene.apr14.class",

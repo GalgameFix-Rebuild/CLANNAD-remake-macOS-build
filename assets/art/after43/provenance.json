@@ -1,0 +1,179 @@
+{
+  "scope": "Winter illness: table-cleared heated room in daylight, lights-on night and sunset, plus winter apartment exterior at night.",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "newly_generated_images": 4,
+  "assets": [
+    {
+      "resource": "BG244A",
+      "kind": "background",
+      "alpha": false,
+      "output": "assets/art/after43/BG244A.png",
+      "reference": "reference/original/images/BG244A/BG244A.png",
+      "people": [],
+      "prompt": "Use case: precise-object-edit. One opaque16:9 winter apartment sick-room background BG244A. IMAGE1 is the adopted EXACT SAME room edit target; IMAGE2 is ONLY the original exact table-cleared winter furnishing reference. Change ONLY the foreground furnishing: REMOVE the wooden kotatsu TABLE/TABLETOP and its raised draped mound so the tatami floor is clear as IMAGE2. Retain ONLY the narrow low red/brown plaid futon/quilt edge cropped at the very bottom center, not a table under a blanket. Preserve the existing pink floral-patterned rolled bolster/folded bedding along the chest, black space heater at far left with glowing elements, stacked ORANGE dango on GREEN dango on switched-off CRT, phone and basket/utensils/books on low cabinet, chest of drawers with pink-shaded lamp and ornaments. Preserve exact IMAGE1 wide camera, wall beams, tatami, wooden drawers/TV positions, bowed lavender curtains tied on right side of bright frosted glass door, geometry and polished hand-painted anime background style. Same bright soft winter daylight, not sunset/night, no extra objects/furniture, no people or visible patient, no leg/hand, snow, text, UI, logo, watermark or collage. Keep16:9 composition, opaque background.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-3afc72b0-4e01-48b8-a155-18b761f171d3.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after41/BG244AT.png",
+          "role": "adopted same-location EDIT TARGET; preserve exact architecture, props and16:9 camera",
+          "sha256": "df95e53cac50d1d96465c458dfd56fa44267351aa885d2eedfb4475089d7f94f"
+        },
+        {
+          "path": "reference/original/images/BG244A/BG244A.png",
+          "role": "original exact seasonal, furnishing and lighting reference",
+          "sha256": "6cd0b7d8c7d68ebcabac512d3e13cfd088def8c94640f6b00a89a036662e4d35"
+        }
+      ],
+      "size": [
+        1672,
+        941
+      ],
+      "opaque_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "3edf0cd470e14e0c7cbabe1d8df77e69e6d76b8d4103eb26abd72d79b07eb630",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+      "source_opaque_bounds": [
+        0,
+        0,
+        1280,
+        960
+      ]
+    },
+    {
+      "resource": "BG241N",
+      "kind": "background",
+      "alpha": false,
+      "output": "assets/art/after43/BG241N.png",
+      "reference": "reference/original/images/BG241N/BG241N.png",
+      "people": [],
+      "prompt": "Use case: lighting-weather. One opaque16:9 winter NIGHT apartment exterior BG241N. IMAGE1 is the adopted same-location EDIT TARGET, IMAGE2 is ONLY the exact original winter night light reference. Preserve IMAGE1 exact16:9 wide camera, old two-storey cream stucco apartment geometry, brown external stairs and walkway/railings, doors/windows, roof tiles, adjacent white building/antennas, foreground utility pole and yellow/black bands, narrow sign seen from rear, white roadside guardrails, chainlink fence, road/crosswalk and perspective. Change ONLY season/light: deep indigo winter night sky with restrained dark clouds/stars, cool blue-violet night illumination, lit cool-white exterior fixture high on apartment wall and streetlamp, soft light pool on road; several exact source windows glow pale warm cream-pink while others stay dark. Remove summer overhanging green leaves at upper-left; garden shrubs/grass become sparse subdued dormant winter vegetation without bright lush summer greens; no snow because original has none. Match original readable blue night mood without crushing architecture to black, matte hand-painted anime details and coherent shadows. No people, vehicles, new street furniture, invented signs/text, UI, border, watermark or collage.16:9 opaque background.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-0eea7271-bf77-4304-9f0b-f1ec82aa6e52.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after36/BG141.png",
+          "role": "adopted same-location EDIT TARGET; preserve exact architecture, props and16:9 camera",
+          "sha256": "0572d6548808198aa969936b890351e1c8b465e22a6618927df77bd7c59457b0"
+        },
+        {
+          "path": "reference/original/images/BG241N/BG241N.png",
+          "role": "original exact seasonal, furnishing and lighting reference",
+          "sha256": "72f5c981cfadfaa0b174d65c67cc456edcc0d0ec74af055de66f0437a753ac07"
+        }
+      ],
+      "size": [
+        1672,
+        941
+      ],
+      "opaque_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "17c5ed387b89dea63c916a2914092a9bd217a54d0d7d1c85202f2da6d7f8e0fe",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+      "source_opaque_bounds": [
+        0,
+        0,
+        1280,
+        960
+      ]
+    },
+    {
+      "resource": "BG244AN1",
+      "kind": "background",
+      "alpha": false,
+      "output": "assets/art/after43/BG244AN1.png",
+      "reference": "reference/original/images/BG244AN1/BG244AN1.png",
+      "people": [],
+      "prompt": "Use case: lighting-weather. One opaque16:9 winter sick-room background BG244AN1. IMAGE1 is adopted BG244A SAME ROOM EDIT TARGET; IMAGE2 is ONLY the original exact lighting/curtain reference. Change ONLY lighting and the curtain state described here: This is the original NIGHT WITH ROOM LIGHTS ON variant, not lights-off darkness. CLOSE the lavender curtains fully across the entire glass door, no tieback opening or visible daylight. Illuminate room with soft neutral indoor light, all furniture still clearly readable and matte; remove directional daylight rectangle/shadows from wall. Preserve the heater's red glow, CRT off, desk lamp unchanged. No moonbeam or dark blue filter. Preserve IMAGE1's exact wide camera/architecture, wooden beams, tatami, cleared foreground floor and narrow flat plaid futon edge cropped at bottom; no table/tabletop or new kotatsu mound. Keep black space heater far left, orange dango stacked on green dango on TV, low cabinet with phone/utensils/books, chest with lamp/ornaments, pink floral rolled bedding and every other prop in identical location/shape. Same polished matte hand-painted anime style and16:9 framing, no people, extra furniture, external lettering, UI, logo, watermark, border or collage.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-85ac8ed3-5271-48e9-86b0-37e95d2200af.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after43/BG244A.png",
+          "role": "adopted exact same winter cleared room EDIT TARGET",
+          "sha256": "3edf0cd470e14e0c7cbabe1d8df77e69e6d76b8d4103eb26abd72d79b07eb630"
+        },
+        {
+          "path": "reference/original/images/BG244AN1/BG244AN1.png",
+          "role": "original lighting and curtain-state reference only",
+          "sha256": "1887f7217751cabcf2c89be15a230e325ba43cd2c7ec53429a0f6c4b02857077"
+        }
+      ],
+      "size": [
+        1672,
+        941
+      ],
+      "opaque_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "95724c82e1f961e8d69bfceac66d2131f3e88ff31bf0743769f134a9d28bed6e",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+      "source_opaque_bounds": [
+        0,
+        0,
+        1280,
+        960
+      ]
+    },
+    {
+      "resource": "BG244AY",
+      "kind": "background",
+      "alpha": false,
+      "output": "assets/art/after43/BG244AY.png",
+      "reference": "reference/original/images/BG244AY/BG244AY.png",
+      "people": [],
+      "prompt": "Use case: lighting-weather. One opaque16:9 winter sick-room background BG244AY. IMAGE1 is adopted BG244A SAME ROOM EDIT TARGET; IMAGE2 is ONLY the original exact lighting/curtain reference. Change ONLY lighting and the curtain state described here: This is the original SUNSET variant. Keep the right-side curtain TIED OPEN and frosted glass door bright, add warm late-afternoon golden-orange light entering from LEFT with coherent warm floor and wall patches/shadows like IMAGE2. Retain local object colors and readable shadow detail. Heater red glow stays, CRT off. No fully closed curtains or night lighting. Preserve IMAGE1's exact wide camera/architecture, wooden beams, tatami, cleared foreground floor and narrow flat plaid futon edge cropped at bottom; no table/tabletop or new kotatsu mound. Keep black space heater far left, orange dango stacked on green dango on TV, low cabinet with phone/utensils/books, chest with lamp/ornaments, pink floral rolled bedding and every other prop in identical location/shape. Same polished matte hand-painted anime style and16:9 framing, no people, extra furniture, external lettering, UI, logo, watermark, border or collage.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ec6b3335-38b2-4307-a725-3a95f3ca0e62.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after43/BG244A.png",
+          "role": "adopted exact same winter cleared room EDIT TARGET",
+          "sha256": "3edf0cd470e14e0c7cbabe1d8df77e69e6d76b8d4103eb26abd72d79b07eb630"
+        },
+        {
+          "path": "reference/original/images/BG244AY/BG244AY.png",
+          "role": "original lighting and curtain-state reference only",
+          "sha256": "de41f02f67ae6766e2313d5be1aed9f16c5479989ed35088b939d0b2d203feb2"
+        }
+      ],
+      "size": [
+        1672,
+        941
+      ],
+      "opaque_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "9ddd6727e2ccb59f1b5c6d4b09ba0e9ffbbcf357199412eb0805819353322a4e",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+      "source_opaque_bounds": [
+        0,
+        0,
+        1280,
+        960
+      ]
+    }
+  ],
+  "verification": "assets/art/after43-verification.json"
+}

@@ -1,0 +1,213 @@
+{
+  "status": "completed",
+  "chapter_key": "after-43",
+  "title": "After Story · 冬日的守候",
+  "score_fingerprint": "aadaeadcb00aeb90",
+  "user_art_acceptance": "pending",
+  "review_scope": "Winter illness, Sanae home care, graduation eligibility and nighttime farewell, plus directly affected New Year save/history/navigation interfaces; historical media evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "d9e7893fadad4a3c241bc56673c5f40e03f905a0",
+    "previous_fingerprint": "af9e9374d5402deb",
+    "previous_events": 183659,
+    "previous_messages": 92370,
+    "previous_score": "assets/direction/opening-after42-complete-v5.json",
+    "previous_story": "assets/story/opening-after42-complete-v5.json",
+    "chapter_key": "after-43",
+    "title": "After Story · 冬日的守候",
+    "source_ranges": {
+      "seen6800.ss": [
+        17198,
+        17461
+      ]
+    },
+    "previous_art_count": 1368,
+    "previous_art_canonical_sha256": "44b181b1c9bdbc8acb99a804667ea491aab2351f869d86cb39dd9b7fda879030",
+    "previous_scene_anchors": 3128,
+    "previous_scene_anchors_canonical_sha256": "4d8cb3b9551b58b9e498ffba8c5dde764bf34e49da1e69472bf6f107c1b89581",
+    "scope_notes": [
+      "Original winter illness, Sanae helping at home, graduation eligibility and complete night farewell; stop before19065910.",
+      "Continue both19064360 and19064920 New Year endings; earlier father-related bad ending19055830 remains finished.",
+      "The nine genuine after40 prefix sequences are extended through all three actual after42 menu paths [0], [1,0], [1,1]; no synthetic flags or duplicate witness files.",
+      "Four raw winter backgrounds and eight unchanged portrait resources reused directly, with no PNG copies.",
+      "Preserve sunset/night character tones7,0,9,0; only34 newly added original voices inspected.",
+      "Incremental new content/media and directly affected save/history/navigation only."
+    ]
+  },
+  "totals": {
+    "messages": 92468,
+    "events": 183846,
+    "original_voices": 39538,
+    "logical_art_resources": 1372,
+    "canonical_art_pngs": 1366,
+    "checkpoints": 5151,
+    "timeline_anchors": 3149,
+    "timeline_kinds": {
+      "scene": 4399,
+      "choice": 305
+    },
+    "timeline_links": 5656
+  },
+  "incremental": {
+    "messages": 98,
+    "events": 187,
+    "original_voices_used": 34,
+    "new_voice_files": 34,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 4,
+    "new_portraits": 0,
+    "new_backgrounds": 4,
+    "new_logical_resources": 4,
+    "reused_art": 8,
+    "new_timeline_anchors": 21,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after43/python-tests.log",
+      "artifacts/after43/rust-tests.log",
+      "artifacts/after43/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after43/new-audio-verification.json",
+    "comparison": "artifacts/after43/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 25,
+      "record": "artifacts/after43/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 10,
+      "record": "artifacts/after43/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 35,
+  "native_temporary_storage": "Native runtime and short Chrome socket temporary directories isolated within this chapter workspace and cleaned after verification.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "New winter illness chapter and directly affected New Year saves; prior unchanged media evidence reused.",
+    "raw_resources": [
+      "BG244A",
+      "BG241N",
+      "BG244AN1",
+      "BG244AY"
+    ],
+    "contact_sheets": [
+      "artifacts/after43/native-review/native-navigation-0.jpg",
+      "artifacts/after43/native-review/native-navigation-1.jpg",
+      "artifacts/after43/native-review/native-saves-0.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after43/native-saves/saved-scenes/after43-art-BG244A-art.png",
+      "artifacts/after43/native-saves/saved-scenes/after43-art-BG244AN1-art.png",
+      "artifacts/after43/native-saves/saved-scenes/after43-art-BG244AY-art.png",
+      "artifacts/after43/native-saves/saved-scenes/after43-art-BG241N-art.png",
+      "artifacts/after43/native-navigation/group-37/after-story.19065080.png",
+      "artifacts/after43/native-navigation/group-37/after-story.19065270.png",
+      "artifacts/after43/native-navigation/group-37/after-story.19065790.png"
+    ],
+    "checks": [
+      "All25 navigation and10 saved-scene/resumption frames viewed through three contact sheets, plus seven focused full frames.",
+      "Table-cleared winter room keeps flat plaid futon edge, black active heater, two stacked dango plushes and pink rolled bedding; no people added to backgrounds.",
+      "Night interior has fully closed curtains and indoor lights on; sunset room keeps right curtain tied open and left-side warm sunlight.",
+      "Native Sanae winter portraits remain readable with source apartment sunset character tone7 and night tone9; Nagisa sick-room portraits reuse existing raw assets and read clearly in new interior.",
+      "Winter night exterior preserves building, stairs, rails, pole, lit windows and sparse winter vegetation, without invented snow.",
+      "Both old New Year live states retained, both finished endings resume at19064930, and prior father-related bad ending remains finished.",
+      "History, date visibility, save/load and rollback passed without writing normal-player progress."
+    ],
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19064360",
+      "after-story.19064920"
+    ],
+    "first_message": "after-story.19064930",
+    "terminal_messages": [
+      "after-story.19065900"
+    ],
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19065910",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 9,
+    "authored_prefix_witnesses": "assets/direction/after40-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 9,
+    "authored_previous_chapter_menu_suffixes": [
+      [
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "extended_authored_prefix_count": 27,
+    "deduplicated_entry_states": 27,
+    "predicate_only_fixtures": 0,
+    "new_choice_paths": 27,
+    "branch_message_counts": [
+      98
+    ],
+    "all_new_node_snapshots_restored": 98,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [
+      7,
+      0,
+      9,
+      0
+    ],
+    "prior_routes_and_menus_unchanged": true,
+    "original_visual_props": [
+      "cleared tatami floor without kotatsu table, narrow flat plaid futon edge",
+      "orange dango stacked on green dango, pink rolled bedding and active black heater",
+      "night interior with fully closed curtains and room lights on",
+      "winter night apartment, lit windows and external lamps"
+    ]
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after43/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "b50ad4905372a73fa0c6513261dbc09b0f4fd38b4ff7df8859b157dfc99867cf",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "d9e7893fadad4a3c241bc56673c5f40e03f905a0",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after43/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after43.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after43-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 4,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}
