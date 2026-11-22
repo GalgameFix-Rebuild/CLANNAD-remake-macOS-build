@@ -1,0 +1,217 @@
+{
+  "status": "completed",
+  "chapter_key": "after-40",
+  "title": "After Story · 秋生的考验",
+  "score_fingerprint": "db30a774978b7173",
+  "user_art_acceptance": "pending",
+  "review_scope": "New marriage request, baseball trial/practice, blessing, engagement and summer-closing montage, plus directly affected prior proposal/bad-ending save, history and navigation interfaces. Prior evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "8815a8cc9864695d566d0772d645f11673084964",
+    "previous_fingerprint": "eae3b9ed3a7a2152",
+    "previous_events": 182237,
+    "previous_messages": 91641,
+    "previous_score": "assets/direction/opening-after39-complete-v5.json",
+    "previous_story": "assets/story/opening-after39-complete-v5.json",
+    "chapter_key": "after-40",
+    "title": "After Story · 秋生的考验",
+    "source_ranges": {
+      "seen6800.ss": [
+        15076,
+        16052
+      ]
+    },
+    "previous_art_count": 1329,
+    "previous_art_canonical_sha256": "dacb8b8656c5b27cbfae22ae2b1409e89ff58cea3aa74a08524ad1e66838950e",
+    "previous_scene_anchors": 3022,
+    "previous_scene_anchors_canonical_sha256": "07fda3f16b15132c527d9fb9672f21dcfbbec1473145141c0ae0b6352816793a",
+    "scope_notes": [
+      "Original undated marriage request, baseball trial and practice days, parental blessing, engagement and full summer-closing home montage. Stop before19061020.",
+      "Each of nine genuine profiles reaches this chapter by choosing the two actual father-visit menu options that complete the visit; no inherited flags are manually assigned.",
+      "Continue only the previous proposal ending19057520. Both father-related bad-ending states at19055830 remain terminal and their old snapshots stay finished.",
+      "Fourteen raw new PNGs comprise eight Sanae blouse/apron expressions and six summer/weather/night backgrounds; thirteen resources reused directly, without PNG copies.",
+      "Preserve original character tones3,0,2,0 and rain ambience; newly added voices checked, prior audio evidence reused.",
+      "Incremental new content/media and affected save/history/navigation interfaces only."
+    ]
+  },
+  "totals": {
+    "messages": 91990,
+    "events": 182881,
+    "original_voices": 39305,
+    "logical_art_resources": 1343,
+    "canonical_art_pngs": 1337,
+    "checkpoints": 5040,
+    "timeline_anchors": 3067,
+    "timeline_kinds": {
+      "scene": 4315,
+      "choice": 303
+    },
+    "timeline_links": 5568
+  },
+  "incremental": {
+    "messages": 349,
+    "events": 644,
+    "original_voices_used": 127,
+    "new_voice_files": 127,
+    "reused_voice_ids": [],
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 14,
+    "new_portraits": 8,
+    "new_backgrounds": 6,
+    "new_logical_resources": 14,
+    "reused_art": 13,
+    "new_timeline_anchors": 45,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after40/python-tests.log",
+      "artifacts/after40/rust-tests.log",
+      "artifacts/after40/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after40/new-audio-verification.json",
+    "comparison": "artifacts/after40/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 59,
+      "record": "artifacts/after40/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 19,
+      "record": "artifacts/after40/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 78,
+  "native_temporary_storage": "Native runtime files and shorter Chrome socket directory isolated within this chapter workspace and cleaned after verification.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "All new chapter scenes and directly affected prior proposal/bad-ending saves; prior media evidence reused.",
+    "raw_resources": [
+      "BG101",
+      "BG138",
+      "BG144N2",
+      "BG184",
+      "CGSN10AE",
+      "BG101Y",
+      "BG138R",
+      "CGSN11AE",
+      "CGSN15AE",
+      "CGSN18AE",
+      "CGSN21AE",
+      "CGSN14A",
+      "CGSN15A",
+      "CGSN20A"
+    ],
+    "contact_sheets": [
+      "artifacts/after40/native-review/native-navigation-0.jpg",
+      "artifacts/after40/native-review/native-navigation-1.jpg",
+      "artifacts/after40/native-review/native-navigation-2.jpg",
+      "artifacts/after40/native-review/native-navigation-3.jpg",
+      "artifacts/after40/native-review/native-saves-0.jpg",
+      "artifacts/after40/native-review/native-saves-1.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after40/native-saves/saved-scenes/after40-art-CGSN10AE.png",
+      "artifacts/after40/native-saves/saved-scenes/after40-art-CGSN18AE.png",
+      "artifacts/after40/native-saves/saved-scenes/after40-art-CGSN14A.png",
+      "artifacts/after40/native-saves/saved-scenes/after40-art-CGSN20A.png",
+      "artifacts/after40/native-saves/saved-scenes/after40-art-BG144N2.png"
+    ],
+    "checks": [
+      "All59 navigation and19 saved-scene/resumption frames viewed through six contact sheets; five focused full native frames inspected.",
+      "Five apron and three bare summer-blouse expressions preserve pose, identity, chick emblem, gingham and white zigzag band; tears/closed eyes/quiet speech/worry/small O mouth remain distinct.",
+      "Summer daylight bakery/park and neutral interior portraits read clearly; dusk uses original tone3, rain uses tone2, and nighttime fan room has lamp/TV off.",
+      "All six backgrounds preserve source geometry, props, weather and sky-only sunset composition.",
+      "Native hair/skin/cloth alpha edges clean; highly saturated red RGB in raw previews is confined to alpha1-3, raw PNGs unaltered.",
+      "Both old father-related bad-ending saves stay on their original completed chapter; previous live proposal stage preserved and finished proposal save resumes at19057530.",
+      "History, save/load, rollback, rain ambience and undated navigation passed; no normal-player progress written by inspection."
+    ],
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19057520"
+    ],
+    "first_message": "after-story.19057530",
+    "terminal_messages": [
+      "after-story.19061010"
+    ],
+    "prior_bad_ending": {
+      "message": "after-story.19055830",
+      "states": [
+        "father not visited",
+        "father visit abandoned"
+      ],
+      "remains_finished": true,
+      "new_continuation": false
+    },
+    "next_original_message": "after-story.19061020",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 9,
+    "authored_prefix_witnesses": "assets/direction/after40-prefix-witnesses.json",
+    "prefix_witness_count": 9,
+    "deduplicated_entry_states": 9,
+    "predicate_only_fixtures": 0,
+    "new_choice_paths": 9,
+    "branch_message_counts": [
+      349
+    ],
+    "all_new_node_snapshots_restored": 349,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [
+      3,
+      0,
+      2,
+      0
+    ],
+    "reused_rain_ambience": "AME",
+    "prior_routes_and_menus_unchanged": true
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after40/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "64b72ceac69ca3c24555c27aabd824fe071a5bf277466622283fa11987fbb184",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "8815a8cc9864695d566d0772d645f11673084964",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after40/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after40.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after40-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 14,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  },
+  "alpha_edge_inspection": {
+    "record": "artifacts/after40/alpha-edge-inspection.json",
+    "high_saturation_red_rgb_max_alpha": 3,
+    "raw_alpha_preserved": true
+  }
+}

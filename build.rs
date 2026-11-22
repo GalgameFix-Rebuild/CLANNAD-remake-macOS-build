@@ -191,6 +191,7 @@ fn main() {
         "assets/art/after37",
         "assets/art/after38",
         "assets/art/after39",
+        "assets/art/after40",
         "assets/cinematics/credits",
         "assets/cinematics/kotomi-letter",
         "assets/art/scene-lighting",

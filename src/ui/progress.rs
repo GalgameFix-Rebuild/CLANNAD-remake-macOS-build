@@ -921,4 +921,11 @@ mod tests {
         for id in ["after-story.19055240","after-story.19055830","after-story.19055870","after-story.19056110","after-story.19056570","after-story.19056900","after-story.19057210","after-story.19057520"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert!(ui.director.state.return_stack.is_empty());if id=="after-story.19056900"{assert_eq!(ui.director.state.music.resource.as_deref(),Some("BGM25B"));}}
         ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("风波与求婚")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
+
+    #[test]
+    fn after40_trial_summer_weather_save_history_and_inspection_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after40-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["after-story.19057530","after-story.19057650","after-story.19059000","after-story.19059500","after-story.19059800","after-story.19060860","after-story.19060920","after-story.19061010"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert!(ui.director.state.return_stack.is_empty());}
+        ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("秋生的考验")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
 }

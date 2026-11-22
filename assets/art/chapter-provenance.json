@@ -45973,5 +45973,628 @@
       1280,
       960
     ]
+  },
+  {
+    "resource": "BG101",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after40/BG101.png",
+    "reference": "reference/original/images/BG101/BG101.png",
+    "prompt": "Use case: lighting-weather. One opaque16:9 summer bakery exterior BG101. IMAGE1 is the adopted same-location EDIT TARGET; IMAGE2 only the original summer reference. Preserve IMAGE1's exact wide view, Furukawa bakery facade on right, striped orange-white awning, cropped red shop sign, bread display window with every shelf/basket/bread arrangement, brick lower wall, glass door and its reflections, yellow crate at door, house and pale walls on left, pole/wires, sidewalk and road. Change only foliage and daylight to hot midsummer: mature deep natural green leaves, clear blue sky with compact white summer clouds, bright clean sun from upper left and coherent tree shade. No spring blossoms or petals, sunset orange, glow filter or lost interior geometry. Same detailed matte hand-painted anime style and16:9 composition as IMAGE1. Empty street, no people, vehicles, new props, signs or text. No UI, watermark, border or collage.",
+    "people": [],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-9472eed6-b852-475e-9db3-4707b9a80280.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/april19-21/BG001.png",
+        "role": "adopted same-pose/location EDIT TARGET; lock identity and composition",
+        "sha256": "e49f63792e357dd2e0eb57e94c8b44cd23bccb34e95ef01ceaec643bd6b01f27"
+      },
+      {
+        "path": "reference/original/images/BG101/BG101.png",
+        "role": "exact original clothes/expression/season/light reference",
+        "sha256": "fa4ed4e1056c9f1ac03c9b4ae642ecb358645aa265342cd4690a76e9c74d5cf0"
+      }
+    ],
+    "size": [
+      1671,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1671,
+      941
+    ],
+    "sha256": "e57ea4bc4dc269b96cbdd81829ff2e0904e25b700f74509e736b4ab4d531c88f",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "BG138",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after40/BG138.png",
+    "reference": "reference/original/images/BG138/BG138.png",
+    "prompt": "Use case: lighting-weather. One opaque16:9 summer neighborhood park BG138. IMAGE1 is the adopted park EDIT TARGET, IMAGE2 only the original midsummer reference. Retain exact wide camera and geometry: swings with chains on left, foreground horizontal gym bar, slender lamp post near center-left, open sandy playground, right wooden pergola with benches, background houses and electric wires, hedges and tree positions. Change only season/light: dense mature rich green summer foliage, bright blue sky/white summer clouds, warm-white high summer sunshine from upper left with coherent leafy shadows on the sand. Do not shift any equipment or add baseball players, balls, extra objects, flowers or petals. Clean detailed matte anime visual novel backdrop, same16:9 composition, no orange filter, blur, text, logo, UI, borders or watermark.",
+    "people": [],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-08b80499-2a8c-489b-abf5-92bbfb358e85.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after11/BG038.png",
+        "role": "adopted same-pose/location EDIT TARGET; lock identity and composition",
+        "sha256": "8e3247292feaa0e4acf2a951d1944c8f2fd3e5a959f5410b8c83310c9e71ef32"
+      },
+      {
+        "path": "reference/original/images/BG138/BG138.png",
+        "role": "exact original clothes/expression/season/light reference",
+        "sha256": "338d13b68b2b30c062d59cf03ca6690972a22b1e436116cbf927b516b030ee63"
+      }
+    ],
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "e1eecc3770a866a77239797e2732b5f92221c58eb1aa3f9f32c6b95ac61c9d55",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "BG144N2",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after40/BG144N2.png",
+    "reference": "reference/original/images/BG144N2/BG144N2.png",
+    "prompt": "Use case: lighting-weather. One opaque16:9 apartment fan-room LIGHTS-OFF NIGHT background BG144N2. IMAGE1 is the adopted exact-room EDIT TARGET, IMAGE2 the original dark-night reference. Keep IMAGE1's entire wide camera/room geometry, lavender curtains, tatami, wooden beams, low table/cushion, mint-green floor fan at left, phone table and basket, television with dango cushion on top, chest of drawers, lamp, wicker ornament and other small items, pink bedroll on floor right exactly in place. Change only illumination: ALL electric room lights OFF, table lamp OFF, TV OFF, fan unlit. Soft faint cool deep-blue night light filtered from left through curtains; restrained blue wall/curtain tones, darker furniture, preserve readable silhouettes and subtle textures. No warm lamp glow, sunlight patches, sunset, emissive objects or lighting props. Empty room, no people, altered furniture, new objects, UI, text, border or watermark. Polished detailed anime painting with same16:9 framing.",
+    "people": [],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-832b5742-7cf8-4af3-b446-8c21349df67e.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after36/BG144N1.png",
+        "role": "adopted same-pose/location EDIT TARGET; lock identity and composition",
+        "sha256": "d93a207d6af82c5ab00b2babe652966ceeb84454360a9a157771473bddc33863"
+      },
+      {
+        "path": "reference/original/images/BG144N2/BG144N2.png",
+        "role": "exact original clothes/expression/season/light reference",
+        "sha256": "ca7982802644e9fb6443627848564063e239e5aa299d079f34cb5c2a3ec0925e"
+      }
+    ],
+    "size": [
+      1670,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1670,
+      941
+    ],
+    "sha256": "fd3875a6188f21be42699c4c20adad9ab869b215bc9838585114987c0228277b",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "BG184",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after40/BG184.png",
+    "reference": "reference/original/images/BG184/BG184.png",
+    "prompt": "Use case: illustration-story. One opaque16:9 visual-novel sunset SKY-ONLY background BG184. IMAGE1 is the exact original composition and colors reference. Faithfully repaint the expansive late-summer orange sunset sky as a polished detailed matte anime sky painting, naturally expanding horizontally to16:9. Broad layered soft-edged clouds sweep diagonally upward across the frame: luminous pale golden-yellow glow at the very bottom below frame, warm orange-peach clouds through middle, heavier coral/rust and muted lavender-grey cloud masses near upper corners. Preserve original broad cloud flow, warm/cool layers, atmospheric depth and bottom glow without blank clipping, giant rays or dramatic fantasy objects. SKY ONLY: no sun disk inside frame, horizon line, ground, sea, landscape, buildings, birds, characters, lettering, logo, UI, watermark, border or collage. Detailed but soft natural painted cloud edges, not photographic lens flare.",
+    "people": [],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-34c3e4ef-292b-4418-949a-3a0b0a2a1577.png",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG184/BG184.png",
+        "role": "exact original content, composition, light and colors reference",
+        "sha256": "37d7f10acf22ebeed3ea86840f1e53d62d013dc075832360887a0823fcf50c4d"
+      }
+    ],
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "f4a97d959160a3b31861d05843d2734ec7bcb5305db97d3285eb4a0ba634eae9",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "CGSN10AE",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after40/CGSN10AE.png",
+    "reference": "reference/original/images/cgsn10ae/cgsn10ae.png",
+    "prompt": "Use case: identity-preserve. One transparent adult Sanae Furukawa summer-apron sprite CGSN10AE. IMAGE1 is the adopted same-pose summer-clothes EDIT TARGET; IMAGE2 is ONLY the exact original apron/expression reference. Preserve IMAGE1's adult identity, amber eyes, soft closed-lip smile, gaze/head tilt, long golden-chestnut hair with two ahoge and large pale lavender-blue bow, shoulders/arms, mint/aqua SLEEVELESS blouse with white folded collar and white button placket. Add ONLY IMAGE2's pink apron over this blouse: pink neck straps at shoulders, gently scalloped upper bib edge, fine red-pink diagonal gingham lattice on upper bib, white/pale-pink zigzag band beneath it, plain peach-pink lower apron and a single small yellow chick emblem centered high on the bib. It is an APRON layered over the sleeveless green blouse, not a winter argyle sweater or new long sleeves. Keep hands/arms lowered in same pose; no new gestures or props. Preserve refined coherent contours and selected hair strands with soft controlled shine, matte cotton cloth and natural folds; no excessive new metallic parallel highlights. Soft neutral diffuse portrait lighting for reuse, no fixed sunset rim. Exact same4:3 upper-body canvas, head scale and crop as IMAGE1, approximately1448x1086, both ahoge/bow/hair inside frame, no zooming out or adding legs. One character on genuine clean transparent alpha, no black/white rectangle, checkerboard, background, external shadow, logo, text, watermark or collage.",
+    "people": [
+      "古河早苗"
+    ],
+    "layout_reference": "CGSN10A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-19ac07af-4ed4-4cda-b41a-454a56cae815.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after37/CGSN10A.png",
+        "role": "adopted same-pose/location EDIT TARGET; lock identity and composition",
+        "sha256": "3d21a537550c32195104a460a036c6df953a97e34ba247f0e2231edc66258eb3"
+      },
+      {
+        "path": "reference/original/images/cgsn10ae/cgsn10ae.png",
+        "role": "exact original clothes/expression/season/light reference",
+        "sha256": "5cca6786e5214860b4111f029720e06297567d30f6887cfcaa2a4cbc2d13f928"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      329,
+      11,
+      1073,
+      1086
+    ],
+    "sha256": "926b2eaccc41069041793913ba6cd5839f042ccce2f67bab3026ee596e073843",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "BG101Y",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after40/BG101Y.png",
+    "reference": "reference/original/images/BG101Y/BG101Y.png",
+    "prompt": "Use case: lighting-weather. One opaque16:9 sunset bakery exterior BG101Y. IMAGE1 is the newly adopted summer bakery EDIT TARGET, IMAGE2 the original exact sunset reference. Change ONLY lighting and sky to low late-afternoon golden-orange sunlight from LEFT, warm orange-red cloud edges and golden sky in visible strip, long coherent soft shadows, warm yellow highlights on cream walls/awning/bread window and warm-green foliage. Preserve IMAGE1's exact camera, entire bakery/neighbor architecture, all glass frames/reflections, striped orange-white awning, every bread shelf/basket and item, cropped sign, yellow crate, brick walls, pole/wires, sidewalk and road. Do not add people, artificial glowing shop lights, props or different signs. Rich warm source atmosphere but retain readable shaded detail and material colors, no uniform orange wash or blown-out shelves. Same16:9 detailed matte anime background, no text/UI/extra logos, watermark, borders or collage.",
+    "people": [],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a5f3cb9d-0c79-4036-aa4a-eb0e9955856e.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after40/BG101.png",
+        "role": "adopted same-pose/location EDIT TARGET; preserve geometry and identity",
+        "sha256": "e57ea4bc4dc269b96cbdd81829ff2e0904e25b700f74509e736b4ab4d531c88f"
+      },
+      {
+        "path": "reference/original/images/BG101Y/BG101Y.png",
+        "role": "original exact expression/clothing/weather/light reference",
+        "sha256": "b46a9916bcd2f642c7228bfe4d849f661d44c655dc1b0c112087655ba72cf224"
+      }
+    ],
+    "size": [
+      1670,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1670,
+      941
+    ],
+    "sha256": "7e6de462d478668a80b47f46f8964c0443368a8dc22ae8d10a07ec4754021113",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "BG138R",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after40/BG138R.png",
+    "reference": "reference/original/images/BG138R/BG138R.png",
+    "prompt": "Use case: lighting-weather. One opaque16:9 rainy summer park BG138R. IMAGE1 is the newly adopted sunny summer park EDIT TARGET; IMAGE2 is the exact original rain/overcast reference. Change ONLY weather/light/surfaces: grey overcast sky, soft cool diffuse dim daylight without sunbeams or cast sun-shadows, steady fine near-vertical rain streaks throughout, wet darker sand with shallow irregular reflective puddles, dark damp green foliage and subtly wet equipment/pergola. Keep every object's exact position and perspective: left swings/chains and gym bar, center-left lamp post, right pergola and benches, background hedges/trees/houses/wires. Rain must read as rain, not fog or snow; retain clear scene detail without black crush or dramatic storm lightning. Empty park, no people, umbrellas, balls, new objects or text. Same16:9 detailed matte anime scene, no sunset, UI, logo, border or watermark.",
+    "people": [],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e22385ae-660f-461e-8bd9-0524954938d1.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after40/BG138.png",
+        "role": "adopted same-pose/location EDIT TARGET; preserve geometry and identity",
+        "sha256": "e1eecc3770a866a77239797e2732b5f92221c58eb1aa3f9f32c6b95ac61c9d55"
+      },
+      {
+        "path": "reference/original/images/BG138R/BG138R.png",
+        "role": "original exact expression/clothing/weather/light reference",
+        "sha256": "f4a9f62bccce7fb3dcbf0df612da1aec16319c24bca46e7005505c4242701962"
+      }
+    ],
+    "size": [
+      1671,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1671,
+      941
+    ],
+    "sha256": "6000e79746ea0aef3061b1853f8e5ea248f1364439c72f9afca75573f52e911e",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "CGSN11AE",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after40/CGSN11AE.png",
+    "reference": "reference/original/images/cgsn11ae/cgsn11ae.png",
+    "prompt": "Use case: identity-preserve. One transparent adult Sanae Furukawa visual novel sprite CGSN11AE. IMAGE1 is the adopted same-pose EDIT TARGET, IMAGE2 is ONLY the exact original facial-acting reference. Change ONLY the facial expression to: both eyes FULLY CLOSED in soft happy arcs, gently lifted cheeks and a small CLOSED-LIP warm smile; no visible iris or open speech mouth. Preserve IMAGE1's adult facial structure, gaze/head tilt, long golden-chestnut hair and two ahoge, large lavender-blue bow, body/shoulder/arm pose, skin color, clothes and all cloth patterns. Retain the mint/aqua sleeveless blouse with white collar/placket AND exact same pink gingham APRON, scalloped bib, white zigzag band and yellow chick emblem, unchanged in every detail. Keep arms/hands lowered in exactly the same pose, no new gestures or props. Keep current refined anime contour work, selected coherent hair strands and controlled soft shine, matte cloth/folds; no excessive new metallic parallel highlights. Soft neutral diffuse portrait light, no fixed sunset rim or hard beam. Exact same4:3 upper-body canvas, head scale/location and crop as IMAGE1, target1448x1086, all ahoge/bow/hair inside frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted black/white background, checkerboard, shadow plane, text, logos, watermark or collage.",
+    "people": [
+      "古河早苗"
+    ],
+    "layout_reference": "CGSN10A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-3825c071-88a3-4d7e-b8b7-6db4143b2ac4.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after40/CGSN10AE.png",
+        "role": "adopted same-pose/location EDIT TARGET; preserve geometry and identity",
+        "sha256": "926b2eaccc41069041793913ba6cd5839f042ccce2f67bab3026ee596e073843"
+      },
+      {
+        "path": "reference/original/images/cgsn11ae/cgsn11ae.png",
+        "role": "original exact expression/clothing/weather/light reference",
+        "sha256": "d91661179f41e40d7faab46845291636955ca69fef33f258f3ce68a481ebd4e1"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      326,
+      8,
+      1079,
+      1086
+    ],
+    "sha256": "fc796ddb321cbc361676557b730b93dee9995a1de303b4a1102dd3127ab8352b",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGSN15AE",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after40/CGSN15AE.png",
+    "reference": "reference/original/images/cgsn15ae/cgsn15ae.png",
+    "prompt": "Use case: identity-preserve. One transparent adult Sanae Furukawa visual novel sprite CGSN15AE. IMAGE1 is the adopted same-pose EDIT TARGET, IMAGE2 is ONLY the exact original facial-acting reference. Change ONLY the facial expression to: both amber eyes OPEN, eyebrows with INNER ENDS RAISED in a worried/sympathetic arch, tiny slightly OPEN horizontal-oval speech mouth; no tears or smile. Preserve IMAGE1's adult facial structure, gaze/head tilt, long golden-chestnut hair and two ahoge, large lavender-blue bow, body/shoulder/arm pose, skin color, clothes and all cloth patterns. Retain the mint/aqua sleeveless blouse with white collar/placket AND exact same pink gingham APRON, scalloped bib, white zigzag band and yellow chick emblem, unchanged in every detail. Keep arms/hands lowered in exactly the same pose, no new gestures or props. Keep current refined anime contour work, selected coherent hair strands and controlled soft shine, matte cloth/folds; no excessive new metallic parallel highlights. Soft neutral diffuse portrait light, no fixed sunset rim or hard beam. Exact same4:3 upper-body canvas, head scale/location and crop as IMAGE1, target1448x1086, all ahoge/bow/hair inside frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted black/white background, checkerboard, shadow plane, text, logos, watermark or collage.",
+    "people": [
+      "古河早苗"
+    ],
+    "layout_reference": "CGSN10A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-fde9a088-b38f-496c-8978-1006f8aa6151.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after40/CGSN10AE.png",
+        "role": "adopted same-pose/location EDIT TARGET; preserve geometry and identity",
+        "sha256": "926b2eaccc41069041793913ba6cd5839f042ccce2f67bab3026ee596e073843"
+      },
+      {
+        "path": "reference/original/images/cgsn15ae/cgsn15ae.png",
+        "role": "original exact expression/clothing/weather/light reference",
+        "sha256": "9df0882ce0fe337bda241ef70659ba1805d32da5066bb59c7e7f8a7946660b92"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      328,
+      7,
+      1077,
+      1086
+    ],
+    "sha256": "6f6acb74d851ce6a6fe890164ae10c515bd15191daf1a2b03497901645692b76",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGSN18AE",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after40/CGSN18AE.png",
+    "reference": "reference/original/images/cgsn18ae/cgsn18ae.png",
+    "prompt": "Use case: identity-preserve. One transparent adult Sanae Furukawa visual novel sprite CGSN18AE. IMAGE1 is the adopted same-pose EDIT TARGET, IMAGE2 is ONLY the exact original facial-acting reference. Change ONLY the facial expression to: both amber eyes HALF-CLOSED with heavy lowered upper lids, raised worried inner brows, visible clear TEARS pooled along the lower lids, stronger blush and a tiny CLOSED downward-curving mouth, visibly on the verge of crying; keep the amber irises partly visible. Preserve IMAGE1's adult facial structure, gaze/head tilt, long golden-chestnut hair and two ahoge, large lavender-blue bow, body/shoulder/arm pose, skin color, clothes and all cloth patterns. Retain the mint/aqua sleeveless blouse with white collar/placket AND exact same pink gingham APRON, scalloped bib, white zigzag band and yellow chick emblem, unchanged in every detail. Keep arms/hands lowered in exactly the same pose, no new gestures or props. Keep current refined anime contour work, selected coherent hair strands and controlled soft shine, matte cloth/folds; no excessive new metallic parallel highlights. Soft neutral diffuse portrait light, no fixed sunset rim or hard beam. Exact same4:3 upper-body canvas, head scale/location and crop as IMAGE1, target1448x1086, all ahoge/bow/hair inside frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted black/white background, checkerboard, shadow plane, text, logos, watermark or collage.",
+    "people": [
+      "古河早苗"
+    ],
+    "layout_reference": "CGSN10A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-26b19e4f-4b91-4e14-a74b-505405565fe2.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after40/CGSN10AE.png",
+        "role": "adopted same-pose/location EDIT TARGET; preserve geometry and identity",
+        "sha256": "926b2eaccc41069041793913ba6cd5839f042ccce2f67bab3026ee596e073843"
+      },
+      {
+        "path": "reference/original/images/cgsn18ae/cgsn18ae.png",
+        "role": "original exact expression/clothing/weather/light reference",
+        "sha256": "3910960b5c30afc5e2d26742f648fcb27f723688725065362bef4ddadc7a136c"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      328,
+      9,
+      1076,
+      1086
+    ],
+    "sha256": "d723e106b4fd73c11b30deeacbd7596ce11d9bd21ecddff5a9d9a5ceed22e7d4",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGSN21AE",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after40/CGSN21AE.png",
+    "reference": "reference/original/images/cgsn21ae/cgsn21ae.png",
+    "prompt": "Use case: identity-preserve. One transparent adult Sanae Furukawa visual novel sprite CGSN21AE. IMAGE1 is the adopted same-pose EDIT TARGET, IMAGE2 is ONLY the exact original facial-acting reference. Change ONLY the facial expression to: both amber eyes OPEN, softly raised/slightly slanted brows and a small CLOSED nearly straight restrained mouth, quiet hesitant/serious expression, no open speech mouth or tears. Preserve IMAGE1's adult facial structure, gaze/head tilt, long golden-chestnut hair and two ahoge, large lavender-blue bow, body/shoulder/arm pose, skin color, clothes and all cloth patterns. Retain the mint/aqua sleeveless blouse with white collar/placket AND exact same pink gingham APRON, scalloped bib, white zigzag band and yellow chick emblem, unchanged in every detail. Keep arms/hands lowered in exactly the same pose, no new gestures or props. Keep current refined anime contour work, selected coherent hair strands and controlled soft shine, matte cloth/folds; no excessive new metallic parallel highlights. Soft neutral diffuse portrait light, no fixed sunset rim or hard beam. Exact same4:3 upper-body canvas, head scale/location and crop as IMAGE1, target1448x1086, all ahoge/bow/hair inside frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted black/white background, checkerboard, shadow plane, text, logos, watermark or collage.",
+    "people": [
+      "古河早苗"
+    ],
+    "layout_reference": "CGSN10A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f542d42c-7d89-4121-8573-5cb0bce16401.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after40/CGSN10AE.png",
+        "role": "adopted same-pose/location EDIT TARGET; preserve geometry and identity",
+        "sha256": "926b2eaccc41069041793913ba6cd5839f042ccce2f67bab3026ee596e073843"
+      },
+      {
+        "path": "reference/original/images/cgsn21ae/cgsn21ae.png",
+        "role": "original exact expression/clothing/weather/light reference",
+        "sha256": "8235a38d1241800efaaf42f950f2dbce38a985acd6b2f1fc1aecc3e98d8dbf78"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      328,
+      8,
+      1074,
+      1086
+    ],
+    "sha256": "3a49f757bbbdff42373287b7eed091c33012d3b3085fe9471ce150bc5c702103",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGSN14A",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after40/CGSN14A.png",
+    "reference": "reference/original/images/cgsn14a/cgsn14a.png",
+    "prompt": "Use case: identity-preserve. One transparent adult Sanae Furukawa visual novel sprite CGSN14A. IMAGE1 is the adopted same-pose EDIT TARGET, IMAGE2 is ONLY the exact original facial-acting reference. Change ONLY the facial expression to: both amber eyes OPEN with relaxed nearly neutral brows and a tiny OPEN oval speech mouth, quietly inquisitive rather than worried or smiling. Preserve IMAGE1's adult facial structure, gaze/head tilt, long golden-chestnut hair and two ahoge, large lavender-blue bow, body/shoulder/arm pose, skin color, clothes and all cloth patterns. Retain the mint/aqua SLEEVELESS blouse, white folded collar and white button placket; bare upper arms, NO apron or winter sweater. Keep arms/hands lowered in exactly the same pose, no new gestures or props. Keep current refined anime contour work, selected coherent hair strands and controlled soft shine, matte cloth/folds; no excessive new metallic parallel highlights. Soft neutral diffuse portrait light, no fixed sunset rim or hard beam. Exact same4:3 upper-body canvas, head scale/location and crop as IMAGE1, target1448x1086, all ahoge/bow/hair inside frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted black/white background, checkerboard, shadow plane, text, logos, watermark or collage.",
+    "people": [
+      "古河早苗"
+    ],
+    "layout_reference": "CGSN10A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-16ccf1e1-63c7-4c63-b11e-dd6eff386255.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after37/CGSN10A.png",
+        "role": "adopted same-pose/location EDIT TARGET; preserve geometry and identity",
+        "sha256": "3d21a537550c32195104a460a036c6df953a97e34ba247f0e2231edc66258eb3"
+      },
+      {
+        "path": "reference/original/images/cgsn14a/cgsn14a.png",
+        "role": "original exact expression/clothing/weather/light reference",
+        "sha256": "29c5fd707f0333a3e93e2b6ebc1aee426294dcfe1312255e63af184df2c230b9"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      330,
+      10,
+      1073,
+      1086
+    ],
+    "sha256": "4363f8497e98460d83558f13d4133ca904cddc07a46b1b57e4f0d0aa75c8d129",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGSN15A",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after40/CGSN15A.png",
+    "reference": "reference/original/images/cgsn15a/cgsn15a.png",
+    "prompt": "Use case: identity-preserve. One transparent adult Sanae Furukawa visual novel sprite CGSN15A. IMAGE1 is the adopted same-pose EDIT TARGET, IMAGE2 is ONLY the exact original facial-acting reference. Change ONLY the facial expression to: both amber eyes OPEN, eyebrows with INNER ENDS RAISED in a worried/sympathetic arch, tiny slightly OPEN horizontal-oval speech mouth, no tears or smile. Preserve IMAGE1's adult facial structure, gaze/head tilt, long golden-chestnut hair and two ahoge, large lavender-blue bow, body/shoulder/arm pose, skin color, clothes and all cloth patterns. Retain the mint/aqua SLEEVELESS blouse, white folded collar and white button placket; bare upper arms, NO apron or winter sweater. Keep arms/hands lowered in exactly the same pose, no new gestures or props. Keep current refined anime contour work, selected coherent hair strands and controlled soft shine, matte cloth/folds; no excessive new metallic parallel highlights. Soft neutral diffuse portrait light, no fixed sunset rim or hard beam. Exact same4:3 upper-body canvas, head scale/location and crop as IMAGE1, target1448x1086, all ahoge/bow/hair inside frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted black/white background, checkerboard, shadow plane, text, logos, watermark or collage.",
+    "people": [
+      "古河早苗"
+    ],
+    "layout_reference": "CGSN10A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-548e3389-7636-4089-9fa4-2a3d296b6fc7.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after37/CGSN10A.png",
+        "role": "adopted same-pose/location EDIT TARGET; preserve geometry and identity",
+        "sha256": "3d21a537550c32195104a460a036c6df953a97e34ba247f0e2231edc66258eb3"
+      },
+      {
+        "path": "reference/original/images/cgsn15a/cgsn15a.png",
+        "role": "original exact expression/clothing/weather/light reference",
+        "sha256": "ad974387e60fce79f2f7d96550f0b6d6711398c9a342a1d69684045f29e30131"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      328,
+      11,
+      1075,
+      1086
+    ],
+    "sha256": "1c9ff27296fc6ba1b3012847f2b2ff3486e3c0e06a8fbc5f16ebee4a9548f072",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGSN20A",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after40/CGSN20A.png",
+    "reference": "reference/original/images/cgsn20a/cgsn20a.png",
+    "prompt": "Use case: identity-preserve. One transparent adult Sanae Furukawa visual novel sprite CGSN20A. IMAGE1 is the adopted same-pose EDIT TARGET, IMAGE2 is ONLY the exact original facial-acting reference. Change ONLY the facial expression to: both amber eyes OPEN in the original standard shape and size, NOT widened, with softly raised nearly horizontal brows; a TINY ROUND OPEN O-shaped mouth, only about one-sixth the width of one eye, matching the subtle original expression. Keep this mouth small, not an exaggerated gasp or large open oval. No smile or tears. Preserve IMAGE1's adult facial structure, gaze/head tilt, long golden-chestnut hair and two ahoge, large lavender-blue bow, body/shoulder/arm pose, skin color, clothes and all cloth patterns. Retain the mint/aqua SLEEVELESS blouse, white folded collar and white button placket; bare upper arms, NO apron or winter sweater. Keep arms/hands lowered in exactly the same pose, no new gestures or props. Keep current refined anime contour work, selected coherent hair strands and controlled soft shine, matte cloth/folds; no excessive new metallic parallel highlights. Soft neutral diffuse portrait light, no fixed sunset rim or hard beam. Exact same4:3 upper-body canvas, head scale/location and crop as IMAGE1, target1448x1086, all ahoge/bow/hair inside frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted black/white background, checkerboard, shadow plane, text, logos, watermark or collage.",
+    "people": [
+      "古河早苗"
+    ],
+    "layout_reference": "CGSN10A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ee2ca383-48d6-473b-a328-063c017f16f3.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after37/CGSN10A.png",
+        "role": "adopted same-pose/location EDIT TARGET; preserve geometry and identity",
+        "sha256": "3d21a537550c32195104a460a036c6df953a97e34ba247f0e2231edc66258eb3"
+      },
+      {
+        "path": "reference/original/images/cgsn20a/cgsn20a.png",
+        "role": "original exact expression/clothing/weather/light reference",
+        "sha256": "e913aac9a937db18f00938ea01ad7456f149d3c3894bbd1cce3c552095af2706"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      327,
+      11,
+      1073,
+      1086
+    ],
+    "sha256": "c4e67b07a5eab814479cd407cddbc18239906afd9d8a817ca56944952dba630b",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
   }
 ]

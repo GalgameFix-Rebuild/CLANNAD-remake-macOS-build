@@ -1,0 +1,868 @@
+{
+  "scope": "Each genuine profile takes the two actual father menus: visit, then complete the visit. All other earlier choices take their first authored option. Both bad predicates stay false through source execution; no flags manually overridden and no future progress granted.",
+  "base_profiles": "assets/direction/after34-review-profiles.json",
+  "independent_start": "after-story",
+  "previous_events": 182237,
+  "new_messages": 349,
+  "synthetic": false,
+  "normal_progress_granted": false,
+  "witnesses": [
+    {
+      "profile_index": 0,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_flags": {
+        "@同棲編・親父に会わなかった": 0,
+        "@同棲編・親父に会ったけど途中で帰った": 0
+      },
+      "light": 8,
+      "entry_message": "after-story.19057530",
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19015810",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19019730",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19021420",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19023950",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19025250",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19025330",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19028880",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19038580",
+          "option": 0
+        },
+        {
+          "owner": "sanae.13004310",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19040820",
+          "option": 1
+        },
+        {
+          "owner": "after-story.19043950",
+          "option": 1
+        },
+        {
+          "owner": "after-story.19047630",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19047900",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19048110",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19050490",
+          "option": 0
+        }
+      ]
+    },
+    {
+      "profile_index": 1,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_flags": {
+        "@同棲編・親父に会わなかった": 0,
+        "@同棲編・親父に会ったけど途中で帰った": 0
+      },
+      "light": 8,
+      "entry_message": "after-story.19057530",
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19015810",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19019730",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19021420",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19023950",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19025250",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19025330",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19028880",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19038580",
+          "option": 0
+        },
+        {
+          "owner": "sanae.13004310",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19040820",
+          "option": 1
+        },
+        {
+          "owner": "after-story.19043950",
+          "option": 1
+        },
+        {
+          "owner": "after-story.19047630",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19047900",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19048110",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19050490",
+          "option": 0
+        }
+      ]
+    },
+    {
+      "profile_index": 2,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_flags": {
+        "@同棲編・親父に会わなかった": 0,
+        "@同棲編・親父に会ったけど途中で帰った": 0
+      },
+      "light": 8,
+      "entry_message": "after-story.19057530",
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19015810",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19019730",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19021420",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19023950",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19025250",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19025330",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19028880",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19038580",
+          "option": 0
+        },
+        {
+          "owner": "sanae.13004310",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19040820",
+          "option": 1
+        },
+        {
+          "owner": "after-story.19043950",
+          "option": 1
+        },
+        {
+          "owner": "after-story.19047630",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19047900",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19048110",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19050490",
+          "option": 0
+        }
+      ]
+    },
+    {
+      "profile_index": 3,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_flags": {
+        "@同棲編・親父に会わなかった": 0,
+        "@同棲編・親父に会ったけど途中で帰った": 0
+      },
+      "light": 8,
+      "entry_message": "after-story.19057530",
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19015810",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19019730",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19021420",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19023950",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19025250",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19025330",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19028880",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19038580",
+          "option": 0
+        },
+        {
+          "owner": "sanae.13004310",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19040820",
+          "option": 1
+        },
+        {
+          "owner": "after-story.19043950",
+          "option": 1
+        },
+        {
+          "owner": "after-story.19047630",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19047900",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19048110",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19050490",
+          "option": 0
+        }
+      ]
+    },
+    {
+      "profile_index": 4,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_flags": {
+        "@同棲編・親父に会わなかった": 0,
+        "@同棲編・親父に会ったけど途中で帰った": 0
+      },
+      "light": 8,
+      "entry_message": "after-story.19057530",
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19015810",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19019730",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19021420",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19023950",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19025250",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19025330",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19028880",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19038580",
+          "option": 0
+        },
+        {
+          "owner": "sanae.13004310",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19040820",
+          "option": 1
+        },
+        {
+          "owner": "after-story.19043950",
+          "option": 1
+        },
+        {
+          "owner": "after-story.19047630",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19047900",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19048110",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19050490",
+          "option": 0
+        }
+      ]
+    },
+    {
+      "profile_index": 5,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_flags": {
+        "@同棲編・親父に会わなかった": 0,
+        "@同棲編・親父に会ったけど途中で帰った": 0
+      },
+      "light": 8,
+      "entry_message": "after-story.19057530",
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19015810",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19019730",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19021420",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19023950",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19025250",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19025330",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19028880",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19038580",
+          "option": 0
+        },
+        {
+          "owner": "sanae.13004310",
+          "option": 0
+        },
+        {
+          "owner": "yoshino.14005820",
+          "option": 0
+        },
+        {
+          "owner": "yoshino.14006120",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19040820",
+          "option": 1
+        },
+        {
+          "owner": "after-story.19043950",
+          "option": 1
+        },
+        {
+          "owner": "after-story.19047630",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19047900",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19048110",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19050490",
+          "option": 0
+        }
+      ]
+    },
+    {
+      "profile_index": 6,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_flags": {
+        "@同棲編・親父に会わなかった": 0,
+        "@同棲編・親父に会ったけど途中で帰った": 0
+      },
+      "light": 8,
+      "entry_message": "after-story.19057530",
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19015810",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19019730",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19021420",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19023950",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19025250",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19025330",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19028880",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19038580",
+          "option": 0
+        },
+        {
+          "owner": "sanae.13004310",
+          "option": 0
+        },
+        {
+          "owner": "yoshino.14005820",
+          "option": 0
+        },
+        {
+          "owner": "yoshino.14006120",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19040820",
+          "option": 1
+        },
+        {
+          "owner": "after-story.19043950",
+          "option": 1
+        },
+        {
+          "owner": "after-story.19047630",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19047900",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19048110",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19050490",
+          "option": 0
+        }
+      ]
+    },
+    {
+      "profile_index": 7,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_flags": {
+        "@同棲編・親父に会わなかった": 0,
+        "@同棲編・親父に会ったけど途中で帰った": 0
+      },
+      "light": 7,
+      "entry_message": "after-story.19057530",
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19015810",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19019730",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19021420",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19023950",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19025250",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19025330",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19028880",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19038580",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19040820",
+          "option": 1
+        },
+        {
+          "owner": "after-story.19043950",
+          "option": 1
+        },
+        {
+          "owner": "after-story.19047630",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19047900",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19048110",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19050490",
+          "option": 0
+        }
+      ]
+    },
+    {
+      "profile_index": 8,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_flags": {
+        "@同棲編・親父に会わなかった": 0,
+        "@同棲編・親父に会ったけど途中で帰った": 0
+      },
+      "light": 7,
+      "entry_message": "after-story.19057530",
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19015810",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19019730",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19021420",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19023950",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19025250",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19025330",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19028880",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19038580",
+          "option": 0
+        },
+        {
+          "owner": "yoshino.14005820",
+          "option": 0
+        },
+        {
+          "owner": "yoshino.14006120",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19040820",
+          "option": 1
+        },
+        {
+          "owner": "after-story.19043950",
+          "option": 1
+        },
+        {
+          "owner": "after-story.19047630",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19047900",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19048110",
+          "option": 0
+        },
+        {
+          "owner": "after-story.19050490",
+          "option": 0
+        }
+      ]
+    }
+  ]
+}
