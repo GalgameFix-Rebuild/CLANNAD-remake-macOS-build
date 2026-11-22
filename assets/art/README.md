@@ -189,3 +189,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 5月18日：11项美术全部直接读取已有正式源文件，周二历图复用 `SCLBP07`；芳野便服沿用原夕阳色调3，渚保留原作近景差分，无新增PNG和审阅页图片副本。见 [after26-reuse.json](after26-reuse.json) 与 [after26-verification.json](after26-verification.json)。
 
 - After Story 5月19日：街道 `BG049`、芳野戴帽立绘 `CGYS10H` 和周三历图 `SCLBP02` 共3项，全部直接读取已有正式源文件；没有新增PNG和审阅页图片副本。见 [after27-reuse.json](after27-reuse.json) 与 [after27-verification.json](after27-verification.json)。
+
+- After Story 5月20日：11项美术全部直接读取已有正式源文件，周四历图复用 `SCLBP03`，章末蓝天复用 `BG080`；没有新增PNG和审阅页图片副本。见 [after28-reuse.json](after28-reuse.json) 与 [after28-verification.json](after28-verification.json)。

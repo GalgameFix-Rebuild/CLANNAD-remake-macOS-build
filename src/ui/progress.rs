@@ -768,4 +768,20 @@ mod tests {
         assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
 
+    #[test]
+    fn after28_thursday_work_engine_hidden_date_sky_and_history_saves_restore() {
+        let path=std::env::temp_dir().join(format!("clannad-after28-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();
+        ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));ui.perform(Action::Calendar("B0520".into()));ui.director.tick(1370);
+        let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);
+        ui.settings.text_mode=crate::fonts::TextMode::Chinese;
+        for (id,name,original) in [("after-story.19033550","老板","親方"),("after-story.19033570","施工员","作業員"),("after-story.19033600","乔尼","ジョニー")] {
+            ui.perform(Action::Jump(id.into()));ui.save(1);ui.load(1);assert_eq!(ui.engine.node().speaker,name);assert_eq!(ui.engine.node().speaker_japanese(),original);ui.director.tick(500);let frame=ui.frame();assert!(frame.text.iter().any(|t|t.id=="speaker"&&t.value==name),"Missing {name}: {:?}",frame.text.iter().map(|t|(&t.id,&t.value)).collect::<Vec<_>>());
+        }
+        for (id,bg) in [("after-story.19033880","KURO"),("after-story.19033990","BG049"),("after-story.19034440","BG080")] {
+            ui.perform(Action::Jump(id.into()));ui.director.tick(743);let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert_eq!(ui.director.state.resource,bg);
+        }
+        assert!(!ui.director.state.date_visible());ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("5月20日")&&t.value.contains("星期四")));
+        assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
+
 }

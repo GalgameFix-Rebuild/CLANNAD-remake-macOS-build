@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "71ab4e8dcb2c7348374debd4a7d5155a1e6312e8d7187223863b58e7d55440b8",
-    "score": "420ec3662ae8b89ede87278bcb11cadf93a66430ecbe1092a848df332b44e7be",
-    "scenes": "bc8db2c35e853252fb4a93527193db7f859b19a1ce1402f2661755aed15d4404"
+    "story": "bfbd3195a917a77a64e2e4f6d2bd3866d04af1b89844223c3b008776c113323f",
+    "score": "b06f7e302556eb3f04e1ebbc8f3a69cf2e22317b789440ad2914a7dad3b5e587",
+    "scenes": "9caaad79d1707b0f787dcc42058c406d025e47c49f1b6b7f4a4a5429a5c805a8"
   },
   "nodes": [
     {
@@ -43083,6 +43083,270 @@
       ]
     },
     {
+      "id": "scene.after28.after-story.19033530",
+      "kind": "scene",
+      "title": "向事务所的同事问早",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19033530",
+      "entry_message": "after-story.19033530",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after28.after-story.19033570",
+      "kind": "scene",
+      "title": "同事递来的毛巾",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19033570",
+      "entry_message": "after-story.19033570",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after28.after-story.19033600",
+      "kind": "scene",
+      "title": "乔尼的风趣回应",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19033600",
+      "entry_message": "after-story.19033600",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after28.after-story.19033660",
+      "kind": "scene",
+      "title": "在更衣处遇到芳野",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19033660",
+      "entry_message": "after-story.19033660",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after28.after-story.19033680",
+      "kind": "scene",
+      "title": "芳野交来新的腰带",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19033680",
+      "entry_message": "after-story.19033680",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after28.after-story.19033720",
+      "kind": "scene",
+      "title": "附有工具袋的腰带",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19033720",
+      "entry_message": "after-story.19033720",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after28.after-story.19033760",
+      "kind": "scene",
+      "title": "学着系上工作腰带",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19033760",
+      "entry_message": "after-story.19033760",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after28.after-story.19033810",
+      "kind": "scene",
+      "title": "新的工具箱",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19033810",
+      "entry_message": "after-story.19033810",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after28.after-story.19033850",
+      "kind": "scene",
+      "title": "向芳野道谢",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19033850",
+      "entry_message": "after-story.19033850",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after28.after-story.19033880",
+      "kind": "scene",
+      "title": "今天要做八件工作",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19033880",
+      "entry_message": "after-story.19033880",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after28.after-story.19033940",
+      "kind": "scene",
+      "title": "出发前确认地图与凭证",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19033940",
+      "entry_message": "after-story.19033940",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after28.after-story.19033990",
+      "kind": "scene",
+      "title": "芳野让朋也独自作业",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19033990",
+      "entry_message": "after-story.19033990",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after28.after-story.19034050",
+      "kind": "scene",
+      "title": "第一次自己一个人操作",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19034050",
+      "entry_message": "after-story.19034050",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after28.after-story.19034120",
+      "kind": "scene",
+      "title": "先把围挡设置好",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19034120",
+      "entry_message": "after-story.19034120",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after28.after-story.19034200",
+      "kind": "scene",
+      "title": "独立完成工作",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19034200",
+      "entry_message": "after-story.19034200",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after28.after-story.19034240",
+      "kind": "scene",
+      "title": "芳野检查后的评价",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19034240",
+      "entry_message": "after-story.19034240",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after28.after-story.19034280",
+      "kind": "scene",
+      "title": "没有说出口的称赞",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19034280",
+      "entry_message": "after-story.19034280",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after28.after-story.19034310",
+      "kind": "scene",
+      "title": "车内追问刚才的话",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19034310",
+      "entry_message": "after-story.19034310",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after28.after-story.19034370",
+      "kind": "scene",
+      "title": "每天做下去就会进步",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19034370",
+      "entry_message": "after-story.19034370",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after28.after-story.19034400",
+      "kind": "scene",
+      "title": "逐渐找到自己的归宿",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19034400",
+      "entry_message": "after-story.19034400",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after28.after-story.19034440",
+      "kind": "scene",
+      "title": "透过窗望着天空",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19034440",
+      "entry_message": "after-story.19034440",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after28.after-story.19034490",
+      "kind": "scene",
+      "title": "选择并融入的地方",
+      "date": "after-28",
+      "section_id": "scene.after28.after-story.19034490",
+      "entry_message": "after-story.19034490",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -53584,6 +53848,94 @@
     {
       "source": "scene.after27.after-story.19033460",
       "target": "scene.after27.after-story.19033510"
+    },
+    {
+      "source": "scene.after27.after-story.19033510",
+      "target": "scene.after28.after-story.19033530"
+    },
+    {
+      "source": "scene.after28.after-story.19033530",
+      "target": "scene.after28.after-story.19033570"
+    },
+    {
+      "source": "scene.after28.after-story.19033570",
+      "target": "scene.after28.after-story.19033600"
+    },
+    {
+      "source": "scene.after28.after-story.19033600",
+      "target": "scene.after28.after-story.19033660"
+    },
+    {
+      "source": "scene.after28.after-story.19033660",
+      "target": "scene.after28.after-story.19033680"
+    },
+    {
+      "source": "scene.after28.after-story.19033680",
+      "target": "scene.after28.after-story.19033720"
+    },
+    {
+      "source": "scene.after28.after-story.19033720",
+      "target": "scene.after28.after-story.19033760"
+    },
+    {
+      "source": "scene.after28.after-story.19033760",
+      "target": "scene.after28.after-story.19033810"
+    },
+    {
+      "source": "scene.after28.after-story.19033810",
+      "target": "scene.after28.after-story.19033850"
+    },
+    {
+      "source": "scene.after28.after-story.19033850",
+      "target": "scene.after28.after-story.19033880"
+    },
+    {
+      "source": "scene.after28.after-story.19033880",
+      "target": "scene.after28.after-story.19033940"
+    },
+    {
+      "source": "scene.after28.after-story.19033940",
+      "target": "scene.after28.after-story.19033990"
+    },
+    {
+      "source": "scene.after28.after-story.19033990",
+      "target": "scene.after28.after-story.19034050"
+    },
+    {
+      "source": "scene.after28.after-story.19034050",
+      "target": "scene.after28.after-story.19034120"
+    },
+    {
+      "source": "scene.after28.after-story.19034120",
+      "target": "scene.after28.after-story.19034200"
+    },
+    {
+      "source": "scene.after28.after-story.19034200",
+      "target": "scene.after28.after-story.19034240"
+    },
+    {
+      "source": "scene.after28.after-story.19034240",
+      "target": "scene.after28.after-story.19034280"
+    },
+    {
+      "source": "scene.after28.after-story.19034280",
+      "target": "scene.after28.after-story.19034310"
+    },
+    {
+      "source": "scene.after28.after-story.19034310",
+      "target": "scene.after28.after-story.19034370"
+    },
+    {
+      "source": "scene.after28.after-story.19034370",
+      "target": "scene.after28.after-story.19034400"
+    },
+    {
+      "source": "scene.after28.after-story.19034400",
+      "target": "scene.after28.after-story.19034440"
+    },
+    {
+      "source": "scene.after28.after-story.19034440",
+      "target": "scene.after28.after-story.19034490"
     },
     {
       "source": "scene.apr14.class",
