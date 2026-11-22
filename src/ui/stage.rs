@@ -22,7 +22,9 @@ pub(super) fn draw(
 ) {
     let album = clannad_remake::captions::album_cover(resource);
     if let Some(cover) = album {
-        let (left, right) = if cover.blue_backdrop {
+        let (left, right) = if cover.pale_backdrop {
+            ([0.97, 0.99, 1.0, alpha], [0.88, 0.96, 0.99, alpha])
+        } else if cover.blue_backdrop {
             ([0.20, 0.33, 0.44, alpha], [0.53, 0.72, 0.78, alpha])
         } else {
             ([0.89, 0.89, 0.95, alpha], [0.99, 0.90, 0.93, alpha])

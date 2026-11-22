@@ -30,6 +30,8 @@ pub struct AlbumCover {
     pub red_prefix_japanese: String,
     #[serde(default)]
     pub blue_backdrop: bool,
+    #[serde(default)]
+    pub pale_backdrop: bool,
 }
 
 pub fn album_cover(resource: &str) -> Option<&'static AlbumCover> {
@@ -45,6 +47,19 @@ pub fn album_cover(resource: &str) -> Option<&'static AlbumCover> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn after36_delivered_album_reuses_case_with_original_english_title() {
+        let art = crate::assets::art("FGCD07").unwrap();
+        let shared = crate::assets::art("FGCD01_ZH").unwrap();
+        assert_eq!((art.path, art.texture), (shared.path, shared.texture));
+        assert!(std::ptr::eq(art.bytes.as_ptr(), shared.bytes.as_ptr()));
+        let caption = super::album_cover("fgcd07").unwrap();
+        assert_eq!(caption.chinese, "Love & Spanner");
+        assert_eq!(caption.japanese, caption.chinese);
+        assert!(caption.pale_backdrop);
+        assert!(!caption.blue_backdrop);
+        assert!(caption.red_prefix_chinese.is_empty());
+    }
     #[test]
     fn after34_album_aliases_keep_six_titles_in_one_image_and_texture() {
         let first = crate::assets::art("FGCD01_ZH").unwrap();

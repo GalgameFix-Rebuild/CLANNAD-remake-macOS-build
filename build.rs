@@ -187,6 +187,7 @@ fn main() {
         "assets/art/after33",
         "assets/art/after34",
         "assets/art/after35",
+        "assets/art/after36",
         "assets/cinematics/credits",
         "assets/cinematics/kotomi-letter",
         "assets/art/scene-lighting",
@@ -239,7 +240,7 @@ fn main() {
     source.push_str(
         r#"];
 pub fn art(resource:&str)->Option<&'static Art>{
-    let resource=if ["FGCD02_ZH","FGCD03_ZH","FGCD04_ZH","FGCD05_ZH","FGCD06_ZH"]
+    let resource=if ["FGCD02_ZH","FGCD03_ZH","FGCD04_ZH","FGCD05_ZH","FGCD06_ZH","FGCD07"]
         .iter().any(|alias|alias.eq_ignore_ascii_case(resource)){"FGCD01_ZH"}else{resource};
     CHAPTER_ART.iter().find(|a|a.resource.eq_ignore_ascii_case(resource))
 }

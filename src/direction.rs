@@ -2353,6 +2353,8 @@ impl Director {
                                     | "MUSHI"
                                     | "HOWACHA"
                                     | "ENGINE"
+                                    | "HIGURASHI"
+                                    | "ABURA"
                                     | "RAIN_IN"
                                     | "RAIN_OUT"
                                     | "KUMA"
@@ -2361,7 +2363,7 @@ impl Director {
                         && (track.looping
                             == matches!(
                                 track.resource.as_deref(),
-                                Some("AME" | "RING" | "MUSHI" | "RAIN_IN" | "RAIN_OUT")
+                                Some("AME" | "RING" | "MUSHI" | "RAIN_IN" | "RAIN_OUT" | "HIGURASHI" | "ABURA")
                             ))
                         && track.started_ms <= saved.now_ms
                         && track.fade_started_ms <= saved.now_ms
@@ -3356,3 +3358,6 @@ mod tests_after34;
 
 #[cfg(test)]
 mod tests_after35;
+
+#[cfg(test)]
+mod tests_after36;

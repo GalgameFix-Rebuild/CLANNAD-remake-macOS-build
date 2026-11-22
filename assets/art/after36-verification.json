@@ -1,0 +1,371 @@
+{
+  "status": "completed",
+  "chapter_key": "after-36",
+  "title": "After Story · 盛夏的新机会",
+  "score_fingerprint": "267700321d2c7c1b",
+  "user_art_acceptance": "pending",
+  "review_scope": "New mid-July fan, job opportunity, celebration, study choices and conditional delivered-CD visit, plus affected prior save/history/navigation interfaces only. Prior chapter/media records reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "cf22263fa854198572dd860a97979072019deb01",
+    "previous_fingerprint": "b67df793c1d2e72e",
+    "previous_events": 179801,
+    "previous_messages": 90350,
+    "previous_score": "assets/direction/opening-after35-complete-v5.json",
+    "previous_story": "assets/story/opening-after35-complete-v5.json",
+    "chapter_key": "after-36",
+    "title": "After Story · 盛夏的新机会",
+    "source_ranges": {
+      "seen6800.ss": [
+        12071,
+        12958
+      ],
+      "seen7100.ss": [
+        4483,
+        4945
+      ]
+    },
+    "previous_art_count": 1295,
+    "previous_art_canonical_sha256": "0a7983bec1c0adadf5ccd22a2886e377c4e4dbc270a6a156f831b235e974e380",
+    "previous_scene_anchors": 2864,
+    "previous_scene_anchors_canonical_sha256": "791b927175f8040e9e861ced1e1db813768a493f7d27711f4cbe85448fa364c4",
+    "scope_notes": [
+      "Original mid-July heading without invented date; fan, new job recommendation, shopping, celebration and all three nested study-time choices.",
+      "Yoshino entry03 follows its actual earlier CD-production flag and RETURN. Paired simultaneous greeting, original source conditions and light gain remain intact.",
+      "Nine genuine inherited school profiles; preceding father outcomes, early comfort and Sanae light variants exercised as affected prefix witnesses, not a historical chapter sweep.",
+      "Seventeen raw new PNGs, one delivered-CD alias to the existing photograph/case with original English title and pale backdrop. No copied review images.",
+      "Previous three live/finished save boundaries continue; previous completed chapters/media retain existing verification evidence."
+    ]
+  },
+  "totals": {
+    "messages": 90838,
+    "events": 180746,
+    "original_voices": 38863,
+    "logical_art_resources": 1313,
+    "canonical_art_pngs": 1307,
+    "checkpoints": 4856,
+    "timeline_anchors": 2913,
+    "timeline_kinds": {
+      "scene": 4160,
+      "choice": 301
+    },
+    "timeline_links": 5401
+  },
+  "incremental": {
+    "messages": 488,
+    "original_speech_parts": 489,
+    "events": 945,
+    "new_voice_files": 212,
+    "new_music": 2,
+    "new_effects": 2,
+    "new_pngs": 17,
+    "new_portraits": 14,
+    "new_backgrounds": 3,
+    "new_logical_resources": 18,
+    "shared_cover_aliases": 1,
+    "reused_art": 21,
+    "new_timeline_anchors": 49,
+    "new_choices": 3
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 4,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after36/python-tests.log",
+      "artifacts/after36/rust-tests.log",
+      "artifacts/after36/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after36/new-audio-verification.json",
+    "comparison": "artifacts/after36/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 67,
+      "record": "artifacts/after36/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 39,
+      "record": "artifacts/after36/native-saves/checkpoints.json"
+    },
+    "native-japanese": {
+      "count": 1,
+      "record": "artifacts/after36/native-japanese/checkpoints.json"
+    },
+    "native-bilingual_chinese": {
+      "count": 1,
+      "record": "artifacts/after36/native-bilingual_chinese/checkpoints.json"
+    }
+  },
+  "native_total": 108,
+  "manual_native_review": {
+    "status": "passed",
+    "raw_new_pngs_viewed": 17,
+    "canonical_assets": [
+      {
+        "output": "assets/art/after36/CGNG10C.png",
+        "sha256": "ecc46d604343f9917fe588cda41f1ae48cf1ea5a3cd8fe7299cc92e35c5b313e"
+      },
+      {
+        "output": "assets/art/after36/CGYS14A.png",
+        "sha256": "97c53cfbea25357621084bba1bfe180f063ab66a5b95ae5d2502ee1bf6e67f0a"
+      },
+      {
+        "output": "assets/art/after36/BG141.png",
+        "sha256": "0572d6548808198aa969936b890351e1c8b465e22a6618927df77bd7c59457b0"
+      },
+      {
+        "output": "assets/art/after36/BG144.png",
+        "sha256": "fb1d1cd617bc8dbb0d9f20bbcd0cf3362a22d9b039a0fa23189ea049d6fa3052"
+      },
+      {
+        "output": "assets/art/after36/CGNG13C.png",
+        "sha256": "f79d671e43526ddaa5699840c6f5c81a1c00a3e3eda8ffc0bf8ecdfcf6b124e2"
+      },
+      {
+        "output": "assets/art/after36/CGNG14C.png",
+        "sha256": "60d459bb0e04f500b50c699e3e4a883e8876c71213b200cdb53dc5ee86ffea69"
+      },
+      {
+        "output": "assets/art/after36/CGNG17C.png",
+        "sha256": "24c1ac06a56accdd825e51d2f107b36dd19d4906986cfe289ce9164c2fd15c5d"
+      },
+      {
+        "output": "assets/art/after36/CGNG23C.png",
+        "sha256": "997d9fde03038ecadc781cdf13e47f677781ebfbaadcea10a7f3f233c298a2ec"
+      },
+      {
+        "output": "assets/art/after36/CGNG25C.png",
+        "sha256": "a2e95916833f60a663f9a1536b36d46131b62e4c4525ff63e0d8e57c9a3cecd8"
+      },
+      {
+        "output": "assets/art/after36/BG144N1.png",
+        "sha256": "d93a207d6af82c5ab00b2babe652966ceeb84454360a9a157771473bddc33863"
+      },
+      {
+        "output": "assets/art/after36/CGNG10DZ.png",
+        "sha256": "9e509c0e22233c00a4259bf2137a9b5d61c6def83fd6720cc77617e0dbee5239"
+      },
+      {
+        "output": "assets/art/after36/CGNG13DZ.png",
+        "sha256": "28e31145a0892580e67dc8a78a3b1cafea626829b52374a4ba1f32fb0e961605"
+      },
+      {
+        "output": "assets/art/after36/CGNG17DZ.png",
+        "sha256": "d2bb2910a1e9a3673e37254b008e9dd598a254bc1837f53ed233fafae7829fbf"
+      },
+      {
+        "output": "assets/art/after36/CGNG25DZ.png",
+        "sha256": "508216468af161a94bca21e5b4f9bdcbdb3cad30ae6317360896eede2efb4726"
+      },
+      {
+        "output": "assets/art/after36/CGNG12D.png",
+        "sha256": "8e06e3261a96f52c973ff9d1ae8ae093af80a4ded944b5e07eaf44e1fa02af63"
+      },
+      {
+        "output": "assets/art/after36/CGNG15D.png",
+        "sha256": "2938c4c3344f8745388ceb43379941c0807c587cf32a645bfef1b63ea06708df"
+      },
+      {
+        "output": "assets/art/after36/CGNG30D.png",
+        "sha256": "a2d4cc70e4382ad9d5d2ff277944f55b6463b0050218bc9f8a2084bcb6edecc6"
+      }
+    ],
+    "native_contact_sheets_viewed": [
+      "artifacts/after36/native-review/native-navigation-0.jpg",
+      "artifacts/after36/native-review/native-navigation-1.jpg",
+      "artifacts/after36/native-review/native-navigation-2.jpg",
+      "artifacts/after36/native-review/native-navigation-3.jpg",
+      "artifacts/after36/native-review/native-navigation-4.jpg",
+      "artifacts/after36/native-review/native-saves-0.jpg",
+      "artifacts/after36/native-review/native-saves-1.jpg",
+      "artifacts/after36/native-review/native-saves-2.jpg"
+    ],
+    "full_native_frames_viewed": [
+      "artifacts/after36/native-saves/saved-scenes/after-story.19045550-art.png",
+      "artifacts/after36/native-saves/saved-scenes/after-story.19047750-art.png",
+      "artifacts/after36/native-navigation/group-6/after-story.19046540-art.png",
+      "artifacts/after36/native-navigation/group-6/yoshino.14016870-art.png",
+      "artifacts/after36/native-saves/saved-scenes/after-story.19047860-art.png",
+      "artifacts/after36/native-saves/saved-scenes/yoshino.14017790-art.png",
+      "artifacts/after36/native-saves/saved-scenes/after36-yoshino-light-gain-art.png",
+      "artifacts/after36/native-saves/saved-scenes/yoshino.14017500-art.png",
+      "artifacts/after36/native-japanese/saved-scenes/yoshino.14017790.png",
+      "artifacts/after36/native-bilingual_chinese/saved-scenes/yoshino.14017790.png"
+    ],
+    "checks": [
+      {
+        "resources": [
+          "BG144",
+          "BG144N1"
+        ],
+        "result": "Same adopted furnished room/camera and complete compact mint-green fan at left. Daytime tied curtain/window light and nighttime closed curtain/soft interior light remain distinct. Table, chest, CRT/dango, telephone and bolster retained."
+      },
+      {
+        "resources": [
+          "CGNG10C",
+          "CGNG13C",
+          "CGNG14C",
+          "CGNG17C",
+          "CGNG23C",
+          "CGNG25C"
+        ],
+        "actual_people": [
+          "古河渚"
+        ],
+        "result": "White summer sailor blouse, navy striped collar and wine-red bow; no pink cloth or necklace. Original open/closed eyes, worried/speaking/cheerful/closed smiles retained. Native sunset bright3 and dark4 combinations remain coherent, with same upper-body framing and clean edges."
+      },
+      {
+        "resources": [
+          "CGNG10DZ",
+          "CGNG13DZ",
+          "CGNG17DZ",
+          "CGNG25DZ",
+          "CGNG12D",
+          "CGNG15D",
+          "CGNG30D"
+        ],
+        "actual_people": [
+          "古河渚"
+        ],
+        "result": "Pink floral blouse, tied neckline and silver necklace unchanged. Clasped hands, lowered arms and quarter-turn studying pose retain ownership, expression distinctions and upper-body scale in actual day/night fan rooms."
+      },
+      {
+        "resource": "CGYS14A",
+        "actual_people": [
+          "芳野祐介"
+        ],
+        "result": "Adult masculine identity, closed smiling eyes and tiny closed mouth; original crossed arms, denim jacket and pale T-shirt. Layered blue-black hair retains visible silver-blue lustre, soft neutral light, original framing and clean alpha in the daytime fan room."
+      },
+      {
+        "resource": "BG141",
+        "result": "Same adopted apartment stairs, railings, doors/windows, pole, fence, guardrails and street geometry; original warm midsummer upper-left light and clear blue sky. Existing neutral Nagisa sprite remains coherent."
+      },
+      {
+        "resource": "FGCD07",
+        "actual_people": [
+          "芳野祐介"
+        ],
+        "result": "Existing raw singing-performance/jewel-case PNG reused directly with fixed English Love & Spanner title, blue artist name and pale white-blue backdrop. Chinese, Japanese and bilingual native frames readable; photograph, case, guitar and microphone unchanged."
+      },
+      {
+        "resource": "SHGET01",
+        "result": "Original first Yoshino-clear light gain shown from a genuine tested CD path; authored waiting snapshot restores without granting persistent review progress."
+      },
+      {
+        "resources": [
+          "HIGURASHI",
+          "ABURA"
+        ],
+        "result": "Both newly introduced looping cicada ambiences remain present through new-node snapshot restores; native diagnostics, dated-header suppression and ambient/source bindings pass."
+      }
+    ],
+    "review_scope": "New content/art and affected day/night/sunset combinations, source calls/flags and prior-save/navigation interfaces only; completed historical media evidence reused.",
+    "raw_png_bytes_unchanged": true,
+    "review_png_copies": 0,
+    "user_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19041570",
+      "after-story.19044370",
+      "after-story.19045490"
+    ],
+    "first_message": "after-story.19045500",
+    "terminal_messages": [
+      "after-story.19047720",
+      "after-story.19048670",
+      "after-story.19049250",
+      "yoshino.14017810"
+    ],
+    "next_original_message": "after-story.19049280",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 9,
+    "predicate_only_fixtures": 0,
+    "affected_prefix_witnesses": 108,
+    "new_choice_paths": 432,
+    "new_study_outcomes": 4,
+    "study_branch_message_counts": [
+      218,
+      300,
+      290,
+      273
+    ],
+    "conditional_cd_message_counts": [
+      115,
+      125
+    ],
+    "light_transitions": [
+      [
+        7,
+        7
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ]
+    ],
+    "all_new_node_snapshots_restored": 488,
+    "cd_call": {
+      "scene": "seen7100",
+      "entry": 3,
+      "condition": "@芳野ＣＤを作り始めた==1",
+      "return_preserved": true
+    },
+    "original_light_gain_condition": "@芳野シナリオをクリアした==0",
+    "normal_progress_not_granted_by_inspection": true,
+    "original_sunset_tones": [
+      3,
+      3,
+      4,
+      0
+    ],
+    "restorable_looping_ambiences": [
+      "HIGURASHI",
+      "ABURA"
+    ],
+    "prior_routes_and_menus_unchanged": true
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after36/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "46e6b55bcdf23253b4d54769b7be14b3fc53f4861ef22d8cb52e573dbc7cf91b",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "cf22263fa854198572dd860a97979072019deb01",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after36/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after36.rs",
+        "src/captions.rs",
+        "src/ui/stage.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after36-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 17,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "delivered_cd_image": "assets/art/after34/FGCD01_ZH.png",
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

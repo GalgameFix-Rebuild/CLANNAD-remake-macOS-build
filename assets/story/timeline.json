@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "146abfa57e527da328de544b3887c3157cada558946c099b87e174f2625773f2",
-    "score": "65e0852ce30c2a0adcaccc2b7e5eb8eef837d817cca4f494cc2514a9f9207bb6",
-    "scenes": "a63f56959c266a910e560417a47b0c02210450207a075a68ed3d23bfcc904662"
+    "story": "cdaefeccc979922c4afa39711012baddcfd8e67ae9818b028df5051e7ea41885",
+    "score": "525f7f84316e8e24138506a8b6008f6d7fb96e6cf7425832d4bad7ae78629cb9",
+    "scenes": "47778088566a88f5cadb62df6ed9f7a0b19f0d7231118a6aea7b76d0a3b8cc2f"
   },
   "nodes": [
     {
@@ -46491,6 +46491,702 @@
       ]
     },
     {
+      "id": "scene.after36.after-story.19045500",
+      "kind": "scene",
+      "title": "７月已经过去了一半，天气逐渐闷热。",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19045500",
+      "entry_message": "after-story.19045500",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19045550",
+      "kind": "scene",
+      "title": "我把它带回去，放在了房间的角落。",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19045550",
+      "entry_message": "after-story.19045550",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19045650",
+      "kind": "scene",
+      "title": "「没关系的。我在爸爸妈妈那的时候，也不怎么开空调的。」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19045650",
+      "entry_message": "after-story.19045650",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19045740",
+      "kind": "scene",
+      "title": "「大档不用的，不过电风扇还是会开的。」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19045740",
+      "entry_message": "after-story.19045740",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19045800",
+      "kind": "scene",
+      "title": "「冈崎君，芳野君。」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19045800",
+      "entry_message": "after-story.19045800",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19045980",
+      "kind": "scene",
+      "title": "「哇，好高啊。」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19045980",
+      "entry_message": "after-story.19045980",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19046220",
+      "kind": "scene",
+      "title": "「你能做的事情会变的更多。」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19046220",
+      "entry_message": "after-story.19046220",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19046460",
+      "kind": "scene",
+      "title": "（不过这里这么多树，也没办法…）",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19046460",
+      "entry_message": "after-story.19046460",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19046510",
+      "kind": "scene",
+      "title": "「渚。」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19046510",
+      "entry_message": "after-story.19046510",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19046520",
+      "kind": "scene",
+      "title": "「啊…朋也君，你怎么了。」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19046520",
+      "entry_message": "after-story.19046520",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19046540",
+      "kind": "scene",
+      "title": "「请等一下，这里，还是学校。」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19046540",
+      "entry_message": "after-story.19046540",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19046570",
+      "kind": "scene",
+      "title": "「我会一直，陪在朋也君的身边。」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19046570",
+      "entry_message": "after-story.19046570",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19046700",
+      "kind": "scene",
+      "title": "「那我马上告诉你，你听好了。」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19046700",
+      "entry_message": "after-story.19046700",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19046790",
+      "kind": "scene",
+      "title": "「嗯，我们一起回去。」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19046790",
+      "entry_message": "after-story.19046790",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19046940",
+      "kind": "scene",
+      "title": "「而且是正式工。」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19046940",
+      "entry_message": "after-story.19046940",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19046950",
+      "kind": "scene",
+      "title": "「啊…」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19046950",
+      "entry_message": "after-story.19046950",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19047180",
+      "kind": "scene",
+      "title": "「那还没有成年呢。」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19047180",
+      "entry_message": "after-story.19047180",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19047200",
+      "kind": "scene",
+      "title": "「不可以。」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19047200",
+      "entry_message": "after-story.19047200",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19047230",
+      "kind": "scene",
+      "title": "「干杯！」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19047230",
+      "entry_message": "after-story.19047230",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19047420",
+      "kind": "scene",
+      "title": "「多放一些更好吃呢。」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19047420",
+      "entry_message": "after-story.19047420",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19047630",
+      "kind": "scene",
+      "title": "她专心致志地写着作业。",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19047630",
+      "entry_message": "after-story.19047630",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.at.after-story.19047690",
+      "kind": "scene",
+      "title": "她专心致志地写着作业。 · 这喜悦又不会逃跑。",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19047630",
+      "entry_message": "after-story.19047690",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19047710",
+      "kind": "scene",
+      "title": "更何况，我喜欢看渚努力地样子。",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19047710",
+      "entry_message": "after-story.19047710",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19047720",
+      "kind": "scene",
+      "title": "所以，我看护着她似的…始终注视着她。",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19047720",
+      "entry_message": "after-story.19047720",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.at.after-story.19047740",
+      "kind": "scene",
+      "title": "所以，我看护着她似的…始终注视着她。 · 渚一心一意对着作业，而我坐到渚的身后，从…",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19047720",
+      "entry_message": "after-story.19047740",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19047750",
+      "kind": "scene",
+      "title": "「朋也君，你怎么了。」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19047750",
+      "entry_message": "after-story.19047750",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19047860",
+      "kind": "scene",
+      "title": "她目光重新落到摊在桌子上的课本上。",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19047860",
+      "entry_message": "after-story.19047860",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19047900",
+      "kind": "scene",
+      "title": "（…真可爱。）",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19047900",
+      "entry_message": "after-story.19047900",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.at.after-story.19047950",
+      "kind": "scene",
+      "title": "（…真可爱。） · 我不禁更用力的抱住了她。",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19047900",
+      "entry_message": "after-story.19047950",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19048000",
+      "kind": "scene",
+      "title": "「那个…稍微抱紧一些，也没有关系的。」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19048000",
+      "entry_message": "after-story.19048000",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19048110",
+      "kind": "scene",
+      "title": "（女孩子的汗，会不会也是香的呢…？）",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19048110",
+      "entry_message": "after-story.19048110",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.at.after-story.19048160",
+      "kind": "scene",
+      "title": "（女孩子的汗，会不会也是香的呢…？） · 我拉开她上衣的衣领，把鼻子凑到了她的胸前…",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19048110",
+      "entry_message": "after-story.19048160",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19048280",
+      "kind": "scene",
+      "title": "「我没想看什么啊。」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19048280",
+      "entry_message": "after-story.19048280",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19048520",
+      "kind": "scene",
+      "title": "「是啊。我只是在闻你的体香而已，放心吧。」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19048520",
+      "entry_message": "after-story.19048520",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19048530",
+      "kind": "scene",
+      "title": "「呃…」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19048530",
+      "entry_message": "after-story.19048530",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19048670",
+      "kind": "scene",
+      "title": "「不可以去开拓的。」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19048670",
+      "entry_message": "after-story.19048670",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.at.after-story.19048690",
+      "kind": "scene",
+      "title": "「不可以去开拓的。」 · 这样做，或许她会生气…。",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19048670",
+      "entry_message": "after-story.19048690",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19048770",
+      "kind": "scene",
+      "title": "（我和她在一起都这么久了…）",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19048770",
+      "entry_message": "after-story.19048770",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.at.after-story.19048840",
+      "kind": "scene",
+      "title": "（我和她在一起都这么久了…） · 会妨碍到她的，还是就这样吧。",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19048770",
+      "entry_message": "after-story.19048840",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.at.after-story.19048970",
+      "kind": "scene",
+      "title": "（我和她在一起都这么久了…） · 「那个…」",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19048770",
+      "entry_message": "after-story.19048970",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19049030",
+      "kind": "scene",
+      "title": "于是，为了让她能集中精神，我松开抱紧她的手。",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19049030",
+      "entry_message": "after-story.19049030",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.after-story.19049250",
+      "kind": "scene",
+      "title": "但我们依旧没有松手，一直拥抱着。",
+      "date": "after-36",
+      "section_id": "scene.after36.after-story.19049250",
+      "entry_message": "after-story.19049250",
+      "route_tags": [
+        "after-story",
+        "after-story"
+      ]
+    },
+    {
+      "id": "scene.after36.yoshino.14016460",
+      "kind": "scene",
+      "title": "周日下午。",
+      "date": "after-36",
+      "section_id": "scene.after36.yoshino.14016460",
+      "entry_message": "yoshino.14016460",
+      "route_tags": [
+        "after-story",
+        "yoshino"
+      ]
+    },
+    {
+      "id": "scene.after36.yoshino.14016470",
+      "kind": "scene",
+      "title": "我们正在等一位来客。",
+      "date": "after-36",
+      "section_id": "scene.after36.yoshino.14016470",
+      "entry_message": "yoshino.14016470",
+      "route_tags": [
+        "after-story",
+        "yoshino"
+      ]
+    },
+    {
+      "id": "scene.after36.yoshino.14016530",
+      "kind": "scene",
+      "title": "「来了。」　　「来了。」",
+      "date": "after-36",
+      "section_id": "scene.after36.yoshino.14016530",
+      "entry_message": "yoshino.14016530",
+      "route_tags": [
+        "after-story",
+        "yoshino"
+      ]
+    },
+    {
+      "id": "scene.after36.yoshino.14016660",
+      "kind": "scene",
+      "title": "「那个，容我再介绍一下…」",
+      "date": "after-36",
+      "section_id": "scene.after36.yoshino.14016660",
+      "entry_message": "yoshino.14016660",
+      "route_tags": [
+        "after-story",
+        "yoshino"
+      ]
+    },
+    {
+      "id": "scene.after36.yoshino.14016740",
+      "kind": "scene",
+      "title": "「咦？」",
+      "date": "after-36",
+      "section_id": "scene.after36.yoshino.14016740",
+      "entry_message": "yoshino.14016740",
+      "route_tags": [
+        "after-story",
+        "yoshino"
+      ]
+    },
+    {
+      "id": "scene.at.yoshino.14016850",
+      "kind": "scene",
+      "title": "「咦？」 · 「那个…能见到您我真的好高兴。」",
+      "date": "after-36",
+      "section_id": "scene.after36.yoshino.14016740",
+      "entry_message": "yoshino.14016850",
+      "route_tags": [
+        "after-story",
+        "yoshino"
+      ]
+    },
+    {
+      "id": "scene.after36.yoshino.14016870",
+      "kind": "scene",
+      "title": "「谢谢支持。」",
+      "date": "after-36",
+      "section_id": "scene.after36.yoshino.14016870",
+      "entry_message": "yoshino.14016870",
+      "route_tags": [
+        "after-story",
+        "yoshino"
+      ]
+    },
+    {
+      "id": "scene.after36.yoshino.14016990",
+      "kind": "scene",
+      "title": "「就请让我赠送给二位吧。」",
+      "date": "after-36",
+      "section_id": "scene.after36.yoshino.14016990",
+      "entry_message": "yoshino.14016990",
+      "route_tags": [
+        "after-story",
+        "yoshino"
+      ]
+    },
+    {
+      "id": "scene.at.yoshino.14017110",
+      "kind": "scene",
+      "title": "「就请让我赠送给二位吧。」 · 「我们这类人，要是一个人生活，是不会有好…",
+      "date": "after-36",
+      "section_id": "scene.after36.yoshino.14016990",
+      "entry_message": "yoshino.14017110",
+      "route_tags": [
+        "after-story",
+        "yoshino"
+      ]
+    },
+    {
+      "id": "scene.after36.yoshino.14017260",
+      "kind": "scene",
+      "title": "「好的…我答应您。」",
+      "date": "after-36",
+      "section_id": "scene.after36.yoshino.14017260",
+      "entry_message": "yoshino.14017260",
+      "route_tags": [
+        "after-story",
+        "yoshino"
+      ]
+    },
+    {
+      "id": "scene.after36.yoshino.14017330",
+      "kind": "scene",
+      "title": "「希望朋也君能为了我继续加油。」",
+      "date": "after-36",
+      "section_id": "scene.after36.yoshino.14017330",
+      "entry_message": "yoshino.14017330",
+      "route_tags": [
+        "after-story",
+        "yoshino"
+      ]
+    },
+    {
+      "id": "scene.after36.yoshino.14017480",
+      "kind": "scene",
+      "title": "「是吗…太可惜了。」",
+      "date": "after-36",
+      "section_id": "scene.after36.yoshino.14017480",
+      "entry_message": "yoshino.14017480",
+      "route_tags": [
+        "after-story",
+        "yoshino"
+      ]
+    },
+    {
+      "id": "scene.after36.yoshino.14017500",
+      "kind": "scene",
+      "title": "「谢谢您今天能来。」",
+      "date": "after-36",
+      "section_id": "scene.after36.yoshino.14017500",
+      "entry_message": "yoshino.14017500",
+      "route_tags": [
+        "after-story",
+        "yoshino"
+      ]
+    },
+    {
+      "id": "scene.after36.yoshino.14017740",
+      "kind": "scene",
+      "title": "「而且，朋也君是我最重要的人。」",
+      "date": "after-36",
+      "section_id": "scene.after36.yoshino.14017740",
+      "entry_message": "yoshino.14017740",
+      "route_tags": [
+        "after-story",
+        "yoshino"
+      ]
+    },
+    {
+      "id": "scene.after36.yoshino.14017790",
+      "kind": "scene",
+      "title": "─Love & Spanner",
+      "date": "after-36",
+      "section_id": "scene.after36.yoshino.14017790",
+      "entry_message": "yoshino.14017790",
+      "route_tags": [
+        "after-story",
+        "yoshino"
+      ]
+    },
+    {
+      "id": "scene.after36.yoshino.14017810",
+      "kind": "scene",
+      "title": "而且，也是一首…表现芳野哥这个人的歌。",
+      "date": "after-36",
+      "section_id": "scene.after36.yoshino.14017810",
+      "entry_message": "yoshino.14017810",
+      "route_tags": [
+        "after-story",
+        "yoshino"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -51928,6 +52624,57 @@
       ]
     },
     {
+      "id": "choice.seen6800.19047650.19047660",
+      "kind": "choice",
+      "title": "她专心致志地写着作业。",
+      "date": "after-36",
+      "entry_message": "after-story.19047630",
+      "options": [
+        {
+          "id": "option.seen6800.19047650",
+          "text": "从后面抱住她"
+        },
+        {
+          "id": "option.seen6800.19047660",
+          "text": "老老实实去看电视"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen6800.19047920.19047930",
+      "kind": "choice",
+      "title": "（…真可爱。）",
+      "date": "after-36",
+      "entry_message": "after-story.19047900",
+      "options": [
+        {
+          "id": "option.seen6800.19047920",
+          "text": "更用力的抱紧她"
+        },
+        {
+          "id": "option.seen6800.19047930",
+          "text": "会妨碍到她的，还是这样吧"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen6800.19048130.19048140",
+      "kind": "choice",
+      "title": "（女孩子的汗，会不会也是香的呢…？）",
+      "date": "after-36",
+      "entry_message": "after-story.19048110",
+      "options": [
+        {
+          "id": "option.seen6800.19048130",
+          "text": "调查一下"
+        },
+        {
+          "id": "option.seen6800.19048140",
+          "text": "再怎么说这样也有些过分了"
+        }
+      ]
+    },
+    {
       "id": "choice.seen6514.99005141.99005142",
       "kind": "choice",
       "title": "保存学园篇继承数据",
@@ -55262,6 +56009,36 @@
       "option_id": "option.seen6800.19043980"
     },
     {
+      "source": "choice.seen6800.19047650.19047660",
+      "target": "scene.at.after-story.19047690",
+      "option_id": "option.seen6800.19047660"
+    },
+    {
+      "source": "choice.seen6800.19047650.19047660",
+      "target": "scene.at.after-story.19047740",
+      "option_id": "option.seen6800.19047650"
+    },
+    {
+      "source": "choice.seen6800.19047920.19047930",
+      "target": "scene.at.after-story.19047950",
+      "option_id": "option.seen6800.19047920"
+    },
+    {
+      "source": "choice.seen6800.19047920.19047930",
+      "target": "scene.at.after-story.19048840",
+      "option_id": "option.seen6800.19047930"
+    },
+    {
+      "source": "choice.seen6800.19048130.19048140",
+      "target": "scene.at.after-story.19048160",
+      "option_id": "option.seen6800.19048130"
+    },
+    {
+      "source": "choice.seen6800.19048130.19048140",
+      "target": "scene.at.after-story.19048690",
+      "option_id": "option.seen6800.19048140"
+    },
+    {
       "source": "choice.seen7000.13004330.13004340",
       "target": "scene.at.sanae.13004360",
       "option_id": "option.seen7000.13004330"
@@ -58174,6 +58951,10 @@
       "target": "scene.after35.after-story.19041570"
     },
     {
+      "source": "scene.after35.after-story.19041570",
+      "target": "scene.after36.after-story.19045500"
+    },
+    {
       "source": "scene.after35.after-story.19041600",
       "target": "scene.after35.after-story.19041710"
     },
@@ -58242,6 +59023,10 @@
       "target": "scene.after35.after-story.19044370"
     },
     {
+      "source": "scene.after35.after-story.19044370",
+      "target": "scene.after36.after-story.19045500"
+    },
+    {
       "source": "scene.after35.after-story.19044390",
       "target": "scene.after35.after-story.19044400"
     },
@@ -58264,6 +59049,206 @@
     {
       "source": "scene.after35.after-story.19045360",
       "target": "scene.after35.after-story.19045490"
+    },
+    {
+      "source": "scene.after35.after-story.19045490",
+      "target": "scene.after36.after-story.19045500"
+    },
+    {
+      "source": "scene.after36.after-story.19045500",
+      "target": "scene.after36.after-story.19045550"
+    },
+    {
+      "source": "scene.after36.after-story.19045550",
+      "target": "scene.after36.after-story.19045650"
+    },
+    {
+      "source": "scene.after36.after-story.19045650",
+      "target": "scene.after36.after-story.19045740"
+    },
+    {
+      "source": "scene.after36.after-story.19045740",
+      "target": "scene.after36.after-story.19045800"
+    },
+    {
+      "source": "scene.after36.after-story.19045800",
+      "target": "scene.after36.after-story.19045980"
+    },
+    {
+      "source": "scene.after36.after-story.19045980",
+      "target": "scene.after36.after-story.19046220"
+    },
+    {
+      "source": "scene.after36.after-story.19046220",
+      "target": "scene.after36.after-story.19046460"
+    },
+    {
+      "source": "scene.after36.after-story.19046460",
+      "target": "scene.after36.after-story.19046510"
+    },
+    {
+      "source": "scene.after36.after-story.19046510",
+      "target": "scene.after36.after-story.19046520"
+    },
+    {
+      "source": "scene.after36.after-story.19046520",
+      "target": "scene.after36.after-story.19046540"
+    },
+    {
+      "source": "scene.after36.after-story.19046540",
+      "target": "scene.after36.after-story.19046570"
+    },
+    {
+      "source": "scene.after36.after-story.19046570",
+      "target": "scene.after36.after-story.19046700"
+    },
+    {
+      "source": "scene.after36.after-story.19046700",
+      "target": "scene.after36.after-story.19046790"
+    },
+    {
+      "source": "scene.after36.after-story.19046790",
+      "target": "scene.after36.after-story.19046940"
+    },
+    {
+      "source": "scene.after36.after-story.19046940",
+      "target": "scene.after36.after-story.19046950"
+    },
+    {
+      "source": "scene.after36.after-story.19046950",
+      "target": "scene.after36.after-story.19047180"
+    },
+    {
+      "source": "scene.after36.after-story.19047180",
+      "target": "scene.after36.after-story.19047200"
+    },
+    {
+      "source": "scene.after36.after-story.19047200",
+      "target": "scene.after36.after-story.19047230"
+    },
+    {
+      "source": "scene.after36.after-story.19047230",
+      "target": "scene.after36.after-story.19047420"
+    },
+    {
+      "source": "scene.after36.after-story.19047420",
+      "target": "scene.after36.after-story.19047630"
+    },
+    {
+      "source": "scene.after36.after-story.19047630",
+      "target": "choice.seen6800.19047650.19047660"
+    },
+    {
+      "source": "scene.after36.after-story.19047710",
+      "target": "scene.after36.after-story.19047720"
+    },
+    {
+      "source": "scene.after36.after-story.19047720",
+      "target": "scene.after36.yoshino.14016460"
+    },
+    {
+      "source": "scene.after36.after-story.19047750",
+      "target": "scene.after36.after-story.19047860"
+    },
+    {
+      "source": "scene.after36.after-story.19047860",
+      "target": "scene.after36.after-story.19047900"
+    },
+    {
+      "source": "scene.after36.after-story.19047900",
+      "target": "choice.seen6800.19047920.19047930"
+    },
+    {
+      "source": "scene.after36.after-story.19048000",
+      "target": "scene.after36.after-story.19048110"
+    },
+    {
+      "source": "scene.after36.after-story.19048110",
+      "target": "choice.seen6800.19048130.19048140"
+    },
+    {
+      "source": "scene.after36.after-story.19048280",
+      "target": "scene.after36.after-story.19048520"
+    },
+    {
+      "source": "scene.after36.after-story.19048520",
+      "target": "scene.after36.after-story.19048530"
+    },
+    {
+      "source": "scene.after36.after-story.19048530",
+      "target": "scene.after36.after-story.19048670"
+    },
+    {
+      "source": "scene.after36.after-story.19048670",
+      "target": "scene.after36.yoshino.14016460"
+    },
+    {
+      "source": "scene.after36.after-story.19048770",
+      "target": "scene.at.after-story.19048970"
+    },
+    {
+      "source": "scene.after36.after-story.19049030",
+      "target": "scene.after36.after-story.19049250"
+    },
+    {
+      "source": "scene.after36.after-story.19049250",
+      "target": "scene.after36.yoshino.14016460"
+    },
+    {
+      "source": "scene.after36.yoshino.14016460",
+      "target": "scene.after36.yoshino.14016470"
+    },
+    {
+      "source": "scene.after36.yoshino.14016470",
+      "target": "scene.after36.yoshino.14016530"
+    },
+    {
+      "source": "scene.after36.yoshino.14016530",
+      "target": "scene.after36.yoshino.14016660"
+    },
+    {
+      "source": "scene.after36.yoshino.14016660",
+      "target": "scene.after36.yoshino.14016740"
+    },
+    {
+      "source": "scene.after36.yoshino.14016660",
+      "target": "scene.at.yoshino.14016850"
+    },
+    {
+      "source": "scene.after36.yoshino.14016740",
+      "target": "scene.after36.yoshino.14016870"
+    },
+    {
+      "source": "scene.after36.yoshino.14016870",
+      "target": "scene.after36.yoshino.14016990"
+    },
+    {
+      "source": "scene.after36.yoshino.14016990",
+      "target": "scene.at.yoshino.14017110"
+    },
+    {
+      "source": "scene.after36.yoshino.14017260",
+      "target": "scene.after36.yoshino.14017330"
+    },
+    {
+      "source": "scene.after36.yoshino.14017330",
+      "target": "scene.after36.yoshino.14017480"
+    },
+    {
+      "source": "scene.after36.yoshino.14017480",
+      "target": "scene.after36.yoshino.14017500"
+    },
+    {
+      "source": "scene.after36.yoshino.14017500",
+      "target": "scene.after36.yoshino.14017740"
+    },
+    {
+      "source": "scene.after36.yoshino.14017740",
+      "target": "scene.after36.yoshino.14017790"
+    },
+    {
+      "source": "scene.after36.yoshino.14017790",
+      "target": "scene.after36.yoshino.14017810"
     },
     {
       "source": "scene.apr14.class",
@@ -64092,6 +65077,34 @@
     {
       "source": "scene.at.after-story.19039950",
       "target": "scene.after34.after-story.19039960"
+    },
+    {
+      "source": "scene.at.after-story.19047690",
+      "target": "scene.after36.after-story.19047710"
+    },
+    {
+      "source": "scene.at.after-story.19047740",
+      "target": "scene.after36.after-story.19047750"
+    },
+    {
+      "source": "scene.at.after-story.19047950",
+      "target": "scene.after36.after-story.19048000"
+    },
+    {
+      "source": "scene.at.after-story.19048160",
+      "target": "scene.after36.after-story.19048280"
+    },
+    {
+      "source": "scene.at.after-story.19048690",
+      "target": "scene.after36.after-story.19048770"
+    },
+    {
+      "source": "scene.at.after-story.19048840",
+      "target": "scene.at.after-story.19048970"
+    },
+    {
+      "source": "scene.at.after-story.19048970",
+      "target": "scene.after36.after-story.19049030"
     },
     {
       "source": "scene.at.chapter1.02440",
@@ -69948,6 +70961,14 @@
     {
       "source": "scene.at.yoshino.14015980",
       "target": "scene.after34.yoshino.14016360"
+    },
+    {
+      "source": "scene.at.yoshino.14016850",
+      "target": "scene.after36.yoshino.14016870"
+    },
+    {
+      "source": "scene.at.yoshino.14017110",
+      "target": "scene.after36.yoshino.14017260"
     },
     {
       "source": "scene.fantasy.1",

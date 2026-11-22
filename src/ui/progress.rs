@@ -886,4 +886,15 @@ mod tests {
         ui.settings.text_mode=crate::fonts::TextMode::Chinese;ui.perform(Action::Jump("after-story.19042130".into()));ui.director.tick(500);assert_eq!(ui.engine.node().speaker,"父亲");assert_eq!(ui.engine.node().speaker_japanese(),"親父");assert!(ui.frame().text.iter().any(|t|t.id=="speaker"&&t.value=="父亲"));ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("拜访父亲")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
 
+    #[test]
+    fn after36_nested_choices_save_restore_cd_alias_history_and_inspection_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after36-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for (owner,targets)in [("after-story.19047630",["after-story.19047740","after-story.19047690"]),("after-story.19047900",["after-story.19047950","after-story.19048840"]),("after-story.19048110",["after-story.19048160","after-story.19048690"])] {
+            ui.perform(Action::Jump(owner.into()));ui.perform(Action::Advance);ui.perform(Action::Advance);assert_eq!(ui.director.gate,Gate::Choice);let saved=ui.director.snapshot();ui.save(1);for (option,target)in targets.iter().enumerate(){ui.load(1);assert_eq!(ui.director.snapshot(),saved);ui.perform(Action::Choice(option));for _ in 0..100{if !matches!(ui.director.gate,Gate::Time{..}|Gate::Ready){break;}tick(&mut ui);}assert_eq!(ui.director.state.message.as_deref(),Some(*target));}
+        }
+        ui.perform(Action::Jump("yoshino.14017790".into()));ui.director.tick(1000);let saved=ui.director.snapshot();assert_eq!(saved.state.return_stack.len(),1);ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);
+        for mode in TextMode::ALL{ui.settings.text_mode=mode;for hidden in [false,true]{ui.hidden=hidden;let frame=ui.frame();let titles:Vec<_>=frame.text.iter().filter(|t|t.id.starts_with("album.")&&!t.id.ends_with("artist")).collect();assert!(!titles.is_empty());assert!(titles.iter().all(|t|t.value=="Love & Spanner"));assert!(frame.quads.len()>1);}}
+        ui.hidden=false;ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("盛夏的新机会")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
+
 }
