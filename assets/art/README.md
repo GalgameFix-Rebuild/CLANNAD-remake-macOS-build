@@ -201,3 +201,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 5月24日：上班路、办公室、芳野五张工作表情与周一历图 `SCLBP00` 共8项，全部直接读取已有正式源文件；没有新增PNG和审阅页图片副本。见 [after32-reuse.json](after32-reuse.json) 与 [after32-verification.json](after32-verification.json)。
 
 - After Story 父亲的舞台：新增渚便服闭嘴垂手 `CGNG18B` 与闭嘴双手交叠 `CGNG18BZ`，两张原始生成PNG保留各自姿势；其余26项直接读取已有源文件。原作不显示日期，无新日历及审阅页PNG副本。见 [provenance.json](after33/provenance.json)、[after33-reuse.json](after33-reuse.json) 与 [after33-verification.json](after33-verification.json)。
+
+- After Story 六月的故事：新增夕阳商店街、四张早苗／渚差分，以及早苗与五名孩子、芳野流泪回忆和芳野唱片三张完整画面，共8张原始PNG。六个唱片逻辑资源共用 `after34/FGCD01_ZH.png`，标题与背景由游戏显示；本章共109项资源，新增13项逻辑资源、其余96项直接复用。审阅页继续直接引用原件，无PNG副本。见 [provenance.json](after34/provenance.json)、[after34-reuse.json](after34-reuse.json) 与 [after34-verification.json](after34-verification.json)。

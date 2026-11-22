@@ -1,0 +1,24 @@
+{
+  "scope": "Isolated predicate coverage for the original post-child-clear CD0 radio shortcut. This is a synthetic unit fixture, not a recovered completed-child profile and not a normal player save. No actual user progress is modified.",
+  "fixtures": [
+    {
+      "id": "future-child-clear-cd0-predicate",
+      "base_profile_file": "assets/direction/after34-review-profiles.json",
+      "base_profile_index": 7,
+      "overrides": {
+        "@子育て編クリアした": 1
+      },
+      "synthetic": true,
+      "normal_progress_granted": false,
+      "expected_exclusive_messages": [
+        "yoshino.14005610",
+        "yoshino.14005620",
+        "yoshino.14005630",
+        "yoshino.14005640",
+        "yoshino.14005650",
+        "yoshino.14005660",
+        "yoshino.14005670"
+      ]
+    }
+  ]
+}

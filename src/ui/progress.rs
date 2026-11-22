@@ -852,4 +852,27 @@ mod tests {
         assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
 
+    #[test]
+    fn after34_choices_called_story_light_progress_and_review_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after34-progress-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for (owner,targets) in [("sanae.13004310",["sanae.13004360","sanae.13006050"]),("yoshino.14005820",["yoshino.14005980","yoshino.14005880"]),("yoshino.14006120",["yoshino.14006170","yoshino.14006240"]),("yoshino.14009210",["yoshino.14009260","yoshino.14009330"]),("yoshino.14010560",["yoshino.14010940","yoshino.14010620"])] {
+            ui.perform(Action::Jump(owner.into()));ui.perform(Action::Advance);ui.perform(Action::Advance);assert_eq!(ui.director.gate,Gate::Choice);let saved=ui.director.snapshot();assert!(!saved.state.return_stack.is_empty());ui.save(1);
+            for (option,target) in targets.iter().enumerate(){ui.load(1);assert_eq!(ui.director.snapshot(),saved);ui.perform(Action::Choice(option));for _ in 0..50{if !matches!(ui.director.gate,Gate::Time{..}|Gate::Ready){break;}tick(&mut ui);}assert_eq!(ui.director.state.message.as_deref(),Some(*target));}
+        }
+        ui.perform(Action::Jump("sanae.13008420".into()));for _ in 0..100{if ui.director.state.flags.get("@早苗シナリオをクリアした")==Some(&1)&&ui.director.state.flags.get("@光")==Some(&8){break;}tick(&mut ui);}assert_eq!(ui.director.state.flags.get("@光"),Some(&8));assert_eq!(ui.director.state.flags.get("@早苗シナリオをクリアした"),Some(&1));assert!(ui.story_progress.flags.is_empty());ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());
+        // The same authored gain persists in an isolated normal-play test profile.
+        ui.review_mode=false;ui.sync_story_progress();assert_eq!(ui.story_progress.flags.get("@光"),Some(&8));assert_eq!(ui.story_progress.flags.get("@早苗シナリオをクリアした"),Some(&1));assert_ne!(ui.story_progress.flags.get("@子育て編クリアした"),Some(&1));
+        ui.review_mode=true;ui.perform(Action::Jump("yoshino.14011120".into()));ui.director.tick(500);assert_eq!(ui.engine.node().speaker,"渚 / 早苗");ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("六月的故事")));std::fs::remove_dir_all(path).unwrap();
+    }
+    #[test]
+    fn after34_six_album_titles_languages_hidden_dialogue_and_shared_texture() {
+        use crate::fonts::{FontTarget,TextMode};
+        let path=std::env::temp_dir().join(format!("clannad-after34-albums-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for (number,id) in [(1,"yoshino.14015630"),(2,"yoshino.14015660"),(3,"yoshino.14015690"),(4,"yoshino.14015710"),(5,"yoshino.14015750"),(6,"yoshino.14015770")] {
+            let resource=format!("FGCD{number:02}_ZH");let cover=clannad_remake::captions::album_cover(&resource).unwrap();ui.perform(Action::Jump(id.into()));ui.director.tick(500);let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);ui.director.tick(500);
+            for mode in TextMode::ALL {ui.settings.text_mode=mode;for hidden in [false,true]{ui.hidden=hidden;let f=ui.frame();let texts:Vec<_>=f.text.iter().filter(|t|t.id.starts_with("album.")).collect();let title=|font|texts.iter().filter(|t|t.font==font&&!t.id.ends_with("artist")).map(|t|t.value.as_str()).collect::<String>();if mode.bilingual()||mode.primary()==FontTarget::Game{assert_eq!(title(FontTarget::Game),cover.chinese);}if mode.bilingual()||mode.primary()==FontTarget::Japanese{assert_eq!(title(FontTarget::Japanese),cover.japanese);}assert!(texts.iter().all(|t|t.rect[0]>=0.&&t.rect[0]+t.rect[2]<=1280.));}}
+        }
+        ui.hidden=false;ui.perform(Action::Jump("yoshino.14015780".into()));ui.director.tick(500);assert!(!ui.frame().text.iter().any(|t|t.id.starts_with("album.")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
+
 }

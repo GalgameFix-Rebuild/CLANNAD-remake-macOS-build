@@ -55,7 +55,7 @@ def message_id(scene, ident):
                'seen6445': 'nagisa-may-departure',
                'seen4904': 'kotomi-bad-date', 'seen4999': 'kotomi-bad-epilogue',
                'seen6729': 'nagisa-mei29', 'seen1009': 'fuko-prank8',
-               'seen7300': 'yukimura-ending', 'seen6800': 'after-story', 'seen7100': 'yoshino', 'seen7500': 'misae', 'seen7600': 'kappei', 'seen4800': 'kotomi-epilogue'}
+               'seen7300': 'yukimura-ending', 'seen6800': 'after-story', 'seen7000': 'sanae', 'seen7100': 'yoshino', 'seen7500': 'misae', 'seen7600': 'kappei', 'seen4800': 'kotomi-epilogue'}
     if scene in special: return f'{special[scene]}.{ident:08d}'
     chapter = parse_id('0' + scene[-3:]) - 13
     if scene[4] == '0': return f'chapter{chapter}.{ident:05d}'
@@ -309,7 +309,8 @@ class Compiler:
             nodeid = message_id(scene, ident)
             speaker = row['speaker_original'].strip('【】')
             speaker = {'女の子':'女孩','女生徒':'女学生','生徒':'学生','教師':'教师','声':'声音',
-                       'ことみ':'琴美','親方':'老板','作業員':'施工员','ジョニー':'乔尼'}.get(speaker,speaker)
+                       'ことみ':'琴美','親方':'老板','作業員':'施工员','ジョニー':'乔尼',
+                       'ガキども':'小孩','主婦':'主妇'}.get(speaker,speaker)
             node=dict(id=nodeid, text=row['chinese'], speaker=speaker, scene='chapter',
                                    voice=self.pending_voice, source=dict(scene=scene,line=line,text_id=ident),
                                    text_size=min(34.125, (int(re.search(r'@SIZE\((\d+)\)',text)[1])+5)*.75) if '@SIZE(' in text else 27)
@@ -353,6 +354,11 @@ class Compiler:
             # their authored order, rather than silently dropping the tail.
             for inline in inline_book:self.statement(scene,line,inline)
             if inline_book and '@RET' in text:self.emit('message_gate',scene,line)
+        elif m := re.fullmatch(r'@HAIKEI\s*=\s*\(\$filename_translate\((FGCD0[1-6])\)\)',text,re.I):
+            self.background,self.close=m[1].upper()+'_ZH',True
+            self.filter_mode,self.pending_filter=self.pending_filter or 'none',None
+            self.emit('prepare_scene',scene,line,resource=self.background,filter_mode=self.filter_mode,
+                      macro_source=dict(file='_CL_forCLANNAD.ss',line=1016))
         elif m := re.fullmatch(r'@HAIKEI\s*=\s*\((\w+)\)',text,re.I):
             self.background,self.close=m[1].upper(),True
             self.filter_mode,self.pending_filter=self.pending_filter or 'none',None
@@ -607,7 +613,7 @@ class Compiler:
 
 
 def main():
-    from after33 import build_chapter
+    from after34 import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}
@@ -739,7 +745,8 @@ def main():
     from import_bilingual_text import write_catalogue
     write_catalogue(story, score)
     for path,data in [('assets/story/opening.json',story),('assets/direction/opening.json',score),('assets/story/checkpoints.json',entries)]:
-        (BASE/path).write_text(json.dumps(data,ensure_ascii=False,indent=1 if path=='assets/direction/opening.json' else 2)+'\n')
+        options=dict(ensure_ascii=False,separators=(',',':')) if path=='assets/direction/opening.json' else dict(ensure_ascii=False,indent=2)
+        (BASE/path).write_text(json.dumps(data,**options)+'\n')
     write_timeline(timeline)
     print(json.dumps(score['coverage'] | {'active_source_lines':'retained in score'},ensure_ascii=False,indent=2))
 

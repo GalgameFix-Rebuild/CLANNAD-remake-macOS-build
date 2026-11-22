@@ -185,6 +185,7 @@ fn main() {
         "assets/art/after24",
         "assets/art/after30",
         "assets/art/after33",
+        "assets/art/after34",
         "assets/cinematics/credits",
         "assets/cinematics/kotomi-letter",
         "assets/art/scene-lighting",
@@ -234,7 +235,15 @@ fn main() {
         let embedded_bytes = embedded.slice(file);
         source.push_str(&format!("Art {{resource:{resource:?},texture:{},path:{path:?},bytes:{embedded_bytes},size:[{width}.,{height}.],sprite_rect:{rect:?}}},\n", i+17));
     }
-    source.push_str("];\npub fn art(resource:&str)->Option<&'static Art>{CHAPTER_ART.iter().find(|a|a.resource.eq_ignore_ascii_case(resource))}\n");
+    source.push_str(
+        r#"];
+pub fn art(resource:&str)->Option<&'static Art>{
+    let resource=if ["FGCD02_ZH","FGCD03_ZH","FGCD04_ZH","FGCD05_ZH","FGCD06_ZH"]
+        .iter().any(|alias|alias.eq_ignore_ascii_case(resource)){"FGCD01_ZH"}else{resource};
+    CHAPTER_ART.iter().find(|a|a.resource.eq_ignore_ascii_case(resource))
+}
+"#,
+    );
     let frame_folder = base.join("assets/cinematics/op00");
     println!("cargo:rerun-if-changed={}", frame_folder.display());
     let mut movie_frames: Vec<_> = fs::read_dir(frame_folder)

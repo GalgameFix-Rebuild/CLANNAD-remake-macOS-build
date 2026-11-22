@@ -42993,5 +42993,670 @@
     ],
     "screen_top": 84.75,
     "screen_bottom": 720.0
+  },
+  {
+    "resource": "FGCD01_ZH",
+    "output": "assets/art/after34/FGCD01_ZH.png",
+    "reference": "reference/original/images/fgcd01_ZH/fgcd01_ZH.png",
+    "alpha": true,
+    "kind": "event-cg",
+    "presentation": "scene",
+    "prompt": "Use case: identity-preserve / illustration-story. Asset type: one full visual-novel event graphic of Yoshino Yusuke's fictional album in its CD jewel case, to be shared by six changing titles. IMAGE1 is the original-game composition and performance reference, not a style-quality target. Create a refined new illustration with the same CD case and album performance-photo idea. IMPORTANT OUTPUT: a wide16:9 landscape canvas,1536x864 preferred, genuine transparent alpha everywhere OUTSIDE the complete jewel case; no room, tabletop, external glow or opaque background. One straight front-facing clear plastic jewel case centered in the canvas, approximately from22% to78% canvas width and5% to95% height. Preserve its square-ish CD-cover proportions, dark narrow ribbed spine at left, clear edges and opaque white paper insert. Keep the complete case inside the canvas. COVER LAYOUT: leave the upper22% of the white insert clean and BLANK for game-rendered changing titles; also keep the upper-right artist-name area blank. No letters, no Chinese text, no English text, no logo anywhere. The same illustrated performance photograph occupies the middle/lower insert, retaining ample white negative space above and to the right, like the original. CHARACTER REQUIREMENTS: only Yoshino Yusuke, an adult male rock musician. Preserve the original reference's dynamic singing performance: head angled up toward the microphone at left, mouth open in song, blue-black side-parted hair and bangs, black short-sleeved stage shirt, light electric guitar hanging across his lower body with its neck pointing diagonally right, shoulder strap, microphone and vertical stand. Preserve plausible original arm/hand positions and their overlaps with microphone and guitar; don't invent extra hands, fingers, instruments or performers. Render him as the recognizable adult male, not a generic pretty boy or female singer; original high-key lighting may partly shade/obscure his eyes, so don't invent a front-facing portrait or change the head angle. HAIR AND CLOTH: clean varied thick-to-thin contours, refined restrained inner detail; layered broad/medium blue-black hair locks with natural roots and visible silver-blue lustre along their curves, clear light/midtone/overlap depth. No radial black-point whorl, uniform bright ring, dense parallel scratches, oily white ribbons, matte blurry hair mass or plastic panels. Keep black stage clothing soft matte fabric, coherent folds, shoulders and anatomy; no electrician jacket, helmet or other costume. SCENE/LIGHTING INSIDE THE PHOTO: convincing white/cool-blue/purple concert backlighting and soft bright stage atmosphere, preserving the original luminous performance mood while making human and instrument structure legible. The musician and photo lighting must agree; no unrelated scenery or other people. The case and paper remain clean believable product materials. Single unified jewel-case artwork with the musician and photograph already composed into its insert; keep all title areas entirely blank for native text. Exactly one case, no collage, no duplicate figure, no extra graphic tiles, no watermark, checkerboard, labels, typography or baked backdrop. Preserve actual transparent alpha around the case and clean antialiased edges.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/fgcd01_ZH/fgcd01_ZH.png",
+        "role": "Original jewel-case composition, Yoshino singing performance, black shirt, microphone, guitar and blue-purple stage lighting; title areas made blank for native text",
+        "sha256": "43e54c232ff544dca1fc790247c9afb6ab059cc606583b1ba1bf600379e659f5"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-cd975530-9b39-40c7-800f-bc6b1ed4f077.png",
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      324,
+      28,
+      1349,
+      919
+    ],
+    "sha256": "463b7aa2c6b68b5e2011e951655fb67484a3f5bedd73efd870d83b1bdeb1b08d",
+    "actual_people": [
+      "芳野祐介"
+    ],
+    "picture_form": "Full jewel-case performance illustration; transparent outside case, opaque insert and native title overlay",
+    "raw_generated_png_preserved": true,
+    "logical_aliases": [
+      "FGCD02_ZH",
+      "FGCD03_ZH",
+      "FGCD04_ZH",
+      "FGCD05_ZH",
+      "FGCD06_ZH"
+    ],
+    "visual_review": "Raw generated case and performance viewed: adult side-parted blue-black hair with silver-blue stage highlights, head angled toward microphone, open singing mouth, black short-sleeved shirt, plausible visible hand and microphone overlap, light electric guitar and strap. Complete case fits transparent canvas, header and artist-name regions blank.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "FGSB06",
+    "output": "assets/art/after34/FGSB06.png",
+    "reference": "reference/original/images/FGSB06/FGSB06.png",
+    "alpha": false,
+    "kind": "event-cg",
+    "presentation": "scene",
+    "prompt": "Use case: identity-preserve / illustration-story. Create one complete opaque16:9 CLANNAD visual-novel event CG FGSB06,1536x864 preferred. IMAGE1 is the original-game identity, emotion, head angle, costume and composition reference. The actual person in this image is YOSHINO YUSUKE, an adult man returning to his hometown and crying with overwhelming emotion after hearing a familiar person's encouragement. He is not Sanae despite the file prefix, and is not wearing his electrician outfit. CHARACTER: preserve the original diagonal pose: head tipped toward the upper-left and torso descending toward the lower-right, eyes tightly closed, raised distressed inner brows, flushed cheeks, tears flowing down both cheeks, small open crying mouth with visible dark/red interior. This is intense cathartic crying, not a happy closed-eye smile. Keep the recognizable adult male facial proportions, original head angle, nose, ear relation and hair identity; don't feminize, make a small child, enlarge eyes, sharpen into a generic pretty-boy face or invent visible hands. Preserve the original dark navy buttoned knit cardigan over a pale white collared button shirt and its visible neckline/buttons, with the intentional right/lower torso crop. No helmet, grey work jacket, tie, extra garment or prop. HAIR: blue-black side-parted short hair and original bangs/occlusion following the tilted head. Natural continuous roots and layered large/medium locks with overlap depth, restrained tapering strands and visible varied silver-blue lustre following hair curves. No radiating black-point whorl, bright uniform ring, dense equal parallel lines, oily white ribbons, plastic panels, blurry matte mass or featureless flat blocks. DRAWING: confident clean thick-to-thin contours and fine restrained internal detail, coherent soft shading. Adult facial structure and expressive closed eyes/brows/mouth/tears matter more than beautification. Matte soft knit and shirt fabric, convincing collar thickness and folds, no metallic cloth glare. BACKGROUND AND LIGHTING: preserve the original very pale white/ivory and subtle mint/cyan abstract memory glow, a few small soft translucent light/tear motifs, and bright diffuse high-key illumination; this is an abstract emotional scene, not an underwater setting. Keep the face, blue-black hair highlights and cardigan shading coherent with that soft glow and warm flushed skin, readable rather than washed-out or blurred. COMPOSITION: expand the original4:3 horizontally into16:9 using additional pale abstract negative space, keeping the recognizable original diagonal portrait in the central/right area, complete hair crown inside the frame with a natural upper margin, and existing visible body parts and crop. Do not straighten into a standard standing sprite, zoom to cut the crown, add a second person, or invent a physical room, waterline or new objects. One unified fully opaque event illustration. No dialogue box, title, captions, typography, logo, watermark, collage, checkerboard or border.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGSB06/FGSB06.png",
+        "role": "Original identity, acting, costume and composition reference",
+        "sha256": "4a1deb3e3780d85779ded399883ccb5e1464fea0767bd57d6697e5f4e4f67610"
+      }
+    ],
+    "references": [
+      "reference/original/images/FGSB06/FGSB06.png"
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b9e9daa8-9640-4710-8aa5-920e9fb15535.png",
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "cafa09cd91f98a8de52c65199ef1f231691efd20eca3ca32e4d1c92839cb585f",
+    "actual_people": [
+      "芳野祐介"
+    ],
+    "picture_form": "Complete opaque event illustration",
+    "raw_generated_png_preserved": true,
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "CGSN13HE",
+    "output": "assets/art/after34/CGSN13HE.png",
+    "reference": "reference/original/images/cgsn13he/cgsn13he.png",
+    "alpha": true,
+    "kind": "sprite",
+    "presentation": "portrait",
+    "prompt": "Create the missing Sanae Furukawa variant CGSN13HE. IMAGE1 is the edit target and defines the exact existing adult Sanae face, CLOSED smiling eyes, small CLOSED smile, brows and blush, chestnut long hair, complete two tall hair loops, lavender bow behind the neck, tan/cream high-neck sweater with gray-brown argyle yoke, pink gingham apron, yellow bird brooch, body scale and painting. IMAGE2 specifies ONLY the new original hand gesture. CHANGE ONLY the forearms/hands and necessary adjacent sleeve folds: bring both hands gently together at the lower chest in front of the apron, fingers naturally interlaced/touching as in image2, preserving two anatomically coherent hands, wrists and tan cuffs. No extra fingers, fused hands or praying palms substituted for the actual relaxed clasp. Keep image1's face, small closed smile, closed eyes, brows, head angle, every part of the hair, hair bow, collar, patterned sweater, apron and body EXACTLY unchanged. Preserve the bird brooch if visible, or let the hands naturally occlude it rather than deleting or relocating it. Do not add a neck ribbon or change to Nagisa. Keep image1's1448x1086 landscape canvas proportions, character placement, full head and same lower crop. Use case: precise-object-edit / identity-preserve. One fully clothed adult CLANNAD visual-novel sprite on genuine transparent alpha, clean antialiased edges. Preserve the edit target's age, facial proportions, recognizable identity, hair style, scale, camera, costume, body and rendering wherever no change is requested. No repeated beautification, eye enlargement, chin shrinking or generic smiling expression. Clean varied thick-to-thin contours, restrained refined internal lines, layered large/medium hair locks with coherent soft highlights and overlap depth; no dense scratches, oily equal white strips, plastic cloth or blurry flat hair. Soft neutral reusable illumination and matte opaque garments. No background, painted checkerboard, prop, extra figure, typography, logo, watermark, glow, external shadow or colored matte fringe. Keep full crown and all ahoge strands inside the existing canvas with its original upper margin. Preserve raw transparent alpha.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/april16-18/CGSN11E.png",
+        "role": "Edit target: accepted adult Sanae face, closed-eye small smile, hair, costume, frame and painting",
+        "sha256": "1b5d03d70ae815315cf920d173b7233169d1ad5a50e415574fb3f0c208262999"
+      },
+      {
+        "path": "reference/original/images/cgsn13he/cgsn13he.png",
+        "role": "Original clasped-hand gesture only; identity and expression confirmation",
+        "sha256": "3b7156fdb64f2a1416d41d6d5cf14c77f10d0ff7e314405cdbc2bcbdf89ced09"
+      }
+    ],
+    "references": [
+      "assets/art/april16-18/CGSN11E.png",
+      "reference/original/images/cgsn13he/cgsn13he.png"
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ff9d9354-8e71-4294-9c53-42bc449fa7c1.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      321,
+      20,
+      1092,
+      1086
+    ],
+    "sha256": "ac4add69cbbc9beebc7fefeff1c2b300659f0597c7756632dea4618a7730bce3",
+    "actual_people": [
+      "古河早苗"
+    ],
+    "picture_form": "Independent transparent portrait",
+    "raw_generated_png_preserved": true,
+    "layout_reference": "CGSN11E",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGSN17E",
+    "output": "assets/art/after34/CGSN17E.png",
+    "reference": "reference/original/images/cgsn17e/cgsn17e.png",
+    "alpha": true,
+    "kind": "sprite",
+    "presentation": "portrait",
+    "prompt": "Create the missing Sanae Furukawa variant CGSN17E. IMAGE1 is the edit target: preserve its accepted adult Sanae identity, face geometry, eye size/shape, long chestnut hair, two complete long hair loops, lavender back bow, tan high-neck argyle-yoke sweater, pink gingham apron and yellow bird brooch, lowered arms, torso, framing and painting. IMAGE2 specifies ONLY the original expression: open brown eyes, gently raised inner brows conveying quiet worry, and a very tiny neutral CLOSED mouth rather than image1's friendly curved smile. CHANGE ONLY eyebrows and the small mouth plus strictly necessary adjacent facial shading to match image2. Preserve eye geometry, gaze, highlights, proportions, blush, nose, head angle, hair and every other part of image1. No tears, angry frown, open speaking mouth, new gesture, clothing or camera change. Keep the1448x1086 landscape canvas proportions, same character scale and placement, complete crown and hair loops, same lower crop. Use case: precise-object-edit / identity-preserve. One fully clothed adult CLANNAD visual-novel sprite on genuine transparent alpha, clean antialiased edges. Preserve the edit target's age, facial proportions, recognizable identity, hair style, scale, camera, costume, body and rendering wherever no change is requested. No repeated beautification, eye enlargement, chin shrinking or generic smiling expression. Clean varied thick-to-thin contours, restrained refined internal lines, layered large/medium hair locks with coherent soft highlights and overlap depth; no dense scratches, oily equal white strips, plastic cloth or blurry flat hair. Soft neutral reusable illumination and matte opaque garments. No background, painted checkerboard, prop, extra figure, typography, logo, watermark, glow, external shadow or colored matte fringe. Keep full crown and all ahoge strands inside the existing canvas with its original upper margin. Preserve raw transparent alpha.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/april16-18/CGSN10E.png",
+        "role": "Edit target: accepted adult Sanae identity, hair, costume, lowered arms, frame and painting",
+        "sha256": "c38fb1f438d35964f1c33f32960f0095e3ccc1c198fbd55c22a251463f95d253"
+      },
+      {
+        "path": "reference/original/images/cgsn17e/cgsn17e.png",
+        "role": "Original gently worried open-eye tiny closed-mouth expression",
+        "sha256": "4ba826daed5d099cca91ff2a5098e453fe4bf4a0df95100c156400bafe5883a0"
+      }
+    ],
+    "references": [
+      "assets/art/april16-18/CGSN10E.png",
+      "reference/original/images/cgsn17e/cgsn17e.png"
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-69fe4e47-4a0c-4849-869f-d39aeed0c4f1.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      321,
+      11,
+      1076,
+      1086
+    ],
+    "sha256": "50a987ad1935ae587fa14ab239abcac64bb3af42116b8ce00566ca1db8ac1982",
+    "actual_people": [
+      "古河早苗"
+    ],
+    "picture_form": "Independent transparent portrait",
+    "raw_generated_png_preserved": true,
+    "layout_reference": "CGSN10E",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGNG17BY",
+    "output": "assets/art/after34/CGNG17BY.png",
+    "reference": "reference/original/images/cgng17by/cgng17by.png",
+    "alpha": true,
+    "kind": "sprite",
+    "presentation": "portrait",
+    "prompt": "Create the missing Nagisa Furukawa casual variant CGNG17BY. IMAGE1 is the edit target and defines the exact worried face with open amber eyes, raised inner brows, small open oval mouth, blush, brown hair and two long complete ahoge, pink side clips, mint-green long-sleeved dress with broad pale decorative-point collar/shoulder loops and dark blue-green bow, body, painting and frame. IMAGE2 specifies ONLY the changed forearm/hand gesture: both forearms raised gently, one separate loosely CLOSED fist at each side of the upper chest/bow, as shown, with correct thumbs curled outside the fingers, coherent mint cuffs/wrists, and slight original left/right asymmetry. This is earnest gentle determination, not boxing or threatening fists; hands must remain separate rather than clasped. CHANGE ONLY the forearms/hands and necessary adjacent sleeve folds; preserve image1's EXACT face/expression, head angle, hair, costume, torso, scale and rendering. No new object or additional fingers. Keep image1's1086x1448 tall canvas proportions, placement, full ahoge and lower crop; do not transfer the wider original crop. Use case: precise-object-edit / identity-preserve. One fully clothed adult CLANNAD visual-novel sprite on genuine transparent alpha, clean antialiased edges. Preserve the edit target's age, facial proportions, recognizable identity, hair style, scale, camera, costume, body and rendering wherever no change is requested. No repeated beautification, eye enlargement, chin shrinking or generic smiling expression. Clean varied thick-to-thin contours, restrained refined internal lines, layered large/medium hair locks with coherent soft highlights and overlap depth; no dense scratches, oily equal white strips, plastic cloth or blurry flat hair. Soft neutral reusable illumination and matte opaque garments. No background, painted checkerboard, prop, extra figure, typography, logo, watermark, glow, external shadow or colored matte fringe. Keep full crown and all ahoge strands inside the existing canvas with its original upper margin. Preserve raw transparent alpha.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/may12/CGNG17B.png",
+        "role": "Edit target: accepted adult Nagisa worried face, hair, dress, frame and painting",
+        "sha256": "ee68df994a058932e40526ff3696f341265517e9917fe73d2f3efb66a2c3ef2a"
+      },
+      {
+        "path": "reference/original/images/cgng17by/cgng17by.png",
+        "role": "Original separate raised-fist gesture only",
+        "sha256": "2f8b68732a58ad7e67889010d9dccb97f78f4909c66e541353dc3902d8cdda6e"
+      }
+    ],
+    "references": [
+      "assets/art/may12/CGNG17B.png",
+      "reference/original/images/cgng17by/cgng17by.png"
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e15fbd4a-0413-4fb0-b7fd-f05a6a7eea7b.png",
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      255,
+      23,
+      860,
+      1448
+    ],
+    "sha256": "7377a72fe577fc07d3d2d0f0830d5b094fe2f71994bbd4011bfed90b89a0b5e5",
+    "actual_people": [
+      "古河渚"
+    ],
+    "picture_form": "Independent transparent portrait",
+    "raw_generated_png_preserved": true,
+    "layout_reference": "CGNG17B",
+    "source_opaque_bounds": [
+      380,
+      112,
+      918,
+      960
+    ],
+    "screen_top": 84.75,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGNG19BZ",
+    "output": "assets/art/after34/CGNG19BZ.png",
+    "reference": "reference/original/images/cgng19bz/cgng19bz.png",
+    "alpha": true,
+    "kind": "sprite",
+    "presentation": "portrait",
+    "prompt": "Create the missing Nagisa Furukawa casual variant CGNG19BZ. IMAGE1 is the EDIT TARGET, our accepted folded-hand master CGNG16BZ. IMAGE2 specifies ONLY the accepted original19B facial expression: strong soft cheek blush, slightly raised shy/concerned inner brows, open amber-brown eyes and a tiny round OPEN mouth. IMAGE3 confirms the original19BZ expression and folded-hand pose. CHANGE ONLY image1's facial expression/blush to match image2 and image3, without changing facial proportions, eye geometry/highlights or head angle. Preserve image1's exact brown hair, two complete long ahoge, pink clips, silhouette and painting. In particular preserve the EXACT folded forearms, hands resting gently one over the other at lower chest, finger overlaps, cuffs, sleeves, mint-green dress, pale decorative-point collar with shoulder loops, dark blue-green bow and long ribbon tails, waist, skirt and body. Do not transfer image2's lowered arms or change the shared hand pose, frame, scale or clothing. Keep the1086x1448 tall canvas proportions and exact target placement/lower crop. Use case: precise-object-edit / identity-preserve. One fully clothed adult CLANNAD visual-novel sprite on genuine transparent alpha, clean antialiased edges. Preserve the edit target's age, facial proportions, recognizable identity, hair style, scale, camera, costume, body and rendering wherever no change is requested. No repeated beautification, eye enlargement, chin shrinking or generic smiling expression. Clean varied thick-to-thin contours, restrained refined internal lines, layered large/medium hair locks with coherent soft highlights and overlap depth; no dense scratches, oily equal white strips, plastic cloth or blurry flat hair. Soft neutral reusable illumination and matte opaque garments. No background, painted checkerboard, prop, extra figure, typography, logo, watermark, glow, external shadow or colored matte fringe. Keep full crown and all ahoge strands inside the existing canvas with its original upper margin. Preserve raw transparent alpha.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after17/CGNG16BZ.png",
+        "role": "Edit target: accepted exact folded hands, cuffs, sleeves, body, hair and frame",
+        "sha256": "eedbdb1762e1cacfe0a676a0c1a305943f11bbd3b88253900929f0ee10970df9"
+      },
+      {
+        "path": "assets/art/after17/CGNG19B.png",
+        "role": "Accepted shy/flushed facial expression only; no pose or framing transfer",
+        "sha256": "8518684ab595ca74ea80c8bb8452c2bd27cf70f90c56ce92ce2a84f166a3bb39"
+      },
+      {
+        "path": "reference/original/images/cgng19bz/cgng19bz.png",
+        "role": "Original folded-hand shy/flushed expression confirmation",
+        "sha256": "02a252f138977466ddb0fff8e61e1787d48370f4cef4172a57d5f5a3098bef69"
+      }
+    ],
+    "references": [
+      "assets/art/after17/CGNG16BZ.png",
+      "assets/art/after17/CGNG19B.png",
+      "reference/original/images/cgng19bz/cgng19bz.png"
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-dc44153f-6ed7-4909-8097-5a66534286ec.png",
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      237,
+      22,
+      874,
+      1448
+    ],
+    "sha256": "00e464fd281e395d7b9bf4e9d6174debbe2210263cc42ebee7503186e273b621",
+    "actual_people": [
+      "古河渚"
+    ],
+    "picture_form": "Independent transparent portrait",
+    "raw_generated_png_preserved": true,
+    "layout_reference": "CGNG16BZ",
+    "source_opaque_bounds": [
+      380,
+      112,
+      918,
+      960
+    ],
+    "screen_top": 84.75,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "BG035AY",
+    "output": "assets/art/after34/BG035AY.png",
+    "reference": "reference/original/images/BG035AY/BG035AY.png",
+    "alpha": false,
+    "kind": "background",
+    "presentation": "scene",
+    "prompt": "Use case: lighting-weather. Create the missing CLANNAD background BG035AY. IMAGE1 is the EDIT TARGET and exact approved16:9 daylight shopping-street construction variant BG035A. IMAGE2 specifies ONLY the original sunset time, low sunlight from the LEFT and long warm/cool shadows. Change ONLY image1's lighting and sky colors to that clear dry sunset: warm gold/peach light from low left, gentle rose/peach clouds with some pale blue at upper right, glowing left-facing facades and warm yellow tactile paving, cooler soft purple shadows in the right alley and shaded surfaces. Preserve exposure and fine material readability, not a flat orange wash. STRICT GEOMETRY LOCK: keep image1's exact buildings, roofs, alley, clock and blank green sign panels, overhead arch, hanging lamps, red and white vending machines, doors/windows, pavement and yellow tactile-strip layout, poles/wires, foreground trees and shrubs, right utility box and all object positions and camera. Especially retain ALL green mesh and scaffolds on the left and central/right rooftops, remaining visibly green under sunset; do not simplify or remove them or change to a different street. No added lettering, storefront names, vehicles, objects or people. Keep lamps as in the original sunset, not invented night-time glow. Same crisp painted visual-novel environment quality and clean detailed materials as image1, harmonized realistic sunset illumination and long soft-edged shadows. Keep exact16:9 landscape composition and1672x941 proportions of image1. Fully opaque complete background, no UI, text overlay, border, watermark, collage, rain or night scene. No human figures are present in either reference; add none.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after24/BG035A.png",
+        "role": "Edit target and exact accepted16:9 street geometry, green construction mesh, shops, clock, paving and object positions",
+        "sha256": "6343262460d8f0a29ca2c9218d6d26c5b96270da2d880e4563671652861cb72c"
+      },
+      {
+        "path": "reference/original/images/BG035AY/BG035AY.png",
+        "role": "Original warm low-left sunset lighting and shadow direction",
+        "sha256": "9b9e7fabcb4eed42fe4028c98fa06a1182bd9b04ce7a537d74321e6b6b81c1d2"
+      }
+    ],
+    "references": [
+      "assets/art/after24/BG035A.png",
+      "reference/original/images/BG035AY/BG035AY.png"
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e99879e7-bb77-4e50-b5bf-6aa2d73c57dc.png",
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "27f2d829b56f07e70b0a02a338d894baa899c617f9aa2d959b3cff2337d437a3",
+    "actual_people": [],
+    "picture_form": "Opaque background",
+    "raw_generated_png_preserved": true,
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "FGSB03",
+    "output": "assets/art/after34/FGSB03.png",
+    "reference": "reference/original/images/FGSB03/FGSB03.png",
+    "alpha": false,
+    "kind": "event-cg",
+    "presentation": "scene",
+    "prompt": "Use case: identity-preserve / illustration-story. Create one refined complete opaque16:9 CLANNAD event CG FGSB03,1536x864 preferred. IMAGE1 is the original-game character, emotion, costume, pose, five-child count and bakery-entrance composition reference. This is a warm ordinary scene of teacher/mother SANAE FURUKAWA being joyfully surrounded by her five primary-school pupils after promising to continue teaching them. Preserve the affectionate crowded group and each person's distinct identity and action; do not turn it into a generic group portrait. CENTRAL ADULT: Sanae is the clearly ADULT mother/teacher with long chestnut/light-brown hair, the original two long top strands, large lavender bow behind the hair, original adult feminine face proportions, eyes closed in a delighted smile, soft blush and small open happy mouth. Preserve the original upper-body angle, one visible hand gently near her upper chest and the other naturally occluded. Exact visible clothing from image1: warm cream/tan high-neck knit sweater with gray-brown argyle yoke/front and blue denim lower garment where visible. Keep the source's actual sweater construction and occlusion; no pink apron, school uniform, new cardigan or copied pupil's plaid on Sanae. FIVE DISTINCT CHILDREN, exactly as placed in image1: (1) left blonde ponytail girl with green hair tie, white blouse and pale-green checked dress, facing in and clapping/raising her visible hands joyfully; (2) left-middle blue-haired child with glasses and pale-lavender clothing, smiling toward Sanae, partly hidden by the group/hair; (3) foreground back-facing gray/dark-haired child in a maroon plaid long-sleeved shirt, leaning into Sanae with arms around her waist, with the original back-of-head view; (4) right taller short-black-haired boy in red vest over dark camouflage-pattern sleeves, broad cheerful toothy grin with closed eyes and one raised fist; (5) lower-right green-haired boy in blue clothing, eyes closed smiling and leaning into the other boy/group as in the source. These are five anonymous schoolchildren, not other named CLANNAD cast. Keep their original ages and relative heights, hair, glasses, clothes, expressions and visible head angles. ANATOMY/OVERLAPS: carefully separate each person's shoulders, elbows, wrists and visible hands. Preserve original hugging/clapping/raised-fist ownership; do not make all arms merge into Sanae, add an arm or finger, fuse faces, create floating hands, duplicate a child or invent extra heads in window reflections. Naturally hide body parts behind the original overlaps; no invented gestures or visible hands where originally occluded. All characters remain fully clothed with natural innocent postures. DRAWING: confident clean thick-to-thin outlines, refined restrained inner detail, layered broad/medium hair locks with natural roots, soft varied highlights and coherent volume rather than dense parallel scratches, oily strips or plastic panels. Preserve Sanae's recognizable adult face and each child's individual features, no uniform beautification, enlarged eyes or shrunken chins. Soft matte knit, cotton, plaid, denim and vest fabrics with coherent folds. BACKGROUND/LIGHT: keep the bakery's wood-framed glass entrance, warm brick/door frame, faint bakery interior and golden late-afternoon reflections; warm light from upper left/back, with consistent soft facial/clothing fill and gentle warm rims across ALL six people. Features must remain legible, not blown out. No classroom, invented scenery, extra parents or other figures. COMPOSITION: retain the original close celebratory group, lively slight Dutch angle, expressive focal hierarchy and natural intentional foreground/lower-body crops. Extend horizontally to16:9 using the same entrance/brick/glass environment; do not stretch people, cut visible hands or crowns, zoom out into a distant crowd, or straighten everyone into sprites. Keep complete visible heads, Sanae's full hair strands and convincing shared space. One unified fully opaque illustration, no separate panels, captions, UI, writing, logos, watermark or border.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGSB03/FGSB03.png",
+        "role": "Original complete Sanae-and-five-children composition, individual figures, acting, exact clothing, gestures, overlaps and bakery entrance",
+        "sha256": "2ec46dbb6c62c930916546a62f576d51708a230068d642582691f601b6a270c7"
+      }
+    ],
+    "references": [
+      "reference/original/images/FGSB03/FGSB03.png"
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-af7181cd-4b64-4768-a998-432d3076e4c7.png",
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "0fe1322d38063389e66f98905b966870c9c89e1b94ff7c83ec236244758c900f",
+    "actual_people": [
+      "古河早苗",
+      "匿名小学生：金发马尾女孩",
+      "匿名小学生：蓝发眼镜孩子",
+      "匿名小学生：灰发背对镜头孩子",
+      "匿名小学生：黑发红背心男孩",
+      "匿名小学生：绿发蓝衣男孩"
+    ],
+    "picture_form": "Complete opaque event illustration",
+    "raw_generated_png_preserved": true,
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "FGCD02_ZH",
+    "output": "assets/art/after34/FGCD01_ZH.png",
+    "reference": "reference/original/images/fgcd02_ZH/fgcd02_ZH.png",
+    "alpha": true,
+    "kind": "event-cg",
+    "presentation": "scene",
+    "prompt": "Use case: identity-preserve / illustration-story. Asset type: one full visual-novel event graphic of Yoshino Yusuke's fictional album in its CD jewel case, to be shared by six changing titles. IMAGE1 is the original-game composition and performance reference, not a style-quality target. Create a refined new illustration with the same CD case and album performance-photo idea. IMPORTANT OUTPUT: a wide16:9 landscape canvas,1536x864 preferred, genuine transparent alpha everywhere OUTSIDE the complete jewel case; no room, tabletop, external glow or opaque background. One straight front-facing clear plastic jewel case centered in the canvas, approximately from22% to78% canvas width and5% to95% height. Preserve its square-ish CD-cover proportions, dark narrow ribbed spine at left, clear edges and opaque white paper insert. Keep the complete case inside the canvas. COVER LAYOUT: leave the upper22% of the white insert clean and BLANK for game-rendered changing titles; also keep the upper-right artist-name area blank. No letters, no Chinese text, no English text, no logo anywhere. The same illustrated performance photograph occupies the middle/lower insert, retaining ample white negative space above and to the right, like the original. CHARACTER REQUIREMENTS: only Yoshino Yusuke, an adult male rock musician. Preserve the original reference's dynamic singing performance: head angled up toward the microphone at left, mouth open in song, blue-black side-parted hair and bangs, black short-sleeved stage shirt, light electric guitar hanging across his lower body with its neck pointing diagonally right, shoulder strap, microphone and vertical stand. Preserve plausible original arm/hand positions and their overlaps with microphone and guitar; don't invent extra hands, fingers, instruments or performers. Render him as the recognizable adult male, not a generic pretty boy or female singer; original high-key lighting may partly shade/obscure his eyes, so don't invent a front-facing portrait or change the head angle. HAIR AND CLOTH: clean varied thick-to-thin contours, refined restrained inner detail; layered broad/medium blue-black hair locks with natural roots and visible silver-blue lustre along their curves, clear light/midtone/overlap depth. No radial black-point whorl, uniform bright ring, dense parallel scratches, oily white ribbons, matte blurry hair mass or plastic panels. Keep black stage clothing soft matte fabric, coherent folds, shoulders and anatomy; no electrician jacket, helmet or other costume. SCENE/LIGHTING INSIDE THE PHOTO: convincing white/cool-blue/purple concert backlighting and soft bright stage atmosphere, preserving the original luminous performance mood while making human and instrument structure legible. The musician and photo lighting must agree; no unrelated scenery or other people. The case and paper remain clean believable product materials. Single unified jewel-case artwork with the musician and photograph already composed into its insert; keep all title areas entirely blank for native text. Exactly one case, no collage, no duplicate figure, no extra graphic tiles, no watermark, checkerboard, labels, typography or baked backdrop. Preserve actual transparent alpha around the case and clean antialiased edges.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/fgcd01_ZH/fgcd01_ZH.png",
+        "role": "Original jewel-case composition, Yoshino singing performance, black shirt, microphone, guitar and blue-purple stage lighting; title areas made blank for native text",
+        "sha256": "43e54c232ff544dca1fc790247c9afb6ab059cc606583b1ba1bf600379e659f5"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-cd975530-9b39-40c7-800f-bc6b1ed4f077.png",
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      324,
+      28,
+      1349,
+      919
+    ],
+    "sha256": "463b7aa2c6b68b5e2011e951655fb67484a3f5bedd73efd870d83b1bdeb1b08d",
+    "actual_people": [
+      "芳野祐介"
+    ],
+    "picture_form": "Full jewel-case performance illustration; transparent outside case, opaque insert and native title overlay",
+    "raw_generated_png_preserved": true,
+    "logical_aliases": [
+      "FGCD02_ZH",
+      "FGCD03_ZH",
+      "FGCD04_ZH",
+      "FGCD05_ZH",
+      "FGCD06_ZH"
+    ],
+    "visual_review": "Raw generated case and performance viewed: adult side-parted blue-black hair with silver-blue stage highlights, head angled toward microphone, open singing mouth, black short-sleeved shirt, plausible visible hand and microphone overlap, light electric guitar and strap. Complete case fits transparent canvas, header and artist-name regions blank.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ],
+    "alias_of": "FGCD01_ZH",
+    "native_title_resource": "FGCD02_ZH",
+    "source_validation_reference": "reference/original/images/fgcd02_ZH/fgcd02_ZH.png",
+    "source_validation_role": "Original title and backdrop validation only; this variant was not a generator input.",
+    "reference_role": "Corresponding original title/backdrop reference, not an image-generation input; see reference_inputs for the sole actual input."
+  },
+  {
+    "resource": "FGCD03_ZH",
+    "output": "assets/art/after34/FGCD01_ZH.png",
+    "reference": "reference/original/images/fgcd03_ZH/fgcd03_ZH.png",
+    "alpha": true,
+    "kind": "event-cg",
+    "presentation": "scene",
+    "prompt": "Use case: identity-preserve / illustration-story. Asset type: one full visual-novel event graphic of Yoshino Yusuke's fictional album in its CD jewel case, to be shared by six changing titles. IMAGE1 is the original-game composition and performance reference, not a style-quality target. Create a refined new illustration with the same CD case and album performance-photo idea. IMPORTANT OUTPUT: a wide16:9 landscape canvas,1536x864 preferred, genuine transparent alpha everywhere OUTSIDE the complete jewel case; no room, tabletop, external glow or opaque background. One straight front-facing clear plastic jewel case centered in the canvas, approximately from22% to78% canvas width and5% to95% height. Preserve its square-ish CD-cover proportions, dark narrow ribbed spine at left, clear edges and opaque white paper insert. Keep the complete case inside the canvas. COVER LAYOUT: leave the upper22% of the white insert clean and BLANK for game-rendered changing titles; also keep the upper-right artist-name area blank. No letters, no Chinese text, no English text, no logo anywhere. The same illustrated performance photograph occupies the middle/lower insert, retaining ample white negative space above and to the right, like the original. CHARACTER REQUIREMENTS: only Yoshino Yusuke, an adult male rock musician. Preserve the original reference's dynamic singing performance: head angled up toward the microphone at left, mouth open in song, blue-black side-parted hair and bangs, black short-sleeved stage shirt, light electric guitar hanging across his lower body with its neck pointing diagonally right, shoulder strap, microphone and vertical stand. Preserve plausible original arm/hand positions and their overlaps with microphone and guitar; don't invent extra hands, fingers, instruments or performers. Render him as the recognizable adult male, not a generic pretty boy or female singer; original high-key lighting may partly shade/obscure his eyes, so don't invent a front-facing portrait or change the head angle. HAIR AND CLOTH: clean varied thick-to-thin contours, refined restrained inner detail; layered broad/medium blue-black hair locks with natural roots and visible silver-blue lustre along their curves, clear light/midtone/overlap depth. No radial black-point whorl, uniform bright ring, dense parallel scratches, oily white ribbons, matte blurry hair mass or plastic panels. Keep black stage clothing soft matte fabric, coherent folds, shoulders and anatomy; no electrician jacket, helmet or other costume. SCENE/LIGHTING INSIDE THE PHOTO: convincing white/cool-blue/purple concert backlighting and soft bright stage atmosphere, preserving the original luminous performance mood while making human and instrument structure legible. The musician and photo lighting must agree; no unrelated scenery or other people. The case and paper remain clean believable product materials. Single unified jewel-case artwork with the musician and photograph already composed into its insert; keep all title areas entirely blank for native text. Exactly one case, no collage, no duplicate figure, no extra graphic tiles, no watermark, checkerboard, labels, typography or baked backdrop. Preserve actual transparent alpha around the case and clean antialiased edges.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/fgcd01_ZH/fgcd01_ZH.png",
+        "role": "Original jewel-case composition, Yoshino singing performance, black shirt, microphone, guitar and blue-purple stage lighting; title areas made blank for native text",
+        "sha256": "43e54c232ff544dca1fc790247c9afb6ab059cc606583b1ba1bf600379e659f5"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-cd975530-9b39-40c7-800f-bc6b1ed4f077.png",
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      324,
+      28,
+      1349,
+      919
+    ],
+    "sha256": "463b7aa2c6b68b5e2011e951655fb67484a3f5bedd73efd870d83b1bdeb1b08d",
+    "actual_people": [
+      "芳野祐介"
+    ],
+    "picture_form": "Full jewel-case performance illustration; transparent outside case, opaque insert and native title overlay",
+    "raw_generated_png_preserved": true,
+    "logical_aliases": [
+      "FGCD02_ZH",
+      "FGCD03_ZH",
+      "FGCD04_ZH",
+      "FGCD05_ZH",
+      "FGCD06_ZH"
+    ],
+    "visual_review": "Raw generated case and performance viewed: adult side-parted blue-black hair with silver-blue stage highlights, head angled toward microphone, open singing mouth, black short-sleeved shirt, plausible visible hand and microphone overlap, light electric guitar and strap. Complete case fits transparent canvas, header and artist-name regions blank.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ],
+    "alias_of": "FGCD01_ZH",
+    "native_title_resource": "FGCD03_ZH",
+    "source_validation_reference": "reference/original/images/fgcd03_ZH/fgcd03_ZH.png",
+    "source_validation_role": "Original title and backdrop validation only; this variant was not a generator input.",
+    "reference_role": "Corresponding original title/backdrop reference, not an image-generation input; see reference_inputs for the sole actual input."
+  },
+  {
+    "resource": "FGCD04_ZH",
+    "output": "assets/art/after34/FGCD01_ZH.png",
+    "reference": "reference/original/images/fgcd04_ZH/fgcd04_ZH.png",
+    "alpha": true,
+    "kind": "event-cg",
+    "presentation": "scene",
+    "prompt": "Use case: identity-preserve / illustration-story. Asset type: one full visual-novel event graphic of Yoshino Yusuke's fictional album in its CD jewel case, to be shared by six changing titles. IMAGE1 is the original-game composition and performance reference, not a style-quality target. Create a refined new illustration with the same CD case and album performance-photo idea. IMPORTANT OUTPUT: a wide16:9 landscape canvas,1536x864 preferred, genuine transparent alpha everywhere OUTSIDE the complete jewel case; no room, tabletop, external glow or opaque background. One straight front-facing clear plastic jewel case centered in the canvas, approximately from22% to78% canvas width and5% to95% height. Preserve its square-ish CD-cover proportions, dark narrow ribbed spine at left, clear edges and opaque white paper insert. Keep the complete case inside the canvas. COVER LAYOUT: leave the upper22% of the white insert clean and BLANK for game-rendered changing titles; also keep the upper-right artist-name area blank. No letters, no Chinese text, no English text, no logo anywhere. The same illustrated performance photograph occupies the middle/lower insert, retaining ample white negative space above and to the right, like the original. CHARACTER REQUIREMENTS: only Yoshino Yusuke, an adult male rock musician. Preserve the original reference's dynamic singing performance: head angled up toward the microphone at left, mouth open in song, blue-black side-parted hair and bangs, black short-sleeved stage shirt, light electric guitar hanging across his lower body with its neck pointing diagonally right, shoulder strap, microphone and vertical stand. Preserve plausible original arm/hand positions and their overlaps with microphone and guitar; don't invent extra hands, fingers, instruments or performers. Render him as the recognizable adult male, not a generic pretty boy or female singer; original high-key lighting may partly shade/obscure his eyes, so don't invent a front-facing portrait or change the head angle. HAIR AND CLOTH: clean varied thick-to-thin contours, refined restrained inner detail; layered broad/medium blue-black hair locks with natural roots and visible silver-blue lustre along their curves, clear light/midtone/overlap depth. No radial black-point whorl, uniform bright ring, dense parallel scratches, oily white ribbons, matte blurry hair mass or plastic panels. Keep black stage clothing soft matte fabric, coherent folds, shoulders and anatomy; no electrician jacket, helmet or other costume. SCENE/LIGHTING INSIDE THE PHOTO: convincing white/cool-blue/purple concert backlighting and soft bright stage atmosphere, preserving the original luminous performance mood while making human and instrument structure legible. The musician and photo lighting must agree; no unrelated scenery or other people. The case and paper remain clean believable product materials. Single unified jewel-case artwork with the musician and photograph already composed into its insert; keep all title areas entirely blank for native text. Exactly one case, no collage, no duplicate figure, no extra graphic tiles, no watermark, checkerboard, labels, typography or baked backdrop. Preserve actual transparent alpha around the case and clean antialiased edges.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/fgcd01_ZH/fgcd01_ZH.png",
+        "role": "Original jewel-case composition, Yoshino singing performance, black shirt, microphone, guitar and blue-purple stage lighting; title areas made blank for native text",
+        "sha256": "43e54c232ff544dca1fc790247c9afb6ab059cc606583b1ba1bf600379e659f5"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-cd975530-9b39-40c7-800f-bc6b1ed4f077.png",
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      324,
+      28,
+      1349,
+      919
+    ],
+    "sha256": "463b7aa2c6b68b5e2011e951655fb67484a3f5bedd73efd870d83b1bdeb1b08d",
+    "actual_people": [
+      "芳野祐介"
+    ],
+    "picture_form": "Full jewel-case performance illustration; transparent outside case, opaque insert and native title overlay",
+    "raw_generated_png_preserved": true,
+    "logical_aliases": [
+      "FGCD02_ZH",
+      "FGCD03_ZH",
+      "FGCD04_ZH",
+      "FGCD05_ZH",
+      "FGCD06_ZH"
+    ],
+    "visual_review": "Raw generated case and performance viewed: adult side-parted blue-black hair with silver-blue stage highlights, head angled toward microphone, open singing mouth, black short-sleeved shirt, plausible visible hand and microphone overlap, light electric guitar and strap. Complete case fits transparent canvas, header and artist-name regions blank.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ],
+    "alias_of": "FGCD01_ZH",
+    "native_title_resource": "FGCD04_ZH",
+    "source_validation_reference": "reference/original/images/fgcd04_ZH/fgcd04_ZH.png",
+    "source_validation_role": "Original title and backdrop validation only; this variant was not a generator input.",
+    "reference_role": "Corresponding original title/backdrop reference, not an image-generation input; see reference_inputs for the sole actual input."
+  },
+  {
+    "resource": "FGCD05_ZH",
+    "output": "assets/art/after34/FGCD01_ZH.png",
+    "reference": "reference/original/images/fgcd05_ZH/fgcd05_ZH.png",
+    "alpha": true,
+    "kind": "event-cg",
+    "presentation": "scene",
+    "prompt": "Use case: identity-preserve / illustration-story. Asset type: one full visual-novel event graphic of Yoshino Yusuke's fictional album in its CD jewel case, to be shared by six changing titles. IMAGE1 is the original-game composition and performance reference, not a style-quality target. Create a refined new illustration with the same CD case and album performance-photo idea. IMPORTANT OUTPUT: a wide16:9 landscape canvas,1536x864 preferred, genuine transparent alpha everywhere OUTSIDE the complete jewel case; no room, tabletop, external glow or opaque background. One straight front-facing clear plastic jewel case centered in the canvas, approximately from22% to78% canvas width and5% to95% height. Preserve its square-ish CD-cover proportions, dark narrow ribbed spine at left, clear edges and opaque white paper insert. Keep the complete case inside the canvas. COVER LAYOUT: leave the upper22% of the white insert clean and BLANK for game-rendered changing titles; also keep the upper-right artist-name area blank. No letters, no Chinese text, no English text, no logo anywhere. The same illustrated performance photograph occupies the middle/lower insert, retaining ample white negative space above and to the right, like the original. CHARACTER REQUIREMENTS: only Yoshino Yusuke, an adult male rock musician. Preserve the original reference's dynamic singing performance: head angled up toward the microphone at left, mouth open in song, blue-black side-parted hair and bangs, black short-sleeved stage shirt, light electric guitar hanging across his lower body with its neck pointing diagonally right, shoulder strap, microphone and vertical stand. Preserve plausible original arm/hand positions and their overlaps with microphone and guitar; don't invent extra hands, fingers, instruments or performers. Render him as the recognizable adult male, not a generic pretty boy or female singer; original high-key lighting may partly shade/obscure his eyes, so don't invent a front-facing portrait or change the head angle. HAIR AND CLOTH: clean varied thick-to-thin contours, refined restrained inner detail; layered broad/medium blue-black hair locks with natural roots and visible silver-blue lustre along their curves, clear light/midtone/overlap depth. No radial black-point whorl, uniform bright ring, dense parallel scratches, oily white ribbons, matte blurry hair mass or plastic panels. Keep black stage clothing soft matte fabric, coherent folds, shoulders and anatomy; no electrician jacket, helmet or other costume. SCENE/LIGHTING INSIDE THE PHOTO: convincing white/cool-blue/purple concert backlighting and soft bright stage atmosphere, preserving the original luminous performance mood while making human and instrument structure legible. The musician and photo lighting must agree; no unrelated scenery or other people. The case and paper remain clean believable product materials. Single unified jewel-case artwork with the musician and photograph already composed into its insert; keep all title areas entirely blank for native text. Exactly one case, no collage, no duplicate figure, no extra graphic tiles, no watermark, checkerboard, labels, typography or baked backdrop. Preserve actual transparent alpha around the case and clean antialiased edges.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/fgcd01_ZH/fgcd01_ZH.png",
+        "role": "Original jewel-case composition, Yoshino singing performance, black shirt, microphone, guitar and blue-purple stage lighting; title areas made blank for native text",
+        "sha256": "43e54c232ff544dca1fc790247c9afb6ab059cc606583b1ba1bf600379e659f5"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-cd975530-9b39-40c7-800f-bc6b1ed4f077.png",
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      324,
+      28,
+      1349,
+      919
+    ],
+    "sha256": "463b7aa2c6b68b5e2011e951655fb67484a3f5bedd73efd870d83b1bdeb1b08d",
+    "actual_people": [
+      "芳野祐介"
+    ],
+    "picture_form": "Full jewel-case performance illustration; transparent outside case, opaque insert and native title overlay",
+    "raw_generated_png_preserved": true,
+    "logical_aliases": [
+      "FGCD02_ZH",
+      "FGCD03_ZH",
+      "FGCD04_ZH",
+      "FGCD05_ZH",
+      "FGCD06_ZH"
+    ],
+    "visual_review": "Raw generated case and performance viewed: adult side-parted blue-black hair with silver-blue stage highlights, head angled toward microphone, open singing mouth, black short-sleeved shirt, plausible visible hand and microphone overlap, light electric guitar and strap. Complete case fits transparent canvas, header and artist-name regions blank.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ],
+    "alias_of": "FGCD01_ZH",
+    "native_title_resource": "FGCD05_ZH",
+    "source_validation_reference": "reference/original/images/fgcd05_ZH/fgcd05_ZH.png",
+    "source_validation_role": "Original title and backdrop validation only; this variant was not a generator input.",
+    "reference_role": "Corresponding original title/backdrop reference, not an image-generation input; see reference_inputs for the sole actual input."
+  },
+  {
+    "resource": "FGCD06_ZH",
+    "output": "assets/art/after34/FGCD01_ZH.png",
+    "reference": "reference/original/images/fgcd06_ZH/fgcd06_ZH.png",
+    "alpha": true,
+    "kind": "event-cg",
+    "presentation": "scene",
+    "prompt": "Use case: identity-preserve / illustration-story. Asset type: one full visual-novel event graphic of Yoshino Yusuke's fictional album in its CD jewel case, to be shared by six changing titles. IMAGE1 is the original-game composition and performance reference, not a style-quality target. Create a refined new illustration with the same CD case and album performance-photo idea. IMPORTANT OUTPUT: a wide16:9 landscape canvas,1536x864 preferred, genuine transparent alpha everywhere OUTSIDE the complete jewel case; no room, tabletop, external glow or opaque background. One straight front-facing clear plastic jewel case centered in the canvas, approximately from22% to78% canvas width and5% to95% height. Preserve its square-ish CD-cover proportions, dark narrow ribbed spine at left, clear edges and opaque white paper insert. Keep the complete case inside the canvas. COVER LAYOUT: leave the upper22% of the white insert clean and BLANK for game-rendered changing titles; also keep the upper-right artist-name area blank. No letters, no Chinese text, no English text, no logo anywhere. The same illustrated performance photograph occupies the middle/lower insert, retaining ample white negative space above and to the right, like the original. CHARACTER REQUIREMENTS: only Yoshino Yusuke, an adult male rock musician. Preserve the original reference's dynamic singing performance: head angled up toward the microphone at left, mouth open in song, blue-black side-parted hair and bangs, black short-sleeved stage shirt, light electric guitar hanging across his lower body with its neck pointing diagonally right, shoulder strap, microphone and vertical stand. Preserve plausible original arm/hand positions and their overlaps with microphone and guitar; don't invent extra hands, fingers, instruments or performers. Render him as the recognizable adult male, not a generic pretty boy or female singer; original high-key lighting may partly shade/obscure his eyes, so don't invent a front-facing portrait or change the head angle. HAIR AND CLOTH: clean varied thick-to-thin contours, refined restrained inner detail; layered broad/medium blue-black hair locks with natural roots and visible silver-blue lustre along their curves, clear light/midtone/overlap depth. No radial black-point whorl, uniform bright ring, dense parallel scratches, oily white ribbons, matte blurry hair mass or plastic panels. Keep black stage clothing soft matte fabric, coherent folds, shoulders and anatomy; no electrician jacket, helmet or other costume. SCENE/LIGHTING INSIDE THE PHOTO: convincing white/cool-blue/purple concert backlighting and soft bright stage atmosphere, preserving the original luminous performance mood while making human and instrument structure legible. The musician and photo lighting must agree; no unrelated scenery or other people. The case and paper remain clean believable product materials. Single unified jewel-case artwork with the musician and photograph already composed into its insert; keep all title areas entirely blank for native text. Exactly one case, no collage, no duplicate figure, no extra graphic tiles, no watermark, checkerboard, labels, typography or baked backdrop. Preserve actual transparent alpha around the case and clean antialiased edges.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/fgcd01_ZH/fgcd01_ZH.png",
+        "role": "Original jewel-case composition, Yoshino singing performance, black shirt, microphone, guitar and blue-purple stage lighting; title areas made blank for native text",
+        "sha256": "43e54c232ff544dca1fc790247c9afb6ab059cc606583b1ba1bf600379e659f5"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-cd975530-9b39-40c7-800f-bc6b1ed4f077.png",
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      324,
+      28,
+      1349,
+      919
+    ],
+    "sha256": "463b7aa2c6b68b5e2011e951655fb67484a3f5bedd73efd870d83b1bdeb1b08d",
+    "actual_people": [
+      "芳野祐介"
+    ],
+    "picture_form": "Full jewel-case performance illustration; transparent outside case, opaque insert and native title overlay",
+    "raw_generated_png_preserved": true,
+    "logical_aliases": [
+      "FGCD02_ZH",
+      "FGCD03_ZH",
+      "FGCD04_ZH",
+      "FGCD05_ZH",
+      "FGCD06_ZH"
+    ],
+    "visual_review": "Raw generated case and performance viewed: adult side-parted blue-black hair with silver-blue stage highlights, head angled toward microphone, open singing mouth, black short-sleeved shirt, plausible visible hand and microphone overlap, light electric guitar and strap. Complete case fits transparent canvas, header and artist-name regions blank.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ],
+    "alias_of": "FGCD01_ZH",
+    "native_title_resource": "FGCD06_ZH",
+    "source_validation_reference": "reference/original/images/fgcd06_ZH/fgcd06_ZH.png",
+    "source_validation_role": "Original title and backdrop validation only; this variant was not a generator input.",
+    "reference_role": "Corresponding original title/backdrop reference, not an image-generation input; see reference_inputs for the sole actual input."
   }
 ]

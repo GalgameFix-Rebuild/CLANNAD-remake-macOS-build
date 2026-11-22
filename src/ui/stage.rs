@@ -20,6 +20,17 @@ pub(super) fn draw(
     alpha: f32,
     effects: Effects<'_>,
 ) {
+    let album = clannad_remake::captions::album_cover(resource);
+    if let Some(cover) = album {
+        let (left, right) = if cover.blue_backdrop {
+            ([0.20, 0.33, 0.44, alpha], [0.53, 0.72, 0.78, alpha])
+        } else {
+            ([0.89, 0.89, 0.95, alpha], [0.99, 0.90, 0.93, alpha])
+        };
+        // This matte sits behind the shared transparent case, outside the
+        // ordinary background/portrait indexing and character-tone effects.
+        f.horizontal_gradient([0., 0., 1280., 720.], left, right);
+    }
     let start = f.quads.len();
     let facial = effects.motion.and_then(|motion| {
         motion.facial_resource(
@@ -214,6 +225,57 @@ pub(super) fn draw(
             }
         }
     }
+    if let Some(cover) = album {
+        draw_album_title(f, resource, cover, alpha);
+    }
+}
+
+fn draw_album_title(
+    f: &mut Frame,
+    resource: &str,
+    cover: &clannad_remake::captions::AlbumCover,
+    alpha: f32,
+) {
+    let mode = f.text_mode;
+    let lines: Vec<(FontTarget, f32, f32)> = if mode.bilingual() {
+        let primary = mode.primary();
+        let secondary = if primary == FontTarget::Japanese { FontTarget::Game } else { FontTarget::Japanese };
+        vec![(primary, 71., 28.), (secondary, 112., 23.)]
+    } else {
+        vec![(mode.primary(), 84., 32.)]
+    };
+    for (font, y, preferred) in lines {
+        let (title, prefix) = if font == FontTarget::Japanese {
+            (cover.japanese.as_str(), cover.red_prefix_japanese.as_str())
+        } else {
+            (cover.chinese.as_str(), cover.red_prefix_chinese.as_str())
+        };
+        let units = |text: &str| -> f32 {
+            text.chars().map(|c| if c.is_ascii_whitespace() { 0.34 } else if c.is_ascii() { 0.62 } else { 1. }).sum()
+        };
+        let size = preferred.min(590. / units(title).max(1.));
+        let purple = [99, 87, 162, (255. * alpha) as u8];
+        let style = TextStyle::default();
+        let id = format!("album.{resource}.{}", font.index());
+        if prefix.is_empty() {
+            f.styled_text(id, title, [340., y, 660., 49.], size, purple,
+                TextStyle { centered: true, ..style });
+            f.text.last_mut().unwrap().font = font;
+        } else {
+            let left = 670. - units(title) * size * 0.5;
+            let prefix_width = units(prefix) * size;
+            f.styled_text(format!("{id}.prefix"), prefix, [left, y, prefix_width + 20., 49.], size,
+                [192, 65, 91, (255. * alpha) as u8], style);
+            f.text.last_mut().unwrap().font = font;
+            f.styled_text(format!("{id}.suffix"), title.strip_prefix(prefix).unwrap_or(title),
+                [left + prefix_width, y, 1010. - left - prefix_width, 49.], size, purple, style);
+            f.text.last_mut().unwrap().font = font;
+        }
+    }
+    f.styled_text(format!("album.{resource}.artist"), "Yusuke Yoshino",
+        [753., 163., 247., 36.], 23., [64, 137, 182, (255. * alpha) as u8],
+        TextStyle { right_aligned: true, ..Default::default() });
+    f.text.last_mut().unwrap().font = FontTarget::Ui;
 }
 
 pub(super) fn overlays(

@@ -10,6 +10,7 @@ def build_chapter(compiler,spec):
  base_score=BASE/f'assets/direction/opening-{previous}-complete-v5.json';base_story=BASE/f'assets/story/opening-{previous}-complete-v5.json';base_links=BASE/f'assets/direction/{previous}-message-links.json';profiles_path=BASE/spec['profiles']
  inputs=[base_score,base_story,base_links,profiles_path,Path(__file__),BASE/f'tools/{epoch}.py',*[BASE/'tools'/name for name in ['compile_chapters.py','chapter_commands.py','chapter_explore.py','chapter_dates.py','chapter-explorer/src/main.rs']],BASE/'reference/original/scripts/source/_CL_forCLANNAD.ss',BASE/'reference/original/scripts/source/_CL_sys01.inc']
  inputs += [BASE/f'reference/original/scripts/source/{scene}.ss' for scene in ranges]+[BASE/f'reference/original/scripts/dialogue-zh/{scene}.json' for scene in ranges]+sorted((BASE/'reference/original/localization').glob('text*.csv'))
+ if spec.get('conditional_fixtures'):inputs.append(BASE/spec['conditional_fixtures'])
  h=hashlib.sha256()
  for p in inputs:h.update(p.read_bytes())
  cache=BASE/f'artifacts/{epoch}'/f'compiled-{h.hexdigest()}.json';cache.parent.mkdir(exist_ok=True)
@@ -18,11 +19,13 @@ def build_chapter(compiler,spec):
  story,score=load(base_story),load(base_score);old_end=len(score['steps']);old_count=len(story['nodes']);entry=score['entry_points']['after-story']['cursor']
  compiler.story,compiler.score=story,score;compiler.nodes,compiler.steps=story['nodes'],score['steps'];compiler.coverage=copy.deepcopy(score['coverage']['active_source_lines']);compiler.reuse_message_ids=True;compiler.known_message_nodes={n['id']:n for n in story['nodes']};compiler.inline_message_tails=True;compiler.effect_only_combo_voices=True;compiler.bounded_next_scenes=set(spec.get('bounded_next_scenes',[]));compiler.resumable_pcm={'HOWACHA'}|set(spec.get('resumable_pcm',[]));compiler.chapter_key=key
  source=sys.modules[type(compiler).__module__]
- for scene,(first,last) in ranges.items():
+ for scene in ranges:
   if scene not in source.SCENES:source.SCENES.append(scene)
+ for scene,(first,last) in ranges.items():
   compiler.rows[scene]={r['text_id']:r for r in load(BASE/f'reference/original/scripts/dialogue-zh/{scene}.json')['dialogue']};compiler.background='CURRENT';compiler.close=False;compiler.pending_voice=None;compiler.filter_mode,compiler.pending_filter='none',None
   compiler.emit('chapter',scene,first,date=title,chapter_key=key,review_day=0);compiler.compile(scene,first=first,last=last)
-  compiler.ends.append(compiler.emit('goto',scene,last,target=0,next_scene=spec['next_jump']))
+  continuation=scene==spec.get('continuation_scene',next(iter(ranges)))
+  compiler.ends.append(compiler.emit('goto',scene,last,target=0,next_scene=spec['next_jump'] if continuation else scene+':bounded-callee-end'))
   # Source jumps to the next day's label share one resumable production exit.
   for label in spec.get('boundary_labels',{}).get(scene,[]):
    compiler.labels[(scene,label)]=len(score['steps'])-1
@@ -42,6 +45,15 @@ def build_chapter(compiler,spec):
    if field in step:assert step[field]>=entry;step[field]-=entry
  from chapter_explore import explore_native
  profiles=load(profiles_path);fixtures=[dict(p['flags'],**{'@タイトル＿モード':2}) for p in profiles]
+ # Predicate-only review fixtures stay separate from recovered normal profiles.
+ # They cover source branches requiring future progress without granting it.
+ conditional=[]
+ if spec.get('conditional_fixtures'):
+  conditional=load(BASE/spec['conditional_fixtures'])['fixtures']
+  for case in conditional:
+   assert case['synthetic'] and not case['normal_progress_granted']
+   origin=load(BASE/case['base_profile_file'])[case['base_profile_index']]['flags']
+   fixtures.append(dict(origin,**case['overrides'],**{'@タイトル＿モード':2}))
  # Observe the shared exit itself so prefix memoization retains every old
  # last-message identity when multiple authored endings join at that exit.
  result=explore_native(relative,fixtures,observe_from=resume_at-entry,conditional=False)
@@ -63,5 +75,9 @@ def build_chapter(compiler,spec):
  score['compatible_revisions'].append(dict(fingerprint=spec['previous_fingerprint'],identity_through=old_end,finished_cursors={ident:old_end for ident in boundaries}));score['chapter_sections'][key]=dict(title=title,review_group=37,order=spec['order'],calendar=spec['calendar'],first_message=spec['first_message'])
  if spec['calendar'] is None:score['chapter_sections'][key].pop('calendar',None)
  score['coverage'][epoch+'_incremental']={k:result[k] for k in ['explored_states','executed_events','completed','maximum_choices']};score['coverage'].update(message_count=len(story['nodes']),event_count=len(score['steps']),by_kind=dict(Counter(s['kind'] for s in score['steps'])),active_source_lines=compiler.coverage)
+ if conditional:
+  score['coverage'][epoch+'_incremental'].update(genuine_profiles=len(profiles),synthetic_predicate_fixtures=len(conditional),conditional_fixture_source=spec['conditional_fixtures'])
  score['scope']=spec['scope'];story.update(title='学园篇与 After Story',scope=score['scope']);score['review_routes']=dict(sorted(score['review_routes'].items()));links={tuple(row) for row in load(base_links)}|result['message_links']
+ sources={row['file'] for row in score['sources']}
+ score['sources'] += [dict(file=scene+'.ss',sha256=hashlib.sha256((BASE/f'reference/original/scripts/source/{scene}.ss').read_bytes()).hexdigest()) for scene in ranges if scene+'.ss' not in sources]
  r=dict(story=story,score=score,message_links=sorted(links,key=lambda r:(r[0],r[1],r[2] or -1)));cache.write_text(json.dumps(r,ensure_ascii=False)+'\n');return story,score,links

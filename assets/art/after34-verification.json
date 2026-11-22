@@ -1,0 +1,325 @@
+{
+  "status": "completed",
+  "chapter_key": "after-34",
+  "title": "After Story · 六月的故事",
+  "score_fingerprint": "08aa91b0e1b89b97",
+  "user_art_acceptance": "pending",
+  "review_scope": "Only new June source/called stories, new media and affected prior save/history/navigation interfaces. Previous School/media records reused. Two recorded Nagisa witnesses replayed solely for the newly required Sanae inheritance alternative.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "af8b078c6d5d9195061e541be63ff7409ea427d9",
+    "previous_fingerprint": "57473853a76c5354",
+    "previous_events": 175210,
+    "previous_messages": 87919,
+    "previous_score": "assets/direction/opening-after33-complete-v5.json",
+    "previous_story": "assets/story/opening-after33-complete-v5.json",
+    "chapter_key": "after-34",
+    "title": "After Story · 六月的故事",
+    "source_ranges": {
+      "seen6800.ss": [
+        10735,
+        10818
+      ],
+      "seen7000.ss": [
+        1,
+        2103
+      ],
+      "seen7100.ss": [
+        1605,
+        4478
+      ]
+    },
+    "previous_art_count": 1267,
+    "previous_art_canonical_sha256": "3f7e244d8a4f8fc558d884fbf0767e199d7848df5bc41a2d97e95b2482555442",
+    "previous_scene_anchors": 2744,
+    "previous_scene_anchors_canonical_sha256": "e602171a8d7342f524153abc23f232d8b5c7fded423cea43b8b7a247f73a131b",
+    "scope_notes": [
+      "Two conditional called stories and the original undated June transition; RETURN resumes the caller before the following dinner.",
+      "Nine genuine inherited profiles: seven unchanged plus two recovered by the alternative original Nagisa reply, keeping the actual good ending.",
+      "Seven radio messages require the later child-clear flag. One separately labeled synthetic predicate-only fixture validates this source branch without granting normal player progress.",
+      "1889 nodes represent1891 original speech clauses, including two paired simultaneous messages. Five original menus, light gains, PCM and returns retained.",
+      "Eight physical PNGs provide thirteen new logical resources; all six translated album titles and original backdrops use one shared cover image plus native text.",
+      "Incremental checks cover new content and affected save/navigation interfaces; prior completed chapters and media retain their existing evidence."
+    ]
+  },
+  "totals": {
+    "messages": 89808,
+    "events": 178890,
+    "original_voices": 38470,
+    "logical_art_resources": 1280,
+    "canonical_art_pngs": 1275,
+    "checkpoints": 4723,
+    "timeline_anchors": 2813,
+    "timeline_kinds": {
+      "scene": 4051,
+      "choice": 296
+    },
+    "timeline_links": 5281
+  },
+  "incremental": {
+    "message_nodes": 1889,
+    "original_speech_clauses": 1891,
+    "parallel_message_blocks": 2,
+    "events": 3680,
+    "used_voice_ids": 984,
+    "new_voice_files": 982,
+    "reused_voice_ids": [
+      "710003720",
+      "710003740"
+    ],
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 8,
+    "new_logical_art_resources": 13,
+    "new_portraits": 4,
+    "new_backgrounds": 1,
+    "new_full_cgs": 3,
+    "reused_art": 96,
+    "new_timeline_anchors": 69,
+    "new_choices": 5
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 4,
+    "rust_ui": 2,
+    "result": "passed",
+    "logs": [
+      "artifacts/after34/python-tests.log",
+      "artifacts/after34/rust-tests.log"
+    ],
+    "audio": "artifacts/after34/new-audio-verification.json",
+    "comparison": "artifacts/after34/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 82,
+      "record": "artifacts/after34/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 28,
+      "record": "artifacts/after34/native-saves/checkpoints.json"
+    },
+    "native-japanese": {
+      "count": 1,
+      "record": "artifacts/after34/native-japanese/checkpoints.json"
+    },
+    "native-bilingual_chinese": {
+      "count": 1,
+      "record": "artifacts/after34/native-bilingual_chinese/checkpoints.json"
+    },
+    "native-bilingual_japanese": {
+      "count": 1,
+      "record": "artifacts/after34/native-bilingual_japanese/checkpoints.json"
+    },
+    "native-engine-entry": {
+      "count": 1,
+      "record": "artifacts/after34/native-engine-entry/checkpoints.json"
+    }
+  },
+  "native_total": 114,
+  "manual_native_review": {
+    "status": "passed",
+    "raw_new_pngs_viewed": 8,
+    "canonical_assets": [
+      {
+        "output": "assets/art/after34/FGCD01_ZH.png",
+        "sha256": "463b7aa2c6b68b5e2011e951655fb67484a3f5bedd73efd870d83b1bdeb1b08d"
+      },
+      {
+        "output": "assets/art/after34/FGSB06.png",
+        "sha256": "cafa09cd91f98a8de52c65199ef1f231691efd20eca3ca32e4d1c92839cb585f"
+      },
+      {
+        "output": "assets/art/after34/CGSN13HE.png",
+        "sha256": "ac4add69cbbc9beebc7fefeff1c2b300659f0597c7756632dea4618a7730bce3"
+      },
+      {
+        "output": "assets/art/after34/CGSN17E.png",
+        "sha256": "50a987ad1935ae587fa14ab239abcac64bb3af42116b8ce00566ca1db8ac1982"
+      },
+      {
+        "output": "assets/art/after34/CGNG17BY.png",
+        "sha256": "7377a72fe577fc07d3d2d0f0830d5b094fe2f71994bbd4011bfed90b89a0b5e5"
+      },
+      {
+        "output": "assets/art/after34/CGNG19BZ.png",
+        "sha256": "00e464fd281e395d7b9bf4e9d6174debbe2210263cc42ebee7503186e273b621"
+      },
+      {
+        "output": "assets/art/after34/BG035AY.png",
+        "sha256": "27f2d829b56f07e70b0a02a338d894baa899c617f9aa2d959b3cff2337d437a3"
+      },
+      {
+        "output": "assets/art/after34/FGSB03.png",
+        "sha256": "0fe1322d38063389e66f98905b966870c9c89e1b94ff7c83ec236244758c900f"
+      }
+    ],
+    "portrait_native_sheet": "artifacts/after34/native-review/new-portrait-lighting.jpg",
+    "checks": [
+      {
+        "resources": [
+          "CGSN13HE",
+          "CGSN17E"
+        ],
+        "result": "Bakery daylight: same adopted Sanae costume and framing; clasped hands/closed-eye smile and lowered-arm worried expression remain distinct; native edges and soft light coherent."
+      },
+      {
+        "resources": [
+          "CGNG17BY",
+          "CGNG19BZ"
+        ],
+        "result": "Residential daylight: Nagisa mint dress and approved framing retained; two separate raised fists and folded shy hands remain distinct; no missing hands or unwanted body repaint."
+      },
+      {
+        "resource": "BG035AY",
+        "result": "Same street architecture, clock, construction mesh, blank green signs, vending machines and road geometry as the adopted daytime source; sunset warm left light and cooler alley. Native neutral Yoshino work portrait remains coherent with the original source treatment."
+      },
+      {
+        "resource": "FGSB03",
+        "actual_people": [
+          "Sanae Furukawa",
+          "blond ponytail girl",
+          "blue-haired child with glasses",
+          "foreground gray-haired child",
+          "black-haired boy with raised fist",
+          "lower-right green-haired boy"
+        ],
+        "result": "Unified golden bakery scene with exactly five children and one adult; readable hand ownership and overlaps, original cream argyle sweater and denim skirt, closed eyes and cheerful open mouth; no unrelated named cast."
+      },
+      {
+        "resource": "FGSB06",
+        "actual_people": [
+          "Yoshino Yusuke"
+        ],
+        "result": "Complete tilted crying recollection CG: closed eyes, tears, raised inner brows and open crying mouth; original navy cardigan and white collared shirt, blue-black hair with silver-blue depth, luminous white/mint abstract background. Correct actual character despite the FGSB prefix."
+      },
+      {
+        "resources": [
+          "FGCD01_ZH",
+          "FGCD02_ZH",
+          "FGCD03_ZH",
+          "FGCD04_ZH",
+          "FGCD05_ZH",
+          "FGCD06_ZH"
+        ],
+        "actual_people": [
+          "Yoshino Yusuke"
+        ],
+        "result": "One complete transparent jewel case and adult singing performance: black short-sleeved stage shirt, microphone and light guitar; original performance overlaps and stage lighting. Long title6 viewed in Japanese and both bilingual orders: purple title/red prefix remain legible inside the paper header, artist name unobstructed, blue exterior backdrop."
+      },
+      {
+        "resource": "SHGET01",
+        "result": "Original light-gain hand scene visible after Sanae finale; read-only snapshot resumes during the authored wait without granting persistent normal progress."
+      },
+      {
+        "resource": "FGCD01_ZH–FGCD06_ZH",
+        "result": "All six native Chinese titles checked together: shared photograph/case unchanged, title words differ, red prefixes only5/6, outside backdrop pink/lavender1–5 and blue6. Titles remain clear of the artist and character."
+      },
+      {
+        "resource": "ENGINE",
+        "node": "yoshino.14005550",
+        "result": "Actual new entry02 car-opening snapshot restored; original black narration is retained and the native log confirms ENGINE playing. The earlier shared School-script shot is only an additional narrow canary, not new content."
+      }
+    ],
+    "native_language_frames": [
+      "artifacts/after34/native-japanese/saved-scenes/yoshino.14015770.png",
+      "artifacts/after34/native-bilingual_chinese/saved-scenes/yoshino.14015770.png",
+      "artifacts/after34/native-bilingual_japanese/saved-scenes/yoshino.14015770.png"
+    ],
+    "review_scope": "New art and affected new combinations only; unchanged previous art records reused.",
+    "raw_png_bytes_unchanged": true,
+    "review_png_copies": 0,
+    "user_acceptance": "pending",
+    "native_contact_sheets_viewed": [
+      "artifacts/after34/native-review/native-navigation-0.jpg",
+      "artifacts/after34/native-review/native-navigation-1.jpg",
+      "artifacts/after34/native-review/native-navigation-2.jpg",
+      "artifacts/after34/native-review/native-navigation-3.jpg",
+      "artifacts/after34/native-review/native-navigation-4.jpg",
+      "artifacts/after34/native-review/native-navigation-5.jpg",
+      "artifacts/after34/native-review/native-saves-0.jpg",
+      "artifacts/after34/native-review/native-saves-1.jpg"
+    ]
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19038770",
+      "after-story.19039750"
+    ],
+    "first_conditional_message": "sanae.13000010",
+    "terminal_messages": [
+      "after-story.19039960"
+    ],
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 9,
+    "unchanged_genuine_profiles": 7,
+    "additional_genuine_profile_witnesses": 2,
+    "genuine_prefix_states": 36,
+    "genuine_new_choice_paths": 144,
+    "genuine_new_nodes": 1882,
+    "predicate_only_fixtures": 1,
+    "predicate_only_new_choice_paths": 1,
+    "predicate_only_exclusive_nodes": [
+      "yoshino.14005610",
+      "yoshino.14005620",
+      "yoshino.14005630",
+      "yoshino.14005640",
+      "yoshino.14005650",
+      "yoshino.14005660",
+      "yoshino.14005670"
+    ],
+    "all_new_node_snapshots_restored": 1889,
+    "all_previous_school_endings_kept_closed": true,
+    "inspection_grants_progress": false,
+    "gains": {
+      "original_sanae_clear_flag": true,
+      "original_light_increment": true,
+      "genuine_light_counts": [
+        7,
+        8
+      ],
+      "review_grants_progress": false,
+      "future_child_clear_granted": false,
+      "yoshino_cd_production_flag": true
+    },
+    "original_resumable_pcm": "ENGINE",
+    "called_story_returns_preserved": true,
+    "new_art_lighting": "Four soft-neutral portrait variants in original day/indoor/night scenes; sunset shopping street uses the existing daytime geometry and original character tone. Full CGs checked by actual people and source costumes."
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after34/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "afc787c4a134dfda333ff0a2adb79264fe6c3bd21488d1bdcfb6baf7a4bdf678",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Unrelated private UI work currently fails compilation; test committed baseline plus only this chapter source changes without modifying private work.",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after34/build-src",
+      "assets": "Direct symlink to existing canonical assets, no PNG copies.",
+      "base_commit": "af8b078c6d5d9195061e541be63ff7409ea427d9",
+      "overlaid_sources": [
+        "src/direction.rs",
+        "src/captions.rs",
+        "src/direction/tests_after34.rs",
+        "src/ui/stage.rs",
+        "src/ui/progress.rs",
+        "build.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after34-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 8,
+    "new_logical_art_resources": 13,
+    "album_titles": 6,
+    "album_cover_pngs": 1,
+    "album_textures": 1,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

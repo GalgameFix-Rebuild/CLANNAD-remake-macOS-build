@@ -45,15 +45,15 @@ def main():
     parser.add_argument('--release',action='store_true',help='Check the release executable explicitly.')
     parser.add_argument('--executable',type=Path,help='Check a pinned development executable during concurrent local builds.')
     parser.add_argument('--capture-delay',type=float,default=.35,help='Seconds to let the native frame settle before capture.')
+    parser.add_argument('--text-mode',choices=['chinese','japanese','bilingual_chinese','bilingual_japanese'],help='Seed only the isolated check window with this story text mode.')
     parser.add_argument('--story-progress',type=Path,help='Seed an isolated normal-play profile for title entry checks.')
-    parser.add_argument('--start-after-story',action='store_true',help='Check the unlocked normal After Story entry before inspection.')
+    parser.add_argument('--start-after-story',action='store_true',help='Start After Story from the title before inspection.')
     args=parser.parse_args()
     if args.executable and args.release:parser.error('--executable and --release cannot be combined')
     if args.executable and not args.executable.is_file():parser.error('Missing pinned executable')
     if args.max_per_group is not None and args.max_per_group<1:parser.error('--max-per-group must be positive')
     if args.start_at<0:parser.error('--start-at must not be negative')
     if not 0<=args.capture_delay<=10:parser.error('--capture-delay must be between 0 and 10')
-    if args.start_after_story and not args.story_progress:parser.error('--start-after-story requires --story-progress')
     OUT=args.out.resolve()
     OUT.mkdir(parents=True,exist_ok=True)
     launch=[str(args.executable.resolve())] if args.executable else [str(BASE/'launch.sh')]
@@ -76,6 +76,9 @@ def main():
     xvfb=app=None;connection=None;sink_module=None
     with tempfile.TemporaryDirectory(prefix='clannad-chapter-check-') as saves:
         env['XDG_DATA_HOME']=saves
+        if args.text_mode:
+            target=Path(saves)/'clannad-remake/saves/settings.json';target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_text(json.dumps({'text_mode':args.text_mode})+'\n')
         fonts=Path.home()/'.local/share/fonts'
         if fonts.exists():(Path(saves)/'fonts').symlink_to(fonts,target_is_directory=True)
         preferences=Path.home()/'.local/share/clannad-remake/saves/font-settings.json'
@@ -87,8 +90,8 @@ def main():
             target=Path(saves)/'clannad-remake/saves'/json.loads((BASE/'assets/story/opening.json').read_text())['id']/'story-progress.json'
             target.parent.mkdir(parents=True,exist_ok=True)
             target.write_text(json.dumps(profile,ensure_ascii=False)+'\n')
-        continue_index=2 if args.story_progress else 1
-        continue_y=438 if args.story_progress else 384
+        continue_index=1
+        continue_y=374
         try:
             sink='clannad_chapters_'+str(os.getpid())
             sink_module=subprocess.check_output(['pactl','load-module','module-null-sink','sink_name='+sink,'rate=44100','channels=2'],text=True).strip()
@@ -193,9 +196,9 @@ def main():
                     time.sleep(.1)
             click()
             if args.start_after_story:
-                capture('title-after-story-unlocked')
-                selected=click(960,384)
-                assert 'action=TitleSelect(1)' in selected,selected
+                capture('title-after-story')
+                selected=click(960,432)
+                assert 'action=TitleSelect(2)' in selected,selected
                 deadline=time.monotonic()+40
                 notice=title=False
                 while True:
@@ -314,6 +317,11 @@ def main():
                         'after-story.19023950':('after-story.19024130','after-story.19024000'),
                         'after-story.19028880':('after-story.19028970','after-story.19028930'),
                         'after-story.19038580':('after-story.19038790','after-story.19038630'),
+                        'sanae.13004310':('sanae.13006050','sanae.13004360'),
+                        'yoshino.14005820':('yoshino.14005880','yoshino.14005980'),
+                        'yoshino.14006120':('yoshino.14006240','yoshino.14006170'),
+                        'yoshino.14009210':('yoshino.14009330','yoshino.14009260'),
+                        'yoshino.14010560':('yoshino.14010620','yoshino.14010940'),
                         'chapter1.02520':('chapter1.02610','chapter1.02900'),
                         'chapter14.nagisa.18063710':('chapter14.nagisa.18064110','chapter14.nagisa.18063760'),
                         'chapter15.69880':('chapter15.71120','chapter15.69930'),
@@ -420,7 +428,7 @@ def main():
                     assert 'resource=CGKY20 ' in result,result
                 if fixture.stem=='ring-playing':
                     assert any('id=RING ' in line and 'state=playing' in line for line in result.splitlines()),result
-                if fixture.stem=='after14-engine-driving':
+                if fixture.stem in ['after14-engine-driving','yoshino.14005550']:
                     assert any('id=ENGINE ' in line and 'state=playing' in line for line in result.splitlines()),result
                 if fixture.stem=='ring-stopped':
                     assert not any('id=RING ' in line and 'state=playing' in line and float(re.search(r'volume=([0-9.]+)',line)[1])>0 for line in result.splitlines()),result

@@ -4,7 +4,7 @@ window.ART_REVIEW_DATA = {
     {
       "id": "event-cgs",
       "name": "事件 CG",
-      "fullName": "琴美、双子、智代、春原与朋也、风子、渚及光玉演出",
+      "fullName": "琴美、双子、智代、春原与朋也、风子、渚及光玉演出、早苗与芳野",
       "kind": "scene",
       "description": "完整事件CG与结局演出底图，逐张对照原图和项目现用版本。FGKY01A～C另列杏形象与原姿态校准试画；双子便当保留人物结构修改前版本；春原演出小人仍在春原分类。",
       "variants": [
@@ -559,6 +559,38 @@ window.ART_REVIEW_DATA = {
         {
           "id": "FGSB13B",
           "label": "胜平 · 光中的约定"
+        },
+        {
+          "id": "FGCD01_ZH",
+          "label": "芳野唱片 · 标题1（游戏文字，共用封面）"
+        },
+        {
+          "id": "FGCD02_ZH",
+          "label": "芳野唱片 · 标题2（游戏文字，共用封面）"
+        },
+        {
+          "id": "FGCD03_ZH",
+          "label": "芳野唱片 · 标题3（游戏文字，共用封面）"
+        },
+        {
+          "id": "FGCD04_ZH",
+          "label": "芳野唱片 · 标题4（游戏文字，共用封面）"
+        },
+        {
+          "id": "FGCD05_ZH",
+          "label": "芳野唱片 · 标题5（游戏文字，共用封面）"
+        },
+        {
+          "id": "FGCD06_ZH",
+          "label": "芳野唱片 · 标题6（游戏文字，共用封面）"
+        },
+        {
+          "id": "FGSB03",
+          "label": "早苗与五名孩子 · 面包店"
+        },
+        {
+          "id": "FGSB06",
+          "label": "芳野祐介 · 泪水的回忆"
         }
       ],
       "versions": [
@@ -2498,6 +2530,110 @@ window.ART_REVIEW_DATA = {
               "sha256": "3c095da09cce0c0d3f1942a9a3275d01132bcc14dd158636ff5d861db8738b57",
               "source": "reference/original/images/FGKY11B/FGKY11B.png",
               "presentation": "scene"
+            },
+            "FGCD01_ZH": {
+              "src": "../reference/original/images/fgcd01_ZH/fgcd01_ZH.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "43e54c232ff544dca1fc790247c9afb6ab059cc606583b1ba1bf600379e659f5",
+              "source": "reference/original/images/fgcd01_ZH/fgcd01_ZH.png"
+            },
+            "FGCD02_ZH": {
+              "src": "../reference/original/images/fgcd02_ZH/fgcd02_ZH.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "3cc527598bc945c254e61f6b27c43444a52eab43b3e4b49b1556164b1331684e",
+              "source": "reference/original/images/fgcd02_ZH/fgcd02_ZH.png"
+            },
+            "FGCD03_ZH": {
+              "src": "../reference/original/images/fgcd03_ZH/fgcd03_ZH.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "cabcddf400fead62b4b5149f72603a3cc162c6d3b3d4506b34eb4f64481189f7",
+              "source": "reference/original/images/fgcd03_ZH/fgcd03_ZH.png"
+            },
+            "FGCD04_ZH": {
+              "src": "../reference/original/images/fgcd04_ZH/fgcd04_ZH.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "8f73760084b935df87080c209a8c6d47c06ada8bf9fdaa60cb7816ca3cf55ec7",
+              "source": "reference/original/images/fgcd04_ZH/fgcd04_ZH.png"
+            },
+            "FGCD05_ZH": {
+              "src": "../reference/original/images/fgcd05_ZH/fgcd05_ZH.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "9846f5e2750d681addc51b055d043baf43085f4a0aab20f332720fcbf01f6bab",
+              "source": "reference/original/images/fgcd05_ZH/fgcd05_ZH.png"
+            },
+            "FGCD06_ZH": {
+              "src": "../reference/original/images/fgcd06_ZH/fgcd06_ZH.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "e2ddf8539224771e861c6ed6e019ca29d8712b387499334651bcbb2824c79205",
+              "source": "reference/original/images/fgcd06_ZH/fgcd06_ZH.png"
+            },
+            "FGSB03": {
+              "src": "../reference/original/images/FGSB03/FGSB03.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "2ec46dbb6c62c930916546a62f576d51708a230068d642582691f601b6a270c7",
+              "source": "reference/original/images/FGSB03/FGSB03.png"
+            },
+            "FGSB06": {
+              "src": "../reference/original/images/FGSB06/FGSB06.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "4a1deb3e3780d85779ded399883ccb5e1464fea0767bd57d6697e5f4e4f67610",
+              "source": "reference/original/images/FGSB06/FGSB06.png"
             }
           }
         },
@@ -5107,6 +5243,110 @@ window.ART_REVIEW_DATA = {
               "sha256": "2793807b37800212286ff0526325a122943af78c9893a601b5176e55c55348b6",
               "source": "assets/art/school-routes/FGKY11B.png",
               "presentation": "scene"
+            },
+            "FGCD01_ZH": {
+              "src": "../assets/art/after34/FGCD01_ZH.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                16,
+                1650,
+                927
+              ],
+              "sha256": "463b7aa2c6b68b5e2011e951655fb67484a3f5bedd73efd870d83b1bdeb1b08d",
+              "source": "assets/art/after34/FGCD01_ZH.png"
+            },
+            "FGCD02_ZH": {
+              "src": "../assets/art/after34/FGCD01_ZH.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                16,
+                1650,
+                927
+              ],
+              "sha256": "463b7aa2c6b68b5e2011e951655fb67484a3f5bedd73efd870d83b1bdeb1b08d",
+              "source": "assets/art/after34/FGCD01_ZH.png"
+            },
+            "FGCD03_ZH": {
+              "src": "../assets/art/after34/FGCD01_ZH.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                16,
+                1650,
+                927
+              ],
+              "sha256": "463b7aa2c6b68b5e2011e951655fb67484a3f5bedd73efd870d83b1bdeb1b08d",
+              "source": "assets/art/after34/FGCD01_ZH.png"
+            },
+            "FGCD04_ZH": {
+              "src": "../assets/art/after34/FGCD01_ZH.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                16,
+                1650,
+                927
+              ],
+              "sha256": "463b7aa2c6b68b5e2011e951655fb67484a3f5bedd73efd870d83b1bdeb1b08d",
+              "source": "assets/art/after34/FGCD01_ZH.png"
+            },
+            "FGCD05_ZH": {
+              "src": "../assets/art/after34/FGCD01_ZH.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                16,
+                1650,
+                927
+              ],
+              "sha256": "463b7aa2c6b68b5e2011e951655fb67484a3f5bedd73efd870d83b1bdeb1b08d",
+              "source": "assets/art/after34/FGCD01_ZH.png"
+            },
+            "FGCD06_ZH": {
+              "src": "../assets/art/after34/FGCD01_ZH.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                16,
+                1650,
+                927
+              ],
+              "sha256": "463b7aa2c6b68b5e2011e951655fb67484a3f5bedd73efd870d83b1bdeb1b08d",
+              "source": "assets/art/after34/FGCD01_ZH.png"
+            },
+            "FGSB03": {
+              "src": "../assets/art/after34/FGSB03.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "0fe1322d38063389e66f98905b966870c9c89e1b94ff7c83ec236244758c900f",
+              "source": "assets/art/after34/FGSB03.png"
+            },
+            "FGSB06": {
+              "src": "../assets/art/after34/FGSB06.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "cafa09cd91f98a8de52c65199ef1f231691efd20eca3ca32e4d1c92839cb585f",
+              "source": "assets/art/after34/FGSB06.png"
             }
           }
         },
@@ -8487,6 +8727,14 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGNG18BZ",
           "label": ""
+        },
+        {
+          "id": "CGNG17BY",
+          "label": ""
+        },
+        {
+          "id": "CGNG19BZ",
+          "label": ""
         }
       ],
       "versions": [
@@ -9911,6 +10159,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "8fd088babd49fcf5cdcdb061530ce60e01134a1d6b5c6769ac3f35a5421005dc",
               "source": "reference/original/images/cgng18bz/cgng18bz.png"
+            },
+            "CGNG17BY": {
+              "src": "../reference/original/images/cgng17by/cgng17by.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                918,
+                960
+              ],
+              "sha256": "2f8b68732a58ad7e67889010d9dccb97f78f4909c66e541353dc3902d8cdda6e",
+              "source": "reference/original/images/cgng17by/cgng17by.png"
+            },
+            "CGNG19BZ": {
+              "src": "../reference/original/images/cgng19bz/cgng19bz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                918,
+                960
+              ],
+              "sha256": "02a252f138977466ddb0fff8e61e1787d48370f4cef4172a57d5f5a3098bef69",
+              "source": "reference/original/images/cgng19bz/cgng19bz.png"
             }
           }
         },
@@ -11335,6 +11609,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "2a99764dca4eea05f29ecb8ddaa35cf1134d027b953132d5239d6a8929a6cdc4",
               "source": "assets/art/after33/CGNG18BZ.png"
+            },
+            "CGNG17BY": {
+              "src": "../assets/art/after34/CGNG17BY.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                226,
+                19,
+                1062,
+                1448
+              ],
+              "sha256": "7377a72fe577fc07d3d2d0f0830d5b094fe2f71994bbd4011bfed90b89a0b5e5",
+              "source": "assets/art/after34/CGNG17BY.png"
+            },
+            "CGNG19BZ": {
+              "src": "../assets/art/after34/CGNG19BZ.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                106,
+                16,
+                983,
+                1448
+              ],
+              "sha256": "00e464fd281e395d7b9bf4e9d6174debbe2210263cc42ebee7503186e273b621",
+              "source": "assets/art/after34/CGNG19BZ.png"
             }
           }
         }
@@ -24871,6 +25171,14 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGSN25E",
           "label": ""
+        },
+        {
+          "id": "CGSN13HE",
+          "label": ""
+        },
+        {
+          "id": "CGSN17E",
+          "label": ""
         }
       ],
       "versions": [
@@ -25320,6 +25628,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "44ef0370d2f52082d27d601ef6b68022f2214f46329879c973a871ef9507806e",
               "source": "reference/original/images/cgsn25e/cgsn25e.png"
+            },
+            "CGSN13HE": {
+              "src": "../reference/original/images/cgsn13he/cgsn13he.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "3b7156fdb64f2a1416d41d6d5cf14c77f10d0ff7e314405cdbc2bcbdf89ced09",
+              "source": "reference/original/images/cgsn13he/cgsn13he.png"
+            },
+            "CGSN17E": {
+              "src": "../reference/original/images/cgsn17e/cgsn17e.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "4ba826daed5d099cca91ff2a5098e453fe4bf4a0df95100c156400bafe5883a0",
+              "source": "reference/original/images/cgsn17e/cgsn17e.png"
             }
           }
         },
@@ -25769,6 +26103,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "f9c19f9134500f2c9c3a0b039ad23e8fe50b1317b2f97e5caef4b0c043853c7f",
               "source": "assets/art/after24/CGSN25E.png"
+            },
+            "CGSN13HE": {
+              "src": "../assets/art/after34/CGSN13HE.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                65,
+                17,
+                1364,
+                1086
+              ],
+              "sha256": "ac4add69cbbc9beebc7fefeff1c2b300659f0597c7756632dea4618a7730bce3",
+              "source": "assets/art/after34/CGSN13HE.png"
+            },
+            "CGSN17E": {
+              "src": "../assets/art/after34/CGSN17E.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                33,
+                0,
+                1396,
+                1086
+              ],
+              "sha256": "50a987ad1935ae587fa14ab239abcac64bb3af42116b8ce00566ca1db8ac1982",
+              "source": "assets/art/after34/CGSN17E.png"
             }
           }
         }
@@ -39877,6 +40237,122 @@ window.ART_REVIEW_DATA = {
         "CGSN15E",
         "CGSN20E",
         "CGSN21E"
+      ]
+    },
+    {
+      "id": "chapter-after-34",
+      "date": "after-34",
+      "name": "After Story · 六月的故事",
+      "resources": [
+        "BG001",
+        "BG001Y",
+        "BG007",
+        "BG033",
+        "BG033Y",
+        "BG035AY",
+        "BG035Y",
+        "BG042",
+        "BG044",
+        "BG044N1",
+        "BG048",
+        "BG049",
+        "BG080",
+        "BG090",
+        "BG180",
+        "CGAK10E",
+        "CGAK11E",
+        "CGAK12E",
+        "CGAK13E",
+        "CGAK14E",
+        "CGAK15E",
+        "CGAK18E",
+        "CGAK19E",
+        "CGAK20E",
+        "CGAK22E",
+        "CGAK23E",
+        "CGAK24E",
+        "CGAK26E",
+        "CGKO10",
+        "CGKO11",
+        "CGKO12",
+        "CGKO12H",
+        "CGKO13",
+        "CGKO14",
+        "CGKO19",
+        "CGNG10A",
+        "CGNG10AZ",
+        "CGNG10B",
+        "CGNG10BZ",
+        "CGNG10E",
+        "CGNG10EZ",
+        "CGNG12A",
+        "CGNG12AZ",
+        "CGNG13A",
+        "CGNG13AZ",
+        "CGNG14A",
+        "CGNG16A",
+        "CGNG16AZ",
+        "CGNG16B",
+        "CGNG16BZ",
+        "CGNG16E",
+        "CGNG17A",
+        "CGNG17AZ",
+        "CGNG17B",
+        "CGNG17BY",
+        "CGNG17BZ",
+        "CGNG18A",
+        "CGNG18AZ",
+        "CGNG18B",
+        "CGNG19BZ",
+        "CGNG23A",
+        "CGNG23AZ",
+        "CGNG23B",
+        "CGNG23BZ",
+        "CGNG25A",
+        "CGNG31A",
+        "CGNG31B",
+        "CGNG32A",
+        "CGNG32B",
+        "CGNG32E",
+        "CGNG33A",
+        "CGNG35A",
+        "CGSN10",
+        "CGSN10E",
+        "CGSN10HE",
+        "CGSN11",
+        "CGSN11E",
+        "CGSN11H",
+        "CGSN11HE",
+        "CGSN12",
+        "CGSN12E",
+        "CGSN12HE",
+        "CGSN13HE",
+        "CGSN14",
+        "CGSN14E",
+        "CGSN15",
+        "CGSN15E",
+        "CGSN17E",
+        "CGSN18",
+        "CGSN20",
+        "CGSN21",
+        "CGSN22",
+        "CGYS10",
+        "CGYS11",
+        "CGYS12",
+        "CGYS13",
+        "CGYS14",
+        "CGYS15",
+        "CGYS16",
+        "CGYS17",
+        "CGYS18",
+        "FGCD01_ZH",
+        "FGCD02_ZH",
+        "FGCD03_ZH",
+        "FGCD04_ZH",
+        "FGCD05_ZH",
+        "FGCD06_ZH",
+        "FGSB03",
+        "FGSB06"
       ]
     }
   ],
@@ -102268,7 +102744,631 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG035AY": {
+      "id": "BG035AY",
+      "resource": "BG035AY",
+      "label": "商店街 · 夕阳",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG035AY": {
+              "src": "../reference/original/images/BG035AY/BG035AY.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "9b9e7fabcb4eed42fe4028c98fa06a1182bd9b04ce7a537d74321e6b6b81c1d2",
+              "source": "reference/original/images/BG035AY/BG035AY.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG035AY": {
+              "src": "../assets/art/after34/BG035AY.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "27f2d829b56f07e70b0a02a338d894baa899c617f9aa2d959b3cff2337d437a3",
+              "source": "assets/art/after34/BG035AY.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG17BY": {
+      "id": "CGNG17BY",
+      "resource": "CGNG17BY",
+      "label": "古河渚",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG17BY": {
+              "src": "../reference/original/images/cgng17by/cgng17by.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                918,
+                960
+              ],
+              "sha256": "2f8b68732a58ad7e67889010d9dccb97f78f4909c66e541353dc3902d8cdda6e",
+              "source": "reference/original/images/cgng17by/cgng17by.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG17BY": {
+              "src": "../assets/art/after34/CGNG17BY.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                226,
+                19,
+                1062,
+                1448
+              ],
+              "sha256": "7377a72fe577fc07d3d2d0f0830d5b094fe2f71994bbd4011bfed90b89a0b5e5",
+              "source": "assets/art/after34/CGNG17BY.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG19BZ": {
+      "id": "CGNG19BZ",
+      "resource": "CGNG19BZ",
+      "label": "古河渚",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG19BZ": {
+              "src": "../reference/original/images/cgng19bz/cgng19bz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                918,
+                960
+              ],
+              "sha256": "02a252f138977466ddb0fff8e61e1787d48370f4cef4172a57d5f5a3098bef69",
+              "source": "reference/original/images/cgng19bz/cgng19bz.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG19BZ": {
+              "src": "../assets/art/after34/CGNG19BZ.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                106,
+                16,
+                983,
+                1448
+              ],
+              "sha256": "00e464fd281e395d7b9bf4e9d6174debbe2210263cc42ebee7503186e273b621",
+              "source": "assets/art/after34/CGNG19BZ.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN13HE": {
+      "id": "CGSN13HE",
+      "resource": "CGSN13HE",
+      "label": "古河早苗",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN13HE": {
+              "src": "../reference/original/images/cgsn13he/cgsn13he.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "3b7156fdb64f2a1416d41d6d5cf14c77f10d0ff7e314405cdbc2bcbdf89ced09",
+              "source": "reference/original/images/cgsn13he/cgsn13he.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN13HE": {
+              "src": "../assets/art/after34/CGSN13HE.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                65,
+                17,
+                1364,
+                1086
+              ],
+              "sha256": "ac4add69cbbc9beebc7fefeff1c2b300659f0597c7756632dea4618a7730bce3",
+              "source": "assets/art/after34/CGSN13HE.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN17E": {
+      "id": "CGSN17E",
+      "resource": "CGSN17E",
+      "label": "古河早苗",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN17E": {
+              "src": "../reference/original/images/cgsn17e/cgsn17e.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "4ba826daed5d099cca91ff2a5098e453fe4bf4a0df95100c156400bafe5883a0",
+              "source": "reference/original/images/cgsn17e/cgsn17e.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN17E": {
+              "src": "../assets/art/after34/CGSN17E.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                33,
+                0,
+                1396,
+                1086
+              ],
+              "sha256": "50a987ad1935ae587fa14ab239abcac64bb3af42116b8ce00566ca1db8ac1982",
+              "source": "assets/art/after34/CGSN17E.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGCD01_ZH": {
+      "id": "FGCD01_ZH",
+      "resource": "FGCD01_ZH",
+      "label": "芳野祐介 · 唱片封面（标题由游戏显示）",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGCD01_ZH": {
+              "src": "../reference/original/images/fgcd01_ZH/fgcd01_ZH.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "43e54c232ff544dca1fc790247c9afb6ab059cc606583b1ba1bf600379e659f5",
+              "source": "reference/original/images/fgcd01_ZH/fgcd01_ZH.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGCD01_ZH": {
+              "src": "../assets/art/after34/FGCD01_ZH.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                16,
+                1650,
+                927
+              ],
+              "sha256": "463b7aa2c6b68b5e2011e951655fb67484a3f5bedd73efd870d83b1bdeb1b08d",
+              "source": "assets/art/after34/FGCD01_ZH.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGCD02_ZH": {
+      "id": "FGCD02_ZH",
+      "resource": "FGCD02_ZH",
+      "label": "芳野祐介 · 唱片封面（标题由游戏显示）",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGCD02_ZH": {
+              "src": "../reference/original/images/fgcd02_ZH/fgcd02_ZH.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "3cc527598bc945c254e61f6b27c43444a52eab43b3e4b49b1556164b1331684e",
+              "source": "reference/original/images/fgcd02_ZH/fgcd02_ZH.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGCD02_ZH": {
+              "src": "../assets/art/after34/FGCD01_ZH.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                16,
+                1650,
+                927
+              ],
+              "sha256": "463b7aa2c6b68b5e2011e951655fb67484a3f5bedd73efd870d83b1bdeb1b08d",
+              "source": "assets/art/after34/FGCD01_ZH.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGCD03_ZH": {
+      "id": "FGCD03_ZH",
+      "resource": "FGCD03_ZH",
+      "label": "芳野祐介 · 唱片封面（标题由游戏显示）",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGCD03_ZH": {
+              "src": "../reference/original/images/fgcd03_ZH/fgcd03_ZH.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "cabcddf400fead62b4b5149f72603a3cc162c6d3b3d4506b34eb4f64481189f7",
+              "source": "reference/original/images/fgcd03_ZH/fgcd03_ZH.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGCD03_ZH": {
+              "src": "../assets/art/after34/FGCD01_ZH.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                16,
+                1650,
+                927
+              ],
+              "sha256": "463b7aa2c6b68b5e2011e951655fb67484a3f5bedd73efd870d83b1bdeb1b08d",
+              "source": "assets/art/after34/FGCD01_ZH.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGCD04_ZH": {
+      "id": "FGCD04_ZH",
+      "resource": "FGCD04_ZH",
+      "label": "芳野祐介 · 唱片封面（标题由游戏显示）",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGCD04_ZH": {
+              "src": "../reference/original/images/fgcd04_ZH/fgcd04_ZH.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "8f73760084b935df87080c209a8c6d47c06ada8bf9fdaa60cb7816ca3cf55ec7",
+              "source": "reference/original/images/fgcd04_ZH/fgcd04_ZH.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGCD04_ZH": {
+              "src": "../assets/art/after34/FGCD01_ZH.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                16,
+                1650,
+                927
+              ],
+              "sha256": "463b7aa2c6b68b5e2011e951655fb67484a3f5bedd73efd870d83b1bdeb1b08d",
+              "source": "assets/art/after34/FGCD01_ZH.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGCD05_ZH": {
+      "id": "FGCD05_ZH",
+      "resource": "FGCD05_ZH",
+      "label": "芳野祐介 · 唱片封面（标题由游戏显示）",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGCD05_ZH": {
+              "src": "../reference/original/images/fgcd05_ZH/fgcd05_ZH.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "9846f5e2750d681addc51b055d043baf43085f4a0aab20f332720fcbf01f6bab",
+              "source": "reference/original/images/fgcd05_ZH/fgcd05_ZH.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGCD05_ZH": {
+              "src": "../assets/art/after34/FGCD01_ZH.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                16,
+                1650,
+                927
+              ],
+              "sha256": "463b7aa2c6b68b5e2011e951655fb67484a3f5bedd73efd870d83b1bdeb1b08d",
+              "source": "assets/art/after34/FGCD01_ZH.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGCD06_ZH": {
+      "id": "FGCD06_ZH",
+      "resource": "FGCD06_ZH",
+      "label": "芳野祐介 · 唱片封面（标题由游戏显示）",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGCD06_ZH": {
+              "src": "../reference/original/images/fgcd06_ZH/fgcd06_ZH.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "e2ddf8539224771e861c6ed6e019ca29d8712b387499334651bcbb2824c79205",
+              "source": "reference/original/images/fgcd06_ZH/fgcd06_ZH.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGCD06_ZH": {
+              "src": "../assets/art/after34/FGCD01_ZH.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                16,
+                1650,
+                927
+              ],
+              "sha256": "463b7aa2c6b68b5e2011e951655fb67484a3f5bedd73efd870d83b1bdeb1b08d",
+              "source": "assets/art/after34/FGCD01_ZH.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGSB03": {
+      "id": "FGSB03",
+      "resource": "FGSB03",
+      "label": "早苗与五名孩子",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGSB03": {
+              "src": "../reference/original/images/FGSB03/FGSB03.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "2ec46dbb6c62c930916546a62f576d51708a230068d642582691f601b6a270c7",
+              "source": "reference/original/images/FGSB03/FGSB03.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGSB03": {
+              "src": "../assets/art/after34/FGSB03.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "0fe1322d38063389e66f98905b966870c9c89e1b94ff7c83ec236244758c900f",
+              "source": "assets/art/after34/FGSB03.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGSB06": {
+      "id": "FGSB06",
+      "resource": "FGSB06",
+      "label": "芳野祐介 · 回忆",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGSB06": {
+              "src": "../reference/original/images/FGSB06/FGSB06.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "4a1deb3e3780d85779ded399883ccb5e1464fea0767bd57d6697e5f4e4f67610",
+              "source": "reference/original/images/FGSB06/FGSB06.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGSB06": {
+              "src": "../assets/art/after34/FGSB06.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "cafa09cd91f98a8de52c65199ef1f231691efd20eca3ca32e4d1c92839cb585f",
+              "source": "assets/art/after34/FGSB06.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-33"
+  "defaultChapter": "chapter-after-34"
 };
