@@ -1844398,11 +1844398,1337 @@
         "CGYS10"
       ],
       "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19022860"
+      ],
+      "next": "after-story.19022860"
+    },
+    {
+      "id": "after-story.19022860",
+      "text": "「早上好。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6288,
+        "text_id": 19022860
+      },
+      "text_size": 27,
+      "background": "BG048",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19022870"
+      ],
+      "next": "after-story.19022870"
+    },
+    {
+      "id": "after-story.19022870",
+      "text": "「哦，小子，早上好啊。」",
+      "speaker": "作業員",
+      "scene": "chapter",
+      "voice": "680017260",
+      "source": {
+        "scene": "seen6800",
+        "line": 6290,
+        "text_id": 19022870
+      },
+      "text_size": 27,
+      "background": "BG048",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19022880"
+      ],
+      "next": "after-story.19022880"
+    },
+    {
+      "id": "after-story.19022880",
+      "text": "「早啊。」",
+      "speaker": "作業員",
+      "scene": "chapter",
+      "voice": "680017280",
+      "source": {
+        "scene": "seen6800",
+        "line": 6292,
+        "text_id": 19022880
+      },
+      "text_size": 27,
+      "background": "BG048",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19022890"
+      ],
+      "next": "after-story.19022890"
+    },
+    {
+      "id": "after-story.19022890",
+      "text": "第二天，也不知是不是熟悉一点了，他开始叫我小子。估计总是要一个过程吧。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6293,
+        "text_id": 19022890
+      },
+      "text_size": 27,
+      "background": "BG048",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19022900"
+      ],
+      "next": "after-story.19022900"
+    },
+    {
+      "id": "after-story.19022900",
+      "text": "我正准备去换衣服，一位前辈叫住了我。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6294,
+        "text_id": 19022900
+      },
+      "text_size": 27,
+      "background": "BG048",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19022910"
+      ],
+      "next": "after-story.19022910"
+    },
+    {
+      "id": "after-story.19022910",
+      "text": "「年轻人，你看天气预报了吗？」",
+      "speaker": "作業員",
+      "scene": "chapter",
+      "voice": "680017300",
+      "source": {
+        "scene": "seen6800",
+        "line": 6296,
+        "text_id": 19022910
+      },
+      "text_size": 27,
+      "background": "BG048",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19022920"
+      ],
+      "next": "after-story.19022920"
+    },
+    {
+      "id": "after-story.19022920",
+      "text": "「不，我没看。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6297,
+        "text_id": 19022920
+      },
+      "text_size": 27,
+      "background": "BG048",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19022930"
+      ],
+      "next": "after-story.19022930"
+    },
+    {
+      "id": "after-story.19022930",
+      "text": "「这样啊，傍晚好像要下雨，你可要当心了。」",
+      "speaker": "作業員",
+      "scene": "chapter",
+      "voice": "680017320",
+      "source": {
+        "scene": "seen6800",
+        "line": 6299,
+        "text_id": 19022930
+      },
+      "text_size": 27,
+      "background": "BG048",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19022940"
+      ],
+      "next": "after-story.19022940"
+    },
+    {
+      "id": "after-story.19022940",
+      "text": "「唯独下雨，真是一点办法没有啊。」",
+      "speaker": "作業員",
+      "scene": "chapter",
+      "voice": "680017340",
+      "source": {
+        "scene": "seen6800",
+        "line": 6301,
+        "text_id": 19022940
+      },
+      "text_size": 27,
+      "background": "BG048",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19022950"
+      ],
+      "next": "after-story.19022950"
+    },
+    {
+      "id": "after-story.19022950",
+      "text": "大家都说着。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6302,
+        "text_id": 19022950
+      },
+      "text_size": 27,
+      "background": "BG048",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19022960"
+      ],
+      "next": "after-story.19022960"
+    },
+    {
+      "id": "after-story.19022960",
+      "text": "果然，毕竟是和电打交道的工作，大家对水格外小心啊。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6303,
+        "text_id": 19022960
+      },
+      "text_size": 27,
+      "background": "BG048",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19022970"
+      ],
+      "next": "after-story.19022970"
+    },
+    {
+      "id": "after-story.19022970",
+      "text": "「今天多半要下雨啊。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6313,
+        "text_id": 19022970
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19022980"
+      ],
+      "next": "after-story.19022980"
+    },
+    {
+      "id": "after-story.19022980",
+      "text": "「是啊，老板也是这么说的。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680017360",
+      "source": {
+        "scene": "seen6800",
+        "line": 6315,
+        "text_id": 19022980
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19022990"
+      ],
+      "next": "after-story.19022990"
+    },
+    {
+      "id": "after-story.19022990",
+      "text": "「要是下雨了怎么办？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6316,
+        "text_id": 19022990
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19023000"
+      ],
+      "next": "after-story.19023000"
+    },
+    {
+      "id": "after-story.19023000",
+      "text": "「那要看下成什么样了。要是太大，就得停工了。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680017380",
+      "source": {
+        "scene": "seen6800",
+        "line": 6318,
+        "text_id": 19023000
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19023010"
+      ],
+      "next": "after-story.19023010"
+    },
+    {
+      "id": "after-story.19023010",
+      "text": "「要只是小雨，那怎么样？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6319,
+        "text_id": 19023010
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19023020"
+      ],
+      "next": "after-story.19023020"
+    },
+    {
+      "id": "after-story.19023020",
+      "text": "「虽说很危险，但还得盖着防水罩快手快脚完工。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680017400",
+      "source": {
+        "scene": "seen6800",
+        "line": 6321,
+        "text_id": 19023020
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19023030"
+      ],
+      "next": "after-story.19023030"
+    },
+    {
+      "id": "after-story.19023030",
+      "text": "「这种活也能干？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6322,
+        "text_id": 19023030
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19023040"
+      ],
+      "next": "after-story.19023040"
+    },
+    {
+      "id": "after-story.19023040",
+      "text": "「毕竟工期不等人啊。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680017420",
+      "source": {
+        "scene": "seen6800",
+        "line": 6324,
+        "text_id": 19023040
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM14",
+      "alternatives": [
+        "after-story.19023050"
+      ],
+      "next": "after-story.19023050"
+    },
+    {
+      "id": "after-story.19023050",
+      "text": "上午晴朗的天空，过了中午便开始阴云密布。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6335,
+        "text_id": 19023050
+      },
+      "text_size": 27,
+      "background": "BG049C",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19023060"
+      ],
+      "next": "after-story.19023060"
+    },
+    {
+      "id": "after-story.19023060",
+      "text": "当我们还剩下最后一件活儿的时候，天色看起来已经随时可能下雨了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6336,
+        "text_id": 19023060
+      },
+      "text_size": 27,
+      "background": "BG049C",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19023070"
+      ],
+      "next": "after-story.19023070"
+    },
+    {
+      "id": "after-story.19023070",
+      "text": "「芳野哥，我看马上就要下雨了，没关系吗？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6337,
+        "text_id": 19023070
+      },
+      "text_size": 27,
+      "background": "BG049C",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19023080"
+      ],
+      "next": "after-story.19023080"
+    },
+    {
+      "id": "after-story.19023080",
+      "text": "「别废话了。赶紧把顶盖给我，我们差不多要收工了。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680017440",
+      "source": {
+        "scene": "seen6800",
+        "line": 6342,
+        "text_id": 19023080
+      },
+      "text_size": 27,
+      "background": "BG049C",
+      "portraits": [
+        "CGYS15H"
+      ],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19023090"
+      ],
+      "next": "after-story.19023090"
+    },
+    {
+      "id": "after-story.19023090",
+      "text": "芳野哥默默地干着活，却能看到他时不时地看天咋舌。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6343,
+        "text_id": 19023090
+      },
+      "text_size": 27,
+      "background": "BG049C",
+      "portraits": [
+        "CGYS15H"
+      ],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19023100"
+      ],
+      "next": "after-story.19023100"
+    },
+    {
+      "id": "after-story.19023100",
+      "text": "我还是头一次见到芳野哥这么神经质的模样。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6344,
+        "text_id": 19023100
+      },
+      "text_size": 27,
+      "background": "BG049C",
+      "portraits": [
+        "CGYS15H"
+      ],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19023110"
+      ],
+      "next": "after-story.19023110"
+    },
+    {
+      "id": "after-story.19023110",
+      "text": "感觉到脸颊一凉，是在我们最后一个施工点总算干完半程的时候。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6348,
+        "text_id": 19023110
+      },
+      "text_size": 27,
+      "background": "BG049C",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19023120"
+      ],
+      "next": "after-story.19023120"
+    },
+    {
+      "id": "after-story.19023120",
+      "text": "「冈崎，赶紧拿两张防水罩来！」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680017460",
+      "source": {
+        "scene": "seen6800",
+        "line": 6353,
+        "text_id": 19023120
+      },
+      "text_size": 27,
+      "background": "BG049C",
+      "portraits": [
+        "CGYS17H"
+      ],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19023130"
+      ],
+      "next": "after-story.19023130"
+    },
+    {
+      "id": "after-story.19023130",
+      "text": "「好，好的，明白！」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6354,
+        "text_id": 19023130
+      },
+      "text_size": 27,
+      "background": "BG049C",
+      "portraits": [
+        "CGYS17H"
+      ],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19023140"
+      ],
+      "next": "after-story.19023140"
+    },
+    {
+      "id": "after-story.19023140",
+      "text": "我慌忙跑向小货车，扯起水色的罩子窜上梯子。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6359,
+        "text_id": 19023140
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19023150"
+      ],
+      "next": "after-story.19023150"
+    },
+    {
+      "id": "after-story.19023150",
+      "text": "就在这短短的时间里，沥青路面就已经一滩滩地染成了黑色。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6360,
+        "text_id": 19023150
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19023160"
+      ],
+      "next": "after-story.19023160"
+    },
+    {
+      "id": "after-story.19023160",
+      "text": "「你盖住线路板和我的手，绝对不要挪开。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680017480",
+      "source": {
+        "scene": "seen6800",
+        "line": 6366,
+        "text_id": 19023160
+      },
+      "text_size": 27,
+      "background": "BG049R",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19023170"
+      ],
+      "next": "after-story.19023170"
+    },
+    {
+      "id": "after-story.19023170",
+      "text": "我摊开防水罩，拼命将芳野哥遮住。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6367,
+        "text_id": 19023170
+      },
+      "text_size": 27,
+      "background": "BG049R",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19023180"
+      ],
+      "next": "after-story.19023180"
+    },
+    {
+      "id": "after-story.19023180",
+      "text": "雨水开始无情地拍打我们两个，翻卷的劲风几乎要把罩子掀飞。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6368,
+        "text_id": 19023180
+      },
+      "text_size": 27,
+      "background": "BG049R",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19023190"
+      ],
+      "next": "after-story.19023190"
+    },
+    {
+      "id": "after-story.19023190",
+      "text": "然而干到一半时，我已经顾不上雨水了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6369,
+        "text_id": 19023190
+      },
+      "text_size": 27,
+      "background": "BG049R",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19023200"
+      ],
+      "next": "after-story.19023200"
+    },
+    {
+      "id": "after-story.19023200",
+      "text": "因为芳野哥的手法，实在太超常了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6370,
+        "text_id": 19023200
+      },
+      "text_size": 27,
+      "background": "BG049R",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19023210"
+      ],
+      "next": "after-story.19023210"
+    },
+    {
+      "id": "after-story.19023210",
+      "text": "虽然他干的活应该和平时教我的是同一种，可速度和准确性却显得完全不同。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6371,
+        "text_id": 19023210
+      },
+      "text_size": 27,
+      "background": "BG049R",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19023220"
+      ],
+      "next": "after-story.19023220"
+    },
+    {
+      "id": "after-story.19023220",
+      "text": "更何况他最终完成的排线，简直整洁到可以当教科书来用。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6372,
+        "text_id": 19023220
+      },
+      "text_size": 27,
+      "background": "BG049R",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19023230"
+      ],
+      "next": "after-story.19023230"
+    },
+    {
+      "id": "after-story.19023230",
+      "text": "他曾教导我，排线不仅要看是否正确，整洁也是很重要的因素。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6373,
+        "text_id": 19023230
+      },
+      "text_size": 27,
+      "background": "BG049R",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19023240"
+      ],
+      "next": "after-story.19023240"
+    },
+    {
+      "id": "after-story.19023240",
+      "text": "他将线路处理成若干束，以此来预防漏电和起火。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6374,
+        "text_id": 19023240
+      },
+      "text_size": 27,
+      "background": "BG049R",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19023250"
+      ],
+      "next": "after-story.19023250"
+    },
+    {
+      "id": "after-story.19023250",
+      "text": "而且还是以我几倍的速度完成。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6375,
+        "text_id": 19023250
+      },
+      "text_size": 27,
+      "background": "BG049R",
+      "portraits": [],
+      "music_resource": "BGM28",
+      "alternatives": [
+        "after-story.19023260"
+      ],
+      "next": "after-story.19023260"
+    },
+    {
+      "id": "after-story.19023260",
+      "text": "「冷吗？」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680017500",
+      "source": {
+        "scene": "seen6800",
+        "line": 6393,
+        "text_id": 19023260
+      },
+      "text_size": 27,
+      "background": "BG048C",
+      "portraits": [
+        "CGYS10"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023270"
+      ],
+      "next": "after-story.19023270"
+    },
+    {
+      "id": "after-story.19023270",
+      "text": "「…不。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6394,
+        "text_id": 19023270
+      },
+      "text_size": 27,
+      "background": "BG048C",
+      "portraits": [
+        "CGYS10"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023280"
+      ],
+      "next": "after-story.19023280"
+    },
+    {
+      "id": "after-story.19023280",
+      "text": "见我少见地一言不发，芳野哥主动问我。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6395,
+        "text_id": 19023280
+      },
+      "text_size": 27,
+      "background": "BG048C",
+      "portraits": [
+        "CGYS10"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023290"
+      ],
+      "next": "after-story.19023290"
+    },
+    {
+      "id": "after-story.19023290",
+      "text": "「就是觉得，芳野哥果然很厉害。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6396,
+        "text_id": 19023290
+      },
+      "text_size": 27,
+      "background": "BG048C",
+      "portraits": [
+        "CGYS10"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023300"
+      ],
+      "next": "after-story.19023300"
+    },
+    {
+      "id": "after-story.19023300",
+      "text": "「…说什么呢。」",
+      "speaker": "芳野",
+      "scene": "chapter",
+      "voice": "680017520",
+      "source": {
+        "scene": "seen6800",
+        "line": 6401,
+        "text_id": 19023300
+      },
+      "text_size": 27,
+      "background": "BG048C",
+      "portraits": [
+        "CGYS16"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023310"
+      ],
+      "next": "after-story.19023310"
+    },
+    {
+      "id": "after-story.19023310",
+      "text": "一直到晚上，雨也没有停。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6407,
+        "text_id": 19023310
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023320"
+      ],
+      "next": "after-story.19023320"
+    },
+    {
+      "id": "after-story.19023320",
+      "text": "我凑到窗边，看查看外面的情况。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6414,
+        "text_id": 19023320
+      },
+      "text_size": 27,
+      "background": "BG044N1",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023330"
+      ],
+      "next": "after-story.19023330"
+    },
+    {
+      "id": "after-story.19023330",
+      "text": "「雨下得那么大，也还要继续工作吗？」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680017540",
+      "source": {
+        "scene": "seen6800",
+        "line": 6419,
+        "text_id": 19023330
+      },
+      "text_size": 27,
+      "background": "BG044N1",
+      "portraits": [
+        "CGNG30A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023340"
+      ],
+      "next": "after-story.19023340"
+    },
+    {
+      "id": "after-story.19023340",
+      "text": "不知何时，渚站在了我的身边。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6420,
+        "text_id": 19023340
+      },
+      "text_size": 27,
+      "background": "BG044N1",
+      "portraits": [
+        "CGNG30A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023350"
+      ],
+      "next": "after-story.19023350"
+    },
+    {
+      "id": "after-story.19023350",
+      "text": "「不，听说要是下得太大了，就要停工了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6421,
+        "text_id": 19023350
+      },
+      "text_size": 27,
+      "background": "BG044N1",
+      "portraits": [
+        "CGNG30A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023360"
+      ],
+      "next": "after-story.19023360"
+    },
+    {
+      "id": "after-story.19023360",
+      "text": "「真的吗？那真希望雨能一直下下去呀。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680017560",
+      "source": {
+        "scene": "seen6800",
+        "line": 6426,
+        "text_id": 19023360
+      },
+      "text_size": 27,
+      "background": "BG044N1",
+      "portraits": [
+        "CGNG10AZ"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023370"
+      ],
+      "next": "after-story.19023370"
+    },
+    {
+      "id": "after-story.19023370",
+      "text": "「你啊…这可不是学校里哦。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6427,
+        "text_id": 19023370
+      },
+      "text_size": 27,
+      "background": "BG044N1",
+      "portraits": [
+        "CGNG10AZ"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023380"
+      ],
+      "next": "after-story.19023380"
+    },
+    {
+      "id": "after-story.19023380",
+      "text": "「就算停工，也就只是干不成活，工期还是会越来越近的啊。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6428,
+        "text_id": 19023380
+      },
+      "text_size": 27,
+      "background": "BG044N1",
+      "portraits": [
+        "CGNG10AZ"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023390"
+      ],
+      "next": "after-story.19023390"
+    },
+    {
+      "id": "after-story.19023390",
+      "text": "「哦，也对哦，是我考虑不周全。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680017580",
+      "source": {
+        "scene": "seen6800",
+        "line": 6433,
+        "text_id": 19023390
+      },
+      "text_size": 27,
+      "background": "BG044N1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023400"
+      ],
+      "next": "after-story.19023400"
+    },
+    {
+      "id": "after-story.19023400",
+      "text": "「不，其实这是我也没有什么实际感觉啦…就是觉得应该是这样。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6434,
+        "text_id": 19023400
+      },
+      "text_size": 27,
+      "background": "BG044N1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023410"
+      ],
+      "next": "after-story.19023410"
+    },
+    {
+      "id": "after-story.19023410",
+      "text": "在学校这地方，虽说有个限度，但即便什么都不做，也还是能朝前推进。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6438,
+        "text_id": 19023410
+      },
+      "text_size": 27,
+      "background": "BG044N1",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023420"
+      ],
+      "next": "after-story.19023420"
+    },
+    {
+      "id": "after-story.19023420",
+      "text": "而现在，要是我不去做，就一步都没法前行了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6439,
+        "text_id": 19023420
+      },
+      "text_size": 27,
+      "background": "BG044N1",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023430"
+      ],
+      "next": "after-story.19023430"
+    },
+    {
+      "id": "after-story.19023430",
+      "text": "要是休息了，工作就会堆起来，事后还是会压到你身上。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6440,
+        "text_id": 19023430
+      },
+      "text_size": 27,
+      "background": "BG044N1",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023440"
+      ],
+      "next": "after-story.19023440"
+    },
+    {
+      "id": "after-story.19023440",
+      "text": "根本没什么便宜可占。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6441,
+        "text_id": 19023440
+      },
+      "text_size": 27,
+      "background": "BG044N1",
+      "portraits": [],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023450"
+      ],
+      "next": "after-story.19023450"
+    },
+    {
+      "id": "after-story.19023450",
+      "text": "「不过，要是放假了，我们就能一起出去买东西一类的。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680017600",
+      "source": {
+        "scene": "seen6800",
+        "line": 6446,
+        "text_id": 19023450
+      },
+      "text_size": 27,
+      "background": "BG044N1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023460"
+      ],
+      "next": "after-story.19023460"
+    },
+    {
+      "id": "after-story.19023460",
+      "text": "不，看来还是有便宜占的。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6447,
+        "text_id": 19023460
+      },
+      "text_size": 27,
+      "background": "BG044N1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023470"
+      ],
+      "next": "after-story.19023470"
+    },
+    {
+      "id": "after-story.19023470",
+      "text": "「啊，不过，朋也君是不是更希望在家里歇着呀？」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680017620",
+      "source": {
+        "scene": "seen6800",
+        "line": 6452,
+        "text_id": 19023470
+      },
+      "text_size": 27,
+      "background": "BG044N1",
+      "portraits": [
+        "CGNG13A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023480"
+      ],
+      "next": "after-story.19023480"
+    },
+    {
+      "id": "after-story.19023480",
+      "text": "「不，我没事，等我休息，就一起去买东西吧。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 6453,
+        "text_id": 19023480
+      },
+      "text_size": 27,
+      "background": "BG044N1",
+      "portraits": [
+        "CGNG13A"
+      ],
+      "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19023490"
+      ],
+      "next": "after-story.19023490"
+    },
+    {
+      "id": "after-story.19023490",
+      "text": "「好啊。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680017640",
+      "source": {
+        "scene": "seen6800",
+        "line": 6458,
+        "text_id": 19023490
+      },
+      "text_size": 27,
+      "background": "BG044N1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM08D",
       "alternatives": [],
       "next": null
     }
   ],
-  "scope": "Complete school routes; After Story through the complete original Monday May10 return to work and invoice lesson, stopping before May11. Both Sunday endings continue; all art reused.",
+  "scope": "Complete school routes; After Story through the complete original rainy Tuesday May11 workday and evening conversation, stopping before May12. Original nonlooping engine, cloudy/rainy backgrounds and Tuesday calendar vignette retained; all characters reused.",
   "credit_source": "reference/original/scripts/source/seen9076.ss:18",
   "source_tables": [
     {

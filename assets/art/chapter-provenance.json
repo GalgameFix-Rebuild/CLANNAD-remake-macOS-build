@@ -42351,5 +42351,126 @@
     "references": [
       "reference/original/images/SCLBP06/SCLBP06.png"
     ]
+  },
+  {
+    "resource": "BG049C",
+    "output": "assets/art/after19/BG049C.png",
+    "reference": "reference/original/images/BG049C/BG049C.png",
+    "alpha": false,
+    "prompt": "Use case: lighting-weather. Production CLANNAD visual-novel background BG049C, new overcast-before-rain variant. Image 1 is the edit target: retain its exact wide camera, perspective, Japanese neighborhood street, every building, tiled roof, storefront, pole, cable, lantern, parked car, scooter and road marking. Image 2 is only the original cloudy weather/brightness reference; do not adopt its 4:3 crop or old rendering. Change only time/weather lighting: heavy gray overcast afternoon, cool dim diffuse light, distant gray haze, sky fully covered, muted vegetation and buildings. The asphalt remains dry; rain has not started yet. Remove blue sky, sunny patches and hard sunlight shadows. Preserve clean detailed hand-painted anime background rendering and readable midtones. No people, workers, umbrellas, new cars, new objects, text overlay, UI, logo or watermark. Opaque wide 16:9 PNG; preserve the entire image-1 scene and framing.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after14/BG049B.png",
+        "role": "Edit target; existing reconstructed street architecture and wide camera.",
+        "sha256": "657e2b0cfed76e9bb632c7c2afd5db28ee2032d3c5164c424be32489b8619e4b"
+      },
+      {
+        "path": "reference/original/images/BG049C/BG049C.png",
+        "role": "Original cloudy variant; weather and ambient brightness only.",
+        "sha256": "72309a7e3680b47f19596dba6b795c16a1fbe6111031bb9f0a3b13326debd84c"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-0c8e472e-b0dd-4da1-86d4-b51f3ee8408a.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "9f6be9636bf03eae91a14179f37e83dfef6dbf712ce30b844978868bb67bbc5a",
+    "references": [
+      "assets/art/after14/BG049B.png",
+      "reference/original/images/BG049C/BG049C.png"
+    ],
+    "actual_people": [],
+    "generation_reference": "assets/art/after14/BG049B.png"
+  },
+  {
+    "resource": "BG048C",
+    "output": "assets/art/after19/BG048C.png",
+    "reference": "reference/original/images/BG048C/BG048C.png",
+    "alpha": false,
+    "prompt": "Use case: lighting-weather. Production CLANNAD visual-novel background BG048C, new rainy-day contractor-office variant. Image 1 is the edit target. Keep its exact wide camera, desk and chair geometry, green blinds, window, foliage, telephone, books, papers, cabinets, boxes, ladder, orange traffic cone, toolboxes and cropped dark CRT television on the right. Image 2 is only the original weather/indoor-light reference, not a crop or rendering template. Change only weather and ambient lighting: dark gray overcast rainy sky through the window, subdued foliage outside, no direct sunlight or striped sun patches on desk/floor. The office remains readable under soft pale warm indoor illumination, gently mixed with cool diffuse window light; it is daytime, not a dark night scene. Preserve coherent shadows, matte materials, fine restrained painted anime detail. No people, new props, rain indoors, changed layout, readable text overlay, UI, logo or watermark. Opaque wide 16:9 PNG, retain the entire image-1 composition.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after14/BG048.png",
+        "role": "Edit target; existing wide reconstructed electrical contractor office.",
+        "sha256": "1408cced7fb08548b0f9b725b57dfd02e4dbc3d70101264e4e457eeeb863fb63"
+      },
+      {
+        "path": "reference/original/images/BG048C/BG048C.png",
+        "role": "Original rainy/overcast office variant; outside weather and indoor light balance only.",
+        "sha256": "cc06150a69014ddc8355cc55b104dcd9d0be7ffbf66fc269b5e3c0777dfcca1b"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-0bfbdc94-82c9-482a-876f-65d00c9799f6.png",
+    "size": [
+      1671,
+      941
+    ],
+    "sha256": "59c3deff634239dbb34538f24f8a490e2da3ec0585432cc57c9650f678d739fa",
+    "references": [
+      "assets/art/after14/BG048.png",
+      "reference/original/images/BG048C/BG048C.png"
+    ],
+    "actual_people": [],
+    "generation_reference": "assets/art/after14/BG048.png"
+  },
+  {
+    "resource": "SCLBP07",
+    "output": "assets/art/after19/SCLBP07.png",
+    "reference": "reference/original/images/SCLBP07/SCLBP07.png",
+    "alpha": false,
+    "prompt": "Use case: illustration-story. Production CLANNAD calendar vignette SCLBP07, Tuesday After Story dates. Use the single reference only for composition and subject: a very pale high-key view of a small Japanese parking lot, cropped white compact car at lower right, asphalt and white parking lines below, green chain-link fence across the middle, leafy trees and a pale roadside barrier behind. Reconstruct as a clean delicately painted anime background, soft early summer daylight, muted pale greens and warm whites, abundant near-white haze and bright wash at top and left exactly as a quiet calendar sidebar. Preserve the extremely narrow portrait composition and the lower-right cropped car; do not center or enlarge it. No people, characters, dates, numbers, calendar lettering, UI, logos or watermark. Opaque RGB PNG, narrow portrait aspect 410:910 (approximately 840x1864), no transparent background.",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/SCLBP07/SCLBP07.png",
+        "role": "Original narrow After Story Tuesday vignette; parking lot composition and high-key wash.",
+        "sha256": "99944ebf41aafe43d3fb4393f8f59d3dda0907cc980a0c3aaa4e9c2293cad3b6"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-be263605-1ab2-4846-8d4b-e853af7c96a6.png",
+    "size": [
+      842,
+      1869
+    ],
+    "sha256": "54b36091180a38b087db9d0a0737240f28f7970896d6ca8a7c9706240c18d5b4",
+    "references": [
+      "reference/original/images/SCLBP07/SCLBP07.png"
+    ],
+    "actual_people": []
+  },
+  {
+    "resource": "BG049R",
+    "output": "assets/art/after19/BG049R.png",
+    "reference": "reference/original/images/BG049R/BG049R.png",
+    "alpha": false,
+    "prompt": "Use case: lighting-weather. Production CLANNAD visual-novel background BG049R, rain version of the same contractor-work street. Image 1 is the exact edit target: lock its wide camera, road perspective, buildings, tiled roofs, shop signs, parked vehicles, scooter, lanterns, utility poles, all cables and every object position. Image 2 is only the original rain-intensity/wet-ground reference, not a crop or old-rendering template. Keep the heavy gray overcast daytime light, now add steady clearly visible fine rain streaks, wet dark asphalt, soft shallow puddles, subdued building and pole reflections, small splashes and runoff at gutter/eaves. Distant street gently softens through rain, foreground remains readable. No sunlight, lightning, dramatic storm clouds, flooding, snow or night lighting. Retain coherent clean detailed hand-painted anime background rendering, cool neutral colors and matched scene geometry. No people, workers, umbrellas, added cars, changed objects, text overlay, UI, logo, watermark or collage. Opaque wide 16:9 PNG; preserve the full image-1 scene and framing exactly.",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after19/BG049C.png",
+        "role": "Edit target; new canonical overcast street, exact framing and geometry.",
+        "sha256": "9f6be9636bf03eae91a14179f37e83dfef6dbf712ce30b844978868bb67bbc5a"
+      },
+      {
+        "path": "reference/original/images/BG049R/BG049R.png",
+        "role": "Original rainy variant; rain, wet road and weather intensity only.",
+        "sha256": "cc97dc087238ccbb75b4397b0bcd3825f94adaaf150bc40d857565e179b46dc2"
+      }
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-641a79a5-ec23-43b1-a564-05756e54d22f.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "0edb4d8b700837958ea4a4da2bc5df778e8c657bec45a6d92ae65f5dbdf24338",
+    "references": [
+      "assets/art/after19/BG049C.png",
+      "reference/original/images/BG049R/BG049R.png"
+    ],
+    "actual_people": [],
+    "generation_reference": "assets/art/after19/BG049C.png"
   }
 ]

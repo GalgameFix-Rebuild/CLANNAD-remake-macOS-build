@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "288a9d53be6859a9ddc7e6c7142a0512ae991afd8d0a90122dce3954e6d38897",
-    "score": "082b6521ed18673582ad44dc4d0542fff6f3fb044924e39e4f252e3ad1da3748",
-    "scenes": "e9cfdd548651f530e32bf0c6a9ec5c8dddbc42cc1f34e7c5cd1e960bfde9ea13"
+    "story": "e5c68f3cca96762be428f98f5382f57f524961671944bf22a5260908aa11d2c6",
+    "score": "62ca43f51e2cbc590ef8c1e6f8f5d694468f6dbacc68d353fd65eb36d0ce9518",
+    "scenes": "a10888ddb7f845a57be9f1a3609927e96036b289303977c42b4ab91cac5b5372"
   },
   "nodes": [
     {
@@ -40851,6 +40851,162 @@
       ]
     },
     {
+      "id": "scene.after19.after-story.19022860",
+      "kind": "scene",
+      "title": "逐渐熟悉的早晨问候",
+      "date": "after-19",
+      "section_id": "scene.after19.after-story.19022860",
+      "entry_message": "after-story.19022860",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after19.after-story.19022910",
+      "kind": "scene",
+      "title": "同事提醒傍晚有雨",
+      "date": "after-19",
+      "section_id": "scene.after19.after-story.19022910",
+      "entry_message": "after-story.19022910",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after19.after-story.19022970",
+      "kind": "scene",
+      "title": "车内谈起下雨后的工作",
+      "date": "after-19",
+      "section_id": "scene.after19.after-story.19022970",
+      "entry_message": "after-story.19022970",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after19.after-story.19023050",
+      "kind": "scene",
+      "title": "施工街道乌云聚集",
+      "date": "after-19",
+      "section_id": "scene.after19.after-story.19023050",
+      "entry_message": "after-story.19023050",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after19.after-story.19023080",
+      "kind": "scene",
+      "title": "芳野催促结束作业",
+      "date": "after-19",
+      "section_id": "scene.after19.after-story.19023080",
+      "entry_message": "after-story.19023080",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after19.after-story.19023120",
+      "kind": "scene",
+      "title": "赶取防水布",
+      "date": "after-19",
+      "section_id": "scene.after19.after-story.19023120",
+      "entry_message": "after-story.19023120",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after19.after-story.19023160",
+      "kind": "scene",
+      "title": "雨中保护电路和双手",
+      "date": "after-19",
+      "section_id": "scene.after19.after-story.19023160",
+      "entry_message": "after-story.19023160",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after19.after-story.19023260",
+      "kind": "scene",
+      "title": "回到事务所",
+      "date": "after-19",
+      "section_id": "scene.after19.after-story.19023260",
+      "entry_message": "after-story.19023260",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after19.after-story.19023320",
+      "kind": "scene",
+      "title": "夜里窗外仍在下雨",
+      "date": "after-19",
+      "section_id": "scene.after19.after-story.19023320",
+      "entry_message": "after-story.19023320",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after19.after-story.19023360",
+      "kind": "scene",
+      "title": "渚希望一起休息",
+      "date": "after-19",
+      "section_id": "scene.after19.after-story.19023360",
+      "entry_message": "after-story.19023360",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after19.after-story.19023410",
+      "kind": "scene",
+      "title": "工作与学校的不同",
+      "date": "after-19",
+      "section_id": "scene.after19.after-story.19023410",
+      "entry_message": "after-story.19023410",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after19.after-story.19023450",
+      "kind": "scene",
+      "title": "约好休息时去购物",
+      "date": "after-19",
+      "section_id": "scene.after19.after-story.19023450",
+      "entry_message": "after-story.19023450",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after19.after-story.19023490",
+      "kind": "scene",
+      "title": "两个人的期待",
+      "date": "after-19",
+      "section_id": "scene.after19.after-story.19023490",
+      "entry_message": "after-story.19023490",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -50446,6 +50602,58 @@
     {
       "source": "scene.after18.after-story.19022790",
       "target": "scene.after18.after-story.19022840"
+    },
+    {
+      "source": "scene.after18.after-story.19022840",
+      "target": "scene.after19.after-story.19022860"
+    },
+    {
+      "source": "scene.after19.after-story.19022860",
+      "target": "scene.after19.after-story.19022910"
+    },
+    {
+      "source": "scene.after19.after-story.19022910",
+      "target": "scene.after19.after-story.19022970"
+    },
+    {
+      "source": "scene.after19.after-story.19022970",
+      "target": "scene.after19.after-story.19023050"
+    },
+    {
+      "source": "scene.after19.after-story.19023050",
+      "target": "scene.after19.after-story.19023080"
+    },
+    {
+      "source": "scene.after19.after-story.19023080",
+      "target": "scene.after19.after-story.19023120"
+    },
+    {
+      "source": "scene.after19.after-story.19023120",
+      "target": "scene.after19.after-story.19023160"
+    },
+    {
+      "source": "scene.after19.after-story.19023160",
+      "target": "scene.after19.after-story.19023260"
+    },
+    {
+      "source": "scene.after19.after-story.19023260",
+      "target": "scene.after19.after-story.19023320"
+    },
+    {
+      "source": "scene.after19.after-story.19023320",
+      "target": "scene.after19.after-story.19023360"
+    },
+    {
+      "source": "scene.after19.after-story.19023360",
+      "target": "scene.after19.after-story.19023410"
+    },
+    {
+      "source": "scene.after19.after-story.19023410",
+      "target": "scene.after19.after-story.19023450"
+    },
+    {
+      "source": "scene.after19.after-story.19023450",
+      "target": "scene.after19.after-story.19023490"
     },
     {
       "source": "scene.apr14.class",

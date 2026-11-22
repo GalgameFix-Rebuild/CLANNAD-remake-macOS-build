@@ -39476,6 +39476,29 @@ window.ART_REVIEW_DATA = {
         "CGYS17",
         "SCLBP00"
       ]
+    },
+    {
+      "id": "chapter-after-19",
+      "date": "after-19",
+      "name": "After Story · 5月11日",
+      "resources": [
+        "BG044N1",
+        "BG048",
+        "BG048C",
+        "BG049C",
+        "BG049R",
+        "CGNG10AZ",
+        "CGNG13A",
+        "CGNG23A",
+        "CGNG30A",
+        "CGNG31A",
+        "CGNG32A",
+        "CGYS10",
+        "CGYS15H",
+        "CGYS16",
+        "CGYS17H",
+        "SCLBP07"
+      ]
     }
   ],
   "chapterAssets": {
@@ -100972,7 +100995,207 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "SCLBP07": {
+      "id": "SCLBP07",
+      "resource": "SCLBP07",
+      "label": "",
+      "kind": "calendar",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "SCLBP07": {
+              "src": "../reference/original/images/SCLBP07/SCLBP07.png",
+              "width": 410,
+              "height": 910,
+              "bounds": [
+                0,
+                0,
+                410,
+                910
+              ],
+              "sha256": "99944ebf41aafe43d3fb4393f8f59d3dda0907cc980a0c3aaa4e9c2293cad3b6",
+              "source": "reference/original/images/SCLBP07/SCLBP07.png",
+              "presentation": "calendar"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "SCLBP07": {
+              "src": "../assets/art/after19/SCLBP07.png",
+              "width": 842,
+              "height": 1869,
+              "bounds": [
+                0,
+                0,
+                842,
+                1869
+              ],
+              "sha256": "54b36091180a38b087db9d0a0737240f28f7970896d6ca8a7c9706240c18d5b4",
+              "source": "assets/art/after19/SCLBP07.png",
+              "presentation": "calendar"
+            }
+          }
+        }
+      ]
+    },
+    "BG048C": {
+      "id": "BG048C",
+      "resource": "BG048C",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG048C": {
+              "src": "../reference/original/images/BG048C/BG048C.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "cc06150a69014ddc8355cc55b104dcd9d0be7ffbf66fc269b5e3c0777dfcca1b",
+              "source": "reference/original/images/BG048C/BG048C.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG048C": {
+              "src": "../assets/art/after19/BG048C.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "59c3deff634239dbb34538f24f8a490e2da3ec0585432cc57c9650f678d739fa",
+              "source": "assets/art/after19/BG048C.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "BG049C": {
+      "id": "BG049C",
+      "resource": "BG049C",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG049C": {
+              "src": "../reference/original/images/BG049C/BG049C.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "72309a7e3680b47f19596dba6b795c16a1fbe6111031bb9f0a3b13326debd84c",
+              "source": "reference/original/images/BG049C/BG049C.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG049C": {
+              "src": "../assets/art/after19/BG049C.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "9f6be9636bf03eae91a14179f37e83dfef6dbf712ce30b844978868bb67bbc5a",
+              "source": "assets/art/after19/BG049C.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "BG049R": {
+      "id": "BG049R",
+      "resource": "BG049R",
+      "label": "",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG049R": {
+              "src": "../reference/original/images/BG049R/BG049R.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "cc97dc087238ccbb75b4397b0bcd3825f94adaaf150bc40d857565e179b46dc2",
+              "source": "reference/original/images/BG049R/BG049R.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG049R": {
+              "src": "../assets/art/after19/BG049R.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "0edb4d8b700837958ea4a4da2bc5df778e8c657bec45a6d92ae65f5dbdf24338",
+              "source": "assets/art/after19/BG049R.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-18"
+  "defaultChapter": "chapter-after-19"
 };

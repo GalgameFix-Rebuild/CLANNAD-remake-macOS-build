@@ -1,0 +1,203 @@
+{
+  "status": "completed",
+  "chapter_key": "after-19",
+  "title": "After Story · 5月11日",
+  "score_fingerprint": "0ded58294294e79b",
+  "user_art_acceptance": "pending",
+  "review_scope": "Only new May11 content and affected previous save, calendar, history and navigation interfaces; earlier media and School witnesses reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "fc74006a9592a5494c7059b99c13175b0c12425f",
+    "previous_fingerprint": "10192f75477791cb",
+    "previous_events": 171994,
+    "previous_messages": 86295,
+    "previous_score": "assets/direction/opening-after18-complete-v5.json",
+    "previous_story": "assets/story/opening-after18-complete-v5.json",
+    "chapter_key": "after-19",
+    "title": "After Story · 5月11日",
+    "source_ranges": {
+      "seen6800.ss": [
+        6266,
+        6464
+      ]
+    },
+    "previous_art_count": 1249,
+    "previous_art_canonical_sha256": "3de1360f8eaae5e660e3677e957c3d0c3dc9f5066e3d71bf6357b007c9aeb727",
+    "previous_scene_anchors": 2426,
+    "previous_scene_anchors_canonical_sha256": "637c14814aa30746125ac85e17904ce27e30d39d243be6fa535bf64fa7681b96",
+    "scope_notes": [
+      "Complete original rainy Tuesday workday and evening conversation, stopping before May12. No new choices.",
+      "Original B0511 calendar uses the alternate Tuesday parking-lot vignette SCLBP07.",
+      "Three new weather backgrounds preserve existing street/office geometry; no people in any new image. All character sprites and twelve other art resources reused.",
+      "Original cloudy-dark character tone2 and reset0 retained. New cloudy street combination checked with the two existing helmeted Yoshino expressions.",
+      "Original ENGINE one-shot and authored 100ms stop retained with a resumable clock; no invented rain sound.",
+      "Seven genuine inherited profiles and 24 inherited choice combinations; earlier School/media verification reused."
+    ]
+  },
+  "totals": {
+    "messages": 86359,
+    "events": 172134,
+    "original_voices": 36894,
+    "art": 1253,
+    "checkpoints": 4309,
+    "timeline_anchors": 2439,
+    "timeline_kinds": {
+      "scene": 3645,
+      "choice": 285
+    },
+    "timeline_links": 4833
+  },
+  "incremental": {
+    "messages": 64,
+    "events": 140,
+    "new_voices": 20,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 4,
+    "new_backgrounds": 3,
+    "new_calendar_illustrations": 1,
+    "reused_art": 12,
+    "new_timeline_anchors": 13,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after19/python-tests.log",
+      "artifacts/after19/rust-tests.log"
+    ],
+    "audio": "artifacts/after19/new-audio-verification.json",
+    "comparison": "artifacts/after19/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 14,
+      "record": "artifacts/after19/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 14,
+      "record": "artifacts/after19/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 28,
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "New May11 content, three weather backgrounds, Tuesday vignette and directly affected previous save/calendar/navigation interfaces only.",
+    "native_cases": 28,
+    "navigation_cases": 14,
+    "saved_scene_cases": 14,
+    "images_reviewed": [
+      "native-review/native-navigation-0.jpg",
+      "native-review/native-saves-0.jpg",
+      "native-saves/saved-scenes/after-story.19023080-art.png",
+      "native-saves/saved-scenes/after-story.19023120-art.png",
+      "native-saves/saved-scenes/after-story.19023260-art.png",
+      "native-saves/saved-scenes/after-story.19023160-art.png"
+    ],
+    "new_backgrounds": {
+      "BG049C": "Exact existing street landmarks and wide perspective retained; dry asphalt under gray overcast light, no people.",
+      "BG049R": "Same street and camera; coherent fine rain, wet road reflections, runoff and muted distant visibility; no people.",
+      "BG048C": "Existing office clutter and camera preserved; gray rainy window and soft readable indoor light; no people."
+    },
+    "calendar": "B0511 correctly displays 5月11日（周二） with new original-specified SCLBP07 parking-lot vignette.",
+    "lighting_checks": [
+      {
+        "message": "after-story.19023080",
+        "background": "BG049C",
+        "background_sha256": "9f6be9636bf03eae91a14179f37e83dfef6dbf712ce30b844978868bb67bbc5a",
+        "tone": 2,
+        "screenshot": "native-saves/saved-scenes/after-story.19023080-art.png",
+        "result": "passed",
+        "sprite": "CGYS15H",
+        "sprite_sha256": "446faedb78c1230ce968180e419322d60145a68a0b9be3212ce6cb39cdc18019"
+      },
+      {
+        "message": "after-story.19023120",
+        "background": "BG049C",
+        "background_sha256": "9f6be9636bf03eae91a14179f37e83dfef6dbf712ce30b844978868bb67bbc5a",
+        "tone": 2,
+        "screenshot": "native-saves/saved-scenes/after-story.19023120-art.png",
+        "result": "passed",
+        "sprite": "CGYS17H",
+        "sprite_sha256": "20f491d7f3ad537319da1db85808e102341131307ff8f4e9fa7ef207f5c9e016"
+      },
+      {
+        "message": "after-story.19023260",
+        "background": "BG048C",
+        "background_sha256": "59c3deff634239dbb34538f24f8a490e2da3ec0585432cc57c9650f678d739fa",
+        "tone": 0,
+        "screenshot": "native-saves/saved-scenes/after-story.19023260-art.png",
+        "result": "passed",
+        "sprite": "CGYS10",
+        "sprite_sha256": "69ebfbd9e338a4d34f77937b35fef7ae6d0758824cfee53909591750cc850b64"
+      },
+      {
+        "message": "after-story.19023160",
+        "background": "BG049R",
+        "background_sha256": "0edb4d8b700837958ea4a4da2bc5df778e8c657bec45a6d92ae65f5dbdf24338",
+        "tone": 2,
+        "screenshot": "native-saves/saved-scenes/after-story.19023160-art.png",
+        "result": "passed"
+      }
+    ],
+    "character_review": "Reused helmeted Yoshino CGYS15H and CGYS17H retain distinct mouth/expression, visible blue-black hair, helmet and folded-arm work clothes under original tone2. Their intentional source close framing, including cropped helmet top, is preserved, checked against original cgys15h. Reused CGYS10 is coherent in the rainy office under tone0. No character redrawn this chapter.",
+    "night": "Reused BG044N1 and casual Nagisa remain readable in the evening conversation; previous lighting evidence reused.",
+    "continuation": "Previous live and completed Monday saves restore; completed save resumes Tuesday and rolls back to the actual previous last-message stage.",
+    "audio": "Library test restores the active original nonlooping ENGINE clock after 743ms and the authored 100ms stop; native engine-driving save loads at the correct black narration.",
+    "end": "All 24 inherited choice combinations across seven genuine profiles reach the same Tuesday boundary; representative four Sunday paths captured at the new ending.",
+    "comparison": "Four added assets and all reused resources read direct original/canonical paths; no review PNG copies.",
+    "progress": "Isolated native saves grant no normal progress.",
+    "historical_media_reswept": false
+  },
+  "direction": {
+    "calendar": "B0511",
+    "calendar_label": "5月11日（周二）",
+    "calendar_illustration": "SCLBP07",
+    "continued_previous_boundaries": [
+      "after-story.19022840"
+    ],
+    "first_message": "after-story.19022860",
+    "terminal_message": "after-story.19023490",
+    "independent_start": "fantasy.01007910",
+    "normal_title_unlock": "Original ten school clears plus Yukine and Misae light flags",
+    "persistent_source_variables": 46,
+    "nagisa_inherited_variables": 14,
+    "real_profiles": 7,
+    "inherited_choice_combinations": 24,
+    "paths": 168,
+    "new_choices": 0,
+    "all_previous_school_endings_kept_closed": true,
+    "inspection_grants_progress": false,
+    "inherited_validation": "assets/art/after11-verification.json",
+    "art_lighting_validation_reused": [
+      "assets/art/after14-verification.json",
+      "assets/art/after16-verification.json"
+    ],
+    "school_choice_witnesses_replayed_this_chapter": 0,
+    "character_tones": [
+      2,
+      0
+    ],
+    "resumable_engine": "Original nonlooping ENGINE and authored 100ms fade/stop",
+    "new_art_lighting": "Manual new cloudy street, rainy office and rainy street checks; no figures in new backgrounds"
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --locked",
+    "sha256": "6e97e0877b69d2bc85d373b0a77b48a7d3dbcbb7fd75c16a1c666442bba7d8f1",
+    "release_rebuilt": false
+  },
+  "reuse": "assets/art/after19-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 4,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_older_art_edits_excluded_from_commit": true
+  }
+}
