@@ -1,0 +1,271 @@
+{
+  "status": "completed",
+  "chapter_key": "after-37",
+  "title": "After Story · 盛夏的日常",
+  "score_fingerprint": "fa1663a21242818b",
+  "user_art_acceptance": "pending",
+  "review_scope": "New summer family visit, holiday plans, choices and conditional return-home conversation, plus affected prior save/history/navigation interfaces only. Prior chapter/media records reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "44dcf339132a586c39c4f928c549d6242b3b6239",
+    "previous_fingerprint": "267700321d2c7c1b",
+    "previous_events": 180746,
+    "previous_messages": 90838,
+    "previous_score": "assets/direction/opening-after36-complete-v5.json",
+    "previous_story": "assets/story/opening-after36-complete-v5.json",
+    "chapter_key": "after-37",
+    "title": "After Story · 盛夏的日常",
+    "source_ranges": {
+      "seen6800.ss": [
+        12959,
+        14132
+      ]
+    },
+    "previous_art_count": 1313,
+    "previous_art_canonical_sha256": "fc6f62a76530dfac8012be184431b04314fca05b0cacd507ab0adf0ae7cfb9c3",
+    "previous_scene_anchors": 2913,
+    "previous_scene_anchors_canonical_sha256": "ddc492e058f42b757f079f9a0757cad9997290c9dd6227bf2d1ecc69bf99fd8a",
+    "scope_notes": [
+      "Original undated family visit, summer plans, two authored menus and full return-home conversations. Boundary is the following summer-vacation heading.",
+      "Three earlier cohabitation choice flags form an actual conjunctive condition; both true/false prefix witnesses recovered through original choices, without synthetic overrides.",
+      "Several preceding summer endings join before the optional Yoshino call. Observe from the earliest boundary message to retain all four old last-message identities, reusing all old routes and menus.",
+      "Eleven new raw PNGs and thirty-one existing resources reused directly; no generated-directory or review-page PNG copies.",
+      "New content/media and affected previous-save/navigation/history interfaces only; prior completed chapter/media evidence reused."
+    ]
+  },
+  "totals": {
+    "messages": 91225,
+    "events": 181529,
+    "original_voices": 39046,
+    "logical_art_resources": 1324,
+    "canonical_art_pngs": 1318,
+    "checkpoints": 4912,
+    "timeline_anchors": 2958,
+    "timeline_kinds": {
+      "scene": 4205,
+      "choice": 303
+    },
+    "timeline_links": 5453
+  },
+  "incremental": {
+    "messages": 387,
+    "events": 783,
+    "new_voice_files": 183,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 11,
+    "new_portraits": 10,
+    "new_backgrounds": 1,
+    "new_logical_resources": 11,
+    "reused_art": 31,
+    "new_timeline_anchors": 45,
+    "new_choices": 2
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after37/python-tests.log",
+      "artifacts/after37/rust-tests.log",
+      "artifacts/after37/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after37/new-audio-verification.json",
+    "comparison": "artifacts/after37/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 56,
+      "record": "artifacts/after37/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 25,
+      "record": "artifacts/after37/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 81,
+  "native_temporary_storage": "Saved-scene retry uses artifacts/after37/native-runtime-tmp after system /tmp quota interrupted the initial attempt. Passing navigation evidence reused; all isolated resources closed.",
+  "manual_native_review": {
+    "status": "passed",
+    "raw_new_pngs_viewed": 11,
+    "canonical_assets": [
+      {
+        "output": "assets/art/after37/CGSN10A.png",
+        "sha256": "3d21a537550c32195104a460a036c6df953a97e34ba247f0e2231edc66258eb3"
+      },
+      {
+        "output": "assets/art/after37/CGAK24A.png",
+        "sha256": "ce130549f4aa4a3135659870b79075306c443443b422062f34da602b742bf6c0"
+      },
+      {
+        "output": "assets/art/after37/BG107.png",
+        "sha256": "7455bc67e7273fc359d20a81f660b427d5a0a1821f0a1522c84e7f19a54a1462"
+      },
+      {
+        "output": "assets/art/after37/CGNG12DZ.png",
+        "sha256": "e98e2dd0ff605cd7e65e4a8c95c0a6b10b8ff46fad0fd48bc56013dc2800fe58"
+      },
+      {
+        "output": "assets/art/after37/CGNG18DZ.png",
+        "sha256": "606bc7519856e633e0460082e021b4d8950c3bb100083a1c4b5e1892c329a91e"
+      },
+      {
+        "output": "assets/art/after37/CGNG19D.png",
+        "sha256": "ba4d530fc323c8ff70ba0a1e06b48d4319575501015edfb827cd45a1207814f4"
+      },
+      {
+        "output": "assets/art/after37/CGNG22D.png",
+        "sha256": "0de8719243d4b1cb91756be765842195adc05f5a4d3a8ccb33c5c61122947db1"
+      },
+      {
+        "output": "assets/art/after37/CGNG26D.png",
+        "sha256": "f69928e8310e1069183f36b30df7cd4006e655045da93afb9135f15da2aeb6a2"
+      },
+      {
+        "output": "assets/art/after37/CGSN11A.png",
+        "sha256": "8df80ec45a1f11581b8a5db3e0b1a7dc37025f969b78a6a5dc7f165eb22b9dae"
+      },
+      {
+        "output": "assets/art/after37/CGSN12A.png",
+        "sha256": "b58ba00bed9408a7b869178fcb28ebfe89a9c1563d099941a687f4792d0de82f"
+      },
+      {
+        "output": "assets/art/after37/CGSN12AH.png",
+        "sha256": "36f82f224c2264b17ad811a5128104a2365c1482289f22f53c0271f4b0a2c984"
+      }
+    ],
+    "native_contact_sheets_viewed": [
+      "artifacts/after37/native-review/native-navigation-0.jpg",
+      "artifacts/after37/native-review/native-navigation-1.jpg",
+      "artifacts/after37/native-review/native-navigation-2.jpg",
+      "artifacts/after37/native-review/native-navigation-3.jpg",
+      "artifacts/after37/native-review/native-saves-0.jpg",
+      "artifacts/after37/native-review/native-saves-1.jpg"
+    ],
+    "full_native_frames_viewed": [
+      "artifacts/after37/native-navigation/group-6/after-story.19049500-art.png",
+      "artifacts/after37/native-navigation/group-6/after-story.19049810-art.png",
+      "artifacts/after37/native-navigation/group-6/after-story.19050460-art.png",
+      "artifacts/after37/native-navigation/group-6/after-story.19051120-art.png",
+      "artifacts/after37/native-navigation/group-6/after-story.19051970-art.png"
+    ],
+    "checks": [
+      {
+        "resources": [
+          "CGSN10A",
+          "CGSN11A",
+          "CGSN12A",
+          "CGSN12AH"
+        ],
+        "actual_people": [
+          "古河早苗"
+        ],
+        "result": "Adult Sanae identity, long front hair, ahoge and lavender-blue bow retained. Mint sleeveless blouse with white folded collar/button placket replaces winter sweater/apron. Closed/open-mouth smiles and clasped hands remain distinct; native fingers/overlaps, framing and soft neutral light coherent in the midsummer bakery."
+      },
+      {
+        "resource": "BG107",
+        "result": "Same adopted bakery camera, bread tables/racks, baskets, window, awning, refrigerator and wall geometry; brighter original midsummer left sunlight, mature green foliage and blue-white sky. Clear native composition with new Sanae and existing Akio/Nagisa sprites."
+      },
+      {
+        "resource": "CGAK24A",
+        "actual_people": [
+          "古河秋生"
+        ],
+        "result": "Adult Akio closed eyes and restrained closed mouth retain original cigarette, minimal smoke, white rolled-sleeve T-shirt and head/body framing. Native sunset bakery uses authored character tone6, with coherent warm face/cloth light."
+      },
+      {
+        "resources": [
+          "CGNG12DZ",
+          "CGNG18DZ",
+          "CGNG19D",
+          "CGNG22D",
+          "CGNG26D"
+        ],
+        "actual_people": [
+          "古河渚"
+        ],
+        "result": "Pink floral blouse, neckline/cuff ruffles, ribbon and silver necklace unchanged. Clasped-hand neutral/worried faces, small open-mouth blush, closed-eye shy smile and single viewer-left sweat bead are distinct. Night street uses original tone9; fan-room resets to0. Native alpha edges and upper-body framing remain consistent."
+      },
+      {
+        "resource": "new menus and endings",
+        "result": "Actual three-option menu, conditional two-option menu and four terminal states display correctly; save/restore and rollback preserve choices. All four prior finished saves resume at19049280, with old live stages and original CD caller state retained; inspection grants no normal progress."
+      }
+    ],
+    "review_scope": "New content/art and actual bakery daylight/sunset, night street and indoor fan-room combinations, plus affected save/history/navigation interfaces only. Historical media evidence reused.",
+    "raw_png_bytes_unchanged": true,
+    "review_png_copies": 0,
+    "user_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19047720",
+      "after-story.19048670",
+      "after-story.19049250",
+      "yoshino.14017810"
+    ],
+    "first_message": "after-story.19049280",
+    "terminal_messages": [
+      "after-story.19051160",
+      "after-story.19052970",
+      "after-story.19053170",
+      "after-story.19053310"
+    ],
+    "next_original_message": "after-story.19053320",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 9,
+    "authored_prefix_witnesses": "assets/direction/after37-prefix-witnesses.json",
+    "prefix_witness_count": 2,
+    "deduplicated_entry_states": 10,
+    "predicate_only_fixtures": 0,
+    "new_choice_paths": 31,
+    "branch_message_counts": [
+      164,
+      246,
+      256,
+      271,
+      326
+    ],
+    "all_new_node_snapshots_restored": 387,
+    "light_count_changed_by_this_chapter": false,
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [
+      6,
+      9,
+      0,
+      0
+    ],
+    "prior_routes_and_menus_unchanged": true,
+    "previous_boundary_join": "Observe from earliest old terminal message, before the optional previous CD call, to retain all four old last-message identities."
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after37/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "d6dd811c4c95118a625b8ea8dd44395e5b0e88a5a386b2984b193dd15fea683b",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "44dcf339132a586c39c4f928c549d6242b3b6239",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after37/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after37.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after37-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 11,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

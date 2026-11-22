@@ -207,3 +207,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 拜访父亲：新增渚的15张粉色花纹居家服差分，保留短袖、领口系带与银色项链，垂手／交握双手／举双拳／侧身四组姿势采用统一上半身取景；其余20项美术直接复用。新图与审阅页使用同一份原始生成PNG，生成目录位置为符号链接。见 [provenance.json](after35/provenance.json)、[after35-reuse.json](after35-reuse.json) 与 [after35-verification.json](after35-verification.json)。
 
 - After Story 盛夏的新机会：新增13张渚的夏季校服／粉色居家服差分、1张芳野牛仔外套表情和3张夏季公寓背景，共17张原始PNG。`FGCD07` 与既有六张唱片逻辑资源共用 `after34/FGCD01_ZH.png`，游戏显示固定英文标题和浅白蓝背景；本章39项资源新增18项逻辑资源，其余21项直接复用。审阅页无图片副本，生成位置为符号链接。见 [provenance.json](after36/provenance.json)、[after36-reuse.json](after36-reuse.json) 与 [after36-verification.json](after36-verification.json)。
+
+- After Story 盛夏的日常：新增早苗四张薄荷色无袖夏装差分、秋生一张闭眼表情、渚五张粉色居家服差分和盛夏面包店背景，共11张原始PNG；其余31项直接复用。交握双手与垂手、闭眼与开口、含羞和汗滴分别保留，人物按原剧情夜间色调显示。审阅页直接引用正式源文件，生成位置为符号链接。见 [provenance.json](after37/provenance.json)、[after37-reuse.json](after37-reuse.json) 与 [after37-verification.json](after37-verification.json)。

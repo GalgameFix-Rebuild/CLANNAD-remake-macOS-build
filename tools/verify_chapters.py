@@ -327,6 +327,7 @@ def main():
                         'after-story.19047630':('after-story.19047690','after-story.19047740'),
                         'after-story.19047900':('after-story.19048840','after-story.19047950'),
                         'after-story.19048110':('after-story.19048690','after-story.19048160'),
+                        'after-story.19052190':('after-story.19052990','after-story.19052240'),
                         'chapter1.02520':('chapter1.02610','chapter1.02900'),
                         'chapter14.nagisa.18063710':('chapter14.nagisa.18064110','chapter14.nagisa.18063760'),
                         'chapter15.69880':('chapter15.71120','chapter15.69930'),
@@ -369,6 +370,7 @@ def main():
                         choices_verified=True
                         quick_choice_owner=entry['node_id']
                     three_choice_targets={
+                        'after-story.19050490':('after-story.19050760','after-story.19050600','after-story.19050550'),
                         'after-story.19025250':('after-story.19026020','after-story.19025650','after-story.19025310'),
                         'after-story.19025330':('after-story.19026020','after-story.19025650','after-story.19025390'),
                         'after-story.19025730':('after-story.19026020','after-story.19025810','after-story.19025390'),

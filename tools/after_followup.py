@@ -54,9 +54,12 @@ def build_chapter(compiler,spec):
    assert case['synthetic'] and not case['normal_progress_granted']
    origin=load(BASE/case['base_profile_file'])[case['base_profile_index']]['flags']
    fixtures.append(dict(origin,**case['overrides'],**{'@タイトル＿モード':2}))
- # Observe the shared exit itself so prefix memoization retains every old
- # last-message identity when multiple authored endings join at that exit.
- result=explore_native(relative,fixtures,observe_from=resume_at-entry,conditional=False)
+ # An optional callee can sit between several old last messages and the
+ # shared production exit. Observe from the earliest boundary message so
+ # memoization preserves each identity across those earlier source joins.
+ boundaries=spec.get('previous_boundaries',[spec['previous_boundary']])
+ observe_from=min([resume_at]+[pc for pc,step in enumerate(score['steps'][:old_end])if step.get('node_id')in boundaries])
+ result=explore_native(relative,fixtures,observe_from=observe_from-entry,conditional=False)
  new=story['nodes'][old_count:];ids={n['id'] for n in new};assert len(new)==spec['message_count']
  # A preceding chapter can store its called stories after its main exit.
  # Observing that exit also sees those old callees; retain their immutable
@@ -67,7 +70,6 @@ def build_chapter(compiler,spec):
   id=n['id'];state=result['states'][id];n.update(background=state['background'],portraits=state['portraits'],music_resource=state['music']);n['alternatives']=sorted(result['edges'].get(id,()));n['next']=next(iter(n['alternatives']),None);score['review_routes'][id]=dict(result['routes'][id],start_cursor=entry,chapter_key=key)
   if id in result['choices_at']:
    n['choices']=[dict(text=o['text'],target=sorted(result['choice_targets'][(id,ident)])[0]) for ident,o in result['choices_at'][id].items()];n['next']=None
- boundaries=spec.get('previous_boundaries',[spec['previous_boundary']])
  for ident in boundaries:
   previous_node=next(n for n in story['nodes'] if n['id']==ident);previous_node['alternatives']=sorted(result['edges'][ident]);previous_node['next']=previous_node['alternatives'][0]
  assert not result['dated_routes']
