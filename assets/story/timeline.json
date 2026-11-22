@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "ee18d9e948c26bc3eaca13b2b2f09528aa44e22b3138966ce4d31ecd5c4ce1f7",
-    "score": "3db2d8c2525c232bf8e774a7f193950bb87d1258973c937b188ba72f51a297a0",
-    "scenes": "e8590993bcb550c264f159785dfc020ef7a1cdc9621d6adac028818019a15617"
+    "story": "2c3bfb8288b9b92c27c949e22d1fb0583aa66a9b0073de6c7102bfa6f77da098",
+    "score": "49203282808466324f85b3deff2a6fe4d65584f217956d4f81d4614d5fcfe2a6",
+    "scenes": "e3db45f40326cb9bd16fd9ffef04515e095966e5e0b76fad9e9b6e9d5db945df"
   },
   "nodes": [
     {
@@ -49143,6 +49143,666 @@
       ]
     },
     {
+      "id": "scene.after42.after-story.19061270",
+      "kind": "scene",
+      "title": "正月是在渚的老家里度过的。",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19061270",
+      "entry_message": "after-story.19061270",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19061280",
+      "kind": "scene",
+      "title": "大叔把剩余的年菜当作下酒菜，喝着日本酒。",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19061280",
+      "entry_message": "after-story.19061280",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19061300",
+      "kind": "scene",
+      "title": "渚和我肩靠肩，正在看电视。",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19061300",
+      "entry_message": "after-story.19061300",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19061310",
+      "kind": "scene",
+      "title": "「说起来，渚啊。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19061310",
+      "entry_message": "after-story.19061310",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19061450",
+      "kind": "scene",
+      "title": "「好嘞，那，就让你实行诺言吧。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19061450",
+      "entry_message": "after-story.19061450",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19061500",
+      "kind": "scene",
+      "title": "「哎，我才没有说好过那种事。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19061500",
+      "entry_message": "after-story.19061500",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19061510",
+      "kind": "scene",
+      "title": "「说过了。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19061510",
+      "entry_message": "after-story.19061510",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19061520",
+      "kind": "scene",
+      "title": "「在我一个人大半夜喝酒的时候，你起身上厕所，悲伤地说…」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19061520",
+      "entry_message": "after-story.19061520",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19061590",
+      "kind": "scene",
+      "title": "「什么嘛…原来是骗我的啊…」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19061590",
+      "entry_message": "after-story.19061590",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19061620",
+      "kind": "scene",
+      "title": "「嗯？」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19061620",
+      "entry_message": "after-story.19061620",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19061700",
+      "kind": "scene",
+      "title": "「是啊。我不喜欢酒。会让我觉得很不舒服。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19061700",
+      "entry_message": "after-story.19061700",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19061720",
+      "kind": "scene",
+      "title": "「我要是也能陪你喝就好了。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19061720",
+      "entry_message": "after-story.19061720",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19061770",
+      "kind": "scene",
+      "title": "「可以的，你可是我的女儿。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19061770",
+      "entry_message": "after-story.19061770",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19061780",
+      "kind": "scene",
+      "title": "「就是啊。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19061780",
+      "entry_message": "after-story.19061780",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19061800",
+      "kind": "scene",
+      "title": "「那我就喝了。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19061800",
+      "entry_message": "after-story.19061800",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19062000",
+      "kind": "scene",
+      "title": "「我喝了。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19062000",
+      "entry_message": "after-story.19062000",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19062020",
+      "kind": "scene",
+      "title": "咕。",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19062020",
+      "entry_message": "after-story.19062020",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19062140",
+      "kind": "scene",
+      "title": "「那么…」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19062140",
+      "entry_message": "after-story.19062140",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19062190",
+      "kind": "scene",
+      "title": "「渚，喝一杯就差不多了。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19062190",
+      "entry_message": "after-story.19062190",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19062310",
+      "kind": "scene",
+      "title": "「嗯，可以…」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19062310",
+      "entry_message": "after-story.19062310",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19062560",
+      "kind": "scene",
+      "title": "「你小子…要谢谢我啊…」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19062560",
+      "entry_message": "after-story.19062560",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19062570",
+      "kind": "scene",
+      "title": "「朋也，令人心动的意外展开呢。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19062570",
+      "entry_message": "after-story.19062570",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19062750",
+      "kind": "scene",
+      "title": "唉，你去问问街上的路人…到底谁更像是小孩子…。",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19062750",
+      "entry_message": "after-story.19062750",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19062800",
+      "kind": "scene",
+      "title": "「咬死他。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19062800",
+      "entry_message": "after-story.19062800",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19062810",
+      "kind": "scene",
+      "title": "「我才不会做这样的事。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19062810",
+      "entry_message": "after-story.19062810",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.at.after-story.19062830",
+      "kind": "scene",
+      "title": "「我才不会做这样的事。」 · 再喝个一杯，应该没关系吧。",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19062810",
+      "entry_message": "after-story.19062830",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19062850",
+      "kind": "scene",
+      "title": "「渚，喝过一杯了就差不多别喝了。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19062850",
+      "entry_message": "after-story.19062850",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19062900",
+      "kind": "scene",
+      "title": "「如果秋生自己喝没劲的话，就由我来陪你喝。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19062900",
+      "entry_message": "after-story.19062900",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19062970",
+      "kind": "scene",
+      "title": "「喂，别喝啦。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19062970",
+      "entry_message": "after-story.19062970",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19062980",
+      "kind": "scene",
+      "title": "「平时，都让你一个人冷冷清清地喝酒…」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19062980",
+      "entry_message": "after-story.19062980",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19063000",
+      "kind": "scene",
+      "title": "咕咚。",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19063000",
+      "entry_message": "after-story.19063000",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19063020",
+      "kind": "scene",
+      "title": "「………」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19063020",
+      "entry_message": "after-story.19063020",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19063070",
+      "kind": "scene",
+      "title": "转眼之间，渚的脸颊一片绯红。",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19063070",
+      "entry_message": "after-story.19063070",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19063280",
+      "kind": "scene",
+      "title": "「好相亲相爱呀。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19063280",
+      "entry_message": "after-story.19063280",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19063300",
+      "kind": "scene",
+      "title": "「朋也君，为什么要否认啊。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19063300",
+      "entry_message": "after-story.19063300",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19063320",
+      "kind": "scene",
+      "title": "「妈妈怎么了嘛。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19063320",
+      "entry_message": "after-story.19063320",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19063420",
+      "kind": "scene",
+      "title": "「哎…？」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19063420",
+      "entry_message": "after-story.19063420",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19063470",
+      "kind": "scene",
+      "title": "「在意的。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19063470",
+      "entry_message": "after-story.19063470",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19063540",
+      "kind": "scene",
+      "title": "「这家伙，在打诨哦。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19063540",
+      "entry_message": "after-story.19063540",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19063580",
+      "kind": "scene",
+      "title": "「好像，有点和年纪不符合的心动感。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19063580",
+      "entry_message": "after-story.19063580",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19063610",
+      "kind": "scene",
+      "title": "就算是为了一脸担心看着事态的渚，这里也要拿出男子气概…。",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19063610",
+      "entry_message": "after-story.19063610",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19063780",
+      "kind": "scene",
+      "title": "「早苗ーーーーーーーー！！」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19063780",
+      "entry_message": "after-story.19063780",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19063860",
+      "kind": "scene",
+      "title": "「今天，不回去吗。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19063860",
+      "entry_message": "after-story.19063860",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19064000",
+      "kind": "scene",
+      "title": "「谢…」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19064000",
+      "entry_message": "after-story.19064000",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19064110",
+      "kind": "scene",
+      "title": "「哎？哎？」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19064110",
+      "entry_message": "after-story.19064110",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19064360",
+      "kind": "scene",
+      "title": "真的是…要好好努力了…。",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19064360",
+      "entry_message": "after-story.19064360",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19064390",
+      "kind": "scene",
+      "title": "「不在意…」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19064390",
+      "entry_message": "after-story.19064390",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19064410",
+      "kind": "scene",
+      "title": "「呜呜…我没有，获得到朋也的关心呢…」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19064410",
+      "entry_message": "after-story.19064410",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19064460",
+      "kind": "scene",
+      "title": "「臭小子，我宰了你…」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19064460",
+      "entry_message": "after-story.19064460",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19064500",
+      "kind": "scene",
+      "title": "似乎是清醒一点了。",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19064500",
+      "entry_message": "after-story.19064500",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.at.after-story.19064540",
+      "kind": "scene",
+      "title": "似乎是清醒一点了。 · 「朋也君，是我最重要的人…」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19064500",
+      "entry_message": "after-story.19064540",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19064630",
+      "kind": "scene",
+      "title": "「嘶ー…」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19064630",
+      "entry_message": "after-story.19064630",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19064800",
+      "kind": "scene",
+      "title": "「朋也，你说呢。」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19064800",
+      "entry_message": "after-story.19064800",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19064880",
+      "kind": "scene",
+      "title": "「………」",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19064880",
+      "entry_message": "after-story.19064880",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after42.after-story.19064920",
+      "kind": "scene",
+      "title": "真的是…要好好努力了…。",
+      "date": "after-42",
+      "section_id": "scene.after42.after-story.19064920",
+      "entry_message": "after-story.19064920",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -54669,6 +55329,40 @@
       ]
     },
     {
+      "id": "choice.seen6800.19062160.19062170",
+      "kind": "choice",
+      "title": "「那么…」",
+      "date": "after-42",
+      "entry_message": "after-story.19062140",
+      "options": [
+        {
+          "id": "option.seen6800.19062160",
+          "text": "该制止一下了"
+        },
+        {
+          "id": "option.seen6800.19062170",
+          "text": "继续观望"
+        }
+      ]
+    },
+    {
+      "id": "choice.seen6800.19063440.19063450",
+      "kind": "choice",
+      "title": "「哎…？」",
+      "date": "after-42",
+      "entry_message": "after-story.19063420",
+      "options": [
+        {
+          "id": "option.seen6800.19063440",
+          "text": "在意"
+        },
+        {
+          "id": "option.seen6800.19063450",
+          "text": "不在意"
+        }
+      ]
+    },
+    {
       "id": "choice.seen6514.99005141.99005142",
       "kind": "choice",
       "title": "保存学园篇继承数据",
@@ -58056,6 +58750,26 @@
       "source": "choice.seen6800.19052210.19052220",
       "target": "scene.after37.after-story.19052990",
       "option_id": "option.seen6800.19052220"
+    },
+    {
+      "source": "choice.seen6800.19062160.19062170",
+      "target": "scene.after42.after-story.19062190",
+      "option_id": "option.seen6800.19062160"
+    },
+    {
+      "source": "choice.seen6800.19062160.19062170",
+      "target": "scene.at.after-story.19062830",
+      "option_id": "option.seen6800.19062170"
+    },
+    {
+      "source": "choice.seen6800.19063440.19063450",
+      "target": "scene.after42.after-story.19063470",
+      "option_id": "option.seen6800.19063440"
+    },
+    {
+      "source": "choice.seen6800.19063440.19063450",
+      "target": "scene.after42.after-story.19064390",
+      "option_id": "option.seen6800.19063450"
     },
     {
       "source": "choice.seen7000.13004330.13004340",
@@ -61944,6 +62658,214 @@
     {
       "source": "scene.after41.after-story.19061220",
       "target": "scene.after41.after-story.19061260"
+    },
+    {
+      "source": "scene.after41.after-story.19061260",
+      "target": "scene.after42.after-story.19061270"
+    },
+    {
+      "source": "scene.after42.after-story.19061270",
+      "target": "scene.after42.after-story.19061280"
+    },
+    {
+      "source": "scene.after42.after-story.19061280",
+      "target": "scene.after42.after-story.19061300"
+    },
+    {
+      "source": "scene.after42.after-story.19061300",
+      "target": "scene.after42.after-story.19061310"
+    },
+    {
+      "source": "scene.after42.after-story.19061310",
+      "target": "scene.after42.after-story.19061450"
+    },
+    {
+      "source": "scene.after42.after-story.19061450",
+      "target": "scene.after42.after-story.19061500"
+    },
+    {
+      "source": "scene.after42.after-story.19061500",
+      "target": "scene.after42.after-story.19061510"
+    },
+    {
+      "source": "scene.after42.after-story.19061510",
+      "target": "scene.after42.after-story.19061520"
+    },
+    {
+      "source": "scene.after42.after-story.19061520",
+      "target": "scene.after42.after-story.19061590"
+    },
+    {
+      "source": "scene.after42.after-story.19061590",
+      "target": "scene.after42.after-story.19061620"
+    },
+    {
+      "source": "scene.after42.after-story.19061620",
+      "target": "scene.after42.after-story.19061700"
+    },
+    {
+      "source": "scene.after42.after-story.19061700",
+      "target": "scene.after42.after-story.19061720"
+    },
+    {
+      "source": "scene.after42.after-story.19061720",
+      "target": "scene.after42.after-story.19061770"
+    },
+    {
+      "source": "scene.after42.after-story.19061770",
+      "target": "scene.after42.after-story.19061780"
+    },
+    {
+      "source": "scene.after42.after-story.19061780",
+      "target": "scene.after42.after-story.19061800"
+    },
+    {
+      "source": "scene.after42.after-story.19061800",
+      "target": "scene.after42.after-story.19062000"
+    },
+    {
+      "source": "scene.after42.after-story.19062000",
+      "target": "scene.after42.after-story.19062020"
+    },
+    {
+      "source": "scene.after42.after-story.19062020",
+      "target": "scene.after42.after-story.19062140"
+    },
+    {
+      "source": "scene.after42.after-story.19062140",
+      "target": "choice.seen6800.19062160.19062170"
+    },
+    {
+      "source": "scene.after42.after-story.19062190",
+      "target": "scene.after42.after-story.19062310"
+    },
+    {
+      "source": "scene.after42.after-story.19062310",
+      "target": "scene.after42.after-story.19062560"
+    },
+    {
+      "source": "scene.after42.after-story.19062560",
+      "target": "scene.after42.after-story.19062570"
+    },
+    {
+      "source": "scene.after42.after-story.19062570",
+      "target": "scene.after42.after-story.19062750"
+    },
+    {
+      "source": "scene.after42.after-story.19062750",
+      "target": "scene.after42.after-story.19062800"
+    },
+    {
+      "source": "scene.after42.after-story.19062800",
+      "target": "scene.after42.after-story.19062810"
+    },
+    {
+      "source": "scene.after42.after-story.19062810",
+      "target": "scene.at.after-story.19064540"
+    },
+    {
+      "source": "scene.after42.after-story.19062850",
+      "target": "scene.after42.after-story.19062900"
+    },
+    {
+      "source": "scene.after42.after-story.19062900",
+      "target": "scene.after42.after-story.19062970"
+    },
+    {
+      "source": "scene.after42.after-story.19062970",
+      "target": "scene.after42.after-story.19062980"
+    },
+    {
+      "source": "scene.after42.after-story.19062980",
+      "target": "scene.after42.after-story.19063000"
+    },
+    {
+      "source": "scene.after42.after-story.19063000",
+      "target": "scene.after42.after-story.19063020"
+    },
+    {
+      "source": "scene.after42.after-story.19063020",
+      "target": "scene.after42.after-story.19063070"
+    },
+    {
+      "source": "scene.after42.after-story.19063070",
+      "target": "scene.after42.after-story.19063280"
+    },
+    {
+      "source": "scene.after42.after-story.19063280",
+      "target": "scene.after42.after-story.19063300"
+    },
+    {
+      "source": "scene.after42.after-story.19063300",
+      "target": "scene.after42.after-story.19063320"
+    },
+    {
+      "source": "scene.after42.after-story.19063320",
+      "target": "scene.after42.after-story.19063420"
+    },
+    {
+      "source": "scene.after42.after-story.19063420",
+      "target": "choice.seen6800.19063440.19063450"
+    },
+    {
+      "source": "scene.after42.after-story.19063470",
+      "target": "scene.after42.after-story.19063540"
+    },
+    {
+      "source": "scene.after42.after-story.19063540",
+      "target": "scene.after42.after-story.19063580"
+    },
+    {
+      "source": "scene.after42.after-story.19063580",
+      "target": "scene.after42.after-story.19063610"
+    },
+    {
+      "source": "scene.after42.after-story.19063610",
+      "target": "scene.after42.after-story.19063780"
+    },
+    {
+      "source": "scene.after42.after-story.19063780",
+      "target": "scene.after42.after-story.19063860"
+    },
+    {
+      "source": "scene.after42.after-story.19063860",
+      "target": "scene.after42.after-story.19064000"
+    },
+    {
+      "source": "scene.after42.after-story.19064000",
+      "target": "scene.after42.after-story.19064110"
+    },
+    {
+      "source": "scene.after42.after-story.19064110",
+      "target": "scene.after42.after-story.19064360"
+    },
+    {
+      "source": "scene.after42.after-story.19064390",
+      "target": "scene.after42.after-story.19064410"
+    },
+    {
+      "source": "scene.after42.after-story.19064410",
+      "target": "scene.after42.after-story.19064460"
+    },
+    {
+      "source": "scene.after42.after-story.19064460",
+      "target": "scene.after42.after-story.19064500"
+    },
+    {
+      "source": "scene.after42.after-story.19064500",
+      "target": "scene.at.after-story.19064540"
+    },
+    {
+      "source": "scene.after42.after-story.19064630",
+      "target": "scene.after42.after-story.19064800"
+    },
+    {
+      "source": "scene.after42.after-story.19064800",
+      "target": "scene.after42.after-story.19064880"
+    },
+    {
+      "source": "scene.after42.after-story.19064880",
+      "target": "scene.after42.after-story.19064920"
     },
     {
       "source": "scene.apr14.class",
@@ -67804,6 +68726,14 @@
     {
       "source": "scene.at.after-story.19054220",
       "target": "scene.after38.after-story.19054250"
+    },
+    {
+      "source": "scene.at.after-story.19062830",
+      "target": "scene.after42.after-story.19062850"
+    },
+    {
+      "source": "scene.at.after-story.19064540",
+      "target": "scene.after42.after-story.19064630"
     },
     {
       "source": "scene.at.chapter1.02440",

@@ -26217,6 +26217,50 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGSN21AE",
           "label": ""
+        },
+        {
+          "id": "CGSN10B",
+          "label": ""
+        },
+        {
+          "id": "CGSN11B",
+          "label": ""
+        },
+        {
+          "id": "CGSN11BH",
+          "label": ""
+        },
+        {
+          "id": "CGSN12B",
+          "label": ""
+        },
+        {
+          "id": "CGSN12BH",
+          "label": ""
+        },
+        {
+          "id": "CGSN15B",
+          "label": ""
+        },
+        {
+          "id": "CGSN18BH",
+          "label": ""
+        },
+        {
+          "id": "CGSN20B",
+          "label": ""
+        },
+        {
+          "id": "CGSN21B",
+          "label": ""
+        },
+        {
+          "id": "CGSN22B",
+          "label": ""
+        },
+        {
+          "id": "CGSN23B",
+          "label": ""
         }
       ],
       "versions": [
@@ -26848,6 +26892,149 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "8235a38d1241800efaaf42f950f2dbce38a985acd6b2f1fc1aecc3e98d8dbf78",
               "source": "reference/original/images/cgsn21ae/cgsn21ae.png"
+            },
+            "CGSN10B": {
+              "src": "../reference/original/images/cgsn10b/cgsn10b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "922a2b1be7d25816d656574ed292720ea5fd0c3d77e2907965cbef2ade62ca57",
+              "source": "reference/original/images/cgsn10b/cgsn10b.png"
+            },
+            "CGSN11B": {
+              "src": "../reference/original/images/cgsn11b/cgsn11b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "2ce7e0bb6bc3ab7ebc6d3ab8d5aa236a4e8be7b913db504c026b35902b519103",
+              "source": "reference/original/images/cgsn11b/cgsn11b.png"
+            },
+            "CGSN11BH": {
+              "src": "../reference/original/images/cgsn11bh/cgsn11bh.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "862c5ab1b83c57d39b270628e349a1dbfe4bc72ccf6778f47db6dad50fb593a2",
+              "source": "reference/original/images/cgsn11bh/cgsn11bh.png"
+            },
+            "CGSN12B": {
+              "src": "../reference/original/images/cgsn12b/cgsn12b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "f8645253e51cc905dd4efcdd4a0b0dd54cdee2998c0370f59263c691f33b7480",
+              "source": "reference/original/images/cgsn12b/cgsn12b.png"
+            },
+            "CGSN12BH": {
+              "src": "../reference/original/images/cgsn12bh/cgsn12bh.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "b29920af6b402d82a7e98983601f0fd2a14bbb68e98e0183c796153bbef87ebd",
+              "source": "reference/original/images/cgsn12bh/cgsn12bh.png"
+            },
+            "CGSN15B": {
+              "src": "../reference/original/images/cgsn15b/cgsn15b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "0afd8e74d80e7fa9c2a784939c28f8a08741ea96169bf14085a6741283bcc436",
+              "source": "reference/original/images/cgsn15b/cgsn15b.png"
+            },
+            "CGSN18BH": {
+              "src": "../reference/original/images/cgsn18bh/cgsn18bh.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "aa62a800e77ad1e4096c2f09613485e683cc7fa7c91d82fe031418c57f290652",
+              "source": "reference/original/images/cgsn18bh/cgsn18bh.png"
+            },
+            "CGSN20B": {
+              "src": "../reference/original/images/cgsn20b/cgsn20b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "bdf3ad89fd1abf143c3aec5f2c5b5133f0c9b43deac65ad4f09326a1176d143b",
+              "source": "reference/original/images/cgsn20b/cgsn20b.png"
+            },
+            "CGSN21B": {
+              "src": "../reference/original/images/cgsn21b/cgsn21b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "f0362522b1102c5dd8aee86b058182b387cd54a494912d0561febfe85d40f31b",
+              "source": "reference/original/images/cgsn21b/cgsn21b.png"
+            },
+            "CGSN22B": {
+              "src": "../reference/original/images/cgsn22b/cgsn22b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "c66b8fda19c5dbd8d78b0f78f45ff1bf244c55054b8875f9ec6adcd0e3ed339a",
+              "source": "reference/original/images/cgsn22b/cgsn22b.png"
+            },
+            "CGSN23B": {
+              "src": "../reference/original/images/cgsn23b/cgsn23b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "f51c8e7ea6574a51b4c09ede03aa66165c081e866a394cf4da4f7da418552949",
+              "source": "reference/original/images/cgsn23b/cgsn23b.png"
             }
           }
         },
@@ -27479,6 +27666,149 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "3a49f757bbbdff42373287b7eed091c33012d3b3085fe9471ce150bc5c702103",
               "source": "assets/art/after40/CGSN21AE.png"
+            },
+            "CGSN10B": {
+              "src": "../assets/art/after42/CGSN10B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                19,
+                0,
+                1321,
+                1086
+              ],
+              "sha256": "c12567e131814e22b4fd2cc0f20a51868bf139a2ec4a52a9f064e428ced20352",
+              "source": "assets/art/after42/CGSN10B.png"
+            },
+            "CGSN11B": {
+              "src": "../assets/art/after42/CGSN11B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                0,
+                1413,
+                1086
+              ],
+              "sha256": "195b6b7c5212c163480d7549a73cb0ea72c09eaf79b677c3c34d251ee0bcacfd",
+              "source": "assets/art/after42/CGSN11B.png"
+            },
+            "CGSN11BH": {
+              "src": "../assets/art/after42/CGSN11BH.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                0,
+                1386,
+                1086
+              ],
+              "sha256": "9127e3d92c5a64d6fc242f8a63e3e6f02d69abfacb86e7969cf160dda3294254",
+              "source": "assets/art/after42/CGSN11BH.png"
+            },
+            "CGSN12B": {
+              "src": "../assets/art/after42/CGSN12B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                248,
+                0,
+                1364,
+                1086
+              ],
+              "sha256": "c56f386334afa52dda61e65970ff4ffda55d9e472da51be20e3a1866e01826b6",
+              "source": "assets/art/after42/CGSN12B.png"
+            },
+            "CGSN12BH": {
+              "src": "../assets/art/after42/CGSN12BH.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                0,
+                1400,
+                1086
+              ],
+              "sha256": "9b59aa52637d7b49bff74ce980555031dbb4e1f310b8cef08923dd3f4e6103d0",
+              "source": "assets/art/after42/CGSN12BH.png"
+            },
+            "CGSN15B": {
+              "src": "../assets/art/after42/CGSN15B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                41,
+                0,
+                1376,
+                1086
+              ],
+              "sha256": "497568d801b8198c528f791a8bd8901d4de28103c84e0aa9e36da2a4e1e41e9d",
+              "source": "assets/art/after42/CGSN15B.png"
+            },
+            "CGSN18BH": {
+              "src": "../assets/art/after42/CGSN18BH.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                130,
+                0,
+                1428,
+                1086
+              ],
+              "sha256": "f752956444eb37d33486b6bf6b47747dcd5dc9eee0a31557b8a7314ebb01f429",
+              "source": "assets/art/after42/CGSN18BH.png"
+            },
+            "CGSN20B": {
+              "src": "../assets/art/after42/CGSN20B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                49,
+                0,
+                1414,
+                1086
+              ],
+              "sha256": "81b0dd0374dd43bc83ae5e922696953f674402d025775113456b3f15d2645270",
+              "source": "assets/art/after42/CGSN20B.png"
+            },
+            "CGSN21B": {
+              "src": "../assets/art/after42/CGSN21B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                250,
+                0,
+                1173,
+                1086
+              ],
+              "sha256": "e080905301dca28a851cf1908d3d6326f86b756cf297759ef783f6edd8b4e1d7",
+              "source": "assets/art/after42/CGSN21B.png"
+            },
+            "CGSN22B": {
+              "src": "../assets/art/after42/CGSN22B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                0,
+                1394,
+                1086
+              ],
+              "sha256": "a7ca3effc7b76a0cd53533c8cb20f20b4bc7c8978a0a0349eaef30135c6eb703",
+              "source": "assets/art/after42/CGSN22B.png"
+            },
+            "CGSN23B": {
+              "src": "../assets/art/after42/CGSN23B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                61,
+                0,
+                1362,
+                1086
+              ],
+              "sha256": "5a3105c79189555f6f2c5b9f411470a27436fa8ef84f34eda41ddc03b47c0ada",
+              "source": "assets/art/after42/CGSN23B.png"
             }
           }
         }
@@ -27883,6 +28213,46 @@ window.ART_REVIEW_DATA = {
         },
         {
           "id": "CGAK24A",
+          "label": ""
+        },
+        {
+          "id": "CGAK11B",
+          "label": ""
+        },
+        {
+          "id": "CGAK12B",
+          "label": ""
+        },
+        {
+          "id": "CGAK13B",
+          "label": ""
+        },
+        {
+          "id": "CGAK14B",
+          "label": ""
+        },
+        {
+          "id": "CGAK15B",
+          "label": ""
+        },
+        {
+          "id": "CGAK18B",
+          "label": ""
+        },
+        {
+          "id": "CGAK19B",
+          "label": ""
+        },
+        {
+          "id": "CGAK22B",
+          "label": ""
+        },
+        {
+          "id": "CGAK23B",
+          "label": ""
+        },
+        {
+          "id": "CGAK26B",
           "label": ""
         }
       ],
@@ -29178,6 +29548,136 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "d3b24d7ff6d6dab86c1026f9f16929be445f58b3d2530ef4fb4f03239ce7ca00",
               "source": "reference/original/images/cgak24a/cgak24a.png"
+            },
+            "CGAK11B": {
+              "src": "../reference/original/images/cgak11b/cgak11b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                231,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "bea00540753017cc9a32849ced11547d85329cedac25eb115895cf098bc7c53c",
+              "source": "reference/original/images/cgak11b/cgak11b.png"
+            },
+            "CGAK12B": {
+              "src": "../reference/original/images/cgak12b/cgak12b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                231,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "08cb706f9932e65c8298e4af8dbaf01f580ff5e97996f8696fbfd07078aac19b",
+              "source": "reference/original/images/cgak12b/cgak12b.png"
+            },
+            "CGAK13B": {
+              "src": "../reference/original/images/cgak13b/cgak13b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                231,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "81030edc67f62052622acd9a3a4b894e54d13e0ba2a035d5c37f3877521c3f5f",
+              "source": "reference/original/images/cgak13b/cgak13b.png"
+            },
+            "CGAK14B": {
+              "src": "../reference/original/images/cgak14b/cgak14b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                231,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "fe3732496b183d36199907b72ccb94b690e92a384abe0a03ca3c61156303e82b",
+              "source": "reference/original/images/cgak14b/cgak14b.png"
+            },
+            "CGAK15B": {
+              "src": "../reference/original/images/cgak15b/cgak15b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                231,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "786f8b7e5fd93824a6900add06c700b076a1c1abcce68ac89e4383f08b983c7f",
+              "source": "reference/original/images/cgak15b/cgak15b.png"
+            },
+            "CGAK18B": {
+              "src": "../reference/original/images/cgak18b/cgak18b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                231,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "91f6bf847c6ec59d9d8d02cf4e8c42805d90730b0b1ac7e23271840779eb3199",
+              "source": "reference/original/images/cgak18b/cgak18b.png"
+            },
+            "CGAK19B": {
+              "src": "../reference/original/images/cgak19b/cgak19b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                231,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "61787bb3943f35196113a25a4e6da39a31eefd91a34dd7b3969e1f808af16007",
+              "source": "reference/original/images/cgak19b/cgak19b.png"
+            },
+            "CGAK22B": {
+              "src": "../reference/original/images/cgak22b/cgak22b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                231,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "406615c19d647399a41e1e47c182413fcde5c0d096d64f3401e4f69207a3f82c",
+              "source": "reference/original/images/cgak22b/cgak22b.png"
+            },
+            "CGAK23B": {
+              "src": "../reference/original/images/cgak23b/cgak23b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                231,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "1fdfe4465e529448f6e64604d94d4cd88b2cc37d23820b4fcba34e62c4d22336",
+              "source": "reference/original/images/cgak23b/cgak23b.png"
+            },
+            "CGAK26B": {
+              "src": "../reference/original/images/cgak26b/cgak26b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                231,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "a370756193d1816373ec5c780a1bdfd0fc686f50ce8459ce2558995d0282c97b",
+              "source": "reference/original/images/cgak26b/cgak26b.png"
             }
           }
         },
@@ -30472,6 +30972,136 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "ce130549f4aa4a3135659870b79075306c443443b422062f34da602b742bf6c0",
               "source": "assets/art/after37/CGAK24A.png"
+            },
+            "CGAK11B": {
+              "src": "../assets/art/after42/CGAK11B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                27,
+                10,
+                1354,
+                1086
+              ],
+              "sha256": "8e1ba433b422b4a6186764d23a0e20eb5a679cd2bedb4f93a86e7162d882ebae",
+              "source": "assets/art/after42/CGAK11B.png"
+            },
+            "CGAK12B": {
+              "src": "../assets/art/after42/CGAK12B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                7,
+                1380,
+                1086
+              ],
+              "sha256": "4bee25bfa60dbc0901585eb1181da1881897d29f59366ce58a5b80b1ac328f62",
+              "source": "assets/art/after42/CGAK12B.png"
+            },
+            "CGAK13B": {
+              "src": "../assets/art/after42/CGAK13B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                47,
+                0,
+                1416,
+                1086
+              ],
+              "sha256": "8070483c4aa69aba606434fa411cbc977a1a9343bd96b67bcfc5e933fb9652f8",
+              "source": "assets/art/after42/CGAK13B.png"
+            },
+            "CGAK14B": {
+              "src": "../assets/art/after42/CGAK14B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                250,
+                8,
+                1362,
+                1086
+              ],
+              "sha256": "efdb398e9be54b7411fd2e63d8b792eb60e7657d417e3f2b7f6801fdd5532fd0",
+              "source": "assets/art/after42/CGAK14B.png"
+            },
+            "CGAK15B": {
+              "src": "../assets/art/after42/CGAK15B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                8,
+                1400,
+                1086
+              ],
+              "sha256": "f77de0f73199eea7d985482c411329d82ff22cbba3365d06106c7f18f1543fd9",
+              "source": "assets/art/after42/CGAK15B.png"
+            },
+            "CGAK18B": {
+              "src": "../assets/art/after42/CGAK18B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                81,
+                9,
+                1410,
+                1086
+              ],
+              "sha256": "fdf0ddd313234ef01939e74b71730096b45a72fd84861bccd1b8dcee88997efa",
+              "source": "assets/art/after42/CGAK18B.png"
+            },
+            "CGAK19B": {
+              "src": "../assets/art/after42/CGAK19B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                83,
+                0,
+                1386,
+                1086
+              ],
+              "sha256": "f36464ad1f52251f73e5c0dc6c2eedc3fc5a932d7e49c94a771332e57bcb6b10",
+              "source": "assets/art/after42/CGAK19B.png"
+            },
+            "CGAK22B": {
+              "src": "../assets/art/after42/CGAK22B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                114,
+                8,
+                1376,
+                1086
+              ],
+              "sha256": "8da8c17a10961cbd0888f976ed17833c9947809377b8097fccbbc8004c658462",
+              "source": "assets/art/after42/CGAK22B.png"
+            },
+            "CGAK23B": {
+              "src": "../assets/art/after42/CGAK23B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                168,
+                0,
+                1273,
+                1086
+              ],
+              "sha256": "bcc38d6eef22bccd54d50c65d7c3ba8c836af8aca2b45814b867b99a178ee98c",
+              "source": "assets/art/after42/CGAK23B.png"
+            },
+            "CGAK26B": {
+              "src": "../assets/art/after42/CGAK26B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                1,
+                1244,
+                1086
+              ],
+              "sha256": "b53064b0f49f359a5f27be7d7e0f3bba4a0ccd7ce4532150fa1303c81e436e80",
+              "source": "assets/art/after42/CGAK26B.png"
             }
           }
         }
@@ -41991,6 +42621,50 @@ window.ART_REVIEW_DATA = {
         "BG235",
         "BG244",
         "BG244AT"
+      ]
+    },
+    {
+      "id": "chapter-after-42",
+      "date": "after-42",
+      "name": "After Story · 新年的家人",
+      "resources": [
+        "BG003",
+        "BG006",
+        "BG202",
+        "CGAK11B",
+        "CGAK12B",
+        "CGAK13B",
+        "CGAK14B",
+        "CGAK15B",
+        "CGAK18B",
+        "CGAK19B",
+        "CGAK22B",
+        "CGAK23B",
+        "CGAK26B",
+        "CGNG10A",
+        "CGNG13A",
+        "CGNG16A",
+        "CGNG16AZ",
+        "CGNG17A",
+        "CGNG17AY",
+        "CGNG18A",
+        "CGNG22A",
+        "CGNG23A",
+        "CGNG30A",
+        "CGNG31A",
+        "CGNG32A",
+        "CGNG33A",
+        "CGSN10B",
+        "CGSN11B",
+        "CGSN11BH",
+        "CGSN12B",
+        "CGSN12BH",
+        "CGSN15B",
+        "CGSN18BH",
+        "CGSN20B",
+        "CGSN21B",
+        "CGSN22B",
+        "CGSN23B"
       ]
     }
   ],
@@ -108174,7 +108848,1063 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG202": {
+      "id": "BG202",
+      "resource": "BG202",
+      "label": "古河家起居室 · 冬季被炉",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG202": {
+              "src": "../reference/original/images/BG202/BG202.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "51f89e89c65b1ffff66e66e3bf1e6f28cedf32f1f93081e922572d0fcfd28e1d",
+              "source": "reference/original/images/BG202/BG202.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG202": {
+              "src": "../assets/art/after42/BG202.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "d4257cfb470f2c8bb3c7787090a84acf9cd7555f7f8c1c9d2abba3446b62b2e1",
+              "source": "assets/art/after42/BG202.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK11B": {
+      "id": "CGAK11B",
+      "resource": "CGAK11B",
+      "label": "古河秋生 · 冬装",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK11B": {
+              "src": "../reference/original/images/cgak11b/cgak11b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                231,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "bea00540753017cc9a32849ced11547d85329cedac25eb115895cf098bc7c53c",
+              "source": "reference/original/images/cgak11b/cgak11b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK11B": {
+              "src": "../assets/art/after42/CGAK11B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                27,
+                10,
+                1354,
+                1086
+              ],
+              "sha256": "8e1ba433b422b4a6186764d23a0e20eb5a679cd2bedb4f93a86e7162d882ebae",
+              "source": "assets/art/after42/CGAK11B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK12B": {
+      "id": "CGAK12B",
+      "resource": "CGAK12B",
+      "label": "古河秋生 · 冬装",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK12B": {
+              "src": "../reference/original/images/cgak12b/cgak12b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                231,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "08cb706f9932e65c8298e4af8dbaf01f580ff5e97996f8696fbfd07078aac19b",
+              "source": "reference/original/images/cgak12b/cgak12b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK12B": {
+              "src": "../assets/art/after42/CGAK12B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                7,
+                1380,
+                1086
+              ],
+              "sha256": "4bee25bfa60dbc0901585eb1181da1881897d29f59366ce58a5b80b1ac328f62",
+              "source": "assets/art/after42/CGAK12B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK13B": {
+      "id": "CGAK13B",
+      "resource": "CGAK13B",
+      "label": "古河秋生 · 冬装",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK13B": {
+              "src": "../reference/original/images/cgak13b/cgak13b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                231,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "81030edc67f62052622acd9a3a4b894e54d13e0ba2a035d5c37f3877521c3f5f",
+              "source": "reference/original/images/cgak13b/cgak13b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK13B": {
+              "src": "../assets/art/after42/CGAK13B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                47,
+                0,
+                1416,
+                1086
+              ],
+              "sha256": "8070483c4aa69aba606434fa411cbc977a1a9343bd96b67bcfc5e933fb9652f8",
+              "source": "assets/art/after42/CGAK13B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK14B": {
+      "id": "CGAK14B",
+      "resource": "CGAK14B",
+      "label": "古河秋生 · 冬装",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK14B": {
+              "src": "../reference/original/images/cgak14b/cgak14b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                231,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "fe3732496b183d36199907b72ccb94b690e92a384abe0a03ca3c61156303e82b",
+              "source": "reference/original/images/cgak14b/cgak14b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK14B": {
+              "src": "../assets/art/after42/CGAK14B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                250,
+                8,
+                1362,
+                1086
+              ],
+              "sha256": "efdb398e9be54b7411fd2e63d8b792eb60e7657d417e3f2b7f6801fdd5532fd0",
+              "source": "assets/art/after42/CGAK14B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK15B": {
+      "id": "CGAK15B",
+      "resource": "CGAK15B",
+      "label": "古河秋生 · 冬装",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK15B": {
+              "src": "../reference/original/images/cgak15b/cgak15b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                231,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "786f8b7e5fd93824a6900add06c700b076a1c1abcce68ac89e4383f08b983c7f",
+              "source": "reference/original/images/cgak15b/cgak15b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK15B": {
+              "src": "../assets/art/after42/CGAK15B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                8,
+                1400,
+                1086
+              ],
+              "sha256": "f77de0f73199eea7d985482c411329d82ff22cbba3365d06106c7f18f1543fd9",
+              "source": "assets/art/after42/CGAK15B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK18B": {
+      "id": "CGAK18B",
+      "resource": "CGAK18B",
+      "label": "古河秋生 · 冬装",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK18B": {
+              "src": "../reference/original/images/cgak18b/cgak18b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                231,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "91f6bf847c6ec59d9d8d02cf4e8c42805d90730b0b1ac7e23271840779eb3199",
+              "source": "reference/original/images/cgak18b/cgak18b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK18B": {
+              "src": "../assets/art/after42/CGAK18B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                81,
+                9,
+                1410,
+                1086
+              ],
+              "sha256": "fdf0ddd313234ef01939e74b71730096b45a72fd84861bccd1b8dcee88997efa",
+              "source": "assets/art/after42/CGAK18B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK19B": {
+      "id": "CGAK19B",
+      "resource": "CGAK19B",
+      "label": "古河秋生 · 冬装",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK19B": {
+              "src": "../reference/original/images/cgak19b/cgak19b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                231,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "61787bb3943f35196113a25a4e6da39a31eefd91a34dd7b3969e1f808af16007",
+              "source": "reference/original/images/cgak19b/cgak19b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK19B": {
+              "src": "../assets/art/after42/CGAK19B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                83,
+                0,
+                1386,
+                1086
+              ],
+              "sha256": "f36464ad1f52251f73e5c0dc6c2eedc3fc5a932d7e49c94a771332e57bcb6b10",
+              "source": "assets/art/after42/CGAK19B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK22B": {
+      "id": "CGAK22B",
+      "resource": "CGAK22B",
+      "label": "古河秋生 · 冬装",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK22B": {
+              "src": "../reference/original/images/cgak22b/cgak22b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                231,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "406615c19d647399a41e1e47c182413fcde5c0d096d64f3401e4f69207a3f82c",
+              "source": "reference/original/images/cgak22b/cgak22b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK22B": {
+              "src": "../assets/art/after42/CGAK22B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                114,
+                8,
+                1376,
+                1086
+              ],
+              "sha256": "8da8c17a10961cbd0888f976ed17833c9947809377b8097fccbbc8004c658462",
+              "source": "assets/art/after42/CGAK22B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK23B": {
+      "id": "CGAK23B",
+      "resource": "CGAK23B",
+      "label": "古河秋生 · 冬装",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK23B": {
+              "src": "../reference/original/images/cgak23b/cgak23b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                231,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "1fdfe4465e529448f6e64604d94d4cd88b2cc37d23820b4fcba34e62c4d22336",
+              "source": "reference/original/images/cgak23b/cgak23b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK23B": {
+              "src": "../assets/art/after42/CGAK23B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                168,
+                0,
+                1273,
+                1086
+              ],
+              "sha256": "bcc38d6eef22bccd54d50c65d7c3ba8c836af8aca2b45814b867b99a178ee98c",
+              "source": "assets/art/after42/CGAK23B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK26B": {
+      "id": "CGAK26B",
+      "resource": "CGAK26B",
+      "label": "古河秋生 · 冬装",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK26B": {
+              "src": "../reference/original/images/cgak26b/cgak26b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                231,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "a370756193d1816373ec5c780a1bdfd0fc686f50ce8459ce2558995d0282c97b",
+              "source": "reference/original/images/cgak26b/cgak26b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK26B": {
+              "src": "../assets/art/after42/CGAK26B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                1,
+                1244,
+                1086
+              ],
+              "sha256": "b53064b0f49f359a5f27be7d7e0f3bba4a0ccd7ce4532150fa1303c81e436e80",
+              "source": "assets/art/after42/CGAK26B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN10B": {
+      "id": "CGSN10B",
+      "resource": "CGSN10B",
+      "label": "古河早苗 · 冬装",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN10B": {
+              "src": "../reference/original/images/cgsn10b/cgsn10b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "922a2b1be7d25816d656574ed292720ea5fd0c3d77e2907965cbef2ade62ca57",
+              "source": "reference/original/images/cgsn10b/cgsn10b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN10B": {
+              "src": "../assets/art/after42/CGSN10B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                19,
+                0,
+                1321,
+                1086
+              ],
+              "sha256": "c12567e131814e22b4fd2cc0f20a51868bf139a2ec4a52a9f064e428ced20352",
+              "source": "assets/art/after42/CGSN10B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN11B": {
+      "id": "CGSN11B",
+      "resource": "CGSN11B",
+      "label": "古河早苗 · 冬装",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN11B": {
+              "src": "../reference/original/images/cgsn11b/cgsn11b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "2ce7e0bb6bc3ab7ebc6d3ab8d5aa236a4e8be7b913db504c026b35902b519103",
+              "source": "reference/original/images/cgsn11b/cgsn11b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN11B": {
+              "src": "../assets/art/after42/CGSN11B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                0,
+                1413,
+                1086
+              ],
+              "sha256": "195b6b7c5212c163480d7549a73cb0ea72c09eaf79b677c3c34d251ee0bcacfd",
+              "source": "assets/art/after42/CGSN11B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN11BH": {
+      "id": "CGSN11BH",
+      "resource": "CGSN11BH",
+      "label": "古河早苗 · 冬装",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN11BH": {
+              "src": "../reference/original/images/cgsn11bh/cgsn11bh.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "862c5ab1b83c57d39b270628e349a1dbfe4bc72ccf6778f47db6dad50fb593a2",
+              "source": "reference/original/images/cgsn11bh/cgsn11bh.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN11BH": {
+              "src": "../assets/art/after42/CGSN11BH.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                0,
+                1386,
+                1086
+              ],
+              "sha256": "9127e3d92c5a64d6fc242f8a63e3e6f02d69abfacb86e7969cf160dda3294254",
+              "source": "assets/art/after42/CGSN11BH.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN12B": {
+      "id": "CGSN12B",
+      "resource": "CGSN12B",
+      "label": "古河早苗 · 冬装",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN12B": {
+              "src": "../reference/original/images/cgsn12b/cgsn12b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "f8645253e51cc905dd4efcdd4a0b0dd54cdee2998c0370f59263c691f33b7480",
+              "source": "reference/original/images/cgsn12b/cgsn12b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN12B": {
+              "src": "../assets/art/after42/CGSN12B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                248,
+                0,
+                1364,
+                1086
+              ],
+              "sha256": "c56f386334afa52dda61e65970ff4ffda55d9e472da51be20e3a1866e01826b6",
+              "source": "assets/art/after42/CGSN12B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN12BH": {
+      "id": "CGSN12BH",
+      "resource": "CGSN12BH",
+      "label": "古河早苗 · 冬装",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN12BH": {
+              "src": "../reference/original/images/cgsn12bh/cgsn12bh.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "b29920af6b402d82a7e98983601f0fd2a14bbb68e98e0183c796153bbef87ebd",
+              "source": "reference/original/images/cgsn12bh/cgsn12bh.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN12BH": {
+              "src": "../assets/art/after42/CGSN12BH.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                0,
+                1400,
+                1086
+              ],
+              "sha256": "9b59aa52637d7b49bff74ce980555031dbb4e1f310b8cef08923dd3f4e6103d0",
+              "source": "assets/art/after42/CGSN12BH.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN15B": {
+      "id": "CGSN15B",
+      "resource": "CGSN15B",
+      "label": "古河早苗 · 冬装",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN15B": {
+              "src": "../reference/original/images/cgsn15b/cgsn15b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "0afd8e74d80e7fa9c2a784939c28f8a08741ea96169bf14085a6741283bcc436",
+              "source": "reference/original/images/cgsn15b/cgsn15b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN15B": {
+              "src": "../assets/art/after42/CGSN15B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                41,
+                0,
+                1376,
+                1086
+              ],
+              "sha256": "497568d801b8198c528f791a8bd8901d4de28103c84e0aa9e36da2a4e1e41e9d",
+              "source": "assets/art/after42/CGSN15B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN18BH": {
+      "id": "CGSN18BH",
+      "resource": "CGSN18BH",
+      "label": "古河早苗 · 冬装",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN18BH": {
+              "src": "../reference/original/images/cgsn18bh/cgsn18bh.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "aa62a800e77ad1e4096c2f09613485e683cc7fa7c91d82fe031418c57f290652",
+              "source": "reference/original/images/cgsn18bh/cgsn18bh.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN18BH": {
+              "src": "../assets/art/after42/CGSN18BH.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                130,
+                0,
+                1428,
+                1086
+              ],
+              "sha256": "f752956444eb37d33486b6bf6b47747dcd5dc9eee0a31557b8a7314ebb01f429",
+              "source": "assets/art/after42/CGSN18BH.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN20B": {
+      "id": "CGSN20B",
+      "resource": "CGSN20B",
+      "label": "古河早苗 · 冬装",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN20B": {
+              "src": "../reference/original/images/cgsn20b/cgsn20b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "bdf3ad89fd1abf143c3aec5f2c5b5133f0c9b43deac65ad4f09326a1176d143b",
+              "source": "reference/original/images/cgsn20b/cgsn20b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN20B": {
+              "src": "../assets/art/after42/CGSN20B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                49,
+                0,
+                1414,
+                1086
+              ],
+              "sha256": "81b0dd0374dd43bc83ae5e922696953f674402d025775113456b3f15d2645270",
+              "source": "assets/art/after42/CGSN20B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN21B": {
+      "id": "CGSN21B",
+      "resource": "CGSN21B",
+      "label": "古河早苗 · 冬装",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN21B": {
+              "src": "../reference/original/images/cgsn21b/cgsn21b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "f0362522b1102c5dd8aee86b058182b387cd54a494912d0561febfe85d40f31b",
+              "source": "reference/original/images/cgsn21b/cgsn21b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN21B": {
+              "src": "../assets/art/after42/CGSN21B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                250,
+                0,
+                1173,
+                1086
+              ],
+              "sha256": "e080905301dca28a851cf1908d3d6326f86b756cf297759ef783f6edd8b4e1d7",
+              "source": "assets/art/after42/CGSN21B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN22B": {
+      "id": "CGSN22B",
+      "resource": "CGSN22B",
+      "label": "古河早苗 · 冬装",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN22B": {
+              "src": "../reference/original/images/cgsn22b/cgsn22b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "c66b8fda19c5dbd8d78b0f78f45ff1bf244c55054b8875f9ec6adcd0e3ed339a",
+              "source": "reference/original/images/cgsn22b/cgsn22b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN22B": {
+              "src": "../assets/art/after42/CGSN22B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                0,
+                1394,
+                1086
+              ],
+              "sha256": "a7ca3effc7b76a0cd53533c8cb20f20b4bc7c8978a0a0349eaef30135c6eb703",
+              "source": "assets/art/after42/CGSN22B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN23B": {
+      "id": "CGSN23B",
+      "resource": "CGSN23B",
+      "label": "古河早苗 · 冬装",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN23B": {
+              "src": "../reference/original/images/cgsn23b/cgsn23b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "f51c8e7ea6574a51b4c09ede03aa66165c081e866a394cf4da4f7da418552949",
+              "source": "reference/original/images/cgsn23b/cgsn23b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN23B": {
+              "src": "../assets/art/after42/CGSN23B.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                61,
+                0,
+                1362,
+                1086
+              ],
+              "sha256": "5a3105c79189555f6f2c5b9f411470a27436fa8ef84f34eda41ddc03b47c0ada",
+              "source": "assets/art/after42/CGSN23B.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-41"
+  "defaultChapter": "chapter-after-42"
 };

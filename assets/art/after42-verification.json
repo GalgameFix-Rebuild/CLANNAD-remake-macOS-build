@@ -1,0 +1,216 @@
+{
+  "status": "completed",
+  "chapter_key": "after-42",
+  "title": "After Story · 新年的家人",
+  "score_fingerprint": "af9e9374d5402deb",
+  "user_art_acceptance": "pending",
+  "review_scope": "New Year family visit, both original menus and full follow-up conversation, winter clothes and room; directly affected prior save/history/navigation interfaces only. Historical media evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "c819806470858ac86daf196b37bd560775ae8691",
+    "previous_fingerprint": "9b79eda53994511b",
+    "previous_events": 182929,
+    "previous_messages": 92015,
+    "previous_score": "assets/direction/opening-after41-complete-v5.json",
+    "previous_story": "assets/story/opening-after41-complete-v5.json",
+    "chapter_key": "after-42",
+    "title": "After Story · 新年的家人",
+    "source_ranges": {
+      "seen6800.ss": [
+        16127,
+        17197
+      ]
+    },
+    "previous_art_count": 1346,
+    "previous_art_canonical_sha256": "b32ec46becf8bd4ea584d4b9f0d9f72686574746076a3621d0692f4ae9155e62",
+    "previous_scene_anchors": 3075,
+    "previous_scene_anchors_canonical_sha256": "f6c5cad186d690953335b6915c5a18641ac3e6f7644961daa2bbbf8036dad20d",
+    "scope_notes": [
+      "Original New Year family visit, two authored choices and full follow-up Nagisa conversations, stopping before renewed winter illness19064930.",
+      "Reuse the nine genuine after40 father-menu prefixes through after41; no flags manually assigned and no duplicate witness file.",
+      "Previous autumn/winter live and finished saves resume at19061270; father-related bad ending19055830 stays closed.",
+      "Twenty-two raw PNGs: one winter living room and twenty-one winter portrait expressions; fifteen resources reuse existing canonical files without copies.",
+      "Only197 newly introduced original voices inspected; existing music reused.",
+      "Incremental new content/media and directly affected save/history/navigation only."
+    ]
+  },
+  "totals": {
+    "messages": 92370,
+    "events": 183659,
+    "original_voices": 39504,
+    "logical_art_resources": 1368,
+    "canonical_art_pngs": 1362,
+    "checkpoints": 5126,
+    "timeline_anchors": 3128,
+    "timeline_kinds": {
+      "scene": 4378,
+      "choice": 305
+    },
+    "timeline_links": 5634
+  },
+  "incremental": {
+    "messages": 355,
+    "events": 730,
+    "original_voices_used": 197,
+    "new_voice_files": 197,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 22,
+    "new_portraits": 21,
+    "new_backgrounds": 1,
+    "new_logical_resources": 22,
+    "reused_art": 15,
+    "new_timeline_anchors": 53,
+    "new_choices": 2
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after42/python-tests.log",
+      "artifacts/after42/rust-tests.log",
+      "artifacts/after42/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after42/new-audio-verification.json",
+    "comparison": "artifacts/after42/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 75,
+      "record": "artifacts/after42/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 29,
+      "record": "artifacts/after42/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 104,
+  "native_temporary_storage": "Native runtime and short Chrome socket temporary directories isolated within this chapter workspace and cleaned after verification.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "All new chapter scenes and directly affected prior autumn/winter and bad-ending saves; earlier media evidence reused.",
+    "raw_resources": [
+      "BG202",
+      "CGAK11B",
+      "CGSN12BH",
+      "CGSN10B",
+      "CGAK12B",
+      "CGAK13B",
+      "CGAK14B",
+      "CGAK15B",
+      "CGAK18B",
+      "CGAK19B",
+      "CGAK22B",
+      "CGAK23B",
+      "CGAK26B",
+      "CGSN11B",
+      "CGSN11BH",
+      "CGSN12B",
+      "CGSN15B",
+      "CGSN18BH",
+      "CGSN20B",
+      "CGSN21B",
+      "CGSN22B",
+      "CGSN23B"
+    ],
+    "contact_sheets": [
+      "artifacts/after42/native-review/native-navigation-0.jpg",
+      "artifacts/after42/native-review/native-navigation-1.jpg",
+      "artifacts/after42/native-review/native-navigation-2.jpg",
+      "artifacts/after42/native-review/native-navigation-3.jpg",
+      "artifacts/after42/native-review/native-navigation-4.jpg",
+      "artifacts/after42/native-review/native-saves-0.jpg",
+      "artifacts/after42/native-review/native-saves-1.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after42/native-saves/saved-scenes/after42-art-CGAK18B-art.png",
+      "artifacts/after42/native-saves/saved-scenes/after42-art-CGAK26B-art.png",
+      "artifacts/after42/native-saves/saved-scenes/after42-art-CGSN18BH-art.png",
+      "artifacts/after42/native-saves/saved-scenes/after42-art-CGSN20B-art.png",
+      "artifacts/after42/native-saves/saved-scenes/after42-art-CGSN22B-art.png",
+      "artifacts/after42/native-saves/saved-scenes/after42-art-BG202-art.png"
+    ],
+    "checks": [
+      "All75 navigation and29 saved-scene/resumption frames viewed through seven contact sheets, plus six focused full native frames.",
+      "Akio winter turtleneck preserves cigarette and smoke, angry/teeth/closed-mouth/half-lidded expressions and separate sweat detail.",
+      "Sanae pale wool turtleneck preserves lowered and clasped-hand poses, finger crossings, open/closed eyes, tears and small distinct mouths.",
+      "New winter living room keeps original left white heater and cream leaf-print kotatsu quilt with dark brown border; all new portraits used with BG202 under soft neutral light.",
+      "All21 raw portraits preserve generated alpha; saturated red preview pixels have alpha2-3 only and native silhouette edges are clean.",
+      "Both original menus, new endings, historical bad ending, previous live state and finished winter save continuation displayed correctly.",
+      "History, save/load, rollback and undated navigation passed; inspection writes no normal-player progress."
+    ],
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19061260"
+    ],
+    "first_message": "after-story.19061270",
+    "terminal_messages": [
+      "after-story.19064360",
+      "after-story.19064920"
+    ],
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19064930",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 9,
+    "authored_prefix_witnesses": "assets/direction/after40-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 9,
+    "deduplicated_entry_states": 9,
+    "predicate_only_fixtures": 0,
+    "new_choice_paths": 27,
+    "branch_message_counts": [
+      190,
+      202,
+      238
+    ],
+    "all_new_node_snapshots_restored": 355,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [],
+    "prior_routes_and_menus_unchanged": true,
+    "original_visual_props": [
+      "Furukawa winter living room: white heater at far left and cream leaf-print kotatsu quilt with dark brown border",
+      "Akio dark warm-grey/taupe turtleneck, cigarette, smoke and separate sweat expression",
+      "Sanae pale lavender-white fuzzy wool turtleneck, lowered and clasped hands, tears and distinct eye/mouth acting"
+    ]
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after42/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "2bfdfc05ae9c5dbab168353f2fa840a831fb41d3d454826478b8c61cd28b37b9",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "c819806470858ac86daf196b37bd560775ae8691",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after42/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after42.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after42-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 22,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

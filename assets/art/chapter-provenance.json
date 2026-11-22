@@ -46722,5 +46722,1034 @@
       1280,
       960
     ]
+  },
+  {
+    "resource": "BG202",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after42/BG202.png",
+    "reference": "reference/original/images/BG202/BG202.png",
+    "prompt": "Use case: precise-object-edit. One opaque16:9 Furukawa family winter living-room background BG202. IMAGE1 is the adopted same-room EDIT TARGET, IMAGE2 is the exact original winter props/light reference. Preserve IMAGE1's exact wide camera, tatami floor/woodwork, shoji and sliding screens, CRT television/VCR and stand left, open view to kitchen with refrigerator, sink/white tiles/cabinets, dining table/chairs, right wooden cabinet/drawers with wheels, phone, photo frame, plant, green book and small ornament. Change ONLY source winter furnishings: turn the existing low wooden table into a KOTATSU with same tabletop placement and a thick cream/beige quilt with subtle tan LEAF print, broad dark-brown border and soft padding draped around it onto floor like IMAGE2; add the original WHITE space heater at FAR LEFT, partly cropped, with grey lower vent grille and small top controls. No summer fan, no people or new furniture. Bright soft cool-white WINTER daylight from left and through kitchen window, readable warm wood colors and gentle coherent shadows, not sunset orange or a dim grey filter. Same polished detailed matte hand-painted anime style and16:9 composition, no invented text/logos/UI, border, watermark or collage.",
+    "people": [],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-4bbdbfb6-7615-4e04-944c-8d5c16eff9e9.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/april27/BG002.png",
+        "role": "adopted same-pose/location EDIT TARGET; lock identity and composition",
+        "sha256": "ca92668aa68013cdf343dfce01244059231ed97171ce472f2e56a10b68fcc27e"
+      },
+      {
+        "path": "reference/original/images/BG202/BG202.png",
+        "role": "exact original winter clothing, acting and props reference",
+        "sha256": "51f89e89c65b1ffff66e66e3bf1e6f28cedf32f1f93081e922572d0fcfd28e1d"
+      }
+    ],
+    "size": [
+      1671,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1671,
+      941
+    ],
+    "sha256": "d4257cfb470f2c8bb3c7787090a84acf9cd7555f7f8c1c9d2abba3446b62b2e1",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "CGAK11B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after42/CGAK11B.png",
+    "reference": "reference/original/images/cgak11b/cgak11b.png",
+    "prompt": "Use case: identity-preserve. One transparent adult Akio Furukawa winter sprite CGAK11B. IMAGE1 is the adopted same-expression/pose EDIT TARGET, IMAGE2 is ONLY the original exact winter clothing reference. Change ONLY the clothes from summer white T-shirt to IMAGE2's plain DARK WARM GREY/TAUPE long-sleeved loose winter TURTLENECK sweater: high rolled soft collar wrapping neck, unpatterned matte knit, broad natural soft folds at collar/chest/shoulders, both arms fully clothed and lowered in exactly same pose. Keep IMAGE1's adult masculine face, narrowed angry eyes/brows and open angry speech mouth with original small fang/tooth, reddish-purple layered spiky hair and hair flow, head angle, shoulders/body proportions, exact cigarette in viewer-left lip corner angled down-left and restrained light smoke. No new gesture, props, coat, scarf, logos or accessories. Preserve refined clean anime contours/coherent cel shading and controlled hair sheen, matte fabric, soft neutral diffuse portrait light without fixed sunset rim. Exact same4:3 upper-body canvas/head scale/location/crop as IMAGE1, target1448x1086, all hair within frame, no zoom-out/legs. One character on genuine clean transparent alpha, no black/white rectangle, checkerboard, painted background/shadow plane, text, UI, watermark or collage.",
+    "people": [
+      "古河秋生"
+    ],
+    "layout_reference": "CGAK11A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d4c403a9-28b2-488e-b888-cb6290732e20.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/april29/CGAK11A.png",
+        "role": "adopted same-pose/location EDIT TARGET; lock identity and composition",
+        "sha256": "1365e796ed7e40babeb561d8a02983abf6337f6af7c6b0e831c144de07a2cf15"
+      },
+      {
+        "path": "reference/original/images/cgak11b/cgak11b.png",
+        "role": "exact original winter clothing, acting and props reference",
+        "sha256": "bea00540753017cc9a32849ced11547d85329cedac25eb115895cf098bc7c53c"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      312,
+      13,
+      1146,
+      1086
+    ],
+    "sha256": "8e1ba433b422b4a6186764d23a0e20eb5a679cd2bedb4f93a86e7162d882ebae",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      231,
+      0,
+      1041,
+      960
+    ],
+    "screen_top": 0.0,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGSN12BH",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after42/CGSN12BH.png",
+    "reference": "reference/original/images/cgsn12bh/cgsn12bh.png",
+    "prompt": "Use case: identity-preserve. One transparent adult Sanae Furukawa winter clasped-hands sprite CGSN12BH. IMAGE1 is the adopted EXACT SAME clasped-hands pose/expression EDIT TARGET; IMAGE2 is ONLY the original winter clothes/acting reference. Change ONLY clothes to IMAGE2's PALE LAVENDER-WHITE fuzzy wool TURTLENECK sweater: plain opaque brushed wool, high softly folded collar below chin, long sleeves ending at wrists with soft cuffs and natural folds around the raised forearms. No green blouse, white shirt collar or apron. Keep IMAGE1's adult face, BOTH EYES FULLY CLOSED in warm happy arcs, small OPEN smiling speech mouth, same warm cheeks, long golden-chestnut hair/two ahoge, lavender-blue bow, exact body/head tilt and hands gently CLASPED with interleaved fingers at chest. Preserve precise existing finger crossings and five digits per hand, relaxed wrists and natural contact; no new gesture, extra finger or different prayer pose. Preserve refined confident anime contours, selected coherent hair strands/controlled shine, soft wool texture and diffuse neutral portrait light, no hard directional beam/sunset rim. Exact same4:3 upper-body canvas/head scale/crop as IMAGE1, target1448x1086, no added legs/zoom-out, all hair/bow/ahoge inside frame. One character on genuine clean transparent alpha, no painted background, black/white rectangle/checkerboard, external shadow, text/UI/logos, watermark or collage.",
+    "people": [
+      "古河早苗"
+    ],
+    "layout_reference": "CGSN12AH",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-6a685ab8-f53c-4dec-9219-4a63fbb77d74.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after37/CGSN12AH.png",
+        "role": "adopted same-pose/location EDIT TARGET; lock identity and composition",
+        "sha256": "36f82f224c2264b17ad811a5128104a2365c1482289f22f53c0271f4b0a2c984"
+      },
+      {
+        "path": "reference/original/images/cgsn12bh/cgsn12bh.png",
+        "role": "exact original winter clothing, acting and props reference",
+        "sha256": "b29920af6b402d82a7e98983601f0fd2a14bbb68e98e0183c796153bbef87ebd"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      325,
+      5,
+      1078,
+      1086
+    ],
+    "sha256": "9b59aa52637d7b49bff74ce980555031dbb4e1f310b8cef08923dd3f4e6103d0",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGSN10B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after42/CGSN10B.png",
+    "reference": "reference/original/images/cgsn10b/cgsn10b.png",
+    "prompt": "Use case: identity-preserve. One transparent adult Sanae Furukawa winter sprite CGSN10B. IMAGE1 is the adopted same-pose EDIT TARGET, IMAGE2 is ONLY the exact original winter clothing/expression reference. Change ONLY clothing to IMAGE2's PALE LAVENDER-WHITE long-sleeved fuzzy wool TURTLENECK sweater, high softly folded collar with subtle nested folds below chin, slightly brushed soft wool edges, plain unpatterned torso and long sleeves covering upper arms/wrists. NO apron, no green blouse, no shirt collar/buttons. Preserve IMAGE1's adult identity, open amber eyes and small closed-lip gentle smile, long golden-chestnut hair with two ahoge, large lavender-blue bow, head tilt, lowered arms/hands, shoulders and body pose. Keep refined confident contours, coherent selected hair strands and controlled soft shine, opaque matte brushed wool and gentle cloth folds, no metallic hair or satin fabric. Soft neutral diffuse portrait light for reuse indoors, no hard beam/sunset rim. Exact same4:3 upper-body canvas, head size/location/crop as IMAGE1, target1448x1086, ahoge/bow/hair inside frame, no zoom-out or added legs. One character on genuine clean transparent alpha, no background, black/white rectangle, checkerboard, external shadow, text, logos, UI, watermark or collage.",
+    "people": [
+      "古河早苗"
+    ],
+    "layout_reference": "CGSN10A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7143dd26-02cc-4377-86a5-8ebf5d5c5fa6.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after37/CGSN10A.png",
+        "role": "adopted same-pose/location EDIT TARGET; lock identity and composition",
+        "sha256": "3d21a537550c32195104a460a036c6df953a97e34ba247f0e2231edc66258eb3"
+      },
+      {
+        "path": "reference/original/images/cgsn10b/cgsn10b.png",
+        "role": "exact original winter clothing, acting and props reference",
+        "sha256": "922a2b1be7d25816d656574ed292720ea5fd0c3d77e2907965cbef2ade62ca57"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      328,
+      11,
+      1074,
+      1086
+    ],
+    "sha256": "c12567e131814e22b4fd2cc0f20a51868bf139a2ec4a52a9f064e428ced20352",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGAK12B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after42/CGAK12B.png",
+    "reference": "reference/original/images/cgak12b/cgak12b.png",
+    "prompt": "Use case: identity-preserve. One transparent winter visual novel sprite CGAK12B. IMAGE1 is the adopted EXACT SAME POSE/CLOTHES EDIT TARGET; IMAGE2 is ONLY the precise original facial-acting reference. Change ONLY expression to match IMAGE2: both eyes OPEN and sharply narrowed, angry slanted brows, wide CLOSED-GRITTED TEETH visible as a substantial white rectangular bar, tense cheek/jaw; no red open speech mouth. Preserve IMAGE1's identity, head/gaze angle, body proportions and all unchanged drawing: adult Akio Furukawa, masculine face and reddish-purple layered spiky hair; exact dark warm-grey/taupe loose long-sleeved turtleneck and folds; preserve the cigarette at viewer-left lip corner angled down-left with small ember and restrained light smoke; lowered arms in same pose. Keep arms and hands LOWERED in the exact same mother pose, no new gestures or props. Retain refined confident anime contours, selected coherent hair strands and controlled soft sheen; matte cloth and natural folds, no new metallic parallel highlights or satin texture. Soft neutral diffuse reusable portrait light with no hard beam or sunset rim. Exact same4:3 upper-body canvas, head scale/location/crop as IMAGE1, target1448x1086, all hair/ahoge/bow within frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted background/black or white rectangle/checkerboard, external shadow plane, text/UI/logos, watermark or collage.",
+    "people": [
+      "古河秋生"
+    ],
+    "layout_reference": "CGAK11A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-320486e0-5b35-4489-bc06-c419683f8adc.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after42/CGAK11B.png",
+        "role": "adopted identical pose/clothes edit target; preserve identity and framing",
+        "sha256": "8e1ba433b422b4a6186764d23a0e20eb5a679cd2bedb4f93a86e7162d882ebae"
+      },
+      {
+        "path": "reference/original/images/cgak12b/cgak12b.png",
+        "role": "original exact facial acting, eyes/brows/mouth and small expression details",
+        "sha256": "08cb706f9932e65c8298e4af8dbaf01f580ff5e97996f8696fbfd07078aac19b"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      310,
+      11,
+      1146,
+      1086
+    ],
+    "sha256": "4bee25bfa60dbc0901585eb1181da1881897d29f59366ce58a5b80b1ac328f62",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      231,
+      0,
+      1041,
+      960
+    ],
+    "screen_top": 0.0,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGAK13B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after42/CGAK13B.png",
+    "reference": "reference/original/images/cgak13b/cgak13b.png",
+    "prompt": "Use case: identity-preserve. One transparent winter visual novel sprite CGAK13B. IMAGE1 is the adopted EXACT SAME POSE/CLOTHES EDIT TARGET; IMAGE2 is ONLY the precise original facial-acting reference. Change ONLY expression to match IMAGE2: BOTH EYES FULLY CLOSED, gently angled serious brows, mouth almost closed with only a very NARROW horizontal white speech slit at viewer-right of cigarette, restrained expression; no smile or broad teeth. Preserve IMAGE1's identity, head/gaze angle, body proportions and all unchanged drawing: adult Akio Furukawa, masculine face and reddish-purple layered spiky hair; exact dark warm-grey/taupe loose long-sleeved turtleneck and folds; preserve the cigarette at viewer-left lip corner angled down-left with small ember and restrained light smoke; lowered arms in same pose. Keep arms and hands LOWERED in the exact same mother pose, no new gestures or props. Retain refined confident anime contours, selected coherent hair strands and controlled soft sheen; matte cloth and natural folds, no new metallic parallel highlights or satin texture. Soft neutral diffuse reusable portrait light with no hard beam or sunset rim. Exact same4:3 upper-body canvas, head scale/location/crop as IMAGE1, target1448x1086, all hair/ahoge/bow within frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted background/black or white rectangle/checkerboard, external shadow plane, text/UI/logos, watermark or collage.",
+    "people": [
+      "古河秋生"
+    ],
+    "layout_reference": "CGAK11A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-40401523-593f-47f1-9a89-937bcc69c3a8.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after42/CGAK11B.png",
+        "role": "adopted identical pose/clothes edit target; preserve identity and framing",
+        "sha256": "8e1ba433b422b4a6186764d23a0e20eb5a679cd2bedb4f93a86e7162d882ebae"
+      },
+      {
+        "path": "reference/original/images/cgak13b/cgak13b.png",
+        "role": "original exact facial acting, eyes/brows/mouth and small expression details",
+        "sha256": "81030edc67f62052622acd9a3a4b894e54d13e0ba2a035d5c37f3877521c3f5f"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      312,
+      10,
+      1148,
+      1086
+    ],
+    "sha256": "8070483c4aa69aba606434fa411cbc977a1a9343bd96b67bcfc5e933fb9652f8",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      231,
+      0,
+      1041,
+      960
+    ],
+    "screen_top": 0.0,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGAK14B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after42/CGAK14B.png",
+    "reference": "reference/original/images/cgak14b/cgak14b.png",
+    "prompt": "Use case: identity-preserve. One transparent winter visual novel sprite CGAK14B. IMAGE1 is the adopted EXACT SAME POSE/CLOTHES EDIT TARGET; IMAGE2 is ONLY the precise original facial-acting reference. Change ONLY expression to match IMAGE2: both eyes OPEN with the original narrowed serious gaze, slanted brows, mouth almost closed with only a very NARROW horizontal white speech slit at viewer-right of cigarette, no smirk or wide opening. Preserve IMAGE1's identity, head/gaze angle, body proportions and all unchanged drawing: adult Akio Furukawa, masculine face and reddish-purple layered spiky hair; exact dark warm-grey/taupe loose long-sleeved turtleneck and folds; preserve the cigarette at viewer-left lip corner angled down-left with small ember and restrained light smoke; lowered arms in same pose. Keep arms and hands LOWERED in the exact same mother pose, no new gestures or props. Retain refined confident anime contours, selected coherent hair strands and controlled soft sheen; matte cloth and natural folds, no new metallic parallel highlights or satin texture. Soft neutral diffuse reusable portrait light with no hard beam or sunset rim. Exact same4:3 upper-body canvas, head scale/location/crop as IMAGE1, target1448x1086, all hair/ahoge/bow within frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted background/black or white rectangle/checkerboard, external shadow plane, text/UI/logos, watermark or collage.",
+    "people": [
+      "古河秋生"
+    ],
+    "layout_reference": "CGAK11A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-c4652b71-4bd1-48e5-8dea-63c3189a87c9.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after42/CGAK11B.png",
+        "role": "adopted identical pose/clothes edit target; preserve identity and framing",
+        "sha256": "8e1ba433b422b4a6186764d23a0e20eb5a679cd2bedb4f93a86e7162d882ebae"
+      },
+      {
+        "path": "reference/original/images/cgak14b/cgak14b.png",
+        "role": "original exact facial acting, eyes/brows/mouth and small expression details",
+        "sha256": "fe3732496b183d36199907b72ccb94b690e92a384abe0a03ca3c61156303e82b"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      310,
+      12,
+      1147,
+      1086
+    ],
+    "sha256": "efdb398e9be54b7411fd2e63d8b792eb60e7657d417e3f2b7f6801fdd5532fd0",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      231,
+      0,
+      1041,
+      960
+    ],
+    "screen_top": 0.0,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGAK15B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after42/CGAK15B.png",
+    "reference": "reference/original/images/cgak15b/cgak15b.png",
+    "prompt": "Use case: identity-preserve. One transparent winter visual novel sprite CGAK15B. IMAGE1 is the adopted EXACT SAME POSE/CLOTHES EDIT TARGET; IMAGE2 is ONLY the precise original facial-acting reference. Change ONLY expression to match IMAGE2: both eyes OPEN and widened in comical fury, sharply angled asymmetrical angry brows, a LARGE OPEN dark-red rectangular shouting mouth; no gritted white teeth bar or smile. Preserve IMAGE1's identity, head/gaze angle, body proportions and all unchanged drawing: adult Akio Furukawa, masculine face and reddish-purple layered spiky hair; exact dark warm-grey/taupe loose long-sleeved turtleneck and folds; preserve the cigarette at viewer-left lip corner angled down-left with small ember and restrained light smoke; lowered arms in same pose. Keep arms and hands LOWERED in the exact same mother pose, no new gestures or props. Retain refined confident anime contours, selected coherent hair strands and controlled soft sheen; matte cloth and natural folds, no new metallic parallel highlights or satin texture. Soft neutral diffuse reusable portrait light with no hard beam or sunset rim. Exact same4:3 upper-body canvas, head scale/location/crop as IMAGE1, target1448x1086, all hair/ahoge/bow within frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted background/black or white rectangle/checkerboard, external shadow plane, text/UI/logos, watermark or collage.",
+    "people": [
+      "古河秋生"
+    ],
+    "layout_reference": "CGAK11A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f56cfe28-ab4c-428f-a4f9-cc7062fa2b60.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after42/CGAK11B.png",
+        "role": "adopted identical pose/clothes edit target; preserve identity and framing",
+        "sha256": "8e1ba433b422b4a6186764d23a0e20eb5a679cd2bedb4f93a86e7162d882ebae"
+      },
+      {
+        "path": "reference/original/images/cgak15b/cgak15b.png",
+        "role": "original exact facial acting, eyes/brows/mouth and small expression details",
+        "sha256": "786f8b7e5fd93824a6900add06c700b076a1c1abcce68ac89e4383f08b983c7f"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      311,
+      12,
+      1147,
+      1086
+    ],
+    "sha256": "f77de0f73199eea7d985482c411329d82ff22cbba3365d06106c7f18f1543fd9",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      231,
+      0,
+      1041,
+      960
+    ],
+    "screen_top": 0.0,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGAK18B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after42/CGAK18B.png",
+    "reference": "reference/original/images/cgak18b/cgak18b.png",
+    "prompt": "Use case: identity-preserve. One transparent winter visual novel sprite CGAK18B. IMAGE1 is the adopted EXACT SAME POSE/CLOTHES EDIT TARGET; IMAGE2 is ONLY the precise original facial-acting reference. Change ONLY expression to match IMAGE2: both eyes OPEN and narrowed with skeptical/uneasy brows, asymmetric small OPEN red speech mouth with wavy corners, and the original single SWEAT DROP on viewer-RIGHT cheek; no broad grin. Preserve IMAGE1's identity, head/gaze angle, body proportions and all unchanged drawing: adult Akio Furukawa, masculine face and reddish-purple layered spiky hair; exact dark warm-grey/taupe loose long-sleeved turtleneck and folds; preserve the cigarette at viewer-left lip corner angled down-left with small ember and restrained light smoke; lowered arms in same pose. Keep arms and hands LOWERED in the exact same mother pose, no new gestures or props. Retain refined confident anime contours, selected coherent hair strands and controlled soft sheen; matte cloth and natural folds, no new metallic parallel highlights or satin texture. Soft neutral diffuse reusable portrait light with no hard beam or sunset rim. Exact same4:3 upper-body canvas, head scale/location/crop as IMAGE1, target1448x1086, all hair/ahoge/bow within frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted background/black or white rectangle/checkerboard, external shadow plane, text/UI/logos, watermark or collage.",
+    "people": [
+      "古河秋生"
+    ],
+    "layout_reference": "CGAK11A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-55afe96b-1aac-432e-a7c8-a1121b1ea8e0.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after42/CGAK11B.png",
+        "role": "adopted identical pose/clothes edit target; preserve identity and framing",
+        "sha256": "8e1ba433b422b4a6186764d23a0e20eb5a679cd2bedb4f93a86e7162d882ebae"
+      },
+      {
+        "path": "reference/original/images/cgak18b/cgak18b.png",
+        "role": "original exact facial acting, eyes/brows/mouth and small expression details",
+        "sha256": "91f6bf847c6ec59d9d8d02cf4e8c42805d90730b0b1ac7e23271840779eb3199"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      312,
+      13,
+      1145,
+      1086
+    ],
+    "sha256": "fdf0ddd313234ef01939e74b71730096b45a72fd84861bccd1b8dcee88997efa",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      231,
+      0,
+      1041,
+      960
+    ],
+    "screen_top": 0.0,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGAK19B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after42/CGAK19B.png",
+    "reference": "reference/original/images/cgak19b/cgak19b.png",
+    "prompt": "Use case: identity-preserve. One transparent winter visual novel sprite CGAK19B. IMAGE1 is the adopted EXACT SAME POSE/CLOTHES EDIT TARGET; IMAGE2 is ONLY the precise original facial-acting reference. Change ONLY expression to match IMAGE2: both eyes OPEN slightly rounder with lifted/uneasy brows, small tense partly-open mouth showing a THIN curved white strip of teeth, worried/startled expression; no broad teeth bar, smile or sweat drop. Preserve IMAGE1's identity, head/gaze angle, body proportions and all unchanged drawing: adult Akio Furukawa, masculine face and reddish-purple layered spiky hair; exact dark warm-grey/taupe loose long-sleeved turtleneck and folds; preserve the cigarette at viewer-left lip corner angled down-left with small ember and restrained light smoke; lowered arms in same pose. Keep arms and hands LOWERED in the exact same mother pose, no new gestures or props. Retain refined confident anime contours, selected coherent hair strands and controlled soft sheen; matte cloth and natural folds, no new metallic parallel highlights or satin texture. Soft neutral diffuse reusable portrait light with no hard beam or sunset rim. Exact same4:3 upper-body canvas, head scale/location/crop as IMAGE1, target1448x1086, all hair/ahoge/bow within frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted background/black or white rectangle/checkerboard, external shadow plane, text/UI/logos, watermark or collage.",
+    "people": [
+      "古河秋生"
+    ],
+    "layout_reference": "CGAK11A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-bd9b8c31-1752-40e6-a9ee-8d4c5f9561b5.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after42/CGAK11B.png",
+        "role": "adopted identical pose/clothes edit target; preserve identity and framing",
+        "sha256": "8e1ba433b422b4a6186764d23a0e20eb5a679cd2bedb4f93a86e7162d882ebae"
+      },
+      {
+        "path": "reference/original/images/cgak19b/cgak19b.png",
+        "role": "original exact facial acting, eyes/brows/mouth and small expression details",
+        "sha256": "61787bb3943f35196113a25a4e6da39a31eefd91a34dd7b3969e1f808af16007"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      311,
+      10,
+      1147,
+      1086
+    ],
+    "sha256": "f36464ad1f52251f73e5c0dc6c2eedc3fc5a932d7e49c94a771332e57bcb6b10",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      231,
+      0,
+      1041,
+      960
+    ],
+    "screen_top": 0.0,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGAK22B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after42/CGAK22B.png",
+    "reference": "reference/original/images/cgak22b/cgak22b.png",
+    "prompt": "Use case: identity-preserve. One transparent winter visual novel sprite CGAK22B. IMAGE1 is the adopted EXACT SAME POSE/CLOTHES EDIT TARGET; IMAGE2 is ONLY the precise original facial-acting reference. Change ONLY expression to match IMAGE2: both eyes OPEN with a relaxed narrowed sideways gaze, one brow slightly lifted and a subtle CLOSED crooked smirk, playful/confident; no open mouth or teeth. Preserve IMAGE1's identity, head/gaze angle, body proportions and all unchanged drawing: adult Akio Furukawa, masculine face and reddish-purple layered spiky hair; exact dark warm-grey/taupe loose long-sleeved turtleneck and folds; preserve the cigarette at viewer-left lip corner angled down-left with small ember and restrained light smoke; lowered arms in same pose. Keep arms and hands LOWERED in the exact same mother pose, no new gestures or props. Retain refined confident anime contours, selected coherent hair strands and controlled soft sheen; matte cloth and natural folds, no new metallic parallel highlights or satin texture. Soft neutral diffuse reusable portrait light with no hard beam or sunset rim. Exact same4:3 upper-body canvas, head scale/location/crop as IMAGE1, target1448x1086, all hair/ahoge/bow within frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted background/black or white rectangle/checkerboard, external shadow plane, text/UI/logos, watermark or collage.",
+    "people": [
+      "古河秋生"
+    ],
+    "layout_reference": "CGAK11A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-665a30d7-5f5c-4f16-a1b3-950ca17a2fb9.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after42/CGAK11B.png",
+        "role": "adopted identical pose/clothes edit target; preserve identity and framing",
+        "sha256": "8e1ba433b422b4a6186764d23a0e20eb5a679cd2bedb4f93a86e7162d882ebae"
+      },
+      {
+        "path": "reference/original/images/cgak22b/cgak22b.png",
+        "role": "original exact facial acting, eyes/brows/mouth and small expression details",
+        "sha256": "406615c19d647399a41e1e47c182413fcde5c0d096d64f3401e4f69207a3f82c"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      312,
+      11,
+      1146,
+      1086
+    ],
+    "sha256": "8da8c17a10961cbd0888f976ed17833c9947809377b8097fccbbc8004c658462",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      231,
+      0,
+      1041,
+      960
+    ],
+    "screen_top": 0.0,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGAK23B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after42/CGAK23B.png",
+    "reference": "reference/original/images/cgak23b/cgak23b.png",
+    "prompt": "Use case: identity-preserve. One transparent winter visual novel sprite CGAK23B. IMAGE1 is the adopted EXACT SAME POSE/CLOTHES EDIT TARGET; IMAGE2 is ONLY the precise original facial-acting reference. Change ONLY expression to match IMAGE2: both eyes OPEN with relaxed gentle brows and a tiny CLOSED-LIP mild smile, calm and restrained; no open speech mouth or exposed teeth. Preserve IMAGE1's identity, head/gaze angle, body proportions and all unchanged drawing: adult Akio Furukawa, masculine face and reddish-purple layered spiky hair; exact dark warm-grey/taupe loose long-sleeved turtleneck and folds; preserve the cigarette at viewer-left lip corner angled down-left with small ember and restrained light smoke; lowered arms in same pose. Keep arms and hands LOWERED in the exact same mother pose, no new gestures or props. Retain refined confident anime contours, selected coherent hair strands and controlled soft sheen; matte cloth and natural folds, no new metallic parallel highlights or satin texture. Soft neutral diffuse reusable portrait light with no hard beam or sunset rim. Exact same4:3 upper-body canvas, head scale/location/crop as IMAGE1, target1448x1086, all hair/ahoge/bow within frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted background/black or white rectangle/checkerboard, external shadow plane, text/UI/logos, watermark or collage.",
+    "people": [
+      "古河秋生"
+    ],
+    "layout_reference": "CGAK11A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b355abdd-0568-476b-8979-1b3231121670.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after42/CGAK11B.png",
+        "role": "adopted identical pose/clothes edit target; preserve identity and framing",
+        "sha256": "8e1ba433b422b4a6186764d23a0e20eb5a679cd2bedb4f93a86e7162d882ebae"
+      },
+      {
+        "path": "reference/original/images/cgak23b/cgak23b.png",
+        "role": "original exact facial acting, eyes/brows/mouth and small expression details",
+        "sha256": "1fdfe4465e529448f6e64604d94d4cd88b2cc37d23820b4fcba34e62c4d22336"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      316,
+      11,
+      1164,
+      1086
+    ],
+    "sha256": "bcc38d6eef22bccd54d50c65d7c3ba8c836af8aca2b45814b867b99a178ee98c",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      231,
+      0,
+      1041,
+      960
+    ],
+    "screen_top": 0.0,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGAK26B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after42/CGAK26B.png",
+    "reference": "reference/original/images/cgak26b/cgak26b.png",
+    "prompt": "Use case: identity-preserve. One transparent winter visual novel sprite CGAK26B. IMAGE1 is the adopted EXACT SAME POSE/CLOTHES EDIT TARGET; IMAGE2 is ONLY the precise original facial-acting reference. Change ONLY expression to match IMAGE2: both eyes OPEN but HALF-LIDDED with tired/exasperated gaze, gently raised inner brows and a small nearly straight partly-open mouth with a very NARROW white slit, slightly downturned corners; no broad smile, yelling or exaggerated blush. Preserve IMAGE1's identity, head/gaze angle, body proportions and all unchanged drawing: adult Akio Furukawa, masculine face and reddish-purple layered spiky hair; exact dark warm-grey/taupe loose long-sleeved turtleneck and folds; preserve the cigarette at viewer-left lip corner angled down-left with small ember and restrained light smoke; lowered arms in same pose. Keep arms and hands LOWERED in the exact same mother pose, no new gestures or props. Retain refined confident anime contours, selected coherent hair strands and controlled soft sheen; matte cloth and natural folds, no new metallic parallel highlights or satin texture. Soft neutral diffuse reusable portrait light with no hard beam or sunset rim. Exact same4:3 upper-body canvas, head scale/location/crop as IMAGE1, target1448x1086, all hair/ahoge/bow within frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted background/black or white rectangle/checkerboard, external shadow plane, text/UI/logos, watermark or collage.",
+    "people": [
+      "古河秋生"
+    ],
+    "layout_reference": "CGAK11A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ca0e4834-36c2-42dc-a3eb-f96870b0a461.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after42/CGAK11B.png",
+        "role": "adopted identical pose/clothes edit target; preserve identity and framing",
+        "sha256": "8e1ba433b422b4a6186764d23a0e20eb5a679cd2bedb4f93a86e7162d882ebae"
+      },
+      {
+        "path": "reference/original/images/cgak26b/cgak26b.png",
+        "role": "original exact facial acting, eyes/brows/mouth and small expression details",
+        "sha256": "a370756193d1816373ec5c780a1bdfd0fc686f50ce8459ce2558995d0282c97b"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      310,
+      12,
+      1147,
+      1086
+    ],
+    "sha256": "b53064b0f49f359a5f27be7d7e0f3bba4a0ccd7ce4532150fa1303c81e436e80",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      231,
+      0,
+      1041,
+      960
+    ],
+    "screen_top": 0.0,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGSN11B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after42/CGSN11B.png",
+    "reference": "reference/original/images/cgsn11b/cgsn11b.png",
+    "prompt": "Use case: identity-preserve. One transparent winter visual novel sprite CGSN11B. IMAGE1 is the adopted EXACT SAME POSE/CLOTHES EDIT TARGET; IMAGE2 is ONLY the precise original facial-acting reference. Change ONLY expression to match IMAGE2: BOTH EYES FULLY CLOSED in warm happy arcs and a small CLOSED-LIP soft smile, no iris or open speech mouth. Preserve IMAGE1's identity, head/gaze angle, body proportions and all unchanged drawing: adult Sanae Furukawa, long golden-chestnut hair/two ahoge, amber eyes and large lavender-blue bow; exact pale lavender-white fuzzy wool high turtleneck with long sleeves, soft collar folds and plain opaque brushed-wool texture; no apron or blouse. Keep arms and hands LOWERED in the exact same mother pose, no new gestures or props. Retain refined confident anime contours, selected coherent hair strands and controlled soft sheen; matte cloth and natural folds, no new metallic parallel highlights or satin texture. Soft neutral diffuse reusable portrait light with no hard beam or sunset rim. Exact same4:3 upper-body canvas, head scale/location/crop as IMAGE1, target1448x1086, all hair/ahoge/bow within frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted background/black or white rectangle/checkerboard, external shadow plane, text/UI/logos, watermark or collage.",
+    "people": [
+      "古河早苗"
+    ],
+    "layout_reference": "CGSN10A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-1d4e85b8-2b98-44ca-8754-7cf01c1b4bc0.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after42/CGSN10B.png",
+        "role": "adopted identical pose/clothes edit target; preserve identity and framing",
+        "sha256": "c12567e131814e22b4fd2cc0f20a51868bf139a2ec4a52a9f064e428ced20352"
+      },
+      {
+        "path": "reference/original/images/cgsn11b/cgsn11b.png",
+        "role": "original exact facial acting, eyes/brows/mouth and small expression details",
+        "sha256": "2ce7e0bb6bc3ab7ebc6d3ab8d5aa236a4e8be7b913db504c026b35902b519103"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      327,
+      9,
+      1075,
+      1086
+    ],
+    "sha256": "195b6b7c5212c163480d7549a73cb0ea72c09eaf79b677c3c34d251ee0bcacfd",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGSN11BH",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after42/CGSN11BH.png",
+    "reference": "reference/original/images/cgsn11bh/cgsn11bh.png",
+    "prompt": "Use case: identity-preserve. One transparent winter visual novel sprite CGSN11BH. IMAGE1 is the adopted EXACT SAME POSE/CLOTHES EDIT TARGET; IMAGE2 is ONLY the precise original facial-acting reference. Change ONLY expression to match IMAGE2: BOTH EYES FULLY CLOSED in warm happy arcs and a small CLOSED-LIP soft smile, no iris or open speech mouth. Preserve IMAGE1's identity, head/gaze angle, body proportions and all unchanged drawing: adult Sanae Furukawa, long golden-chestnut hair/two ahoge, amber eyes and large lavender-blue bow; exact pale lavender-white fuzzy wool high turtleneck with long sleeves, soft collar folds and plain opaque brushed-wool texture; no apron or blouse. Keep the exact mother CLASPED-HANDS pose with interleaved fingers at chest, five digits per hand and same natural contacts/wrist angles; no hand or pose changes. Retain refined confident anime contours, selected coherent hair strands and controlled soft sheen; matte cloth and natural folds, no new metallic parallel highlights or satin texture. Soft neutral diffuse reusable portrait light with no hard beam or sunset rim. Exact same4:3 upper-body canvas, head scale/location/crop as IMAGE1, target1448x1086, all hair/ahoge/bow within frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted background/black or white rectangle/checkerboard, external shadow plane, text/UI/logos, watermark or collage.",
+    "people": [
+      "古河早苗"
+    ],
+    "layout_reference": "CGSN12AH",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2a1a4792-ce68-48ab-a299-f63619810df5.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after42/CGSN12BH.png",
+        "role": "adopted identical pose/clothes edit target; preserve identity and framing",
+        "sha256": "9b59aa52637d7b49bff74ce980555031dbb4e1f310b8cef08923dd3f4e6103d0"
+      },
+      {
+        "path": "reference/original/images/cgsn11bh/cgsn11bh.png",
+        "role": "original exact facial acting, eyes/brows/mouth and small expression details",
+        "sha256": "862c5ab1b83c57d39b270628e349a1dbfe4bc72ccf6778f47db6dad50fb593a2"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      325,
+      3,
+      1075,
+      1086
+    ],
+    "sha256": "9127e3d92c5a64d6fc242f8a63e3e6f02d69abfacb86e7969cf160dda3294254",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGSN12B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after42/CGSN12B.png",
+    "reference": "reference/original/images/cgsn12b/cgsn12b.png",
+    "prompt": "Use case: identity-preserve. One transparent winter visual novel sprite CGSN12B. IMAGE1 is the adopted EXACT SAME POSE/CLOTHES EDIT TARGET; IMAGE2 is ONLY the precise original facial-acting reference. Change ONLY expression to match IMAGE2: BOTH EYES FULLY CLOSED in warm happy arcs and a small OPEN smiling speech mouth, gently rosy cheeks. Preserve IMAGE1's identity, head/gaze angle, body proportions and all unchanged drawing: adult Sanae Furukawa, long golden-chestnut hair/two ahoge, amber eyes and large lavender-blue bow; exact pale lavender-white fuzzy wool high turtleneck with long sleeves, soft collar folds and plain opaque brushed-wool texture; no apron or blouse. Keep arms and hands LOWERED in the exact same mother pose, no new gestures or props. Retain refined confident anime contours, selected coherent hair strands and controlled soft sheen; matte cloth and natural folds, no new metallic parallel highlights or satin texture. Soft neutral diffuse reusable portrait light with no hard beam or sunset rim. Exact same4:3 upper-body canvas, head scale/location/crop as IMAGE1, target1448x1086, all hair/ahoge/bow within frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted background/black or white rectangle/checkerboard, external shadow plane, text/UI/logos, watermark or collage.",
+    "people": [
+      "古河早苗"
+    ],
+    "layout_reference": "CGSN10A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f47f368d-8fb3-4db4-be26-defe4714f9f0.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after42/CGSN10B.png",
+        "role": "adopted identical pose/clothes edit target; preserve identity and framing",
+        "sha256": "c12567e131814e22b4fd2cc0f20a51868bf139a2ec4a52a9f064e428ced20352"
+      },
+      {
+        "path": "reference/original/images/cgsn12b/cgsn12b.png",
+        "role": "original exact facial acting, eyes/brows/mouth and small expression details",
+        "sha256": "f8645253e51cc905dd4efcdd4a0b0dd54cdee2998c0370f59263c691f33b7480"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      328,
+      7,
+      1074,
+      1086
+    ],
+    "sha256": "c56f386334afa52dda61e65970ff4ffda55d9e472da51be20e3a1866e01826b6",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGSN15B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after42/CGSN15B.png",
+    "reference": "reference/original/images/cgsn15b/cgsn15b.png",
+    "prompt": "Use case: identity-preserve. One transparent winter visual novel sprite CGSN15B. IMAGE1 is the adopted EXACT SAME POSE/CLOTHES EDIT TARGET; IMAGE2 is ONLY the precise original facial-acting reference. Change ONLY expression to match IMAGE2: both amber eyes OPEN in the standard shape, brows with INNER ENDS RAISED in worry/sympathy, a TINY slightly OPEN horizontal-oval mouth, no smile or tears. Preserve IMAGE1's identity, head/gaze angle, body proportions and all unchanged drawing: adult Sanae Furukawa, long golden-chestnut hair/two ahoge, amber eyes and large lavender-blue bow; exact pale lavender-white fuzzy wool high turtleneck with long sleeves, soft collar folds and plain opaque brushed-wool texture; no apron or blouse. Keep arms and hands LOWERED in the exact same mother pose, no new gestures or props. Retain refined confident anime contours, selected coherent hair strands and controlled soft sheen; matte cloth and natural folds, no new metallic parallel highlights or satin texture. Soft neutral diffuse reusable portrait light with no hard beam or sunset rim. Exact same4:3 upper-body canvas, head scale/location/crop as IMAGE1, target1448x1086, all hair/ahoge/bow within frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted background/black or white rectangle/checkerboard, external shadow plane, text/UI/logos, watermark or collage.",
+    "people": [
+      "古河早苗"
+    ],
+    "layout_reference": "CGSN10A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-842a8e00-f59a-44b5-a1bc-0d311f7da37e.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after42/CGSN10B.png",
+        "role": "adopted identical pose/clothes edit target; preserve identity and framing",
+        "sha256": "c12567e131814e22b4fd2cc0f20a51868bf139a2ec4a52a9f064e428ced20352"
+      },
+      {
+        "path": "reference/original/images/cgsn15b/cgsn15b.png",
+        "role": "original exact facial acting, eyes/brows/mouth and small expression details",
+        "sha256": "0afd8e74d80e7fa9c2a784939c28f8a08741ea96169bf14085a6741283bcc436"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      329,
+      9,
+      1074,
+      1086
+    ],
+    "sha256": "497568d801b8198c528f791a8bd8901d4de28103c84e0aa9e36da2a4e1e41e9d",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGSN18BH",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after42/CGSN18BH.png",
+    "reference": "reference/original/images/cgsn18bh/cgsn18bh.png",
+    "prompt": "Use case: identity-preserve. One transparent winter visual novel sprite CGSN18BH. IMAGE1 is the adopted EXACT SAME POSE/CLOTHES EDIT TARGET; IMAGE2 is ONLY the precise original facial-acting reference. Change ONLY expression to match IMAGE2: both amber eyes HALF-CLOSED with heavy lowered upper lids and amber irises partly visible, raised worried inner brows, clear TEARS pooled on lower lids, stronger rosy cheeks and tiny CLOSED downward-curving mouth, on the verge of crying. Preserve IMAGE1's identity, head/gaze angle, body proportions and all unchanged drawing: adult Sanae Furukawa, long golden-chestnut hair/two ahoge, amber eyes and large lavender-blue bow; exact pale lavender-white fuzzy wool high turtleneck with long sleeves, soft collar folds and plain opaque brushed-wool texture; no apron or blouse. Keep the exact mother CLASPED-HANDS pose with interleaved fingers at chest, five digits per hand and same natural contacts/wrist angles; no hand or pose changes. Retain refined confident anime contours, selected coherent hair strands and controlled soft sheen; matte cloth and natural folds, no new metallic parallel highlights or satin texture. Soft neutral diffuse reusable portrait light with no hard beam or sunset rim. Exact same4:3 upper-body canvas, head scale/location/crop as IMAGE1, target1448x1086, all hair/ahoge/bow within frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted background/black or white rectangle/checkerboard, external shadow plane, text/UI/logos, watermark or collage.",
+    "people": [
+      "古河早苗"
+    ],
+    "layout_reference": "CGSN12AH",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2f888683-f6b4-45cb-95b1-5197f41b6b02.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after42/CGSN12BH.png",
+        "role": "adopted identical pose/clothes edit target; preserve identity and framing",
+        "sha256": "9b59aa52637d7b49bff74ce980555031dbb4e1f310b8cef08923dd3f4e6103d0"
+      },
+      {
+        "path": "reference/original/images/cgsn18bh/cgsn18bh.png",
+        "role": "original exact facial acting, eyes/brows/mouth and small expression details",
+        "sha256": "aa62a800e77ad1e4096c2f09613485e683cc7fa7c91d82fe031418c57f290652"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      321,
+      2,
+      1084,
+      1086
+    ],
+    "sha256": "f752956444eb37d33486b6bf6b47747dcd5dc9eee0a31557b8a7314ebb01f429",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGSN20B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after42/CGSN20B.png",
+    "reference": "reference/original/images/cgsn20b/cgsn20b.png",
+    "prompt": "Use case: identity-preserve. One transparent winter visual novel sprite CGSN20B. IMAGE1 is the adopted EXACT SAME POSE/CLOTHES EDIT TARGET; IMAGE2 is ONLY the precise original facial-acting reference. Change ONLY expression to match IMAGE2: both amber eyes OPEN in the STANDARD original shape and size, not widened, softly raised nearly horizontal brows; a TINY ROUND OPEN O mouth only about one-sixth the width of one eye, subtle and small, not a large gasp; no smile or tears. Preserve IMAGE1's identity, head/gaze angle, body proportions and all unchanged drawing: adult Sanae Furukawa, long golden-chestnut hair/two ahoge, amber eyes and large lavender-blue bow; exact pale lavender-white fuzzy wool high turtleneck with long sleeves, soft collar folds and plain opaque brushed-wool texture; no apron or blouse. Keep arms and hands LOWERED in the exact same mother pose, no new gestures or props. Retain refined confident anime contours, selected coherent hair strands and controlled soft sheen; matte cloth and natural folds, no new metallic parallel highlights or satin texture. Soft neutral diffuse reusable portrait light with no hard beam or sunset rim. Exact same4:3 upper-body canvas, head scale/location/crop as IMAGE1, target1448x1086, all hair/ahoge/bow within frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted background/black or white rectangle/checkerboard, external shadow plane, text/UI/logos, watermark or collage.",
+    "people": [
+      "古河早苗"
+    ],
+    "layout_reference": "CGSN10A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e74dd651-f8f7-46d8-b06d-26254ef598e2.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after42/CGSN10B.png",
+        "role": "adopted identical pose/clothes edit target; preserve identity and framing",
+        "sha256": "c12567e131814e22b4fd2cc0f20a51868bf139a2ec4a52a9f064e428ced20352"
+      },
+      {
+        "path": "reference/original/images/cgsn20b/cgsn20b.png",
+        "role": "original exact facial acting, eyes/brows/mouth and small expression details",
+        "sha256": "bdf3ad89fd1abf143c3aec5f2c5b5133f0c9b43deac65ad4f09326a1176d143b"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      328,
+      7,
+      1075,
+      1086
+    ],
+    "sha256": "81b0dd0374dd43bc83ae5e922696953f674402d025775113456b3f15d2645270",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGSN21B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after42/CGSN21B.png",
+    "reference": "reference/original/images/cgsn21b/cgsn21b.png",
+    "prompt": "Use case: identity-preserve. One transparent winter visual novel sprite CGSN21B. IMAGE1 is the adopted EXACT SAME POSE/CLOTHES EDIT TARGET; IMAGE2 is ONLY the precise original facial-acting reference. Change ONLY expression to match IMAGE2: both amber eyes OPEN, softly raised/slightly slanted brows and tiny CLOSED nearly straight restrained mouth, quiet hesitant/serious expression, no tears or open mouth. Preserve IMAGE1's identity, head/gaze angle, body proportions and all unchanged drawing: adult Sanae Furukawa, long golden-chestnut hair/two ahoge, amber eyes and large lavender-blue bow; exact pale lavender-white fuzzy wool high turtleneck with long sleeves, soft collar folds and plain opaque brushed-wool texture; no apron or blouse. Keep arms and hands LOWERED in the exact same mother pose, no new gestures or props. Retain refined confident anime contours, selected coherent hair strands and controlled soft sheen; matte cloth and natural folds, no new metallic parallel highlights or satin texture. Soft neutral diffuse reusable portrait light with no hard beam or sunset rim. Exact same4:3 upper-body canvas, head scale/location/crop as IMAGE1, target1448x1086, all hair/ahoge/bow within frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted background/black or white rectangle/checkerboard, external shadow plane, text/UI/logos, watermark or collage.",
+    "people": [
+      "古河早苗"
+    ],
+    "layout_reference": "CGSN10A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ee974239-3b9c-4a6b-ab03-9f4072b10f79.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after42/CGSN10B.png",
+        "role": "adopted identical pose/clothes edit target; preserve identity and framing",
+        "sha256": "c12567e131814e22b4fd2cc0f20a51868bf139a2ec4a52a9f064e428ced20352"
+      },
+      {
+        "path": "reference/original/images/cgsn21b/cgsn21b.png",
+        "role": "original exact facial acting, eyes/brows/mouth and small expression details",
+        "sha256": "f0362522b1102c5dd8aee86b058182b387cd54a494912d0561febfe85d40f31b"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      325,
+      8,
+      1075,
+      1086
+    ],
+    "sha256": "e080905301dca28a851cf1908d3d6326f86b756cf297759ef783f6edd8b4e1d7",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGSN22B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after42/CGSN22B.png",
+    "reference": "reference/original/images/cgsn22b/cgsn22b.png",
+    "prompt": "Use case: identity-preserve. One transparent winter visual novel sprite CGSN22B. IMAGE1 is the adopted EXACT SAME POSE/CLOTHES EDIT TARGET; IMAGE2 is ONLY the precise original facial-acting reference. Change ONLY expression to match IMAGE2: both amber eyes clearly WIDENED with larger round visible amber irises and raised brows, pleasantly surprised, small OPEN upward-curving smiling mouth; do not make a large gasping O or toothy grin. Preserve IMAGE1's identity, head/gaze angle, body proportions and all unchanged drawing: adult Sanae Furukawa, long golden-chestnut hair/two ahoge, amber eyes and large lavender-blue bow; exact pale lavender-white fuzzy wool high turtleneck with long sleeves, soft collar folds and plain opaque brushed-wool texture; no apron or blouse. Keep arms and hands LOWERED in the exact same mother pose, no new gestures or props. Retain refined confident anime contours, selected coherent hair strands and controlled soft sheen; matte cloth and natural folds, no new metallic parallel highlights or satin texture. Soft neutral diffuse reusable portrait light with no hard beam or sunset rim. Exact same4:3 upper-body canvas, head scale/location/crop as IMAGE1, target1448x1086, all hair/ahoge/bow within frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted background/black or white rectangle/checkerboard, external shadow plane, text/UI/logos, watermark or collage. CRITICAL clean alpha: outside the exact character silhouette must be fully transparent, alpha zero, including all space ABOVE and INSIDE the two ahoge hair loops. Absolutely no white fog, grey mist, glow, halo, haze, bloom or external drop shadow. Keep the edit target's clean silhouette and do not add any background pixels. Preserve the edit target's original head position and scale exactly.",
+    "people": [
+      "古河早苗"
+    ],
+    "layout_reference": "CGSN10A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-40f0aa01-8ead-4c31-8caa-56b937c633cf.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after42/CGSN10B.png",
+        "role": "adopted identical pose/clothes edit target; preserve identity and framing",
+        "sha256": "c12567e131814e22b4fd2cc0f20a51868bf139a2ec4a52a9f064e428ced20352"
+      },
+      {
+        "path": "reference/original/images/cgsn22b/cgsn22b.png",
+        "role": "original exact facial acting, eyes/brows/mouth and small expression details",
+        "sha256": "c66b8fda19c5dbd8d78b0f78f45ff1bf244c55054b8875f9ec6adcd0e3ed339a"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      327,
+      9,
+      1076,
+      1086
+    ],
+    "sha256": "a7ca3effc7b76a0cd53533c8cb20f20b4bc7c8978a0a0349eaef30135c6eb703",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGSN23B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after42/CGSN23B.png",
+    "reference": "reference/original/images/cgsn23b/cgsn23b.png",
+    "prompt": "Use case: identity-preserve. One transparent winter visual novel sprite CGSN23B. IMAGE1 is the adopted EXACT SAME POSE/CLOTHES EDIT TARGET; IMAGE2 is ONLY the precise original facial-acting reference. Change ONLY expression to match IMAGE2: BOTH EYES FULLY CLOSED with gently downward/slanted lids and raised worried inner brows, a TINY OPEN sighing speech mouth, subdued/worried rather than a happy smile, no tears. Preserve IMAGE1's identity, head/gaze angle, body proportions and all unchanged drawing: adult Sanae Furukawa, long golden-chestnut hair/two ahoge, amber eyes and large lavender-blue bow; exact pale lavender-white fuzzy wool high turtleneck with long sleeves, soft collar folds and plain opaque brushed-wool texture; no apron or blouse. Keep arms and hands LOWERED in the exact same mother pose, no new gestures or props. Retain refined confident anime contours, selected coherent hair strands and controlled soft sheen; matte cloth and natural folds, no new metallic parallel highlights or satin texture. Soft neutral diffuse reusable portrait light with no hard beam or sunset rim. Exact same4:3 upper-body canvas, head scale/location/crop as IMAGE1, target1448x1086, all hair/ahoge/bow within frame, no zoom-out or legs. One character on genuine clean transparent alpha, no painted background/black or white rectangle/checkerboard, external shadow plane, text/UI/logos, watermark or collage.",
+    "people": [
+      "古河早苗"
+    ],
+    "layout_reference": "CGSN10A",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-dc883aea-5e09-4763-bc47-d9449168f96e.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after42/CGSN10B.png",
+        "role": "adopted identical pose/clothes edit target; preserve identity and framing",
+        "sha256": "c12567e131814e22b4fd2cc0f20a51868bf139a2ec4a52a9f064e428ced20352"
+      },
+      {
+        "path": "reference/original/images/cgsn23b/cgsn23b.png",
+        "role": "original exact facial acting, eyes/brows/mouth and small expression details",
+        "sha256": "f51c8e7ea6574a51b4c09ede03aa66165c081e866a394cf4da4f7da418552949"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      328,
+      7,
+      1076,
+      1086
+    ],
+    "sha256": "5a3105c79189555f6f2c5b9f411470a27436fa8ef84f34eda41ddc03b47c0ada",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
   }
 ]

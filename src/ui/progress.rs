@@ -935,4 +935,15 @@ mod tests {
         for id in ["after-story.19061020","after-story.19061060","after-story.19061140","after-story.19061190","after-story.19061220","after-story.19061260"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert!(ui.director.state.portraits.is_empty());}
         ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("秋冬的日常")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
+    #[test]
+    fn after42_original_choices_winter_saves_history_and_inspection_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after42-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for (owner,targets)in [("after-story.19062140",["after-story.19062190","after-story.19062830"]),("after-story.19063420",["after-story.19063470","after-story.19064390"])]{
+            ui.perform(Action::Jump(owner.into()));ui.perform(Action::Advance);ui.perform(Action::Advance);assert_eq!(ui.director.gate,Gate::Choice);let saved=ui.director.snapshot();ui.save(1);
+            for(option,target)in targets.iter().enumerate(){ui.load(1);assert_eq!(ui.director.snapshot(),saved);ui.perform(Action::Choice(option));for _ in 0..100{if !matches!(ui.director.gate,Gate::Time{..}|Gate::Ready){break;}tick(&mut ui);}assert_eq!(ui.director.state.message.as_deref(),Some(*target));}
+        }
+        for id in ["after-story.19061270","after-story.19061800","after-story.19064360","after-story.19064920"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert!(ui.director.state.return_stack.is_empty());}
+        ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("新年的家人")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
+
 }
