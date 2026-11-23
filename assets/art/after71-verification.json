@@ -1,0 +1,355 @@
+{
+  "status": "completed",
+  "chapter_key": "after-71",
+  "title": "After Story · 父女的旅程",
+  "score_fingerprint": "a05197937d066d7a",
+  "user_art_acceptance": "pending",
+  "review_scope": "Full next-morning departure decision and complete first train travel day, robot purchase/play, crying, delayed zoo plan, lodging search and night rest. Five new raw PNGs including six anonymous train passengers,85 new voices,first-required BGM23 and affected previous saves/history/navigation; prior evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "22996d71f5796316fbbe7b88ff7fe885c48ba478",
+    "previous_fingerprint": "383c3a1e05731bea",
+    "previous_events": 191712,
+    "previous_messages": 96806,
+    "previous_score": "assets/direction/opening-after70-complete-v5.json",
+    "previous_story": "assets/story/opening-after70-complete-v5.json",
+    "chapter_key": "after-71",
+    "title": "After Story · 父女的旅程",
+    "source_ranges": {
+      "seen6802.ss": [
+        1186,
+        1932
+      ]
+    },
+    "previous_art_count": 1487,
+    "previous_art_canonical_sha256": "98b4175235d1ac8c51c5696c7c77baeb33bd7b7adbf049b81008ba532fbc0b43",
+    "previous_scene_anchors": 4047,
+    "previous_scene_anchors_canonical_sha256": "47ee79ed67a6988b51082fdabc3b9929f085e7a642b27049a154c7e73c480a7c",
+    "scope_notes": [
+      "Complete next-morning waiting/departure decision and first train travel day, robot purchase/play/crying, delayed zoo plan, lodging search and night rest. Stop before next morning1933, next19113190.",
+      "Five raw PNGs: whole BG061 train interior with six anonymous travelers individually checked, and four child expressions13/13HR/18HR/21. Source child alpha bounds mapped by0.75,14 prior art resources read directly. Source commented-out arrival portraits stay absent; no invented robot/gesture/toilet/food/lodging CG or SFX.",
+      "All85 active voices preserved, muted680202240 excluded. Source BGM15/17A/23/08D/08A/25B/08D switches and seven fades retained; BGM23 first required and adopted from existing file with its original loop only. Four source KEIKA passages retained, final19113180 staysKURO without extra endfade. G1600 name flag inherited; no new progress/calendar/light gain.",
+      "Eleven genuine profiles and34 authored prefixes plus both restaurant choices give68 paths. Only new content/media and affected prior first-day-alone saves/history/navigation checked."
+    ]
+  },
+  "totals": {
+    "messages": 97171,
+    "events": 192269,
+    "original_voices": 41246,
+    "logical_art_resources": 1492,
+    "canonical_art_pngs": 1485,
+    "checkpoints": 6230,
+    "timeline_anchors": 4109,
+    "timeline_kinds": {
+      "scene": 5359,
+      "choice": 306
+    },
+    "timeline_links": 6625
+  },
+  "incremental": {
+    "messages": 365,
+    "events": 557,
+    "original_voices_used": 85,
+    "new_voice_files": 85,
+    "new_music": 1,
+    "new_effects": 0,
+    "new_pngs": 5,
+    "new_portraits": 4,
+    "new_backgrounds": 1,
+    "new_logical_resources": 5,
+    "reused_art": 14,
+    "new_timeline_anchors": 62,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after71/python-tests.log",
+      "artifacts/after71/rust-tests.log",
+      "artifacts/after71/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after71/new-audio-verification.json",
+    "comparison": "artifacts/after71/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 67,
+      "record": "artifacts/after71/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 20,
+      "record": "artifacts/after71/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 87,
+  "manual_native_review": {
+    "status": "passed",
+    "raw_contacts_viewed": [
+      "sprites-alpha-review.jpg",
+      "train-people-review.jpg"
+    ],
+    "native_contacts_viewed": [
+      "native-review/native-navigation-0.jpg",
+      "native-review/native-navigation-1.jpg",
+      "native-review/native-navigation-2.jpg",
+      "native-review/native-navigation-3.jpg",
+      "native-review/native-navigation-4.jpg",
+      "native-review/native-saves-0.jpg",
+      "native-review/native-saves-1.jpg"
+    ],
+    "focused_full_frames_viewed": [
+      "native-saves/saved-scenes/after71-art-BG061-art.png",
+      "native-saves/saved-scenes/after71-art-CGUS13HR-art.png",
+      "native-saves/saved-scenes/after71-art-CGUS21-art.png"
+    ],
+    "observed": "All five full raw PNGs and source/expression/alpha/people detail contacts viewed. All87 native navigation/art/save/resume cases inspected in seven contacts. Full train alone and with child sprite confirm all six original travelers, connected head/neck/body/visible hands and seat occlusion, unchanged family costumes/expressions and coherent daylight; child source height/hat/straps, asking/upward eyes and all mouths/transparent edges correct. Four actual KEIKA snapshots resume proper nodes with appropriate portrait removal, previous save resumes, bad ending remains finished. Commented arrival portraits absent and last message black. New BGM23 actual canonical asset plays in native diagnostics.",
+    "native_music_check": {
+      "resource": "BGM23",
+      "fixture": "artifacts/after71/legacy-saves/after71-art-BG061.json",
+      "native_capture": "saved-scenes/after71-art-BG061.png",
+      "diagnostic": "audio bgm id=BGM23 asset=assets/audio/BGM23.ogg original=bgm/BGM23.nwa state=playing position_ms=1245 volume=0.280",
+      "passed": true
+    },
+    "user_art_acceptance": "pending",
+    "resources": [
+      {
+        "resource": "BG061",
+        "sha256": "f62822d646572d1953cff8f83d6657f8fa80906dee9b835f327ef70fe77f412e",
+        "actual_people": [
+          "Anonymous adult father at left, glasses and beige shirt",
+          "Anonymous little girl at lower-left, brown ponytails and red shirt",
+          "Anonymous brown-haired back-facing passenger behind center-left seat",
+          "Anonymous blonde back-facing mother in foreground center, lavender top/yellow skirt",
+          "Anonymous small brown-haired girl with pink hair ribbons and blue plaid shirt at center-right",
+          "Anonymous blue-black-haired father in dark two-tone T-shirt at right"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after71-art-BG061-art.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS13",
+        "sha256": "a5c92f6b470787a89e49afc627951cf170f3cb413c4a9702c1a4fe1269eba345",
+        "actual_people": [
+          "Ushio Okazaki (five-year-old child)"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption. Original OPEN brown eyes, slightly raised inner worried/appealing brows, tiny narrow OPEN uncertain speaking mouth with subtle pink/dark interior, faint cheek warmth, no tears. No hat or backpack added. Same selected child/body/clothing/hair/ribbons/pose/crop/neutral light and clean alpha. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after71-art-CGUS13-art.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS13HR",
+        "sha256": "f9db3dbbde6c7d9065439d115f3bae05810817e598cd2760295efc6dcb31117b",
+        "actual_people": [
+          "Ushio Okazaki (five-year-old child)"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption. Original OPEN brown eyes, slightly raised inner worried/appealing brows, tiny narrow OPEN uncertain speaking mouth with subtle pink/dark interior, no tears. Preserve exact selected white-blue sailor hat, brim/bands/stripes and two muted pink backpack shoulder straps, backpack body stays hidden. Same selected child/body/clothing/hair/ribbons/pose/crop/neutral light and clean alpha. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after71-art-CGUS13HR-art.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS18HR",
+        "sha256": "cb7463d4aabde529c3ed2b2d52cc6c555ed1d40a4dcb6fce4900c016fc1159dd",
+        "actual_people": [
+          "Ushio Okazaki (five-year-old child)"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption. Original OPEN brown eyes and gently attentive near-neutral brows, small round OPEN o-shaped speaking/cheer mouth, no smile teeth, anger or tears. Preserve exact selected white-blue sailor hat, brim/bands/stripes and two muted pink backpack shoulder straps, backpack body stays hidden. Same selected child/body/clothing/hair/ribbons/pose/crop/neutral light and clean alpha. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after71-art-CGUS18HR-art.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS21",
+        "sha256": "9ab89ba0811056954de2deba59c82f8f45fafb5fe045f5d28568e69b781ebdd4",
+        "actual_people": [
+          "Ushio Okazaki (five-year-old child)"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption. Original OPEN brown eyes looking slightly upward, gently lifted/curved brows and tiny OPEN dot-like asking mouth; faint cheek warmth, no tears/sweat or dramatic surprise. No hat or backpack added. Same selected child/body/clothing/hair/ribbons/pose/crop/neutral light and clean alpha. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after71-art-CGUS21-art.png",
+        "result": "passed"
+      }
+    ]
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19109530"
+    ],
+    "first_message": "after-story.19109540",
+    "first_background": "BG101A",
+    "terminal_messages": [
+      "after-story.19113180"
+    ],
+    "last_message_background": "KURO",
+    "finished_background": "KURO",
+    "extra_end_fade_added": false,
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19113190",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "predicate_only_fixtures": 0,
+    "genuine_entry_paths": 68,
+    "branch_message_counts": [
+      365
+    ],
+    "all_new_node_snapshots_restored": 365,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [],
+    "retained_character_tone": 0,
+    "prior_routes_and_menus_unchanged": true,
+    "concrete_date_invented": false,
+    "new_backgrounds": [
+      "BG061"
+    ],
+    "new_portraits": [
+      "CGUS13",
+      "CGUS13HR",
+      "CGUS18HR",
+      "CGUS21"
+    ],
+    "original_music": [
+      "BGM15",
+      "BGM17A",
+      "BGM23",
+      "BGM08D",
+      "BGM08A",
+      "BGM25B",
+      "BGM08D"
+    ],
+    "original_music_fades_ms": [
+      3000,
+      2500,
+      3000,
+      2000,
+      3000,
+      4000,
+      3000
+    ],
+    "new_music": {
+      "resource": "BGM23",
+      "output": "assets/audio/BGM23.ogg",
+      "sha256": "3e909efa250d9c11090b65633ebe35f17baf4603f2c50cd144b2b020732c3afd",
+      "original_source_sha256": "77d5b57c917a20fd9df835ced2595f24e69d719bc26f99c40bfa35acc85ec02e",
+      "full_ogg_decoded": true,
+      "frames": 6781979,
+      "sample_rate": 44100,
+      "channels": 2,
+      "peak": 0.891476035118103,
+      "loop": {
+        "theme": "BGM23",
+        "resource": "BGM23",
+        "asset": "assets/audio/BGM23.ogg",
+        "asset_sha256": "3e909efa250d9c11090b65633ebe35f17baf4603f2c50cd144b2b020732c3afd",
+        "source": {
+          "path": "reference/original/config/Gameexe.ini",
+          "line": 1309,
+          "text": "#BGM.036 = \"BGM23\"  , \"BGM23\"  , 00000000 , 99999999 , 02115752"
+        },
+        "sample_rate": 44100,
+        "channels": 2,
+        "frame_count": 6781979,
+        "start_frame": 0,
+        "end_frame": 6781979,
+        "loop_frame": 2115752
+      },
+      "reused_existing_working_file": true,
+      "reencoded": false,
+      "duplicate_files_created": 0,
+      "clean_loop_catalog": "artifacts/after71/loops-for-commit.json"
+    },
+    "native_new_music": {
+      "resource": "BGM23",
+      "fixture": "artifacts/after71/legacy-saves/after71-art-BG061.json",
+      "native_capture": "saved-scenes/after71-art-BG061.png",
+      "diagnostic": "audio bgm id=BGM23 asset=assets/audio/BGM23.ogg original=bgm/BGM23.nwa state=playing position_ms=1245 volume=0.280",
+      "passed": true
+    },
+    "muted_voices_excluded": [
+      "680202240"
+    ],
+    "inherited_name_flag": {
+      "variable": "G[1600]",
+      "value": 1,
+      "new_assignment": false,
+      "inspection_normal_progress_granted": false
+    },
+    "original_time_passages": [
+      "KEIKA00",
+      "KEIKA01"
+    ],
+    "keika_source_lines": [
+      1212,
+      1241,
+      1567,
+      1607
+    ],
+    "keika_scene_durations_ms": [
+      1000,
+      1000,
+      1500,
+      1500
+    ],
+    "runtime_keika_black_with_window_ms": [
+      1300,
+      1300,
+      1800,
+      1800
+    ],
+    "actual_timed_snapshots_restored": 4,
+    "native_timed_resume": [
+      "after-story.19109640",
+      "after-story.19109720",
+      "after-story.19111270",
+      "after-story.19111480"
+    ],
+    "child_original_alpha_bounds_scale": 0.75,
+    "child_screen_height_preserved": true,
+    "train_anonymous_travelers_preserved": 6,
+    "arrival_commented_portraits_omitted": true,
+    "new_robot_raising_arm_toilet_bath_food_lodging_cg_or_sfx": false
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after71/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "4ceffb22af12aec6220bd8b8a889a282a22da3f06e76e90b618af00acd0a6120",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus this chapter only, preserving private UI/art/music changes.",
+      "base_commit": "22996d71f5796316fbbe7b88ff7fe885c48ba478",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after71/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after71.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after71-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 5,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

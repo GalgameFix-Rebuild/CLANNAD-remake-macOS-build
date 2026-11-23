@@ -37201,6 +37201,22 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGUS23",
           "label": "CGUS23 · 父女独处新增"
+        },
+        {
+          "id": "CGUS13",
+          "label": "CGUS13 · 父女旅程新增"
+        },
+        {
+          "id": "CGUS13HR",
+          "label": "CGUS13HR · 父女旅程新增"
+        },
+        {
+          "id": "CGUS18HR",
+          "label": "CGUS18HR · 父女旅程新增"
+        },
+        {
+          "id": "CGUS21",
+          "label": "CGUS21 · 父女旅程新增"
         }
       ],
       "versions": [
@@ -37351,6 +37367,58 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "45b99f6f0708672639c406b2175b9692b284814c78c3f6de97ae28cf6653b80e",
               "source": "reference/original/images/cgus23/cgus23.png"
+            },
+            "CGUS13": {
+              "src": "../reference/original/images/cgus13/cgus13.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "d65827f220e8f84a37794bdac964be96340befd6cebbe2d0060d306ce2975be2",
+              "source": "reference/original/images/cgus13/cgus13.png"
+            },
+            "CGUS13HR": {
+              "src": "../reference/original/images/cgus13hr/cgus13hr.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "53fa62390d6fe7277a0ce5275292d4525c3c0f46f9f3a83dc36fd5ea5cdf73c6",
+              "source": "reference/original/images/cgus13hr/cgus13hr.png"
+            },
+            "CGUS18HR": {
+              "src": "../reference/original/images/cgus18hr/cgus18hr.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "6863ecccd3aeae6f792c1523a773ec369f187ea753a57713c20af03ac4506118",
+              "source": "reference/original/images/cgus18hr/cgus18hr.png"
+            },
+            "CGUS21": {
+              "src": "../reference/original/images/cgus21/cgus21.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "8228184fac86fb3ea566fce55c5e6cd61dd2e229240e8650b321dc917a32ee57",
+              "source": "reference/original/images/cgus21/cgus21.png"
             }
           }
         },
@@ -37501,6 +37569,58 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "be61cc0cc27691166f828aa7d542bb7db52927a47187f455b45d3cf0d4e33e7e",
               "source": "assets/art/after70/CGUS23.png"
+            },
+            "CGUS13": {
+              "src": "../assets/art/after71/CGUS13.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                182,
+                293,
+                910,
+                1448
+              ],
+              "sha256": "a5c92f6b470787a89e49afc627951cf170f3cb413c4a9702c1a4fe1269eba345",
+              "source": "assets/art/after71/CGUS13.png"
+            },
+            "CGUS13HR": {
+              "src": "../assets/art/after71/CGUS13HR.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                150,
+                285,
+                907,
+                1448
+              ],
+              "sha256": "f9db3dbbde6c7d9065439d115f3bae05810817e598cd2760295efc6dcb31117b",
+              "source": "assets/art/after71/CGUS13HR.png"
+            },
+            "CGUS18HR": {
+              "src": "../assets/art/after71/CGUS18HR.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                150,
+                283,
+                908,
+                1448
+              ],
+              "sha256": "cb7463d4aabde529c3ed2b2d52cc6c555ed1d40a4dcb6fce4900c016fc1159dd",
+              "source": "assets/art/after71/CGUS18HR.png"
+            },
+            "CGUS21": {
+              "src": "../assets/art/after71/CGUS21.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                184,
+                293,
+                908,
+                1448
+              ],
+              "sha256": "9ab89ba0811056954de2deba59c82f8f45fafb5fe045f5d28568e69b781ebdd4",
+              "source": "assets/art/after71/CGUS21.png"
             }
           }
         }
@@ -45643,6 +45763,32 @@ window.ART_REVIEW_DATA = {
         "CGUS19",
         "CGUS19HR",
         "CGUS23"
+      ]
+    },
+    {
+      "id": "chapter-after-71",
+      "date": "after-71",
+      "name": "After Story · 父女的旅程",
+      "resources": [
+        "BG033",
+        "BG061",
+        "BG085",
+        "BG101A",
+        "BG102",
+        "BG136",
+        "BG184",
+        "CGUS10",
+        "CGUS10HR",
+        "CGUS12",
+        "CGUS12HR",
+        "CGUS13",
+        "CGUS13HR",
+        "CGUS15HR",
+        "CGUS18",
+        "CGUS18HR",
+        "CGUS19",
+        "CGUS19HR",
+        "CGUS21"
       ]
     }
   ],
@@ -118606,7 +118752,247 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG061": {
+      "id": "BG061",
+      "resource": "BG061",
+      "label": "BG061 · 父女旅程新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG061": {
+              "src": "../reference/original/images/BG061/BG061.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "21c8044378269390338d606a21b0d1beab99163e7a0c0302398cb07e9335a1a9",
+              "source": "reference/original/images/BG061/BG061.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG061": {
+              "src": "../assets/art/after71/BG061.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "f62822d646572d1953cff8f83d6657f8fa80906dee9b835f327ef70fe77f412e",
+              "source": "assets/art/after71/BG061.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS13": {
+      "id": "CGUS13",
+      "resource": "CGUS13",
+      "label": "CGUS13 · 父女旅程新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS13": {
+              "src": "../reference/original/images/cgus13/cgus13.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "d65827f220e8f84a37794bdac964be96340befd6cebbe2d0060d306ce2975be2",
+              "source": "reference/original/images/cgus13/cgus13.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS13": {
+              "src": "../assets/art/after71/CGUS13.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                182,
+                293,
+                910,
+                1448
+              ],
+              "sha256": "a5c92f6b470787a89e49afc627951cf170f3cb413c4a9702c1a4fe1269eba345",
+              "source": "assets/art/after71/CGUS13.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS13HR": {
+      "id": "CGUS13HR",
+      "resource": "CGUS13HR",
+      "label": "CGUS13HR · 父女旅程新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS13HR": {
+              "src": "../reference/original/images/cgus13hr/cgus13hr.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "53fa62390d6fe7277a0ce5275292d4525c3c0f46f9f3a83dc36fd5ea5cdf73c6",
+              "source": "reference/original/images/cgus13hr/cgus13hr.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS13HR": {
+              "src": "../assets/art/after71/CGUS13HR.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                150,
+                285,
+                907,
+                1448
+              ],
+              "sha256": "f9db3dbbde6c7d9065439d115f3bae05810817e598cd2760295efc6dcb31117b",
+              "source": "assets/art/after71/CGUS13HR.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS18HR": {
+      "id": "CGUS18HR",
+      "resource": "CGUS18HR",
+      "label": "CGUS18HR · 父女旅程新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS18HR": {
+              "src": "../reference/original/images/cgus18hr/cgus18hr.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "6863ecccd3aeae6f792c1523a773ec369f187ea753a57713c20af03ac4506118",
+              "source": "reference/original/images/cgus18hr/cgus18hr.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS18HR": {
+              "src": "../assets/art/after71/CGUS18HR.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                150,
+                283,
+                908,
+                1448
+              ],
+              "sha256": "cb7463d4aabde529c3ed2b2d52cc6c555ed1d40a4dcb6fce4900c016fc1159dd",
+              "source": "assets/art/after71/CGUS18HR.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS21": {
+      "id": "CGUS21",
+      "resource": "CGUS21",
+      "label": "CGUS21 · 父女旅程新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS21": {
+              "src": "../reference/original/images/cgus21/cgus21.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "8228184fac86fb3ea566fce55c5e6cd61dd2e229240e8650b321dc917a32ee57",
+              "source": "reference/original/images/cgus21/cgus21.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS21": {
+              "src": "../assets/art/after71/CGUS21.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                184,
+                293,
+                908,
+                1448
+              ],
+              "sha256": "9ab89ba0811056954de2deba59c82f8f45fafb5fe045f5d28568e69b781ebdd4",
+              "source": "assets/art/after71/CGUS21.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-70"
+  "defaultChapter": "chapter-after-71"
 };

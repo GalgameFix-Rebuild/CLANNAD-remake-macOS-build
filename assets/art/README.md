@@ -275,3 +275,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 夏日的邀约：新增11张原始PNG（三张夏日／日夜背景、早苗白色针织衫八张表情与交握双手差分），餐厅背景直接复用。逐张检查表情、透明轮廓、交握手指及游戏实际显示；对照页直接引用源文件。见 [provenance.json](after69/provenance.json)、[after69-reuse.json](after69-reuse.json) 与 [after69-verification.json](after69-verification.json)。
 
 - After Story 与汐独处的一天：新增四张空店／晨光／熄灯背景和汐11张水手服表情、帽子背包差分，五项已有背景直接复用。汐以原透明边界确定儿童屏幕高度，图像保持原始生成PNG；对照页“汐”分组直接引用源文件。见 [provenance.json](after70/provenance.json)、[after70-reuse.json](after70-reuse.json) 与 [after70-verification.json](after70-verification.json)。
+
+- After Story 父女的旅程：新增列车背景 `BG061` 与汐四张表情差分，14项美术直接复用。列车原六位乘客分别检查人物结构、服装、手部及座椅遮挡；新立绘保持儿童高度。见 [provenance.json](after71/provenance.json)、[after71-reuse.json](after71-reuse.json) 与 [after71-verification.json](after71-verification.json)。
