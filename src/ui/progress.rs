@@ -968,4 +968,11 @@ mod tests {
         for id in ["after-story.19070000","after-story.19070050","after-story.19070340","after-story.19070370","after-story.19070480","after-story.19070500"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());}
         ui.settings.text_mode=crate::fonts::TextMode::Chinese;ui.perform(Action::Jump("after-story.19070050".into()));ui.director.tick(500);assert_eq!(ui.engine.node().speaker,"父亲");assert_eq!(ui.engine.node().speaker_japanese(),"親父");assert!(ui.director.state.portraits.is_empty());assert!(ui.frame().text.iter().any(|t|t.id=="speaker"&&t.value=="父亲"));ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("成为家人")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
+
+    #[test]
+    fn after46_newlywed_home_celebration_and_night_save_history_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after46-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["after-story.19070510","after-story.19070810","after-story.19071030","after-story.19071320","after-story.19071480","after-story.19071610","after-story.19071990","after-story.19072460","after-story.19072830"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());}
+        ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("新婚的一天")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
 }

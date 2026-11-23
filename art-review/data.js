@@ -43061,6 +43061,51 @@ window.ART_REVIEW_DATA = {
         "CGNG10B",
         "CGNG13B"
       ]
+    },
+    {
+      "id": "chapter-after-46",
+      "date": "after-46",
+      "name": "After Story · 新婚的一天",
+      "resources": [
+        "BG002N1",
+        "BG007Y",
+        "BG044A",
+        "BG044AN1",
+        "BG044AN1H",
+        "BG090",
+        "CGAK11E",
+        "CGAK14",
+        "CGAK15E",
+        "CGAK16E",
+        "CGAK17",
+        "CGAK18",
+        "CGAK18E",
+        "CGAK19",
+        "CGAK20",
+        "CGAK22",
+        "CGAK25",
+        "CGNG10B",
+        "CGNG10BZ",
+        "CGNG10E",
+        "CGNG10EZ",
+        "CGNG13B",
+        "CGNG13E",
+        "CGNG16E",
+        "CGNG17B",
+        "CGNG17E",
+        "CGNG18E",
+        "CGNG23B",
+        "CGNG23BZ",
+        "CGNG25B",
+        "CGNG31E",
+        "CGNG32E",
+        "CGSN10",
+        "CGSN10E",
+        "CGSN11E",
+        "CGSN11H",
+        "CGSN12E",
+        "CGSN12H"
+      ]
     }
   ],
   "chapterAssets": {
@@ -111175,7 +111220,55 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG044AN1H": {
+      "id": "BG044AN1H",
+      "resource": "BG044AN1H",
+      "label": "公寓卧室 · 夜间开灯／清空地面",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG044AN1H": {
+              "src": "../reference/original/images/BG044AN1H/BG044AN1H.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "9a0f0fa0d214fd3ac81d07ef388f1052690abe4f6be83cb52b3d403707b77539",
+              "source": "reference/original/images/BG044AN1H/BG044AN1H.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG044AN1H": {
+              "src": "../assets/art/after46/BG044AN1H.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "dd71ed33bfba9de04371e77833c4c39ed27c1fd6627eea4a85c044ca2a14ec22",
+              "source": "assets/art/after46/BG044AN1H.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-45"
+  "defaultChapter": "chapter-after-46"
 };

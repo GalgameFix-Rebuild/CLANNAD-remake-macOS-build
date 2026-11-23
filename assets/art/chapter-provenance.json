@@ -48535,5 +48535,52 @@
       1280,
       960
     ]
+  },
+  {
+    "resource": "BG044AN1H",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after46/BG044AN1H.png",
+    "reference": "reference/original/images/BG044AN1H/BG044AN1H.png",
+    "people": [],
+    "prompt": "Use case: lighting-weather. One opaque 16:9 apartment bedroom background BG044AN1H, night with ROOM LIGHTS ON. IMAGE1 is the adopted exact cleared-floor SAME ROOM edit target BG044AH; lock its camera and all geometry and props. IMAGE2 is the adopted exact same-room NIGHT light reference: fully closed pale-lavender curtains, evenly readable warm household ceiling illumination, no sunlight beam or outside blue cast. IMAGE3 is the original exact nighttime cleared-floor reference. Change only IMAGE1 daylight into IMAGE2 lights-on nighttime and close the curtains completely. Preserve original exact night arrangement from IMAGE3: cleared tatami floor, NO LOW TABLE or table legs and NO cushion on the cleared floor, just the peach/tan geometric quilt edge entering the very bottom. Keep the two stacked dango plushies (golden-orange above pale-green), CRT on small cupboard, tall warm wooden chest, pink-shaded lamp and all dresser ornaments, telephone/books/basket/jars left, rolled pink floral futon beside chest. Preserve same16:9 crop, coherent flat warm artificial light/shadows, understated hand-painted anime background detail. No people, added toys/furniture, kotatsu, heater, visible window gap or rays; no dark room, UI, writing, watermark, border or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-02abe9f5-0792-433b-8fdf-797ebb383271.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after44/BG044AH.png",
+        "role": "adopted same-room cleared-floor edit target, exact camera/props and peach geometric futon edge",
+        "sha256": "d2c35ac54d6f7cab2a1641a36da5b4531c24a76c517aaf51dab1c6812a73a2fa"
+      },
+      {
+        "path": "assets/art/after44/BG044AN1.png",
+        "role": "same room night lights-on and completely closed curtains reference only; do not retain its table",
+        "sha256": "5a3041c316dc075e79508495be90ff2ea0468d2ee8e7c51d343370678fccdc93"
+      },
+      {
+        "path": "reference/original/images/BG044AN1H/BG044AN1H.png",
+        "role": "original exact night cleared-floor arrangement reference",
+        "sha256": "9a0f0fa0d214fd3ac81d07ef388f1052690abe4f6be83cb52b3d403707b77539"
+      }
+    ],
+    "size": [
+      1671,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1671,
+      941
+    ],
+    "sha256": "dd71ed33bfba9de04371e77833c4c39ed27c1fd6627eea4a85c044ca2a14ec22",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
   }
 ]
