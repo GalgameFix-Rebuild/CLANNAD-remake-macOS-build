@@ -259,3 +259,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 变迁的街与圣诞礼物：新增医院工地 `BG239`、取走团子后的房间 `BG244D`、冬装秋生 `CGAK13C/14C/26C` 与闭眼开心的渚 `CGNG22E` 六张原始PNG，其余10项直接复用。审阅页与游戏读取同一原件，生成位置为符号链接。见 [provenance.json](after61/provenance.json)、[after61-reuse.json](after61-reuse.json) 与 [after61-verification.json](after61-verification.json)。
 
 - After Story 新年的团聚与歌声：新增三只团子的昼夜房间 `BG244B/BG244BN1` 与深色发型冬装春原 `CGSH10D/12D/20D/25D` 六张原始PNG，其余14项直接复用；游戏与审阅页读取同一原件，生成位置为符号链接。见 [provenance.json](after62/provenance.json)、[after62-reuse.json](after62-reuse.json) 与 [after62-verification.json](after62-verification.json)。
+
+- After Story 普通的未来：新增冬装秋生 `CGAK12C/19C/20C` 三张原始PNG，分别保留怒视咬牙、惊讶张口与平静闭嘴表情，其余七项直接复用。审阅页与游戏读取同一原件，生成位置为符号链接。见 [provenance.json](after63/provenance.json)、[after63-reuse.json](after63-reuse.json) 与 [after63-verification.json](after63-verification.json)。

@@ -29348,6 +29348,18 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGAK26C",
           "label": "CGAK26C · 冬日圣诞新增"
+        },
+        {
+          "id": "CGAK12C",
+          "label": "CGAK12C · 冬日圣诞新增"
+        },
+        {
+          "id": "CGAK19C",
+          "label": "CGAK19C · 冬日圣诞新增"
+        },
+        {
+          "id": "CGAK20C",
+          "label": "CGAK20C · 冬日圣诞新增"
         }
       ],
       "versions": [
@@ -30876,6 +30888,45 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "0dd6244bb27474b2e04cba36737316e4db01635aae8c7706113580c59e4bcce6",
               "source": "reference/original/images/cgak26c/cgak26c.png"
+            },
+            "CGAK12C": {
+              "src": "../reference/original/images/cgak12c/cgak12c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                208,
+                0,
+                1085,
+                960
+              ],
+              "sha256": "0740b0ac1069e05e8c8ae794485b477a25aab98031359fc1bfd8ef9376959086",
+              "source": "reference/original/images/cgak12c/cgak12c.png"
+            },
+            "CGAK19C": {
+              "src": "../reference/original/images/cgak19c/cgak19c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                208,
+                0,
+                1085,
+                960
+              ],
+              "sha256": "b9d7981b77ba0823e5ea7ad8e12fb2a69ecf12f52d2ce349615863420d7f1f73",
+              "source": "reference/original/images/cgak19c/cgak19c.png"
+            },
+            "CGAK20C": {
+              "src": "../reference/original/images/cgak20c/cgak20c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                208,
+                0,
+                1085,
+                960
+              ],
+              "sha256": "5889717c56adc57b59f76cdd17dcee4110f32e37989ed5dbad42726d89a35283",
+              "source": "reference/original/images/cgak20c/cgak20c.png"
             }
           }
         },
@@ -32404,6 +32455,45 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "e9c8bfbbfdf0be09ae1a34785590c534563b2738a587ba902f96d5085727eb5d",
               "source": "assets/art/after61/CGAK26C.png"
+            },
+            "CGAK12C": {
+              "src": "../assets/art/after63/CGAK12C.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                41,
+                0,
+                1321,
+                1086
+              ],
+              "sha256": "254573de1c409ab62bb60d46656759ba402d9f1e95ba7dbb46fd014188a8b1a1",
+              "source": "assets/art/after63/CGAK12C.png"
+            },
+            "CGAK19C": {
+              "src": "../assets/art/after63/CGAK19C.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                184,
+                0,
+                1342,
+                1086
+              ],
+              "sha256": "ad317bed793540392c9dff89e8406b9fcaf015dc2d5d9e70c2ca55eb28a3f460",
+              "source": "assets/art/after63/CGAK19C.png"
+            },
+            "CGAK20C": {
+              "src": "../assets/art/after63/CGAK20C.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                37,
+                0,
+                1380,
+                1086
+              ],
+              "sha256": "4ef3d46a84406b1d497d64edb00f0456bc6c9f382846a67935b23eafb7dad2ce",
+              "source": "assets/art/after63/CGAK20C.png"
             }
           }
         }
@@ -44570,6 +44660,23 @@ window.ART_REVIEW_DATA = {
         "CGSH25D",
         "CGSN11B",
         "CGSN11BH"
+      ]
+    },
+    {
+      "id": "chapter-after-63",
+      "date": "after-63",
+      "name": "After Story · 普通的未来",
+      "resources": [
+        "BG033",
+        "BG239",
+        "BG244B",
+        "BG244BN1",
+        "CGAK12C",
+        "CGAK13C",
+        "CGAK14C",
+        "CGAK19C",
+        "CGAK20C",
+        "CGAK26C"
       ]
     }
   ],
@@ -115613,7 +115720,151 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "CGAK12C": {
+      "id": "CGAK12C",
+      "resource": "CGAK12C",
+      "label": "CGAK12C · 冬日圣诞新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK12C": {
+              "src": "../reference/original/images/cgak12c/cgak12c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                208,
+                0,
+                1085,
+                960
+              ],
+              "sha256": "0740b0ac1069e05e8c8ae794485b477a25aab98031359fc1bfd8ef9376959086",
+              "source": "reference/original/images/cgak12c/cgak12c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK12C": {
+              "src": "../assets/art/after63/CGAK12C.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                41,
+                0,
+                1321,
+                1086
+              ],
+              "sha256": "254573de1c409ab62bb60d46656759ba402d9f1e95ba7dbb46fd014188a8b1a1",
+              "source": "assets/art/after63/CGAK12C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK19C": {
+      "id": "CGAK19C",
+      "resource": "CGAK19C",
+      "label": "CGAK19C · 冬日圣诞新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK19C": {
+              "src": "../reference/original/images/cgak19c/cgak19c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                208,
+                0,
+                1085,
+                960
+              ],
+              "sha256": "b9d7981b77ba0823e5ea7ad8e12fb2a69ecf12f52d2ce349615863420d7f1f73",
+              "source": "reference/original/images/cgak19c/cgak19c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK19C": {
+              "src": "../assets/art/after63/CGAK19C.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                184,
+                0,
+                1342,
+                1086
+              ],
+              "sha256": "ad317bed793540392c9dff89e8406b9fcaf015dc2d5d9e70c2ca55eb28a3f460",
+              "source": "assets/art/after63/CGAK19C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK20C": {
+      "id": "CGAK20C",
+      "resource": "CGAK20C",
+      "label": "CGAK20C · 冬日圣诞新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK20C": {
+              "src": "../reference/original/images/cgak20c/cgak20c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                208,
+                0,
+                1085,
+                960
+              ],
+              "sha256": "5889717c56adc57b59f76cdd17dcee4110f32e37989ed5dbad42726d89a35283",
+              "source": "reference/original/images/cgak20c/cgak20c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK20C": {
+              "src": "../assets/art/after63/CGAK20C.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                37,
+                0,
+                1380,
+                1086
+              ],
+              "sha256": "4ef3d46a84406b1d497d64edb00f0456bc6c9f382846a67935b23eafb7dad2ce",
+              "source": "assets/art/after63/CGAK20C.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-62"
+  "defaultChapter": "chapter-after-63"
 };

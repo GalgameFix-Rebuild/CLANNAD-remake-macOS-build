@@ -1,0 +1,223 @@
+{
+  "status": "completed",
+  "chapter_key": "after-63",
+  "title": "After Story · 普通的未来",
+  "score_fingerprint": "687704591e4af0b9",
+  "user_art_acceptance": "pending",
+  "review_scope": "Original late-January fever, Sanae phone call, construction voices, full Akio search/tree-preservation conversation and complete night ordinary-future dialogue. Three raw winter Akio sprites,36 new voices and affected prior saves/history/navigation; old evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "eda7e79eb26fa5bfed4b6eeb4c3d82b368e21563",
+    "previous_fingerprint": "d09865da6e10e5e4",
+    "previous_events": 190266,
+    "previous_messages": 95905,
+    "previous_score": "assets/direction/opening-after62-complete-v5.json",
+    "previous_story": "assets/story/opening-after62-complete-v5.json",
+    "chapter_key": "after-63",
+    "title": "After Story · 普通的未来",
+    "source_ranges": {
+      "seen6801.ss": [
+        4483,
+        4750
+      ]
+    },
+    "previous_art_count": 1447,
+    "previous_art_canonical_sha256": "f909d3553816e6b3730a0cecb9fabba5a565945336de4c52660efb8d7d0e65a5",
+    "previous_scene_anchors": 3815,
+    "previous_scene_anchors_canonical_sha256": "b84848c28c81b6f87c1e72df52879944140cda6a805f73550e117b52f8b6a031",
+    "scope_notes": [
+      "Original late-January fever/black thoughts, full Sanae phone call, construction voice-only conversation, Akio search and tree-preservation dialogue, full night conversation about an ordinary family future. Stop before childbirth4751, next19101740.",
+      "Three raw winter Akio12C/19C/20C expressions, seven prior resources directly reused. Preserve source cigarettes/smoke, expression differences and neutral lighting; no invented extra construction props, phone/handholding/medical CGs.",
+      "Source muted680114720 excluded, commented-out childbirth passage omitted, original punch text only without added SFX. Normal tone0 and undated chapter retained; final19101730 remains BG244BN1 without added endfade.",
+      "Eleven genuine profiles and34 original prefixes plus both restaurant choices give68 actual paths; only36 new original voices and affected previous New Year saves/history/navigation checked."
+    ]
+  },
+  "totals": {
+    "messages": 96032,
+    "events": 190455,
+    "original_voices": 41023,
+    "logical_art_resources": 1450,
+    "canonical_art_pngs": 1443,
+    "checkpoints": 5925,
+    "timeline_anchors": 3846,
+    "timeline_kinds": {
+      "scene": 5096,
+      "choice": 306
+    },
+    "timeline_links": 6361
+  },
+  "incremental": {
+    "messages": 127,
+    "events": 189,
+    "original_voices_used": 36,
+    "new_voice_files": 36,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 3,
+    "new_portraits": 3,
+    "new_backgrounds": 0,
+    "new_logical_resources": 3,
+    "reused_art": 7,
+    "new_timeline_anchors": 31,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after63/python-tests.log",
+      "artifacts/after63/rust-tests.log",
+      "artifacts/after63/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after63/new-audio-verification.json",
+    "comparison": "artifacts/after63/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 34,
+      "record": "artifacts/after63/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 13,
+      "record": "artifacts/after63/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 47,
+  "native_temporary_storage": "Chapter-local Rust/native/Chrome TMPDIR; private unprivileged Xvfb user/mount namespace, no host mount changes or unrelated cleanup.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "Only ordinary-future chapter, three new winter Akio portraits and directly affected New Year saves/history/navigation.",
+    "raw_resources": [
+      "CGAK12C",
+      "CGAK19C",
+      "CGAK20C"
+    ],
+    "contact_sheets": [
+      "artifacts/after63/native-review/native-navigation-0.jpg",
+      "artifacts/after63/native-review/native-navigation-1.jpg",
+      "artifacts/after63/native-review/native-navigation-2.jpg",
+      "artifacts/after63/native-review/native-saves-0.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after63/native-saves/saved-scenes/after63-art-CGAK12C-art.png",
+      "artifacts/after63/native-saves/saved-scenes/after63-art-CGAK19C-art.png",
+      "artifacts/after63/native-saves/saved-scenes/after63-art-CGAK20C-art.png",
+      "artifacts/after63/native-saves/saved-scenes/after63-scene-19101730.png"
+    ],
+    "people_reviews": [
+      {
+        "resource": "CGAK12C",
+        "sha256": "254573de1c409ab62bb60d46656759ba402d9f1e95ba7dbb46fd014188a8b1a1",
+        "character": "Akio Furukawa",
+        "result": "Raw full output viewed before adoption. Same winter Akio identity/body/jacket/turtleneck and cigarette/smoke; sharp angry brows/open glaring eyes and wide clenched-teeth mouth preserved, no added hands. Raw PNG bytes unchanged. Individual full native H frame checked on original-source BG033: adult head/neck/shoulder connection, winter coat/turtleneck and soft neutral light fit; no added hands. Existing BG033 binding reused as specified by source, no season reinterpretation."
+      },
+      {
+        "resource": "CGAK19C",
+        "sha256": "ad317bed793540392c9dff89e8406b9fcaf015dc2d5d9e70c2ca55eb28a3f460",
+        "character": "Akio Furukawa",
+        "result": "Raw full output viewed before adoption. Same winter Akio identity/body/clothes, original surprised open eyes and small open speaking mouth, cigarette angled down-left/short smoke, no added hands. Raw PNG bytes unchanged. Individual full native H frame checked on original-source BG033: adult head/neck/shoulder connection, winter coat/turtleneck and soft neutral light fit; no added hands. Existing BG033 binding reused as specified by source, no season reinterpretation."
+      },
+      {
+        "resource": "CGAK20C",
+        "sha256": "4ef3d46a84406b1d497d64edb00f0456bc6c9f382846a67935b23eafb7dad2ce",
+        "character": "Akio Furukawa",
+        "result": "Raw full output viewed before adoption. Same winter Akio identity/body/clothes, original calm flat open eyes and small closed straight mouth, cigarette angled down-left/short smoke, no added hands. Raw PNG bytes unchanged. Individual full native H frame checked on original-source BG033: adult head/neck/shoulder connection, winter coat/turtleneck and soft neutral light fit; no added hands. Existing BG033 binding reused as specified by source, no season reinterpretation."
+      }
+    ],
+    "checks": [
+      "All34 navigation and13 saved/resumed cases viewed on four contact sheets, four focused full native images and all three raw PNGs.",
+      "Original phone/Sanae, construction voices and night Nagisa remain voice-only; source black thoughts/search transition and final lights-on night room preserved.",
+      "Muted680114720 excluded; commented childbirth passage omitted and punch remains text only with no new SFX/CG/props.",
+      "All68 genuine paths and127 snapshots passed; previous live/finished saves continue and bad ending remains finished. Undated history/inspection progress isolation and native cleanup passed. Only36 new voices checked; previous media evidence reused."
+    ],
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19100460"
+    ],
+    "first_message": "after-story.19100470",
+    "first_background": "KURO",
+    "terminal_messages": [
+      "after-story.19101730"
+    ],
+    "last_message_background": "BG244BN1",
+    "finished_background": "BG244BN1",
+    "extra_end_fade_added": false,
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19101740",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "predicate_only_fixtures": 0,
+    "genuine_entry_paths": 68,
+    "branch_message_counts": [
+      127
+    ],
+    "all_new_node_snapshots_restored": 127,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [],
+    "retained_character_tone": 0,
+    "prior_routes_and_menus_unchanged": true,
+    "concrete_date_invented": false,
+    "new_backgrounds": [],
+    "new_portraits": [
+      "CGAK12C",
+      "CGAK19C",
+      "CGAK20C"
+    ],
+    "original_music": "BGM18B",
+    "muted_voices_excluded": [
+      "680114720"
+    ],
+    "phone_and_site_voices_without_portraits": true,
+    "source_punch_text_only": true,
+    "commented_childbirth_passage_excluded": true,
+    "new_construction_props_phone_handholding_or_medical_cg": false
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after63/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "d73d8577d814b74d1befe8d152d5d446ed45df18c1f22b66059c100a00dbe2be",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "eda7e79eb26fa5bfed4b6eeb4c3d82b368e21563",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after63/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after63.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after63-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 3,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

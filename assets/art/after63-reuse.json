@@ -1,0 +1,70 @@
+{
+  "scope": "Ordinary future: three raw PNGs and7 unchanged art resources reused directly. No PNG page copies.",
+  "resources": 10,
+  "new": 3,
+  "reused": 7,
+  "new_physical_pngs": 3,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "BG033",
+      "output": "assets/art/opening-v3/gate.png",
+      "sha256": "62307f1079c0c059ee7405927d459f04425f33382b66c53da303dfa5a9cf1002",
+      "new": false
+    },
+    {
+      "resource": "BG239",
+      "output": "assets/art/after61/BG239.png",
+      "sha256": "f681506991f1bf0318c9ae15e13c292102267ff192868a35e1bac57b9b316504",
+      "new": false
+    },
+    {
+      "resource": "BG244B",
+      "output": "assets/art/after62/BG244B.png",
+      "sha256": "c92129fce8bc823e287f14b414bf52f597d59b3ebe4bdb5c4806ae966ed911c0",
+      "new": false
+    },
+    {
+      "resource": "BG244BN1",
+      "output": "assets/art/after62/BG244BN1.png",
+      "sha256": "e42bbc1e2a935d7f3180210620cf430348998e15ba64b47fefbf7178686fac4b",
+      "new": false
+    },
+    {
+      "resource": "CGAK12C",
+      "output": "assets/art/after63/CGAK12C.png",
+      "sha256": "254573de1c409ab62bb60d46656759ba402d9f1e95ba7dbb46fd014188a8b1a1",
+      "new": true
+    },
+    {
+      "resource": "CGAK13C",
+      "output": "assets/art/after61/CGAK13C.png",
+      "sha256": "66738e7d05887916ad2a1c5074862e807952551ddf095349d5ce3c22daccd6aa",
+      "new": false
+    },
+    {
+      "resource": "CGAK14C",
+      "output": "assets/art/after61/CGAK14C.png",
+      "sha256": "d496728cd47df437affefa4cf2adc2a711489051a3b5e93a24ab5edd334f1662",
+      "new": false
+    },
+    {
+      "resource": "CGAK19C",
+      "output": "assets/art/after63/CGAK19C.png",
+      "sha256": "ad317bed793540392c9dff89e8406b9fcaf015dc2d5d9e70c2ca55eb28a3f460",
+      "new": true
+    },
+    {
+      "resource": "CGAK20C",
+      "output": "assets/art/after63/CGAK20C.png",
+      "sha256": "4ef3d46a84406b1d497d64edb00f0456bc6c9f382846a67935b23eafb7dad2ce",
+      "new": true
+    },
+    {
+      "resource": "CGAK26C",
+      "output": "assets/art/after61/CGAK26C.png",
+      "sha256": "e9c8bfbbfdf0be09ae1a34785590c534563b2738a587ba902f96d5085727eb5d",
+      "new": false
+    }
+  ]
+}

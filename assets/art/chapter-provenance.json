@@ -51264,5 +51264,146 @@
     "layout_reference": "CGSH16D",
     "screen_top": 33.0,
     "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGAK12C",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after63/CGAK12C.png",
+    "reference": "reference/original/images/cgak12c/cgak12c.png",
+    "people": [
+      "Akio Furukawa"
+    ],
+    "prompt": "Use case: identity-preserve. Asset type: one transparent4:3 CLANNAD upper-body Akio Furukawa winter sprite CGAK12C. Image1 selected winter14C is EDIT TARGET for exact identity, burgundy layered hair/antenna, adult male proportions, head tilt/body pose, jacket/turtleneck and rendering. Image2 original CGAK12C is AUTHORITATIVE expression and cigarette orientation. Change ONLY expression/associated cigarette placement to angry sharply lowered brows, narrow glaring open eyes and wide sideways clenched TEETH mouth, cigarette held at left corner with original short smoke as image2. Keep exact dark olive winter jacket with ivory shearling collar/lapels, gray-brown high turtleneck, seams/flap pockets/silver buttons/diagonal zipper, shoulders and lower-torso crop, hidden hands. Soft neutral reusable light, clean refined painted anime style matching image1, no new sun/night tint. Preserve connected anatomy and cigarette/mouth relationship, no new props or gesture. Same4:3 canvas/alpha and scale, do not resize body or add hands. True transparent background, no checkerboard, colored matte fringe, text, external shadow or background. One PNG.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7a1097ad-75ba-4c81-ba62-1b504da59903.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after61/CGAK14C.png",
+        "role": "Edit target and identity/style",
+        "sha256": "d496728cd47df437affefa4cf2adc2a711489051a3b5e93a24ab5edd334f1662"
+      },
+      {
+        "path": "reference/original/images/cgak12c/cgak12c.png",
+        "role": "Original source expression/outfit/composition",
+        "sha256": "0740b0ac1069e05e8c8ae794485b477a25aab98031359fc1bfd8ef9376959086"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      231,
+      0,
+      1221,
+      1086
+    ],
+    "sha256": "254573de1c409ab62bb60d46656759ba402d9f1e95ba7dbb46fd014188a8b1a1",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Raw full output viewed before adoption. Same winter Akio identity/body/jacket/turtleneck and cigarette/smoke; sharp angry brows/open glaring eyes and wide clenched-teeth mouth preserved, no added hands. Raw PNG bytes unchanged.",
+    "source_opaque_bounds": [
+      208,
+      0,
+      1085,
+      960
+    ],
+    "layout_reference": "CGAK14C",
+    "screen_top": 0.0,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGAK19C",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after63/CGAK19C.png",
+    "reference": "reference/original/images/cgak19c/cgak19c.png",
+    "people": [
+      "Akio Furukawa"
+    ],
+    "prompt": "Use case: identity-preserve. Asset type: one transparent4:3 CLANNAD upper-body Akio Furukawa winter sprite CGAK19C. Image1 selected winter14C is EDIT TARGET for exact identity, burgundy layered hair/antenna, adult male proportions, head tilt/body pose, jacket/turtleneck and rendering. Image2 original CGAK19C is AUTHORITATIVE expression and cigarette orientation. Change ONLY expression/associated cigarette placement to surprised slightly raised inner brows/open amber eyes and small curved OPEN speaking mouth with light interior; cigarette angles downward-left from left corner with short smoke as image2. Keep exact dark olive winter jacket with ivory shearling collar/lapels, gray-brown high turtleneck, seams/flap pockets/silver buttons/diagonal zipper, shoulders and lower-torso crop, hidden hands. Soft neutral reusable light, clean refined painted anime style matching image1, no new sun/night tint. Preserve connected anatomy and cigarette/mouth relationship, no new props or gesture. Same4:3 canvas/alpha and scale, do not resize body or add hands. True transparent background, no checkerboard, colored matte fringe, text, external shadow or background. One PNG.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ba690cff-8fdc-4956-b00f-e8fc42e5bb6b.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after61/CGAK14C.png",
+        "role": "Edit target and identity/style",
+        "sha256": "d496728cd47df437affefa4cf2adc2a711489051a3b5e93a24ab5edd334f1662"
+      },
+      {
+        "path": "reference/original/images/cgak19c/cgak19c.png",
+        "role": "Original source expression/outfit/composition",
+        "sha256": "b9d7981b77ba0823e5ea7ad8e12fb2a69ecf12f52d2ce349615863420d7f1f73"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      229,
+      0,
+      1222,
+      1086
+    ],
+    "sha256": "ad317bed793540392c9dff89e8406b9fcaf015dc2d5d9e70c2ca55eb28a3f460",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Raw full output viewed before adoption. Same winter Akio identity/body/clothes, original surprised open eyes and small open speaking mouth, cigarette angled down-left/short smoke, no added hands. Raw PNG bytes unchanged.",
+    "source_opaque_bounds": [
+      208,
+      0,
+      1085,
+      960
+    ],
+    "layout_reference": "CGAK14C",
+    "screen_top": 0.0,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGAK20C",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after63/CGAK20C.png",
+    "reference": "reference/original/images/cgak20c/cgak20c.png",
+    "people": [
+      "Akio Furukawa"
+    ],
+    "prompt": "Use case: identity-preserve. Asset type: one transparent4:3 CLANNAD upper-body Akio Furukawa winter sprite CGAK20C. Image1 selected winter14C is EDIT TARGET for exact identity, burgundy layered hair/antenna, adult male proportions, head tilt/body pose, jacket/turtleneck and rendering. Image2 original CGAK20C is AUTHORITATIVE expression and cigarette orientation. Change ONLY expression/associated cigarette placement to calm/flat slightly stern open amber eyes, relaxed brows and small CLOSED nearly straight mouth; cigarette angles downward-left at left corner and short smoke as image2. Keep exact dark olive winter jacket with ivory shearling collar/lapels, gray-brown high turtleneck, seams/flap pockets/silver buttons/diagonal zipper, shoulders and lower-torso crop, hidden hands. Soft neutral reusable light, clean refined painted anime style matching image1, no new sun/night tint. Preserve connected anatomy and cigarette/mouth relationship, no new props or gesture. Same4:3 canvas/alpha and scale, do not resize body or add hands. True transparent background, no checkerboard, colored matte fringe, text, external shadow or background. One PNG.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ab1865fb-226e-44da-9566-2beb3c6c7868.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after61/CGAK14C.png",
+        "role": "Edit target and identity/style",
+        "sha256": "d496728cd47df437affefa4cf2adc2a711489051a3b5e93a24ab5edd334f1662"
+      },
+      {
+        "path": "reference/original/images/cgak20c/cgak20c.png",
+        "role": "Original source expression/outfit/composition",
+        "sha256": "5889717c56adc57b59f76cdd17dcee4110f32e37989ed5dbad42726d89a35283"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      231,
+      0,
+      1221,
+      1086
+    ],
+    "sha256": "4ef3d46a84406b1d497d64edb00f0456bc6c9f382846a67935b23eafb7dad2ce",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Raw full output viewed before adoption. Same winter Akio identity/body/clothes, original calm flat open eyes and small closed straight mouth, cigarette angled down-left/short smoke, no added hands. Raw PNG bytes unchanged.",
+    "source_opaque_bounds": [
+      208,
+      0,
+      1085,
+      960
+    ],
+    "layout_reference": "CGAK14C",
+    "screen_top": 0.0,
+    "screen_bottom": 720.0
   }
 ]

@@ -1089,4 +1089,11 @@ mod tests {
         for id in ["after-story.19099450","after-story.19099510","after-story.19099660","after-story.19099740","after-story.19100120","after-story.19100170","after-story.19100230","after-story.19100390"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());}
         ui.perform(Action::Jump("after-story.19099660".into()));assert_eq!(ui.engine.node().speaker,"仁科");assert!(ui.director.state.portraits.is_empty());ui.perform(Action::Jump("after-story.19100460".into()));assert_eq!(ui.director.state.resource,"KURO");ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("新年的团聚与歌声")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
+
+    #[test]
+    fn after63_ordinary_future_saves_and_history_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after63-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["after-story.19100470","after-story.19100710","after-story.19100990","after-story.19101060","after-story.19101230","after-story.19101240","after-story.19101260","after-story.19101730"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());}
+        ui.perform(Action::Jump("after-story.19100990".into()));assert_eq!(ui.engine.node().speaker,"声音");assert_eq!(ui.engine.node().speaker_japanese(),"声");assert!(ui.director.state.portraits.is_empty());ui.perform(Action::Jump("after-story.19101730".into()));assert_eq!(ui.director.state.resource,"BG244BN1");ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("普通的未来")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
 }
