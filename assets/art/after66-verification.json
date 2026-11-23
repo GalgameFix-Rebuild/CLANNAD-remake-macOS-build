@@ -1,0 +1,247 @@
+{
+  "status": "completed",
+  "chapter_key": "after-66",
+  "title": "After Story · 不愿松开的手",
+  "score_fingerprint": "5a412bfe9c241b0d",
+  "user_art_acceptance": "pending",
+  "review_scope": "Original complete holding-on/family-future conversation and final white transition; two raw bedside expression CGs, two new original voices, one isolated future predicate and affected previous first-cry saves/history/navigation only.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "0ed7fd277d06f0d108c8c065799272ff439d2c74",
+    "previous_fingerprint": "1ced1bf0ea10ef35",
+    "previous_events": 190608,
+    "previous_messages": 96139,
+    "previous_score": "assets/direction/opening-after65-complete-v5.json",
+    "previous_story": "assets/story/opening-after65-complete-v5.json",
+    "chapter_key": "after-66",
+    "title": "After Story · 不愿松开的手",
+    "source_ranges": {
+      "seen6801.ss": [
+        4944,
+        5054
+      ]
+    },
+    "previous_art_count": 1454,
+    "previous_art_canonical_sha256": "bd5020ae91c6eeeb9603cca53c528602f7ec0cb4b3aa95c988b5842b55a61fc3",
+    "previous_scene_anchors": 3880,
+    "previous_scene_anchors_canonical_sha256": "819eca8785f5910cc3eda719c36f2cb1a8ed3e235addcff89c39a066cab319ca",
+    "scope_notes": [
+      "Original IF light<13 preserves first six messages on68 genuine current paths; isolated future13-light fixture compiles/tests false edge only, inspection routes copied from genuine-only compilation. Production profiles/player progress unchanged. Stop before5055 IF light==13/JUMP6803.",
+      "Full original holding-on/family-future conversation through repeated name. Two raw opaque bedside CGs B/D, C/E directly reused. B tiny open smile, D tiny closed smile, closed smiling eyes and both sweat drops; adult Nagisa, Tomoya hand only, full original bedside camera/anatomy/bedding/pajamas unchanged.",
+      "Three WINDOW_CLOSE_OFF switches preserve dialogue. Source final1000ms close,500ms hold and5000ms white transition tested by actual runtime snapshots; no invented date, extra music/effect/props/infant. Active680115520/540 retained, muted680115560 excluded.",
+      "Eleven genuine profiles and34 authored prefixes plus both restaurant choices give68 actual paths; only two new voices/CGs and affected prior first-cry saves/history/navigation checked."
+    ]
+  },
+  "totals": {
+    "messages": 96213,
+    "events": 190708,
+    "original_voices": 41043,
+    "logical_art_resources": 1456,
+    "canonical_art_pngs": 1449,
+    "checkpoints": 5987,
+    "timeline_anchors": 3902,
+    "timeline_kinds": {
+      "scene": 5152,
+      "choice": 306
+    },
+    "timeline_links": 6418
+  },
+  "incremental": {
+    "messages": 74,
+    "events": 100,
+    "original_voices_used": 2,
+    "new_voice_files": 2,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 2,
+    "new_portraits": 0,
+    "new_backgrounds": 0,
+    "new_event_cgs": 2,
+    "new_logical_resources": 2,
+    "reused_art": 2,
+    "new_timeline_anchors": 22,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 4,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after66/python-tests.log",
+      "artifacts/after66/rust-tests.log",
+      "artifacts/after66/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after66/new-audio-verification.json",
+    "comparison": "artifacts/after66/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 24,
+      "record": "artifacts/after66/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 13,
+      "record": "artifacts/after66/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 37,
+  "native_temporary_storage": "Chapter-local Rust/native/Chrome TMPDIR; private unprivileged Xvfb user/mount namespace; no host mount changes or unrelated cleanup.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "Only holding-on conversation, two new full bedside CGs, two new original voices, one isolated future predicate and affected first-cry saves/history/navigation.",
+    "raw_resources": [
+      "FGNG15B",
+      "FGNG15D"
+    ],
+    "raw_detail_review": "artifacts/after66/raw-face-hands-review.jpg",
+    "contact_sheets": [
+      "artifacts/after66/native-review/native-navigation-0.jpg",
+      "artifacts/after66/native-review/native-navigation-1.jpg",
+      "artifacts/after66/native-review/native-saves-0.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after66/native-saves/saved-scenes/after66-art-FGNG15B-art.png",
+      "artifacts/after66/native-saves/saved-scenes/after66-art-FGNG15D-art.png",
+      "artifacts/after66/native-saves/saved-scenes/after66-high-light-review.png",
+      "artifacts/after66/native-saves/saved-scenes/after66-finished-0-art.png"
+    ],
+    "background_review": "Both new full opaque CGs retain pink cream plaid bedding, white sheet and original bedside overhead camera/diffuse light. Reused C/E read existing source files directly; no visible infant/medical props or separate sprite layers invented.",
+    "people_reviews": [
+      {
+        "resource": "FGNG15B",
+        "sha256": "bbb50ae3581e578666c3ae281ec9f924e9956221fef06168d3580667e55e0a76",
+        "character": "Nagisa Furukawa (adult)",
+        "result": "闭眼小张口微笑，原汗滴保留；完整俯视床边画面中头颅／耳朵／颈部与肩部连接、握合手指与手腕、另一只手及睡衣格纹寝具已核对。 完整原始PNG、细节图及实际H画面已查看。"
+      },
+      {
+        "resource": "FGNG15B",
+        "sha256": "bbb50ae3581e578666c3ae281ec9f924e9956221fef06168d3580667e55e0a76",
+        "character": "Tomoya Okazaki (adult hand and forearm only)",
+        "result": "只显示原有成年朋也的手／前臂与袖口；腕掌连接、拇指与渚手指遮挡合理，没有新增婴儿、额外手指或身体。 完整原始PNG、细节图及实际H画面已查看。"
+      },
+      {
+        "resource": "FGNG15D",
+        "sha256": "721473fbb154a298f0ea869e8ea35533917f2c09e9adfedb86721bc942767726",
+        "character": "Nagisa Furukawa (adult)",
+        "result": "闭眼小闭嘴微笑，原汗滴保留；完整俯视床边画面中头颅／耳朵／颈部与肩部连接、握合手指与手腕、另一只手及睡衣格纹寝具已核对。 完整原始PNG、细节图及实际H画面已查看。"
+      },
+      {
+        "resource": "FGNG15D",
+        "sha256": "721473fbb154a298f0ea869e8ea35533917f2c09e9adfedb86721bc942767726",
+        "character": "Tomoya Okazaki (adult hand and forearm only)",
+        "result": "只显示原有成年朋也的手／前臂与袖口；腕掌连接、拇指与渚手指遮挡合理，没有新增婴儿、额外手指或身体。 完整原始PNG、细节图及实际H画面已查看。"
+      }
+    ],
+    "checks": [
+      "All24 navigation and13 saved/resumed cases viewed on three contact sheets; full new B/D H displays, isolated13-light common message2880 and final white chapter-end frame checked.",
+      "All68 genuine paths and74 node snapshots restore; isolated13-light source predicate skips six and retains68 messages, genuine profile remains7 and every inspection route uses genuine seed. Native future fixture uses actual first common message after predicate execution.",
+      "Actual1000ms close/500ms hold/5000ms white gate snapshots restore exactly; three dialogue-preserving CG switches1000/500/2000ms retain correct source behavior. Active680115520/540 retained; muted680115560 omitted.",
+      "Prior live/finished saves continue, prior bad ending stays closed, undated history/progress isolation and both native cleanup records passed."
+    ],
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19102800"
+    ],
+    "first_message": "after-story.19102820",
+    "first_background": "FGNG15C",
+    "terminal_messages": [
+      "after-story.19103550"
+    ],
+    "last_message_background": "FGNG15E",
+    "finished_background": "SIRO",
+    "original_tail_ms": [
+      1000,
+      500,
+      5000
+    ],
+    "actual_tail_snapshots_restored": true,
+    "opaque_cg_window_preserved_durations_ms": [
+      1000,
+      500,
+      2000
+    ],
+    "retained_nonvisual_metadata": "Three WINDOW_CLOSE_OFF records paired with actual scene_window preservation events.",
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19103580",
+    "next_source_branch": "seen6801:5055 IF light==13/JUMP seen6803, preserved for next chapter",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "predicate_only_fixtures": 1,
+    "predicate_fixture": "assets/direction/after66-conditional-fixtures.json",
+    "predicate_light_count": 13,
+    "predicate_messages": 68,
+    "predicate_skipped_first_messages": 6,
+    "inspection_routes_genuine_only": true,
+    "production_profiles_and_progress_unchanged": true,
+    "genuine_entry_paths": 68,
+    "branch_message_counts": [
+      74,
+      68
+    ],
+    "all_new_node_snapshots_restored": 74,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [],
+    "retained_character_tone": 0,
+    "prior_routes_and_menus_unchanged": true,
+    "concrete_date_invented": false,
+    "new_event_cgs": [
+      "FGNG15B",
+      "FGNG15D"
+    ],
+    "reused_event_cgs": [
+      "FGNG15C",
+      "FGNG15E"
+    ],
+    "muted_voices_excluded": [
+      "680115560"
+    ],
+    "no_extra_music_sfx_baby_medical_props_or_pose_animation": true
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after66/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "21ecbc125d9e56c5c5e642ac9aba771f8046d4c2fd8eabd6a4911b46a09e48f8",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "0ed7fd277d06f0d108c8c065799272ff439d2c74",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after66/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after66.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after66-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 2,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

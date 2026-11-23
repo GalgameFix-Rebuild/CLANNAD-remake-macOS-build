@@ -1,0 +1,34 @@
+{
+  "scope": "Holding-on conversation: two raw PNGs and2 unchanged art resources reused directly. No PNG page copies.",
+  "resources": 4,
+  "new": 2,
+  "reused": 2,
+  "new_physical_pngs": 2,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "FGNG15B",
+      "output": "assets/art/after66/FGNG15B.png",
+      "sha256": "bbb50ae3581e578666c3ae281ec9f924e9956221fef06168d3580667e55e0a76",
+      "new": true
+    },
+    {
+      "resource": "FGNG15C",
+      "output": "assets/art/after65/FGNG15C.png",
+      "sha256": "b94c12ffb8a91d80335dfaf04f9d0c9bc9c1e911f450a6fb61dc47f2ec5d756a",
+      "new": false
+    },
+    {
+      "resource": "FGNG15D",
+      "output": "assets/art/after66/FGNG15D.png",
+      "sha256": "721473fbb154a298f0ea869e8ea35533917f2c09e9adfedb86721bc942767726",
+      "new": true
+    },
+    {
+      "resource": "FGNG15E",
+      "output": "assets/art/after65/FGNG15E.png",
+      "sha256": "d447facf9a98bc341a2273d859b233b441c4b9e687825d3c17c74a219e53e4a3",
+      "new": false
+    }
+  ]
+}

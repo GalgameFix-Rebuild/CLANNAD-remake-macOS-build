@@ -627,6 +627,14 @@ window.ART_REVIEW_DATA = {
         {
           "id": "FGNG15E",
           "label": "FGNG15E · 冬日圣诞新增"
+        },
+        {
+          "id": "FGNG15B",
+          "label": "FGNG15B · 床边对话新增"
+        },
+        {
+          "id": "FGNG15D",
+          "label": "FGNG15D · 床边对话新增"
         }
       ],
       "versions": [
@@ -2793,6 +2801,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "49d1d44d8b8f2c4ac53c97d135e62929b9753342a277137e00fc678dc6e06e77",
               "source": "reference/original/images/FGNG15E/FGNG15E.png"
+            },
+            "FGNG15B": {
+              "src": "../reference/original/images/FGNG15B/FGNG15B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "ef241bfc0c6604f144b37e63c602f253174921f876adc09d719be4a0bb67efb5",
+              "source": "reference/original/images/FGNG15B/FGNG15B.png"
+            },
+            "FGNG15D": {
+              "src": "../reference/original/images/FGNG15D/FGNG15D.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "3588dd414ec36d9ee64191a65a347db9fb8476371ebbd56f698fa59c1d86fc7f",
+              "source": "reference/original/images/FGNG15D/FGNG15D.png"
             }
           }
         },
@@ -5629,6 +5663,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "d447facf9a98bc341a2273d859b233b441c4b9e687825d3c17c74a219e53e4a3",
               "source": "assets/art/after65/FGNG15E.png"
+            },
+            "FGNG15B": {
+              "src": "../assets/art/after66/FGNG15B.png",
+              "width": 1670,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1670,
+                941
+              ],
+              "sha256": "bbb50ae3581e578666c3ae281ec9f924e9956221fef06168d3580667e55e0a76",
+              "source": "assets/art/after66/FGNG15B.png"
+            },
+            "FGNG15D": {
+              "src": "../assets/art/after66/FGNG15D.png",
+              "width": 1670,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1670,
+                941
+              ],
+              "sha256": "721473fbb154a298f0ea869e8ea35533917f2c09e9adfedb86721bc942767726",
+              "source": "assets/art/after66/FGNG15D.png"
             }
           }
         },
@@ -44786,6 +44846,17 @@ window.ART_REVIEW_DATA = {
         "BG244BM",
         "FGNG15A",
         "FGNG15C",
+        "FGNG15E"
+      ]
+    },
+    {
+      "id": "chapter-after-66",
+      "date": "after-66",
+      "name": "After Story · 不愿松开的手",
+      "resources": [
+        "FGNG15B",
+        "FGNG15C",
+        "FGNG15D",
         "FGNG15E"
       ]
     }
@@ -116166,7 +116237,103 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "FGNG15B": {
+      "id": "FGNG15B",
+      "resource": "FGNG15B",
+      "label": "FGNG15B · 床边对话新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGNG15B": {
+              "src": "../reference/original/images/FGNG15B/FGNG15B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "ef241bfc0c6604f144b37e63c602f253174921f876adc09d719be4a0bb67efb5",
+              "source": "reference/original/images/FGNG15B/FGNG15B.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGNG15B": {
+              "src": "../assets/art/after66/FGNG15B.png",
+              "width": 1670,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1670,
+                941
+              ],
+              "sha256": "bbb50ae3581e578666c3ae281ec9f924e9956221fef06168d3580667e55e0a76",
+              "source": "assets/art/after66/FGNG15B.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGNG15D": {
+      "id": "FGNG15D",
+      "resource": "FGNG15D",
+      "label": "FGNG15D · 床边对话新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGNG15D": {
+              "src": "../reference/original/images/FGNG15D/FGNG15D.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "3588dd414ec36d9ee64191a65a347db9fb8476371ebbd56f698fa59c1d86fc7f",
+              "source": "reference/original/images/FGNG15D/FGNG15D.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGNG15D": {
+              "src": "../assets/art/after66/FGNG15D.png",
+              "width": 1670,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1670,
+                941
+              ],
+              "sha256": "721473fbb154a298f0ea869e8ea35533917f2c09e9adfedb86721bc942767726",
+              "source": "assets/art/after66/FGNG15D.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-65"
+  "defaultChapter": "chapter-after-66"
 };

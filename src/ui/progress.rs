@@ -1110,4 +1110,11 @@ mod tests {
         for id in ["after-story.19102300","after-story.19102410","after-story.19102490","after-story.19102510","after-story.19102570","after-story.19102770","after-story.19102780","after-story.19102800"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert!(ui.director.state.portraits.is_empty());}
         ui.perform(Action::Jump("after-story.19102800".into()));assert_eq!(ui.director.state.resource,"FGNG15C");ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("汐的初声")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
+
+    #[test]
+    fn after66_holding_on_saves_and_history_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after66-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["after-story.19102820","after-story.19102880","after-story.19102920","after-story.19103040","after-story.19103130","after-story.19103180","after-story.19103260","after-story.19103550"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert!(ui.director.state.portraits.is_empty());}
+        ui.perform(Action::Jump("after-story.19103550".into()));assert_eq!(ui.director.state.resource,"FGNG15E");ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("不愿松开的手")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
 }

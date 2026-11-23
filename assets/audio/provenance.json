@@ -329011,5 +329011,21 @@
     "source_sha256": "b1e1366b4e0de2e0bc3dd0a88a04564782860330842406f8122cd77bca41cb71",
     "output": "assets/audio/BGM02B.ogg",
     "sha256": "421ddf3ecea0654650adf6eda1b17c381bfbde06ed000e3a42dc419e5cb91bb5"
+  },
+  {
+    "role": "original voice 680115520",
+    "source_audio": "koe/z6801.ovk",
+    "decoded_source": "reference/original/audio/voice/z6801_15520.ogg",
+    "output": "assets/audio/voice-680115520.ogg",
+    "sha256": "6f3ad961a02bb2aa422c72cd1078853adc040be3e7b0eefab6554a9262442adf",
+    "source_sha256": "032dc35f69cf70292dec28f384cc3f36ee7b7dbf009ac148e6bb5b136f48343b"
+  },
+  {
+    "role": "original voice 680115540",
+    "source_audio": "koe/z6801.ovk",
+    "decoded_source": "reference/original/audio/voice/z6801_15540.ogg",
+    "output": "assets/audio/voice-680115540.ogg",
+    "sha256": "7a2f2c9f70f4058fb3e75c965b2a0cf7e582c85fd665b710d9a9a8fc62d567ae",
+    "source_sha256": "032dc35f69cf70292dec28f384cc3f36ee7b7dbf009ac148e6bb5b136f48343b"
   }
 ]

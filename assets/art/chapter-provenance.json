@@ -51582,5 +51582,95 @@
       1280,
       960
     ]
+  },
+  {
+    "resource": "FGNG15B",
+    "kind": "cg",
+    "alpha": false,
+    "output": "assets/art/after66/FGNG15B.png",
+    "reference": "reference/original/images/FGNG15B/FGNG15B.png",
+    "people": [
+      "Nagisa Furukawa (adult)",
+      "Tomoya Okazaki (adult hand and forearm only)"
+    ],
+    "prompt": "Use case: precise-object-edit. Asset type: one full opaque16:9 CLANNAD bedside event CG FGNG15B. Image1 is selected newly drawn FGNG15C EDIT TARGET. Image2 original FGNG15B is authoritative expression. Change ONLY Nagisa's face expression: eyes gently CLOSED into small tired smiling arcs as original (not open or neutral sleeping lines), a tiny slightly OPEN gentle smiling mouth with a little light interior, retain both small pale cheek sweat droplets and source faint blush. Preserve adult19-year-old Nagisa identity, exact moderate face/skull/ear geometry and reclining angle, neck/shoulder/body, chestnut hair flow on pillow and all pajamas/floral collar/cuffs/buttons. Keep every bedding fold/pink cream tartan pillow and duvet/white sheet, source close bedside perspective, both clasped hands with successful finger/wrist anatomy and other hand lower-left, Tomoya adult hand/forearm only, identical lighting/palette/rendering. Do not redesign body, hand pose or room, do not make a big laugh or change head angle for the narrated nod; source CG itself is static. Clean refined painted anime, soft diffuse light and matte fabric. No visible infant, other full person, medical equipment, gore/nudity, new objects, extra fingers/hands, text/UI or collage. One opaque16:9 PNG with same composition.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f0a27544-7dbf-450d-9ab6-5acdaf762aef.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after65/FGNG15C.png",
+        "role": "Current selected edit target",
+        "sha256": "b94c12ffb8a91d80335dfaf04f9d0c9bc9c1e911f450a6fb61dc47f2ec5d756a"
+      },
+      {
+        "path": "reference/original/images/FGNG15B/FGNG15B.png",
+        "role": "Original exact difference/lighting reference",
+        "sha256": "ef241bfc0c6604f144b37e63c602f253174921f876adc09d719be4a0bb67efb5"
+      }
+    ],
+    "size": [
+      1670,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1670,
+      941
+    ],
+    "sha256": "bbb50ae3581e578666c3ae281ec9f924e9956221fef06168d3580667e55e0a76",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Raw full image viewed before adoption. Same selected C full bedside composition, connected reclining adult Nagisa body/hand clasp/wrists, other hand, pajamas/plaid bedding/light preserved. Original gently smiling closed eyes, tiny open smile and two cheek sweat drops. PNG bytes unchanged.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "FGNG15D",
+    "kind": "cg",
+    "alpha": false,
+    "output": "assets/art/after66/FGNG15D.png",
+    "reference": "reference/original/images/FGNG15D/FGNG15D.png",
+    "people": [
+      "Nagisa Furukawa (adult)",
+      "Tomoya Okazaki (adult hand and forearm only)"
+    ],
+    "prompt": "Use case: precise-object-edit. Asset type: one full opaque16:9 CLANNAD bedside event CG FGNG15D. Image1 is selected newly drawn FGNG15C EDIT TARGET. Image2 original FGNG15D is authoritative expression. Change ONLY Nagisa's face expression: eyes gently CLOSED into small tired smiling arcs as original (not open or neutral sleeping lines), a tiny CLOSED soft smiling mouth line, retain both small pale cheek sweat droplets and source faint blush. Preserve adult19-year-old Nagisa identity, exact moderate face/skull/ear geometry and reclining angle, neck/shoulder/body, chestnut hair flow on pillow and all pajamas/floral collar/cuffs/buttons. Keep every bedding fold/pink cream tartan pillow and duvet/white sheet, source close bedside perspective, both clasped hands with successful finger/wrist anatomy and other hand lower-left, Tomoya adult hand/forearm only, identical lighting/palette/rendering. Do not redesign body, hand pose or room, do not make a big laugh or change head angle for the narrated nod; source CG itself is static. Clean refined painted anime, soft diffuse light and matte fabric. No visible infant, other full person, medical equipment, gore/nudity, new objects, extra fingers/hands, text/UI or collage. One opaque16:9 PNG with same composition.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-676a2e1a-35ef-4782-a407-a98fb7d5a502.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after65/FGNG15C.png",
+        "role": "Current selected edit target",
+        "sha256": "b94c12ffb8a91d80335dfaf04f9d0c9bc9c1e911f450a6fb61dc47f2ec5d756a"
+      },
+      {
+        "path": "reference/original/images/FGNG15D/FGNG15D.png",
+        "role": "Original exact difference/lighting reference",
+        "sha256": "3588dd414ec36d9ee64191a65a347db9fb8476371ebbd56f698fa59c1d86fc7f"
+      }
+    ],
+    "size": [
+      1670,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1670,
+      941
+    ],
+    "sha256": "721473fbb154a298f0ea869e8ea35533917f2c09e9adfedb86721bc942767726",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Raw full image viewed before adoption. Same selected C full bedside composition, connected reclining adult Nagisa body/hand clasp/wrists, other hand, pajamas/plaid bedding/light preserved. Original gently smiling closed eyes, tiny closed smile and two cheek sweat drops. PNG bytes unchanged.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
   }
 ]

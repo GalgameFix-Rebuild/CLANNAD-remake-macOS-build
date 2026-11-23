@@ -1,0 +1,24 @@
+{
+  "scope": "Isolated future13-light predicate coverage only. Normal production profiles/player progress unchanged; every exported inspection route is replaced with the genuine-only compilation route. Both source edges are retained.",
+  "fixtures": [
+    {
+      "id": "future13-light-holding-on-predicate",
+      "base_profile_file": "assets/direction/after44-review-profiles.json",
+      "base_profile_index": 7,
+      "overrides": {
+        "@光": 13
+      },
+      "synthetic": true,
+      "normal_progress_granted": false,
+      "expected_exclusive_messages": [],
+      "expected_skipped_messages": [
+        "after-story.19102820",
+        "after-story.19102830",
+        "after-story.19102840",
+        "after-story.19102850",
+        "after-story.19102860",
+        "after-story.19102870"
+      ]
+    }
+  ]
+}
