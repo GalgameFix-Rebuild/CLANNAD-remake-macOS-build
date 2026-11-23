@@ -1,0 +1,26 @@
+{
+  "previous_git_commit": "0a2ea7767ffc17dad8074e216305d4f18914eff5",
+  "previous_fingerprint": "5a412bfe9c241b0d",
+  "previous_events": 190708,
+  "previous_messages": 96213,
+  "previous_score": "assets/direction/opening-after66-complete-v5.json",
+  "previous_story": "assets/story/opening-after66-complete-v5.json",
+  "chapter_key": "after-67",
+  "title": "After Story · 不再后悔的相遇",
+  "source_ranges": {
+    "seen6801.ss": [
+      5055,
+      5210
+    ]
+  },
+  "previous_art_count": 1456,
+  "previous_art_canonical_sha256": "f6bec14913077c674e7b1793dfc4be47e733505a9d9a3a42031767b13af5a290",
+  "previous_scene_anchors": 3902,
+  "previous_scene_anchors_canonical_sha256": "dd9a521beec3152ecd3bb136be9cceba3b2de512306ef1747746ecfd9717b23b",
+  "scope_notes": [
+    "Original IF light==13/JUMP seen6803 is preserved as bounded pending source exit; isolated predicate checks it without adding a fake ending or production progress. All inspection routes come from genuine-only compilation. Genuine current7/8/9-light paths retain complete61-message farewell.",
+    "Four full raw CGs: FGNG16 solitary back view framed by pale cherry/blue-white dream light, FGNG17B/A/D frontal expressions. Original school-memory identity/costume/body and arm pose preserved; no other people/props or invented visible hands.",
+    "Original three WINDOW_CLOSE_OFF switches and final1000ms close/2000ms white transition/1500ms hold retained; stop before caption sequence5211. Active18 original voices retained and six muted source voices excluded; no new music/SFX/calendar/choice.",
+    "Eleven real profiles and34 authored prefixes plus both restaurant choices give68 genuine paths; only new CGs/voices and affected prior holding-on saves/history/navigation checked."
+  ]
+}

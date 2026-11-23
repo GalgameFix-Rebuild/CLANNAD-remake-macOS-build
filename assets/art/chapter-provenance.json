@@ -51672,5 +51672,171 @@
       1280,
       960
     ]
+  },
+  {
+    "resource": "FGNG16",
+    "kind": "cg",
+    "alpha": false,
+    "output": "assets/art/after67/FGNG16.png",
+    "reference": "reference/original/images/FGNG16/FGNG16.png",
+    "people": [
+      "Nagisa Furukawa (school-day memory)"
+    ],
+    "prompt": "Use case: style-transfer, original-faithful full opaque16:9 CLANNAD event CG FGNG16. The single input is ORIGINAL FGNG16 for exact camera, pose, composition, costume and dream environment, not its old pixel rendering. Repaint as refined clean painted anime. PERSON: Nagisa seen entirely from behind, solitary centered small figure from two antenna-like chestnut hair tufts to above knees, head turned away no face visible, coherent skull/neck and sloping shoulders, short chestnut bob locks ending at nape. Cream winter school uniform, large pale sailor collar with double burgundy stripes across back, navy pleated skirt, arms held quietly in front not extra arms; original modest upright slightly apprehensive posture. Clean thick-to-thin contour, layered broad/medium hair locks and sparse tapered accents, soft broad highlights without oily white ribbons, matte cloth and natural creases. BACKGROUND: original ethereal washed-out school-hill memory, pale blue sky opening behind her head, soft pink cherry blossom canopies along upper and side edges, faint cool blue-green hedge flecks at lower sides, enormous white luminous atmospheric void fading out her lower legs. Preserve original sparse dreamlike glow, do not invent rendered school gate/buildings/road/extra people/petals over face. Expand white and blossom edges horizontally to16:9 while keeping figure centered and original relative height about70 percent canvas, upper hair margin and lower soft fade. Preserve source soft light pink-white palette and diffuse backlight; increased drawing/anatomy quality without turning it into a normal detailed landscape or a transparent sprite. One full opaque PNG, no collage, UI/text/logo, border, sexualization, added objects or fingers.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-5eadc679-ddeb-4bf6-ad86-9f524a96ffb0.png",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGNG16/FGNG16.png",
+        "role": "Original exact identity/pose/expression/costume/composition and dream-light reference",
+        "sha256": "4dacd4691f69fcc9e818d3aaa4de89e2cc7645f2caf7a0880c866807d3bcebc7"
+      }
+    ],
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "1704eef740ca4f525f388aa773a15543ec0ca0dbd6dd294e9592969aa6af0ac7",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full raw PNG viewed before adoption. Solitary rear-view Nagisa, connected head/neck/shoulders, two antenna tufts, original sailor collar and pleated skirt, quiet arms in front; white lower fade/pink blossoms/pale blue opening retained, no face/extra people/buildings. Raw bytes unchanged.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "FGNG17B",
+    "kind": "cg",
+    "alpha": false,
+    "output": "assets/art/after67/FGNG17B.png",
+    "reference": "reference/original/images/FGNG17B/FGNG17B.png",
+    "people": [
+      "Nagisa Furukawa (school-day memory)"
+    ],
+    "prompt": "Use case: style-transfer, original-faithful full opaque16:9 CLANNAD event CG FGNG17B. The single input is ORIGINAL FGNG17B for exact identity/pose/expression/costume/white field, not its old pixel rendering. PERSON: frontal Nagisa in school-day memory, moderate youthful face/skull and coherent visible ear/neck/shoulders, recognizable chestnut short bob with two long thin antenna hair tufts and small visible red hairclip at right temple, amber-gold eyes OPEN looking gently toward viewer, tiny CLOSED gentle smile and faint cheek blush exactly original B. Torso leans slightly forward, shoulders modestly rounded and both upper arms slope inward, lower forearms/cuffs and dark schoolbag partly cut by bottom edge as original; hands remain below crop, do not invent hand gestures. Cream sailor uniform jacket with white collar and double burgundy stripes, soft dark navy high neck folded inner layer, visible silver buttons and blue/gold school crest at viewer-right chest; navy skirt/dark bag only where originally visible. Full coherent arms/chest/neck, modest normal uniform proportions. Clean confident thick-to-thin contours, layered broad and medium hair locks with overlap shadows and sparse tapered fine strands, broad soft low-contrast highlights, no dense parallel hair hatching or oily white strips. Fine expressive amber irises, soft cel/painterly shading, matte cloth. BACKGROUND: PURE luminous near-white dream field, no scenery, props or other people. Keep original centered nearly canvas-height head-to-lower-forearms composition, two tufts fully included with small top margin, same original camera, expand pure white sideways to16:9 without zooming face or changing body scale. Gentle diffuse high-key light and soft subtle white edge glow, no harsh rim. One full opaque PNG not transparent sprite, no UI/text/logo/collage, extra fingers/arms, medical props, sweat, tears or open mouth.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-92a6a10d-7048-4216-a3db-b96d353bb063.png",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGNG17B/FGNG17B.png",
+        "role": "Original exact identity/pose/expression/costume/composition and dream-light reference",
+        "sha256": "28d01b9840ee08bbb6f2cdcf5b4c4e1d295fac5df31af05cd14cf3e5b3308d31"
+      }
+    ],
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "9855cd9174a677c5c206dbdb2c9a04b70a946457720a534acbd290dddb1f2429",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full raw PNG viewed before adoption. Frontal gently leaning Nagisa, original open amber eyes and tiny closed gentle smile/faint blush, connected head/neck/shoulders and inward arms, school collar/high-neck/crest/buttons and lower crop retained. Pure white dream field, no hands invented or props added. Raw bytes unchanged.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "FGNG17A",
+    "kind": "cg",
+    "alpha": false,
+    "output": "assets/art/after67/FGNG17A.png",
+    "reference": "reference/original/images/FGNG17A/FGNG17A.png",
+    "people": [
+      "Nagisa Furukawa (school-day memory)"
+    ],
+    "prompt": "Use case: precise-object-edit. Asset type: one full opaque16:9 CLANNAD dream event CG FGNG17A. Image1 is newly selected FGNG17B EDIT TARGET. Image2 is ORIGINAL FGNG17A authoritative expression reference only. Change ONLY the face expression to: eyes gently CLOSED into the original joyful narrow arcs, tiny softly smiling mouth with just the original small pale lip/near-closed opening (not a big open grin), original faint blush. No tears or sweat. Preserve exact selected B adult Nagisa school-memory identity, head/ear/neck/shoulder anatomy, slight forward lean, antenna tufts, chestnut bob and red side clip, school-uniform collar/burgundy stripes/navy high neck/buttons/crest/matte fabric, full arm/forearm/cuff and schoolbag bottom cropping, head and body scale, pure luminous white background, original gentle diffuse light, palette and refined painted anime style. Both arms slope naturally inward; hands remain below lower crop, no new gestures. No pose/camera/body/hair/light changes, new props/scenery, extra hands/fingers, enlarged eyes, UI/text/collage or transparency. Preserve same16:9 white side space and original restrained smile/uncertainty. One opaquePNG.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7ec2af13-da85-4aaa-9554-022d00ba0cb7.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after67/FGNG17B.png",
+        "role": "Selected same-group edit target, preserve camera/body/costume/light",
+        "sha256": "9855cd9174a677c5c206dbdb2c9a04b70a946457720a534acbd290dddb1f2429"
+      },
+      {
+        "path": "reference/original/images/FGNG17A/FGNG17A.png",
+        "role": "Original authoritative expression difference",
+        "sha256": "94583dab0bb9d97720a16ef5da375299e71d713301fad207c6ce96611bfee11c"
+      }
+    ],
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "6995393cfabc5e792a5730d07e7293fe6e07738818bff1c796fa7a7b81cbb244",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full raw PNG viewed before adoption. Closed smiling eyes and tiny restrained pale smiling mouth, no big grin. Same selected B face/skull/neck/shoulders, inward arms/cuff and cropped schoolbag, sailor-uniform details, pure white field and diffuse light retained. No extra hands, props or scenery. Raw PNG bytes unchanged.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "FGNG17D",
+    "kind": "cg",
+    "alpha": false,
+    "output": "assets/art/after67/FGNG17D.png",
+    "reference": "reference/original/images/FGNG17D/FGNG17D.png",
+    "people": [
+      "Nagisa Furukawa (school-day memory)"
+    ],
+    "prompt": "Use case: precise-object-edit. Asset type: one full opaque16:9 CLANNAD dream event CG FGNG17D. Image1 is newly selected FGNG17B EDIT TARGET. Image2 is ORIGINAL FGNG17D authoritative expression reference only. Change ONLY the face expression to: eyes OPEN in the same original amber shape and gaze, a tiny slightly OPEN hesitant neutral mouth instead of the base closed smile, original mildly uncertain expression and faint blush; keep the exact original D eyebrow difference subtle. No tears or sweat. Preserve exact selected B adult Nagisa school-memory identity, head/ear/neck/shoulder anatomy, slight forward lean, antenna tufts, chestnut bob and red side clip, school-uniform collar/burgundy stripes/navy high neck/buttons/crest/matte fabric, full arm/forearm/cuff and schoolbag bottom cropping, head and body scale, pure luminous white background, original gentle diffuse light, palette and refined painted anime style. Both arms slope naturally inward; hands remain below lower crop, no new gestures. No pose/camera/body/hair/light changes, new props/scenery, extra hands/fingers, enlarged eyes, UI/text/collage or transparency. Preserve same16:9 white side space and original restrained smile/uncertainty. One opaquePNG.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-bd477fef-cf0f-4edb-9e81-d0171ab7aee4.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after67/FGNG17B.png",
+        "role": "Selected same-group edit target, preserve camera/body/costume/light",
+        "sha256": "9855cd9174a677c5c206dbdb2c9a04b70a946457720a534acbd290dddb1f2429"
+      },
+      {
+        "path": "reference/original/images/FGNG17D/FGNG17D.png",
+        "role": "Original authoritative expression difference",
+        "sha256": "833e190f3edb2df8e8baff6c3930fcce69e5e085f3b9283704d579d5f4f81ea6"
+      }
+    ],
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "796241facb1f3357a2bb45ce8d395936e66b4a8c6412f95dedaa2cc7b59cf81e",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full raw PNG viewed before adoption. Open amber eyes and tiny slightly open hesitant mouth, subtle original uncertain expression. Same selected B face/skull/neck/shoulders, inward arms/cuff and cropped schoolbag, sailor-uniform details, pure white field and diffuse light retained. No extra hands, props or scenery. Raw PNG bytes unchanged.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
   }
 ]

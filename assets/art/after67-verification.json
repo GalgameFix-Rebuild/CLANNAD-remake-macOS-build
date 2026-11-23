@@ -1,0 +1,269 @@
+{
+  "status": "completed",
+  "chapter_key": "after-67",
+  "title": "After Story · 不再后悔的相遇",
+  "score_fingerprint": "99612d1e4faf4a4a",
+  "user_art_acceptance": "pending",
+  "review_scope": "Original school-hill dream and full farewell through original white close; four raw full CGs,18 new original voices, isolated future source jump and affected prior holding-on saves/history/navigation only.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "0a2ea7767ffc17dad8074e216305d4f18914eff5",
+    "previous_fingerprint": "5a412bfe9c241b0d",
+    "previous_events": 190708,
+    "previous_messages": 96213,
+    "previous_score": "assets/direction/opening-after66-complete-v5.json",
+    "previous_story": "assets/story/opening-after66-complete-v5.json",
+    "chapter_key": "after-67",
+    "title": "After Story · 不再后悔的相遇",
+    "source_ranges": {
+      "seen6801.ss": [
+        5055,
+        5210
+      ]
+    },
+    "previous_art_count": 1456,
+    "previous_art_canonical_sha256": "f6bec14913077c674e7b1793dfc4be47e733505a9d9a3a42031767b13af5a290",
+    "previous_scene_anchors": 3902,
+    "previous_scene_anchors_canonical_sha256": "dd9a521beec3152ecd3bb136be9cceba3b2de512306ef1747746ecfd9717b23b",
+    "scope_notes": [
+      "Original IF light==13/JUMP seen6803 is preserved as bounded pending source exit; isolated predicate checks it without adding a fake ending or production progress. All inspection routes come from genuine-only compilation. Genuine current7/8/9-light paths retain complete61-message farewell.",
+      "Four full raw CGs: FGNG16 solitary back view framed by pale cherry/blue-white dream light, FGNG17B/A/D frontal expressions. Original school-memory identity/costume/body and arm pose preserved; no other people/props or invented visible hands.",
+      "Original three WINDOW_CLOSE_OFF switches and final1000ms close/2000ms white transition/1500ms hold retained; stop before caption sequence5211. Active18 original voices retained and six muted source voices excluded; no new music/SFX/calendar/choice.",
+      "Eleven real profiles and34 authored prefixes plus both restaurant choices give68 genuine paths; only new CGs/voices and affected prior holding-on saves/history/navigation checked."
+    ]
+  },
+  "totals": {
+    "messages": 96274,
+    "events": 190822,
+    "original_voices": 41061,
+    "logical_art_resources": 1460,
+    "canonical_art_pngs": 1453,
+    "checkpoints": 6015,
+    "timeline_anchors": 3926,
+    "timeline_kinds": {
+      "scene": 5176,
+      "choice": 306
+    },
+    "timeline_links": 6442
+  },
+  "incremental": {
+    "messages": 61,
+    "events": 114,
+    "original_voices_used": 18,
+    "new_voice_files": 18,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 4,
+    "new_portraits": 0,
+    "new_backgrounds": 0,
+    "new_event_cgs": 4,
+    "new_logical_resources": 4,
+    "reused_art": 0,
+    "new_timeline_anchors": 24,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 4,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after67/python-tests.log",
+      "artifacts/after67/rust-tests.log",
+      "artifacts/after67/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after67/new-audio-verification.json",
+    "comparison": "artifacts/after67/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 28,
+      "record": "artifacts/after67/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 16,
+      "record": "artifacts/after67/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 44,
+  "native_temporary_storage": "Chapter-local Rust/native/Chrome TMPDIR; private unprivileged Xvfb user/mount namespace; no host mount changes or unrelated cleanup.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "Only complete school-hill farewell, four raw opaque CGs,18 new original voices, isolated source jump, conditional old-finished-save fix and affected prior holding-on saves/history/navigation.",
+    "raw_resources": [
+      "FGNG16",
+      "FGNG17B",
+      "FGNG17A",
+      "FGNG17D"
+    ],
+    "raw_detail_review": "artifacts/after67/raw-face-body-review.jpg",
+    "contact_sheets": [
+      "artifacts/after67/native-review/native-navigation-0.jpg",
+      "artifacts/after67/native-review/native-navigation-1.jpg",
+      "artifacts/after67/native-review/native-saves-0.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after67/native-saves/saved-scenes/after67-art-FGNG16-art.png",
+      "artifacts/after67/native-saves/saved-scenes/after67-art-FGNG17B-art.png",
+      "artifacts/after67/native-saves/saved-scenes/after67-art-FGNG17A-art.png",
+      "artifacts/after67/native-saves/saved-scenes/after67-art-FGNG17D-art.png",
+      "artifacts/after67/native-saves/resumed-saves/after67-cg-b-opening.png",
+      "artifacts/after67/native-saves/resumed-saves/after67-old-finished.png",
+      "artifacts/after67/native-saves/saved-scenes/after67-high-light-review.png"
+    ],
+    "background_reviews": {
+      "FGNG16": "Original pale pink blossom canopy, blue opening, cool hedge hints and luminous white lower fade retained; no invented gate/road/buildings/other people.",
+      "FGNG17B/A/D": "Original full opaque near-white dream field intentionally retained, not missing scenery or a transparent sprite. Soft diffuse light and matte uniform unchanged."
+    },
+    "people_reviews": [
+      {
+        "resource": "FGNG16",
+        "sha256": "1704eef740ca4f525f388aa773a15543ec0ca0dbd6dd294e9592969aa6af0ac7",
+        "character": "Nagisa Furukawa (school-day memory)",
+        "result": "原背对视角、头颅与颈肩连接、两根触角发束、校服领背与裙褶保持；双臂安静在身前，没有补画脸、额外手臂或人物。 完整原始PNG、相应细节图与逐张实际H画面已查看。"
+      },
+      {
+        "resource": "FGNG17B",
+        "sha256": "9855cd9174a677c5c206dbdb2c9a04b70a946457720a534acbd290dddb1f2429",
+        "character": "Nagisa Furukawa (school-day memory)",
+        "result": "原睁眼、细小闭嘴微笑与淡腮红保持；正面略前倾的头颈肩连接、向内双臂、袖口和书包底边裁切自然，没有虚构可见手指。 完整原始PNG、相应细节图与逐张实际H画面已查看。"
+      },
+      {
+        "resource": "FGNG17A",
+        "sha256": "6995393cfabc5e792a5730d07e7293fe6e07738818bff1c796fa7a7b81cbb244",
+        "character": "Nagisa Furukawa (school-day memory)",
+        "result": "原闭眼窄笑弧与细小柔和微笑保持；人物头颈肩、发根与发夹、手臂及制服细节沿用同组B，身体和镜头不变。 完整原始PNG、相应细节图与逐张实际H画面已查看。"
+      },
+      {
+        "resource": "FGNG17D",
+        "sha256": "796241facb1f3357a2bb45ce8d395936e66b4a8c6412f95dedaa2cc7b59cf81e",
+        "character": "Nagisa Furukawa (school-day memory)",
+        "result": "原睁眼与细小迟疑张口、轻微不安表情保持；头颈肩、双臂、校服与下边裁切沿用同组B，避免将表情统一为笑脸。 完整原始PNG、相应细节图与逐张实际H画面已查看。"
+      }
+    ],
+    "checks": [
+      "All28 navigation and16 saved/resumed cases viewed on three contact sheets; all four focused full new H displays, B timing resume, prior finished save normal resume and isolated pending13-light endpoint checked.",
+      "All68 genuine paths and61 node snapshots restore; source13-light jump retains pending seen6803 without awarding progress or inventing future ending. Production profiles and inspection routes retain genuine seeds.",
+      "Old completed boundary that remains terminal on a source branch resumes through its explicit continuation map before terminal fallback; old normal save enters3580, old13-light finished save follows source jump, bad ending55830 has no continuation mapping and remains finished. Full original saved snapshot remains unchanged.",
+      "Original FGNG16/B2300ms gates, three1000ms dialogue-preserving differences and1000/2000/1500ms final close/white/hold snapshots restore. B actual timed save resumes3870 and rolls back correctly.",
+      "18 active voices retained, six commented voices excluded, normal tone0/no calendar/new music/SFX/choice; undated history/progress isolation and both native cleanup records passed."
+    ],
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19103550"
+    ],
+    "first_message": "after-story.19103580",
+    "first_background": "SIRO",
+    "normal_terminal_messages": [
+      "after-story.19104180"
+    ],
+    "predicate_pending_terminal": "after-story.19103550",
+    "last_message_background": "FGNG17A",
+    "finished_background": "SIRO",
+    "original_tail_ms": [
+      1000,
+      2000,
+      1500
+    ],
+    "actual_tail_snapshots_restored": true,
+    "original_entry_wait_ms": 2000,
+    "actual_new_cg_opening_gates_ms": [
+      2300,
+      2300
+    ],
+    "dialogue_preserved_cg_switches_ms": [
+      1000,
+      1000,
+      1000
+    ],
+    "retained_nonvisual_metadata": "Three WINDOW_CLOSE_OFF source records paired with actual scene_window preservation events.",
+    "native_actual_timed_restore": "after67-cg-b-opening to after-story.19103870",
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19104210 after source captions/EC",
+    "next_source": "seen6801:5211 caption sequence then original EC/JUMP seen6802",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "predicate_only_fixtures": 1,
+    "predicate_fixture": "assets/direction/after67-conditional-fixtures.json",
+    "predicate_light_count": 13,
+    "predicate_messages": 0,
+    "predicate_bounded_source_jump": "seen6803",
+    "fake_future_ending_added": false,
+    "conditional_completed_save_restore": "Explicit continuation maps precede terminal-list fallback; old normal finished save resumes, old13-light finished save follows source jump and old bad ending stays finished.",
+    "inspection_routes_genuine_only": true,
+    "production_profiles_and_progress_unchanged": true,
+    "genuine_entry_paths": 68,
+    "branch_message_counts": [
+      61,
+      0
+    ],
+    "all_new_node_snapshots_restored": 61,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [],
+    "retained_character_tone": 0,
+    "prior_routes_and_menus_unchanged": true,
+    "concrete_date_invented": false,
+    "new_event_cgs": [
+      "FGNG16",
+      "FGNG17B",
+      "FGNG17A",
+      "FGNG17D"
+    ],
+    "reused_event_cgs": [],
+    "muted_voices_excluded": [
+      "680115620",
+      "680115680",
+      "680115760",
+      "680115820",
+      "680115940",
+      "680115980"
+    ],
+    "no_extra_music_sfx_people_props_or_choices": true
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after67/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "bb45957bf252b90db465dd481f4623a1d70a6752cd5588bc654fb373cf9fd9e0",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "0a2ea7767ffc17dad8074e216305d4f18914eff5",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after67/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after67.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after67-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 4,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

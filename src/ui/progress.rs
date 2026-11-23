@@ -1117,4 +1117,11 @@ mod tests {
         for id in ["after-story.19102820","after-story.19102880","after-story.19102920","after-story.19103040","after-story.19103130","after-story.19103180","after-story.19103260","after-story.19103550"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert!(ui.director.state.portraits.is_empty());}
         ui.perform(Action::Jump("after-story.19103550".into()));assert_eq!(ui.director.state.resource,"FGNG15E");ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("不愿松开的手")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
+
+    #[test]
+    fn after67_hill_farewell_saves_and_history_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after67-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["after-story.19103580","after-story.19103620","after-story.19103860","after-story.19103870","after-story.19103980","after-story.19104030","after-story.19104100","after-story.19104180"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert!(ui.director.state.portraits.is_empty());}
+        ui.perform(Action::Jump("after-story.19104180".into()));assert_eq!(ui.director.state.resource,"FGNG17A");ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("不再后悔的相遇")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
 }

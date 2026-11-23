@@ -635,6 +635,22 @@ window.ART_REVIEW_DATA = {
         {
           "id": "FGNG15D",
           "label": "FGNG15D · 床边对话新增"
+        },
+        {
+          "id": "FGNG16",
+          "label": "FGNG16 · 坂道回忆新增"
+        },
+        {
+          "id": "FGNG17A",
+          "label": "FGNG17A · 坂道回忆新增"
+        },
+        {
+          "id": "FGNG17B",
+          "label": "FGNG17B · 坂道回忆新增"
+        },
+        {
+          "id": "FGNG17D",
+          "label": "FGNG17D · 坂道回忆新增"
         }
       ],
       "versions": [
@@ -2827,6 +2843,58 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "3588dd414ec36d9ee64191a65a347db9fb8476371ebbd56f698fa59c1d86fc7f",
               "source": "reference/original/images/FGNG15D/FGNG15D.png"
+            },
+            "FGNG16": {
+              "src": "../reference/original/images/FGNG16/FGNG16.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "4dacd4691f69fcc9e818d3aaa4de89e2cc7645f2caf7a0880c866807d3bcebc7",
+              "source": "reference/original/images/FGNG16/FGNG16.png"
+            },
+            "FGNG17A": {
+              "src": "../reference/original/images/FGNG17A/FGNG17A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "94583dab0bb9d97720a16ef5da375299e71d713301fad207c6ce96611bfee11c",
+              "source": "reference/original/images/FGNG17A/FGNG17A.png"
+            },
+            "FGNG17B": {
+              "src": "../reference/original/images/FGNG17B/FGNG17B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "28d01b9840ee08bbb6f2cdcf5b4c4e1d295fac5df31af05cd14cf3e5b3308d31",
+              "source": "reference/original/images/FGNG17B/FGNG17B.png"
+            },
+            "FGNG17D": {
+              "src": "../reference/original/images/FGNG17D/FGNG17D.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "833e190f3edb2df8e8baff6c3930fcce69e5e085f3b9283704d579d5f4f81ea6",
+              "source": "reference/original/images/FGNG17D/FGNG17D.png"
             }
           }
         },
@@ -5689,6 +5757,58 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "721473fbb154a298f0ea869e8ea35533917f2c09e9adfedb86721bc942767726",
               "source": "assets/art/after66/FGNG15D.png"
+            },
+            "FGNG16": {
+              "src": "../assets/art/after67/FGNG16.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "1704eef740ca4f525f388aa773a15543ec0ca0dbd6dd294e9592969aa6af0ac7",
+              "source": "assets/art/after67/FGNG16.png"
+            },
+            "FGNG17A": {
+              "src": "../assets/art/after67/FGNG17A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "6995393cfabc5e792a5730d07e7293fe6e07738818bff1c796fa7a7b81cbb244",
+              "source": "assets/art/after67/FGNG17A.png"
+            },
+            "FGNG17B": {
+              "src": "../assets/art/after67/FGNG17B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "9855cd9174a677c5c206dbdb2c9a04b70a946457720a534acbd290dddb1f2429",
+              "source": "assets/art/after67/FGNG17B.png"
+            },
+            "FGNG17D": {
+              "src": "../assets/art/after67/FGNG17D.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "796241facb1f3357a2bb45ce8d395936e66b4a8c6412f95dedaa2cc7b59cf81e",
+              "source": "assets/art/after67/FGNG17D.png"
             }
           }
         },
@@ -44858,6 +44978,17 @@ window.ART_REVIEW_DATA = {
         "FGNG15C",
         "FGNG15D",
         "FGNG15E"
+      ]
+    },
+    {
+      "id": "chapter-after-67",
+      "date": "after-67",
+      "name": "After Story · 不再后悔的相遇",
+      "resources": [
+        "FGNG16",
+        "FGNG17A",
+        "FGNG17B",
+        "FGNG17D"
       ]
     }
   ],
@@ -116333,7 +116464,199 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "FGNG16": {
+      "id": "FGNG16",
+      "resource": "FGNG16",
+      "label": "FGNG16 · 坂道回忆新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGNG16": {
+              "src": "../reference/original/images/FGNG16/FGNG16.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "4dacd4691f69fcc9e818d3aaa4de89e2cc7645f2caf7a0880c866807d3bcebc7",
+              "source": "reference/original/images/FGNG16/FGNG16.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGNG16": {
+              "src": "../assets/art/after67/FGNG16.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "1704eef740ca4f525f388aa773a15543ec0ca0dbd6dd294e9592969aa6af0ac7",
+              "source": "assets/art/after67/FGNG16.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGNG17A": {
+      "id": "FGNG17A",
+      "resource": "FGNG17A",
+      "label": "FGNG17A · 坂道回忆新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGNG17A": {
+              "src": "../reference/original/images/FGNG17A/FGNG17A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "94583dab0bb9d97720a16ef5da375299e71d713301fad207c6ce96611bfee11c",
+              "source": "reference/original/images/FGNG17A/FGNG17A.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGNG17A": {
+              "src": "../assets/art/after67/FGNG17A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "6995393cfabc5e792a5730d07e7293fe6e07738818bff1c796fa7a7b81cbb244",
+              "source": "assets/art/after67/FGNG17A.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGNG17B": {
+      "id": "FGNG17B",
+      "resource": "FGNG17B",
+      "label": "FGNG17B · 坂道回忆新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGNG17B": {
+              "src": "../reference/original/images/FGNG17B/FGNG17B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "28d01b9840ee08bbb6f2cdcf5b4c4e1d295fac5df31af05cd14cf3e5b3308d31",
+              "source": "reference/original/images/FGNG17B/FGNG17B.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGNG17B": {
+              "src": "../assets/art/after67/FGNG17B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "9855cd9174a677c5c206dbdb2c9a04b70a946457720a534acbd290dddb1f2429",
+              "source": "assets/art/after67/FGNG17B.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGNG17D": {
+      "id": "FGNG17D",
+      "resource": "FGNG17D",
+      "label": "FGNG17D · 坂道回忆新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGNG17D": {
+              "src": "../reference/original/images/FGNG17D/FGNG17D.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "833e190f3edb2df8e8baff6c3930fcce69e5e085f3b9283704d579d5f4f81ea6",
+              "source": "reference/original/images/FGNG17D/FGNG17D.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGNG17D": {
+              "src": "../assets/art/after67/FGNG17D.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "796241facb1f3357a2bb45ce8d395936e66b4a8c6412f95dedaa2cc7b59cf81e",
+              "source": "assets/art/after67/FGNG17D.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-66"
+  "defaultChapter": "chapter-after-67"
 };

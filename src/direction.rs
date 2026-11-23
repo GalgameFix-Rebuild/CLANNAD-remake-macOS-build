@@ -2083,14 +2083,9 @@ impl Director {
                 saved.state.message = Some(id.clone());
                 saved.gate = Gate::Ready;
                 *cursor
-            } else if saved.gate == Gate::Finished
-                && saved
-                    .state
-                    .message
-                    .as_ref()
-                    .is_some_and(|id| self.score.terminal_messages.contains(id))
-            {
-                self.score.steps.len()
+            // A prior chapter endpoint can still be terminal on one source
+            // branch. Resume its explicit continuation first so saved flags
+            // select that branch; unrelated endings have no continuation map.
             } else if saved.gate == Gate::Finished
                 && let Some(cursor) = saved
                     .state
@@ -2100,6 +2095,14 @@ impl Director {
                         .find_map(|r| r.finished_cursors.get(id)))
             {
                 *cursor
+            } else if saved.gate == Gate::Finished
+                && saved
+                    .state
+                    .message
+                    .as_ref()
+                    .is_some_and(|id| self.score.terminal_messages.contains(id))
+            {
+                self.score.steps.len()
             } else if saved.gate == Gate::Finished && revision.finished_cursor.is_some() {
                 revision.finished_cursor.unwrap()
             } else {
@@ -3451,3 +3454,6 @@ mod tests_after65;
 
 #[cfg(test)]
 mod tests_after66;
+
+#[cfg(test)]
+mod tests_after67;
