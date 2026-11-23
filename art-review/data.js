@@ -9063,6 +9063,62 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGNG12E",
           "label": "渚 · 居家服担忧"
+        },
+        {
+          "id": "CGNG10F",
+          "label": "渚 · 餐厅工作服"
+        },
+        {
+          "id": "CGNG10FZ",
+          "label": "渚 · 餐厅工作服"
+        },
+        {
+          "id": "CGNG13F",
+          "label": "渚 · 餐厅工作服"
+        },
+        {
+          "id": "CGNG14F",
+          "label": "渚 · 餐厅工作服"
+        },
+        {
+          "id": "CGNG16F",
+          "label": "渚 · 餐厅工作服"
+        },
+        {
+          "id": "CGNG16FZ",
+          "label": "渚 · 餐厅工作服"
+        },
+        {
+          "id": "CGNG17F",
+          "label": "渚 · 餐厅工作服"
+        },
+        {
+          "id": "CGNG20A",
+          "label": "渚 · 便服闭眼"
+        },
+        {
+          "id": "CGNG22F",
+          "label": "渚 · 餐厅工作服"
+        },
+        {
+          "id": "CGNG23F",
+          "label": "渚 · 餐厅工作服"
+        },
+        {
+          "id": "CGNG23FZ",
+          "label": "渚 · 餐厅工作服"
+        },
+        {
+          "id": "CGNG25F",
+          "label": "渚 · 餐厅工作服"
+        },
+        {
+          "id": "CGNG30F",
+          "label": "渚 · 餐厅工作服"
+        },
+        {
+          "id": "CGNG32F",
+          "label": "渚 · 餐厅工作服"
         }
       ],
       "versions": [
@@ -10955,6 +11011,188 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "8e336e7d4f7ab72289aa392cb280a243dae01700e177cb409f6efa0a6c7b58d3",
               "source": "reference/original/images/cgng12e/cgng12e.png"
+            },
+            "CGNG10F": {
+              "src": "../reference/original/images/cgng10f/cgng10f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "c5f0ca87bb48715bd0e1f8759c95dcd15d90de45687e6295c8a01ecfd2234d18",
+              "source": "reference/original/images/cgng10f/cgng10f.png"
+            },
+            "CGNG10FZ": {
+              "src": "../reference/original/images/cgng10fz/cgng10fz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "f80089be3a990aeeb894414bbba093cda9ffbe541ad5d587316d31bef98dfa4e",
+              "source": "reference/original/images/cgng10fz/cgng10fz.png"
+            },
+            "CGNG13F": {
+              "src": "../reference/original/images/cgng13f/cgng13f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "a6abb502405c3c5b33e9726369a2f704434ebed5f143f3376eeab0585da083a9",
+              "source": "reference/original/images/cgng13f/cgng13f.png"
+            },
+            "CGNG14F": {
+              "src": "../reference/original/images/cgng14f/cgng14f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "13b4ab3e8ed439bc91128b3e32b422dff3658e4311fd86acc7e9e7e45bc0612b",
+              "source": "reference/original/images/cgng14f/cgng14f.png"
+            },
+            "CGNG16F": {
+              "src": "../reference/original/images/cgng16f/cgng16f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "dcb8730808d40e96e9e3a352c2fbbae84799d286af4ec178b0cd369ab5ecc2ff",
+              "source": "reference/original/images/cgng16f/cgng16f.png"
+            },
+            "CGNG16FZ": {
+              "src": "../reference/original/images/cgng16fz/cgng16fz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "bda534ec502e45e846e06b55029b3f79a16efcdf9c883564c2639d67bae0280f",
+              "source": "reference/original/images/cgng16fz/cgng16fz.png"
+            },
+            "CGNG17F": {
+              "src": "../reference/original/images/cgng17f/cgng17f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "0803be1a83444ff091ed6d3f06981584a5a32ed3756c2999fa7fe04cd30311aa",
+              "source": "reference/original/images/cgng17f/cgng17f.png"
+            },
+            "CGNG20A": {
+              "src": "../reference/original/images/cgng20a/cgng20a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                924,
+                960
+              ],
+              "sha256": "0d036ae47bef729c44aac38e5a200dde24155f302c4299b68126486e4e70175b",
+              "source": "reference/original/images/cgng20a/cgng20a.png"
+            },
+            "CGNG22F": {
+              "src": "../reference/original/images/cgng22f/cgng22f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "e5750c42bbe1133d26ace72d9d677e083003345821394ef2b36d76287a858ff6",
+              "source": "reference/original/images/cgng22f/cgng22f.png"
+            },
+            "CGNG23F": {
+              "src": "../reference/original/images/cgng23f/cgng23f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "008f1be3286ac642956843e4c89689e115c4c9967defd161fbaf48e5370f6fd9",
+              "source": "reference/original/images/cgng23f/cgng23f.png"
+            },
+            "CGNG23FZ": {
+              "src": "../reference/original/images/cgng23fz/cgng23fz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "63b81b58f1e421b0fca67acdd8587d2cb8c1e11afd558dd24ac789ecfd190869",
+              "source": "reference/original/images/cgng23fz/cgng23fz.png"
+            },
+            "CGNG25F": {
+              "src": "../reference/original/images/cgng25f/cgng25f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "f22ae4db6e38fbf082542fb57e23bdda60d1e5a914fbffab2ba011a6a5a8fa97",
+              "source": "reference/original/images/cgng25f/cgng25f.png"
+            },
+            "CGNG30F": {
+              "src": "../reference/original/images/cgng30f/cgng30f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                356,
+                73,
+                950,
+                960
+              ],
+              "sha256": "7e2da4fbd131cceb05c0d0cc2dec488b7743c98b258faae7791fad79518a59b5",
+              "source": "reference/original/images/cgng30f/cgng30f.png"
+            },
+            "CGNG32F": {
+              "src": "../reference/original/images/cgng32f/cgng32f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                356,
+                73,
+                950,
+                960
+              ],
+              "sha256": "7666096b02abc6a9eceaf89308ac8f29030f9e4fb5f0f50c3e095949f50f8b4a",
+              "source": "reference/original/images/cgng32f/cgng32f.png"
             }
           }
         },
@@ -12847,6 +13085,188 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "ec38cfd02f1b237653578f04bbe69efcb0949436c95acdc9ffbe42cc3f1a8a0b",
               "source": "assets/art/after44/CGNG12E.png"
+            },
+            "CGNG10F": {
+              "src": "../assets/art/after48/CGNG10F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                49,
+                17,
+                1428,
+                1086
+              ],
+              "sha256": "497791cfe27a4ca45676f595b8692ec496f99dfa73370ac4ae6946e56db6c08f",
+              "source": "assets/art/after48/CGNG10F.png"
+            },
+            "CGNG10FZ": {
+              "src": "../assets/art/after48/CGNG10FZ.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                12,
+                1368,
+                1086
+              ],
+              "sha256": "b5679f64a8c0be7febfad633458e5028de5c0fa5c46a13d4c1ded4fd64bed8b6",
+              "source": "assets/art/after48/CGNG10FZ.png"
+            },
+            "CGNG13F": {
+              "src": "../assets/art/after48/CGNG13F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                21,
+                12,
+                1364,
+                1086
+              ],
+              "sha256": "177a30d70ef5eb73fe7cc4942c227c0461d825a9a5278760a9d1e4663a9870e6",
+              "source": "assets/art/after48/CGNG13F.png"
+            },
+            "CGNG14F": {
+              "src": "../assets/art/after48/CGNG14F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                43,
+                11,
+                1402,
+                1086
+              ],
+              "sha256": "084f1debe2036e80790d43c2ed51045e114fc0edd1ba0d8213be9c6cea656b7d",
+              "source": "assets/art/after48/CGNG14F.png"
+            },
+            "CGNG16F": {
+              "src": "../assets/art/after48/CGNG16F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                114,
+                15,
+                1376,
+                1086
+              ],
+              "sha256": "66db778c9d6d4751149ea29b1af242df86d75fb569b5e4e41b7eadd453acc86d",
+              "source": "assets/art/after48/CGNG16F.png"
+            },
+            "CGNG16FZ": {
+              "src": "../assets/art/after48/CGNG16FZ.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                19,
+                9,
+                1426,
+                1086
+              ],
+              "sha256": "4b8bcb2f6e40a39259357123c1c11222051ffbbc529282506b31e5321d1a1416",
+              "source": "assets/art/after48/CGNG16FZ.png"
+            },
+            "CGNG17F": {
+              "src": "../assets/art/after48/CGNG17F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                64,
+                16,
+                1402,
+                1086
+              ],
+              "sha256": "0f1276eb46661da05232393d89e36693605b824855d7056dbd3792df8a3a3b58",
+              "source": "assets/art/after48/CGNG17F.png"
+            },
+            "CGNG20A": {
+              "src": "../assets/art/after48/CGNG20A.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                81,
+                79,
+                1394,
+                1086
+              ],
+              "sha256": "65ab690b3e95db1e90e5b4b795c4c715a31167bca2787b58ef74c904454eb1e1",
+              "source": "assets/art/after48/CGNG20A.png"
+            },
+            "CGNG22F": {
+              "src": "../assets/art/after48/CGNG22F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                13,
+                1428,
+                1086
+              ],
+              "sha256": "637de2ae193fadfdb506a4daed8a30d56e7a811052e905ad60140fe6abc076c9",
+              "source": "assets/art/after48/CGNG22F.png"
+            },
+            "CGNG23F": {
+              "src": "../assets/art/after48/CGNG23F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                0,
+                1406,
+                1086
+              ],
+              "sha256": "e4c4d304acae895e550c8ac8ad8456b6e90fb73e9269ebcebb4caa1ecca0eb82",
+              "source": "assets/art/after48/CGNG23F.png"
+            },
+            "CGNG23FZ": {
+              "src": "../assets/art/after48/CGNG23FZ.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                41,
+                8,
+                1428,
+                1086
+              ],
+              "sha256": "c2f5a0c59f2c3e78acbdb3f98e8b387766ecac2bc5b036a04ab923ae84288685",
+              "source": "assets/art/after48/CGNG23FZ.png"
+            },
+            "CGNG25F": {
+              "src": "../assets/art/after48/CGNG25F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                87,
+                14,
+                1382,
+                1086
+              ],
+              "sha256": "7610805c496135adb6a225c99ce2b72eb5fd6816ad7de466980d2c5a251529ee",
+              "source": "assets/art/after48/CGNG25F.png"
+            },
+            "CGNG30F": {
+              "src": "../assets/art/after48/CGNG30F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                49,
+                25,
+                1315,
+                1086
+              ],
+              "sha256": "9bacda21b52ec0247f6c67b1559e417bf725127f4b0bfe06608ba41545e52ad0",
+              "source": "assets/art/after48/CGNG30F.png"
+            },
+            "CGNG32F": {
+              "src": "../assets/art/after48/CGNG32F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                25,
+                21,
+                1424,
+                1086
+              ],
+              "sha256": "277d69c59096934a364413228ac1a1ed550631ca233ecad1d12ebb709e978a57",
+              "source": "assets/art/after48/CGNG32F.png"
             }
           }
         }
@@ -28566,6 +28986,18 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGAK26B",
           "label": ""
+        },
+        {
+          "id": "CGAK10H",
+          "label": "秋生 · 墨镜"
+        },
+        {
+          "id": "CGAK12H",
+          "label": "秋生 · 墨镜"
+        },
+        {
+          "id": "CGAK15H",
+          "label": "秋生 · 墨镜"
         }
       ],
       "versions": [
@@ -29990,6 +30422,45 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "a370756193d1816373ec5c780a1bdfd0fc686f50ce8459ce2558995d0282c97b",
               "source": "reference/original/images/cgak26b/cgak26b.png"
+            },
+            "CGAK10H": {
+              "src": "../reference/original/images/cgak10h/cgak10h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                196,
+                0,
+                1089,
+                960
+              ],
+              "sha256": "9c3372d31fc535e1bcae95e270aca8f46f43b19cf69f66417803544d0462b506",
+              "source": "reference/original/images/cgak10h/cgak10h.png"
+            },
+            "CGAK12H": {
+              "src": "../reference/original/images/cgak12h/cgak12h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                196,
+                0,
+                1089,
+                960
+              ],
+              "sha256": "8861387bcd4096865a6f3757263cb41a22bdca72e6f0159b3a0b2847aba6a1f8",
+              "source": "reference/original/images/cgak12h/cgak12h.png"
+            },
+            "CGAK15H": {
+              "src": "../reference/original/images/cgak15h/cgak15h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                196,
+                0,
+                1089,
+                960
+              ],
+              "sha256": "68bbcc3ea7a800e486568d668eb5fb06a48959069203a9c52f5f513750ab9950",
+              "source": "reference/original/images/cgak15h/cgak15h.png"
             }
           }
         },
@@ -31414,6 +31885,45 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "b53064b0f49f359a5f27be7d7e0f3bba4a0ccd7ce4532150fa1303c81e436e80",
               "source": "assets/art/after42/CGAK26B.png"
+            },
+            "CGAK10H": {
+              "src": "../assets/art/after48/CGAK10H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                0,
+                1400,
+                1086
+              ],
+              "sha256": "22b9fddc5e3c65a7dc00989da6eb8c62cb126303e2b56a1ff35136714f4161a1",
+              "source": "assets/art/after48/CGAK10H.png"
+            },
+            "CGAK12H": {
+              "src": "../assets/art/after48/CGAK12H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                0,
+                1374,
+                1086
+              ],
+              "sha256": "14d521539ad6c15a5af27169910fc5e6ecaea76ce7ce929c2263ba79efed1a84",
+              "source": "assets/art/after48/CGAK12H.png"
+            },
+            "CGAK15H": {
+              "src": "../assets/art/after48/CGAK15H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                210,
+                0,
+                1428,
+                1086
+              ],
+              "sha256": "e9a4d0b800276d0e10eb0b5336117a7cf4227f5b3e5f0b1ea1fe0480ebc07852",
+              "source": "assets/art/after48/CGAK15H.png"
             }
           }
         }
@@ -43131,6 +43641,88 @@ window.ART_REVIEW_DATA = {
         "CGNG25A",
         "CGNG31A",
         "CGNG32A"
+      ]
+    },
+    {
+      "id": "chapter-after-48",
+      "date": "after-48",
+      "name": "After Story · 餐厅里的探望",
+      "resources": [
+        "BG007",
+        "BG011",
+        "BG032",
+        "BG033",
+        "BG034",
+        "BG038",
+        "BG044",
+        "BG044AN1",
+        "BG044N1",
+        "BG047",
+        "BG047Y",
+        "BG048",
+        "BG090",
+        "CGAK10H",
+        "CGAK11E",
+        "CGAK11H",
+        "CGAK12",
+        "CGAK12E",
+        "CGAK12H",
+        "CGAK13E",
+        "CGAK13H",
+        "CGAK14E",
+        "CGAK14H",
+        "CGAK15",
+        "CGAK15E",
+        "CGAK15H",
+        "CGAK16E",
+        "CGAK18",
+        "CGAK19E",
+        "CGAK19H",
+        "CGAK22E",
+        "CGAK22H",
+        "CGAK23H",
+        "CGNG10A",
+        "CGNG10AZ",
+        "CGNG10F",
+        "CGNG10FZ",
+        "CGNG13A",
+        "CGNG13F",
+        "CGNG14F",
+        "CGNG15",
+        "CGNG16A",
+        "CGNG16F",
+        "CGNG16FZ",
+        "CGNG16Z",
+        "CGNG17",
+        "CGNG17A",
+        "CGNG17F",
+        "CGNG17Z",
+        "CGNG18A",
+        "CGNG20A",
+        "CGNG22D",
+        "CGNG22F",
+        "CGNG23F",
+        "CGNG23FZ",
+        "CGNG25F",
+        "CGNG30F",
+        "CGNG31",
+        "CGNG31A",
+        "CGNG31E",
+        "CGNG32A",
+        "CGNG32D",
+        "CGNG32E",
+        "CGNG32F",
+        "CGNG33",
+        "CGNG33A",
+        "CGSN10E",
+        "CGSN11E",
+        "CGSN11HE",
+        "CGSN12E",
+        "CGSN12HE",
+        "CGSN14E",
+        "CGSN20E",
+        "CGSN21E",
+        "CGYS11A"
       ]
     }
   ],
@@ -111390,7 +111982,967 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG032": {
+      "id": "BG032",
+      "resource": "BG032",
+      "label": "餐厅外道路",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG032": {
+              "src": "../reference/original/images/BG032/BG032.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "bebbc2a055c489038b690b2beb36a949e831a2ab2c14b35507221462fc3b9f69",
+              "source": "reference/original/images/BG032/BG032.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG032": {
+              "src": "../assets/art/after48/BG032.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "23c2b03c684a49e7b981d84bc88221db7c795d6f8bec5de2f7f74f33e5f84b8f",
+              "source": "assets/art/after48/BG032.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG047": {
+      "id": "BG047",
+      "resource": "BG047",
+      "label": "餐厅 · 白天客人",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG047": {
+              "src": "../reference/original/images/BG047/BG047.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "3046fbcca36d4c1ac3c1b685f005bfd822386987368f630b20d8cd72716b6e61",
+              "source": "reference/original/images/BG047/BG047.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG047": {
+              "src": "../assets/art/after48/BG047.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "d983848361cb65e4ef387572f99daa6c204f5236a0da41f2d33ee6e52fe46088",
+              "source": "assets/art/after48/BG047.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG047Y": {
+      "id": "BG047Y",
+      "resource": "BG047Y",
+      "label": "餐厅 · 夕阳空景",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG047Y": {
+              "src": "../reference/original/images/BG047Y/BG047Y.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "470b415d815c5cb5e78f9fe519bab67ec052b651285de1ad260a639d7cbb77ed",
+              "source": "reference/original/images/BG047Y/BG047Y.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG047Y": {
+              "src": "../assets/art/after48/BG047Y.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "a79a3ad0d45e81bbf3ecc9611fcd078ae2e738c9751f0a1f957d18d4edb569c7",
+              "source": "assets/art/after48/BG047Y.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK10H": {
+      "id": "CGAK10H",
+      "resource": "CGAK10H",
+      "label": "秋生 · 墨镜",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK10H": {
+              "src": "../reference/original/images/cgak10h/cgak10h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                196,
+                0,
+                1089,
+                960
+              ],
+              "sha256": "9c3372d31fc535e1bcae95e270aca8f46f43b19cf69f66417803544d0462b506",
+              "source": "reference/original/images/cgak10h/cgak10h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK10H": {
+              "src": "../assets/art/after48/CGAK10H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                0,
+                1400,
+                1086
+              ],
+              "sha256": "22b9fddc5e3c65a7dc00989da6eb8c62cb126303e2b56a1ff35136714f4161a1",
+              "source": "assets/art/after48/CGAK10H.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK12H": {
+      "id": "CGAK12H",
+      "resource": "CGAK12H",
+      "label": "秋生 · 墨镜",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK12H": {
+              "src": "../reference/original/images/cgak12h/cgak12h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                196,
+                0,
+                1089,
+                960
+              ],
+              "sha256": "8861387bcd4096865a6f3757263cb41a22bdca72e6f0159b3a0b2847aba6a1f8",
+              "source": "reference/original/images/cgak12h/cgak12h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK12H": {
+              "src": "../assets/art/after48/CGAK12H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                0,
+                1374,
+                1086
+              ],
+              "sha256": "14d521539ad6c15a5af27169910fc5e6ecaea76ce7ce929c2263ba79efed1a84",
+              "source": "assets/art/after48/CGAK12H.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK15H": {
+      "id": "CGAK15H",
+      "resource": "CGAK15H",
+      "label": "秋生 · 墨镜",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK15H": {
+              "src": "../reference/original/images/cgak15h/cgak15h.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                196,
+                0,
+                1089,
+                960
+              ],
+              "sha256": "68bbcc3ea7a800e486568d668eb5fb06a48959069203a9c52f5f513750ab9950",
+              "source": "reference/original/images/cgak15h/cgak15h.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK15H": {
+              "src": "../assets/art/after48/CGAK15H.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                210,
+                0,
+                1428,
+                1086
+              ],
+              "sha256": "e9a4d0b800276d0e10eb0b5336117a7cf4227f5b3e5f0b1ea1fe0480ebc07852",
+              "source": "assets/art/after48/CGAK15H.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG10F": {
+      "id": "CGNG10F",
+      "resource": "CGNG10F",
+      "label": "渚 · 餐厅工作服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG10F": {
+              "src": "../reference/original/images/cgng10f/cgng10f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "c5f0ca87bb48715bd0e1f8759c95dcd15d90de45687e6295c8a01ecfd2234d18",
+              "source": "reference/original/images/cgng10f/cgng10f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG10F": {
+              "src": "../assets/art/after48/CGNG10F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                49,
+                17,
+                1428,
+                1086
+              ],
+              "sha256": "497791cfe27a4ca45676f595b8692ec496f99dfa73370ac4ae6946e56db6c08f",
+              "source": "assets/art/after48/CGNG10F.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG10FZ": {
+      "id": "CGNG10FZ",
+      "resource": "CGNG10FZ",
+      "label": "渚 · 餐厅工作服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG10FZ": {
+              "src": "../reference/original/images/cgng10fz/cgng10fz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "f80089be3a990aeeb894414bbba093cda9ffbe541ad5d587316d31bef98dfa4e",
+              "source": "reference/original/images/cgng10fz/cgng10fz.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG10FZ": {
+              "src": "../assets/art/after48/CGNG10FZ.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                12,
+                1368,
+                1086
+              ],
+              "sha256": "b5679f64a8c0be7febfad633458e5028de5c0fa5c46a13d4c1ded4fd64bed8b6",
+              "source": "assets/art/after48/CGNG10FZ.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG13F": {
+      "id": "CGNG13F",
+      "resource": "CGNG13F",
+      "label": "渚 · 餐厅工作服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG13F": {
+              "src": "../reference/original/images/cgng13f/cgng13f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "a6abb502405c3c5b33e9726369a2f704434ebed5f143f3376eeab0585da083a9",
+              "source": "reference/original/images/cgng13f/cgng13f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG13F": {
+              "src": "../assets/art/after48/CGNG13F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                21,
+                12,
+                1364,
+                1086
+              ],
+              "sha256": "177a30d70ef5eb73fe7cc4942c227c0461d825a9a5278760a9d1e4663a9870e6",
+              "source": "assets/art/after48/CGNG13F.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG14F": {
+      "id": "CGNG14F",
+      "resource": "CGNG14F",
+      "label": "渚 · 餐厅工作服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG14F": {
+              "src": "../reference/original/images/cgng14f/cgng14f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "13b4ab3e8ed439bc91128b3e32b422dff3658e4311fd86acc7e9e7e45bc0612b",
+              "source": "reference/original/images/cgng14f/cgng14f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG14F": {
+              "src": "../assets/art/after48/CGNG14F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                43,
+                11,
+                1402,
+                1086
+              ],
+              "sha256": "084f1debe2036e80790d43c2ed51045e114fc0edd1ba0d8213be9c6cea656b7d",
+              "source": "assets/art/after48/CGNG14F.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG16F": {
+      "id": "CGNG16F",
+      "resource": "CGNG16F",
+      "label": "渚 · 餐厅工作服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG16F": {
+              "src": "../reference/original/images/cgng16f/cgng16f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "dcb8730808d40e96e9e3a352c2fbbae84799d286af4ec178b0cd369ab5ecc2ff",
+              "source": "reference/original/images/cgng16f/cgng16f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG16F": {
+              "src": "../assets/art/after48/CGNG16F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                114,
+                15,
+                1376,
+                1086
+              ],
+              "sha256": "66db778c9d6d4751149ea29b1af242df86d75fb569b5e4e41b7eadd453acc86d",
+              "source": "assets/art/after48/CGNG16F.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG16FZ": {
+      "id": "CGNG16FZ",
+      "resource": "CGNG16FZ",
+      "label": "渚 · 餐厅工作服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG16FZ": {
+              "src": "../reference/original/images/cgng16fz/cgng16fz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "bda534ec502e45e846e06b55029b3f79a16efcdf9c883564c2639d67bae0280f",
+              "source": "reference/original/images/cgng16fz/cgng16fz.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG16FZ": {
+              "src": "../assets/art/after48/CGNG16FZ.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                19,
+                9,
+                1426,
+                1086
+              ],
+              "sha256": "4b8bcb2f6e40a39259357123c1c11222051ffbbc529282506b31e5321d1a1416",
+              "source": "assets/art/after48/CGNG16FZ.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG17F": {
+      "id": "CGNG17F",
+      "resource": "CGNG17F",
+      "label": "渚 · 餐厅工作服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG17F": {
+              "src": "../reference/original/images/cgng17f/cgng17f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "0803be1a83444ff091ed6d3f06981584a5a32ed3756c2999fa7fe04cd30311aa",
+              "source": "reference/original/images/cgng17f/cgng17f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG17F": {
+              "src": "../assets/art/after48/CGNG17F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                64,
+                16,
+                1402,
+                1086
+              ],
+              "sha256": "0f1276eb46661da05232393d89e36693605b824855d7056dbd3792df8a3a3b58",
+              "source": "assets/art/after48/CGNG17F.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG20A": {
+      "id": "CGNG20A",
+      "resource": "CGNG20A",
+      "label": "渚 · 便服闭眼",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG20A": {
+              "src": "../reference/original/images/cgng20a/cgng20a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                924,
+                960
+              ],
+              "sha256": "0d036ae47bef729c44aac38e5a200dde24155f302c4299b68126486e4e70175b",
+              "source": "reference/original/images/cgng20a/cgng20a.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG20A": {
+              "src": "../assets/art/after48/CGNG20A.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                81,
+                79,
+                1394,
+                1086
+              ],
+              "sha256": "65ab690b3e95db1e90e5b4b795c4c715a31167bca2787b58ef74c904454eb1e1",
+              "source": "assets/art/after48/CGNG20A.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG22F": {
+      "id": "CGNG22F",
+      "resource": "CGNG22F",
+      "label": "渚 · 餐厅工作服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG22F": {
+              "src": "../reference/original/images/cgng22f/cgng22f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "e5750c42bbe1133d26ace72d9d677e083003345821394ef2b36d76287a858ff6",
+              "source": "reference/original/images/cgng22f/cgng22f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG22F": {
+              "src": "../assets/art/after48/CGNG22F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                13,
+                1428,
+                1086
+              ],
+              "sha256": "637de2ae193fadfdb506a4daed8a30d56e7a811052e905ad60140fe6abc076c9",
+              "source": "assets/art/after48/CGNG22F.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG23F": {
+      "id": "CGNG23F",
+      "resource": "CGNG23F",
+      "label": "渚 · 餐厅工作服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG23F": {
+              "src": "../reference/original/images/cgng23f/cgng23f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "008f1be3286ac642956843e4c89689e115c4c9967defd161fbaf48e5370f6fd9",
+              "source": "reference/original/images/cgng23f/cgng23f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG23F": {
+              "src": "../assets/art/after48/CGNG23F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                0,
+                1406,
+                1086
+              ],
+              "sha256": "e4c4d304acae895e550c8ac8ad8456b6e90fb73e9269ebcebb4caa1ecca0eb82",
+              "source": "assets/art/after48/CGNG23F.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG23FZ": {
+      "id": "CGNG23FZ",
+      "resource": "CGNG23FZ",
+      "label": "渚 · 餐厅工作服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG23FZ": {
+              "src": "../reference/original/images/cgng23fz/cgng23fz.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "63b81b58f1e421b0fca67acdd8587d2cb8c1e11afd558dd24ac789ecfd190869",
+              "source": "reference/original/images/cgng23fz/cgng23fz.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG23FZ": {
+              "src": "../assets/art/after48/CGNG23FZ.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                41,
+                8,
+                1428,
+                1086
+              ],
+              "sha256": "c2f5a0c59f2c3e78acbdb3f98e8b387766ecac2bc5b036a04ab923ae84288685",
+              "source": "assets/art/after48/CGNG23FZ.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG25F": {
+      "id": "CGNG25F",
+      "resource": "CGNG25F",
+      "label": "渚 · 餐厅工作服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG25F": {
+              "src": "../reference/original/images/cgng25f/cgng25f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                366,
+                112,
+                946,
+                960
+              ],
+              "sha256": "f22ae4db6e38fbf082542fb57e23bdda60d1e5a914fbffab2ba011a6a5a8fa97",
+              "source": "reference/original/images/cgng25f/cgng25f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG25F": {
+              "src": "../assets/art/after48/CGNG25F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                87,
+                14,
+                1382,
+                1086
+              ],
+              "sha256": "7610805c496135adb6a225c99ce2b72eb5fd6816ad7de466980d2c5a251529ee",
+              "source": "assets/art/after48/CGNG25F.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG30F": {
+      "id": "CGNG30F",
+      "resource": "CGNG30F",
+      "label": "渚 · 餐厅工作服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG30F": {
+              "src": "../reference/original/images/cgng30f/cgng30f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                356,
+                73,
+                950,
+                960
+              ],
+              "sha256": "7e2da4fbd131cceb05c0d0cc2dec488b7743c98b258faae7791fad79518a59b5",
+              "source": "reference/original/images/cgng30f/cgng30f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG30F": {
+              "src": "../assets/art/after48/CGNG30F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                49,
+                25,
+                1315,
+                1086
+              ],
+              "sha256": "9bacda21b52ec0247f6c67b1559e417bf725127f4b0bfe06608ba41545e52ad0",
+              "source": "assets/art/after48/CGNG30F.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG32F": {
+      "id": "CGNG32F",
+      "resource": "CGNG32F",
+      "label": "渚 · 餐厅工作服",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG32F": {
+              "src": "../reference/original/images/cgng32f/cgng32f.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                356,
+                73,
+                950,
+                960
+              ],
+              "sha256": "7666096b02abc6a9eceaf89308ac8f29030f9e4fb5f0f50c3e095949f50f8b4a",
+              "source": "reference/original/images/cgng32f/cgng32f.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG32F": {
+              "src": "../assets/art/after48/CGNG32F.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                25,
+                21,
+                1424,
+                1086
+              ],
+              "sha256": "277d69c59096934a364413228ac1a1ed550631ca233ecad1d12ebb709e978a57",
+              "source": "assets/art/after48/CGNG32F.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-47"
+  "defaultChapter": "chapter-after-48"
 };

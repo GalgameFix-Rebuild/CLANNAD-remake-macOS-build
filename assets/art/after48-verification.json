@@ -1,0 +1,259 @@
+{
+  "status": "completed",
+  "chapter_key": "after-48",
+  "title": "After Story · 餐厅里的探望",
+  "score_fingerprint": "020638005e99ceb2",
+  "user_art_acceptance": "pending",
+  "review_scope": "New full restaurant visit and return home, both original options and photograph flag, white smoke and sepia memories, plus affected prior job saves, history and navigation. Prior media evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "3e508b8833ea757f7e040c89b7b330e731437001",
+    "previous_fingerprint": "a509a414243db2f0",
+    "previous_events": 185742,
+    "previous_messages": 93499,
+    "previous_score": "assets/direction/opening-after47-complete-v5.json",
+    "previous_story": "assets/story/opening-after47-complete-v5.json",
+    "chapter_key": "after-48",
+    "title": "After Story · 餐厅里的探望",
+    "source_ranges": {
+      "seen6800.ss": [
+        19951,
+        21681
+      ]
+    },
+    "previous_art_count": 1389,
+    "previous_art_canonical_sha256": "48e5d1baa051fdadf43b242d9144a66587574ede3c80b5747482940b23c2fc60",
+    "previous_scene_anchors": 3303,
+    "previous_scene_anchors_canonical_sha256": "ee053ed2dc8f73e1594d41cd8f109966223a3825af5bc49b6dfb423f6a57d5ce",
+    "scope_notes": [
+      "Complete free afternoon, both help/escape options, family and town memories, workplace visit, manager conversation and full return home; stop before next workday19082610.",
+      "Reuse eleven genuine profiles and34 prior authored choice prefixes; explore both new original options without synthetic flags or future progress.",
+      "Preserve original photograph cooperation flag and conditional nighttime dialogue.",
+      "20 raw new PNGs,55 existing resources reused directly including builtinBG011; SIRO is procedural white, not an image asset.",
+      "Source inline white clear at20111 was previously dropped; opt-in incremental compiler now emits its immediate white scene before the RET barrier, without recompiling old frozen chapters.",
+      "Fourteen sepia metadata commands bind original filters to subsequent scene transitions; no ignored visual commands.",
+      "Incremental original248 voices and new content/media plus affected save/history/navigation only.",
+      "Manager name follows official name-translations.json: Chinese店长 and original Japanese店長; only new generated nodes use the new alias."
+    ]
+  },
+  "totals": {
+    "messages": 94122,
+    "events": 186922,
+    "original_voices": 40234,
+    "logical_art_resources": 1409,
+    "canonical_art_pngs": 1403,
+    "checkpoints": 5408,
+    "timeline_anchors": 3370,
+    "timeline_kinds": {
+      "scene": 4620,
+      "choice": 306
+    },
+    "timeline_links": 5885
+  },
+  "incremental": {
+    "messages": 623,
+    "events": 1180,
+    "original_voices_used": 248,
+    "new_voice_files": 248,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 20,
+    "new_portraits": 17,
+    "new_backgrounds": 3,
+    "new_logical_resources": 20,
+    "reused_art": 55,
+    "new_timeline_anchors": 67,
+    "new_choices": 1
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after48/python-tests.log",
+      "artifacts/after48/rust-tests.log",
+      "artifacts/after48/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after48/new-audio-verification.json",
+    "comparison": "artifacts/after48/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 87,
+      "record": "artifacts/after48/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 30,
+      "record": "artifacts/after48/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 117,
+  "native_temporary_storage": "Native runtime and Chrome files use chapter workspace. Each Xvfb uses an unprivileged user/mount namespace and local /tmp to avoid system /tmp user quota, with only the X11 socket directory bound for the verifier. No host mount changed or unrelated files removed.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "New restaurant visit, both source choices, photograph-conditioned dialogue, memories and full home return; affected previous work saves, history and navigation.",
+    "raw_resources": [
+      "BG032",
+      "BG047",
+      "CGNG10F",
+      "CGAK10H",
+      "CGNG20A",
+      "CGNG10FZ",
+      "CGNG30F",
+      "BG047Y",
+      "CGNG13F",
+      "CGNG14F",
+      "CGNG16F",
+      "CGNG17F",
+      "CGNG22F",
+      "CGNG23F",
+      "CGNG25F",
+      "CGNG32F",
+      "CGNG16FZ",
+      "CGNG23FZ",
+      "CGAK12H",
+      "CGAK15H"
+    ],
+    "contact_sheets": [
+      "artifacts/after48/native-review/native-navigation-0.jpg",
+      "artifacts/after48/native-review/native-navigation-1.jpg",
+      "artifacts/after48/native-review/native-navigation-2.jpg",
+      "artifacts/after48/native-review/native-navigation-3.jpg",
+      "artifacts/after48/native-review/native-navigation-4.jpg",
+      "artifacts/after48/native-review/native-navigation-5.jpg",
+      "artifacts/after48/native-review/native-saves-0.jpg",
+      "artifacts/after48/native-review/native-saves-1.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after48/native-saves/saved-scenes/after48-art-BG047-art.png",
+      "artifacts/after48/native-saves/saved-scenes/after48-art-CGNG10FZ-art.png",
+      "artifacts/after48/native-saves/saved-scenes/after48-art-CGNG20A-art.png",
+      "artifacts/after48/native-saves/saved-scenes/after48-art-CGNG30F-art.png",
+      "artifacts/after48/native-saves/saved-scenes/after48-art-CGNG17F-art.png",
+      "artifacts/after48/native-saves/saved-scenes/after48-art-BG047Y-art.png",
+      "artifacts/after48/native-saves/saved-scenes/after48-art-BG032-art.png",
+      "artifacts/after48/native-saves/saved-scenes/after48-art-CGAK12H-art.png",
+      "artifacts/after48/native-saves/saved-scenes/after48-menu.png",
+      "artifacts/after48/native-navigation/group-37/after-story.19076830.png",
+      "artifacts/after48/native-navigation/group-37/after-story.19078750.png",
+      "artifacts/after48/native-navigation/group-37/after-story.19080870.png",
+      "artifacts/after48/native-navigation/group-37/after-story.19081480.png"
+    ],
+    "checks": [
+      "All87 navigation and30 saved/resumed scenes viewed through eight final contact sheets; thirteen focused full native frames inspected.",
+      "All20 raw PNGs previously inspected individually; native front, clasped hands and side waitress poses, costume, facial differences and Akio sunglasses expressions match their source roles.",
+      "New translucent edges show no visible colored fringe at native display size, including CGNG10F, CGNG20A and CGNG17F; raw alpha and colors remain unmodified.",
+      "Day restaurant preserves all four original background patrons, coherent magazine/hand/table and body/chair contacts. Empty sunset version has no patrons or stray shoes beneath the left chairs; original environment and furniture retained.",
+      "Original inline white smoke is immediate before19076830 and persists19076840; sepia covers original memory scenes and resets before home return.",
+      "Chinese店长 and original Japanese店長 verified; manager native dialogue readable without invented portrait.",
+      "Original menu loads as a choice; both options and photograph0/1 lines retain their actual original state. Prior work live/finished saves continue; old father bad ending stays finished, inspection grants no normal progress.",
+      "Only current content/media and affected interfaces inspected. Rust UI tests and native temporary files use chapter workspace after system /tmp user quota error122; no gameplay change needed for that environment failure.",
+      "Native app, isolated display and sound sink closed; no unrelated files removed or host mounts changed."
+    ],
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19076290"
+    ],
+    "first_message": "after-story.19076300",
+    "terminal_messages": [
+      "after-story.19082600"
+    ],
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19082610",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "observed_mei_entry_values": [
+      1
+    ],
+    "predicate_only_fixtures": 0,
+    "new_choice_paths": 68,
+    "branch_message_counts": [
+      507,
+      604
+    ],
+    "all_new_node_snapshots_restored": 623,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [],
+    "prior_routes_and_menus_unchanged": true,
+    "original_choice": {
+      "owner": "after-story.19077160",
+      "options": [
+        "帮助他",
+        "逃跑"
+      ],
+      "targets": [
+        "after-story.19077210",
+        "after-story.19077330"
+      ],
+      "photograph_flag": "@同棲編・焼き増し条件に協力した",
+      "conditional_messages": [
+        "after-story.19079730",
+        "after-story.19079820"
+      ]
+    },
+    "original_inline_white_clear": {
+      "source_line": 20111,
+      "duration_ms": 0,
+      "messages": [
+        "19076830",
+        "19076840"
+      ]
+    },
+    "sepia_metadata_commands": 14,
+    "sepia_scene_events": 18,
+    "manager_name": {
+      "chinese": "店长",
+      "japanese": "店長",
+      "official_reference": "reference/original/catalog/name-translations.json"
+    },
+    "original_visual_props": [
+      "daytime restaurant contains all four original background patrons",
+      "sunset restaurant is empty with clear floor and original furniture",
+      "Nagisa waitress front/clasped/side poses and original expression differences",
+      "Akio sunglasses, blue plaid collar and cream polo"
+    ]
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after48/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "8405a27512aae6b99442d4028d6b813e025cc106233e79013d0fdd6836b3c0cd",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "3e508b8833ea757f7e040c89b7b330e731437001",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after48/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after48.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after48-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 20,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}
