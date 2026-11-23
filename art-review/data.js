@@ -44203,6 +44203,36 @@ window.ART_REVIEW_DATA = {
         "CGSN11A",
         "CGSN15A"
       ]
+    },
+    {
+      "id": "chapter-after-58",
+      "date": "after-58",
+      "name": "After Story · 难以说出口的话",
+      "resources": [
+        "BG107N",
+        "BG132",
+        "BG139",
+        "BG141",
+        "BG141Y",
+        "BG144AH",
+        "BG144AYH",
+        "BG147",
+        "CGAK13A",
+        "CGAK14A",
+        "CGAK19A",
+        "CGAK23A",
+        "CGNG16E",
+        "CGNG18E",
+        "CGNG18EZ",
+        "CGNG32E",
+        "CGNG34E",
+        "CGSN10A",
+        "CGSN10AH",
+        "CGSN11A",
+        "CGSN12AH",
+        "CGSN15A",
+        "CGSN21A"
+      ]
     }
   ],
   "chapterAssets": {
@@ -114381,7 +114411,199 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG147": {
+      "id": "BG147",
+      "resource": "BG147",
+      "label": "餐厅内景 · 夏季四位顾客",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG147": {
+              "src": "../reference/original/images/BG147/BG147.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "6e9de0e4da46daf9dcabaf5ee147c27636a6473a1fcae9235638e627b5cbe3a6",
+              "source": "reference/original/images/BG147/BG147.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG147": {
+              "src": "../assets/art/after58/BG147.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "1ebab4b67751b778151812c6cbc086982e3830dd288f73caf8dfda60ae5d7620",
+              "source": "assets/art/after58/BG147.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG132": {
+      "id": "BG132",
+      "resource": "BG132",
+      "label": "餐厅外景 · 夏季日光",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG132": {
+              "src": "../reference/original/images/BG132/BG132.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "8343217c35332116d22a81f145fbfb071e67ff0f17d31bcb776e0af0c2b92747",
+              "source": "reference/original/images/BG132/BG132.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG132": {
+              "src": "../assets/art/after58/BG132.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "859f0107f2b313725e45111d47f3ac41cea6bf6ecc729ca59ccbaceecfddaabf",
+              "source": "assets/art/after58/BG132.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG107N": {
+      "id": "BG107N",
+      "resource": "BG107N",
+      "label": "面包店 · 夏夜空架（共用原件）",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG107N": {
+              "src": "../reference/original/images/BG107N/BG107N.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "a1869493515293b10e977d13095ce120cd12f199cada6bb11734781cec040cd2",
+              "source": "reference/original/images/BG107N/BG107N.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG107N": {
+              "src": "../assets/art/april29/BG007N1.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "d4525ea589b9564d338ae841b0c59829d4b35461b54c82f461220e645e3ec8aa",
+              "source": "assets/art/april29/BG007N1.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG141Y": {
+      "id": "BG141Y",
+      "resource": "BG141Y",
+      "label": "公寓外景 · 夏季夕阳",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG141Y": {
+              "src": "../reference/original/images/BG141Y/BG141Y.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "ce78f8bcb9f2650018703e7a4927d8cd40de96b6a9e6c9e928ae1b8720f0829a",
+              "source": "reference/original/images/BG141Y/BG141Y.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG141Y": {
+              "src": "../assets/art/after58/BG141Y.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "86b6aa86c102f89d8f9a7c0883d1b6f03522673dbdbe3fa8210a014da9e417c7",
+              "source": "assets/art/after58/BG141Y.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-57"
+  "defaultChapter": "chapter-after-58"
 };

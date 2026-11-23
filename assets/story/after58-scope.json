@@ -1,0 +1,28 @@
+{
+  "previous_git_commit": "f15d27d97cfdf1a1fdc32b95f1ad995dc19d465c",
+  "previous_fingerprint": "2501d8bb2e0d05a5",
+  "previous_events": 188977,
+  "previous_messages": 95181,
+  "previous_score": "assets/direction/opening-after57-complete-v5.json",
+  "previous_story": "assets/story/opening-after57-complete-v5.json",
+  "chapter_key": "after-58",
+  "title": "After Story · 难以说出口的话",
+  "source_ranges": {
+    "seen6801.ss": [
+      2643,
+      3194
+    ]
+  },
+  "previous_art_count": 1429,
+  "previous_art_canonical_sha256": "a703146f0b47cd5ddaeda833394cd3c056c0ef93c868e813bc0b7a35afc44dc7",
+  "previous_scene_anchors": 3627,
+  "previous_scene_anchors_canonical_sha256": "0aaa47305f23d29b797a0ea2cf367055f6cbd79a49e812bc6d257f5167dc794f",
+  "scope_notes": [
+    "Full source construction-site return, Sanae outing and restaurant talk, both Tomoya/Nagisa conversations, Sanae arranging rest and Akio welcome. Stop before overnight talk at3195, next19095450.",
+    "Three raw new backgrounds and one new logical alias. BG107N original decoded RGBA pixels equal BG007N1 exactly; bind directly to assets/art/april29/BG007N1.png, no generated/copied PNG or duplicate GPU entry.",
+    "New BG147 preserves all four original anonymous patrons individually, foreground woman anatomy/drink hand/newspaper, red-bow girl and back-facing young man, rear ponytail woman and partition overlaps. No Kotomi/Sunohara/Fuko/Yoshino identified in this resource.",
+    "Retain original TIMEWAIT2000 at2650 and chosen KOE680109281, exclude commented680109280 and commented CGNG32E cue at93680. No invented knocking effect or medical CG.",
+    "Actual source uses daytime BG132 for both restaurant exteriors despite sunset-only comment, daytime BG144AH on return, original character tones7/8/0 and end BG107N without extra fade. Add missing compiler mapping for original exterior-apartment sunset tone8 from_CL_forCLANNAD.inc:218; frozen prior exports remain unchanged.",
+    "Eleven real profiles and34 authored prefixes plus both restaurant choices give68 genuine paths without synthetic flags or future progress. Only92 new original voices and directly affected prior recollection saves/history/navigation checked."
+  ]
+}

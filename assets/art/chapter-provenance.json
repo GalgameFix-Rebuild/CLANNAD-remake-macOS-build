@@ -50463,5 +50463,188 @@
       1280,
       960
     ]
+  },
+  {
+    "resource": "BG132",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after58/BG132.png",
+    "reference": "reference/original/images/BG132/BG132.png",
+    "people": [],
+    "prompt": "Use case: lighting-weather. Asset type: single16:9 CLANNAD restaurant-road summer daylight background BG132. Image1 is existing remake EDIT TARGET; image2 is exact original target variant for its brighter warm summer daylight and foliage colors. Preserve image1 exact camera, curving empty road/drain, brick wall and chain-link fence at left, pole and circular stop sign, green leafy canopy, mountains, power lines, right restaurant roof/windows/brick paving/shrubs and ALL existing Ernesto Host/IN-arrow sign lettering and positions. Apply image2's slightly brighter warmer summer daylight from upper left, light yellow-green sunlit leaves, softly green shadows and pale clear blue sky. Keep it fully DAYTIME, no sunset/orange sky and no new directional light. Refined crisp painted anime style, same existing architecture/materials, no people or cars, no new signs, props, logos or text changes. One opaque16:9 PNG.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e7c2c807-38b0-40e4-81fd-15c6832f8de8.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after48/BG032.png",
+        "role": "Existing restaurant-road edit target, exact architecture/lettering/layout",
+        "sha256": "23c2b03c684a49e7b981d84bc88221db7c795d6f8bec5de2f7f74f33e5f84b8f"
+      },
+      {
+        "path": "reference/original/images/BG132/BG132.png",
+        "role": "Original brighter warm summer daylight variant",
+        "sha256": "8343217c35332116d22a81f145fbfb071e67ff0f17d31bcb776e0af0c2b92747"
+      }
+    ],
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "859f0107f2b313725e45111d47f3ac41cea6bf6ecc729ca59ccbaceecfddaabf",
+    "raw_generated_png_preserved": true,
+    "newly_generated": true,
+    "visual_review": "Raw output individually viewed before adoption. Summer daylight road and summer-golden apartment sunset preserve existing layout/objects. Restaurant preserves original room and all four anonymous patrons, including foreground reading woman drink-hand contact and posture, child bow/hoodie/turned-back face, rear young man with no face and rear ponytail woman/hand with partition occlusion. No named Kotomi/Sunohara/Fuko/Yoshino or extra patrons. Raw PNG unchanged.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "BG141Y",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after58/BG141Y.png",
+    "reference": "reference/original/images/BG141Y/BG141Y.png",
+    "people": [],
+    "prompt": "Use case: lighting-weather. Asset type: single16:9 CLANNAD apartment exterior summer sunset BG141Y. Image1 is existing remake EDIT TARGET for exact camera/architecture/objects. Image2 is exact original sunset variant for light/palette. Preserve image1 entire apartment and staircase/balconies/doors/windows, pole just right of center, sign back, fence, guardrails/curbs and road markings, surrounding trees/green summer foliage and far building exactly. Change ONLY illumination to source golden summer sunset from upper left: warm yellow-gold lit plaster/roof and rails, soft reddish-brown deep shadows, peach/orange luminous sky with original gentle clouds, warm reflected light on white guardrails and road. Keep green foliage in shade with golden lit tips, no autumn-red leaf transformation. Wall fluorescent and streetlamp remain unlit, no warm glowing windows, no visible sun orb. Refined painted anime detail matching image1, no people, cars, extra objects/signs/text or camera changes. Output one opaque16:9 PNG.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2212e1e9-7f93-4d7d-ab35-68038970e918.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after36/BG141.png",
+        "role": "Existing same-camera summer apartment exterior edit target",
+        "sha256": "0572d6548808198aa969936b890351e1c8b465e22a6618927df77bd7c59457b0"
+      },
+      {
+        "path": "reference/original/images/BG141Y/BG141Y.png",
+        "role": "Original golden summer sunset, unlit lamps and windows",
+        "sha256": "ce78f8bcb9f2650018703e7a4927d8cd40de96b6a9e6c9e928ae1b8720f0829a"
+      }
+    ],
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "86b6aa86c102f89d8f9a7c0883d1b6f03522673dbdbe3fa8210a014da9e417c7",
+    "raw_generated_png_preserved": true,
+    "newly_generated": true,
+    "visual_review": "Raw output individually viewed before adoption. Summer daylight road and summer-golden apartment sunset preserve existing layout/objects. Restaurant preserves original room and all four anonymous patrons, including foreground reading woman drink-hand contact and posture, child bow/hoodie/turned-back face, rear young man with no face and rear ponytail woman/hand with partition occlusion. No named Kotomi/Sunohara/Fuko/Yoshino or extra patrons. Raw PNG unchanged.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "BG147",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after58/BG147.png",
+    "reference": "reference/original/images/BG147/BG147.png",
+    "people": [
+      "Anonymous adult woman, chestnut high ponytail, lavender blouse, white waist band and brown skirt, seated profile reading newspaper and holding iced drink",
+      "Anonymous brown-haired girl, red bow, blue hoodie, turned-back face, hands occluded by furniture",
+      "Anonymous brown-haired young man, pale-blue shirt, seen from behind with face/hands occluded",
+      "Anonymous dark-purple ponytail woman, headband, pale short-sleeve top, side profile with hand by chin behind partition"
+    ],
+    "prompt": "Use case: style-transfer / illustration-story. Asset type: one unified16:9 CLANNAD summer family-restaurant event background BG147, with exactly the FOUR original anonymous customers painted into it. Image1 is exact original composition, costumes, poses and props reference. Create a refined cohesive hand-painted anime remake with believable human anatomy, restrained facial proportions, clean variable contours and soft cel-painted shading, not dated low-poly/overly glossy rendering.\nBACKGROUND: preserve original camera and depth, orange tiled floor, warm wood partitions with pale vertical slats, curved wood chairs, right foreground table with an open newspaper, drink/glass, small green dish and standing menus, cream/gold ceiling vents/downlights, left aisle/service shelves, potted trees, rear wide windows and lowered pale blinds with lush green summer trees outside. Keep the large curved empty chair back across lower foreground. Soft warm indoor daylight from rear windows and ceiling lights, coherent perspective, readable source signs without added text or brands.\nFOUR PEOPLE, keep each separate and in original place: (1) foreground center-right adult woman in side profile facing RIGHT, chestnut-brown high ponytail with blue hair tie, eyes gently lowered/closed as she reads newspaper, calm expression, lavender three-quarter-sleeve high-neck blouse, white waist/apron band and brown skirt. Preserve her seated torso/hip/legs and naturally connected neck/shoulder/arms; her visible extended forearm and hand hold the small dark iced-drink glass above table, exactly five plausible fingers and correct glass contact. Other hand remains occluded as original, do not invent a gesture. (2) back-left small brown-haired girl with large red hair bow, blue hooded top, pale skirt/legs and blue/white shoes, turning her head back toward viewer between chairs, source visible blue eye and bangs. Keep child proportions, hands occluded. (3) seated just behind girl, brown-haired young man seen FROM BEHIND, pale blue collared shirt, back of head and shoulders, no invented visible face/hands. (4) upper-right behind slatted partition, anonymous adult woman with dark-purple ponytail and small headband, right-facing profile, pale short-sleeve top, source raised arm/hand near chin with appropriate occlusion. Preserve original four identities/ages/poses and chair/partition overlaps; these are anonymous patrons, not main CLANNAD characters. Natural head/body ratios, no giant eyes, warped shoulders, hollow torsos, fused fingers or extra limbs. No other people, waiter, extra foreground figure, duplicate customer, no altered clothes, no extra drinks/props, no watermark. Wide16:9 composition preserving all four people and original room layout, unified opaque PNG.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a56f268c-18f5-4c6d-9306-ce8c4330629d.png",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG147/BG147.png",
+        "role": "Exact original restaurant, all four anonymous patrons, original poses/costumes/props and overlaps",
+        "sha256": "6e9de0e4da46daf9dcabaf5ee147c27636a6473a1fcae9235638e627b5cbe3a6"
+      }
+    ],
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "1ebab4b67751b778151812c6cbc086982e3830dd288f73caf8dfda60ae5d7620",
+    "raw_generated_png_preserved": true,
+    "newly_generated": true,
+    "visual_review": "Raw output individually viewed before adoption. Summer daylight road and summer-golden apartment sunset preserve existing layout/objects. Restaurant preserves original room and all four anonymous patrons, including foreground reading woman drink-hand contact and posture, child bow/hoodie/turned-back face, rear young man with no face and rear ponytail woman/hand with partition occlusion. No named Kotomi/Sunohara/Fuko/Yoshino or extra patrons. Raw PNG unchanged.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "BG107N",
+    "output": "assets/art/april29/BG007N1.png",
+    "reference": "reference/original/images/BG107N/BG107N.png",
+    "references": [
+      "reference/original/images/BG007N1/BG007N1.png"
+    ],
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG007N1/BG007N1.png",
+        "role": "exact original: identity, variant, composition, outfit, props and light",
+        "sha256": "a1869493515293b10e977d13095ce120cd12f199cada6bb11734781cec040cd2"
+      }
+    ],
+    "alpha": false,
+    "character": "background",
+    "variant": "Furukawa bakery shop interior at NIGHT. Large left window shows dark street, bench and low table center, counter and refrigerated beverage cabinet right. Preserve precise original architecture, materials and perspective. Indoor warm neutral illumination, no sunset beams.",
+    "prompt": "Use case: illustration-story. One CLANNAD remake background BG007N1. IMAGE 1 is original scene for architecture, camera, composition, people if actually shown, time and light only. Furukawa bakery shop interior at NIGHT. Large left window shows dark street, bench and low table center, counter and refrigerated beverage cabinet right. Preserve precise original architecture, materials and perspective. Indoor warm neutral illumination, no sunset beams. Rebuild as a detailed polished contemporary anime visual novel background. Preserve layout and scene identity, extend naturally to native 16:9 landscape, 1920x1080 opaque PNG. Convincing perspective, materials and coherent natural shadows. No extra recognizable characters, unrelated props, dreamy petals, bokeh, bloom, UI, captions, text, watermark, logo or collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-2752ea7b-7b17-47f5-8397-8953d4f65f32.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "d4525ea589b9564d338ae841b0c59829d4b35461b54c82f461220e645e3ec8aa",
+    "alias_of": "BG007N1",
+    "newly_generated": false,
+    "physical_file_reused": true,
+    "people": [],
+    "source_validation_reference": "reference/original/images/BG107N/BG107N.png",
+    "source_validation_role": "Exact decoded RGBA equality with original BG007N1; this new identifier was not a generator input.",
+    "reference_role": "Corresponding original BG107N, pixel-identical to original BG007N1; existing generated source and reference_inputs retained truthfully.",
+    "original_decoded_pixel_proof": {
+      "resources": [
+        "BG107N",
+        "BG007N1"
+      ],
+      "size": [
+        1280,
+        960
+      ],
+      "decoded_rgba_sha256": "1bc514765338acfa08438663974a39061d78c55a4fba41b7985b8f5a04b24293",
+      "decoded_pixels_identical": true,
+      "canonical_output": "assets/art/april29/BG007N1.png",
+      "new_physical_pngs": 0
+    },
+    "visual_review": "Original BG107N and BG007N1 viewed and decoded RGBA equality verified. Existing empty-shelf lights-on night bakery retained directly at its canonical path; no generation, copying or rewriting of that PNG. Native alias binding awaits chapter QA.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
   }
 ]

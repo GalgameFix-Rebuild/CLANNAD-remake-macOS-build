@@ -1,0 +1,276 @@
+{
+  "status": "completed",
+  "chapter_key": "after-58",
+  "title": "After Story · 难以说出口的话",
+  "score_fingerprint": "afd7059e4b2187ee",
+  "user_art_acceptance": "pending",
+  "review_scope": "Original full Sanae restaurant talk, both Tomoya/Nagisa discussions and family arranging rest. Three raw PNGs, one logical alias to existing night bakery,92 new original voices and directly affected previous Akio-recollection saves/history/navigation; prior media evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "f15d27d97cfdf1a1fdc32b95f1ad995dc19d465c",
+    "previous_fingerprint": "2501d8bb2e0d05a5",
+    "previous_events": 188977,
+    "previous_messages": 95181,
+    "previous_score": "assets/direction/opening-after57-complete-v5.json",
+    "previous_story": "assets/story/opening-after57-complete-v5.json",
+    "chapter_key": "after-58",
+    "title": "After Story · 难以说出口的话",
+    "source_ranges": {
+      "seen6801.ss": [
+        2643,
+        3194
+      ]
+    },
+    "previous_art_count": 1429,
+    "previous_art_canonical_sha256": "a703146f0b47cd5ddaeda833394cd3c056c0ef93c868e813bc0b7a35afc44dc7",
+    "previous_scene_anchors": 3627,
+    "previous_scene_anchors_canonical_sha256": "0aaa47305f23d29b797a0ea2cf367055f6cbd79a49e812bc6d257f5167dc794f",
+    "scope_notes": [
+      "Full source construction-site return, Sanae outing and restaurant talk, both Tomoya/Nagisa conversations, Sanae arranging rest and Akio welcome. Stop before overnight talk at3195, next19095450.",
+      "Three raw new backgrounds and one new logical alias. BG107N original decoded RGBA pixels equal BG007N1 exactly; bind directly to assets/art/april29/BG007N1.png, no generated/copied PNG or duplicate GPU entry.",
+      "New BG147 preserves all four original anonymous patrons individually, foreground woman anatomy/drink hand/newspaper, red-bow girl and back-facing young man, rear ponytail woman and partition overlaps. No Kotomi/Sunohara/Fuko/Yoshino identified in this resource.",
+      "Retain original TIMEWAIT2000 at2650 and chosen KOE680109281, exclude commented680109280 and commented CGNG32E cue at93680. No invented knocking effect or medical CG.",
+      "Actual source uses daytime BG132 for both restaurant exteriors despite sunset-only comment, daytime BG144AH on return, original character tones7/8/0 and end BG107N without extra fade. Add missing compiler mapping for original exterior-apartment sunset tone8 from_CL_forCLANNAD.inc:218; frozen prior exports remain unchanged.",
+      "Eleven real profiles and34 authored prefixes plus both restaurant choices give68 genuine paths without synthetic flags or future progress. Only92 new original voices and directly affected prior recollection saves/history/navigation checked."
+    ]
+  },
+  "totals": {
+    "messages": 95403,
+    "events": 189373,
+    "original_voices": 40798,
+    "logical_art_resources": 1433,
+    "canonical_art_pngs": 1426,
+    "checkpoints": 5739,
+    "timeline_anchors": 3677,
+    "timeline_kinds": {
+      "scene": 4927,
+      "choice": 306
+    },
+    "timeline_links": 6192
+  },
+  "incremental": {
+    "messages": 222,
+    "events": 396,
+    "original_voices_used": 92,
+    "new_voice_files": 92,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 3,
+    "new_portraits": 0,
+    "new_backgrounds": 3,
+    "new_logical_resources": 4,
+    "new_logical_aliases": 1,
+    "reused_art": 19,
+    "direct_existing_file_uses": 20,
+    "new_timeline_anchors": 50,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after58/python-tests.log",
+      "artifacts/after58/rust-tests.log",
+      "artifacts/after58/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after58/new-audio-verification.json",
+    "comparison": "artifacts/after58/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 54,
+      "record": "artifacts/after58/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 14,
+      "record": "artifacts/after58/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 68,
+  "native_temporary_storage": "Chapter-local Rust/native/Chrome TMPDIR; private unprivileged Xvfb user/mount namespace, no host mount changes or unrelated cleanup.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "Complete new difficult-talk chapter, three new raw PNGs, one new logical alias and affected recollection saves/history/navigation only.",
+    "raw_resources": [
+      "BG132",
+      "BG141Y",
+      "BG147"
+    ],
+    "shared_existing_resource": {
+      "BG107N": "assets/art/april29/BG007N1.png"
+    },
+    "contact_sheets": [
+      "artifacts/after58/native-review/native-navigation-0.jpg",
+      "artifacts/after58/native-review/native-navigation-1.jpg",
+      "artifacts/after58/native-review/native-navigation-2.jpg",
+      "artifacts/after58/native-review/native-navigation-3.jpg",
+      "artifacts/after58/native-review/native-saves-0.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after58/native-saves/saved-scenes/after58-art-BG147-art.png",
+      "artifacts/after58/native-saves/saved-scenes/after58-art-BG141Y.png",
+      "artifacts/after58/native-saves/saved-scenes/after58-art-BG132.png",
+      "artifacts/after58/native-saves/saved-scenes/after58-art-BG107N.png",
+      "artifacts/after58/native-saves/saved-scenes/after58-scene-19094730.png",
+      "artifacts/after58/native-saves/saved-scenes/after58-scene-19095440.png"
+    ],
+    "background_reviews": {
+      "BG147": "Warm restaurant perspective, chairs/partitions, newspaper/drink/menu/tabletop, aisle/plants/windows and all four patrons retained. Native H frame viewed.",
+      "BG132": "Same road/architecture/signs retained with original brighter summer daytime palette; preserved both original daytime exterior calls.",
+      "BG141Y": "Same summer apartment camera/geometry, golden upper-left sunset, green shaded foliage and unlit lamps/windows checked."
+    },
+    "people_reviews": [
+      {
+        "resource": "BG147",
+        "sha256": "1ebab4b67751b778151812c6cbc086982e3830dd288f73caf8dfda60ae5d7620",
+        "native": "artifacts/after58/native-saves/saved-scenes/after58-art-BG147-art.png",
+        "person": "foreground chestnut-ponytail adult woman",
+        "result": "Original closed/lowered eyes, lavender blouse/white waist band/brown skirt, connected head-neck-shoulder-torso/seat, visible hand holding iced drink with plausible fingers and newspaper placement; no extra gesture."
+      },
+      {
+        "resource": "BG147",
+        "sha256": "1ebab4b67751b778151812c6cbc086982e3830dd288f73caf8dfda60ae5d7620",
+        "native": "artifacts/after58/native-saves/saved-scenes/after58-art-BG147-art.png",
+        "person": "red-bow brown-haired girl",
+        "result": "Original child proportions, turned-back face/blue eyes, bow, blue hoodie, skirt/socks/shoes and chair occlusion retained; no invented hands."
+      },
+      {
+        "resource": "BG147",
+        "sha256": "1ebab4b67751b778151812c6cbc086982e3830dd288f73caf8dfda60ae5d7620",
+        "native": "artifacts/after58/native-saves/saved-scenes/after58-art-BG147-art.png",
+        "person": "pale-blue-shirt brown-haired young man",
+        "result": "Original back-facing head/shoulders, ear and shirt retained, face/hands remain occluded; no added face."
+      },
+      {
+        "resource": "BG147",
+        "sha256": "1ebab4b67751b778151812c6cbc086982e3830dd288f73caf8dfda60ae5d7620",
+        "native": "artifacts/after58/native-saves/saved-scenes/after58-art-BG147-art.png",
+        "person": "dark-purple-ponytail woman behind partition",
+        "result": "Original right profile, headband, pale top, raised hand/arm near chin/rail with plausible fingers and partition overlaps retained."
+      }
+    ],
+    "checks": [
+      "All54 navigation and14 saved/resumed cases viewed through five final contact sheets, six focused full frames and all three raw PNGs; restaurant H frame exposes full people/hand composition.",
+      "Original apartment sunset tone8 supported by new exact compiler macro mapping; native Sanae8 and Nagisa7 checked with respective sunset backgrounds, reset0 retained. Existing unchanged portrait evidence reused.",
+      "BG107N original pixels equal BG007N1, native diagnostics bind it to assets/art/april29/BG007N1.png. Library/UI tests prove identical Art pointer/texture and no extra CHAPTER_ART entry. No new/copy PNG for this identifier.",
+      "Source2000ms initial wait, chosen680109281, commented680109280/portrait exclusion, actual daytime return and original final BG107N/Akio retained; no invented effects or medical visuals.",
+      "All68 genuine paths and222 snapshots restored; previous recollection live/finished saves continue and bad ending remains finished. Undated history/save/load/rollback/progress isolation passed.",
+      "Only92 new voices checked. Native application/display/sound cleanup confirmed without host mount changes or unrelated cleanup."
+    ],
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19093220"
+    ],
+    "first_message": "after-story.19093230",
+    "first_background": "KURO",
+    "original_opening_wait_ms": 2000,
+    "terminal_messages": [
+      "after-story.19095440"
+    ],
+    "last_message_background": "BG107N",
+    "last_message_portraits": [
+      "CGAK23A"
+    ],
+    "finished_background": "BG107N",
+    "extra_end_fade_added": false,
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19095450",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "predicate_only_fixtures": 0,
+    "genuine_entry_paths": 68,
+    "branch_message_counts": [
+      222
+    ],
+    "all_new_node_snapshots_restored": 222,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [
+      7,
+      8,
+      0
+    ],
+    "missing_compiler_macro_added": {
+      "command": "@キャラ色＿夕＿アパート外",
+      "value": 8,
+      "source": "_CL_forCLANNAD.inc:218",
+      "first_use": "seen6801.ss:3110",
+      "prior_exports_immutable": true
+    },
+    "prior_routes_and_menus_unchanged": true,
+    "concrete_date_invented": false,
+    "chosen_voice": "680109281",
+    "commented_voice_excluded": "680109280",
+    "commented_nagisa_portrait_stays_absent": "after-story.19093680",
+    "original_daytime_bg132_preserved_despite_sunset_comment": true,
+    "original_daytime_return_bg144ah": true,
+    "new_knock_effects": 0,
+    "new_medical_cgs": 0,
+    "new_background_people": {
+      "BG147": [
+        "original anonymous ponytail woman reading newspaper/holding drink",
+        "original anonymous red-bow girl/blue hoodie",
+        "original anonymous pale-shirt young man seen from behind",
+        "original anonymous dark-ponytail woman behind partition"
+      ]
+    },
+    "shared_alias": {
+      "resource": "BG107N",
+      "canonical_resource": "BG007N1",
+      "canonical_output": "assets/art/april29/BG007N1.png",
+      "original_decoded_pixels_identical": true,
+      "duplicate_pngs": 0,
+      "duplicate_gpu_entries": 0,
+      "native_binding_verified": true
+    }
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after58/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "4ab3993a499efea763eb6cb911bf5bac157618c3767dfc5cc0effacb3483631b",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "f15d27d97cfdf1a1fdc32b95f1ad995dc19d465c",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after58/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after58.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after58-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 3,
+    "shared_existing_png_aliases": 1,
+    "same_gpu_texture_for_alias": true,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}
