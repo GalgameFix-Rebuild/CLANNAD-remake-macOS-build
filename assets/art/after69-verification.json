@@ -1,0 +1,310 @@
+{
+  "status": "completed",
+  "chapter_key": "after-69",
+  "title": "After Story · 夏日的邀约",
+  "score_fingerprint": "c0ad3eceea716481",
+  "user_art_acceptance": "pending",
+  "review_scope": "Full Sunday Sanae visit/invitation, changed town outing, restaurant parenthood/holiday conversation and nightly phone pressure/four-day plan. Eleven new raw PNGs,39 new voices and affected lost-years saves/history/navigation; earlier evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "e530be69d5e08d86956f556e5757dd4d4b2c695c",
+    "previous_fingerprint": "36eec04fcc5901ff",
+    "previous_events": 190979,
+    "previous_messages": 96323,
+    "previous_score": "assets/direction/opening-after68-complete-v5.json",
+    "previous_story": "assets/story/opening-after68-complete-v5.json",
+    "chapter_key": "after-69",
+    "title": "After Story · 夏日的邀约",
+    "source_ranges": {
+      "seen6802.ss": [
+        182,
+        458
+      ]
+    },
+    "previous_art_count": 1461,
+    "previous_art_canonical_sha256": "5f7b70701d21d978bb3a5e8b6a4a7188920142c10717b054944253ae1a9da185",
+    "previous_scene_anchors": 3951,
+    "previous_scene_anchors_canonical_sha256": "578a350f58f7b0329bd7566c3f2368fc828fd5cb3884e77df2cb5747ecdcd31f",
+    "scope_notes": [
+      "Full original Sunday afternoon invitation, changed town outing, family restaurant parenthood/holiday discussion, nightly phone pressure and four-day vacation plan. Stop before travel-eve459, next19105830.",
+      "Eleven raw PNGs: BG136 changed summer junction, BG144D no-dango room plus floor fan, BG144N1D closed-curtain lights-on night and eight white-knit Sanae variants. Source H means interlaced hands, not zoom; original bare forearms preserved. BG147 restaurant and its previously checked patrons directly reused.",
+      "All39 active voices preserved; source BGM21 and3000ms fade reused with FADE0 black cuts. Phone remains voice only; no signal effect or invented figures/props. No calendar/progress/choice/filter added, final19105820 remains KURO without extra endfade.",
+      "Eleven genuine profiles and34 authored prefixes plus both restaurant choices give68 paths. Only new content/media and affected prior lost-years saves/history/navigation checked."
+    ]
+  },
+  "totals": {
+    "messages": 96435,
+    "events": 191175,
+    "original_voices": 41104,
+    "logical_art_resources": 1472,
+    "canonical_art_pngs": 1465,
+    "checkpoints": 6087,
+    "timeline_anchors": 3986,
+    "timeline_kinds": {
+      "scene": 5236,
+      "choice": 306
+    },
+    "timeline_links": 6502
+  },
+  "incremental": {
+    "messages": 112,
+    "events": 196,
+    "original_voices_used": 39,
+    "new_voice_files": 39,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 11,
+    "new_portraits": 8,
+    "new_backgrounds": 3,
+    "new_logical_resources": 11,
+    "reused_art": 1,
+    "new_timeline_anchors": 35,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after69/python-tests.log",
+      "artifacts/after69/rust-tests.log",
+      "artifacts/after69/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after69/new-audio-verification.json",
+    "comparison": "artifacts/after69/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 46,
+      "record": "artifacts/after69/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 22,
+      "record": "artifacts/after69/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 68,
+  "manual_native_review": {
+    "status": "passed",
+    "saved_scene_contacts_viewed": [
+      "native-review/native-saves-0.jpg",
+      "native-review/native-saves-1.jpg"
+    ],
+    "focused_full_frames_viewed": [
+      "native-saves/saved-scenes/after69-art-CGSN11CH-art.png",
+      "native-saves/saved-scenes/after69-art-CGSN12CH-art.png",
+      "native-saves/saved-scenes/after69-scene-19105330-art.png",
+      "native-saves/saved-scenes/after69-scene-19105030-art.png",
+      "native-saves/saved-scenes/after69-art-BG144N1D-art.png",
+      "native-saves/resumed-saves/after69-old-finished-rollback.png"
+    ],
+    "observed": "All eight raw sprite expressions viewed over gray/blue-gray, both hand details inspected; all22 saved-scene/continuation cases viewed in contacts. Full day hands, restaurant hand pose, outdoor open eyes, night portrait-free room and old rollback viewed; clean edges, source expressions/pose/clothing/bow/bells, coherent hand/wrist overlap and framing. Await final navigation contacts before completion. All46 navigation/art entries inspected in final contacts: source backgrounds/expressions and portrait removal correct, phone scene remains empty, last line stays black. No visible alpha color fringe or geometry/framing issue found.",
+    "user_art_acceptance": "pending",
+    "navigation_contacts_viewed": [
+      "native-review/native-navigation-0.jpg",
+      "native-review/native-navigation-1.jpg",
+      "native-review/native-navigation-2.jpg"
+    ],
+    "resources": [
+      {
+        "resource": "BG144D",
+        "sha256": "bae0d7de00bed8cdebdbdd72d9cc18c18789c79b748f9a71a20a1383206f6685",
+        "raw_review": "Full raw PNG viewed before adoption. Same selected no-dango room and all furniture/camera/daylight preserved, original mint floor fan added at lower-left, lamp stays off; no new people/clutter/alcohol props. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after69-art-BG144D-art.png",
+        "actual_people": [],
+        "result": "passed"
+      },
+      {
+        "resource": "BG136",
+        "sha256": "f6b88f092f8cd29d746e54fef45d1f68aa8331f107fbb0debc1ed7c2cd4f5b3c",
+        "raw_review": "Full raw PNG viewed before adoption. Original empty junction, old corner shop/red vending machines/gold green-sign arch and new high-rise backdrop, plain asphalt road and distinct tiled tactile sidewalk, lush summer trees/clouds preserved; no new people or trains. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after69-art-BG136-art.png",
+        "actual_people": [],
+        "result": "passed"
+      },
+      {
+        "resource": "CGSN10C",
+        "sha256": "078b6ef48c042667ccc15ed12933e7096feb751998b0974a49157a399df7ad7c",
+        "raw_review": "Full raw PNG viewed before adoption. Adult Sanae identity and coherent tilted skull/ear/neck/shoulders, original open amber eyes/tiny closed gentle smile, crown antenna roots/long locks/yellow bow, white ribbed high-neck knit and paired gold bell pendant retained. Transparent alpha viewed over light gray and blue-gray, no visible red halo, matte soft neutral light, no hands invented. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after69-art-CGSN10C-art.png",
+        "actual_people": [
+          "Sanae Furukawa (adult)"
+        ],
+        "result": "passed"
+      },
+      {
+        "resource": "CGSN11C",
+        "sha256": "0181c8f4820afc9396d013fc10623d809c8c83fddfc299339317e99201ed21bb",
+        "raw_review": "Full raw PNG viewed before adoption. Eyes gently CLOSED into the original happy narrow arcs; tiny CLOSED soft smile and faint blush. Relaxed friendly brows, not neutral sleeping lines. Same selected body/hair/white knit/bow/paired bells/light/crop and clean transparent alpha, no hands invented. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after69-art-CGSN11C-art.png",
+        "actual_people": [
+          "Sanae Furukawa (adult)"
+        ],
+        "result": "passed"
+      },
+      {
+        "resource": "CGSN12C",
+        "sha256": "966b41d8f56a642e8dd2cc316dd5b7210a68820332fcf9e12774b28a0620faf7",
+        "raw_review": "Full raw PNG viewed before adoption. Eyes gently CLOSED into the original happy narrow arcs; small OPEN cheerful speaking/laughing mouth as original, with dark interior and a little soft pink, not a huge grin. Same selected body/hair/white knit/bow/paired bells/light/crop and clean transparent alpha, no hands invented. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after69-art-CGSN12C-art.png",
+        "actual_people": [
+          "Sanae Furukawa (adult)"
+        ],
+        "result": "passed"
+      },
+      {
+        "resource": "BG144N1D",
+        "sha256": "d5cfc41377b6e67fe46b5c3606eb1292ba08699906fe6a6e90e0a88f6bf8a957",
+        "raw_review": "Full raw PNG viewed before adoption. Original closed curtains, bright lights-on night and unlit pink lamp, same no-dango summer room/fan/furniture/pose retained; source phone voices have no visible person or new prop. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after69-art-BG144N1D-art.png",
+        "actual_people": [],
+        "result": "passed"
+      },
+      {
+        "resource": "CGSN14C",
+        "sha256": "c0eb2087f8e092ab3ac71eef8e1ee41f2e63b326d331117e40abb7cd4c033990",
+        "raw_review": "Full raw PNG viewed before adoption. Original OPEN amber eyes and gentle questioning brows; tiny round OPEN uncertain speaking mouth, preserve exact mildly questioning expression of14C, no smile. Same selected body/hair/white knit/bow/paired bells/light/crop and clean transparent alpha, no hands invented. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after69-art-CGSN14C-art.png",
+        "actual_people": [
+          "Sanae Furukawa (adult)"
+        ],
+        "result": "passed"
+      },
+      {
+        "resource": "CGSN15C",
+        "sha256": "b9973cd5e0a4fbe727baf3f0b15b01a8315efd8d9403cbc95f860b7874178327",
+        "raw_review": "Full raw PNG viewed before adoption. Original OPEN amber eyes and slightly firmer admonishing brows; small OPEN round speaking mouth, preserve exact gentle scolding concern of15C distinct from14C, no broad grin or anger teeth. Same selected body/hair/white knit/bow/paired bells/light/crop and clean transparent alpha, no hands invented. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after69-art-CGSN15C-art.png",
+        "actual_people": [
+          "Sanae Furukawa (adult)"
+        ],
+        "result": "passed"
+      },
+      {
+        "resource": "CGSN21C",
+        "sha256": "1b649420ae81b7f2c2a4d8f1b096c6f2e9d66116e5f9d505b1e8af1eac48cde9",
+        "raw_review": "Full raw PNG viewed before adoption. Original OPEN amber eyes, lowered nearly level serious/concerned brows and tiny CLOSED slightly downturned/neutral mouth. Preserve original quietly firm/sad expression, no smile. Same selected body/hair/white knit/bow/paired bells/light/crop and clean transparent alpha, no hands invented. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after69-art-CGSN21C-art.png",
+        "actual_people": [
+          "Sanae Furukawa (adult)"
+        ],
+        "result": "passed"
+      },
+      {
+        "resource": "CGSN11CH",
+        "sha256": "63a97291d58fac2d275d0e76bf84ab6c33fb000f59573a0b83f5cc592aec8c1f",
+        "raw_review": "Full raw PNG viewed before adoption. Original closed smiling eyes/tiny closed smile and lower-chest gently interlaced hands with bare forearms. H is hand pose, not zoom; same face/body/clothing/hair/bow/paired bells/neutral light and source crop retained. Fingers/wrists checked separately before adoption. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after69-art-CGSN11CH-art.png",
+        "actual_people": [
+          "Sanae Furukawa (adult)"
+        ],
+        "result": "passed"
+      },
+      {
+        "resource": "CGSN12CH",
+        "sha256": "9592951fdaf9dc056097fcd946bde3df917c151f98f3bfd3adaeb73e5d88d97a",
+        "raw_review": "Full raw PNG viewed before adoption. Original closed happy eyes/small OPEN cheerful mouth, same selected coherent interlaced hands/bare forearms/face/body/costume/bow/paired bells/crop/neutral light. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after69-art-CGSN12CH-art.png",
+        "actual_people": [
+          "Sanae Furukawa (adult)"
+        ],
+        "result": "passed"
+      }
+    ]
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19104700"
+    ],
+    "first_message": "after-story.19104710",
+    "first_background": "BG144D",
+    "terminal_messages": [
+      "after-story.19105820"
+    ],
+    "last_message_background": "KURO",
+    "finished_background": "KURO",
+    "extra_end_fade_added": false,
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19105830",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "predicate_only_fixtures": 0,
+    "genuine_entry_paths": 68,
+    "branch_message_counts": [
+      112
+    ],
+    "all_new_node_snapshots_restored": 112,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [],
+    "retained_character_tone": 0,
+    "prior_routes_and_menus_unchanged": true,
+    "concrete_date_invented": false,
+    "new_backgrounds": [
+      "BG136",
+      "BG144D",
+      "BG144N1D"
+    ],
+    "new_portraits": [
+      "CGSN10C",
+      "CGSN11C",
+      "CGSN12C",
+      "CGSN14C",
+      "CGSN15C",
+      "CGSN21C",
+      "CGSN11CH",
+      "CGSN12CH"
+    ],
+    "original_music": "BGM21",
+    "original_music_fades_ms": [
+      3000
+    ],
+    "muted_voices_excluded": [],
+    "phone_without_portraits": true,
+    "handholding_line_preserves_source_CGSN11C": true,
+    "new_child_dessert_waitress_handholding_cg_or_phone_sfx": false
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after69/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "a4e75d27cbe7ae3ac54da58c91866c3dc0d393d80f3813e377f150271a63307d",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus this chapter only, preserving private UI/art/music changes.",
+      "base_commit": "e530be69d5e08d86956f556e5757dd4d4b2c695c",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after69/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after69.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after69-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 11,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

@@ -271,3 +271,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 不再后悔的相遇：新增完整回忆CG `FGNG16` 与 `FGNG17B/A/D` 四张原始PNG，保留樱花／蓝白光景、原人物姿态与表情差分；游戏与对照页共用原件，生成位置为符号链接。见 [provenance.json](after67/provenance.json)、[after67-reuse.json](after67-reuse.json) 与 [after67-verification.json](after67-verification.json)。
 
 - After Story 流逝的岁月：新增日间房间 `BG044D` 一张原始PNG，移除原D版本没有的两只团子，七项其他美术直接复用原件。十处字幕与EC以原文本绘制，不复制图片。见 [provenance.json](after68/provenance.json)、[after68-reuse.json](after68-reuse.json)、[字幕来源](../story/after68-captions.json) 与 [after68-verification.json](after68-verification.json)。
+
+- After Story 夏日的邀约：新增11张原始PNG（三张夏日／日夜背景、早苗白色针织衫八张表情与交握双手差分），餐厅背景直接复用。逐张检查表情、透明轮廓、交握手指及游戏实际显示；对照页直接引用源文件。见 [provenance.json](after69/provenance.json)、[after69-reuse.json](after69-reuse.json) 与 [after69-verification.json](after69-verification.json)。

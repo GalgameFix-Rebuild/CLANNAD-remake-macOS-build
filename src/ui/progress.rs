@@ -1140,4 +1140,11 @@ mod tests {
         for (elapsed,logo,subtitle) in [(0,false,false),(400,false,false),(1400,true,false),(2150,true,true),(2548,true,true)] {let mut f=Frame::default();super::super::after_captions::draw(&mut f,"NAGISA_EC",0,None,elapsed);let main:Vec<_>=f.text.iter().filter(|t|t.id.starts_with("ec.logo.")&&!t.id.contains("trail")&&!t.id.ends_with("subtitle")).collect();assert_eq!(main.len(),7);assert_eq!(main.iter().any(|t|t.color[3]>0),logo);assert_eq!(f.text.iter().find(|t|t.id=="ec.logo.subtitle").unwrap().color[3]>0,subtitle);assert!(main.iter().all(|t|t.rect[0]>=0.&&t.rect[0]+t.rect[2]<=1280.));}
         for elapsed in [0,300,1620]{let mut f=Frame::default();super::super::after_captions::draw(&mut f,"NAGISA_EC",0,Some(1620),elapsed);assert!(f.text.iter().all(|t|t.color[3]==if elapsed<1620{255}else{0}));}
     }
+
+    #[test]
+    fn after69_summer_invitation_saves_and_history_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after69-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["19104710","19104850","19104950","19104990","19105030","19105100","19105400","19105550","19105630","19105820"]{ui.perform(Action::Jump(format!("after-story.{id}")));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());}
+        ui.perform(Action::Jump("after-story.19105630".into()));assert_eq!(ui.engine.node().speaker,"早苗");assert!(ui.director.state.portraits.is_empty());assert_eq!(ui.director.state.resource,"BG144N1D");ui.perform(Action::Jump("after-story.19105820".into()));assert_eq!(ui.director.state.resource,"KURO");ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("夏日的邀约")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
 }

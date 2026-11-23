@@ -27489,6 +27489,38 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGSN10AH",
           "label": "早苗 · 无袖上衣交握双手"
+        },
+        {
+          "id": "CGSN10C",
+          "label": "CGSN10C · 夏日邀约新增"
+        },
+        {
+          "id": "CGSN11C",
+          "label": "CGSN11C · 夏日邀约新增"
+        },
+        {
+          "id": "CGSN11CH",
+          "label": "CGSN11CH · 夏日邀约新增"
+        },
+        {
+          "id": "CGSN12C",
+          "label": "CGSN12C · 夏日邀约新增"
+        },
+        {
+          "id": "CGSN12CH",
+          "label": "CGSN12CH · 夏日邀约新增"
+        },
+        {
+          "id": "CGSN14C",
+          "label": "CGSN14C · 夏日邀约新增"
+        },
+        {
+          "id": "CGSN15C",
+          "label": "CGSN15C · 夏日邀约新增"
+        },
+        {
+          "id": "CGSN21C",
+          "label": "CGSN21C · 夏日邀约新增"
         }
       ],
       "versions": [
@@ -28315,6 +28347,110 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "e3fef98735b90198062c2e4274d4fe07aa6e6fca9a3b910dfadcc3ef41dc768f",
               "source": "reference/original/images/cgsn10ah/cgsn10ah.png"
+            },
+            "CGSN10C": {
+              "src": "../reference/original/images/cgsn10c/cgsn10c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "242e55a8dbd722d8a217d35eacb14b96b433fe504403465dc5a1c10a41ad969c",
+              "source": "reference/original/images/cgsn10c/cgsn10c.png"
+            },
+            "CGSN11C": {
+              "src": "../reference/original/images/cgsn11c/cgsn11c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "025233c4a90785cfc261a9ab439ea374e5d368e53a19f63a41cfa55e9a009675",
+              "source": "reference/original/images/cgsn11c/cgsn11c.png"
+            },
+            "CGSN11CH": {
+              "src": "../reference/original/images/cgsn11ch/cgsn11ch.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "a126888eb5920add3c0b45a968d507688d54af7f45598a09109bfb099c1093b6",
+              "source": "reference/original/images/cgsn11ch/cgsn11ch.png"
+            },
+            "CGSN12C": {
+              "src": "../reference/original/images/cgsn12c/cgsn12c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "149487bdaf0e6f393781d59ca1872f9def6cd72fa1576bcbdeafe65039960536",
+              "source": "reference/original/images/cgsn12c/cgsn12c.png"
+            },
+            "CGSN12CH": {
+              "src": "../reference/original/images/cgsn12ch/cgsn12ch.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "04ad434c490d86de2b5dad759758b578d3329574454f8f23c5b78639ed726f2d",
+              "source": "reference/original/images/cgsn12ch/cgsn12ch.png"
+            },
+            "CGSN14C": {
+              "src": "../reference/original/images/cgsn14c/cgsn14c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "31d1e6ddc30341cf15b5ea268fe0cd14cd8ef5e8c4559decf96be2a31fb1084c",
+              "source": "reference/original/images/cgsn14c/cgsn14c.png"
+            },
+            "CGSN15C": {
+              "src": "../reference/original/images/cgsn15c/cgsn15c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "4ada503d8b5061ea1acd7a1a743c411c325973f112628377fc385d9c89c68e7e",
+              "source": "reference/original/images/cgsn15c/cgsn15c.png"
+            },
+            "CGSN21C": {
+              "src": "../reference/original/images/cgsn21c/cgsn21c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "a966126356881cba79e5e3b1f9f02549eab44aa69e86c014d5fe990a2bf8b5a3",
+              "source": "reference/original/images/cgsn21c/cgsn21c.png"
             }
           }
         },
@@ -29141,6 +29277,110 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "0a4c07fdc93d35e6a03010eb38ce842a29ceeeb0f32775b0c40196f6971a23a5",
               "source": "assets/art/after54/CGSN10AH.png"
+            },
+            "CGSN10C": {
+              "src": "../assets/art/after69/CGSN10C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                0,
+                17,
+                1072,
+                1448
+              ],
+              "sha256": "078b6ef48c042667ccc15ed12933e7096feb751998b0974a49157a399df7ad7c",
+              "source": "assets/art/after69/CGSN10C.png"
+            },
+            "CGSN11C": {
+              "src": "../assets/art/after69/CGSN11C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                0,
+                17,
+                1041,
+                1448
+              ],
+              "sha256": "0181c8f4820afc9396d013fc10623d809c8c83fddfc299339317e99201ed21bb",
+              "source": "assets/art/after69/CGSN11C.png"
+            },
+            "CGSN11CH": {
+              "src": "../assets/art/after69/CGSN11CH.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                25,
+                17,
+                1064,
+                1448
+              ],
+              "sha256": "63a97291d58fac2d275d0e76bf84ab6c33fb000f59573a0b83f5cc592aec8c1f",
+              "source": "assets/art/after69/CGSN11CH.png"
+            },
+            "CGSN12C": {
+              "src": "../assets/art/after69/CGSN12C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                33,
+                20,
+                1070,
+                1448
+              ],
+              "sha256": "966b41d8f56a642e8dd2cc316dd5b7210a68820332fcf9e12774b28a0620faf7",
+              "source": "assets/art/after69/CGSN12C.png"
+            },
+            "CGSN12CH": {
+              "src": "../assets/art/after69/CGSN12CH.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                0,
+                13,
+                1070,
+                1448
+              ],
+              "sha256": "9592951fdaf9dc056097fcd946bde3df917c151f98f3bfd3adaeb73e5d88d97a",
+              "source": "assets/art/after69/CGSN12CH.png"
+            },
+            "CGSN14C": {
+              "src": "../assets/art/after69/CGSN14C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                0,
+                0,
+                1040,
+                1448
+              ],
+              "sha256": "c0eb2087f8e092ab3ac71eef8e1ee41f2e63b326d331117e40abb7cd4c033990",
+              "source": "assets/art/after69/CGSN14C.png"
+            },
+            "CGSN15C": {
+              "src": "../assets/art/after69/CGSN15C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                0,
+                20,
+                1039,
+                1448
+              ],
+              "sha256": "b9973cd5e0a4fbe727baf3f0b15b01a8315efd8d9403cbc95f860b7874178327",
+              "source": "assets/art/after69/CGSN15C.png"
+            },
+            "CGSN21C": {
+              "src": "../assets/art/after69/CGSN21C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                25,
+                19,
+                1039,
+                1448
+              ],
+              "sha256": "1b649420ae81b7f2c2a4d8f1b096c6f2e9d66116e5f9d505b1e8af1eac48cde9",
+              "source": "assets/art/after69/CGSN21C.png"
             }
           }
         }
@@ -45004,6 +45244,25 @@ window.ART_REVIEW_DATA = {
         "BG180",
         "CGSN10",
         "CGSN22"
+      ]
+    },
+    {
+      "id": "chapter-after-69",
+      "date": "after-69",
+      "name": "After Story · 夏日的邀约",
+      "resources": [
+        "BG136",
+        "BG144D",
+        "BG144N1D",
+        "BG147",
+        "CGSN10C",
+        "CGSN11C",
+        "CGSN11CH",
+        "CGSN12C",
+        "CGSN12CH",
+        "CGSN14C",
+        "CGSN15C",
+        "CGSN21C"
       ]
     }
   ],
@@ -116719,7 +116978,535 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG136": {
+      "id": "BG136",
+      "resource": "BG136",
+      "label": "BG136 · 夏日邀约新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG136": {
+              "src": "../reference/original/images/BG136/BG136.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "fe05571eb5afe95a6cc21e3aef788aa1cf72ce12a867ef65dde4dc15343309bf",
+              "source": "reference/original/images/BG136/BG136.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG136": {
+              "src": "../assets/art/after69/BG136.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "f6b88f092f8cd29d746e54fef45d1f68aa8331f107fbb0debc1ed7c2cd4f5b3c",
+              "source": "assets/art/after69/BG136.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG144D": {
+      "id": "BG144D",
+      "resource": "BG144D",
+      "label": "BG144D · 夏日邀约新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG144D": {
+              "src": "../reference/original/images/BG144D/BG144D.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "3b9e93ae825b8d493ebfa88d471aca9dc67d33277ba5249dec1f47cca5885646",
+              "source": "reference/original/images/BG144D/BG144D.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG144D": {
+              "src": "../assets/art/after69/BG144D.png",
+              "width": 1670,
+              "height": 942,
+              "bounds": [
+                0,
+                0,
+                1670,
+                942
+              ],
+              "sha256": "bae0d7de00bed8cdebdbdd72d9cc18c18789c79b748f9a71a20a1383206f6685",
+              "source": "assets/art/after69/BG144D.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG144N1D": {
+      "id": "BG144N1D",
+      "resource": "BG144N1D",
+      "label": "BG144N1D · 夏日邀约新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG144N1D": {
+              "src": "../reference/original/images/BG144N1D/BG144N1D.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "79ecbdaf7576cad7af0160560f19b0237fad441ac29c17faafb34fbd0ccddaa7",
+              "source": "reference/original/images/BG144N1D/BG144N1D.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG144N1D": {
+              "src": "../assets/art/after69/BG144N1D.png",
+              "width": 1670,
+              "height": 942,
+              "bounds": [
+                0,
+                0,
+                1670,
+                942
+              ],
+              "sha256": "d5cfc41377b6e67fe46b5c3606eb1292ba08699906fe6a6e90e0a88f6bf8a957",
+              "source": "assets/art/after69/BG144N1D.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN10C": {
+      "id": "CGSN10C",
+      "resource": "CGSN10C",
+      "label": "CGSN10C · 夏日邀约新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN10C": {
+              "src": "../reference/original/images/cgsn10c/cgsn10c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "242e55a8dbd722d8a217d35eacb14b96b433fe504403465dc5a1c10a41ad969c",
+              "source": "reference/original/images/cgsn10c/cgsn10c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN10C": {
+              "src": "../assets/art/after69/CGSN10C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                0,
+                17,
+                1072,
+                1448
+              ],
+              "sha256": "078b6ef48c042667ccc15ed12933e7096feb751998b0974a49157a399df7ad7c",
+              "source": "assets/art/after69/CGSN10C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN11C": {
+      "id": "CGSN11C",
+      "resource": "CGSN11C",
+      "label": "CGSN11C · 夏日邀约新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN11C": {
+              "src": "../reference/original/images/cgsn11c/cgsn11c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "025233c4a90785cfc261a9ab439ea374e5d368e53a19f63a41cfa55e9a009675",
+              "source": "reference/original/images/cgsn11c/cgsn11c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN11C": {
+              "src": "../assets/art/after69/CGSN11C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                0,
+                17,
+                1041,
+                1448
+              ],
+              "sha256": "0181c8f4820afc9396d013fc10623d809c8c83fddfc299339317e99201ed21bb",
+              "source": "assets/art/after69/CGSN11C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN11CH": {
+      "id": "CGSN11CH",
+      "resource": "CGSN11CH",
+      "label": "CGSN11CH · 夏日邀约新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN11CH": {
+              "src": "../reference/original/images/cgsn11ch/cgsn11ch.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "a126888eb5920add3c0b45a968d507688d54af7f45598a09109bfb099c1093b6",
+              "source": "reference/original/images/cgsn11ch/cgsn11ch.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN11CH": {
+              "src": "../assets/art/after69/CGSN11CH.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                25,
+                17,
+                1064,
+                1448
+              ],
+              "sha256": "63a97291d58fac2d275d0e76bf84ab6c33fb000f59573a0b83f5cc592aec8c1f",
+              "source": "assets/art/after69/CGSN11CH.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN12C": {
+      "id": "CGSN12C",
+      "resource": "CGSN12C",
+      "label": "CGSN12C · 夏日邀约新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN12C": {
+              "src": "../reference/original/images/cgsn12c/cgsn12c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "149487bdaf0e6f393781d59ca1872f9def6cd72fa1576bcbdeafe65039960536",
+              "source": "reference/original/images/cgsn12c/cgsn12c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN12C": {
+              "src": "../assets/art/after69/CGSN12C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                33,
+                20,
+                1070,
+                1448
+              ],
+              "sha256": "966b41d8f56a642e8dd2cc316dd5b7210a68820332fcf9e12774b28a0620faf7",
+              "source": "assets/art/after69/CGSN12C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN12CH": {
+      "id": "CGSN12CH",
+      "resource": "CGSN12CH",
+      "label": "CGSN12CH · 夏日邀约新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN12CH": {
+              "src": "../reference/original/images/cgsn12ch/cgsn12ch.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "04ad434c490d86de2b5dad759758b578d3329574454f8f23c5b78639ed726f2d",
+              "source": "reference/original/images/cgsn12ch/cgsn12ch.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN12CH": {
+              "src": "../assets/art/after69/CGSN12CH.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                0,
+                13,
+                1070,
+                1448
+              ],
+              "sha256": "9592951fdaf9dc056097fcd946bde3df917c151f98f3bfd3adaeb73e5d88d97a",
+              "source": "assets/art/after69/CGSN12CH.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN14C": {
+      "id": "CGSN14C",
+      "resource": "CGSN14C",
+      "label": "CGSN14C · 夏日邀约新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN14C": {
+              "src": "../reference/original/images/cgsn14c/cgsn14c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "31d1e6ddc30341cf15b5ea268fe0cd14cd8ef5e8c4559decf96be2a31fb1084c",
+              "source": "reference/original/images/cgsn14c/cgsn14c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN14C": {
+              "src": "../assets/art/after69/CGSN14C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                0,
+                0,
+                1040,
+                1448
+              ],
+              "sha256": "c0eb2087f8e092ab3ac71eef8e1ee41f2e63b326d331117e40abb7cd4c033990",
+              "source": "assets/art/after69/CGSN14C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN15C": {
+      "id": "CGSN15C",
+      "resource": "CGSN15C",
+      "label": "CGSN15C · 夏日邀约新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN15C": {
+              "src": "../reference/original/images/cgsn15c/cgsn15c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "4ada503d8b5061ea1acd7a1a743c411c325973f112628377fc385d9c89c68e7e",
+              "source": "reference/original/images/cgsn15c/cgsn15c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN15C": {
+              "src": "../assets/art/after69/CGSN15C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                0,
+                20,
+                1039,
+                1448
+              ],
+              "sha256": "b9973cd5e0a4fbe727baf3f0b15b01a8315efd8d9403cbc95f860b7874178327",
+              "source": "assets/art/after69/CGSN15C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN21C": {
+      "id": "CGSN21C",
+      "resource": "CGSN21C",
+      "label": "CGSN21C · 夏日邀约新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN21C": {
+              "src": "../reference/original/images/cgsn21c/cgsn21c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "a966126356881cba79e5e3b1f9f02549eab44aa69e86c014d5fe990a2bf8b5a3",
+              "source": "reference/original/images/cgsn21c/cgsn21c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN21C": {
+              "src": "../assets/art/after69/CGSN21C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                25,
+                19,
+                1039,
+                1448
+              ],
+              "sha256": "1b649420ae81b7f2c2a4d8f1b096c6f2e9d66116e5f9d505b1e8af1eac48cde9",
+              "source": "assets/art/after69/CGSN21C.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-68"
+  "defaultChapter": "chapter-after-69"
 };
