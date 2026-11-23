@@ -1,0 +1,214 @@
+{
+  "status": "completed",
+  "chapter_key": "after-51",
+  "title": "After Story · 新生命的消息",
+  "score_fingerprint": "8ffafcbe38fa7a8a",
+  "user_art_acceptance": "pending",
+  "review_scope": "Original complete birth-story opening, pregnancy discovery, family, sunset memory and Yoshino congratulations; new four raw art resources, 74 voices, genuine inherited paths and affected morning save states. Prior media evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "a3fdaa8aacb55442637b69ad1351a75abe4721a8",
+    "previous_fingerprint": "1c9f3f8114315ee7",
+    "previous_events": 187144,
+    "previous_messages": 94249,
+    "previous_score": "assets/direction/opening-after50-complete-v5.json",
+    "previous_story": "assets/story/opening-after50-complete-v5.json",
+    "chapter_key": "after-51",
+    "title": "After Story · 新生命的消息",
+    "source_ranges": {
+      "seen6801.ss": [
+        1,
+        548
+      ]
+    },
+    "previous_art_count": 1409,
+    "previous_art_canonical_sha256": "169a10b8d6daebc017d06c6dc292b6b1ee12d23f4c26d84214e486e75d92a6b0",
+    "previous_scene_anchors": 3407,
+    "previous_scene_anchors_canonical_sha256": "e7045f78175fa6467ca059e2227169542fcd24a1eb2b663a7d2d9b2e67b7ef88",
+    "scope_notes": [
+      "Full original birth story opening, pregnancy discovery and family response, hospital result, sunset return and full Yoshino congratulations; stop before early August title at549.",
+      "Resume the actual original seen6801 script JUMP; prior generic fallback is unreachable. Bind original seen6801 message IDs to the existing after-story namespace.",
+      "Reuse eleven genuine profiles and34 prior original prefixes plus both restaurant options:68 actual paths without synthetic flags or future progress.",
+      "Four raw new PNGs,29 unchanged art resources reused directly, no page image copies; same-pose sprite mothers and original fan/summer sunset retained.",
+      "Five source sepia commands bind memories, source sunset tone4 then0 retained, SET_TITLE remains OS window-title metadata.",
+      "Incremental74 original voices and affected previous morning live/tail/finished saves, history and navigation; old father bad ending stays finished.",
+      "Consume original pending portrait filters at the BC00/FG00 wipe, preventing the last sepia setting from leaking into source476 BG133Y; original _system_adv.inc SET_FILTER applies to back effect and original _CL_forCLANNAD.ss bc00 performs the authored wipe. Old frozen events unchanged."
+    ]
+  },
+  "totals": {
+    "messages": 94420,
+    "events": 187498,
+    "original_voices": 40346,
+    "logical_art_resources": 1413,
+    "canonical_art_pngs": 1407,
+    "checkpoints": 5486,
+    "timeline_anchors": 3444,
+    "timeline_kinds": {
+      "scene": 4694,
+      "choice": 306
+    },
+    "timeline_links": 5959
+  },
+  "incremental": {
+    "messages": 171,
+    "events": 354,
+    "original_voices_used": 74,
+    "new_voice_files": 74,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 4,
+    "new_portraits": 2,
+    "new_backgrounds": 2,
+    "new_logical_resources": 4,
+    "reused_art": 29,
+    "new_timeline_anchors": 37,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after51/python-tests.log",
+      "artifacts/after51/rust-tests.log",
+      "artifacts/after51/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after51/new-audio-verification.json",
+    "comparison": "artifacts/after51/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 41,
+      "record": "artifacts/after51/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 15,
+      "record": "artifacts/after51/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 56,
+  "native_temporary_storage": "Rust UI tests, native runtime and Chrome use chapter workspace temporary storage. Xvfb uses unprivileged user/mount namespace with chapter-local /tmp and bound X11 socket directory; no host mounts changed or unrelated cleanup.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "Complete new birth-story opening and four new raw art resources, plus directly affected previous morning save states, history and navigation.",
+    "raw_resources": [
+      "BG102",
+      "BG133Y",
+      "CGAK26A",
+      "CGSN11AH"
+    ],
+    "contact_sheets": [
+      "artifacts/after51/native-review/native-navigation-0.jpg",
+      "artifacts/after51/native-review/native-navigation-1.jpg",
+      "artifacts/after51/native-review/native-navigation-2.jpg",
+      "artifacts/after51/native-review/native-saves-0.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after51/native-saves/saved-scenes/after51-art-CGAK26A-art.png",
+      "artifacts/after51/native-saves/saved-scenes/after51-art-CGSN11AH-art.png",
+      "artifacts/after51/native-saves/saved-scenes/after51-art-BG133Y-art.png",
+      "artifacts/after51/native-navigation/group-37/after-story.19085230.png",
+      "artifacts/after51/native-navigation/group-37/after-story.19085360.png"
+    ],
+    "checks": [
+      "All41 navigation entries and15 saved/resumed cases viewed through four final contact sheets; five focused native frames inspected. All four raw generated PNGs viewed individually before adoption.",
+      "Summer family room keeps original layout and standing fan, with readable fan/table/floor contacts; sunset school gate preserves street geometry and original warm light from viewer-right.",
+      "New worried open-eye Akio retains cigarette, ash/smoke, adult proportions and rolled-sleeve shirt. Sanae keeps closed eyes, blush, original interlaced hand contacts, mint sleeveless blouse and pale collar; hands and head proportions inspected in native display.",
+      "Both new portraits fit existing parent extents and neutral lighting. No visible colored fringe in actual native frames; raw PNG alpha and colors unchanged.",
+      "Source sunset character tone4 on reused Nagisa blends with the new background and resets0 before memories. Five source sepia settings and original memory scenes preserved.",
+      "Pending portrait filter consumed at the authored transition, preventing sepia leakage; actual19085360 returns to normal warm sunset while memory frames remain sepia. Old frozen source events unchanged.",
+      "All68 genuine paths and171 new snapshots restored. Prior live, closing, holding and finished morning saves resume the original seen6801 jump; timed saves and finished save rollback to the actual original last message. Father bad ending stays finished.",
+      "Final Yoshino original voice680101460 continues on black, source SET_TITLE remains OS metadata, undated history and review progress isolation passed.",
+      "Only74 newly added voices inspected;29 unchanged media resources reuse prior evidence. Native app, isolated display and sound sink closed; no host mounts changed or unrelated files removed."
+    ],
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19083870"
+    ],
+    "previous_live_and_timed_closing_and_holding_and_finished_saves_resume": true,
+    "resumed_original_jump": "seen6801",
+    "previous_unreachable_generic_fallback_not_resumed": true,
+    "first_message": "after-story.19083900",
+    "terminal_messages": [
+      "after-story.19085610"
+    ],
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19085620",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "predicate_only_fixtures": 0,
+    "genuine_entry_paths": 68,
+    "branch_message_counts": [
+      171
+    ],
+    "all_new_node_snapshots_restored": 171,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [
+      4,
+      0
+    ],
+    "prior_routes_and_menus_unchanged": true,
+    "source_sepia_metadata_commands": 5,
+    "sepia_scene_events": 6,
+    "source_set_title_metadata": 1,
+    "source_set_title_is_os_window_metadata": true,
+    "final_yoshino_voice": {
+      "node": "after-story.19085600",
+      "resource": "KURO",
+      "voice": "680101460"
+    },
+    "original_visual_props": [
+      "summer fan beside living-room television with original room layout",
+      "summer school gate sunset with light from viewer-right",
+      "Akio concerned open eyes, original cigarette and smoke with plain rolled sleeve shirt",
+      "Sanae closed-eye smile, interlaced hands and mint sleeveless blouse with pale collar"
+    ]
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after51/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "8006c59c81840b1f4c6de45d52e021a0f60b4d259d23fda60b2353555ac4aa75",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "a3fdaa8aacb55442637b69ad1351a75abe4721a8",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after51/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after51.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after51-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 4,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

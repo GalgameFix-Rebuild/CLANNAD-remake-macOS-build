@@ -55,7 +55,7 @@ def message_id(scene, ident):
                'seen6445': 'nagisa-may-departure',
                'seen4904': 'kotomi-bad-date', 'seen4999': 'kotomi-bad-epilogue',
                'seen6729': 'nagisa-mei29', 'seen1009': 'fuko-prank8',
-               'seen7300': 'yukimura-ending', 'seen6800': 'after-story', 'seen7000': 'sanae', 'seen7100': 'yoshino', 'seen7500': 'misae', 'seen7600': 'kappei', 'seen4800': 'kotomi-epilogue'}
+               'seen7300': 'yukimura-ending', 'seen6800': 'after-story', 'seen6801': 'after-story', 'seen7000': 'sanae', 'seen7100': 'yoshino', 'seen7500': 'misae', 'seen7600': 'kappei', 'seen4800': 'kotomi-epilogue'}
     if scene in special: return f'{special[scene]}.{ident:08d}'
     chapter = parse_id('0' + scene[-3:]) - 13
     if scene[4] == '0': return f'chapter{chapter}.{ident:05d}'
@@ -372,7 +372,11 @@ class Compiler:
             args=m[3].strip().lstrip(',').strip()
             portraits = re.findall(r'(?:CG\w+|FG\w+)',args,re.I)
             if args and not portraits: raise ValueError(text)
-            self.scene(scene,line,int(m[2]),[p.upper() for p in portraits],resource='CURRENT',close=False,inherit_filter=True)
+            # Original back-effect settings belong to the next authored wipe.
+            # Consume portrait filters here so they cannot tint a later HAIKEI.
+            pending=getattr(self,'inline_message_tails',False) and self.pending_filter is not None
+            if pending:self.filter_mode,self.pending_filter=self.pending_filter,None
+            self.scene(scene,line,int(m[2]),[p.upper() for p in portraits],resource='CURRENT',close=False,inherit_filter=not pending)
         elif m := re.fullmatch(r'@FADE\((\d+)\)',text):
             self.background='KURO';self.scene(scene,line,int(m[1]),close=True,update_background=True)
         elif text in ['@KEIKA00','@KEIKA01','@KEIKA03']:
@@ -455,7 +459,7 @@ class Compiler:
         elif text=='@セピア０':
             self.pending_filter='sepia'
             self.emit('unsupported',scene,line,classification='nonvisual_metadata',command=text,
-                      reason='Filter parameters [75,30,20,255,8,64,0] bound to the next background scene.',
+                      reason='Filter parameters [75,30,20,255,8,64,0] bound to the next authored scene transition.',
                       macro_source=dict(file='_CL_forCLANNAD.inc',line=96))
         elif text in ['@キャラ色＿夕＿明','@キャラ色＿夕＿暗','@キャラ色＿基本','@キャラ色＿夕＿暗２','@キャラ色＿夕＿パン屋内','@キャラ色＿夕＿アパート内','@キャラ色＿夜','@キャラ色＿曇＿明','@キャラ色＿曇＿暗','@キャラ色＿体育館カーテン']:
             self.character_tone={'@キャラ色＿基本':0,'@キャラ色＿曇＿明':1,'@キャラ色＿曇＿暗':2,'@キャラ色＿夕＿明':3,'@キャラ色＿夕＿暗':4,'@キャラ色＿夕＿暗２':5,'@キャラ色＿夕＿パン屋内':6,'@キャラ色＿夕＿アパート内':7,'@キャラ色＿夜':9,'@キャラ色＿体育館カーテン':10}[text]
@@ -618,7 +622,7 @@ class Compiler:
 
 
 def main():
-    from after50 import build_chapter
+    from after51 import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}

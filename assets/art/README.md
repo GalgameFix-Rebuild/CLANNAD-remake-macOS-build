@@ -235,3 +235,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 变迁中的小镇：17项美术全部读取既有源文件，包括事务所、芳野工作表情、渚居家服、日夜房间、旧坂道与 `BG011` 开场绑定。无新增PNG及审阅图片副本，保留原首句黑场、后续事务所与回忆场景顺序。见 [after49-reuse.json](after49-reuse.json) 与 [after49-verification.json](after49-verification.json)。
 
 - After Story 温暖的清晨：晨间房间 `BG044AH` 和渚家居服 `CGNG10E/23E/25E` 共4项全部直接复用，保留双团子、原晨光和三种表情；没有新增PNG或审阅图片副本。见 [after50-reuse.json](after50-reuse.json) 与 [after50-verification.json](after50-verification.json)。
+
+- After Story 新生命的消息：新增带原电风扇的古河家夏季房间、夏季夕阳校门、秋生担忧含烟及早苗无袖薄荷色上衣闭眼交握双手，共4张原始PNG；29项已有资源直接复用。保留同地点布局与同姿势人物，回忆结束恢复正常夕阳画面；游戏和审阅页直接读取原件，生成位置为符号链接。见 [provenance.json](after51/provenance.json)、[after51-reuse.json](after51-reuse.json) 与 [after51-verification.json](after51-verification.json)。

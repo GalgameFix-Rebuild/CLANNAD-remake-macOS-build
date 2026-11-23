@@ -1,0 +1,199 @@
+{
+  "scope": "Birth story opening: original summer fan in Furukawa room, summer sunset school gate, concerned open-eye Akio cigarette expression, and Sanae closed-eye hands-clasped summer blouse.",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "newly_generated_images": 4,
+  "actual_people_checked": {
+    "CGAK26A": [
+      "Akio Furukawa"
+    ],
+    "CGSN11AH": [
+      "Sanae Furukawa"
+    ],
+    "BG102/BG133Y": []
+  },
+  "unadopted_candidates_retained": 0,
+  "assets": [
+    {
+      "resource": "BG102",
+      "kind": "background",
+      "alpha": false,
+      "output": "assets/art/after51/BG102.png",
+      "reference": "reference/original/images/BG102/BG102.png",
+      "people": [],
+      "prompt": "Use case: lighting-weather / precise-object-edit. Asset type: one widescreen 16:9 CLANNAD visual novel background, BG102, Furukawa family summer living room.\nIMAGE ROLES: Image1 is the adopted same-room rendering and exact camera/layout mother to edit. Image2 is original BG102, authoritative for the summer standing fan, other props and daytime ambience.\nCreate the summer variant of Image1. Keep its exact widescreen composition, room perspective, shoji at far left, television and VCR on the black low stand, white sliding partition, open central kitchen doorway with wooden dining chairs, refrigerator and small carrot magnet, tiled kitchen, pale cabinetry, and right wheeled wooden sideboard with telephone, small photo frame, plant, books and stacked rounded ceramic object. Keep the same low wooden table and tatami lines in the foreground. The required original summer change is the white oscillating floor fan at lower left beside the TV: round wire grille, pale blades, short angled neck and broad control-button base resting convincingly on tatami. Match its original placement and scale; no extra fan or air conditioner. Bright green summer foliage through the kitchen window and soft warm daylight, maintaining coherent contacts and shadows. Render as polished detailed hand-painted anime scenery matching Image1, with clean perspective, restrained highlights and readable surfaces. Empty room, no people, no text overlays, no UI, no logo/watermark. Full opaque 16:9 background; preserve all existing furniture locations and crop.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b3755b31-9b28-4edf-9f1d-eda67d95f780.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/april27/BG002.png",
+          "role": "Adopted exact same-room camera, layout and rendering mother",
+          "sha256": "ca92668aa68013cdf343dfce01244059231ed97171ce472f2e56a10b68fcc27e"
+        },
+        {
+          "path": "reference/original/images/BG102/BG102.png",
+          "role": "Original summer fan, props and daytime ambience",
+          "sha256": "98d64e89b56fd0925e4d0240f5e0260c4775e22dee28837b371eaaa29a557a1f"
+        }
+      ],
+      "size": [
+        1672,
+        941
+      ],
+      "opaque_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "90e050f35fef9fa2fb591b517ec945b9a1b61dae3e02d6851c4566ec821569c8",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Raw output viewed individually before adoption. Original room/fan, summer sunset, concerned cigarette face, or closed-eye summer blouse and coherent interlaced hands checked; no resize, color or alpha modification.",
+      "source_opaque_bounds": [
+        0,
+        0,
+        1280,
+        960
+      ]
+    },
+    {
+      "resource": "BG133Y",
+      "kind": "background",
+      "alpha": false,
+      "output": "assets/art/after51/BG133Y.png",
+      "reference": "reference/original/images/BG133Y/BG133Y.png",
+      "people": [],
+      "prompt": "Use case: lighting-weather. Asset type: one widescreen 16:9 CLANNAD visual novel background, BG133Y, summer school-gate street at sunset.\nIMAGE ROLES: Image1 is the adopted daytime same-location camera/layout mother to edit. Image2 is original BG133Y and controls the late-summer sunset direction, warmth and sky.\nChange only season-appropriate sunset lighting and sky in Image1 to match Image2. Preserve the precise street curve, camera, large left foreground tree and trunk, summer leaf masses, pavement and white road line, green guardrails, short left bollard, overhead wires and poles, school gate and concrete walls on the right, visible school building, manhole and distant buildings. Retain mature summer green leaves under warm orange light, not autumn foliage. Low sun comes from viewer-right around the school roof/gate, warm golden-orange light on road and walls, long coherent shadows toward lower-left, orange horizon and dusky muted violet upper sky as original. Preserve readable architecture and foliage rather than washing the whole scene out. Same polished hand-painted anime scenery, no camera zoom or changes to geometry. Empty street with no people, cars or invented props. No text, UI, watermark or decorative frame. Full opaque 16:9 image.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-c301c5ff-bc35-47b1-9f8e-059a73e276aa.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after38/BG133.png",
+          "role": "Adopted exact school-gate street layout and rendering mother",
+          "sha256": "93d56e073d05cf2513d4981516cec68ee17b07812027d4fee52b411a7570c78b"
+        },
+        {
+          "path": "reference/original/images/BG133Y/BG133Y.png",
+          "role": "Original summer sunset sky and light direction",
+          "sha256": "0c7a940123b35315808a50d1fc74e8a3d3cb7f601362a70fcd1ea01653be76c8"
+        }
+      ],
+      "size": [
+        1671,
+        941
+      ],
+      "opaque_bounds": [
+        0,
+        0,
+        1671,
+        941
+      ],
+      "sha256": "52e581b6646a6248c3c9b6b0ee1b3bf4f888f1d2fbe4480a0a6c8cd35fdd988a",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Raw output viewed individually before adoption. Original room/fan, summer sunset, concerned cigarette face, or closed-eye summer blouse and coherent interlaced hands checked; no resize, color or alpha modification.",
+      "source_opaque_bounds": [
+        0,
+        0,
+        1280,
+        960
+      ]
+    },
+    {
+      "resource": "CGAK26A",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after51/CGAK26A.png",
+      "reference": "reference/original/images/cgak26a/cgak26a.png",
+      "people": [
+        "Akio Furukawa"
+      ],
+      "prompt": "Use case: identity-preserve. Asset type: one transparent CLANNAD visual novel sprite, CGAK26A, adult Akio Furukawa.\nIMAGE ROLES: Image1 is the adopted same-pose white T-shirt sprite and exact rendering/scale/crop mother to edit. Image2 is original CGAK26A and controls only the target worried open-eye expression, brows, mouth and original cigarette detail.\nCreate this missing expression variant of Image1. Keep exactly the same adult man's identity, burgundy hair silhouette and layered locks, head angle, muscular neck and shoulder proportions, plain white rolled-short-sleeve crew-neck T-shirt and restrained folds, visible upper arms, body angle and crop. Open his eyes to the original dark brown, slightly lowered uncertain gaze. Preserve original26A raised/knitted inner brows and small asymmetric worried partly open mouth around the cigarette, suggesting concerned uncertainty; do not turn it into anger, a grin or wide-eyed surprise. Keep the same cigarette projecting toward viewer-left with original tip/ash and small white-grey rising smoke; no added sweat, tears, sunglasses or accessories. Neutral diffuse lighting with coherent soft cel shading; clean confident variable-width contours, refined uncluttered details, broad/medium hair locks and restrained highlights. Preserve the mother's 4:3 upper-body canvas, position and extent with complete hair tips and a clear margin above. Do not zoom out or add lower body. Exactly one isolated character, genuine transparent alpha PNG, no painted background/checkerboard, no colored matte fringe or floating specks, no text/UI/watermark. Do not alter the adopted source file; output is a new missing variant.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a12277ba-f29a-4a68-b164-269fdc490af5.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/april29/CGAK13A.png",
+          "role": "Adopted same-pose white-shirt/cigarette sprite mother; exact crop and rendering",
+          "sha256": "4f251f2488277e433e7b096595ebf1c6ddebfaba4b433d12c2385fa1e15f614c"
+        },
+        {
+          "path": "reference/original/images/cgak26a/cgak26a.png",
+          "role": "Original worried open-eye face, mouth, brows and cigarette details",
+          "sha256": "cfad605673c89c19085744713dcf640beddbc9d96c539060601acf6d7d4fe04d"
+        }
+      ],
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        333,
+        14,
+        1164,
+        1086
+      ],
+      "sha256": "20b29a966686b64f55be72aafb4232a600cf09561a077bbbe24bf2d634a8dfff",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Raw output viewed individually before adoption. Original room/fan, summer sunset, concerned cigarette face, or closed-eye summer blouse and coherent interlaced hands checked; no resize, color or alpha modification.",
+      "source_opaque_bounds": [
+        266,
+        0,
+        1069,
+        960
+      ],
+      "layout_reference": "CGAK13A",
+      "screen_top": 0.0,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGSN11AH",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after51/CGSN11AH.png",
+      "reference": "reference/original/images/cgsn11ah/cgsn11ah.png",
+      "people": [
+        "Sanae Furukawa"
+      ],
+      "prompt": "Use case: identity-preserve / precise-object-edit. Asset type: one transparent CLANNAD visual novel sprite, CGSN11AH, adult Sanae Furukawa in original summer sleeveless blouse, eyes closed and fingers lightly interlaced.\nIMAGE ROLES: Image1 is the adopted exact same hands-clasped pose and smile/head/hair rendering mother to edit. Image2 is original CGSN11AH, authoritative for the summer costume and exposed arms, facial expression, blush and hand contacts.\nCreate the missing summer-costume variant. Preserve Image1 head angle, closed happy arc-shaped eyes, small closed-mouth gentle smile, soft blush, adult identity, long honey-brown hair with two tall looping ahoge, large lavender back bow, body scale and the lightly interlaced hands held at her upper chest. Keep each visible finger and hand overlap coherent, five fingers on each hand without duplicates or fused anatomy. Replace only winter garments by Image2 original mint-green SLEEVELESS blouse with pale white/lavender pointed open collar, pale front button placket and small buttons. Bare shoulders, upper arms and forearms are exposed as original. Remove yellow turtleneck, yellow sleeves/cuffs, argyle knit and pink apron completely; no new jewelry or garment. Retain the exact existing head and hand positions and upper-body framing, no extra lower body or changed smile. Clean expressive anime contour lines and refined soft cel shading; hair in broad and medium layered locks with restrained natural highlights. Soft neutral diffuse light suited for reuse, no baked sunset rim. Same 4:3 canvas as Image1 with clear margin over hair, entire bow and intended visible hands preserved. Exactly one character on genuine transparent alpha, no background/checkerboard, colored edge contamination, floating specks, UI, text, watermark or collage. Output a new variant without changing the adopted source file.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-dc0555f2-131d-4912-bad3-c9e1a87dcbb0.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/april16-18/CGSN11HE.png",
+          "role": "Adopted same hands-clasped pose, closed-eye face, hair and rendering mother",
+          "sha256": "6d759bc25cfa8a78b35915bc5775cd2b8fdbdf63c42e0e73be34a789188769b7"
+        },
+        {
+          "path": "reference/original/images/cgsn11ah/cgsn11ah.png",
+          "role": "Original summer sleeveless mint blouse, collar, bare arms and hand contacts",
+          "sha256": "f4d90af09314d749f2e0c9f90055983ef649782bc67da75221f430626747d79c"
+        }
+      ],
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        319,
+        10,
+        1086,
+        1086
+      ],
+      "sha256": "5577e8d5320501a590d0c69a78fb36886016cdcdb3279bbeaf3fdd9a84ff731f",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Raw output viewed individually before adoption. Original room/fan, summer sunset, concerned cigarette face, or closed-eye summer blouse and coherent interlaced hands checked; no resize, color or alpha modification.",
+      "source_opaque_bounds": [
+        296,
+        34,
+        964,
+        960
+      ],
+      "layout_reference": "CGSN11HE",
+      "screen_top": 26.25,
+      "screen_bottom": 720.0
+    }
+  ],
+  "verification": "assets/art/after51-verification.json"
+}

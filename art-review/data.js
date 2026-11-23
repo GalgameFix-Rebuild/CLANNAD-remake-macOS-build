@@ -26993,6 +26993,10 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGSN23B",
           "label": ""
+        },
+        {
+          "id": "CGSN11AH",
+          "label": "早苗 · 夏装闭眼交握双手"
         }
       ],
       "versions": [
@@ -27767,6 +27771,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "f51c8e7ea6574a51b4c09ede03aa66165c081e866a394cf4da4f7da418552949",
               "source": "reference/original/images/cgsn23b/cgsn23b.png"
+            },
+            "CGSN11AH": {
+              "src": "../reference/original/images/cgsn11ah/cgsn11ah.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "f4d90af09314d749f2e0c9f90055983ef649782bc67da75221f430626747d79c",
+              "source": "reference/original/images/cgsn11ah/cgsn11ah.png"
             }
           }
         },
@@ -28541,6 +28558,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "5a3105c79189555f6f2c5b9f411470a27436fa8ef84f34eda41ddc03b47c0ada",
               "source": "assets/art/after42/CGSN23B.png"
+            },
+            "CGSN11AH": {
+              "src": "../assets/art/after51/CGSN11AH.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                258,
+                0,
+                1434,
+                1086
+              ],
+              "sha256": "5577e8d5320501a590d0c69a78fb36886016cdcdb3279bbeaf3fdd9a84ff731f",
+              "source": "assets/art/after51/CGSN11AH.png"
             }
           }
         }
@@ -28998,6 +29028,10 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGAK15H",
           "label": "秋生 · 墨镜"
+        },
+        {
+          "id": "CGAK26A",
+          "label": "秋生 · 担忧与香烟"
         }
       ],
       "versions": [
@@ -30461,6 +30495,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "68bbcc3ea7a800e486568d668eb5fb06a48959069203a9c52f5f513750ab9950",
               "source": "reference/original/images/cgak15h/cgak15h.png"
+            },
+            "CGAK26A": {
+              "src": "../reference/original/images/cgak26a/cgak26a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                266,
+                0,
+                1069,
+                960
+              ],
+              "sha256": "cfad605673c89c19085744713dcf640beddbc9d96c539060601acf6d7d4fe04d",
+              "source": "reference/original/images/cgak26a/cgak26a.png"
             }
           }
         },
@@ -31924,6 +31971,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "e9a4d0b800276d0e10eb0b5336117a7cf4227f5b3e5f0b1ea1fe0480ebc07852",
               "source": "assets/art/after48/CGAK15H.png"
+            },
+            "CGAK26A": {
+              "src": "../assets/art/after51/CGAK26A.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                138,
+                11,
+                1428,
+                1086
+              ],
+              "sha256": "20b29a966686b64f55be72aafb4232a600cf09561a077bbbe24bf2d634a8dfff",
+              "source": "assets/art/after51/CGAK26A.png"
             }
           }
         }
@@ -43758,6 +43818,46 @@ window.ART_REVIEW_DATA = {
         "CGNG10E",
         "CGNG23E",
         "CGNG25E"
+      ]
+    },
+    {
+      "id": "chapter-after-51",
+      "date": "after-51",
+      "name": "After Story · 新生命的消息",
+      "resources": [
+        "BG006",
+        "BG007",
+        "BG102",
+        "BG107",
+        "BG133Y",
+        "BG148",
+        "BG180",
+        "CGAK10A",
+        "CGAK12A",
+        "CGAK13A",
+        "CGAK14A",
+        "CGAK19A",
+        "CGAK21A",
+        "CGAK24A",
+        "CGAK25A",
+        "CGAK26A",
+        "CGNG10D",
+        "CGNG10Z",
+        "CGNG13D",
+        "CGNG16D",
+        "CGNG17D",
+        "CGNG22D",
+        "CGNG23Z",
+        "CGNG31D",
+        "CGNG32D",
+        "CGSN10A",
+        "CGSN10E",
+        "CGSN11AH",
+        "CGSN11HE",
+        "CGSN12A",
+        "CGSN15A",
+        "CGYS12",
+        "CGYS13"
       ]
     }
   ],
@@ -112977,7 +113077,199 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG102": {
+      "id": "BG102",
+      "resource": "BG102",
+      "label": "古河家 · 夏季电风扇",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG102": {
+              "src": "../reference/original/images/BG102/BG102.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "98d64e89b56fd0925e4d0240f5e0260c4775e22dee28837b371eaaa29a557a1f",
+              "source": "reference/original/images/BG102/BG102.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG102": {
+              "src": "../assets/art/after51/BG102.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "90e050f35fef9fa2fb591b517ec945b9a1b61dae3e02d6851c4566ec821569c8",
+              "source": "assets/art/after51/BG102.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG133Y": {
+      "id": "BG133Y",
+      "resource": "BG133Y",
+      "label": "夏季校门 · 夕阳",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG133Y": {
+              "src": "../reference/original/images/BG133Y/BG133Y.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "0c7a940123b35315808a50d1fc74e8a3d3cb7f601362a70fcd1ea01653be76c8",
+              "source": "reference/original/images/BG133Y/BG133Y.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG133Y": {
+              "src": "../assets/art/after51/BG133Y.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "52e581b6646a6248c3c9b6b0ee1b3bf4f888f1d2fbe4480a0a6c8cd35fdd988a",
+              "source": "assets/art/after51/BG133Y.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK26A": {
+      "id": "CGAK26A",
+      "resource": "CGAK26A",
+      "label": "秋生 · 担忧与香烟",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK26A": {
+              "src": "../reference/original/images/cgak26a/cgak26a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                266,
+                0,
+                1069,
+                960
+              ],
+              "sha256": "cfad605673c89c19085744713dcf640beddbc9d96c539060601acf6d7d4fe04d",
+              "source": "reference/original/images/cgak26a/cgak26a.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK26A": {
+              "src": "../assets/art/after51/CGAK26A.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                138,
+                11,
+                1428,
+                1086
+              ],
+              "sha256": "20b29a966686b64f55be72aafb4232a600cf09561a077bbbe24bf2d634a8dfff",
+              "source": "assets/art/after51/CGAK26A.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN11AH": {
+      "id": "CGSN11AH",
+      "resource": "CGSN11AH",
+      "label": "早苗 · 夏装闭眼交握双手",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN11AH": {
+              "src": "../reference/original/images/cgsn11ah/cgsn11ah.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "f4d90af09314d749f2e0c9f90055983ef649782bc67da75221f430626747d79c",
+              "source": "reference/original/images/cgsn11ah/cgsn11ah.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN11AH": {
+              "src": "../assets/art/after51/CGSN11AH.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                258,
+                0,
+                1434,
+                1086
+              ],
+              "sha256": "5577e8d5320501a590d0c69a78fb36886016cdcdb3279bbeaf3fdd9a84ff731f",
+              "source": "assets/art/after51/CGSN11AH.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-50"
+  "defaultChapter": "chapter-after-51"
 };
