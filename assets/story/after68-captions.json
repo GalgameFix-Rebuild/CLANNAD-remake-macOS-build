@@ -1,0 +1,254 @@
+{
+  "scope": "Native word recreation of original localized caption images; exact original database rows, no caption bitmaps copied.",
+  "copied_caption_bitmaps": 0,
+  "captions": [
+    {
+      "resource": "FGMS42",
+      "chinese": "我们在攀登着。",
+      "japanese": "俺たちは登って行く。",
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "source_text_id": 20002560,
+      "localization": {
+        "path": "reference/original/localization/text20.dbs.csv",
+        "line": 259
+      },
+      "references": [
+        {
+          "path": "reference/original/images/FGMS42_ZH/FGMS42_ZH.png",
+          "sha256": "d8225a9b99ee342cc943999cac4802713cb98d065a359d0521968df1c75c5451"
+        },
+        {
+          "path": "reference/original/images/FGMS42/FGMS42.png",
+          "sha256": "60b21274715515b65383236bf99d44786d210d9017b2f50c2f721870293d7aa2"
+        }
+      ],
+      "method": "Exact original localization row, checked against actual localized bitmap/source; drawn as live native text, no raster copies."
+    },
+    {
+      "resource": "FGMS43",
+      "chinese": "只是按着以前的习惯在活着。",
+      "japanese": "ただ、惰性のように生きていた。",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "source_text_id": 20002580,
+      "localization": {
+        "path": "reference/original/localization/text20.dbs.csv",
+        "line": 261
+      },
+      "references": [
+        {
+          "path": "reference/original/images/FGMS43_ZH/FGMS43_ZH.png",
+          "sha256": "91ea4d13688e7157b0eb2e2d96d96ecccb8b2f2e25960f0a11efa67651883d09"
+        },
+        {
+          "path": "reference/original/images/FGMS43/FGMS43.png",
+          "sha256": "32b05c62223fadf8292732565aa8ee52966a9eb7ae0f319753b5f7205f758072"
+        }
+      ],
+      "method": "Exact original localization row, checked against actual localized bitmap/source; drawn as live native text, no raster copies."
+    },
+    {
+      "resource": "FGMS44",
+      "chinese": "起床，",
+      "japanese": "起きて、",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "source_text_id": 20002590,
+      "localization": {
+        "path": "reference/original/localization/text20.dbs.csv",
+        "line": 262
+      },
+      "references": [
+        {
+          "path": "reference/original/images/FGMS44_ZH/FGMS44_ZH.png",
+          "sha256": "9db5d31cf2ea8ee4a8c671243cfa2c525695be3d4bf43a90308c98e10e60471e"
+        },
+        {
+          "path": "reference/original/images/FGMS44/FGMS44.png",
+          "sha256": "f767f4a93b57a2b144b999921b1ce557426b8d3c63b03d92daf3061c9264d6df"
+        }
+      ],
+      "method": "Exact original localization row, checked against actual localized bitmap/source; drawn as live native text, no raster copies."
+    },
+    {
+      "resource": "FGMS45",
+      "chinese": "起床，外出工作，",
+      "japanese": "起きて、仕事に出かけて、",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "source_text_id": 20002600,
+      "localization": {
+        "path": "reference/original/localization/text20.dbs.csv",
+        "line": 263
+      },
+      "references": [
+        {
+          "path": "reference/original/images/FGMS45_ZH/FGMS45_ZH.png",
+          "sha256": "66816db03a0ac3ace2b2012dadde7ed0b857ccdab15eb08e91bdade77203603b"
+        },
+        {
+          "path": "reference/original/images/FGMS45/FGMS45.png",
+          "sha256": "9a722e655e60df8f40662c86d645a846aa4d5fadbef46f5d541b18a01105cddb"
+        }
+      ],
+      "method": "Exact original localization row, checked against actual localized bitmap/source; drawn as live native text, no raster copies."
+    },
+    {
+      "resource": "FGMS46",
+      "chinese": "起床，外出工作，吃饭，",
+      "japanese": "起きて、仕事に出かけて、食べて、",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "source_text_id": 20002610,
+      "localization": {
+        "path": "reference/original/localization/text20.dbs.csv",
+        "line": 264
+      },
+      "references": [
+        {
+          "path": "reference/original/images/FGMS46_ZH/FGMS46_ZH.png",
+          "sha256": "e18fd3a6a119b04239e722b15d6851f88cd437478d90e76958666c3f5e88becd"
+        },
+        {
+          "path": "reference/original/images/FGMS46/FGMS46.png",
+          "sha256": "9328da1d02f469635781f0ba2544e3312ab39a51f2e25e5c2dba03bde1c445d7"
+        }
+      ],
+      "method": "Exact original localization row, checked against actual localized bitmap/source; drawn as live native text, no raster copies."
+    },
+    {
+      "resource": "FGMS47",
+      "chinese": "起床，外出工作，吃饭，睡觉…",
+      "japanese": "起きて、仕事に出かけて、食べて、寝て…",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "source_text_id": 20002620,
+      "localization": {
+        "path": "reference/original/localization/text20.dbs.csv",
+        "line": 265
+      },
+      "references": [
+        {
+          "path": "reference/original/images/FGMS47_ZH/FGMS47_ZH.png",
+          "sha256": "5a2b12b19385c8163c5663366a1f5f9495b4632ad25b6b0ea956f167b7f7debc"
+        },
+        {
+          "path": "reference/original/images/FGMS47/FGMS47.png",
+          "sha256": "4e3ae4d251dba25f31633f923fd10a806405b9d108372f2def7000a48cdfc89e"
+        }
+      ],
+      "method": "Exact original localization row, checked against actual localized bitmap/source; drawn as live native text, no raster copies."
+    },
+    {
+      "resource": "FGMS48",
+      "chinese": "仅仅是在重复身体已经记住了的动作。",
+      "japanese": "体が覚えていることを、繰り返すだけ。",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "source_text_id": 20002630,
+      "localization": {
+        "path": "reference/original/localization/text20.dbs.csv",
+        "line": 266
+      },
+      "references": [
+        {
+          "path": "reference/original/images/FGMS48_ZH/FGMS48_ZH.png",
+          "sha256": "c75470850ef3fa8d8b19163df4ebc1ad9d966e7b8a97ee5973b174a8377fc91c"
+        },
+        {
+          "path": "reference/original/images/FGMS48/FGMS48.png",
+          "sha256": "8f6037cf3ab0fc74b334e30271bed08b94987d3906dcee307ee4e72a79dbe725"
+        }
+      ],
+      "method": "Exact original localization row, checked against actual localized bitmap/source; drawn as live native text, no raster copies."
+    },
+    {
+      "resource": "FGMS49",
+      "chinese": "一直过着这样的日子。",
+      "japanese": "そんな日々に生きていた。",
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "source_text_id": 20002640,
+      "localization": {
+        "path": "reference/original/localization/text20.dbs.csv",
+        "line": 267
+      },
+      "references": [
+        {
+          "path": "reference/original/images/FGMS49_ZH/FGMS49_ZH.png",
+          "sha256": "c0cc7c03af4765404893509908eac131f6dfbbc113a7971b8ef6b5888f159cc4"
+        },
+        {
+          "path": "reference/original/images/FGMS49/FGMS49.png",
+          "sha256": "44bae93f2ffce6a43bf1a45c95df3a16f3e02f1e509c8613fdcb884b17400f65"
+        }
+      ],
+      "method": "Exact original localization row, checked against actual localized bitmap/source; drawn as live native text, no raster copies."
+    }
+  ],
+  "reused_native_captions": [
+    "FGMS33",
+    "FGMS34"
+  ],
+  "ec": {
+    "source": "reference/original/scripts/source/seen9082.ss",
+    "macro": "reference/original/scripts/source/_CL_forCLANNAD.inc:1187",
+    "native_resources": [
+      "NAGISA_EC_INTRO",
+      "NAGISA_EC"
+    ],
+    "original_title": "CLANNAD",
+    "original_subtitle": "- クラナド -",
+    "initial_hold_ms": 800,
+    "main_reveal_ms": [
+      400,
+      1750
+    ],
+    "subtitle_reveal_ms": [
+      1400,
+      1148
+    ],
+    "fade_ms": [
+      300,
+      1320
+    ],
+    "blocking_total_ms": 13968,
+    "music_fade_ms": 6000,
+    "renderer": "New live typography recreation of original lower-right travel/sharpening; original timing/identity retained, no original logo bitmap copied.",
+    "gan_sources": [
+      {
+        "path": "reference/original/animation/sccec00.gan",
+        "sha256": "a5ca4540cf5969c49136fb4034ef99effa13613f74bf87d08541994fb2d4b1f6"
+      },
+      {
+        "path": "reference/original/animation/sccec10.gan",
+        "sha256": "2ad083723c3f35821f26a5997a87cc2d1c60a91ce76b9a649dfb3c290bf69601"
+      }
+    ]
+  }
+}

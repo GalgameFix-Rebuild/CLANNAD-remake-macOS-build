@@ -44990,6 +44990,21 @@ window.ART_REVIEW_DATA = {
         "FGNG17B",
         "FGNG17D"
       ]
+    },
+    {
+      "id": "chapter-after-68",
+      "date": "after-68",
+      "name": "After Story · 流逝的岁月",
+      "resources": [
+        "BG044D",
+        "BG048Y",
+        "BG049",
+        "BG080",
+        "BG084",
+        "BG180",
+        "CGSN10",
+        "CGSN22"
+      ]
     }
   ],
   "chapterAssets": {
@@ -116656,7 +116671,55 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG044D": {
+      "id": "BG044D",
+      "resource": "BG044D",
+      "label": "BG044D · 流逝岁月新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG044D": {
+              "src": "../reference/original/images/BG044D/BG044D.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "a411fc6e5f2a8c39b070c0fafc9902135312730799a3a405516f6cd2fbd4e8ce",
+              "source": "reference/original/images/BG044D/BG044D.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG044D": {
+              "src": "../assets/art/after68/BG044D.png",
+              "width": 1670,
+              "height": 942,
+              "bounds": [
+                0,
+                0,
+                1670,
+                942
+              ],
+              "sha256": "cea782350090528ed6908ffe6afb82a3c25079b5e3a9ac4fa7e985a49fefbe60",
+              "source": "assets/art/after68/BG044D.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-67"
+  "defaultChapter": "chapter-after-68"
 };

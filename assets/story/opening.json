@@ -2055954,11 +2055954,1005 @@
       "background": "FGNG17A",
       "portraits": [],
       "music_resource": "BGM02B",
+      "alternatives": [
+        "after-story.19104210"
+      ],
+      "next": "after-story.19104210"
+    },
+    {
+      "id": "after-story.19104210",
+      "text": "「休息一下吧？」",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 74,
+        "text_id": 19104210
+      },
+      "text_size": 27,
+      "background": "BG048Y",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104220"
+      ],
+      "next": "after-story.19104220"
+    },
+    {
+      "id": "after-story.19104220",
+      "text": "这句话已经听得耳朵起茧了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 75,
+        "text_id": 19104220
+      },
+      "text_size": 27,
+      "background": "BG048Y",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104230"
+      ],
+      "next": "after-story.19104230"
+    },
+    {
+      "id": "after-story.19104230",
+      "text": "但我却没那么做。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 76,
+        "text_id": 19104230
+      },
+      "text_size": 27,
+      "background": "BG048Y",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104240"
+      ],
+      "next": "after-story.19104240"
+    },
+    {
+      "id": "after-story.19104240",
+      "text": "不停地工作甚至连休假都放弃了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 77,
+        "text_id": 19104240
+      },
+      "text_size": 27,
+      "background": "BG048Y",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104250"
+      ],
+      "next": "after-story.19104250"
+    },
+    {
+      "id": "after-story.19104250",
+      "text": "但是活儿不是每天都有，总有闲下来的时候。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 82,
+        "text_id": 19104250
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104260"
+      ],
+      "next": "after-story.19104260"
+    },
+    {
+      "id": "after-story.19104260",
+      "text": "有一天，我尝试花钱来填补这些空隙。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 83,
+        "text_id": 19104260
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104270"
+      ],
+      "next": "after-story.19104270"
+    },
+    {
+      "id": "after-story.19104270",
+      "text": "一试才发现，原来这比我预想中的还要有效果。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 84,
+        "text_id": 19104270
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104280"
+      ],
+      "next": "after-story.19104280"
+    },
+    {
+      "id": "after-story.19104280",
+      "text": "从那天起我就在工作中存钱，等到闲暇时就花钱来消遣。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 85,
+        "text_id": 19104280
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104290"
+      ],
+      "next": "after-story.19104290"
+    },
+    {
+      "id": "after-story.19104290",
+      "text": "开始沾上了烟酒。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 86,
+        "text_id": 19104290
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104300"
+      ],
+      "next": "after-story.19104300"
+    },
+    {
+      "id": "after-story.19104300",
+      "text": "但当我回过神到现实中来时，突然觉得脚下一空差点跌落至谷底。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 91,
+        "text_id": 19104300
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104310"
+      ],
+      "next": "after-story.19104310"
+    },
+    {
+      "id": "after-story.19104310",
+      "text": "难道我比常人要脆弱吗？",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 92,
+        "text_id": 19104310
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104320"
+      ],
+      "next": "after-story.19104320"
+    },
+    {
+      "id": "after-story.19104320",
+      "text": "还是说我遭遇了这世上超出常人的悲剧吗？",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 93,
+        "text_id": 19104320
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104330"
+      ],
+      "next": "after-story.19104330"
+    },
+    {
+      "id": "after-story.19104330",
+      "text": "我也不太清楚。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 94,
+        "text_id": 19104330
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104340"
+      ],
+      "next": "after-story.19104340"
+    },
+    {
+      "id": "after-story.19104340",
+      "text": "我只能说这对我来说太过于艰辛。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 95,
+        "text_id": 19104340
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104350"
+      ],
+      "next": "after-story.19104350"
+    },
+    {
+      "id": "after-story.19104350",
+      "text": "所以只好忘我地劳动与消遣。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 96,
+        "text_id": 19104350
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104360"
+      ],
+      "next": "after-story.19104360"
+    },
+    {
+      "id": "after-story.19104360",
+      "text": "为了让我没有闲暇去思考。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 97,
+        "text_id": 19104360
+      },
+      "text_size": 27,
+      "background": "BG080",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104380"
+      ],
+      "next": "after-story.19104380"
+    },
+    {
+      "id": "after-story.19104380",
+      "text": "「来，这是爸爸。」",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680200020",
+      "source": {
+        "scene": "seen6802",
+        "line": 110,
+        "text_id": 19104380
+      },
+      "text_size": 27,
+      "background": "BG044D",
+      "portraits": [
+        "CGSN10"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104390"
+      ],
+      "next": "after-story.19104390"
+    },
+    {
+      "id": "after-story.19104390",
+      "text": "早苗阿姨的声音从近处传来。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 111,
+        "text_id": 19104390
+      },
+      "text_size": 27,
+      "background": "BG044D",
+      "portraits": [
+        "CGSN10"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104400"
+      ],
+      "next": "after-story.19104400"
+    },
+    {
+      "id": "after-story.19104400",
+      "text": "「知道什么是爸爸吗？快看。」",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680200040",
+      "source": {
+        "scene": "seen6802",
+        "line": 113,
+        "text_id": 19104400
+      },
+      "text_size": 27,
+      "background": "BG044D",
+      "portraits": [
+        "CGSN10"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104410"
+      ],
+      "next": "after-story.19104410"
+    },
+    {
+      "id": "after-story.19104410",
+      "text": "有个小东西碰到了我的大腿。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 117,
+        "text_id": 19104410
+      },
+      "text_size": 27,
+      "background": "BG044D",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104420"
+      ],
+      "next": "after-story.19104420"
+    },
+    {
+      "id": "after-story.19104420",
+      "text": "我好难过。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 118,
+        "text_id": 19104420
+      },
+      "text_size": 27,
+      "background": "BG044D",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104430"
+      ],
+      "next": "after-story.19104430"
+    },
+    {
+      "id": "after-story.19104430",
+      "text": "早苗阿姨和我失去的那个人过于相像。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 119,
+        "text_id": 19104430
+      },
+      "text_size": 27,
+      "background": "BG044D",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104440"
+      ],
+      "next": "after-story.19104440"
+    },
+    {
+      "id": "after-story.19104440",
+      "text": "而摸着我的脚的那双小手的主人也是。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 120,
+        "text_id": 19104440
+      },
+      "text_size": 27,
+      "background": "BG044D",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104450"
+      ],
+      "next": "after-story.19104450"
+    },
+    {
+      "id": "after-story.19104450",
+      "text": "我低下头。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 121,
+        "text_id": 19104450
+      },
+      "text_size": 27,
+      "background": "BG044D",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104460"
+      ],
+      "next": "after-story.19104460"
+    },
+    {
+      "id": "after-story.19104460",
+      "text": "没想到我居然会这么脆弱。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 122,
+        "text_id": 19104460
+      },
+      "text_size": 27,
+      "background": "BG044D",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104470"
+      ],
+      "next": "after-story.19104470"
+    },
+    {
+      "id": "after-story.19104470",
+      "text": "小声地嘀咕着请原谅我。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 123,
+        "text_id": 19104470
+      },
+      "text_size": 27,
+      "background": "BG044D",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104480"
+      ],
+      "next": "after-story.19104480"
+    },
+    {
+      "id": "after-story.19104480",
+      "text": "「对不起…」",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680200060",
+      "source": {
+        "scene": "seen6802",
+        "line": 128,
+        "text_id": 19104480
+      },
+      "text_size": 27,
+      "background": "BG044D",
+      "portraits": [
+        "CGSN22"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104490"
+      ],
+      "next": "after-story.19104490"
+    },
+    {
+      "id": "after-story.19104490",
+      "text": "早苗阿姨道着歉。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 129,
+        "text_id": 19104490
+      },
+      "text_size": 27,
+      "background": "BG044D",
+      "portraits": [
+        "CGSN22"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104500"
+      ],
+      "next": "after-story.19104500"
+    },
+    {
+      "id": "after-story.19104500",
+      "text": "「不…是我不好…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 130,
+        "text_id": 19104500
+      },
+      "text_size": 27,
+      "background": "BG044D",
+      "portraits": [
+        "CGSN22"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104510"
+      ],
+      "next": "after-story.19104510"
+    },
+    {
+      "id": "after-story.19104510",
+      "text": "「那今天我们就先回去了。」",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680200080",
+      "source": {
+        "scene": "seen6802",
+        "line": 135,
+        "text_id": 19104510
+      },
+      "text_size": 27,
+      "background": "BG044D",
+      "portraits": [
+        "CGSN10"
+      ],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104520"
+      ],
+      "next": "after-story.19104520"
+    },
+    {
+      "id": "after-story.19104520",
+      "text": "为了忘记这份痛苦，我觉得自己应该远离大叔和早苗阿姨。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 140,
+        "text_id": 19104520
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104530"
+      ],
+      "next": "after-story.19104530"
+    },
+    {
+      "id": "after-story.19104530",
+      "text": "但我却做不到。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 141,
+        "text_id": 19104530
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104540"
+      ],
+      "next": "after-story.19104540"
+    },
+    {
+      "id": "after-story.19104540",
+      "text": "我不能辜负那么善良的二位。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 142,
+        "text_id": 19104540
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104550"
+      ],
+      "next": "after-story.19104550"
+    },
+    {
+      "id": "after-story.19104550",
+      "text": "所以我一直忍耐着。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 143,
+        "text_id": 19104550
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104560"
+      ],
+      "next": "after-story.19104560"
+    },
+    {
+      "id": "after-story.19104560",
+      "text": "而且痛苦的不只是我，早苗阿姨和大叔也一样才对。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 144,
+        "text_id": 19104560
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104570"
+      ],
+      "next": "after-story.19104570"
+    },
+    {
+      "id": "after-story.19104570",
+      "text": "但即便如此早苗阿姨还是会每周带着我的孩子来看我。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 145,
+        "text_id": 19104570
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104580"
+      ],
+      "next": "after-story.19104580"
+    },
+    {
+      "id": "after-story.19104580",
+      "text": "一年…两年…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 150,
+        "text_id": 19104580
+      },
+      "text_size": 27,
+      "background": "BG084",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104590"
+      ],
+      "next": "after-story.19104590"
+    },
+    {
+      "id": "after-story.19104590",
+      "text": "自那天起已经过了多久了呢…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 151,
+        "text_id": 19104590
+      },
+      "text_size": 27,
+      "background": "BG084",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104600"
+      ],
+      "next": "after-story.19104600"
+    },
+    {
+      "id": "after-story.19104600",
+      "text": "我浑浑噩噩地活着甚至忘掉了时间。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 152,
+        "text_id": 19104600
+      },
+      "text_size": 27,
+      "background": "BG084",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104610"
+      ],
+      "next": "after-story.19104610"
+    },
+    {
+      "id": "after-story.19104610",
+      "text": "但只有一个人，会明明确确地为我点明时间的流逝。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 157,
+        "text_id": 19104610
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104620"
+      ],
+      "next": "after-story.19104620"
+    },
+    {
+      "id": "after-story.19104620",
+      "text": "那就是汐。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 158,
+        "text_id": 19104620
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104630"
+      ],
+      "next": "after-story.19104630"
+    },
+    {
+      "id": "after-story.19104630",
+      "text": "唯有汐在不停地变化。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 159,
+        "text_id": 19104630
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104640"
+      ],
+      "next": "after-story.19104640"
+    },
+    {
+      "id": "after-story.19104640",
+      "text": "每当我们见面，她都会成长，容貌也在愈渐清晰。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 160,
+        "text_id": 19104640
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104650"
+      ],
+      "next": "after-story.19104650"
+    },
+    {
+      "id": "after-story.19104650",
+      "text": "这会提醒我那个悲伤的经历是真实的…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 161,
+        "text_id": 19104650
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104660"
+      ],
+      "next": "after-story.19104660"
+    },
+    {
+      "id": "after-story.19104660",
+      "text": "而且…已经是很久以前的事了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 162,
+        "text_id": 19104660
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104670"
+      ],
+      "next": "after-story.19104670"
+    },
+    {
+      "id": "after-story.19104670",
+      "text": "我心想。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 163,
+        "text_id": 19104670
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104680"
+      ],
+      "next": "after-story.19104680"
+    },
+    {
+      "id": "after-story.19104680",
+      "text": "这是多么的残忍。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 164,
+        "text_id": 19104680
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104690"
+      ],
+      "next": "after-story.19104690"
+    },
+    {
+      "id": "after-story.19104690",
+      "text": "所以就连在汐进入幼儿园那一天，我也在不停的工作。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 169,
+        "text_id": 19104690
+      },
+      "text_size": 27,
+      "background": "BG049",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19104700"
+      ],
+      "next": "after-story.19104700"
+    },
+    {
+      "id": "after-story.19104700",
+      "text": "而今年也迎来了盛夏。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6802",
+        "line": 177,
+        "text_id": 19104700
+      },
+      "text_size": 27,
+      "background": "BG180",
+      "portraits": [],
+      "music_resource": "BGM01",
       "alternatives": [],
       "next": null
     }
   ],
-  "scope": "Original IF light==13 bounded jump to seen6803 preserved without inventing future ending or awarding progress. Genuine current7/8/9-light paths retain original2000ms wait/white view and complete61-message dream farewell and resolve,18 active original voices; muted680115620/680/760/820/940/980 excluded. Four full opaque CGs FGNG16 rear Nagisa amid pale cherry/blue-white dream light and FGNG17B/A/D frontal open gentle smile/closed smiling eyes/tiny hesitant mouth; school-memory identity, uniform, original arm/body pose and white field retained. Three WINDOW_CLOSE_OFF switches preserve dialogue. Final19104180 then original1000ms close,2000ms white transition and1500ms hold; stop before5211 caption/EC sequence. No concrete date, invented choice, new music/effect or extra person/props. Isolated13-light predicate only checks source jump and terminal prior3550; production profiles/progress unchanged and all inspection routes copied from genuine-only compilation. Only new content/media and affected holding-on saves/history/navigation checked.",
+  "scope": "Original final climbing captions FGMS42/33/34, exact EC sequence/timing/music fade adapted as native text with original GAN reveal/fade times and title identity; no bitmap copies. Continue genuine JUMP seen6802 through opening habit captions FGMS43..49, work/grief/Sanae visits and passing years to first summer19104700; stop before Sunday visit182. Preserve FADE0 black, source BGM01 canonical town.ogg, four active Sanae voices and muted680200000 exclusion, original Ushio window-title metadata, normal tone0 and no invented date/progress. One new BG044D raw same-room D removes two dango only,7 unchanged prior art read directly; all source caption text transcribed from original localized PNGs and source Japanese. No infant/young Ushio image or new alcohol/tobacco props invented from narration. Source future13-light seen6803 exit stays pending/closed; normal profiles unchanged. Only new content/media and affected hill-farewell saves/history/navigation checked.",
   "credit_source": "reference/original/scripts/source/seen9076.ss:18",
   "source_tables": [
     {

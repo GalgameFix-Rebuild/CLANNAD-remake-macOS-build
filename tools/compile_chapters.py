@@ -55,7 +55,7 @@ def message_id(scene, ident):
                'seen6445': 'nagisa-may-departure',
                'seen4904': 'kotomi-bad-date', 'seen4999': 'kotomi-bad-epilogue',
                'seen6729': 'nagisa-mei29', 'seen1009': 'fuko-prank8',
-               'seen7300': 'yukimura-ending', 'seen6800': 'after-story', 'seen6801': 'after-story', 'seen7000': 'sanae', 'seen7100': 'yoshino', 'seen7500': 'misae', 'seen7600': 'kappei', 'seen4800': 'kotomi-epilogue'}
+               'seen7300': 'yukimura-ending', 'seen6800': 'after-story', 'seen6801': 'after-story', 'seen6802': 'after-story', 'seen7000': 'sanae', 'seen7100': 'yoshino', 'seen7500': 'misae', 'seen7600': 'kappei', 'seen4800': 'kotomi-epilogue'}
     if scene in special: return f'{special[scene]}.{ident:08d}'
     chapter = parse_id('0' + scene[-3:]) - 13
     if scene[4] == '0': return f'chapter{chapter}.{ident:05d}'
@@ -622,7 +622,7 @@ class Compiler:
 
 
 def main():
-    from after67 import build_chapter
+    from after68 import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}

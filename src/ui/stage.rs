@@ -325,6 +325,10 @@ pub(super) fn overlays(
         }
     }
     for c in &effects.graphic_captions {
+        if matches!(c.resource.as_str(), "NAGISA_EC" | "NAGISA_EC_INTRO") {
+            super::after_captions::draw(f, &c.resource, c.started_ms, c.clearing_ms, now);
+            continue;
+        }
         if clannad_remake::captions::get(&c.resource).is_some() {
             let elapsed = now.saturating_sub(c.started_ms) as f32;
             let alpha = if let Some(duration) = c.clearing_ms {

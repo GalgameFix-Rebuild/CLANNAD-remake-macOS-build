@@ -45,6 +45,8 @@ def main():
     parser.add_argument('--release',action='store_true',help='Check the release executable explicitly.')
     parser.add_argument('--executable',type=Path,help='Check a pinned development executable during concurrent local builds.')
     parser.add_argument('--capture-delay',type=float,default=.35,help='Seconds to let the native frame settle before capture.')
+    parser.add_argument('--saved-scene-delay',type=float,help='Seconds to settle a supplied timed snapshot; default remains 1.5 seconds.')
+    parser.add_argument('--resume-timeout',type=float,default=12,help='Seconds to wait through an authored transition before the requested message.')
     parser.add_argument('--text-mode',choices=['chinese','japanese','bilingual_chinese','bilingual_japanese'],help='Seed only the isolated check window with this story text mode.')
     parser.add_argument('--story-progress',type=Path,help='Seed an isolated normal-play profile for title entry checks.')
     parser.add_argument('--start-after-story',action='store_true',help='Start After Story from the title before inspection.')
@@ -54,6 +56,8 @@ def main():
     if args.max_per_group is not None and args.max_per_group<1:parser.error('--max-per-group must be positive')
     if args.start_at<0:parser.error('--start-at must not be negative')
     if not 0<=args.capture_delay<=10:parser.error('--capture-delay must be between 0 and 10')
+    if args.saved_scene_delay is not None and not 0<=args.saved_scene_delay<=10:parser.error('--saved-scene-delay must be between 0 and 10')
+    if not 1<=args.resume_timeout<=300:parser.error('--resume-timeout must be between 1 and 300')
     OUT=args.out.resolve()
     OUT.mkdir(parents=True,exist_ok=True)
     launch=[str(args.executable.resolve())] if args.executable else [str(BASE/'launch.sh')]
@@ -424,8 +428,20 @@ def main():
                 return saved
             for fixture in args.saved_scene:
                 saved=load_fixture(fixture)
-                time.sleep(.2 if fixture.stem.startswith('may12-additive-') else 1.5)
+                time.sleep(args.saved_scene_delay if args.saved_scene_delay is not None else (.2 if fixture.stem.startswith('may12-additive-') else 1.5))
                 result=click(button=8)
+                if (saved['direction']['gate']['kind']=='time'
+                        and args.saved_scene_delay is not None and args.saved_scene_delay<1):
+                    # Loading from a menu pauses the authored clock until its
+                    # exit animation finishes. Capture the resumed stage, not
+                    # the cached menu surface; preserve the actual save clock.
+                    deadline=time.monotonic()+8
+                    while True:
+                        clock_line=next(line for line in result.splitlines() if 'timeline=' in line and 'time_ms=' in line)
+                        clock_value=int(clock_line.split('time_ms=',1)[1].split()[0])
+                        if clock_value>saved['direction']['now_ms']:break
+                        assert time.monotonic()<deadline,result
+                        time.sleep(.03);result=click(button=8)
                 assert f'->"{saved["node_id"]}"' in result,result
                 view='End' if saved['direction']['gate']['kind']=='finished' else 'Play'
                 assert f'view={view}->{view}' in result,result
@@ -515,7 +531,7 @@ def main():
                             time.sleep(.7);capture('fantasy-title-vii');break
                         assert time.monotonic()<deadline,intro
                         time.sleep(.05)
-                deadline=time.monotonic()+12
+                deadline=time.monotonic()+args.resume_timeout
                 while True:
                     result=click(button=8)
                     if f'->"{node}"' in result:break

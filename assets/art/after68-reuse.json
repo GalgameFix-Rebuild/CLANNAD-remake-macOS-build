@@ -1,0 +1,58 @@
+{
+  "scope": "Lost years: one raw PNG and7 unchanged art resources reused directly. No PNG page copies.",
+  "resources": 8,
+  "new": 1,
+  "reused": 7,
+  "new_physical_pngs": 1,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "BG044D",
+      "output": "assets/art/after68/BG044D.png",
+      "sha256": "cea782350090528ed6908ffe6afb82a3c25079b5e3a9ac4fa7e985a49fefbe60",
+      "new": true
+    },
+    {
+      "resource": "BG048Y",
+      "output": "assets/art/after22/BG048Y.png",
+      "sha256": "e9d71ee4c3a7a1cee5c67a82539ce501118e8913227fb3f68caf18bebffc1ac5",
+      "new": false
+    },
+    {
+      "resource": "BG049",
+      "output": "assets/art/after21/BG049.png",
+      "sha256": "23fd1b36abb7c40e311fc6fabbf999021542ad3f5664b426d2cd08a859677049",
+      "new": false
+    },
+    {
+      "resource": "BG080",
+      "output": "assets/art/april16-18/BG080.png",
+      "sha256": "1b39e9a131caa753383069752e997b8bae1a10f9bfbe556bfa6184e666a6551c",
+      "new": false
+    },
+    {
+      "resource": "BG084",
+      "output": "assets/art/april23-25/BG084.png",
+      "sha256": "e36cefa5eb62d36e7f19231f85fae4b0b97c9a2f29dd6f890ac6a734f263f704",
+      "new": false
+    },
+    {
+      "resource": "BG180",
+      "output": "assets/art/may14/BG180.png",
+      "sha256": "e45723c0889f9580b73d7b9921ec96314fddc20d72ad39b7dbed42dfee3870fe",
+      "new": false
+    },
+    {
+      "resource": "CGSN10",
+      "output": "assets/art/april16-18/CGSN10.png",
+      "sha256": "875a5be0c5134450e9c7f3c5f41442ce6e06069ac1e29334d88bfad31f690e40",
+      "new": false
+    },
+    {
+      "resource": "CGSN22",
+      "output": "assets/art/april23-25/CGSN22.png",
+      "sha256": "42b8107465eea25a4fe9a5e7e1319b0ae9eaa68c36593254e8665d971a968fd5",
+      "new": false
+    }
+  ]
+}

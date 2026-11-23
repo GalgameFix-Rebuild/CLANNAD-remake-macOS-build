@@ -1,0 +1,250 @@
+{
+  "status": "completed",
+  "chapter_key": "after-68",
+  "title": "After Story · 流逝的岁月",
+  "score_fingerprint": "36eec04fcc5901ff",
+  "user_art_acceptance": "pending",
+  "review_scope": "Original farewell captions/EC and genuine jump into first childrearing years, source grief/Sanae visits/passing years through first summer. One raw background,four new voices,native captions and affected hill-farewell saves/history/navigation only.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "4a94d8a9a670b214fc465ff1ce55dd00cc0d5b55",
+    "previous_fingerprint": "99612d1e4faf4a4a",
+    "previous_events": 190822,
+    "previous_messages": 96274,
+    "previous_score": "assets/direction/opening-after67-complete-v5.json",
+    "previous_story": "assets/story/opening-after67-complete-v5.json",
+    "chapter_key": "after-68",
+    "title": "After Story · 流逝的岁月",
+    "source_ranges": {
+      "seen6801.ss": [
+        5211,
+        5235
+      ],
+      "seen6802.ss": [
+        1,
+        181
+      ]
+    },
+    "previous_art_count": 1460,
+    "previous_art_canonical_sha256": "af36455be5b39583abda7e337678b08191ed7bcfbcce0eed9a892ce6ffbf67d9",
+    "previous_scene_anchors": 3926,
+    "previous_scene_anchors_canonical_sha256": "50d84764c025dcd06efe20073c8e7aa41133df2ac05bf85130f84e8441fd0f98",
+    "scope_notes": [
+      "Original climbing captions FGMS42/33/34, native EC title with original timing/musicfade and actual JUMP seen6802; all childrearing habit captions FGMS43..49, grief/Sanae visits and passing years through first summer19104700. Stop before Sunday visit182.",
+      "One new raw BG044D removes two stacked dango only. Seven unchanged art resources directly reused; source captions transcribed exactly from official localization rows and checked against bitmaps, native text avoids PNG duplication. No infant/young child image or alcohol/tobacco props invented from narration.",
+      "Native EC is a new typography recreation of original lower-right CLANNAD/subtitle travel and sharpening, with original400/1750ms title reveal,1400/1148ms subtitle reveal and300/1320ms fade schedule; source waits and6000ms music fade retained. Actual12 caption/EC holds and final1300ms fade snapshots restored; savepoint/window-title/animation-preference metadata retained.",
+      "Eleven real profiles and34 authored prefixes plus both restaurant choices give68 genuine paths; only four new Sanae voices/new background/captions and affected prior hill-farewell saves/history/navigation checked. Source BGM01 directly uses existing town.ogg, no new music/effects/calendar/progress."
+    ]
+  },
+  "totals": {
+    "messages": 96323,
+    "events": 190979,
+    "original_voices": 41065,
+    "logical_art_resources": 1461,
+    "canonical_art_pngs": 1454,
+    "checkpoints": 6041,
+    "timeline_anchors": 3951,
+    "timeline_kinds": {
+      "scene": 5201,
+      "choice": 306
+    },
+    "timeline_links": 6467
+  },
+  "incremental": {
+    "messages": 49,
+    "events": 157,
+    "original_voices_used": 4,
+    "new_voice_files": 4,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 1,
+    "new_backgrounds": 1,
+    "new_portraits": 0,
+    "new_logical_resources": 1,
+    "reused_art": 7,
+    "new_native_text_resources": 10,
+    "reused_native_text_resources": 2,
+    "new_timeline_anchors": 25,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 4,
+    "rust_ui": 3,
+    "result": "passed",
+    "logs": [
+      "artifacts/after68/python-tests.log",
+      "artifacts/after68/rust-tests.log",
+      "artifacts/after68/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after68/new-audio-verification.json",
+    "comparison": "artifacts/after68/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 26,
+      "record": "artifacts/after68/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 11,
+      "record": "artifacts/after68/native-saves/checkpoints.json"
+    },
+    "native-captions": {
+      "count": 12,
+      "record": "artifacts/after68/native-captions/checkpoints.json"
+    }
+  },
+  "native_total": 49,
+  "focused_recheck": {
+    "reason": "Capture resumes only after menu exit releases authored clock; no save/clock/asset edits.",
+    "record": "artifacts/after68/native-caption-fgms33-recheck/checkpoints.json",
+    "unique_case_already_in_native_captions": true,
+    "cleanup_verified": true
+  },
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "Only first childrearing years, one new no-dango room,four voices,native caption/EC rendering and affected hill-farewell saves/history/navigation.",
+    "raw_resources": [
+      "BG044D"
+    ],
+    "contact_sheets": [
+      "artifacts/after68/native-review/native-navigation-0.jpg",
+      "artifacts/after68/native-review/native-navigation-1.jpg",
+      "artifacts/after68/native-review/native-saves-0.jpg",
+      "artifacts/after68/native-review/native-captions-0.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after68/native-saves/saved-scenes/after68-art-BG044D-art.png",
+      "artifacts/after68/native-saves/saved-scenes/after68-scene-19104410-art.png",
+      "artifacts/after68/native-caption-fgms33-recheck/saved-scenes/after68-caption-FGMS33.png",
+      "artifacts/after68/native-captions/saved-scenes/after68-caption-FGMS44.png",
+      "artifacts/after68/native-captions/saved-scenes/after68-caption-FGMS49.png",
+      "artifacts/after68/native-captions/saved-scenes/after68-ec-intro.png",
+      "artifacts/after68/native-captions/saved-scenes/after68-ec-main.png",
+      "artifacts/after68/native-saves/resumed-saves/after68-old-finished.png"
+    ],
+    "background_review": "Full raw BG044D, original D reference, actual empty-room H and room-with-Sanae H viewed. Both dango removed only; bright window/tied lavender curtain, all room/furniture/TV top/daylight preserved. No fan/child/alcohol/tobacco/medical props invented. Seven other art resources read existing originals directly.",
+    "people_reviews": [
+      {
+        "character": "Sanae Furukawa",
+        "resources": [
+          "CGSN10",
+          "CGSN22"
+        ],
+        "status": "unchanged source PNGs reused",
+        "review": "Existing individual raw checks reused; actual new day-room/context and original expression/portrait visibility verified on new navigation/save frames. No new person image created by this chapter."
+      }
+    ],
+    "caption_review": "All ten authored source captions and two EC holds reviewed on contact sheet; focused full FGMS33/44/49 and EC intro/main checked. Official Chinese text, white text on black, black text on white and original lower-right title/subtitle readable and correct. Four UI text modes checked by dedicated UI test.",
+    "checks": [
+      "All26 navigation,11 saved/resumed and12 caption/EC cases passed and viewed;49 unique final cases. Short first FGMS33 recaptured after actual authored clock resumes from paused menu exit, final record directly references focused image without PNG copies.",
+      "All68 genuine paths and49 new snapshots restore;10 source caption holds plus EC timing states/exported holds and final1300ms black gate preserve source behavior. EC typography recreates source identity/travel/sharpening/reveal/fade schedule without copying original logo bitmap.",
+      "Old completed save genuinely traverses full original captions/EC into4210/BG048Y; old live state and old bad-ending behavior retained. Native regular saves/captions/undated navigation/history show no new calendar or progress awards.",
+      "Four active original Sanae voices retained, muted680200000 excluded, original town.ogg reused,6000ms music fade and source savepoint/window-title/preference metadata retained. No broad historical audio/art/route sweep.",
+      "All three native windows plus focused recheck closed isolated app/display/audio/temp resources; all screenshots refer to actual saved source states without clock edits."
+    ],
+    "focused_recheck": "artifacts/after68/native-caption-fgms33-recheck/checkpoints.json",
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19104180"
+    ],
+    "first_message": "after-story.19104210",
+    "first_background": "BG048Y",
+    "last_message": "after-story.19104700",
+    "last_message_background": "BG180",
+    "finished_background": "KURO",
+    "source_end_fade_ms": 1000,
+    "actual_end_gate_ms": 1300,
+    "actual_end_timed_restore": true,
+    "next_original_message": "after-story.19104710",
+    "original_source_jump": "seen6801:5235 JUMP seen6802",
+    "message_namespace": "after-story shared by seen6800/6801/6802",
+    "genuine_profiles": 11,
+    "genuine_entry_paths": 68,
+    "prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witness_count": 34,
+    "prefix_witnesses_reused_without_copy": true,
+    "original_restaurant_choices": [
+      0,
+      1
+    ],
+    "all_new_node_snapshots_restored": 49,
+    "source_caption_holds": 10,
+    "source_ec_holds": 2,
+    "ec_reveal_fade_white_snapshots_restored": 3,
+    "native_caption_provenance": "assets/story/after68-captions.json",
+    "native_black_white_contrast_and_all_text_modes_verified": true,
+    "native_clock_menu_exit_capture_guard": true,
+    "source_ec_waits_ms": [
+      800,
+      2548,
+      4000,
+      1620,
+      1000,
+      3000,
+      1000
+    ],
+    "source_ec_music_fade_ms": 6000,
+    "source_ec_renderer": "Live typography recreation of original lower-right travel/sharpening and source reveal/fade schedule; original title identity retained, no bitmap copies.",
+    "original_music": "BGM01 canonical assets/audio/town.ogg reused directly",
+    "muted_voices_excluded": [
+      "680200000"
+    ],
+    "source_nonvisual_metadata": {
+      "animation_preferences": 24,
+      "window_titles": 2,
+      "savepoint": 1
+    },
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "retained_character_tone": 0,
+    "prior_routes_and_menus_unchanged": true,
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "prior_future_pending_endpoint_retained": "after-story.19103550",
+    "new_background": "BG044D",
+    "new_baby_child_portrait_alcohol_tobacco_or_medical_props_invented": false
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after68/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "6fbe555a73bc5c4b5c3be0fa813d77f5cffde6b93c1959b1a77d6d597259cb95",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source and caption changes, preserving unrelated private UI/art/music work.",
+      "base_commit": "4a94d8a9a670b214fc465ff1ce55dd00cc0d5b55",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after68/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after68.rs",
+        "src/ui/after_captions.rs",
+        "src/ui/progress.rs",
+        "src/captions.rs",
+        "src/ui.rs",
+        "src/ui/stage.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after68-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 1,
+    "raw_generator_bytes_preserved": true,
+    "generator_location_is_symlink": true,
+    "page_png_copies": 0,
+    "caption_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

@@ -51838,5 +51838,47 @@
       1280,
       960
     ]
+  },
+  {
+    "resource": "BG044D",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after68/BG044D.png",
+    "reference": "reference/original/images/BG044D/BG044D.png",
+    "people": [],
+    "prompt": "Use case: precise-object-edit. Asset type: one opaque16:9 painted anime visual novel background BG044D, no people. Image1 is current selected BG044A room EDIT TARGET, preserving its room/furniture/camera/rendering. Image2 is ORIGINAL BG044D, authoritative exact changed room props and daylight. Remove ONLY the two large dango plush toys stacked on top of the CRT television (yellow upper and green lower), restoring the ordinary bare white wall/wood pillar edge and empty television top exactly as originalD. Preserve every other successful element of image1: large frosted sliding balcony window with lavender tied curtain on left, dark wood beams/white plaster, floor tatami and low wooden table, striped floor cushion, low shelf with wicker basket/jar/pink stationery/telephone/books, black CRT and low cabinet, tall wooden drawers with knobs, cabinet-top wicker animal ornament/small vases/plant/dog figure/pink-shade lamp OFF, cylindrical pink floral cushion at floor. Match originalD calm diffuse DAY light from left, existing bright patch/shadows on right wall, natural wood/matte cloth and clean fine painted details. No dango of any color anywhere. No person/baby, alcohol/tobacco props, futon/medical items, extra furniture, ornaments removed elsewhere, text/UI/logo/border or collage. Keep exact existing16:9 composition, all unchanged geometry and palette; one full opaquePNG.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-c8808d90-5f54-4819-aebd-5dcd009223e7.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after44/BG044A.png",
+        "role": "Selected same-room edit target, retain geometry/furniture/rendering",
+        "sha256": "aad8132c5eed3f1b0a380604425dfba8ff2536f9a051aa0eb53bd001085c6480"
+      },
+      {
+        "path": "reference/original/images/BG044D/BG044D.png",
+        "role": "Original D empty TV top/daylight/prop authority",
+        "sha256": "a411fc6e5f2a8c39b070c0fafc9902135312730799a3a405516f6cd2fbd4e8ce"
+      }
+    ],
+    "size": [
+      1670,
+      942
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1670,
+      942
+    ],
+    "sha256": "cea782350090528ed6908ffe6afb82a3c25079b5e3a9ac4fa7e985a49fefbe60",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full raw PNG viewed before adoption. Original D removes both stacked dango only, empty TV top and original daylight retained. Same room/camera/beam/window/curtain/low table/cushions/cabinets/TV/phone and all other small ornaments preserved. No people, alcohol/tobacco or medical props added. New source D is not decoded-pixel identical to any prior BG044 resource; raw bytes unchanged.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
   }
 ]

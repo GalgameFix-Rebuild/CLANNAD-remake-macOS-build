@@ -1124,4 +1124,20 @@ mod tests {
         for id in ["after-story.19103580","after-story.19103620","after-story.19103860","after-story.19103870","after-story.19103980","after-story.19104030","after-story.19104100","after-story.19104180"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert!(ui.director.state.portraits.is_empty());}
         ui.perform(Action::Jump("after-story.19104180".into()));assert_eq!(ui.director.state.resource,"FGNG17A");ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("不再后悔的相遇")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
+
+    #[test]
+    fn after68_lost_years_saves_and_history_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after68-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["after-story.19104210","after-story.19104380","after-story.19104410","after-story.19104480","after-story.19104580","after-story.19104690","after-story.19104700"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());}
+        ui.perform(Action::Jump("after-story.19104700".into()));assert_eq!(ui.director.state.resource,"BG180");ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("流逝的岁月")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
+    #[test]
+    fn after68_native_captions_keep_official_text_and_black_white_contrast_in_all_modes() {
+        for mode in TextMode::ALL {for id in ["FGMS42","FGMS43","FGMS44","FGMS45","FGMS46","FGMS47","FGMS48","FGMS49"]{let c=clannad_remake::captions::get(id).unwrap();let mut f=Frame::default();f.text_mode=mode;draw_stage(&mut f,if id=="FGMS42"{"SIRO"}else{"KURO"},&[id.to_string()],1.);let texts:Vec<_>=f.text.iter().filter(|t|t.id.starts_with(&format!("card.{id}."))).collect();assert_eq!(texts.len(),if mode.bilingual(){2}else{1});for t in texts{assert_eq!(&t.color[..3],&c.color);assert_eq!(t.color[3],255);assert_eq!(t.value.as_str(),if t.font==FontTarget::Japanese{c.japanese.as_str()}else{c.chinese.as_str()});}}}
+    }
+    #[test]
+    fn after68_ec_title_keeps_source_reveal_fade_schedule_and_screen_bounds() {
+        for (elapsed,logo,subtitle) in [(0,false,false),(400,false,false),(1400,true,false),(2150,true,true),(2548,true,true)] {let mut f=Frame::default();super::super::after_captions::draw(&mut f,"NAGISA_EC",0,None,elapsed);let main:Vec<_>=f.text.iter().filter(|t|t.id.starts_with("ec.logo.")&&!t.id.contains("trail")&&!t.id.ends_with("subtitle")).collect();assert_eq!(main.len(),7);assert_eq!(main.iter().any(|t|t.color[3]>0),logo);assert_eq!(f.text.iter().find(|t|t.id=="ec.logo.subtitle").unwrap().color[3]>0,subtitle);assert!(main.iter().all(|t|t.rect[0]>=0.&&t.rect[0]+t.rect[2]<=1280.));}
+        for elapsed in [0,300,1620]{let mut f=Frame::default();super::super::after_captions::draw(&mut f,"NAGISA_EC",0,Some(1620),elapsed);assert!(f.text.iter().all(|t|t.color[3]==if elapsed<1620{255}else{0}));}
+    }
 }

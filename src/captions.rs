@@ -8,6 +8,8 @@ pub struct Caption {
     pub chinese: String,
     pub japanese: String,
     #[serde(default)]
+    pub color: [u8; 3],
+    #[serde(default)]
     pub preserve_on_scene: bool,
 }
 

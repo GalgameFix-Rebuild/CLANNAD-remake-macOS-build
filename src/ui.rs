@@ -28,6 +28,7 @@ mod settings;
 mod settings_design;
 mod settings_input;
 mod stage;
+mod after_captions;
 mod text;
 mod title;
 mod toast;
@@ -1766,7 +1767,7 @@ fn draw_native_caption(frame: &mut Frame, resource: &str, alpha: f32, center_y: 
     };
     for (index, (text, font, y, size)) in lines.into_iter().enumerate() {
         frame.styled_text(format!("card.{resource}.{index}"), text,
-            [0., y, 1280., 52.], size, [0, 0, 0, (255. * alpha) as u8],
+            [0., y, 1280., 52.], size, [caption.color[0], caption.color[1], caption.color[2], (255. * alpha) as u8],
             TextStyle { centered: true, ..Default::default() });
         frame.text.last_mut().unwrap().font = font;
     }
