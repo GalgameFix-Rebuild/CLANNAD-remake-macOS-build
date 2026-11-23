@@ -750,6 +750,23 @@
       "start_frame": 0,
       "end_frame": 11967622,
       "loop_frame": 8914
+    },
+    {
+      "theme": "BGM02B",
+      "resource": "BGM02B",
+      "asset": "assets/audio/BGM02B.ogg",
+      "asset_sha256": "421ddf3ecea0654650adf6eda1b17c381bfbde06ed000e3a42dc419e5cb91bb5",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1275,
+        "text": "#BGM.002 = \"BGM02B\" , \"BGM02B\" , 00000000 , 99999999 , 07840721"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 9533421,
+      "start_frame": 0,
+      "end_frame": 9533421,
+      "loop_frame": 7840721
     }
   ]
 }

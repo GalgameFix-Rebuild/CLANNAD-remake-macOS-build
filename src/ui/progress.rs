@@ -1103,4 +1103,11 @@ mod tests {
         for id in ["after-story.19101740","after-story.19101770","after-story.19101800","after-story.19101810","after-story.19101830","after-story.19102000","after-story.19102100","after-story.19102290"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());}
         ui.perform(Action::Jump("after-story.19101830".into()));assert_eq!(ui.engine.node().speaker,"八木");assert!(ui.director.state.portraits.is_empty());ui.perform(Action::Jump("after-story.19102290".into()));assert_eq!(ui.director.state.resource,"KURO");ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("分娩之夜")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
+
+    #[test]
+    fn after65_first_cry_saves_and_history_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after65-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["after-story.19102300","after-story.19102410","after-story.19102490","after-story.19102510","after-story.19102570","after-story.19102770","after-story.19102780","after-story.19102800"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert!(ui.director.state.portraits.is_empty());}
+        ui.perform(Action::Jump("after-story.19102800".into()));assert_eq!(ui.director.state.resource,"FGNG15C");ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("汐的初声")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
 }

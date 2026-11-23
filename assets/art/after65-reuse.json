@@ -1,0 +1,34 @@
+{
+  "scope": "First cry: four raw PNGs and0 unchanged art resources reused directly. No PNG page copies.",
+  "resources": 4,
+  "new": 4,
+  "reused": 0,
+  "new_physical_pngs": 4,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "BG244BM",
+      "output": "assets/art/after65/BG244BM.png",
+      "sha256": "daefab12f1dc4f7ed71a13e0a3b98ac6b6cd9d982c20ca8b81866fc175463f63",
+      "new": true
+    },
+    {
+      "resource": "FGNG15A",
+      "output": "assets/art/after65/FGNG15A.png",
+      "sha256": "96ef80ace8544afdee5586626918ea3ba2398b290852a6ae12bf3922849539f1",
+      "new": true
+    },
+    {
+      "resource": "FGNG15C",
+      "output": "assets/art/after65/FGNG15C.png",
+      "sha256": "b94c12ffb8a91d80335dfaf04f9d0c9bc9c1e911f450a6fb61dc47f2ec5d756a",
+      "new": true
+    },
+    {
+      "resource": "FGNG15E",
+      "output": "assets/art/after65/FGNG15E.png",
+      "sha256": "d447facf9a98bc341a2273d859b233b441c4b9e687825d3c17c74a219e53e4a3",
+      "new": true
+    }
+  ]
+}

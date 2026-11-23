@@ -615,6 +615,18 @@ window.ART_REVIEW_DATA = {
         {
           "id": "FGNG11",
           "label": "朋也与渚 · 牵手归途"
+        },
+        {
+          "id": "FGNG15A",
+          "label": "FGNG15A · 冬日圣诞新增"
+        },
+        {
+          "id": "FGNG15C",
+          "label": "FGNG15C · 冬日圣诞新增"
+        },
+        {
+          "id": "FGNG15E",
+          "label": "FGNG15E · 冬日圣诞新增"
         }
       ],
       "versions": [
@@ -2742,6 +2754,45 @@ window.ART_REVIEW_DATA = {
               "sha256": "d2ba6fa58e8a12e2fa4cc9b788fa0a9fbc71722272aa4616ff5fb6cbd7212246",
               "source": "reference/original/images/FGNG11/FGNG11.png",
               "presentation": "scene"
+            },
+            "FGNG15A": {
+              "src": "../reference/original/images/FGNG15A/FGNG15A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "c9aed5583b30b9b02f5e41c7b823dd58b8f231cbaba1070a5ccc168d50bb469f",
+              "source": "reference/original/images/FGNG15A/FGNG15A.png"
+            },
+            "FGNG15C": {
+              "src": "../reference/original/images/FGNG15C/FGNG15C.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "f0e267274b90cb252854de222540b739c2a8ee701f73af488aa83f92b312354a",
+              "source": "reference/original/images/FGNG15C/FGNG15C.png"
+            },
+            "FGNG15E": {
+              "src": "../reference/original/images/FGNG15E/FGNG15E.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "49d1d44d8b8f2c4ac53c97d135e62929b9753342a277137e00fc678dc6e06e77",
+              "source": "reference/original/images/FGNG15E/FGNG15E.png"
             }
           }
         },
@@ -5539,6 +5590,45 @@ window.ART_REVIEW_DATA = {
               "sha256": "98bc0c0ca1b17eb1f0aa2c65d7275a8e42a0fbe037d12a118c7fd4f53d47a9f2",
               "source": "assets/art/after44/FGNG11.png",
               "presentation": "scene"
+            },
+            "FGNG15A": {
+              "src": "../assets/art/after65/FGNG15A.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "96ef80ace8544afdee5586626918ea3ba2398b290852a6ae12bf3922849539f1",
+              "source": "assets/art/after65/FGNG15A.png"
+            },
+            "FGNG15C": {
+              "src": "../assets/art/after65/FGNG15C.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "b94c12ffb8a91d80335dfaf04f9d0c9bc9c1e911f450a6fb61dc47f2ec5d756a",
+              "source": "assets/art/after65/FGNG15C.png"
+            },
+            "FGNG15E": {
+              "src": "../assets/art/after65/FGNG15E.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "d447facf9a98bc341a2273d859b233b441c4b9e687825d3c17c74a219e53e4a3",
+              "source": "assets/art/after65/FGNG15E.png"
             }
           }
         },
@@ -44686,6 +44776,17 @@ window.ART_REVIEW_DATA = {
       "resources": [
         "BG244BN1",
         "CGSN21"
+      ]
+    },
+    {
+      "id": "chapter-after-65",
+      "date": "after-65",
+      "name": "After Story · 汐的初声",
+      "resources": [
+        "BG244BM",
+        "FGNG15A",
+        "FGNG15C",
+        "FGNG15E"
       ]
     }
   ],
@@ -115873,7 +115974,199 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG244BM": {
+      "id": "BG244BM",
+      "resource": "BG244BM",
+      "label": "BG244BM · 冬日圣诞新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG244BM": {
+              "src": "../reference/original/images/BG244BM/BG244BM.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "9899aded9c55408f32a6da6c56f643a24a45038796d181b0eadbcaa2d7b8b628",
+              "source": "reference/original/images/BG244BM/BG244BM.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG244BM": {
+              "src": "../assets/art/after65/BG244BM.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "daefab12f1dc4f7ed71a13e0a3b98ac6b6cd9d982c20ca8b81866fc175463f63",
+              "source": "assets/art/after65/BG244BM.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGNG15A": {
+      "id": "FGNG15A",
+      "resource": "FGNG15A",
+      "label": "FGNG15A · 冬日圣诞新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGNG15A": {
+              "src": "../reference/original/images/FGNG15A/FGNG15A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "c9aed5583b30b9b02f5e41c7b823dd58b8f231cbaba1070a5ccc168d50bb469f",
+              "source": "reference/original/images/FGNG15A/FGNG15A.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGNG15A": {
+              "src": "../assets/art/after65/FGNG15A.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "96ef80ace8544afdee5586626918ea3ba2398b290852a6ae12bf3922849539f1",
+              "source": "assets/art/after65/FGNG15A.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGNG15C": {
+      "id": "FGNG15C",
+      "resource": "FGNG15C",
+      "label": "FGNG15C · 冬日圣诞新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGNG15C": {
+              "src": "../reference/original/images/FGNG15C/FGNG15C.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "f0e267274b90cb252854de222540b739c2a8ee701f73af488aa83f92b312354a",
+              "source": "reference/original/images/FGNG15C/FGNG15C.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGNG15C": {
+              "src": "../assets/art/after65/FGNG15C.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "b94c12ffb8a91d80335dfaf04f9d0c9bc9c1e911f450a6fb61dc47f2ec5d756a",
+              "source": "assets/art/after65/FGNG15C.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGNG15E": {
+      "id": "FGNG15E",
+      "resource": "FGNG15E",
+      "label": "FGNG15E · 冬日圣诞新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGNG15E": {
+              "src": "../reference/original/images/FGNG15E/FGNG15E.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "49d1d44d8b8f2c4ac53c97d135e62929b9753342a277137e00fc678dc6e06e77",
+              "source": "reference/original/images/FGNG15E/FGNG15E.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGNG15E": {
+              "src": "../assets/art/after65/FGNG15E.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "d447facf9a98bc341a2273d859b233b441c4b9e687825d3c17c74a219e53e4a3",
+              "source": "assets/art/after65/FGNG15E.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-64"
+  "defaultChapter": "chapter-after-65"
 };

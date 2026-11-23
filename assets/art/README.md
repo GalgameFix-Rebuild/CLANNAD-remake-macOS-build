@@ -263,3 +263,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 普通的未来：新增冬装秋生 `CGAK12C/19C/20C` 三张原始PNG，分别保留怒视咬牙、惊讶张口与平静闭嘴表情，其余七项直接复用。审阅页与游戏读取同一原件，生成位置为符号链接。见 [provenance.json](after63/provenance.json)、[after63-reuse.json](after63-reuse.json) 与 [after63-verification.json](after63-verification.json)。
 
 - After Story 分娩之夜：两项 `BG244BN1/CGSN21` 全部直接复用，无新增或复制PNG。见 [after64-reuse.json](after64-reuse.json) 与 [after64-verification.json](after64-verification.json)。
+
+- After Story 汐的初声：新增灰色清晨房间 `BG244BM` 与完整床边CG `FGNG15E/A/C` 四张原始PNG，保留原俯视构图、握手与寝具，不拆成立绘、不新增婴儿或医疗道具。游戏和审阅页读取同一原件，生成位置为符号链接。见 [provenance.json](after65/provenance.json)、[after65-reuse.json](after65-reuse.json) 与 [after65-verification.json](after65-verification.json)。

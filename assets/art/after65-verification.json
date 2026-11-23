@@ -1,0 +1,298 @@
+{
+  "status": "completed",
+  "chapter_key": "after-65",
+  "title": "After Story · 汐的初声",
+  "score_fingerprint": "1ced1bf0ea10ef35",
+  "user_art_acceptance": "pending",
+  "review_scope": "Original first cry and complete first family bedside conversation through tired rest/pale-face narration. Four raw PNGs,13 new voices, first-required BGM02B reused from existing source file with original loop, and affected previous saves/history/navigation only.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "3eaf03a2e373780652a3e166bb9ebdbc936fa7ec",
+    "previous_fingerprint": "5e81934a1962a761",
+    "previous_events": 190531,
+    "previous_messages": 96088,
+    "previous_score": "assets/direction/opening-after64-complete-v5.json",
+    "previous_story": "assets/story/opening-after64-complete-v5.json",
+    "chapter_key": "after-65",
+    "title": "After Story · 汐的初声",
+    "source_ranges": {
+      "seen6801.ss": [
+        4849,
+        4943
+      ]
+    },
+    "previous_art_count": 1450,
+    "previous_art_canonical_sha256": "34cfb604dc2ea58edd4651ee0d2fa8d8d727a03b06028916e523dced2aa284df",
+    "previous_scene_anchors": 3862,
+    "previous_scene_anchors_canonical_sha256": "cddd933cc1f2711117931164e5efee53f20bcaaf6ec55443e5ae4690c971998f",
+    "scope_notes": [
+      "Original#Z03 first cry, dim morning room, full first family conversation and rest/pale-face narration. Stop before light conditional4944, next19102820 on genuine7/8/9-light paths.",
+      "Four raw PNGs, no reused art in this bounded scene. BG244BM retains dim gray morning/narrow curtain gap; bedside full opaque E/A/C retain original reclining adult Nagisa, Tomoya hand only, clasped hands/other hand, pajamas and plaid bedding; no baby visible in original CG.",
+      "Original WINDOW_CLOSE_OFF at FGNG15C preserves shown dialogue and500ms switch; actual A/C timed snapshots and native continuation checked. All13 active voices including active silent utterances retained; no invented cry sound, medical scene, props/calendar or future progress.",
+      "Eleven real profiles and34 authored prefixes plus both restaurant choices give68 genuine paths; only13 new voices and affected previous labor-night saves/history/navigation checked."
+    ]
+  },
+  "totals": {
+    "messages": 96139,
+    "events": 190608,
+    "original_voices": 41041,
+    "logical_art_resources": 1454,
+    "canonical_art_pngs": 1447,
+    "checkpoints": 5963,
+    "timeline_anchors": 3880,
+    "timeline_kinds": {
+      "scene": 5130,
+      "choice": 306
+    },
+    "timeline_links": 6395
+  },
+  "incremental": {
+    "messages": 51,
+    "events": 77,
+    "original_voices_used": 13,
+    "new_voice_files": 13,
+    "new_music": 1,
+    "new_effects": 0,
+    "new_pngs": 4,
+    "new_portraits": 0,
+    "new_backgrounds": 1,
+    "new_cgs": 3,
+    "new_logical_resources": 4,
+    "reused_art": 0,
+    "new_timeline_anchors": 18,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after65/python-tests.log",
+      "artifacts/after65/rust-tests.log",
+      "artifacts/after65/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after65/new-audio-verification.json",
+    "comparison": "artifacts/after65/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 22,
+      "record": "artifacts/after65/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 14,
+      "record": "artifacts/after65/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 36,
+  "native_temporary_storage": "Chapter-local Rust/native/Chrome TMPDIR; private unprivileged Xvfb user/mount namespace, no host mount changes or unrelated cleanup.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "Only first-cry scene, four new raw PNGs,13 voices, first-required BGM02B/source loop and affected labor-night saves/history/navigation.",
+    "raw_resources": [
+      "BG244BM",
+      "FGNG15E",
+      "FGNG15A",
+      "FGNG15C"
+    ],
+    "raw_detail_review": "artifacts/after65/raw-face-hands-review.jpg",
+    "contact_sheets": [
+      "artifacts/after65/native-review/native-navigation-0.jpg",
+      "artifacts/after65/native-review/native-navigation-1.jpg",
+      "artifacts/after65/native-review/native-saves-0.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after65/native-saves/saved-scenes/after65-art-BG244BM-art.png",
+      "artifacts/after65/native-saves/saved-scenes/after65-art-FGNG15E-art.png",
+      "artifacts/after65/native-saves/saved-scenes/after65-art-FGNG15A-art.png",
+      "artifacts/after65/native-saves/saved-scenes/after65-art-FGNG15C-art.png",
+      "artifacts/after65/native-saves/resumed-saves/after65-cg-a-opening.png",
+      "artifacts/after65/native-saves/resumed-saves/after65-cg-c-open-window.png"
+    ],
+    "background_reviews": {
+      "BG244BM": "Original dim gray morning, narrow curtain opening, three dango and all furniture/heater retained; full native H frame checked.",
+      "bedside_cgs": "Original overhead bedside camera, pink cream plaid pillow/duvet and white sheet, matte floral pajamas and gentle diffuse light preserved across E/A/C; no visible baby or medical props as original."
+    },
+    "people_reviews": [
+      {
+        "resource": "FGNG15E",
+        "sha256": "d447facf9a98bc341a2273d859b233b441c4b9e687825d3c17c74a219e53e4a3",
+        "character": "Nagisa Furukawa (adult)",
+        "result": "疲倦闭眼、细小闭嘴；俯视角度下头颅／耳朵／颈部与肩胸连接合理，棕发自然落在枕上，睡衣和原粉色格纹寝具保持；右手与朋也的手握合，另一只手在左下被面，可见手指和被遮挡的拇指关系已核对。完整原始PNG、面部／手部细节图和逐张实际H画面均已查看。"
+      },
+      {
+        "resource": "FGNG15E",
+        "sha256": "d447facf9a98bc341a2273d859b233b441c4b9e687825d3c17c74a219e53e4a3",
+        "character": "Tomoya Okazaki (adult hand/forearm only)",
+        "result": "只显示原有较大的手与前臂／袖口，腕掌连接、拇指包握与渚手指的重叠关系合理，没有新增身体、婴儿或额外手指；完整H画面核对。"
+      },
+      {
+        "resource": "FGNG15A",
+        "sha256": "96ef80ace8544afdee5586626918ea3ba2398b290852a6ae12bf3922849539f1",
+        "character": "Nagisa Furukawa (adult)",
+        "result": "疲倦睁眼、细小张口、两侧汗滴；俯视角度下头颅／耳朵／颈部与肩胸连接合理，棕发自然落在枕上，睡衣和原粉色格纹寝具保持；右手与朋也的手握合，另一只手在左下被面，可见手指和被遮挡的拇指关系已核对。完整原始PNG、面部／手部细节图和逐张实际H画面均已查看。"
+      },
+      {
+        "resource": "FGNG15A",
+        "sha256": "96ef80ace8544afdee5586626918ea3ba2398b290852a6ae12bf3922849539f1",
+        "character": "Tomoya Okazaki (adult hand/forearm only)",
+        "result": "只显示原有较大的手与前臂／袖口，腕掌连接、拇指包握与渚手指的重叠关系合理，没有新增身体、婴儿或额外手指；完整H画面核对。"
+      },
+      {
+        "resource": "FGNG15C",
+        "sha256": "b94c12ffb8a91d80335dfaf04f9d0c9bc9c1e911f450a6fb61dc47f2ec5d756a",
+        "character": "Nagisa Furukawa (adult)",
+        "result": "疲倦睁眼、细小闭嘴、两侧汗滴；俯视角度下头颅／耳朵／颈部与肩胸连接合理，棕发自然落在枕上，睡衣和原粉色格纹寝具保持；右手与朋也的手握合，另一只手在左下被面，可见手指和被遮挡的拇指关系已核对。完整原始PNG、面部／手部细节图和逐张实际H画面均已查看。"
+      },
+      {
+        "resource": "FGNG15C",
+        "sha256": "b94c12ffb8a91d80335dfaf04f9d0c9bc9c1e911f450a6fb61dc47f2ec5d756a",
+        "character": "Tomoya Okazaki (adult hand/forearm only)",
+        "result": "只显示原有较大的手与前臂／袖口，腕掌连接、拇指包握与渚手指的重叠关系合理，没有新增身体、婴儿或额外手指；完整H画面核对。"
+      }
+    ],
+    "checks": [
+      "All22 navigation and14 saved/resumed cases viewed on three contact sheets, six focused full native frames, all four raw PNGs and face/hand detail sheet.",
+      "Actual A transition2300ms and C500ms preserve-window snapshots restore exactly; native resumes to19102510/19102780 with correct original expressions and dialogue. WINDOW_CLOSE_OFF emits scene_window and retained nonvisual metadata, no missing visual behavior.",
+      "All68 genuine paths and51 snapshots passed; previous live/finished labor saves continue and bad ending stays finished. Undated history/inspection progress isolation and native cleanup passed.",
+      "All13 original active voices retained including680115400/500. BGM02B existing file reused without reencoding/duplication, original NWA hash/source loop verified and all9,533,421 stereo frames at44100Hz decoded. Only this track and its clean loop row added to commit; unrelated work excluded."
+    ],
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19102290"
+    ],
+    "first_message": "after-story.19102300",
+    "first_background": "BG244BM",
+    "terminal_messages": [
+      "after-story.19102800"
+    ],
+    "last_message_background": "FGNG15C",
+    "finished_background": "FGNG15C",
+    "extra_end_fade_added": false,
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_genuine_message": "after-story.19102820",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "predicate_only_fixtures": 0,
+    "genuine_entry_paths": 68,
+    "branch_message_counts": [
+      51
+    ],
+    "all_new_node_snapshots_restored": 51,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [],
+    "retained_character_tone": 0,
+    "prior_routes_and_menus_unchanged": true,
+    "concrete_date_invented": false,
+    "new_backgrounds": [
+      "BG244BM"
+    ],
+    "new_opaque_cgs": [
+      "FGNG15E",
+      "FGNG15A",
+      "FGNG15C"
+    ],
+    "new_portraits": [],
+    "opaque_cg_not_split_into_portraits": true,
+    "original_music": "BGM02B",
+    "new_music": {
+      "resource": "BGM02B",
+      "output": "assets/audio/BGM02B.ogg",
+      "sha256": "421ddf3ecea0654650adf6eda1b17c381bfbde06ed000e3a42dc419e5cb91bb5",
+      "original_source_sha256": "b1e1366b4e0de2e0bc3dd0a88a04564782860330842406f8122cd77bca41cb71",
+      "full_ogg_decoded": true,
+      "frames": 9533421,
+      "sample_rate": 44100,
+      "channels": 2,
+      "peak": 0.8930433988571167,
+      "loop": {
+        "theme": "BGM02B",
+        "resource": "BGM02B",
+        "asset": "assets/audio/BGM02B.ogg",
+        "asset_sha256": "421ddf3ecea0654650adf6eda1b17c381bfbde06ed000e3a42dc419e5cb91bb5",
+        "source": {
+          "path": "reference/original/config/Gameexe.ini",
+          "line": 1275,
+          "text": "#BGM.002 = \"BGM02B\" , \"BGM02B\" , 00000000 , 99999999 , 07840721"
+        },
+        "sample_rate": 44100,
+        "channels": 2,
+        "frame_count": 9533421,
+        "start_frame": 0,
+        "end_frame": 9533421,
+        "loop_frame": 7840721
+      },
+      "reused_existing_working_file": true,
+      "reencoded": false,
+      "duplicate_files_created": 0,
+      "clean_loop_catalog": "artifacts/after65/loops-for-commit.json"
+    },
+    "active_silent_voice_lines_retained": [
+      "680115400",
+      "680115500"
+    ],
+    "original_window_close_off": {
+      "resource": "FGNG15C",
+      "duration_ms": 500,
+      "window_preserved": true,
+      "metadata_record_retained": true
+    },
+    "actual_timed_snapshots_restored": [
+      "after65-cg-a-opening",
+      "after65-cg-c-open-window"
+    ],
+    "native_timed_targets": [
+      "after-story.19102510",
+      "after-story.19102780"
+    ],
+    "runtime_a_opening_gate_ms": 2300,
+    "new_cry_sfx_medical_props_or_baby_in_cg": false
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after65/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "5a621189c53216947450fec25e1d5ead60d3ad37bb1d5823467c235d9d0c8d4c",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "3eaf03a2e373780652a3e166bb9ebdbc936fa7ec",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after65/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after65.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after65-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 4,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}
