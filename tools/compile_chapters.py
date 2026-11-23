@@ -622,7 +622,7 @@ class Compiler:
 
 
 def main():
-    from after54 import build_chapter
+    from after55 import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}

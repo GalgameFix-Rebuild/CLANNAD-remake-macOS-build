@@ -44132,6 +44132,38 @@ window.ART_REVIEW_DATA = {
         "CGYS12",
         "CGYS16"
       ]
+    },
+    {
+      "id": "chapter-after-55",
+      "date": "after-55",
+      "name": "After Story · 汐的名字",
+      "resources": [
+        "BG102",
+        "BG144A",
+        "BG144AN1H",
+        "BG144AY",
+        "CGAK10AT",
+        "CGAK11AT",
+        "CGAK13AT",
+        "CGAK14AT",
+        "CGAK19AT",
+        "CGAK22AT",
+        "CGNG10D",
+        "CGNG10E",
+        "CGNG10EZ",
+        "CGNG14D",
+        "CGNG23D",
+        "CGNG23DZ",
+        "CGNG23E",
+        "CGNG25D",
+        "CGNG32E",
+        "CGNG33D",
+        "CGNG36E",
+        "CGSN10A",
+        "CGSN11A",
+        "CGSN11AH",
+        "CGSN12A"
+      ]
     }
   ],
   "chapterAssets": {
@@ -114168,5 +114200,5 @@ window.ART_REVIEW_DATA = {
       ]
     }
   },
-  "defaultChapter": "chapter-after-54"
+  "defaultChapter": "chapter-after-55"
 };

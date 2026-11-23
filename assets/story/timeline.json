@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "48ac6d078fd8efed7e76040b7db0de6053760d8274690e2a5f34269327f36c22",
-    "score": "1562da39d55d20c5764b69f1da14779884a6fa94da8073e892dc558f6c491769",
-    "scenes": "467e0a2e1fd04c6ed40ade41697a60fcfbd68155b09943be1424540aa6ca5121"
+    "story": "c951a3bb306559f7b2067f28de12eb686b2df0fe28f17c5ce4e7930596a139b9",
+    "score": "b011fed6298ce0721881ec01be3dc7bbef1b76abea5d701a29edfac041ab380f",
+    "scenes": "2bfb33502e6e7b975a22b30e85b0a676ca370ecf487deee1ceb5f26b95e89f0e"
   },
   "nodes": [
     {
@@ -54627,6 +54627,426 @@
       ]
     },
     {
+      "id": "scene.after55.after-story.19089260",
+      "kind": "scene",
+      "title": "「朋也君，朋也君，你快看呀。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19089260",
+      "entry_message": "after-story.19089260",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19089300",
+      "kind": "scene",
+      "title": "「…母婴健康笔记？」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19089300",
+      "entry_message": "after-story.19089300",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19089320",
+      "kind": "scene",
+      "title": "「之前做体检的时候医生跟我说要做一本母婴笔记。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19089320",
+      "entry_message": "after-story.19089320",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19089380",
+      "kind": "scene",
+      "title": "「今后我每天都要写。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19089380",
+      "entry_message": "after-story.19089380",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19089400",
+      "kind": "scene",
+      "title": "「等他长大了，我就可以告诉他，现在发生的各种各样的事情。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19089400",
+      "entry_message": "after-story.19089400",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19089420",
+      "kind": "scene",
+      "title": "开始有胎动，是此后一个月的事情。",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19089420",
+      "entry_message": "after-story.19089420",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19089430",
+      "kind": "scene",
+      "title": "「啊。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19089430",
+      "entry_message": "after-story.19089430",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19089500",
+      "kind": "scene",
+      "title": "「那是茁壮成长的证据。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19089500",
+      "entry_message": "after-story.19089500",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19089550",
+      "kind": "scene",
+      "title": "「嗯，来吧。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19089550",
+      "entry_message": "after-story.19089550",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19089580",
+      "kind": "scene",
+      "title": "我们如今切身体会到了…生命逐渐成形的过程。",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19089580",
+      "entry_message": "after-story.19089580",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19089590",
+      "kind": "scene",
+      "title": "「我们来想想名字吧。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19089590",
+      "entry_message": "after-story.19089590",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19089660",
+      "kind": "scene",
+      "title": "「要不要从朋也君的名字里取一个字来用呀？」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19089660",
+      "entry_message": "after-story.19089660",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19089720",
+      "kind": "scene",
+      "title": "「既然这样，我也想用名字来守护她呢。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19089720",
+      "entry_message": "after-story.19089720",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19089740",
+      "kind": "scene",
+      "title": "「不过我的名字是一个字，会搞得像姐妹一样呢。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19089740",
+      "entry_message": "after-story.19089740",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19089770",
+      "kind": "scene",
+      "title": "「渚是岸边的意思。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19089770",
+      "entry_message": "after-story.19089770",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19089810",
+      "kind": "scene",
+      "title": "「所以你看，汐，这个字怎么样？」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19089810",
+      "entry_message": "after-story.19089810",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19089850",
+      "kind": "scene",
+      "title": "「我想人一生中肯定会发生各种事情。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19089850",
+      "entry_message": "after-story.19089850",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19089890",
+      "kind": "scene",
+      "title": "「怎么样？」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19089890",
+      "entry_message": "after-story.19089890",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19089930",
+      "kind": "scene",
+      "title": "「不过仔细想来，和渚比起来，潮汐可是要大得多的存在呀。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19089930",
+      "entry_message": "after-story.19089930",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19089970",
+      "kind": "scene",
+      "title": "「我希望我们的孩子，能成为那样的人。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19089970",
+      "entry_message": "after-story.19089970",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19090030",
+      "kind": "scene",
+      "title": "冈崎汐。",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19090030",
+      "entry_message": "after-story.19090030",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19090050",
+      "kind": "scene",
+      "title": "第二天，渚就开始用这个名字叫着腹里的孩子了",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19090050",
+      "entry_message": "after-story.19090050",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19090060",
+      "kind": "scene",
+      "title": "「小汐。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19090060",
+      "entry_message": "after-story.19090060",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19090110",
+      "kind": "scene",
+      "title": "「所以说，小宝宝的名字就是汐了。小汐。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19090110",
+      "entry_message": "after-story.19090110",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19090130",
+      "kind": "scene",
+      "title": "「小汐，我是爸爸哟～」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19090130",
+      "entry_message": "after-story.19090130",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19090220",
+      "kind": "scene",
+      "title": "「嗯，我决定了。老子就是阿秋。以后就让小家伙叫我阿秋。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19090220",
+      "entry_message": "after-story.19090220",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19090250",
+      "kind": "scene",
+      "title": "「我怀渚的时候，也会经常对肚子里的渚说话。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19090250",
+      "entry_message": "after-story.19090250",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19090290",
+      "kind": "scene",
+      "title": "「这时候可以多放一些音乐给宝宝听。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19090290",
+      "entry_message": "after-story.19090290",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19090340",
+      "kind": "scene",
+      "title": "「这很好呀。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19090340",
+      "entry_message": "after-story.19090340",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19090360",
+      "kind": "scene",
+      "title": "「是的。所以，让我们一起唱吧。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19090360",
+      "entry_message": "after-story.19090360",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19090420",
+      "kind": "scene",
+      "title": "「你要求真是多。那就这样吧。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19090420",
+      "entry_message": "after-story.19090420",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19090450",
+      "kind": "scene",
+      "title": "「团子，团子。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19090450",
+      "entry_message": "after-story.19090450",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19090470",
+      "kind": "scene",
+      "title": "「团子，团子。」",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19090470",
+      "entry_message": "after-story.19090470",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19090490",
+      "kind": "scene",
+      "title": "最终，我和大叔也一起唱了出来。",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19090490",
+      "entry_message": "after-story.19090490",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after55.after-story.19090500",
+      "kind": "scene",
+      "title": "这个我们一同营造的幸福夏天，就这样过去了。",
+      "date": "after-55",
+      "section_id": "scene.after55.after-story.19090500",
+      "entry_message": "after-story.19090500",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -69353,6 +69773,146 @@
     {
       "source": "scene.after54.after-story.19089180",
       "target": "scene.after54.after-story.19089250"
+    },
+    {
+      "source": "scene.after54.after-story.19089250",
+      "target": "scene.after55.after-story.19089260"
+    },
+    {
+      "source": "scene.after55.after-story.19089260",
+      "target": "scene.after55.after-story.19089300"
+    },
+    {
+      "source": "scene.after55.after-story.19089300",
+      "target": "scene.after55.after-story.19089320"
+    },
+    {
+      "source": "scene.after55.after-story.19089320",
+      "target": "scene.after55.after-story.19089380"
+    },
+    {
+      "source": "scene.after55.after-story.19089380",
+      "target": "scene.after55.after-story.19089400"
+    },
+    {
+      "source": "scene.after55.after-story.19089400",
+      "target": "scene.after55.after-story.19089420"
+    },
+    {
+      "source": "scene.after55.after-story.19089420",
+      "target": "scene.after55.after-story.19089430"
+    },
+    {
+      "source": "scene.after55.after-story.19089430",
+      "target": "scene.after55.after-story.19089500"
+    },
+    {
+      "source": "scene.after55.after-story.19089500",
+      "target": "scene.after55.after-story.19089550"
+    },
+    {
+      "source": "scene.after55.after-story.19089550",
+      "target": "scene.after55.after-story.19089580"
+    },
+    {
+      "source": "scene.after55.after-story.19089580",
+      "target": "scene.after55.after-story.19089590"
+    },
+    {
+      "source": "scene.after55.after-story.19089590",
+      "target": "scene.after55.after-story.19089660"
+    },
+    {
+      "source": "scene.after55.after-story.19089660",
+      "target": "scene.after55.after-story.19089720"
+    },
+    {
+      "source": "scene.after55.after-story.19089720",
+      "target": "scene.after55.after-story.19089740"
+    },
+    {
+      "source": "scene.after55.after-story.19089740",
+      "target": "scene.after55.after-story.19089770"
+    },
+    {
+      "source": "scene.after55.after-story.19089770",
+      "target": "scene.after55.after-story.19089810"
+    },
+    {
+      "source": "scene.after55.after-story.19089810",
+      "target": "scene.after55.after-story.19089850"
+    },
+    {
+      "source": "scene.after55.after-story.19089850",
+      "target": "scene.after55.after-story.19089890"
+    },
+    {
+      "source": "scene.after55.after-story.19089890",
+      "target": "scene.after55.after-story.19089930"
+    },
+    {
+      "source": "scene.after55.after-story.19089930",
+      "target": "scene.after55.after-story.19089970"
+    },
+    {
+      "source": "scene.after55.after-story.19089970",
+      "target": "scene.after55.after-story.19090030"
+    },
+    {
+      "source": "scene.after55.after-story.19090030",
+      "target": "scene.after55.after-story.19090050"
+    },
+    {
+      "source": "scene.after55.after-story.19090050",
+      "target": "scene.after55.after-story.19090060"
+    },
+    {
+      "source": "scene.after55.after-story.19090060",
+      "target": "scene.after55.after-story.19090110"
+    },
+    {
+      "source": "scene.after55.after-story.19090110",
+      "target": "scene.after55.after-story.19090130"
+    },
+    {
+      "source": "scene.after55.after-story.19090130",
+      "target": "scene.after55.after-story.19090220"
+    },
+    {
+      "source": "scene.after55.after-story.19090220",
+      "target": "scene.after55.after-story.19090250"
+    },
+    {
+      "source": "scene.after55.after-story.19090250",
+      "target": "scene.after55.after-story.19090290"
+    },
+    {
+      "source": "scene.after55.after-story.19090290",
+      "target": "scene.after55.after-story.19090340"
+    },
+    {
+      "source": "scene.after55.after-story.19090340",
+      "target": "scene.after55.after-story.19090360"
+    },
+    {
+      "source": "scene.after55.after-story.19090360",
+      "target": "scene.after55.after-story.19090420"
+    },
+    {
+      "source": "scene.after55.after-story.19090420",
+      "target": "scene.after55.after-story.19090450"
+    },
+    {
+      "source": "scene.after55.after-story.19090450",
+      "target": "scene.after55.after-story.19090470"
+    },
+    {
+      "source": "scene.after55.after-story.19090470",
+      "target": "scene.after55.after-story.19090490"
+    },
+    {
+      "source": "scene.after55.after-story.19090490",
+      "target": "scene.after55.after-story.19090500"
     },
     {
       "source": "scene.apr14.class",

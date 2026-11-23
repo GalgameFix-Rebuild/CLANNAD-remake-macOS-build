@@ -1,0 +1,8 @@
+"""Original maternal health booklet, first movements and Ushio's name."""
+from export_timeline import BASE
+from after_followup import build_chapter as build_day
+CHAPTER_KEY='after-55';TITLE='After Story · 汐的名字';REVIEW_GROUP=37
+RANGES={'seen6801':(1642,2028)};NEW_SCENES=[]
+PREVIOUS_FINGERPRINT='b876abab76676988'
+SPEC=dict(epoch='after55',previous_epoch='after54',chapter_key=CHAPTER_KEY,title=TITLE,ranges=RANGES,previous_fingerprint=PREVIOUS_FINGERPRINT,previous_jump='seen6801:after-home-birth-plan',next_jump='seen6801:after-ushio-name',previous_boundary='after-story.19089250',first_message='after-story.19089260',last_message='after-story.19090500',calendar=None,order=90,message_count=125,profiles='assets/direction/after44-review-profiles.json',scope='Original September-late section: maternal health booklet, first fetal movements one month later, full nighttime discussion and choice of Ushio name, next-day nickname and complete family conversation/song. Preserve original sunset character tone7 then0, lights-on nighttime room, original black ending and chosen source voices. No invented maternal booklet/ultrasound CG, visible pregnancy modifications, concrete calendar date or extra song effects. Stop before#Z01 illness section at2029, next19090510. Reuse all25 existing art resources directly with no new PNGs, eleven real profiles and68 genuine paths through both restaurant choices; no synthetic flags or future progress. Incremental68 original voices and affected previous home-birth-plan saves/history/navigation only; old media evidence reused.')
+def build_chapter(compiler):return build_day(compiler,SPEC)

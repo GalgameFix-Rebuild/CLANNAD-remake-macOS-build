@@ -1,0 +1,190 @@
+{
+  "status": "completed",
+  "chapter_key": "after-55",
+  "title": "After Story · 汐的名字",
+  "score_fingerprint": "06670ba09d2c1411",
+  "review_scope": "Original maternal booklet, first fetal movements, complete nighttime naming conversation, next-day nickname and full family conversation/song. All25 art resources directly reused;68 new original voices and affected home-birth-plan saves/history/navigation only.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "c8943f80f72f89534260b47a4d3cdec2ad0b0117",
+    "previous_fingerprint": "b876abab76676988",
+    "previous_events": 188235,
+    "previous_messages": 94784,
+    "previous_score": "assets/direction/opening-after54-complete-v5.json",
+    "previous_story": "assets/story/opening-after54-complete-v5.json",
+    "chapter_key": "after-55",
+    "title": "After Story · 汐的名字",
+    "source_ranges": {
+      "seen6801.ss": [
+        1642,
+        2028
+      ]
+    },
+    "previous_art_count": 1426,
+    "previous_art_canonical_sha256": "1ef9dd88167c11bdf232ab2193c9740ee9898a9241a1997aac374acbb81f4fb2",
+    "previous_scene_anchors": 3530,
+    "previous_scene_anchors_canonical_sha256": "8b16ce8f6de0bf898243d4cb88653ede6c62e172d9b96da2b1836d84ef0f2e91",
+    "scope_notes": [
+      "Original September-late heading: maternal health booklet, first movements one month later, full nighttime naming conversation, next-day nickname and complete family conversation/song. End before#Z01 illness section at2029, next19090510.",
+      "Preserve sunset character tone7 then0, lights-on nighttime room, final black scene and summer-ending narration19090500. No exact date invented.",
+      "All25 resources directly reused, no generated PNGs or review image copies, including original source CGNG36E and Sanae chest-clasped CGSN11AH. No fabricated pregnancy body modifications, booklet CG or extra song effects.",
+      "Reuse eleven real profiles and34 authored prefixes plus both restaurant options for68 actual paths, no duplicate witnesses, synthetic flags or future progress.",
+      "Only68 new original voices and affected previous home-birth-plan live/finished saves/history/navigation checked. Existing three music resources and old media evidence reused."
+    ]
+  },
+  "totals": {
+    "messages": 94909,
+    "events": 188500,
+    "original_voices": 40581,
+    "logical_art_resources": 1426,
+    "canonical_art_pngs": 1420,
+    "checkpoints": 5620,
+    "timeline_anchors": 3565,
+    "timeline_kinds": {
+      "scene": 4815,
+      "choice": 306
+    },
+    "timeline_links": 6080
+  },
+  "incremental": {
+    "messages": 125,
+    "events": 265,
+    "original_voices_used": 68,
+    "new_voice_files": 68,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 0,
+    "new_logical_resources": 0,
+    "reused_art": 25,
+    "new_timeline_anchors": 35,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after55/python-tests.log",
+      "artifacts/after55/rust-tests.log",
+      "artifacts/after55/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after55/new-audio-verification.json",
+    "comparison": "artifacts/after55/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 35,
+      "record": "artifacts/after55/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 10,
+      "record": "artifacts/after55/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 45,
+  "native_temporary_storage": "Chapter-local Rust/native/Chrome TMPDIR; private unprivileged Xvfb user/mount namespace, no host mount changes or unrelated cleanup.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "New complete Ushio naming chapter and directly affected home-birth-plan saves/history/navigation; unchanged media evidence reused.",
+    "new_raw_resources": [],
+    "contact_sheets": [
+      "artifacts/after55/native-review/native-navigation-0.jpg",
+      "artifacts/after55/native-review/native-navigation-1.jpg",
+      "artifacts/after55/native-review/native-navigation-2.jpg",
+      "artifacts/after55/native-review/native-saves-0.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after55/native-saves/saved-scenes/after55-scene-19089970.png",
+      "artifacts/after55/native-saves/saved-scenes/after55-scene-19090340.png"
+    ],
+    "checks": [
+      "All35 navigation entries and10 saved/resumed cases viewed through four final contact sheets, with two focused naming/family native frames.",
+      "Maternal booklet, first movements one month later, full nighttime naming, next-day nickname and complete family conversation/song preserved without invented art/props/body edits or song effects. All25 art assets directly reused; no PNG copies.",
+      "Original sunset tone7/reset0 and lights-on night room retained, sleepy Nagisa CGNG36E and chest-clasped Sanae CGSN11AH bound to original source moments. Prior unchanged art evidence reused.",
+      "Original final scene switches to black before summer-ending narration19090500 and remains black when finished. Previous home-birth live/finished saves continue to89260, prior bad ending remains ended.",
+      "All68 genuine entry paths and125 new snapshots restored; undated history, save/load/rollback and inspection progress isolation passed. Only68 newly added voices checked, existing music unchanged.",
+      "Native application/display/sound cleanup confirmed in chapter namespace, no host mount changes or unrelated cleanup."
+    ],
+    "unrelated_older_media_sweep": false
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19089250"
+    ],
+    "first_message": "after-story.19089260",
+    "first_background": "BG144AY",
+    "terminal_messages": [
+      "after-story.19090500"
+    ],
+    "last_message_background": "KURO",
+    "finished_background": "KURO",
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19090510",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "predicate_only_fixtures": 0,
+    "genuine_entry_paths": 68,
+    "branch_message_counts": [
+      125
+    ],
+    "all_new_node_snapshots_restored": 125,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [
+      7,
+      0
+    ],
+    "prior_routes_and_menus_unchanged": true,
+    "original_month_heading": "九月下旬",
+    "original_later_one_month_transition_preserved": true,
+    "concrete_date_invented": false,
+    "new_maternal_booklet_cg": false,
+    "pregnancy_body_modifications": false,
+    "new_song_effects": 0,
+    "original_family_song_voices": true,
+    "night_naming_background": "BG144AN1H",
+    "sleepy_nagisa_original": "CGNG36E",
+    "sanae_clasped_hands_original": "CGSN11AH"
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after55/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "934c35bcb0b66a7a32f33dfe87cc07eaca059e7f9939e9902e71559801d71118",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "c8943f80f72f89534260b47a4d3cdec2ad0b0117",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after55/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after55.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after55-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 0,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

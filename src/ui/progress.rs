@@ -1033,4 +1033,11 @@ mod tests {
         for id in ["after-story.19087310","after-story.19087380","after-story.19087720","after-story.19088240","after-story.19088320","after-story.19088580","after-story.19088940","after-story.19089100","after-story.19089250"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());}
         ui.perform(Action::Jump("after-story.19088940".into()));assert_eq!(ui.director.state.resource,"KURO");assert!(ui.director.state.portraits.is_empty());assert_eq!(ui.engine.node().speaker,"助产士");ui.perform(Action::Jump("after-story.19089100".into()));assert_eq!(ui.director.state.flags.get("@キャラ色").copied().unwrap_or(0),4);ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("自宅出产的约定")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
+
+    #[test]
+    fn after55_ushio_name_booklet_movements_family_saves_and_history_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after55-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["after-story.19089260","after-story.19089430","after-story.19089590","after-story.19089970","after-story.19090030","after-story.19090110","after-story.19090340","after-story.19090500"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());}
+        ui.perform(Action::Jump("after-story.19089970".into()));assert_eq!(ui.director.state.resource,"BG144AN1H");assert_eq!(ui.director.state.portraits,vec!["CGNG36E"]);ui.perform(Action::Jump("after-story.19090340".into()));assert_eq!(ui.director.state.portraits,vec!["CGSN11AH"]);ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("汐的名字")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
 }

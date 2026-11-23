@@ -243,3 +243,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 八月下旬的照料：新增三张清空地面的双团子／电风扇房间及渚两张睡衣交握双手差分，共5张原始PNG，其余9项直接复用。房间保留原桃色几何纹寝具边；夜间为开灯和闭帘。渚保留母图3:4画幅、手部及小嘴／圆口区别。游戏和审阅页读取原件，生成位置为符号链接。见 [provenance.json](after53/provenance.json)、[after53-reuse.json](after53-reuse.json) 与 [after53-verification.json](after53-verification.json)。
 
 - After Story 自宅出产的约定：新增夜间开灯、有桌和坐垫的双团子电风扇房间、秋生无烟闭眼大笑和早苗胸前交握双手，共3张原始PNG，其余36项直接复用。游戏与审阅页读取已有原件，生成位置为符号链接。见 [provenance.json](after54/provenance.json)、[after54-reuse.json](after54-reuse.json) 与 [after54-verification.json](after54-verification.json)。
+
+- After Story 汐的名字：25项现有美术直接复用，无新增PNG或审阅页图片副本。见 [after55-reuse.json](after55-reuse.json) 与 [after55-verification.json](after55-verification.json)。
