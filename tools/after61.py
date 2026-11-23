@@ -1,0 +1,8 @@
+"""Original changing construction site, family warmth and Christmas gift."""
+from export_timeline import BASE
+from after_followup import build_chapter as build_day
+CHAPTER_KEY='after-61';TITLE='After Story · 变迁的街与圣诞礼物';REVIEW_GROUP=37
+RANGES={'seen6801':(3892,4184)};NEW_SCENES=[]
+PREVIOUS_FINGERPRINT='4aa7ee9da9c7f772'
+SPEC=dict(epoch='after61',previous_epoch='after60',chapter_key=CHAPTER_KEY,title=TITLE,ranges=RANGES,previous_fingerprint=PREVIOUS_FINGERPRINT,previous_jump='seen6801:after-warm-vigil',next_jump='seen6801:after-christmas-gift',previous_boundary='after-story.19098410',first_message='after-story.19098420',last_message='after-story.19099440',calendar=None,order=96,message_count=103,profiles='assets/direction/after44-review-profiles.json',scope='Original#Z02 winter construction visit, complete Akio conversation about changing town, warm family hand-holding narration, birthday gift request and Christmas dango celebration. Six raw new PNGs: developed hospital site BG239, room BG244D without dango, winter jacket Akio13C/14C/26C and happy closed-eye Nagisa22E. Ten existing resources reused directly. Original commented Yoshino portrait remains absent and source voice-only dialogue preserved. Normal character tone0; source FADE0 returns black before home narration and Christmas narration, original final music fade4000 and black scene2000 retained. No invented hand-holding CG, animated snow, medical scene or birthday calendar. Eleven real profiles and68 genuine paths without synthetic progress; only38 new original voices and affected warm-vigil saves/history/navigation checked. Stop before New Year4185, next19099450.')
+def build_chapter(compiler):return build_day(compiler,SPEC)

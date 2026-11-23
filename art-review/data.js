@@ -9127,6 +9127,10 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGNG14EZ",
           "label": "渚 · 睡衣交握双手圆口"
+        },
+        {
+          "id": "CGNG22E",
+          "label": "CGNG22E · 冬日圣诞新增"
         }
       ],
       "versions": [
@@ -11227,6 +11231,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "8c83e4aa8fe0641bd68948b678c87dea0b2071e00fd33725e800147d3a37201e",
               "source": "reference/original/images/cgng14ez/cgng14ez.png"
+            },
+            "CGNG22E": {
+              "src": "../reference/original/images/cgng22e/cgng22e.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                928,
+                960
+              ],
+              "sha256": "12cf1fc8dc5d817248c505a3bf3a10e9511359bdd97391d554d3f3089c4ed144",
+              "source": "reference/original/images/cgng22e/cgng22e.png"
             }
           }
         },
@@ -13327,6 +13344,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "8c7579b3ea7dca0582ac6d8d795f83902f73b27ad6bdb40085952aad6d1aef2d",
               "source": "assets/art/after53/CGNG14EZ.png"
+            },
+            "CGNG22E": {
+              "src": "../assets/art/after61/CGNG22E.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                43,
+                13,
+                1386,
+                1086
+              ],
+              "sha256": "d4b36c9ac56fce6422f581cf38924696a8db373bdb71f8f8c3135e483ce46d54",
+              "source": "assets/art/after61/CGNG22E.png"
             }
           }
         }
@@ -29186,6 +29216,18 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGAK17AT",
           "label": "秋生 · 无烟闭眼大笑"
+        },
+        {
+          "id": "CGAK13C",
+          "label": "CGAK13C · 冬日圣诞新增"
+        },
+        {
+          "id": "CGAK14C",
+          "label": "CGAK14C · 冬日圣诞新增"
+        },
+        {
+          "id": "CGAK26C",
+          "label": "CGAK26C · 冬日圣诞新增"
         }
       ],
       "versions": [
@@ -30675,6 +30717,45 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "7bf1018d8d48ee32ef02bfd9af532f23a0705173d2f060710df88691fa71fa72",
               "source": "reference/original/images/cgak17at/cgak17at.png"
+            },
+            "CGAK13C": {
+              "src": "../reference/original/images/cgak13c/cgak13c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                208,
+                0,
+                1085,
+                960
+              ],
+              "sha256": "5df640d3fcd425ab5394bcb8a53f93def8911d7191feb3503393112a1dcd0df7",
+              "source": "reference/original/images/cgak13c/cgak13c.png"
+            },
+            "CGAK14C": {
+              "src": "../reference/original/images/cgak14c/cgak14c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                208,
+                0,
+                1085,
+                960
+              ],
+              "sha256": "82bbb38c822bcb4a2898b2820204ab2c4057ea1a5937f08da9bb83d9b453702b",
+              "source": "reference/original/images/cgak14c/cgak14c.png"
+            },
+            "CGAK26C": {
+              "src": "../reference/original/images/cgak26c/cgak26c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                208,
+                0,
+                1085,
+                960
+              ],
+              "sha256": "0dd6244bb27474b2e04cba36737316e4db01635aae8c7706113580c59e4bcce6",
+              "source": "reference/original/images/cgak26c/cgak26c.png"
             }
           }
         },
@@ -32164,6 +32245,45 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "cdccc47182d2c98eaa353d32ffc5a94da0cc2401fc731ef4ac25f15d37809a4e",
               "source": "assets/art/after54/CGAK17AT.png"
+            },
+            "CGAK13C": {
+              "src": "../assets/art/after61/CGAK13C.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                25,
+                0,
+                1386,
+                1086
+              ],
+              "sha256": "66738e7d05887916ad2a1c5074862e807952551ddf095349d5ce3c22daccd6aa",
+              "source": "assets/art/after61/CGAK13C.png"
+            },
+            "CGAK14C": {
+              "src": "../assets/art/after61/CGAK14C.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                0,
+                1299,
+                1086
+              ],
+              "sha256": "d496728cd47df437affefa4cf2adc2a711489051a3b5e93a24ab5edd334f1662",
+              "source": "assets/art/after61/CGAK14C.png"
+            },
+            "CGAK26C": {
+              "src": "../assets/art/after61/CGAK26C.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                124,
+                0,
+                1398,
+                1086
+              ],
+              "sha256": "e9c8bfbbfdf0be09ae1a34785590c534563b2738a587ba902f96d5085727eb5d",
+              "source": "assets/art/after61/CGAK26C.png"
             }
           }
         }
@@ -44280,6 +44400,29 @@ window.ART_REVIEW_DATA = {
         "CGSN14",
         "CGSN15",
         "CGSN21"
+      ]
+    },
+    {
+      "id": "chapter-after-61",
+      "date": "after-61",
+      "name": "After Story · 变迁的街与圣诞礼物",
+      "resources": [
+        "BG239",
+        "BG244A",
+        "BG244D",
+        "CGAK13C",
+        "CGAK14C",
+        "CGAK26C",
+        "CGNG10E",
+        "CGNG10EZ",
+        "CGNG12E",
+        "CGNG17E",
+        "CGNG18E",
+        "CGNG22E",
+        "CGNG23E",
+        "CGNG23EZ",
+        "CGNG25E",
+        "CGSN12B"
       ]
     }
   ],
@@ -114747,7 +114890,295 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG239": {
+      "id": "BG239",
+      "resource": "BG239",
+      "label": "BG239 · 冬日圣诞新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG239": {
+              "src": "../reference/original/images/BG239/BG239.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "01f1c2eb0f8ab6daf8b7eaa804f7a135f6d8c4e3a2a5ce560f1e2cac2b06e59c",
+              "source": "reference/original/images/BG239/BG239.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG239": {
+              "src": "../assets/art/after61/BG239.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "f681506991f1bf0318c9ae15e13c292102267ff192868a35e1bac57b9b316504",
+              "source": "assets/art/after61/BG239.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG244D": {
+      "id": "BG244D",
+      "resource": "BG244D",
+      "label": "BG244D · 冬日圣诞新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG244D": {
+              "src": "../reference/original/images/BG244D/BG244D.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "f0a19a0db104b4543271c114eb1f6142276845c530018ca31d4fdae7b94e8729",
+              "source": "reference/original/images/BG244D/BG244D.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG244D": {
+              "src": "../assets/art/after61/BG244D.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "fd0eeb64399e1145e9278f6654acc289a0b89887d6818f462713e649fea5718c",
+              "source": "assets/art/after61/BG244D.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK13C": {
+      "id": "CGAK13C",
+      "resource": "CGAK13C",
+      "label": "CGAK13C · 冬日圣诞新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK13C": {
+              "src": "../reference/original/images/cgak13c/cgak13c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                208,
+                0,
+                1085,
+                960
+              ],
+              "sha256": "5df640d3fcd425ab5394bcb8a53f93def8911d7191feb3503393112a1dcd0df7",
+              "source": "reference/original/images/cgak13c/cgak13c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK13C": {
+              "src": "../assets/art/after61/CGAK13C.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                25,
+                0,
+                1386,
+                1086
+              ],
+              "sha256": "66738e7d05887916ad2a1c5074862e807952551ddf095349d5ce3c22daccd6aa",
+              "source": "assets/art/after61/CGAK13C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK14C": {
+      "id": "CGAK14C",
+      "resource": "CGAK14C",
+      "label": "CGAK14C · 冬日圣诞新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK14C": {
+              "src": "../reference/original/images/cgak14c/cgak14c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                208,
+                0,
+                1085,
+                960
+              ],
+              "sha256": "82bbb38c822bcb4a2898b2820204ab2c4057ea1a5937f08da9bb83d9b453702b",
+              "source": "reference/original/images/cgak14c/cgak14c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK14C": {
+              "src": "../assets/art/after61/CGAK14C.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                0,
+                1299,
+                1086
+              ],
+              "sha256": "d496728cd47df437affefa4cf2adc2a711489051a3b5e93a24ab5edd334f1662",
+              "source": "assets/art/after61/CGAK14C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK26C": {
+      "id": "CGAK26C",
+      "resource": "CGAK26C",
+      "label": "CGAK26C · 冬日圣诞新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK26C": {
+              "src": "../reference/original/images/cgak26c/cgak26c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                208,
+                0,
+                1085,
+                960
+              ],
+              "sha256": "0dd6244bb27474b2e04cba36737316e4db01635aae8c7706113580c59e4bcce6",
+              "source": "reference/original/images/cgak26c/cgak26c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK26C": {
+              "src": "../assets/art/after61/CGAK26C.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                124,
+                0,
+                1398,
+                1086
+              ],
+              "sha256": "e9c8bfbbfdf0be09ae1a34785590c534563b2738a587ba902f96d5085727eb5d",
+              "source": "assets/art/after61/CGAK26C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG22E": {
+      "id": "CGNG22E",
+      "resource": "CGNG22E",
+      "label": "CGNG22E · 冬日圣诞新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG22E": {
+              "src": "../reference/original/images/cgng22e/cgng22e.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                928,
+                960
+              ],
+              "sha256": "12cf1fc8dc5d817248c505a3bf3a10e9511359bdd97391d554d3f3089c4ed144",
+              "source": "reference/original/images/cgng22e/cgng22e.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG22E": {
+              "src": "../assets/art/after61/CGNG22E.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                43,
+                13,
+                1386,
+                1086
+              ],
+              "sha256": "d4b36c9ac56fce6422f581cf38924696a8db373bdb71f8f8c3135e483ce46d54",
+              "source": "assets/art/after61/CGNG22E.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-60"
+  "defaultChapter": "chapter-after-61"
 };
