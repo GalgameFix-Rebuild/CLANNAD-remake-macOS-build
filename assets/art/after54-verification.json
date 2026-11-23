@@ -1,0 +1,223 @@
+{
+  "status": "completed",
+  "chapter_key": "after-54",
+  "title": "After Story · 自宅出产的约定",
+  "score_fingerprint": "b876abab76676988",
+  "user_art_acceptance": "pending",
+  "review_scope": "Original second late-August section: home-birth plan, doctor/family/Yoshino discussions, midwife visit, black-background examination and sunset walk. Three new raw art resources,105 active original voices and directly affected prior care saves/history/navigation; old media evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "3a6fdf29783b044c9ea620123f1e8bf909556ec9",
+    "previous_fingerprint": "029ec1d4c1572293",
+    "previous_events": 187825,
+    "previous_messages": 94589,
+    "previous_score": "assets/direction/opening-after53-complete-v5.json",
+    "previous_story": "assets/story/opening-after53-complete-v5.json",
+    "chapter_key": "after-54",
+    "title": "After Story · 自宅出产的约定",
+    "source_ranges": {
+      "seen6801.ss": [
+        1053,
+        1641
+      ]
+    },
+    "previous_art_count": 1423,
+    "previous_art_canonical_sha256": "16623bb8becc6d4a93b97ea9cb2fda684397aaa6d97922579e8b2db116db23ec",
+    "previous_scene_anchors": 3487,
+    "previous_scene_anchors_canonical_sha256": "d46c1fb97beaefb6f54f0fb4d682e9daaf8fe293bd36dbd79d62f69665b6f74c",
+    "scope_notes": [
+      "Complete second late-August section: nausea subsides, home-birth wish and doctor consultation, Yoshino dialogue, Akio/Sanae discussion, midwife Yagi visit, first checkup and sunset walk. Stop before September-late section at1642, next19089260.",
+      "Opening FADE(0) at1056 clears the previous BG049 street to black before message19087310; preserve actual compiled state rather than assuming backdrop inheritance.",
+      "Reuse eleven real profiles and34 original prefixes plus both restaurant choices,68 actual paths without synthetic flags, duplicate witness copies or future progress.",
+      "Three raw new PNGs and36 existing resources directly reused. BG144AN1 keeps table/cushion, closed curtain, two dango and mint fan with indoor lights on.",
+      "Akio17AT is original closed-eye laugh after extinguishing cigarette: no cigarette/smoke. Sanae10AH retains original open eyes/small smile, mint blouse and chest-clasped hands.",
+      "Only105 active source voices; commented680102860 excluded and chosen680102861 retained. Localize source speaker助産婦 to official助产士, Japanese source unchanged.",
+      "Yagi has no authored portrait; examination uses original black background with text/voices, no invented clinic/ultrasound CG.",
+      "Preserve original夕＿暗 character tone4 at sunset and reset0, final black fade; no concrete calendar date. Only new content/media and directly affected prior care saves/history/navigation checked."
+    ]
+  },
+  "totals": {
+    "messages": 94784,
+    "events": 188235,
+    "original_voices": 40513,
+    "logical_art_resources": 1426,
+    "canonical_art_pngs": 1420,
+    "checkpoints": 5585,
+    "timeline_anchors": 3530,
+    "timeline_kinds": {
+      "scene": 4780,
+      "choice": 306
+    },
+    "timeline_links": 6045
+  },
+  "incremental": {
+    "messages": 195,
+    "events": 410,
+    "original_voices_used": 105,
+    "new_voice_files": 105,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 3,
+    "new_portraits": 2,
+    "new_backgrounds": 1,
+    "new_logical_resources": 3,
+    "reused_art": 36,
+    "new_timeline_anchors": 43,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after54/python-tests.log",
+      "artifacts/after54/rust-tests.log",
+      "artifacts/after54/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after54/new-audio-verification.json",
+    "comparison": "artifacts/after54/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 46,
+      "record": "artifacts/after54/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 12,
+      "record": "artifacts/after54/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 58,
+  "native_temporary_storage": "Chapter-local Rust/native/Chrome TMPDIR; private unprivileged Xvfb user/mount namespace, no host mount changes or unrelated cleanup.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "New complete home-birth-plan chapter, three new raw art resources and directly affected care saves/history/navigation only.",
+    "raw_resources": [
+      "BG144AN1",
+      "CGAK17AT",
+      "CGSN10AH"
+    ],
+    "contact_sheets": [
+      "artifacts/after54/native-review/native-navigation-0.jpg",
+      "artifacts/after54/native-review/native-navigation-1.jpg",
+      "artifacts/after54/native-review/native-navigation-2.jpg",
+      "artifacts/after54/native-review/native-saves-0.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after54/native-saves/saved-scenes/after54-art-BG144AN1.png",
+      "artifacts/after54/native-saves/saved-scenes/after54-art-CGAK17AT.png",
+      "artifacts/after54/native-saves/saved-scenes/after54-art-CGSN10AH.png",
+      "artifacts/after54/native-saves/saved-scenes/after54-scene-19088940.png",
+      "artifacts/after54/native-saves/saved-scenes/after54-scene-19089100.png",
+      "artifacts/after54/native-saves/saved-scenes/after54-scene-19087310.png"
+    ],
+    "checks": [
+      "All46 navigation and12 saved/resumed cases viewed in four final contact sheets, six focused native frames and all three raw PNGs.",
+      "Lights-on summer room preserves original closed curtains, table/cushion, fan and two dango, correct bindings and scale.",
+      "Akio retains original closed eyes/open laughing mouth, white T-shirt, adult identity and arms-down pose with no cigarette/smoke after source extinguishing. Sanae retains original open eyes/small smile, mint blouse and chest-clasped hands. Both raw alpha edges show no visible colored fringe in actual BG102 composition; raw bytes unchanged.",
+      "Original opening FADE(0) yields black before first narration. Yagi visit has voice without invented portrait; examination remains authored black with text and source voices. Chinese助产士 displayed and Japanese助産婦 export retained.",
+      "Sunset tone4 and reset0 checked with reused Nagisa; original source chosen voice680102861 retained, commented680102860 excluded. Original effect20 and0ms shout verified by source and runtime tests.",
+      "All68 genuine entry paths and195 snapshots restored; previous care live/finished saves continue, bad ending remains ended. Undated history and normal-progress isolation passed.",
+      "Only105 new voices checked; existing media evidence reused. Isolated native app/display/sound cleanup confirmed without host mount changes or unrelated cleanup."
+    ],
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19087300"
+    ],
+    "first_message": "after-story.19087310",
+    "first_background": "KURO",
+    "opening_original_fade": {
+      "source_line": 1056,
+      "effect_id": 0,
+      "duration_ms": 500
+    },
+    "terminal_messages": [
+      "after-story.19089250"
+    ],
+    "last_message_background": "BG133Y",
+    "finished_background": "KURO",
+    "original_end_fade": true,
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19089260",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "predicate_only_fixtures": 0,
+    "genuine_entry_paths": 68,
+    "branch_message_counts": [
+      195
+    ],
+    "all_new_node_snapshots_restored": 195,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [
+      4,
+      0
+    ],
+    "prior_routes_and_menus_unchanged": true,
+    "original_month_heading": "八月下旬",
+    "concrete_date_invented": false,
+    "chosen_voice": "680102861",
+    "commented_voice_excluded": "680102860",
+    "official_chinese_speaker": {
+      "original": "助産婦",
+      "chinese": "助产士"
+    },
+    "yagi_sprite_invented": false,
+    "examination_background": "KURO",
+    "new_examination_cg": false,
+    "akio_cigarette_extinguished_at": "after-story.19088200",
+    "no_cigarette_laugh": "after-story.19088320",
+    "original_effect20_zero_ms_at": "after-story.19088500",
+    "original_visual_props": [
+      "closed-curtain lights-on room keeps table/cushion, mint fan and two stacked dango",
+      "Akio closed-eye open laugh without cigarette/smoke, same white shirt and pose",
+      "Sanae open-eye small smile with original chest-clasped hands and mint sleeveless blouse"
+    ]
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after54/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "da47cecc5709b241997804901bae4a52541daac115589b6fcd5a345f15110f9e",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "3a6fdf29783b044c9ea620123f1e8bf909556ec9",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after54/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after54.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after54-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 3,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

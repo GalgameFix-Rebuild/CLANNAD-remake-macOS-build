@@ -241,3 +241,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 八月上旬：新增三张双团子／电风扇夏季房间和早苗两张无袖上衣表情，共5张原始PNG；其余14项直接复用。保留白天／夕阳低桌与束帘、熄灯清空地面和蓝色格纹寝具边；早苗按原图保留眼睛开合和小嘴差异，未采用候选不存档。游戏和审阅页直接读取原件，生成位置为符号链接。见 [provenance.json](after52/provenance.json)、[after52-reuse.json](after52-reuse.json) 与 [after52-verification.json](after52-verification.json)。
 
 - After Story 八月下旬的照料：新增三张清空地面的双团子／电风扇房间及渚两张睡衣交握双手差分，共5张原始PNG，其余9项直接复用。房间保留原桃色几何纹寝具边；夜间为开灯和闭帘。渚保留母图3:4画幅、手部及小嘴／圆口区别。游戏和审阅页读取原件，生成位置为符号链接。见 [provenance.json](after53/provenance.json)、[after53-reuse.json](after53-reuse.json) 与 [after53-verification.json](after53-verification.json)。
+
+- After Story 自宅出产的约定：新增夜间开灯、有桌和坐垫的双团子电风扇房间、秋生无烟闭眼大笑和早苗胸前交握双手，共3张原始PNG，其余36项直接复用。游戏与审阅页读取已有原件，生成位置为符号链接。见 [provenance.json](after54/provenance.json)、[after54-reuse.json](after54-reuse.json) 与 [after54-verification.json](after54-verification.json)。

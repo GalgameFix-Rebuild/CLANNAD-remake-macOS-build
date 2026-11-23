@@ -27065,6 +27065,10 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGSN21A",
           "label": "早苗 · 怜惜神情"
+        },
+        {
+          "id": "CGSN10AH",
+          "label": "早苗 · 无袖上衣交握双手"
         }
       ],
       "versions": [
@@ -27878,6 +27882,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "6e50db9837ae666f9ff90b66e0b1d9ca9364c1f37fc4313e1466193c2b87b07e",
               "source": "reference/original/images/cgsn21a/cgsn21a.png"
+            },
+            "CGSN10AH": {
+              "src": "../reference/original/images/cgsn10ah/cgsn10ah.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "e3fef98735b90198062c2e4274d4fe07aa6e6fca9a3b910dfadcc3ef41dc768f",
+              "source": "reference/original/images/cgsn10ah/cgsn10ah.png"
             }
           }
         },
@@ -28691,6 +28708,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "c241fc8d2726cd6a0e5431b0767fbabe5f82f9b4b3e4c21154a571e7d6235555",
               "source": "assets/art/after52/CGSN21A.png"
+            },
+            "CGSN10AH": {
+              "src": "../assets/art/after54/CGSN10AH.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                0,
+                1428,
+                1086
+              ],
+              "sha256": "0a4c07fdc93d35e6a03010eb38ce842a29ceeeb0f32775b0c40196f6971a23a5",
+              "source": "assets/art/after54/CGSN10AH.png"
             }
           }
         }
@@ -29152,6 +29182,10 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGAK26A",
           "label": "秋生 · 担忧与香烟"
+        },
+        {
+          "id": "CGAK17AT",
+          "label": "秋生 · 无烟闭眼大笑"
         }
       ],
       "versions": [
@@ -30628,6 +30662,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "cfad605673c89c19085744713dcf640beddbc9d96c539060601acf6d7d4fe04d",
               "source": "reference/original/images/cgak26a/cgak26a.png"
+            },
+            "CGAK17AT": {
+              "src": "../reference/original/images/cgak17at/cgak17at.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                266,
+                0,
+                1069,
+                960
+              ],
+              "sha256": "7bf1018d8d48ee32ef02bfd9af532f23a0705173d2f060710df88691fa71fa72",
+              "source": "reference/original/images/cgak17at/cgak17at.png"
             }
           }
         },
@@ -32104,6 +32151,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "20b29a966686b64f55be72aafb4232a600cf09561a077bbbe24bf2d634a8dfff",
               "source": "assets/art/after51/CGAK26A.png"
+            },
+            "CGAK17AT": {
+              "src": "../assets/art/after54/CGAK17AT.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                200,
+                0,
+                1225,
+                1086
+              ],
+              "sha256": "cdccc47182d2c98eaa353d32ffc5a94da0cc2401fc731ef4ac25f15d37809a4e",
+              "source": "assets/art/after54/CGAK17AT.png"
             }
           }
         }
@@ -44025,6 +44085,52 @@ window.ART_REVIEW_DATA = {
         "CGNG30E",
         "CGNG31E",
         "CGNG32E"
+      ]
+    },
+    {
+      "id": "chapter-after-54",
+      "date": "after-54",
+      "name": "After Story · 自宅出产的约定",
+      "resources": [
+        "BG049",
+        "BG102",
+        "BG133Y",
+        "BG141",
+        "BG144A",
+        "BG144AH",
+        "BG144AN1",
+        "CGAK10A",
+        "CGAK12AT",
+        "CGAK13AT",
+        "CGAK14A",
+        "CGAK15A",
+        "CGAK15AT",
+        "CGAK17AT",
+        "CGAK19A",
+        "CGAK19AT",
+        "CGAK22AT",
+        "CGAK23A",
+        "CGAK23AT",
+        "CGAK26AT",
+        "CGNG10D",
+        "CGNG10DZ",
+        "CGNG10E",
+        "CGNG13D",
+        "CGNG16D",
+        "CGNG17D",
+        "CGNG17DY",
+        "CGNG22D",
+        "CGNG23DZ",
+        "CGNG23E",
+        "CGNG31D",
+        "CGNG32D",
+        "CGNG33D",
+        "CGSN10A",
+        "CGSN10AH",
+        "CGYS10",
+        "CGYS11",
+        "CGYS12",
+        "CGYS16"
       ]
     }
   ],
@@ -113916,7 +114022,151 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG144AN1": {
+      "id": "BG144AN1",
+      "resource": "BG144AN1",
+      "label": "夏季房间 · 夜间开灯有桌",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG144AN1": {
+              "src": "../reference/original/images/BG144AN1/BG144AN1.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "4659bcd30ea842a195822adf26cc858da5b088fa81a18b3b25dee10fe5d5d34f",
+              "source": "reference/original/images/BG144AN1/BG144AN1.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG144AN1": {
+              "src": "../assets/art/after54/BG144AN1.png",
+              "width": 1670,
+              "height": 942,
+              "bounds": [
+                0,
+                0,
+                1670,
+                942
+              ],
+              "sha256": "a6632fe424da909383758d511a0f28b5c226bd3df24b6158bec3d2e13c5c92c2",
+              "source": "assets/art/after54/BG144AN1.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK17AT": {
+      "id": "CGAK17AT",
+      "resource": "CGAK17AT",
+      "label": "秋生 · 无烟闭眼大笑",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK17AT": {
+              "src": "../reference/original/images/cgak17at/cgak17at.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                266,
+                0,
+                1069,
+                960
+              ],
+              "sha256": "7bf1018d8d48ee32ef02bfd9af532f23a0705173d2f060710df88691fa71fa72",
+              "source": "reference/original/images/cgak17at/cgak17at.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK17AT": {
+              "src": "../assets/art/after54/CGAK17AT.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                200,
+                0,
+                1225,
+                1086
+              ],
+              "sha256": "cdccc47182d2c98eaa353d32ffc5a94da0cc2401fc731ef4ac25f15d37809a4e",
+              "source": "assets/art/after54/CGAK17AT.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN10AH": {
+      "id": "CGSN10AH",
+      "resource": "CGSN10AH",
+      "label": "早苗 · 无袖上衣交握双手",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN10AH": {
+              "src": "../reference/original/images/cgsn10ah/cgsn10ah.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "e3fef98735b90198062c2e4274d4fe07aa6e6fca9a3b910dfadcc3ef41dc768f",
+              "source": "reference/original/images/cgsn10ah/cgsn10ah.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN10AH": {
+              "src": "../assets/art/after54/CGSN10AH.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                0,
+                1428,
+                1086
+              ],
+              "sha256": "0a4c07fdc93d35e6a03010eb38ce842a29ceeeb0f32775b0c40196f6971a23a5",
+              "source": "assets/art/after54/CGSN10AH.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-53"
+  "defaultChapter": "chapter-after-54"
 };

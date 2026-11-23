@@ -50201,5 +50201,141 @@
     "layout_reference": "CGNG10EZ",
     "screen_top": 84.75,
     "screen_bottom": 720.0
+  },
+  {
+    "resource": "BG144AN1",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after54/BG144AN1.png",
+    "reference": "reference/original/images/BG144AN1/BG144AN1.png",
+    "people": [],
+    "prompt": "Use case: precise-object-edit. Asset type: one 16:9 CLANNAD visual novel room background BG144AN1. Image1 is the existing remake room EDIT TARGET; image2 is the exact original summer-night target for prop placement only. Preserve image1's exact camera, architecture, furniture positions, warm neutral general indoor LIGHTS-ON illumination, fully closed lavender curtains, low wood table and peach striped cushion, pink rolled bedding, TV and cabinet, chest, phone/books, tiny wicker chair/flowers and unlit decorative lamp. Add ONLY the original mint/aqua floor fan at far left in front of the closed curtains, positioned as image2. Keep the two stacked dango orange above green on TV, clean tatami room. No people, no blue night tint, no open window or tied curtain, no extra bedding/objects, no text. Crisp refined painted anime background matching the edit target, preserve exact existing layout and table/cushion. Output a single opaque 16:9 PNG.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-72b66768-7714-49b0-b4cb-fc49f37fbfc4.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after44/BG044AN1.png",
+        "role": "Existing lights-on table-room edit target",
+        "sha256": "5a3041c316dc075e79508495be90ff2ea0468d2ee8e7c51d343370678fccdc93"
+      },
+      {
+        "path": "reference/original/images/BG144AN1/BG144AN1.png",
+        "role": "Original summer-night floor fan and closed-curtain room",
+        "sha256": "4659bcd30ea842a195822adf26cc858da5b088fa81a18b3b25dee10fe5d5d34f"
+      }
+    ],
+    "size": [
+      1670,
+      942
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1670,
+      942
+    ],
+    "sha256": "a6632fe424da909383758d511a0f28b5c226bd3df24b6158bec3d2e13c5c92c2",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Raw output individually viewed before adoption. BG keeps table/cushion, closed lavender curtains, original summer fan and two stacked dango with indoor lights on. Akio preserves original closed-eye open laugh and white shirt without cigarette or smoke. Sanae preserves open eyes/small smile, mint blouse and original chest-clasped hands. No PNG resizing, color or alpha modification.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "CGAK17AT",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after54/CGAK17AT.png",
+    "reference": "reference/original/images/cgak17at/cgak17at.png",
+    "people": [
+      "Akio Furukawa"
+    ],
+    "prompt": "Use case: precise-object-edit. Asset type: one genuinely transparent CLANNAD Akio Furukawa sprite CGAK17AT. Image1 is the existing remake EDIT TARGET and must remain the same adult man, exact burgundy hair silhouette/two cowlicks, closed smiling eyes, broad open laughing mouth with upper teeth and red tongue, head tilt, neck, shoulders, arms-down pose, plain white rolled-short-sleeve T-shirt, folds, framing and 4:3 canvas1448x1086. Image2 is the exact original target variant: this variant has NO cigarette. Remove ONLY the cigarette from image1 mouth and ALL smoke and associated tiny debris; restore the small mouth-corner/cheek region cleanly. Keep everything else unchanged, no extra hands, no new props, no expression change, no age/face redesign. Clean varied contours, coherent cel shading, soft neutral diffuse portrait lighting suitable for day indoor room. Preserve entire head/cowlick and original bottom crop, unchanged scale/placement. Return single PNG on real transparent alpha; no opaque matte, red edge, smoke, cigarette, drop shadow or background.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-27b0ae99-6bf6-443b-8be7-afe0c418fb9e.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/april29/CGAK17A.png",
+        "role": "Existing exact closed-eye laughing pose and white-shirt edit target",
+        "sha256": "f4bd81ebb880169a42064ef1513b82444f24f91978352eb6ec66cd1b0cefac73"
+      },
+      {
+        "path": "reference/original/images/cgak17at/cgak17at.png",
+        "role": "Original no-cigarette expression and pose",
+        "sha256": "7bf1018d8d48ee32ef02bfd9af532f23a0705173d2f060710df88691fa71fa72"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      335,
+      2,
+      1155,
+      1086
+    ],
+    "sha256": "cdccc47182d2c98eaa353d32ffc5a94da0cc2401fc731ef4ac25f15d37809a4e",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Raw output individually viewed before adoption. BG keeps table/cushion, closed lavender curtains, original summer fan and two stacked dango with indoor lights on. Akio preserves original closed-eye open laugh and white shirt without cigarette or smoke. Sanae preserves open eyes/small smile, mint blouse and original chest-clasped hands. No PNG resizing, color or alpha modification.",
+    "source_opaque_bounds": [
+      266,
+      0,
+      1069,
+      960
+    ],
+    "layout_reference": "CGAK17A",
+    "screen_top": 0.0,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGSN10AH",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after54/CGSN10AH.png",
+    "reference": "reference/original/images/cgsn10ah/cgsn10ah.png",
+    "people": [
+      "Sanae Furukawa"
+    ],
+    "prompt": "Use case: identity-preserve. Asset type: one transparent CLANNAD Sanae Furukawa sprite CGSN10AH, 4:3 canvas1448x1086. Image1 is the existing remake Sanae identity/costume/canvas reference, image2 is the exact original target POSE reference. Preserve image1 adult Sanae face, amber brown OPEN eyes, gentle small closed smile, original mild head tilt and eyebrows, long chestnut hair, two cowlicks and lavender blue bow, mint sleeveless blouse with white collar and white central button placket. Change arms/hands to image2's hands lightly clasped together in front of upper chest, with exact wrist/palm contact and correct visible fingers, modest relaxed shoulders, hair layered behind/in front as original. Keep full head/hair, torso and bottom crop, same portrait scale as image1; hands clearly visible above lower crop. Refined clean anime contours and soft cel shading, broad/medium hair locks with restrained tapered accents and soft broad highlights, low-gloss fabric, neutral diffuse light. No new props, no dramatic light, no expression change, no closed eyes, no redesign, no extra fingers. Output one PNG with real transparent alpha, no matte or colored fringe.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e63fa551-ef32-40c8-8df1-8d4d96851356.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after37/CGSN10A.png",
+        "role": "Existing open-eye smiling Sanae identity and mint summer blouse",
+        "sha256": "3d21a537550c32195104a460a036c6df953a97e34ba247f0e2231edc66258eb3"
+      },
+      {
+        "path": "reference/original/images/cgsn10ah/cgsn10ah.png",
+        "role": "Original chest-clasped hands pose and smiling expression",
+        "sha256": "e3fef98735b90198062c2e4274d4fe07aa6e6fca9a3b910dfadcc3ef41dc768f"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      328,
+      10,
+      1074,
+      1086
+    ],
+    "sha256": "0a4c07fdc93d35e6a03010eb38ce842a29ceeeb0f32775b0c40196f6971a23a5",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Raw output individually viewed before adoption. BG keeps table/cushion, closed lavender curtains, original summer fan and two stacked dango with indoor lights on. Akio preserves original closed-eye open laugh and white shirt without cigarette or smoke. Sanae preserves open eyes/small smile, mint blouse and original chest-clasped hands. No PNG resizing, color or alpha modification.",
+    "source_opaque_bounds": [
+      296,
+      34,
+      964,
+      960
+    ],
+    "layout_reference": "CGSN10A",
+    "screen_top": 26.25,
+    "screen_bottom": 720.0
   }
 ]

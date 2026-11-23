@@ -1,0 +1,8 @@
+"""Original late-August home-birth discussions, midwife and first checkup."""
+from export_timeline import BASE
+from after_followup import build_chapter as build_day
+CHAPTER_KEY='after-54';TITLE='After Story · 自宅出产的约定';REVIEW_GROUP=37
+RANGES={'seen6801':(1053,1641)};NEW_SCENES=[]
+PREVIOUS_FINGERPRINT='029ec1d4c1572293'
+SPEC=dict(epoch='after54',previous_epoch='after53',chapter_key=CHAPTER_KEY,title=TITLE,ranges=RANGES,previous_fingerprint=PREVIOUS_FINGERPRINT,previous_jump='seen6801:after-august-care',next_jump='seen6801:after-home-birth-plan',previous_boundary='after-story.19087300',first_message='after-story.19087310',last_message='after-story.19089250',calendar=None,order=89,message_count=195,profiles='assets/direction/after44-review-profiles.json',scope='Original complete second late-August section: nausea subsides, Nagisa home-birth wish and consulting her doctor, Yoshino consideration, Akio and Sanae family discussion, midwife Yagi visit and first checkup, then slow sunset walk. Preserve original opening FADE(0) to black before the first narration, actual chosen voice680102861, original black-background examination with no invented clinic/ultrasound CG or Yagi sprite, original cigarette extinguishing and no-cigarette Akio laugh, original evening dark tone4 and reset0, final black fade. No concrete date or calendar. Stop before September-late heading at1642, next message19089260. Reuse eleven real profiles and68 genuine prefixes through both restaurant choices, no synthetic flags or future progress. Three new raw PNGs and36 unchanged resources directly reused; incremental105 original voices and affected prior saves/history/navigation only.')
+def build_chapter(compiler):return build_day(compiler,SPEC)
