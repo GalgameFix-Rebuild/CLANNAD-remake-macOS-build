@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "dfa634f0396ceb5cdffb3f515c3c3890c06e21b54775ee1f4d6c2338666ad340",
-    "score": "94fca54ac25a8ec96dbd43565921d35b1387793af7001f425c72fa7fdcda883b",
-    "scenes": "a0c4c15a7b9d76b3515af8e09d95cb2b06045c45ea7d5caf3ba9a1b1b6112d13"
+    "story": "9933044ebdc7732e9ed60dfca45065f2db3384cac020a1ff3c6e7b839826b802",
+    "score": "cc7d30d2dffb29a426d9bf07118c9be140649ab688f39631d370124d7223e9bc",
+    "scenes": "8fbc8c6a5d78c18907f6764a9735f42298bfb0da84d715de832beb79530aab05"
   },
   "nodes": [
     {
@@ -60099,6 +60099,738 @@
       ]
     },
     {
+      "id": "scene.after70.after-story.19105830",
+      "kind": "scene",
+      "title": "仅仅是将两天的换洗衣服塞进包里，就算是我所有的准备工作了。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19105830",
+      "entry_message": "after-story.19105830",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19105860",
+      "kind": "scene",
+      "title": "…被闹钟叫醒了。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19105860",
+      "entry_message": "after-story.19105860",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19105920",
+      "kind": "scene",
+      "title": "我洗好脸刷好牙，换好了衣服。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19105920",
+      "entry_message": "after-story.19105920",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19105930",
+      "kind": "scene",
+      "title": "就等着出门了。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19105930",
+      "entry_message": "after-story.19105930",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19105980",
+      "kind": "scene",
+      "title": "感觉好久没来过这里了。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19105980",
+      "entry_message": "after-story.19105980",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19106040",
+      "kind": "scene",
+      "title": "「有人吗。」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19106040",
+      "entry_message": "after-story.19106040",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19106190",
+      "kind": "scene",
+      "title": "来到客厅后，发现桌上放着一张显眼的纸条。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19106190",
+      "entry_message": "after-story.19106190",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19106220",
+      "kind": "scene",
+      "title": "…致朋也",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19106220",
+      "entry_message": "after-story.19106220",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19106260",
+      "kind": "scene",
+      "title": "…P.S.交通方式及路线请看背面。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19106260",
+      "entry_message": "after-story.19106260",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19106300",
+      "kind": "scene",
+      "title": "「我彻底上了早苗阿姨的当…」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19106300",
+      "entry_message": "after-story.19106300",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19106320",
+      "kind": "scene",
+      "title": "只见有一个小孩子在门后躲躲藏藏地看着我。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19106320",
+      "entry_message": "after-story.19106320",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19106400",
+      "kind": "scene",
+      "title": "「…早苗。」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19106400",
+      "entry_message": "after-story.19106400",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19106450",
+      "kind": "scene",
+      "title": "「………」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19106450",
+      "entry_message": "after-story.19106450",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19106550",
+      "kind": "scene",
+      "title": "「…想去旅行。」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19106550",
+      "entry_message": "after-story.19106550",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19106660",
+      "kind": "scene",
+      "title": "「要让我说几遍你才满意！」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19106660",
+      "entry_message": "after-story.19106660",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19106670",
+      "kind": "scene",
+      "title": "总之我先把行李放了下来，坐在地上。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19106670",
+      "entry_message": "after-story.19106670",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19106770",
+      "kind": "scene",
+      "title": "「哎…」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19106770",
+      "entry_message": "after-story.19106770",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19106890",
+      "kind": "scene",
+      "title": "「………」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19106890",
+      "entry_message": "after-story.19106890",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19107000",
+      "kind": "scene",
+      "title": "硬的不行…就来软的吧。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19107000",
+      "entry_message": "after-story.19107000",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19107040",
+      "kind": "scene",
+      "title": "「………」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19107040",
+      "entry_message": "after-story.19107040",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19107220",
+      "kind": "scene",
+      "title": "「嗯。」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19107220",
+      "entry_message": "after-story.19107220",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19107270",
+      "kind": "scene",
+      "title": "吐出烟雾，打发了一会儿时间。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19107270",
+      "entry_message": "after-story.19107270",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19107280",
+      "kind": "scene",
+      "title": "接着实在是闷得慌，于是就在家里转悠。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19107280",
+      "entry_message": "after-story.19107280",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19107310",
+      "kind": "scene",
+      "title": "看向了一道门。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19107310",
+      "entry_message": "after-story.19107310",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19107350",
+      "kind": "scene",
+      "title": "反正闲着也是闲着，要不烤些面包开张做生意吧…。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19107350",
+      "entry_message": "after-story.19107350",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19107420",
+      "kind": "scene",
+      "title": "「…唔。」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19107420",
+      "entry_message": "after-story.19107420",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19107500",
+      "kind": "scene",
+      "title": "「………」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19107500",
+      "entry_message": "after-story.19107500",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19107530",
+      "kind": "scene",
+      "title": "原来是她的玩具掉在地上了。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19107530",
+      "entry_message": "after-story.19107530",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19107620",
+      "kind": "scene",
+      "title": "我擅自在家中翻出了胶水。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19107620",
+      "entry_message": "after-story.19107620",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19107630",
+      "kind": "scene",
+      "title": "在修理期间，汐一直在我身旁。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19107630",
+      "entry_message": "after-story.19107630",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19107740",
+      "kind": "scene",
+      "title": "………。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19107740",
+      "entry_message": "after-story.19107740",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19107770",
+      "kind": "scene",
+      "title": "察觉到有人的动静，微微睁开眼。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19107770",
+      "entry_message": "after-story.19107770",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19107810",
+      "kind": "scene",
+      "title": "「…不会动…」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19107810",
+      "entry_message": "after-story.19107810",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19107930",
+      "kind": "scene",
+      "title": "「………」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19107930",
+      "entry_message": "after-story.19107930",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19107990",
+      "kind": "scene",
+      "title": "………。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19107990",
+      "entry_message": "after-story.19107990",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19108030",
+      "kind": "scene",
+      "title": "这次是被摇醒的。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19108030",
+      "entry_message": "after-story.19108030",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19108060",
+      "kind": "scene",
+      "title": "「…早苗。」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19108060",
+      "entry_message": "after-story.19108060",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19108170",
+      "kind": "scene",
+      "title": "「…肚子饿了。」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19108170",
+      "entry_message": "after-story.19108170",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19108260",
+      "kind": "scene",
+      "title": "「………」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19108260",
+      "entry_message": "after-story.19108260",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19108350",
+      "kind": "scene",
+      "title": "来到店面穿上鞋。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19108350",
+      "entry_message": "after-story.19108350",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19108380",
+      "kind": "scene",
+      "title": "好热。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19108380",
+      "entry_message": "after-story.19108380",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19108460",
+      "kind": "scene",
+      "title": "「哎呀，好久不见。」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19108460",
+      "entry_message": "after-story.19108460",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19108590",
+      "kind": "scene",
+      "title": "也许是因为炎热，她有些晃晃悠悠的。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19108590",
+      "entry_message": "after-story.19108590",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19108640",
+      "kind": "scene",
+      "title": "「那我先走了。」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19108640",
+      "entry_message": "after-story.19108640",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19108670",
+      "kind": "scene",
+      "title": "我俯视着她。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19108670",
+      "entry_message": "after-story.19108670",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19108800",
+      "kind": "scene",
+      "title": "「该死…回家了。」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19108800",
+      "entry_message": "after-story.19108800",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19108820",
+      "kind": "scene",
+      "title": "「作为惩罚，午饭就吃炒饭，不管你愿意不愿意。」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19108820",
+      "entry_message": "after-story.19108820",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19108850",
+      "kind": "scene",
+      "title": "重重地将一大盘炒饭搁在汐面前。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19108850",
+      "entry_message": "after-story.19108850",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19108890",
+      "kind": "scene",
+      "title": "「唔…」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19108890",
+      "entry_message": "after-story.19108890",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19108970",
+      "kind": "scene",
+      "title": "「…不要。」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19108970",
+      "entry_message": "after-story.19108970",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19109020",
+      "kind": "scene",
+      "title": "「………」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19109020",
+      "entry_message": "after-story.19109020",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19109030",
+      "kind": "scene",
+      "title": "过了许久，汐也只是静静地坐在冷掉的炒饭前。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19109030",
+      "entry_message": "after-story.19109030",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19109060",
+      "kind": "scene",
+      "title": "「…嗯。」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19109060",
+      "entry_message": "after-story.19109060",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19109160",
+      "kind": "scene",
+      "title": "「喏，白饭。」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19109160",
+      "entry_message": "after-story.19109160",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19109220",
+      "kind": "scene",
+      "title": "「…嘿！」",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19109220",
+      "entry_message": "after-story.19109220",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19109300",
+      "kind": "scene",
+      "title": "欢欣雀跃地将袋子撕开，把里面的东西倒在饭上。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19109300",
+      "entry_message": "after-story.19109300",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19109370",
+      "kind": "scene",
+      "title": "汐发出吧唧吧唧的声音，费力地扒着饭。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19109370",
+      "entry_message": "after-story.19109370",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19109380",
+      "kind": "scene",
+      "title": "到了晚上９点，他们还是没有回来。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19109380",
+      "entry_message": "after-story.19109380",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19109430",
+      "kind": "scene",
+      "title": "…１１点。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19109430",
+      "entry_message": "after-story.19109430",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19109510",
+      "kind": "scene",
+      "title": "然后关掉灯，躺了下来。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19109510",
+      "entry_message": "after-story.19109510",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after70.after-story.19109530",
+      "kind": "scene",
+      "title": "我在心里盼望着醒来时大叔和早苗阿姨已经回来了，慢慢进入了梦乡。",
+      "date": "after-70",
+      "section_id": "scene.after70.after-story.19109530",
+      "entry_message": "after-story.19109530",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -76653,6 +77385,250 @@
     {
       "source": "scene.after69.after-story.19105790",
       "target": "scene.after69.after-story.19105820"
+    },
+    {
+      "source": "scene.after69.after-story.19105820",
+      "target": "scene.after70.after-story.19105830"
+    },
+    {
+      "source": "scene.after70.after-story.19105830",
+      "target": "scene.after70.after-story.19105860"
+    },
+    {
+      "source": "scene.after70.after-story.19105860",
+      "target": "scene.after70.after-story.19105920"
+    },
+    {
+      "source": "scene.after70.after-story.19105920",
+      "target": "scene.after70.after-story.19105930"
+    },
+    {
+      "source": "scene.after70.after-story.19105930",
+      "target": "scene.after70.after-story.19105980"
+    },
+    {
+      "source": "scene.after70.after-story.19105980",
+      "target": "scene.after70.after-story.19106040"
+    },
+    {
+      "source": "scene.after70.after-story.19106040",
+      "target": "scene.after70.after-story.19106190"
+    },
+    {
+      "source": "scene.after70.after-story.19106190",
+      "target": "scene.after70.after-story.19106220"
+    },
+    {
+      "source": "scene.after70.after-story.19106220",
+      "target": "scene.after70.after-story.19106260"
+    },
+    {
+      "source": "scene.after70.after-story.19106260",
+      "target": "scene.after70.after-story.19106300"
+    },
+    {
+      "source": "scene.after70.after-story.19106300",
+      "target": "scene.after70.after-story.19106320"
+    },
+    {
+      "source": "scene.after70.after-story.19106320",
+      "target": "scene.after70.after-story.19106400"
+    },
+    {
+      "source": "scene.after70.after-story.19106400",
+      "target": "scene.after70.after-story.19106450"
+    },
+    {
+      "source": "scene.after70.after-story.19106450",
+      "target": "scene.after70.after-story.19106550"
+    },
+    {
+      "source": "scene.after70.after-story.19106550",
+      "target": "scene.after70.after-story.19106660"
+    },
+    {
+      "source": "scene.after70.after-story.19106660",
+      "target": "scene.after70.after-story.19106670"
+    },
+    {
+      "source": "scene.after70.after-story.19106670",
+      "target": "scene.after70.after-story.19106770"
+    },
+    {
+      "source": "scene.after70.after-story.19106770",
+      "target": "scene.after70.after-story.19106890"
+    },
+    {
+      "source": "scene.after70.after-story.19106890",
+      "target": "scene.after70.after-story.19107000"
+    },
+    {
+      "source": "scene.after70.after-story.19107000",
+      "target": "scene.after70.after-story.19107040"
+    },
+    {
+      "source": "scene.after70.after-story.19107040",
+      "target": "scene.after70.after-story.19107220"
+    },
+    {
+      "source": "scene.after70.after-story.19107220",
+      "target": "scene.after70.after-story.19107270"
+    },
+    {
+      "source": "scene.after70.after-story.19107270",
+      "target": "scene.after70.after-story.19107280"
+    },
+    {
+      "source": "scene.after70.after-story.19107280",
+      "target": "scene.after70.after-story.19107310"
+    },
+    {
+      "source": "scene.after70.after-story.19107310",
+      "target": "scene.after70.after-story.19107350"
+    },
+    {
+      "source": "scene.after70.after-story.19107350",
+      "target": "scene.after70.after-story.19107420"
+    },
+    {
+      "source": "scene.after70.after-story.19107420",
+      "target": "scene.after70.after-story.19107500"
+    },
+    {
+      "source": "scene.after70.after-story.19107500",
+      "target": "scene.after70.after-story.19107530"
+    },
+    {
+      "source": "scene.after70.after-story.19107530",
+      "target": "scene.after70.after-story.19107620"
+    },
+    {
+      "source": "scene.after70.after-story.19107620",
+      "target": "scene.after70.after-story.19107630"
+    },
+    {
+      "source": "scene.after70.after-story.19107630",
+      "target": "scene.after70.after-story.19107740"
+    },
+    {
+      "source": "scene.after70.after-story.19107740",
+      "target": "scene.after70.after-story.19107770"
+    },
+    {
+      "source": "scene.after70.after-story.19107770",
+      "target": "scene.after70.after-story.19107810"
+    },
+    {
+      "source": "scene.after70.after-story.19107810",
+      "target": "scene.after70.after-story.19107930"
+    },
+    {
+      "source": "scene.after70.after-story.19107930",
+      "target": "scene.after70.after-story.19107990"
+    },
+    {
+      "source": "scene.after70.after-story.19107990",
+      "target": "scene.after70.after-story.19108030"
+    },
+    {
+      "source": "scene.after70.after-story.19108030",
+      "target": "scene.after70.after-story.19108060"
+    },
+    {
+      "source": "scene.after70.after-story.19108060",
+      "target": "scene.after70.after-story.19108170"
+    },
+    {
+      "source": "scene.after70.after-story.19108170",
+      "target": "scene.after70.after-story.19108260"
+    },
+    {
+      "source": "scene.after70.after-story.19108260",
+      "target": "scene.after70.after-story.19108350"
+    },
+    {
+      "source": "scene.after70.after-story.19108350",
+      "target": "scene.after70.after-story.19108380"
+    },
+    {
+      "source": "scene.after70.after-story.19108380",
+      "target": "scene.after70.after-story.19108460"
+    },
+    {
+      "source": "scene.after70.after-story.19108460",
+      "target": "scene.after70.after-story.19108590"
+    },
+    {
+      "source": "scene.after70.after-story.19108590",
+      "target": "scene.after70.after-story.19108640"
+    },
+    {
+      "source": "scene.after70.after-story.19108640",
+      "target": "scene.after70.after-story.19108670"
+    },
+    {
+      "source": "scene.after70.after-story.19108670",
+      "target": "scene.after70.after-story.19108800"
+    },
+    {
+      "source": "scene.after70.after-story.19108800",
+      "target": "scene.after70.after-story.19108820"
+    },
+    {
+      "source": "scene.after70.after-story.19108820",
+      "target": "scene.after70.after-story.19108850"
+    },
+    {
+      "source": "scene.after70.after-story.19108850",
+      "target": "scene.after70.after-story.19108890"
+    },
+    {
+      "source": "scene.after70.after-story.19108890",
+      "target": "scene.after70.after-story.19108970"
+    },
+    {
+      "source": "scene.after70.after-story.19108970",
+      "target": "scene.after70.after-story.19109020"
+    },
+    {
+      "source": "scene.after70.after-story.19109020",
+      "target": "scene.after70.after-story.19109030"
+    },
+    {
+      "source": "scene.after70.after-story.19109030",
+      "target": "scene.after70.after-story.19109060"
+    },
+    {
+      "source": "scene.after70.after-story.19109060",
+      "target": "scene.after70.after-story.19109160"
+    },
+    {
+      "source": "scene.after70.after-story.19109160",
+      "target": "scene.after70.after-story.19109220"
+    },
+    {
+      "source": "scene.after70.after-story.19109220",
+      "target": "scene.after70.after-story.19109300"
+    },
+    {
+      "source": "scene.after70.after-story.19109300",
+      "target": "scene.after70.after-story.19109370"
+    },
+    {
+      "source": "scene.after70.after-story.19109370",
+      "target": "scene.after70.after-story.19109380"
+    },
+    {
+      "source": "scene.after70.after-story.19109380",
+      "target": "scene.after70.after-story.19109430"
+    },
+    {
+      "source": "scene.after70.after-story.19109430",
+      "target": "scene.after70.after-story.19109510"
+    },
+    {
+      "source": "scene.after70.after-story.19109510",
+      "target": "scene.after70.after-story.19109530"
     },
     {
       "source": "scene.apr14.class",

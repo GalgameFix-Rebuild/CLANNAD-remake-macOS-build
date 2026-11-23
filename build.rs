@@ -214,6 +214,7 @@ fn main() {
         "assets/art/after63",
         "assets/art/after68",
         "assets/art/after69",
+        "assets/art/after70",
         "assets/art/after67",
         "assets/art/after66",
         "assets/art/after65",

@@ -1,0 +1,398 @@
+{
+  "status": "completed",
+  "chapter_key": "after-70",
+  "title": "After Story · 与汐独处的一天",
+  "score_fingerprint": "383c3a1e05731bea",
+  "user_art_acceptance": "pending",
+  "review_scope": "Original travel eve and complete first day alone with Ushio: empty bakery/letter, parent-child awkwardness, toy repair, food errand/lunch, night waiting and sleep. Fifteen new raw PNGs,57 new voices and affected invitation saves/history/navigation; prior evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "6a2ef733d116b5603ba35bf9b4fbddc3129fb592",
+    "previous_fingerprint": "c0ad3eceea716481",
+    "previous_events": 191175,
+    "previous_messages": 96435,
+    "previous_score": "assets/direction/opening-after69-complete-v5.json",
+    "previous_story": "assets/story/opening-after69-complete-v5.json",
+    "chapter_key": "after-70",
+    "title": "After Story · 与汐独处的一天",
+    "source_ranges": {
+      "seen6802.ss": [
+        459,
+        1185
+      ]
+    },
+    "previous_art_count": 1472,
+    "previous_art_canonical_sha256": "95331aa9c395c55df7364ec5078f4f577019fc6caecd5b42597c9b51ee92d830",
+    "previous_scene_anchors": 3986,
+    "previous_scene_anchors_canonical_sha256": "cd972246b803725b467344b8534e0a166463113ce9ca7913e2a04b16580b6e36",
+    "scope_notes": [
+      "Original travel-eve preparation and complete first day alone with Ushio, empty bakery/Sanae letter, awkward parenthood, turtle toy repair, food errand/lunch, night waiting and sleep. Stop before next morning1186, next19109540.",
+      "Fifteen raw PNGs: four original empty bakery/morning/lights-off background variants and eleven child Ushio expression/hat-backpack variants. Original alpha bounds mapped by0.75 preserve child height, not adult placement; no pixel rescaling. Five old resources directly reused.",
+      "Source G1600=1 name-known macro retained at576 without granting normal progress by review; all57 voices and source BGM15/08A/08D/08C/21 switches/fades retained. Two original KEIKA time passages and final BG102N2 lights-off night, no extra endfade/calendar/light change. No invented toy/food/letter closeup, injury CG, smoking hands or bicycle-woman portrait/SFX.",
+      "Eleven genuine profiles and34 authored prefixes plus both restaurant choices give68 paths. Only new content/media and affected prior invitation saves/history/navigation checked."
+    ]
+  },
+  "totals": {
+    "messages": 96806,
+    "events": 191712,
+    "original_voices": 41161,
+    "logical_art_resources": 1487,
+    "canonical_art_pngs": 1480,
+    "checkpoints": 6163,
+    "timeline_anchors": 4047,
+    "timeline_kinds": {
+      "scene": 5297,
+      "choice": 306
+    },
+    "timeline_links": 6563
+  },
+  "incremental": {
+    "messages": 371,
+    "events": 537,
+    "original_voices_used": 57,
+    "new_voice_files": 57,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 15,
+    "new_portraits": 11,
+    "new_backgrounds": 4,
+    "new_logical_resources": 15,
+    "reused_art": 5,
+    "new_timeline_anchors": 61,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after70/python-tests.log",
+      "artifacts/after70/rust-tests.log",
+      "artifacts/after70/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after70/new-audio-verification.json",
+    "comparison": "artifacts/after70/review-browser/results.json",
+    "comparison_alignment": "artifacts/after70/review-alignment/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 76,
+      "record": "artifacts/after70/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 29,
+      "record": "artifacts/after70/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 105,
+  "manual_native_review": {
+    "status": "passed",
+    "saved_scene_contacts_viewed": [
+      "native-review/native-saves-0.jpg",
+      "native-review/native-saves-1.jpg"
+    ],
+    "focused_full_frames_viewed": [
+      "native-saves/saved-scenes/after70-art-CGUS10-art.png",
+      "native-saves/saved-scenes/after70-art-CGUS10HR-art.png",
+      "native-saves/saved-scenes/after70-art-CGUS16-art.png",
+      "native-saves/saved-scenes/after70-art-CGUS23-art.png",
+      "native-saves/saved-scenes/after70-art-BG102N2-art.png",
+      "native-saves/saved-scenes/after70-art-BG144DH-art.png"
+    ],
+    "observed": "All eleven raw sprite variants/source details and light/dark alpha contacts viewed. All29 native save/resume cases inspected in contacts. Full unhat/hat child scenes confirm original child-height placement/connected anatomy/white ribbons/navy sailor costume and correct alpha without halo; tearful face in empty bakery and outdoor asking face checked. Full bright-morning room and lights-off night checked. Both genuine KEIKA restores reach source post-passage nodes; earlier invitation resumes and old bad ending stays finished. Await final navigation contacts. All76 new art/navigation entries viewed in final contacts, source portrait appearance/removal and dialogue associations correct; child face remains visible above textbox. New CGUS group/22 direct original/current images verified in browser and first page viewed. No visible edge, anatomy, crop or lighting defect found. Final corrected CGUS comparison group viewed: original and current portrait visible bounds now aligned, all11 corrected sprite source/current pairs decoded successfully.",
+    "user_art_acceptance": "pending",
+    "navigation_contacts_viewed": [
+      "native-review/native-navigation-0.jpg",
+      "native-review/native-navigation-1.jpg",
+      "native-review/native-navigation-2.jpg",
+      "native-review/native-navigation-3.jpg",
+      "native-review/native-navigation-4.jpg"
+    ],
+    "comparison_group_screenshot_viewed": "review-alignment/after70-CGUS-group.png",
+    "resources": [
+      {
+        "resource": "CGUS10",
+        "sha256": "24e253ae6f30bd2f561c51060d6c4b2496081116a4ff32ecb7b08f3d8949c121",
+        "actual_people": [
+          "Ushio Okazaki (five-year-old child)"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after70-art-CGUS10-art.png",
+        "result": "passed"
+      },
+      {
+        "resource": "BG101A",
+        "sha256": "19d768bddceabb853705b6bdc486636ea37adb364ea21e5e11b614b34d09f7ad",
+        "actual_people": [],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after70-art-BG101A-art.png",
+        "result": "passed"
+      },
+      {
+        "resource": "BG107A",
+        "sha256": "883f2834fe7d9a7005ed947e7dd713a03c56f94a1e78a33cf47c0e94d632d63e",
+        "actual_people": [],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after70-art-BG107A-art.png",
+        "result": "passed"
+      },
+      {
+        "resource": "BG102N2",
+        "sha256": "2f6fce882711667bd8e587f28f4c8dbc39d352b2dbc0af325c550199ad1f13dc",
+        "actual_people": [],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after70-art-BG102N2-art.png",
+        "result": "passed"
+      },
+      {
+        "resource": "BG144DH",
+        "sha256": "702bc52b352ac679f3ff3eac7fe6613b61ed710c183d59f90078b82436116fe2",
+        "actual_people": [],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after70-art-BG144DH-art.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS12",
+        "sha256": "bd6bf05ecaff90b2d9aca4411ba761fa51862533178e8891186ea3dab9a46cc7",
+        "actual_people": [
+          "Ushio Okazaki (five-year-old child)"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption. OPEN warm brown eyes with the original slightly concerned questioning brows and tiny CLOSED subdued mouth, gently uncertain rather than smiling; no tears. Same selected child identity/anatomy/costume/hair/ribbons/pose/neutral light/crop and clean alpha. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after70-art-CGUS12-art.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS15",
+        "sha256": "5c6a3de48d550bf82cde3510dba588182b93b0ec55ecbd11e5cfef3fe23e43c2",
+        "actual_people": [
+          "Ushio Okazaki (five-year-old child)"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption. Original worried face about to cry: OPEN brown eyes with subtly lowered upper lids, inner brows raised into a sad arc and tiny CLOSED wavering/downturned mouth; eyes moist but NO falling tears or new sweat. Same selected child identity/anatomy/costume/hair/ribbons/pose/neutral light/crop and clean alpha. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after70-art-CGUS15-art.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS10HR",
+        "sha256": "be9da4335b6ff933657a56ee67b065ae1c9ddcbf106e66c53ee2ceec2663fe80",
+        "actual_people": [
+          "Ushio Okazaki (five-year-old child)"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption. Original white/blue sailor hat and muted pink backpack straps, same selected calm10 face/child anatomy/outfit/pose/crop/neutral light. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after70-art-CGUS10HR-art.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS16",
+        "sha256": "57f0b213b15e85d3046e5764df4cfa716ee0e0fa796d5f62b100d6d53768804e",
+        "actual_people": [
+          "Ushio Okazaki (five-year-old child)"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption. Original tearful restrained-crying face: lowered half-lidded/downcast brown eyes, raised inner sad brows and tiny CLOSED wavering mouth, small clear tears gathered at both lower outer eye corners as source. No open sobbing mouth or long tear streams. Same selected child identity/anatomy/costume/hair/ribbons/pose/neutral light/crop and clean alpha. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after70-art-CGUS16-art.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS18",
+        "sha256": "2982742810bf7db43afd8856a975f307727158f27d0b9b2b8e5563535994d242",
+        "actual_people": [
+          "Ushio Okazaki (five-year-old child)"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption. Original OPEN brown eyes, mildly intent brows and small round OPEN o-shaped speaking/effort mouth with dark interior and soft pink. No adult anger or extra pushing hands. Same selected child identity/anatomy/costume/hair/ribbons/pose/neutral light/crop and clean alpha. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after70-art-CGUS18-art.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS19",
+        "sha256": "67299a04d0a8bde423e8854e3b5e6b298b8d71003ab249fddadb99bad9f9be0e",
+        "actual_people": [
+          "Ushio Okazaki (five-year-old child)"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption. Original OPEN bright brown eyes, relaxed gentle brows and tiny CLOSED soft content smile, faint cheek warmth. No broad grin/teeth or closed eyes. Same selected child identity/anatomy/costume/hair/ribbons/pose/neutral light/crop and clean alpha. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after70-art-CGUS19-art.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS23",
+        "sha256": "be61cc0cc27691166f828aa7d542bb7db52927a47187f455b45d3cf0d4e33e7e",
+        "actual_people": [
+          "Ushio Okazaki (five-year-old child)"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption. Original OPEN brown eyes and mildly worried brows, tiny narrow OPEN uncertain mouth with a little soft pink. Original fatigued/hesitant expression, not smiling; no invented sweat/heat symbols or tears. Same selected child identity/anatomy/costume/hair/ribbons/pose/neutral light/crop and clean alpha. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after70-art-CGUS23-art.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS12HR",
+        "sha256": "716ea8a3df1f3cf57a221ed6330e875fe53138467f17387fc142ab925b6cea90",
+        "actual_people": [
+          "Ushio Okazaki (five-year-old child)"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption. OPEN warm brown eyes with the original slightly concerned questioning brows and tiny CLOSED subdued mouth, gently uncertain rather than smiling; no tears. Same selected child anatomy/hat/pink straps/outfit/ribbons/crop/neutral light, no hands added. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after70-art-CGUS12HR-art.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS15HR",
+        "sha256": "48ebdcaa2cc93480d8374d8cb83d1ed3031065e95223596ffdc89aac5a6f894a",
+        "actual_people": [
+          "Ushio Okazaki (five-year-old child)"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption. Original worried face about to cry: OPEN brown eyes with subtly lowered upper lids, inner brows raised into a sad arc and tiny CLOSED wavering/downturned mouth; eyes moist but NO falling tears or new sweat. Same selected child anatomy/hat/pink straps/outfit/ribbons/crop/neutral light, no hands added. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after70-art-CGUS15HR-art.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS19HR",
+        "sha256": "1826c3020044a94847e44d76c8cfa1bd854f2b554843d54a085c038d7f529eb8",
+        "actual_people": [
+          "Ushio Okazaki (five-year-old child)"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption. Original OPEN bright brown eyes, relaxed gentle brows and tiny CLOSED soft content smile, faint cheek warmth. No broad grin/teeth or closed eyes. Same selected child anatomy/hat/pink straps/outfit/ribbons/crop/neutral light, no hands added. Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after70-art-CGUS19HR-art.png",
+        "result": "passed"
+      }
+    ],
+    "comparison_alignment": {
+      "status": "passed",
+      "cause": "Low-alpha perimeter pixels inflated comparison bounds.",
+      "fix": "Only new eleven CGUS comparison metadata use alpha>=128 opaque bounds, same threshold as native layout; raw PNG unchanged.",
+      "checks": "review-alignment/results.json",
+      "new_native_build_required": false
+    }
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19105820"
+    ],
+    "first_message": "after-story.19105830",
+    "first_background": "BG144N1D",
+    "terminal_messages": [
+      "after-story.19109530"
+    ],
+    "last_message_background": "BG102N2",
+    "finished_background": "BG102N2",
+    "extra_end_fade_added": false,
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19109540",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "predicate_only_fixtures": 0,
+    "genuine_entry_paths": 68,
+    "branch_message_counts": [
+      371
+    ],
+    "all_new_node_snapshots_restored": 371,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [],
+    "retained_character_tone": 0,
+    "prior_routes_and_menus_unchanged": true,
+    "concrete_date_invented": false,
+    "new_backgrounds": [
+      "BG101A",
+      "BG107A",
+      "BG102N2",
+      "BG144DH"
+    ],
+    "new_portraits": [
+      "CGUS10",
+      "CGUS12",
+      "CGUS15",
+      "CGUS16",
+      "CGUS18",
+      "CGUS19",
+      "CGUS23",
+      "CGUS10HR",
+      "CGUS12HR",
+      "CGUS15HR",
+      "CGUS19HR"
+    ],
+    "original_music": [
+      "BGM15",
+      "BGM08A",
+      "BGM08D",
+      "BGM08C",
+      "BGM21",
+      "BGM08C",
+      "BGM15"
+    ],
+    "original_music_fades_ms": [
+      4000,
+      3000,
+      3000,
+      3000,
+      3000,
+      3000,
+      3000
+    ],
+    "muted_voices_excluded": [],
+    "ushio_name_known_flag": {
+      "variable": "G[1600]",
+      "value": 1,
+      "source_line": 576,
+      "macro_line": 336,
+      "inspection_normal_progress_granted": false
+    },
+    "original_time_passage": "KEIKA00",
+    "keika_source_lines": [
+      733,
+      1073
+    ],
+    "keika_black_ms": 1000,
+    "keika_return_ms": 1000,
+    "runtime_keika_black_with_window_ms": 1300,
+    "actual_timed_snapshots_restored": 2,
+    "native_timed_resume": [
+      "after-story.19107280",
+      "after-story.19109030"
+    ],
+    "child_original_alpha_bounds_scale": 0.75,
+    "child_screen_height_preserved": true,
+    "neighbor_voice_without_portrait": true,
+    "new_toy_food_letter_injury_cg_smoking_hands_or_bicycle_woman": false
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after70/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "0669c28d8eeadba0328f62a184bee2cf36e6ae23a9b93c37a3ca9ed7b2747eb3",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus this chapter only, preserving private UI/art/music changes.",
+      "base_commit": "6a2ef733d116b5603ba35bf9b4fbddc3129fb592",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after70/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after70.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after70-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 15,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

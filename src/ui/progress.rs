@@ -1147,4 +1147,11 @@ mod tests {
         for id in ["19104710","19104850","19104950","19104990","19105030","19105100","19105400","19105550","19105630","19105820"]{ui.perform(Action::Jump(format!("after-story.{id}")));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());}
         ui.perform(Action::Jump("after-story.19105630".into()));assert_eq!(ui.engine.node().speaker,"早苗");assert!(ui.director.state.portraits.is_empty());assert_eq!(ui.director.state.resource,"BG144N1D");ui.perform(Action::Jump("after-story.19105820".into()));assert_eq!(ui.director.state.resource,"KURO");ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("夏日的邀约")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
+
+    #[test]
+    fn after70_child_first_day_saves_history_and_name_flag_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after70-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["19105830","19105860","19106320","19106450","19107220","19107420","19107630","19108460","19108590","19109220","19109300","19109380","19109530"]{ui.perform(Action::Jump(format!("after-story.{id}")));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());}
+        ui.perform(Action::Jump("after-story.19108460".into()));assert_eq!(ui.engine.node().speaker,"主妇");assert!(ui.director.state.portraits.is_empty());ui.perform(Action::Jump("after-story.19106340".into()));assert_eq!(ui.engine.node().speaker,"汐");assert_eq!(ui.director.state.flags.get("G[1600]"),Some(&1));ui.perform(Action::Jump("after-story.19109530".into()));assert_eq!(ui.director.state.resource,"BG102N2");ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("与汐独处的一天")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
 }
