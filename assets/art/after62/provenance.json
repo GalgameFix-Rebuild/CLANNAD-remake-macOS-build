@@ -1,0 +1,315 @@
+{
+  "scope": "New Year reunion and quiet night song: day/night room with three dango, four original dark-haired young adult Sunohara expressions in navy peacoat and burgundy skull-pattern shirt.",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "newly_generated_images": 6,
+  "actual_people_checked": {
+    "BG244B": [],
+    "BG244BN1": [],
+    "CGSH10D": [
+      "Youhei Sunohara"
+    ],
+    "CGSH12D": [
+      "Youhei Sunohara"
+    ],
+    "CGSH20D": [
+      "Youhei Sunohara"
+    ],
+    "CGSH25D": [
+      "Youhei Sunohara"
+    ]
+  },
+  "special_character_scope": {
+    "resources": [
+      "CGSH10D",
+      "CGSH12D",
+      "CGSH20D",
+      "CGSH25D"
+    ],
+    "actual_character": "Youhei Sunohara",
+    "form": "independent transparent upper-body sprites",
+    "original_variant": "Dark blue-black hair/blue eyes, navy double-breasted peacoat/two silver buttons and burgundy skull-pattern shirt; this original new outfit overrides school/blond general description.",
+    "expressions": {
+      "CGSH10D": "open eyes/small closed smile",
+      "CGSH12D": "smiling closed eyes/closed smile",
+      "CGSH20D": "open eyes/uncertain brows/small open speaking mouth",
+      "CGSH25D": "smiling closed eyes/open laugh"
+    },
+    "raw_review": "All four full raw PNGs and head contact reviewed; natural root continuity, broad/medium layered locks with restrained soft highlights, matte cloth, male identity, no invented hands.",
+    "head_review": "artifacts/after62/sunohara-head-review.jpg",
+    "native_review": "passed: manual-native-reviewed.json, four original PNG hashes and individual native H frames"
+  },
+  "unadopted_candidates_retained": 0,
+  "assets": [
+    {
+      "resource": "BG244B",
+      "kind": "background",
+      "alpha": false,
+      "output": "assets/art/after62/BG244B.png",
+      "reference": "reference/original/images/BG244B/BG244B.png",
+      "people": [],
+      "prompt": "Use case: precise-object-edit. Asset type: one opaque16:9 CLANNAD background BG244B. Image1 existing winter daytime room is EDIT TARGET; image2 original BG244B is authoritative plush change. Change ONLY the dango stack above TV from2 to3: at bottom pale green dango, middle warm yellow dango, top another warm yellow dango, each with two simple dark vertical eyes, soft rounded plush form and seams like original. Top dango must fit in frame naturally without touching ceiling; preserve source relative size. Preserve image1 exact16:9 camera, winter pale window daylight and open lilac curtain, heater with red glow, all tatami seams, TV/stand, phone/book cabinet/basket/small items, tall chest/lamp/ornaments and flowers, pink patterned bolster and plaid blanket edge. No people, holiday decorations, food, bottles, new baby props or lighting changes. Refined painted anime room, no redesign. One opaque16:9 PNG.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-1c78174b-7e2f-4bce-82a1-d5b13ef6deb3.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after43/BG244A.png",
+          "role": "Edit target and identity/style",
+          "sha256": "3edf0cd470e14e0c7cbabe1d8df77e69e6d76b8d4103eb26abd72d79b07eb630"
+        },
+        {
+          "path": "reference/original/images/BG244B/BG244B.png",
+          "role": "Original source expression/outfit/composition",
+          "sha256": "16c440e8882016ec82a4b0c7403b1a7ba9054f9a77878a4ec62e9295a2aaff68"
+        }
+      ],
+      "size": [
+        1672,
+        941
+      ],
+      "opaque_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "c92129fce8bc823e287f14b414bf52f597d59b3ebe4bdb5c4806ae966ed911c0",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Raw full output viewed before adoption. Same day room camera/heater/furniture/plaid bedding edge, stack now exactly three dango: green bottom/yellow middle/yellow top; original open curtain daylight retained. Raw PNG bytes unchanged.",
+      "source_opaque_bounds": [
+        0,
+        0,
+        1280,
+        960
+      ]
+    },
+    {
+      "resource": "BG244BN1",
+      "kind": "background",
+      "alpha": false,
+      "output": "assets/art/after62/BG244BN1.png",
+      "reference": "reference/original/images/BG244BN1/BG244BN1.png",
+      "people": [],
+      "prompt": "Use case: precise-object-edit. Asset type: one opaque16:9 CLANNAD winter room BG244BN1. Image1 existing lights-ON night room with closed curtains is EDIT TARGET. Image2 original BG244BN1 specifies three-dango stack. Change ONLY stack above TV from2 to3: bottom pale green, middle warm yellow, top another warm yellow dango, two simple dark vertical eyes on each, rounded plush seams and correct scale/stack balance like original. Preserve image1 exact camera, closed lilac curtains and warm-neutral indoor lights ON, red-glowing heater, furniture/materials, tatami, TV/stand, low phone/book cabinet/basket/stationery, tall chest/lamp/ornaments, pink patterned bolster and plaid bedding edge. No blue lights-off night tint, daylight/window exposure, people, holiday decorations, food/bottle/baby props. Same refined painted anime room. One opaque16:9 PNG.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ec15c798-9368-4c09-9483-a4ec34815de6.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after43/BG244AN1.png",
+          "role": "Edit target and identity/style",
+          "sha256": "95724c82e1f961e8d69bfceac66d2131f3e88ff31bf0743769f134a9d28bed6e"
+        },
+        {
+          "path": "reference/original/images/BG244BN1/BG244BN1.png",
+          "role": "Original source expression/outfit/composition",
+          "sha256": "22959bce69f114f7fa938dd9b198ff25d1b845f385ee33479d351e92e223105a"
+        }
+      ],
+      "size": [
+        1672,
+        941
+      ],
+      "opaque_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "e42bbc1e2a935d7f3180210620cf430348998e15ba64b47fefbf7178686fac4b",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Raw full output viewed before adoption. Same lights-on night room/closed curtains/heater/furniture, exactly three dango with green bottom and two yellow above. No lights-off tint. Raw PNG bytes unchanged.",
+      "source_opaque_bounds": [
+        0,
+        0,
+        1280,
+        960
+      ]
+    },
+    {
+      "resource": "CGSH10D",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after62/CGSH10D.png",
+      "reference": "reference/original/images/cgsh10d/cgsh10d.png",
+      "people": [
+        "Youhei Sunohara"
+      ],
+      "prompt": "Use case: identity-preserve. Asset type: one genuine transparent4:3 upper-body CLANNAD sprite CGSH10D, Youhei Sunohara as a young adult at New Year. The single image is ORIGINAL identity/pose/outfit/expression reference, not a rendering-style mandate. THIS VARIANT has naturally DARK blue-black short asymmetric side-parted hair, not blond: preserve that story change. Keep recognizable youthful male face and blue eyes, original head tilt, gently raised brows, open eyes looking toward viewer and small CLOSED friendly smile, faint blush. Preserve exact angled upper-body pose and shoulders, dark navy double-breasted winter peacoat with broad lapels and two round silver buttons, burgundy high-collared inner shirt with small white/black skull pattern and central seam/buttons. No hands visible, no new gesture or props. DRAWING: clean confident thick-to-thin contours, refined restrained interior detail; large/medium layered hair locks with natural root continuity, overlap shadows and selected tapered strands, soft broad low-contrast varied highlights. Avoid dense parallel scratches, thin oily white ribbons, metallic/plastic hair and featureless flat masses. Expressive blue eyes of moderate original-relative size, believable connected skull/neck/shoulders, no enlarged eyes or feminization. Soft cel-painted anime rendering with matte soft cloth, coherent folds, collar thickness/seams; neutral soft reusable indoor illumination, no directional sunset edge. Keep crop at lower torso only, full hair silhouette within canvas with margin. Exactly one isolated male on true transparent alpha; no checkerboard, background, text, colored fringe, external shadow or extra items. One4:3 PNG.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-71c74615-d7f8-4c69-8217-f1ea7300b896.png",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgsh10d/cgsh10d.png",
+          "role": "Original source expression/outfit/composition",
+          "sha256": "0f8ee3d7670337485e513828eeefea3a604d0e4cf1e0358fe94ab47d9bd6f820"
+        }
+      ],
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        162,
+        37,
+        1165,
+        1086
+      ],
+      "sha256": "41cc90a2dcb47ae4d15bfb56da4c1eea936dc98d11786bb57757c823b723eaf1",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Raw full output viewed before adoption. Original dark-haired young adult Sunohara with blue eyes, small closed smile, head tilt and male identity. Natural roots/layered restrained hair highlights, navy peacoat/two silver buttons/burgundy skull-pattern shirt; hidden hands retained. Raw PNG bytes unchanged.",
+      "source_opaque_bounds": [
+        140,
+        43,
+        1026,
+        960
+      ],
+      "layout_reference": "CGSH16D",
+      "screen_top": 33.0,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGSH12D",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after62/CGSH12D.png",
+      "reference": "reference/original/images/cgsh12d/cgsh12d.png",
+      "people": [
+        "Youhei Sunohara"
+      ],
+      "prompt": "Use case: identity-preserve. Asset type: one genuine transparent4:3 CLANNAD Youhei Sunohara young-adult sprite CGSH12D. Image1 is newly selected10D edit target of THIS group; image2 original CGSH12D specifies exact expression. Change ONLY face expression to eyes closed into happy smiling arcs, raised brows, small CLOSED curved smile, faint blush as original. Preserve image1 exact youthful MALE face/head proportions, tilted head, dark blue-black asymmetric side-parted hair and original root continuity, ear/neck/shoulder/angled body pose. Keep exact navy double-breasted peacoat/lapels/two silver buttons, burgundy skull-pattern high-collar shirt, seams/folds and hidden hands. Keep broad/medium layered hair locks, selected refined strands and soft varied low-contrast highlights; no dense scratches, oily narrow white ribbons, metallic hair or featureless flat masses. Matte soft cloth and neutral gentle indoor light, no baked sunset/night tint. Preserve original expression meaning, do not enlarge eyes or feminize, no new gesture/props. Same canvas/crop/true transparent alpha, full hair with margin, no checkerboard, floating specks, fringe, text/background. One4:3 PNG.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-10589892-6c39-4d49-a0c7-c271a6e32ae4.png",
+      "reference_inputs": [
+        {
+          "path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-71c74615-d7f8-4c69-8217-f1ea7300b896.png",
+          "role": "Edit target and identity/style",
+          "sha256": "41cc90a2dcb47ae4d15bfb56da4c1eea936dc98d11786bb57757c823b723eaf1"
+        },
+        {
+          "path": "reference/original/images/cgsh12d/cgsh12d.png",
+          "role": "Original source expression/outfit/composition",
+          "sha256": "0fabf2d312f0d82a9137b1fd8fe2a9c1fd190cfa33d769237177326698a8c929"
+        }
+      ],
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        163,
+        36,
+        1168,
+        1086
+      ],
+      "sha256": "de9e2cc98bc1b31605a7ec531613f38057d1aa0138eb1ae305cb1b274d0425b0",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Raw full output viewed before adoption. Same chosen10D pose/identity/outfit with original smiling closed eyes and closed small smile. Hair/cloth and anatomy retained. Raw PNG bytes unchanged.",
+      "source_opaque_bounds": [
+        140,
+        43,
+        1026,
+        960
+      ],
+      "layout_reference": "CGSH16D",
+      "screen_top": 33.0,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGSH20D",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after62/CGSH20D.png",
+      "reference": "reference/original/images/cgsh20d/cgsh20d.png",
+      "people": [
+        "Youhei Sunohara"
+      ],
+      "prompt": "Use case: identity-preserve. Asset type: one genuine transparent4:3 CLANNAD Youhei Sunohara young-adult sprite CGSH20D. Image1 is newly selected10D edit target of THIS group; image2 original CGSH20D specifies exact expression. Change ONLY face expression to open blue eyes, slightly worried/uncertain brows and small OPEN sideways speaking mouth, faint blush as original. Preserve image1 exact youthful MALE face/head proportions, tilted head, dark blue-black asymmetric side-parted hair and original root continuity, ear/neck/shoulder/angled body pose. Keep exact navy double-breasted peacoat/lapels/two silver buttons, burgundy skull-pattern high-collar shirt, seams/folds and hidden hands. Keep broad/medium layered hair locks, selected refined strands and soft varied low-contrast highlights; no dense scratches, oily narrow white ribbons, metallic hair or featureless flat masses. Matte soft cloth and neutral gentle indoor light, no baked sunset/night tint. Preserve original expression meaning, do not enlarge eyes or feminize, no new gesture/props. Same canvas/crop/true transparent alpha, full hair with margin, no checkerboard, floating specks, fringe, text/background. One4:3 PNG.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8c263d5a-bf17-4b93-8cc5-3eca58e7acf2.png",
+      "reference_inputs": [
+        {
+          "path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-71c74615-d7f8-4c69-8217-f1ea7300b896.png",
+          "role": "Edit target and identity/style",
+          "sha256": "41cc90a2dcb47ae4d15bfb56da4c1eea936dc98d11786bb57757c823b723eaf1"
+        },
+        {
+          "path": "reference/original/images/cgsh20d/cgsh20d.png",
+          "role": "Original source expression/outfit/composition",
+          "sha256": "c1166a84dddb5d77f3f5ff115b274b33e16f2386c360a11ce70e3f9fc6cb4f67"
+        }
+      ],
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        162,
+        37,
+        1167,
+        1086
+      ],
+      "sha256": "9af60177a76f16937946ba32a548f6ca8149f6de0258e82f083b007f96902010",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Raw full output viewed before adoption. Same chosen10D pose/identity/outfit, original open blue eyes/uncertain brows/small open speaking mouth. Hair/cloth and anatomy retained. Raw PNG bytes unchanged.",
+      "source_opaque_bounds": [
+        140,
+        43,
+        1026,
+        960
+      ],
+      "layout_reference": "CGSH16D",
+      "screen_top": 33.0,
+      "screen_bottom": 720.0
+    },
+    {
+      "resource": "CGSH25D",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after62/CGSH25D.png",
+      "reference": "reference/original/images/cgsh25d/cgsh25d.png",
+      "people": [
+        "Youhei Sunohara"
+      ],
+      "prompt": "Use case: identity-preserve. Asset type: one genuine transparent4:3 CLANNAD Youhei Sunohara young-adult sprite CGSH25D. Image1 is newly selected10D edit target of THIS group; image2 original CGSH25D specifies exact expression. Change ONLY face expression to eyes closed into happy smiling arcs, brows raised and open cheerful laughing mouth showing tongue/interior, faint blush as original. Preserve image1 exact youthful MALE face/head proportions, tilted head, dark blue-black asymmetric side-parted hair and original root continuity, ear/neck/shoulder/angled body pose. Keep exact navy double-breasted peacoat/lapels/two silver buttons, burgundy skull-pattern high-collar shirt, seams/folds and hidden hands. Keep broad/medium layered hair locks, selected refined strands and soft varied low-contrast highlights; no dense scratches, oily narrow white ribbons, metallic hair or featureless flat masses. Matte soft cloth and neutral gentle indoor light, no baked sunset/night tint. Preserve original expression meaning, do not enlarge eyes or feminize, no new gesture/props. Same canvas/crop/true transparent alpha, full hair with margin, no checkerboard, floating specks, fringe, text/background. One4:3 PNG.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-169b576b-b32b-4266-8428-9230fa8f3da3.png",
+      "reference_inputs": [
+        {
+          "path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-71c74615-d7f8-4c69-8217-f1ea7300b896.png",
+          "role": "Edit target and identity/style",
+          "sha256": "41cc90a2dcb47ae4d15bfb56da4c1eea936dc98d11786bb57757c823b723eaf1"
+        },
+        {
+          "path": "reference/original/images/cgsh25d/cgsh25d.png",
+          "role": "Original source expression/outfit/composition",
+          "sha256": "e9efd3eef669e5f505f782154e8baff009b9f6e1f0c73952112157f577526432"
+        }
+      ],
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        163,
+        33,
+        1166,
+        1086
+      ],
+      "sha256": "2751f9d0b3bcd4630fa833e3e45b7ddaed5364579637d840f45026975e20df4b",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Raw full output viewed before adoption. Same chosen10D pose/identity/outfit, original smiling closed eyes and open laugh with visible interior. Hair/cloth and anatomy retained. Raw PNG bytes unchanged.",
+      "source_opaque_bounds": [
+        140,
+        43,
+        1026,
+        960
+      ],
+      "layout_reference": "CGSH16D",
+      "screen_top": 33.0,
+      "screen_bottom": 720.0
+    }
+  ],
+  "verification": "assets/art/after62-verification.json"
+}

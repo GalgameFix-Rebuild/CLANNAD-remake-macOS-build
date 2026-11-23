@@ -1,0 +1,8 @@
+"""Original New Year reunion and quiet night family song."""
+from export_timeline import BASE
+from after_followup import build_chapter as build_day
+CHAPTER_KEY='after-62';TITLE='After Story · 新年的团聚与歌声';REVIEW_GROUP=37
+RANGES={'seen6801':(4185,4482)};NEW_SCENES=[]
+PREVIOUS_FINGERPRINT='d6bb1894ac1e858f'
+SPEC=dict(epoch='after62',previous_epoch='after61',chapter_key=CHAPTER_KEY,title=TITLE,ranges=RANGES,previous_fingerprint=PREVIOUS_FINGERPRINT,previous_jump='seen6801:after-christmas-gift',next_jump='seen6801:after-new-year-song',previous_boundary='after-story.19099440',first_message='after-story.19099450',last_message='after-story.19100460',calendar=None,order=97,message_count=102,profiles='assets/direction/after44-review-profiles.json',scope='Original New Year family meal, full Sunohara/Nishina/Sugisaka surprise visit, gifts, complete fatherhood conversation, quiet night dango song and black transitional narration. Six raw PNGs: day/night three-dango room BG244B/BN1 and four original dark-haired adult Sunohara10D/12D/20D/25D expressions in navy peacoat/skull-pattern shirt. Fourteen unchanged resources directly reused, source Nishina/Sugisaka voice-only preserved; no invented dinner/gift/medical CG or baby/bottle props. Original normal character tone0, instant Akio shout effect20, original music fades3000/4000 and final black transition retained. Eleven real profiles and68 genuine paths without synthetic flags/future progress; only46 new original voices and affected prior Christmas saves/history/navigation checked. Stop before late-January fever narration4483, next19100470; no invented precise calendar date or extra song audio.')
+def build_chapter(compiler):return build_day(compiler,SPEC)
