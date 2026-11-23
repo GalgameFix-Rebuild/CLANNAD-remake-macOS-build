@@ -245,3 +245,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 自宅出产的约定：新增夜间开灯、有桌和坐垫的双团子电风扇房间、秋生无烟闭眼大笑和早苗胸前交握双手，共3张原始PNG，其余36项直接复用。游戏与审阅页读取已有原件，生成位置为符号链接。见 [provenance.json](after54/provenance.json)、[after54-reuse.json](after54-reuse.json) 与 [after54-verification.json](after54-verification.json)。
 
 - After Story 汐的名字：25项现有美术直接复用，无新增PNG或审阅页图片副本。见 [after55-reuse.json](after55-reuse.json) 与 [after55-verification.json](after55-verification.json)。
+
+- After Story 退不去的热：新增公寓夜间外景 `BG041N` 一张原始PNG，保留已有白天镜头与原作夜色／亮窗／灯光，其余10项直接复用。游戏与审阅页读取同一原件，生成位置为符号链接。见 [provenance.json](after56/provenance.json)、[after56-reuse.json](after56-reuse.json) 与 [after56-verification.json](after56-verification.json)。

@@ -44164,6 +44164,24 @@ window.ART_REVIEW_DATA = {
         "CGSN11AH",
         "CGSN12A"
       ]
+    },
+    {
+      "id": "chapter-after-56",
+      "date": "after-56",
+      "name": "After Story · 退不去的热",
+      "resources": [
+        "BG041N",
+        "BG080",
+        "BG144AN1H",
+        "BG144AY",
+        "BG144AYH",
+        "BG180",
+        "CGNG32E",
+        "CGNG34E",
+        "CGSN10A",
+        "CGSN11A",
+        "CGSN15A"
+      ]
     }
   ],
   "chapterAssets": {
@@ -114198,7 +114216,55 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG041N": {
+      "id": "BG041N",
+      "resource": "BG041N",
+      "label": "公寓外景 · 夜间",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG041N": {
+              "src": "../reference/original/images/BG041N/BG041N.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "c105f8d2d0679fd077181981fcabf4cdd87f63b7dd4518e50e21a351a0df54b9",
+              "source": "reference/original/images/BG041N/BG041N.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG041N": {
+              "src": "../assets/art/after56/BG041N.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "b2b0c0180c96ba48f8c6cd7e52a3d40bacc1e8f9ec8740256b91fc3a0873a15f",
+              "source": "assets/art/after56/BG041N.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-55"
+  "defaultChapter": "chapter-after-56"
 };

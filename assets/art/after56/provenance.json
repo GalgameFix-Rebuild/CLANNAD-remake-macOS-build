@@ -1,0 +1,57 @@
+{
+  "scope": "Fever chapter: same-camera apartment exterior in original blue-violet night, lit windows, fluorescent and street lamps; no new people.",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "newly_generated_images": 1,
+  "actual_people_checked": {
+    "BG041N": []
+  },
+  "unadopted_candidates_retained": 0,
+  "assets": [
+    {
+      "resource": "BG041N",
+      "kind": "background",
+      "alpha": false,
+      "output": "assets/art/after56/BG041N.png",
+      "reference": "reference/original/images/BG041N/BG041N.png",
+      "people": [],
+      "prompt": "Use case: lighting-weather. Asset type: single 16:9 CLANNAD night apartment exterior background BG041N. Image1 is the existing remake EDIT TARGET for exact camera, architecture and every object. Image2 is exact original NIGHT target for the blue-violet night palette, lit windows and lamps. Convert image1 to a clear late-evening blue-violet scene: dark indigo cloudy sky with a few subtle stars, cool deep shadows, modest white fluorescent light on upper-left apartment wall, white overhead streetlight at the utility pole, softly lit warm-pale windows/door panes matching image2. Keep every geometric element from image1 fixed: long two-storey Japanese apartment, exterior staircase at left, reddish-brown rails, tiled roof, doors/windows, concrete pole slightly right of center, sign back, chain-link fence, empty parking space, curb and white guardrails/road markings, trees and distant buildings. Preserve clear refined painted anime style and legible foreground without making daytime brightness. No people, cars, moon, extra signs, invented neon, rain, fog or text. No changes to perspective, framing or building layout. Return one opaque16:9 PNG.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-1b59aef3-e8db-469c-944f-11021cefabec.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after13/BG041.png",
+          "role": "Existing same-camera daytime apartment edit target",
+          "sha256": "83b0f29347a0c129b175ad14003fb9885247f462f45b22cf4ff728029ac9adc5"
+        },
+        {
+          "path": "reference/original/images/BG041N/BG041N.png",
+          "role": "Original blue-violet night, lit-window pattern and fluorescent/street lamps",
+          "sha256": "c105f8d2d0679fd077181981fcabf4cdd87f63b7dd4518e50e21a351a0df54b9"
+        }
+      ],
+      "size": [
+        1672,
+        941
+      ],
+      "opaque_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "b2b0c0180c96ba48f8c6cd7e52a3d40bacc1e8f9ec8740256b91fc3a0873a15f",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Raw output viewed in full before adoption: original staircase, doors/windows, roof/railings, pole, fence, sign back and road guardrails preserved; cool blue-violet night with warm window lights, wall fluorescent and street lamp; no people or invented props. Raw PNG bytes unchanged.",
+      "source_opaque_bounds": [
+        0,
+        0,
+        1280,
+        960
+      ]
+    }
+  ],
+  "verification": "assets/art/after56-verification.json"
+}

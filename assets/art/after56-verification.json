@@ -1,0 +1,210 @@
+{
+  "status": "completed",
+  "chapter_key": "after-56",
+  "title": "After Story · 退不去的热",
+  "score_fingerprint": "694bf6d3d2833c3b",
+  "user_art_acceptance": "pending",
+  "review_scope": "Original fever discovery, call for help, Sanae/Yagi visit, Nagisa awakening, night goodbye and continuing care. One raw night-apartment image,23 new original voices, original KEIKA timed save and directly affected previous naming saves/history/navigation; unchanged media evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "4e5776cc2c94cb33a8a06b467590a55ccb1689af",
+    "previous_fingerprint": "06670ba09d2c1411",
+    "previous_events": 188500,
+    "previous_messages": 94909,
+    "previous_score": "assets/direction/opening-after55-complete-v5.json",
+    "previous_story": "assets/story/opening-after55-complete-v5.json",
+    "chapter_key": "after-56",
+    "title": "After Story · 退不去的热",
+    "source_ranges": {
+      "seen6801.ss": [
+        2029,
+        2227
+      ]
+    },
+    "previous_art_count": 1426,
+    "previous_art_canonical_sha256": "1ef9dd88167c11bdf232ab2193c9740ee9898a9241a1997aac374acbb81f4fb2",
+    "previous_scene_anchors": 3565,
+    "previous_scene_anchors_canonical_sha256": "8b74631289203aa54e7444da18258e7029801ff1c7f80c3920dea94ecece24aa",
+    "scope_notes": [
+      "Complete fever discovery and phone for help, Sanae/Yagi visit, Nagisa awakening, night goodbye and continuing care; end before Akio phone call at2228, next19091410.",
+      "Source#Z01 and KEIKA00 black-and-return transition retained, original exterior night tone9 then0. Last narration remains BG180 with no extra end fade.",
+      "One new raw night apartment background and10 unchanged art resources directly reused, no PNG copies for chapters or review pages. Source has no collapsed-Nagisa event CG, Yagi sprite or telephone effects.",
+      "Reuse eleven real profiles and34 authored prefixes plus both restaurant choices,68 genuine paths without fabricated flags, duplicate witnesses or future progress.",
+      "Incremental23 original voices and directly affected previous naming saves/history/navigation; old media evidence reused, no full historical sweep."
+    ]
+  },
+  "totals": {
+    "messages": 94999,
+    "events": 188648,
+    "original_voices": 40604,
+    "logical_art_resources": 1427,
+    "canonical_art_pngs": 1421,
+    "checkpoints": 5646,
+    "timeline_anchors": 3590,
+    "timeline_kinds": {
+      "scene": 4840,
+      "choice": 306
+    },
+    "timeline_links": 6105
+  },
+  "incremental": {
+    "messages": 90,
+    "events": 148,
+    "original_voices_used": 23,
+    "new_voice_files": 23,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 1,
+    "new_portraits": 0,
+    "new_backgrounds": 1,
+    "new_logical_resources": 1,
+    "reused_art": 10,
+    "new_timeline_anchors": 25,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after56/python-tests.log",
+      "artifacts/after56/rust-tests.log",
+      "artifacts/after56/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after56/new-audio-verification.json",
+    "comparison": "artifacts/after56/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 26,
+      "record": "artifacts/after56/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 12,
+      "record": "artifacts/after56/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 38,
+  "native_temporary_storage": "Chapter-local Rust/native/Chrome TMPDIR; private unprivileged Xvfb user/mount namespace, no host mount changes or unrelated cleanup.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "New complete fever/care chapter, one new night-apartment background, original timed transition and directly affected naming saves/history/navigation only.",
+    "raw_resources": [
+      "BG041N"
+    ],
+    "contact_sheets": [
+      "artifacts/after56/native-review/native-navigation-0.jpg",
+      "artifacts/after56/native-review/native-navigation-1.jpg",
+      "artifacts/after56/native-review/native-saves-0.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after56/native-saves/saved-scenes/after56-art-BG041N.png",
+      "artifacts/after56/native-saves/saved-scenes/after56-scene-19091250.png",
+      "artifacts/after56/native-saves/resumed-saves/after56-keika-black.png"
+    ],
+    "checks": [
+      "All26 navigation and12 saved/resumed cases viewed through three final contact sheets, three focused native frames and the raw new PNG.",
+      "New night exterior preserves same-camera staircase, balcony rails, doors/windows, utility pole, sign back, fence/guardrails and road. Original cool blue-violet night, warm windows and white fluorescent/street lamps retained. Native frame has correct framing and dialogue overlay.",
+      "Existing Sanae composited against new BG041N with original night tone9; neutral source portrait and cool scene treatment remain legible and compatible with white street lighting. Original reset0 retained; unchanged portrait artwork evidence reused.",
+      "Original KEIKA00 black1000ms/return1000ms and300ms window close verified from real timed snapshot. Snapshot restores exactly and native resume reaches19091090 in original lights-on room.",
+      "Source collapsed-Nagisa and Yagi scenes remain narration/voices without invented CG/sprite or telephone effect. Original Chinese声音 and Japanese声 preserved. Final state retains BG180 with no extra fade.",
+      "All68 genuine entry paths and90 snapshots restored. Previous naming live/finished saves continue and prior bad ending remains finished; undated history and inspection progress isolation passed.",
+      "Only23 new voices checked. Native app/display/sound cleanup confirmed in chapter namespace with no host mount changes or unrelated cleanup."
+    ],
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19090500"
+    ],
+    "first_message": "after-story.19090510",
+    "first_background": "BG080",
+    "terminal_messages": [
+      "after-story.19091400"
+    ],
+    "last_message_background": "BG180",
+    "finished_background": "BG180",
+    "extra_end_fade_added": false,
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19091410",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "predicate_only_fixtures": 0,
+    "genuine_entry_paths": 68,
+    "branch_message_counts": [
+      90
+    ],
+    "all_new_node_snapshots_restored": 90,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [
+      9,
+      0
+    ],
+    "prior_routes_and_menus_unchanged": true,
+    "concrete_date_invented": false,
+    "source_label": "#Z01",
+    "original_keika": {
+      "source_line": 2145,
+      "effect_id": 3,
+      "black_ms": 1000,
+      "return_ms": 1000,
+      "original_window_close_ms": 300,
+      "timed_save_restored": true,
+      "native_resume_target": "after-story.19091090"
+    },
+    "collapsed_nagisa_cg_invented": false,
+    "yagi_sprite_invented": false,
+    "telephone_effect_invented": false,
+    "original_voice_speaker": {
+      "chinese": "声音",
+      "japanese": "声",
+      "clip_id": "680106180"
+    },
+    "new_night_background": "BG041N"
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after56/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "bad7d374803375f5925cf1236008f95e4f7fd381144d3310bb73a4c3e8a34b0d",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "4e5776cc2c94cb33a8a06b467590a55ccb1689af",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after56/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after56.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after56-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 1,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

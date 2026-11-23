@@ -1040,4 +1040,11 @@ mod tests {
         for id in ["after-story.19089260","after-story.19089430","after-story.19089590","after-story.19089970","after-story.19090030","after-story.19090110","after-story.19090340","after-story.19090500"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());}
         ui.perform(Action::Jump("after-story.19089970".into()));assert_eq!(ui.director.state.resource,"BG144AN1H");assert_eq!(ui.director.state.portraits,vec!["CGNG36E"]);ui.perform(Action::Jump("after-story.19090340".into()));assert_eq!(ui.director.state.portraits,vec!["CGSN11AH"]);ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("汐的名字")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
+
+    #[test]
+    fn after56_fever_help_night_apartment_saves_and_history_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after56-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["after-story.19090510","after-story.19090560","after-story.19090690","after-story.19090940","after-story.19091090","after-story.19091170","after-story.19091230","after-story.19091250","after-story.19091400"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());}
+        ui.perform(Action::Jump("after-story.19090690".into()));assert_eq!(ui.engine.node().speaker,"声音");assert_eq!(ui.engine.node().speaker_japanese(),"声");ui.perform(Action::Jump("after-story.19091250".into()));assert_eq!(ui.director.state.resource,"BG041N");assert_eq!(ui.director.state.flags.get("@キャラ色").copied(),Some(9));ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("退不去的热")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
 }

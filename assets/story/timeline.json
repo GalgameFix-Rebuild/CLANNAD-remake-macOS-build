@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "c951a3bb306559f7b2067f28de12eb686b2df0fe28f17c5ce4e7930596a139b9",
-    "score": "b011fed6298ce0721881ec01be3dc7bbef1b76abea5d701a29edfac041ab380f",
-    "scenes": "2bfb33502e6e7b975a22b30e85b0a676ca370ecf487deee1ceb5f26b95e89f0e"
+    "story": "efbfae8576dd2b6af45f11d62d3ea506a5fd9f4d5f22ca84fbf7f1abc28e48de",
+    "score": "c6bc1440db470b99517dd7102e7a0837cc2f7193ea2a0cd6322c9d40fb2d573a",
+    "scenes": "fa409ede1e546b4d21e9578b9121de04beb55295b07041aae18324fe1a2dd18b"
   },
   "nodes": [
     {
@@ -55047,6 +55047,306 @@
       ]
     },
     {
+      "id": "scene.after56.after-story.19090510",
+      "kind": "scene",
+      "title": "这天气温很高，空气里还留有夏日的余热。",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19090510",
+      "entry_message": "after-story.19090510",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19090520",
+      "kind": "scene",
+      "title": "打开家门，有一样东西马上吸引了我的目光。",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19090520",
+      "entry_message": "after-story.19090520",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19090560",
+      "kind": "scene",
+      "title": "「渚！」",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19090560",
+      "entry_message": "after-story.19090560",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19090590",
+      "kind": "scene",
+      "title": "我摸了摸她的额头。额头烫得吓人。",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19090590",
+      "entry_message": "after-story.19090590",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19090620",
+      "kind": "scene",
+      "title": "渚发着烧，倒在了地上。",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19090620",
+      "entry_message": "after-story.19090620",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19090670",
+      "kind": "scene",
+      "title": "我胡乱铺好了被子，把渚抱到被垫上。这时我才想起了早苗阿姨。",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19090670",
+      "entry_message": "after-story.19090670",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19090690",
+      "kind": "scene",
+      "title": "『喂，这里是古河家。』",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19090690",
+      "entry_message": "after-story.19090690",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19090750",
+      "kind": "scene",
+      "title": "「我是朋也。渚发烧了，她病倒了。」",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19090750",
+      "entry_message": "after-story.19090750",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19090780",
+      "kind": "scene",
+      "title": "『朋也，你先不要急。』",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19090780",
+      "entry_message": "after-story.19090780",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19090830",
+      "kind": "scene",
+      "title": "『嗯，那你等一会。我先通知八木小姐，让她也去你们那看看。』",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19090830",
+      "entry_message": "after-story.19090830",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19090890",
+      "kind": "scene",
+      "title": "我站了起来。",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19090890",
+      "entry_message": "after-story.19090890",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19090900",
+      "kind": "scene",
+      "title": "「很严重吗…」",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19090900",
+      "entry_message": "after-story.19090900",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19090920",
+      "kind": "scene",
+      "title": "「现在已经安定下来了。我想烧很快就会退下来的。」",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19090920",
+      "entry_message": "after-story.19090920",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19090940",
+      "kind": "scene",
+      "title": "「没有事。宝宝也很好。」",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19090940",
+      "entry_message": "after-story.19090940",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19090980",
+      "kind": "scene",
+      "title": "「全都是，我的错…」",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19090980",
+      "entry_message": "after-story.19090980",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19091050",
+      "kind": "scene",
+      "title": "「你不要这样自责了。现在是需要你振作的时候。」",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19091050",
+      "entry_message": "after-story.19091050",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19091090",
+      "kind": "scene",
+      "title": "醒过来的渚，还没弄清自己现在的情况。她摆动着脑袋，观察四周。",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19091090",
+      "entry_message": "after-story.19091090",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19091110",
+      "kind": "scene",
+      "title": "「对不起…」",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19091110",
+      "entry_message": "after-story.19091110",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19091170",
+      "kind": "scene",
+      "title": "「对不起…真的…」",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19091170",
+      "entry_message": "after-story.19091170",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19091220",
+      "kind": "scene",
+      "title": "「嗯…」",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19091220",
+      "entry_message": "after-story.19091220",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19091230",
+      "kind": "scene",
+      "title": "「真是太对不起了…」",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19091230",
+      "entry_message": "after-story.19091230",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19091250",
+      "kind": "scene",
+      "title": "「你不用道歉，这不正是你刚才告诉渚的吗，朋也。」",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19091250",
+      "entry_message": "after-story.19091250",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19091300",
+      "kind": "scene",
+      "title": "「没关系。」",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19091300",
+      "entry_message": "after-story.19091300",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19091330",
+      "kind": "scene",
+      "title": "我又想起两年前的夏天。",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19091330",
+      "entry_message": "after-story.19091330",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after56.after-story.19091400",
+      "kind": "scene",
+      "title": "渚的烧…却迟迟没有退下去。",
+      "date": "after-56",
+      "section_id": "scene.after56.after-story.19091400",
+      "entry_message": "after-story.19091400",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -69913,6 +70213,106 @@
     {
       "source": "scene.after55.after-story.19090490",
       "target": "scene.after55.after-story.19090500"
+    },
+    {
+      "source": "scene.after55.after-story.19090500",
+      "target": "scene.after56.after-story.19090510"
+    },
+    {
+      "source": "scene.after56.after-story.19090510",
+      "target": "scene.after56.after-story.19090520"
+    },
+    {
+      "source": "scene.after56.after-story.19090520",
+      "target": "scene.after56.after-story.19090560"
+    },
+    {
+      "source": "scene.after56.after-story.19090560",
+      "target": "scene.after56.after-story.19090590"
+    },
+    {
+      "source": "scene.after56.after-story.19090590",
+      "target": "scene.after56.after-story.19090620"
+    },
+    {
+      "source": "scene.after56.after-story.19090620",
+      "target": "scene.after56.after-story.19090670"
+    },
+    {
+      "source": "scene.after56.after-story.19090670",
+      "target": "scene.after56.after-story.19090690"
+    },
+    {
+      "source": "scene.after56.after-story.19090690",
+      "target": "scene.after56.after-story.19090750"
+    },
+    {
+      "source": "scene.after56.after-story.19090750",
+      "target": "scene.after56.after-story.19090780"
+    },
+    {
+      "source": "scene.after56.after-story.19090780",
+      "target": "scene.after56.after-story.19090830"
+    },
+    {
+      "source": "scene.after56.after-story.19090830",
+      "target": "scene.after56.after-story.19090890"
+    },
+    {
+      "source": "scene.after56.after-story.19090890",
+      "target": "scene.after56.after-story.19090900"
+    },
+    {
+      "source": "scene.after56.after-story.19090900",
+      "target": "scene.after56.after-story.19090920"
+    },
+    {
+      "source": "scene.after56.after-story.19090920",
+      "target": "scene.after56.after-story.19090940"
+    },
+    {
+      "source": "scene.after56.after-story.19090940",
+      "target": "scene.after56.after-story.19090980"
+    },
+    {
+      "source": "scene.after56.after-story.19090980",
+      "target": "scene.after56.after-story.19091050"
+    },
+    {
+      "source": "scene.after56.after-story.19091050",
+      "target": "scene.after56.after-story.19091090"
+    },
+    {
+      "source": "scene.after56.after-story.19091090",
+      "target": "scene.after56.after-story.19091110"
+    },
+    {
+      "source": "scene.after56.after-story.19091110",
+      "target": "scene.after56.after-story.19091170"
+    },
+    {
+      "source": "scene.after56.after-story.19091170",
+      "target": "scene.after56.after-story.19091220"
+    },
+    {
+      "source": "scene.after56.after-story.19091220",
+      "target": "scene.after56.after-story.19091230"
+    },
+    {
+      "source": "scene.after56.after-story.19091230",
+      "target": "scene.after56.after-story.19091250"
+    },
+    {
+      "source": "scene.after56.after-story.19091250",
+      "target": "scene.after56.after-story.19091300"
+    },
+    {
+      "source": "scene.after56.after-story.19091300",
+      "target": "scene.after56.after-story.19091330"
+    },
+    {
+      "source": "scene.after56.after-story.19091330",
+      "target": "scene.after56.after-story.19091400"
     },
     {
       "source": "scene.apr14.class",
