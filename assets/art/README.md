@@ -231,3 +231,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 新的工作：新增熄灯公寓卧室 `BG044AN2` 与夕阳房间 `BG044AY` 两张原始PNG，保持同地点布局和双团子，分别保留全闭窗帘／清空地面、右侧束起窗帘／低桌和暖色日照；其余17项直接复用，夕阳人物按原色调显示。游戏和审阅页直接读取正式源文件，生成位置为符号链接。见 [provenance.json](after47/provenance.json)、[after47-reuse.json](after47-reuse.json) 与 [after47-verification.json](after47-verification.json)。
 
 - After Story 餐厅里的探望：新增餐厅外道路、四位原背景客人的日间餐厅、夕阳空景、秋生三张墨镜差分及渚14张便服／餐厅工作服差分，共20张原始PNG。正面垂手、交握双手与侧身各自沿用同姿势母图，55项既有资源直接复用；白烟为程序白场，回忆按原棕褐色滤镜显示。游戏与审阅页直接读取原件，生成位置为符号链接。见 [provenance.json](after48/provenance.json)、[after48-reuse.json](after48-reuse.json) 与 [after48-verification.json](after48-verification.json)。
+
+- After Story 变迁中的小镇：17项美术全部读取既有源文件，包括事务所、芳野工作表情、渚居家服、日夜房间、旧坂道与 `BG011` 开场绑定。无新增PNG及审阅图片副本，保留原首句黑场、后续事务所与回忆场景顺序。见 [after49-reuse.json](after49-reuse.json) 与 [after49-verification.json](after49-verification.json)。

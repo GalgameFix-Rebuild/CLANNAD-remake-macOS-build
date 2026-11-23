@@ -43724,6 +43724,30 @@ window.ART_REVIEW_DATA = {
         "CGSN21E",
         "CGYS11A"
       ]
+    },
+    {
+      "id": "chapter-after-49",
+      "date": "after-49",
+      "name": "After Story · 变迁中的小镇",
+      "resources": [
+        "BG011",
+        "BG031",
+        "BG044A",
+        "BG044AN1",
+        "BG044AN2",
+        "BG048",
+        "CGNG10A",
+        "CGNG13A",
+        "CGNG16A",
+        "CGNG16AZ",
+        "CGNG18A",
+        "CGNG23A",
+        "CGNG31A",
+        "CGNG32A",
+        "CGYS10",
+        "CGYS11",
+        "CGYS12"
+      ]
     }
   ],
   "chapterAssets": {
@@ -112944,5 +112968,5 @@ window.ART_REVIEW_DATA = {
       ]
     }
   },
-  "defaultChapter": "chapter-after-48"
+  "defaultChapter": "chapter-after-49"
 };

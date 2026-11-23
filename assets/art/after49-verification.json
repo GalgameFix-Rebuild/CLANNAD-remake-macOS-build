@@ -1,0 +1,180 @@
+{
+  "status": "completed",
+  "chapter_key": "after-49",
+  "title": "After Story · 变迁中的小镇",
+  "score_fingerprint": "ac5659692604c9b9",
+  "review_scope": "New road development news, old school demolition, evening apologies and complete nighttime memories; both prior restaurant options, affected prior live/finished saves, history and navigation. Existing art evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "770c0e15c9f799271c8ed204ce1aecae6c805761",
+    "previous_fingerprint": "020638005e99ceb2",
+    "previous_events": 186922,
+    "previous_messages": 94122,
+    "previous_score": "assets/direction/opening-after48-complete-v5.json",
+    "previous_story": "assets/story/opening-after48-complete-v5.json",
+    "chapter_key": "after-49",
+    "title": "After Story · 变迁中的小镇",
+    "source_ranges": {
+      "seen6800.ss": [
+        21682,
+        21947
+      ]
+    },
+    "previous_art_count": 1409,
+    "previous_art_canonical_sha256": "169a10b8d6daebc017d06c6dc292b6b1ee12d23f4c26d84214e486e75d92a6b0",
+    "previous_scene_anchors": 3370,
+    "previous_scene_anchors_canonical_sha256": "e812e7bda00b04cc7a61c6e0eed0d7e4bd8c9b0d76532ad371b1d41647487a30",
+    "scope_notes": [
+      "Complete original road-development news, work with Yoshino, school demolition discussion and apologies, fear of change and nighttime memories; stop before next morning19083700.",
+      "First original voice19082610 stays on black, then the office appears before19082620; final message19083690 is BG031 before the original black fade.",
+      "Reuse eleven genuine profiles and34 actual pre-restaurant prefixes, append each original restaurant option to obtain68 genuine entry paths; no duplicate witnesses, synthetic flags or future progress.",
+      "All17 art resources reused directly, including builtinBG011; no generated PNGs or review image copies.",
+      "Incremental31 original voices and affected previous restaurant live/finished saves, history and navigation only; no historical media sweep."
+    ]
+  },
+  "totals": {
+    "messages": 94231,
+    "events": 187104,
+    "original_voices": 40265,
+    "logical_art_resources": 1409,
+    "canonical_art_pngs": 1403,
+    "checkpoints": 5439,
+    "timeline_anchors": 3401,
+    "timeline_kinds": {
+      "scene": 4651,
+      "choice": 306
+    },
+    "timeline_links": 5916
+  },
+  "incremental": {
+    "messages": 109,
+    "events": 182,
+    "original_voices_used": 31,
+    "new_voice_files": 31,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 0,
+    "new_logical_resources": 0,
+    "reused_art": 17,
+    "new_timeline_anchors": 31,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after49/python-tests.log",
+      "artifacts/after49/rust-tests.log",
+      "artifacts/after49/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after49/new-audio-verification.json",
+    "comparison": "artifacts/after49/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 31,
+      "record": "artifacts/after49/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 13,
+      "record": "artifacts/after49/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 44,
+  "native_temporary_storage": "Rust UI tests, native runtime and Chrome use chapter workspace temporary storage. Xvfb uses an unprivileged user/mount namespace with local /tmp and bound X11 socket directory; no host mount changed or unrelated cleanup.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "New changing-town chapter and affected previous restaurant saves; unchanged media evidence reused.",
+    "raw_resources": [],
+    "contact_sheets": [
+      "artifacts/after49/native-review/native-navigation-0.jpg",
+      "artifacts/after49/native-review/native-navigation-1.jpg",
+      "artifacts/after49/native-review/native-saves-0.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after49/native-navigation/group-37/after-story.19082610.png",
+      "artifacts/after49/native-navigation/group-37/after-story.19082870.png",
+      "artifacts/after49/native-navigation/group-37/after-story.19083690.png"
+    ],
+    "checks": [
+      "All31 navigation entries and13 saved/resumed scenes inspected through three final contact sheets, plus three focused full native frames.",
+      "First Yoshino original voice and dialogue remain on black, office appears only at19082620, preserving source order.",
+      "Dinner argument removes portrait exactly at19082870; subsequent poses and lights-off conversation follow source scenes with readable undated text.",
+      "Memory scene order: black at19083590, original builtinBG011, spring room, then BG031 at19083690; completion uses original black fade.",
+      "Both genuine restaurant options lead to the new chapter with photograph flag and light count unchanged; all109 new message snapshots restored.",
+      "Previous restaurant live/finished saves continue correctly, old father bad ending remains ended; history and inspection progress isolation passed.",
+      "All17 art resources directly reused; no new PNG, page copies or complete old art review. Only31 new voices inspected.",
+      "Actual snapshot export variable corrected in chapter-local test controller; rerun passed and produced all13 real fixtures. Native app, display and sound sink closed."
+    ],
+    "unrelated_older_media_sweep": false
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19082600"
+    ],
+    "first_message": "after-story.19082610",
+    "first_message_background": "KURO",
+    "office_appears_at": "after-story.19082620",
+    "terminal_messages": [
+      "after-story.19083690"
+    ],
+    "last_message_background": "BG031",
+    "finished_background": "KURO",
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19083700",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "predicate_only_fixtures": 0,
+    "genuine_entry_paths": 68,
+    "branch_message_counts": [
+      109
+    ],
+    "all_new_node_snapshots_restored": 109,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [],
+    "prior_routes_and_menus_unchanged": true
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after49/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "4a43255bf98cbda960790d2b2a162fbdf62305d031d9d721ee4cc1a24e588a22",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "770c0e15c9f799271c8ed204ce1aecae6c805761",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after49/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after49.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after49-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 0,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}
