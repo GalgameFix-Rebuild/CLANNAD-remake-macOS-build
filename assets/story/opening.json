@@ -2013087,11 +2013087,399 @@
       "background": "BG031",
       "portraits": [],
       "music_resource": "BGM18B",
+      "alternatives": [
+        "after-story.19083700"
+      ],
+      "next": "after-story.19083700"
+    },
+    {
+      "id": "after-story.19083700",
+      "text": "「朋也君…已经天亮了。」",
+      "speaker": "声音",
+      "scene": "chapter",
+      "voice": "680064160",
+      "source": {
+        "scene": "seen6800",
+        "line": 21959,
+        "text_id": 19083700
+      },
+      "text_size": 27,
+      "background": "BG044AH",
+      "portraits": [],
+      "music_resource": "BGM18B",
+      "alternatives": [
+        "after-story.19083710"
+      ],
+      "next": "after-story.19083710"
+    },
+    {
+      "id": "after-story.19083710",
+      "text": "「要是再不起来，会迟到的。」",
+      "speaker": "声音",
+      "scene": "chapter",
+      "voice": "680064180",
+      "source": {
+        "scene": "seen6800",
+        "line": 21961,
+        "text_id": 19083710
+      },
+      "text_size": 27,
+      "background": "BG044AH",
+      "portraits": [],
+      "music_resource": "BGM18B",
+      "alternatives": [
+        "after-story.19083720"
+      ],
+      "next": "after-story.19083720"
+    },
+    {
+      "id": "after-story.19083720",
+      "text": "耳边响起了人声…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 21962,
+        "text_id": 19083720
+      },
+      "text_size": 27,
+      "background": "BG044AH",
+      "portraits": [],
+      "music_resource": "BGM18B",
+      "alternatives": [
+        "after-story.19083730"
+      ],
+      "next": "after-story.19083730"
+    },
+    {
+      "id": "after-story.19083730",
+      "text": "我缓缓睁开眼。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 21963,
+        "text_id": 19083730
+      },
+      "text_size": 27,
+      "background": "BG044AH",
+      "portraits": [],
+      "music_resource": "BGM18B",
+      "alternatives": [
+        "after-story.19083740"
+      ],
+      "next": "after-story.19083740"
+    },
+    {
+      "id": "after-story.19083740",
+      "text": "「朋也君，快起床吧。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680064200",
+      "source": {
+        "scene": "seen6800",
+        "line": 21968,
+        "text_id": 19083740
+      },
+      "text_size": 27,
+      "background": "BG044AH",
+      "portraits": [
+        "CGNG23E"
+      ],
+      "music_resource": "BGM18B",
+      "alternatives": [
+        "after-story.19083750"
+      ],
+      "next": "after-story.19083750"
+    },
+    {
+      "id": "after-story.19083750",
+      "text": "「嗯…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 21969,
+        "text_id": 19083750
+      },
+      "text_size": 27,
+      "background": "BG044AH",
+      "portraits": [
+        "CGNG23E"
+      ],
+      "music_resource": "BGM18B",
+      "alternatives": [
+        "after-story.19083760"
+      ],
+      "next": "after-story.19083760"
+    },
+    {
+      "id": "after-story.19083760",
+      "text": "她留在我身边了…渚。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 21970,
+        "text_id": 19083760
+      },
+      "text_size": 27,
+      "background": "BG044AH",
+      "portraits": [
+        "CGNG23E"
+      ],
+      "music_resource": "BGM18B",
+      "alternatives": [
+        "after-story.19083770"
+      ],
+      "next": "after-story.19083770"
+    },
+    {
+      "id": "after-story.19083770",
+      "text": "我握住了她的手。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 21971,
+        "text_id": 19083770
+      },
+      "text_size": 27,
+      "background": "BG044AH",
+      "portraits": [
+        "CGNG23E"
+      ],
+      "music_resource": "BGM18B",
+      "alternatives": [
+        "after-story.19083780"
+      ],
+      "next": "after-story.19083780"
+    },
+    {
+      "id": "after-story.19083780",
+      "text": "紧紧握住。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 21972,
+        "text_id": 19083780
+      },
+      "text_size": 27,
+      "background": "BG044AH",
+      "portraits": [
+        "CGNG23E"
+      ],
+      "music_resource": "BGM18B",
+      "alternatives": [
+        "after-story.19083790"
+      ],
+      "next": "after-story.19083790"
+    },
+    {
+      "id": "after-story.19083790",
+      "text": "「朋也君，出什么事了呀？」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680064220",
+      "source": {
+        "scene": "seen6800",
+        "line": 21977,
+        "text_id": 19083790
+      },
+      "text_size": 27,
+      "background": "BG044AH",
+      "portraits": [
+        "CGNG10E"
+      ],
+      "music_resource": "BGM18B",
+      "alternatives": [
+        "after-story.19083800"
+      ],
+      "next": "after-story.19083800"
+    },
+    {
+      "id": "after-story.19083800",
+      "text": "「是不是做了噩梦啊？」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680064240",
+      "source": {
+        "scene": "seen6800",
+        "line": 21979,
+        "text_id": 19083800
+      },
+      "text_size": 27,
+      "background": "BG044AH",
+      "portraits": [
+        "CGNG10E"
+      ],
+      "music_resource": "BGM18B",
+      "alternatives": [
+        "after-story.19083810"
+      ],
+      "next": "after-story.19083810"
+    },
+    {
+      "id": "after-story.19083810",
+      "text": "「………」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 21980,
+        "text_id": 19083810
+      },
+      "text_size": 27,
+      "background": "BG044AH",
+      "portraits": [
+        "CGNG10E"
+      ],
+      "music_resource": "BGM18B",
+      "alternatives": [
+        "after-story.19083820"
+      ],
+      "next": "after-story.19083820"
+    },
+    {
+      "id": "after-story.19083820",
+      "text": "「渚…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 21981,
+        "text_id": 19083820
+      },
+      "text_size": 27,
+      "background": "BG044AH",
+      "portraits": [
+        "CGNG10E"
+      ],
+      "music_resource": "BGM18B",
+      "alternatives": [
+        "after-story.19083830"
+      ],
+      "next": "after-story.19083830"
+    },
+    {
+      "id": "after-story.19083830",
+      "text": "「嗯。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680064260",
+      "source": {
+        "scene": "seen6800",
+        "line": 21983,
+        "text_id": 19083830
+      },
+      "text_size": 27,
+      "background": "BG044AH",
+      "portraits": [
+        "CGNG10E"
+      ],
+      "music_resource": "BGM18B",
+      "alternatives": [
+        "after-story.19083840"
+      ],
+      "next": "after-story.19083840"
+    },
+    {
+      "id": "after-story.19083840",
+      "text": "「早上好。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 21984,
+        "text_id": 19083840
+      },
+      "text_size": 27,
+      "background": "BG044AH",
+      "portraits": [
+        "CGNG10E"
+      ],
+      "music_resource": "BGM18B",
+      "alternatives": [
+        "after-story.19083850"
+      ],
+      "next": "after-story.19083850"
+    },
+    {
+      "id": "after-story.19083850",
+      "text": "「嗯，早上好呀。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680064280",
+      "source": {
+        "scene": "seen6800",
+        "line": 21989,
+        "text_id": 19083850
+      },
+      "text_size": 27,
+      "background": "BG044AH",
+      "portraits": [
+        "CGNG25E"
+      ],
+      "music_resource": "BGM18B",
+      "alternatives": [
+        "after-story.19083860"
+      ],
+      "next": "after-story.19083860"
+    },
+    {
+      "id": "after-story.19083860",
+      "text": "上天保佑，让我能够。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 21990,
+        "text_id": 19083860
+      },
+      "text_size": 27,
+      "background": "BG044AH",
+      "portraits": [
+        "CGNG25E"
+      ],
+      "music_resource": "BGM18B",
+      "alternatives": [
+        "after-story.19083870"
+      ],
+      "next": "after-story.19083870"
+    },
+    {
+      "id": "after-story.19083870",
+      "text": "永远享有这样温暖的日子。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 21991,
+        "text_id": 19083870
+      },
+      "text_size": 27,
+      "background": "BG044AH",
+      "portraits": [
+        "CGNG25E"
+      ],
+      "music_resource": "BGM18B",
       "alternatives": [],
       "next": null
     }
   ],
-  "scope": "Original newspaper report with Yoshino, road development and work, evening discussion of old school demolition, apologies and fear of change, complete nighttime conversation and memory reflection. Preserve the first Yoshino voice on black before the office appears, source scene changes and final black fade. Stop before next morning19083700. Reuse eleven genuine profiles and all actual prior choices without synthetic flags or future progress; all17 existing art resources reused directly including builtinBG011. Incremental content/audio and affected save/history/navigation only; historical media evidence reused.",
+  "scope": "Full original next-morning awakening and warm exchange with Nagisa, longing for these days to continue, CLOSE, one-second wait, four-second music fade, original black transition and JUMP(seen6801). The original script jump is the reachable continuation into the birth story; the common bounded fallback after it is unreachable. Preserve original voice speaker and source scene order. Reuse eleven genuine profiles and68 entry paths through both original restaurant choices without synthetic flags or future progress. All four existing art resources reused directly; incremental original seven voices, content and affected save/history/navigation only.",
   "credit_source": "reference/original/scripts/source/seen9076.ss:18",
   "source_tables": [
     {

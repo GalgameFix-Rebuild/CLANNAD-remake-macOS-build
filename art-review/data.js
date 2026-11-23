@@ -43748,6 +43748,17 @@ window.ART_REVIEW_DATA = {
         "CGYS11",
         "CGYS12"
       ]
+    },
+    {
+      "id": "chapter-after-50",
+      "date": "after-50",
+      "name": "After Story · 温暖的清晨",
+      "resources": [
+        "BG044AH",
+        "CGNG10E",
+        "CGNG23E",
+        "CGNG25E"
+      ]
     }
   ],
   "chapterAssets": {
@@ -112968,5 +112979,5 @@ window.ART_REVIEW_DATA = {
       ]
     }
   },
-  "defaultChapter": "chapter-after-49"
+  "defaultChapter": "chapter-after-50"
 };

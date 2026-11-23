@@ -1,0 +1,34 @@
+{
+  "scope": "Warm next morning: all four canonical art resources reused directly.",
+  "resources": 4,
+  "new": 0,
+  "reused": 4,
+  "new_physical_pngs": 0,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "BG044AH",
+      "output": "assets/art/after44/BG044AH.png",
+      "sha256": "d2c35ac54d6f7cab2a1641a36da5b4531c24a76c517aaf51dab1c6812a73a2fa",
+      "new": false
+    },
+    {
+      "resource": "CGNG10E",
+      "output": "assets/art/may10/CGNG10E.png",
+      "sha256": "9dfa3e77aa27d58b42f4f60f027319c624a113da9e1641bdd0e1d999aee92191",
+      "new": false
+    },
+    {
+      "resource": "CGNG23E",
+      "output": "assets/art/may10/CGNG23E.png",
+      "sha256": "92a5badc2f29ef07dea7cbaa048d4c7ab56039041877dbc1d040107566da67a4",
+      "new": false
+    },
+    {
+      "resource": "CGNG25E",
+      "output": "assets/art/may17/CGNG25E.png",
+      "sha256": "c386f564eba3b300882e675499c6dbde7222be6418fbd1a9b1026c5ec1560876",
+      "new": false
+    }
+  ]
+}

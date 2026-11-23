@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "23e7291cb29fb08607abeed379f299daeb2c62db0e90122e3ea77425ca1cce03",
-    "score": "fb05a0a1a422e1f0ca3b31f3e3adc5d0910ca27513d9150ca518e829a9fdfa89",
-    "scenes": "db2591f4dddfdb26a9f9152cb1b8a7f8be38c71b9bf251d22714a18b1a974215"
+    "story": "7a15b9547fc2cb69686d34d1d9a580479e1c129d35c48eb721845ee9b9b8bbde",
+    "score": "2adfa6d09b15f4cb74ceff50b59a1a933bdfaadbbffef88a82a467ed534f3fbb",
+    "scenes": "1f5dbea1c585b5ed2b93675d32c9727c4a4adcd75b4dd864b45e30100b95510a"
   },
   "nodes": [
     {
@@ -53079,6 +53079,78 @@
       ]
     },
     {
+      "id": "scene.after50.after-story.19083700",
+      "kind": "scene",
+      "title": "「朋也君…已经天亮了。」",
+      "date": "after-50",
+      "section_id": "scene.after50.after-story.19083700",
+      "entry_message": "after-story.19083700",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after50.after-story.19083740",
+      "kind": "scene",
+      "title": "「朋也君，快起床吧。」",
+      "date": "after-50",
+      "section_id": "scene.after50.after-story.19083740",
+      "entry_message": "after-story.19083740",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after50.after-story.19083790",
+      "kind": "scene",
+      "title": "「朋也君，出什么事了呀？」",
+      "date": "after-50",
+      "section_id": "scene.after50.after-story.19083790",
+      "entry_message": "after-story.19083790",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after50.after-story.19083800",
+      "kind": "scene",
+      "title": "「是不是做了噩梦啊？」",
+      "date": "after-50",
+      "section_id": "scene.after50.after-story.19083800",
+      "entry_message": "after-story.19083800",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after50.after-story.19083850",
+      "kind": "scene",
+      "title": "「嗯，早上好呀。」",
+      "date": "after-50",
+      "section_id": "scene.after50.after-story.19083850",
+      "entry_message": "after-story.19083850",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after50.after-story.19083870",
+      "kind": "scene",
+      "title": "永远享有这样温暖的日子。",
+      "date": "after-50",
+      "section_id": "scene.after50.after-story.19083870",
+      "entry_message": "after-story.19083870",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -67289,6 +67361,30 @@
     {
       "source": "scene.after49.after-story.19083670",
       "target": "scene.after49.after-story.19083690"
+    },
+    {
+      "source": "scene.after49.after-story.19083690",
+      "target": "scene.after50.after-story.19083700"
+    },
+    {
+      "source": "scene.after50.after-story.19083700",
+      "target": "scene.after50.after-story.19083740"
+    },
+    {
+      "source": "scene.after50.after-story.19083740",
+      "target": "scene.after50.after-story.19083790"
+    },
+    {
+      "source": "scene.after50.after-story.19083790",
+      "target": "scene.after50.after-story.19083800"
+    },
+    {
+      "source": "scene.after50.after-story.19083800",
+      "target": "scene.after50.after-story.19083850"
+    },
+    {
+      "source": "scene.after50.after-story.19083850",
+      "target": "scene.after50.after-story.19083870"
     },
     {
       "source": "scene.apr14.class",

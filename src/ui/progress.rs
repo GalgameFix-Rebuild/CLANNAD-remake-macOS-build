@@ -998,4 +998,11 @@ mod tests {
         for id in ["after-story.19082610","after-story.19082640","after-story.19082870","after-story.19083280","after-story.19083590","after-story.19083600","after-story.19083630","after-story.19083690"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());}
         ui.perform(Action::Jump("after-story.19082610".into()));assert_eq!(ui.director.state.resource,"KURO");assert_eq!(ui.engine.node().voice.as_deref(),Some("680063540"));ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("变迁中的小镇")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
+
+    #[test]
+    fn after50_warm_morning_voice_tail_saves_history_and_inspection_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after50-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["after-story.19083700","after-story.19083740","after-story.19083790","after-story.19083850","after-story.19083870"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());}
+        ui.perform(Action::Jump("after-story.19083700".into()));assert_eq!(ui.engine.node().speaker,"声音");assert_eq!(ui.engine.node().speaker_japanese(),"声");assert_eq!(ui.engine.node().voice.as_deref(),Some("680064160"));ui.perform(Action::Jump("after-story.19083870".into()));ui.perform(Action::Advance);ui.perform(Action::Advance);assert!(!ui.director.state.window.shown);assert_eq!(ui.director.state.resource,"BG044AH");let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("温暖的清晨")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
 }
