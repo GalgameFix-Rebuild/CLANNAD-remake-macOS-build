@@ -1,0 +1,7251 @@
+{
+  "scope": "Eleven genuine recovered school profiles and actual prior menus; all three New Year paths plus the additional authored prefixes needed for four graduation attendance combinations. No route flags overridden or future progress granted.",
+  "base_profiles": "assets/direction/after44-review-profiles.json",
+  "school_witnesses": "assets/direction/after44-profile-witnesses.json",
+  "independent_start": "after-story",
+  "previous_events": 183846,
+  "new_messages": 402,
+  "synthetic": false,
+  "normal_progress_granted": false,
+  "baseline_prefixes": 33,
+  "witnesses": [
+    {
+      "profile_index": 0,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 0,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 0,
+          "text": "该制止一下了"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": [
+        "after-story.19065910",
+        "after-story.19065920",
+        "after-story.19065930",
+        "after-story.19065940",
+        "after-story.19065950",
+        "after-story.19065960",
+        "after-story.19065970",
+        "after-story.19065980",
+        "after-story.19065990",
+        "after-story.19066000",
+        "after-story.19066010",
+        "after-story.19066020",
+        "after-story.19066030",
+        "after-story.19066040",
+        "after-story.19066050",
+        "after-story.19066060",
+        "after-story.19066070",
+        "after-story.19066080",
+        "after-story.19066090",
+        "after-story.19066100",
+        "after-story.19066110",
+        "after-story.19066120",
+        "after-story.19066130",
+        "after-story.19066140",
+        "after-story.19066150",
+        "after-story.19066160",
+        "after-story.19066170",
+        "after-story.19066180",
+        "after-story.19066190",
+        "after-story.19066200",
+        "after-story.19066210",
+        "after-story.19066220",
+        "after-story.19066230",
+        "after-story.19066240",
+        "after-story.19066250",
+        "after-story.19066260",
+        "after-story.19066270",
+        "after-story.19066280",
+        "after-story.19066290",
+        "after-story.19066300",
+        "after-story.19066310",
+        "after-story.19066320",
+        "after-story.19066330",
+        "after-story.19066340",
+        "after-story.19066350",
+        "after-story.19066360",
+        "after-story.19066370",
+        "after-story.19066380",
+        "after-story.19066390",
+        "after-story.19066400",
+        "after-story.19066410",
+        "after-story.19066420",
+        "after-story.19066430",
+        "after-story.19066440",
+        "after-story.19066450",
+        "after-story.19066460",
+        "after-story.19066470",
+        "after-story.19066480",
+        "after-story.19066490",
+        "after-story.19066500",
+        "after-story.19066510",
+        "after-story.19066520",
+        "after-story.19066530",
+        "after-story.19066540",
+        "after-story.19066550",
+        "after-story.19066560",
+        "after-story.19066570",
+        "after-story.19066580",
+        "after-story.19066590",
+        "after-story.19066600",
+        "after-story.19066610",
+        "after-story.19066620",
+        "after-story.19066630",
+        "after-story.19066640",
+        "after-story.19066650",
+        "after-story.19066660",
+        "after-story.19066670",
+        "after-story.19066680",
+        "after-story.19066690",
+        "after-story.19066700",
+        "after-story.19066710",
+        "after-story.19066720",
+        "after-story.19066730",
+        "after-story.19066740",
+        "after-story.19066750",
+        "after-story.19066760",
+        "after-story.19066770",
+        "after-story.19066780",
+        "after-story.19066790",
+        "after-story.19066800",
+        "after-story.19066810",
+        "after-story.19066820",
+        "after-story.19066830",
+        "after-story.19066840",
+        "after-story.19066850",
+        "after-story.19066860",
+        "after-story.19066870",
+        "after-story.19066880",
+        "after-story.19066890",
+        "after-story.19066900",
+        "after-story.19066910",
+        "after-story.19066920",
+        "after-story.19066930",
+        "after-story.19066940",
+        "after-story.19066950",
+        "after-story.19066960",
+        "after-story.19066970",
+        "after-story.19066980",
+        "after-story.19066990",
+        "after-story.19067000",
+        "after-story.19067010",
+        "after-story.19067020",
+        "after-story.19067030",
+        "after-story.19067040",
+        "after-story.19067050",
+        "after-story.19067060",
+        "after-story.19067070",
+        "after-story.19067080",
+        "after-story.19067090",
+        "after-story.19067100",
+        "after-story.19067110",
+        "after-story.19067120",
+        "after-story.19067130",
+        "after-story.19067140",
+        "after-story.19067150",
+        "after-story.19067160",
+        "after-story.19067170",
+        "after-story.19067180",
+        "after-story.19067190",
+        "after-story.19067200",
+        "after-story.19067210",
+        "after-story.19067220",
+        "after-story.19067230",
+        "after-story.19067240",
+        "after-story.19067250",
+        "after-story.19067260",
+        "after-story.19067270",
+        "after-story.19067280",
+        "after-story.19067290",
+        "after-story.19067300",
+        "after-story.19067310",
+        "after-story.19067320",
+        "after-story.19067330",
+        "after-story.19067340",
+        "after-story.19067350",
+        "after-story.19067360",
+        "after-story.19067370",
+        "after-story.19067380",
+        "after-story.19067390",
+        "after-story.19067400",
+        "after-story.19067410",
+        "after-story.19067420",
+        "after-story.19067430",
+        "after-story.19067440",
+        "after-story.19067450",
+        "after-story.19067460",
+        "after-story.19067470",
+        "after-story.19067480",
+        "after-story.19067490",
+        "after-story.19067500",
+        "after-story.19067510",
+        "after-story.19067520",
+        "after-story.19067530",
+        "after-story.19067540",
+        "after-story.19067550",
+        "after-story.19067560",
+        "after-story.19067570",
+        "after-story.19067580",
+        "after-story.19067590",
+        "after-story.19067600",
+        "after-story.19067610",
+        "after-story.19067620",
+        "after-story.19067630",
+        "after-story.19067640",
+        "after-story.19067650",
+        "after-story.19067660",
+        "after-story.19067670",
+        "after-story.19067680",
+        "after-story.19067690",
+        "after-story.19067700",
+        "after-story.19067710",
+        "after-story.19067720",
+        "after-story.19067730",
+        "after-story.19067740",
+        "after-story.19067750",
+        "after-story.19067760",
+        "after-story.19067770",
+        "after-story.19067780",
+        "after-story.19067790",
+        "after-story.19067800",
+        "after-story.19067810",
+        "after-story.19067820",
+        "after-story.19067830",
+        "after-story.19067840",
+        "after-story.19067850",
+        "after-story.19067860",
+        "after-story.19067870",
+        "after-story.19067880",
+        "after-story.19067890",
+        "after-story.19067900",
+        "after-story.19067910",
+        "after-story.19067920",
+        "after-story.19067930",
+        "after-story.19067940",
+        "after-story.19067950",
+        "after-story.19067960",
+        "after-story.19067970",
+        "after-story.19067980",
+        "after-story.19067990",
+        "after-story.19068000",
+        "after-story.19068010",
+        "after-story.19068020",
+        "after-story.19068030",
+        "after-story.19068040",
+        "after-story.19068050",
+        "after-story.19068060",
+        "after-story.19068070",
+        "after-story.19068080",
+        "after-story.19068090",
+        "after-story.19068100",
+        "after-story.19068110",
+        "after-story.19068120",
+        "after-story.19068130",
+        "after-story.19068140",
+        "after-story.19068150",
+        "after-story.19068160",
+        "after-story.19068170",
+        "after-story.19068180",
+        "after-story.19068190",
+        "after-story.19068200",
+        "after-story.19068210",
+        "after-story.19068220",
+        "after-story.19068230",
+        "after-story.19068240",
+        "after-story.19068250",
+        "after-story.19068260",
+        "after-story.19068270",
+        "after-story.19068280",
+        "after-story.19068290",
+        "after-story.19068300",
+        "after-story.19068310",
+        "after-story.19068320",
+        "after-story.19068330",
+        "after-story.19068340",
+        "after-story.19068350",
+        "after-story.19068360",
+        "after-story.19068370",
+        "after-story.19068380",
+        "after-story.19068390",
+        "after-story.19068400",
+        "after-story.19068410",
+        "after-story.19068420",
+        "after-story.19068430",
+        "after-story.19068440",
+        "after-story.19068450",
+        "after-story.19068460",
+        "after-story.19068470",
+        "after-story.19068480",
+        "after-story.19068490",
+        "after-story.19068500",
+        "after-story.19068510",
+        "after-story.19068520",
+        "after-story.19068530",
+        "after-story.19068570",
+        "after-story.19068580",
+        "after-story.19068600",
+        "after-story.19068610",
+        "after-story.19068620",
+        "after-story.19068630",
+        "after-story.19068640",
+        "after-story.19068650",
+        "after-story.19068660",
+        "after-story.19068670",
+        "after-story.19068680",
+        "after-story.19068690",
+        "after-story.19068700",
+        "after-story.19068710",
+        "after-story.19068720",
+        "after-story.19068730",
+        "after-story.19068740",
+        "after-story.19068750",
+        "after-story.19068760",
+        "after-story.19068770",
+        "after-story.19068780",
+        "after-story.19068790",
+        "after-story.19068800",
+        "after-story.19068810",
+        "after-story.19068820",
+        "after-story.19068830",
+        "after-story.19068840",
+        "after-story.19068850",
+        "after-story.19068860",
+        "after-story.19068870",
+        "after-story.19068880",
+        "after-story.19068890",
+        "after-story.19068900",
+        "after-story.19068910",
+        "after-story.19068920",
+        "after-story.19068930",
+        "after-story.19068940",
+        "after-story.19068950",
+        "after-story.19068960",
+        "after-story.19068970",
+        "after-story.19068980",
+        "after-story.19068990",
+        "after-story.19069000",
+        "after-story.19069010",
+        "after-story.19069020",
+        "after-story.19069030",
+        "after-story.19069040",
+        "after-story.19069050",
+        "after-story.19069060",
+        "after-story.19069070",
+        "after-story.19069080",
+        "after-story.19069090",
+        "after-story.19069100",
+        "after-story.19069110",
+        "after-story.19069120",
+        "after-story.19069130",
+        "after-story.19069140",
+        "after-story.19069150",
+        "after-story.19069160",
+        "after-story.19069170",
+        "after-story.19069180",
+        "after-story.19069190",
+        "after-story.19069200",
+        "after-story.19069210",
+        "after-story.19069220",
+        "after-story.19069230",
+        "after-story.19069240",
+        "after-story.19069250",
+        "after-story.19069260",
+        "after-story.19069270",
+        "after-story.19069280",
+        "after-story.19069290",
+        "after-story.19069300",
+        "after-story.19069310",
+        "after-story.19069320",
+        "after-story.19069330",
+        "after-story.19069340",
+        "after-story.19069350",
+        "after-story.19069360",
+        "after-story.19069370",
+        "after-story.19069380",
+        "after-story.19069390",
+        "after-story.19069400",
+        "after-story.19069410",
+        "after-story.19069420",
+        "after-story.19069430",
+        "after-story.19069440",
+        "after-story.19069450",
+        "after-story.19069460",
+        "after-story.19069470",
+        "after-story.19069480",
+        "after-story.19069490",
+        "after-story.19069500",
+        "after-story.19069510",
+        "after-story.19069520",
+        "after-story.19069530",
+        "after-story.19069540",
+        "after-story.19069560",
+        "after-story.19069570",
+        "after-story.19069580",
+        "after-story.19069590",
+        "after-story.19069600",
+        "after-story.19069610",
+        "after-story.19069620",
+        "after-story.19069630",
+        "after-story.19069860",
+        "after-story.19069870",
+        "after-story.19069880",
+        "after-story.19069890",
+        "after-story.19069900",
+        "after-story.19069910",
+        "after-story.19069920",
+        "after-story.19069930",
+        "after-story.19069940",
+        "after-story.19069950",
+        "after-story.19069960",
+        "after-story.19069970",
+        "after-story.19069980",
+        "after-story.19069990"
+      ]
+    },
+    {
+      "profile_index": 0,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 0,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 0,
+          "text": "在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 0,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 0,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 1,
+          "text": "不在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 1,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 0,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 0,
+          "text": "该制止一下了"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 1,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 0,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 0,
+          "text": "在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 1,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 0,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 1,
+          "text": "不在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 2,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 1,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 0,
+          "text": "该制止一下了"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 2,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 1,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 0,
+          "text": "在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 2,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 1,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 1,
+          "text": "不在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 3,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 1,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 0,
+          "text": "该制止一下了"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 3,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 1,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 0,
+          "text": "在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 3,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 1,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 1,
+          "text": "不在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 4,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 0,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 0,
+          "text": "该制止一下了"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 4,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 0,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 0,
+          "text": "在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 4,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 0,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 1,
+          "text": "不在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 5,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 0,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "yoshino.14005820",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1658
+          },
+          "option": 0,
+          "text": "据实回答"
+        },
+        {
+          "owner": "yoshino.14006120",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1706
+          },
+          "option": 0,
+          "text": "换个频道"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 0,
+          "text": "该制止一下了"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 5,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 0,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "yoshino.14005820",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1658
+          },
+          "option": 0,
+          "text": "据实回答"
+        },
+        {
+          "owner": "yoshino.14006120",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1706
+          },
+          "option": 0,
+          "text": "换个频道"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 0,
+          "text": "在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 5,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 0,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "yoshino.14005820",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1658
+          },
+          "option": 0,
+          "text": "据实回答"
+        },
+        {
+          "owner": "yoshino.14006120",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1706
+          },
+          "option": 0,
+          "text": "换个频道"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 1,
+          "text": "不在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 6,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 0,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 0,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "yoshino.14005820",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1658
+          },
+          "option": 0,
+          "text": "据实回答"
+        },
+        {
+          "owner": "yoshino.14006120",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1706
+          },
+          "option": 0,
+          "text": "换个频道"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 0,
+          "text": "该制止一下了"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": [
+        "after-story.19069650",
+        "after-story.19069660",
+        "after-story.19069670",
+        "after-story.19069680",
+        "after-story.19069690",
+        "after-story.19069700",
+        "after-story.19069710"
+      ]
+    },
+    {
+      "profile_index": 6,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 0,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 0,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "yoshino.14005820",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1658
+          },
+          "option": 0,
+          "text": "据实回答"
+        },
+        {
+          "owner": "yoshino.14006120",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1706
+          },
+          "option": 0,
+          "text": "换个频道"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 0,
+          "text": "在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 6,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 0,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 0,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "yoshino.14005820",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1658
+          },
+          "option": 0,
+          "text": "据实回答"
+        },
+        {
+          "owner": "yoshino.14006120",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1706
+          },
+          "option": 0,
+          "text": "换个频道"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 1,
+          "text": "不在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 7,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 1,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 7,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 0,
+          "text": "该制止一下了"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 7,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 1,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 7,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 0,
+          "text": "在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 7,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 1,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 7,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 1,
+          "text": "不在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 8,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 0,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 7,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "yoshino.14005820",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1658
+          },
+          "option": 0,
+          "text": "据实回答"
+        },
+        {
+          "owner": "yoshino.14006120",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1706
+          },
+          "option": 0,
+          "text": "换个频道"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 0,
+          "text": "该制止一下了"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 8,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 0,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 7,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "yoshino.14005820",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1658
+          },
+          "option": 0,
+          "text": "据实回答"
+        },
+        {
+          "owner": "yoshino.14006120",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1706
+          },
+          "option": 0,
+          "text": "换个频道"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 0,
+          "text": "在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 8,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 0,
+        "@バスケメンバー智代に決定": 0,
+        "@芽衣来訪により渚と美佐枝出会った": 1,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 1,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 7,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "yoshino.14005820",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1658
+          },
+          "option": 0,
+          "text": "据实回答"
+        },
+        {
+          "owner": "yoshino.14006120",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1706
+          },
+          "option": 0,
+          "text": "换个频道"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 1,
+          "text": "不在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 9,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 1,
+        "@バスケメンバー智代に決定": 1,
+        "@芽衣来訪により渚と美佐枝出会った": 0,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 0,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 0,
+          "text": "该制止一下了"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": [
+        "after-story.19068550",
+        "after-story.19069810",
+        "after-story.19069820",
+        "after-story.19069830",
+        "after-story.19069840",
+        "after-story.19069850"
+      ]
+    },
+    {
+      "profile_index": 9,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 1,
+        "@バスケメンバー智代に決定": 1,
+        "@芽衣来訪により渚と美佐枝出会った": 0,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 0,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 0,
+          "text": "在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 9,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 1,
+        "@バスケメンバー智代に決定": 1,
+        "@芽衣来訪により渚と美佐枝出会った": 0,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 0,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 1,
+          "text": "不在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 10,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 1,
+        "@バスケメンバー智代に決定": 1,
+        "@芽衣来訪により渚と美佐枝出会った": 0,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 0,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "yoshino.14005820",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1658
+          },
+          "option": 0,
+          "text": "据实回答"
+        },
+        {
+          "owner": "yoshino.14006120",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1706
+          },
+          "option": 0,
+          "text": "换个频道"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 0,
+          "text": "该制止一下了"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 10,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 1,
+        "@バスケメンバー智代に決定": 1,
+        "@芽衣来訪により渚と美佐枝出会った": 0,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 0,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "yoshino.14005820",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1658
+          },
+          "option": 0,
+          "text": "据实回答"
+        },
+        {
+          "owner": "yoshino.14006120",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1706
+          },
+          "option": 0,
+          "text": "换个频道"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 0,
+          "text": "在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 10,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 1,
+        "@バスケメンバー智代に決定": 1,
+        "@芽衣来訪により渚と美佐枝出会った": 0,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 0,
+        "@芳野シナリオで伊吹先生に会った": 0
+      },
+      "light": 8,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "yoshino.14005820",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1658
+          },
+          "option": 0,
+          "text": "据实回答"
+        },
+        {
+          "owner": "yoshino.14006120",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1706
+          },
+          "option": 0,
+          "text": "换个频道"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 1,
+          "text": "继续观望"
+        },
+        {
+          "owner": "after-story.19063420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16757
+          },
+          "option": 1,
+          "text": "不在意"
+        }
+      ],
+      "source": "eleven genuine school profiles through all three actual New Year menu paths",
+      "witness_messages": []
+    },
+    {
+      "profile_index": 10,
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inherited_flags": {
+        "@渚シナリオで渚、智代と知り合った": 1,
+        "@バスケメンバー智代に決定": 1,
+        "@芽衣来訪により渚と美佐枝出会った": 0,
+        "@バスケメンバー美佐枝に決定": 0,
+        "@２９日渚シナリオで公子さんと出会った": 0,
+        "@芳野シナリオで伊吹先生に会った": 1
+      },
+      "light": 9,
+      "authored_menu_trail": [
+        {
+          "owner": "after-story.19012370",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 3443
+          },
+          "option": 0,
+          "text": "让自己平静下来"
+        },
+        {
+          "owner": "after-story.19015810",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 4303
+          },
+          "option": 0,
+          "text": "可以"
+        },
+        {
+          "owner": "after-story.19019730",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 5482
+          },
+          "option": 0,
+          "text": "解开误会"
+        },
+        {
+          "owner": "after-story.19021420",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6020
+          },
+          "option": 0,
+          "text": "默不作声一动不动"
+        },
+        {
+          "owner": "after-story.19023950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6560
+          },
+          "option": 0,
+          "text": "看看电视"
+        },
+        {
+          "owner": "after-story.19025250",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6897
+          },
+          "option": 0,
+          "text": "创立者祭"
+        },
+        {
+          "owner": "after-story.19025330",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 6911
+          },
+          "option": 0,
+          "text": "模拟考"
+        },
+        {
+          "owner": "after-story.19028880",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 7835
+          },
+          "option": 0,
+          "text": "无所谓"
+        },
+        {
+          "owner": "after-story.19038580",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 10357
+          },
+          "option": 0,
+          "text": "不是不行而是办不到"
+        },
+        {
+          "owner": "sanae.13004310",
+          "source": {
+            "file": "seen7000.ss",
+            "line": 1070
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "owner": "yoshino.14005820",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1658
+          },
+          "option": 0,
+          "text": "据实回答"
+        },
+        {
+          "owner": "yoshino.14006120",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 1706
+          },
+          "option": 1,
+          "text": "唱歌"
+        },
+        {
+          "owner": "yoshino.14009210",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 2387
+          },
+          "option": 1,
+          "text": "继续追问下去"
+        },
+        {
+          "owner": "yoshino.14010560",
+          "source": {
+            "file": "seen7100.ss",
+            "line": 2729
+          },
+          "option": 0,
+          "text": "等到后天一起去"
+        },
+        {
+          "owner": "after-story.19040820",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11028
+          },
+          "option": 1,
+          "text": "………。"
+        },
+        {
+          "owner": "after-story.19043950",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 11780
+          },
+          "option": 1,
+          "text": "忍住"
+        },
+        {
+          "owner": "after-story.19047630",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12615
+          },
+          "option": 0,
+          "text": "从后面抱住她"
+        },
+        {
+          "owner": "after-story.19047900",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12666
+          },
+          "option": 0,
+          "text": "更用力的抱紧她"
+        },
+        {
+          "owner": "after-story.19048110",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 12704
+          },
+          "option": 0,
+          "text": "调查一下"
+        },
+        {
+          "owner": "after-story.19050490",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 13430
+          },
+          "option": 0,
+          "text": "大叔珍藏的黄书"
+        },
+        {
+          "owner": "after-story.19062140",
+          "source": {
+            "file": "seen6800.ss",
+            "line": 16396
+          },
+          "option": 0,
+          "text": "该制止一下了"
+        }
+      ],
+      "source": "existing bounded explorer authored route replayed to the new chapter entry",
+      "witness_messages": [
+        "after-story.19069730",
+        "after-story.19069740",
+        "after-story.19069750",
+        "after-story.19069760",
+        "after-story.19069770",
+        "after-story.19069780",
+        "after-story.19069790"
+      ]
+    }
+  ]
+}

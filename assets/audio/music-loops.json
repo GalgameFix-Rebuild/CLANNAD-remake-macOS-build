@@ -733,6 +733,23 @@
       "start_frame": 0,
       "end_frame": 3412431,
       "loop_frame": 112052
+    },
+    {
+      "theme": "BGM20A",
+      "resource": "BGM20A",
+      "asset": "assets/audio/BGM20A.ogg",
+      "asset_sha256": "ac39bab437e7e66544d85cd02e1d555b404476eb07315c476040cd9a698f7916",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1306,
+        "text": "#BGM.033 = \"BGM20A\" , \"BGM20A\" , 00000000 , 99999999 , 00008914"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 11967622,
+      "start_frame": 0,
+      "end_frame": 11967622,
+      "loop_frame": 8914
     }
   ]
 }

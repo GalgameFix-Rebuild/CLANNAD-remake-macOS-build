@@ -1,0 +1,1473 @@
+{
+  "scope": "Only newly required graduation attendance inheritance: two actual Nagisa good-ending replays choose to let Mei go alone and recruit Tomoyo; one also follows original Yoshino help choices. No route flags are assigned outside source execution. Existing school-completion proof and nine prior profiles are reused; no older media or full-school test sweep.",
+  "school_score": "assets/direction/opening-school-routes-complete-v5.json",
+  "school_score_sha256": "ef7f3f1958ab64e9bd24d2f14747a61f76af99050c6035785c48306cb8358d27",
+  "base_profiles": "assets/direction/after34-review-profiles.json",
+  "base_profile_index": 0,
+  "prior_profiles_unchanged": true,
+  "recorded_prefix_route": "chapter15.nagisa.18074010",
+  "synthetic": false,
+  "normal_progress_granted": false,
+  "additional_profiles": [
+    {
+      "case": "tomoyo-no-misae",
+      "initial_flags": {
+        "@ラップ回数": 1,
+        "@スタッフロール見た": 1,
+        "@トゥルーエンドを見た": 1,
+        "@智代コンボパーフェクト": 0,
+        "@美佐枝シナリオをクリアした": 1,
+        "@ヒトデは親父にあげた": 0,
+        "@光": 7,
+        "@智代シナリオをクリアした": 1,
+        "@美佐枝の光ゲットした": 1,
+        "@風子マスター": 0,
+        "@杏シナリオをクリアした": 1,
+        "@ことみシナリオをクリアした": 1,
+        "@有紀寧の光ゲットした": 1,
+        "@有紀寧シナリオをクリアした": 1,
+        "@春原・芽衣シナリオをクリアした": 1,
+        "@椋・勝平シナリオをクリアした": 1,
+        "@幸村シナリオをクリアした": 1,
+        "@風子シナリオをクリアした": 1,
+        "@@バスケメンバー智代に決定": 0,
+        "@@バスケメンバー美佐枝に決定": 0,
+        "@@バスケメンバー芳野に決定": 0,
+        "@@早苗さんを好きだと開き直った": 1,
+        "@@渚シナリオで渚、智代と知り合った": 0,
+        "@@芳野と会ったが手伝わずに去った": 0,
+        "@@芳野に学生編で出会った": 0,
+        "@@芳野のＣＤを買った": 0,
+        "@@芽衣が来ているが関わらない": 0,
+        "@@芽衣が来ることになった": 1,
+        "@@芽衣来訪により渚と美佐枝出会った": 1,
+        "@@藤林姉妹と渚知り合った": 1,
+        "@@２７日早苗さんとレジ打った": 0,
+        "@@２９日渚シナリオで公子さんと出会った": 1,
+        "@渚シナリオをクリアした": 1,
+        "@風子のために光を使った": 1,
+        "@ＯＰムービーを見た": 1
+      },
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual_ending": "chapter31.nagisa.18149930",
+      "permanent_flags": {
+        "@@バスケメンバー智代に決定": 1,
+        "@@バスケメンバー美佐枝に決定": 0,
+        "@@バスケメンバー芳野に決定": 0,
+        "@@早苗さんを好きだと開き直った": 1,
+        "@@渚シナリオで渚、智代と知り合った": 1,
+        "@@芳野と会ったが手伝わずに去った": 0,
+        "@@芳野に学生編で出会った": 0,
+        "@@芳野のＣＤを買った": 0,
+        "@@芽衣が来ているが関わらない": 1,
+        "@@芽衣が来ることになった": 1,
+        "@@芽衣来訪により渚と美佐枝出会った": 0,
+        "@@藤林姉妹と渚知り合った": 1,
+        "@@２７日早苗さんとレジ打った": 0,
+        "@@２９日渚シナリオで公子さんと出会った": 0,
+        "@ことみシナリオをクリアした": 1,
+        "@スタッフロール見た": 1,
+        "@トゥルーエンドを見た": 1,
+        "@ヒトデは親父にあげた": 0,
+        "@ラップ回数": 1,
+        "@光": 7,
+        "@幸村シナリオをクリアした": 1,
+        "@春原・芽衣シナリオをクリアした": 1,
+        "@智代コンボパーフェクト": 0,
+        "@智代シナリオをクリアした": 1,
+        "@有紀寧の光ゲットした": 1,
+        "@有紀寧シナリオをクリアした": 1,
+        "@杏シナリオをクリアした": 1,
+        "@椋・勝平シナリオをクリアした": 1,
+        "@渚シナリオをクリアした": 1,
+        "@美佐枝の光ゲットした": 1,
+        "@美佐枝シナリオをクリアした": 1,
+        "@風子のために光を使った": 1,
+        "@風子シナリオをクリアした": 1,
+        "@風子マスター": 0,
+        "@ＯＰムービーを見た": 1
+      },
+      "authored_menu_trail": [
+        {
+          "pc": 481,
+          "source": {
+            "file": "seen0414.ss",
+            "line": 697
+          },
+          "option": 0,
+          "text": "录点东西进去覆盖掉"
+        },
+        {
+          "pc": 495,
+          "source": {
+            "file": "seen0414.ss",
+            "line": 722
+          },
+          "option": 0,
+          "text": "不玩了。实在太蠢…"
+        },
+        {
+          "pc": 751,
+          "source": {
+            "file": "seen3415.ss",
+            "line": 135
+          },
+          "option": 0,
+          "text": "道个歉吧"
+        },
+        {
+          "pc": 1114,
+          "source": {
+            "file": "seen0415.ss",
+            "line": 445
+          },
+          "option": 0,
+          "text": "翘课"
+        },
+        {
+          "pc": 13404,
+          "source": {
+            "file": "seen4415.ss",
+            "line": 243
+          },
+          "option": 0,
+          "text": "吃"
+        },
+        {
+          "pc": 1697,
+          "source": {
+            "file": "seen0415.ss",
+            "line": 1341
+          },
+          "option": 0,
+          "text": "前往中庭"
+        },
+        {
+          "pc": 1817,
+          "source": {
+            "file": "seen0415.ss",
+            "line": 1500
+          },
+          "option": 1,
+          "text": "继续听下去"
+        },
+        {
+          "pc": 13540,
+          "source": {
+            "file": "seen2415.ss",
+            "line": 42
+          },
+          "option": 1,
+          "text": "看热闹"
+        },
+        {
+          "pc": 13614,
+          "source": {
+            "file": "seen2415.ss",
+            "line": 159
+          },
+          "option": 0,
+          "text": "兴趣十足"
+        },
+        {
+          "pc": 1990,
+          "source": {
+            "file": "seen0415.ss",
+            "line": 1796
+          },
+          "option": 0,
+          "text": "很在意"
+        },
+        {
+          "pc": 2248,
+          "source": {
+            "file": "seen0415.ss",
+            "line": 2196
+          },
+          "option": 0,
+          "text": "上前搭话"
+        },
+        {
+          "pc": 15165,
+          "source": {
+            "file": "seen3416.ss",
+            "line": 47
+          },
+          "option": 0,
+          "text": "去向老奶奶搭话"
+        },
+        {
+          "pc": 15461,
+          "source": {
+            "file": "seen3416.ss",
+            "line": 504
+          },
+          "option": 0,
+          "text": "刨根问底"
+        },
+        {
+          "pc": 2716,
+          "source": {
+            "file": "seen0416.ss",
+            "line": 49
+          },
+          "option": 0,
+          "text": "昨天的女生…"
+        },
+        {
+          "pc": 2898,
+          "source": {
+            "file": "seen0416.ss",
+            "line": 318
+          },
+          "option": 0,
+          "text": "跟着去"
+        },
+        {
+          "pc": 3482,
+          "source": {
+            "file": "seen0416.ss",
+            "line": 1170
+          },
+          "option": 0,
+          "text": "帮忙"
+        },
+        {
+          "pc": 16715,
+          "source": {
+            "file": "seen6416.ss",
+            "line": 1586
+          },
+          "option": 0,
+          "text": "我想试试"
+        },
+        {
+          "pc": 17065,
+          "source": {
+            "file": "seen2417.ss",
+            "line": 76
+          },
+          "option": 0,
+          "text": "去看热闹"
+        },
+        {
+          "pc": 4567,
+          "source": {
+            "file": "seen0417.ss",
+            "line": 446
+          },
+          "option": 0,
+          "text": "跟过去"
+        },
+        {
+          "pc": 4887,
+          "source": {
+            "file": "seen0417.ss",
+            "line": 925
+          },
+          "option": 0,
+          "text": "跟过去"
+        },
+        {
+          "pc": 5093,
+          "source": {
+            "file": "seen0417.ss",
+            "line": 1209
+          },
+          "option": 0,
+          "text": "翘课"
+        },
+        {
+          "pc": 19340,
+          "source": {
+            "file": "seen6417.ss",
+            "line": 682
+          },
+          "option": 0,
+          "text": "性感"
+        },
+        {
+          "pc": 5481,
+          "source": {
+            "file": "seen0417.ss",
+            "line": 1821
+          },
+          "option": 0,
+          "text": "出去寻找"
+        },
+        {
+          "pc": 5488,
+          "source": {
+            "file": "seen0417.ss",
+            "line": 1835
+          },
+          "option": 0,
+          "text": "去隔壁教室看看"
+        },
+        {
+          "pc": 16820,
+          "source": {
+            "file": "seen1417.ss",
+            "line": 75
+          },
+          "option": 0,
+          "text": "转身离开"
+        },
+        {
+          "pc": 20681,
+          "source": {
+            "file": "seen2418.ss",
+            "line": 153
+          },
+          "option": 0,
+          "text": "接受"
+        },
+        {
+          "pc": 20948,
+          "source": {
+            "file": "seen2418.ss",
+            "line": 512
+          },
+          "option": 0,
+          "text": "踢回去"
+        },
+        {
+          "pc": 21609,
+          "source": {
+            "file": "seen3418.ss",
+            "line": 363
+          },
+          "option": 0,
+          "text": "胸部占卜"
+        },
+        {
+          "pc": 6071,
+          "source": {
+            "file": "seen0418.ss",
+            "line": 456
+          },
+          "option": 0,
+          "text": "去睡一会儿"
+        },
+        {
+          "pc": 23360,
+          "source": {
+            "file": "seen5418.ss",
+            "line": 320
+          },
+          "option": 0,
+          "text": "转身离开"
+        },
+        {
+          "pc": 21102,
+          "source": {
+            "file": "seen2418.ss",
+            "line": 697
+          },
+          "option": 0,
+          "text": "帮她一把"
+        },
+        {
+          "pc": 23834,
+          "source": {
+            "file": "seen6418.ss",
+            "line": 368
+          },
+          "option": 0,
+          "text": "想要演什么样的戏呢？"
+        },
+        {
+          "pc": 24037,
+          "source": {
+            "file": "seen6418.ss",
+            "line": 671
+          },
+          "option": 0,
+          "text": "暂时离古河远一点走"
+        },
+        {
+          "pc": 24556,
+          "source": {
+            "file": "seen2419.ss",
+            "line": 133
+          },
+          "option": 0,
+          "text": "劝他收手"
+        },
+        {
+          "pc": 26015,
+          "source": {
+            "file": "seen6419.ss",
+            "line": 456
+          },
+          "option": 0,
+          "text": "去看看情况"
+        },
+        {
+          "pc": 27563,
+          "source": {
+            "file": "seen6420.ss",
+            "line": 52
+          },
+          "option": 0,
+          "text": "古河怎么样了？"
+        },
+        {
+          "pc": 7111,
+          "source": {
+            "file": "seen0420.ss",
+            "line": 115
+          },
+          "option": 0,
+          "text": "跟过去"
+        },
+        {
+          "pc": 31834,
+          "source": {
+            "file": "seen7100.ss",
+            "line": 56
+          },
+          "option": 0,
+          "text": "转身离开"
+        },
+        {
+          "pc": 30632,
+          "source": {
+            "file": "seen6421.ss",
+            "line": 104
+          },
+          "option": 1,
+          "text": "看一下窗外"
+        },
+        {
+          "pc": 30998,
+          "source": {
+            "file": "seen6421.ss",
+            "line": 645
+          },
+          "option": 0,
+          "text": "代替古河去谈判"
+        },
+        {
+          "pc": 40505,
+          "source": {
+            "file": "seen6422.ss",
+            "line": 124
+          },
+          "option": 0,
+          "text": "找智代搭话"
+        },
+        {
+          "pc": 41180,
+          "source": {
+            "file": "seen6422.ss",
+            "line": 1104
+          },
+          "option": 0,
+          "text": "劈了他"
+        },
+        {
+          "pc": 41281,
+          "source": {
+            "file": "seen6422.ss",
+            "line": 1280
+          },
+          "option": 0,
+          "text": "找藤林姐妹商量"
+        },
+        {
+          "pc": 39108,
+          "source": {
+            "file": "seen3422.ss",
+            "line": 733
+          },
+          "option": 0,
+          "text": "把牡丹扔给杏"
+        },
+        {
+          "pc": 8124,
+          "source": {
+            "file": "seen0422.ss",
+            "line": 714
+          },
+          "option": 0,
+          "text": "帮他"
+        },
+        {
+          "pc": 46373,
+          "source": {
+            "file": "seen6423.ss",
+            "line": 386
+          },
+          "option": 0,
+          "text": "是的"
+        },
+        {
+          "pc": 46750,
+          "source": {
+            "file": "seen6423.ss",
+            "line": 924
+          },
+          "option": 1,
+          "text": "不是"
+        },
+        {
+          "pc": 9547,
+          "source": {
+            "file": "seen0423.ss",
+            "line": 1344
+          },
+          "option": 0,
+          "text": "代接电话"
+        },
+        {
+          "pc": 51647,
+          "source": {
+            "file": "seen6424.ss",
+            "line": 651
+          },
+          "option": 1,
+          "text": "抱住她"
+        },
+        {
+          "pc": 70793,
+          "source": {
+            "file": "seen6426.ss",
+            "line": 1191
+          },
+          "option": 0,
+          "text": "找找看"
+        },
+        {
+          "pc": 70805,
+          "source": {
+            "file": "seen6426.ss",
+            "line": 1216
+          },
+          "option": 0,
+          "text": "队员算幸村一个"
+        },
+        {
+          "pc": 71273,
+          "source": {
+            "file": "seen6426.ss",
+            "line": 1929
+          },
+          "option": 1,
+          "text": "让她一个人去"
+        },
+        {
+          "pc": 74240,
+          "source": {
+            "file": "seen6427.ss",
+            "line": 121
+          },
+          "option": 0,
+          "text": "来当顾客"
+        },
+        {
+          "pc": 82319,
+          "source": {
+            "file": "seen6428.ss",
+            "line": 769
+          },
+          "option": 0,
+          "text": "在新教学楼找"
+        },
+        {
+          "pc": 82321,
+          "source": {
+            "file": "seen6428.ss",
+            "line": 774
+          },
+          "option": 0,
+          "text": "在二楼找"
+        },
+        {
+          "pc": 82478,
+          "source": {
+            "file": "seen6428.ss",
+            "line": 1006
+          },
+          "option": 0,
+          "text": "能行的"
+        },
+        {
+          "pc": 82812,
+          "source": {
+            "file": "seen6428.ss",
+            "line": 1499
+          },
+          "option": 1,
+          "text": "最后疯狂一次"
+        },
+        {
+          "pc": 84676,
+          "source": {
+            "file": "seen6428.ss",
+            "line": 4457
+          },
+          "option": 0,
+          "text": "参加练习"
+        },
+        {
+          "pc": 99620,
+          "source": {
+            "file": "seen6430.ss",
+            "line": 1549
+          },
+          "option": 1,
+          "text": "最后就交给我"
+        },
+        {
+          "pc": 107603,
+          "source": {
+            "file": "seen6501.ss",
+            "line": 957
+          },
+          "option": 0,
+          "text": "送礼物"
+        },
+        {
+          "pc": 111589,
+          "source": {
+            "file": "seen6502.ss",
+            "line": 725
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "pc": 139930,
+          "source": {
+            "file": "seen6510.ss",
+            "line": 91
+          },
+          "option": 0,
+          "text": "抢走她的台本"
+        },
+        {
+          "pc": 144935,
+          "source": {
+            "file": "seen6511.ss",
+            "line": 136
+          },
+          "option": 0,
+          "text": "你是一位好父亲"
+        },
+        {
+          "pc": 145441,
+          "source": {
+            "file": "seen6511.ss",
+            "line": 837
+          },
+          "option": 0,
+          "text": "大喊"
+        }
+      ],
+      "school_messages": 14585,
+      "actual_tomoyo_meeting_seen": true,
+      "actual_misae_meeting_seen": false
+    },
+    {
+      "case": "tomoyo-no-misae-yoshino",
+      "initial_flags": {
+        "@ラップ回数": 1,
+        "@スタッフロール見た": 1,
+        "@トゥルーエンドを見た": 1,
+        "@智代コンボパーフェクト": 0,
+        "@美佐枝シナリオをクリアした": 1,
+        "@ヒトデは親父にあげた": 0,
+        "@光": 7,
+        "@智代シナリオをクリアした": 1,
+        "@美佐枝の光ゲットした": 1,
+        "@風子マスター": 0,
+        "@杏シナリオをクリアした": 1,
+        "@ことみシナリオをクリアした": 1,
+        "@有紀寧の光ゲットした": 1,
+        "@有紀寧シナリオをクリアした": 1,
+        "@春原・芽衣シナリオをクリアした": 1,
+        "@椋・勝平シナリオをクリアした": 1,
+        "@幸村シナリオをクリアした": 1,
+        "@風子シナリオをクリアした": 1,
+        "@@バスケメンバー智代に決定": 0,
+        "@@バスケメンバー美佐枝に決定": 0,
+        "@@バスケメンバー芳野に決定": 0,
+        "@@早苗さんを好きだと開き直った": 1,
+        "@@渚シナリオで渚、智代と知り合った": 0,
+        "@@芳野と会ったが手伝わずに去った": 0,
+        "@@芳野に学生編で出会った": 0,
+        "@@芳野のＣＤを買った": 0,
+        "@@芽衣が来ているが関わらない": 0,
+        "@@芽衣が来ることになった": 1,
+        "@@芽衣来訪により渚と美佐枝出会った": 1,
+        "@@藤林姉妹と渚知り合った": 1,
+        "@@２７日早苗さんとレジ打った": 0,
+        "@@２９日渚シナリオで公子さんと出会った": 1,
+        "@渚シナリオをクリアした": 1,
+        "@風子のために光を使った": 1,
+        "@ＯＰムービーを見た": 1
+      },
+      "choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual_ending": "chapter31.nagisa.18149930",
+      "permanent_flags": {
+        "@@バスケメンバー智代に決定": 1,
+        "@@バスケメンバー美佐枝に決定": 0,
+        "@@バスケメンバー芳野に決定": 0,
+        "@@早苗さんを好きだと開き直った": 1,
+        "@@渚シナリオで渚、智代と知り合った": 1,
+        "@@芳野と会ったが手伝わずに去った": 0,
+        "@@芳野に学生編で出会った": 1,
+        "@@芳野のＣＤを買った": 1,
+        "@@芽衣が来ているが関わらない": 1,
+        "@@芽衣が来ることになった": 1,
+        "@@芽衣来訪により渚と美佐枝出会った": 0,
+        "@@藤林姉妹と渚知り合った": 1,
+        "@@２７日早苗さんとレジ打った": 0,
+        "@@２９日渚シナリオで公子さんと出会った": 0,
+        "@ことみシナリオをクリアした": 1,
+        "@スタッフロール見た": 1,
+        "@トゥルーエンドを見た": 1,
+        "@ヒトデは親父にあげた": 0,
+        "@ラップ回数": 1,
+        "@光": 7,
+        "@幸村シナリオをクリアした": 1,
+        "@春原・芽衣シナリオをクリアした": 1,
+        "@智代コンボパーフェクト": 0,
+        "@智代シナリオをクリアした": 1,
+        "@有紀寧の光ゲットした": 1,
+        "@有紀寧シナリオをクリアした": 1,
+        "@杏シナリオをクリアした": 1,
+        "@椋・勝平シナリオをクリアした": 1,
+        "@渚シナリオをクリアした": 1,
+        "@美佐枝の光ゲットした": 1,
+        "@美佐枝シナリオをクリアした": 1,
+        "@風子のために光を使った": 1,
+        "@風子シナリオをクリアした": 1,
+        "@風子マスター": 0,
+        "@ＯＰムービーを見た": 1
+      },
+      "authored_menu_trail": [
+        {
+          "pc": 481,
+          "source": {
+            "file": "seen0414.ss",
+            "line": 697
+          },
+          "option": 0,
+          "text": "录点东西进去覆盖掉"
+        },
+        {
+          "pc": 495,
+          "source": {
+            "file": "seen0414.ss",
+            "line": 722
+          },
+          "option": 0,
+          "text": "不玩了。实在太蠢…"
+        },
+        {
+          "pc": 751,
+          "source": {
+            "file": "seen3415.ss",
+            "line": 135
+          },
+          "option": 0,
+          "text": "道个歉吧"
+        },
+        {
+          "pc": 1114,
+          "source": {
+            "file": "seen0415.ss",
+            "line": 445
+          },
+          "option": 0,
+          "text": "翘课"
+        },
+        {
+          "pc": 13404,
+          "source": {
+            "file": "seen4415.ss",
+            "line": 243
+          },
+          "option": 0,
+          "text": "吃"
+        },
+        {
+          "pc": 1697,
+          "source": {
+            "file": "seen0415.ss",
+            "line": 1341
+          },
+          "option": 0,
+          "text": "前往中庭"
+        },
+        {
+          "pc": 1817,
+          "source": {
+            "file": "seen0415.ss",
+            "line": 1500
+          },
+          "option": 1,
+          "text": "继续听下去"
+        },
+        {
+          "pc": 13540,
+          "source": {
+            "file": "seen2415.ss",
+            "line": 42
+          },
+          "option": 1,
+          "text": "看热闹"
+        },
+        {
+          "pc": 13614,
+          "source": {
+            "file": "seen2415.ss",
+            "line": 159
+          },
+          "option": 0,
+          "text": "兴趣十足"
+        },
+        {
+          "pc": 1990,
+          "source": {
+            "file": "seen0415.ss",
+            "line": 1796
+          },
+          "option": 0,
+          "text": "很在意"
+        },
+        {
+          "pc": 2248,
+          "source": {
+            "file": "seen0415.ss",
+            "line": 2196
+          },
+          "option": 0,
+          "text": "上前搭话"
+        },
+        {
+          "pc": 15165,
+          "source": {
+            "file": "seen3416.ss",
+            "line": 47
+          },
+          "option": 0,
+          "text": "去向老奶奶搭话"
+        },
+        {
+          "pc": 15461,
+          "source": {
+            "file": "seen3416.ss",
+            "line": 504
+          },
+          "option": 0,
+          "text": "刨根问底"
+        },
+        {
+          "pc": 2716,
+          "source": {
+            "file": "seen0416.ss",
+            "line": 49
+          },
+          "option": 0,
+          "text": "昨天的女生…"
+        },
+        {
+          "pc": 2898,
+          "source": {
+            "file": "seen0416.ss",
+            "line": 318
+          },
+          "option": 0,
+          "text": "跟着去"
+        },
+        {
+          "pc": 3482,
+          "source": {
+            "file": "seen0416.ss",
+            "line": 1170
+          },
+          "option": 0,
+          "text": "帮忙"
+        },
+        {
+          "pc": 16715,
+          "source": {
+            "file": "seen6416.ss",
+            "line": 1586
+          },
+          "option": 0,
+          "text": "我想试试"
+        },
+        {
+          "pc": 17065,
+          "source": {
+            "file": "seen2417.ss",
+            "line": 76
+          },
+          "option": 0,
+          "text": "去看热闹"
+        },
+        {
+          "pc": 4567,
+          "source": {
+            "file": "seen0417.ss",
+            "line": 446
+          },
+          "option": 0,
+          "text": "跟过去"
+        },
+        {
+          "pc": 4887,
+          "source": {
+            "file": "seen0417.ss",
+            "line": 925
+          },
+          "option": 0,
+          "text": "跟过去"
+        },
+        {
+          "pc": 5093,
+          "source": {
+            "file": "seen0417.ss",
+            "line": 1209
+          },
+          "option": 0,
+          "text": "翘课"
+        },
+        {
+          "pc": 19340,
+          "source": {
+            "file": "seen6417.ss",
+            "line": 682
+          },
+          "option": 0,
+          "text": "性感"
+        },
+        {
+          "pc": 5481,
+          "source": {
+            "file": "seen0417.ss",
+            "line": 1821
+          },
+          "option": 0,
+          "text": "出去寻找"
+        },
+        {
+          "pc": 5488,
+          "source": {
+            "file": "seen0417.ss",
+            "line": 1835
+          },
+          "option": 0,
+          "text": "去隔壁教室看看"
+        },
+        {
+          "pc": 16820,
+          "source": {
+            "file": "seen1417.ss",
+            "line": 75
+          },
+          "option": 0,
+          "text": "转身离开"
+        },
+        {
+          "pc": 20681,
+          "source": {
+            "file": "seen2418.ss",
+            "line": 153
+          },
+          "option": 0,
+          "text": "接受"
+        },
+        {
+          "pc": 20948,
+          "source": {
+            "file": "seen2418.ss",
+            "line": 512
+          },
+          "option": 0,
+          "text": "踢回去"
+        },
+        {
+          "pc": 21609,
+          "source": {
+            "file": "seen3418.ss",
+            "line": 363
+          },
+          "option": 0,
+          "text": "胸部占卜"
+        },
+        {
+          "pc": 6071,
+          "source": {
+            "file": "seen0418.ss",
+            "line": 456
+          },
+          "option": 0,
+          "text": "去睡一会儿"
+        },
+        {
+          "pc": 23360,
+          "source": {
+            "file": "seen5418.ss",
+            "line": 320
+          },
+          "option": 0,
+          "text": "转身离开"
+        },
+        {
+          "pc": 21102,
+          "source": {
+            "file": "seen2418.ss",
+            "line": 697
+          },
+          "option": 0,
+          "text": "帮她一把"
+        },
+        {
+          "pc": 23834,
+          "source": {
+            "file": "seen6418.ss",
+            "line": 368
+          },
+          "option": 0,
+          "text": "想要演什么样的戏呢？"
+        },
+        {
+          "pc": 24037,
+          "source": {
+            "file": "seen6418.ss",
+            "line": 671
+          },
+          "option": 0,
+          "text": "暂时离古河远一点走"
+        },
+        {
+          "pc": 24556,
+          "source": {
+            "file": "seen2419.ss",
+            "line": 133
+          },
+          "option": 0,
+          "text": "劝他收手"
+        },
+        {
+          "pc": 26015,
+          "source": {
+            "file": "seen6419.ss",
+            "line": 456
+          },
+          "option": 0,
+          "text": "去看看情况"
+        },
+        {
+          "pc": 27563,
+          "source": {
+            "file": "seen6420.ss",
+            "line": 52
+          },
+          "option": 0,
+          "text": "古河怎么样了？"
+        },
+        {
+          "pc": 7111,
+          "source": {
+            "file": "seen0420.ss",
+            "line": 115
+          },
+          "option": 0,
+          "text": "跟过去"
+        },
+        {
+          "pc": 31834,
+          "source": {
+            "file": "seen7100.ss",
+            "line": 56
+          },
+          "option": 1,
+          "text": "再看看事情发展"
+        },
+        {
+          "pc": 31978,
+          "source": {
+            "file": "seen7100.ss",
+            "line": 270
+          },
+          "option": 0,
+          "text": "帮忙"
+        },
+        {
+          "pc": 30632,
+          "source": {
+            "file": "seen6421.ss",
+            "line": 104
+          },
+          "option": 1,
+          "text": "看一下窗外"
+        },
+        {
+          "pc": 30998,
+          "source": {
+            "file": "seen6421.ss",
+            "line": 645
+          },
+          "option": 0,
+          "text": "代替古河去谈判"
+        },
+        {
+          "pc": 40505,
+          "source": {
+            "file": "seen6422.ss",
+            "line": 124
+          },
+          "option": 0,
+          "text": "找智代搭话"
+        },
+        {
+          "pc": 41180,
+          "source": {
+            "file": "seen6422.ss",
+            "line": 1104
+          },
+          "option": 0,
+          "text": "劈了他"
+        },
+        {
+          "pc": 41281,
+          "source": {
+            "file": "seen6422.ss",
+            "line": 1280
+          },
+          "option": 0,
+          "text": "找藤林姐妹商量"
+        },
+        {
+          "pc": 39108,
+          "source": {
+            "file": "seen3422.ss",
+            "line": 733
+          },
+          "option": 0,
+          "text": "把牡丹扔给杏"
+        },
+        {
+          "pc": 8124,
+          "source": {
+            "file": "seen0422.ss",
+            "line": 714
+          },
+          "option": 0,
+          "text": "帮他"
+        },
+        {
+          "pc": 46373,
+          "source": {
+            "file": "seen6423.ss",
+            "line": 386
+          },
+          "option": 0,
+          "text": "是的"
+        },
+        {
+          "pc": 46750,
+          "source": {
+            "file": "seen6423.ss",
+            "line": 924
+          },
+          "option": 1,
+          "text": "不是"
+        },
+        {
+          "pc": 9547,
+          "source": {
+            "file": "seen0423.ss",
+            "line": 1344
+          },
+          "option": 0,
+          "text": "代接电话"
+        },
+        {
+          "pc": 51647,
+          "source": {
+            "file": "seen6424.ss",
+            "line": 651
+          },
+          "option": 1,
+          "text": "抱住她"
+        },
+        {
+          "pc": 70793,
+          "source": {
+            "file": "seen6426.ss",
+            "line": 1191
+          },
+          "option": 0,
+          "text": "找找看"
+        },
+        {
+          "pc": 70805,
+          "source": {
+            "file": "seen6426.ss",
+            "line": 1216
+          },
+          "option": 0,
+          "text": "队员算幸村一个"
+        },
+        {
+          "pc": 71273,
+          "source": {
+            "file": "seen6426.ss",
+            "line": 1929
+          },
+          "option": 1,
+          "text": "让她一个人去"
+        },
+        {
+          "pc": 74240,
+          "source": {
+            "file": "seen6427.ss",
+            "line": 121
+          },
+          "option": 0,
+          "text": "来当顾客"
+        },
+        {
+          "pc": 82319,
+          "source": {
+            "file": "seen6428.ss",
+            "line": 769
+          },
+          "option": 0,
+          "text": "在新教学楼找"
+        },
+        {
+          "pc": 82321,
+          "source": {
+            "file": "seen6428.ss",
+            "line": 774
+          },
+          "option": 0,
+          "text": "在二楼找"
+        },
+        {
+          "pc": 82478,
+          "source": {
+            "file": "seen6428.ss",
+            "line": 1006
+          },
+          "option": 0,
+          "text": "能行的"
+        },
+        {
+          "pc": 82812,
+          "source": {
+            "file": "seen6428.ss",
+            "line": 1499
+          },
+          "option": 1,
+          "text": "最后疯狂一次"
+        },
+        {
+          "pc": 84676,
+          "source": {
+            "file": "seen6428.ss",
+            "line": 4457
+          },
+          "option": 0,
+          "text": "参加练习"
+        },
+        {
+          "pc": 99620,
+          "source": {
+            "file": "seen6430.ss",
+            "line": 1549
+          },
+          "option": 1,
+          "text": "最后就交给我"
+        },
+        {
+          "pc": 107603,
+          "source": {
+            "file": "seen6501.ss",
+            "line": 957
+          },
+          "option": 0,
+          "text": "送礼物"
+        },
+        {
+          "pc": 111589,
+          "source": {
+            "file": "seen6502.ss",
+            "line": 725
+          },
+          "option": 0,
+          "text": "喜欢"
+        },
+        {
+          "pc": 139930,
+          "source": {
+            "file": "seen6510.ss",
+            "line": 91
+          },
+          "option": 0,
+          "text": "抢走她的台本"
+        },
+        {
+          "pc": 144935,
+          "source": {
+            "file": "seen6511.ss",
+            "line": 136
+          },
+          "option": 0,
+          "text": "你是一位好父亲"
+        },
+        {
+          "pc": 145441,
+          "source": {
+            "file": "seen6511.ss",
+            "line": 837
+          },
+          "option": 0,
+          "text": "大喊"
+        }
+      ],
+      "school_messages": 15087,
+      "actual_tomoyo_meeting_seen": true,
+      "actual_misae_meeting_seen": false
+    }
+  ]
+}

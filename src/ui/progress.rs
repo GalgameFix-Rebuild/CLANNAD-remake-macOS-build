@@ -953,4 +953,12 @@ mod tests {
         ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("冬日的守候")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
 
+    #[test]
+    fn after44_graduation_cgs_dark_hair_tail_saves_history_and_inspection_isolation(){
+        let path=std::env::temp_dir().join(format!("clannad-after44-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["after-story.19065910","after-story.19068550","after-story.19069350","after-story.19069480","after-story.19069630","after-story.19069790","after-story.19069990"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert!(ui.director.state.return_stack.is_empty());}
+        ui.perform(Action::Jump("after-story.19069990".into()));ui.perform(Action::Advance);for _ in 0..100{if ui.director.state.resource=="FGNG11"&&matches!(ui.director.gate,Gate::Time{until_ms,..}if until_ms.saturating_sub(ui.director.now_ms)==8000){break;}tick(&mut ui);}assert_eq!(ui.director.state.resource,"FGNG11");assert!(!ui.director.state.window.shown);let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);
+        ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("迟来的毕业典礼")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
+
 }

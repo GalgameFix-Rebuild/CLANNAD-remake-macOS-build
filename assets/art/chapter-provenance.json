@@ -47919,5 +47919,579 @@
       1280,
       960
     ]
+  },
+  {
+    "resource": "BG044A",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after44/BG044A.png",
+    "reference": "reference/original/images/BG044A/BG044A.png",
+    "prompt": "Use case: precise-object-edit. One opaque16:9 spring apartment room BG044A. IMAGE1 is adopted SAME ROOM EDIT TARGET. IMAGE2 is ONLY original exact second-dango furnishing reference. Change ONLY the plush arrangement: add the original golden-ORANGE dango plush perched naturally on top of the existing pale-GREEN dango on the switched-off CRT. Match IMAGE2 orange/green shapes and simple two dark vertical eyes on each; do not remove the green plush. Preserve IMAGE1 exact16:9 camera, tatami, ordinary wooden low table with visible legs and NO kotatsu blanket, wall beams, frosted glass door and lavender curtain TIED OPEN on right, dresser/drawers, pink-shaded lamp, ornaments, low cabinet, phone and utensils, pink rolled floral bedding and all object locations. No winter heater, fan, new furniture, person or patient. Keep same bright soft spring daylight and polished matte hand-painted anime background style, no text/UI/logo/watermark, border or collage.",
+    "people": [],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ed92a190-c3f4-450a-b558-70f8ce5651a8.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after13/BG044.png",
+        "role": "adopted exact same room EDIT TARGET; preserve geometry and lighting",
+        "sha256": "f240d8c2115b94c7be9f666fdea3317717eb7923baa96f095ea4b7f2d69f91f5"
+      },
+      {
+        "path": "reference/original/images/BG044A/BG044A.png",
+        "role": "original second orange dango stacked on existing green plush reference",
+        "sha256": "d26d26bb1c11e602f0bc94168102e017ca0661621ca486e4881eba26e5000fe6"
+      }
+    ],
+    "size": [
+      1670,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1670,
+      941
+    ],
+    "sha256": "aad8132c5eed3f1b0a380604425dfba8ff2536f9a051aa0eb53bd001085c6480",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "CGNG12E",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after44/CGNG12E.png",
+    "reference": "reference/original/images/cgng12e/cgng12e.png",
+    "prompt": "Use case: identity-preserve. One transparent Nagisa Furukawa winter-pajama sprite CGNG12E. IMAGE1 is adopted SAME POSE/CLOTHING EDIT TARGET; IMAGE2 is ONLY original exact facial acting reference. Change ONLY expression from gentle smile to original quiet worried/hesitant face: amber eyes OPEN at the same standard size and gaze, subtly worried inner brows and a TINY CLOSED almost straight/downturned mouth, no smile, exposed teeth, open mouth or tears. Preserve IMAGE1's exact mature Nagisa identity, chestnut hair and two ahoge/red double hairclips, head/body angle, lowered hands/arms and cream/yellow long-sleeved floral pajamas with yellow patterned collar, piping and wooden buttons. Maintain same refined clean anime contours and selected coherent hair strands with controlled soft shine, matte cloth and gentle neutral diffuse portrait light. Exact same4:3 upper-body framing,1448x1086 target, same head size/location/crop; no added legs or zoom-out, all hair/ahoge within canvas. Genuine clean transparent alpha, no painted background, black/white rectangle/checkerboard, halo, outer shadow, text/UI/logo or collage.",
+    "people": [
+      "古河渚"
+    ],
+    "layout_reference": "CGNG10E",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-35da9e62-8e98-4c5c-81b2-d7e4f0b07db0.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/may10/CGNG10E.png",
+        "role": "adopted identical pajamas and pose EDIT TARGET",
+        "sha256": "9dfa3e77aa27d58b42f4f60f027319c624a113da9e1641bdd0e1d999aee92191"
+      },
+      {
+        "path": "reference/original/images/cgng12e/cgng12e.png",
+        "role": "original precise worried mouth and brow/eye acting",
+        "sha256": "8e336e7d4f7ab72289aa392cb280a243dae01700e177cb409f6efa0a6c7b58d3"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      444,
+      15,
+      1005,
+      1086
+    ],
+    "sha256": "ec38cfd02f1b237653578f04bbe69efcb0949436c95acdc9ffbe42cc3f1a8a0b",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      380,
+      112,
+      928,
+      960
+    ],
+    "screen_top": 84.75,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGSH10E",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after44/CGSH10E.png",
+    "reference": "reference/original/images/cgsh10e/cgsh10e.png",
+    "prompt": "Use case: illustration-story. One transparent Sunohara Youhei graduation-day sprite CGSH10E, precisely based on the attached ORIGINAL reference. This scene explicitly shows his natural dark hair after starting work: retain BLUE-BLACK / dark charcoal hair as in this exact image, NOT his earlier dyed blond. Keep his recognizable young adult MALE face, blue eyes OPEN with gentle gaze and small CLOSED-LIP smile, asymmetrical deep side-parted bangs sweeping across viewer-left brow, visible right ear and original slight body/head lean. Same cream school blazer with broad lapels, blue/gold shield crest, silver buttons, white shirt with thin pale blue vertical stripes, wine-red tie; both arms lowered in exact original pose, left sleeve extends diagonally to bottom-left. Render refined confident varied-weight anime contours, natural layered large/medium hair clumps and selective fine strands; moderate hair density and soft controlled sheen, NO dense parallel white bands, metallic hair, flat helmet hair or oily cloth. Blue eyes expressive but not enlarged or feminized. Matte soft blazer, natural folds and soft NEUTRAL DIFFUSE reusable portrait lighting, no fixed sunbeam/sunset rim. Preserve original4:3 UPPER-BODY composition and normalized head scale/location, target1448x1086, all hair inside frame, no zoom-out/legs/full body. One person on genuine clean transparent alpha, no background, checkerboard/black or white rectangle, external glow/shadow, text/UI/watermark, other people or collage.",
+    "people": [
+      "春原阳平"
+    ],
+    "layout_reference": "CGSH10",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8991d890-e03b-4935-a446-177e730c5f1b.png",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgsh10e/cgsh10e.png",
+        "role": "original identity, natural dark hair, pose, uniform and exact expression; no prior redraw used as style template",
+        "sha256": "ea97523b2f99b702939d15f5e3d76b7d2f05d444619b9ce7880d1de6862af893"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      127,
+      22,
+      1151,
+      1086
+    ],
+    "sha256": "a9eed45fa72a0163a22d99a214ba1094ec36a338129a588e44a285adc7bcbf5f",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      110,
+      43,
+      1019,
+      960
+    ],
+    "screen_top": 32.0,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "FGNG10A",
+    "kind": "scene",
+    "alpha": false,
+    "output": "assets/art/after44/FGNG10A.png",
+    "reference": "reference/original/images/FGNG10A/FGNG10A.png",
+    "prompt": "Use case: illustration-story. One complete opaque16:9 graduation event CG FGNG10A. IMAGE1 is ORIGINAL composition/acting/setting reference. IMAGE2 is adopted Nagisa portrait used ONLY for her recognizable facial identity, chestnut hair/amber eyes and uniform colors, NOT its frontal pose/crop or transparent backdrop. Rebuild IMAGE1 faithfully with NATURAL anatomy: Nagisa alone seen from a low viewpoint, original gentle Dutch angle, torso leaning diagonally from lower-left toward head upper-right; softly windblown chestnut bob, two ahoge and double red hairclips on viewer-right, amber eyes OPEN with original attentive earnest gaze, TINY OPEN speech mouth and faint natural blush, NO tears. BOTH HANDS gently CLASPED together at chest as original, precise interleaving/contact and five fingers each, relaxed aligned wrists, natural elbow/shoulder volumes; elegant normal-length neck correctly joining shoulders, no broken neck or inflated fingers. Cream sailor school uniform, white sailor collar with wine-red double trim, dark navy high-neck inner layer, matching cuffs, silver buttons, blue/gold school crest and small visible navy skirt section at lower-left; retain original sleeve/fold directions. Character is not a flat pasted sprite. Background separately: spring cherry blossom branches spread above/behind her, clear pale blue sky and white clouds, leafy green trees lower-left and pink blossoms lower-right, open air and depth, no classroom, stage, crowd or invented diploma/bouquet. Widen environment to16:9 without stretching body or cropping face/hands. Refined varied-weight anime contours, expressive eyes with coherent shading, layered coherent hair clumps and selective soft highlights, matte cloth, detailed hand-painted cherry blossoms. Soft luminous spring daylight from upper-left/front, coherent gentle highlights/shadows across skin, hair, clothes and background; no metallic hair bands or harsh plastic cloth. Natural consistent head/torso/hand proportions, no tiny shoulders or oversized head. No text/UI/logos/watermark, border, collage, extra limbs/people or photo-realism.",
+    "people": [
+      "古河渚"
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b4bcc0ab-c0f6-4117-a71c-df5d97fc9988.png",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGNG10A/FGNG10A.png",
+        "role": "original complete low-angle CG composition, exact acting/hand pose and spring environment",
+        "sha256": "a3870d71b04ba6d7f952fabdef7ed96a3ddba01326381887c3d1c6eb9e0dd772"
+      },
+      {
+        "path": "assets/art/chapter-two/CGNG10.png",
+        "role": "adopted Nagisa facial/hair/uniform identity only, no pose or background transfer",
+        "sha256": "be5852712bd9056f607c1a5b7a83e539ecc6a271a32ad7e5c45c96821596fb55"
+      }
+    ],
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "9cada07cd50fa283278ea95126c95306ee3c9525b1b787e6d176d615a3893660",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "BG044AH",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after44/BG044AH.png",
+    "reference": "reference/original/images/BG044AH/BG044AH.png",
+    "prompt": "Use case: precise-object-edit. One opaque16:9 spring apartment table-cleared room BG044AH. IMAGE1 adopted same-room BG044A is edit target; IMAGE2 original BG044AH is exact furniture and bedding reference. REMOVE the entire foreground wooden low table and its legs, AND REMOVE the old pink-and-white STRIPED sitting cushion underneath it. Clear the tatami floor as IMAGE2. At the very BOTTOM CENTER retain only a narrow flat FUTON/QUILT EDGE cropped by frame, in warm PEACH/TAN with a subtle BROWN GEOMETRIC DIAMOND/TRIANGLE print exactly as IMAGE2, no pink stripes, no plaid winter kotatsu mound or new furniture. Preserve every other IMAGE1 detail exactly: camera/walls/beams/tatami, bright frosted glass door and lavender curtain TIED OPEN right, two stacked ORANGE-on-GREEN dango on off CRT, chest/drawers/pink-shaded lamp/ornaments, low cabinet/phone/books/utensils and rolled pink floral bolster at right. Bright soft spring daylight, coherent shadows, same matte detailed hand-painted anime style and16:9 composition. No heater, fan, people, snow, extra objects, text/UI/logo/watermark, border or collage.",
+    "people": [],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-14798e7a-7ef0-447b-b7e4-6ee5d5705be0.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after44/BG044A.png",
+        "role": "adopted identical character/room mother EDIT TARGET; preserve unchanged composition and design",
+        "sha256": "aad8132c5eed3f1b0a380604425dfba8ff2536f9a051aa0eb53bd001085c6480"
+      },
+      {
+        "path": "reference/original/images/BG044AH/BG044AH.png",
+        "role": "original exact expression, curtain or pose reference",
+        "sha256": "cea1c7b08ee16b8f0ae6476e1c4baa8da0336ae65b7e456cc31487b1a9fd56f1"
+      }
+    ],
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "d2c35ac54d6f7cab2a1641a36da5b4531c24a76c517aaf51dab1c6812a73a2fa",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "BG044AN1",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after44/BG044AN1.png",
+    "reference": "reference/original/images/BG044AN1/BG044AN1.png",
+    "prompt": "Use case: precise-object-edit. One opaque16:9 spring apartment room BG044AN1. IMAGE1 is adopted same-room EDIT TARGET; IMAGE2 is original exact furnishing/curtain reference. CLOSE the lavender curtains fully across the entire frosted glass door, no tied-back opening or visible daylight. This is NIGHT WITH ROOM LIGHTS ON: soft neutral indoor illumination, readable natural furniture colors and gentle diffuse shadows. Remove the strong directional daylight rectangle on the wall, not a dark or blue lights-off variant. KEEP the foreground wooden low table and legs as IMAGE1. Preserve every other IMAGE1 detail: exact wide camera, beams/walls, tatami geometry, ordinary table if retained, two stacked ORANGE-on-GREEN dango on TV, CRT switched off, dresser/drawers and pink-shaded lamp/ornaments, low cabinet with phone/books/utensils and pink rolled floral bedding. No heater, fan, person, extra furniture, snow or new objects. Same polished matte hand-painted anime style,16:9, no text/UI/logo/watermark, border or collage.",
+    "people": [],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-30bc6e36-8f3e-41a4-9cf0-eed968fd72af.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after44/BG044A.png",
+        "role": "adopted identical character/room mother EDIT TARGET; preserve unchanged composition and design",
+        "sha256": "aad8132c5eed3f1b0a380604425dfba8ff2536f9a051aa0eb53bd001085c6480"
+      },
+      {
+        "path": "reference/original/images/BG044AN1/BG044AN1.png",
+        "role": "original exact expression, curtain or pose reference",
+        "sha256": "48d254b6d0d50d14caa2c16d48f2154c4dc422e7dfcd0c17d98eeef48f7fe320"
+      }
+    ],
+    "size": [
+      1670,
+      942
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1670,
+      942
+    ],
+    "sha256": "5a3041c316dc075e79508495be90ff2ea0468d2ee8e7c51d343370678fccdc93",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "CGSH16E",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after44/CGSH16E.png",
+    "reference": "reference/original/images/cgsh16e/cgsh16e.png",
+    "prompt": "Use case: identity-preserve. One transparent graduation-day Sunohara Youhei expression CGSH16E. IMAGE1 is newly adopted SAME-POSE/SAME-UNIFORM EDIT TARGET; IMAGE2 is ONLY original exact facial acting. Change ONLY expression: BOTH EYES FULLY CLOSED, softly lowered/angled brows, a tiny CLOSED downturned mouth with restrained tired/exasperated expression; no smile, open mouth, tears or blush increase. Preserve IMAGE1's recognizable male face and BLUE-BLACK NATURAL HAIR for this scene, original asymmetric side part/bangs/ear, exact head/body angle and lowered arms, cream school blazer with lapels/silver buttons/blue-gold crest, white thin-striped shirt and wine-red tie. Preserve refined varied-weight contours, layered coherent hair clumps/selective fine strands, moderate density and soft controlled sheen, NO dense metallic parallel white hair bands, flat helmet hair, oily cloth or feminized face. Matte soft cloth, same neutral diffuse reusable portrait light, exact4:3 upper-body1448x1086 framing/head scale/location/crop, no zoom-out/legs or new gesture/prop. Genuine clean transparent alpha with zero background outside silhouette, no halo/fog/external shadow, black/white rectangle, checkerboard, text/UI/logo/watermark or collage.",
+    "people": [
+      "春原阳平"
+    ],
+    "layout_reference": "CGSH10",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8dca35c2-5bc3-4afd-9150-7125c604627f.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after44/CGSH10E.png",
+        "role": "adopted identical character/room mother EDIT TARGET; preserve unchanged composition and design",
+        "sha256": "a9eed45fa72a0163a22d99a214ba1094ec36a338129a588e44a285adc7bcbf5f"
+      },
+      {
+        "path": "reference/original/images/cgsh16e/cgsh16e.png",
+        "role": "original exact expression, curtain or pose reference",
+        "sha256": "8d9edf79760815ac4c5b739a05a2fda5afe1021bf07ff6e6d9ded3176733c4d8"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      128,
+      18,
+      1152,
+      1086
+    ],
+    "sha256": "5f97b56e7b77a384b5fcaecf7c28ba29cf0fdbdfd97d3a50d6bea83764c7b401",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      110,
+      43,
+      1019,
+      960
+    ],
+    "screen_top": 32.0,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGSH23E",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after44/CGSH23E.png",
+    "reference": "reference/original/images/cgsh23e/cgsh23e.png",
+    "prompt": "Use case: identity-preserve. One transparent graduation-day Sunohara Youhei expression CGSH23E. IMAGE1 is newly adopted SAME-POSE/SAME-UNIFORM EDIT TARGET; IMAGE2 is ONLY original exact facial acting. Change ONLY expression: both eyes WIDE ROUND OPEN with small blue irises/pupils and visible sclera, sharply lifted/angled alarmed brows, comically angry/startled face with a broad rectangular CLOSED-GRITTED WHITE TEETH bar, clear rosy cheeks like original; no open red yelling mouth or relaxed smile. Preserve IMAGE1's recognizable male face and BLUE-BLACK NATURAL HAIR for this scene, original asymmetric side part/bangs/ear, exact head/body angle and lowered arms, cream school blazer with lapels/silver buttons/blue-gold crest, white thin-striped shirt and wine-red tie. Preserve refined varied-weight contours, layered coherent hair clumps/selective fine strands, moderate density and soft controlled sheen, NO dense metallic parallel white hair bands, flat helmet hair, oily cloth or feminized face. Matte soft cloth, same neutral diffuse reusable portrait light, exact4:3 upper-body1448x1086 framing/head scale/location/crop, no zoom-out/legs or new gesture/prop. Genuine clean transparent alpha with zero background outside silhouette, no halo/fog/external shadow, black/white rectangle, checkerboard, text/UI/logo/watermark or collage.",
+    "people": [
+      "春原阳平"
+    ],
+    "layout_reference": "CGSH10",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f4a89c7d-9a0e-4826-a913-423ffc494570.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after44/CGSH10E.png",
+        "role": "adopted identical character/room mother EDIT TARGET; preserve unchanged composition and design",
+        "sha256": "a9eed45fa72a0163a22d99a214ba1094ec36a338129a588e44a285adc7bcbf5f"
+      },
+      {
+        "path": "reference/original/images/cgsh23e/cgsh23e.png",
+        "role": "original exact expression, curtain or pose reference",
+        "sha256": "a9aad3a5f5c9221b34aec88807d312e4ac65e7f95ebf8b0b8de9e085bc22e5ef"
+      }
+    ],
+    "size": [
+      1448,
+      1086
+    ],
+    "opaque_bounds": [
+      129,
+      19,
+      1150,
+      1086
+    ],
+    "sha256": "7bee429137f9cb3e46a4a157a6c270a025f8ac1a3f2aa4ff3f84ed962ed6833f",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      110,
+      43,
+      1019,
+      960
+    ],
+    "screen_top": 32.0,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "FGNG10B",
+    "kind": "scene",
+    "alpha": false,
+    "output": "assets/art/after44/FGNG10B.png",
+    "reference": "reference/original/images/FGNG10B/FGNG10B.png",
+    "prompt": "Use case: identity-preserve. One complete opaque16:9 graduation event CG FGNG10B. IMAGE1 is newly adopted EXACT SAME COMPLETE CG EDIT TARGET; IMAGE2 is ONLY the original precise facial acting/tears reference. Change ONLY Nagisa's face to: both amber eyes OPEN at the same size, original quietly attentive gaze, TINY CLOSED nearly straight mouth; NO open speech mouth and NO tears, keep original faint blush. Preserve IMAGE1 recognizable Nagisa identity and every unchanged element: low viewpoint/Dutch angle and diagonal torso, natural neck-to-shoulder connection and body proportions, same windblown chestnut hair/two ahoge/red double clips, exact clasped hands and finger contacts at chest/five digits each/relaxed wrists, cream sailor uniform/navy inner layer/white wine-red-trimmed collar/cuffs/crest/silver buttons/skirt edge, sleeve folds and all background cherry branches/blossoms/sky/green trees in exact locations. No pose, hand, shoulder, head-size or camera changes; subtle facial acting only, not a pasted replacement head. Preserve refined varied-weight anime contours, coherent hair volumes with selective controlled soft highlights, matte cloth and luminous soft spring daylight upper-left/front coherently on character and background. No metallic parallel hair bands, glossy plastic cloth, extra people/limbs/fingers, diploma/bouquet, text/UI/logo/watermark, borders or collage.",
+    "people": [
+      "古河渚"
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b0b2c0c5-31af-4181-8403-de10163f6a0e.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after44/FGNG10A.png",
+        "role": "adopted identical character/room mother EDIT TARGET; preserve unchanged composition and design",
+        "sha256": "9cada07cd50fa283278ea95126c95306ee3c9525b1b787e6d176d615a3893660"
+      },
+      {
+        "path": "reference/original/images/FGNG10B/FGNG10B.png",
+        "role": "original exact expression, curtain or pose reference",
+        "sha256": "0c33ab200c5ecf78e5c7c7d79ae10fd9d7b70c1b5da383aeff852312b77f9d38"
+      }
+    ],
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "dc6313a1f4fcdfae0c9fd8a3b9da43fca0610c1ea69f5e296f138bbdf644eeb4",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "FGNG10C",
+    "kind": "scene",
+    "alpha": false,
+    "output": "assets/art/after44/FGNG10C.png",
+    "reference": "reference/original/images/FGNG10C/FGNG10C.png",
+    "prompt": "Use case: identity-preserve. One complete opaque16:9 graduation event CG FGNG10C. IMAGE1 is newly adopted EXACT SAME COMPLETE CG EDIT TARGET; IMAGE2 is ONLY the original precise facial acting/tears reference. Change ONLY Nagisa's face to: both amber eyes OPEN with visible small clear TEARS pooled at the lower/outer eyelids, tiny OPEN speaking mouth, tender emotional expression, no closed smile or fully closed eyes. Preserve IMAGE1 recognizable Nagisa identity and every unchanged element: low viewpoint/Dutch angle and diagonal torso, natural neck-to-shoulder connection and body proportions, same windblown chestnut hair/two ahoge/red double clips, exact clasped hands and finger contacts at chest/five digits each/relaxed wrists, cream sailor uniform/navy inner layer/white wine-red-trimmed collar/cuffs/crest/silver buttons/skirt edge, sleeve folds and all background cherry branches/blossoms/sky/green trees in exact locations. No pose, hand, shoulder, head-size or camera changes; subtle facial acting only, not a pasted replacement head. Preserve refined varied-weight anime contours, coherent hair volumes with selective controlled soft highlights, matte cloth and luminous soft spring daylight upper-left/front coherently on character and background. No metallic parallel hair bands, glossy plastic cloth, extra people/limbs/fingers, diploma/bouquet, text/UI/logo/watermark, borders or collage.",
+    "people": [
+      "古河渚"
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-74a47fe0-306b-44c6-a168-575a31dcd235.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after44/FGNG10A.png",
+        "role": "adopted identical character/room mother EDIT TARGET; preserve unchanged composition and design",
+        "sha256": "9cada07cd50fa283278ea95126c95306ee3c9525b1b787e6d176d615a3893660"
+      },
+      {
+        "path": "reference/original/images/FGNG10C/FGNG10C.png",
+        "role": "original exact expression, curtain or pose reference",
+        "sha256": "9bc03cd576cbbf3eedc0aa02e7e1836e23162fe4edac86a7a4b6bf4ef815790d"
+      }
+    ],
+    "size": [
+      1671,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1671,
+      941
+    ],
+    "sha256": "e76637100023fc21e48102308eea2c822ff095fae17554e2c7159ea9a7b5dc43",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "FGNG10D",
+    "kind": "scene",
+    "alpha": false,
+    "output": "assets/art/after44/FGNG10D.png",
+    "reference": "reference/original/images/FGNG10D/FGNG10D.png",
+    "prompt": "Use case: identity-preserve. One complete opaque16:9 graduation event CG FGNG10D. IMAGE1 is newly adopted EXACT SAME COMPLETE CG EDIT TARGET; IMAGE2 is ONLY the original precise facial acting/tears reference. Change ONLY Nagisa's face to: both eyes mostly CLOSED with original narrow crying slits, visible clear TEARS pooling and running down cheeks, tiny OPEN crying/speaking mouth and gently raised worried brows; original bowed/emotional face, not a happy closed-eye smile. Preserve IMAGE1 recognizable Nagisa identity and every unchanged element: low viewpoint/Dutch angle and diagonal torso, natural neck-to-shoulder connection and body proportions, same windblown chestnut hair/two ahoge/red double clips, exact clasped hands and finger contacts at chest/five digits each/relaxed wrists, cream sailor uniform/navy inner layer/white wine-red-trimmed collar/cuffs/crest/silver buttons/skirt edge, sleeve folds and all background cherry branches/blossoms/sky/green trees in exact locations. No pose, hand, shoulder, head-size or camera changes; subtle facial acting only, not a pasted replacement head. Preserve refined varied-weight anime contours, coherent hair volumes with selective controlled soft highlights, matte cloth and luminous soft spring daylight upper-left/front coherently on character and background. No metallic parallel hair bands, glossy plastic cloth, extra people/limbs/fingers, diploma/bouquet, text/UI/logo/watermark, borders or collage.",
+    "people": [
+      "古河渚"
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-0a4246c5-dcd8-4950-8048-48bfa12334f6.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after44/FGNG10A.png",
+        "role": "adopted identical character/room mother EDIT TARGET; preserve unchanged composition and design",
+        "sha256": "9cada07cd50fa283278ea95126c95306ee3c9525b1b787e6d176d615a3893660"
+      },
+      {
+        "path": "reference/original/images/FGNG10D/FGNG10D.png",
+        "role": "original exact expression, curtain or pose reference",
+        "sha256": "53f1ba4f17f72e3c977cd8a4186ad2c160de16c7b5c7ada828e16d10b819bb8e"
+      }
+    ],
+    "size": [
+      1671,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1671,
+      941
+    ],
+    "sha256": "502461ec53e172db5681ef1742e6d120dd6b935e794187b428885ddb40f4d825",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "FGNG10E",
+    "kind": "scene",
+    "alpha": false,
+    "output": "assets/art/after44/FGNG10E.png",
+    "reference": "reference/original/images/FGNG10E/FGNG10E.png",
+    "prompt": "Use case: identity-preserve. One complete opaque16:9 graduation event CG FGNG10E. IMAGE1 is newly adopted EXACT SAME COMPLETE CG EDIT TARGET; IMAGE2 is ONLY the original precise facial acting/tears reference. Change ONLY Nagisa's face to: both amber eyes OPEN and moist with small clear TEARS at lower lids, TINY CLOSED gently smiling mouth and restrained tender relieved expression, no open mouth or fully closed eyes. Preserve IMAGE1 recognizable Nagisa identity and every unchanged element: low viewpoint/Dutch angle and diagonal torso, natural neck-to-shoulder connection and body proportions, same windblown chestnut hair/two ahoge/red double clips, exact clasped hands and finger contacts at chest/five digits each/relaxed wrists, cream sailor uniform/navy inner layer/white wine-red-trimmed collar/cuffs/crest/silver buttons/skirt edge, sleeve folds and all background cherry branches/blossoms/sky/green trees in exact locations. No pose, hand, shoulder, head-size or camera changes; subtle facial acting only, not a pasted replacement head. Preserve refined varied-weight anime contours, coherent hair volumes with selective controlled soft highlights, matte cloth and luminous soft spring daylight upper-left/front coherently on character and background. No metallic parallel hair bands, glossy plastic cloth, extra people/limbs/fingers, diploma/bouquet, text/UI/logo/watermark, borders or collage.",
+    "people": [
+      "古河渚"
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-0070d43d-b0dc-4650-9682-650a9014a20d.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after44/FGNG10A.png",
+        "role": "adopted identical character/room mother EDIT TARGET; preserve unchanged composition and design",
+        "sha256": "9cada07cd50fa283278ea95126c95306ee3c9525b1b787e6d176d615a3893660"
+      },
+      {
+        "path": "reference/original/images/FGNG10E/FGNG10E.png",
+        "role": "original exact expression, curtain or pose reference",
+        "sha256": "65c76143f16b592c0ab7313477931619aefb7ae88d6156f17ac6b4a8f87cdd78"
+      }
+    ],
+    "size": [
+      1671,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1671,
+      941
+    ],
+    "sha256": "dd1e2de37593c811221676fb708b925d7e0da4292627ff619df9d66de8fd3859",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "FGNG11",
+    "kind": "scene",
+    "alpha": false,
+    "output": "assets/art/after44/FGNG11.png",
+    "reference": "reference/original/images/FGNG11/FGNG11.png",
+    "prompt": "Use case: illustration-story. One complete opaque16:9 closing graduation CG FGNG11. IMAGE2 is ORIGINAL exact TWO-PERSON COMPOSITION, acting, clothing and held-hands reference. IMAGE1 is adopted same-scene Nagisa CG used ONLY for her facial/hair/uniform identity, refined drawing and spring palette, NOT its solo pose or camera. Depict exactly TWO young adult characters walking side by side beneath cherry blossoms in the source low, gently tilted close viewpoint. TOMOYA at LEFT foreground: recognizable masculine face, dark NAVY-BLUE side-parted layered hair and long fringe, eyes CLOSED with gentle closed-lip smile, cream school blazer with lapels, white pale-blue pinstriped shirt and wine-red tie, broad natural shoulder/chest/neck junction; keep source profile turned toward Nagisa. NAGISA at RIGHT: chestnut bob/two ahoge/double red hairclips on viewer-left side as original perspective, both eyes CLOSED in warm joyful arcs and small OPEN smiling speech mouth; cream sailor uniform, navy high-neck inner layer, white collar with wine-red double trim, blue-gold crest and silver buttons. Preserve natural relative heights, adult proportions and each person's separate neck/shoulders/arms, no tiny shoulders or oversized heads. Their INNER HANDS gently held together in LOWER-RIGHT FOREGROUND exactly as original, with clear natural thumb/finger overlaps, five fingers per hand and coherent wrist-to-forearm connections; do not fuse wrists, add fingers/arms, exaggerate hand size or turn it into an embrace. Keep original warm shared movement and close framing; widen scene to16:9 without stretching bodies, retain both faces and their joined hands fully readable. Background separately: airy luminous spring cherry trees, pink blossoms above/behind, pale blue sky/green depth and gentle drifting petals, no rear view, graduation crowd, stage, classroom, diploma or bouquet. Refined confident anime contours, expressive distinct male/female faces, coherent layered hair clumps with controlled soft shine and selective fine strands, matte soft clothing with believable folds. Soft luminous spring daylight upper-left/front, coherent skin/hair/cloth/background highlights and shadows, no metallic parallel white hair bands, flat pasted sprites, plastic cloth or heavy bloom. No text/UI/logo/watermark, frame/border, photo-realism or collage.",
+    "people": [
+      "冈崎朋也",
+      "古河渚"
+    ],
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8207e419-a0b5-4e5f-a686-ef11cc5072e4.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after44/FGNG10A.png",
+        "role": "adopted identical character/room mother EDIT TARGET; preserve unchanged composition and design",
+        "sha256": "9cada07cd50fa283278ea95126c95306ee3c9525b1b787e6d176d615a3893660"
+      },
+      {
+        "path": "reference/original/images/FGNG11/FGNG11.png",
+        "role": "original exact expression, curtain or pose reference",
+        "sha256": "d2ba6fa58e8a12e2fa4cc9b788fa0a9fbc71722272aa4616ff5fb6cbd7212246"
+      }
+    ],
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "98bc0c0ca1b17eb1f0aa2c65d7275a8e42a0fbe037d12a118c7fd4f53d47a9f2",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
   }
 ]

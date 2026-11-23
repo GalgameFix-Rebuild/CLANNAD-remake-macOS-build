@@ -591,6 +591,30 @@ window.ART_REVIEW_DATA = {
         {
           "id": "FGSB06",
           "label": "芳野祐介 · 泪水的回忆"
+        },
+        {
+          "id": "FGNG10A",
+          "label": "渚 · 毕业致辞"
+        },
+        {
+          "id": "FGNG10B",
+          "label": "渚 · 毕业致辞"
+        },
+        {
+          "id": "FGNG10C",
+          "label": "渚 · 毕业致辞"
+        },
+        {
+          "id": "FGNG10D",
+          "label": "渚 · 毕业致辞"
+        },
+        {
+          "id": "FGNG10E",
+          "label": "渚 · 毕业致辞"
+        },
+        {
+          "id": "FGNG11",
+          "label": "朋也与渚 · 牵手归途"
         }
       ],
       "versions": [
@@ -2634,6 +2658,90 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "4a1deb3e3780d85779ded399883ccb5e1464fea0767bd57d6697e5f4e4f67610",
               "source": "reference/original/images/FGSB06/FGSB06.png"
+            },
+            "FGNG10A": {
+              "src": "../reference/original/images/FGNG10A/FGNG10A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "a3870d71b04ba6d7f952fabdef7ed96a3ddba01326381887c3d1c6eb9e0dd772",
+              "source": "reference/original/images/FGNG10A/FGNG10A.png",
+              "presentation": "scene"
+            },
+            "FGNG10B": {
+              "src": "../reference/original/images/FGNG10B/FGNG10B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "0c33ab200c5ecf78e5c7c7d79ae10fd9d7b70c1b5da383aeff852312b77f9d38",
+              "source": "reference/original/images/FGNG10B/FGNG10B.png",
+              "presentation": "scene"
+            },
+            "FGNG10C": {
+              "src": "../reference/original/images/FGNG10C/FGNG10C.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "9bc03cd576cbbf3eedc0aa02e7e1836e23162fe4edac86a7a4b6bf4ef815790d",
+              "source": "reference/original/images/FGNG10C/FGNG10C.png",
+              "presentation": "scene"
+            },
+            "FGNG10D": {
+              "src": "../reference/original/images/FGNG10D/FGNG10D.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "53f1ba4f17f72e3c977cd8a4186ad2c160de16c7b5c7ada828e16d10b819bb8e",
+              "source": "reference/original/images/FGNG10D/FGNG10D.png",
+              "presentation": "scene"
+            },
+            "FGNG10E": {
+              "src": "../reference/original/images/FGNG10E/FGNG10E.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "65c76143f16b592c0ab7313477931619aefb7ae88d6156f17ac6b4a8f87cdd78",
+              "source": "reference/original/images/FGNG10E/FGNG10E.png",
+              "presentation": "scene"
+            },
+            "FGNG11": {
+              "src": "../reference/original/images/FGNG11/FGNG11.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "d2ba6fa58e8a12e2fa4cc9b788fa0a9fbc71722272aa4616ff5fb6cbd7212246",
+              "source": "reference/original/images/FGNG11/FGNG11.png",
+              "presentation": "scene"
             }
           }
         },
@@ -5347,6 +5455,90 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "cafa09cd91f98a8de52c65199ef1f231691efd20eca3ca32e4d1c92839cb585f",
               "source": "assets/art/after34/FGSB06.png"
+            },
+            "FGNG10A": {
+              "src": "../assets/art/after44/FGNG10A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "9cada07cd50fa283278ea95126c95306ee3c9525b1b787e6d176d615a3893660",
+              "source": "assets/art/after44/FGNG10A.png",
+              "presentation": "scene"
+            },
+            "FGNG10B": {
+              "src": "../assets/art/after44/FGNG10B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "dc6313a1f4fcdfae0c9fd8a3b9da43fca0610c1ea69f5e296f138bbdf644eeb4",
+              "source": "assets/art/after44/FGNG10B.png",
+              "presentation": "scene"
+            },
+            "FGNG10C": {
+              "src": "../assets/art/after44/FGNG10C.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "e76637100023fc21e48102308eea2c822ff095fae17554e2c7159ea9a7b5dc43",
+              "source": "assets/art/after44/FGNG10C.png",
+              "presentation": "scene"
+            },
+            "FGNG10D": {
+              "src": "../assets/art/after44/FGNG10D.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "502461ec53e172db5681ef1742e6d120dd6b935e794187b428885ddb40f4d825",
+              "source": "assets/art/after44/FGNG10D.png",
+              "presentation": "scene"
+            },
+            "FGNG10E": {
+              "src": "../assets/art/after44/FGNG10E.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "dd1e2de37593c811221676fb708b925d7e0da4292627ff619df9d66de8fd3859",
+              "source": "assets/art/after44/FGNG10E.png",
+              "presentation": "scene"
+            },
+            "FGNG11": {
+              "src": "../assets/art/after44/FGNG11.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "98bc0c0ca1b17eb1f0aa2c65d7275a8e42a0fbe037d12a118c7fd4f53d47a9f2",
+              "source": "assets/art/after44/FGNG11.png",
+              "presentation": "scene"
             }
           }
         },
@@ -8867,6 +9059,10 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGNG26D",
           "label": ""
+        },
+        {
+          "id": "CGNG12E",
+          "label": "渚 · 居家服担忧"
         }
       ],
       "versions": [
@@ -10746,6 +10942,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "af9108c0617597501d0455981d4cb1f9aa7ffa7af887c4544c66c3cc183f692e",
               "source": "reference/original/images/cgng26d/cgng26d.png"
+            },
+            "CGNG12E": {
+              "src": "../reference/original/images/cgng12e/cgng12e.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                928,
+                960
+              ],
+              "sha256": "8e336e7d4f7ab72289aa392cb280a243dae01700e177cb409f6efa0a6c7b58d3",
+              "source": "reference/original/images/cgng12e/cgng12e.png"
             }
           }
         },
@@ -12625,6 +12834,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "f69928e8310e1069183f36b30df7cd4006e655045da93afb9135f15da2aeb6a2",
               "source": "assets/art/after37/CGNG26D.png"
+            },
+            "CGNG12E": {
+              "src": "../assets/art/after44/CGNG12E.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                25,
+                12,
+                1307,
+                1086
+              ],
+              "sha256": "ec38cfd02f1b237653578f04bbe69efcb0949436c95acdc9ffbe42cc3f1a8a0b",
+              "source": "assets/art/after44/CGNG12E.png"
             }
           }
         }
@@ -22300,6 +22522,18 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGSH23D",
           "label": ""
+        },
+        {
+          "id": "CGSH10E",
+          "label": "春原 · 毕业黑发"
+        },
+        {
+          "id": "CGSH16E",
+          "label": "春原 · 毕业黑发"
+        },
+        {
+          "id": "CGSH23E",
+          "label": "春原 · 毕业黑发"
         }
       ],
       "versions": [
@@ -22905,6 +23139,45 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "13b4d1dd679fdd33fe8a2b1a830d107be906f5e48dad16b16c0254a63bbb2a78",
               "source": "reference/original/images/cgsh15d/cgsh15d.png"
+            },
+            "CGSH10E": {
+              "src": "../reference/original/images/cgsh10e/cgsh10e.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                110,
+                43,
+                1019,
+                960
+              ],
+              "sha256": "ea97523b2f99b702939d15f5e3d76b7d2f05d444619b9ce7880d1de6862af893",
+              "source": "reference/original/images/cgsh10e/cgsh10e.png"
+            },
+            "CGSH16E": {
+              "src": "../reference/original/images/cgsh16e/cgsh16e.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                110,
+                43,
+                1019,
+                960
+              ],
+              "sha256": "8d9edf79760815ac4c5b739a05a2fda5afe1021bf07ff6e6d9ded3176733c4d8",
+              "source": "reference/original/images/cgsh16e/cgsh16e.png"
+            },
+            "CGSH23E": {
+              "src": "../reference/original/images/cgsh23e/cgsh23e.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                110,
+                43,
+                1019,
+                960
+              ],
+              "sha256": "a9aad3a5f5c9221b34aec88807d312e4ac65e7f95ebf8b0b8de9e085bc22e5ef",
+              "source": "reference/original/images/cgsh23e/cgsh23e.png"
             }
           }
         },
@@ -23510,6 +23783,45 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "dbb46749768d9203c4fd60cd16227469843af75ef2ffa5a45572001119898801",
               "source": "assets/art/may14/CGSH15D.png"
+            },
+            "CGSH10E": {
+              "src": "../assets/art/after44/CGSH10E.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                18,
+                1434,
+                1086
+              ],
+              "sha256": "a9eed45fa72a0163a22d99a214ba1094ec36a338129a588e44a285adc7bcbf5f",
+              "source": "assets/art/after44/CGSH10E.png"
+            },
+            "CGSH16E": {
+              "src": "../assets/art/after44/CGSH16E.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                14,
+                1428,
+                1086
+              ],
+              "sha256": "5f97b56e7b77a384b5fcaecf7c28ba29cf0fdbdfd97d3a50d6bea83764c7b401",
+              "source": "assets/art/after44/CGSH16E.png"
+            },
+            "CGSH23E": {
+              "src": "../assets/art/after44/CGSH23E.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                55,
+                16,
+                1388,
+                1086
+              ],
+              "sha256": "7bee429137f9cb3e46a4a157a6c270a025f8ac1a3f2aa4ff3f84ed962ed6833f",
+              "source": "assets/art/after44/CGSH23E.png"
             }
           }
         }
@@ -42684,6 +42996,59 @@ window.ART_REVIEW_DATA = {
         "CGSN11BH",
         "CGSN12B",
         "CGSN12BH"
+      ]
+    },
+    {
+      "id": "chapter-after-44",
+      "date": "after-44",
+      "name": "After Story · 迟来的毕业典礼",
+      "resources": [
+        "BG011",
+        "BG014",
+        "BG033",
+        "BG041",
+        "BG044A",
+        "BG044AH",
+        "BG044AN1",
+        "BG046",
+        "BG080",
+        "BG090",
+        "CGAK23",
+        "CGKO12",
+        "CGKY11",
+        "CGME12",
+        "CGMS12",
+        "CGNG10",
+        "CGNG10A",
+        "CGNG10E",
+        "CGNG10EZ",
+        "CGNG12E",
+        "CGNG13",
+        "CGNG13A",
+        "CGNG13Z",
+        "CGNG16E",
+        "CGNG23",
+        "CGNG23A",
+        "CGNG25",
+        "CGNG25Z",
+        "CGNG30",
+        "CGNG31E",
+        "CGNG32",
+        "CGNG32E",
+        "CGNG33E",
+        "CGRY11",
+        "CGSH10E",
+        "CGSH16E",
+        "CGSH23E",
+        "CGSN11H",
+        "CGTM22",
+        "CGTS10",
+        "FGNG10A",
+        "FGNG10B",
+        "FGNG10C",
+        "FGNG10D",
+        "FGNG10E",
+        "FGNG11"
       ]
     }
   ],
@@ -110115,7 +110480,643 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG044A": {
+      "id": "BG044A",
+      "resource": "BG044A",
+      "label": "春季房间 · 双团子",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG044A": {
+              "src": "../reference/original/images/BG044A/BG044A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "d26d26bb1c11e602f0bc94168102e017ca0661621ca486e4881eba26e5000fe6",
+              "source": "reference/original/images/BG044A/BG044A.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG044A": {
+              "src": "../assets/art/after44/BG044A.png",
+              "width": 1670,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1670,
+                941
+              ],
+              "sha256": "aad8132c5eed3f1b0a380604425dfba8ff2536f9a051aa0eb53bd001085c6480",
+              "source": "assets/art/after44/BG044A.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG044AH": {
+      "id": "BG044AH",
+      "resource": "BG044AH",
+      "label": "春季房间 · 收起低桌",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG044AH": {
+              "src": "../reference/original/images/BG044AH/BG044AH.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "cea1c7b08ee16b8f0ae6476e1c4baa8da0336ae65b7e456cc31487b1a9fd56f1",
+              "source": "reference/original/images/BG044AH/BG044AH.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG044AH": {
+              "src": "../assets/art/after44/BG044AH.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "d2c35ac54d6f7cab2a1641a36da5b4531c24a76c517aaf51dab1c6812a73a2fa",
+              "source": "assets/art/after44/BG044AH.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG044AN1": {
+      "id": "BG044AN1",
+      "resource": "BG044AN1",
+      "label": "春季房间 · 闭帘夜间开灯",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG044AN1": {
+              "src": "../reference/original/images/BG044AN1/BG044AN1.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "48d254b6d0d50d14caa2c16d48f2154c4dc422e7dfcd0c17d98eeef48f7fe320",
+              "source": "reference/original/images/BG044AN1/BG044AN1.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG044AN1": {
+              "src": "../assets/art/after44/BG044AN1.png",
+              "width": 1670,
+              "height": 942,
+              "bounds": [
+                0,
+                0,
+                1670,
+                942
+              ],
+              "sha256": "5a3041c316dc075e79508495be90ff2ea0468d2ee8e7c51d343370678fccdc93",
+              "source": "assets/art/after44/BG044AN1.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG12E": {
+      "id": "CGNG12E",
+      "resource": "CGNG12E",
+      "label": "渚 · 居家服担忧",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG12E": {
+              "src": "../reference/original/images/cgng12e/cgng12e.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                928,
+                960
+              ],
+              "sha256": "8e336e7d4f7ab72289aa392cb280a243dae01700e177cb409f6efa0a6c7b58d3",
+              "source": "reference/original/images/cgng12e/cgng12e.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG12E": {
+              "src": "../assets/art/after44/CGNG12E.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                25,
+                12,
+                1307,
+                1086
+              ],
+              "sha256": "ec38cfd02f1b237653578f04bbe69efcb0949436c95acdc9ffbe42cc3f1a8a0b",
+              "source": "assets/art/after44/CGNG12E.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSH10E": {
+      "id": "CGSH10E",
+      "resource": "CGSH10E",
+      "label": "春原 · 毕业黑发",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSH10E": {
+              "src": "../reference/original/images/cgsh10e/cgsh10e.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                110,
+                43,
+                1019,
+                960
+              ],
+              "sha256": "ea97523b2f99b702939d15f5e3d76b7d2f05d444619b9ce7880d1de6862af893",
+              "source": "reference/original/images/cgsh10e/cgsh10e.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSH10E": {
+              "src": "../assets/art/after44/CGSH10E.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                18,
+                1434,
+                1086
+              ],
+              "sha256": "a9eed45fa72a0163a22d99a214ba1094ec36a338129a588e44a285adc7bcbf5f",
+              "source": "assets/art/after44/CGSH10E.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSH16E": {
+      "id": "CGSH16E",
+      "resource": "CGSH16E",
+      "label": "春原 · 毕业黑发",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSH16E": {
+              "src": "../reference/original/images/cgsh16e/cgsh16e.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                110,
+                43,
+                1019,
+                960
+              ],
+              "sha256": "8d9edf79760815ac4c5b739a05a2fda5afe1021bf07ff6e6d9ded3176733c4d8",
+              "source": "reference/original/images/cgsh16e/cgsh16e.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSH16E": {
+              "src": "../assets/art/after44/CGSH16E.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                0,
+                14,
+                1428,
+                1086
+              ],
+              "sha256": "5f97b56e7b77a384b5fcaecf7c28ba29cf0fdbdfd97d3a50d6bea83764c7b401",
+              "source": "assets/art/after44/CGSH16E.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSH23E": {
+      "id": "CGSH23E",
+      "resource": "CGSH23E",
+      "label": "春原 · 毕业黑发",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSH23E": {
+              "src": "../reference/original/images/cgsh23e/cgsh23e.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                110,
+                43,
+                1019,
+                960
+              ],
+              "sha256": "a9aad3a5f5c9221b34aec88807d312e4ac65e7f95ebf8b0b8de9e085bc22e5ef",
+              "source": "reference/original/images/cgsh23e/cgsh23e.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSH23E": {
+              "src": "../assets/art/after44/CGSH23E.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                55,
+                16,
+                1388,
+                1086
+              ],
+              "sha256": "7bee429137f9cb3e46a4a157a6c270a025f8ac1a3f2aa4ff3f84ed962ed6833f",
+              "source": "assets/art/after44/CGSH23E.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGNG10A": {
+      "id": "FGNG10A",
+      "resource": "FGNG10A",
+      "label": "渚 · 毕业致辞",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGNG10A": {
+              "src": "../reference/original/images/FGNG10A/FGNG10A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "a3870d71b04ba6d7f952fabdef7ed96a3ddba01326381887c3d1c6eb9e0dd772",
+              "source": "reference/original/images/FGNG10A/FGNG10A.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGNG10A": {
+              "src": "../assets/art/after44/FGNG10A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "9cada07cd50fa283278ea95126c95306ee3c9525b1b787e6d176d615a3893660",
+              "source": "assets/art/after44/FGNG10A.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "FGNG10B": {
+      "id": "FGNG10B",
+      "resource": "FGNG10B",
+      "label": "渚 · 毕业致辞",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGNG10B": {
+              "src": "../reference/original/images/FGNG10B/FGNG10B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "0c33ab200c5ecf78e5c7c7d79ae10fd9d7b70c1b5da383aeff852312b77f9d38",
+              "source": "reference/original/images/FGNG10B/FGNG10B.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGNG10B": {
+              "src": "../assets/art/after44/FGNG10B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "dc6313a1f4fcdfae0c9fd8a3b9da43fca0610c1ea69f5e296f138bbdf644eeb4",
+              "source": "assets/art/after44/FGNG10B.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "FGNG10C": {
+      "id": "FGNG10C",
+      "resource": "FGNG10C",
+      "label": "渚 · 毕业致辞",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGNG10C": {
+              "src": "../reference/original/images/FGNG10C/FGNG10C.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "9bc03cd576cbbf3eedc0aa02e7e1836e23162fe4edac86a7a4b6bf4ef815790d",
+              "source": "reference/original/images/FGNG10C/FGNG10C.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGNG10C": {
+              "src": "../assets/art/after44/FGNG10C.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "e76637100023fc21e48102308eea2c822ff095fae17554e2c7159ea9a7b5dc43",
+              "source": "assets/art/after44/FGNG10C.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "FGNG10D": {
+      "id": "FGNG10D",
+      "resource": "FGNG10D",
+      "label": "渚 · 毕业致辞",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGNG10D": {
+              "src": "../reference/original/images/FGNG10D/FGNG10D.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "53f1ba4f17f72e3c977cd8a4186ad2c160de16c7b5c7ada828e16d10b819bb8e",
+              "source": "reference/original/images/FGNG10D/FGNG10D.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGNG10D": {
+              "src": "../assets/art/after44/FGNG10D.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "502461ec53e172db5681ef1742e6d120dd6b935e794187b428885ddb40f4d825",
+              "source": "assets/art/after44/FGNG10D.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "FGNG10E": {
+      "id": "FGNG10E",
+      "resource": "FGNG10E",
+      "label": "渚 · 毕业致辞",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGNG10E": {
+              "src": "../reference/original/images/FGNG10E/FGNG10E.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "65c76143f16b592c0ab7313477931619aefb7ae88d6156f17ac6b4a8f87cdd78",
+              "source": "reference/original/images/FGNG10E/FGNG10E.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGNG10E": {
+              "src": "../assets/art/after44/FGNG10E.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "dd1e2de37593c811221676fb708b925d7e0da4292627ff619df9d66de8fd3859",
+              "source": "assets/art/after44/FGNG10E.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "FGNG11": {
+      "id": "FGNG11",
+      "resource": "FGNG11",
+      "label": "朋也与渚 · 牵手归途",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGNG11": {
+              "src": "../reference/original/images/FGNG11/FGNG11.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "d2ba6fa58e8a12e2fa4cc9b788fa0a9fbc71722272aa4616ff5fb6cbd7212246",
+              "source": "reference/original/images/FGNG11/FGNG11.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGNG11": {
+              "src": "../assets/art/after44/FGNG11.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "98bc0c0ca1b17eb1f0aa2c65d7275a8e42a0fbe037d12a118c7fd4f53d47a9f2",
+              "source": "assets/art/after44/FGNG11.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-43"
+  "defaultChapter": "chapter-after-44"
 };

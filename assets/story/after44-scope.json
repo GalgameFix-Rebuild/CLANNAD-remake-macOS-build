@@ -1,0 +1,29 @@
+{
+  "previous_git_commit": "37f75a0cf67e5ffbea215bc70e37c6064275fe2b",
+  "previous_fingerprint": "aadaeadcb00aeb90",
+  "previous_events": 183846,
+  "previous_messages": 92468,
+  "previous_score": "assets/direction/opening-after43-complete-v5.json",
+  "previous_story": "assets/story/opening-after43-complete-v5.json",
+  "chapter_key": "after-44",
+  "title": "After Story · 迟来的毕业典礼",
+  "source_ranges": {
+    "seen6800.ss": [
+      17462,
+      18431
+    ]
+  },
+  "previous_art_count": 1372,
+  "previous_art_canonical_sha256": "c5fbc41580f505bf59bf0b6caa780797af06f277753bf7055ae2924cd96c8117",
+  "previous_scene_anchors": 3149,
+  "previous_scene_anchors_canonical_sha256": "6161b38e7ce439e7e871ab982cdcacb5b2260715aff511afb28d52267ec8c605",
+  "scope_notes": [
+    "Complete graduation reflection, spring recovery/preparation, preceding night, private ceremony and hand-holding CG tail; stop before prison meeting19070000.",
+    "Preserve the four Misae/Kouko attendance combinations, original Tomoyo/friend conditions and original191 voice clips.",
+    "Nine actual profiles reused and two additional profiles recovered by replaying original school menu choices to Nagisa good ending; no inherited route flags manually set.",
+    "Thirty-four authored After Story prefixes, including all three New Year menu paths and one additional original path, cover all402 new messages.",
+    "FGNG11 is displayed after the final message and has no new dialogue node; retain source8000ms hold,7000ms music fade and3000ms following wait, verify a genuine mid-tail save and rollback.",
+    "Thirteen raw PNGs, thirty-three existing resources reused directly, including BG011 from its existing explicit opening renderer binding; no PNG copies.",
+    "Incremental new content/media and affected save/history/navigation interfaces only; historical media evidence reused."
+  ]
+}
