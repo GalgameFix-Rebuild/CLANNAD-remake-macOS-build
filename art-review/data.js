@@ -43106,6 +43106,32 @@ window.ART_REVIEW_DATA = {
         "CGSN12E",
         "CGSN12H"
       ]
+    },
+    {
+      "id": "chapter-after-47",
+      "date": "after-47",
+      "name": "After Story · 新的工作",
+      "resources": [
+        "BG041",
+        "BG044A",
+        "BG044AN1",
+        "BG044AN1H",
+        "BG044AN2",
+        "BG044AY",
+        "BG090",
+        "CGNG10A",
+        "CGNG10AZ",
+        "CGNG10E",
+        "CGNG12A",
+        "CGNG13A",
+        "CGNG14A",
+        "CGNG17A",
+        "CGNG18A",
+        "CGNG23A",
+        "CGNG25A",
+        "CGNG31A",
+        "CGNG32A"
+      ]
     }
   ],
   "chapterAssets": {
@@ -111268,7 +111294,103 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG044AN2": {
+      "id": "BG044AN2",
+      "resource": "BG044AN2",
+      "label": "公寓卧室 · 熄灯",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG044AN2": {
+              "src": "../reference/original/images/BG044AN2/BG044AN2.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "2dc61699f29ad945af6f48e3b4d25d5bf1005ccdd16ae5197653f6a4bfd4379a",
+              "source": "reference/original/images/BG044AN2/BG044AN2.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG044AN2": {
+              "src": "../assets/art/after47/BG044AN2.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "26f47847243f283eee38d4c348de590c2a7c9091bddb691009b2e2e1127a3bae",
+              "source": "assets/art/after47/BG044AN2.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG044AY": {
+      "id": "BG044AY",
+      "resource": "BG044AY",
+      "label": "公寓卧室 · 夕阳",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG044AY": {
+              "src": "../reference/original/images/BG044AY/BG044AY.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "1c36bd36f72e133958e15ae11f4bd852ffcd4c903164eed94a2bcf73057f5692",
+              "source": "reference/original/images/BG044AY/BG044AY.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG044AY": {
+              "src": "../assets/art/after47/BG044AY.png",
+              "width": 1670,
+              "height": 942,
+              "bounds": [
+                0,
+                0,
+                1670,
+                942
+              ],
+              "sha256": "31f54160562a9c459af225d70efdbb036a82029700fa8d6c7e71e25c9375bcb4",
+              "source": "assets/art/after47/BG044AY.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-46"
+  "defaultChapter": "chapter-after-47"
 };

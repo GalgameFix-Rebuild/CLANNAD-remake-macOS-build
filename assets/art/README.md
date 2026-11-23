@@ -227,3 +227,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 成为家人：新增春季拘置所外景 `BG055` 一张原始PNG，保持同地点建筑、道路与树木布局，按原图保留春季绿叶与柔和日照；面会隔板与两张渚立绘共三项直接复用，隔板不添加父亲立绘。游戏和审阅页直接引用正式源文件，生成位置为符号链接。见 [provenance.json](after45/provenance.json)、[after45-reuse.json](after45-reuse.json) 与 [after45-verification.json](after45-verification.json)。
 
 - After Story 新婚的一天：新增夜间开灯、移开低桌的公寓房间 `BG044AN1H` 一张原始PNG，沿用同房间母图、全闭窗帘、叠放双团子和下沿桃色几何纹被边；其余37项背景／人物立绘直接复用，夕阳人物按原色调显示。游戏和审阅页直接读取正式源文件，生成位置为符号链接。见 [provenance.json](after46/provenance.json)、[after46-reuse.json](after46-reuse.json) 与 [after46-verification.json](after46-verification.json)。
+
+- After Story 新的工作：新增熄灯公寓卧室 `BG044AN2` 与夕阳房间 `BG044AY` 两张原始PNG，保持同地点布局和双团子，分别保留全闭窗帘／清空地面、右侧束起窗帘／低桌和暖色日照；其余17项直接复用，夕阳人物按原色调显示。游戏和审阅页直接读取正式源文件，生成位置为符号链接。见 [provenance.json](after47/provenance.json)、[after47-reuse.json](after47-reuse.json) 与 [after47-verification.json](after47-verification.json)。

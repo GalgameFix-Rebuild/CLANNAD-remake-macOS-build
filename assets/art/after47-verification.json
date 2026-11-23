@@ -1,0 +1,201 @@
+{
+  "status": "completed",
+  "chapter_key": "after-47",
+  "title": "After Story · 新的工作",
+  "score_fingerprint": "a509a414243db2f0",
+  "user_art_acceptance": "pending",
+  "review_scope": "New job discussion, full family phone calls, interview and first workday including simultaneous dialogue, plus directly affected newlywed saves, history and navigation. Prior media evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "8854b5ee91da3a65a5ae67f66a0458109746dbd8",
+    "previous_fingerprint": "a29cc6ae66e511bf",
+    "previous_events": 185150,
+    "previous_messages": 93154,
+    "previous_score": "assets/direction/opening-after46-complete-v5.json",
+    "previous_story": "assets/story/opening-after46-complete-v5.json",
+    "chapter_key": "after-47",
+    "title": "After Story · 新的工作",
+    "source_ranges": {
+      "seen6800.ss": [
+        19158,
+        19950
+      ]
+    },
+    "previous_art_count": 1387,
+    "previous_art_canonical_sha256": "41e98933475946e0331fb56978576ee2ccf67190379365495b576fd393d46648",
+    "previous_scene_anchors": 3261,
+    "previous_scene_anchors_canonical_sha256": "d663b24a5f3e45dcb9e0f1ea7ec4ef7ff06de378e89e7070068ea759b1c75311",
+    "scope_notes": [
+      "Original job discussion and complete family phone calls, interview arrangements, first workday and evening; stop before later afternoon19076300.",
+      "346 source clauses form345 message nodes, preserving simultaneous Tomoya/Akio dialogue in one node with both original clauses.",
+      "Reuse eleven genuine profiles and all34 actual after44 prefix sequences with no new menus, synthetic flags or duplicate witness file.",
+      "Previous newlywed live and finished saves continue into new job dialogue; prior father bad ending remains closed.",
+      "Two raw lights-off and sunset spring rooms,17 resources reused directly and no new character portraits.",
+      "Original136 voices inspected; original apartment sunset tone7 then reset0 and final black fade retained. Incremental new content/media and affected save/history/navigation only."
+    ]
+  },
+  "totals": {
+    "messages": 93499,
+    "events": 185742,
+    "original_voices": 39986,
+    "logical_art_resources": 1389,
+    "canonical_art_pngs": 1383,
+    "checkpoints": 5321,
+    "timeline_anchors": 3303,
+    "timeline_kinds": {
+      "scene": 4553,
+      "choice": 305
+    },
+    "timeline_links": 5815
+  },
+  "incremental": {
+    "messages": 345,
+    "original_dialogue_clauses": 346,
+    "simultaneous_dialogue_groups": 1,
+    "events": 592,
+    "original_voices_used": 136,
+    "new_voice_files": 136,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 2,
+    "new_portraits": 0,
+    "new_backgrounds": 2,
+    "new_logical_resources": 2,
+    "reused_art": 17,
+    "new_timeline_anchors": 42,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after47/python-tests.log",
+      "artifacts/after47/rust-tests.log",
+      "artifacts/after47/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after47/new-audio-verification.json",
+    "comparison": "artifacts/after47/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 44,
+      "record": "artifacts/after47/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 7,
+      "record": "artifacts/after47/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 51,
+  "native_temporary_storage": "Native runtime and Chrome files use chapter workspace. Each Xvfb uses an unprivileged user/mount namespace and local /tmp to avoid system /tmp user quota, with only the X11 socket directory bound for the verifier. No host mount changed or unrelated files removed.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "New job discussion, full phone calls and first working day plus directly affected newlywed saves, history and navigation.",
+    "raw_resources": [
+      "BG044AN2",
+      "BG044AY"
+    ],
+    "contact_sheets": [
+      "artifacts/after47/native-review/native-navigation-0.jpg",
+      "artifacts/after47/native-review/native-navigation-1.jpg",
+      "artifacts/after47/native-review/native-navigation-2.jpg",
+      "artifacts/after47/native-review/native-saves-0.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after47/native-saves/saved-scenes/after47-art-BG044AN2-art.png",
+      "artifacts/after47/native-navigation/group-37/after-story.19075280.png",
+      "artifacts/after47/native-navigation/group-37/after-story.19073540.png"
+    ],
+    "checks": [
+      "All44 navigation and7 save/resumption scenes viewed through four contact sheets; both room lighting variants and simultaneous phone dialogue inspected at full native size.",
+      "Lights-off room retains fully closed curtains, no table and dark cool-blue light with all props readable; lamp and CRT stay off.",
+      "Sunset room preserves low table, floor cushion and right-tied curtain; original character tone7 fits reused Nagisa portraits and resets0 before night.",
+      "Both Tomoya/Akio original simultaneous clauses and combined speaker are readable with original voice680056440; snapshot, save/load and rollback retain the whole line.",
+      "Previous newlywed live/finished saves continue into job dialogue; old father bad ending remains closed. New completion, undated history and inspection progress isolation checked.",
+      "Private Xvfb user/mount namespace keeps temporary writes under chapter workspace; no host mounts changed or unrelated cleanup.",
+      "No previous media or complete school suite rerun."
+    ],
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19072830"
+    ],
+    "first_message": "after-story.19072840",
+    "terminal_messages": [
+      "after-story.19076290"
+    ],
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19076300",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "predicate_only_fixtures": 0,
+    "new_choice_paths": 34,
+    "branch_message_counts": [
+      345
+    ],
+    "all_new_node_snapshots_restored": 345,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [
+      7,
+      0
+    ],
+    "prior_routes_and_menus_unchanged": true,
+    "simultaneous_phone": {
+      "node": "after-story.19073540",
+      "original_clauses": [
+        "19073540",
+        "19073550"
+      ],
+      "original_voice": "680056440",
+      "saved_and_restored": true
+    },
+    "original_visual_props": [
+      "fully closed curtains and lights-off cool blue room with cleared floor",
+      "two stacked dango and peach geometric quilt edge",
+      "original warm sunset apartment with low table"
+    ]
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after47/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "854fb0f1b6c0cd71f77386ecd68c704fdf5b844b0e882c53680532822c427a22",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "8854b5ee91da3a65a5ae67f66a0458109746dbd8",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after47/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after47.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after47-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 2,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

@@ -1990259,11 +1990259,7287 @@
       "background": "BG090",
       "portraits": [],
       "music_resource": "BGM08D",
+      "alternatives": [
+        "after-story.19072840"
+      ],
+      "next": "after-story.19072840"
+    },
+    {
+      "id": "after-story.19072840",
+      "text": "「我有事想商量。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680055800",
+      "source": {
+        "scene": "seen6800",
+        "line": 19172,
+        "text_id": 19072840
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG17A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19072850"
+      ],
+      "next": "after-story.19072850"
+    },
+    {
+      "id": "after-story.19072850",
+      "text": "翌日晚饭的饭桌上，渚先打开了话匣子。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19173,
+        "text_id": 19072850
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG17A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19072860"
+      ],
+      "next": "after-story.19072860"
+    },
+    {
+      "id": "after-story.19072860",
+      "text": "「哦。什么事，说来听听。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19174,
+        "text_id": 19072860
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG17A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19072870"
+      ],
+      "next": "after-story.19072870"
+    },
+    {
+      "id": "after-story.19072870",
+      "text": "「今天白天我给仁科同学打了个电话。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680055820",
+      "source": {
+        "scene": "seen6800",
+        "line": 19179,
+        "text_id": 19072870
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19072880"
+      ],
+      "next": "after-story.19072880"
+    },
+    {
+      "id": "after-story.19072880",
+      "text": "「给仁科？怎么啦。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19180,
+        "text_id": 19072880
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19072890"
+      ],
+      "next": "after-story.19072890"
+    },
+    {
+      "id": "after-story.19072890",
+      "text": "「之前那天毕业典礼的时候，她把电话号码告诉了我。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680055840",
+      "source": {
+        "scene": "seen6800",
+        "line": 19182,
+        "text_id": 19072890
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19072900"
+      ],
+      "next": "after-story.19072900"
+    },
+    {
+      "id": "after-story.19072900",
+      "text": "「朋也君也在旁边。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680055860",
+      "source": {
+        "scene": "seen6800",
+        "line": 19184,
+        "text_id": 19072900
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19072910"
+      ],
+      "next": "after-story.19072910"
+    },
+    {
+      "id": "after-story.19072910",
+      "text": "「是吗。我倒记不太清了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19185,
+        "text_id": 19072910
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19072920"
+      ],
+      "next": "after-story.19072920"
+    },
+    {
+      "id": "after-story.19072920",
+      "text": "「她说哪怕没事也没关系，就希望多多电话联系。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680055880",
+      "source": {
+        "scene": "seen6800",
+        "line": 19187,
+        "text_id": 19072920
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19072930"
+      ],
+      "next": "after-story.19072930"
+    },
+    {
+      "id": "after-story.19072930",
+      "text": "「所以我就给她打了个电话。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680055900",
+      "source": {
+        "scene": "seen6800",
+        "line": 19189,
+        "text_id": 19072930
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19072940"
+      ],
+      "next": "after-story.19072940"
+    },
+    {
+      "id": "after-story.19072940",
+      "text": "「嗯。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19190,
+        "text_id": 19072940
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19072950"
+      ],
+      "next": "after-story.19072950"
+    },
+    {
+      "id": "after-story.19072950",
+      "text": "「说着说着就说得太长了，对不起。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680055920",
+      "source": {
+        "scene": "seen6800",
+        "line": 19195,
+        "text_id": 19072950
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG17A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19072960"
+      ],
+      "next": "after-story.19072960"
+    },
+    {
+      "id": "after-story.19072960",
+      "text": "「没事，接着说吧。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19196,
+        "text_id": 19072960
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG17A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19072970"
+      ],
+      "next": "after-story.19072970"
+    },
+    {
+      "id": "after-story.19072970",
+      "text": "「仁科同学为了上音乐学校，现在正在补习。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680055940",
+      "source": {
+        "scene": "seen6800",
+        "line": 19201,
+        "text_id": 19072970
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19072980"
+      ],
+      "next": "after-story.19072980"
+    },
+    {
+      "id": "after-story.19072980",
+      "text": "「哦，原来她打算重考吗…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19202,
+        "text_id": 19072980
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19072990"
+      ],
+      "next": "after-story.19072990"
+    },
+    {
+      "id": "after-story.19072990",
+      "text": "「然后还得存一笔钱，所以就准备要打工了。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680055960",
+      "source": {
+        "scene": "seen6800",
+        "line": 19204,
+        "text_id": 19072990
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073000"
+      ],
+      "next": "after-story.19073000"
+    },
+    {
+      "id": "after-story.19073000",
+      "text": "「在一家下个月新开张的家庭餐厅。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680055980",
+      "source": {
+        "scene": "seen6800",
+        "line": 19209,
+        "text_id": 19073000
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10AZ"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073010"
+      ],
+      "next": "after-story.19073010"
+    },
+    {
+      "id": "after-story.19073010",
+      "text": "「哦。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19210,
+        "text_id": 19073010
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10AZ"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073020"
+      ],
+      "next": "after-story.19073020"
+    },
+    {
+      "id": "after-story.19073020",
+      "text": "「然后她问我要不要一起。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056000",
+      "source": {
+        "scene": "seen6800",
+        "line": 19212,
+        "text_id": 19073020
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10AZ"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073030"
+      ],
+      "next": "after-story.19073030"
+    },
+    {
+      "id": "after-story.19073030",
+      "text": "「因为我也正在找工作，所以觉得这个机会也挺好的。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056020",
+      "source": {
+        "scene": "seen6800",
+        "line": 19214,
+        "text_id": 19073030
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10AZ"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073040"
+      ],
+      "next": "after-story.19073040"
+    },
+    {
+      "id": "after-story.19073040",
+      "text": "「我想去试试看。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056040",
+      "source": {
+        "scene": "seen6800",
+        "line": 19219,
+        "text_id": 19073040
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG17A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073050"
+      ],
+      "next": "after-story.19073050"
+    },
+    {
+      "id": "after-story.19073050",
+      "text": "「慢着，先冷静一下。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19220,
+        "text_id": 19073050
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG17A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073060"
+      ],
+      "next": "after-story.19073060"
+    },
+    {
+      "id": "after-story.19073060",
+      "text": "「好的。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056060",
+      "source": {
+        "scene": "seen6800",
+        "line": 19225,
+        "text_id": 19073060
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073070"
+      ],
+      "next": "after-story.19073070"
+    },
+    {
+      "id": "after-story.19073070",
+      "text": "「也就是去做女服务生吧。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19226,
+        "text_id": 19073070
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073080"
+      ],
+      "next": "after-story.19073080"
+    },
+    {
+      "id": "after-story.19073080",
+      "text": "「嗯，是的。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056080",
+      "source": {
+        "scene": "seen6800",
+        "line": 19228,
+        "text_id": 19073080
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073090"
+      ],
+      "next": "after-story.19073090"
+    },
+    {
+      "id": "after-story.19073090",
+      "text": "（服务生，那是要站一整天的工作啊…）",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19229,
+        "text_id": 19073090
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073100"
+      ],
+      "next": "after-story.19073100"
+    },
+    {
+      "id": "after-story.19073100",
+      "text": "（感觉挺够呛啊…）",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19230,
+        "text_id": 19073100
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073110"
+      ],
+      "next": "after-story.19073110"
+    },
+    {
+      "id": "after-story.19073110",
+      "text": "「你是第一次打工吧。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19231,
+        "text_id": 19073110
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073120"
+      ],
+      "next": "after-story.19073120"
+    },
+    {
+      "id": "after-story.19073120",
+      "text": "「是的。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056100",
+      "source": {
+        "scene": "seen6800",
+        "line": 19233,
+        "text_id": 19073120
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073130"
+      ],
+      "next": "after-story.19073130"
+    },
+    {
+      "id": "after-story.19073130",
+      "text": "「我先说在前头，比你想的要辛苦。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19234,
+        "text_id": 19073130
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073140"
+      ],
+      "next": "after-story.19073140"
+    },
+    {
+      "id": "after-story.19073140",
+      "text": "「嗯，我做好心理准备了。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056120",
+      "source": {
+        "scene": "seen6800",
+        "line": 19239,
+        "text_id": 19073140
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG17A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073150"
+      ],
+      "next": "after-story.19073150"
+    },
+    {
+      "id": "after-story.19073150",
+      "text": "「说不定还会被前辈欺负。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19240,
+        "text_id": 19073150
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG17A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073160"
+      ],
+      "next": "after-story.19073160"
+    },
+    {
+      "id": "after-story.19073160",
+      "text": "「打工员工都是新招的，所以也没有前辈。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056140",
+      "source": {
+        "scene": "seen6800",
+        "line": 19245,
+        "text_id": 19073160
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073170"
+      ],
+      "next": "after-story.19073170"
+    },
+    {
+      "id": "after-story.19073170",
+      "text": "「那就得注意上司。说不定会被上司性骚扰哦。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19246,
+        "text_id": 19073170
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073180"
+      ],
+      "next": "after-story.19073180"
+    },
+    {
+      "id": "after-story.19073180",
+      "text": "「不会的，在有那么多客人的地方，不会做这种事的。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056160",
+      "source": {
+        "scene": "seen6800",
+        "line": 19248,
+        "text_id": 19073180
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073190"
+      ],
+      "next": "after-story.19073190"
+    },
+    {
+      "id": "after-story.19073190",
+      "text": "「再说仁科同学也在。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056180",
+      "source": {
+        "scene": "seen6800",
+        "line": 19250,
+        "text_id": 19073190
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073200"
+      ],
+      "next": "after-story.19073200"
+    },
+    {
+      "id": "after-story.19073200",
+      "text": "「当然我不会全依赖她，但在关键时刻，我们会互相协助。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056200",
+      "source": {
+        "scene": "seen6800",
+        "line": 19252,
+        "text_id": 19073200
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073210"
+      ],
+      "next": "after-story.19073210"
+    },
+    {
+      "id": "after-story.19073210",
+      "text": "这倒是。至少远比让她去一个没有熟人的职场更放心些。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19253,
+        "text_id": 19073210
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073220"
+      ],
+      "next": "after-story.19073220"
+    },
+    {
+      "id": "after-story.19073220",
+      "text": "「谢谢朋也君为我担心。不过我觉得这些其实挺普通的。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056220",
+      "source": {
+        "scene": "seen6800",
+        "line": 19255,
+        "text_id": 19073220
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073230"
+      ],
+      "next": "after-story.19073230"
+    },
+    {
+      "id": "after-story.19073230",
+      "text": "「是吗…说的也是。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19256,
+        "text_id": 19073230
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073240"
+      ],
+      "next": "after-story.19073240"
+    },
+    {
+      "id": "after-story.19073240",
+      "text": "再操心下去，就仿佛是给渚贴上体弱的标签，于是我也就作罢了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19257,
+        "text_id": 19073240
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073250"
+      ],
+      "next": "after-story.19073250"
+    },
+    {
+      "id": "after-story.19073250",
+      "text": "「知道了，我觉得可以。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19258,
+        "text_id": 19073250
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073260"
+      ],
+      "next": "after-story.19073260"
+    },
+    {
+      "id": "after-story.19073260",
+      "text": "「非常感谢。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056240",
+      "source": {
+        "scene": "seen6800",
+        "line": 19263,
+        "text_id": 19073260
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073270"
+      ],
+      "next": "after-story.19073270"
+    },
+    {
+      "id": "after-story.19073270",
+      "text": "「不过我姑且也和大叔跟早苗阿姨打声招呼。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19264,
+        "text_id": 19073270
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073280"
+      ],
+      "next": "after-story.19073280"
+    },
+    {
+      "id": "after-story.19073280",
+      "text": "「毕竟我觉得这才符合道理。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19265,
+        "text_id": 19073280
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073290"
+      ],
+      "next": "after-story.19073290"
+    },
+    {
+      "id": "after-story.19073290",
+      "text": "「好的，没关系。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056260",
+      "source": {
+        "scene": "seen6800",
+        "line": 19270,
+        "text_id": 19073290
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073300"
+      ],
+      "next": "after-story.19073300"
+    },
+    {
+      "id": "after-story.19073300",
+      "text": "我洗完澡，头上卷着毛巾，拨起了电话。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19274,
+        "text_id": 19073300
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073310"
+      ],
+      "next": "after-story.19073310"
+    },
+    {
+      "id": "after-story.19073310",
+      "text": "渚在一旁关切着。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19275,
+        "text_id": 19073310
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073320"
+      ],
+      "next": "after-story.19073320"
+    },
+    {
+      "id": "after-story.19073320",
+      "text": "嘟噜噜…喀嚓。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19276,
+        "text_id": 19073320
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073330"
+      ],
+      "next": "after-story.19073330"
+    },
+    {
+      "id": "after-story.19073330",
+      "text": "『你好，古河家。』",
+      "speaker": "声音",
+      "scene": "chapter",
+      "voice": "680056280",
+      "source": {
+        "scene": "seen6800",
+        "line": 19278,
+        "text_id": 19073330
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073340"
+      ],
+      "next": "after-story.19073340"
+    },
+    {
+      "id": "after-story.19073340",
+      "text": "是大叔来接的。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19279,
+        "text_id": 19073340
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073350"
+      ],
+      "next": "after-story.19073350"
+    },
+    {
+      "id": "after-story.19073350",
+      "text": "「我是冈崎。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19280,
+        "text_id": 19073350
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073360"
+      ],
+      "next": "after-story.19073360"
+    },
+    {
+      "id": "after-story.19073360",
+      "text": "『哦，儿子啊，怎么了？』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680056300",
+      "source": {
+        "scene": "seen6800",
+        "line": 19282,
+        "text_id": 19073360
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073370"
+      ],
+      "next": "after-story.19073370"
+    },
+    {
+      "id": "after-story.19073370",
+      "text": "「唔哇！」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19283,
+        "text_id": 19073370
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073380"
+      ],
+      "next": "after-story.19073380"
+    },
+    {
+      "id": "after-story.19073380",
+      "text": "喀嚓！",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19284,
+        "text_id": 19073380
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073390"
+      ],
+      "next": "after-story.19073390"
+    },
+    {
+      "id": "after-story.19073390",
+      "text": "我一个激灵就挂了电话。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19285,
+        "text_id": 19073390
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073400"
+      ],
+      "next": "after-story.19073400"
+    },
+    {
+      "id": "after-story.19073400",
+      "text": "「朋也君，怎么啦。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056320",
+      "source": {
+        "scene": "seen6800",
+        "line": 19290,
+        "text_id": 19073400
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG13A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073410"
+      ],
+      "next": "after-story.19073410"
+    },
+    {
+      "id": "after-story.19073410",
+      "text": "「啊，没事…电话好像有点不好使。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19291,
+        "text_id": 19073410
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG13A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073420"
+      ],
+      "next": "after-story.19073420"
+    },
+    {
+      "id": "after-story.19073420",
+      "text": "「是吗。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056340",
+      "source": {
+        "scene": "seen6800",
+        "line": 19293,
+        "text_id": 19073420
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG13A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073430"
+      ],
+      "next": "after-story.19073430"
+    },
+    {
+      "id": "after-story.19073430",
+      "text": "我再拨一次。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19297,
+        "text_id": 19073430
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073440"
+      ],
+      "next": "after-story.19073440"
+    },
+    {
+      "id": "after-story.19073440",
+      "text": "嘟噜噜…喀嚓。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19298,
+        "text_id": 19073440
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073450"
+      ],
+      "next": "after-story.19073450"
+    },
+    {
+      "id": "after-story.19073450",
+      "text": "『喂，古河家。』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680056360",
+      "source": {
+        "scene": "seen6800",
+        "line": 19300,
+        "text_id": 19073450
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073460"
+      ],
+      "next": "after-story.19073460"
+    },
+    {
+      "id": "after-story.19073460",
+      "text": "「我是冈崎，爸爸。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19301,
+        "text_id": 19073460
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073470"
+      ],
+      "next": "after-story.19073470"
+    },
+    {
+      "id": "after-story.19073470",
+      "text": "『唔哦哦哦！』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680056380",
+      "source": {
+        "scene": "seen6800",
+        "line": 19303,
+        "text_id": 19073470
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073480"
+      ],
+      "next": "after-story.19073480"
+    },
+    {
+      "id": "after-story.19073480",
+      "text": "喀嚓！",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19304,
+        "text_id": 19073480
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073490"
+      ],
+      "next": "after-story.19073490"
+    },
+    {
+      "id": "after-story.19073490",
+      "text": "…被他给挂了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19305,
+        "text_id": 19073490
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073500"
+      ],
+      "next": "after-story.19073500"
+    },
+    {
+      "id": "after-story.19073500",
+      "text": "「朋也君，怎么啦。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056400",
+      "source": {
+        "scene": "seen6800",
+        "line": 19310,
+        "text_id": 19073500
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG13A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073510"
+      ],
+      "next": "after-story.19073510"
+    },
+    {
+      "id": "after-story.19073510",
+      "text": "「啊，没事…我再拨一次吧。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19314,
+        "text_id": 19073510
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073520"
+      ],
+      "next": "after-story.19073520"
+    },
+    {
+      "id": "after-story.19073520",
+      "text": "嘟噜噜…喀嚓。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19315,
+        "text_id": 19073520
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073530"
+      ],
+      "next": "after-story.19073530"
+    },
+    {
+      "id": "after-story.19073530",
+      "text": "『喂，我是你爸爸。』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680056420",
+      "source": {
+        "scene": "seen6800",
+        "line": 19317,
+        "text_id": 19073530
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073540"
+      ],
+      "next": "after-story.19073540"
+    },
+    {
+      "id": "after-story.19073540",
+      "text": "「呜哇！」　　『唔哦哦！』",
+      "speaker": "朋也 / 秋生",
+      "scene": "chapter",
+      "voice": "680056440",
+      "source": {
+        "scene": "seen6800",
+        "line": 19322,
+        "text_id": 19073540
+      },
+      "text_size": 27,
+      "parallel": [
+        {
+          "id": "after-story.19073540",
+          "text": "「呜哇！」",
+          "speaker": "朋也",
+          "scene": "chapter",
+          "voice": "680056440",
+          "source": {
+            "scene": "seen6800",
+            "line": 19322,
+            "text_id": 19073540
+          },
+          "text_size": 27
+        },
+        {
+          "id": "after-story.19073550",
+          "text": "『唔哦哦！』",
+          "speaker": "秋生",
+          "scene": "chapter",
+          "voice": "680056440",
+          "source": {
+            "scene": "seen6800",
+            "line": 19323,
+            "text_id": 19073550
+          },
+          "text_size": 27
+        }
+      ],
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073560"
+      ],
+      "next": "after-story.19073560"
+    },
+    {
+      "id": "after-story.19073560",
+      "text": "喀嚓！",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19327,
+        "text_id": 19073560
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073570"
+      ],
+      "next": "after-story.19073570"
+    },
+    {
+      "id": "after-story.19073570",
+      "text": "两个人同时挂断了电话。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19328,
+        "text_id": 19073570
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073580"
+      ],
+      "next": "after-story.19073580"
+    },
+    {
+      "id": "after-story.19073580",
+      "text": "「………」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056460",
+      "source": {
+        "scene": "seen6800",
+        "line": 19333,
+        "text_id": 19073580
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG14A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073590"
+      ],
+      "next": "after-story.19073590"
+    },
+    {
+      "id": "after-story.19073590",
+      "text": "渚一脸费解地看着我。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19334,
+        "text_id": 19073590
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG14A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073600"
+      ],
+      "next": "after-story.19073600"
+    },
+    {
+      "id": "after-story.19073600",
+      "text": "我再拨一通。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19338,
+        "text_id": 19073600
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073610"
+      ],
+      "next": "after-story.19073610"
+    },
+    {
+      "id": "after-story.19073610",
+      "text": "嘟噜噜…喀嚓。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19339,
+        "text_id": 19073610
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073620"
+      ],
+      "next": "after-story.19073620"
+    },
+    {
+      "id": "after-story.19073620",
+      "text": "『古河家…』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680056480",
+      "source": {
+        "scene": "seen6800",
+        "line": 19341,
+        "text_id": 19073620
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073630"
+      ],
+      "next": "after-story.19073630"
+    },
+    {
+      "id": "after-story.19073630",
+      "text": "「你自己说的，怎么就自己挂了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19342,
+        "text_id": 19073630
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073640"
+      ],
+      "next": "after-story.19073640"
+    },
+    {
+      "id": "after-story.19073640",
+      "text": "『嗯，刚刚是我自己作死，玩笑开过头了。』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680056500",
+      "source": {
+        "scene": "seen6800",
+        "line": 19344,
+        "text_id": 19073640
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073650"
+      ],
+      "next": "after-story.19073650"
+    },
+    {
+      "id": "after-story.19073650",
+      "text": "不不，这不是玩笑，你真是我爸爸啊…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19345,
+        "text_id": 19073650
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073660"
+      ],
+      "next": "after-story.19073660"
+    },
+    {
+      "id": "after-story.19073660",
+      "text": "但要是吐了槽估计又要被挂，于是先忍着。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19346,
+        "text_id": 19073660
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073670"
+      ],
+      "next": "after-story.19073670"
+    },
+    {
+      "id": "after-story.19073670",
+      "text": "『有什么事。难道生孩子了吗。』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680056520",
+      "source": {
+        "scene": "seen6800",
+        "line": 19348,
+        "text_id": 19073670
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073680"
+      ],
+      "next": "after-story.19073680"
+    },
+    {
+      "id": "after-story.19073680",
+      "text": "「你这太跳跃了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19349,
+        "text_id": 19073680
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073690"
+      ],
+      "next": "after-story.19073690"
+    },
+    {
+      "id": "after-story.19073690",
+      "text": "『嘁，那是什么事。』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680056540",
+      "source": {
+        "scene": "seen6800",
+        "line": 19351,
+        "text_id": 19073690
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073700"
+      ],
+      "next": "after-story.19073700"
+    },
+    {
+      "id": "after-story.19073700",
+      "text": "「渚想开始打工，不知道可以吗。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19352,
+        "text_id": 19073700
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073710"
+      ],
+      "next": "after-story.19073710"
+    },
+    {
+      "id": "after-story.19073710",
+      "text": "『打工！？』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680056560",
+      "source": {
+        "scene": "seen6800",
+        "line": 19354,
+        "text_id": 19073710
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073720"
+      ],
+      "next": "after-story.19073720"
+    },
+    {
+      "id": "after-story.19073720",
+      "text": "「是的，打工。而且是做女服务生。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19355,
+        "text_id": 19073720
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073730"
+      ],
+      "next": "after-story.19073730"
+    },
+    {
+      "id": "after-story.19073730",
+      "text": "『女服务生！？』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680056580",
+      "source": {
+        "scene": "seen6800",
+        "line": 19357,
+        "text_id": 19073730
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073740"
+      ],
+      "next": "after-story.19073740"
+    },
+    {
+      "id": "after-story.19073740",
+      "text": "「今天我们晚饭是开片鱼。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19358,
+        "text_id": 19073740
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073750"
+      ],
+      "next": "after-story.19073750"
+    },
+    {
+      "id": "after-story.19073750",
+      "text": "『开片鱼！？』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680056600",
+      "source": {
+        "scene": "seen6800",
+        "line": 19360,
+        "text_id": 19073750
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073760"
+      ],
+      "next": "after-story.19073760"
+    },
+    {
+      "id": "after-story.19073760",
+      "text": "「代打福王。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19361,
+        "text_id": 19073760
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073770"
+      ],
+      "next": "after-story.19073770"
+    },
+    {
+      "id": "after-story.19073770",
+      "text": "『福王！？』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680056620",
+      "source": {
+        "scene": "seen6800",
+        "line": 19363,
+        "text_id": 19073770
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073780"
+      ],
+      "next": "after-story.19073780"
+    },
+    {
+      "id": "after-story.19073780",
+      "text": "怎么什么都一惊一乍的。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19364,
+        "text_id": 19073780
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073790"
+      ],
+      "next": "after-story.19073790"
+    },
+    {
+      "id": "after-story.19073790",
+      "text": "「就是这样，麻烦也和早苗阿姨说一声。我挂啦。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19365,
+        "text_id": 19073790
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073800"
+      ],
+      "next": "after-story.19073800"
+    },
+    {
+      "id": "after-story.19073800",
+      "text": "『喂，慢着，我正在看电视剧的激情戏呢，都没听你在说什么！』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680056640",
+      "source": {
+        "scene": "seen6800",
+        "line": 19367,
+        "text_id": 19073800
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073810"
+      ],
+      "next": "after-story.19073810"
+    },
+    {
+      "id": "after-story.19073810",
+      "text": "貌似刚才都是靠本能反射在接我的话。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19368,
+        "text_id": 19073810
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073820"
+      ],
+      "next": "after-story.19073820"
+    },
+    {
+      "id": "after-story.19073820",
+      "text": "『我让早苗来接，你跟她仔细说说。』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680056660",
+      "source": {
+        "scene": "seen6800",
+        "line": 19370,
+        "text_id": 19073820
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073830"
+      ],
+      "next": "after-story.19073830"
+    },
+    {
+      "id": "after-story.19073830",
+      "text": "『喂，早苗，我觉得福王很有问题，就这句话你帮我带到！』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680056680",
+      "source": {
+        "scene": "seen6800",
+        "line": 19372,
+        "text_id": 19073830
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073840"
+      ],
+      "next": "after-story.19073840"
+    },
+    {
+      "id": "after-story.19073840",
+      "text": "稍过片刻。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19373,
+        "text_id": 19073840
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073850"
+      ],
+      "next": "after-story.19073850"
+    },
+    {
+      "id": "after-story.19073850",
+      "text": "『喂喂，我是早苗。』",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680056700",
+      "source": {
+        "scene": "seen6800",
+        "line": 19375,
+        "text_id": 19073850
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073860"
+      ],
+      "next": "after-story.19073860"
+    },
+    {
+      "id": "after-story.19073860",
+      "text": "「晚上好，我是冈崎。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19376,
+        "text_id": 19073860
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073870"
+      ],
+      "next": "after-story.19073870"
+    },
+    {
+      "id": "after-story.19073870",
+      "text": "『现在渚也姓冈崎啦，朋也。』",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680056720",
+      "source": {
+        "scene": "seen6800",
+        "line": 19378,
+        "text_id": 19073870
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073880"
+      ],
+      "next": "after-story.19073880"
+    },
+    {
+      "id": "after-story.19073880",
+      "text": "「啊，对哦。我是朋也。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19379,
+        "text_id": 19073880
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073890"
+      ],
+      "next": "after-story.19073890"
+    },
+    {
+      "id": "after-story.19073890",
+      "text": "『嗯，有什么事，朋也？』",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680056740",
+      "source": {
+        "scene": "seen6800",
+        "line": 19381,
+        "text_id": 19073890
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073900"
+      ],
+      "next": "after-story.19073900"
+    },
+    {
+      "id": "after-story.19073900",
+      "text": "「渚要开始打工了。我想尊重她的想法。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19382,
+        "text_id": 19073900
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073910"
+      ],
+      "next": "after-story.19073910"
+    },
+    {
+      "id": "after-story.19073910",
+      "text": "「可以吗？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19383,
+        "text_id": 19073910
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073920"
+      ],
+      "next": "after-story.19073920"
+    },
+    {
+      "id": "after-story.19073920",
+      "text": "『是怎样的工作呢？』",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680056760",
+      "source": {
+        "scene": "seen6800",
+        "line": 19385,
+        "text_id": 19073920
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073930"
+      ],
+      "next": "after-story.19073930"
+    },
+    {
+      "id": "after-story.19073930",
+      "text": "「是一家新开的家庭餐厅，在那里做服务生。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19386,
+        "text_id": 19073930
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073940"
+      ],
+      "next": "after-story.19073940"
+    },
+    {
+      "id": "after-story.19073940",
+      "text": "「而且还有认识的人一起打工。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19387,
+        "text_id": 19073940
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073950"
+      ],
+      "next": "after-story.19073950"
+    },
+    {
+      "id": "after-story.19073950",
+      "text": "『是吗，那就放心了呢。』",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680056780",
+      "source": {
+        "scene": "seen6800",
+        "line": 19389,
+        "text_id": 19073950
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073960"
+      ],
+      "next": "after-story.19073960"
+    },
+    {
+      "id": "after-story.19073960",
+      "text": "「是吧，所以我觉得挺好的。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19390,
+        "text_id": 19073960
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073970"
+      ],
+      "next": "after-story.19073970"
+    },
+    {
+      "id": "after-story.19073970",
+      "text": "『嗯，我也这么觉得。』",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680056800",
+      "source": {
+        "scene": "seen6800",
+        "line": 19392,
+        "text_id": 19073970
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073980"
+      ],
+      "next": "after-story.19073980"
+    },
+    {
+      "id": "after-story.19073980",
+      "text": "「那你们就同意啦。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19393,
+        "text_id": 19073980
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19073990"
+      ],
+      "next": "after-story.19073990"
+    },
+    {
+      "id": "after-story.19073990",
+      "text": "『是的。』",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680056820",
+      "source": {
+        "scene": "seen6800",
+        "line": 19395,
+        "text_id": 19073990
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074000"
+      ],
+      "next": "after-story.19074000"
+    },
+    {
+      "id": "after-story.19074000",
+      "text": "我转过头，给渚比出一个OK的手势。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19396,
+        "text_id": 19074000
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074010"
+      ],
+      "next": "after-story.19074010"
+    },
+    {
+      "id": "after-story.19074010",
+      "text": "「啊…」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056840",
+      "source": {
+        "scene": "seen6800",
+        "line": 19401,
+        "text_id": 19074010
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG13A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074020"
+      ],
+      "next": "after-story.19074020"
+    },
+    {
+      "id": "after-story.19074020",
+      "text": "渚的脸上绽放出光彩。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19405,
+        "text_id": 19074020
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074030"
+      ],
+      "next": "after-story.19074030"
+    },
+    {
+      "id": "after-story.19074030",
+      "text": "「那我就挂啦。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19409,
+        "text_id": 19074030
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074040"
+      ],
+      "next": "after-story.19074040"
+    },
+    {
+      "id": "after-story.19074040",
+      "text": "『嗯，晚安。』",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680056860",
+      "source": {
+        "scene": "seen6800",
+        "line": 19411,
+        "text_id": 19074040
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074050"
+      ],
+      "next": "after-story.19074050"
+    },
+    {
+      "id": "after-story.19074050",
+      "text": "「晚安。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19412,
+        "text_id": 19074050
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074060"
+      ],
+      "next": "after-story.19074060"
+    },
+    {
+      "id": "after-story.19074060",
+      "text": "喀嚓。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19413,
+        "text_id": 19074060
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074070"
+      ],
+      "next": "after-story.19074070"
+    },
+    {
+      "id": "after-story.19074070",
+      "text": "「没有问题。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19414,
+        "text_id": 19074070
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074080"
+      ],
+      "next": "after-story.19074080"
+    },
+    {
+      "id": "after-story.19074080",
+      "text": "「太好了。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056880",
+      "source": {
+        "scene": "seen6800",
+        "line": 19419,
+        "text_id": 19074080
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074090"
+      ],
+      "next": "after-story.19074090"
+    },
+    {
+      "id": "after-story.19074090",
+      "text": "「所以，要好好加油啊。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19420,
+        "text_id": 19074090
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074100"
+      ],
+      "next": "after-story.19074100"
+    },
+    {
+      "id": "after-story.19074100",
+      "text": "「嗯，我会加油的。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056900",
+      "source": {
+        "scene": "seen6800",
+        "line": 19425,
+        "text_id": 19074100
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074110"
+      ],
+      "next": "after-story.19074110"
+    },
+    {
+      "id": "after-story.19074110",
+      "text": "「明天我就给仁科同学打电话。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056920",
+      "source": {
+        "scene": "seen6800",
+        "line": 19427,
+        "text_id": 19074110
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074120"
+      ],
+      "next": "after-story.19074120"
+    },
+    {
+      "id": "after-story.19074120",
+      "text": "今天又像平时一样，铺了两套被褥。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19436,
+        "text_id": 19074120
+      },
+      "text_size": 27,
+      "background": "BG044AN1H",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074130"
+      ],
+      "next": "after-story.19074130"
+    },
+    {
+      "id": "after-story.19074130",
+      "text": "有几分…不对，是颇有点寂寞。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19437,
+        "text_id": 19074130
+      },
+      "text_size": 27,
+      "background": "BG044AN1H",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074140"
+      ],
+      "next": "after-story.19074140"
+    },
+    {
+      "id": "after-story.19074140",
+      "text": "难道夫妇感的优质体验已经结束了吗。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19438,
+        "text_id": 19074140
+      },
+      "text_size": 27,
+      "background": "BG044AN1H",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074150"
+      ],
+      "next": "after-story.19074150"
+    },
+    {
+      "id": "after-story.19074150",
+      "text": "但我又说不出口…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19439,
+        "text_id": 19074150
+      },
+      "text_size": 27,
+      "background": "BG044AN1H",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074160"
+      ],
+      "next": "after-story.19074160"
+    },
+    {
+      "id": "after-story.19074160",
+      "text": "「你怎么啦，朋也君。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056940",
+      "source": {
+        "scene": "seen6800",
+        "line": 19444,
+        "text_id": 19074160
+      },
+      "text_size": 27,
+      "background": "BG044AN1H",
+      "portraits": [
+        "CGNG10E"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074170"
+      ],
+      "next": "after-story.19074170"
+    },
+    {
+      "id": "after-story.19074170",
+      "text": "「咦…啊，啊啊。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19445,
+        "text_id": 19074170
+      },
+      "text_size": 27,
+      "background": "BG044AN1H",
+      "portraits": [
+        "CGNG10E"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074180"
+      ],
+      "next": "after-story.19074180"
+    },
+    {
+      "id": "after-story.19074180",
+      "text": "突然被她问话，我不由慌乱起来。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19446,
+        "text_id": 19074180
+      },
+      "text_size": 27,
+      "background": "BG044AN1H",
+      "portraits": [
+        "CGNG10E"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074190"
+      ],
+      "next": "after-story.19074190"
+    },
+    {
+      "id": "after-story.19074190",
+      "text": "「呃…虽然早了点，不过还是睡吧。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19447,
+        "text_id": 19074190
+      },
+      "text_size": 27,
+      "background": "BG044AN1H",
+      "portraits": [
+        "CGNG10E"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074200"
+      ],
+      "next": "after-story.19074200"
+    },
+    {
+      "id": "after-story.19074200",
+      "text": "「好的。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056960",
+      "source": {
+        "scene": "seen6800",
+        "line": 19449,
+        "text_id": 19074200
+      },
+      "text_size": 27,
+      "background": "BG044AN1H",
+      "portraits": [
+        "CGNG10E"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074210"
+      ],
+      "next": "after-story.19074210"
+    },
+    {
+      "id": "after-story.19074210",
+      "text": "「………」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19461,
+        "text_id": 19074210
+      },
+      "text_size": 27,
+      "background": "BG090",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074220"
+      ],
+      "next": "after-story.19074220"
+    },
+    {
+      "id": "after-story.19074220",
+      "text": "我直勾勾地盯着天花板。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19462,
+        "text_id": 19074220
+      },
+      "text_size": 27,
+      "background": "BG090",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074230"
+      ],
+      "next": "after-story.19074230"
+    },
+    {
+      "id": "after-story.19074230",
+      "text": "在漆黑一片的屋里，我回忆着那家新开的家庭餐厅的位置。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19463,
+        "text_id": 19074230
+      },
+      "text_size": 27,
+      "background": "BG090",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074240"
+      ],
+      "next": "after-story.19074240"
+    },
+    {
+      "id": "after-story.19074240",
+      "text": "我其实很熟悉那里。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19467,
+        "text_id": 19074240
+      },
+      "text_size": 27,
+      "background": "BG090",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074250"
+      ],
+      "next": "after-story.19074250"
+    },
+    {
+      "id": "after-story.19074250",
+      "text": "还是学生的时候，上学时每天都要路过那里。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19468,
+        "text_id": 19074250
+      },
+      "text_size": 27,
+      "background": "BG090",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074260"
+      ],
+      "next": "after-story.19074260"
+    },
+    {
+      "id": "after-story.19074260",
+      "text": "可现在要在那冷清的地方开家庭餐厅了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19469,
+        "text_id": 19074260
+      },
+      "text_size": 27,
+      "background": "BG090",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074270"
+      ],
+      "next": "after-story.19074270"
+    },
+    {
+      "id": "after-story.19074270",
+      "text": "不，下个月开张，也就是说那建筑物早就已经造好了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19470,
+        "text_id": 19074270
+      },
+      "text_size": 27,
+      "background": "BG090",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074280"
+      ],
+      "next": "after-story.19074280"
+    },
+    {
+      "id": "after-story.19074280",
+      "text": "很久没有走过那边，所以都不知道。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19471,
+        "text_id": 19074280
+      },
+      "text_size": 27,
+      "background": "BG090",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074290"
+      ],
+      "next": "after-story.19074290"
+    },
+    {
+      "id": "after-story.19074290",
+      "text": "也无法想象那边会建起一座家庭餐厅。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19472,
+        "text_id": 19074290
+      },
+      "text_size": 27,
+      "background": "BG090",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074300"
+      ],
+      "next": "after-story.19074300"
+    },
+    {
+      "id": "after-story.19074300",
+      "text": "小镇在不断变化着。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19473,
+        "text_id": 19074300
+      },
+      "text_size": 27,
+      "background": "BG090",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074310"
+      ],
+      "next": "after-story.19074310"
+    },
+    {
+      "id": "after-story.19074310",
+      "text": "在人力的作用下变化着。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19474,
+        "text_id": 19074310
+      },
+      "text_size": 27,
+      "background": "BG090",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074320"
+      ],
+      "next": "after-story.19074320"
+    },
+    {
+      "id": "after-story.19074320",
+      "text": "为了人们自己。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19475,
+        "text_id": 19074320
+      },
+      "text_size": 27,
+      "background": "BG090",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074330"
+      ],
+      "next": "after-story.19074330"
+    },
+    {
+      "id": "after-story.19074330",
+      "text": "而我也承担着里面的一角。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19476,
+        "text_id": 19074330
+      },
+      "text_size": 27,
+      "background": "BG090",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074340"
+      ],
+      "next": "after-story.19074340"
+    },
+    {
+      "id": "after-story.19074340",
+      "text": "我并不清楚这是否是好事。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19477,
+        "text_id": 19074340
+      },
+      "text_size": 27,
+      "background": "BG090",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074350"
+      ],
+      "next": "after-story.19074350"
+    },
+    {
+      "id": "after-story.19074350",
+      "text": "我也不是那种特别爱护动物或者树木森林的人。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19478,
+        "text_id": 19074350
+      },
+      "text_size": 27,
+      "background": "BG090",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074360"
+      ],
+      "next": "after-story.19074360"
+    },
+    {
+      "id": "after-story.19074360",
+      "text": "但是，回忆里的小镇在逐渐变化。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19479,
+        "text_id": 19074360
+      },
+      "text_size": 27,
+      "background": "BG090",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074370"
+      ],
+      "next": "after-story.19074370"
+    },
+    {
+      "id": "after-story.19074370",
+      "text": "不知为何，我就是难以容忍这一点。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19480,
+        "text_id": 19074370
+      },
+      "text_size": 27,
+      "background": "BG090",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074380"
+      ],
+      "next": "after-story.19074380"
+    },
+    {
+      "id": "after-story.19074380",
+      "text": "「你还醒着吗，朋也君？」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680056980",
+      "source": {
+        "scene": "seen6800",
+        "line": 19482,
+        "text_id": 19074380
+      },
+      "text_size": 27,
+      "background": "BG090",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074390"
+      ],
+      "next": "after-story.19074390"
+    },
+    {
+      "id": "after-story.19074390",
+      "text": "渚的声音把我拉回现实。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19483,
+        "text_id": 19074390
+      },
+      "text_size": 27,
+      "background": "BG090",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074400"
+      ],
+      "next": "after-story.19074400"
+    },
+    {
+      "id": "after-story.19074400",
+      "text": "「啊？醒着…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19488,
+        "text_id": 19074400
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074410"
+      ],
+      "next": "after-story.19074410"
+    },
+    {
+      "id": "after-story.19074410",
+      "text": "「怎么了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19489,
+        "text_id": 19074410
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074420"
+      ],
+      "next": "after-story.19074420"
+    },
+    {
+      "id": "after-story.19074420",
+      "text": "「我可以去你那边吗？」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057000",
+      "source": {
+        "scene": "seen6800",
+        "line": 19491,
+        "text_id": 19074420
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074430"
+      ],
+      "next": "after-story.19074430"
+    },
+    {
+      "id": "after-story.19074430",
+      "text": "「咦？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19492,
+        "text_id": 19074430
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074440"
+      ],
+      "next": "after-story.19074440"
+    },
+    {
+      "id": "after-story.19074440",
+      "text": "「果然还是有点寂寞。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057020",
+      "source": {
+        "scene": "seen6800",
+        "line": 19494,
+        "text_id": 19074440
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074450"
+      ],
+      "next": "after-story.19074450"
+    },
+    {
+      "id": "after-story.19074450",
+      "text": "「好，好啊…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19495,
+        "text_id": 19074450
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074460"
+      ],
+      "next": "after-story.19074460"
+    },
+    {
+      "id": "after-story.19074460",
+      "text": "「真的可以过去吗？」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057040",
+      "source": {
+        "scene": "seen6800",
+        "line": 19497,
+        "text_id": 19074460
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074470"
+      ],
+      "next": "after-story.19074470"
+    },
+    {
+      "id": "after-story.19074470",
+      "text": "「嗯，当然了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19498,
+        "text_id": 19074470
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074480"
+      ],
+      "next": "after-story.19074480"
+    },
+    {
+      "id": "after-story.19074480",
+      "text": "渚猫着身子，从自己的被窝钻进我的被窝。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19499,
+        "text_id": 19074480
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074490"
+      ],
+      "next": "after-story.19074490"
+    },
+    {
+      "id": "after-story.19074490",
+      "text": "「感觉这样能安下心来。唉嘿嘿。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057060",
+      "source": {
+        "scene": "seen6800",
+        "line": 19501,
+        "text_id": 19074490
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074500"
+      ],
+      "next": "after-story.19074500"
+    },
+    {
+      "id": "after-story.19074500",
+      "text": "她把肩膀贴上我的肩膀，笑了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19502,
+        "text_id": 19074500
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074510"
+      ],
+      "next": "after-story.19074510"
+    },
+    {
+      "id": "after-story.19074510",
+      "text": "她也是，从柔弱的那时起至今，一直在蜕变着。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19503,
+        "text_id": 19074510
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074520"
+      ],
+      "next": "after-story.19074520"
+    },
+    {
+      "id": "after-story.19074520",
+      "text": "我现在所害怕的，说不定其实是我自己。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19504,
+        "text_id": 19074520
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074530"
+      ],
+      "next": "after-story.19074530"
+    },
+    {
+      "id": "after-story.19074530",
+      "text": "说不定，我还在当时那个坡道下驻足不前。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19505,
+        "text_id": 19074530
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074540"
+      ],
+      "next": "after-story.19074540"
+    },
+    {
+      "id": "after-story.19074540",
+      "text": "在害怕抬头观望那遥远而不确定的未来。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19506,
+        "text_id": 19074540
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074550"
+      ],
+      "next": "after-story.19074550"
+    },
+    {
+      "id": "after-story.19074550",
+      "text": "我把手从渚的头颈下穿过，把她抱紧。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19507,
+        "text_id": 19074550
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074560"
+      ],
+      "next": "after-story.19074560"
+    },
+    {
+      "id": "after-story.19074560",
+      "text": "我的鼻子贴上她的后颈。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19508,
+        "text_id": 19074560
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074570"
+      ],
+      "next": "after-story.19074570"
+    },
+    {
+      "id": "after-story.19074570",
+      "text": "「对了，渚…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19509,
+        "text_id": 19074570
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074580"
+      ],
+      "next": "after-story.19074580"
+    },
+    {
+      "id": "after-story.19074580",
+      "text": "「嗯…」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057080",
+      "source": {
+        "scene": "seen6800",
+        "line": 19511,
+        "text_id": 19074580
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074590"
+      ],
+      "next": "after-story.19074590"
+    },
+    {
+      "id": "after-story.19074590",
+      "text": "…要永远陪在我的身边，永远看着我…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19512,
+        "text_id": 19074590
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074600"
+      ],
+      "next": "after-story.19074600"
+    },
+    {
+      "id": "after-story.19074600",
+      "text": "这是我想说却没说出口的话。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19513,
+        "text_id": 19074600
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074610"
+      ],
+      "next": "after-story.19074610"
+    },
+    {
+      "id": "after-story.19074610",
+      "text": "不知道为什么，现在的我就是说不出口。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19514,
+        "text_id": 19074610
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074620"
+      ],
+      "next": "after-story.19074620"
+    },
+    {
+      "id": "after-story.19074620",
+      "text": "因为感觉一旦说出口，这个愿望就仿佛会被一种无力抵挡的不可抗力所压倒。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19515,
+        "text_id": 19074620
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074630"
+      ],
+      "next": "after-story.19074630"
+    },
+    {
+      "id": "after-story.19074630",
+      "text": "因此，我在她的后劲上留下一吻。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19516,
+        "text_id": 19074630
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074640"
+      ],
+      "next": "after-story.19074640"
+    },
+    {
+      "id": "after-story.19074640",
+      "text": "我想靠这样的办法，把我和渚留在这里。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19517,
+        "text_id": 19074640
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074650"
+      ],
+      "next": "after-story.19074650"
+    },
+    {
+      "id": "after-story.19074650",
+      "text": "留在这个老旧公寓的单间里。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19518,
+        "text_id": 19074650
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074660"
+      ],
+      "next": "after-story.19074660"
+    },
+    {
+      "id": "after-story.19074660",
+      "text": "「你怎么啦，朋也君？」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057100",
+      "source": {
+        "scene": "seen6800",
+        "line": 19520,
+        "text_id": 19074660
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074670"
+      ],
+      "next": "after-story.19074670"
+    },
+    {
+      "id": "after-story.19074670",
+      "text": "「没事…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19521,
+        "text_id": 19074670
+      },
+      "text_size": 27,
+      "background": "BG044AN2",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "after-story.19074680"
+      ],
+      "next": "after-story.19074680"
+    },
+    {
+      "id": "after-story.19074680",
+      "text": "「我今天也和仁科同学打电话了。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057120",
+      "source": {
+        "scene": "seen6800",
+        "line": 19545,
+        "text_id": 19074680
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074690"
+      ],
+      "next": "after-story.19074690"
+    },
+    {
+      "id": "after-story.19074690",
+      "text": "「嗯。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19546,
+        "text_id": 19074690
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074700"
+      ],
+      "next": "after-story.19074700"
+    },
+    {
+      "id": "after-story.19074700",
+      "text": "「然后她帮我联系了家庭餐厅的店长。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057140",
+      "source": {
+        "scene": "seen6800",
+        "line": 19548,
+        "text_id": 19074700
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074710"
+      ],
+      "next": "after-story.19074710"
+    },
+    {
+      "id": "after-story.19074710",
+      "text": "「明天就给我安排面试。我可以去吗？」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057160",
+      "source": {
+        "scene": "seen6800",
+        "line": 19550,
+        "text_id": 19074710
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074720"
+      ],
+      "next": "after-story.19074720"
+    },
+    {
+      "id": "after-story.19074720",
+      "text": "「嗯，当然了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19551,
+        "text_id": 19074720
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074730"
+      ],
+      "next": "after-story.19074730"
+    },
+    {
+      "id": "after-story.19074730",
+      "text": "「那白天家里就没人了。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057180",
+      "source": {
+        "scene": "seen6800",
+        "line": 19553,
+        "text_id": 19074730
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074740"
+      ],
+      "next": "after-story.19074740"
+    },
+    {
+      "id": "after-story.19074740",
+      "text": "「不用介意，放心去吧。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19554,
+        "text_id": 19074740
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074750"
+      ],
+      "next": "after-story.19074750"
+    },
+    {
+      "id": "after-story.19074750",
+      "text": "「好的。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057200",
+      "source": {
+        "scene": "seen6800",
+        "line": 19559,
+        "text_id": 19074750
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074760"
+      ],
+      "next": "after-story.19074760"
+    },
+    {
+      "id": "after-story.19074760",
+      "text": "渚听起来很开心。她原来那么想工作吗。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19560,
+        "text_id": 19074760
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074770"
+      ],
+      "next": "after-story.19074770"
+    },
+    {
+      "id": "after-story.19074770",
+      "text": "相比想工作，更确切地说，她应该是希望自己也能为了某个目标而努力吧。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19561,
+        "text_id": 19074770
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074780"
+      ],
+      "next": "after-story.19074780"
+    },
+    {
+      "id": "after-story.19074780",
+      "text": "新的职场吗…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19565,
+        "text_id": 19074780
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074790"
+      ],
+      "next": "after-story.19074790"
+    },
+    {
+      "id": "after-story.19074790",
+      "text": "说起来，在家庭餐厅里打工的，应该也有不少年轻男性吧…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19566,
+        "text_id": 19074790
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074800"
+      ],
+      "next": "after-story.19074800"
+    },
+    {
+      "id": "after-story.19074800",
+      "text": "「唔…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19567,
+        "text_id": 19074800
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074810"
+      ],
+      "next": "after-story.19074810"
+    },
+    {
+      "id": "after-story.19074810",
+      "text": "「你怎么啦。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057220",
+      "source": {
+        "scene": "seen6800",
+        "line": 19572,
+        "text_id": 19074810
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG13A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074820"
+      ],
+      "next": "after-story.19074820"
+    },
+    {
+      "id": "after-story.19074820",
+      "text": "「对了，有件事希望你留心一下…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19573,
+        "text_id": 19074820
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG13A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074830"
+      ],
+      "next": "after-story.19074830"
+    },
+    {
+      "id": "after-story.19074830",
+      "text": "「嗯。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057240",
+      "source": {
+        "scene": "seen6800",
+        "line": 19578,
+        "text_id": 19074830
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074840"
+      ],
+      "next": "after-story.19074840"
+    },
+    {
+      "id": "after-story.19074840",
+      "text": "「你实际上就是个刚毕业的女生…肯定会有不少男的来找你搭话。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19579,
+        "text_id": 19074840
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074850"
+      ],
+      "next": "after-story.19074850"
+    },
+    {
+      "id": "after-story.19074850",
+      "text": "「千万不能和年轻男性两个人独处。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19580,
+        "text_id": 19074850
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074860"
+      ],
+      "next": "after-story.19074860"
+    },
+    {
+      "id": "after-story.19074860",
+      "text": "「嗯，我明白的。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057260",
+      "source": {
+        "scene": "seen6800",
+        "line": 19582,
+        "text_id": 19074860
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074870"
+      ],
+      "next": "after-story.19074870"
+    },
+    {
+      "id": "after-story.19074870",
+      "text": "「而且我觉得给他看了这个，就没问题了。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057280",
+      "source": {
+        "scene": "seen6800",
+        "line": 19587,
+        "text_id": 19074870
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074880"
+      ],
+      "next": "after-story.19074880"
+    },
+    {
+      "id": "after-story.19074880",
+      "text": "她张开手掌，给我看了看戴在无名指上的戒指。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19588,
+        "text_id": 19074880
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074890"
+      ],
+      "next": "after-story.19074890"
+    },
+    {
+      "id": "after-story.19074890",
+      "text": "「嗯，话是这样没错啦…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19589,
+        "text_id": 19074890
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074900"
+      ],
+      "next": "after-story.19074900"
+    },
+    {
+      "id": "after-story.19074900",
+      "text": "「但因为你长得很可爱…我很担心啊。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19590,
+        "text_id": 19074900
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074910"
+      ],
+      "next": "after-story.19074910"
+    },
+    {
+      "id": "after-story.19074910",
+      "text": "「没这回事啦，不要紧的。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057300",
+      "source": {
+        "scene": "seen6800",
+        "line": 19595,
+        "text_id": 19074910
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074920"
+      ],
+      "next": "after-story.19074920"
+    },
+    {
+      "id": "after-story.19074920",
+      "text": "不，就是因为有这回事，所以我才担心啊…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19596,
+        "text_id": 19074920
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074930"
+      ],
+      "next": "after-story.19074930"
+    },
+    {
+      "id": "after-story.19074930",
+      "text": "「再比如店长，是不是个值得信任的人，你可要好好看清楚。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19597,
+        "text_id": 19074930
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074940"
+      ],
+      "next": "after-story.19074940"
+    },
+    {
+      "id": "after-story.19074940",
+      "text": "「好的。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057320",
+      "source": {
+        "scene": "seen6800",
+        "line": 19599,
+        "text_id": 19074940
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074950"
+      ],
+      "next": "after-story.19074950"
+    },
+    {
+      "id": "after-story.19074950",
+      "text": "「还有，下次让我和仁科说两句。我有很多事要向她打听。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19600,
+        "text_id": 19074950
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074960"
+      ],
+      "next": "after-story.19074960"
+    },
+    {
+      "id": "after-story.19074960",
+      "text": "「好的。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057340",
+      "source": {
+        "scene": "seen6800",
+        "line": 19602,
+        "text_id": 19074960
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074970"
+      ],
+      "next": "after-story.19074970"
+    },
+    {
+      "id": "after-story.19074970",
+      "text": "「还有…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19603,
+        "text_id": 19074970
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074980"
+      ],
+      "next": "after-story.19074980"
+    },
+    {
+      "id": "after-story.19074980",
+      "text": "老毛病又犯了。我太爱操心了…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19604,
+        "text_id": 19074980
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19074990"
+      ],
+      "next": "after-story.19074990"
+    },
+    {
+      "id": "after-story.19074990",
+      "text": "「还有什么要注意的吗？」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057360",
+      "source": {
+        "scene": "seen6800",
+        "line": 19606,
+        "text_id": 19074990
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075000"
+      ],
+      "next": "after-story.19075000"
+    },
+    {
+      "id": "after-story.19075000",
+      "text": "「不，可以了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19607,
+        "text_id": 19075000
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075010"
+      ],
+      "next": "after-story.19075010"
+    },
+    {
+      "id": "after-story.19075010",
+      "text": "「最后说一句，千万别勉强自己。就这样。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19608,
+        "text_id": 19075010
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075020"
+      ],
+      "next": "after-story.19075020"
+    },
+    {
+      "id": "after-story.19075020",
+      "text": "「好的。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057380",
+      "source": {
+        "scene": "seen6800",
+        "line": 19613,
+        "text_id": 19075020
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075030"
+      ],
+      "next": "after-story.19075030"
+    },
+    {
+      "id": "after-story.19075030",
+      "text": "之后，打工的事很快就拍板了。渚将作为下月初新店开张的首批店员开始工作。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19620,
+        "text_id": 19075030
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075040"
+      ],
+      "next": "after-story.19075040"
+    },
+    {
+      "id": "after-story.19075040",
+      "text": "她会被安排到从早上８点至下午４点的那一班。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19621,
+        "text_id": 19075040
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075050"
+      ],
+      "next": "after-story.19075050"
+    },
+    {
+      "id": "after-story.19075050",
+      "text": "似乎因为她本职是主妇的关系，用人单位在时间方面上通融了一下。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19622,
+        "text_id": 19075050
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075060"
+      ],
+      "next": "after-story.19075060"
+    },
+    {
+      "id": "after-story.19075060",
+      "text": "应届毕业，已婚，这样的简历似乎把对面吓得不轻。但在某种程度上也等同于布下了一道防线，让我放心了些。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19623,
+        "text_id": 19075060
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075070"
+      ],
+      "next": "after-story.19075070"
+    },
+    {
+      "id": "after-story.19075070",
+      "text": "当然谁也说不准，这样的履历会不会反过来招致一些毫无根据的谣言…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19624,
+        "text_id": 19075070
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075080"
+      ],
+      "next": "after-story.19075080"
+    },
+    {
+      "id": "after-story.19075080",
+      "text": "「那我出门啦。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057400",
+      "source": {
+        "scene": "seen6800",
+        "line": 19644,
+        "text_id": 19075080
+      },
+      "text_size": 27,
+      "background": "BG044A",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075090"
+      ],
+      "next": "after-story.19075090"
+    },
+    {
+      "id": "after-story.19075090",
+      "text": "「嗯，我也要出门了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19645,
+        "text_id": 19075090
+      },
+      "text_size": 27,
+      "background": "BG044A",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075100"
+      ],
+      "next": "after-story.19075100"
+    },
+    {
+      "id": "after-story.19075100",
+      "text": "身后的房间里没有人了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19649,
+        "text_id": 19075100
+      },
+      "text_size": 27,
+      "background": "BG044A",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075110"
+      ],
+      "next": "after-story.19075110"
+    },
+    {
+      "id": "after-story.19075110",
+      "text": "从今天开始，我们两个要一起走出家门了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19650,
+        "text_id": 19075110
+      },
+      "text_size": 27,
+      "background": "BG044A",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075120"
+      ],
+      "next": "after-story.19075120"
+    },
+    {
+      "id": "after-story.19075120",
+      "text": "「总让我想起两年前。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057420",
+      "source": {
+        "scene": "seen6800",
+        "line": 19658,
+        "text_id": 19075120
+      },
+      "text_size": 27,
+      "background": "BG041",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075130"
+      ],
+      "next": "after-story.19075130"
+    },
+    {
+      "id": "after-story.19075130",
+      "text": "「我们两个人一起上学。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057440",
+      "source": {
+        "scene": "seen6800",
+        "line": 19660,
+        "text_id": 19075130
+      },
+      "text_size": 27,
+      "background": "BG041",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075140"
+      ],
+      "next": "after-story.19075140"
+    },
+    {
+      "id": "after-story.19075140",
+      "text": "「好像是啊…不过每天都迟到。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19661,
+        "text_id": 19075140
+      },
+      "text_size": 27,
+      "background": "BG041",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075150"
+      ],
+      "next": "after-story.19075150"
+    },
+    {
+      "id": "after-story.19075150",
+      "text": "「现在我们两个都不是学生了。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057460",
+      "source": {
+        "scene": "seen6800",
+        "line": 19666,
+        "text_id": 19075150
+      },
+      "text_size": 27,
+      "background": "BG041",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075160"
+      ],
+      "next": "after-story.19075160"
+    },
+    {
+      "id": "after-story.19075160",
+      "text": "「是自由职业者了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19667,
+        "text_id": 19075160
+      },
+      "text_size": 27,
+      "background": "BG041",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075170"
+      ],
+      "next": "after-story.19075170"
+    },
+    {
+      "id": "after-story.19075170",
+      "text": "「春原在研修…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19668,
+        "text_id": 19075170
+      },
+      "text_size": 27,
+      "background": "BG041",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075180"
+      ],
+      "next": "after-story.19075180"
+    },
+    {
+      "id": "after-story.19075180",
+      "text": "「仁科为了上音乐学校而在复读…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19669,
+        "text_id": 19075180
+      },
+      "text_size": 27,
+      "background": "BG041",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075190"
+      ],
+      "next": "after-story.19075190"
+    },
+    {
+      "id": "after-story.19075190",
+      "text": "「都不再是高中生了啊…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19670,
+        "text_id": 19075190
+      },
+      "text_size": 27,
+      "background": "BG041",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075200"
+      ],
+      "next": "after-story.19075200"
+    },
+    {
+      "id": "after-story.19075200",
+      "text": "「是的，大家都走上新的道路了。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057480",
+      "source": {
+        "scene": "seen6800",
+        "line": 19672,
+        "text_id": 19075200
+      },
+      "text_size": 27,
+      "background": "BG041",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075210"
+      ],
+      "next": "after-story.19075210"
+    },
+    {
+      "id": "after-story.19075210",
+      "text": "「我也要努力加油，不可以输给他们。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057500",
+      "source": {
+        "scene": "seen6800",
+        "line": 19677,
+        "text_id": 19075210
+      },
+      "text_size": 27,
+      "background": "BG041",
+      "portraits": [
+        "CGNG17A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075220"
+      ],
+      "next": "after-story.19075220"
+    },
+    {
+      "id": "after-story.19075220",
+      "text": "「嗯，加把劲。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19678,
+        "text_id": 19075220
+      },
+      "text_size": 27,
+      "background": "BG041",
+      "portraits": [
+        "CGNG17A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075230"
+      ],
+      "next": "after-story.19075230"
+    },
+    {
+      "id": "after-story.19075230",
+      "text": "「那我走啦。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057520",
+      "source": {
+        "scene": "seen6800",
+        "line": 19683,
+        "text_id": 19075230
+      },
+      "text_size": 27,
+      "background": "BG041",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075240"
+      ],
+      "next": "after-story.19075240"
+    },
+    {
+      "id": "after-story.19075240",
+      "text": "她向我挥挥手，往反方向走了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19687,
+        "text_id": 19075240
+      },
+      "text_size": 27,
+      "background": "BG041",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075250"
+      ],
+      "next": "after-story.19075250"
+    },
+    {
+      "id": "after-story.19075250",
+      "text": "「………」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19688,
+        "text_id": 19075250
+      },
+      "text_size": 27,
+      "background": "BG041",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075260"
+      ],
+      "next": "after-story.19075260"
+    },
+    {
+      "id": "after-story.19075260",
+      "text": "（…真担心啊。）",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19689,
+        "text_id": 19075260
+      },
+      "text_size": 27,
+      "background": "BG041",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075270"
+      ],
+      "next": "after-story.19075270"
+    },
+    {
+      "id": "after-story.19075270",
+      "text": "我目送了她一阵。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19690,
+        "text_id": 19075270
+      },
+      "text_size": 27,
+      "background": "BG041",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075280"
+      ],
+      "next": "after-story.19075280"
+    },
+    {
+      "id": "after-story.19075280",
+      "text": "「欢迎回家。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057540",
+      "source": {
+        "scene": "seen6800",
+        "line": 19713,
+        "text_id": 19075280
+      },
+      "text_size": 27,
+      "background": "BG044AY",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075290"
+      ],
+      "next": "after-story.19075290"
+    },
+    {
+      "id": "after-story.19075290",
+      "text": "回到家时，渚正在厨房里准备晚饭。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19714,
+        "text_id": 19075290
+      },
+      "text_size": 27,
+      "background": "BG044AY",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075300"
+      ],
+      "next": "after-story.19075300"
+    },
+    {
+      "id": "after-story.19075300",
+      "text": "看不出有什么疲劳的样子，就和平日里一样。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19715,
+        "text_id": 19075300
+      },
+      "text_size": 27,
+      "background": "BG044AY",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075310"
+      ],
+      "next": "after-story.19075310"
+    },
+    {
+      "id": "after-story.19075310",
+      "text": "「怎么样，有没有很辛苦？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19716,
+        "text_id": 19075310
+      },
+      "text_size": 27,
+      "background": "BG044AY",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075320"
+      ],
+      "next": "after-story.19075320"
+    },
+    {
+      "id": "after-story.19075320",
+      "text": "「是的，要比想象得更辛苦。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057560",
+      "source": {
+        "scene": "seen6800",
+        "line": 19721,
+        "text_id": 19075320
+      },
+      "text_size": 27,
+      "background": "BG044AY",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075330"
+      ],
+      "next": "after-story.19075330"
+    },
+    {
+      "id": "after-story.19075330",
+      "text": "「而且今天是开张第一天，忙得不可开交。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057580",
+      "source": {
+        "scene": "seen6800",
+        "line": 19723,
+        "text_id": 19075330
+      },
+      "text_size": 27,
+      "background": "BG044AY",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075340"
+      ],
+      "next": "after-story.19075340"
+    },
+    {
+      "id": "after-story.19075340",
+      "text": "「那你歇一下吧。剩下的我来做。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19724,
+        "text_id": 19075340
+      },
+      "text_size": 27,
+      "background": "BG044AY",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075350"
+      ],
+      "next": "after-story.19075350"
+    },
+    {
+      "id": "after-story.19075350",
+      "text": "「不可以。家务我也得好好做到位才行。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057600",
+      "source": {
+        "scene": "seen6800",
+        "line": 19729,
+        "text_id": 19075350
+      },
+      "text_size": 27,
+      "background": "BG044AY",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075360"
+      ],
+      "next": "after-story.19075360"
+    },
+    {
+      "id": "after-story.19075360",
+      "text": "「而且朋也君比我要累得多了。毕竟是重劳动。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057620",
+      "source": {
+        "scene": "seen6800",
+        "line": 19731,
+        "text_id": 19075360
+      },
+      "text_size": 27,
+      "background": "BG044AY",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075370"
+      ],
+      "next": "after-story.19075370"
+    },
+    {
+      "id": "after-story.19075370",
+      "text": "「可我都习惯了，不要紧。你是第一天上班吧？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19732,
+        "text_id": 19075370
+      },
+      "text_size": 27,
+      "background": "BG044AY",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075380"
+      ],
+      "next": "after-story.19075380"
+    },
+    {
+      "id": "after-story.19075380",
+      "text": "「唔…」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057640",
+      "source": {
+        "scene": "seen6800",
+        "line": 19737,
+        "text_id": 19075380
+      },
+      "text_size": 27,
+      "background": "BG044AY",
+      "portraits": [
+        "CGNG12A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075390"
+      ],
+      "next": "after-story.19075390"
+    },
+    {
+      "id": "after-story.19075390",
+      "text": "「那我们两个一起做饭吧。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057660",
+      "source": {
+        "scene": "seen6800",
+        "line": 19742,
+        "text_id": 19075390
+      },
+      "text_size": 27,
+      "background": "BG044AY",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075400"
+      ],
+      "next": "after-story.19075400"
+    },
+    {
+      "id": "after-story.19075400",
+      "text": "「好啊，那就这样吧。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19743,
+        "text_id": 19075400
+      },
+      "text_size": 27,
+      "background": "BG044AY",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075410"
+      ],
+      "next": "after-story.19075410"
+    },
+    {
+      "id": "after-story.19075410",
+      "text": "这一天的晚饭是我们一起做的。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19747,
+        "text_id": 19075410
+      },
+      "text_size": 27,
+      "background": "BG044AY",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075420"
+      ],
+      "next": "after-story.19075420"
+    },
+    {
+      "id": "after-story.19075420",
+      "text": "「来了好多好多客人。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057680",
+      "source": {
+        "scene": "seen6800",
+        "line": 19759,
+        "text_id": 19075420
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075430"
+      ],
+      "next": "after-story.19075430"
+    },
+    {
+      "id": "after-story.19075430",
+      "text": "「还有一些我认识的人。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057700",
+      "source": {
+        "scene": "seen6800",
+        "line": 19761,
+        "text_id": 19075430
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075440"
+      ],
+      "next": "after-story.19075440"
+    },
+    {
+      "id": "after-story.19075440",
+      "text": "「是吗，以前的同学之类的？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19762,
+        "text_id": 19075440
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075450"
+      ],
+      "next": "after-story.19075450"
+    },
+    {
+      "id": "after-story.19075450",
+      "text": "「不，是一些古河面包的常客。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057720",
+      "source": {
+        "scene": "seen6800",
+        "line": 19764,
+        "text_id": 19075450
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075460"
+      ],
+      "next": "after-story.19075460"
+    },
+    {
+      "id": "after-story.19075460",
+      "text": "「大家看到我都很惊讶。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057740",
+      "source": {
+        "scene": "seen6800",
+        "line": 19766,
+        "text_id": 19075460
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075470"
+      ],
+      "next": "after-story.19075470"
+    },
+    {
+      "id": "after-story.19075470",
+      "text": "「奇怪我怎么在这里上班。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057760",
+      "source": {
+        "scene": "seen6800",
+        "line": 19771,
+        "text_id": 19075470
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075480"
+      ],
+      "next": "after-story.19075480"
+    },
+    {
+      "id": "after-story.19075480",
+      "text": "肯定会奇怪的吧…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19772,
+        "text_id": 19075480
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075490"
+      ],
+      "next": "after-story.19075490"
+    },
+    {
+      "id": "after-story.19075490",
+      "text": "「而且大家都说我很可爱。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057780",
+      "source": {
+        "scene": "seen6800",
+        "line": 19777,
+        "text_id": 19075490
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075500"
+      ],
+      "next": "after-story.19075500"
+    },
+    {
+      "id": "after-story.19075500",
+      "text": "「那边的制服很可爱的。而且大家说我穿着很合适。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057800",
+      "source": {
+        "scene": "seen6800",
+        "line": 19782,
+        "text_id": 19075500
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075510"
+      ],
+      "next": "after-story.19075510"
+    },
+    {
+      "id": "after-story.19075510",
+      "text": "「咦…？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19783,
+        "text_id": 19075510
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075520"
+      ],
+      "next": "after-story.19075520"
+    },
+    {
+      "id": "after-story.19075520",
+      "text": "真的假的…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19784,
+        "text_id": 19075520
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075530"
+      ],
+      "next": "after-story.19075530"
+    },
+    {
+      "id": "after-story.19075530",
+      "text": "「我听着好高兴。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057820",
+      "source": {
+        "scene": "seen6800",
+        "line": 19789,
+        "text_id": 19075530
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG25A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075540"
+      ],
+      "next": "after-story.19075540"
+    },
+    {
+      "id": "after-story.19075540",
+      "text": "「那套制服就留在那边？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19790,
+        "text_id": 19075540
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG25A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075550"
+      ],
+      "next": "after-story.19075550"
+    },
+    {
+      "id": "after-story.19075550",
+      "text": "「是的。锁进衣柜里了。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057840",
+      "source": {
+        "scene": "seen6800",
+        "line": 19795,
+        "text_id": 19075550
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075560"
+      ],
+      "next": "after-story.19075560"
+    },
+    {
+      "id": "after-story.19075560",
+      "text": "我很想看渚穿那套衣服的样子。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19796,
+        "text_id": 19075560
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075570"
+      ],
+      "next": "after-story.19075570"
+    },
+    {
+      "id": "after-story.19075570",
+      "text": "「是，是吗…那要不等我休息的时候，去看看你上班的情况吧。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19797,
+        "text_id": 19075570
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075580"
+      ],
+      "next": "after-story.19075580"
+    },
+    {
+      "id": "after-story.19075580",
+      "text": "「总觉得朋也君在动不好的脑筋。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057860",
+      "source": {
+        "scene": "seen6800",
+        "line": 19802,
+        "text_id": 19075580
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG18A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075590"
+      ],
+      "next": "after-story.19075590"
+    },
+    {
+      "id": "after-story.19075590",
+      "text": "「哪有…又没关系。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19803,
+        "text_id": 19075590
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG18A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075600"
+      ],
+      "next": "after-story.19075600"
+    },
+    {
+      "id": "after-story.19075600",
+      "text": "「穿制服的样子有点难为情。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057880",
+      "source": {
+        "scene": "seen6800",
+        "line": 19808,
+        "text_id": 19075600
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075610"
+      ],
+      "next": "after-story.19075610"
+    },
+    {
+      "id": "after-story.19075610",
+      "text": "「不，不是吧…？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19809,
+        "text_id": 19075610
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075620"
+      ],
+      "next": "after-story.19075620"
+    },
+    {
+      "id": "after-story.19075620",
+      "text": "说得我更想看了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19810,
+        "text_id": 19075620
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075630"
+      ],
+      "next": "after-story.19075630"
+    },
+    {
+      "id": "after-story.19075630",
+      "text": "哪怕要我翘班，我也一定要去见识一下。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19811,
+        "text_id": 19075630
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG32A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075640"
+      ],
+      "next": "after-story.19075640"
+    },
+    {
+      "id": "after-story.19075640",
+      "text": "「等下次…有机会的话。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057900",
+      "source": {
+        "scene": "seen6800",
+        "line": 19816,
+        "text_id": 19075640
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075650"
+      ],
+      "next": "after-story.19075650"
+    },
+    {
+      "id": "after-story.19075650",
+      "text": "「好…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19817,
+        "text_id": 19075650
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075660"
+      ],
+      "next": "after-story.19075660"
+    },
+    {
+      "id": "after-story.19075660",
+      "text": "我一定要去饱饱眼福。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19818,
+        "text_id": 19075660
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG31A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075670"
+      ],
+      "next": "after-story.19075670"
+    },
+    {
+      "id": "after-story.19075670",
+      "text": "「不过话说回来，餐厅真的很热闹。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057920",
+      "source": {
+        "scene": "seen6800",
+        "line": 19823,
+        "text_id": 19075670
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075680"
+      ],
+      "next": "after-story.19075680"
+    },
+    {
+      "id": "after-story.19075680",
+      "text": "「我知道了大家都很期待开店营业。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057940",
+      "source": {
+        "scene": "seen6800",
+        "line": 19825,
+        "text_id": 19075680
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075690"
+      ],
+      "next": "after-story.19075690"
+    },
+    {
+      "id": "after-story.19075690",
+      "text": "「因为这座小镇里以前从没有过家庭餐厅。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057960",
+      "source": {
+        "scene": "seen6800",
+        "line": 19827,
+        "text_id": 19075690
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075700"
+      ],
+      "next": "after-story.19075700"
+    },
+    {
+      "id": "after-story.19075700",
+      "text": "「是啊。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19828,
+        "text_id": 19075700
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075710"
+      ],
+      "next": "after-story.19075710"
+    },
+    {
+      "id": "after-story.19075710",
+      "text": "「我自己也吃惊个不停。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680057980",
+      "source": {
+        "scene": "seen6800",
+        "line": 19830,
+        "text_id": 19075710
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075720"
+      ],
+      "next": "after-story.19075720"
+    },
+    {
+      "id": "after-story.19075720",
+      "text": "「有很多很多奇怪的系统。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680058000",
+      "source": {
+        "scene": "seen6800",
+        "line": 19832,
+        "text_id": 19075720
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075730"
+      ],
+      "next": "after-story.19075730"
+    },
+    {
+      "id": "after-story.19075730",
+      "text": "「你知道吗，还有像电梯的楼层显示那样的东西。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680058020",
+      "source": {
+        "scene": "seen6800",
+        "line": 19837,
+        "text_id": 19075730
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075740"
+      ],
+      "next": "after-story.19075740"
+    },
+    {
+      "id": "after-story.19075740",
+      "text": "「不，我没去过，所以也不清楚…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19838,
+        "text_id": 19075740
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075750"
+      ],
+      "next": "after-story.19075750"
+    },
+    {
+      "id": "after-story.19075750",
+      "text": "渚滔滔不绝地说着。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19839,
+        "text_id": 19075750
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075760"
+      ],
+      "next": "after-story.19075760"
+    },
+    {
+      "id": "after-story.19075760",
+      "text": "什么对她来说都是第一次，什么对她而言都是那么新鲜。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19840,
+        "text_id": 19075760
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075770"
+      ],
+      "next": "after-story.19075770"
+    },
+    {
+      "id": "after-story.19075770",
+      "text": "正当我们收拾好晚饭的餐桌，歇上一口气的时候，电话响了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19844,
+        "text_id": 19075770
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075780"
+      ],
+      "next": "after-story.19075780"
+    },
+    {
+      "id": "after-story.19075780",
+      "text": "渚接起了电话。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19845,
+        "text_id": 19075780
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075790"
+      ],
+      "next": "after-story.19075790"
+    },
+    {
+      "id": "after-story.19075790",
+      "text": "「你好，冈崎家。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680058040",
+      "source": {
+        "scene": "seen6800",
+        "line": 19847,
+        "text_id": 19075790
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075800"
+      ],
+      "next": "after-story.19075800"
+    },
+    {
+      "id": "after-story.19075800",
+      "text": "「是的。唉嘿嘿。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680058060",
+      "source": {
+        "scene": "seen6800",
+        "line": 19849,
+        "text_id": 19075800
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075810"
+      ],
+      "next": "after-story.19075810"
+    },
+    {
+      "id": "after-story.19075810",
+      "text": "是谁打来的呢。会是仁科吗。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19850,
+        "text_id": 19075810
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075820"
+      ],
+      "next": "after-story.19075820"
+    },
+    {
+      "id": "after-story.19075820",
+      "text": "「好的，我让他来接。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680058080",
+      "source": {
+        "scene": "seen6800",
+        "line": 19852,
+        "text_id": 19075820
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075830"
+      ],
+      "next": "after-story.19075830"
+    },
+    {
+      "id": "after-story.19075830",
+      "text": "她放下听筒，转过身向我说道。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19853,
+        "text_id": 19075830
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075840"
+      ],
+      "next": "after-story.19075840"
+    },
+    {
+      "id": "after-story.19075840",
+      "text": "「是爸爸。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680058100",
+      "source": {
+        "scene": "seen6800",
+        "line": 19858,
+        "text_id": 19075840
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075850"
+      ],
+      "next": "after-story.19075850"
+    },
+    {
+      "id": "after-story.19075850",
+      "text": "「大叔？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19859,
+        "text_id": 19075850
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075860"
+      ],
+      "next": "after-story.19075860"
+    },
+    {
+      "id": "after-story.19075860",
+      "text": "「是的。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680058120",
+      "source": {
+        "scene": "seen6800",
+        "line": 19861,
+        "text_id": 19075860
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075870"
+      ],
+      "next": "after-story.19075870"
+    },
+    {
+      "id": "after-story.19075870",
+      "text": "真稀罕，大叔居然会打电话过来。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19862,
+        "text_id": 19075870
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075880"
+      ],
+      "next": "after-story.19075880"
+    },
+    {
+      "id": "after-story.19075880",
+      "text": "至少在我记忆中这还是第一次。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19863,
+        "text_id": 19075880
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075890"
+      ],
+      "next": "after-story.19075890"
+    },
+    {
+      "id": "after-story.19075890",
+      "text": "是不是有什么关于渚的问题…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19864,
+        "text_id": 19075890
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075900"
+      ],
+      "next": "after-story.19075900"
+    },
+    {
+      "id": "after-story.19075900",
+      "text": "我有些担心地接过电话。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19868,
+        "text_id": 19075900
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075910"
+      ],
+      "next": "after-story.19075910"
+    },
+    {
+      "id": "after-story.19075910",
+      "text": "「喂喂。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19869,
+        "text_id": 19075910
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075920"
+      ],
+      "next": "after-story.19075920"
+    },
+    {
+      "id": "after-story.19075920",
+      "text": "『哟，蠢儿子。』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680058140",
+      "source": {
+        "scene": "seen6800",
+        "line": 19871,
+        "text_id": 19075920
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075930"
+      ],
+      "next": "after-story.19075930"
+    },
+    {
+      "id": "after-story.19075930",
+      "text": "「嗯，干嘛。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19872,
+        "text_id": 19075930
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075940"
+      ],
+      "next": "after-story.19075940"
+    },
+    {
+      "id": "after-story.19075940",
+      "text": "『你看，渚是今天开始打工的对吧？』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680058160",
+      "source": {
+        "scene": "seen6800",
+        "line": 19874,
+        "text_id": 19075940
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075950"
+      ],
+      "next": "after-story.19075950"
+    },
+    {
+      "id": "after-story.19075950",
+      "text": "「是啊。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19875,
+        "text_id": 19075950
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075960"
+      ],
+      "next": "after-story.19075960"
+    },
+    {
+      "id": "after-story.19075960",
+      "text": "『那什么，其实啊…这件事传得还挺开，都传到我耳朵里来了。』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680058180",
+      "source": {
+        "scene": "seen6800",
+        "line": 19877,
+        "text_id": 19075960
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075970"
+      ],
+      "next": "after-story.19075970"
+    },
+    {
+      "id": "after-story.19075970",
+      "text": "…传开。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19881,
+        "text_id": 19075970
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075980"
+      ],
+      "next": "after-story.19075980"
+    },
+    {
+      "id": "after-story.19075980",
+      "text": "不是什么好词。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19882,
+        "text_id": 19075980
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19075990"
+      ],
+      "next": "after-story.19075990"
+    },
+    {
+      "id": "after-story.19075990",
+      "text": "「传什么了…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19883,
+        "text_id": 19075990
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM19",
+      "alternatives": [
+        "after-story.19076000"
+      ],
+      "next": "after-story.19076000"
+    },
+    {
+      "id": "after-story.19076000",
+      "text": "『啊，说是她穿餐厅制服的样子可爱爆了！』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680058200",
+      "source": {
+        "scene": "seen6800",
+        "line": 19888,
+        "text_id": 19076000
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076010"
+      ],
+      "next": "after-story.19076010"
+    },
+    {
+      "id": "after-story.19076010",
+      "text": "哧溜！",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19889,
+        "text_id": 19076010
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076020"
+      ],
+      "next": "after-story.19076020"
+    },
+    {
+      "id": "after-story.19076020",
+      "text": "我在电话前滑了一跤。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19890,
+        "text_id": 19076020
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076030"
+      ],
+      "next": "after-story.19076030"
+    },
+    {
+      "id": "after-story.19076030",
+      "text": "『来我们店里的客人口口相传，都这么说。』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680058220",
+      "source": {
+        "scene": "seen6800",
+        "line": 19892,
+        "text_id": 19076030
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076040"
+      ],
+      "next": "after-story.19076040"
+    },
+    {
+      "id": "after-story.19076040",
+      "text": "『那我不就会很上心吗。』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680058240",
+      "source": {
+        "scene": "seen6800",
+        "line": 19894,
+        "text_id": 19076040
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076050"
+      ],
+      "next": "after-story.19076050"
+    },
+    {
+      "id": "after-story.19076050",
+      "text": "「那你去看看不就好了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19895,
+        "text_id": 19076050
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076060"
+      ],
+      "next": "after-story.19076060"
+    },
+    {
+      "id": "after-story.19076060",
+      "text": "『蠢货，这么难为情的事情我怎么做得出。』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680058260",
+      "source": {
+        "scene": "seen6800",
+        "line": 19897,
+        "text_id": 19076060
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076070"
+      ],
+      "next": "after-story.19076070"
+    },
+    {
+      "id": "after-story.19076070",
+      "text": "「想看就去啊。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19898,
+        "text_id": 19076070
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076080"
+      ],
+      "next": "after-story.19076080"
+    },
+    {
+      "id": "after-story.19076080",
+      "text": "『反正就是这样，到时你发我照片。』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680058280",
+      "source": {
+        "scene": "seen6800",
+        "line": 19900,
+        "text_id": 19076080
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076090"
+      ],
+      "next": "after-story.19076090"
+    },
+    {
+      "id": "after-story.19076090",
+      "text": "「谁去拍啊…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19901,
+        "text_id": 19076090
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076100"
+      ],
+      "next": "after-story.19076100"
+    },
+    {
+      "id": "after-story.19076100",
+      "text": "『你。』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680058300",
+      "source": {
+        "scene": "seen6800",
+        "line": 19903,
+        "text_id": 19076100
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076110"
+      ],
+      "next": "after-story.19076110"
+    },
+    {
+      "id": "after-story.19076110",
+      "text": "「我哪有这个空。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19904,
+        "text_id": 19076110
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076120"
+      ],
+      "next": "after-story.19076120"
+    },
+    {
+      "id": "after-story.19076120",
+      "text": "『好歹请一天假吧。』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680058320",
+      "source": {
+        "scene": "seen6800",
+        "line": 19906,
+        "text_id": 19076120
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076130"
+      ],
+      "next": "after-story.19076130"
+    },
+    {
+      "id": "after-story.19076130",
+      "text": "「要这么做了，我会被开除的。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19907,
+        "text_id": 19076130
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076140"
+      ],
+      "next": "after-story.19076140"
+    },
+    {
+      "id": "after-story.19076140",
+      "text": "『那可真对不住。』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680058340",
+      "source": {
+        "scene": "seen6800",
+        "line": 19909,
+        "text_id": 19076140
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076150"
+      ],
+      "next": "after-story.19076150"
+    },
+    {
+      "id": "after-story.19076150",
+      "text": "「你是要我被开了吗！」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19910,
+        "text_id": 19076150
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076160"
+      ],
+      "next": "after-story.19076160"
+    },
+    {
+      "id": "after-story.19076160",
+      "text": "『就拜托你了，孝顺儿子。』",
+      "speaker": "秋生",
+      "scene": "chapter",
+      "voice": "680058360",
+      "source": {
+        "scene": "seen6800",
+        "line": 19912,
+        "text_id": 19076160
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076170"
+      ],
+      "next": "after-story.19076170"
+    },
+    {
+      "id": "after-story.19076170",
+      "text": "喀嚓…嘟ー嘟ー…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19913,
+        "text_id": 19076170
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076180"
+      ],
+      "next": "after-story.19076180"
+    },
+    {
+      "id": "after-story.19076180",
+      "text": "他挂了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19914,
+        "text_id": 19076180
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076190"
+      ],
+      "next": "after-story.19076190"
+    },
+    {
+      "id": "after-story.19076190",
+      "text": "「怎么啦？」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680058380",
+      "source": {
+        "scene": "seen6800",
+        "line": 19919,
+        "text_id": 19076190
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG13A"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076200"
+      ],
+      "next": "after-story.19076200"
+    },
+    {
+      "id": "after-story.19076200",
+      "text": "「爸爸又出了什么难题吗？」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680058400",
+      "source": {
+        "scene": "seen6800",
+        "line": 19921,
+        "text_id": 19076200
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG13A"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076210"
+      ],
+      "next": "after-story.19076210"
+    },
+    {
+      "id": "after-story.19076210",
+      "text": "「那人怕不是傻吧。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19922,
+        "text_id": 19076210
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG13A"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076220"
+      ],
+      "next": "after-story.19076220"
+    },
+    {
+      "id": "after-story.19076220",
+      "text": "「我是觉得他挺孩子气的。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680058420",
+      "source": {
+        "scene": "seen6800",
+        "line": 19927,
+        "text_id": 19076220
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076230"
+      ],
+      "next": "after-story.19076230"
+    },
+    {
+      "id": "after-story.19076230",
+      "text": "（不不，他刚才那德性与其说是孩子气，不如说就是个色老头…）",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19928,
+        "text_id": 19076230
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076240"
+      ],
+      "next": "after-story.19076240"
+    },
+    {
+      "id": "after-story.19076240",
+      "text": "「他说什么了吗？」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680058440",
+      "source": {
+        "scene": "seen6800",
+        "line": 19930,
+        "text_id": 19076240
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076250"
+      ],
+      "next": "after-story.19076250"
+    },
+    {
+      "id": "after-story.19076250",
+      "text": "「我也一起帮忙。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680058460",
+      "source": {
+        "scene": "seen6800",
+        "line": 19932,
+        "text_id": 19076250
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG10A"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076260"
+      ],
+      "next": "after-story.19076260"
+    },
+    {
+      "id": "after-story.19076260",
+      "text": "「需要我做些什么呢？」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680058480",
+      "source": {
+        "scene": "seen6800",
+        "line": 19937,
+        "text_id": 19076260
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076270"
+      ],
+      "next": "after-story.19076270"
+    },
+    {
+      "id": "after-story.19076270",
+      "text": "「没事。就别管他了。实在太傻了…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19938,
+        "text_id": 19076270
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG23A"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076280"
+      ],
+      "next": "after-story.19076280"
+    },
+    {
+      "id": "after-story.19076280",
+      "text": "「是吗？下次我问问他看看。」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": "680058500",
+      "source": {
+        "scene": "seen6800",
+        "line": 19943,
+        "text_id": 19076280
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG13A"
+      ],
+      "music_resource": "BGM08A",
+      "alternatives": [
+        "after-story.19076290"
+      ],
+      "next": "after-story.19076290"
+    },
+    {
+      "id": "after-story.19076290",
+      "text": "「千万别。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6800",
+        "line": 19944,
+        "text_id": 19076290
+      },
+      "text_size": 27,
+      "background": "BG044AN1",
+      "portraits": [
+        "CGNG13A"
+      ],
+      "music_resource": "BGM08A",
       "alternatives": [],
       "next": null
     }
   ],
-  "scope": "Original complete newlywed day: Nagisa practising her new surname, reporting marriage to the Furukawas, family celebration, return to their home and the full nighttime conversation about work and shared future. Preserve original voices, expression changes and cleared floor with the lights on before ceiling view. Stop before later job search19072840. Reuse eleven genuine profiles and all34 actual prefix sequences without new menus, synthetic flags or future progress. Incremental new content/media and directly affected save/history/navigation only; historical evidence reused.",
+  "scope": "Original job opportunity and discussion, complete phone calls to Akio and Sanae including simultaneous dialogue, thoughts about the changing town, interview arrangements, first working morning and evening, and Akio telephone request. Stop before the later free afternoon19076300 and retain original final black fade. Reuse eleven genuine profiles and all34 actual prefix sequences without new menus, synthetic flags or future progress. New missing lights-off and sunset room backgrounds only; all characters reused. Incremental new content/media and affected save/history/navigation only; historical evidence reused.",
   "credit_source": "reference/original/scripts/source/seen9076.ss:18",
   "source_tables": [
     {
