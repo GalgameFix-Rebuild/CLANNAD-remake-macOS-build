@@ -49980,5 +49980,226 @@
     "layout_reference": "CGSN14A",
     "screen_top": 26.25,
     "screen_bottom": 720.0
+  },
+  {
+    "resource": "BG144AH",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after53/BG144AH.png",
+    "reference": "reference/original/images/BG144AH/BG144AH.png",
+    "people": [],
+    "prompt": "Use case: precise-object-edit. Asset type: opaque16:9 CLANNAD room background BG144AH, summer daytime cleared-floor apartment with two dango.\nImage1 is the adopted exact same-camera day cleared-floor room mother. Image2 is original BG144AH and authoritative for the summer electric fan and props. Preserve Image1 exactly: left frosted sliding window, lavender curtain tied at right, wood beams, phone/toiletries/book shelf, CRT and cabinet with two dango (orange above green), tall chest, unlit lamp and wicker ornaments, pink rolled bedding and the small PEACH GEOMETRIC quilt edge at bottom. Keep cleared tatami floor, with NO low table, cushion or ghost furniture. The original summer change is the small mint-green electric floor fan at lower-left by the window, with proper round grille, blades, neck and base, original scale and convincing contact. Soft bright natural daylight from left, same warm wood and room rendering. Do not change composition, camera, any furniture or fabric patterns; no blue plaid quilt here (this target has peach geometric bedding). Empty room, no people, UI, text or watermark, full opaque16:9.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-bd478c03-2765-4375-ab4e-e765c00039ef.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after44/BG044AH.png",
+        "role": "Adopted same-camera cleared-floor two-dango day room mother",
+        "sha256": "d2c35ac54d6f7cab2a1641a36da5b4531c24a76c517aaf51dab1c6812a73a2fa"
+      },
+      {
+        "path": "reference/original/images/BG144AH/BG144AH.png",
+        "role": "Original summer fan, day light and peach geometric bedding edge",
+        "sha256": "1a28027d05a25de1e9e8f73d623b7a0720247effb022aa602fb9a35b8fd2f0e7"
+      }
+    ],
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "533555b2a686681084d625ab04f9d4070634b593f24b226c5e01e04ea1dbff4d",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Raw output viewed individually before adoption. Original cleared floor, fan, two dango, peach geometric bedding and day/sunset versus indoor lights-on night, or Nagisa original tiny mouth differences, eye openness, pajama patterns and clasped sleeve-covered hands checked. Portrait3:4 mother canvas preserved; no resize, color or alpha modification.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "BG144AN1H",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after53/BG144AN1H.png",
+    "reference": "reference/original/images/BG144AN1H/BG144AN1H.png",
+    "people": [],
+    "prompt": "Use case: precise-object-edit. Asset type: opaque16:9 CLANNAD apartment BG144AN1H, summer night room WITH indoor lights ON, fully closed curtain, two dango and cleared floor.\nImage1 is the adopted exact same-camera lights-on cleared-floor night room mother. Image2 is original BG144AN1H and controls the original summer fan and interior ambience. Keep Image1 exact framing and furniture, closed lavender curtain, two stacked dango orange-on-green, CRT/cabinet, phone shelf, chest, pink rolled bedding, wicker ornaments and small PEACH GEOMETRIC quilt edge along bottom. Add only the original small mint-green electric floor fan by the curtain at lower-left with coherent grille/blades/neck/base and original scale. Room has warm-neutral diffuse indoor illumination as Image2; fully closed curtain, no visible sunbeam and not cool-blue lights-off darkness. The decorative lamp and TV screen remain off; illumination is general room light. Floor stays clear of low table and cushions. Preserve camera/crop and all objects/materials, no extra furniture or people. Polished hand-painted anime background matching Image1, opaque16:9, no text, UI or watermark.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-632a25e4-00b7-4297-8917-a2e9780313e3.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after46/BG044AN1H.png",
+        "role": "Adopted same-camera cleared-floor lights-on closed-curtain room mother",
+        "sha256": "dd71ed33bfba9de04371e77833c4c39ed27c1fd6627eea4a85c044ca2a14ec22"
+      },
+      {
+        "path": "reference/original/images/BG144AN1H/BG144AN1H.png",
+        "role": "Original summer fan, indoor lighting and peach geometric bedding edge",
+        "sha256": "d81550d7a510a262ffd6b7e0f555092e3b02f976f52b135a0eb7403aadc6b958"
+      }
+    ],
+    "size": [
+      1670,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1670,
+      941
+    ],
+    "sha256": "2f78bacf13fdfb71137dcdd25ee2186673b7f241e70056eac493f0c02c88fba9",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Raw output viewed individually before adoption. Original cleared floor, fan, two dango, peach geometric bedding and day/sunset versus indoor lights-on night, or Nagisa original tiny mouth differences, eye openness, pajama patterns and clasped sleeve-covered hands checked. Portrait3:4 mother canvas preserved; no resize, color or alpha modification.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "BG144AYH",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after53/BG144AYH.png",
+    "reference": "reference/original/images/BG144AYH/BG144AYH.png",
+    "people": [],
+    "prompt": "Use case: lighting-weather. One opaque16:9 CLANNAD game background BG144AYH, same summer cleared-floor two-dango apartment at sunset.\nImage1 is the exact prepared day cleared-floor mother, controlling camera, geometry, props and rendering. Image2 original BG144AYH controls warm sunset direction. Change daylight to original warm golden afternoon light from the LEFT frosted window, with coherent long shadows and readable warm wood. Keep original right-tied lavender curtain, mint fan, two dango orange-on-green, phone/toiletries shelf, CRT/cabinet, chest, pink rolled bedding, wicker ornaments, unlit lamp and small PEACH GEOMETRIC bedding edge at bottom. Tatami remains fully clear: no low table or cushion. Do not add furniture, change patterns to blue plaid, close curtains or alter camera/crop. Match mother's polished painted anime scenery; empty room, opaque full16:9, no people, text/UI/watermark.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b69434c3-a375-46d6-9f9d-9c0ecf20e1c6.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after53/BG144AH.png",
+        "role": "New same-camera cleared-floor day mother",
+        "sha256": "533555b2a686681084d625ab04f9d4070634b593f24b226c5e01e04ea1dbff4d",
+        "generation_input_path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-bd478c03-2765-4375-ab4e-e765c00039ef.png"
+      },
+      {
+        "path": "reference/original/images/BG144AYH/BG144AYH.png",
+        "role": "Original warm sunset and same-room props",
+        "sha256": "7c969dfd2a46edec5d4bae076a943fd29fdf58d457e063b622c26879c4acbb42"
+      }
+    ],
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "aee9858a7727fe44ec1fdad95663629223897d98ba1345dbc89fc350c26b4423",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Raw output viewed individually before adoption. Original cleared floor, fan, two dango, peach geometric bedding and day/sunset versus indoor lights-on night, or Nagisa original tiny mouth differences, eye openness, pajama patterns and clasped sleeve-covered hands checked. Portrait3:4 mother canvas preserved; no resize, color or alpha modification.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "CGNG13EZ",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after53/CGNG13EZ.png",
+    "reference": "reference/original/images/cgng13ez/cgng13ez.png",
+    "people": [
+      "Nagisa Okazaki, adult married character"
+    ],
+    "prompt": "Use case: identity-preserve. Asset type: one transparent CLANNAD upper-body sprite of adult married Nagisa Okazaki, early20s, in her original cream-and-yellow floral pajamas, hands lightly clasped at her upper chest.\nIMAGE ROLES: Image1 adopted CGNG10EZ is the exact same-pose/costume/rendering mother. Image2 is the original target resource and controls exact eye openness, gaze, brows, mouth and blush. Keep the mother's adult identity and facial proportions, short brown hair, two long ahoge, two red hair clips on viewer-right, head angle, eye size, hand contacts and sleeve coverage, cream/yellow pajama panels, tiny floral motifs, yellow pointed collar and front button/placket. No jewelry, bow, extra fingers, new hand gesture or new garments. Soft neutral diffuse illumination; clean anime contours and refined soft cel shading matching the mother. Preserve Image1 EXACT portrait3:4 canvas (1086wide by1448high), scale, placement and intended upper-body crop; full hair and visible hands, no added legs or zoom-out. Exactly one isolated character on genuine transparent alpha PNG. No background/checkerboard, colored fringe, floating specks, text, UI or watermark. Output a new missing variant and leave the mother file unchanged.\nEXPRESSION ONLY: Match original13EZ open amber-brown eyes and slight questioning/concerned brows, gentle original blush and extremely tiny partly-open mouth, a narrow near-closed opening with a small lower-lip highlight. Remove the mother's smile. The mouth is noticeably smaller/narrower than14EZ round O. Keep original eyelid openness exactly; no drooping/sleepy lids, tears, sweat or exaggerated surprise.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-693c155d-dfa8-4002-86c0-1e86ae54c502.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/may10/CGNG10EZ.png",
+        "role": "Adopted same-pose 3:4 pajama sprite mother; exact hands/crop/rendering",
+        "sha256": "8594982aef1bfa1ddc3bc70df5e960f8f8617c115110a4dd1147e541e6d1a7b0"
+      },
+      {
+        "path": "reference/original/images/cgng13ez/cgng13ez.png",
+        "role": "Original eye shape, questioning brows and tiny narrowly parted mouth",
+        "sha256": "6230d4a15b1c34ea6547a31519f4e3403b40dce8f80b32f9a6f1a4d5e254ef27"
+      }
+    ],
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      197,
+      20,
+      905,
+      1448
+    ],
+    "sha256": "5c207057eba8842855830541edbf2dfa69270ee1c527e711df41a6cfe9d0a7e3",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Raw output viewed individually before adoption. Original cleared floor, fan, two dango, peach geometric bedding and day/sunset versus indoor lights-on night, or Nagisa original tiny mouth differences, eye openness, pajama patterns and clasped sleeve-covered hands checked. Portrait3:4 mother canvas preserved; no resize, color or alpha modification.",
+    "source_opaque_bounds": [
+      380,
+      112,
+      928,
+      960
+    ],
+    "layout_reference": "CGNG10EZ",
+    "screen_top": 84.75,
+    "screen_bottom": 720.0
+  },
+  {
+    "resource": "CGNG14EZ",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after53/CGNG14EZ.png",
+    "reference": "reference/original/images/cgng14ez/cgng14ez.png",
+    "people": [
+      "Nagisa Okazaki, adult married character"
+    ],
+    "prompt": "Use case: identity-preserve. Asset type: one transparent CLANNAD upper-body sprite of adult married Nagisa Okazaki, early20s, in her original cream-and-yellow floral pajamas, hands lightly clasped at her upper chest.\nIMAGE ROLES: Image1 adopted CGNG10EZ is the exact same-pose/costume/rendering mother. Image2 is the original target resource and controls exact eye openness, gaze, brows, mouth and blush. Keep the mother's adult identity and facial proportions, short brown hair, two long ahoge, two red hair clips on viewer-right, head angle, eye size, hand contacts and sleeve coverage, cream/yellow pajama panels, tiny floral motifs, yellow pointed collar and front button/placket. No jewelry, bow, extra fingers, new hand gesture or new garments. Soft neutral diffuse illumination; clean anime contours and refined soft cel shading matching the mother. Preserve Image1 EXACT portrait3:4 canvas (1086wide by1448high), scale, placement and intended upper-body crop; full hair and visible hands, no added legs or zoom-out. Exactly one isolated character on genuine transparent alpha PNG. No background/checkerboard, colored fringe, floating specks, text, UI or watermark. Output a new missing variant and leave the mother file unchanged.\nEXPRESSION ONLY: Match original14EZ open amber-brown eyes, original brows/gaze and gentle blush. Replace the mother's smile by original tiny rounded open O mouth with visible inner mouth, slightly rounder and more open than13EZ. Preserve original eye shape and openness; no enlarged eyes, sleepy lids, new smile, tears or sweat. Only the intended subtle facial difference changes.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-32b1bebf-d788-41ec-8304-f11a998379d0.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/may10/CGNG10EZ.png",
+        "role": "Adopted same-pose 3:4 pajama sprite mother; exact hands/crop/rendering",
+        "sha256": "8594982aef1bfa1ddc3bc70df5e960f8f8617c115110a4dd1147e541e6d1a7b0"
+      },
+      {
+        "path": "reference/original/images/cgng14ez/cgng14ez.png",
+        "role": "Original eye openness, brows and tiny round open mouth",
+        "sha256": "8c83e4aa8fe0641bd68948b678c87dea0b2071e00fd33725e800147d3a37201e"
+      }
+    ],
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      198,
+      21,
+      904,
+      1448
+    ],
+    "sha256": "8c7579b3ea7dca0582ac6d8d795f83902f73b27ad6bdb40085952aad6d1aef2d",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Raw output viewed individually before adoption. Original cleared floor, fan, two dango, peach geometric bedding and day/sunset versus indoor lights-on night, or Nagisa original tiny mouth differences, eye openness, pajama patterns and clasped sleeve-covered hands checked. Portrait3:4 mother canvas preserved; no resize, color or alpha modification.",
+    "source_opaque_bounds": [
+      380,
+      112,
+      928,
+      960
+    ],
+    "layout_reference": "CGNG10EZ",
+    "screen_top": 84.75,
+    "screen_bottom": 720.0
   }
 ]

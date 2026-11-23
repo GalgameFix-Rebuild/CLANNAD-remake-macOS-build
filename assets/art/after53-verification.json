@@ -1,0 +1,217 @@
+{
+  "status": "completed",
+  "chapter_key": "after-53",
+  "title": "After Story · 八月下旬的照料",
+  "score_fingerprint": "029ec1d4c1572293",
+  "user_art_acceptance": "pending",
+  "review_scope": "Complete original first late-August care section, rice-ball narration,2am/4am lights-on care and Yoshino allowing rest; five new raw art resources,23 original voices and directly affected previous early-August saves. Prior media evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "6ab7f43fe845cef5a9f9728e1aeb73923eea26ba",
+    "previous_fingerprint": "915a7301b2a5ea56",
+    "previous_events": 187681,
+    "previous_messages": 94511,
+    "previous_score": "assets/direction/opening-after52-complete-v5.json",
+    "previous_story": "assets/story/opening-after52-complete-v5.json",
+    "chapter_key": "after-53",
+    "title": "After Story · 八月下旬的照料",
+    "source_ranges": {
+      "seen6801.ss": [
+        833,
+        1052
+      ]
+    },
+    "previous_art_count": 1418,
+    "previous_art_canonical_sha256": "50770704c23f449b387c6938cb529b698999a57bf764134e61719905953733e3",
+    "previous_scene_anchors": 3466,
+    "previous_scene_anchors_canonical_sha256": "841bd46710a566149865f26f967dc98aa6e89ecfbd20e5e29891e4752e0f6895",
+    "scope_notes": [
+      "Complete first late-August section: morning nausea, evening concerns and source ice/sour-food dialogue, nighttime rice balls and2am/4am care, Yoshino giving a tired Tomoya rest; stop before second late-August header at1053, next19087310.",
+      "Preserve original sunset tone7 then0; nighttime room is lights-ON with closed curtain and clear floor. Do not apply lights-off night tone9 here.",
+      "Reuse eleven genuine profiles and34 actual prefixes plus both restaurant choices:68 genuine paths, no duplicate witnesses, synthetic flags or future progress.",
+      "Five raw new PNGs and9 unchanged resources reused directly. All three rooms keep original peach geometric bedding edge; do not carry the previous lights-off blue plaid into these original H variants.",
+      "New Nagisa expressions retain exact3:4 mother canvas1086x1448, pajama patterns, sleeve-covered clasped hands and original tiny narrow versus round mouth.",
+      "Clock/ceiling background, rice balls, alarm beeps and humming follow original images/text/voices; no invented effects or CG. Source ends on BG049, with no additional black fade.",
+      "Incremental23 original voices and affected previous early-August live/finished saves, history and navigation only; old media evidence reused."
+    ]
+  },
+  "totals": {
+    "messages": 94589,
+    "events": 187825,
+    "original_voices": 40408,
+    "logical_art_resources": 1423,
+    "canonical_art_pngs": 1417,
+    "checkpoints": 5539,
+    "timeline_anchors": 3487,
+    "timeline_kinds": {
+      "scene": 4737,
+      "choice": 306
+    },
+    "timeline_links": 6002
+  },
+  "incremental": {
+    "messages": 78,
+    "events": 144,
+    "original_voices_used": 23,
+    "new_voice_files": 23,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 5,
+    "new_portraits": 2,
+    "new_backgrounds": 3,
+    "new_logical_resources": 5,
+    "reused_art": 9,
+    "new_timeline_anchors": 21,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after53/python-tests.log",
+      "artifacts/after53/rust-tests.log",
+      "artifacts/after53/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after53/new-audio-verification.json",
+    "comparison": "artifacts/after53/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 26,
+      "record": "artifacts/after53/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 12,
+      "record": "artifacts/after53/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 38,
+  "native_temporary_storage": "Rust UI tests, native runtime and Chrome use chapter workspace temporary storage. Xvfb uses unprivileged user/mount namespace with chapter-local /tmp and bound X11 socket directory; no host mounts changed or unrelated cleanup.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "New complete late-August care chapter, five new raw art resources, original sunset and lights-on night scenes, affected previous saves/history/navigation only.",
+    "raw_resources": [
+      "BG144AH",
+      "BG144AN1H",
+      "BG144AYH",
+      "CGNG13EZ",
+      "CGNG14EZ"
+    ],
+    "contact_sheets": [
+      "artifacts/after53/native-review/native-navigation-0.jpg",
+      "artifacts/after53/native-review/native-navigation-1.jpg",
+      "artifacts/after53/native-review/native-saves-0.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after53/native-saves/saved-scenes/after53-art-BG144AH.png",
+      "artifacts/after53/native-saves/saved-scenes/after53-art-BG144AYH.png",
+      "artifacts/after53/native-saves/saved-scenes/after53-art-BG144AN1H.png",
+      "artifacts/after53/native-saves/saved-scenes/after53-art-CGNG13EZ.png",
+      "artifacts/after53/native-saves/saved-scenes/after53-art-CGNG14EZ.png",
+      "artifacts/after53/native-navigation/group-37/after-story.19086590.png",
+      "artifacts/after53/native-navigation/group-37/after-story.19087190.png",
+      "artifacts/after53/native-saves/saved-scenes/after53-scene-19087300.png"
+    ],
+    "checks": [
+      "All26 navigation entries and12 saved/resumed cases viewed through three final contact sheets, eight focused native frames and all five raw PNGs inspected.",
+      "Three rooms preserve original fan, two orange-on-green dango, cleared floor and peach geometric bedding edge; day/sunset right-tied curtain, indoor lights-on night fully closed curtain. No table or cushion remnants.",
+      "Nagisa pajama portraits preserve3:4 mother canvas, complete head, costume patterns and sleeve-covered clasped hands. Tiny narrow and round open mouths remain distinct. No visible colored alpha fringe in actual game composition; raw bytes unchanged.",
+      "Original sunset tone7 and reset0,2am/4am lights-on tone0 checked; source ceiling/clock background and text-only alarm/rice balls/humming retained without extra sound/CG.",
+      "End retains original BG049 street with no extra black fade. Next chapter must inherit this street before any new HAIKEI.",
+      "All68 genuine entry paths and78 snapshots restored; previous early-August live/finished saves continue, prior bad ending remains ended. History is undated and inspection grants no normal progress.",
+      "Only23 new voices checked; old media evidence reused. Native app/display/audio cleanup confirmed, no host mounts changed or unrelated cleanup."
+    ],
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19086520"
+    ],
+    "first_message": "after-story.19086530",
+    "terminal_messages": [
+      "after-story.19087300"
+    ],
+    "last_message_background": "BG049",
+    "finished_background": "BG049",
+    "extra_black_fade_added": false,
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19087310",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "predicate_only_fixtures": 0,
+    "genuine_entry_paths": 68,
+    "branch_message_counts": [
+      78
+    ],
+    "all_new_node_snapshots_restored": 78,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [
+      7,
+      0
+    ],
+    "prior_routes_and_menus_unchanged": true,
+    "original_month_heading": "八月下旬",
+    "concrete_date_invented": false,
+    "night_scene": {
+      "background": "BG144AN1H",
+      "indoor_lights_on": true,
+      "character_tone": 0,
+      "first_message": "after-story.19086920"
+    },
+    "original_alarm_and_rice_balls_and_humming_use_source_text_and_existing_media": true,
+    "new_authored_sound_effects": 0,
+    "new_event_cgs": 0,
+    "original_visual_props": [
+      "original fan/two dango with cleared floor in all three room variants",
+      "day/sunset right-tied curtain and indoor-lights-on night fully closed curtain",
+      "original peach geometric bedding edge, not the previous lights-off blue plaid",
+      "Nagisa source3:4 mother canvas1086x1448, sleeve-covered clasped hands, pajama patterns and tiny narrow versus round mouth"
+    ]
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after53/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "7975e0ac5fdfa8ab4a9d89bed2ed4b2f241f7db00f726afbdd0aa2fa9e1622fa",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "6ab7f43fe845cef5a9f9728e1aeb73923eea26ba",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after53/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after53.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after53-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 5,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

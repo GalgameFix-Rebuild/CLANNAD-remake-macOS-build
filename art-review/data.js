@@ -9119,6 +9119,14 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGNG32F",
           "label": "渚 · 餐厅工作服"
+        },
+        {
+          "id": "CGNG13EZ",
+          "label": "渚 · 睡衣交握双手小嘴"
+        },
+        {
+          "id": "CGNG14EZ",
+          "label": "渚 · 睡衣交握双手圆口"
         }
       ],
       "versions": [
@@ -11193,6 +11201,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "7666096b02abc6a9eceaf89308ac8f29030f9e4fb5f0f50c3e095949f50f8b4a",
               "source": "reference/original/images/cgng32f/cgng32f.png"
+            },
+            "CGNG13EZ": {
+              "src": "../reference/original/images/cgng13ez/cgng13ez.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                928,
+                960
+              ],
+              "sha256": "6230d4a15b1c34ea6547a31519f4e3403b40dce8f80b32f9a6f1a4d5e254ef27",
+              "source": "reference/original/images/cgng13ez/cgng13ez.png"
+            },
+            "CGNG14EZ": {
+              "src": "../reference/original/images/cgng14ez/cgng14ez.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                928,
+                960
+              ],
+              "sha256": "8c83e4aa8fe0641bd68948b678c87dea0b2071e00fd33725e800147d3a37201e",
+              "source": "reference/original/images/cgng14ez/cgng14ez.png"
             }
           }
         },
@@ -13267,6 +13301,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "277d69c59096934a364413228ac1a1ed550631ca233ecad1d12ebb709e978a57",
               "source": "assets/art/after48/CGNG32F.png"
+            },
+            "CGNG13EZ": {
+              "src": "../assets/art/after53/CGNG13EZ.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                0,
+                16,
+                1068,
+                1448
+              ],
+              "sha256": "5c207057eba8842855830541edbf2dfa69270ee1c527e711df41a6cfe9d0a7e3",
+              "source": "assets/art/after53/CGNG13EZ.png"
+            },
+            "CGNG14EZ": {
+              "src": "../assets/art/after53/CGNG14EZ.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                0,
+                17,
+                1054,
+                1448
+              ],
+              "sha256": "8c7579b3ea7dca0582ac6d8d795f83902f73b27ad6bdb40085952aad6d1aef2d",
+              "source": "assets/art/after53/CGNG14EZ.png"
             }
           }
         }
@@ -43944,6 +44004,27 @@ window.ART_REVIEW_DATA = {
         "CGSN14A",
         "CGSN16A",
         "CGSN21A"
+      ]
+    },
+    {
+      "id": "chapter-after-53",
+      "date": "after-53",
+      "name": "After Story · 八月下旬的照料",
+      "resources": [
+        "BG049",
+        "BG090",
+        "BG144AH",
+        "BG144AN1H",
+        "BG144AYH",
+        "CGNG10EZ",
+        "CGNG13EZ",
+        "CGNG14EZ",
+        "CGNG18EZ",
+        "CGNG23E",
+        "CGNG25E",
+        "CGNG30E",
+        "CGNG31E",
+        "CGNG32E"
       ]
     }
   ],
@@ -113595,7 +113676,247 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG144AH": {
+      "id": "BG144AH",
+      "resource": "BG144AH",
+      "label": "夏季清空房间 · 白天",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG144AH": {
+              "src": "../reference/original/images/BG144AH/BG144AH.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "1a28027d05a25de1e9e8f73d623b7a0720247effb022aa602fb9a35b8fd2f0e7",
+              "source": "reference/original/images/BG144AH/BG144AH.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG144AH": {
+              "src": "../assets/art/after53/BG144AH.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "533555b2a686681084d625ab04f9d4070634b593f24b226c5e01e04ea1dbff4d",
+              "source": "assets/art/after53/BG144AH.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG144AN1H": {
+      "id": "BG144AN1H",
+      "resource": "BG144AN1H",
+      "label": "夏季清空房间 · 夜间开灯",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG144AN1H": {
+              "src": "../reference/original/images/BG144AN1H/BG144AN1H.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "d81550d7a510a262ffd6b7e0f555092e3b02f976f52b135a0eb7403aadc6b958",
+              "source": "reference/original/images/BG144AN1H/BG144AN1H.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG144AN1H": {
+              "src": "../assets/art/after53/BG144AN1H.png",
+              "width": 1670,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1670,
+                941
+              ],
+              "sha256": "2f78bacf13fdfb71137dcdd25ee2186673b7f241e70056eac493f0c02c88fba9",
+              "source": "assets/art/after53/BG144AN1H.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG144AYH": {
+      "id": "BG144AYH",
+      "resource": "BG144AYH",
+      "label": "夏季清空房间 · 夕阳",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG144AYH": {
+              "src": "../reference/original/images/BG144AYH/BG144AYH.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "7c969dfd2a46edec5d4bae076a943fd29fdf58d457e063b622c26879c4acbb42",
+              "source": "reference/original/images/BG144AYH/BG144AYH.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG144AYH": {
+              "src": "../assets/art/after53/BG144AYH.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "aee9858a7727fe44ec1fdad95663629223897d98ba1345dbc89fc350c26b4423",
+              "source": "assets/art/after53/BG144AYH.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG13EZ": {
+      "id": "CGNG13EZ",
+      "resource": "CGNG13EZ",
+      "label": "渚 · 睡衣交握双手小嘴",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG13EZ": {
+              "src": "../reference/original/images/cgng13ez/cgng13ez.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                928,
+                960
+              ],
+              "sha256": "6230d4a15b1c34ea6547a31519f4e3403b40dce8f80b32f9a6f1a4d5e254ef27",
+              "source": "reference/original/images/cgng13ez/cgng13ez.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG13EZ": {
+              "src": "../assets/art/after53/CGNG13EZ.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                0,
+                16,
+                1068,
+                1448
+              ],
+              "sha256": "5c207057eba8842855830541edbf2dfa69270ee1c527e711df41a6cfe9d0a7e3",
+              "source": "assets/art/after53/CGNG13EZ.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNG14EZ": {
+      "id": "CGNG14EZ",
+      "resource": "CGNG14EZ",
+      "label": "渚 · 睡衣交握双手圆口",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNG14EZ": {
+              "src": "../reference/original/images/cgng14ez/cgng14ez.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                380,
+                112,
+                928,
+                960
+              ],
+              "sha256": "8c83e4aa8fe0641bd68948b678c87dea0b2071e00fd33725e800147d3a37201e",
+              "source": "reference/original/images/cgng14ez/cgng14ez.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNG14EZ": {
+              "src": "../assets/art/after53/CGNG14EZ.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                0,
+                17,
+                1054,
+                1448
+              ],
+              "sha256": "8c7579b3ea7dca0582ac6d8d795f83902f73b27ad6bdb40085952aad6d1aef2d",
+              "source": "assets/art/after53/CGNG14EZ.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-52"
+  "defaultChapter": "chapter-after-53"
 };

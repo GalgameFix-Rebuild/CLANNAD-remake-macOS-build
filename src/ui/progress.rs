@@ -1019,4 +1019,11 @@ mod tests {
         for id in ["after-story.19085620","after-story.19085780","after-story.19085870","after-story.19086320","after-story.19086370","after-story.19086390","after-story.19086430","after-story.19086460","after-story.19086520"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());}
         ui.perform(Action::Jump("after-story.19086390".into()));assert_eq!(ui.director.state.resource,"KURO");assert_eq!(ui.director.state.portraits,vec!["CGSN21A"]);ui.perform(Action::Jump("after-story.19086430".into()));assert_eq!(ui.director.state.resource,"BG144AN2");assert!(ui.director.state.portraits.is_empty());ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("八月上旬")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
+
+    #[test]
+    fn after53_late_august_care_lights_on_pajamas_saves_and_history_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after53-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["after-story.19086530","after-story.19086580","after-story.19086790","after-story.19086890","after-story.19086920","after-story.19086940","after-story.19086990","after-story.19087190","after-story.19087300"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());}
+        ui.perform(Action::Jump("after-story.19086940".into()));assert_eq!(ui.director.state.resource,"BG144AN1H");assert_eq!(ui.director.state.portraits,vec!["CGNG13EZ"]);assert_eq!(ui.director.state.flags.get("@キャラ色").copied().unwrap_or(0),0);ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("八月下旬的照料")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
 }
