@@ -1,0 +1,34 @@
+{
+  "scope": "Becoming family: one spring detention-building exterior and three existing resources reused directly.",
+  "resources": 4,
+  "new": 1,
+  "reused": 3,
+  "new_physical_pngs": 1,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "BG055",
+      "output": "assets/art/after45/BG055.png",
+      "sha256": "a4ef1ed24aa16a2866b1419a62cc407217143d18ec5eb5deb53b9d7c08faaf83",
+      "new": true
+    },
+    {
+      "resource": "BG056",
+      "output": "assets/art/after39/BG056.png",
+      "sha256": "1542558ee6cd4696fcfcf424e2c4627bbcdb4d971846a7cde7646f4a163fe192",
+      "new": false
+    },
+    {
+      "resource": "CGNG10B",
+      "output": "assets/art/may14/CGNG10B.png",
+      "sha256": "e7aaabd4ac4ff718f871f9213768986c74b15b7a98a1a79d4ad51046180fe72f",
+      "new": false
+    },
+    {
+      "resource": "CGNG13B",
+      "output": "assets/art/may12/CGNG13B.png",
+      "sha256": "8b8c18bd1923715fd0b26bc86df63153ff1011e48a20f3128fe5b865d10cc11d",
+      "new": false
+    }
+  ]
+}

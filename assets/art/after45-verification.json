@@ -1,0 +1,197 @@
+{
+  "status": "completed",
+  "chapter_key": "after-45",
+  "title": "After Story · 成为家人",
+  "score_fingerprint": "20b294d3e0463418",
+  "user_art_acceptance": "pending",
+  "review_scope": "New father visit, departure and marriage registration, plus directly affected graduation live/mid-tail/finished saves, history and navigation. Prior media evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "5b02ee09920810367d2e1a14ff35e926b9021dea",
+    "previous_fingerprint": "15b6472dae9bb252",
+    "previous_events": 184628,
+    "previous_messages": 92870,
+    "previous_score": "assets/direction/opening-after44-complete-v5.json",
+    "previous_story": "assets/story/opening-after44-complete-v5.json",
+    "chapter_key": "after-45",
+    "title": "After Story · 成为家人",
+    "source_ranges": {
+      "seen6800.ss": [
+        18432,
+        18558
+      ]
+    },
+    "previous_art_count": 1385,
+    "previous_art_canonical_sha256": "a49734b719923bd87d91fafdf62ebf302119579f13f613cc539a02537edc0450",
+    "previous_scene_anchors": 3212,
+    "previous_scene_anchors_canonical_sha256": "27bd6affd598fd1bf35e3b3302fa36a2cd1898eb49fd2ea987ace7f9073cf458",
+    "scope_notes": [
+      "Original father meeting, departure and marriage registration/new name; stop before newlywed home conversation19070510.",
+      "Reuse eleven genuine profiles and all34 actual after44 prefix sequences, with no new menus or duplicate witness file.",
+      "Previous live graduation save must retain and play its original FGNG11 tail before this new scene; previous finished save resumes after that tail.",
+      "One raw spring exterior BG055, three existing resources reused directly; empty partition scene remains without an invented father portrait.",
+      "Original24 voices inspected; existing music reused, no whole-library decode.",
+      "Incremental new content/media and directly affected save/history/navigation only."
+    ]
+  },
+  "totals": {
+    "messages": 92921,
+    "events": 184723,
+    "original_voices": 39753,
+    "logical_art_resources": 1386,
+    "canonical_art_pngs": 1380,
+    "checkpoints": 5242,
+    "timeline_anchors": 3227,
+    "timeline_kinds": {
+      "scene": 4477,
+      "choice": 305
+    },
+    "timeline_links": 5739
+  },
+  "incremental": {
+    "messages": 51,
+    "events": 95,
+    "original_voices_used": 24,
+    "new_voice_files": 24,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 1,
+    "new_portraits": 0,
+    "new_backgrounds": 1,
+    "new_logical_resources": 1,
+    "reused_art": 3,
+    "new_timeline_anchors": 15,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after45/python-tests.log",
+      "artifacts/after45/rust-tests.log",
+      "artifacts/after45/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after45/new-audio-verification.json",
+    "comparison": "artifacts/after45/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 16,
+      "record": "artifacts/after45/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 6,
+      "record": "artifacts/after45/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 22,
+  "native_tail_test_timeout_seconds": 25,
+  "native_tail_timeout_reason": "Original 8s+3s CG holds plus the new scene fades and noninterruptible2s wait exceed the verifier default12s. Only this mid-tail fixture gets25s; all original assertions retained. Navigation and repeated save checks both exited0.",
+  "native_temporary_storage": "Native runtime and Chrome temporary files use chapter workspace. System /tmp returned errno122; each Xvfb runs in its own unprivileged user/mount namespace with chapter-local /tmp and only X11 socket directory bound for the verifier. No host mount changed or unrelated files removed.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "Only new father meeting, spring exterior and marriage registration plus directly affected graduation saves, rollback, history and navigation.",
+    "raw_resources": [
+      "BG055"
+    ],
+    "contact_sheets": [
+      "artifacts/after45/native-review/native-navigation-0.jpg",
+      "artifacts/after45/native-review/native-saves-0.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after45/native-saves/saved-scenes/after45-art-BG055-art.png",
+      "artifacts/after45/native-navigation/group-37/after-story.19070050.png"
+    ],
+    "checks": [
+      "All16 navigation and6 saved/resumed scenes viewed through both contact sheets; spring exterior with existing Nagisa and father dialogue inspected at full native size.",
+      "Same building, gate, guard booth, tree, road and spring foliage retained; soft daylight fits reused neutral Nagisa portraits without edge/color conflict.",
+      "Original empty speaking partition retained without an invented father portrait; father name and Chinese dialogue readable.",
+      "Marriage registration uses original black scene, no invented CG or date badge.",
+      "Live, mid-tail and finished graduation saves preserve original tail timing then reach first father meeting; rollback returns to last graduation message. Native mid-tail timeout raised only for that fixture to25s because original waits/fades exceed default12s.",
+      "Old father bad ending stays closed; new finished chapter, history, save/load and inspection progress isolation checked.",
+      "Native temporary files isolated under chapter workspace; Xvfb private user/mount namespace avoids system /tmp quota without changing host mounts or deleting other files.",
+      "No previous media or complete school suite rerun."
+    ],
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19069990"
+    ],
+    "first_message": "after-story.19070000",
+    "terminal_messages": [
+      "after-story.19070500"
+    ],
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19070510",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "predicate_only_fixtures": 0,
+    "new_choice_paths": 34,
+    "branch_message_counts": [
+      51
+    ],
+    "all_new_node_snapshots_restored": 51,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [],
+    "prior_routes_and_menus_unchanged": true,
+    "previous_graduation_tail": {
+      "resource": "FGNG11",
+      "window_hidden": true,
+      "holds_ms": [
+        8000,
+        3000
+      ],
+      "live_save_plays_tail": true,
+      "mid_tail_save_continues": true,
+      "finished_save_resumes_after_tail": true
+    },
+    "original_visual_props": [
+      "empty speaking partition without invented father portrait",
+      "spring exterior at same detention-building location",
+      "registration narration over original black scene"
+    ]
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after45/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "420f7181eac0adc2e8fef59425d6e7bf0648af3857e363a1d2bdf44e3fbe2b3e",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "5b02ee09920810367d2e1a14ff35e926b9021dea",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after45/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after45.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after45-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 1,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

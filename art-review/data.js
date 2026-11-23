@@ -43050,6 +43050,17 @@ window.ART_REVIEW_DATA = {
         "FGNG10E",
         "FGNG11"
       ]
+    },
+    {
+      "id": "chapter-after-45",
+      "date": "after-45",
+      "name": "After Story · 成为家人",
+      "resources": [
+        "BG055",
+        "BG056",
+        "CGNG10B",
+        "CGNG13B"
+      ]
     }
   ],
   "chapterAssets": {
@@ -111116,7 +111127,55 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG055": {
+      "id": "BG055",
+      "resource": "BG055",
+      "label": "拘置所外景 · 春日",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG055": {
+              "src": "../reference/original/images/BG055/BG055.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "acdc759f132cd541fb06379f106f9ee3d7a37bcd5ff8b7a776021d0b822d87b0",
+              "source": "reference/original/images/BG055/BG055.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG055": {
+              "src": "../assets/art/after45/BG055.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "a4ef1ed24aa16a2866b1419a62cc407217143d18ec5eb5deb53b9d7c08faaf83",
+              "source": "assets/art/after45/BG055.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-44"
+  "defaultChapter": "chapter-after-45"
 };

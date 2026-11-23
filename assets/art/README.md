@@ -223,3 +223,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 冬日的守候：新增收起被炉桌的冬季房间 `BG244A`、闭帘夜间开灯 `BG244AN1`、夕阳 `BG244AY` 和冬季夜间公寓外景 `BG241N` 四张原始PNG；八项人物立绘直接复用。保留暖炉、双团子和卷起寝具，按原公寓夕阳色调7与夜间色调9显示；游戏和审阅页直接引用正式源文件，生成位置为符号链接。见 [provenance.json](after43/provenance.json)、[after43-reuse.json](after43-reuse.json) 与 [after43-verification.json](after43-verification.json)。
 
 - After Story 迟来的毕业典礼：新增三张双团子春季房间、渚居家服担忧、春原三张原作黑发差分、五张渚致辞CG及朋也／渚牵手CG，共13张原始PNG；33项资源直接复用。保留各眼口／泪水差分和同组姿态，完整CG按人物及樱花背景分别核对；`FGNG11` 使用最后一句之后的实际演出快照检查，`BG011` 读取既有开场源文件。审阅页无PNG副本，生成位置为符号链接。见 [provenance.json](after44/provenance.json)、[after44-reuse.json](after44-reuse.json) 与 [after44-verification.json](after44-verification.json)。
+
+- After Story 成为家人：新增春季拘置所外景 `BG055` 一张原始PNG，保持同地点建筑、道路与树木布局，按原图保留春季绿叶与柔和日照；面会隔板与两张渚立绘共三项直接复用，隔板不添加父亲立绘。游戏和审阅页直接引用正式源文件，生成位置为符号链接。见 [provenance.json](after45/provenance.json)、[after45-reuse.json](after45-reuse.json) 与 [after45-verification.json](after45-verification.json)。

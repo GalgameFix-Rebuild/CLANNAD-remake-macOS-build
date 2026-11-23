@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "63f263a7580f79c1776cdb66f1f242a7fd31d6947f76e401367632677326b73c",
-    "score": "0dc28118ea0ff9677ba02037dffdc831354bdd567e7f9a7fb90ce75fa3383cc7",
-    "scenes": "2a12e174d29ca92686431a34c854644bd29f12141dd2f9ead2c9203d53a2678b"
+    "story": "566c99f5dddbf5bc5a5ea7a28bab77f57f0b92c903bfb269312b0d4e154047a1",
+    "score": "2e8d72586826dfdde4819d499527bdddc74cc9f686809d584ae4b556b64f571e",
+    "scenes": "e28c189ea241044f41c848127e16ad78e89d3fcffe142a1e9b1b2c3ccc40a565"
   },
   "nodes": [
     {
@@ -50811,6 +50811,186 @@
       ]
     },
     {
+      "id": "scene.after45.after-story.19070000",
+      "kind": "scene",
+      "title": "「我会和这家伙在一起…」",
+      "date": "after-45",
+      "section_id": "scene.after45.after-story.19070000",
+      "entry_message": "after-story.19070000",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after45.after-story.19070050",
+      "kind": "scene",
+      "title": "「啊…」",
+      "date": "after-45",
+      "section_id": "scene.after45.after-story.19070050",
+      "entry_message": "after-story.19070050",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after45.after-story.19070090",
+      "kind": "scene",
+      "title": "「谢谢您。」",
+      "date": "after-45",
+      "section_id": "scene.after45.after-story.19070090",
+      "entry_message": "after-story.19070090",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after45.after-story.19070130",
+      "kind": "scene",
+      "title": "「朋也君就拜托你了。」",
+      "date": "after-45",
+      "section_id": "scene.after45.after-story.19070130",
+      "entry_message": "after-story.19070130",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after45.after-story.19070190",
+      "kind": "scene",
+      "title": "「公公您…也要加油。」",
+      "date": "after-45",
+      "section_id": "scene.after45.after-story.19070190",
+      "entry_message": "after-story.19070190",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after45.after-story.19070270",
+      "kind": "scene",
+      "title": "「再见，公公，我们还会来的。」",
+      "date": "after-45",
+      "section_id": "scene.after45.after-story.19070270",
+      "entry_message": "after-story.19070270",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after45.after-story.19070320",
+      "kind": "scene",
+      "title": "「那我们告辞了…」",
+      "date": "after-45",
+      "section_id": "scene.after45.after-story.19070320",
+      "entry_message": "after-story.19070320",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after45.after-story.19070330",
+      "kind": "scene",
+      "title": "她终于克服了几分不舍，转过身去。",
+      "date": "after-45",
+      "section_id": "scene.after45.after-story.19070330",
+      "entry_message": "after-story.19070330",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after45.after-story.19070340",
+      "kind": "scene",
+      "title": "「以后我们多来见见他吧。」",
+      "date": "after-45",
+      "section_id": "scene.after45.after-story.19070340",
+      "entry_message": "after-story.19070340",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after45.after-story.19070370",
+      "kind": "scene",
+      "title": "「朋也君？」",
+      "date": "after-45",
+      "section_id": "scene.after45.after-story.19070370",
+      "entry_message": "after-story.19070370",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after45.after-story.19070410",
+      "kind": "scene",
+      "title": "「你怎么了，朋也君？」",
+      "date": "after-45",
+      "section_id": "scene.after45.after-story.19070410",
+      "entry_message": "after-story.19070410",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after45.after-story.19070450",
+      "kind": "scene",
+      "title": "我牵起渚的手。",
+      "date": "after-45",
+      "section_id": "scene.after45.after-story.19070450",
+      "entry_message": "after-story.19070450",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after45.after-story.19070470",
+      "kind": "scene",
+      "title": "结婚戒指在闪着光。",
+      "date": "after-45",
+      "section_id": "scene.after45.after-story.19070470",
+      "entry_message": "after-story.19070470",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after45.after-story.19070480",
+      "kind": "scene",
+      "title": "回家路上，我和渚去了趟民政局，提交了结婚申请。",
+      "date": "after-45",
+      "section_id": "scene.after45.after-story.19070480",
+      "entry_message": "after-story.19070480",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after45.after-story.19070500",
+      "kind": "scene",
+      "title": "从今天开始，这就是渚的全名了。",
+      "date": "after-45",
+      "section_id": "scene.after45.after-story.19070500",
+      "entry_message": "after-story.19070500",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -64234,6 +64414,66 @@
     {
       "source": "scene.after44.after-story.19069980",
       "target": "scene.after44.after-story.19069990"
+    },
+    {
+      "source": "scene.after44.after-story.19069990",
+      "target": "scene.after45.after-story.19070000"
+    },
+    {
+      "source": "scene.after45.after-story.19070000",
+      "target": "scene.after45.after-story.19070050"
+    },
+    {
+      "source": "scene.after45.after-story.19070050",
+      "target": "scene.after45.after-story.19070090"
+    },
+    {
+      "source": "scene.after45.after-story.19070090",
+      "target": "scene.after45.after-story.19070130"
+    },
+    {
+      "source": "scene.after45.after-story.19070130",
+      "target": "scene.after45.after-story.19070190"
+    },
+    {
+      "source": "scene.after45.after-story.19070190",
+      "target": "scene.after45.after-story.19070270"
+    },
+    {
+      "source": "scene.after45.after-story.19070270",
+      "target": "scene.after45.after-story.19070320"
+    },
+    {
+      "source": "scene.after45.after-story.19070320",
+      "target": "scene.after45.after-story.19070330"
+    },
+    {
+      "source": "scene.after45.after-story.19070330",
+      "target": "scene.after45.after-story.19070340"
+    },
+    {
+      "source": "scene.after45.after-story.19070340",
+      "target": "scene.after45.after-story.19070370"
+    },
+    {
+      "source": "scene.after45.after-story.19070370",
+      "target": "scene.after45.after-story.19070410"
+    },
+    {
+      "source": "scene.after45.after-story.19070410",
+      "target": "scene.after45.after-story.19070450"
+    },
+    {
+      "source": "scene.after45.after-story.19070450",
+      "target": "scene.after45.after-story.19070470"
+    },
+    {
+      "source": "scene.after45.after-story.19070470",
+      "target": "scene.after45.after-story.19070480"
+    },
+    {
+      "source": "scene.after45.after-story.19070480",
+      "target": "scene.after45.after-story.19070500"
     },
     {
       "source": "scene.apr14.class",
