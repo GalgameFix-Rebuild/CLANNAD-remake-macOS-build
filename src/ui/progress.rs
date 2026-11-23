@@ -1161,4 +1161,11 @@ mod tests {
         for id in ["19109540","19109640","19109760","19110230","19110540","19110670","19111980","19112550","19112760","19113020","19113180"]{ui.perform(Action::Jump(format!("after-story.{id}")));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert_eq!(ui.director.state.flags.get("G[1600]"),Some(&1));}
         ui.perform(Action::Jump("after-story.19112760".into()));assert_eq!(ui.engine.node().speaker,"汐");assert!(ui.director.state.portraits.is_empty());ui.perform(Action::Jump("after-story.19113180".into()));assert_eq!(ui.director.state.resource,"KURO");ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("父女的旅程")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
+
+    #[test]
+    fn after72_reunion_saves_history_and_inspection_progress_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after72-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["19113190","19113270","19113930","19114420","19115120","19115670","19116220","19116850","19117520","19117590","19117670"]{ui.perform(Action::Jump(format!("after-story.{id}")));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert_eq!(ui.director.state.flags.get("G[1600]"),Some(&1));}
+        ui.perform(Action::Jump("after-story.19117520".into()));assert_eq!(ui.director.state.resource,"FGSB20");assert!(ui.director.state.portraits.is_empty());ui.perform(Action::Jump("after-story.19117670".into()));ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("花田里的重逢")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
 }

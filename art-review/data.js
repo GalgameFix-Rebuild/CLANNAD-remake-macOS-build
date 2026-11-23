@@ -651,6 +651,10 @@ window.ART_REVIEW_DATA = {
         {
           "id": "FGNG17D",
           "label": "FGNG17D · 坂道回忆新增"
+        },
+        {
+          "id": "FGSB20",
+          "label": "FGSB20 · 花田重逢新增"
         }
       ],
       "versions": [
@@ -2895,6 +2899,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "833e190f3edb2df8e8baff6c3930fcce69e5e085f3b9283704d579d5f4f81ea6",
               "source": "reference/original/images/FGNG17D/FGNG17D.png"
+            },
+            "FGSB20": {
+              "src": "../reference/original/images/FGSB20/FGSB20.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "2644c8674b933a7ca17d94565f49a7649c170e0cd091dae1fa0e55dfcb97afd2",
+              "source": "reference/original/images/FGSB20/FGSB20.png"
             }
           }
         },
@@ -5809,6 +5826,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "796241facb1f3357a2bb45ce8d395936e66b4a8c6412f95dedaa2cc7b59cf81e",
               "source": "assets/art/after67/FGNG17D.png"
+            },
+            "FGSB20": {
+              "src": "../assets/art/after72/FGSB20.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "8301e6e81acaeca297b4da98603f119fb7727ca904ce123c041cbe64a2f95d13",
+              "source": "assets/art/after72/FGSB20.png"
             }
           }
         },
@@ -37217,6 +37247,18 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGUS21",
           "label": "CGUS21 · 父女旅程新增"
+        },
+        {
+          "id": "CGUS14HR",
+          "label": "CGUS14HR · 花田重逢新增"
+        },
+        {
+          "id": "CGUS23HR",
+          "label": "CGUS23HR · 花田重逢新增"
+        },
+        {
+          "id": "CGUS25HR",
+          "label": "CGUS25HR · 花田重逢新增"
         }
       ],
       "versions": [
@@ -37419,6 +37461,45 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "8228184fac86fb3ea566fce55c5e6cd61dd2e229240e8650b321dc917a32ee57",
               "source": "reference/original/images/cgus21/cgus21.png"
+            },
+            "CGUS14HR": {
+              "src": "../reference/original/images/cgus14hr/cgus14hr.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "c314d10600d73fbafde7b6a982132ce9dc087bd52e37b0391e361c804bb67057",
+              "source": "reference/original/images/cgus14hr/cgus14hr.png"
+            },
+            "CGUS23HR": {
+              "src": "../reference/original/images/cgus23hr/cgus23hr.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "d42b7cd7db08552817bf540bb8651ae9fccb8415406a37ab84ce70f858030ca6",
+              "source": "reference/original/images/cgus23hr/cgus23hr.png"
+            },
+            "CGUS25HR": {
+              "src": "../reference/original/images/cgus25hr/cgus25hr.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "1715921ea621c09a5c491873d8f2018abf0713b2f6ef56b84065f8f9630a5a4c",
+              "source": "reference/original/images/cgus25hr/cgus25hr.png"
             }
           }
         },
@@ -37621,6 +37702,98 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "9ab89ba0811056954de2deba59c82f8f45fafb5fe045f5d28568e69b781ebdd4",
               "source": "assets/art/after71/CGUS21.png"
+            },
+            "CGUS14HR": {
+              "src": "../assets/art/after72/CGUS14HR.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                149,
+                285,
+                907,
+                1448
+              ],
+              "sha256": "09ef5d5a01146d8169cdd8590ca39abce8e8e623717e09b132c8e7e2123e9e41",
+              "source": "assets/art/after72/CGUS14HR.png"
+            },
+            "CGUS23HR": {
+              "src": "../assets/art/after72/CGUS23HR.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                150,
+                287,
+                909,
+                1448
+              ],
+              "sha256": "8e7f7d47b8893c9bdea8870a4182b6296089d658c411b92d34d1a7a74d70694f",
+              "source": "assets/art/after72/CGUS23HR.png"
+            },
+            "CGUS25HR": {
+              "src": "../assets/art/after72/CGUS25HR.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                150,
+                287,
+                909,
+                1448
+              ],
+              "sha256": "dbc98dd4e36ad6953d1203fc59a7052cda3820131cab4b044b5580878b859d42",
+              "source": "assets/art/after72/CGUS25HR.png"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "CGSI",
+      "name": "史乃",
+      "fullName": "冈崎史乃",
+      "variants": [
+        {
+          "id": "CGSI10",
+          "label": "CGSI10 · 花田重逢新增"
+        }
+      ],
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始图像",
+          "number": 0,
+          "images": {
+            "CGSI10": {
+              "src": "../reference/original/images/cgsi10/cgsi10.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                291,
+                134,
+                991,
+                960
+              ],
+              "sha256": "0b53cd28c96208b2692cd004586561a8e53e009259c5837f5c242a43df29c83e",
+              "source": "reference/original/images/cgsi10/cgsi10.png"
+            }
+          }
+        },
+        {
+          "id": "latest",
+          "name": "最新重绘",
+          "number": 1,
+          "images": {
+            "CGSI10": {
+              "src": "../assets/art/after72/CGSI10.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                1,
+                90,
+                1086,
+                1448
+              ],
+              "sha256": "a3db744ca3c1b85bf4f4c6834f31703c501b992d0677e039c867a06985025400",
+              "source": "assets/art/after72/CGSI10.png"
             }
           }
         }
@@ -45789,6 +45962,30 @@ window.ART_REVIEW_DATA = {
         "CGUS19",
         "CGUS19HR",
         "CGUS21"
+      ]
+    },
+    {
+      "id": "chapter-after-72",
+      "date": "after-72",
+      "name": "After Story · 花田里的重逢",
+      "resources": [
+        "BG061",
+        "BG061A",
+        "BG062",
+        "BG063",
+        "BG063Y",
+        "BG064Y",
+        "BG065Y",
+        "BG180",
+        "CGSI10",
+        "CGUS10HR",
+        "CGUS12HR",
+        "CGUS13HR",
+        "CGUS14HR",
+        "CGUS15HR",
+        "CGUS23HR",
+        "CGUS25HR",
+        "FGSB20"
       ]
     }
   ],
@@ -118992,7 +119189,535 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG061A": {
+      "id": "BG061A",
+      "resource": "BG061A",
+      "label": "BG061A · 花田重逢新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG061A": {
+              "src": "../reference/original/images/BG061A/BG061A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "26bad859c41c65cd2fd9de63d6971bf5f70526778e46fb6f976846c38bc271c6",
+              "source": "reference/original/images/BG061A/BG061A.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG061A": {
+              "src": "../assets/art/after72/BG061A.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "bbcaed65726064044127161f8e08431433d1c7735ada797958d7eaee0784fb70",
+              "source": "assets/art/after72/BG061A.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG062": {
+      "id": "BG062",
+      "resource": "BG062",
+      "label": "BG062 · 花田重逢新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG062": {
+              "src": "../reference/original/images/BG062/BG062.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "864bfd2e025e92afb0d97ba707c6b5c188ee7ac09baf62880330d75cc1655416",
+              "source": "reference/original/images/BG062/BG062.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG062": {
+              "src": "../assets/art/after72/BG062.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "7939a3261b0cb5ce17d821ea5cb395d07b17651459005272390694b978701352",
+              "source": "assets/art/after72/BG062.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG063": {
+      "id": "BG063",
+      "resource": "BG063",
+      "label": "BG063 · 花田重逢新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG063": {
+              "src": "../reference/original/images/BG063/BG063.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "27838a3afddbba60978752046bc463dfc8c50054e76ae895de2f547be947f909",
+              "source": "reference/original/images/BG063/BG063.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG063": {
+              "src": "../assets/art/after72/BG063.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "ec0d95b5f2e3e4db1cb9f4b3647cb3036a86bf8f7a6a6c85a508bcbda54af2ba",
+              "source": "assets/art/after72/BG063.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG063Y": {
+      "id": "BG063Y",
+      "resource": "BG063Y",
+      "label": "BG063Y · 花田重逢新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG063Y": {
+              "src": "../reference/original/images/BG063Y/BG063Y.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "4a2c53ed702f5ee0e7e7724ad85108ba0f0420eebb89511d776a528541d64b5c",
+              "source": "reference/original/images/BG063Y/BG063Y.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG063Y": {
+              "src": "../assets/art/after72/BG063Y.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "e78d95fa31f3eddc74c4517b45fa2889cdb955361bc69be45298703ce5c969d7",
+              "source": "assets/art/after72/BG063Y.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG064Y": {
+      "id": "BG064Y",
+      "resource": "BG064Y",
+      "label": "BG064Y · 花田重逢新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG064Y": {
+              "src": "../reference/original/images/BG064Y/BG064Y.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "af9f01611c1313d456ae3a7d40bad9d93a7590d9810cc7150a377f80d1ff43bc",
+              "source": "reference/original/images/BG064Y/BG064Y.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG064Y": {
+              "src": "../assets/art/after72/BG064Y.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "2202ebee855fe3477ed8aa7b0786bc36f397bc59b68857b5534b39265526798b",
+              "source": "assets/art/after72/BG064Y.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG065Y": {
+      "id": "BG065Y",
+      "resource": "BG065Y",
+      "label": "BG065Y · 花田重逢新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG065Y": {
+              "src": "../reference/original/images/BG065Y/BG065Y.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "c8b59d05d28fb82879674393b00cc6cfb34edb6d8c17d07cc3012914d7840254",
+              "source": "reference/original/images/BG065Y/BG065Y.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG065Y": {
+              "src": "../assets/art/after72/BG065Y.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "c2709dd76163a3522b24c259eb6eb2dfaf4d9cf7cd88da977c09ed9530bb4d6d",
+              "source": "assets/art/after72/BG065Y.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSI10": {
+      "id": "CGSI10",
+      "resource": "CGSI10",
+      "label": "CGSI10 · 花田重逢新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSI10": {
+              "src": "../reference/original/images/cgsi10/cgsi10.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                291,
+                134,
+                991,
+                960
+              ],
+              "sha256": "0b53cd28c96208b2692cd004586561a8e53e009259c5837f5c242a43df29c83e",
+              "source": "reference/original/images/cgsi10/cgsi10.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSI10": {
+              "src": "../assets/art/after72/CGSI10.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                1,
+                90,
+                1086,
+                1448
+              ],
+              "sha256": "a3db744ca3c1b85bf4f4c6834f31703c501b992d0677e039c867a06985025400",
+              "source": "assets/art/after72/CGSI10.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS14HR": {
+      "id": "CGUS14HR",
+      "resource": "CGUS14HR",
+      "label": "CGUS14HR · 花田重逢新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS14HR": {
+              "src": "../reference/original/images/cgus14hr/cgus14hr.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "c314d10600d73fbafde7b6a982132ce9dc087bd52e37b0391e361c804bb67057",
+              "source": "reference/original/images/cgus14hr/cgus14hr.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS14HR": {
+              "src": "../assets/art/after72/CGUS14HR.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                149,
+                285,
+                907,
+                1448
+              ],
+              "sha256": "09ef5d5a01146d8169cdd8590ca39abce8e8e623717e09b132c8e7e2123e9e41",
+              "source": "assets/art/after72/CGUS14HR.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS23HR": {
+      "id": "CGUS23HR",
+      "resource": "CGUS23HR",
+      "label": "CGUS23HR · 花田重逢新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS23HR": {
+              "src": "../reference/original/images/cgus23hr/cgus23hr.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "d42b7cd7db08552817bf540bb8651ae9fccb8415406a37ab84ce70f858030ca6",
+              "source": "reference/original/images/cgus23hr/cgus23hr.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS23HR": {
+              "src": "../assets/art/after72/CGUS23HR.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                150,
+                287,
+                909,
+                1448
+              ],
+              "sha256": "8e7f7d47b8893c9bdea8870a4182b6296089d658c411b92d34d1a7a74d70694f",
+              "source": "assets/art/after72/CGUS23HR.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS25HR": {
+      "id": "CGUS25HR",
+      "resource": "CGUS25HR",
+      "label": "CGUS25HR · 花田重逢新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS25HR": {
+              "src": "../reference/original/images/cgus25hr/cgus25hr.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "1715921ea621c09a5c491873d8f2018abf0713b2f6ef56b84065f8f9630a5a4c",
+              "source": "reference/original/images/cgus25hr/cgus25hr.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS25HR": {
+              "src": "../assets/art/after72/CGUS25HR.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                150,
+                287,
+                909,
+                1448
+              ],
+              "sha256": "dbc98dd4e36ad6953d1203fc59a7052cda3820131cab4b044b5580878b859d42",
+              "source": "assets/art/after72/CGUS25HR.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGSB20": {
+      "id": "FGSB20",
+      "resource": "FGSB20",
+      "label": "FGSB20 · 花田重逢新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGSB20": {
+              "src": "../reference/original/images/FGSB20/FGSB20.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "2644c8674b933a7ca17d94565f49a7649c170e0cd091dae1fa0e55dfcb97afd2",
+              "source": "reference/original/images/FGSB20/FGSB20.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGSB20": {
+              "src": "../assets/art/after72/FGSB20.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "8301e6e81acaeca297b4da98603f119fb7727ca904ce123c041cbe64a2f95d13",
+              "source": "assets/art/after72/FGSB20.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-71"
+  "defaultChapter": "chapter-after-72"
 };

@@ -1,0 +1,422 @@
+{
+  "status": "completed",
+  "chapter_key": "after-72",
+  "title": "After Story · 花田里的重逢",
+  "score_fingerprint": "1fa9540479401f0b",
+  "user_art_acceptance": "pending",
+  "review_scope": "Complete second travel day,flower-field lost toy,full grandmother/Naoyuki conversation and father-daughter reunion. Eleven new raw PNGs,144 voices,first-required BGM25A/NAMI and affected previous saves/history/navigation; prior evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "28137bf100bb3c5b40bc514c74f896291e85ca90",
+    "previous_fingerprint": "a05197937d066d7a",
+    "previous_events": 192269,
+    "previous_messages": 97171,
+    "previous_score": "assets/direction/opening-after71-complete-v5.json",
+    "previous_story": "assets/story/opening-after71-complete-v5.json",
+    "chapter_key": "after-72",
+    "title": "After Story · 花田里的重逢",
+    "source_ranges": {
+      "seen6802.ss": [
+        1933,
+        2826
+      ]
+    },
+    "previous_art_count": 1492,
+    "previous_art_canonical_sha256": "b442c91ce44f1ac95166149e007c5506b898a470b7c3e7c934c6bdab4c0d928c",
+    "previous_scene_anchors": 4109,
+    "previous_scene_anchors_canonical_sha256": "d0d6311bc0e3cf069ea36ed58ba9b31f2b8cfc293948a1eaf2c862f67189e267",
+    "scope_notes": [
+      "Complete original second travel day and flower-field reunion,source1933–2826;next19117680.",
+      "Eleven raw PNGs: six empty backgrounds,four exact portraits and whole opaque FGSB20 containing Tomoya/Ushio rather than Sunohara. Six resources reused directly; source alpha placement retained, no pagePNG copies.",
+      "All144 active voices. First-required BGM25A and official loop adopted from existing file only. Original NAMI ambient loop/channel0/3000ms fade, KEIKA00,effect020 instantaneous look-away and2000ms effect004 CG reveal retained. Source sunset tone3 and reset0 preserved.",
+      "68 genuine entry paths using existing witnesses; only new content/media and affected preceding travel-day saves/history/navigation checked."
+    ]
+  },
+  "totals": {
+    "messages": 97620,
+    "events": 192970,
+    "original_voices": 41390,
+    "logical_art_resources": 1503,
+    "canonical_art_pngs": 1496,
+    "checkpoints": 6325,
+    "timeline_anchors": 4193,
+    "timeline_kinds": {
+      "scene": 5443,
+      "choice": 306
+    },
+    "timeline_links": 6709
+  },
+  "incremental": {
+    "messages": 449,
+    "events": 701,
+    "original_voices_used": 144,
+    "new_voice_files": 144,
+    "new_music": 1,
+    "new_effects": 1,
+    "new_pngs": 11,
+    "new_portraits": 4,
+    "new_backgrounds": 6,
+    "new_cgs": 1,
+    "new_logical_resources": 11,
+    "reused_art": 6,
+    "new_timeline_anchors": 84,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after72/python-tests.log",
+      "artifacts/after72/rust-tests.log",
+      "artifacts/after72/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after72/new-audio-verification.json",
+    "comparison": "artifacts/after72/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 95,
+      "record": "artifacts/after72/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 26,
+      "record": "artifacts/after72/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 121,
+  "manual_native_review": {
+    "status": "passed",
+    "raw_contacts_viewed": [
+      "grandmother-alpha-review.jpg",
+      "ushio-alpha-review.jpg",
+      "embrace-anatomy-review.jpg"
+    ],
+    "native_contacts_viewed": [
+      "native-review/native-navigation-0.jpg",
+      "native-review/native-navigation-1.jpg",
+      "native-review/native-navigation-2.jpg",
+      "native-review/native-navigation-3.jpg",
+      "native-review/native-navigation-4.jpg",
+      "native-review/native-navigation-5.jpg",
+      "native-review/native-saves-0.jpg",
+      "native-review/native-saves-1.jpg"
+    ],
+    "focused_full_frames_viewed": [
+      "native-saves/saved-scenes/after72-art-CGSI10.png",
+      "native-saves/saved-scenes/after72-art-FGSB20.png",
+      "native-saves/saved-scenes/after72-scene-19115120.png",
+      "native-saves/saved-scenes/after72-art-CGUS25HR.png"
+    ],
+    "observed": "All eleven full raw PNGs viewed before adoption. All121 actual new art/navigation/save/resume cases inspected in eight contacts. Full grandmother at sunset cape retains elderly identity,kimono,source height and natural neutral-to-warm lighting. Full child daylight/sunset frames retain child height,hat/straps,original expressions and clean alpha. Whole opaque Tomoya/Ushio embrace preserves original lower-right composition,child crying/adult kneeling,hand/wrist/body ownership and occlusions,hat on grass and integrated sunset light. Empty carriage removes all six old people and luggage. NAMI loop and new BGM25A playing on canonical assets verified in actual diagnostics. Actual KEIKA and2300ms CG reveal snapshots resume original nodes and rollback correctly; previous finished save resumes first new message,old bad ending stays finished. Tone3 and reset0 and instant look-away correct. No extra CG/gesture/SFX/date/progress added.",
+    "native_music_and_ambient": {
+      "passed": true,
+      "node": "after-story.19116220",
+      "music": "audio bgm id=BGM25A asset=assets/audio/BGM25A.ogg original=bgm/BGM25A.nwa state=playing position_ms=675 volume=0.211",
+      "ambient": "audio ambient0 id=NAMI asset=assets/audio/effect-NAMI.wav original=wav/NAMI.nwa state=playing position_ms=1700 volume=1.000",
+      "source": "artifacts/after72/native-saves/checkpoints.json"
+    },
+    "user_art_acceptance": "pending",
+    "resources": [
+      {
+        "resource": "BG061A",
+        "sha256": "bbcaed65726064044127161f8e08431433d1c7735ada797958d7eaee0784fb70",
+        "actual_people": [],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after72-art-BG061A.png",
+        "result": "passed"
+      },
+      {
+        "resource": "BG062",
+        "sha256": "7939a3261b0cb5ce17d821ea5cb395d07b17651459005272390694b978701352",
+        "actual_people": [],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after72-art-BG062.png",
+        "result": "passed"
+      },
+      {
+        "resource": "BG063",
+        "sha256": "ec0d95b5f2e3e4db1cb9f4b3647cb3036a86bf8f7a6a6c85a508bcbda54af2ba",
+        "actual_people": [],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after72-art-BG063.png",
+        "result": "passed"
+      },
+      {
+        "resource": "BG064Y",
+        "sha256": "2202ebee855fe3477ed8aa7b0786bc36f397bc59b68857b5534b39265526798b",
+        "actual_people": [],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after72-art-BG064Y.png",
+        "result": "passed"
+      },
+      {
+        "resource": "BG065Y",
+        "sha256": "c2709dd76163a3522b24c259eb6eb2dfaf4d9cf7cd88da977c09ed9530bb4d6d",
+        "actual_people": [],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after72-art-BG065Y.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGSI10",
+        "sha256": "a3db744ca3c1b85bf4f4c6834f31703c501b992d0677e039c867a06985025400",
+        "actual_people": [
+          "Shino Okazaki (elderly grandmother)"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after72-art-CGSI10.png",
+        "result": "passed"
+      },
+      {
+        "resource": "BG063Y",
+        "sha256": "e78d95fa31f3eddc74c4517b45fa2889cdb955361bc69be45298703ce5c969d7",
+        "actual_people": [],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after72-art-BG063Y.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS14HR",
+        "sha256": "09ef5d5a01146d8169cdd8590ca39abce8e8e623717e09b132c8e7e2123e9e41",
+        "actual_people": [
+          "Ushio Okazaki"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after72-art-CGUS14HR.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS23HR",
+        "sha256": "8e7f7d47b8893c9bdea8870a4182b6296089d658c411b92d34d1a7a74d70694f",
+        "actual_people": [
+          "Ushio Okazaki"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after72-art-CGUS23HR.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS25HR",
+        "sha256": "dbc98dd4e36ad6953d1203fc59a7052cda3820131cab4b044b5580878b859d42",
+        "actual_people": [
+          "Ushio Okazaki"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after72-art-CGUS25HR.png",
+        "result": "passed"
+      },
+      {
+        "resource": "FGSB20",
+        "sha256": "8301e6e81acaeca297b4da98603f119fb7727ca904ce123c041cbe64a2f95d13",
+        "actual_people": [
+          "Tomoya Okazaki",
+          "Ushio Okazaki"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after72-art-FGSB20.png",
+        "result": "passed"
+      }
+    ]
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19113180"
+    ],
+    "first_message": "after-story.19113190",
+    "first_background": "BG180",
+    "terminal_messages": [
+      "after-story.19117670"
+    ],
+    "last_message_background": "BG062",
+    "finished_background": "BG062",
+    "extra_end_fade_added": false,
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19117680",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "predicate_only_fixtures": 0,
+    "genuine_entry_paths": 68,
+    "branch_message_counts": [
+      449
+    ],
+    "all_new_node_snapshots_restored": 449,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [
+      3,
+      3,
+      3,
+      0
+    ],
+    "retained_character_tone": 0,
+    "prior_routes_and_menus_unchanged": true,
+    "concrete_date_invented": false,
+    "new_backgrounds": [
+      "BG061A",
+      "BG062",
+      "BG063",
+      "BG063Y",
+      "BG064Y",
+      "BG065Y"
+    ],
+    "new_portraits": [
+      "CGSI10",
+      "CGUS14HR",
+      "CGUS23HR",
+      "CGUS25HR"
+    ],
+    "new_whole_cgs": [
+      "FGSB20"
+    ],
+    "whole_cg_people": [
+      "Tomoya Okazaki",
+      "Ushio Okazaki"
+    ],
+    "original_music": [
+      "BGM23",
+      "BGM01",
+      "BGM23",
+      "BGM08D",
+      "BGM25B",
+      "BGM25A"
+    ],
+    "original_music_fades_ms": [
+      3000,
+      1500,
+      3000,
+      3000,
+      2500,
+      4000,
+      4000
+    ],
+    "new_music": {
+      "resource": "BGM25A",
+      "output": "assets/audio/BGM25A.ogg",
+      "sha256": "e4d3fe191d0d68837b676e1160f827dedeb736015cbd35be5e728c498cc6d142",
+      "original_source_sha256": "11d14b2865ad8f2990743b9258dd16653f111f4d1ba9bd7d745a08a0d5c0a289",
+      "full_ogg_decoded": true,
+      "frames": 10890818,
+      "sample_rate": 44100,
+      "channels": 2,
+      "peak": 0.8717894554138184,
+      "loop": {
+        "theme": "BGM25A",
+        "resource": "BGM25A",
+        "asset": "assets/audio/BGM25A.ogg",
+        "asset_sha256": "e4d3fe191d0d68837b676e1160f827dedeb736015cbd35be5e728c498cc6d142",
+        "source": {
+          "path": "reference/original/config/Gameexe.ini",
+          "line": 1311,
+          "text": "#BGM.038 = \"BGM25A\" , \"BGM25A\" , 00000000 , 99999999 , 00008873"
+        },
+        "sample_rate": 44100,
+        "channels": 2,
+        "frame_count": 10890818,
+        "start_frame": 0,
+        "end_frame": 10890818,
+        "loop_frame": 8873
+      },
+      "reused_existing_working_file": true,
+      "reencoded": false,
+      "duplicate_files_created": 0,
+      "clean_loop_catalog": "artifacts/after72/loops-for-commit.json"
+    },
+    "native_new_music_and_ambient": {
+      "passed": true,
+      "node": "after-story.19116220",
+      "music": "audio bgm id=BGM25A asset=assets/audio/BGM25A.ogg original=bgm/BGM25A.nwa state=playing position_ms=675 volume=0.211",
+      "ambient": "audio ambient0 id=NAMI asset=assets/audio/effect-NAMI.wav original=wav/NAMI.nwa state=playing position_ms=1700 volume=1.000",
+      "source": "artifacts/after72/native-saves/checkpoints.json"
+    },
+    "ambient_snapshot_resource_validation_fixed": "NAMI accepted; unknown ambient still rejected",
+    "original_ambient": {
+      "resource": "NAMI",
+      "channel": 0,
+      "looping": true,
+      "fade_ms": 3000
+    },
+    "inherited_name_flag": {
+      "variable": "G[1600]",
+      "value": 1,
+      "new_assignment": false,
+      "inspection_normal_progress_granted": false
+    },
+    "original_time_passages": [
+      "KEIKA00"
+    ],
+    "keika_source_lines": [
+      2229
+    ],
+    "keika_scene_durations_ms": [
+      1000
+    ],
+    "runtime_keika_black_with_window_ms": [
+      1300
+    ],
+    "whole_cg_reveal_ms": 2000,
+    "runtime_whole_cg_reveal_with_window_ms": 2300,
+    "actual_timed_snapshots_restored": 2,
+    "native_timed_resume": [
+      "after-story.19114630",
+      "after-story.19117520"
+    ],
+    "effect020": {
+      "duration_ms": 0,
+      "engine_wipe_id": 1,
+      "portraits_cleared": true
+    },
+    "source_sunset_tone_lines": [
+      2334,
+      2433,
+      2681
+    ],
+    "source_tone_reset_line": 2806,
+    "source_alpha_bounds_scale": 0.75,
+    "child_screen_height_preserved": true,
+    "no_added_robot_naoyuki_flashback_gesture_or_sfx": true
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after72/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "045c323c37670ba7121cc5b481381eba9998070ea85eae89bdbed891fcab07a7",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus this chapter only, preserving private UI/art/music changes.",
+      "base_commit": "28137bf100bb3c5b40bc514c74f896291e85ca90",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after72/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after72.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after72-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 11,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

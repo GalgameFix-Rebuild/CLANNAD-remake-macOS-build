@@ -784,6 +784,23 @@
       "start_frame": 0,
       "end_frame": 6781979,
       "loop_frame": 2115752
+    },
+    {
+      "theme": "BGM25A",
+      "resource": "BGM25A",
+      "asset": "assets/audio/BGM25A.ogg",
+      "asset_sha256": "e4d3fe191d0d68837b676e1160f827dedeb736015cbd35be5e728c498cc6d142",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1311,
+        "text": "#BGM.038 = \"BGM25A\" , \"BGM25A\" , 00000000 , 99999999 , 00008873"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 10890818,
+      "start_frame": 0,
+      "end_frame": 10890818,
+      "loop_frame": 8873
     }
   ]
 }
