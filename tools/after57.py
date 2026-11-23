@@ -1,0 +1,8 @@
+"""Original Akio recollection, changing grove and family promise."""
+from export_timeline import BASE
+from after_followup import build_chapter as build_day
+CHAPTER_KEY='after-57';TITLE='After Story · 秋生的往事';REVIEW_GROUP=37
+RANGES={'seen6801':(2228,2642)};NEW_SCENES=[]
+PREVIOUS_FINGERPRINT='694bf6d3d2833c3b'
+SPEC=dict(epoch='after57',previous_epoch='after56',chapter_key=CHAPTER_KEY,title=TITLE,ranges=RANGES,previous_fingerprint=PREVIOUS_FINGERPRINT,previous_jump='seen6801:after-nagisa-fever',next_jump='seen6801:after-akio-memories',previous_boundary='after-story.19091400',first_message='after-story.19091410',last_message='after-story.19093220',calendar=None,order=92,message_count=182,profiles='assets/direction/after44-review-profiles.json',scope='Original complete Akio phone call, day off, construction-site visit, full childhood recollection, family promise and return to hand-holding Nagisa. Preserve original black-background childhood narration/voices then dawn grove, no invented young-character CGs, snow or medical scenes. Exclude original muted KOE680108040 and680108140. Preserve normal indoor light/tone and final BG144AN1H without extra fade. No exact date/calendar. Stop before next site visit at2643, next19093230. Two new raw backgrounds and12 existing art resources reused directly. Eleven genuine profiles,34 authored prefixes plus both restaurant choices give68 actual paths without synthetic flags or future progress. Incremental102 original voices and affected prior fever saves/history/navigation only; old media evidence reused.')
+def build_chapter(compiler):return build_day(compiler,SPEC)

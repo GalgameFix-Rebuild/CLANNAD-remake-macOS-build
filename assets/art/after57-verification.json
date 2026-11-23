@@ -1,0 +1,205 @@
+{
+  "status": "completed",
+  "chapter_key": "after-57",
+  "title": "After Story · 秋生的往事",
+  "score_fingerprint": "2501d8bb2e0d05a5",
+  "user_art_acceptance": "pending",
+  "review_scope": "Original full Akio phone call, construction-site visit, childhood recollection, family promise and return to Nagisa hand-holding reflection. Two raw backgrounds,102 new original voices and directly affected previous fever saves/history/navigation; prior media evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "7b90e6d4200babf114ca5dbb08bfaecfe190922c",
+    "previous_fingerprint": "694bf6d3d2833c3b",
+    "previous_events": 188648,
+    "previous_messages": 94999,
+    "previous_score": "assets/direction/opening-after56-complete-v5.json",
+    "previous_story": "assets/story/opening-after56-complete-v5.json",
+    "chapter_key": "after-57",
+    "title": "After Story · 秋生的往事",
+    "source_ranges": {
+      "seen6801.ss": [
+        2228,
+        2642
+      ]
+    },
+    "previous_art_count": 1427,
+    "previous_art_canonical_sha256": "176a55307e5b2635f46e2e12e698ac929bf14674efab3cde66c6a5666e3f1a02",
+    "previous_scene_anchors": 3590,
+    "previous_scene_anchors_canonical_sha256": "86c9bc81a583baedf7468f2900b17455f8fcf5cdc42bd243712954c3ec2d0d51",
+    "scope_notes": [
+      "Complete Akio phone call, day off, construction-site visit, full childhood recollection and family promise, return to Nagisa hand-holding reflection. Stop before next site visit at2643, next19093230.",
+      "Two raw new background PNGs: original cool dawn clearing and present construction site. Twelve unchanged art resources reused directly; no extra PNG copies.",
+      "Original childhood recollection is black backdrop/voices then dawn clearing, not an authored young-Nagisa or young-parents event CG. Do not invent new character art or snowfall/medical scenes.",
+      "Muted source KOE680108040 and680108140 remain excluded. Nighttime indoor lighting stays original normal tone; no new character color assignment or exact date/calendar.",
+      "End remains BG144AN1H with no additional fade, all original hand-holding narration retained.",
+      "Eleven real profiles and34 authored prefixes plus both restaurant choices give68 genuine paths; no synthetic flags, duplicate witnesses or future progress. New voices and directly affected fever saves/history/navigation only, prior media evidence reused."
+    ]
+  },
+  "totals": {
+    "messages": 95181,
+    "events": 188977,
+    "original_voices": 40706,
+    "logical_art_resources": 1429,
+    "canonical_art_pngs": 1423,
+    "checkpoints": 5685,
+    "timeline_anchors": 3627,
+    "timeline_kinds": {
+      "scene": 4877,
+      "choice": 306
+    },
+    "timeline_links": 6142
+  },
+  "incremental": {
+    "messages": 182,
+    "events": 329,
+    "original_voices_used": 102,
+    "new_voice_files": 102,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 2,
+    "new_portraits": 0,
+    "new_backgrounds": 2,
+    "new_logical_resources": 2,
+    "reused_art": 12,
+    "new_timeline_anchors": 37,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after57/python-tests.log",
+      "artifacts/after57/rust-tests.log",
+      "artifacts/after57/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after57/new-audio-verification.json",
+    "comparison": "artifacts/after57/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 39,
+      "record": "artifacts/after57/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 11,
+      "record": "artifacts/after57/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 50,
+  "native_temporary_storage": "Chapter-local Rust/native/Chrome TMPDIR; private unprivileged Xvfb user/mount namespace, no host mount changes or unrelated cleanup.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "Complete new Akio recollection chapter, two new backgrounds and affected fever saves/history/navigation only.",
+    "raw_resources": [
+      "BG039A",
+      "BG139"
+    ],
+    "contact_sheets": [
+      "artifacts/after57/native-review/native-navigation-0.jpg",
+      "artifacts/after57/native-review/native-navigation-1.jpg",
+      "artifacts/after57/native-review/native-navigation-2.jpg",
+      "artifacts/after57/native-review/native-saves-0.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after57/native-saves/saved-scenes/after57-art-BG039A.png",
+      "artifacts/after57/native-saves/saved-scenes/after57-art-BG139.png",
+      "artifacts/after57/native-saves/saved-scenes/after57-scene-19093030.png"
+    ],
+    "checks": [
+      "All39 navigation and11 saved/resumed cases viewed through four final contact sheets, three focused native frames and both raw PNGs.",
+      "Dawn forest retains existing clearing/tree arrangement with original cool morning illumination and soft shadows. No people, fabricated young-character, snow or medical CG.",
+      "Construction site retains original orange mesh gate/striped base, barrel, crane, two partly occluded vehicles, reinforcement grid/blocks/ground plate and forest. Native camera/framing/dialogue overlay checked.",
+      "Existing Akio white-shirt portrait with cigarette and source expression checked against new daylight construction site; neutral portrait and scene lighting compatible, original normal tone0 retained. No character artwork changed; prior evidence reused.",
+      "Full childhood story remains black backdrop/voices then dawn grove. Muted source680108040/680108140 excluded; family promise and return-to-room hand-holding narration retained, end remains BG144AN1H without extra fade.",
+      "All68 genuine paths and182 snapshots restored. Previous fever live/finished saves continue, bad ending remains finished; undated history, save/load/rollback and normal-progress isolation passed.",
+      "Only102 new voices checked; native app/display/sound cleanup confirmed without host mount changes or unrelated cleanup."
+    ],
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19091400"
+    ],
+    "first_message": "after-story.19091410",
+    "first_background": "BG144AN1H",
+    "terminal_messages": [
+      "after-story.19093220"
+    ],
+    "last_message_background": "BG144AN1H",
+    "finished_background": "BG144AN1H",
+    "extra_end_fade_added": false,
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19093230",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "predicate_only_fixtures": 0,
+    "genuine_entry_paths": 68,
+    "branch_message_counts": [
+      182
+    ],
+    "all_new_node_snapshots_restored": 182,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [],
+    "retained_character_tone": 0,
+    "prior_routes_and_menus_unchanged": true,
+    "concrete_date_invented": false,
+    "original_childhood_black_narration": "after-story.19092340",
+    "original_dawn_clearing": "after-story.19092860",
+    "original_family_promise": "after-story.19093030",
+    "muted_voices_excluded": [
+      "680108040",
+      "680108140"
+    ],
+    "new_young_character_cg": false,
+    "new_snow_or_medical_cg": false,
+    "new_backgrounds": [
+      "BG039A",
+      "BG139"
+    ]
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after57/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "8434511711fb47561dd1c53d61267ed870789151cff6718a7c20ef199b9ccc5d",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "7b90e6d4200babf114ca5dbb08bfaecfe190922c",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after57/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after57.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after57-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 2,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

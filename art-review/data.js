@@ -44182,6 +44182,27 @@ window.ART_REVIEW_DATA = {
         "CGSN11A",
         "CGSN15A"
       ]
+    },
+    {
+      "id": "chapter-after-57",
+      "date": "after-57",
+      "name": "After Story · 秋生的往事",
+      "resources": [
+        "BG001",
+        "BG039A",
+        "BG139",
+        "BG144AH",
+        "BG144AN1H",
+        "CGAK10A",
+        "CGAK13A",
+        "CGAK14A",
+        "CGAK20A",
+        "CGNG10E",
+        "CGNG32E",
+        "CGSN10A",
+        "CGSN11A",
+        "CGSN15A"
+      ]
     }
   ],
   "chapterAssets": {
@@ -114264,7 +114285,103 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG039A": {
+      "id": "BG039A",
+      "resource": "BG039A",
+      "label": "林地空地 · 清晨",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG039A": {
+              "src": "../reference/original/images/BG039A/BG039A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "230e507fcfcbbc8c781d75950d590535cc09ee67b93febed8aa11f6dc43b66f2",
+              "source": "reference/original/images/BG039A/BG039A.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG039A": {
+              "src": "../assets/art/after57/BG039A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "de6756e78db194918d88b92aa9a552380fc67a2ab7e46a129b02e1e5a6bc62c3",
+              "source": "assets/art/after57/BG039A.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG139": {
+      "id": "BG139",
+      "resource": "BG139",
+      "label": "林地开发施工现场",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG139": {
+              "src": "../reference/original/images/BG139/BG139.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "6cad980bd72a349f46a95c933e3e1c174482ea67d2c06eaf5fb74082d3b17753",
+              "source": "reference/original/images/BG139/BG139.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG139": {
+              "src": "../assets/art/after57/BG139.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "7ccdb72157cb0352890050a3d107f0fd9ab4d6dc649c39e58ae4f698039741d5",
+              "source": "assets/art/after57/BG139.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-56"
+  "defaultChapter": "chapter-after-57"
 };

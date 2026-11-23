@@ -1,0 +1,94 @@
+{
+  "scope": "Akio recollection: two raw PNGs and12 unchanged art resources reused directly. No PNG page copies.",
+  "resources": 14,
+  "new": 2,
+  "reused": 12,
+  "new_physical_pngs": 2,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "BG001",
+      "output": "assets/art/april19-21/BG001.png",
+      "sha256": "e49f63792e357dd2e0eb57e94c8b44cd23bccb34e95ef01ceaec643bd6b01f27",
+      "new": false
+    },
+    {
+      "resource": "BG039A",
+      "output": "assets/art/after57/BG039A.png",
+      "sha256": "de6756e78db194918d88b92aa9a552380fc67a2ab7e46a129b02e1e5a6bc62c3",
+      "new": true
+    },
+    {
+      "resource": "BG139",
+      "output": "assets/art/after57/BG139.png",
+      "sha256": "7ccdb72157cb0352890050a3d107f0fd9ab4d6dc649c39e58ae4f698039741d5",
+      "new": true
+    },
+    {
+      "resource": "BG144AH",
+      "output": "assets/art/after53/BG144AH.png",
+      "sha256": "533555b2a686681084d625ab04f9d4070634b593f24b226c5e01e04ea1dbff4d",
+      "new": false
+    },
+    {
+      "resource": "BG144AN1H",
+      "output": "assets/art/after53/BG144AN1H.png",
+      "sha256": "2f78bacf13fdfb71137dcdd25ee2186673b7f241e70056eac493f0c02c88fba9",
+      "new": false
+    },
+    {
+      "resource": "CGAK10A",
+      "output": "assets/art/april29/CGAK10A.png",
+      "sha256": "b39672317c2b9dd49b853cab50828ede8816f7b89d6a409fca15ca5fd347adfb",
+      "new": false
+    },
+    {
+      "resource": "CGAK13A",
+      "output": "assets/art/april29/CGAK13A.png",
+      "sha256": "4f251f2488277e433e7b096595ebf1c6ddebfaba4b433d12c2385fa1e15f614c",
+      "new": false
+    },
+    {
+      "resource": "CGAK14A",
+      "output": "assets/art/april29/CGAK14A.png",
+      "sha256": "1be5ad4c27fa66cf39916dd175069d0905446327cbe6b728c8725955853321a7",
+      "new": false
+    },
+    {
+      "resource": "CGAK20A",
+      "output": "assets/art/april29/CGAK20A.png",
+      "sha256": "75810bfd71c9284519ec8d24ca962fef08cb89702e9df0c4f6deb1e852a2d698",
+      "new": false
+    },
+    {
+      "resource": "CGNG10E",
+      "output": "assets/art/may10/CGNG10E.png",
+      "sha256": "9dfa3e77aa27d58b42f4f60f027319c624a113da9e1641bdd0e1d999aee92191",
+      "new": false
+    },
+    {
+      "resource": "CGNG32E",
+      "output": "assets/art/may10/CGNG32E.png",
+      "sha256": "004a394cc0273418aed9b1ac6c02b46355dfbea4fa61380116b38e6912b57c58",
+      "new": false
+    },
+    {
+      "resource": "CGSN10A",
+      "output": "assets/art/after37/CGSN10A.png",
+      "sha256": "3d21a537550c32195104a460a036c6df953a97e34ba247f0e2231edc66258eb3",
+      "new": false
+    },
+    {
+      "resource": "CGSN11A",
+      "output": "assets/art/after37/CGSN11A.png",
+      "sha256": "8df80ec45a1f11581b8a5db3e0b1a7dc37025f969b78a6a5dc7f165eb22b9dae",
+      "new": false
+    },
+    {
+      "resource": "CGSN15A",
+      "output": "assets/art/after40/CGSN15A.png",
+      "sha256": "1c9ff27296fc6ba1b3012847f2b2ff3486e3c0e06a8fbc5f16ebee4a9548f072",
+      "new": false
+    }
+  ]
+}

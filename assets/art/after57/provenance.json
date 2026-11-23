@@ -1,0 +1,100 @@
+{
+  "scope": "Akio recollection: cool-dawn forest clearing and present-day construction site; original narrated childhood retains black backdrop and voice, no new character art.",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "newly_generated_images": 2,
+  "actual_people_checked": {
+    "BG039A": [],
+    "BG139": []
+  },
+  "unadopted_candidates_retained": 0,
+  "assets": [
+    {
+      "resource": "BG039A",
+      "kind": "background",
+      "alpha": false,
+      "output": "assets/art/after57/BG039A.png",
+      "reference": "reference/original/images/BG039A/BG039A.png",
+      "people": [],
+      "prompt": "Use case: lighting-weather. Asset type: one16:9 CLANNAD early-morning forest clearing background BG039A. Image1 is existing remake EDIT TARGET; image2 is exact original dawn variant for illumination and atmosphere only. Preserve image1 exact camera and composition, grass clearing, every tree silhouette and position, conifer grove and rounded foliage, low stone boundary, empty open foreground and distant wooded slope. Change ONLY light/weather to original image2 cool luminous blue dawn: pale near-white morning sky, cool cyan-blue shaded trees and grass, soft diffuse morning haze with gentle shafts from the upper left and long soft tree shadows. Keep vegetation visibly green beneath cool atmosphere, crisp refined anime painted detail and depth, readable ground, no thick fog. No people, animals, snow, glowing particles, magic effects, buildings, fences or new props. Original narrative is morning light returning in the grove; do not add characters or melodramatic fantasy imagery. Output one opaque16:9 PNG, same framing as image1.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-fe414f88-4d71-4f4f-8c77-b27c3e91506b.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may03/BG039.png",
+          "role": "Existing same-camera forest-clearing edit target",
+          "sha256": "7805889c6216233c1e8280e1ce863a3600bf11e3679ad1b5856ec7927c911183"
+        },
+        {
+          "path": "reference/original/images/BG039A/BG039A.png",
+          "role": "Original cool dawn variant and morning light",
+          "sha256": "230e507fcfcbbc8c781d75950d590535cc09ee67b93febed8aa11f6dc43b66f2"
+        }
+      ],
+      "size": [
+        1672,
+        941
+      ],
+      "opaque_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "de6756e78db194918d88b92aa9a552380fc67a2ab7e46a129b02e1e5a6bc62c3",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Raw output individually viewed in full before adoption. Dawn preserves remake clearing/tree arrangement with original cool-blue morning atmosphere; construction site preserves original foreground orange safety gate/striped base, barrel, crane, two partly occluded vehicles, foundation grid, blocks, ground plate and surrounding forest. No people or invented character CG. Raw PNG unchanged.",
+      "source_opaque_bounds": [
+        0,
+        0,
+        1280,
+        960
+      ]
+    },
+    {
+      "resource": "BG139",
+      "kind": "background",
+      "alpha": false,
+      "output": "assets/art/after57/BG139.png",
+      "reference": "reference/original/images/BG139/BG139.png",
+      "people": [],
+      "prompt": "Use case: style-transfer. Asset type: one16:9 CLANNAD forest redevelopment construction site BG139. Image1 is the EXACT ORIGINAL composition/objects reference and is authoritative. Image2 is only existing remake painted forest rendering/foliage style; do NOT import its grass clearing or stone wall. Repaint image1 faithfully as a refined hand-painted anime visual-novel background in a wider16:9 view: large close orange diamond-mesh temporary safety gate occupying lower-left, black/yellow diagonal striped solid lower panels and horizontal locking bar, red/white barrel partly occluded behind mesh; a red mobile crane center-back with boom rising out of top frame, rear cab and wheels; dense silver-gray foundation reinforcement grid and horizontal rails across middle, stacked gray concrete blocks and rust-orange forms/planks, dirt/gravel ground and steel ground plate, sparse green weeds lower-right. Preserve the two partially occluded utility vehicles at far-left/back as in original, forest trees/conifers surrounding rear perimeter and clear pale blue daytime sky. Exact relative scale/depth/perspective and source prop locations. Soft daylight from upper left, natural green trees, crisp coherent construction geometry, clean painterly anime detail; remove dated low-poly3D texture quality. No workers or other people, no completed hospital/building, extra vehicles, excavator, warning text, signs, logos or watermark. Output a single opaque16:9 PNG, don't crop away gate base or foreground.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-9e9e7a1d-d83f-459f-9a69-09fb4da829a7.png",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG139/BG139.png",
+          "role": "Exact original redevelopment-site composition/props",
+          "sha256": "6cad980bd72a349f46a95c933e3e1c174482ea67d2c06eaf5fb74082d3b17753"
+        },
+        {
+          "path": "assets/art/may03/BG039.png",
+          "role": "Existing forest painted foliage/style only, no clearing/stone-wall objects transferred",
+          "sha256": "7805889c6216233c1e8280e1ce863a3600bf11e3679ad1b5856ec7927c911183"
+        }
+      ],
+      "size": [
+        1672,
+        941
+      ],
+      "opaque_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "7ccdb72157cb0352890050a3d107f0fd9ab4d6dc649c39e58ae4f698039741d5",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Raw output individually viewed in full before adoption. Dawn preserves remake clearing/tree arrangement with original cool-blue morning atmosphere; construction site preserves original foreground orange safety gate/striped base, barrel, crane, two partly occluded vehicles, foundation grid, blocks, ground plate and surrounding forest. No people or invented character CG. Raw PNG unchanged.",
+      "source_opaque_bounds": [
+        0,
+        0,
+        1280,
+        960
+      ]
+    }
+  ],
+  "verification": "assets/art/after57-verification.json"
+}
