@@ -26997,6 +26997,14 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGSN11AH",
           "label": "早苗 · 夏装闭眼交握双手"
+        },
+        {
+          "id": "CGSN16A",
+          "label": "早苗 · 担忧小嘴"
+        },
+        {
+          "id": "CGSN21A",
+          "label": "早苗 · 怜惜神情"
         }
       ],
       "versions": [
@@ -27784,6 +27792,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "f4d90af09314d749f2e0c9f90055983ef649782bc67da75221f430626747d79c",
               "source": "reference/original/images/cgsn11ah/cgsn11ah.png"
+            },
+            "CGSN16A": {
+              "src": "../reference/original/images/cgsn16a/cgsn16a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "ed8da4f76c6ca1605f68272c98b9f64b6c1fae765bc993994f9143fa1ca84d0c",
+              "source": "reference/original/images/cgsn16a/cgsn16a.png"
+            },
+            "CGSN21A": {
+              "src": "../reference/original/images/cgsn21a/cgsn21a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "6e50db9837ae666f9ff90b66e0b1d9ca9364c1f37fc4313e1466193c2b87b07e",
+              "source": "reference/original/images/cgsn21a/cgsn21a.png"
             }
           }
         },
@@ -28571,6 +28605,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "5577e8d5320501a590d0c69a78fb36886016cdcdb3279bbeaf3fdd9a84ff731f",
               "source": "assets/art/after51/CGSN11AH.png"
+            },
+            "CGSN16A": {
+              "src": "../assets/art/after52/CGSN16A.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                49,
+                0,
+                1412,
+                1086
+              ],
+              "sha256": "8512af0695f842121c02ceea443078dfbceeaf59c2e1b99e04986b461906dd1d",
+              "source": "assets/art/after52/CGSN16A.png"
+            },
+            "CGSN21A": {
+              "src": "../assets/art/after52/CGSN21A.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                33,
+                0,
+                1396,
+                1086
+              ],
+              "sha256": "c241fc8d2726cd6a0e5431b0767fbabe5f82f9b4b3e4c21154a571e7d6235555",
+              "source": "assets/art/after52/CGSN21A.png"
             }
           }
         }
@@ -43858,6 +43918,32 @@ window.ART_REVIEW_DATA = {
         "CGSN15A",
         "CGYS12",
         "CGYS13"
+      ]
+    },
+    {
+      "id": "chapter-after-52",
+      "date": "after-52",
+      "name": "After Story · 八月上旬",
+      "resources": [
+        "BG144A",
+        "BG144AN2",
+        "BG144AY",
+        "CGAK11A",
+        "CGAK17A",
+        "CGNG10D",
+        "CGNG10DZ",
+        "CGNG10E",
+        "CGNG13E",
+        "CGNG22D",
+        "CGNG23D",
+        "CGNG23DZ",
+        "CGNG31D",
+        "CGNG32D",
+        "CGNG33D",
+        "CGSN11AH",
+        "CGSN14A",
+        "CGSN16A",
+        "CGSN21A"
       ]
     }
   ],
@@ -113269,7 +113355,247 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG144A": {
+      "id": "BG144A",
+      "resource": "BG144A",
+      "label": "夏季双团子房间 · 白天",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG144A": {
+              "src": "../reference/original/images/BG144A/BG144A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "d82e6ce639b107b395980c9890e34b6d3312f18b9dba055b793eb12078f676aa",
+              "source": "reference/original/images/BG144A/BG144A.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG144A": {
+              "src": "../assets/art/after52/BG144A.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "b4d0dc0dfe13c58c867ee9b5ecabe5da9cffbfe63709d6e9eedf28cf355a052f",
+              "source": "assets/art/after52/BG144A.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG144AN2": {
+      "id": "BG144AN2",
+      "resource": "BG144AN2",
+      "label": "夏季双团子房间 · 熄灯",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG144AN2": {
+              "src": "../reference/original/images/BG144AN2/BG144AN2.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "4f0627e8f9bd2a84b9c32362bb3cb82a3fc0630e738b62847b07bc5ac1df50da",
+              "source": "reference/original/images/BG144AN2/BG144AN2.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG144AN2": {
+              "src": "../assets/art/after52/BG144AN2.png",
+              "width": 1670,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1670,
+                941
+              ],
+              "sha256": "a4e310e2d41e6930333c4db4520151f8d9b42eda944753452eecce1af191a23a",
+              "source": "assets/art/after52/BG144AN2.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG144AY": {
+      "id": "BG144AY",
+      "resource": "BG144AY",
+      "label": "夏季双团子房间 · 夕阳",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG144AY": {
+              "src": "../reference/original/images/BG144AY/BG144AY.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "b92ea575d41cd7bca08df17335777a9f4d32e9de60e46d0cc09dab5df64182ab",
+              "source": "reference/original/images/BG144AY/BG144AY.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG144AY": {
+              "src": "../assets/art/after52/BG144AY.png",
+              "width": 1670,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1670,
+                941
+              ],
+              "sha256": "7aa8bf915f284c3dd17f198df8343ac54910e3bc719bd53414df82d342675193",
+              "source": "assets/art/after52/BG144AY.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN16A": {
+      "id": "CGSN16A",
+      "resource": "CGSN16A",
+      "label": "早苗 · 担忧小嘴",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN16A": {
+              "src": "../reference/original/images/cgsn16a/cgsn16a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "ed8da4f76c6ca1605f68272c98b9f64b6c1fae765bc993994f9143fa1ca84d0c",
+              "source": "reference/original/images/cgsn16a/cgsn16a.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN16A": {
+              "src": "../assets/art/after52/CGSN16A.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                49,
+                0,
+                1412,
+                1086
+              ],
+              "sha256": "8512af0695f842121c02ceea443078dfbceeaf59c2e1b99e04986b461906dd1d",
+              "source": "assets/art/after52/CGSN16A.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGSN21A": {
+      "id": "CGSN21A",
+      "resource": "CGSN21A",
+      "label": "早苗 · 怜惜神情",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGSN21A": {
+              "src": "../reference/original/images/cgsn21a/cgsn21a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                296,
+                34,
+                964,
+                960
+              ],
+              "sha256": "6e50db9837ae666f9ff90b66e0b1d9ca9364c1f37fc4313e1466193c2b87b07e",
+              "source": "reference/original/images/cgsn21a/cgsn21a.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGSN21A": {
+              "src": "../assets/art/after52/CGSN21A.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                33,
+                0,
+                1396,
+                1086
+              ],
+              "sha256": "c241fc8d2726cd6a0e5431b0767fbabe5f82f9b4b3e4c21154a571e7d6235555",
+              "source": "assets/art/after52/CGSN21A.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-51"
+  "defaultChapter": "chapter-after-52"
 };

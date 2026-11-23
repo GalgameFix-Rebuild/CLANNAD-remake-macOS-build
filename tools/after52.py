@@ -1,0 +1,8 @@
+"""Original early-August checkup dialogue, dream and nighttime awakening."""
+from export_timeline import BASE
+from after_followup import build_chapter as build_day
+CHAPTER_KEY='after-52';TITLE='After Story · 八月上旬';REVIEW_GROUP=37
+RANGES={'seen6801':(549,832)};NEW_SCENES=[]
+PREVIOUS_FINGERPRINT='8ffafcbe38fa7a8a'
+SPEC=dict(epoch='after52',previous_epoch='after51',chapter_key=CHAPTER_KEY,title=TITLE,ranges=RANGES,previous_fingerprint=PREVIOUS_FINGERPRINT,previous_jump='seen6801:after-pregnancy-news',next_jump='seen6801:after-august-early',previous_boundary='after-story.19085610',first_message='after-story.19085620',last_message='after-story.19086520',calendar=None,order=87,message_count=91,profiles='assets/direction/after44-review-profiles.json',scope='Original complete early-August pregnancy section: morning checkup plans and support, full sunset report and private couple dialogue, original black-background dream with Akio and Sanae, nighttime awakening with Nagisa and complete return to sleep. Preserve original character tones7,0,9,0, original immediate effect20 dream-to-night change and final black transition. Source month heading supplies this chapter name without inventing a concrete date or calendar. Stop before late-August title at833, next message19086530. Reuse eleven genuine profiles and68 actual entry paths through both restaurant choices without synthetic flags or future progress. Five new raw PNGs and14 existing art resources reused directly. Incremental original39 voices, content/media and affected save/history/navigation only; previous media evidence reused.')
+def build_chapter(compiler):return build_day(compiler,SPEC)
