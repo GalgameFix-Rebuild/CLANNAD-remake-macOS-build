@@ -1,0 +1,215 @@
+{
+  "status": "completed",
+  "chapter_key": "after-59",
+  "title": "After Story · 连在一起的梦",
+  "score_fingerprint": "ade37a77149b6a8b",
+  "user_art_acceptance": "pending",
+  "review_scope": "Complete overnight Akio talk and thoughts, original timed morning transition, bakery exchange, Sanae report and full family-dream discussion. One raw background, 67 new original voices and directly affected prior saves/history/navigation; existing media evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "09366a950175eaf50e2593b8784fb4c58f64d3b5",
+    "previous_fingerprint": "afd7059e4b2187ee",
+    "previous_events": 189373,
+    "previous_messages": 95403,
+    "previous_score": "assets/direction/opening-after58-complete-v5.json",
+    "previous_story": "assets/story/opening-after58-complete-v5.json",
+    "chapter_key": "after-59",
+    "title": "After Story · 连在一起的梦",
+    "source_ranges": {
+      "seen6801.ss": [
+        3195,
+        3636
+      ]
+    },
+    "previous_art_count": 1433,
+    "previous_art_canonical_sha256": "b561838b836e77d240169140dca3764a9b7a24033f82b6c36bed821744ee55e9",
+    "previous_scene_anchors": 3677,
+    "previous_scene_anchors_canonical_sha256": "ae41bda830e0a99f58de4008318be2a94d1d8b24f6bc644b04f7880bf2a0f7e6",
+    "scope_notes": [
+      "Full overnight Akio talk/thoughts, original close/1500ms hold/morning transition, bakery exchange, Sanae report, full Tomoya/Nagisa discussion and final family warmth narration. Stop before autumn section at3637, next19097510.",
+      "One raw new summer-night family-room PNG with original white fan at left, warm indoor lights and dark-blue kitchen window. Nineteen unchanged resources directly reused; no PNG copies, invented alcohol-bottle or hand-holding/medical CGs.",
+      "Preserve original CLOSE300ms, music fade5000ms, wait1500ms and morning scene2000ms; test real closing/hold snapshots and native continuation to19096410.",
+      "Original effect20 switches instantly at Akio shout19095570 and surprise19096490; muted680111100 and680111380 excluded. Original normal tone0 and no concrete calendar date retained.",
+      "Original voice-only stretches remain without invented portraits, including morning customer声音 with Japanese声; final narration remains on original black.",
+      "Eleven genuine profiles and34 original prefixes plus both restaurant choices give68 actual paths without synthetic flags, duplicate witnesses or future progress. Only67 new voices and affected prior difficult-talk saves/history/navigation checked."
+    ]
+  },
+  "totals": {
+    "messages": 95609,
+    "events": 189705,
+    "original_voices": 40865,
+    "logical_art_resources": 1434,
+    "canonical_art_pngs": 1427,
+    "checkpoints": 5780,
+    "timeline_anchors": 3717,
+    "timeline_kinds": {
+      "scene": 4967,
+      "choice": 306
+    },
+    "timeline_links": 6232
+  },
+  "incremental": {
+    "messages": 206,
+    "events": 332,
+    "original_voices_used": 67,
+    "new_voice_files": 67,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 1,
+    "new_portraits": 0,
+    "new_backgrounds": 1,
+    "new_logical_resources": 1,
+    "reused_art": 19,
+    "new_timeline_anchors": 40,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after59/python-tests.log",
+      "artifacts/after59/rust-tests.log",
+      "artifacts/after59/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after59/new-audio-verification.json",
+    "comparison": "artifacts/after59/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 41,
+      "record": "artifacts/after59/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 13,
+      "record": "artifacts/after59/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 54,
+  "native_temporary_storage": "Chapter-local Rust/native/Chrome TMPDIR; private unprivileged Xvfb user/mount namespace, no host mount changes or unrelated cleanup.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "Only new family-dream chapter, one new background, morning timing and affected prior saves/history/navigation.",
+    "raw_resources": [
+      "BG102N1"
+    ],
+    "contact_sheets": [
+      "artifacts/after59/native-review/native-navigation-0.jpg",
+      "artifacts/after59/native-review/native-navigation-1.jpg",
+      "artifacts/after59/native-review/native-navigation-2.jpg",
+      "artifacts/after59/native-review/native-saves-0.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after59/native-saves/saved-scenes/after59-art-BG102N1.png",
+      "artifacts/after59/native-saves/saved-scenes/after59-scene-19095570.png",
+      "artifacts/after59/native-saves/resumed-saves/after59-morning-closing.png",
+      "artifacts/after59/native-saves/resumed-saves/after59-morning-hold.png",
+      "artifacts/after59/native-saves/saved-scenes/after59-scene-19096760.png",
+      "artifacts/after59/native-saves/saved-scenes/after59-scene-19097030.png"
+    ],
+    "checks": [
+      "All 41 navigation and 13 save/resume cases viewed on four contact sheets; six focused full-size native images viewed.",
+      "New warm lights-on night room keeps dark-blue kitchen window, original white fan, furniture and empty tabletop; no bottle/can props added. Existing neutral Akio portrait checked against new night room.",
+      "Actual 300ms closing and 1500ms hold snapshots resume to original morning BG102. Morning customer remains voice-only with localized 声音 / original 声; original black ending retained.",
+      "All 68 genuine paths and all 206 snapshots passed, previous live/finished boundary continues and old bad ending stays finished. Native app/display/sound cleanup confirmed."
+    ],
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19095440"
+    ],
+    "first_message": "after-story.19095450",
+    "first_background": "BG102N1",
+    "terminal_messages": [
+      "after-story.19097500"
+    ],
+    "last_message_background": "KURO",
+    "finished_background": "KURO",
+    "extra_end_fade_added": false,
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19097510",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "predicate_only_fixtures": 0,
+    "genuine_entry_paths": 68,
+    "branch_message_counts": [
+      206
+    ],
+    "all_new_node_snapshots_restored": 206,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [],
+    "retained_character_tone": 0,
+    "prior_routes_and_menus_unchanged": true,
+    "concrete_date_invented": false,
+    "new_backgrounds": [
+      "BG102N1"
+    ],
+    "muted_voices_excluded": [
+      "680111100",
+      "680111380"
+    ],
+    "original_close_ms": 300,
+    "original_music_fade_ms": 5000,
+    "original_hold_ms": 1500,
+    "original_morning_scene_ms": 2000,
+    "actual_closing_and_hold_snapshots_tested": true,
+    "morning_message": "after-story.19096410",
+    "voice_only_customer": {
+      "message": "after-story.19096760",
+      "voice": "680111480",
+      "chinese": "声音",
+      "japanese": "声"
+    },
+    "instant_effect20_messages": [
+      "after-story.19095570",
+      "after-story.19096490"
+    ],
+    "new_bottle_or_handholding_or_medical_cg": false
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after59/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "50e71f60efa66fe712f9226f7ef14c81b24fd150f5d26177875127ffa24e70c3",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "09366a950175eaf50e2593b8784fb4c58f64d3b5",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after59/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after59.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after59-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 1,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

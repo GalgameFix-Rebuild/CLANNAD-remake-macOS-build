@@ -50646,5 +50646,47 @@
       1280,
       960
     ]
+  },
+  {
+    "resource": "BG102N1",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after59/BG102N1.png",
+    "reference": "reference/original/images/BG102N1/BG102N1.png",
+    "people": [],
+    "prompt": "Use case: precise-object-edit. Asset type: one16:9 CLANNAD Furukawa family living-room background BG102N1. Image1 is existing remake NIGHT LIGHTS-ON room EDIT TARGET. Image2 is exact original summer-night target, authoritative for the missing white fan. Preserve image1 exact camera/framing, architecture, tatami and wooden low table, TV/stand and unlit screen, sliding shoji at left and half-open sliding panel, rear kitchen/cabinets/table/chairs, dark-blue night kitchen window, soft warm-neutral indoor lights, right wheeled wood cabinet with phone/frame/plant/book/ornament, and all materials and props. Add ONLY image2's original white/ivory floor fan at far left of the tatami room, in front and to left of TV stand, with circular wire grille, small side motor casing, pedestal and rectangular base with dark control panel, angled diagonally toward the room to right as original; keep it fully plausible on floor and correctly scaled. Existing16:9 camera can show full fan without cropping. No people, alcohol bottles/cans, food, extra objects or text. No blue/dark lights-off tint, outdoor daylight through rear window or new dramatic lighting. Match refined clean painted anime background style of image1. Output one opaque16:9 PNG.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-16954cc7-ab5b-4944-aba3-585d3d4c607e.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/april16-18/BG002N1.png",
+        "role": "Existing same-camera lights-on night family-room edit target",
+        "sha256": "2361cefb3b79f19b4d4701d65fc7e33b9df2e20da60d0530ba1b56e1f024f983"
+      },
+      {
+        "path": "reference/original/images/BG102N1/BG102N1.png",
+        "role": "Original summer-night white floor fan, orientation/position and same-room props",
+        "sha256": "4757d9fe36cdf4588b71d15555b6d345c30a048c0c615ecb12807b3ed664388b"
+      }
+    ],
+    "size": [
+      1671,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1671,
+      941
+    ],
+    "sha256": "07e113f6b258d611f0cdb4ea5501d00cc8eed672bd641a115be91560e7e2e372",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Raw output viewed in full before adoption: same room/architecture/furniture, soft warm indoor lights and dark-blue kitchen window preserved; original ivory fan at left with grille, rear motor and base/control panel angled toward room; no invented bottles/cans or characters. Raw PNG unchanged.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
   }
 ]

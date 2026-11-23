@@ -44233,6 +44233,33 @@ window.ART_REVIEW_DATA = {
         "CGSN15A",
         "CGSN21A"
       ]
+    },
+    {
+      "id": "chapter-after-59",
+      "date": "after-59",
+      "name": "After Story · 连在一起的梦",
+      "resources": [
+        "BG102",
+        "BG102N1",
+        "BG107",
+        "BG141",
+        "BG144AH",
+        "CGAK10A",
+        "CGAK13A",
+        "CGAK14A",
+        "CGAK15A",
+        "CGAK18A",
+        "CGAK19A",
+        "CGAK20A",
+        "CGAK23A",
+        "CGAK26A",
+        "CGNG16E",
+        "CGNG16EZ",
+        "CGNG17E",
+        "CGNG32E",
+        "CGNG33E",
+        "CGSN21A"
+      ]
     }
   ],
   "chapterAssets": {
@@ -114603,7 +114630,55 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG102N1": {
+      "id": "BG102N1",
+      "resource": "BG102N1",
+      "label": "古河家客厅 · 夏季夜间开灯",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG102N1": {
+              "src": "../reference/original/images/BG102N1/BG102N1.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "4757d9fe36cdf4588b71d15555b6d345c30a048c0c615ecb12807b3ed664388b",
+              "source": "reference/original/images/BG102N1/BG102N1.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG102N1": {
+              "src": "../assets/art/after59/BG102N1.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "07e113f6b258d611f0cdb4ea5501d00cc8eed672bd641a115be91560e7e2e372",
+              "source": "assets/art/after59/BG102N1.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-58"
+  "defaultChapter": "chapter-after-59"
 };

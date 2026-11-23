@@ -1,0 +1,8 @@
+"""Original overnight Akio discussion, morning and connected family dreams."""
+from export_timeline import BASE
+from after_followup import build_chapter as build_day
+CHAPTER_KEY='after-59';TITLE='After Story · 连在一起的梦';REVIEW_GROUP=37
+RANGES={'seen6801':(3195,3636)};NEW_SCENES=[]
+PREVIOUS_FINGERPRINT='afd7059e4b2187ee'
+SPEC=dict(epoch='after59',previous_epoch='after58',chapter_key=CHAPTER_KEY,title=TITLE,ranges=RANGES,previous_fingerprint=PREVIOUS_FINGERPRINT,previous_jump='seen6801:after-difficult-talk',next_jump='seen6801:after-family-dreams',previous_boundary='after-story.19095440',first_message='after-story.19095450',last_message='after-story.19097500',calendar=None,order=94,message_count=206,profiles='assets/direction/after44-review-profiles.json',scope='Original complete overnight Akio discussion and thoughts, original CLOSE/1500ms hold/next-morning transition, bakery exchange, Sanae report, full Tomoya/Nagisa conversation and family warmth ending. Preserve source original instant effect20 at Akio shouts/surprise, source muted KOE680111100 and680111380 excluded, original normal indoor tone and empty-portrait voice stretches. One raw new lights-on summer-night family-room background with original white fan;19 prior resources directly reused. No invented alcohol-bottle, hand-holding or medical CGs, exact date/calendar or extra effects. Stop before autumn section at3637, next19097510. Eleven real profiles and68 genuine paths through both restaurant choices without synthetic flags or future progress. Incremental67 original voices and affected previous difficult-talk saves/history/navigation only; prior media evidence reused.')
+def build_chapter(compiler):return build_day(compiler,SPEC)
