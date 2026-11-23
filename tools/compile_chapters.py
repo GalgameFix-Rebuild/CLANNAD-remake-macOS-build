@@ -309,7 +309,7 @@ class Compiler:
             nodeid = message_id(scene, ident)
             speaker = row['speaker_original'].strip('【】')
             speaker = {'女の子':'女孩','女生徒':'女学生','生徒':'学生','教師':'教师','声':'声音',
-                       'ことみ':'琴美','親方':'老板','作業員':'施工员','ジョニー':'乔尼','店長':'店长','助産婦':'助产士',
+                       'ことみ':'琴美','親方':'老板','作業員':'施工员','ジョニー':'乔尼','店長':'店长','助産婦':'助产士','医師':'医师',
                        'ガキども':'小孩','主婦':'主妇','親父':'父亲'}.get(speaker,speaker)
             node=dict(id=nodeid, text=row['chinese'], speaker=speaker, scene='chapter',
                                    voice=self.pending_voice, source=dict(scene=scene,line=line,text_id=ident),
@@ -622,7 +622,7 @@ class Compiler:
 
 
 def main():
-    from after59 import build_chapter
+    from after60 import build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
     links_by_option={}

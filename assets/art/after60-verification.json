@@ -1,0 +1,210 @@
+{
+  "status": "completed",
+  "chapter_key": "after-60",
+  "title": "After Story · 温暖的守望",
+  "score_fingerprint": "4aa7ee9da9c7f772",
+  "user_art_acceptance": "pending",
+  "review_scope": "Original autumn home doctor visit, family support, sunset Sanae conversation and winter street. One raw PNG, 38 new original voices and directly affected prior saves/history/navigation; prior media evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "4744c9ac7582f754b9e52cfb8c256688da0be383",
+    "previous_fingerprint": "ade37a77149b6a8b",
+    "previous_events": 189705,
+    "previous_messages": 95609,
+    "previous_score": "assets/direction/opening-after59-complete-v5.json",
+    "previous_story": "assets/story/opening-after59-complete-v5.json",
+    "chapter_key": "after-60",
+    "title": "After Story · 温暖的守望",
+    "source_ranges": {
+      "seen6801.ss": [
+        3637,
+        3891
+      ]
+    },
+    "previous_art_count": 1434,
+    "previous_art_canonical_sha256": "b188f210938547434b02c9c2de7351e23fe2fd6c3de1f930d32e1ef361c3c30f",
+    "previous_scene_anchors": 3717,
+    "previous_scene_anchors_canonical_sha256": "0db7778d28f75b1b8d1a4962a5cb9907d15136f63a61113777c9d5fe977fbda9",
+    "scope_notes": [
+      "Complete autumn supplies narration, original visiting doctor conversation and family support, sunset Sanae exchange and winter-street outro; stop before#Z02 work section at3892, next19098420. Preserve original BG044AH/KEIKA00 home visit, no diaper prop additions/clinic CG/doctor portrait, muted680112500 excluded. Original exterior sunset tone8 persists through unpopulated winter outro then resets0. Check official Chinese speaker mapping医師 before activation, preserving Japanese export.",
+      "Official localization text23.dbs.csv row97 maps医師 to医师; Japanese医師 preserved. New38 voices only; no historical media sweep.",
+      "New raw BG249 retains original buildings, cars, signs, wires and sparse baked sleet. Plain damp asphalt, no snow accumulation, added people/diaper props/clinic CG or new snow animation. Thirteen resources reused directly.",
+      "Eleven genuine profiles and34 original prefixes plus both restaurant choices give68 actual paths without synthetic flags or future progress."
+    ]
+  },
+  "totals": {
+    "messages": 95700,
+    "events": 189877,
+    "original_voices": 40903,
+    "logical_art_resources": 1435,
+    "canonical_art_pngs": 1428,
+    "checkpoints": 5812,
+    "timeline_anchors": 3748,
+    "timeline_kinds": {
+      "scene": 4998,
+      "choice": 306
+    },
+    "timeline_links": 6263
+  },
+  "incremental": {
+    "messages": 91,
+    "events": 172,
+    "original_voices_used": 38,
+    "new_voice_files": 38,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 1,
+    "new_portraits": 0,
+    "new_backgrounds": 1,
+    "new_logical_resources": 1,
+    "reused_art": 13,
+    "new_timeline_anchors": 31,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after60/python-tests.log",
+      "artifacts/after60/rust-tests.log",
+      "artifacts/after60/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after60/new-audio-verification.json",
+    "comparison": "artifacts/after60/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 32,
+      "record": "artifacts/after60/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 11,
+      "record": "artifacts/after60/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 43,
+  "native_temporary_storage": "Chapter-local Rust/native/Chrome TMPDIR; private unprivileged Xvfb user/mount namespace, no host mount changes or unrelated cleanup.",
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "Only autumn home visit, family support, new winter background and directly affected prior saves/history/navigation.",
+    "raw_resources": [
+      "BG249"
+    ],
+    "contact_sheets": [
+      "artifacts/after60/native-review/native-navigation-0.jpg",
+      "artifacts/after60/native-review/native-navigation-1.jpg",
+      "artifacts/after60/native-review/native-saves-0.jpg"
+    ],
+    "full_native_images": [
+      "artifacts/after60/native-saves/saved-scenes/after60-art-BG249.png",
+      "artifacts/after60/native-saves/saved-scenes/after60-scene-19097660.png",
+      "artifacts/after60/native-saves/saved-scenes/after60-scene-19098160.png"
+    ],
+    "checks": [
+      "All32 navigation and11 saved/resumed cases viewed on three contact sheets; three focused full native frames viewed.",
+      "New winter street retains architecture/signs/cars/wires/plants and sparse baked melting sleet; plain asphalt corrected, no accumulation/new weather effects.",
+      "Doctor remains voice-only in original home BG044AH, localized医师 with original医師; muted680112500 excluded and no diaper/clinic props added.",
+      "Existing Sanae portrait with sunset tone8 checked on BG041Y; no portraits in winter and final tone reset0 retained.",
+      "All68 genuine paths and91 snapshots passed; prior live/finished saves continue and bad ending stays finished. Native cleanup confirmed without unrelated cleanup."
+    ],
+    "unrelated_older_media_sweep": false,
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19097500"
+    ],
+    "first_message": "after-story.19097510",
+    "first_background": "BG080",
+    "terminal_messages": [
+      "after-story.19098410"
+    ],
+    "last_message_background": "BG249",
+    "finished_background": "BG249",
+    "extra_end_fade_added": false,
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19098420",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "predicate_only_fixtures": 0,
+    "genuine_entry_paths": 68,
+    "branch_message_counts": [
+      91
+    ],
+    "all_new_node_snapshots_restored": 91,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [
+      8,
+      0
+    ],
+    "sunset_tone_persists_through_unpopulated_winter": true,
+    "finished_character_tone": 0,
+    "prior_routes_and_menus_unchanged": true,
+    "concrete_date_invented": false,
+    "new_backgrounds": [
+      "BG249"
+    ],
+    "muted_voices_excluded": [
+      "680112500"
+    ],
+    "home_doctor_background": "BG044AH",
+    "original_home_time_passage": "KEIKA00",
+    "doctor_voice_only": true,
+    "official_doctor_localization": {
+      "chinese": "医师",
+      "japanese": "医師",
+      "source": "reference/original/localization/text23.dbs.csv:99"
+    },
+    "original_winter_music": "BGM24",
+    "original_music_fade_ms": 3000,
+    "sparse_original_baked_sleet": true,
+    "new_weather_animation": false,
+    "new_snow_accumulation": false,
+    "new_diaper_props_or_clinic_cg": false
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after60/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "862de0e02a56bf90919d8a9690215d46d37efc24f17519005f19e914cb23a69b",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus only this chapter source changes, preserving unrelated private UI and art work.",
+      "base_commit": "4744c9ac7582f754b9e52cfb8c256688da0be383",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after60/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after60.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after60-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 1,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

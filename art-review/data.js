@@ -44260,6 +44260,27 @@ window.ART_REVIEW_DATA = {
         "CGNG33E",
         "CGSN21A"
       ]
+    },
+    {
+      "id": "chapter-after-60",
+      "date": "after-60",
+      "name": "After Story · 温暖的守望",
+      "resources": [
+        "BG041Y",
+        "BG044AH",
+        "BG080",
+        "BG249",
+        "CGAK14",
+        "CGNG10E",
+        "CGNG18E",
+        "CGNG23E",
+        "CGSN10",
+        "CGSN11H",
+        "CGSN12",
+        "CGSN14",
+        "CGSN15",
+        "CGSN21"
+      ]
     }
   ],
   "chapterAssets": {
@@ -114678,7 +114699,55 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG249": {
+      "id": "BG249",
+      "resource": "BG249",
+      "label": "冬日商店街 · 未积雪的雨夹雪",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG249": {
+              "src": "../reference/original/images/BG249/BG249.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "bb3b5b159542445e8247fb77b281070e0913ef037d2f3e18db969cafa3db828e",
+              "source": "reference/original/images/BG249/BG249.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG249": {
+              "src": "../assets/art/after60/BG249.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "c79a6a9b7968f6751048cb101f4a33ad0c5909fab97daf3057ace9aefc40ca61",
+              "source": "assets/art/after60/BG249.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-59"
+  "defaultChapter": "chapter-after-60"
 };

@@ -253,3 +253,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 难以说出口的话：新增餐厅外景、公寓夏季夕阳和保留四位原顾客的餐厅内景，共3张原始PNG；新编号 `BG107N` 与 `BG007N1` 原始解码像素一致，共用既有PNG及纹理，不另存文件。其他19个既有编号直接复用，审阅页直接读取原件。见 [provenance.json](after58/provenance.json)、[after58-reuse.json](after58-reuse.json) 与 [after58-verification.json](after58-verification.json)。
 
 - After Story 连在一起的梦：新增夜间开灯古河家客厅 `BG102N1` 一张原始PNG，保留原白色电扇与暗蓝厨房窗户，其余19项直接复用；游戏与审阅页读取同一原件，生成位置为符号链接。见 [provenance.json](after59/provenance.json)、[after59-reuse.json](after59-reuse.json) 与 [after59-verification.json](after59-verification.json)。
+
+- After Story 温暖的守望：新增冬日商店街 `BG249` 一张原始PNG，保留原少量静态雨夹雪和普通潮湿路面、不添加积雪，其余13项直接复用；审阅页与游戏读取同一原件，生成位置为符号链接。见 [provenance.json](after60/provenance.json)、[after60-reuse.json](after60-reuse.json) 与 [after60-verification.json](after60-verification.json)。

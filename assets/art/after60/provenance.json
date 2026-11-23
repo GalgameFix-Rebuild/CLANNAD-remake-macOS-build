@@ -1,0 +1,66 @@
+{
+  "scope": "Autumn family support to winter street: one original-composition empty shopping street with sparse baked melting sleet and plain damp asphalt. No accumulated snow or character art.",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "newly_generated_images": 1,
+  "actual_people_checked": {
+    "BG249": []
+  },
+  "unadopted_candidates_retained": 0,
+  "rejected_candidates": [
+    {
+      "path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-be61f097-a2d4-4f03-8e03-8190a919b3e7.png",
+      "sha256": "452ec9e7e5b04fea47c16bd4a9de758a98136b10d958ac49a4e39aa917a2e96a",
+      "reason": "Visually rejected unnatural ornate repeating road texture",
+      "deleted": true
+    },
+    {
+      "path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e9878ab9-0a09-44d4-9fc0-19ec76212f37.png",
+      "sha256": "be243637464616349098124f928e5d05cad42dd9a712d403f0566b766483e593",
+      "reason": "Visually rejected unnatural ornate repeating road texture",
+      "deleted": true
+    }
+  ],
+  "assets": [
+    {
+      "resource": "BG249",
+      "kind": "background",
+      "alpha": false,
+      "output": "assets/art/after60/BG249.png",
+      "reference": "reference/original/images/BG249/BG249.png",
+      "people": [],
+      "prompt": "Use case: style-transfer. Asset type: single16:9 CLANNAD winter shopping street BG249, opaque background. The ONE input is the exact original scene composition, props and winter weather reference. Redraw faithfully in refined clean painted anime visual-novel style, widen to16:9 without losing original relative placement. CRITICAL ROAD: the entire road is plain dark cool-gray damp asphalt with extremely subtle RANDOM fine pebbled grain, soft diffuse gray tonal variation. Absolutely NO repeated, decorative, floral, paisley, engraved, swirled or maze-like texture. The input's original asphalt is the only road reference; avoid artificial generative texture.\nKeep original curving empty road and white edge lines/drain, traditional wood shops and plaster houses, all Japanese shop lettering and hanging lanterns, utility poles and criss-cross wires, potted plants, blue hatchback left, white mini truck left, yellow minivan mid-left and white van right, awnings and side pavement. Preserve original architecture, object scales, perspective and overlaps. Cold pale gray-white cloudy winter sky and gentle distant haze. Sparse small soft white/light-gray falling sleet/snow flecks as in original, some subtly blurred in foreground, not a blizzard or glowing particles. NO accumulated snow anywhere on roofs/cars/plants/road, no snowbanks, ice or large puddles: source says snow melts on ground. Matte believable building/road materials, crisp readable detail with soft winter light; no glossy/vector/low-poly look. No people/drivers, added cars, altered signs, Christmas objects, sunset or new props. One coherent opaque16:9 PNG.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-557bdfb6-d3ca-4d39-81c2-a08ba35eb67f.png",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/BG249/BG249.png",
+          "role": "Original exact shopping street geometry, props, cold winter sky and sparse melting sleet",
+          "sha256": "bb3b5b159542445e8247fb77b281070e0913ef037d2f3e18db969cafa3db828e"
+        }
+      ],
+      "size": [
+        1672,
+        941
+      ],
+      "opaque_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "c79a6a9b7968f6751048cb101f4a33ad0c5909fab97daf3057ace9aefc40ca61",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Raw full image viewed: original shops, poles/wires, signs, lanterns, plants and cars preserved with cold overcast sky and sparse sleet. Plain damp gray random-grain asphalt corrected, no accumulated snow, extra people or weather effects. PNG unchanged.",
+      "source_opaque_bounds": [
+        0,
+        0,
+        1280,
+        960
+      ]
+    }
+  ],
+  "verification": "assets/art/after60-verification.json"
+}
