@@ -44678,6 +44678,15 @@ window.ART_REVIEW_DATA = {
         "CGAK20C",
         "CGAK26C"
       ]
+    },
+    {
+      "id": "chapter-after-64",
+      "date": "after-64",
+      "name": "After Story · 分娩之夜",
+      "resources": [
+        "BG244BN1",
+        "CGSN21"
+      ]
     }
   ],
   "chapterAssets": {
@@ -115866,5 +115875,5 @@ window.ART_REVIEW_DATA = {
       ]
     }
   },
-  "defaultChapter": "chapter-after-63"
+  "defaultChapter": "chapter-after-64"
 };

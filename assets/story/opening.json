@@ -2051109,11 +2051109,1135 @@
       "background": "BG244BN1",
       "portraits": [],
       "music_resource": "BGM18B",
+      "alternatives": [
+        "after-story.19101740"
+      ],
+      "next": "after-story.19101740"
+    },
+    {
+      "id": "after-story.19101740",
+      "text": "剧烈的阵痛开始了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4764,
+        "text_id": 19101740
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101750"
+      ],
+      "next": "after-story.19101750"
+    },
+    {
+      "id": "after-story.19101750",
+      "text": "见渚露出痛苦的表情，早苗阿姨便问她是怎么了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4765,
+        "text_id": 19101750
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101760"
+      ],
+      "next": "after-story.19101760"
+    },
+    {
+      "id": "after-story.19101760",
+      "text": "听到她的回答后，早苗阿姨看向我。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4766,
+        "text_id": 19101760
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101770"
+      ],
+      "next": "after-story.19101770"
+    },
+    {
+      "id": "after-story.19101770",
+      "text": "「朋也，拜托了。」",
+      "speaker": "早苗",
+      "scene": "chapter",
+      "voice": "680115140",
+      "source": {
+        "scene": "seen6801",
+        "line": 4771,
+        "text_id": 19101770
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [
+        "CGSN21"
+      ],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101780"
+      ],
+      "next": "after-story.19101780"
+    },
+    {
+      "id": "after-story.19101780",
+      "text": "「我知道了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4772,
+        "text_id": 19101780
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [
+        "CGSN21"
+      ],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101790"
+      ],
+      "next": "after-story.19101790"
+    },
+    {
+      "id": "after-story.19101790",
+      "text": "那是让我去叫助产士八木小姐的讯号。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4776,
+        "text_id": 19101790
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101800"
+      ],
+      "next": "after-story.19101800"
+    },
+    {
+      "id": "after-story.19101800",
+      "text": "我立马电话联系，然后冒雨出门接她。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4777,
+        "text_id": 19101800
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101810"
+      ],
+      "next": "after-story.19101810"
+    },
+    {
+      "id": "after-story.19101810",
+      "text": "而将八木小姐带来之后，渚依旧很痛苦。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4781,
+        "text_id": 19101810
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101820"
+      ],
+      "next": "after-story.19101820"
+    },
+    {
+      "id": "after-story.19101820",
+      "text": "这之后只能交给她们二位了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4782,
+        "text_id": 19101820
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101830"
+      ],
+      "next": "after-story.19101830"
+    },
+    {
+      "id": "after-story.19101830",
+      "text": "「古河先生能帮忙在婴儿池里掺上热水吗？」",
+      "speaker": "八木",
+      "scene": "chapter",
+      "voice": "680115160",
+      "source": {
+        "scene": "seen6801",
+        "line": 4784,
+        "text_id": 19101830
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101840"
+      ],
+      "next": "after-story.19101840"
+    },
+    {
+      "id": "after-story.19101840",
+      "text": "大叔得到了八木小姐的指示。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4785,
+        "text_id": 19101840
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101850"
+      ],
+      "next": "after-story.19101850"
+    },
+    {
+      "id": "after-story.19101850",
+      "text": "「冈崎先生请来这边，在一旁给夫人加油打气。」",
+      "speaker": "八木",
+      "scene": "chapter",
+      "voice": "680115180",
+      "source": {
+        "scene": "seen6801",
+        "line": 4787,
+        "text_id": 19101850
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101860"
+      ],
+      "next": "after-story.19101860"
+    },
+    {
+      "id": "after-story.19101860",
+      "text": "那正是我所期望的。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4788,
+        "text_id": 19101860
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101870"
+      ],
+      "next": "after-story.19101870"
+    },
+    {
+      "id": "after-story.19101870",
+      "text": "我绕到房间里侧，跪在渚的身边。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4789,
+        "text_id": 19101870
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101880"
+      ],
+      "next": "after-story.19101880"
+    },
+    {
+      "id": "after-story.19101880",
+      "text": "「请问…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4790,
+        "text_id": 19101880
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101890"
+      ],
+      "next": "after-story.19101890"
+    },
+    {
+      "id": "after-story.19101890",
+      "text": "我向正在从包里取出医疗用具的八木小姐发问道。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4791,
+        "text_id": 19101890
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101900"
+      ],
+      "next": "after-story.19101900"
+    },
+    {
+      "id": "after-story.19101900",
+      "text": "「我能握着她的手吗？」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4792,
+        "text_id": 19101900
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101910"
+      ],
+      "next": "after-story.19101910"
+    },
+    {
+      "id": "after-story.19101910",
+      "text": "「嗯，当然了，请握着她的手吧。」",
+      "speaker": "八木",
+      "scene": "chapter",
+      "voice": "680115200",
+      "source": {
+        "scene": "seen6801",
+        "line": 4794,
+        "text_id": 19101910
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101920"
+      ],
+      "next": "after-story.19101920"
+    },
+    {
+      "id": "after-story.19101920",
+      "text": "太好了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4795,
+        "text_id": 19101920
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101930"
+      ],
+      "next": "after-story.19101930"
+    },
+    {
+      "id": "after-story.19101930",
+      "text": "在渚最痛苦的时候，能为她做这些事对我来说已经是一种宽慰。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4796,
+        "text_id": 19101930
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101940"
+      ],
+      "next": "after-story.19101940"
+    },
+    {
+      "id": "after-story.19101940",
+      "text": "我将渚拼命忍痛时紧握的手拉了过来，用力撑开。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4797,
+        "text_id": 19101940
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101950"
+      ],
+      "next": "after-story.19101950"
+    },
+    {
+      "id": "after-story.19101950",
+      "text": "然后用自己的手心贴住了她汗淋淋的手心。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4798,
+        "text_id": 19101950
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101960"
+      ],
+      "next": "after-story.19101960"
+    },
+    {
+      "id": "after-story.19101960",
+      "text": "接着，她就像对我的手已经渴望已久一般，紧紧地握住。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4799,
+        "text_id": 19101960
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101970"
+      ],
+      "next": "after-story.19101970"
+    },
+    {
+      "id": "after-story.19101970",
+      "text": "两人的手指毫无间隙地缠绕在一起。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4800,
+        "text_id": 19101970
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101980"
+      ],
+      "next": "after-story.19101980"
+    },
+    {
+      "id": "after-story.19101980",
+      "text": "「渚，别怕，我就在你身边…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4801,
+        "text_id": 19101980
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19101990"
+      ],
+      "next": "after-story.19101990"
+    },
+    {
+      "id": "after-story.19101990",
+      "text": "刹那间，渚看了我一眼。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4802,
+        "text_id": 19101990
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102000"
+      ],
+      "next": "after-story.19102000"
+    },
+    {
+      "id": "after-story.19102000",
+      "text": "「………」",
+      "speaker": "渚",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4804,
+        "text_id": 19102000
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102010"
+      ],
+      "next": "after-story.19102010"
+    },
+    {
+      "id": "after-story.19102010",
+      "text": "虽然没有发出声，但她还是点了点头。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4805,
+        "text_id": 19102010
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102020"
+      ],
+      "next": "after-story.19102020"
+    },
+    {
+      "id": "after-story.19102020",
+      "text": "「加油…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4806,
+        "text_id": 19102020
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102030"
+      ],
+      "next": "after-story.19102030"
+    },
+    {
+      "id": "after-story.19102030",
+      "text": "「不要在这种地方输掉了…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4807,
+        "text_id": 19102030
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102040"
+      ],
+      "next": "after-story.19102040"
+    },
+    {
+      "id": "after-story.19102040",
+      "text": "「平安地生下…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4808,
+        "text_id": 19102040
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102050"
+      ],
+      "next": "after-story.19102050"
+    },
+    {
+      "id": "after-story.19102050",
+      "text": "「然后开始我们一家三口的新生活…」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4809,
+        "text_id": 19102050
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102060"
+      ],
+      "next": "after-story.19102060"
+    },
+    {
+      "id": "after-story.19102060",
+      "text": "「那我要开始了。」",
+      "speaker": "八木",
+      "scene": "chapter",
+      "voice": "680115240",
+      "source": {
+        "scene": "seen6801",
+        "line": 4812,
+        "text_id": 19102060
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102070"
+      ],
+      "next": "after-story.19102070"
+    },
+    {
+      "id": "after-story.19102070",
+      "text": "「好的。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4813,
+        "text_id": 19102070
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102080"
+      ],
+      "next": "after-story.19102080"
+    },
+    {
+      "id": "after-story.19102080",
+      "text": "「拜托了。」",
+      "speaker": "朋也",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4814,
+        "text_id": 19102080
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102090"
+      ],
+      "next": "after-story.19102090"
+    },
+    {
+      "id": "after-story.19102090",
+      "text": "渚开始分娩了。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4815,
+        "text_id": 19102090
+      },
+      "text_size": 27,
+      "background": "BG244BN1",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102100"
+      ],
+      "next": "after-story.19102100"
+    },
+    {
+      "id": "after-story.19102100",
+      "text": "期间她数次晕了过去。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4822,
+        "text_id": 19102100
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102110"
+      ],
+      "next": "after-story.19102110"
+    },
+    {
+      "id": "after-story.19102110",
+      "text": "然后又被剧痛唤醒。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4823,
+        "text_id": 19102110
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102120"
+      ],
+      "next": "after-story.19102120"
+    },
+    {
+      "id": "after-story.19102120",
+      "text": "反反又复复。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4824,
+        "text_id": 19102120
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102130"
+      ],
+      "next": "after-story.19102130"
+    },
+    {
+      "id": "after-story.19102130",
+      "text": "残酷的折磨让我几乎不忍去看。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4825,
+        "text_id": 19102130
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102140"
+      ],
+      "next": "after-story.19102140"
+    },
+    {
+      "id": "after-story.19102140",
+      "text": "就像是某种不至人死不罢休的无情拷问。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4826,
+        "text_id": 19102140
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102150"
+      ],
+      "next": "after-story.19102150"
+    },
+    {
+      "id": "after-story.19102150",
+      "text": "还有什么努力不努力的。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4827,
+        "text_id": 19102150
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102160"
+      ],
+      "next": "after-story.19102160"
+    },
+    {
+      "id": "after-story.19102160",
+      "text": "这仅仅是在无抵抗地承受折磨。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4828,
+        "text_id": 19102160
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102170"
+      ],
+      "next": "after-story.19102170"
+    },
+    {
+      "id": "after-story.19102170",
+      "text": "再这么持续下去，渚会没命的…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4829,
+        "text_id": 19102170
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102180"
+      ],
+      "next": "after-story.19102180"
+    },
+    {
+      "id": "after-story.19102180",
+      "text": "会没命的啊…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4830,
+        "text_id": 19102180
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102190"
+      ],
+      "next": "after-story.19102190"
+    },
+    {
+      "id": "after-story.19102190",
+      "text": "快点…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4831,
+        "text_id": 19102190
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102200"
+      ],
+      "next": "after-story.19102200"
+    },
+    {
+      "id": "after-story.19102200",
+      "text": "快点结束吧…！",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4832,
+        "text_id": 19102200
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102210"
+      ],
+      "next": "after-story.19102210"
+    },
+    {
+      "id": "after-story.19102210",
+      "text": "我在心中不停呐喊着。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4833,
+        "text_id": 19102210
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102220"
+      ],
+      "next": "after-story.19102220"
+    },
+    {
+      "id": "after-story.19102220",
+      "text": "漫长…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4835,
+        "text_id": 19102220
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102230"
+      ],
+      "next": "after-story.19102230"
+    },
+    {
+      "id": "after-story.19102230",
+      "text": "而无止尽的时间。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4836,
+        "text_id": 19102230
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102240"
+      ],
+      "next": "after-story.19102240"
+    },
+    {
+      "id": "after-story.19102240",
+      "text": "让人觉得会永远持续下去。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4837,
+        "text_id": 19102240
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102250"
+      ],
+      "next": "after-story.19102250"
+    },
+    {
+      "id": "after-story.19102250",
+      "text": "我五感尽失堕入了黑暗之中。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4841,
+        "text_id": 19102250
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102260"
+      ],
+      "next": "after-story.19102260"
+    },
+    {
+      "id": "after-story.19102260",
+      "text": "啊…这是怎么了…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4842,
+        "text_id": 19102260
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102270"
+      ],
+      "next": "after-story.19102270"
+    },
+    {
+      "id": "after-story.19102270",
+      "text": "是我的心弦已经绷断了吗…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4843,
+        "text_id": 19102270
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102280"
+      ],
+      "next": "after-story.19102280"
+    },
+    {
+      "id": "after-story.19102280",
+      "text": "还是说我已经绝望了吗…，",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4844,
+        "text_id": 19102280
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM18A",
+      "alternatives": [
+        "after-story.19102290"
+      ],
+      "next": "after-story.19102290"
+    },
+    {
+      "id": "after-story.19102290",
+      "text": "一切都结束了吗…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6801",
+        "line": 4845,
+        "text_id": 19102290
+      },
+      "text_size": 27,
+      "background": "KURO",
+      "portraits": [],
+      "music_resource": "BGM18A",
       "alternatives": [],
       "next": null
     }
   ],
-  "scope": "Original late-January fever and black thoughts, full Sanae phone call, construction-site voice-only conversation, search for Akio and complete tree-preservation dialogue, then full nighttime Tomoya/Nagisa conversation about an ordinary future. Three raw winter Akio12C/19C/20C expression sprites and seven unchanged resources directly reused. Preserve source muted680114720 exclusion, commented-out childbirth dialogue omission, normal tone0 and source punch as text only; no added SFX, extra machines/rope/people props, phone/hand-holding/medical CGs or invented date. Final19101730 remains BG244BN1 without added endfade. Eleven real profiles and68 genuine paths without synthetic flags/future progress; only36 new original voices and affected New Year saves/history/navigation checked. Stop before childbirth section4751, next19101740.",
+  "scope": "Original labor onset, Sanae request, midwife Yagi arrival and full hand-holding/encouragement narration, then complete long dark waiting and fading senses. Stop before#Z03 and first-cry scene4849, next19102300. All two art resources reused directly with no new PNGs, portrait or medical/hand-holding/baby CGs, props, rain/cry SFX or invented date. Preserve source KEIKA00 actual timed black/return snapshots, muted680115220 exclusion, normal tone0, music fades3000/4000 and original black narration. Eleven real profiles and68 genuine paths without synthetic flags or future progress; only five new original voices and affected ordinary-future saves/history/navigation checked.",
   "credit_source": "reference/original/scripts/source/seen9076.ss:18",
   "source_tables": [
     {

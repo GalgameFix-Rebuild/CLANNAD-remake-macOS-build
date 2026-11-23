@@ -1096,4 +1096,11 @@ mod tests {
         for id in ["after-story.19100470","after-story.19100710","after-story.19100990","after-story.19101060","after-story.19101230","after-story.19101240","after-story.19101260","after-story.19101730"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());}
         ui.perform(Action::Jump("after-story.19100990".into()));assert_eq!(ui.engine.node().speaker,"声音");assert_eq!(ui.engine.node().speaker_japanese(),"声");assert!(ui.director.state.portraits.is_empty());ui.perform(Action::Jump("after-story.19101730".into()));assert_eq!(ui.director.state.resource,"BG244BN1");ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("普通的未来")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
+
+    #[test]
+    fn after64_labor_night_saves_and_history_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after64-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["after-story.19101740","after-story.19101770","after-story.19101800","after-story.19101810","after-story.19101830","after-story.19102000","after-story.19102100","after-story.19102290"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());}
+        ui.perform(Action::Jump("after-story.19101830".into()));assert_eq!(ui.engine.node().speaker,"八木");assert!(ui.director.state.portraits.is_empty());ui.perform(Action::Jump("after-story.19102290".into()));assert_eq!(ui.director.state.resource,"KURO");ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("分娩之夜")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
 }
