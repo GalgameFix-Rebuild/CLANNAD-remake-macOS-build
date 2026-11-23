@@ -37259,6 +37259,10 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGUS25HR",
           "label": "CGUS25HR · 花田重逢新增"
+        },
+        {
+          "id": "CGUS11HR",
+          "label": "CGUS11HR · 归途返家新增"
         }
       ],
       "versions": [
@@ -37500,6 +37504,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "1715921ea621c09a5c491873d8f2018abf0713b2f6ef56b84065f8f9630a5a4c",
               "source": "reference/original/images/cgus25hr/cgus25hr.png"
+            },
+            "CGUS11HR": {
+              "src": "../reference/original/images/cgus11hr/cgus11hr.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "f49dcf5a6e6c44b206a1110a6dc2ee929ea3fc2db5a741c55e64c1ae5ddec41d",
+              "source": "reference/original/images/cgus11hr/cgus11hr.png"
             }
           }
         },
@@ -37741,6 +37758,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "dbc98dd4e36ad6953d1203fc59a7052cda3820131cab4b044b5580878b859d42",
               "source": "assets/art/after72/CGUS25HR.png"
+            },
+            "CGUS11HR": {
+              "src": "../assets/art/after73/CGUS11HR.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                151,
+                284,
+                908,
+                1448
+              ],
+              "sha256": "e040928a23d7d88d5fa4c4cc015b31b7c3da3c9390c18c5c1da4ff5086d142fd",
+              "source": "assets/art/after73/CGUS11HR.png"
             }
           }
         }
@@ -45986,6 +46016,51 @@ window.ART_REVIEW_DATA = {
         "CGUS23HR",
         "CGUS25HR",
         "FGSB20"
+      ]
+    },
+    {
+      "id": "chapter-after-73",
+      "date": "after-73",
+      "name": "After Story · 归途与家人的心意",
+      "resources": [
+        "BG004C",
+        "BG014",
+        "BG015Y",
+        "BG022",
+        "BG029",
+        "BG029B1",
+        "BG044",
+        "BG061A",
+        "BG102N1",
+        "BG102N2",
+        "BG107",
+        "BG138Y",
+        "BG155",
+        "CGAK11A",
+        "CGAK14A",
+        "CGAK15A",
+        "CGAK16A",
+        "CGAK18A",
+        "CGAK19A",
+        "CGAK22A",
+        "CGNG10BZ",
+        "CGNG10C",
+        "CGNG10D",
+        "CGNG16D",
+        "CGNG22BZ",
+        "CGNG23C",
+        "CGNG23D",
+        "CGNG31B",
+        "CGSN10C",
+        "CGSN11C",
+        "CGSN11CH",
+        "CGSN12C",
+        "CGSN12CH",
+        "CGSN14C",
+        "CGUS10HR",
+        "CGUS11HR",
+        "CGUS19",
+        "CGUS19HR"
       ]
     }
   ],
@@ -119717,7 +119792,151 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG004C": {
+      "id": "BG004C",
+      "resource": "BG004C",
+      "label": "BG004C · 归途返家新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG004C": {
+              "src": "../reference/original/images/BG004C/BG004C.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "94856b2d6bef6c7b2ceafad56a4434bceda1b9bb5bced10f0168d818da9bfb5a",
+              "source": "reference/original/images/BG004C/BG004C.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG004C": {
+              "src": "../assets/art/after73/BG004C.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "79366c9456854602a5bcf15bac5e5fd777120d7115fffad631c95d5742d2c29a",
+              "source": "assets/art/after73/BG004C.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG138Y": {
+      "id": "BG138Y",
+      "resource": "BG138Y",
+      "label": "BG138Y · 归途返家新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG138Y": {
+              "src": "../reference/original/images/BG138Y/BG138Y.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "bbe2093a25470d441bd6c1295070d7c192a1b0a65c71d6ec168f80b053362bc6",
+              "source": "reference/original/images/BG138Y/BG138Y.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG138Y": {
+              "src": "../assets/art/after73/BG138Y.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "4d59536a28f3acc029e2facf3684d7284473d70b811a461539046103bdc4789f",
+              "source": "assets/art/after73/BG138Y.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS11HR": {
+      "id": "CGUS11HR",
+      "resource": "CGUS11HR",
+      "label": "CGUS11HR · 归途返家新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS11HR": {
+              "src": "../reference/original/images/cgus11hr/cgus11hr.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "f49dcf5a6e6c44b206a1110a6dc2ee929ea3fc2db5a741c55e64c1ae5ddec41d",
+              "source": "reference/original/images/cgus11hr/cgus11hr.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS11HR": {
+              "src": "../assets/art/after73/CGUS11HR.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                151,
+                284,
+                908,
+                1448
+              ],
+              "sha256": "e040928a23d7d88d5fa4c4cc015b31b7c3da3c9390c18c5c1da4ff5086d142fd",
+              "source": "assets/art/after73/CGUS11HR.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-72"
+  "defaultChapter": "chapter-after-73"
 };

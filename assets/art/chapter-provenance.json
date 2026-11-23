@@ -53744,5 +53744,136 @@
       1280,
       960
     ]
+  },
+  {
+    "resource": "BG004C",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after73/BG004C.png",
+    "reference": "reference/original/images/BG004C/BG004C.png",
+    "people": [],
+    "prompt": "Use case: precise-object-edit. Asset type: one whole opaque16:9 anime bedroom background BG004C. Image1 selected BG004A is SAME-ROOM EDIT TARGET; image2 ORIGINAL BG004C is exact plush-stack/count/color authority. Change ONLY single green dango plush on wicker box into original three vertically stacked dango plush: green bottom stays seated on box, pale golden yellow middle and top, each has original two simple dark vertical oval eyes and rounded soft cloth shape, source natural stacked contact/weight/seams. Three separate plush, no mouth/limbs. Keep selected room camera/geometry/light/furniture untouched: left window white sheer/orange tied-backcurtain, desk/lamp/pencils/frame/drawers, officechair, wickerbox and bin, mirror dresser/cosmetics, right sliding doors with dark blue purple bamboo panels, tatamifloor/woodceiling. Original calm daylight, matte painted detail. No added people/objects/text/UI/collage, no crop/stretch, same opaque16:9 PNG.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-855e96bd-e731-4222-96d3-dc5a55185ed9.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after06/BG004A.png",
+        "role": "Selected edit target, preserve unchanged drawing",
+        "sha256": "5d690ce51a1324bed514ca0472a4b4c7c283b96526e56bc0a4e509e448cf890c"
+      },
+      {
+        "path": "reference/original/images/BG004C/BG004C.png",
+        "role": "Original exact variant authority",
+        "sha256": "94856b2d6bef6c7b2ceafad56a4434bceda1b9bb5bced10f0168d818da9bfb5a"
+      }
+    ],
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "79366c9456854602a5bcf15bac5e5fd777120d7115fffad631c95d5742d2c29a",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "BG138Y",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after73/BG138Y.png",
+    "reference": "reference/original/images/BG138Y/BG138Y.png",
+    "people": [],
+    "prompt": "Use case: lighting-weather. Asset type: one whole opaque16:9 anime playground background BG138Y. Image1 selected BG138 is SAME-PARK EDIT TARGET; image2 ORIGINAL BG138Y is exact sunset direction/colors/shadows authority only. Change ONLY daytime to source late sunset: brilliant low yellow-white sunlight behind trees CENTER-LEFT by utility pole, warm orange ground and treeedges, dark green foliage/shaded structures, muted purple warm cloud sky, long original soft shadows. Keep exact selected park camera/object geometry and positions: blue-gray swingset left, two swings/chains, foreground horizontalbars and low yellowfence, center-left tall brownlamppost, utilitypoles/wires, trees/hedges/buildingglimpses and right woodenpergola withbench/waterfountain, empty sandyground. No people/ball/baseballbat/food/newgesture/extraobject, no changes to structure or furnishings. Refined matte painted anime scene, one opaque16:9 image, no text/UI/collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-1bdd0de2-406e-4642-8e58-8da887bacb45.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after40/BG138.png",
+        "role": "Selected edit target, preserve unchanged drawing",
+        "sha256": "e1eecc3770a866a77239797e2732b5f92221c58eb1aa3f9f32c6b95ac61c9d55"
+      },
+      {
+        "path": "reference/original/images/BG138Y/BG138Y.png",
+        "role": "Original exact variant authority",
+        "sha256": "bbe2093a25470d441bd6c1295070d7c192a1b0a65c71d6ec168f80b053362bc6"
+      }
+    ],
+    "size": [
+      1671,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1671,
+      941
+    ],
+    "sha256": "4d59536a28f3acc029e2facf3684d7284473d70b811a461539046103bdc4789f",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "resource": "CGUS11HR",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after73/CGUS11HR.png",
+    "reference": "reference/original/images/cgus11hr/cgus11hr.png",
+    "people": [
+      "Ushio Okazaki"
+    ],
+    "prompt": "Use case: identity-preserve. Asset type: one transparent portrait3:4 CGUS11HR Ushio variant. Image1 selected CGUS25HR is EDIT TARGET; image2 ORIGINAL CGUS11HR is exact expression authority. Change ONLY OPEN smiling mouth to source tiny CLOSED happy smile line. Preserve BOTH closed happy eyelid arcs/brows and all other selected drawing unchanged: five-year-old child proportions/pose/crop/scale, chestnutbob/whiteribbons, white-bluehat, navy puff-sleeved sailordress white-bluecollar/lighttie, mutedsalmonpinkbackpackstraps(hiddenbagbody), neutraldiffuselighting/alpha. No teeth/tongue/openmouth/pupils/tears/newhands/gesture/props. Genuinely transparent RGBA, no background/UI/text/collage; no baked sunset/nightlight.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2d8c7336-26c0-4daf-ba30-2bc260e3b63f.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after72/CGUS25HR.png",
+        "role": "Selected edit target, preserve unchanged drawing",
+        "sha256": "dbc98dd4e36ad6953d1203fc59a7052cda3820131cab4b044b5580878b859d42"
+      },
+      {
+        "path": "reference/original/images/cgus11hr/cgus11hr.png",
+        "role": "Original exact variant authority",
+        "sha256": "f49dcf5a6e6c44b206a1110a6dc2ee929ea3fc2db5a741c55e64c1ae5ddec41d"
+      }
+    ],
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      151,
+      284,
+      908,
+      1448
+    ],
+    "sha256": "e040928a23d7d88d5fa4c4cc015b31b7c3da3c9390c18c5c1da4ff5086d142fd",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+    "source_opaque_bounds": [
+      407,
+      369,
+      849,
+      960
+    ],
+    "screen_top": 276.75,
+    "screen_bottom": 720.0,
+    "source_layout": "Original1280x960 alpha>=128 bounds mapped to1280x720 at0.75, preserving child screen height; generated PNG unchanged."
   }
 ]

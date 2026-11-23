@@ -1168,4 +1168,11 @@ mod tests {
         for id in ["19113190","19113270","19113930","19114420","19115120","19115670","19116220","19116850","19117520","19117590","19117670"]{ui.perform(Action::Jump(format!("after-story.{id}")));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert_eq!(ui.director.state.flags.get("G[1600]"),Some(&1));}
         ui.perform(Action::Jump("after-story.19117520".into()));assert_eq!(ui.director.state.resource,"FGSB20");assert!(ui.director.state.portraits.is_empty());ui.perform(Action::Jump("after-story.19117670".into()));ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("花田里的重逢")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
+
+    #[test]
+    fn after73_return_home_saves_history_and_inspection_progress_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after73-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["19117680","19118430","19118470","19118510","19118900","19119080","19119980","19120030","19120270","19120580","19120630"]{ui.perform(Action::Jump(format!("after-story.{id}")));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert_eq!(ui.director.state.flags.get("G[1600]"),Some(&1));}
+        ui.perform(Action::Jump("after-story.19120580".into()));assert!(ui.director.state.portraits.is_empty());ui.perform(Action::Jump("after-story.19120630".into()));ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("归途与家人的心意")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
 }

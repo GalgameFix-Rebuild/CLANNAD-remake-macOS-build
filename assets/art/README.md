@@ -279,3 +279,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 父女的旅程：新增列车背景 `BG061` 与汐四张表情差分，14项美术直接复用。列车原六位乘客分别检查人物结构、服装、手部及座椅遮挡；新立绘保持儿童高度。见 [provenance.json](after71/provenance.json)、[after71-reuse.json](after71-reuse.json) 与 [after71-verification.json](after71-verification.json)。
 
 - After Story 花田里的重逢：新增六张空背景、史乃与汐四张透明差分及朋也／汐完整拥抱CG，六项美术直接复用。保持儿童高度、原表情、和服与完整CG的手部／身体结构；原图与成图直接引用，无PNG副本。见 [provenance.json](after72/provenance.json)、[after72-reuse.json](after72-reuse.json) 与 [after72-verification.json](after72-verification.json)。
+
+- After Story 归途与家人的心意：新增三团子房间、夕阳公园与汐闭眼闭嘴帽子差分，35项美术直接复用；保持同场景结构、原表情与儿童高度。见 [provenance.json](after73/provenance.json)、[after73-reuse.json](after73-reuse.json) 与 [after73-verification.json](after73-verification.json)。

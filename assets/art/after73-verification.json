@@ -1,0 +1,298 @@
+{
+  "status": "completed",
+  "chapter_key": "after-73",
+  "title": "After Story · 归途与家人的心意",
+  "score_fingerprint": "5da2f02f777a6010",
+  "user_art_acceptance": "pending",
+  "review_scope": "Complete return-train memories,homecoming,gratitude and family night conversation. Three new raw PNGs,90 voices,first-required BGM32B and affected previous saves/history/navigation; prior evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "34ff393f35bd1bace45e70a8ee6d9676b68f4358",
+    "previous_fingerprint": "1fa9540479401f0b",
+    "previous_events": 192970,
+    "previous_messages": 97620,
+    "previous_score": "assets/direction/opening-after72-complete-v5.json",
+    "previous_story": "assets/story/opening-after72-complete-v5.json",
+    "chapter_key": "after-73",
+    "title": "After Story · 归途与家人的心意",
+    "source_ranges": {
+      "seen6802.ss": [
+        2827,
+        3565
+      ]
+    },
+    "previous_art_count": 1503,
+    "previous_art_canonical_sha256": "c0783fe3af9305fb10ec48801ddb7402f8db0a1296feb82122572605165fd487",
+    "previous_scene_anchors": 4193,
+    "previous_scene_anchors_canonical_sha256": "6ace117525644ed76f0584389b7cfd083272c0c73db999936ed95e3dfc91340c",
+    "scope_notes": [
+      "Complete original return train,all memories,homecoming,gratitude,baseball and quiet night conversation through family vow;source2827–3565,next19120640.",
+      "Three raw PNGs and35 directly reused resources. Original three plush in bedroom,sunset playground,and exact closed-eye CLOSED-mouth child variant. No pagePNG copies.",
+      "All90 active voices. First-required BGM32B adopts existing file/official loop only. Source four1000ms window-animation changes with2000ms white/black scenes,effect020,tones3/0/4/0 preserved. Commented sepia absent;night parents remain voice-only,no invented baseball sound or pose.",
+      "68 genuine paths and affected preceding reunion saves/history/navigation only;inherited NAMI fade retained without restart,new date/light/progress not granted."
+    ]
+  },
+  "totals": {
+    "messages": 97916,
+    "events": 193500,
+    "original_voices": 41480,
+    "logical_art_resources": 1506,
+    "canonical_art_pngs": 1499,
+    "checkpoints": 6413,
+    "timeline_anchors": 4278,
+    "timeline_kinds": {
+      "scene": 5528,
+      "choice": 306
+    },
+    "timeline_links": 6794
+  },
+  "incremental": {
+    "messages": 296,
+    "events": 530,
+    "original_voices_used": 90,
+    "new_voice_files": 90,
+    "new_music": 1,
+    "new_effects": 0,
+    "new_pngs": 3,
+    "new_portraits": 1,
+    "new_backgrounds": 2,
+    "new_logical_resources": 3,
+    "reused_art": 35,
+    "new_timeline_anchors": 85,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after73/python-tests.log",
+      "artifacts/after73/rust-tests.log",
+      "artifacts/after73/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after73/new-audio-verification.json",
+    "comparison": "artifacts/after73/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 88,
+      "record": "artifacts/after73/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 21,
+      "record": "artifacts/after73/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 109,
+  "manual_native_review": {
+    "status": "passed",
+    "raw_contacts_viewed": [
+      "ushio-alpha-review.jpg"
+    ],
+    "native_contacts_viewed": [
+      "native-review/native-navigation-0.jpg",
+      "native-review/native-navigation-1.jpg",
+      "native-review/native-navigation-2.jpg",
+      "native-review/native-navigation-3.jpg",
+      "native-review/native-navigation-4.jpg",
+      "native-review/native-navigation-5.jpg",
+      "native-review/native-saves-0.jpg",
+      "native-review/native-saves-1.jpg"
+    ],
+    "focused_full_frames_viewed": [
+      "native-saves/saved-scenes/after73-art-BG004C.png",
+      "native-saves/saved-scenes/after73-art-CGUS11HR.png",
+      "native-saves/saved-scenes/after73-scene-19119980.png",
+      "native-saves/saved-scenes/after73-scene-19120030.png",
+      "native-saves/saved-scenes/after73-scene-19120580.png",
+      "native-navigation/group-37/after-story.19120020.png"
+    ],
+    "observed": "All three full raw PNGs viewed before adoption and all109 actual navigation/art/save/resume cases inspected in eight contacts. Full bedroom preserves exactly three stacked dango and same furniture/light. Full child portrait confirms closed eyes/CLOSED smile,source child height,hat/straps and clean alpha. Full sunset park with Akio/Sanae/Ushio confirms neutral portraits and authored tone4 remain coherent with new sunset background; all three roles and original poses retained. Night parents remain voice-only on original dark room,without added crying/gestureCG. Four actual1000ms window plus2000ms scene snapshots resume correct original white/black/train states and rollback correctly. Previous finished save resumes first new message,bad ending remains finished. Source commented sepia absent and last message black. New BGM32B canonical file actually playing in native diagnostics. No date/light/normal-progress granted by review.",
+    "native_music_check": {
+      "passed": true,
+      "node": "after-story.19117870",
+      "diagnostic": "audio bgm id=BGM32B asset=assets/audio/BGM32B.ogg original=bgm/BGM32B.nwa state=playing position_ms=220 volume=0.280",
+      "source": "artifacts/after73/native-saves/checkpoints.json"
+    },
+    "user_art_acceptance": "pending",
+    "resources": [
+      {
+        "resource": "BG004C",
+        "sha256": "79366c9456854602a5bcf15bac5e5fd777120d7115fffad631c95d5742d2c29a",
+        "actual_people": [],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after73-art-BG004C.png",
+        "result": "passed"
+      },
+      {
+        "resource": "BG138Y",
+        "sha256": "4d59536a28f3acc029e2facf3684d7284473d70b811a461539046103bdc4789f",
+        "actual_people": [],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after73-art-BG138Y.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS11HR",
+        "sha256": "e040928a23d7d88d5fa4c4cc015b31b7c3da3c9390c18c5c1da4ff5086d142fd",
+        "actual_people": [
+          "Ushio Okazaki"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after73-art-CGUS11HR.png",
+        "result": "passed"
+      }
+    ]
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19117670"
+    ],
+    "first_message": "after-story.19117680",
+    "first_background": "BG061A",
+    "terminal_messages": [
+      "after-story.19120630"
+    ],
+    "last_message_background": "KURO",
+    "finished_background": "KURO",
+    "extra_end_fade_added": false,
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19120640",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "predicate_only_fixtures": 0,
+    "genuine_entry_paths": 68,
+    "branch_message_counts": [
+      296
+    ],
+    "all_new_node_snapshots_restored": 296,
+    "light_count_changed_by_this_chapter": false,
+    "inherited_light_counts": [
+      7,
+      8,
+      9
+    ],
+    "normal_progress_not_granted_by_inspection": true,
+    "original_character_tones": [
+      3,
+      0,
+      4,
+      0
+    ],
+    "retained_character_tone": 0,
+    "prior_routes_and_menus_unchanged": true,
+    "concrete_date_invented": false,
+    "new_backgrounds": [
+      "BG004C",
+      "BG138Y"
+    ],
+    "new_portraits": [
+      "CGUS11HR"
+    ],
+    "original_music": [
+      "BGM32B"
+    ],
+    "original_music_fades_ms": [
+      4000,
+      5000
+    ],
+    "new_music": {
+      "resource": "BGM32B",
+      "output": "assets/audio/BGM32B.ogg",
+      "sha256": "df58594eae02fb6b8a2a72188c62e82cb9f2ed9e717f25302b6cea3f1bac05d8",
+      "original_source_sha256": "2a1d2cac971ed1c70b688828200bf72621bbd8ce89c62e264cb456beac291d53",
+      "full_ogg_decoded": true,
+      "frames": 22226399,
+      "sample_rate": 44100,
+      "channels": 2,
+      "peak": 1.0832935571670532,
+      "loop": {
+        "theme": "BGM32B",
+        "resource": "BGM32B",
+        "asset": "assets/audio/BGM32B.ogg",
+        "asset_sha256": "df58594eae02fb6b8a2a72188c62e82cb9f2ed9e717f25302b6cea3f1bac05d8",
+        "source": {
+          "path": "reference/original/config/Gameexe.ini",
+          "line": 1320,
+          "text": "#BGM.047 = \"BGM32B\" , \"BGM32B\" , 00000000 , 99999999 , 00000000"
+        },
+        "sample_rate": 44100,
+        "channels": 2,
+        "frame_count": 22226399,
+        "start_frame": 0,
+        "end_frame": 22226399,
+        "loop_frame": 0
+      },
+      "reused_existing_working_file": true,
+      "reencoded": false,
+      "duplicate_files_created": 0,
+      "clean_loop_catalog": "artifacts/after73/loops-for-commit.json"
+    },
+    "native_new_music": {
+      "passed": true,
+      "node": "after-story.19117870",
+      "diagnostic": "audio bgm id=BGM32B asset=assets/audio/BGM32B.ogg original=bgm/BGM32B.nwa state=playing position_ms=220 volume=0.280",
+      "source": "artifacts/after73/native-saves/checkpoints.json"
+    },
+    "inherited_name_flag": {
+      "variable": "G[1600]",
+      "value": 1,
+      "new_assignment": false,
+      "inspection_normal_progress_granted": false
+    },
+    "original_window_changes": 16,
+    "source_window_animation_ms": 1000,
+    "source_transition_ms": 2000,
+    "runtime_transition_with_window_ms": 3000,
+    "actual_timed_snapshots_restored": 4,
+    "native_timed_resume": [
+      "after-story.19118460",
+      "after-story.19118500",
+      "after-story.19118570",
+      "after-story.19118780"
+    ],
+    "child_original_alpha_bounds_scale": 0.75,
+    "child_screen_height_preserved": true,
+    "source_commented_sepia_not_applied": true,
+    "night_parents_voice_only": true,
+    "no_added_memory_baseball_night_crying_cg_or_sfx": true
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after73/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "bf7bbf3f87d0f6a41313e099d1cc6d33e9654fa44bee97a558a2efe56bfb759f",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus this chapter only, preserving private UI/art/music changes.",
+      "base_commit": "34ff393f35bd1bace45e70a8ee6d9676b68f4358",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after73/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after73.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after73-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 3,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

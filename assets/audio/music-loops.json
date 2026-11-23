@@ -801,6 +801,23 @@
       "start_frame": 0,
       "end_frame": 10890818,
       "loop_frame": 8873
+    },
+    {
+      "theme": "BGM32B",
+      "resource": "BGM32B",
+      "asset": "assets/audio/BGM32B.ogg",
+      "asset_sha256": "df58594eae02fb6b8a2a72188c62e82cb9f2ed9e717f25302b6cea3f1bac05d8",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1320,
+        "text": "#BGM.047 = \"BGM32B\" , \"BGM32B\" , 00000000 , 99999999 , 00000000"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 22226399,
+      "start_frame": 0,
+      "end_frame": 22226399,
+      "loop_frame": 0
     }
   ]
 }
