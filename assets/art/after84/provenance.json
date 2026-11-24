@@ -1,0 +1,212 @@
+{
+  "scope": "Original first bakery-day source variants:empty-stock BG001A and three no-cigarette cropped Akio BT close-ups.",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "newly_generated_images": 4,
+  "new_logical_resources": 4,
+  "physical_aliases": 0,
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "assets": [
+    {
+      "resource": "BG001A",
+      "kind": "background",
+      "alpha": false,
+      "output": "assets/art/after84/BG001A.png",
+      "reference": "reference/original/images/BG001A/BG001A.png",
+      "people": [],
+      "prompt": "Use case: precise-object-edit. Asset: opaque 1672x941 16:9 game background BG001A. Image1 is the EXACT current bakery scene to edit;image2 is the original BG001A empty-stock variant authority. Create the same bakery shot as image1 with ONLY its front bread display emptied, as in image2. Remove every loaf,roll,pastry and front-display wicker bread basket from every level,leaving the bare wooden shelf boards and blue-gray metal rack framework visible through the glass. Keep the small BACK counter basket/jars and stocked drinks refrigerator that are still present in original image2;these are not bread-display stock. Preserve image1's exact wide composition,building shape,red-white striped awning,glass/reflections,door and frames,brickwork,cream pillars,partial vertical sign,yellow crate beside the door,sidewalk,street,utility pole/wires,neighboring green roof,trees and daylight colors. Do not redraw or recompose the architecture or introduce new signs,people,props or furniture. Retain the existing polished painted visual-novel background rendering and perspective. The shelves must look convincingly empty before the morning baking. No text overlays,UI,borders,watermarks. Full opaque PNG;no transparent areas.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2cd63dd6-c0f7-4a8a-a08f-04ef0457215b.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/april19-21/BG001.png",
+          "role": "exact existing bakery scene edit target",
+          "sha256": "e49f63792e357dd2e0eb57e94c8b44cd23bccb34e95ef01ceaec643bd6b01f27"
+        },
+        {
+          "path": "reference/original/images/BG001A/BG001A.png",
+          "role": "original empty-stock variant authority",
+          "sha256": "e8448363c625195702e57c1b90d32631dd53aed0f6c90f0b178051fb74db4fc0"
+        }
+      ],
+      "source_g00": "g00/BG001A.g00",
+      "source_g00_sha256": "a32ab91c1b5d56af83f07e19f59090797e8aaf5d6779e3e3c67fad26f2b9a75e",
+      "size": [
+        1672,
+        941
+      ],
+      "opaque_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "source_opaque_bounds": [
+        0,
+        0,
+        1280,
+        960
+      ],
+      "sha256": "4cf87f94b37c909ca5feb015e532cb2629527bcc3e326c17c29065864de83e1c",
+      "raw_generated_png_preserved": true,
+      "visual_review": "All four full originals and full raws actually viewed;three BT sprites also viewed composited on gray. Empty bread-display racks preserve architecture and rear counter/drinks. Adult Akio BT close-up keeps source top-cropped hair,bottom-cropped torso,plain taupe turtleneck,relaxed shoulders/no hands and no cigarette/smoke.14BT gruff asymmetric tooth-corner mouth,19BT tired OPEN eyes/open horizontal mouth,20BT OPEN eyes/CLOSED neutral mouth retained. Landscape4:3 canvas matches original broad bust and selected existing B mother;do not force3:4. No CPU edits to raw PNGs.",
+      "generation_reference": "assets/art/april19-21/BG001.png",
+      "generation_reference_sha256": "e49f63792e357dd2e0eb57e94c8b44cd23bccb34e95ef01ceaec643bd6b01f27"
+    },
+    {
+      "resource": "CGAK14BT",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after84/CGAK14BT.png",
+      "reference": "reference/original/images/cgak14bt/cgak14bt.png",
+      "people": [
+        "Akio Furukawa"
+      ],
+      "prompt": "Use case: identity-preserve. Asset: transparent RGBA game sprite CGAK14BT,1448x1086 LANDSCAPE 4:3 canvas,matching the original source canvas and current edit target. Image1 is the exact existing Akio Furukawa B costume/pose/identity to edit;image2 is the original BT close-up variant and is the FINAL authority for framing,eye/brow/mouth expression and absence of cigarette. Derive this BT close-up from image1: remove the cigarette AND all smoke completely,and reframe/enlarge into the original image2 broad head-and-chest crop. Preserve this adult father's angular face,age,warm brown eyes,reddish chestnut spiky hair with long diagonal bangs,plain dark taupe/charcoal-brown turtleneck and relaxed shoulder/arm pose. Crucial source framing: the upper crown/hair/ahoge is intentionally CUT by the top canvas edge,not a complete head with empty margin. Torso is cut by the bottom edge;no hands,hips,legs or feet are visible. Keep the original broad bust proportions,not a thin full-body portrait. The active character spans about 63% of canvas width with transparent margins left/right;center the bust as image2,alpha touches top and bottom. Expression must match original image2: both brown eyes OPEN,firm inward-slanting brows,restrained uneasy/gruff look,and a small asymmetric slightly OPEN mouth with a tiny white tooth sliver at one corner. Do not use image1's cigarette pose or shut/narrow the eyes beyond image2;no smile,blush or broad grin. Same high quality clean variable linework,coherent hair locks,soft neutral skin/shirt shading and visible controlled hair sheen as the exact current edit target. True transparent background,not black or checkerboard;no scene,UI,text,borders,props,extra limbs or cast shadow. Keep final raw PNG unmodified.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2290ecd7-818c-4e40-80c1-70137b0a8ed9.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after42/CGAK14B.png",
+          "role": "matching existing Akio B outfit/pose/identity edit target",
+          "sha256": "efdb398e9be54b7411fd2e63d8b792eb60e7657d417e3f2b7f6801fdd5532fd0"
+        },
+        {
+          "path": "reference/original/images/cgak14bt/cgak14bt.png",
+          "role": "original BT close-up framing,expression and no-cigarette authority",
+          "sha256": "57ab8b6ae0aba9ad729be622548b7ac711f01f6c4cb1399b74a2d38c50cc5739"
+        }
+      ],
+      "source_g00": "g00/cgak14bt.g00",
+      "source_g00_sha256": "b6c92852651a2bf650833bdc94390d10bcd6f353d1b1ba89699a1856d0811880",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        214,
+        0,
+        1253,
+        1086
+      ],
+      "source_opaque_bounds": [
+        232,
+        0,
+        1041,
+        960
+      ],
+      "sha256": "2462209e2c9e8b23f7f00a38f8d91a197c32fc14fc37f0bf51004b6b2f315fa0",
+      "raw_generated_png_preserved": true,
+      "visual_review": "All four full originals and full raws actually viewed;three BT sprites also viewed composited on gray. Empty bread-display racks preserve architecture and rear counter/drinks. Adult Akio BT close-up keeps source top-cropped hair,bottom-cropped torso,plain taupe turtleneck,relaxed shoulders/no hands and no cigarette/smoke.14BT gruff asymmetric tooth-corner mouth,19BT tired OPEN eyes/open horizontal mouth,20BT OPEN eyes/CLOSED neutral mouth retained. Landscape4:3 canvas matches original broad bust and selected existing B mother;do not force3:4. No CPU edits to raw PNGs.",
+      "screen_top": 0.0,
+      "screen_bottom": 720.0,
+      "source_layout": "Original alpha>=128 bounds at0.75;intentional upper-head/lower-torso crop preserved on4:3 canvas.",
+      "generation_reference": "assets/art/after42/CGAK14B.png",
+      "generation_reference_sha256": "efdb398e9be54b7411fd2e63d8b792eb60e7657d417e3f2b7f6801fdd5532fd0"
+    },
+    {
+      "resource": "CGAK19BT",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after84/CGAK19BT.png",
+      "reference": "reference/original/images/cgak19bt/cgak19bt.png",
+      "people": [
+        "Akio Furukawa"
+      ],
+      "prompt": "Use case: identity-preserve. Asset: transparent RGBA game sprite CGAK19BT,1448x1086 landscape4:3. Image1 is the EXACT selected new BT mother to edit;image2 is original CGAK19BT expression authority. Change ONLY eyes,brows and mouth of image1 to match image2. Preserve EXACT same adult Akio identity,reddish chestnut spiky hair/bang shapes and sheen,face geometry,plain dark taupe-brown turtleneck,body/shoulder/arm pose,folds,neutral shading,size,canvas,transparent silhouette,and original close-up crop with hair CUT by top edge and torso CUT by bottom edge. Original19BT has both brown eyes OPEN but more half-lidded/tired than14BT,less sharply stern brows and a small horizontal OPEN speaking mouth showing a thin pale tooth/interior sliver. Quiet reluctant/weary expression,not sleeping,angry shouting,smiling or a large round mouth. No cigarette,smoke,hands,extra limbs,props or scene. Do not restore the full head above the cropped crown or extend the torso to hips/legs. Keep all areas outside the character truly transparent;no black/checkerboard background,text,border or watermark. Keep finalrawPNG unchanged.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-c309bf9a-379a-4e8c-8807-f79fc02289d1.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after84/CGAK14BT.png",
+          "role": "exact selected new CGAK14BT mother edit target",
+          "sha256": "2462209e2c9e8b23f7f00a38f8d91a197c32fc14fc37f0bf51004b6b2f315fa0"
+        },
+        {
+          "path": "reference/original/images/cgak19bt/cgak19bt.png",
+          "role": "original CGAK19BT facial expression authority",
+          "sha256": "420696940dc23bbc35f568231491e7ee2538ba7ecd5afc935682fd8cf574f411"
+        }
+      ],
+      "source_g00": "g00/cgak19bt.g00",
+      "source_g00_sha256": "7124fe5402997da88483ca791733cb0ab123ec81fb81578707d181c0a092fc79",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        213,
+        0,
+        1254,
+        1086
+      ],
+      "source_opaque_bounds": [
+        232,
+        0,
+        1041,
+        960
+      ],
+      "sha256": "0a3503b7881ba92065aaf1bc3923d562f849cea08c1503138729a41bee777509",
+      "raw_generated_png_preserved": true,
+      "visual_review": "All four full originals and full raws actually viewed;three BT sprites also viewed composited on gray. Empty bread-display racks preserve architecture and rear counter/drinks. Adult Akio BT close-up keeps source top-cropped hair,bottom-cropped torso,plain taupe turtleneck,relaxed shoulders/no hands and no cigarette/smoke.14BT gruff asymmetric tooth-corner mouth,19BT tired OPEN eyes/open horizontal mouth,20BT OPEN eyes/CLOSED neutral mouth retained. Landscape4:3 canvas matches original broad bust and selected existing B mother;do not force3:4. No CPU edits to raw PNGs.",
+      "screen_top": 0.0,
+      "screen_bottom": 720.0,
+      "source_layout": "Original alpha>=128 bounds at0.75;intentional upper-head/lower-torso crop preserved on4:3 canvas.",
+      "generation_reference": "assets/art/after84/CGAK14BT.png",
+      "generation_reference_sha256": "2462209e2c9e8b23f7f00a38f8d91a197c32fc14fc37f0bf51004b6b2f315fa0"
+    },
+    {
+      "resource": "CGAK20BT",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after84/CGAK20BT.png",
+      "reference": "reference/original/images/cgak20bt/cgak20bt.png",
+      "people": [
+        "Akio Furukawa"
+      ],
+      "prompt": "Use case: identity-preserve. Asset: transparent RGBA game sprite CGAK20BT,1448x1086 landscape4:3. Image1 is the EXACT selected new BT mother to edit;image2 is original CGAK20BT expression authority. Change ONLY the facial expression to image2:both warm brown eyes OPEN with firm slightly inward-slanting brows,and a very small CLOSED nearly horizontal neutral mouth. No teeth or mouth opening,no smile. Reserved/serious adult father's calm look. Preserve EXACT same Akio identity,age,face geometry,reddish chestnut spiky hair/bang shapes and sheen,plain dark taupe-brown turtleneck,body/shoulder/arm pose,folds,soft neutral light,size,canvas,transparent silhouette and original broad close-up crop. Hair/crown remains intentionally CUT by top edge,torso cut at bottom edge;do not reveal a full head or extend to hands/hips/legs. No cigarette,smoke,props,extra limbs or scene. True transparent RGBA outside the character,not black/checkerboard,no text,borders or watermark. Keep finalrawPNG unchanged.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-12feb60e-2b5b-41df-8892-e833c77d92d8.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after84/CGAK14BT.png",
+          "role": "exact selected new CGAK14BT mother edit target",
+          "sha256": "2462209e2c9e8b23f7f00a38f8d91a197c32fc14fc37f0bf51004b6b2f315fa0"
+        },
+        {
+          "path": "reference/original/images/cgak20bt/cgak20bt.png",
+          "role": "original CGAK20BT facial expression authority",
+          "sha256": "ffff77b63c408b03fc0f66e5a01b0776143b84ea68555f81f622a9ac59254524"
+        }
+      ],
+      "source_g00": "g00/cgak20bt.g00",
+      "source_g00_sha256": "9aa7d3ec14a649d2446981f476ac55f6d49a5dbe92497cb596272aba66e793a8",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        215,
+        0,
+        1268,
+        1086
+      ],
+      "source_opaque_bounds": [
+        232,
+        0,
+        1041,
+        960
+      ],
+      "sha256": "4bc69be4e5a369da3d8964a326cad1e1e9eedb8551ab60358e03889ee0f19334",
+      "raw_generated_png_preserved": true,
+      "visual_review": "All four full originals and full raws actually viewed;three BT sprites also viewed composited on gray. Empty bread-display racks preserve architecture and rear counter/drinks. Adult Akio BT close-up keeps source top-cropped hair,bottom-cropped torso,plain taupe turtleneck,relaxed shoulders/no hands and no cigarette/smoke.14BT gruff asymmetric tooth-corner mouth,19BT tired OPEN eyes/open horizontal mouth,20BT OPEN eyes/CLOSED neutral mouth retained. Landscape4:3 canvas matches original broad bust and selected existing B mother;do not force3:4. No CPU edits to raw PNGs.",
+      "screen_top": 0.0,
+      "screen_bottom": 720.0,
+      "source_layout": "Original alpha>=128 bounds at0.75;intentional upper-head/lower-torso crop preserved on4:3 canvas.",
+      "generation_reference": "assets/art/after84/CGAK14BT.png",
+      "generation_reference_sha256": "2462209e2c9e8b23f7f00a38f8d91a197c32fc14fc37f0bf51004b6b2f315fa0"
+    }
+  ],
+  "verification": "assets/art/after84-verification.json"
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "Three original April27 register-history recollections. All24 recovered actual completed-parenting profiles retain saved register0;review saved1 separately without granting normal player progress or modifying light/parenting completion.",
+  "fixtures": [
+    {
+      "id": "previous-school-register-history",
+      "base_profile_file": "assets/direction/after83-completion-profiles.json",
+      "base_profile_index": 0,
+      "overrides": {
+        "@@２７日早苗さんとレジ打った": 1
+      },
+      "synthetic": true,
+      "normal_progress_granted": false,
+      "expected_exclusive_messages": [
+        "akio-after.12001210",
+        "akio-after.12001220",
+        "akio-after.12001230"
+      ]
+    }
+  ]
+}

@@ -31010,6 +31010,18 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGAK20C",
           "label": "CGAK20C · 冬日圣诞新增"
+        },
+        {
+          "id": "CGAK14BT",
+          "label": ""
+        },
+        {
+          "id": "CGAK19BT",
+          "label": ""
+        },
+        {
+          "id": "CGAK20BT",
+          "label": ""
         }
       ],
       "versions": [
@@ -32577,6 +32589,45 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "5889717c56adc57b59f76cdd17dcee4110f32e37989ed5dbad42726d89a35283",
               "source": "reference/original/images/cgak20c/cgak20c.png"
+            },
+            "CGAK14BT": {
+              "src": "../reference/original/images/cgak14bt/cgak14bt.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                232,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "57ab8b6ae0aba9ad729be622548b7ac711f01f6c4cb1399b74a2d38c50cc5739",
+              "source": "reference/original/images/cgak14bt/cgak14bt.png"
+            },
+            "CGAK19BT": {
+              "src": "../reference/original/images/cgak19bt/cgak19bt.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                232,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "420696940dc23bbc35f568231491e7ee2538ba7ecd5afc935682fd8cf574f411",
+              "source": "reference/original/images/cgak19bt/cgak19bt.png"
+            },
+            "CGAK20BT": {
+              "src": "../reference/original/images/cgak20bt/cgak20bt.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                232,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "ffff77b63c408b03fc0f66e5a01b0776143b84ea68555f81f622a9ac59254524",
+              "source": "reference/original/images/cgak20bt/cgak20bt.png"
             }
           }
         },
@@ -34144,6 +34195,45 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "4ef3d46a84406b1d497d64edb00f0456bc6c9f382846a67935b23eafb7dad2ce",
               "source": "assets/art/after63/CGAK20C.png"
+            },
+            "CGAK14BT": {
+              "src": "../assets/art/after84/CGAK14BT.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                214,
+                0,
+                1253,
+                1086
+              ],
+              "sha256": "2462209e2c9e8b23f7f00a38f8d91a197c32fc14fc37f0bf51004b6b2f315fa0",
+              "source": "assets/art/after84/CGAK14BT.png"
+            },
+            "CGAK19BT": {
+              "src": "../assets/art/after84/CGAK19BT.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                213,
+                0,
+                1254,
+                1086
+              ],
+              "sha256": "0a3503b7881ba92065aaf1bc3923d562f849cea08c1503138729a41bee777509",
+              "source": "assets/art/after84/CGAK19BT.png"
+            },
+            "CGAK20BT": {
+              "src": "../assets/art/after84/CGAK20BT.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                215,
+                0,
+                1268,
+                1086
+              ],
+              "sha256": "4bc69be4e5a369da3d8964a326cad1e1e9eedb8551ab60358e03889ee0f19334",
+              "source": "assets/art/after84/CGAK20BT.png"
             }
           }
         }
@@ -48207,6 +48297,49 @@ window.ART_REVIEW_DATA = {
       "name": "After Story · 幻想世界的告别",
       "resources": [
         "BG300"
+      ]
+    },
+    {
+      "id": "chapter-after-84",
+      "date": "after-84",
+      "name": "After Story · 为秋生守店",
+      "resources": [
+        "BG001A",
+        "BG001Y",
+        "BG002",
+        "BG002Y",
+        "BG005N1",
+        "BG005N2",
+        "BG007",
+        "BG007Y",
+        "BG038",
+        "CGAK13E",
+        "CGAK14BT",
+        "CGAK19BT",
+        "CGAK19E",
+        "CGAK20BT",
+        "CGNG10A",
+        "CGNG10E",
+        "CGNG17AZ",
+        "CGNG17B",
+        "CGNG18A",
+        "CGNG23B",
+        "CGNG23E",
+        "CGNG25A",
+        "CGNG32E",
+        "CGSN10",
+        "CGSN10E",
+        "CGSN10HE",
+        "CGSN11",
+        "CGSN11E",
+        "CGSN11HE",
+        "CGSN12E",
+        "CGSN12HE",
+        "CGSN14",
+        "CGSN14E",
+        "CGSN15E",
+        "CGSN20E",
+        "CGSN21E"
       ]
     }
   ],
@@ -125874,7 +126007,199 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG001A": {
+      "id": "BG001A",
+      "resource": "BG001A",
+      "label": "BG001A · 秋生守店新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG001A": {
+              "src": "../reference/original/images/BG001A/BG001A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "e8448363c625195702e57c1b90d32631dd53aed0f6c90f0b178051fb74db4fc0",
+              "source": "reference/original/images/BG001A/BG001A.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG001A": {
+              "src": "../assets/art/after84/BG001A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "4cf87f94b37c909ca5feb015e532cb2629527bcc3e326c17c29065864de83e1c",
+              "source": "assets/art/after84/BG001A.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK14BT": {
+      "id": "CGAK14BT",
+      "resource": "CGAK14BT",
+      "label": "CGAK14BT · 秋生守店新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK14BT": {
+              "src": "../reference/original/images/cgak14bt/cgak14bt.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                232,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "57ab8b6ae0aba9ad729be622548b7ac711f01f6c4cb1399b74a2d38c50cc5739",
+              "source": "reference/original/images/cgak14bt/cgak14bt.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK14BT": {
+              "src": "../assets/art/after84/CGAK14BT.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                214,
+                0,
+                1253,
+                1086
+              ],
+              "sha256": "2462209e2c9e8b23f7f00a38f8d91a197c32fc14fc37f0bf51004b6b2f315fa0",
+              "source": "assets/art/after84/CGAK14BT.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK19BT": {
+      "id": "CGAK19BT",
+      "resource": "CGAK19BT",
+      "label": "CGAK19BT · 秋生守店新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK19BT": {
+              "src": "../reference/original/images/cgak19bt/cgak19bt.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                232,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "420696940dc23bbc35f568231491e7ee2538ba7ecd5afc935682fd8cf574f411",
+              "source": "reference/original/images/cgak19bt/cgak19bt.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK19BT": {
+              "src": "../assets/art/after84/CGAK19BT.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                213,
+                0,
+                1254,
+                1086
+              ],
+              "sha256": "0a3503b7881ba92065aaf1bc3923d562f849cea08c1503138729a41bee777509",
+              "source": "assets/art/after84/CGAK19BT.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK20BT": {
+      "id": "CGAK20BT",
+      "resource": "CGAK20BT",
+      "label": "CGAK20BT · 秋生守店新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK20BT": {
+              "src": "../reference/original/images/cgak20bt/cgak20bt.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                232,
+                0,
+                1041,
+                960
+              ],
+              "sha256": "ffff77b63c408b03fc0f66e5a01b0776143b84ea68555f81f622a9ac59254524",
+              "source": "reference/original/images/cgak20bt/cgak20bt.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK20BT": {
+              "src": "../assets/art/after84/CGAK20BT.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                215,
+                0,
+                1268,
+                1086
+              ],
+              "sha256": "4bc69be4e5a369da3d8964a326cad1e1e9eedb8551ab60358e03889ee0f19334",
+              "source": "assets/art/after84/CGAK20BT.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-83"
+  "defaultChapter": "chapter-after-84"
 };

@@ -3,7 +3,8 @@ import copy,csv,json,re,hashlib,subprocess,unittest,wave
 from pathlib import Path
 from after83 import BASE,RANGES,PREVIOUS_FINGERPRINT,CHAPTER_KEY
 
-def read(p):return json.loads((BASE/p).read_text())
+from chapter_test_fixture import fixture_reader
+read=fixture_reader('after83')
 class AfterFantasyFarewellTests(unittest.TestCase):
  @classmethod
  def setUpClass(c):

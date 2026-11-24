@@ -1264,4 +1264,14 @@ mod tests {
         std::fs::remove_dir_all(path).unwrap();
     }
 
+
+    #[test]
+    fn after84_source_gated_scenes_choice_history_and_preserved_parenting_ending() {
+        let path=std::env::temp_dir().join(format!("clannad-after84-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["akio-after.12000020","akio-after.12000160","akio-after.12000210","akio-after.12000270","akio-after.12003600","akio-after.12004290","akio-after.12004430"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert_eq!(ui.director.state.window.style,"normal");assert!(ui.director.state.return_stack.is_empty());assert_eq!(ui.director.state.flags.get("@子育て編クリアした"),Some(&1));}
+        ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("为秋生守店")));assert!(ui.story_progress.flags.is_empty());ui.perform(Action::Jump("akio-after.12003300".into()));for _ in 0..20{if ui.director.gate==clannad_remake::direction::Gate::Choice{break;}tick(&mut ui);}assert_eq!(ui.director.gate,clannad_remake::direction::Gate::Choice);let saved=ui.director.snapshot();ui.save(2);ui.load(2);assert_eq!(ui.director.snapshot(),saved);ui.perform(Action::Choice(1));assert!(ui.engine.node().id.starts_with("akio-after."));
+        ui.perform(Action::Jump("akio-after.12004430".into()));for _ in 0..30{if ui.director.gate==clannad_remake::direction::Gate::Finished{break;}tick(&mut ui);}assert_eq!(ui.director.gate,clannad_remake::direction::Gate::Finished);ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());
+        ui.perform(Action::Jump("fantasy.01010260".into()));for _ in 0..100{if ui.director.gate==clannad_remake::direction::Gate::Finished{break;}tick(&mut ui);}assert_eq!(ui.director.gate,clannad_remake::direction::Gate::Finished);assert_eq!(ui.director.state.message.as_deref(),Some("fantasy.01010260"));assert_eq!(ui.director.state.date,"After Story · 幻想世界的告别");assert!(ui.frame().text.iter().any(|t|t.value.contains("幻想世界的告别")));ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
+
 }

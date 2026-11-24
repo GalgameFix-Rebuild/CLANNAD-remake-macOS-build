@@ -1,0 +1,210 @@
+{
+  "status": "completed",
+  "chapter_key": "after-84",
+  "title": "After Story · 为秋生守店",
+  "score_fingerprint": "9159b73b2f103b0c",
+  "user_art_acceptance": "pending",
+  "review_scope": "New435messages(432genuine/3declared historical predicate),four new raws,source-gated replay entry versus preserved parenting ending,sepia memories/both night choices,new162voices and affected saves/history/navigation only.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "bd3d3827b47bf546455e62931525afc6e5770224",
+    "previous_fingerprint": "c47686543c32c01a",
+    "previous_events": 197290,
+    "previous_messages": 100068,
+    "previous_score": "assets/direction/opening-after83-complete-v5.json",
+    "previous_story": "assets/story/opening-after83-complete-v5.json",
+    "previous_boundary": "after-story.19039570",
+    "previous_parenting_ending_preserved": "fantasy.01010260",
+    "chapter_key": "after-84",
+    "title": "After Story · 为秋生守店",
+    "source_ranges": {
+      "seen7200.ss": [
+        1,
+        1050
+      ]
+    },
+    "previous_art_count": 1585,
+    "previous_art_canonical_sha256": "cc14bb00c3aff45f527de465ce7212cfd3edd849429bed30f45662c9d8b0c5cd",
+    "previous_scene_anchors": 5000,
+    "previous_scene_anchors_canonical_sha256": "73e5ba30b287a151ae2c150a04317d320915076bb8dc0c24deea3a26b41d1423",
+    "scope_notes": [
+      "435originalmessages,769events,162active originalvoices;432genuine messages and3declared school-register historical-predicate recollections.",
+      "Actual original seen6800 bakery-choice/light>10 JUMP entry;24 persisted runtime completion states from136real parenting completions. No artificial13light or linear extension of fantasy ending.",
+      "Full first bakery day and both night choices,both source sepia flashbacks and all6filter cues,originalfades/tone6(bakerysunset)/3(outdoorsunset)reset0 and black4430 ending. Stopbefore1051 nextmorning;no invented precise date/reward/CG.",
+      "Four raw PNGs:empty-stock BG001A and three Akio no-cigarette broad BT close-ups with original top/bottom crop. Original4:3 canvas and alpha-height0.75 mapping;14gruff tooth-corner,19tired open horizontal mouth,20closed neutral mouth;other art/music direct reuse,no PNGcopies.",
+      "New source/media and affected genuine gated/old parenting/live/Finished/callee/reward/bad saves/history/navigation only."
+    ]
+  },
+  "totals": {
+    "messages": 100503,
+    "events": 198059,
+    "original_voices": 42339,
+    "logical_art_resources": 1589,
+    "canonical_art_pngs": 1580,
+    "checkpoints": 7352,
+    "timeline_anchors": 5133,
+    "timeline_kinds": {
+      "scene": 6387,
+      "choice": 308
+    },
+    "timeline_links": 7669
+  },
+  "incremental": {
+    "messages": 435,
+    "genuine_messages": 432,
+    "isolated_historical_predicate_messages": 3,
+    "events": 769,
+    "original_voices_used": 162,
+    "new_voice_files": 162,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 4,
+    "reused_art": 32,
+    "new_timeline_anchors": 133,
+    "new_choices": 1
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 4,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after84/python-tests.log",
+      "artifacts/after84/rust-tests.log",
+      "artifacts/after84/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after84/new-audio-verification.json",
+    "comparison": "artifacts/after84/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 26,
+      "record": "artifacts/after84/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 26,
+      "record": "artifacts/after84/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 52,
+  "manual_native_review": {
+    "status": "passed",
+    "contact_sheets_actually_viewed": [
+      "artifacts/after84/native-review/native-navigation-0.jpg",
+      "artifacts/after84/native-review/native-navigation-1.jpg",
+      "artifacts/after84/native-review/native-saves-0.jpg",
+      "artifacts/after84/native-review/native-saves-1.jpg"
+    ],
+    "full_native_actually_viewed": [
+      "artifacts/after84/native-saves/saved-scenes/after84-art-BG001A.png",
+      "artifacts/after84/native-saves/saved-scenes/after84-art-CGAK14BT.png",
+      "artifacts/after84/native-saves/saved-scenes/after84-art-CGAK19BT.png",
+      "artifacts/after84/native-saves/saved-scenes/after84-art-CGAK20BT.png"
+    ],
+    "page_all_four_actually_viewed": "artifacts/after84/review-browser/contact.jpg",
+    "raw_and_gray_review": "artifacts/after84/raw-reviewed.json",
+    "notes": [
+      "Empty bread racks preserve existing bakery geometry/rear counter and refrigerator;no added scene characters.",
+      "All three broad adult Akio BT busts retain source top/bottom crop,neutral turtleneck,no cigarette/smoke;14open gruff corner-tooth/19tired open horizontal mouth/20closed neutral mouth distinct;clean alpha on actual background.",
+      "Genuine gated first/replay and isolated register branch display normally;night menu presents both source options;both sepia flashbacks show correct scene/sprite cues.",
+      "Bakery sunset6/outside sunset3/night reset0,hidden date,source black terminal and all affected old saves inspected.",
+      "Parenting Time and Finished saves actually reach their existing fantasy ending,while Akio finished save reaches new chapter ending.",
+      "Review page uses direct original/canonical PNG paths with no image copies."
+    ]
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "source_entry": "seen6800:10727 JUMP(seen7200)",
+    "source_choice": "after-story.19038610",
+    "source_choice_index": 1,
+    "original_light_gate": "@光>10",
+    "previous_gated_boundary": "after-story.19039570",
+    "old_gated_live_and_finished_resume_to": "akio-after.12000020",
+    "old_parenting_ending": "fantasy.01010260",
+    "old_parenting_live_time_finished_remain_ending": true,
+    "actual_completion_progress_states": 24,
+    "eligible_progress_states": 10,
+    "blocked_progress_states": 14,
+    "genuine_paths": 20,
+    "genuine_messages_per_night_choice": [
+      364,
+      395
+    ],
+    "all_genuine_message_snapshots_restored": 432,
+    "isolated_register_history_messages": [
+      "akio-after.12001210",
+      "akio-after.12001220",
+      "akio-after.12001230"
+    ],
+    "isolated_fixture_no_normal_progress": true,
+    "no_new_light_or_clear_reward": true,
+    "first": "akio-after.12000020",
+    "first_background": "BG007",
+    "terminal": "akio-after.12004430",
+    "last_background": "KURO",
+    "last_music": "BGM08D",
+    "night_choice_owner": "akio-after.12003300",
+    "night_options": [
+      "12003320",
+      "12003330"
+    ],
+    "flashbacks": 2,
+    "sepia_scene_cues": 6,
+    "sepia_first_messages": [
+      "akio-after.12003600",
+      "akio-after.12004280"
+    ],
+    "sepia_following_messages": [
+      "akio-after.12003610",
+      "akio-after.12004290"
+    ],
+    "source_tones": [
+      6,
+      3,
+      0
+    ],
+    "source_music_fades_ms": [
+      3000,
+      4000,
+      3000,
+      2000,
+      3000,
+      3000,
+      3000
+    ],
+    "original_FADE0_ms": 500,
+    "source_waits": 0,
+    "source_calls": 0,
+    "next_boundary": "seen7200:1051 nextmorning"
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after84/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "3b93db70698ed0cad68fad5a9e10a992252762afbf089e4ccc927819c7bf75f4",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed source baseline plus this chapter,excluding private UI/font/history changes.",
+      "base_commit": "bd3d3827b47bf546455e62931525afc6e5770224",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after84/build-src",
+      "assets": "Direct source asset symlink,no PNGcopies;only new/affected resources/layout rows checked.",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after84.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after84-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 4,
+    "new_logical_resources": 4,
+    "physical_aliases": 0,
+    "page_png_copies": 0,
+    "raw_PNGs_unmodified": true,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}
