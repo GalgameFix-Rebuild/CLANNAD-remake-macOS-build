@@ -22251,6 +22251,26 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGFU33C",
           "label": "CGFU33C · 公园重逢新增"
+        },
+        {
+          "id": "CGFU12C",
+          "label": "CGFU12C · 婚礼与来访新增"
+        },
+        {
+          "id": "CGFU17C",
+          "label": "CGFU17C · 婚礼与来访新增"
+        },
+        {
+          "id": "CGFU18C",
+          "label": "CGFU18C · 婚礼与来访新增"
+        },
+        {
+          "id": "CGFU22C",
+          "label": "CGFU22C · 婚礼与来访新增"
+        },
+        {
+          "id": "CGFU24C",
+          "label": "CGFU24C · 婚礼与来访新增"
         }
       ],
       "versions": [
@@ -23025,6 +23045,71 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "b803bc2cc4d7b6914be731f549d3fa3b7e4057490a28635dc54eca99b0e670dd",
               "source": "reference/original/images/cgfu33c/cgfu33c.png"
+            },
+            "CGFU12C": {
+              "src": "../reference/original/images/cgfu12c/cgfu12c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "a91aef4019ea6073bb1ea2d742666530763f872cbe2d5a0fae9f51bf248e1db9",
+              "source": "reference/original/images/cgfu12c/cgfu12c.png"
+            },
+            "CGFU17C": {
+              "src": "../reference/original/images/cgfu17c/cgfu17c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "f0cf6b159f234bea6ca0a729343438551a5e187849ae2baaf380145d4a6ce32b",
+              "source": "reference/original/images/cgfu17c/cgfu17c.png"
+            },
+            "CGFU18C": {
+              "src": "../reference/original/images/cgfu18c/cgfu18c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "4e12d850fa8575da1182647641203e477c3f4fcee637862d9a63a62587ca2498",
+              "source": "reference/original/images/cgfu18c/cgfu18c.png"
+            },
+            "CGFU22C": {
+              "src": "../reference/original/images/cgfu22c/cgfu22c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "d424539ef6f12abbb7f68e8ee1e64dbb63331fb4f191a321c8b527a0deb389c2",
+              "source": "reference/original/images/cgfu22c/cgfu22c.png"
+            },
+            "CGFU24C": {
+              "src": "../reference/original/images/cgfu24c/cgfu24c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "5a7234d4587ff927d88c5d502a68f1daaaf785b653cad82ec2267fc3ef29ee23",
+              "source": "reference/original/images/cgfu24c/cgfu24c.png"
             }
           }
         },
@@ -23799,6 +23884,71 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "4dfcd20b60ebe6d3caec3ee5cb958b64103fb211435e7f614e788330c9c7fa5d",
               "source": "assets/art/after76/CGFU33C.png"
+            },
+            "CGFU12C": {
+              "src": "../assets/art/after77/CGFU12C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                18,
+                336,
+                999,
+                1448
+              ],
+              "sha256": "5b38e2e60fbd669bffa5300366dca319af102d0a5b4a8ac0c3d5afcc57829263",
+              "source": "assets/art/after77/CGFU12C.png"
+            },
+            "CGFU17C": {
+              "src": "../assets/art/after77/CGFU17C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                18,
+                337,
+                998,
+                1448
+              ],
+              "sha256": "964024004e4a0493b763fb2a5c239f3a8e89bd55986a9f4c8e7a850a3d990d42",
+              "source": "assets/art/after77/CGFU17C.png"
+            },
+            "CGFU18C": {
+              "src": "../assets/art/after77/CGFU18C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                18,
+                337,
+                999,
+                1448
+              ],
+              "sha256": "b2af497ef22f735c15dcfe560a69ed3b91ff0ba4ef71c4998a8d294c24c85cd5",
+              "source": "assets/art/after77/CGFU18C.png"
+            },
+            "CGFU22C": {
+              "src": "../assets/art/after77/CGFU22C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                17,
+                336,
+                1003,
+                1448
+              ],
+              "sha256": "a5d22e769b814dd3ce3d5608cbf0271047125d5b9d1d132a3082df025b43b89b",
+              "source": "assets/art/after77/CGFU22C.png"
+            },
+            "CGFU24C": {
+              "src": "../assets/art/after77/CGFU24C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                18,
+                338,
+                1000,
+                1448
+              ],
+              "sha256": "c579afa9a96b5053acd33c079645889ea3ce6ab31e36d33cd2bd8e23ff86ae4c",
+              "source": "assets/art/after77/CGFU24C.png"
             }
           }
         }
@@ -38143,6 +38293,18 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGUS24A",
           "label": "CGUS24A · 公园重逢新增"
+        },
+        {
+          "id": "CGUS12A",
+          "label": "CGUS12A · 婚礼与来访新增"
+        },
+        {
+          "id": "CGUS18A",
+          "label": "CGUS18A · 婚礼与来访新增"
+        },
+        {
+          "id": "CGUS19C",
+          "label": "CGUS19C · 婚礼与来访新增"
         }
       ],
       "versions": [
@@ -38527,6 +38689,45 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "8fd67bfd47f6e510d3ddbe3a49cb4bdeecd548455ccae52d8f66cdf11728c4fc",
               "source": "reference/original/images/cgus24a/cgus24a.png"
+            },
+            "CGUS12A": {
+              "src": "../reference/original/images/cgus12a/cgus12a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "61bc1ab50241ec487c41f7aef35c7cb9431ef503cda44dfd1a5664700e966217",
+              "source": "reference/original/images/cgus12a/cgus12a.png"
+            },
+            "CGUS18A": {
+              "src": "../reference/original/images/cgus18a/cgus18a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "f9a4c1981ffe3ee676af477a6b5d6c930d4c7e44bb27efcb0fc4fc815ccb44e0",
+              "source": "reference/original/images/cgus18a/cgus18a.png"
+            },
+            "CGUS19C": {
+              "src": "../reference/original/images/cgus19c/cgus19c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "4c7fa05292483a6e0f88e67bac6b8bbce00ca9d4badb0e71f3c443eb52287478",
+              "source": "reference/original/images/cgus19c/cgus19c.png"
             }
           }
         },
@@ -38911,6 +39112,45 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "5d2d44119bb6d8aac31fc81b653d4fcdf7d03e1fde42eb6cd7086b88c84c875e",
               "source": "assets/art/after76/CGUS24A.png"
+            },
+            "CGUS12A": {
+              "src": "../assets/art/after77/CGUS12A.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                180,
+                290,
+                906,
+                1448
+              ],
+              "sha256": "76e5490d9adf00534fe51f204ae9d62740f680303aa05538e4664d4a788b6088",
+              "source": "assets/art/after77/CGUS12A.png"
+            },
+            "CGUS18A": {
+              "src": "../assets/art/after77/CGUS18A.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                178,
+                290,
+                907,
+                1448
+              ],
+              "sha256": "0d68b820d79b273296b0cba6f4d9e7659ad9809230a53307e85dc4a54e9aae50",
+              "source": "assets/art/after77/CGUS18A.png"
+            },
+            "CGUS19C": {
+              "src": "../assets/art/after77/CGUS19C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                180,
+                290,
+                907,
+                1448
+              ],
+              "sha256": "56d3ce4f6541559067a73d3fc33484b8d8a7a132ec3825983fa54e66d75ec0dd",
+              "source": "assets/art/after77/CGUS19C.png"
             }
           }
         }
@@ -47311,6 +47551,41 @@ window.ART_REVIEW_DATA = {
         "CGYS14A",
         "CGYS16A",
         "CGYS17A",
+        "SHGET01"
+      ]
+    },
+    {
+      "id": "chapter-after-77",
+      "date": "after-77",
+      "name": "After Story · 公子的婚礼与风子的来访",
+      "resources": [
+        "BG015",
+        "BG021D",
+        "BG041Y",
+        "BG044B",
+        "BG044BN1",
+        "BG180",
+        "CGFU12C",
+        "CGFU13C",
+        "CGFU16C",
+        "CGFU17C",
+        "CGFU18C",
+        "CGFU19C",
+        "CGFU20C",
+        "CGFU21C",
+        "CGFU22C",
+        "CGFU24C",
+        "CGFU30C",
+        "CGFU32C",
+        "CGFU33C",
+        "CGKO11B",
+        "CGUS10A",
+        "CGUS10C",
+        "CGUS11A",
+        "CGUS12A",
+        "CGUS18A",
+        "CGUS19A",
+        "CGUS19C",
         "SHGET01"
       ]
     }
@@ -123347,7 +123622,487 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG044B": {
+      "id": "BG044B",
+      "resource": "BG044B",
+      "label": "BG044B · 婚礼与来访新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG044B": {
+              "src": "../reference/original/images/BG044B/BG044B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "a4bed1657771c8c8bde3a0dc65a77bb564aa584c2b2365389ab732535d4933d2",
+              "source": "reference/original/images/BG044B/BG044B.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG044B": {
+              "src": "../assets/art/after77/BG044B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "b46346dc62252a652dbae5f94a04184107154953b5ec84937381caac6bd01a1c",
+              "source": "assets/art/after77/BG044B.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG044BN1": {
+      "id": "BG044BN1",
+      "resource": "BG044BN1",
+      "label": "BG044BN1 · 婚礼与来访新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG044BN1": {
+              "src": "../reference/original/images/BG044BN1/BG044BN1.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "1d893377f0817830f63e77d047d565c9d224906dcc758db08ed4297fa469d19b",
+              "source": "reference/original/images/BG044BN1/BG044BN1.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG044BN1": {
+              "src": "../assets/art/after77/BG044BN1.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "6d5b2da0a5fda3e37afd8e7901152d453777af2d64b63a42fda70b906ffa5d93",
+              "source": "assets/art/after77/BG044BN1.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGFU12C": {
+      "id": "CGFU12C",
+      "resource": "CGFU12C",
+      "label": "CGFU12C · 婚礼与来访新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGFU12C": {
+              "src": "../reference/original/images/cgfu12c/cgfu12c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "a91aef4019ea6073bb1ea2d742666530763f872cbe2d5a0fae9f51bf248e1db9",
+              "source": "reference/original/images/cgfu12c/cgfu12c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGFU12C": {
+              "src": "../assets/art/after77/CGFU12C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                18,
+                336,
+                999,
+                1448
+              ],
+              "sha256": "5b38e2e60fbd669bffa5300366dca319af102d0a5b4a8ac0c3d5afcc57829263",
+              "source": "assets/art/after77/CGFU12C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGFU17C": {
+      "id": "CGFU17C",
+      "resource": "CGFU17C",
+      "label": "CGFU17C · 婚礼与来访新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGFU17C": {
+              "src": "../reference/original/images/cgfu17c/cgfu17c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "f0cf6b159f234bea6ca0a729343438551a5e187849ae2baaf380145d4a6ce32b",
+              "source": "reference/original/images/cgfu17c/cgfu17c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGFU17C": {
+              "src": "../assets/art/after77/CGFU17C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                18,
+                337,
+                998,
+                1448
+              ],
+              "sha256": "964024004e4a0493b763fb2a5c239f3a8e89bd55986a9f4c8e7a850a3d990d42",
+              "source": "assets/art/after77/CGFU17C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGFU18C": {
+      "id": "CGFU18C",
+      "resource": "CGFU18C",
+      "label": "CGFU18C · 婚礼与来访新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGFU18C": {
+              "src": "../reference/original/images/cgfu18c/cgfu18c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "4e12d850fa8575da1182647641203e477c3f4fcee637862d9a63a62587ca2498",
+              "source": "reference/original/images/cgfu18c/cgfu18c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGFU18C": {
+              "src": "../assets/art/after77/CGFU18C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                18,
+                337,
+                999,
+                1448
+              ],
+              "sha256": "b2af497ef22f735c15dcfe560a69ed3b91ff0ba4ef71c4998a8d294c24c85cd5",
+              "source": "assets/art/after77/CGFU18C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGFU22C": {
+      "id": "CGFU22C",
+      "resource": "CGFU22C",
+      "label": "CGFU22C · 婚礼与来访新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGFU22C": {
+              "src": "../reference/original/images/cgfu22c/cgfu22c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "d424539ef6f12abbb7f68e8ee1e64dbb63331fb4f191a321c8b527a0deb389c2",
+              "source": "reference/original/images/cgfu22c/cgfu22c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGFU22C": {
+              "src": "../assets/art/after77/CGFU22C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                17,
+                336,
+                1003,
+                1448
+              ],
+              "sha256": "a5d22e769b814dd3ce3d5608cbf0271047125d5b9d1d132a3082df025b43b89b",
+              "source": "assets/art/after77/CGFU22C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGFU24C": {
+      "id": "CGFU24C",
+      "resource": "CGFU24C",
+      "label": "CGFU24C · 婚礼与来访新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGFU24C": {
+              "src": "../reference/original/images/cgfu24c/cgfu24c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "5a7234d4587ff927d88c5d502a68f1daaaf785b653cad82ec2267fc3ef29ee23",
+              "source": "reference/original/images/cgfu24c/cgfu24c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGFU24C": {
+              "src": "../assets/art/after77/CGFU24C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                18,
+                338,
+                1000,
+                1448
+              ],
+              "sha256": "c579afa9a96b5053acd33c079645889ea3ce6ab31e36d33cd2bd8e23ff86ae4c",
+              "source": "assets/art/after77/CGFU24C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS12A": {
+      "id": "CGUS12A",
+      "resource": "CGUS12A",
+      "label": "CGUS12A · 婚礼与来访新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS12A": {
+              "src": "../reference/original/images/cgus12a/cgus12a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "61bc1ab50241ec487c41f7aef35c7cb9431ef503cda44dfd1a5664700e966217",
+              "source": "reference/original/images/cgus12a/cgus12a.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS12A": {
+              "src": "../assets/art/after77/CGUS12A.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                180,
+                290,
+                906,
+                1448
+              ],
+              "sha256": "76e5490d9adf00534fe51f204ae9d62740f680303aa05538e4664d4a788b6088",
+              "source": "assets/art/after77/CGUS12A.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS18A": {
+      "id": "CGUS18A",
+      "resource": "CGUS18A",
+      "label": "CGUS18A · 婚礼与来访新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS18A": {
+              "src": "../reference/original/images/cgus18a/cgus18a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "f9a4c1981ffe3ee676af477a6b5d6c930d4c7e44bb27efcb0fc4fc815ccb44e0",
+              "source": "reference/original/images/cgus18a/cgus18a.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS18A": {
+              "src": "../assets/art/after77/CGUS18A.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                178,
+                290,
+                907,
+                1448
+              ],
+              "sha256": "0d68b820d79b273296b0cba6f4d9e7659ad9809230a53307e85dc4a54e9aae50",
+              "source": "assets/art/after77/CGUS18A.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS19C": {
+      "id": "CGUS19C",
+      "resource": "CGUS19C",
+      "label": "CGUS19C · 婚礼与来访新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS19C": {
+              "src": "../reference/original/images/cgus19c/cgus19c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "4c7fa05292483a6e0f88e67bac6b8bbce00ca9d4badb0e71f3c443eb52287478",
+              "source": "reference/original/images/cgus19c/cgus19c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS19C": {
+              "src": "../assets/art/after77/CGUS19C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                180,
+                290,
+                907,
+                1448
+              ],
+              "sha256": "56d3ce4f6541559067a73d3fc33484b8d8a7a132ec3825983fa54e66d75ec0dd",
+              "source": "assets/art/after77/CGUS19C.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-76"
+  "defaultChapter": "chapter-after-77"
 };

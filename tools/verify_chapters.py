@@ -40,6 +40,8 @@ def main():
     parser.add_argument('--saved-scene',type=Path,action='append',default=[],help='Also load and capture a snapshot reached through a tested choice path.')
     parser.add_argument('--resume-save',nargs=2,metavar=('SAVE','NODE'),action='append',default=[],
                         help='Load an old boundary save, wait for NODE, and roll back to the saved line.')
+    parser.add_argument('--resume-ending-save',nargs=2,metavar=('SAVE','NODE'),action='append',default=[],
+                        help='Load an old boundary save and wait for an optional chapter to finish on NODE.')
     parser.add_argument('--skip-smoke',action='store_true',help='Omit the separate opening smoke test for an incremental review.')
     parser.add_argument('--require-message-rollback',action='store_true',help='Require resumed-save rollback to restore its actual last-message stage.')
     parser.add_argument('--release',action='store_true',help='Check the release executable explicitly.')
@@ -519,7 +521,9 @@ def main():
                     record['light_sound']=audio
                     capture(shot+'-orb')
                 print(f'SAVED_SCENE_OK {fixture.stem} resource={resource}',flush=True)
-            for fixture, node in args.resume_save:
+            resumes=[(fixture,node,False) for fixture,node in args.resume_save]
+            resumes += [(fixture,node,True) for fixture,node in args.resume_ending_save]
+            for fixture, node, ending in resumes:
                 fixture=Path(fixture)
                 saved=load_fixture(fixture)
                 if node=='fantasy.01004420' and not (OUT/'fantasy-title-vii.png').is_file():
@@ -534,12 +538,23 @@ def main():
                 deadline=time.monotonic()+args.resume_timeout
                 while True:
                     result=click(button=8)
-                    if f'->"{node}"' in result:break
+                    if (f'->"{node}"' in result
+                            and (not ending or ('view=End->End' in result and 'gate=Finished' in result))):break
                     assert time.monotonic()<deadline, result
                     time.sleep(.2)
-                assert 'view=Play->Play' in result,result
+                assert ('view=End->End' if ending else 'view=Play->Play') in result,result
                 shot='resumed-saves/'+fixture.stem
                 capture(shot)
+                if ending:
+                    assert saved['direction']['gate']['kind']=='finished',saved['direction']['gate']
+                    # A skipped optional chapter ends on the same old message.
+                    # Require the actual End/Finished state;matching its ID alone
+                    # would also pass during the intervening black transition.
+                    evidence.append(dict(entry=dict(node_id=node,fixture=str(fixture)),
+                                         diagnostics=result,reading=shot+'.png',ending_resume=True))
+                    (OUT/'checkpoints.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n')
+                    print(f'RESUME_ENDING_SAVE_OK {fixture.stem} -> {node}',flush=True)
+                    continue
                 key(0xff08)
                 rollback=click(button=8)
                 assert f'->"{saved["node_id"]}"' in rollback,rollback

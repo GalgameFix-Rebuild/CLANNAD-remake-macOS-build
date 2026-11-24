@@ -1,0 +1,27 @@
+{
+  "previous_git_commit": "649d266603f0020b534ac187bbf6ba924703cc94",
+  "previous_fingerprint": "c134b44b3f3cd1b7",
+  "previous_events": 195142,
+  "previous_messages": 98800,
+  "previous_score": "assets/direction/opening-after76-complete-v5.json",
+  "previous_story": "assets/story/opening-after76-complete-v5.json",
+  "chapter_key": "after-77",
+  "title": "After Story · 公子的婚礼与风子的来访",
+  "source_ranges": {
+    "seen6802.ss": [
+      5696,
+      6719
+    ]
+  },
+  "previous_art_count": 1551,
+  "previous_art_canonical_sha256": "5e6a33a29125acfb176a6140b89e0710a827f2ac044d4f9b057dbc14fccd3a6f",
+  "previous_scene_anchors": 4614,
+  "previous_scene_anchors_canonical_sha256": "0675fd77ce8f67dd55d2f355188d87b1b7f27071e4306d309a5a5106ff09fe35",
+  "scope_notes": [
+    "367 original messages,173 active voices,no choices. Include5696 original skip predicate/GOTO#AKI before wedding;close6719 immediately before#AKI.",
+    "Wait/entry-no-spent paths skip entire chapter and finish on prior19128660;visit path continues28700..32380. Next chapter must resume both19128660 and19132380 boundaries.",
+    "Original school wedding reusesBG015/BG021D/CGKO11B;no new wedding wholeCG.",
+    "Original once-only Kouko light should keep existing recovered Fuko light and Naoyuki light;actual completion replay must not repeat.",
+    "All referenced original new images and exact mother targets viewed,including actual yellow DANGO pajamas forCGUS19C and no-fan background difference."
+  ]
+}
