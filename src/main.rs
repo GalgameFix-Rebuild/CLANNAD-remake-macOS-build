@@ -8,6 +8,7 @@ mod fonts;
 mod render;
 mod settings;
 mod ui;
+mod title_lettering;
 use anyhow::{Context, Result};
 use clannad_remake::story::{OPENING_SHOTS, Scene};
 use std::{

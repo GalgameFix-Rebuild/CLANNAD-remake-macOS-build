@@ -19,6 +19,9 @@ mod calendar;
 mod choices;
 mod confirm;
 mod continuation;
+mod credits;
+mod extras;
+mod music_room;
 mod diagnostics;
 mod fonts;
 mod history;
@@ -51,6 +54,8 @@ pub enum View {
     Scenes,
     End,
     Credits,
+    Extras,
+    MusicRoom,
     QuitConfirm,
     Continue,
 }
@@ -111,6 +116,7 @@ pub enum Action {
     Choice(usize),
     Quit,
     Fullscreen,
+    Music(music_room::Control),
     SkipTitle,
     TitleSelect(usize),
     ReviewGroup(usize),
@@ -152,6 +158,9 @@ pub struct Ui {
     submillis_us: u64,
     diagnostics: diagnostics::Logger,
     title: title::TitleState,
+    credits: credits::State,
+    extras: extras::State,
+    music_room: music_room::State,
     menu: menu::MenuState,
     choices: choices::ChoiceState,
     confirmation: confirm::State,
@@ -271,7 +280,10 @@ impl Ui {
                 .collect::<Vec<_>>(),
         )?;
         let archive = archive::Archive::new(&engine)?;
+        let music_room = music_room::State::load(&save_dir);
         Ok(Self {
+            extras: Default::default(),
+            music_room,
             archive,
             engine,
             audio,
@@ -298,6 +310,7 @@ impl Ui {
             submillis_us: 0,
             diagnostics: diagnostics::Logger::new()?,
             title: title::TitleState::default(),
+            credits: credits::State::default(),
             menu: menu::MenuState::default(),
             choices: choices::ChoiceState::default(),
             confirmation: confirm::State::default(),
@@ -341,6 +354,8 @@ impl Ui {
         self.audio.apply_settings(&self.settings.audio);
         if self.view == View::Play {
             self.sync_audio(true);
+        } else if self.title_background() {
+            self.start_title_audio();
         } else {
             self.audio.set_theme("title");
         }
@@ -372,12 +387,16 @@ impl Ui {
         self.audio.stop_effects();
         self.sync_ambience();
         if let Some(resource) = self.director.state.music.resource.as_deref() {
+            let theme = music_theme(resource);
             self.audio.restore_music(
-                music_theme(resource),
+                theme,
                 self.director
                     .now_ms
                     .saturating_sub(self.director.state.music.started_ms),
             );
+            if self.audio.available() {
+                self.heard_music(theme);
+            }
         } else {
             self.audio.stop_music();
         }
@@ -421,7 +440,13 @@ impl Ui {
                     self.departure = entry;
                     message_changed = true;
                 }
-                Cue::Music(resource) => self.audio.restore_music(music_theme(&resource), 0),
+                Cue::Music(resource) => {
+                    let theme = music_theme(&resource);
+                    self.audio.restore_music(theme, 0);
+                    if self.audio.available() {
+                        self.heard_music(theme);
+                    }
+                }
                 Cue::Voice(id) => self.audio.play_voice(Some(&id)),
                 Cue::Sound { resource, channel } => self.audio.play_effect(&resource, channel),
                 Cue::End => {
@@ -568,6 +593,7 @@ impl Ui {
         let before = self.view;
         let signal = self.perform_inner(action);
         if before != self.view {
+            self.collection_view_changed(before);
             self.inputs.edit = None;
             self.buttons.clear();
             self.menu_view_changed();
@@ -741,10 +767,8 @@ impl Ui {
                 }
                 if view == View::Title {
                     self.autosave();
-                    self.audio.stop_ambient();
                     self.navigation.clear();
-                    self.audio.set_music_gain(1.);
-                    self.audio.set_theme("title");
+                    self.start_title_audio();
                     self.audio.play_voice(None);
                     self.audio.resume_scene_audio();
                     self.title.finish();
@@ -1014,6 +1038,7 @@ impl Ui {
             }
             Action::Quit => return Signal::Quit,
             Action::Fullscreen => return Signal::Fullscreen,
+            Action::Music(control) => self.music_control(control),
             Action::SkipTitle => self.title.finish(),
             Action::TitleSelect(index) => self.select_title(index),
         }
@@ -1059,6 +1084,13 @@ impl Ui {
             self.archive
                 .tick_pages(delta, pointer, !self.settings.no_window_animation);
         }
+        if self.view == View::Credits {
+            self.credits.tick(
+                delta,
+                self.menu.local_point(false, self.cursor),
+                !self.settings.no_window_animation,
+            );
+        }
         if self.view == View::History {
             self.history.tick_navigation(
                 delta,
@@ -1074,6 +1106,10 @@ impl Ui {
             _ => MusicContext::Scene,
         };
         self.audio.update_mix(delta, music_context);
+        self.tick_collection(delta);
+        if self.title_background() && self.view != View::MusicRoom {
+            self.tick_title_orbs(delta);
+        }
         if self.view == View::Play && !closing {
             let cues = self.director.tick(delta);
             self.apply_cues(cues);
@@ -1328,6 +1364,17 @@ impl Ui {
         f.text_mode = self.settings.text_mode;
         self.buttons.clear();
         self.panel.sliders.clear();
+        if self.view == View::Extras || (self.view == View::Title && self.extras.progress > 0.) {
+            self.draw_extras(&mut f);
+            return f;
+        }
+        if self.view == View::MusicRoom {
+            self.draw_music_room(&mut f);
+            if let Some((message, started)) = &self.toast {
+                toast::draw(&mut f, message, started.elapsed());
+            }
+            return f;
+        }
         if self.title_background() {
             self.draw_title_background(&mut f);
         } else {
@@ -1598,6 +1645,8 @@ impl Ui {
                 self.draw_navigation_confirmation(&mut f);
             } else if self.view == View::History {
                 self.draw_history(&mut f);
+            } else if self.view == View::Credits {
+                self.draw_title_credits(&mut f);
             } else if self.view == View::Continue {
                 self.draw_continuation(&mut f);
             } else if self.view != View::Play {
@@ -1608,7 +1657,6 @@ impl Ui {
                     View::Fonts => "文本与字体",
                     View::Scenes => "开场场景",
                     View::End => self.completed_ending_title().unwrap_or("章节结束"),
-                    View::Credits => "制作人员",
                     _ => "",
                 };
                 if matches!(self.view, View::Settings | View::Fonts) {
@@ -1628,7 +1676,6 @@ impl Ui {
                 }
                 match self.view {
                     View::Fonts => self.draw_font_settings(&mut f),
-                    View::Credits => self.draw_title_credits(&mut f),
                     View::Scenes => {
                         for (i, (_, label, id)) in OPENING_SHOTS.iter().enumerate() {
                             let x = if i % 2 == 0 { 145. } else { 670. };
@@ -1856,6 +1903,7 @@ fn draw_scene(f: &mut Frame, scene: Scene, alpha: f32) {
 
 fn music_theme(resource: &str) -> &'static str {
     match resource {
+        "BGM30" => "title",
         "BGM26A" => "fantasy",
         "BGM01" => "town",
         "BGM02A" => "nagisa",

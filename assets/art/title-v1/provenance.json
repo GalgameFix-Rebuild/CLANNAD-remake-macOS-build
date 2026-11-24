@@ -13,5 +13,12 @@
   "framing": "16:9 runtime cover without stretching; generated image kept byte-for-byte. No text or menus baked into image.",
   "prompt_file": "assets/art/title-v1/prompt.txt",
   "prompt_sha256": "bcf95166b937118bc9932e92332e1328e092ff78139b9f4a97909081b2c1dd67",
-  "original_resource_sha256": "d9f0f04527600831e31177025eaae9072e5813874e751c749776fd785bb14b36"
+  "original_resource_sha256": "d9f0f04527600831e31177025eaae9072e5813874e751c749776fd785bb14b36",
+  "light_atlas": {
+    "path": "assets/art/title-v1/lights.png",
+    "sha256": "28bd973620f3e40c93d54bbbbb69f446712ee1d304ff02599c7c4fc934230cbd",
+    "source_resource": "g00/STT_LUM00.g00",
+    "source_sha256": "fb31ac1da27a04695b9c2c0a91f18f7bfbf0240605fc9c45e0f4d9cc24fba0c6",
+    "treatment": "Original emissive lights separated around their centers and packed into 128px cells in collection order from _system_title.ss. Drawn additively over the repainted grove."
+  }
 }

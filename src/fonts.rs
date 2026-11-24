@@ -13,6 +13,7 @@ use std::{
 };
 
 pub const DEFAULT_FAMILY: &str = "Noto Sans CJK SC";
+pub const TITLE_MENU_FACE: &str = "EB Garamond SC 12";
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum FontTarget {
@@ -263,6 +264,12 @@ impl FontPreferences {
 pub fn font_system() -> FontSystem {
     let mut fonts = FontSystem::new_with_fonts([
         glyphon::fontdb::Source::Binary(Arc::new(
+            include_bytes!("../assets/fonts/EBGaramond12-Regular.ttf").as_slice(),
+        )),
+        glyphon::fontdb::Source::Binary(Arc::new(
+            include_bytes!("../assets/fonts/EBGaramond12-Italic.ttf").as_slice(),
+        )),
+        glyphon::fontdb::Source::Binary(Arc::new(
             include_bytes!("../assets/fonts/NotoSansSC-Regular.otf").to_vec(),
         )),
         glyphon::fontdb::Source::Binary(Arc::new(
@@ -275,9 +282,25 @@ pub fn font_system() -> FontSystem {
             include_bytes!("../assets/fonts/NotoSerifSC-SemiBold.otf").to_vec(),
         )),
     ]);
-    fonts.db_mut().set_sans_serif_family(DEFAULT_FAMILY);
-    fonts.db_mut().set_serif_family("Noto Serif CJK SC");
+    let db = fonts.db_mut();
+    load_title_face(db);
+    db.set_sans_serif_family(DEFAULT_FAMILY);
+    db.set_serif_family("Noto Serif CJK SC");
     fonts
+}
+
+pub fn load_title_face(db: &mut glyphon::fontdb::Database) {
+    // The 08 and 12 optical sizes share a family name. Give the preview's bundled
+    // face its own lookup name so an installed 08 face cannot win the match.
+    let title_id = db.load_font_source(glyphon::fontdb::Source::Binary(Arc::new(
+        include_bytes!("../assets/fonts/EBGaramondSC12-Regular.otf").as_slice(),
+    )))[0];
+    let mut title_face = db.face(title_id).unwrap().clone();
+    title_face
+        .families
+        .push((TITLE_MENU_FACE.into(), title_face.families[0].1));
+    db.remove_face(title_id);
+    db.push_face_info(title_face);
 }
 
 /// cosmic-text can skip a named family entirely when the requested weight is unavailable.

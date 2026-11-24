@@ -786,7 +786,7 @@ impl Ui {
             f.text
                 .last_mut()
                 .unwrap()
-                .set_sample_family(&family.name, target);
+                .set_family_override(&family.name, target);
             if family.name == self.font_preferences.family(target) {
                 f.text("font_saved_mark", "✓", [628., text_y, 22., 24.], 15., INK);
             }
@@ -868,7 +868,7 @@ impl Ui {
         );
         let speaker = f.text.last_mut().unwrap();
         speaker.font = target;
-        speaker.set_sample_family(name, target);
+        speaker.set_family_override(name, target);
         f.text(
             "font_picker_sample",
             PICKER_SAMPLES[target.index()],
@@ -878,7 +878,7 @@ impl Ui {
         );
         let sample = f.text.last_mut().unwrap();
         sample.font = target;
-        sample.set_sample_family(name, target);
+        sample.set_family_override(name, target);
         let choice = candidate.map(|f| {
             (
                 f.name.clone(),

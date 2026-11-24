@@ -1,6 +1,6 @@
 //! Upload only artwork used by the current frame; keep a small GPU cache.
 use anyhow::{Result, ensure};
-use std::collections::HashSet;
+use std::{borrow::Cow, collections::HashSet};
 use wgpu::util::DeviceExt;
 
 pub(super) struct TextureCache {
@@ -45,12 +45,18 @@ impl TextureCache {
             if self.groups[index].is_some() {
                 continue;
             }
-            let image = if (clannad_remake::credits::texture_start()..clannad_remake::credits::texture_start()+clannad_remake::credits::PHOTO_COUNT).contains(&index) {
-                clannad_remake::credits::photo_image(index-clannad_remake::credits::texture_start())?
+            let image = if index == super::TITLE_LETTERS_TEXTURE {
+                Cow::Borrowed(&crate::title_lettering::ATLAS.image)
+            } else if (clannad_remake::credits::texture_start()..clannad_remake::credits::texture_start()+clannad_remake::credits::PHOTO_COUNT).contains(&index) {
+                Cow::Owned(clannad_remake::credits::photo_image(index-clannad_remake::credits::texture_start())?)
             } else if let Some(bytes) = self.bytes[index] {
-                image::load_from_memory(bytes)?.to_rgba8()
+                Cow::Owned(image::load_from_memory(bytes)?.to_rgba8())
             } else {
-                image::RgbaImage::from_pixel(1, 1, image::Rgba([255, 255, 255, 255]))
+                Cow::Owned(image::RgbaImage::from_pixel(
+                    1,
+                    1,
+                    image::Rgba([255, 255, 255, 255]),
+                ))
             };
             let (width, height) = image.dimensions();
             let texture = device.create_texture_with_data(

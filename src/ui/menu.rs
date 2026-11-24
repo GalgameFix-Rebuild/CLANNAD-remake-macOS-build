@@ -6,7 +6,7 @@ use std::collections::HashMap;
 use winit::keyboard::{Key, NamedKey};
 
 pub(super) fn is_menu(view: View) -> bool {
-    !matches!(view, View::Play | View::Title)
+    !matches!(view, View::Play | View::Title | View::Extras | View::MusicRoom)
 }
 const PANEL: Rect = [26., 30., 330., 660.];
 const SHEET: Rect = [70., 55., 1140., 610.];
@@ -257,7 +257,7 @@ impl MenuState {
         self.drawer.change(view == View::Pause, animate, true);
         self.sheet
             .change(is_menu(view) && view != View::Pause, animate, false);
-        if view == View::Title {
+        if matches!(view, View::Title | View::Extras | View::MusicRoom) {
             self.amount = 0.;
             self.target = 0.;
             self.drawer = SurfaceMotion::default();
@@ -552,7 +552,10 @@ impl Ui {
             self.menu.stationary_start = None;
             self.open_navigation_confirmation();
         }
-        if self.view == View::History {
+        if self.view == View::Credits {
+            self.credits = super::credits::State::default();
+        }
+        if matches!(self.view, View::History | View::Credits) {
             self.menu.stationary_start = None;
         }
         if matches!(self.view, View::Save | View::Load) {
@@ -789,6 +792,7 @@ impl Ui {
                     View::Save
                         | View::Load
                         | View::Continue
+                        | View::Credits
                         | View::History
                         | View::TitleConfirm
                         | View::QuitConfirm

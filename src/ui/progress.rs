@@ -50,10 +50,6 @@ impl Ui {
             .flags
             .extend(self.story_progress.start_flags());
     }
-    pub(super) fn after_story_available(&self) -> bool {
-        self.director.entry_first_message("after-story").is_some()
-            && self.story_progress.after_story_unlocked()
-    }
     pub(super) fn sync_story_progress(&mut self) {
         if self.review_mode {
             return;
@@ -70,14 +66,10 @@ impl Ui {
         }
     }
     pub(super) fn start_after_story(&mut self) -> Signal {
-        if !self.after_story_available() {
+        let Some(first) = self.director.entry_first_message("after-story").map(str::to_owned) else {
+            self.notify("缺少 After Story 剧情入口");
             return Signal::None;
-        }
-        let first = self
-            .director
-            .entry_first_message("after-story")
-            .unwrap()
-            .to_owned();
+        };
         self.stop_skipping();
         self.review_mode = false;
         self.automatic = false;
@@ -116,11 +108,33 @@ mod tests {
         ui.apply_cues(cues);
     }
     #[test]
-    fn after01_title_unlock_inheritance_and_early_save_survive_restart() {
+    fn after01_title_starts_after_story_with_empty_progress() {
+        let (mut ui, path) = super::super::tests::temporary_ui("after-story-fresh");
+        assert!(ui.story_progress.flags.is_empty());
+        ui.title.finish();
+        ui.frame();
+        assert_eq!(ui.buttons.len(), 6);
+        ui.perform(ui.buttons[2].action.clone());
+        ui.tick_title(1000);
+        assert_eq!(ui.view, View::Play);
+        assert!(!ui.review_mode);
+        for _ in 0..1500 {
+            if ui.director.state.message.as_deref() == Some("after-story.19000030") {
+                break;
+            }
+            tick(&mut ui);
+        }
+        assert_eq!(ui.director.state.message.as_deref(), Some("after-story.19000030"));
+        assert!(!ui.story_progress.after_story_unlocked());
+        if path.exists() {
+            std::fs::remove_dir_all(path).unwrap();
+        }
+    }
+    #[test]
+    fn after01_title_inherits_existing_progress_and_early_saves_survive_restart() {
         let path =
             std::env::temp_dir().join(format!("clannad-after01-title-{}", std::process::id()));
         let mut ui = Ui::new(path.clone()).unwrap();
-        assert!(!ui.after_story_available());
         let mut profiles: Vec<Progress> = serde_json::from_str(include_str!(
             "../../assets/direction/after01-review-profiles.json"
         ))
@@ -129,12 +143,13 @@ mod tests {
         crate::settings::write_json(&ui.story_progress_path, &ui.story_progress).unwrap();
         drop(ui);
         let mut ui = Ui::new(path.clone()).unwrap();
-        assert!(ui.after_story_available());
         ui.title.finish();
         let f = ui.frame();
-        assert!(f.text.iter().any(|t| t.id == "title_after_story"));
+        let after_word = crate::title_lettering::Word::AfterStory.layout();
+        assert!(after_word.letters.iter().all(|letter| f.quads.iter().any(|q|
+            q.texture == crate::render::TITLE_LETTERS_TEXTURE && q.uv == letter.uv)));
         assert_eq!(ui.buttons.len(), 6);
-        ui.perform(Action::TitleSelect(1));
+        ui.perform(Action::TitleSelect(2));
         ui.tick_title(1000);
         assert_eq!(ui.view, View::Play);
         assert!(!ui.review_mode);
@@ -210,7 +225,6 @@ mod tests {
         ui.save(2);
         drop(ui);
         let ui = Ui::new(path.clone()).unwrap();
-        assert!(!ui.after_story_available());
         assert!(ui.story_progress.flags.is_empty());
         std::fs::remove_dir_all(path).unwrap();
     }

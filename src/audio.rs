@@ -60,6 +60,8 @@ pub struct Audio {
     preview: Option<Player>,
     preview_id: Option<String>,
     preview_music: Option<Player>,
+    album: Option<(&'static str, Player)>,
+    album_gain: f32,
     preview_mix: Option<PreviewMix>,
     title_select: Option<Player>,
     choice_hover: Option<Player>,
@@ -99,6 +101,8 @@ impl Audio {
             preview: None,
             preview_id: None,
             preview_music: None,
+            album: None,
+            album_gain: 0.65,
             preview_mix: None,
             title_select: None,
             choice_hover: None,
@@ -342,6 +346,70 @@ impl Audio {
             Err(error) => eprintln!("Music decode failed: {error}"),
         }
     }
+    pub fn enter_album(&mut self) {
+        self.pause_scene_audio();
+        if let Some(player) = &self.music {
+            player.pause();
+        }
+    }
+    pub fn leave_album(&mut self) {
+        self.album = None;
+        if self.theme == "title"
+            && let Some(player) = &self.music
+        {
+            player.play();
+        }
+    }
+    pub fn album_start(&mut self, theme: &'static str, pos: u64) -> anyhow::Result<()> {
+        self.album = None;
+        let device = self
+            .device
+            .as_ref()
+            .ok_or_else(|| anyhow::anyhow!("音频设备不可用"))?;
+        let bytes = music_bytes(theme);
+        let source = Decoder::builder()
+            .with_data(Cursor::new(bytes))
+            .with_byte_len(bytes.len() as u64)
+            .with_seekable(true)
+            .build()?;
+        let player = Player::connect_new(device.mixer());
+        player.set_volume(self.album_output_gain());
+        player.append(source);
+        if pos > 0 {
+            player.try_seek(std::time::Duration::from_millis(pos))?;
+        }
+        self.album = Some((theme, player));
+        Ok(())
+    }
+    pub fn album_toggle(&self) {
+        if let Some((_, player)) = &self.album {
+            if player.is_paused() {
+                player.play();
+            } else {
+                player.pause();
+            }
+        }
+    }
+    pub fn album_status(&self) -> Option<(u64, bool, bool)> {
+        self.album
+            .as_ref()
+            .map(|(_, p)| (p.get_pos().as_millis() as u64, !p.is_paused(), p.empty()))
+    }
+    pub fn album_seek(&self, ms: u64) -> anyhow::Result<()> {
+        if let Some((_, player)) = &self.album {
+            player.try_seek(std::time::Duration::from_millis(ms))?;
+        }
+        Ok(())
+    }
+    pub fn album_volume(&mut self, gain: f32) {
+        self.album_gain = gain.clamp(0., 1.);
+        if let Some((_, player)) = &self.album {
+            player.set_volume(self.album_output_gain());
+        }
+    }
+    fn album_output_gain(&self) -> f32 {
+        self.settings.bus_gain(AudioBus::Music, self.focused) * self.album_gain
+    }
     pub fn play_voice(&mut self, id: Option<&str>) {
         self.voice_offset_ms=0;
         self.voice_id = None;
@@ -459,7 +527,7 @@ impl Audio {
 
     pub(crate) fn diagnostics(&self) -> Vec<TrackDiagnostics<'_>> {
         let track =
-            |channel, id, asset, player: &Option<Player>, expected_volume| TrackDiagnostics {
+            |channel, id, asset, player: Option<&Player>, expected_volume| TrackDiagnostics {
                 channel,
                 id,
                 asset,
@@ -476,8 +544,8 @@ impl Audio {
                 } else {
                     "not_loaded"
                 },
-                position_ms: player.as_ref().map_or(0, |p| p.get_pos().as_millis()),
-                volume: player.as_ref().map_or(expected_volume, Player::volume),
+                position_ms: player.map_or(0, |p| p.get_pos().as_millis()),
+                volume: player.map_or(expected_volume, Player::volume),
             };
         let mut result = Vec::new();
         for effect in &self.effects {
@@ -487,7 +555,7 @@ impl Audio {
                 ][effect.channel],
                 &effect.resource,
                 format!("assets/audio/effect-{}.wav", effect.resource),
-                &effect.player,
+                effect.player.as_ref(),
                 self.settings.bus_gain(AudioBus::Effects, self.focused),
             ));
         }
@@ -500,7 +568,7 @@ impl Audio {
                 ][ambient.channel],
                 &ambient.resource,
                 format!("assets/audio/effect-{}.wav", ambient.resource),
-                &ambient.player,
+                ambient.player.as_ref(),
                 ambient.gain * self.settings.bus_gain(AudioBus::Effects, self.focused),
             ));
         }
@@ -510,8 +578,18 @@ impl Audio {
                 "bgm",
                 spec.resource.as_str(),
                 spec.asset.clone(),
-                &self.music,
+                self.music.as_ref(),
                 self.music_output_gain(),
+            ));
+        }
+        if let Some((theme, player)) = &self.album {
+            let spec = music::specification(theme);
+            result.push(track(
+                "album",
+                spec.resource.as_str(),
+                spec.asset.clone(),
+                Some(player),
+                self.album_output_gain(),
             ));
         }
         if let Some(id) = self.voice_id.as_deref() {
@@ -519,7 +597,7 @@ impl Audio {
                 "voice",
                 id,
                 format!("assets/audio/voice-{id}.ogg"),
-                &self.voice,
+                self.voice.as_ref(),
                 self.voice_output_gain(),
             ));
             result.last_mut().unwrap().position_ms += self.voice_offset_ms;
@@ -529,7 +607,7 @@ impl Audio {
                 "preview_music",
                 "BGM02A",
                 "assets/audio/nagisa.ogg".into(),
-                &self.preview_music,
+                self.preview_music.as_ref(),
                 self.preview_music_gain(),
             ));
         }
@@ -538,7 +616,7 @@ impl Audio {
                 "preview",
                 id,
                 format!("assets/audio/voice-{id}.ogg"),
-                &self.preview,
+                self.preview.as_ref(),
                 self.preview_output_gain(),
             ));
         }
@@ -546,7 +624,7 @@ impl Audio {
             "ambience",
             "SIZEN",
             "assets/audio/nature.wav".into(),
-            &self.nature,
+            self.nature.as_ref(),
             0.035 * self.settings.bus_gain(AudioBus::Effects, self.focused),
         ));
         if self.title_select.is_some() {
@@ -554,7 +632,7 @@ impl Audio {
                 "sfx",
                 "TRET",
                 "assets/audio/title-select.wav".into(),
-                &self.title_select,
+                self.title_select.as_ref(),
                 self.settings.bus_gain(AudioBus::System, self.focused),
             ));
         }
@@ -567,7 +645,7 @@ impl Audio {
                     "S00"
                 },
                 self.hover_asset.into(),
-                &self.choice_hover,
+                self.choice_hover.as_ref(),
                 self.choice_hover_gain(),
             ));
         }
@@ -748,6 +826,9 @@ impl Audio {
     }
 
     fn refresh_mix(&self) {
+        if let Some((_, player)) = &self.album {
+            player.set_volume(self.album_output_gain());
+        }
         for track in &self.ambient {
             if let Some(player) = &track.player {
                 player.set_volume(

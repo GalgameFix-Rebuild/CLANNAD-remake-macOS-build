@@ -22,6 +22,13 @@ pub const TITLE_WORDMARK_TEXTURE: usize = 12;
 pub const TITLE_RUBY_TEXTURE: usize = 13;
 pub const TITLE_COPYRIGHT_TEXTURE: usize = 14;
 pub const TITLE_BACKGROUND_ASSET: &str = "assets/art/title-v1/grove.png";
+// Keep UI art after the generated chapter and opening sequence indices.
+pub const STAFF_ALBUM_TEXTURE: usize =
+    17 + clannad_remake::assets::CHAPTER_ART.len() + clannad_remake::assets::OP00_FRAMES.len() + clannad_remake::assets::SZZC_CANONICAL_FRAMES.len() + clannad_remake::credits::PHOTO_COUNT;
+pub const STAFF_ORNAMENTS_TEXTURE: usize = STAFF_ALBUM_TEXTURE + 1;
+pub const STAFF_DEDICATION_TEXTURE: usize = STAFF_ALBUM_TEXTURE + 2;
+pub const TITLE_LETTERS_TEXTURE: usize = STAFF_DEDICATION_TEXTURE + 1;
+pub const TITLE_LIGHTS_TEXTURE: usize = TITLE_LETTERS_TEXTURE + 1;
 pub type Rect = [f32; 4];
 
 pub fn scene_texture(scene: Scene) -> usize {
@@ -72,25 +79,44 @@ pub struct Text {
     pub presentation_scale: f32,
     /// Logical viewport, transformed together with the containing menu.
     pub clip: Option<Rect>,
-    sample_family: Option<(String, FontTarget)>,
+    family_override: Option<FontOverride>,
     /// UTF-8 byte offset and text size of a trailing caption.
     caption: Option<(usize, f32)>,
 }
+#[derive(Clone)]
+enum FontOverride {
+    Sample(String, FontTarget),
+    Fixed(&'static str),
+}
 impl Text {
     fn effective_color(&self, fonts: &FontPreferences) -> [u8; 4] {
+        if matches!(self.family_override, Some(FontOverride::Fixed(_))) {
+            return self.color;
+        }
         fonts
             .text_color(self.font)
             .map_or(self.color, |[r, g, b]| [r, g, b, self.color[3]])
     }
-    pub fn set_sample_family(&mut self, family: &str, target: FontTarget) {
-        self.sample_family = Some((family.to_owned(), target));
+    pub fn set_family_override(&mut self, family: &str, target: FontTarget) {
+        self.family_override = Some(FontOverride::Sample(family.to_owned(), target));
+    }
+    /// Use the authored family, color and effects for this label.
+    pub fn set_fixed_font(&mut self, family: &'static str) {
+        self.family_override = Some(FontOverride::Fixed(family));
+    }
+    fn effective_family<'a>(&'a self, fonts: &'a FontPreferences) -> &'a str {
+        match &self.family_override {
+            Some(FontOverride::Fixed(name)) => name,
+            Some(FontOverride::Sample(name, _)) => name,
+            None => fonts.family(self.font),
+        }
     }
     fn uses_bold(&self, fonts: &FontPreferences) -> bool {
-        fonts.bold(
-            self.sample_family
-                .as_ref()
-                .map_or(self.font, |(_, target)| *target),
-        )
+        match &self.family_override {
+            Some(FontOverride::Fixed(_)) => false,
+            Some(FontOverride::Sample(_, target)) => fonts.bold(*target),
+            None => fonts.bold(self.font),
+        }
     }
     pub fn append_caption(&mut self, caption: &str, size: f32) {
         self.value.push(' '); // An en space at the heading size.
@@ -100,6 +126,9 @@ impl Text {
     /// Resolve user typography per role without changing authored title treatments.
     fn effective_style(&self, fonts: &FontPreferences) -> TextStyle {
         let mut style = self.style;
+        if matches!(self.family_override, Some(FontOverride::Fixed(_))) {
+            return style;
+        }
         if self.uses_bold(fonts) {
             style.weight = Weight::BOLD;
         }
@@ -122,6 +151,7 @@ impl Text {
 }
 #[derive(Clone, Copy)]
 pub struct TextStyle {
+    pub italic: bool,
     pub weight: Weight,
     pub centered: bool,
     pub right_aligned: bool,
@@ -135,6 +165,7 @@ impl Default for TextStyle {
     fn default() -> Self {
         Self {
             weight: Weight::NORMAL,
+            italic: false,
             centered: false,
             right_aligned: false,
             tracking: 0.,
@@ -286,7 +317,7 @@ impl Frame {
             font: FontTarget::Ui,
             presentation_scale: 1.,
             clip: None,
-            sample_family: None,
+            family_override: None,
             caption: None,
         });
     }
@@ -325,6 +356,7 @@ struct CachedText {
     weight: Weight,
     family: String,
     resolved_weight: Weight,
+    italic: bool,
     single_line: bool,
     caption: Option<(usize, f32, Weight)>,
 }
@@ -496,6 +528,13 @@ impl Renderer {
                 .map(|(_, bytes)| Some(*bytes)),
         )
         .chain(std::iter::repeat_n(None,clannad_remake::credits::PHOTO_COUNT))
+        .chain([
+            Some(include_bytes!("../assets/branding/staff/album.png").as_slice()),
+            Some(include_bytes!("../assets/branding/staff/ornaments.png").as_slice()),
+            Some(include_bytes!("../assets/branding/staff/dedication.png").as_slice()),
+            None, // Title letter masks are generated from the bundled font.
+            Some(include_bytes!("../assets/art/title-v1/lights.png").as_slice()),
+        ])
         .collect();
         let textures = textures::TextureCache::new(layout, sampler, texture_bytes);
         let fonts = fonts::font_system();
@@ -616,10 +655,7 @@ impl Renderer {
             self.queue.write_buffer(&self.vertices, 0, bytes);
         }
         for text in &frame.text {
-            let family = text
-                .sample_family
-                .as_ref()
-                .map_or_else(|| frame.fonts.family(text.font), |(name, _)| name.as_str());
+            let family = text.effective_family(&frame.fonts);
             let caption = text.caption.map(|(start, size)| {
                 let weight = if text.uses_bold(&frame.fonts) {
                     Weight::BOLD
@@ -628,7 +664,7 @@ impl Renderer {
                 };
                 (start, size, weight)
             });
-            let single_line = text.sample_family.is_some() || caption.is_some();
+            let single_line = text.family_override.is_some() || caption.is_some();
             let style = text.effective_style(&frame.fonts);
             let size = text.size * scale;
             let width = text.rect[2] * scale;
@@ -648,6 +684,7 @@ impl Renderer {
                     weight: Weight::NORMAL,
                     family: String::new(),
                     resolved_weight: Weight::NORMAL,
+                    italic: false,
                     single_line: false,
                     caption: None,
                 });
@@ -658,6 +695,7 @@ impl Renderer {
                 || cached.tracking != style.tracking
                 || cached.centered != style.centered
                 || cached.right_aligned != style.right_aligned
+                || cached.italic != style.italic
                 || cached.weight != style.weight
                 || cached.family != family
                 || cached.single_line != single_line
@@ -673,6 +711,11 @@ impl Renderer {
                         .resolve(&self.fonts, family, style.weight);
                 let attrs = Attrs::new()
                     .family(Family::Name(family))
+                    .style(if style.italic {
+                        glyphon::cosmic_text::Style::Italic
+                    } else {
+                        glyphon::cosmic_text::Style::Normal
+                    })
                     .weight(resolved_weight)
                     .letter_spacing(style.tracking);
                 let alignment = if style.right_aligned {
@@ -717,6 +760,7 @@ impl Renderer {
                 cached.centered = style.centered;
                 cached.right_aligned = style.right_aligned;
                 cached.weight = style.weight;
+                cached.italic = style.italic;
                 cached.family = family.into();
                 cached.resolved_weight = resolved_weight;
                 cached.single_line = single_line;
@@ -1064,8 +1108,9 @@ mod tests {
     }
 
     #[test]
-    fn existing_title_outline_and_layout_survive_user_decoration() {
+    fn fixed_title_text_keeps_its_family_ink_and_effects_with_custom_ui_settings() {
         let style = TextStyle {
+            italic: false,
             weight: Weight::SEMIBOLD,
             centered: true,
             right_aligned: false,
@@ -1077,14 +1122,25 @@ mod tests {
         let mut frame = Frame::default();
         frame.styled_text(
             "title",
-            "开始游戏",
+            "NEW GAME",
             [0., 0., 300., 40.],
             28.,
             [30, 40, 50, 190],
             style,
         );
-        frame.fonts.toggle_style(FontTarget::Ui, true);
-        let effective = frame.text[0].effective_style(&frame.fonts);
+        let title = &mut frame.text[0];
+        title.set_fixed_font("EB Garamond SC");
+        frame.fonts.ui = "Example UI".into();
+        frame.fonts.ui_color = Some([255, 0, 0]);
+        frame.fonts.ui_outline_color = Some([0, 255, 0]);
+        frame.fonts.ui_bold = true;
+        frame.fonts.ui_outline = true;
+        frame.fonts.ui_shadow = true;
+        assert_eq!(title.effective_family(&frame.fonts), "EB Garamond SC");
+        assert_eq!(title.effective_color(&frame.fonts), [30, 40, 50, 190]);
+        assert!(!title.uses_bold(&frame.fonts));
+        let effective = title.effective_style(&frame.fonts);
+        assert_eq!(effective.shadow, style.shadow);
         assert_eq!(effective.outline, style.outline);
         assert_eq!(effective.weight, style.weight);
         assert_eq!(effective.centered, style.centered);

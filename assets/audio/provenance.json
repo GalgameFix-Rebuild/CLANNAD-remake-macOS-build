@@ -311544,6 +311544,15 @@
   },
   {
     "role": "original story sound effect",
+    "resource": "TSIGNAL",
+    "decoded_source": "reference/original/audio/sfx/TSIGNAL.wav",
+    "output": "assets/audio/effect-TSIGNAL.wav",
+    "sha256": "ff06bc61f3ba15cf7bae5050334af1f6444e0c7a17a239ff20e994042cd1b68b",
+    "source_audio": "wav/TSIGNAL.nwa",
+    "source_sha256": "c3e0e6422622ed9d7b8bfbccde91586b98f97a2ec0ea2a06b731ce2c26cb6d4a"
+  },
+  {
+    "role": "original story sound effect",
     "resource": "ABURA",
     "decoded_source": "reference/original/audio/sfx/ABURA.wav",
     "output": "assets/audio/effect-ABURA.wav",
@@ -323446,6 +323455,55 @@
     "source_sha256": "032dc35f69cf70292dec28f384cc3f36ee7b7dbf009ac148e6bb5b136f48343b"
   },
   {
+    "role": "original music",
+    "source_audio": "bgm/BGM02B.nwa",
+    "source_sha256": "b1e1366b4e0de2e0bc3dd0a88a04564782860330842406f8122cd77bca41cb71",
+    "output": "assets/audio/BGM02B.ogg",
+    "sha256": "421ddf3ecea0654650adf6eda1b17c381bfbde06ed000e3a42dc419e5cb91bb5"
+  },
+  {
+    "role": "original music",
+    "source_audio": "bgm/BGM05D.nwa",
+    "source_sha256": "a4772cd6b8f6b3e1a42cffbd888fdde0dee2bd238d6ce7a3905e4b02bd8949d9",
+    "output": "assets/audio/BGM05D.ogg",
+    "sha256": "c9c1c2f612e7298d8dd6573eaa1aba0861da08b0f2ba181afc4a335efff1d30c"
+  },
+  {
+    "role": "original music",
+    "source_audio": "bgm/BGM23.nwa",
+    "source_sha256": "77d5b57c917a20fd9df835ced2595f24e69d719bc26f99c40bfa35acc85ec02e",
+    "output": "assets/audio/BGM23.ogg",
+    "sha256": "3e909efa250d9c11090b65633ebe35f17baf4603f2c50cd144b2b020732c3afd"
+  },
+  {
+    "role": "original music",
+    "source_audio": "bgm/BGM25A.nwa",
+    "source_sha256": "11d14b2865ad8f2990743b9258dd16653f111f4d1ba9bd7d745a08a0d5c0a289",
+    "output": "assets/audio/BGM25A.ogg",
+    "sha256": "e4d3fe191d0d68837b676e1160f827dedeb736015cbd35be5e728c498cc6d142"
+  },
+  {
+    "role": "original music",
+    "source_audio": "bgm/BGM31.nwa",
+    "source_sha256": "41d20e1cf6c0fda381affc7fdd6405bc19712a2840d457412bcd3444398e1a21",
+    "output": "assets/audio/BGM31.ogg",
+    "sha256": "362193a0271a6dc3f97532928abce61a14d49dcf7c9d1ecc475ac35c76064b20"
+  },
+  {
+    "role": "original music",
+    "source_audio": "bgm/BGM32B.nwa",
+    "source_sha256": "2a1d2cac971ed1c70b688828200bf72621bbd8ce89c62e264cb456beac291d53",
+    "output": "assets/audio/BGM32B.ogg",
+    "sha256": "df58594eae02fb6b8a2a72188c62e82cb9f2ed9e717f25302b6cea3f1bac05d8"
+  },
+  {
+    "role": "original music",
+    "source_audio": "bgm/BGM34.nwa",
+    "source_sha256": "b594a77d67dd25d6515f616e7cb98c5ee50dea83d088408171486b699131198f",
+    "output": "assets/audio/BGM34.ogg",
+    "sha256": "2398be789dd1ca444318a8a02892354f14566ec484e4c243316f9c88632a222b"
+  },
+  {
     "role": "original voice 680101480",
     "source_audio": "koe/z6801.ovk",
     "decoded_source": "reference/original/audio/voice/z6801_1480.ogg",
@@ -329006,13 +329064,6 @@
     "source_sha256": "032dc35f69cf70292dec28f384cc3f36ee7b7dbf009ac148e6bb5b136f48343b"
   },
   {
-    "role": "original music",
-    "source_audio": "bgm/BGM02B.nwa",
-    "source_sha256": "b1e1366b4e0de2e0bc3dd0a88a04564782860330842406f8122cd77bca41cb71",
-    "output": "assets/audio/BGM02B.ogg",
-    "sha256": "421ddf3ecea0654650adf6eda1b17c381bfbde06ed000e3a42dc419e5cb91bb5"
-  },
-  {
     "role": "original voice 680115520",
     "source_audio": "koe/z6801.ovk",
     "decoded_source": "reference/original/audio/voice/z6801_15520.ogg",
@@ -330653,13 +330704,6 @@
     "source_sha256": "c169f7f638c4780be8f032999f9678311c98f3fb253aa543e8fe43c97811bdd2"
   },
   {
-    "role": "original music",
-    "source_audio": "bgm/BGM23.nwa",
-    "source_sha256": "77d5b57c917a20fd9df835ced2595f24e69d719bc26f99c40bfa35acc85ec02e",
-    "output": "assets/audio/BGM23.ogg",
-    "sha256": "3e909efa250d9c11090b65633ebe35f17baf4603f2c50cd144b2b020732c3afd"
-  },
-  {
     "role": "original voice 680203740",
     "source_audio": "koe/z6802.ovk",
     "decoded_source": "reference/original/audio/voice/z6802_3740.ogg",
@@ -331812,13 +331856,6 @@
     "source_sha256": "c169f7f638c4780be8f032999f9678311c98f3fb253aa543e8fe43c97811bdd2"
   },
   {
-    "role": "original music",
-    "source_audio": "bgm/BGM25A.nwa",
-    "source_sha256": "11d14b2865ad8f2990743b9258dd16653f111f4d1ba9bd7d745a08a0d5c0a289",
-    "output": "assets/audio/BGM25A.ogg",
-    "sha256": "e4d3fe191d0d68837b676e1160f827dedeb736015cbd35be5e728c498cc6d142"
-  },
-  {
     "role": "original story sound effect",
     "resource": "NAMI",
     "decoded_source": "reference/original/audio/sfx/NAMI.wav",
@@ -332546,13 +332583,6 @@
     "output": "assets/audio/voice-680209200.ogg",
     "sha256": "b0efa9ef67711c2169fb9ac092fcf153899449da6f2c72fe27856cc096dbfddc",
     "source_sha256": "c169f7f638c4780be8f032999f9678311c98f3fb253aa543e8fe43c97811bdd2"
-  },
-  {
-    "role": "original music",
-    "source_audio": "bgm/BGM32B.nwa",
-    "source_sha256": "2a1d2cac971ed1c70b688828200bf72621bbd8ce89c62e264cb456beac291d53",
-    "output": "assets/audio/BGM32B.ogg",
-    "sha256": "df58594eae02fb6b8a2a72188c62e82cb9f2ed9e717f25302b6cea3f1bac05d8"
   },
   {
     "role": "original voice 680209220",
@@ -341298,13 +341328,6 @@
     "output": "assets/audio/voice-680301300.ogg",
     "sha256": "754eb5aa11c04e589d17a84042563212dcb06840915135e61d2755a11f4f3159",
     "source_sha256": "46d8519649e51a5e87013fabe8a20b7d1db441c293d2dbad428d490a00feab61"
-  },
-  {
-    "role": "original music",
-    "source_audio": "bgm/BGM34.nwa",
-    "source_sha256": "b594a77d67dd25d6515f616e7cb98c5ee50dea83d088408171486b699131198f",
-    "output": "assets/audio/BGM34.ogg",
-    "sha256": "2398be789dd1ca444318a8a02892354f14566ec484e4c243316f9c88632a222b"
   },
   {
     "role": "original story sound effect",

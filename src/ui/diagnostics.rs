@@ -99,6 +99,9 @@ impl Logger {
 
 impl Ui {
     pub fn mouse_pressed(&mut self, button: MouseButton) {
+        if button == MouseButton::Left && self.start_music_drag() {
+            return;
+        }
         if button == MouseButton::Left {
             if self
                 .font_search_rect()
@@ -130,6 +133,7 @@ impl Ui {
     }
 
     fn mouse_released_into(&mut self, button: MouseButton, output: &mut impl Write) -> Signal {
+        let music_dragged = button == MouseButton::Left && self.end_music_drag();
         let before_view = self.view;
         let before_node = self.engine.node().id.clone();
         let before_cursor = self.director.cursor();
@@ -149,6 +153,7 @@ impl Ui {
             .flatten();
         let input = crate::bindings::mouse(button);
         let action = match button {
+            MouseButton::Left if music_dragged => None,
             MouseButton::Left if slider_released => slider_target.map(Action::Slider),
             MouseButton::Left if self.view == View::Title && !self.title.ready() => {
                 Some(Action::SkipTitle)
@@ -192,7 +197,9 @@ impl Ui {
             self.archive.cancel_double_click();
         }
         let signal = action.clone().map_or(Signal::None, |a| self.perform(a));
-        let result = if action.is_none() {
+        let result = if music_dragged {
+            "music_dragged"
+        } else if action.is_none() {
             "ignored"
         } else if self.view != before_view {
             "view_changed"

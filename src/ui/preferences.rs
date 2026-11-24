@@ -181,6 +181,10 @@ impl Ui {
         if y == 0. {
             return Signal::None;
         }
+        if self.view == View::MusicRoom {
+            self.scroll_music(if y > 0. { -3 } else { 3 });
+            return Signal::None;
+        }
         let input = if y > 0. { "WheelUp" } else { "WheelDown" };
         if self.inputs.edit.is_some() {
             return self.perform(Action::Binding(super::BindingAction::Input(input.into())));

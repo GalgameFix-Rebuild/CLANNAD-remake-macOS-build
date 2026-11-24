@@ -122,6 +122,51 @@ fn glass_tabs(in: VertexOut, lens: bool) -> vec4<f32> {
 }
 
 @fragment fn fragment_main(in:VertexOut) -> @location(0) vec4<f32> {
+    if (in.shape == 18.0) {
+        // The spindle label turns under a fixed light. Grooves stay concentric.
+        let p = in.local * 2.0 - 1.0;
+        let r = length(p);
+        let aa = max(fwidth(r), 0.002);
+        let light = pow(abs(dot(p / max(r, 0.001), vec2<f32>(0.55, -0.835))), 8.0);
+        let grooves = (0.5 + 0.5 * cos(r * 295.0)) * 0.016;
+        var rgb = vec3<f32>(0.010, 0.021, 0.017) + vec3<f32>(grooves + light * 0.055);
+        let turn = in.rounding.z;
+        let stripe = dot(p, vec2<f32>(sin(turn + 0.47), cos(turn + 0.47)));
+        let label = mix(vec3<f32>(0.10,0.19,0.16), vec3<f32>(0.73,0.72,0.49), smoothstep(0.012,0.024,abs(stripe + 0.06)));
+        rgb = mix(rgb, label, 1.0 - smoothstep(0.35-aa,0.35+aa,r));
+        rgb = mix(rgb, vec3<f32>(0.028), 1.0-smoothstep(0.018-aa,0.018+aa,r));
+        return vec4<f32>(rgb, in.tint.a * (1.0-smoothstep(1.0-aa,1.0,r)));
+    }
+    if (in.shape == 16.0) {
+        // Average the supersampled font mask across the current screen pixel.
+        let dx = 0.25 * dpdx(in.uv);
+        let dy = 0.25 * dpdy(in.uv);
+        let coverage = 0.25 * (
+            textureSampleLevel(picture, picture_sampler, in.uv - dx - dy, 0.0).a +
+            textureSampleLevel(picture, picture_sampler, in.uv - dx + dy, 0.0).a +
+            textureSampleLevel(picture, picture_sampler, in.uv + dx - dy, 0.0).a +
+            textureSampleLevel(picture, picture_sampler, in.uv + dx + dy, 0.0).a);
+        let texel = 1.0 / vec2<f32>(textureDimensions(picture));
+        // Expand the mask underneath the ink for a fine, unbroken white outline.
+        let rx = vec2<f32>(1.5 * texel.x, 0.0);
+        let ry = vec2<f32>(0.0, 1.5 * texel.y);
+        let rim = max(max(textureSampleLevel(picture, picture_sampler, in.uv - rx, 0.0).a,
+                          textureSampleLevel(picture, picture_sampler, in.uv + rx, 0.0).a),
+                      max(textureSampleLevel(picture, picture_sampler, in.uv - ry, 0.0).a,
+                          textureSampleLevel(picture, picture_sampler, in.uv + ry, 0.0).a));
+        let under = (1.0 - coverage) * rim * in.overlay_tint.a;
+        let alpha = coverage + under;
+        let rgb = (in.tint.rgb * coverage + in.overlay_tint.rgb * under) / max(alpha, 0.0001);
+        return vec4<f32>(rgb, in.tint.a * alpha);
+    }
+    if (in.shape == 17.0) {
+        let x = in.local.x;
+        let curve = 0.57 + 0.38 * sin(3.14159 * x) - 0.48 * x;
+        let d = abs(in.local.y - curve) * in.rounding.y;
+        let aa = max(fwidth(in.local.y) * in.rounding.y, 0.3);
+        let ends = smoothstep(0., 0.14, x) * (1. - smoothstep(0.72, 1., x));
+        return vec4<f32>(in.tint.rgb, in.tint.a * ends * (1. - smoothstep(0.35, 0.35 + aa, d)));
+    }
     if(in.shape>=5.0 && in.shape<=7.0){return mouse_shell(in.local,in.rounding.xy,in.shape,in.tint,in.rounding.z);}
     if (in.shape == 12.0 || in.shape == 13.0) {
         return glass_tabs(in, in.shape == 13.0);
@@ -143,6 +188,13 @@ fn glass_tabs(in: VertexOut, lens: bool) -> vec4<f32> {
         let top = min(abs(in.local.x - 0.5) / 0.12, 1.0) * 0.68;
         let coverage = smoothstep(-0.08, 0.08, in.local.y - top);
         return vec4<f32>(in.tint.rgb, in.tint.a * coverage);
+    }
+    if (in.shape == 15.0) {
+        // Staff dedication: red stores the glyph coverage, alpha the time the pen reaches it.
+        let ink = textureSampleLevel(picture, picture_sampler, in.uv, 0.0);
+        let progress = in.overlay_tint.x;
+        let written = select(smoothstep(ink.a - 0.002, ink.a + 0.002, progress), 1.0, progress >= 1.0);
+        return vec4<f32>(in.tint.rgb, in.tint.a * ink.r * written);
     }
     var color=textureSample(picture,picture_sampler,in.uv)*in.tint;
     // Fade the finished surface, not its artwork and veil independently. Otherwise
