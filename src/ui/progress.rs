@@ -1329,4 +1329,12 @@ mod tests {
         for _ in 0..80{if ui.director.gate==clannad_remake::direction::Gate::Finished{break;}tick(&mut ui);}assert_eq!(ui.director.gate,clannad_remake::direction::Gate::Finished);assert_eq!(ui.director.state.resource,"SIRO");ui.save(3);ui.load(3);assert_eq!(ui.view,View::End);ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
 
+    #[test]
+    fn school_ending_completion_three_source_lines_saves_callee_return_and_history() {
+        let path=std::env::temp_dir().join(format!("clannad-common-ending-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(20));
+        ui.perform(Action::Jump("school-ending.00090780".into()));
+        for id in ["school-ending.00090780","school-ending.00090790","school-ending.00090800"]{assert_eq!(ui.director.state.flags.get("@勝平バッド"),Some(&1));assert_eq!(ui.director.state.resource,"BG009");assert_eq!(ui.director.state.return_stack,vec![65195]);let cues=ui.director.tick(400);ui.apply_cues(cues);let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);ui.reveal_all=true;assert_eq!(ui.engine.node().id,id);if id!="school-ending.00090800"{tick(&mut ui);}}
+        let before=ui.departure.clone().unwrap();tick(&mut ui);assert_eq!(ui.engine.node().id,"school-ending.00090810");assert!(ui.director.state.return_stack.is_empty());ui.perform(Action::Rollback);assert_eq!(ui.director.snapshot(),before);ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id.starts_with("history_")));ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
+
 }

@@ -58678,6 +58678,51 @@
         "true-ending",
         "epilogue"
       ]
+    },
+    {
+      "id": "scene.kappei-common-restored.90780",
+      "title": "像藤林和胜平那样，明明在一起可最后还是分开了…。",
+      "date": "05-02",
+      "script": "seen0444",
+      "entry_message": "school-ending.00090780",
+      "message_ids": [
+        "school-ending.00090780"
+      ],
+      "route_tags": [
+        "school-ending",
+        "kappei",
+        "source-bad-ending"
+      ]
+    },
+    {
+      "id": "scene.kappei-common-restored.90790",
+      "title": "他们…。",
+      "date": "05-02",
+      "script": "seen0444",
+      "entry_message": "school-ending.00090790",
+      "message_ids": [
+        "school-ending.00090790"
+      ],
+      "route_tags": [
+        "school-ending",
+        "kappei",
+        "source-bad-ending"
+      ]
+    },
+    {
+      "id": "scene.kappei-common-restored.90800",
+      "title": "或许分开才是正确的也说不定…。",
+      "date": "05-02",
+      "script": "seen0444",
+      "entry_message": "school-ending.00090800",
+      "message_ids": [
+        "school-ending.00090800"
+      ],
+      "route_tags": [
+        "school-ending",
+        "kappei",
+        "source-bad-ending"
+      ]
     }
   ]
 }

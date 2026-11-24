@@ -1,0 +1,32 @@
+{
+  "previous_commit": "13f95d53b35f51bad2d524c01f7367a72fc20cba",
+  "previous_fingerprint": "4cfb9547a5b7d3fd",
+  "previous_messages": 101381,
+  "previous_events": 199881,
+  "source_ranges": {
+    "seen0444.ss": [
+      83,
+      85
+    ]
+  },
+  "original_guard": {
+    "variable": "@勝平バッド",
+    "equals": 1
+  },
+  "source_guard_copies": [
+    65194,
+    132857
+  ],
+  "new_messages": [
+    "school-ending.00090780",
+    "school-ending.00090790",
+    "school-ending.00090800"
+  ],
+  "new_event_body": "Three original message events and return;existing true-path gotos become calls in place.",
+  "no_new_chapter_or_date": true,
+  "new_media": 0,
+  "explicit_timeline_members_preserve_old_common_ending_scene_membership": true,
+  "old_terminal_jumps_retargeted_to_new_end": true,
+  "conditional_finished_upgrades_apply_only_to_their_original_revision": true,
+  "scope": "New three source lines and directly affected conditional branch/timeline/save interfaces only,no whole historical gameplay/media review."
+}

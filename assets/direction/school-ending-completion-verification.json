@@ -1,0 +1,151 @@
+{
+  "status": "completed",
+  "key": "school-ending-completion",
+  "score_fingerprint": "35e5fa7a9ffa0b43",
+  "review_scope": "Only original Kappei-bad guarded common-ending three lines,one sharedbody,two existing call sites,explicit timeline members,and directly affected saves/branches.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_commit": "13f95d53b35f51bad2d524c01f7367a72fc20cba",
+    "previous_fingerprint": "4cfb9547a5b7d3fd",
+    "previous_messages": 101381,
+    "previous_events": 199881,
+    "source_ranges": {
+      "seen0444.ss": [
+        83,
+        85
+      ]
+    },
+    "original_guard": {
+      "variable": "@勝平バッド",
+      "equals": 1
+    },
+    "source_guard_copies": [
+      65194,
+      132857
+    ],
+    "new_messages": [
+      "school-ending.00090780",
+      "school-ending.00090790",
+      "school-ending.00090800"
+    ],
+    "new_event_body": "Three original message events and return;existing true-path gotos become calls in place.",
+    "no_new_chapter_or_date": true,
+    "new_media": 0,
+    "explicit_timeline_members_preserve_old_common_ending_scene_membership": true,
+    "old_terminal_jumps_retargeted_to_new_end": true,
+    "conditional_finished_upgrades_apply_only_to_their_original_revision": true,
+    "scope": "New three source lines and directly affected conditional branch/timeline/save interfaces only,no whole historical gameplay/media review."
+  },
+  "totals": {
+    "messages": 101384,
+    "events": 199885,
+    "original_voices": 42705,
+    "logical_art_resources": 1612,
+    "canonical_art_pngs": 1603,
+    "checkpoints": 7679,
+    "timeline_anchors": 5446,
+    "timeline_kinds": {
+      "scene": 6700,
+      "choice": 310
+    },
+    "timeline_links": 7988
+  },
+  "incremental": {
+    "messages": 3,
+    "events": 4,
+    "original_guarded_call_sites": 2,
+    "shared_bodies": 1,
+    "new_art": 0,
+    "new_audio": 0,
+    "new_page_copies": 0,
+    "new_timeline_anchors": 3,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 3,
+      "record": "artifacts/school-ending-completion/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 10,
+      "record": "artifacts/school-ending-completion/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 13,
+  "native_guard_and_return_checks": {
+    "common-ending-00090800": " button=Left action=Advance result=node_changed pointer=(640.0,280.0) uptime_ms=23866\n  view=Play->Play story_node=\"school-ending.00090800\"->\"school-ending.00090810\" story=\"clannad-april14-and-april15-two-scenes-v5\"\n  node_source=seen0444.ss:90 text_id=90810 node_scene=Chapter speaker=\"朋也\" text=\"（如果有这样的一家人，那才是最糟糕的…）\"\n  timeline=65196/199885 time_ms=1622983 event=message source=seen0444.ss:90 gate=Message\n  dialogue_message=\"school-ending.00090810\" complete=false hidden=false auto=false window=normal opacity=1.000\n  render base resource=BG009 scene=Chapter cg=none asset=assets/art/april16-18/BG009.png\n  chapter=5月2日 · 第十九章 date_badge_visible=false flags={\"@１８日春原ゲームブックした\": 1, \"@来ないのかよっのネタやった\": 1, \"@編目\": 0, \"@選択\": 1, \"@１６日春原昼休みにきた\": 1, \"@ラップ回数\": 1, \"@１７日に美佐枝にアドバイスした\": 1, \"@有紀寧と会った\": 1, \"@風子と出会っている\": 1, \"@椋の占いを理解した\": 1, \"@日付表示\": 0, \"@日付曜日\": 5, \"@春原登場指南１\": 0, \"@オリジナルラップを歌った\": 1, \"@勝平出現\": 4, \"@ことみ感情度フラグ\": 1, \"@１５日渚が留年してることを聞いた\": 1, \"@芽衣が来ることになった\": 1, \"@１９日春原フィーバー発言\": 1, \"@春原変形レベル\": 0, \"@春原登場指南２\": 0, \"@計算用\": 1, \"@１５日または１６日ことみに会った\": 1, \"@１９日ラグビー部に脅された\": 1, \"@日付月\": 5, \"@杏のナイショ\": 1, \"@占いで明日は遅刻\": 1, \"@@勝平の名前判明\": 1, \"@１５日に美佐枝にアドバイスした\": 1, \"@春原の部屋にテレビを設置\": 1, \"@１８日に美佐枝にアドバイスした\": 1, \"@キャラ色\": 0, \"@勝平バッド\": 1, \"@幽霊の話を聞いた\": 1, \"@結果\": 0, \"@椋にサボるの止められた（矛盾回避用）\": 1, \"@１７日椋からプリント受け取った\": 1, \"@１７日竜太パン食べた\": 1, \"@日付日\": 2, \"@２０日美佐枝の猫を見つけた\": 1} choice_count=0 review_mode=true shake=Some(Shake { pattern: 4, started_ms: 1569495 })\n  stage filter=none character_tone=0 motion=None delayed_portrait=None return_stack=[]\n  ambient_envelopes={} botan_gan=None\n  prepared_background=Some(\"BG009\") pending=false message_clear=false instant=false fantasy=None combo=Combo { visible: false, counter_visible: false, action: \"\", started_ms: 0, hits: 0, height: 0, text: \"\", slide: None }\n  baseball_credits=None light_release=None\n  movie=None route_credits=None light_gain=None cursor_hidden=false\n  movie_fade_to_white=None\n  audio device=available score_bgm=\"BGM01\" score_gain=1.000\n  audio bgm id=BGM01 asset=assets/audio/town.ogg original=bgm/BGM01.nwa state=playing position_ms=2040 volume=0.280\n  audio voice=none\n  audio ambience id=SIZEN asset=assets/audio/nature.wav original=wav/SIZEN.nwa state=paused position_ms=0 volume=0.035\n  audio sfx id=TRET asset=assets/audio/title-select.wav original=wav/TRET.nwa state=finished position_ms=2000 volume=0.280\n  audio preview=none\n  audio preview_music=none\n  notice=\"已回到存档位置\"",
+    "callee_rollback": " button=Back action=none result=ignored pointer=(640.0,280.0) uptime_ms=24627\n  view=Play->Play story_node=\"school-ending.00090800\"->\"school-ending.00090800\" story=\"clannad-april14-and-april15-two-scenes-v5\"\n  node_source=seen0444.ss:85 text_id=90800 node_scene=Chapter speaker=\"\" text=\"或许分开才是正确的也说不定…。\"\n  timeline=199884/199885 time_ms=1623149 event=message source=seen0444.ss:85 gate=Message\n  dialogue_message=\"school-ending.00090800\" complete=true hidden=false auto=false window=normal opacity=1.000\n  render base resource=BG009 scene=Chapter cg=none asset=assets/art/april16-18/BG009.png\n  chapter=5月2日 · 第十九章 date_badge_visible=false flags={\"@１８日春原ゲームブックした\": 1, \"@来ないのかよっのネタやった\": 1, \"@編目\": 0, \"@選択\": 1, \"@１６日春原昼休みにきた\": 1, \"@ラップ回数\": 1, \"@１７日に美佐枝にアドバイスした\": 1, \"@有紀寧と会った\": 1, \"@風子と出会っている\": 1, \"@椋の占いを理解した\": 1, \"@日付表示\": 0, \"@日付曜日\": 5, \"@春原登場指南１\": 0, \"@オリジナルラップを歌った\": 1, \"@勝平出現\": 4, \"@ことみ感情度フラグ\": 1, \"@１５日渚が留年してることを聞いた\": 1, \"@芽衣が来ることになった\": 1, \"@１９日春原フィーバー発言\": 1, \"@春原変形レベル\": 0, \"@春原登場指南２\": 0, \"@計算用\": 1, \"@１５日または１６日ことみに会った\": 1, \"@１９日ラグビー部に脅された\": 1, \"@日付月\": 5, \"@杏のナイショ\": 1, \"@占いで明日は遅刻\": 1, \"@@勝平の名前判明\": 1, \"@１５日に美佐枝にアドバイスした\": 1, \"@春原の部屋にテレビを設置\": 1, \"@１８日に美佐枝にアドバイスした\": 1, \"@キャラ色\": 0, \"@勝平バッド\": 1, \"@幽霊の話を聞いた\": 1, \"@結果\": 0, \"@椋にサボるの止められた（矛盾回避用）\": 1, \"@１７日椋からプリント受け取った\": 1, \"@１７日竜太パン食べた\": 1, \"@日付日\": 2, \"@２０日美佐枝の猫を見つけた\": 1} choice_count=0 review_mode=true shake=Some(Shake { pattern: 4, started_ms: 1569495 })\n  stage filter=none character_tone=0 motion=None delayed_portrait=None return_stack=[65195]\n  ambient_envelopes={} botan_gan=None\n  prepared_background=Some(\"BG009\") pending=false message_clear=false instant=false fantasy=None combo=Combo { visible: false, counter_visible: false, action: \"\", started_ms: 0, hits: 0, height: 0, text: \"\", slide: None }\n  baseball_credits=None light_release=None\n  movie=None route_credits=None light_gain=None cursor_hidden=false\n  movie_fade_to_white=None\n  audio device=available score_bgm=\"BGM01\" score_gain=1.000\n  audio bgm id=BGM01 asset=assets/audio/town.ogg original=bgm/BGM01.nwa state=playing position_ms=165 volume=0.280\n  audio voice=none\n  audio ambience id=SIZEN asset=assets/audio/nature.wav original=wav/SIZEN.nwa state=paused position_ms=0 volume=0.035\n  audio sfx id=TRET asset=assets/audio/title-select.wav original=wav/TRET.nwa state=finished position_ms=2000 volume=0.280\n  audio preview=none\n  audio preview_music=none\n  notice=\"已回到存档位置\"",
+    "common-ending-old-live-bad1": " button=Left action=Advance result=node_changed pointer=(640.0,280.0) uptime_ms=29889\n  view=Play->Play story_node=\"school-ending.00090680\"->\"school-ending.00090780\" story=\"clannad-april14-and-april15-two-scenes-v5\"\n  node_source=seen0444.ss:83 text_id=90780 node_scene=Chapter speaker=\"\" text=\"像藤林和胜平那样，明明在一起可最后还是分开了…。\"\n  timeline=199882/199885 time_ms=1623009 event=message source=seen0444.ss:83 gate=Message\n  dialogue_message=\"school-ending.00090780\" complete=false hidden=false auto=false window=normal opacity=1.000\n  render base resource=BG009 scene=Chapter cg=none asset=assets/art/april16-18/BG009.png\n  chapter=5月2日 · 第十九章 date_badge_visible=false flags={\"@有紀寧と会った\": 1, \"@１９日ラグビー部に脅された\": 1, \"@オリジナルラップを歌った\": 1, \"@結果\": 0, \"@編目\": 0, \"@日付日\": 2, \"@１８日春原ゲームブックした\": 1, \"@占いで明日は遅刻\": 1, \"@ことみ感情度フラグ\": 1, \"@１７日椋からプリント受け取った\": 1, \"@芽衣が来ることになった\": 1, \"@１５日に美佐枝にアドバイスした\": 1, \"@選択\": 1, \"@１７日に美佐枝にアドバイスした\": 1, \"@２０日美佐枝の猫を見つけた\": 1, \"@１８日に美佐枝にアドバイスした\": 1, \"@日付曜日\": 5, \"@風子と出会っている\": 1, \"@１７日竜太パン食べた\": 1, \"@１５日渚が留年してることを聞いた\": 1, \"@春原の部屋にテレビを設置\": 1, \"@勝平バッド\": 1, \"@椋にサボるの止められた（矛盾回避用）\": 1, \"@キャラ色\": 0, \"@１９日春原フィーバー発言\": 1, \"@椋の占いを理解した\": 1, \"@ラップ回数\": 1, \"@春原登場指南１\": 0, \"@杏のナイショ\": 1, \"@日付表示\": 0, \"@計算用\": 1, \"@１５日または１６日ことみに会った\": 1, \"@日付月\": 5, \"@来ないのかよっのネタやった\": 1, \"@春原変形レベル\": 0, \"@１６日春原昼休みにきた\": 1, \"@@勝平の名前判明\": 1, \"@勝平出現\": 4, \"@春原登場指南２\": 0, \"@幽霊の話を聞いた\": 1} choice_count=0 review_mode=true shake=Some(Shake { pattern: 4, started_ms: 1569495 })\n  stage filter=none character_tone=0 motion=None delayed_portrait=None return_stack=[65195]\n  ambient_envelopes={} botan_gan=None\n  prepared_background=Some(\"BG009\") pending=false message_clear=false instant=false fantasy=None combo=Combo { visible: false, counter_visible: false, action: \"\", started_ms: 0, hits: 0, height: 0, text: \"\", slide: None }\n  baseball_credits=None light_release=None\n  movie=None route_credits=None light_gain=None cursor_hidden=false\n  movie_fade_to_white=None\n  audio device=available score_bgm=\"BGM01\" score_gain=1.000\n  audio bgm id=BGM01 asset=assets/audio/town.ogg original=bgm/BGM01.nwa state=playing position_ms=2040 volume=0.280\n  audio voice=none\n  audio ambience id=SIZEN asset=assets/audio/nature.wav original=wav/SIZEN.nwa state=paused position_ms=0 volume=0.035\n  audio sfx id=TRET asset=assets/audio/title-select.wav original=wav/TRET.nwa state=finished position_ms=2000 volume=0.280\n  audio preview=none\n  audio preview_music=none\n  notice=\"已回到存档位置\"",
+    "common-ending-real-bad0": " button=Left action=Advance result=node_changed pointer=(640.0,280.0) uptime_ms=32424\n  view=Play->Play story_node=\"school-ending.00090680\"->\"school-ending.00090810\" story=\"clannad-april14-and-april15-two-scenes-v5\"\n  node_source=seen0444.ss:90 text_id=90810 node_scene=Chapter speaker=\"朋也\" text=\"（如果有这样的一家人，那才是最糟糕的…）\"\n  timeline=65196/199885 time_ms=1218690 event=message source=seen0444.ss:90 gate=Message\n  dialogue_message=\"school-ending.00090810\" complete=false hidden=false auto=false window=normal opacity=1.000\n  render base resource=BG009 scene=Chapter cg=none asset=assets/art/april16-18/BG009.png\n  chapter=4月26日 · 第十三章 date_badge_visible=false flags={\"@ジリオン、杏に負けた\": 1, \"@占いで明日は遅刻\": 1, \"@１５日渚が留年してることを聞いた\": 1, \"@日付月\": 4, \"@ことみ感情度フラグ\": 1, \"@春原登場指南２\": 0, \"@１５日に美佐枝にアドバイスした\": 1, \"@幽霊の話を聞いた\": 1, \"@ラップ回数\": 1, \"@芽衣が来ることになった\": 1, \"@１７日椋からプリント受け取った\": 1, \"@１８日に美佐枝にアドバイスした\": 1, \"@日付表示\": 0, \"@有紀寧と会った\": 1, \"@計算用\": 1, \"@１９日春原フィーバー発言\": 1, \"@春原の部屋にテレビを設置\": 1, \"@１９日ラグビー部に脅された\": 1, \"@１６日春原昼休みにきた\": 1, \"@オリジナルラップを歌った\": 1, \"@杏のナイショ\": 1, \"@選択\": 0, \"@春原変形レベル\": 0, \"@１７日に美佐枝にアドバイスした\": 1, \"@春原登場指南１\": 0, \"@１５日または１６日ことみに会った\": 1, \"@椋にサボるの止められた（矛盾回避用）\": 1, \"@２０日美佐枝の猫を見つけた\": 1, \"@風子と出会っている\": 1, \"@ジリオンに負けた\": 1, \"@ジリオン参戦\": 1, \"@結果\": 0, \"@椋の占いを理解した\": 1, \"@１８日春原ゲームブックした\": 1, \"@日付日\": 26, \"@１７日竜太パン食べた\": 1, \"@キャラ色\": 0, \"@編目\": 0, \"@日付曜日\": 6} choice_count=0 review_mode=true shake=Some(Shake { pattern: 2, started_ms: 1126695 })\n  stage filter=none character_tone=0 motion=None delayed_portrait=None return_stack=[]\n  ambient_envelopes={} botan_gan=None\n  prepared_background=Some(\"BG009\") pending=false message_clear=false instant=false fantasy=None combo=Combo { visible: false, counter_visible: false, action: \"\", started_ms: 0, hits: 0, height: 0, text: \"\", slide: None }\n  baseball_credits=None light_release=None\n  movie=None route_credits=None light_gain=None cursor_hidden=false\n  movie_fade_to_white=None\n  audio device=available score_bgm=\"BGM01\" score_gain=1.000\n  audio bgm id=BGM01 asset=assets/audio/town.ogg original=bgm/BGM01.nwa state=playing position_ms=1985 volume=0.280\n  audio voice=none\n  audio ambience id=SIZEN asset=assets/audio/nature.wav original=wav/SIZEN.nwa state=paused position_ms=0 volume=0.035\n  audio sfx id=TRET asset=assets/audio/title-select.wav original=wav/TRET.nwa state=finished position_ms=2000 volume=0.280\n  audio preview=none\n  audio preview_music=none\n  notice=\"已回到存档位置\""
+  },
+  "finished_saves_keep_exact_original_clock": [
+    "common-ending-new-finished",
+    "common-ending-old-epilogue-finished",
+    "common-ending-old-finished",
+    "common-ending-resolved-no-Fuko-after-real-globals"
+  ],
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "Only the three restored common-ending lines and directly affected navigation/saves/return/rollback/closed endings.",
+    "reviewed": [
+      "native-review/native-navigation-0.jpg",
+      "native-review/native-saves-0.jpg",
+      "native-navigation/group-20/school-ending.00090780.png",
+      "native-saves/saved-scenes/common-ending-00090800-source-continuation.png",
+      "native-saves/saved-scenes/common-ending-00090800-callee-rollback.png"
+    ],
+    "findings": [
+      "Three source texts use the unchanged BG009 room with no portraits or date badge.",
+      "New lines are readable;return reaches the original next message and rollback restores the last added line.",
+      "Old and new common endings,finished epilogue,and resolved no-Fuko ending display End screens."
+    ],
+    "new_media": 0,
+    "no_historical_art_sweep": true
+  },
+  "direction": {
+    "original_guard": "@勝平バッド==1",
+    "genuine_fresh_school_choices": 36,
+    "initial_flags": {
+      "@ラップ回数": 0
+    },
+    "synthetic_normal_flags": false,
+    "source_day": 32,
+    "date_badge_visible": false,
+    "background": "BG009",
+    "music": "BGM01",
+    "actors": [],
+    "new_progress_or_rewards": false,
+    "existing_timeline_members_preserved": true,
+    "finished_upgrade_is_revision_scoped": true
+  },
+  "reuse": {
+    "passed": true,
+    "new_PNGs": 0,
+    "new_audio_files": 0,
+    "page_copies": 0,
+    "background": {
+      "resource": "BG009",
+      "output": "assets/art/april16-18/BG009.png",
+      "sha256": "fec6d611796533f18ce7e848653d5d10f6d4f005f80693f5312175e6845b2d92"
+    },
+    "music": {
+      "resource": "BGM01",
+      "output": "assets/audio/town.ogg",
+      "sha256": "71bbfae27ac8f39359f5a89eab822b8dcecfc9b35fa20c452b3cd10439b95530"
+    },
+    "scope": "Only the unchanged shared-ending room and town theme compared with HEAD;no historical media sweep."
+  },
+  "build": {
+    "profile": "dev",
+    "release_built": false,
+    "isolated_sources": "artifacts/school-ending-completion/isolated-build.json"
+  }
+}

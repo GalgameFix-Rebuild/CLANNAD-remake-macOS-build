@@ -511,6 +511,21 @@ def main():
                         capture(shot+'-after-key')
                     else:raise AssertionError(movie_resource)
                     record['advance']=advanced
+                if fixture.stem in ['common-ending-old-live-bad1','common-ending-real-bad0','common-ending-00090800']:
+                    target='school-ending.00090780'if fixture.stem.endswith('old-live-bad1')else'school-ending.00090810'
+                    advanced=result
+                    for _ in range(14):
+                        advanced=click()
+                        if fixture.stem.endswith('real-bad0'):assert not any(f'->"school-ending.{n}"'in advanced for n in ['00090780','00090790','00090800']),advanced
+                        if f'->"{target}"'in advanced:break
+                    assert f'->"{target}"'in advanced,advanced
+                    if fixture.stem.endswith('old-live-bad1'):assert 'return_stack=[65195]'in advanced,advanced
+                    else:assert 'return_stack=[]'in advanced,advanced
+                    record['source_guard_continuation']=advanced;capture(shot+'-source-continuation')
+                    if fixture.stem=='common-ending-00090800':
+                        key(0xff08);rolled=click(button=8)
+                        assert '->"school-ending.00090800"'in rolled and 'return_stack=[65195]'in rolled,rolled
+                        record['callee_rollback']=rolled;capture(shot+'-callee-rollback')
                 if effects.get('caption_voice'):
                     clip,started=effects['caption_voice']
                     assert f'caption_voice={clip} started_ms={started} ' in result,result

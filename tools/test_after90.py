@@ -3,7 +3,8 @@ import csv,json,hashlib,re,unittest,subprocess
 from pathlib import Path
 from after90 import BASE,PREVIOUS_FINGERPRINT
 
-def read(p):return json.loads((BASE/p).read_text())
+from chapter_test_fixture import fixture_reader
+read=fixture_reader('after90')
 class AfterEpilogueTests(unittest.TestCase):
  @classmethod
  def setUpClass(c):

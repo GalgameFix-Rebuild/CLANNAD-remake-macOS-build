@@ -40,16 +40,25 @@ def option_id(script, text_id):
 def scene_membership(story, metadata):
     messages = {m['id']: m for m in story['nodes']}
     anchors = defaultdict(list)
+    explicit = {}
     assert len({s['id'] for s in metadata['scenes']}) == len(metadata['scenes'])
     for scene in metadata['scenes']:
         entry = messages[scene['entry_message']]
         assert entry['source']['scene'] == scene['script'], scene
-        anchors[scene['script']].append((entry['source']['line'], scene['id']))
+        if 'message_ids' in scene:
+            for ident in scene['message_ids']:
+                assert ident in messages and ident not in explicit and messages[ident]['source']['scene']==scene['script'],scene
+                explicit[ident]=scene['id']
+        else:
+            anchors[scene['script']].append((entry['source']['line'], scene['id']))
     for rows in anchors.values():
         rows.sort()
         assert len({line for line, _ in rows}) == len(rows)
     membership = {}
     for message in messages.values():
+        if message['id'] in explicit:
+            membership[message['id']]=explicit[message['id']]
+            continue
         rows = anchors[message['source']['scene']]
         assert rows, message['id']
         pos = max(0, bisect.bisect_right([r[0] for r in rows], message['source']['line']) - 1)

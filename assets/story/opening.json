@@ -693467,6 +693467,7 @@
       "alternatives": [
         "school-ending.00090700",
         "school-ending.00090740",
+        "school-ending.00090780",
         "school-ending.00090810"
       ],
       "next": "school-ending.00090700"
@@ -2162859,9 +2162860,69 @@
       "music_resource": "BGM14",
       "alternatives": [],
       "next": null
+    },
+    {
+      "id": "school-ending.00090780",
+      "text": "像藤林和胜平那样，明明在一起可最后还是分开了…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen0444",
+        "line": 83,
+        "text_id": 90780
+      },
+      "text_size": 27,
+      "background": "BG009",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "school-ending.00090790"
+      ],
+      "next": "school-ending.00090790"
+    },
+    {
+      "id": "school-ending.00090790",
+      "text": "他们…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen0444",
+        "line": 84,
+        "text_id": 90790
+      },
+      "text_size": 27,
+      "background": "BG009",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "school-ending.00090800"
+      ],
+      "next": "school-ending.00090800"
+    },
+    {
+      "id": "school-ending.00090800",
+      "text": "或许分开才是正确的也说不定…。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen0444",
+        "line": 85,
+        "text_id": 90800
+      },
+      "text_size": 27,
+      "background": "BG009",
+      "portraits": [],
+      "music_resource": "BGM01",
+      "alternatives": [
+        "school-ending.00090810"
+      ],
+      "next": "school-ending.00090810"
     }
   ],
-  "scope": "Complete original seen6803#Z04:668–1283:129original epilogue messages,Kouko/Fuko banter,hospital visit and reunion scent,seven original voiced white-on-black final captions with source nature loop/fade and source waits,final white and original true-end assignment/title exit. Two actual prior13/rescue/truecredits profiles without future flags injected. No-Fuko closed title preserved both in source control flow and conditional Finished save upgrades;seven final captions use original localized text table20 IDs2480–2540,not new dialogue nodes or PNGcopies. One required original Kouko15 sprite;all unchanged art/audio reused directly. Source final completion only after the entire spoken coda;no new light. Incremental content/media plus affected earlier Finished/Time/live/history/navigation only.",
+  "scope": "All prior source content plus the original three Kappei-bad common-ending lines seen0444:83–85. Existing guarded copies call one shared body and return in place;no new date/chapter/voice/art or progress. One existing genuine fresh-school witness from original choices and unchanged flags;incremental branch/snapshot checks only.",
   "credit_source": "reference/original/scripts/source/seen9076.ss:18",
   "source_tables": [
     {

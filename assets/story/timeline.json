@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "42995fcdaa508bb94587c701e38d6b829f53048b1d054a10cf0dd467ead1cb6f",
-    "score": "33838ad975781bae3442039173857e5545adc75fbd516b0c276126b2b7aaf0de",
-    "scenes": "421018856a5209034940f5ba601b3edeccc5ec8da06bbe38efa9f2c062b36533"
+    "story": "eb383e85d7e3a05a8fa8cf9790bc7853beffa9a7d7ae8350d34ea49d4dedbe18",
+    "score": "9922b70d5576ab20be465a6f5e2f05cf0d2243acfac21adad82e95f845710741",
+    "scenes": "6f565665829c7eed4564370e39ac2baae960d88b03d175bab9cea86e377fce40"
   },
   "nodes": [
     {
@@ -78304,6 +78304,45 @@
       ]
     },
     {
+      "id": "scene.kappei-common-restored.90780",
+      "kind": "scene",
+      "title": "像藤林和胜平那样，明明在一起可最后还是分开了…。",
+      "date": "0502",
+      "section_id": "scene.kappei-common-restored.90780",
+      "entry_message": "school-ending.00090780",
+      "route_tags": [
+        "school-ending",
+        "kappei",
+        "source-bad-ending"
+      ]
+    },
+    {
+      "id": "scene.kappei-common-restored.90790",
+      "kind": "scene",
+      "title": "他们…。",
+      "date": "0502",
+      "section_id": "scene.kappei-common-restored.90790",
+      "entry_message": "school-ending.00090790",
+      "route_tags": [
+        "school-ending",
+        "kappei",
+        "source-bad-ending"
+      ]
+    },
+    {
+      "id": "scene.kappei-common-restored.90800",
+      "kind": "scene",
+      "title": "或许分开才是正确的也说不定…。",
+      "date": "0502",
+      "section_id": "scene.kappei-common-restored.90800",
+      "entry_message": "school-ending.00090800",
+      "route_tags": [
+        "school-ending",
+        "kappei",
+        "source-bad-ending"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -103641,6 +103680,10 @@
     },
     {
       "source": "scene.apr23-25.seen0444.00090610",
+      "target": "scene.kappei-common-restored.90780"
+    },
+    {
+      "source": "scene.apr23-25.seen0444.00090610",
       "target": "scene.may04-06.yukine.00090700"
     },
     {
@@ -112606,6 +112649,18 @@
     {
       "source": "scene.fantasy.2",
       "target": "scene.apr18.common.29550"
+    },
+    {
+      "source": "scene.kappei-common-restored.90780",
+      "target": "scene.kappei-common-restored.90790"
+    },
+    {
+      "source": "scene.kappei-common-restored.90790",
+      "target": "scene.kappei-common-restored.90800"
+    },
+    {
+      "source": "scene.kappei-common-restored.90800",
+      "target": "scene.at.school-ending.00090810"
     },
     {
       "source": "scene.may01.fuko.04063990",

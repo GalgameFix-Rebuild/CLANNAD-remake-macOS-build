@@ -2156,7 +2156,7 @@ impl Director {
                 .message
                 .as_ref()
                 .and_then(|id| revision.message_restarts.get(id));
-            let conditional_finished=saved.state.message.as_ref().and_then(|id| self.score.compatible_revisions.iter().rev().find_map(|r| r.conditional_finished_cursors.get(id)));
+            let conditional_finished=saved.state.message.as_ref().and_then(|id| revision.conditional_finished_cursors.get(id));
             saved.cursor = if let Some((id, cursor)) = restart {
                 saved.state.message = Some(id.clone());
                 saved.gate = Gate::Ready;
@@ -3615,3 +3615,6 @@ mod tests_after89;
 
 #[cfg(test)]
 mod tests_after90;
+
+#[cfg(test)]
+mod tests_school_ending_completion;
