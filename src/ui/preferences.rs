@@ -145,7 +145,7 @@ impl Ui {
     }
 
     pub(super) fn update_skipping(&mut self) {
-        if self.director.state.effects.movie.as_ref().is_some_and(|m| m.resource == "SZZC") { return; }
+        if self.director.state.effects.true_credits.is_some() || self.director.state.effects.movie.as_ref().is_some_and(|m| m.resource == "SZZC") { return; }
         if self.view != View::Play || !(self.skipping || self.skip_held) || self.skip_blocked {
             return;
         }

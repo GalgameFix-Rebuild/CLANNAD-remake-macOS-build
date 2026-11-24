@@ -511,6 +511,29 @@ def main():
                         capture(shot+'-after-key')
                     else:raise AssertionError(movie_resource)
                     record['advance']=advanced
+                if fixture.stem=='after89-last-auto-0':
+                    deadline=time.monotonic()+12
+                    while True:
+                        coda=click(button=8);clock=int(re.search(r'\btime_ms=(\d+)',coda)[1])
+                        if 'resource=FGNG20 ' in coda and clock-saved['direction']['now_ms']>=7250:break
+                        assert time.monotonic()<deadline,coda
+                        time.sleep(.05)
+                    assert 'true_credits=Some(' not in coda,coda
+                    record['coda_full_CG']=coda;capture(shot+'-FGNG20-full')
+                if effects.get('true_credits') is not None:
+                    assert 'true_credits=Some(' in result and 'cursor_hidden=true' in result,result
+                    elapsed=saved['direction']['now_ms']-effects['true_credits']
+                    if elapsed<280000:assert 'audio bgm id=BGM34 ' in result and 'state=playing' in result,result
+                    if fixture.stem.startswith('after89-actual-replay-'):
+                        advanced=click();assert 'true_credits_skip_fade=Some(' in advanced,advanced
+                        record['advance']=advanced;deadline=time.monotonic()+12
+                        while 'view=End->End' not in advanced:
+                            assert time.monotonic()<deadline,advanced
+                            time.sleep(.1);advanced=click(button=8)
+                        record['after_true_credit_skip']=advanced;capture(shot+'-skipped-ending')
+                    elif fixture.stem=='after89-timed-initial-whitefade':
+                        advanced=click();assert 'blocked_wait' in advanced and 'true_credits=Some(' in advanced,advanced
+                        record['advance']=advanced;capture(shot+'-after-blocked-key')
                 if effects.get('route_credits') is not None:
                     assert all(f'resource=SR_NAME3_{i} ' in result for i in range(3)),result
                     advanced=click()

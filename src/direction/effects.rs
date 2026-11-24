@@ -39,6 +39,8 @@ pub struct StageEffects {
     pub movie: Option<Movie>,
     pub movie_fade_to_white: Option<(u64, u64)>,
     pub route_credits: Option<u64>,
+    pub true_credits: Option<u64>,
+    pub true_credits_skip_fade: Option<(u64, u64)>,
     pub real_clocks: HashMap<usize, u64>,
     pub graphic_captions: Vec<GraphicCaption>,
     pub light_gain: Option<u64>,

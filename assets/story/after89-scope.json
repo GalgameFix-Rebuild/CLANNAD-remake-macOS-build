@@ -1,0 +1,41 @@
+{
+  "previous_git_commit": "d3c4c223d1c1155eaf881c01e976e4a755aaf3ee",
+  "previous_fingerprint": "315fe0f1a4ba5678",
+  "previous_events": 199422,
+  "previous_messages": 101248,
+  "previous_score": "assets/direction/opening-after88-complete-v5.json",
+  "previous_story": "assets/story/opening-after88-complete-v5.json",
+  "previous_boundary": "after-story.19140430",
+  "chapter_key": "after-89",
+  "title": "After Story · 献给小镇的歌",
+  "source_ranges": {
+    "seen6803.ss": [
+      624,
+      667
+    ]
+  },
+  "expanded_source_macros": {
+    "seen9999.ss": [
+      313,
+      709
+    ]
+  },
+  "previous_art_count": 1602,
+  "previous_art_canonical_sha256": "f9390402c39da081bb8e7b2282d572ca4848cdb89825d22f9c816187c48ccfaf",
+  "previous_scene_anchors": 5352,
+  "previous_scene_anchors_canonical_sha256": "052054eae6124c2a65912a92504a4e54faba15dc4ed9b035714a528ebbf68afb",
+  "scope_notes": [
+    "All5ready originals and full generated raw PNGs actually viewed;selected files in artifacts/after89,default source paths symlinkback,no copies.",
+    "ED4_01 actual elderly woman is grandmotherShino,NOT Naoyuki;ED4_02 is youngerNaoyuki with childTomoya,NOT adultTomoya/Ushio. ED3_12Yoshino,ED3_15Akio,ED3_09Kouko,ED3_11Mei;do not inferpeoplefromprefix/haircolor.",
+    "Need implement genuine true credits (Step/effects/render/snapshots/source helper),not normalSR_NAME3stand-in.23photo stages +5mainstaffcards +3scrollstrips.",
+    "Photo stages source39,58,77,100,115white,119,136white,138,155white,159/164400/169800/175200/180632/186000/191400/197000/201000/205000/209000/215000/219000/224000/228000 ED3_01..15,232white,237ED4_01,254white,259ED4_02,270white. Default fade5000until115white changes3000,136white2000,138back3000,270white5000.",
+    "Mainstaff starts47k,60600,74200,87800,101400;fade5000,hold3000,fade5000. Scroll starts159000,y992to-5048over86000;alpha fades2500wheny<=-4133.",
+    "Plan15reusedphoto textures as lazy IN-MEMORY composites of canonicalCG+numeric source white-vignette masks,cachedGPU only;no saved PNGcopies or shaders needed. Renderer TextureCache None slots use credits.photo_image,Quad.uv exists.",
+    "Some reused canonical working PNGs are private edits. photos-base-byte-check locates existing old raw HEAD files;isolatedbuild assets symlink overlay can point these specific3images to existing matchingHEAD raw. Keep production canonical refs and clean indexHEAD+newart;do not copy/move/overwrite private images.",
+    "BGM34 currently exists as private unused music-room import;now explicitly necessary original true-credit song,so verify only this source/loop and adoptits existingfile/rows in scope;leaveBGM05D/BGM31/music-room UI untouched.",
+    "New timed artwork has no narrative message;use actual sourceTime fixtures for nativeart review,do not invent dialogue or fake source scene IDs to attach photographs.",
+    "Before extendingAS90: same last40470 has original Fuko0closedTitle exit and Fuko1bounded next exit. Need conditional finished compatibility using original @子育て編で風子来訪==1;unconditional finished_cursors would incorrectly reopen no-Fuko ending.",
+    "Source finally sets@トゥルーエンドを見た onlyafter epilogue1267,not here. Here only@オーラススタッフロール見た=1aftertruecredits,Steamachievement16metadata retained.",
+    "Full original inspection corrects ED3_04 to uniform/closed-smile FGTM01C and ED3_06 to closed-laugh FGSB07D;initial cosine candidates I/C were not correct expressions. ED1_01 is passing city signage,not wish papers."
+  ]
+}

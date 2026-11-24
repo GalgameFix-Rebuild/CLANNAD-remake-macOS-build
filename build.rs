@@ -230,6 +230,8 @@ fn main() {
         "assets/art/after85",
         "assets/art/after86",
         "assets/art/after88",
+        "assets/art/after89",
+        "assets/cinematics/true-credits",
         "assets/art/after67",
         "assets/art/after66",
         "assets/art/after65",

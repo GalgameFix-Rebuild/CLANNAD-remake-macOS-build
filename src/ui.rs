@@ -28,6 +28,7 @@ mod settings;
 mod settings_design;
 mod settings_input;
 mod stage;
+mod true_credits;
 mod after_captions;
 mod text;
 mod title;

@@ -1,0 +1,237 @@
+{
+  "status": "completed",
+  "chapter_key": "after-89",
+  "title": "After Story · 献给小镇的歌",
+  "score_fingerprint": "dc45a840d30d6a3d",
+  "user_art_acceptance": "pending",
+  "review_scope": "Four original text anchors plus actual timed source states for24CGs and staff typography;no invented photograph dialogue.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "d3c4c223d1c1155eaf881c01e976e4a755aaf3ee",
+    "previous_fingerprint": "315fe0f1a4ba5678",
+    "previous_events": 199422,
+    "previous_messages": 101248,
+    "previous_score": "assets/direction/opening-after88-complete-v5.json",
+    "previous_story": "assets/story/opening-after88-complete-v5.json",
+    "previous_boundary": "after-story.19140430",
+    "chapter_key": "after-89",
+    "title": "After Story · 献给小镇的歌",
+    "source_ranges": {
+      "seen6803.ss": [
+        624,
+        667
+      ]
+    },
+    "expanded_source_macros": {
+      "seen9999.ss": [
+        313,
+        709
+      ]
+    },
+    "previous_art_count": 1602,
+    "previous_art_canonical_sha256": "f9390402c39da081bb8e7b2282d572ca4848cdb89825d22f9c816187c48ccfaf",
+    "previous_scene_anchors": 5352,
+    "previous_scene_anchors_canonical_sha256": "052054eae6124c2a65912a92504a4e54faba15dc4ed9b035714a528ebbf68afb",
+    "scope_notes": [
+      "All5ready originals and full generated raw PNGs actually viewed;selected files in artifacts/after89,default source paths symlinkback,no copies.",
+      "ED4_01 actual elderly woman is grandmotherShino,NOT Naoyuki;ED4_02 is youngerNaoyuki with childTomoya,NOT adultTomoya/Ushio. ED3_12Yoshino,ED3_15Akio,ED3_09Kouko,ED3_11Mei;do not inferpeoplefromprefix/haircolor.",
+      "Need implement genuine true credits (Step/effects/render/snapshots/source helper),not normalSR_NAME3stand-in.23photo stages +5mainstaffcards +3scrollstrips.",
+      "Photo stages source39,58,77,100,115white,119,136white,138,155white,159/164400/169800/175200/180632/186000/191400/197000/201000/205000/209000/215000/219000/224000/228000 ED3_01..15,232white,237ED4_01,254white,259ED4_02,270white. Default fade5000until115white changes3000,136white2000,138back3000,270white5000.",
+      "Mainstaff starts47k,60600,74200,87800,101400;fade5000,hold3000,fade5000. Scroll starts159000,y992to-5048over86000;alpha fades2500wheny<=-4133.",
+      "Plan15reusedphoto textures as lazy IN-MEMORY composites of canonicalCG+numeric source white-vignette masks,cachedGPU only;no saved PNGcopies or shaders needed. Renderer TextureCache None slots use credits.photo_image,Quad.uv exists.",
+      "Some reused canonical working PNGs are private edits. photos-base-byte-check locates existing old raw HEAD files;isolatedbuild assets symlink overlay can point these specific3images to existing matchingHEAD raw. Keep production canonical refs and clean indexHEAD+newart;do not copy/move/overwrite private images.",
+      "BGM34 currently exists as private unused music-room import;now explicitly necessary original true-credit song,so verify only this source/loop and adoptits existingfile/rows in scope;leaveBGM05D/BGM31/music-room UI untouched.",
+      "New timed artwork has no narrative message;use actual sourceTime fixtures for nativeart review,do not invent dialogue or fake source scene IDs to attach photographs.",
+      "Before extendingAS90: same last40470 has original Fuko0closedTitle exit and Fuko1bounded next exit. Need conditional finished compatibility using original @子育て編で風子来訪==1;unconditional finished_cursors would incorrectly reopen no-Fuko ending.",
+      "Source finally sets@トゥルーエンドを見た onlyafter epilogue1267,not here. Here only@オーラススタッフロール見た=1aftertruecredits,Steamachievement16metadata retained.",
+      "Full original inspection corrects ED3_04 to uniform/closed-smile FGTM01C and ED3_06 to closed-laugh FGSB07D;initial cosine candidates I/C were not correct expressions. ED1_01 is passing city signage,not wish papers."
+    ]
+  },
+  "totals": {
+    "messages": 101252,
+    "events": 199473,
+    "original_voices": 42572,
+    "logical_art_resources": 1611,
+    "canonical_art_pngs": 1602,
+    "checkpoints": 7588,
+    "timeline_anchors": 5356,
+    "timeline_kinds": {
+      "scene": 6610,
+      "choice": 310
+    },
+    "timeline_links": 7897
+  },
+  "incremental": {
+    "messages": 4,
+    "genuine_messages": 4,
+    "events": 51,
+    "original_voices_used": 0,
+    "new_voice_files": 0,
+    "new_music": 1,
+    "new_effects": 0,
+    "new_pngs": 9,
+    "reused_art": 16,
+    "new_timeline_anchors": 4,
+    "new_choices": 0,
+    "original_staff_glyphs": 8,
+    "runtime_recap_masks": 15
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after89/python-tests.log",
+      "artifacts/after89/rust-tests.log",
+      "artifacts/after89/rust-ui-tests.log"
+    ],
+    "audio": {
+      "scope": "OnlyBGM34 newly required by source truecredits;existing song adopted in place,no duplicatefile.0newvoices. Exact original NWA provenance and current encoded bytes verified;full new-song decode succeeds.",
+      "new_voice_count": 0,
+      "new_voice_ids": [],
+      "new_music_assets": [
+        "assets/audio/BGM34.ogg"
+      ],
+      "new_effect_assets": [],
+      "original_source_sha256": "b594a77d67dd25d6515f616e7cb98c5ee50dea83d088408171486b699131198f",
+      "asset_sha256": "2398be789dd1ca444318a8a02892354f14566ec484e4c243316f9c88632a222b",
+      "decode_exit": 0,
+      "source_music_loop": {
+        "theme": "BGM34",
+        "resource": "BGM34",
+        "asset": "assets/audio/BGM34.ogg",
+        "asset_sha256": "2398be789dd1ca444318a8a02892354f14566ec484e4c243316f9c88632a222b",
+        "source": {
+          "path": "reference/original/config/Gameexe.ini",
+          "line": 1322,
+          "text": "#BGM.049 = \"BGM34\"  , \"BGM34\"  , 00000000 , 99999999 , 00000000"
+        },
+        "sample_rate": 44100,
+        "channels": 2,
+        "frame_count": 12436199,
+        "start_frame": 0,
+        "end_frame": 12436199,
+        "loop_frame": 0
+      },
+      "playback_looping": false
+    },
+    "comparison": "artifacts/after89/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 4,
+      "record": "artifacts/after89/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 38,
+      "record": "artifacts/after89/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 42,
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "Only this coda/truecredits and directly affected previous saves;existing15CG artwork baselines reused,source-specific masks/display reviewed.",
+    "viewed": [
+      "native-review/native-navigation-0.jpg",
+      "native-review/native-saves-0.jpg",
+      "native-review/native-saves-1.jpg",
+      "native-review/native-saves-2.jpg",
+      "native-saves/saved-scenes/after89-last-auto-0-FGNG20-full.png",
+      "native-saves/saved-scenes/after89-timed-ED1_01.png",
+      "native-saves/saved-scenes/after89-timed-ED4_01.png",
+      "review-browser-contact.jpg"
+    ],
+    "findings": [
+      "All9new rawCGs fully viewed before adoption;actual full family CG retains Nagisa open eyes/open mouth,Tomoya closed eyes/closed smile and concealed newborn face with correct source hand crop.",
+      "Four matching train-window variants retain white vignette/negative space;ending Ushio flowers,park pregnancy,Shino family visit and youngerNaoyuki/childTomoya preserve source identities and outfits.",
+      "15canonical recaps render through lazy in-memory numeric source masks without newPNG files;Tomoyo uniform closed smile and Misae closed laugh confirmed. Source4:3core/whitebands and original mainstaff/scroll glyph placement retained.",
+      "Four real narrative anchors,source automatic last,25timed stage snapshots,real replay skip,natural end white,and original no-Fuko/Akio/parent closed exits reviewed. Old actual40430save resumes newfirst440.",
+      "Browser9newCG comparison rows load original/canonical directly with scene layout;no page image copies. Temporary restored-save notification is ordinary runtime UI."
+    ]
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "genuine_paths": 2,
+    "initial_lights": [
+      13,
+      13
+    ],
+    "source_rescue_prerequisite": true,
+    "genuine_completion_record": "artifacts/after89/genuine-completions.json",
+    "all_new_message_bookmarks_restored": 4,
+    "true_credits_macro": "seen9999#Z01:313–709",
+    "music": "BGM34",
+    "looping": false,
+    "post_last_before_credits_ms": 18000,
+    "true_credits_natural_ms": 284000,
+    "post_last_total_ms": 302000,
+    "no_Fuko_original_closed_exit_ms": 304000,
+    "first_25000ms_noninterruptible": true,
+    "actual_prior_earned_truecredits_flag_required_for_skip": true,
+    "actual_elapsed_before280000_required_for_skip": true,
+    "skip_fade_ms": 2500,
+    "skip_music_fade_ms": 5000,
+    "post_key_skip_total_ms": 7500,
+    "photo_cues": 29,
+    "recap_CGs_reused": 15,
+    "main_staff_cards": 5,
+    "scroll_strips": 3,
+    "source_staff_placement_scale": 0.75,
+    "old_finished_boundary": "after-story.19140430",
+    "old_finished_resumes_to": "after-story.19140440",
+    "old_other_ending_branches_remain_closed": true,
+    "only_truecredits_flag_earned_after_return": true,
+    "final_epilogue_completion_not_assigned_here": true,
+    "light_reward": false,
+    "stop_before": "seen6803#Z04 epilogue"
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after89/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "afe7079bcde908c317f4e1ca24be8ef1a59f3f6d8f207bf721366ad1768a2886",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "HEAD source and specific HEAD reused photos plus this chapter only;private UI/art optimizations preserved;noPNGcopies.",
+      "base_commit": "d3c4c223d1c1155eaf881c01e976e4a755aaf3ee",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after89/build-src",
+      "overlaid_sources": [
+        "build.rs",
+        "src/lib.rs",
+        "src/credits.rs",
+        "src/direction.rs",
+        "src/direction/effects.rs",
+        "src/direction/tests_after89.rs",
+        "src/ui/stage.rs",
+        "src/ui/true_credits.rs",
+        "src/ui.rs",
+        "src/render.rs",
+        "src/render/textures.rs",
+        "src/ui/preferences.rs",
+        "src/ui/progress.rs",
+        "src/ui/diagnostics.rs"
+      ],
+      "asset_overrides": {
+        "assets/art/april16-18/FGKY01A.png": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-2b161c95-52b3-4d0a-98d6-501c979749ed.png",
+        "assets/art/may04-06/FGKY02B.png": "/home/lrxin/Downloads/CLANNAD/clannad-remake/assets/art/style-trials/ryou-arcade-hands-v4/before/FGKY02B.png",
+        "assets/art/april29/FGSB09.png": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-8c6b1dfe-ab63-43e2-a3d4-9520733d212d.png",
+        "assets/art/school-routes/FGSB13B.png": "/home/lrxin/Downloads/CLANNAD/clannad-remake/assets/art/style-trials/kappei-hospital-handshake-v2/before/FGSB13B.png"
+      }
+    }
+  },
+  "reuse": "assets/art/after89-reuse.json",
+  "credits_provenance": "assets/cinematics/true-credits/provenance.json",
+  "storage": {
+    "new_canonical_art_pngs": 9,
+    "new_logical_art_resources": 9,
+    "physical_art_aliases": 0,
+    "recap_photo_PNG_copies": 0,
+    "page_png_copies": 0,
+    "staff_glyphs_imported_without_duplicate_disk_blocks": true,
+    "raw_PNG_unmodified": true,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

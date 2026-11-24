@@ -297,6 +297,7 @@ pub(super) fn overlays(
             f.rect([0., 0., 1280., 720.], [1., 1., 1., (now.saturating_sub(start) as f32 / duration.max(1) as f32).min(1.)]);
         }
     }
+    super::true_credits::draw(f,effects,now);
     if let Some(start) = effects.route_credits {
         let elapsed = now.saturating_sub(start);
         // The normal ending first fades its final CG to white over 20 seconds.

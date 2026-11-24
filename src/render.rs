@@ -495,6 +495,7 @@ impl Renderer {
                 .iter()
                 .map(|(_, bytes)| Some(*bytes)),
         )
+        .chain(std::iter::repeat_n(None,clannad_remake::credits::PHOTO_COUNT))
         .collect();
         let textures = textures::TextureCache::new(layout, sampler, texture_bytes);
         let fonts = fonts::font_system();

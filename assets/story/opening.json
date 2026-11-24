@@ -2159957,11 +2159957,91 @@
       "background": "BG244BM",
       "portraits": [],
       "music_resource": "BGM02B",
+      "alternatives": [
+        "after-story.19140440"
+      ],
+      "next": "after-story.19140440"
+    },
+    {
+      "id": "after-story.19140440",
+      "text": "一直一直唱下去吧。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6803",
+        "line": 626,
+        "text_id": 19140440
+      },
+      "text_size": 27,
+      "background": "BG244BM",
+      "portraits": [],
+      "music_resource": "BGM02B",
+      "alternatives": [
+        "after-story.19140450"
+      ],
+      "next": "after-story.19140450"
+    },
+    {
+      "id": "after-story.19140450",
+      "text": "将从今天开始的回忆…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6803",
+        "line": 627,
+        "text_id": 19140450
+      },
+      "text_size": 27,
+      "background": "BG244BM",
+      "portraits": [],
+      "music_resource": "BGM02B",
+      "alternatives": [
+        "after-story.19140460"
+      ],
+      "next": "after-story.19140460"
+    },
+    {
+      "id": "after-story.19140460",
+      "text": "献给这个孩子…",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6803",
+        "line": 628,
+        "text_id": 19140460
+      },
+      "text_size": 27,
+      "background": "BG244BM",
+      "portraits": [],
+      "music_resource": "BGM02B",
+      "alternatives": [
+        "after-story.19140470"
+      ],
+      "next": "after-story.19140470"
+    },
+    {
+      "id": "after-story.19140470",
+      "text": "还有这座小镇。",
+      "speaker": "",
+      "scene": "chapter",
+      "voice": null,
+      "source": {
+        "scene": "seen6803",
+        "line": 629,
+        "text_id": 19140470
+      },
+      "text_size": 27,
+      "background": "BG244BM",
+      "portraits": [],
+      "music_resource": "BGM02B",
       "alternatives": [],
       "next": null
     }
   ],
-  "scope": "Original seen6803#Z01/Z02:190–623 only:actual source SZZC travel-memory movie and localized graphic captions,return to living Nagisa,original first bath of newborn Ushio,town lights and family/dango conversation. All104original messages/36active voices,genuine exact13 entry from real prior progress,no artificial initial light or rescue flag. Source memory macro seen9081#Z03 uses155900ms key wait,actual elapsed-clock AND priorNagisa-rescued skip condition,full caption phases and2400ms white fade,total230180ms natural display;240000ms silent asset retains source30Hz held-frame timing,identical JPEGs physically reused. A first-ever early click shortens key wait but still shows captions;only actual previous rescue permits bypass. Held/toggled ctrl fast-forward remains disabled while SZZC owns playback. Rescueflag assigned1 only after movie returns and then persists once;no newlight/HGET/truecredits completion. Do not reactivate commented FGMS/FGED montage or invent familyFGNG20 before its actual later cue. Reuse BG244BM/FGNG15A and existing BGM26A/BGM02B directly;one new raw FGNG19 town-light CG. Stop before#Z03 finalsong/truecredits coda. Incremental new content/media,real movie/timing/saves and affected previous live/Time/Finished/history/navigation only,no historical media sweep.",
+  "scope": "Original seen6803#Z03:624–667 only:four final-song messages,FGNG20 family closeup and genuine seen9999#Z01 true-ending credits. Original BGM34 one-shot,25000ms opening whitefade,29photo phases,five main staff cards,three scrolling strips,natural284000ms,prior-earned truecredits flag required for early skip after25seconds;skip7500ms,normal302000ms post-last. Only truecredits-seen flag earned after return;no light or final-epilogue flag granted. Two actual13/rescue1 parents;isolated no-Fuko predicate fixture covers original closed title without granting normal progress. Nine raw new CGs,15existing CGs directly reused through runtime-only numeric source vignette masks;no PNGcopies. Stop before#Z04 epilogue. Incremental new media and affected saves/navigation only.",
   "credit_source": "reference/original/scripts/source/seen9076.ss:18",
   "source_tables": [
     {

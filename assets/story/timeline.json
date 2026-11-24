@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "5209956d467a7568846ed800b83137f6022746d55fb88774a60f7e7991b6434d",
-    "score": "a690a012ab710e7e8bf0546b6219c3a25dab4488ae03eb5b00527a434222351e",
-    "scenes": "fdc9aabb5715ccddf1608264d22047ae1247b8b8b358d3b2a88981b6a327909c"
+    "story": "410fda80470ab898b6df149cba306eaa90acc5396a8a9dd432809c9f178bd134",
+    "score": "df9a014bc28caa8661f6d3e61291785cb48d6da67e1c1f038c65d400e510c112",
+    "scenes": "dfd3e01ead84b29464e75c0b6afb00cf6491160ec35e714aedd967af1ffedb69"
   },
   "nodes": [
     {
@@ -76943,6 +76943,62 @@
       ]
     },
     {
+      "id": "scene.after89.after-story.19140440",
+      "kind": "scene",
+      "title": "一直一直唱下去吧。",
+      "date": "after-89",
+      "section_id": "scene.after89.after-story.19140440",
+      "entry_message": "after-story.19140440",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "ushio",
+        "true-ending"
+      ]
+    },
+    {
+      "id": "scene.after89.after-story.19140450",
+      "kind": "scene",
+      "title": "将从今天开始的回忆…",
+      "date": "after-89",
+      "section_id": "scene.after89.after-story.19140450",
+      "entry_message": "after-story.19140450",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "ushio",
+        "true-ending"
+      ]
+    },
+    {
+      "id": "scene.after89.after-story.19140460",
+      "kind": "scene",
+      "title": "献给这个孩子…",
+      "date": "after-89",
+      "section_id": "scene.after89.after-story.19140460",
+      "entry_message": "after-story.19140460",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "ushio",
+        "true-ending"
+      ]
+    },
+    {
+      "id": "scene.after89.after-story.19140470",
+      "kind": "scene",
+      "title": "还有这座小镇。",
+      "date": "after-89",
+      "section_id": "scene.after89.after-story.19140470",
+      "entry_message": "after-story.19140470",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "ushio",
+        "true-ending"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -99121,6 +99177,22 @@
     {
       "source": "scene.after88.after-story.19140360",
       "target": "scene.after88.after-story.19140430"
+    },
+    {
+      "source": "scene.after88.after-story.19140430",
+      "target": "scene.after89.after-story.19140440"
+    },
+    {
+      "source": "scene.after89.after-story.19140440",
+      "target": "scene.after89.after-story.19140450"
+    },
+    {
+      "source": "scene.after89.after-story.19140450",
+      "target": "scene.after89.after-story.19140460"
+    },
+    {
+      "source": "scene.after89.after-story.19140460",
+      "target": "scene.after89.after-story.19140470"
     },
     {
       "source": "scene.apr14.class",

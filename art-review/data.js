@@ -687,6 +687,42 @@ window.ART_REVIEW_DATA = {
         {
           "id": "FGNG19",
           "label": ""
+        },
+        {
+          "id": "FGNG20",
+          "label": ""
+        },
+        {
+          "id": "ED1_02",
+          "label": ""
+        },
+        {
+          "id": "ED1_01",
+          "label": ""
+        },
+        {
+          "id": "ED1_03",
+          "label": ""
+        },
+        {
+          "id": "ED1_04",
+          "label": ""
+        },
+        {
+          "id": "ED2_01",
+          "label": ""
+        },
+        {
+          "id": "ED2_02",
+          "label": ""
+        },
+        {
+          "id": "ED4_01",
+          "label": ""
+        },
+        {
+          "id": "ED4_02",
+          "label": ""
         }
       ],
       "versions": [
@@ -3048,6 +3084,132 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "960cb21e7da28d10a8abd3dad834938b1e4a45707b3bc80bdd742674565da500",
               "source": "reference/original/images/FGNG19/FGNG19.png",
+              "presentation": "scene"
+            },
+            "FGNG20": {
+              "src": "../reference/original/images/FGNG20/FGNG20.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "ce915dfc2f91869f48f8bd3974ee00436ff695a541ba74796ecd975a0922eba0",
+              "source": "reference/original/images/FGNG20/FGNG20.png",
+              "presentation": "scene"
+            },
+            "ED1_02": {
+              "src": "../reference/original/images/ED1_02/ED1_02.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "d8881ab887e2c74ef8d1a8601d9b68d0a53383302b72a0842e567238799145f7",
+              "source": "reference/original/images/ED1_02/ED1_02.png",
+              "presentation": "scene"
+            },
+            "ED1_01": {
+              "src": "../reference/original/images/ED1_01/ED1_01.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "e462b302260dc26c94f63b8894462192191d20f178587495b7132a2b46345376",
+              "source": "reference/original/images/ED1_01/ED1_01.png",
+              "presentation": "scene"
+            },
+            "ED1_03": {
+              "src": "../reference/original/images/ED1_03/ED1_03.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "57cf01e5ad29119a041aaa0d3c672770c85e8fd6626ce6c6bce622554acb1f69",
+              "source": "reference/original/images/ED1_03/ED1_03.png",
+              "presentation": "scene"
+            },
+            "ED1_04": {
+              "src": "../reference/original/images/ED1_04/ED1_04.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "3820b569a840d16b4615635377c4b5f3795035f1bee2d7d8ccb9dc0bc77b8e3f",
+              "source": "reference/original/images/ED1_04/ED1_04.png",
+              "presentation": "scene"
+            },
+            "ED2_01": {
+              "src": "../reference/original/images/ED2_01/ED2_01.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "0cc0c8a52e0b359f869632a0d8668f03f594a3fe4a6956cd0c4a2e09ef142c30",
+              "source": "reference/original/images/ED2_01/ED2_01.png",
+              "presentation": "scene"
+            },
+            "ED2_02": {
+              "src": "../reference/original/images/ED2_02/ED2_02.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "e6d28e0474ca1769b1b46a31c1e23135247889fd6b70c32b0098c5692fad2f35",
+              "source": "reference/original/images/ED2_02/ED2_02.png",
+              "presentation": "scene"
+            },
+            "ED4_01": {
+              "src": "../reference/original/images/ED4_01/ED4_01.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "5739ec9a6367f241c4780ded89381593b5abaa5824071a62120fc27dcd0de6aa",
+              "source": "reference/original/images/ED4_01/ED4_01.png",
+              "presentation": "scene"
+            },
+            "ED4_02": {
+              "src": "../reference/original/images/ED4_02/ED4_02.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "2319c49d9526096e4e3e386f1edfa8861fe669aef77123943301786a78f6d46e",
+              "source": "reference/original/images/ED4_02/ED4_02.png",
               "presentation": "scene"
             }
           }
@@ -6080,6 +6242,132 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "14be0d34bef92df882536e30222aac7aefe82fa6015e723452325ce05945e877",
               "source": "assets/art/after88/FGNG19.png",
+              "presentation": "scene"
+            },
+            "FGNG20": {
+              "src": "../assets/art/after89/FGNG20.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "d08038b4055a8ccaf456dc01ad3bc41a3354d692da5ead155b1a3b3e60e14bcf",
+              "source": "assets/art/after89/FGNG20.png",
+              "presentation": "scene"
+            },
+            "ED1_02": {
+              "src": "../assets/art/after89/ED1_02.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "31f066da89d839f304dcea869f4c2da70769332d4abf1a081a691f8b6ed8e8d7",
+              "source": "assets/art/after89/ED1_02.png",
+              "presentation": "scene"
+            },
+            "ED1_01": {
+              "src": "../assets/art/after89/ED1_01.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "db20348577cfbbe26e3baff6c369f69814e85350fbd1a2b580f7bb37d7604d7d",
+              "source": "assets/art/after89/ED1_01.png",
+              "presentation": "scene"
+            },
+            "ED1_03": {
+              "src": "../assets/art/after89/ED1_03.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "7847b148c727fa5d31add8e9d269476e15c2a8c4c5ad9629e5e69abc40da6144",
+              "source": "assets/art/after89/ED1_03.png",
+              "presentation": "scene"
+            },
+            "ED1_04": {
+              "src": "../assets/art/after89/ED1_04.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "c480899809d9b4a5203185f4a2e7efe98e4b8421562de88eb456dec7e1cac24f",
+              "source": "assets/art/after89/ED1_04.png",
+              "presentation": "scene"
+            },
+            "ED2_01": {
+              "src": "../assets/art/after89/ED2_01.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "3ab34a9d865e8b733137888cb8f155827b567e51d4565b3826b73088732c08a7",
+              "source": "assets/art/after89/ED2_01.png",
+              "presentation": "scene"
+            },
+            "ED2_02": {
+              "src": "../assets/art/after89/ED2_02.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "df565d518b5238eae6cdd8d7f45a58e8869bd4059f183e92463e2cab4112c6d7",
+              "source": "assets/art/after89/ED2_02.png",
+              "presentation": "scene"
+            },
+            "ED4_01": {
+              "src": "../assets/art/after89/ED4_01.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "7893208be7c7607189e447985debf7f8f22b644a68927a867b1bc31d691f247a",
+              "source": "assets/art/after89/ED4_01.png",
+              "presentation": "scene"
+            },
+            "ED4_02": {
+              "src": "../assets/art/after89/ED4_02.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "35834245ad8328c2000758bf8852d74bd843fab62ffd9b27a53b55e85daa966b",
+              "source": "assets/art/after89/ED4_02.png",
               "presentation": "scene"
             }
           }
@@ -48766,6 +49054,38 @@ window.ART_REVIEW_DATA = {
         "BG244BM",
         "FGNG15A",
         "FGNG19"
+      ]
+    },
+    {
+      "id": "chapter-after-89",
+      "date": "after-89",
+      "name": "After Story · 献给小镇的歌",
+      "resources": [
+        "BG244BM",
+        "FGNG20",
+        "ED1_02",
+        "ED1_01",
+        "ED1_03",
+        "ED1_04",
+        "ED2_01",
+        "ED2_02",
+        "ED4_01",
+        "ED4_02",
+        "FGKY01A",
+        "FGKT01B",
+        "FGFU01A",
+        "FGTM01C",
+        "FGKY02B",
+        "FGSB07D",
+        "FGYK01C",
+        "FGSB03",
+        "FGFU03A",
+        "FGSB01B",
+        "FGSB09",
+        "FGSB06",
+        "FGSB10",
+        "FGSB13B",
+        "FGSB02"
       ]
     }
   ],
@@ -127251,7 +127571,457 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "FGNG20": {
+      "id": "FGNG20",
+      "resource": "FGNG20",
+      "label": "FGNG20 · 真结局片尾新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGNG20": {
+              "src": "../reference/original/images/FGNG20/FGNG20.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "ce915dfc2f91869f48f8bd3974ee00436ff695a541ba74796ecd975a0922eba0",
+              "source": "reference/original/images/FGNG20/FGNG20.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGNG20": {
+              "src": "../assets/art/after89/FGNG20.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "d08038b4055a8ccaf456dc01ad3bc41a3354d692da5ead155b1a3b3e60e14bcf",
+              "source": "assets/art/after89/FGNG20.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "ED1_02": {
+      "id": "ED1_02",
+      "resource": "ED1_02",
+      "label": "ED1_02 · 真结局片尾新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "ED1_02": {
+              "src": "../reference/original/images/ED1_02/ED1_02.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "d8881ab887e2c74ef8d1a8601d9b68d0a53383302b72a0842e567238799145f7",
+              "source": "reference/original/images/ED1_02/ED1_02.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "ED1_02": {
+              "src": "../assets/art/after89/ED1_02.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "31f066da89d839f304dcea869f4c2da70769332d4abf1a081a691f8b6ed8e8d7",
+              "source": "assets/art/after89/ED1_02.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "ED1_01": {
+      "id": "ED1_01",
+      "resource": "ED1_01",
+      "label": "ED1_01 · 真结局片尾新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "ED1_01": {
+              "src": "../reference/original/images/ED1_01/ED1_01.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "e462b302260dc26c94f63b8894462192191d20f178587495b7132a2b46345376",
+              "source": "reference/original/images/ED1_01/ED1_01.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "ED1_01": {
+              "src": "../assets/art/after89/ED1_01.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "db20348577cfbbe26e3baff6c369f69814e85350fbd1a2b580f7bb37d7604d7d",
+              "source": "assets/art/after89/ED1_01.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "ED1_03": {
+      "id": "ED1_03",
+      "resource": "ED1_03",
+      "label": "ED1_03 · 真结局片尾新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "ED1_03": {
+              "src": "../reference/original/images/ED1_03/ED1_03.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "57cf01e5ad29119a041aaa0d3c672770c85e8fd6626ce6c6bce622554acb1f69",
+              "source": "reference/original/images/ED1_03/ED1_03.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "ED1_03": {
+              "src": "../assets/art/after89/ED1_03.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "7847b148c727fa5d31add8e9d269476e15c2a8c4c5ad9629e5e69abc40da6144",
+              "source": "assets/art/after89/ED1_03.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "ED1_04": {
+      "id": "ED1_04",
+      "resource": "ED1_04",
+      "label": "ED1_04 · 真结局片尾新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "ED1_04": {
+              "src": "../reference/original/images/ED1_04/ED1_04.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "3820b569a840d16b4615635377c4b5f3795035f1bee2d7d8ccb9dc0bc77b8e3f",
+              "source": "reference/original/images/ED1_04/ED1_04.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "ED1_04": {
+              "src": "../assets/art/after89/ED1_04.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "c480899809d9b4a5203185f4a2e7efe98e4b8421562de88eb456dec7e1cac24f",
+              "source": "assets/art/after89/ED1_04.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "ED2_01": {
+      "id": "ED2_01",
+      "resource": "ED2_01",
+      "label": "ED2_01 · 真结局片尾新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "ED2_01": {
+              "src": "../reference/original/images/ED2_01/ED2_01.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "0cc0c8a52e0b359f869632a0d8668f03f594a3fe4a6956cd0c4a2e09ef142c30",
+              "source": "reference/original/images/ED2_01/ED2_01.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "ED2_01": {
+              "src": "../assets/art/after89/ED2_01.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "3ab34a9d865e8b733137888cb8f155827b567e51d4565b3826b73088732c08a7",
+              "source": "assets/art/after89/ED2_01.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "ED2_02": {
+      "id": "ED2_02",
+      "resource": "ED2_02",
+      "label": "ED2_02 · 真结局片尾新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "ED2_02": {
+              "src": "../reference/original/images/ED2_02/ED2_02.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "e6d28e0474ca1769b1b46a31c1e23135247889fd6b70c32b0098c5692fad2f35",
+              "source": "reference/original/images/ED2_02/ED2_02.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "ED2_02": {
+              "src": "../assets/art/after89/ED2_02.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "df565d518b5238eae6cdd8d7f45a58e8869bd4059f183e92463e2cab4112c6d7",
+              "source": "assets/art/after89/ED2_02.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "ED4_01": {
+      "id": "ED4_01",
+      "resource": "ED4_01",
+      "label": "ED4_01 · 真结局片尾新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "ED4_01": {
+              "src": "../reference/original/images/ED4_01/ED4_01.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "5739ec9a6367f241c4780ded89381593b5abaa5824071a62120fc27dcd0de6aa",
+              "source": "reference/original/images/ED4_01/ED4_01.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "ED4_01": {
+              "src": "../assets/art/after89/ED4_01.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "7893208be7c7607189e447985debf7f8f22b644a68927a867b1bc31d691f247a",
+              "source": "assets/art/after89/ED4_01.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
+    },
+    "ED4_02": {
+      "id": "ED4_02",
+      "resource": "ED4_02",
+      "label": "ED4_02 · 真结局片尾新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "ED4_02": {
+              "src": "../reference/original/images/ED4_02/ED4_02.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "2319c49d9526096e4e3e386f1edfa8861fe669aef77123943301786a78f6d46e",
+              "source": "reference/original/images/ED4_02/ED4_02.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "ED4_02": {
+              "src": "../assets/art/after89/ED4_02.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "35834245ad8328c2000758bf8852d74bd843fab62ffd9b27a53b55e85daa966b",
+              "source": "assets/art/after89/ED4_02.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-88"
+  "defaultChapter": "chapter-after-89"
 };

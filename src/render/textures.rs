@@ -45,7 +45,9 @@ impl TextureCache {
             if self.groups[index].is_some() {
                 continue;
             }
-            let image = if let Some(bytes) = self.bytes[index] {
+            let image = if (clannad_remake::credits::texture_start()..clannad_remake::credits::texture_start()+clannad_remake::credits::PHOTO_COUNT).contains(&index) {
+                clannad_remake::credits::photo_image(index-clannad_remake::credits::texture_start())?
+            } else if let Some(bytes) = self.bytes[index] {
                 image::load_from_memory(bytes)?.to_rgba8()
             } else {
                 image::RgbaImage::from_pixel(1, 1, image::Rgba([255, 255, 255, 255]))

@@ -202,6 +202,8 @@ pub enum Step {
     Cursor {
         visible: bool,
     },
+    TrueCredits { show: bool },
+    TrueCreditsSkipFade { duration_ms: u64 },
     RouteCredits {
         show: bool,
     },
@@ -997,6 +999,7 @@ impl Director {
                 Step::Goto { target } => ensure!(*target <= score.steps.len(), "跳转超出范围"),
                 Step::ClockBranch { index, before_ms, target } => ensure!(*index < 16 && *before_ms <= 300000 && *target < score.steps.len(), "影片跳过条件无效"),
                 Step::ClockReset { index } => ensure!(*index < 16, "影片时钟编号无效"),
+                Step::TrueCreditsSkipFade { duration_ms } => ensure!(*duration_ms == 2500, "真结局字幕淡出时长无效"),
                 Step::MovieFadeToWhite { duration_ms } => ensure!(*duration_ms <= 10000, "影片淡出时长无效"),
                 Step::Call { target } => {
                     ensure!(target.is_none_or(|t| t < score.steps.len()), "调用超出范围")
@@ -1151,6 +1154,10 @@ impl Director {
                     crate::movies::duration_ms(resource) == Some(*duration_ms)
                         && !crate::movies::frames(resource).is_empty(),
                     "未绑定的影片"
+                ),
+                Step::TrueCredits { .. } => ensure!(
+                    crate::assets::art("FGNG20").is_some() && crate::credits::photos().len()==15 && crate::credits::CUES.iter().all(|(_,r,_)| *r=="SIRO" || crate::assets::art(r).is_some() || crate::credits::photos().iter().any(|p| p.resource==*r && crate::assets::art(&p.base_resource).is_some())) && (1..=5).all(|i| crate::assets::art(&format!("SR_ALS_{i}")).is_some()) && (0..3).all(|i| crate::assets::art(&format!("SR_ALS_NAME_{i}")).is_some()),
+                    "未绑定的真结局片尾资源"
                 ),
                 Step::RouteCredits { .. } => ensure!(
                     (0..3).all(|i| crate::assets::art(&format!("SR_NAME3_{i}")).is_some()),
@@ -1821,6 +1828,11 @@ impl Director {
                     });
                 }
                 Step::Cursor { visible } => self.state.effects.cursor_hidden = !visible,
+                Step::TrueCredits { show } => {
+                    self.state.effects.true_credits = show.then_some(self.now_ms);
+                    self.state.effects.true_credits_skip_fade = None;
+                }
+                Step::TrueCreditsSkipFade { duration_ms } => { self.state.effects.true_credits_skip_fade = Some((self.now_ms, duration_ms)); }
                 Step::RouteCredits { show } => {
                     self.state.effects.route_credits = show.then_some(self.now_ms)
                 }
@@ -2521,6 +2533,7 @@ impl Director {
                     .is_none_or(|start| start <= saved.now_ms),
             "影片或结局演出时钟无效"
         );
+        ensure!(saved.state.effects.true_credits.is_none_or(|start| start <= saved.now_ms) && saved.state.effects.true_credits_skip_fade.is_none_or(|(start,duration)| saved.state.effects.true_credits.is_some() && start <= saved.now_ms && duration == 2500), "真结局字幕时钟无效");
         ensure!(saved.state.effects.real_clocks.len()<=16 && saved.state.effects.real_clocks.iter().all(|(i,t)| *i<16 && *t<=saved.now_ms), "演出绝对时钟无效");
         ensure!(saved.state.effects.graphic_captions.len()<=16 && saved.state.effects.graphic_captions.iter().all(|c| c.index<16 && c.started_ms<=saved.now_ms && c.duration_ms<=10000 && c.clearing_ms.is_none_or(|t|t<=10000) && c.x.is_finite() && c.y.is_finite() && c.x>=0. && c.x<=1600. && c.y>=0. && c.y<=1200. && (c.resource=="KOTOMI_CARD" || crate::captions::get(&c.resource).is_some() || (crate::assets::art(&format!("{}_ZH",c.resource)).is_some() && crate::assets::art(&c.resource).is_some()))), "图形文字状态无效");
         ensure!(saved.state.effects.light_gain_resource.as_deref().is_none_or(|r|["SHGET00","SHGET01","SHGET02"].contains(&r) && crate::assets::art(r).is_some()), "光玉手部资源无效");
@@ -3581,3 +3594,6 @@ mod tests_after87;
 
 #[cfg(test)]
 mod tests_after88;
+
+#[cfg(test)]
+mod tests_after89;

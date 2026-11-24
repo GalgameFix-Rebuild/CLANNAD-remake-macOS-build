@@ -818,6 +818,23 @@
       "start_frame": 0,
       "end_frame": 22226399,
       "loop_frame": 0
+    },
+    {
+      "theme": "BGM34",
+      "resource": "BGM34",
+      "asset": "assets/audio/BGM34.ogg",
+      "asset_sha256": "2398be789dd1ca444318a8a02892354f14566ec484e4c243316f9c88632a222b",
+      "source": {
+        "path": "reference/original/config/Gameexe.ini",
+        "line": 1322,
+        "text": "#BGM.049 = \"BGM34\"  , \"BGM34\"  , 00000000 , 99999999 , 00000000"
+      },
+      "sample_rate": 44100,
+      "channels": 2,
+      "frame_count": 12436199,
+      "start_frame": 0,
+      "end_frame": 12436199,
+      "loop_frame": 0
     }
   ]
 }
