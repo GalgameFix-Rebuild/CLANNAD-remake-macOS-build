@@ -41,7 +41,7 @@ def main():
     parser.add_argument('--resume-save',nargs=2,metavar=('SAVE','NODE'),action='append',default=[],
                         help='Load an old boundary save, wait for NODE, and roll back to the saved line.')
     parser.add_argument('--resume-ending-save',nargs=2,metavar=('SAVE','NODE'),action='append',default=[],
-                        help='Load an old boundary save and wait for an optional chapter to finish on NODE.')
+                        help='Load a Finished or timed outro save and wait for End/Finished on NODE without advancing messages.')
     parser.add_argument('--skip-smoke',action='store_true',help='Omit the separate opening smoke test for an incremental review.')
     parser.add_argument('--require-message-rollback',action='store_true',help='Require resumed-save rollback to restore its actual last-message stage.')
     parser.add_argument('--release',action='store_true',help='Check the release executable explicitly.')
@@ -546,12 +546,13 @@ def main():
                 shot='resumed-saves/'+fixture.stem
                 capture(shot)
                 if ending:
-                    assert saved['direction']['gate']['kind']=='finished',saved['direction']['gate']
-                    # A skipped optional chapter ends on the same old message.
-                    # Require the actual End/Finished state;matching its ID alone
-                    # would also pass during the intervening black transition.
+                    source_gate=saved['direction']['gate']['kind']
+                    assert source_gate in {'finished','time'},saved['direction']['gate']
+                    # Finished optional chapters and timed post-message outros
+                    # can retain the same message while transitioning. Require
+                    # the actual End/Finished state without advancing messages.
                     evidence.append(dict(entry=dict(node_id=node,fixture=str(fixture)),
-                                         diagnostics=result,reading=shot+'.png',ending_resume=True))
+                                         diagnostics=result,reading=shot+'.png',ending_resume=True,ending_source_gate=source_gate))
                     (OUT/'checkpoints.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n')
                     print(f'RESUME_ENDING_SAVE_OK {fixture.stem} -> {node}',flush=True)
                     continue

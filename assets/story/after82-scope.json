@@ -1,0 +1,28 @@
+{
+  "previous_git_commit": "76700a3a5bbc6f8c5e4812434de863a13a86157d",
+  "previous_fingerprint": "1bc5fcae784ab424",
+  "previous_events": 196821,
+  "previous_messages": 99732,
+  "previous_score": "assets/direction/opening-after81-complete-v5.json",
+  "previous_story": "assets/story/opening-after81-complete-v5.json",
+  "previous_boundary": "after-story.19137190",
+  "chapter_key": "after-82",
+  "title": "After Story · 雪中的旅途",
+  "source_ranges": {
+    "seen6802.ss": [
+      7836,
+      8119
+    ]
+  },
+  "previous_art_count": 1577,
+  "previous_art_canonical_sha256": "1730f59d7096a51cd634dfcdb2da7b1c9c3ef868d69751cd782bb03e7d084ea5",
+  "previous_scene_anchors": 4941,
+  "previous_scene_anchors_canonical_sha256": "a2341fdc817d81f533db3d8d3479faed39b2de198d8dda2325fc891f630ecf2d",
+  "scope_notes": [
+    "139originalmessages,216events,21voices. Complete winter prelude,travelwish,snow walk,parent/child kneeling embrace and whiteout.",
+    "Include complete original timedoutro:6000msmusicfade,500mswait,1000mswindowclose,5000mswait,tone0,BGM26A,4000mswait. Stopbefore8120FARCALL(seen6900,12);parentingclear belongs after complete following call/return.",
+    "Tone1 during overcast/snow messages,resets0afterlastmessage;inheritedBGM18B. PreserveWINDOW_CLOSE_OFF and originalCG dialogue window. No commented-out3000/5000msfades,Wintermusic or600msvoicepause.",
+    "Eight raw PNGs:two source-different seasonal backgrounds,four preschool winter expressions,two fullopaqueCGs containing actualTomoya/Ushio. Four gray composites and bothCG anatomy crops checked. Two existing backgrounds read directly;no pagePNGcopies.",
+    "No new choice,permanent reward or sound. Preserve genuine incoming flags/lightcounts and affected priorhospital live/Finished/callee/reward/bad saves,timedoutro,history/navigation. Incremental only."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "scope": "Winter journey:eight raw PNGs,two background resources reused directly. No PNG page copies.",
+  "resources": 10,
+  "new": 8,
+  "reused": 2,
+  "new_physical_pngs": 8,
+  "physical_aliases": 0,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "BG233",
+      "output": "assets/art/after82/BG233.png",
+      "sha256": "7e4e0d682a9a5ad31f822c82bb8df650f6e39e7ba9becb2b444211275a0cffc5",
+      "new": true
+    },
+    {
+      "resource": "BG241",
+      "output": "assets/art/after82/BG241.png",
+      "sha256": "429e14c7327eed58c7069fc7a3e69c4f2ff3fd1f43ca78456f4bb673bdda0e26",
+      "new": true
+    },
+    {
+      "resource": "BG244B",
+      "output": "assets/art/after62/BG244B.png",
+      "sha256": "c92129fce8bc823e287f14b414bf52f597d59b3ebe4bdb5c4806ae966ed911c0",
+      "new": false
+    },
+    {
+      "resource": "BG282",
+      "output": "assets/art/may14/BG282.png",
+      "sha256": "ca1240707c5ac61a016f8090d2a2534ad61c5cf51c0e1515b2e4740b17ad532b",
+      "new": false
+    },
+    {
+      "resource": "CGUS18B",
+      "output": "assets/art/after82/CGUS18B.png",
+      "sha256": "8d201a8e8aa47551962160218f072c1d21b22f029bc157b3a5ce3bbc81796475",
+      "new": true
+    },
+    {
+      "resource": "CGUS21B",
+      "output": "assets/art/after82/CGUS21B.png",
+      "sha256": "b968e0110e777298becf5d695e54f1a7675f75f5e58d7bb0d9bf5729f32c3d5a",
+      "new": true
+    },
+    {
+      "resource": "CGUS23B",
+      "output": "assets/art/after82/CGUS23B.png",
+      "sha256": "cc824573290fbafaa58d80f050e7f4f2e17e266fd7f6bebff169eafb0aa8fdaf",
+      "new": true
+    },
+    {
+      "resource": "CGUS24B",
+      "output": "assets/art/after82/CGUS24B.png",
+      "sha256": "91af9781ace923854ebe3db3dfda02a9bc9c7f21f30b55574cfb1da08f995675",
+      "new": true
+    },
+    {
+      "resource": "FGNG18A",
+      "output": "assets/art/after82/FGNG18A.png",
+      "sha256": "e57d39f2be73ec49afcc8247ddd3a56167463658686e96af4ffe97152cb99d10",
+      "new": true
+    },
+    {
+      "resource": "FGNG18B",
+      "output": "assets/art/after82/FGNG18B.png",
+      "sha256": "3e2529d32aab2e0d60e127cb6740a4379ea02efa7a64b47529bd669d02887b4e",
+      "new": true
+    }
+  ]
+}

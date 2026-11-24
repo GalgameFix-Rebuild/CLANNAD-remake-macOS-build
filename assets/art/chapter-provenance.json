@@ -57114,5 +57114,373 @@
     "sha256": "f71795d1a8dd24b8d88f7803b0358b79f212a26f3100683f717ba300e50ea6f6",
     "raw_generated_png_preserved": true,
     "visual_review": "Full original and full raw hospital exterior viewed before adoption. Hospital massing,window bands,entrance canopy,curveddrive/curbs,trees/foreground shade,eight original parked vehicles and two yellow barriers checked. No people,named characters or invented medical/flowers/cigaretteCG. Widescreen composition and daylight checked;raw PNG bytes unchanged."
+  },
+  {
+    "resource": "BG233",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after82/BG233.png",
+    "reference": "reference/original/images/BG233/BG233.png",
+    "people": [],
+    "prompt": "Edit image1,the current matching remake school-gate street,to create exact winter variant BG233 shown by original image2. Preserve image1 widescreen street/road curve,green pedestrian railings,school gate and building,house/walls,utility poles and cables,manhole,bollard and camera geometry. Change the season/light to original image2:the LARGE FOREGROUND STREET TREE is bare/pruned with knobbly branches and no leafy canopy;retain the evergreen hedges and still-GREEN background trees shown in image2,not an all-bare forest. Remove pink flowers/petals. Replace sunny blue sky and sunbeam shadows with quiet gray-beige overcast winter light and soft diffuse cold illumination. Include the original visible gentle FALLING WHITE SNOWFLAKES at varied sizes/depths,without a ground snow blanket or snowbanks:the road/sidewalk remain dark exposed asphalt. Keep all architecture coherent and recognizable,no new people/cars/signs. Polished hand-painted Japanese visual-novel background,refined foliage and textured matte surfaces,clean architecture,not photorealistic. One opaque16:9 landscape PNG about1672x941,no UI/logo/text/watermark.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2e2d268f-43aa-4d2e-aab5-4361bea4c05e.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/opening-v3/gate.png",
+        "role": "Exact current matching street geometry edit target",
+        "sha256": "62307f1079c0c059ee7405927d459f04425f33382b66c53da303dfa5a9cf1002"
+      },
+      {
+        "path": "reference/original/images/BG233/BG233.png",
+        "role": "Original authority for winter pruning,gray sky,green evergreens and falling snow",
+        "sha256": "761b8cb3677e0a638d4fb0b376006f3508822120c4e676199801e3bdd8413c7c"
+      }
+    ],
+    "source_g00": "g00/BG233.g00",
+    "source_g00_sha256": "2c2e9d058957d5ceab6b6f073ddca99e849adec453ca332e22332833940429a1",
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ],
+    "sha256": "7e4e0d682a9a5ad31f822c82bb8df650f6e39e7ba9becb2b444211275a0cffc5",
+    "raw_generated_png_preserved": true,
+    "visual_review": "All eight full original inputs and full raw outputs viewed. Four child winter portraits also viewed on gray:distinct round-o,round-vulnerable tiny-o,worried tiny-horizontal-open and half-lidded reassured open-smile expressions;pink-red headband,white earmuffs,red fur-trim coat,beige patterned scarf and original preschool proportions retained. Two fullCGs show actualTomoya/Ushio,notNagisa:closed/open eyes,back-view kneeling embrace,supporting hand,two adult boots and visible child boot,scarves/clothes/occlusion and blank snow setting checked in full and enlarged hand/face/knees/boots crops. Seasonal street retains bare foreground tree,green evergreens,falling snow and bare asphalt;apartment exterior is cool/pale without falling or accumulated snow. No CPU edits to final raw PNGs."
+  },
+  {
+    "resource": "BG241",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after82/BG241.png",
+    "reference": "reference/original/images/BG241/BG241.png",
+    "people": [],
+    "prompt": "Edit image1,the current matching remake apartment exterior,to create winter daylight variant BG241 shown by original image2. Keep exact16:9 camera,building volumes,tiled roof,external staircase,upper walkway and maroon railings,doors/windows,utility pole/cables/antennas,back of road sign,green chainlink fence,white roadside barriers and road markings. Change only source-required winter daylight/color/season details to image2:cool pale blue-gray air and softer washed sky,subtle lavender-gray building shadows and cooler muted surroundings rather than saturated summer greens. Preserve original apartment geometry and its weathered matte surfaces. IMPORTANT original BG241 has NO falling snow or accumulated snow;keep road,stairs,roof,barriers and railings uncovered. Do not transfer snow from a different winter street image. No people/vehicles/new props/readable signs/text/UI. Clean polished hand-painted Japanese visual-novel environment,convincing perspectives,soft diffuse light,no photographic or glossy3D finish. One opaque16:9 landscape PNG about1672x941.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-c431c3d3-a0a6-48df-a153-8f8c9fbd436a.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after13/BG041.png",
+        "role": "Exact current matching apartment exterior edit target,retain structure",
+        "sha256": "83b0f29347a0c129b175ad14003fb9885247f462f45b22cf4ff728029ac9adc5"
+      },
+      {
+        "path": "reference/original/images/BG241/BG241.png",
+        "role": "Original authority for cooler/paler winter daylight and sky",
+        "sha256": "6da60d0be51c38fc14f32f4c25187b97f9d91184c82a7e3bf1772ccb2daf02e5"
+      }
+    ],
+    "source_g00": "g00/BG241.g00",
+    "source_g00_sha256": "663a14c92c37df3f66050860cdfc6cf42160338661037570b9998c04c0d815af",
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ],
+    "sha256": "429e14c7327eed58c7069fc7a3e69c4f2ff3fd1f43ca78456f4bb673bdda0e26",
+    "raw_generated_png_preserved": true,
+    "visual_review": "All eight full original inputs and full raw outputs viewed. Four child winter portraits also viewed on gray:distinct round-o,round-vulnerable tiny-o,worried tiny-horizontal-open and half-lidded reassured open-smile expressions;pink-red headband,white earmuffs,red fur-trim coat,beige patterned scarf and original preschool proportions retained. Two fullCGs show actualTomoya/Ushio,notNagisa:closed/open eyes,back-view kneeling embrace,supporting hand,two adult boots and visible child boot,scarves/clothes/occlusion and blank snow setting checked in full and enlarged hand/face/knees/boots crops. Seasonal street retains bare foreground tree,green evergreens,falling snow and bare asphalt;apartment exterior is cool/pale without falling or accumulated snow. No CPU edits to final raw PNGs."
+  },
+  {
+    "resource": "CGUS18B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after82/CGUS18B.png",
+    "reference": "reference/original/images/cgus18b/cgus18b.png",
+    "people": [
+      "Ushio Okazaki"
+    ],
+    "prompt": "Create one faithful modern CLANNAD transparent portrait CGUS18B of preschool Ushio Okazaki from the supplied ORIGINAL. Keep this small child's age,recognizable chestnut bob/amber eyes,exact front head/body angle,soft cheeks and original proportions,not a teen or chibi. Exact acting:both eyes OPEN,neutral brows and a small ROUND OPEN-o speaking mouth just above the scarf;no smile or tears. Exact winter outfit:thin PINK-RED HEADBAND following crown,fluffy WHITE EARMUFF pads over both ears,ordinary RED WINTER COAT with WHITE FUR center-front trim,and thick BEIGE scarf with the original subtle geometric diamond/triangle woven pattern,wrapped in overlapping folds with visible hanging ends as original. No blue hair ribbons,extra hat,gloves,props or new accessories. Preserve original upper-body bottom crop and arm/coat silhouette;hands/feet are outside this crop. Use clean confident variable-width contours,refined restrained inner lines,soft coherent cel shading,layered broad/medium hair locks with moderate tapered strand accents and broad soft highlights,no dense metallic highlight stripes or flat blurry hair. Soft broadly neutral reusable illumination suitable for indoor daylight and overcast winter scenes,no baked sunshine rim or painted snow. One3:4 RGBA PNG1086x1448,genuine clean transparent alpha,comfortable top margin and same complete visible crop. No background/checkerboard/specks/fringe/text/logo/watermark.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ca6f846d-5808-4884-b415-f4b7d744ddad.png",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgus18b/cgus18b.png",
+        "role": "Original authority for preschool identity,front pose,winter clothes and exact eyes/brows/open-o mouth",
+        "sha256": "0603543d8f0f16e2537e5a4c8f45da425d9d9b24b6a29515d29f234bf094d250"
+      }
+    ],
+    "source_g00": "g00/cgus18b.g00",
+    "source_g00_sha256": "ba42b2ef3210e0ff4b82b4269a6a539f1926d2e5ad9a5eaabc2d5f39dce549eb",
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      99,
+      175,
+      987,
+      1448
+    ],
+    "source_opaque_bounds": [
+      444,
+      375,
+      877,
+      960
+    ],
+    "sha256": "8d201a8e8aa47551962160218f072c1d21b22f029bc157b3a5ce3bbc81796475",
+    "raw_generated_png_preserved": true,
+    "visual_review": "All eight full original inputs and full raw outputs viewed. Four child winter portraits also viewed on gray:distinct round-o,round-vulnerable tiny-o,worried tiny-horizontal-open and half-lidded reassured open-smile expressions;pink-red headband,white earmuffs,red fur-trim coat,beige patterned scarf and original preschool proportions retained. Two fullCGs show actualTomoya/Ushio,notNagisa:closed/open eyes,back-view kneeling embrace,supporting hand,two adult boots and visible child boot,scarves/clothes/occlusion and blank snow setting checked in full and enlarged hand/face/knees/boots crops. Seasonal street retains bare foreground tree,green evergreens,falling snow and bare asphalt;apartment exterior is cool/pale without falling or accumulated snow. No CPU edits to final raw PNGs.",
+    "screen_top": 281.25,
+    "screen_bottom": 720.0,
+    "source_layout": "Original alpha>=128 bounds mapped to1280x720 at0.75,preserving preschool child height;raw PNG unchanged."
+  },
+  {
+    "resource": "CGUS21B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after82/CGUS21B.png",
+    "reference": "reference/original/images/cgus21b/cgus21b.png",
+    "people": [
+      "Ushio Okazaki"
+    ],
+    "prompt": "Edit image1,the newly selected Ushio winter portrait,to create exact original variantCGUS21B shown in image2. Keep image1 preschool age/face identity,chestnut bob,pink-red headband,white earmuffs,red white-fur-trim coat,beige diamond-pattern scarf,arm silhouette,upper-body bottom crop,3:4 framing and soft neutral light. Change ONLY facial acting required by original image2. Both eyes OPEN with the original round vulnerable shape/visible lower-eye curve,raised inner brows,and a TINY OPEN dot-like mouth;no smile. Match original21B rather than retaining18B's larger round-o. No extra tears,props,hair ribbons,hat or painted snow. Keep clean variable contours,moderately layered hair and broad soft highlights,matte cloth and fluffy fur. One transparent RGBA PNG1086x1448,same top margin/bottom crop,clean alpha;no background/checkerboard/fringe/specks/text/UI.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2ddb6680-0c3a-44eb-997e-f60ea1292449.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after82/CGUS18B.png",
+        "role": "Exact newly selected matching winter portrait edit target;preserve all outfit/body/rendering/framing details",
+        "sha256": "8d201a8e8aa47551962160218f072c1d21b22f029bc157b3a5ce3bbc81796475"
+      },
+      {
+        "path": "reference/original/images/cgus21b/cgus21b.png",
+        "role": "Original authority for this exact eyes/brows/mouth variant",
+        "sha256": "ee9f46dcef21a51f6aa9d4caa24af2a9b52484f01c8f5bf4c20c34e7b9bb5650"
+      }
+    ],
+    "source_g00": "g00/cgus21b.g00",
+    "source_g00_sha256": "d0194f06a067dbc222728be2dc291e6ef86ef38d4f54720448b3343e83ead0b5",
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      96,
+      172,
+      994,
+      1448
+    ],
+    "source_opaque_bounds": [
+      444,
+      375,
+      877,
+      960
+    ],
+    "sha256": "b968e0110e777298becf5d695e54f1a7675f75f5e58d7bb0d9bf5729f32c3d5a",
+    "raw_generated_png_preserved": true,
+    "visual_review": "All eight full original inputs and full raw outputs viewed. Four child winter portraits also viewed on gray:distinct round-o,round-vulnerable tiny-o,worried tiny-horizontal-open and half-lidded reassured open-smile expressions;pink-red headband,white earmuffs,red fur-trim coat,beige patterned scarf and original preschool proportions retained. Two fullCGs show actualTomoya/Ushio,notNagisa:closed/open eyes,back-view kneeling embrace,supporting hand,two adult boots and visible child boot,scarves/clothes/occlusion and blank snow setting checked in full and enlarged hand/face/knees/boots crops. Seasonal street retains bare foreground tree,green evergreens,falling snow and bare asphalt;apartment exterior is cool/pale without falling or accumulated snow. No CPU edits to final raw PNGs.",
+    "screen_top": 281.25,
+    "screen_bottom": 720.0,
+    "source_layout": "Original alpha>=128 bounds mapped to1280x720 at0.75,preserving preschool child height;raw PNG unchanged."
+  },
+  {
+    "resource": "CGUS23B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after82/CGUS23B.png",
+    "reference": "reference/original/images/cgus23b/cgus23b.png",
+    "people": [
+      "Ushio Okazaki"
+    ],
+    "prompt": "Edit image1,the newly selected Ushio winter portrait,to create exact original variantCGUS23B shown in image2. Keep image1 preschool age/face identity,chestnut bob,pink-red headband,white earmuffs,red white-fur-trim coat,beige diamond-pattern scarf,arm silhouette,upper-body bottom crop,3:4 framing and soft neutral light. Change ONLY facial acting required by original image2. Both eyes OPEN in the original normal open shape,raised worried inner brows,and a TINY HORIZONTAL OPEN OVAL mouth. It is a small opening,not a closed line and not18B's larger round-o. Keep original23B gaze and eyebrow/eye shape. No extra tears,props,hair ribbons,hat or painted snow. Keep clean variable contours,moderately layered hair and broad soft highlights,matte cloth and fluffy fur. One transparent RGBA PNG1086x1448,same top margin/bottom crop,clean alpha;no background/checkerboard/fringe/specks/text/UI.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-774f92e4-6631-4252-ae7d-39cf61e444e8.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after82/CGUS18B.png",
+        "role": "Exact newly selected matching winter portrait edit target;preserve all outfit/body/rendering/framing details",
+        "sha256": "8d201a8e8aa47551962160218f072c1d21b22f029bc157b3a5ce3bbc81796475"
+      },
+      {
+        "path": "reference/original/images/cgus23b/cgus23b.png",
+        "role": "Original authority for this exact eyes/brows/mouth variant",
+        "sha256": "c674f8b742660246398ea430b91fd81628b222b5693b170692f78e7fe26db4c4"
+      }
+    ],
+    "source_g00": "g00/cgus23b.g00",
+    "source_g00_sha256": "9ec3ff128bfcacb05136337dc4411fd815f2f4327b1927c1dcedf0ac4c782083",
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      96,
+      173,
+      991,
+      1448
+    ],
+    "source_opaque_bounds": [
+      444,
+      375,
+      877,
+      960
+    ],
+    "sha256": "cc824573290fbafaa58d80f050e7f4f2e17e266fd7f6bebff169eafb0aa8fdaf",
+    "raw_generated_png_preserved": true,
+    "visual_review": "All eight full original inputs and full raw outputs viewed. Four child winter portraits also viewed on gray:distinct round-o,round-vulnerable tiny-o,worried tiny-horizontal-open and half-lidded reassured open-smile expressions;pink-red headband,white earmuffs,red fur-trim coat,beige patterned scarf and original preschool proportions retained. Two fullCGs show actualTomoya/Ushio,notNagisa:closed/open eyes,back-view kneeling embrace,supporting hand,two adult boots and visible child boot,scarves/clothes/occlusion and blank snow setting checked in full and enlarged hand/face/knees/boots crops. Seasonal street retains bare foreground tree,green evergreens,falling snow and bare asphalt;apartment exterior is cool/pale without falling or accumulated snow. No CPU edits to final raw PNGs.",
+    "screen_top": 281.25,
+    "screen_bottom": 720.0,
+    "source_layout": "Original alpha>=128 bounds mapped to1280x720 at0.75,preserving preschool child height;raw PNG unchanged."
+  },
+  {
+    "resource": "CGUS24B",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after82/CGUS24B.png",
+    "reference": "reference/original/images/cgus24b/cgus24b.png",
+    "people": [
+      "Ushio Okazaki"
+    ],
+    "prompt": "Edit image1,the newly selected Ushio winter portrait,to create exact original variantCGUS24B shown in image2. Keep image1 preschool age/face identity,chestnut bob,pink-red headband,white earmuffs,red white-fur-trim coat,beige diamond-pattern scarf,arm silhouette,upper-body bottom crop,3:4 framing and soft neutral light. Change ONLY facial acting required by original image2. Original soft HALF-LIDDED but OPEN amber eyes with lowered upper lids,relaxed reassured brows,and a SMALL OPEN gentle smile. Preserve the relieved original24B acting;do not close the eyes,make a broad grin or retain18B's round-o. No extra tears,props,hair ribbons,hat or painted snow. Keep clean variable contours,moderately layered hair and broad soft highlights,matte cloth and fluffy fur. One transparent RGBA PNG1086x1448,same top margin/bottom crop,clean alpha;no background/checkerboard/fringe/specks/text/UI.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-4db92da2-47a9-47b4-9caf-267a23b2efac.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after82/CGUS18B.png",
+        "role": "Exact newly selected matching winter portrait edit target;preserve all outfit/body/rendering/framing details",
+        "sha256": "8d201a8e8aa47551962160218f072c1d21b22f029bc157b3a5ce3bbc81796475"
+      },
+      {
+        "path": "reference/original/images/cgus24b/cgus24b.png",
+        "role": "Original authority for this exact eyes/brows/mouth variant",
+        "sha256": "aa27f7a65a47c2406d6728eaa4cb20c8b48bf6919ae9d1ddb14c5e0d31984d21"
+      }
+    ],
+    "source_g00": "g00/cgus24b.g00",
+    "source_g00_sha256": "fad2907b53e68b38b4275a5b5adb9b668da560ffad7be81f9664db152e2a9c7f",
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      97,
+      172,
+      990,
+      1448
+    ],
+    "source_opaque_bounds": [
+      444,
+      375,
+      877,
+      960
+    ],
+    "sha256": "91af9781ace923854ebe3db3dfda02a9bc9c7f21f30b55574cfb1da08f995675",
+    "raw_generated_png_preserved": true,
+    "visual_review": "All eight full original inputs and full raw outputs viewed. Four child winter portraits also viewed on gray:distinct round-o,round-vulnerable tiny-o,worried tiny-horizontal-open and half-lidded reassured open-smile expressions;pink-red headband,white earmuffs,red fur-trim coat,beige patterned scarf and original preschool proportions retained. Two fullCGs show actualTomoya/Ushio,notNagisa:closed/open eyes,back-view kneeling embrace,supporting hand,two adult boots and visible child boot,scarves/clothes/occlusion and blank snow setting checked in full and enlarged hand/face/knees/boots crops. Seasonal street retains bare foreground tree,green evergreens,falling snow and bare asphalt;apartment exterior is cool/pale without falling or accumulated snow. No CPU edits to final raw PNGs.",
+    "screen_top": 281.25,
+    "screen_bottom": 720.0,
+    "source_layout": "Original alpha>=128 bounds mapped to1280x720 at0.75,preserving preschool child height;raw PNG unchanged."
+  },
+  {
+    "resource": "FGNG18A",
+    "kind": "cg",
+    "alpha": false,
+    "output": "assets/art/after82/FGNG18A.png",
+    "reference": "reference/original/images/FGNG18A/FGNG18A.png",
+    "people": [
+      "Tomoya Okazaki",
+      "Ushio Okazaki"
+    ],
+    "prompt": "Create one polished full opaque CLANNAD event CG FGNG18A,faithfully reconstructing the supplied ORIGINAL in widescreen16:9. ACTUAL CHARACTERS:adult father Tomoya Okazaki and his small preschool daughter Ushio,not Nagisa. Preserve the original central grouping/camera:Tomoya is seen from BEHIND,face hidden,blue-haired head bent toward the child,kneeling on the snowy ground while protectively hugging her against his chest. His brown waist-length winter jacket,blue jeans,two brown boots with the visible soles and folded kneeling legs,and plain gray-lavender scarf with its two tails hanging down his back retain their exact original arrangement. His visible adult hand cups/supports the side/back of Ushio's head by her white earmuff;the other arm supports her body with the original occlusion. Draw coherent shoulders/elbows/wrists,knees/ankles and visible fingers;no extra or merged hands/limbs/feet,no distorted boot soles. Ushio is SMALL with the original brown bob,visible yellow ribbon behind her hair/ear area in THIS CG,white earmuffs,red fur-trim winter coat,beige geometric-pattern scarf with long fringed end,white trousers and the small tan boot visible at the right. Preserve each visible limb/foot and occlusion from the original,do not transplant a different sprite costume. EXACT A EXPRESSION:Ushio's eyes CLOSED in weak tired lines,flushed cheeks,tiny slightly OPEN mouth,head angled back toward her father;no broad smile or added tears. Tomoya's face stays hidden. BACKGROUND:the original almost-white empty snowy space with faint falling flakes and soft blue-gray contact shadows beneath the kneeling bodies;no invented buildings,people,medical props or dramatic scenery. Keep original quiet vulnerable emotion. Hair uses broad/medium layered locks and restrained tapered detail with soft natural highlights;refined expressive anime faces,clean varied contours,matte fabric/fur/woven scarf textures and convincing anatomy. Coherent diffuse cold snow lighting across both people and ground,not glossy/metallic. Expand sides naturally to16:9,keep the entire original visible figures/boots/scarves in frame with comfortable margins. One opaque landscape PNG about1672x941,no text/UI/logo/watermark/collage.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-62349c3f-b31c-4ecb-90f4-c875ab80821a.png",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/FGNG18A/FGNG18A.png",
+        "role": "Original authority for both actual characters,precise kneeling embrace/anatomical occlusion,winter costume,closed eyes and white snow setting",
+        "sha256": "2184ea642c2da86886a21b03b77c4a4dac05e53d615c8191f8c3195fe1d9a6f3"
+      }
+    ],
+    "source_g00": "g00/FGNG18A.g00",
+    "source_g00_sha256": "ae4fc10edc92f737542a2a984e312b1748669b9bd5fab58c1ca196ff72fdf85e",
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ],
+    "sha256": "e57d39f2be73ec49afcc8247ddd3a56167463658686e96af4ffe97152cb99d10",
+    "raw_generated_png_preserved": true,
+    "visual_review": "All eight full original inputs and full raw outputs viewed. Four child winter portraits also viewed on gray:distinct round-o,round-vulnerable tiny-o,worried tiny-horizontal-open and half-lidded reassured open-smile expressions;pink-red headband,white earmuffs,red fur-trim coat,beige patterned scarf and original preschool proportions retained. Two fullCGs show actualTomoya/Ushio,notNagisa:closed/open eyes,back-view kneeling embrace,supporting hand,two adult boots and visible child boot,scarves/clothes/occlusion and blank snow setting checked in full and enlarged hand/face/knees/boots crops. Seasonal street retains bare foreground tree,green evergreens,falling snow and bare asphalt;apartment exterior is cool/pale without falling or accumulated snow. No CPU edits to final raw PNGs."
+  },
+  {
+    "resource": "FGNG18B",
+    "kind": "cg",
+    "alpha": false,
+    "output": "assets/art/after82/FGNG18B.png",
+    "reference": "reference/original/images/FGNG18B/FGNG18B.png",
+    "people": [
+      "Tomoya Okazaki",
+      "Ushio Okazaki"
+    ],
+    "prompt": "Edit image1,the newly selected full father/daughter snow-embrace CG,to create exact original FGNG18B shown by image2. Change ONLY Ushio's facial acting:her eyes are now OPEN,looking weakly upward toward her father's hidden face as in original image2,with the same flushed cheeks and tiny slightly OPEN mouth. Keep the face/head angle and preschool identity;no added tears or broad smile. Preserve EVERYTHING ELSE from image1:adult Tomoya's hidden face/blue hair/back-view kneeling pose,brown jacket,gray-lavender scarf and two back tails,jeans and two adult boots/soles;Ushio's small body,yellow ribbon,white earmuffs,red fur-trim coat,beige patterned fringed scarf,white trousers/visible small tan boot;supporting hand and every original finger/limb/occlusion,white snowy setting/contact shadows/snowfall and16:9 composition. Do not move bodies or redraw into a new pose. Keep refined anime illustration,coherent diffuse snow light,matte cloth and anatomy. One opaque landscape PNG1672x941,no text/UI/logo/watermark.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8697f363-43c6-462f-8b2c-cbc26f2d5bea.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after82/FGNG18A.png",
+        "role": "Exact selected new kneeling-embrace CG edit target;retain all anatomy/costumes/scarves/hands/boots/snow/framing",
+        "sha256": "e57d39f2be73ec49afcc8247ddd3a56167463658686e96af4ffe97152cb99d10"
+      },
+      {
+        "path": "reference/original/images/FGNG18B/FGNG18B.png",
+        "role": "Original authority for Ushio OPEN eyes/gaze/tiny mouth variantB",
+        "sha256": "a6dcb455e218162e3012f49916481ec6de9a1b30c4b714f8009cbedd83690ae9"
+      }
+    ],
+    "source_g00": "g00/FGNG18B.g00",
+    "source_g00_sha256": "913f537f1480b97fc52f6afd48b1a5fde51e4efce3dde52ab870a60353a118ed",
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ],
+    "sha256": "3e2529d32aab2e0d60e127cb6740a4379ea02efa7a64b47529bd669d02887b4e",
+    "raw_generated_png_preserved": true,
+    "visual_review": "All eight full original inputs and full raw outputs viewed. Four child winter portraits also viewed on gray:distinct round-o,round-vulnerable tiny-o,worried tiny-horizontal-open and half-lidded reassured open-smile expressions;pink-red headband,white earmuffs,red fur-trim coat,beige patterned scarf and original preschool proportions retained. Two fullCGs show actualTomoya/Ushio,notNagisa:closed/open eyes,back-view kneeling embrace,supporting hand,two adult boots and visible child boot,scarves/clothes/occlusion and blank snow setting checked in full and enlarged hand/face/knees/boots crops. Seasonal street retains bare foreground tree,green evergreens,falling snow and bare asphalt;apartment exterior is cool/pale without falling or accumulated snow. No CPU edits to final raw PNGs."
   }
 ]

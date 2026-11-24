@@ -663,6 +663,14 @@ window.ART_REVIEW_DATA = {
         {
           "id": "FGSB11B",
           "label": "FGSB11B · 父亲归途新增"
+        },
+        {
+          "id": "FGNG18A",
+          "label": "FGNG18A · 冬季旅途新增"
+        },
+        {
+          "id": "FGNG18B",
+          "label": "FGNG18B · 冬季旅途新增"
         }
       ],
       "versions": [
@@ -2946,6 +2954,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "f94822bf4fa1fff81f09247ecd63022ec7e2609edf7d448a1f829f63456a09eb",
               "source": "reference/original/images/FGSB11B/FGSB11B.png"
+            },
+            "FGNG18A": {
+              "src": "../reference/original/images/FGNG18A/FGNG18A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "2184ea642c2da86886a21b03b77c4a4dac05e53d615c8191f8c3195fe1d9a6f3",
+              "source": "reference/original/images/FGNG18A/FGNG18A.png"
+            },
+            "FGNG18B": {
+              "src": "../reference/original/images/FGNG18B/FGNG18B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "a6dcb455e218162e3012f49916481ec6de9a1b30c4b714f8009cbedd83690ae9",
+              "source": "reference/original/images/FGNG18B/FGNG18B.png"
             }
           }
         },
@@ -5899,6 +5933,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "d9c69e3ba42ee6b3470203cd78f9f935c2ba8686aa6b1b0fe2223c33fc1f3907",
               "source": "assets/art/after74/FGSB11B.png"
+            },
+            "FGNG18A": {
+              "src": "../assets/art/after82/FGNG18A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "e57d39f2be73ec49afcc8247ddd3a56167463658686e96af4ffe97152cb99d10",
+              "source": "assets/art/after82/FGNG18A.png"
+            },
+            "FGNG18B": {
+              "src": "../assets/art/after82/FGNG18B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "3e2529d32aab2e0d60e127cb6740a4379ea02efa7a64b47529bd669d02887b4e",
+              "source": "assets/art/after82/FGNG18B.png"
             }
           }
         },
@@ -38557,6 +38617,22 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGUS23C",
           "label": "CGUS23C · 汐发烧新增"
+        },
+        {
+          "id": "CGUS18B",
+          "label": "CGUS18B · 冬季旅途新增"
+        },
+        {
+          "id": "CGUS21B",
+          "label": "CGUS21B · 冬季旅途新增"
+        },
+        {
+          "id": "CGUS23B",
+          "label": "CGUS23B · 冬季旅途新增"
+        },
+        {
+          "id": "CGUS24B",
+          "label": "CGUS24B · 冬季旅途新增"
         }
       ],
       "versions": [
@@ -39019,6 +39095,58 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "13131b935c9b3995a7f0969a2e26fbe03c290daff6abcb248c7ec9c5d5e0162b",
               "source": "reference/original/images/cgus23c/cgus23c.png"
+            },
+            "CGUS18B": {
+              "src": "../reference/original/images/cgus18b/cgus18b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                877,
+                960
+              ],
+              "sha256": "0603543d8f0f16e2537e5a4c8f45da425d9d9b24b6a29515d29f234bf094d250",
+              "source": "reference/original/images/cgus18b/cgus18b.png"
+            },
+            "CGUS21B": {
+              "src": "../reference/original/images/cgus21b/cgus21b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                877,
+                960
+              ],
+              "sha256": "ee9f46dcef21a51f6aa9d4caa24af2a9b52484f01c8f5bf4c20c34e7b9bb5650",
+              "source": "reference/original/images/cgus21b/cgus21b.png"
+            },
+            "CGUS23B": {
+              "src": "../reference/original/images/cgus23b/cgus23b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                877,
+                960
+              ],
+              "sha256": "c674f8b742660246398ea430b91fd81628b222b5693b170692f78e7fe26db4c4",
+              "source": "reference/original/images/cgus23b/cgus23b.png"
+            },
+            "CGUS24B": {
+              "src": "../reference/original/images/cgus24b/cgus24b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                877,
+                960
+              ],
+              "sha256": "aa27f7a65a47c2406d6728eaa4cb20c8b48bf6919ae9d1ddb14c5e0d31984d21",
+              "source": "reference/original/images/cgus24b/cgus24b.png"
             }
           }
         },
@@ -39481,6 +39609,58 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "0c109191187f06b4b4e8147dc281f487368a09d9c54c94bfb37b7712dcd466f4",
               "source": "assets/art/after79/CGUS23C.png"
+            },
+            "CGUS18B": {
+              "src": "../assets/art/after82/CGUS18B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                99,
+                175,
+                987,
+                1448
+              ],
+              "sha256": "8d201a8e8aa47551962160218f072c1d21b22f029bc157b3a5ce3bbc81796475",
+              "source": "assets/art/after82/CGUS18B.png"
+            },
+            "CGUS21B": {
+              "src": "../assets/art/after82/CGUS21B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                96,
+                172,
+                994,
+                1448
+              ],
+              "sha256": "b968e0110e777298becf5d695e54f1a7675f75f5e58d7bb0d9bf5729f32c3d5a",
+              "source": "assets/art/after82/CGUS21B.png"
+            },
+            "CGUS23B": {
+              "src": "../assets/art/after82/CGUS23B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                96,
+                173,
+                991,
+                1448
+              ],
+              "sha256": "cc824573290fbafaa58d80f050e7f4f2e17e266fd7f6bebff169eafb0aa8fdaf",
+              "source": "assets/art/after82/CGUS23B.png"
+            },
+            "CGUS24B": {
+              "src": "../assets/art/after82/CGUS24B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                97,
+                172,
+                990,
+                1448
+              ],
+              "sha256": "91af9781ace923854ebe3db3dfda02a9bc9c7f21f30b55574cfb1da08f995675",
+              "source": "assets/art/after82/CGUS24B.png"
             }
           }
         }
@@ -48002,6 +48182,23 @@ window.ART_REVIEW_DATA = {
         "BG040",
         "CGAK13",
         "CGAK20"
+      ]
+    },
+    {
+      "id": "chapter-after-82",
+      "date": "after-82",
+      "name": "After Story · 雪中的旅途",
+      "resources": [
+        "BG233",
+        "BG241",
+        "BG244B",
+        "BG282",
+        "CGUS18B",
+        "CGUS21B",
+        "CGUS23B",
+        "CGUS24B",
+        "FGNG18A",
+        "FGNG18B"
       ]
     }
   ],
@@ -125285,7 +125482,391 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG233": {
+      "id": "BG233",
+      "resource": "BG233",
+      "label": "BG233 · 冬季旅途新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG233": {
+              "src": "../reference/original/images/BG233/BG233.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "761b8cb3677e0a638d4fb0b376006f3508822120c4e676199801e3bdd8413c7c",
+              "source": "reference/original/images/BG233/BG233.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG233": {
+              "src": "../assets/art/after82/BG233.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "7e4e0d682a9a5ad31f822c82bb8df650f6e39e7ba9becb2b444211275a0cffc5",
+              "source": "assets/art/after82/BG233.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG241": {
+      "id": "BG241",
+      "resource": "BG241",
+      "label": "BG241 · 冬季旅途新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG241": {
+              "src": "../reference/original/images/BG241/BG241.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "6da60d0be51c38fc14f32f4c25187b97f9d91184c82a7e3bf1772ccb2daf02e5",
+              "source": "reference/original/images/BG241/BG241.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG241": {
+              "src": "../assets/art/after82/BG241.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "429e14c7327eed58c7069fc7a3e69c4f2ff3fd1f43ca78456f4bb673bdda0e26",
+              "source": "assets/art/after82/BG241.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS18B": {
+      "id": "CGUS18B",
+      "resource": "CGUS18B",
+      "label": "CGUS18B · 冬季旅途新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS18B": {
+              "src": "../reference/original/images/cgus18b/cgus18b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                877,
+                960
+              ],
+              "sha256": "0603543d8f0f16e2537e5a4c8f45da425d9d9b24b6a29515d29f234bf094d250",
+              "source": "reference/original/images/cgus18b/cgus18b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS18B": {
+              "src": "../assets/art/after82/CGUS18B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                99,
+                175,
+                987,
+                1448
+              ],
+              "sha256": "8d201a8e8aa47551962160218f072c1d21b22f029bc157b3a5ce3bbc81796475",
+              "source": "assets/art/after82/CGUS18B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS21B": {
+      "id": "CGUS21B",
+      "resource": "CGUS21B",
+      "label": "CGUS21B · 冬季旅途新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS21B": {
+              "src": "../reference/original/images/cgus21b/cgus21b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                877,
+                960
+              ],
+              "sha256": "ee9f46dcef21a51f6aa9d4caa24af2a9b52484f01c8f5bf4c20c34e7b9bb5650",
+              "source": "reference/original/images/cgus21b/cgus21b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS21B": {
+              "src": "../assets/art/after82/CGUS21B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                96,
+                172,
+                994,
+                1448
+              ],
+              "sha256": "b968e0110e777298becf5d695e54f1a7675f75f5e58d7bb0d9bf5729f32c3d5a",
+              "source": "assets/art/after82/CGUS21B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS23B": {
+      "id": "CGUS23B",
+      "resource": "CGUS23B",
+      "label": "CGUS23B · 冬季旅途新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS23B": {
+              "src": "../reference/original/images/cgus23b/cgus23b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                877,
+                960
+              ],
+              "sha256": "c674f8b742660246398ea430b91fd81628b222b5693b170692f78e7fe26db4c4",
+              "source": "reference/original/images/cgus23b/cgus23b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS23B": {
+              "src": "../assets/art/after82/CGUS23B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                96,
+                173,
+                991,
+                1448
+              ],
+              "sha256": "cc824573290fbafaa58d80f050e7f4f2e17e266fd7f6bebff169eafb0aa8fdaf",
+              "source": "assets/art/after82/CGUS23B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS24B": {
+      "id": "CGUS24B",
+      "resource": "CGUS24B",
+      "label": "CGUS24B · 冬季旅途新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS24B": {
+              "src": "../reference/original/images/cgus24b/cgus24b.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                877,
+                960
+              ],
+              "sha256": "aa27f7a65a47c2406d6728eaa4cb20c8b48bf6919ae9d1ddb14c5e0d31984d21",
+              "source": "reference/original/images/cgus24b/cgus24b.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS24B": {
+              "src": "../assets/art/after82/CGUS24B.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                97,
+                172,
+                990,
+                1448
+              ],
+              "sha256": "91af9781ace923854ebe3db3dfda02a9bc9c7f21f30b55574cfb1da08f995675",
+              "source": "assets/art/after82/CGUS24B.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGNG18A": {
+      "id": "FGNG18A",
+      "resource": "FGNG18A",
+      "label": "FGNG18A · 冬季旅途新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGNG18A": {
+              "src": "../reference/original/images/FGNG18A/FGNG18A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "2184ea642c2da86886a21b03b77c4a4dac05e53d615c8191f8c3195fe1d9a6f3",
+              "source": "reference/original/images/FGNG18A/FGNG18A.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGNG18A": {
+              "src": "../assets/art/after82/FGNG18A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "e57d39f2be73ec49afcc8247ddd3a56167463658686e96af4ffe97152cb99d10",
+              "source": "assets/art/after82/FGNG18A.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGNG18B": {
+      "id": "FGNG18B",
+      "resource": "FGNG18B",
+      "label": "FGNG18B · 冬季旅途新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGNG18B": {
+              "src": "../reference/original/images/FGNG18B/FGNG18B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "a6dcb455e218162e3012f49916481ec6de9a1b30c4b714f8009cbedd83690ae9",
+              "source": "reference/original/images/FGNG18B/FGNG18B.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGNG18B": {
+              "src": "../assets/art/after82/FGNG18B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "3e2529d32aab2e0d60e127cb6740a4379ea02efa7a64b47529bd669d02887b4e",
+              "source": "assets/art/after82/FGNG18B.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-81"
+  "defaultChapter": "chapter-after-82"
 };
