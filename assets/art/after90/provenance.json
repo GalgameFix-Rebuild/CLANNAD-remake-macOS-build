@@ -1,0 +1,60 @@
+{
+  "scope": "One new Kouko15 source-specific bust;unchangedFuko/Kouko/background art reused. Seven final captions are native text,no caption PNGs.",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "newly_generated_images": 1,
+  "new_logical_resources": 1,
+  "physical_aliases": 0,
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "assets": [
+    {
+      "resource": "CGKO15",
+      "kind": "character",
+      "alpha": true,
+      "output": "assets/art/after90/CGKO15.png",
+      "reference": "reference/original/images/cgko15/cgko15.png",
+      "people": [
+        "Kouko Ibuki"
+      ],
+      "character": "Kouko Ibuki",
+      "variant": "Short brown hair,open brown eyes,closed concerned mouth,charcoal blouse with pale collar insets;source bust crop.",
+      "prompt": "Use case: illustration-story / identity-preserve. Asset: new CGKO15 transparent character bust for a CLANNAD remake, Kouko Ibuki (an adult woman). The attached ORIGINAL is the sole identity, expression, costume, pose and crop authority. Redraw as a polished delicate 2D anime sprite, clean varied contour lines, restrained fine internal detail, softly shaded matte cloth and naturally grouped hair. Preserve her short rounded chestnut-brown pixie/bob haircut with curved crown flow, side-swept layered bangs and visible cheek-side locks, warm brown eyes OPEN with a concerned attentive expression, slight blush, small CLOSED downturned/uncertain mouth. Keep adult feminine facial proportions without enlarging her eyes or shrinking chin. Keep original forward-facing upright posture and slight head inclination; shoulders narrow but anatomically natural. Costume separately: charcoal-gray long-sleeved button-front collared blouse/shirt with pale blue-white inset lines on both collar points, open collar, subtle center buttons and a visible chest-pocket seam on the viewer's right; preserve original cloth folds and blouse neckline. Soft neutral shared lighting, no sharp scene-specific glow or dark tint. Preserve the exact original upper-body framing: hair top around the upper eighth, shoulders and chest visible, bottom of torso cropped at the bottom edge, no hands, no legs, no added props. Keep original4:3 landscape canvas around1448x1086 and proportional positioning within transparent margins. Do not stretch into a tall full-body sprite or add a pedestal. Output PNG with genuinely transparent background; no black backdrop, white rectangle, text, UI, border, logo or watermark.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-9a0af821-81c6-4708-a7fa-b73249b76c3d.png",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/cgko15/cgko15.png",
+          "role": "Original identity/pose/expression/costume/crop authority",
+          "sha256": "fee0c4980cf146ddc3a84d6f435da5d97ee6333d32fc2056fdc52aadeb9d6815"
+        }
+      ],
+      "generation_reference": "reference/original/images/cgko15/cgko15.png",
+      "generation_reference_sha256": "fee0c4980cf146ddc3a84d6f435da5d97ee6333d32fc2056fdc52aadeb9d6815",
+      "source_g00": "g00/cgko15.g00",
+      "source_g00_sha256": "29ad48539a2ee8c66f8adeccaa662265d5d36cee303ba315b53a9fbf34b571d3",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        425,
+        115,
+        1034,
+        1086
+      ],
+      "source_opaque_bounds": [
+        375,
+        107,
+        913,
+        960
+      ],
+      "sha256": "a9818a4721aa1efeef26d17c47418cdfff85c8e968b815639be5f27fe23049b8",
+      "raw_generated_png_preserved": true,
+      "visual_review": [
+        "Full original and entire raw transparent PNG viewed;Kouko adult identity,short haircut,concerned closed mouth,collar insets/chest pocket,neutral lighting and intentional lower torso crop retained. Raw bytes unchanged;source alpha128 layout adopted,native verification pending."
+      ]
+    }
+  ],
+  "verification": "assets/art/after90-verification.json"
+}

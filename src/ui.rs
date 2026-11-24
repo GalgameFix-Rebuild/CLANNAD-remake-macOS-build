@@ -383,6 +383,10 @@ impl Ui {
         }
         self.audio
             .set_music_gain(self.director.state.music.gain(self.director.now_ms));
+        if voice && let Some((id,start))=&self.director.state.effects.caption_voice {
+            self.audio.play_caption_voice_at(id,self.director.now_ms.saturating_sub(*start));
+            return;
+        }
         self.audio
             .play_voice(if voice && self.director.is_message() {
                 if self.director.state.effects.message_voice_bound {
@@ -805,6 +809,10 @@ impl Ui {
                 } else {
                     "自动阅读已关闭"
                 });
+            }
+            Action::Replay if self.director.state.effects.caption_voice.is_some() => {
+                let (id,_)=self.director.state.effects.caption_voice.as_ref().unwrap();
+                self.audio.play_caption_voice_at(id,0);
             }
             Action::Replay => {
                 self.audio

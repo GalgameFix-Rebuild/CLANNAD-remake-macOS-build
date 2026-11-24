@@ -1,0 +1,14 @@
+{
+  "fixtures": [
+    {
+      "name": "source-no-Fuko-title-exit-remains-closed",
+      "synthetic": true,
+      "normal_progress_granted": false,
+      "base_profile_file": "assets/direction/after89-completion-profiles.json",
+      "base_profile_index": 0,
+      "overrides": {
+        "@子育て編で風子来訪": 0
+      }
+    }
+  ]
+}

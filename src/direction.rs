@@ -359,6 +359,8 @@ pub enum Step {
         source: Option<VoiceSource>,
         #[serde(default)]
         effect_only: bool,
+        #[serde(default)]
+        caption_voice: bool,
     },
     Wait {
         duration_ms: u64,
@@ -472,10 +474,15 @@ struct CompatibleRevision {
     #[serde(default)]
     finished_cursors: HashMap<String, usize>,
     #[serde(default)]
+    conditional_finished_cursors: HashMap<String, ConditionalFinished>,
+    #[serde(default)]
     message_restarts: HashMap<String, (String, usize)>,
     #[serde(default)]
     tail_cursors: Vec<usize>,
 }
+
+#[derive(Debug, Deserialize)]
+struct ConditionalFinished { cursor: usize, variable: String, equals: i32 }
 
 impl CompatibleRevision {
     fn map_cursor(&self, cursor: usize) -> Option<usize> {
@@ -1287,6 +1294,7 @@ impl Director {
                     self.show_window(true);
                     self.state.effects.message_clear = false;
                     self.state.effects.message_instant = !wait_for_input;
+                    self.state.effects.caption_voice = None;
                     self.state.effects.message_voice = self.state.effects.pending_voice.take();
                     self.state.effects.message_voice_bound = true;
                     self.state.message = Some(node_id.clone());
@@ -1470,7 +1478,9 @@ impl Director {
                     clip_id,
                     source,
                     effect_only,
+                    caption_voice,
                 } => {
+                    self.state.effects.caption_voice = caption_voice.then_some((clip_id.clone(),self.now_ms));
                     self.state.effects.voice_started_ms = self.now_ms;
                     // seen9071's hit vocalization is an effect, rather than
                     // the next narrative message's recorded dialogue voice.
@@ -2146,6 +2156,7 @@ impl Director {
                 .message
                 .as_ref()
                 .and_then(|id| revision.message_restarts.get(id));
+            let conditional_finished=saved.state.message.as_ref().and_then(|id| self.score.compatible_revisions.iter().rev().find_map(|r| r.conditional_finished_cursors.get(id)));
             saved.cursor = if let Some((id, cursor)) = restart {
                 saved.state.message = Some(id.clone());
                 saved.gate = Gate::Ready;
@@ -2153,6 +2164,8 @@ impl Director {
             // A prior chapter endpoint can still be terminal on one source
             // branch. Resume its explicit continuation first so saved flags
             // select that branch; unrelated endings have no continuation map.
+            } else if saved.gate == Gate::Finished && let Some(continuation)=conditional_finished {
+                if saved.state.flags.get(&continuation.variable).copied().unwrap_or(0)==continuation.equals {continuation.cursor}else{self.score.steps.len()}
             } else if saved.gate == Gate::Finished
                 && let Some(cursor) = saved
                     .state
@@ -2433,12 +2446,13 @@ impl Director {
                                     | "RAIN_OUT"
                                     | "KUMA"
                                     | "DANGO"
+                                    | "SIZEN"
                             )
                         )
                         && (track.looping
                             == matches!(
                                 track.resource.as_deref(),
-                                Some("AME" | "NAMI" | "RING" | "MUSHI" | "RAIN_IN" | "RAIN_OUT" | "HIGURASHI" | "ABURA" | "DANGO")
+                                Some("AME" | "NAMI" | "RING" | "MUSHI" | "RAIN_IN" | "RAIN_OUT" | "HIGURASHI" | "ABURA" | "DANGO" | "SIZEN")
                             ))
                         && track.volume.valid(saved.now_ms)
                         && track.started_ms <= saved.now_ms
@@ -2534,6 +2548,7 @@ impl Director {
             "影片或结局演出时钟无效"
         );
         ensure!(saved.state.effects.true_credits.is_none_or(|start| start <= saved.now_ms) && saved.state.effects.true_credits_skip_fade.is_none_or(|(start,duration)| saved.state.effects.true_credits.is_some() && start <= saved.now_ms && duration == 2500), "真结局字幕时钟无效");
+        ensure!(saved.state.effects.caption_voice.as_ref().is_none_or(|(id,start)| *start<=saved.now_ms && self.score.steps.iter().any(|s|matches!(s,Step::Voice{clip_id,caption_voice:true,..}if clip_id==id))), "字幕配音状态无效");
         ensure!(saved.state.effects.real_clocks.len()<=16 && saved.state.effects.real_clocks.iter().all(|(i,t)| *i<16 && *t<=saved.now_ms), "演出绝对时钟无效");
         ensure!(saved.state.effects.graphic_captions.len()<=16 && saved.state.effects.graphic_captions.iter().all(|c| c.index<16 && c.started_ms<=saved.now_ms && c.duration_ms<=10000 && c.clearing_ms.is_none_or(|t|t<=10000) && c.x.is_finite() && c.y.is_finite() && c.x>=0. && c.x<=1600. && c.y>=0. && c.y<=1200. && (c.resource=="KOTOMI_CARD" || crate::captions::get(&c.resource).is_some() || (crate::assets::art(&format!("{}_ZH",c.resource)).is_some() && crate::assets::art(&c.resource).is_some()))), "图形文字状态无效");
         ensure!(saved.state.effects.light_gain_resource.as_deref().is_none_or(|r|["SHGET00","SHGET01","SHGET02"].contains(&r) && crate::assets::art(r).is_some()), "光玉手部资源无效");
@@ -3597,3 +3612,6 @@ mod tests_after88;
 
 #[cfg(test)]
 mod tests_after89;
+
+#[cfg(test)]
+mod tests_after90;

@@ -49087,6 +49087,31 @@ window.ART_REVIEW_DATA = {
         "FGSB13B",
         "FGSB02"
       ]
+    },
+    {
+      "id": "chapter-after-90",
+      "date": "after-90",
+      "name": "After Story · 尾声",
+      "resources": [
+        "BG033",
+        "BG040",
+        "CGFU10C",
+        "CGFU12C",
+        "CGFU16C",
+        "CGFU17C",
+        "CGFU18C",
+        "CGFU19C",
+        "CGFU20C",
+        "CGFU21C",
+        "CGFU30C",
+        "CGFU31C",
+        "CGFU32C",
+        "CGFU33C",
+        "CGKO10",
+        "CGKO11",
+        "CGKO13",
+        "CGKO15"
+      ]
     }
   ],
   "chapterAssets": {
@@ -128021,7 +128046,57 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "CGKO15": {
+      "id": "CGKO15",
+      "resource": "CGKO15",
+      "label": "CGKO15 · 尾声新增",
+      "kind": "character",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKO15": {
+              "src": "../reference/original/images/cgko15/cgko15.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                375,
+                107,
+                913,
+                960
+              ],
+              "sha256": "fee0c4980cf146ddc3a84d6f435da5d97ee6333d32fc2056fdc52aadeb9d6815",
+              "source": "reference/original/images/cgko15/cgko15.png",
+              "presentation": "sprite"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKO15": {
+              "src": "../assets/art/after90/CGKO15.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                425,
+                115,
+                1034,
+                1086
+              ],
+              "sha256": "a9818a4721aa1efeef26d17c47418cdfff85c8e968b815639be5f27fe23049b8",
+              "source": "assets/art/after90/CGKO15.png",
+              "presentation": "sprite"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-89"
+  "defaultChapter": "chapter-after-90"
 };

@@ -1,0 +1,29 @@
+{
+  "previous_git_commit": "cdd06538fefad29b86072dba1a39689c89ff0b8d",
+  "previous_fingerprint": "dc45a840d30d6a3d",
+  "previous_events": 199473,
+  "previous_messages": 101252,
+  "previous_score": "assets/direction/opening-after89-complete-v5.json",
+  "previous_story": "assets/story/opening-after89-complete-v5.json",
+  "previous_boundary": "after-story.19140470",
+  "chapter_key": "after-90",
+  "title": "After Story · 尾声",
+  "source_ranges": {
+    "seen6803.ss": [
+      668,
+      1283
+    ]
+  },
+  "previous_art_count": 1611,
+  "previous_art_canonical_sha256": "0a86cef7d286cb462b526100baae44a06be4b102eb23aaab74fda99d8685a032",
+  "previous_scene_anchors": 5356,
+  "previous_scene_anchors_canonical_sha256": "d9fdfb80b9825bb24d7a9f4849f6a8bf00736a4e83332ed6e0b4ab47d40df3b3",
+  "scope_notes": [
+    "Actual prior two normal13/rescue/truecredit profiles retained byte-for-byte flags;some inherited source flags may already indicate final trueend. Do not erase prior progress or inject a fresh flag into normal profiles;retain source final assignment at1267 and use explicitly declared predicate-only fixtures if needed.",
+    "OriginalCGKO15is lower-case extraction cgko15. Fulloriginal and selectedraw1448x1086transparentPNG viewed;readyinartifacts,notadoptedyet. BlackfinalFGMS35..41are text-only,read original text20 IDs2480..2540 as native whiteglyphs,zero newbitmapcopies.",
+    "Preserve original first two dialogue lines onwhite beforeBG033/BGM14. Thenoriginalschoolroad/hospitalBG040,12existingFukocasualsprites+3Kouko unchangedreuse. No newchild/treeCGinventedfromfinalvoicenarration.",
+    "Need validate conditionalFinishedrev mapping: visitingFuko1 reopens89Finished into90;Fuko0remainsFinishedwithsameclock/stage,notreplaying2s/title. Also previous89live/Time naturalcredits andactualskip remaining7500 sourceclock mustresume to90 whileFuko0sourceexitends.",
+    "Seven KOE2 caption voices use an independent resumable caption_voice clock;restore selects the spoken caption at its saved offset rather than repeating lastKouko dialogue. Native text follows original white glyphs on black,crossfade1000ms/clear1000ms and sourcewaits.",
+    "SIZEN source waveform is byte-identical to existing assets/audio/nature.wav;effect-SIZEN is a relative symlink,source PCM0loop/fade uses one physical waveform. Title ambience reads the same embedded canonical bytes."
+  ]
+}

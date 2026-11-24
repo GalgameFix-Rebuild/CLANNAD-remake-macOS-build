@@ -17,6 +17,7 @@ pub struct StageEffects {
     pub message_clear: bool,
     pub message_instant: bool,
     pub voice_started_ms: u64,
+    pub caption_voice: Option<(String, u64)>,
     pub pending_voice: Option<String>,
     pub message_voice: Option<String>,
     pub message_voice_bound: bool,

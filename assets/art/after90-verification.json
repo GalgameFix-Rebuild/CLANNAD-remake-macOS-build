@@ -1,0 +1,962 @@
+{
+  "status": "completed",
+  "chapter_key": "after-90",
+  "title": "After Story · 尾声",
+  "score_fingerprint": "4cfb9547a5b7d3fd",
+  "user_art_acceptance": "pending",
+  "review_scope": "Original complete129-message epilogue,133activevoices,one newtransparent Kouko sprite,seven native final captions,source naturePCMloop/fade;conditional previousFinished upgrade and affected saves/history/navigation only.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "cdd06538fefad29b86072dba1a39689c89ff0b8d",
+    "previous_fingerprint": "dc45a840d30d6a3d",
+    "previous_events": 199473,
+    "previous_messages": 101252,
+    "previous_score": "assets/direction/opening-after89-complete-v5.json",
+    "previous_story": "assets/story/opening-after89-complete-v5.json",
+    "previous_boundary": "after-story.19140470",
+    "chapter_key": "after-90",
+    "title": "After Story · 尾声",
+    "source_ranges": {
+      "seen6803.ss": [
+        668,
+        1283
+      ]
+    },
+    "previous_art_count": 1611,
+    "previous_art_canonical_sha256": "0a86cef7d286cb462b526100baae44a06be4b102eb23aaab74fda99d8685a032",
+    "previous_scene_anchors": 5356,
+    "previous_scene_anchors_canonical_sha256": "d9fdfb80b9825bb24d7a9f4849f6a8bf00736a4e83332ed6e0b4ab47d40df3b3",
+    "scope_notes": [
+      "Actual prior two normal13/rescue/truecredit profiles retained byte-for-byte flags;some inherited source flags may already indicate final trueend. Do not erase prior progress or inject a fresh flag into normal profiles;retain source final assignment at1267 and use explicitly declared predicate-only fixtures if needed.",
+      "OriginalCGKO15is lower-case extraction cgko15. Fulloriginal and selectedraw1448x1086transparentPNG viewed;readyinartifacts,notadoptedyet. BlackfinalFGMS35..41are text-only,read original text20 IDs2480..2540 as native whiteglyphs,zero newbitmapcopies.",
+      "Preserve original first two dialogue lines onwhite beforeBG033/BGM14. Thenoriginalschoolroad/hospitalBG040,12existingFukocasualsprites+3Kouko unchangedreuse. No newchild/treeCGinventedfromfinalvoicenarration.",
+      "Need validate conditionalFinishedrev mapping: visitingFuko1 reopens89Finished into90;Fuko0remainsFinishedwithsameclock/stage,notreplaying2s/title. Also previous89live/Time naturalcredits andactualskip remaining7500 sourceclock mustresume to90 whileFuko0sourceexitends.",
+      "Seven KOE2 caption voices use an independent resumable caption_voice clock;restore selects the spoken caption at its saved offset rather than repeating lastKouko dialogue. Native text follows original white glyphs on black,crossfade1000ms/clear1000ms and sourcewaits.",
+      "SIZEN source waveform is byte-identical to existing assets/audio/nature.wav;effect-SIZEN is a relative symlink,source PCM0loop/fade uses one physical waveform. Title ambience reads the same embedded canonical bytes."
+    ]
+  },
+  "totals": {
+    "messages": 101381,
+    "events": 199881,
+    "original_voices": 42705,
+    "logical_art_resources": 1612,
+    "canonical_art_pngs": 1603,
+    "checkpoints": 7676,
+    "timeline_anchors": 5443,
+    "timeline_kinds": {
+      "scene": 6697,
+      "choice": 310
+    },
+    "timeline_links": 7984
+  },
+  "incremental": {
+    "messages": 129,
+    "genuine_messages": 129,
+    "events": 408,
+    "original_voices_used": 133,
+    "new_voice_files": 133,
+    "new_music": 0,
+    "new_effect_logical_aliases": 1,
+    "new_physical_effect_files": 0,
+    "new_pngs": 1,
+    "reused_art": 17,
+    "new_timeline_anchors": 87,
+    "new_choices": 0,
+    "native_final_captions": 7
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 4,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after90/python-tests.log",
+      "artifacts/after90/rust-tests.log",
+      "artifacts/after90/rust-ui-tests.log"
+    ],
+    "audio": {
+      "scope": "Only133new canonical original voices fully decoded and byte-compared;source SIZEN alias reuses exact existing nature waveform without copy. Oldlibrary notdecoded.",
+      "new_voice_count": 133,
+      "new_voice_ids": [
+        "680301320",
+        "680301340",
+        "680301360",
+        "680301380",
+        "680301400",
+        "680301420",
+        "680301440",
+        "680301460",
+        "680301480",
+        "680301500",
+        "680301520",
+        "680301540",
+        "680301560",
+        "680301580",
+        "680301600",
+        "680301620",
+        "680301640",
+        "680301660",
+        "680301680",
+        "680301700",
+        "680301720",
+        "680301740",
+        "680301760",
+        "680301780",
+        "680301800",
+        "680301820",
+        "680301840",
+        "680301860",
+        "680301880",
+        "680301900",
+        "680301920",
+        "680301940",
+        "680301960",
+        "680301980",
+        "680302000",
+        "680302020",
+        "680302040",
+        "680302060",
+        "680302080",
+        "680302100",
+        "680302120",
+        "680302140",
+        "680302160",
+        "680302180",
+        "680302200",
+        "680302220",
+        "680302240",
+        "680302260",
+        "680302280",
+        "680302300",
+        "680302320",
+        "680302340",
+        "680302380",
+        "680302400",
+        "680302420",
+        "680302440",
+        "680302460",
+        "680302480",
+        "680302500",
+        "680302520",
+        "680302540",
+        "680302560",
+        "680302580",
+        "680302620",
+        "680302640",
+        "680302660",
+        "680302680",
+        "680302700",
+        "680302720",
+        "680302740",
+        "680302760",
+        "680302780",
+        "680302800",
+        "680302820",
+        "680302840",
+        "680302860",
+        "680302880",
+        "680302900",
+        "680302920",
+        "680302940",
+        "680302960",
+        "680302980",
+        "680303000",
+        "680303020",
+        "680303040",
+        "680303060",
+        "680303080",
+        "680303100",
+        "680303120",
+        "680303140",
+        "680303160",
+        "680303180",
+        "680303200",
+        "680303220",
+        "680303240",
+        "680303260",
+        "680303280",
+        "680303300",
+        "680303320",
+        "680303340",
+        "680303360",
+        "680303380",
+        "680303400",
+        "680303420",
+        "680303440",
+        "680303460",
+        "680303480",
+        "680303500",
+        "680303520",
+        "680303540",
+        "680303560",
+        "680303580",
+        "680303600",
+        "680303620",
+        "680303640",
+        "680303660",
+        "680303680",
+        "680303700",
+        "680303720",
+        "680303740",
+        "680303760",
+        "680303780",
+        "680303800",
+        "680303820",
+        "680303840",
+        "680303860",
+        "800000720",
+        "800000740",
+        "800000760",
+        "800000780",
+        "800000800",
+        "800000820",
+        "800000840"
+      ],
+      "new_music_assets": [],
+      "new_effect_assets": [
+        "assets/audio/effect-SIZEN.wav"
+      ],
+      "new_physical_effect_files": 0,
+      "checks": [
+        {
+          "output": "assets/audio/effect-SIZEN.wav",
+          "canonical": "assets/audio/nature.wav",
+          "existing_alias": true
+        },
+        {
+          "output": "assets/audio/voice-680301320.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301340.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301360.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301380.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301400.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301420.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301440.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301460.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301480.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301500.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301520.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301540.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301560.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301580.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301600.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301620.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301640.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301660.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301680.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301700.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301720.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301740.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301760.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301780.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301800.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301820.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301840.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301860.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301880.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301900.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301920.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301940.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301960.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680301980.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302000.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302020.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302040.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302060.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302080.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302100.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302120.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302140.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302160.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302180.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302200.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302220.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302240.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302260.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302280.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302300.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302320.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302340.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302380.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302400.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302420.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302440.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302460.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302480.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302500.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302520.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302540.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302560.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302580.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302620.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302640.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302660.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302680.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302700.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302720.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302740.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302760.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302780.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302800.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302820.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302840.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302860.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302880.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302900.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302920.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302940.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302960.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680302980.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303000.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303020.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303040.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303060.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303080.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303100.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303120.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303140.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303160.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303180.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303200.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303220.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303240.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303260.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303280.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303300.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303320.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303340.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303360.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303380.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303400.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303420.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303440.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303460.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303480.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303500.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303520.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303540.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303560.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303580.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303600.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303620.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303640.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303660.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303680.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303700.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303720.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303740.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303760.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303780.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303800.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303820.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303840.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-680303860.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-800000720.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-800000740.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-800000760.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-800000780.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-800000800.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-800000820.ogg",
+          "decode_exit": 0
+        },
+        {
+          "output": "assets/audio/voice-800000840.ogg",
+          "decode_exit": 0
+        }
+      ]
+    },
+    "comparison": "artifacts/after90/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 15,
+      "record": "artifacts/after90/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 25,
+      "record": "artifacts/after90/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 40,
+  "native_caption_voice_checks": [
+    {
+      "clip": "800000720",
+      "elapsed_ms": 660,
+      "audio_position_ms": 710
+    },
+    {
+      "clip": "800000740",
+      "elapsed_ms": 684,
+      "audio_position_ms": 710
+    },
+    {
+      "clip": "800000760",
+      "elapsed_ms": 652,
+      "audio_position_ms": 680
+    },
+    {
+      "clip": "800000780",
+      "elapsed_ms": 647,
+      "audio_position_ms": 650
+    },
+    {
+      "clip": "800000800",
+      "elapsed_ms": 680,
+      "audio_position_ms": 710
+    },
+    {
+      "clip": "800000820",
+      "elapsed_ms": 653,
+      "audio_position_ms": 680
+    },
+    {
+      "clip": "800000840",
+      "elapsed_ms": 641,
+      "audio_position_ms": 680
+    }
+  ],
+  "native_previous_save_clock_checks": [
+    {
+      "fixture": "after90-old89-actual-replay-skip",
+      "expected_remaining_ms": 7000,
+      "actual_elapsed_ms": 7056,
+      "original_finished_closed": false
+    },
+    {
+      "fixture": "after89-genuine-finished-0",
+      "expected_remaining_ms": 0,
+      "actual_elapsed_ms": 333,
+      "original_finished_closed": false
+    },
+    {
+      "fixture": "after89-timed-near-natural-end",
+      "expected_remaining_ms": 6000,
+      "actual_elapsed_ms": 6007,
+      "original_finished_closed": false
+    },
+    {
+      "fixture": "after89-actual-skip-0",
+      "expected_remaining_ms": 7500,
+      "actual_elapsed_ms": 7540,
+      "original_finished_closed": false
+    },
+    {
+      "fixture": "after89-fixture-no-Fuko-closed",
+      "expected_remaining_ms": 0,
+      "actual_elapsed_ms": 0,
+      "original_finished_closed": true
+    }
+  ],
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "Only original epilogue,newKouko15 sprite,seven final captions and affected prior save interfaces;existing Fuko/Kouko/background baselines reused.",
+    "viewed": [
+      "native-review/native-saves-0.jpg",
+      "native-review/native-saves-1.jpg",
+      "native-saves/saved-scenes/after90-art-Kouko15-road.png",
+      "native-saves/saved-scenes/after90-before-final-white-flag.png",
+      "review-browser/after90-CGKO15.png",
+      "native-review/native-navigation-0.jpg"
+    ],
+    "findings": [
+      "One raw1448x1086transparentKouko sprite retains source adult identity,short hair,concerned mouth,collar insets,pocket and bust crop;sourcealpha128layout aligns body and bottom crop. Actual road and hospital contexts viewed;neutral lighting does not conflict.",
+      "Seven original Chinese text20 captions render white on black,original punctuation/fades/holds retained;actual Fuko voice ID/actor4 and restored playback positions verified separately from lastKouko dialogue. No caption PNGs or new child/tree CG invented.",
+      "SourceSIZEN PCM0loop/fade reuses existing identical nature waveform. Finalwhite/closedwindow and source final ending seen;first epilogue messages remain onwhite before BGM14/road setup.",
+      "Actual prior Finished,near-natural-end and skip saves enter epilogue;old no-Fuko Finished remains original Coda ending with identical clock. Akio and parenting endings remain closed. New source129messages/133voices and allbookmarks tested;no wholehistorical sweep."
+    ]
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "genuine_paths": 2,
+    "initial_lights": [
+      13,
+      13
+    ],
+    "source_Fuko_visit_prerequisite": true,
+    "genuine_completion_record": "artifacts/after90/genuine-completions.json",
+    "all_new_message_bookmarks_restored": 129,
+    "source_active_voice_cues": 133,
+    "music": "BGM14",
+    "source_first_two_messages_on_white_before_music": true,
+    "final_caption_ids": [
+      "FGMS35",
+      "FGMS36",
+      "FGMS37",
+      "FGMS38",
+      "FGMS39",
+      "FGMS40",
+      "FGMS41"
+    ],
+    "caption_source_text_ids": [
+      20002480,
+      20002490,
+      20002500,
+      20002510,
+      20002520,
+      20002530,
+      20002540
+    ],
+    "caption_colors": [
+      255,
+      255,
+      255
+    ],
+    "caption_voice_is_independent_from_last_dialogue": true,
+    "caption_voice_seek_restores_saved_elapsed_position": true,
+    "caption_voice_actor": 4,
+    "final_nature_resource": "SIZEN",
+    "final_nature_channel": 0,
+    "final_nature_looping": true,
+    "nature_fade_ms": 4000,
+    "nature_asset_reuses_existing_canonical": true,
+    "actual_timed_gates_restored": 26,
+    "last": "after-story.19141800",
+    "last_background": "BG040",
+    "last_portrait": "CGKO13",
+    "post_last_waits_and_transitions_ms": 40000,
+    "inherited_window_close_ms": 300,
+    "post_last_total_ms": 40300,
+    "final_trueend_assignment_after_last_ms": 38300,
+    "actual_parent_profiles_already_retain_previous_final_flag": true,
+    "normal_parent_flags_never_erased_or_injected": true,
+    "first_final_assignment_verified_only_in_declared_runtime_fixture": "assets/direction/after90-final-flag-fixture.json",
+    "old_finished_conditional_variable": "@子育て編で風子来訪",
+    "old_Fuko1_finished_resumes_to": "after-story.19140520",
+    "old_Fuko0_finished_keeps_original_exit_and_clock": true,
+    "old_actual_natural_time_remaining_ms": 6000,
+    "old_actual_skip_remaining_ms": 7500,
+    "old_partial_skip_remaining_ms": 7000,
+    "old_other_ending_branches_remain_closed": true,
+    "light_reward": false,
+    "source_final_return_to_title": true,
+    "stop_at": "seen6803 original final RETURNMENU_NOFADEOUT;no invented next story"
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after90/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "5389717e514fdaf2a4e51ed03906f10cb613f13fa0ab1a3e56dee690b4cd498b",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "HEAD plus this chapter source only;private UI/audio/font/history/art changes preserved. All17 newly reused art bytes match HEAD;directassetlinks,noPNGcopies.",
+      "base_commit": "cdd06538fefad29b86072dba1a39689c89ff0b8d",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after90/build-src",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/effects.rs",
+        "src/direction/tests_after90.rs",
+        "src/ui.rs",
+        "src/audio.rs",
+        "src/ui/progress.rs",
+        "src/ui/diagnostics.rs"
+      ],
+      "assets": "directexistingassets;only new/affected resources checked"
+    }
+  },
+  "reuse": "assets/art/after90-reuse.json",
+  "storage": {
+    "new_canonical_art_pngs": 1,
+    "new_logical_art_resources": 1,
+    "physical_art_aliases": 0,
+    "caption_PNG_copies": 0,
+    "page_png_copies": 0,
+    "nature_waveform_copies": 0,
+    "raw_PNG_unmodified": true,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

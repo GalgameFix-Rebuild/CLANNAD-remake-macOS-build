@@ -410,6 +410,7 @@ impl Ui {
             );
             let _ = writeln!(out, "  movie_fade_to_white={:?}", effects.movie_fade_to_white);
             if effects.movie.as_ref().is_some_and(|m| m.resource == "SZZC") { let _ = writeln!(out, "  memory_captions={:?}", effects.graphic_captions); }
+            if let Some((id,start))=&effects.caption_voice {let _=writeln!(out,"  caption_voice={id} started_ms={start} elapsed_ms={}",now.saturating_sub(*start));}
             if let Some(start) = effects.true_credits {
                 let elapsed=now.saturating_sub(start);
                 let photo=clannad_remake::credits::CUES.iter().rfind(|(at,_,_)| elapsed>=*at).map_or("FGNG20",|(_,r,_)|*r);

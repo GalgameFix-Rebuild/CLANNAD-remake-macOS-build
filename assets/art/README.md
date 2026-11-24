@@ -313,3 +313,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 小镇的奇迹：新增1张原始生成FGNG19小镇光景CG，出生背景BG244BM／渚CG FGNG15A直接复用。页面原图／现用图均引用源文件，无PNG副本。原旅途记忆影片在独立cinematics清单中维护，重复保持帧引用同一JPEG。见 [after88-reuse.json](after88-reuse.json)、[after88-verification.json](after88-verification.json) 与 [影片来源](../cinematics/memories/provenance.json)。
 
 - After Story 献给小镇的歌：新增9张原始生成全家／列车／片尾家庭CG，16项既有美术复用。15张回忆图直接读取既有CG，并在内存应用数值淡白边缘；不另存照片PNG。8张原版文字字幕硬链接已有提取文件。页面保持直接引用，无PNG副本。见 [after89-reuse.json](after89-reuse.json)、[after89-verification.json](after89-verification.json)、[片尾来源](../cinematics/true-credits/provenance.json)。
+
+- After Story 尾声：新增1张原始生成透明CGKO15公子胸像，保持原姿势／表情／衣领／胸袋和裁切；17项旧美术直接复用。7句最终白字用原文本与现有字体呈现，不新增文字PNG；页面继续读取原件，无PNG副本。见 [after90-reuse.json](after90-reuse.json)、[after90-verification.json](after90-verification.json)。

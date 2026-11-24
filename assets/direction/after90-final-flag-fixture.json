@@ -1,0 +1,12 @@
+{
+  "name": "first-final-flag-assignment-after-spoken-coda",
+  "synthetic": true,
+  "normal_progress_granted": false,
+  "base_profile_file": "assets/direction/after89-completion-profiles.json",
+  "base_profile_index": 0,
+  "applied_at_message": "after-story.19141800",
+  "overrides": {
+    "@トゥルーエンドを見た": 0
+  },
+  "reason": "Actual recovered profiles already retain a prior trueend flag;this runtime-only fixture observes the original final assignment time without altering normal profiles."
+}

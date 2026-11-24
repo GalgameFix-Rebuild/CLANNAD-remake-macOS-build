@@ -3,7 +3,8 @@ import json,hashlib,unittest,subprocess
 from pathlib import Path
 from after89 import BASE,PREVIOUS_FINGERPRINT
 
-def read(p):return json.loads((BASE/p).read_text())
+from chapter_test_fixture import fixture_reader
+read=fixture_reader('after89')
 class AfterTrueCreditsTests(unittest.TestCase):
  @classmethod
  def setUpClass(c):

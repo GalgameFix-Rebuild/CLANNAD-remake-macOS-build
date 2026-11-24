@@ -511,6 +511,22 @@ def main():
                         capture(shot+'-after-key')
                     else:raise AssertionError(movie_resource)
                     record['advance']=advanced
+                if effects.get('caption_voice'):
+                    clip,started=effects['caption_voice']
+                    assert f'caption_voice={clip} started_ms={started} ' in result,result
+                    voice_line=next(line for line in result.splitlines()if f'audio voice id={clip} ' in line)
+                    assert 'original=koe/z8000.ovk' in voice_line,voice_line
+                    if 'state=not_loaded'in voice_line:
+                        duration=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',str(BASE/f'assets/audio/voice-{clip}.ogg')],text=True))*1000
+                        assert saved['direction']['now_ms']-started>=duration,voice_line
+                    else:assert any(f'state={state}'in voice_line for state in ['playing','finished']),voice_line
+                    elapsed=int(re.search(r'caption_voice=\d+ started_ms=\d+ elapsed_ms=(\d+)',result)[1])
+                    position=int(re.search(r'position_ms=(\d+)',voice_line)[1])
+                    assert abs(position-elapsed)<1500,(elapsed,position,voice_line)
+                    pcm=effects.get('ambient',{}).get('0')
+                    if pcm and pcm.get('resource')=='SIZEN'and pcm.get('fade_to',1)>0:
+                        assert 'audio ambient0 id=SIZEN 'in result and 'asset=assets/audio/effect-SIZEN.wav'in result,result
+                    record['caption_voice_resume']=dict(clip=clip,elapsed_ms=elapsed,audio_position_ms=position)
                 if fixture.stem=='after89-last-auto-0':
                     deadline=time.monotonic()+12
                     while True:

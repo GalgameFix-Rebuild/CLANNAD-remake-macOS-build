@@ -1,0 +1,68 @@
+{
+  "source_commit": "cdd06538fefad29b86072dba1a39689c89ff0b8d",
+  "source_score_fingerprint": "dc45a840d30d6a3d",
+  "source_record": "artifacts/after89/genuine-completions.json",
+  "runtime_completions": 2,
+  "synthetic_flags": false,
+  "records": [
+    {
+      "profile_index": 0,
+      "base_profile_index": 0,
+      "original_prefix_choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "normal_original_replay_call_option": 0
+    },
+    {
+      "profile_index": 1,
+      "base_profile_index": 1,
+      "original_prefix_choices": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "normal_original_replay_call_option": 0
+    }
+  ]
+}

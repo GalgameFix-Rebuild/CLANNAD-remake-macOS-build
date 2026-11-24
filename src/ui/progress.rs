@@ -1320,4 +1320,13 @@ mod tests {
         ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
 
+    #[test]
+    fn after90_epilogue_new_sprite_history_and_independent_caption_voice_saves() {
+        let path=std::env::temp_dir().join(format!("clannad-after90-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["after-story.19140520","after-story.19140540","after-story.19140620","after-story.19141160"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert_eq!(ui.director.state.flags.get("@光"),Some(&13));assert!(!ui.director.state.date_visible());}
+        ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("尾声")));assert!(ui.story_progress.flags.is_empty());
+        ui.perform(Action::Jump("after-story.19141800".into()));for _ in 0..60{if ui.director.state.portraits.first().is_some_and(|r|r=="FGMS37"){break;}tick(&mut ui);}assert_eq!(ui.director.state.effects.caption_voice.as_ref().unwrap().0,"800000760");let cues=ui.director.tick(400);ui.apply_cues(cues);let saved=ui.director.snapshot();ui.save(2);ui.load(2);assert_eq!(ui.director.snapshot(),saved);let voices=ui.audio.diagnostics();let voice=voices.iter().find(|v|v.channel=="voice").unwrap();assert_eq!(voice.id,"800000760");assert!(voice.position_ms>=400&&voice.position_ms<1000);let frame=ui.frame();assert!(frame.text.iter().any(|t|t.id.contains("FGMS37")&&t.value.contains("你叫什么名字")));assert_eq!(ui.director.state.effects.message_voice.as_deref(),Some("680303860"));assert_eq!(ui.director.state.effects.caption_voice.as_ref().unwrap().0,"800000760");
+        for _ in 0..80{if ui.director.gate==clannad_remake::direction::Gate::Finished{break;}tick(&mut ui);}assert_eq!(ui.director.gate,clannad_remake::direction::Gate::Finished);assert_eq!(ui.director.state.resource,"SIRO");ui.save(3);ui.load(3);assert_eq!(ui.view,View::End);ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
+
 }

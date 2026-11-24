@@ -56,6 +56,7 @@ pub struct Audio {
     theme: &'static str,
     music_gain: f32,
     voice_id: Option<String>,
+    voice_offset_ms: u128,
     preview: Option<Player>,
     preview_id: Option<String>,
     preview_music: Option<Player>,
@@ -94,6 +95,7 @@ impl Audio {
             theme: "",
             music_gain: 1.,
             voice_id: None,
+            voice_offset_ms: 0,
             preview: None,
             preview_id: None,
             preview_music: None,
@@ -125,7 +127,7 @@ impl Audio {
         if let Some(device) = &result.device {
             let player = Player::connect_new(device.mixer());
             if let Ok(audio) = Decoder::try_from(Cursor::new(
-                include_bytes!("../assets/audio/nature.wav").as_slice(),
+                effect_bytes("SIZEN").expect("canonical nature waveform"),
             )) {
                 player.append(audio.repeat_infinite());
                 player.set_volume(0.035 * result.settings.bus_gain(AudioBus::Effects, true));
@@ -341,6 +343,7 @@ impl Audio {
         }
     }
     pub fn play_voice(&mut self, id: Option<&str>) {
+        self.voice_offset_ms=0;
         self.voice_id = None;
         if let Some(old) = self.voice.take() {
             old.stop()
@@ -359,6 +362,23 @@ impl Audio {
             }
             Err(error) => eprintln!("Voice decode failed: clip={id:?} error={error}"),
         }
+    }
+
+    /// Spoken ending captions have their own saved clock, independent of the last dialogue.
+    pub fn play_caption_voice_at(&mut self, id: &str, position_ms: u64) {
+        self.play_voice(None);
+        let Some(bytes)=voice_bytes(id) else { return; };
+        self.voice_id=Some(id.to_owned());
+        self.voice_offset_ms=position_ms as u128;
+        let Some(device)=&self.device else { return; };
+        let Ok(mut audio)=Decoder::try_from(Cursor::new(bytes)) else { return; };
+        let player=Player::connect_new(device.mixer());
+        if audio.total_duration().is_none_or(|duration| position_ms < duration.as_millis() as u64) {
+            if let Err(error)=audio.try_seek(std::time::Duration::from_millis(position_ms)) {eprintln!("Caption voice seek failed: clip={id} error={error}");return;}
+            player.append(audio);
+        }
+        player.set_volume(self.voice_output_gain());
+        self.voice=Some(player);
     }
 
     /// Settings samples have their own player, leaving the paused story clip intact.
@@ -502,6 +522,7 @@ impl Audio {
                 &self.voice,
                 self.voice_output_gain(),
             ));
+            result.last_mut().unwrap().position_ms += self.voice_offset_ms;
         }
         if self.preview_music.is_some() {
             result.push(track(
