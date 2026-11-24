@@ -285,3 +285,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 父亲的归途：新增六张原始PNG（街景两张、直幸两张透明晨光差分与两张完整告别CG）及一项现有文件别名，另十项资源直接复用。`BG110` 原图RGBA与 `BG010` 一致，运行时共用同一文件、素材指针和纹理；`FGSB11A/B` 实际人物为直幸。见 [provenance.json](after74/provenance.json)、[after74-reuse.json](after74-reuse.json) 与 [after74-verification.json](after74-verification.json)。
 
 - After Story 父女的新生活：新增24张原始PNG（四背景、十张杏教师装、六张儿童汐睡衣／帽装、四张成年牡丹），其余十项直接复用；幼儿园人群、原手势／表情、儿童和动物高度、公寓三只团子及日／夕／夜光照已按本章检查。原图、正式图和审阅页继续直接读取同一份源文件。见 [provenance.json](after75/provenance.json)、[after75-reuse.json](after75-reuse.json) 与 [after75-verification.json](after75-verification.json)。
+
+- After Story 公园里的重逢：新增14张透明PNG（十张风子便装正面／转头差分、四张儿童汐绿色格子衬衫差分），其余25项直接复用。逐张检查表情、发根、衣服及儿童高度，公园日光中的风子／芳野实际组合已查看。原图、正式图与对照页仍读取同一份源文件。见 [provenance.json](after76/provenance.json)、[after76-reuse.json](after76-reuse.json) 与 [after76-verification.json](after76-verification.json)。

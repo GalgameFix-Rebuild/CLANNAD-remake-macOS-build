@@ -22211,6 +22211,46 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGFU15B",
           "label": ""
+        },
+        {
+          "id": "CGFU10C",
+          "label": "CGFU10C · 公园重逢新增"
+        },
+        {
+          "id": "CGFU13C",
+          "label": "CGFU13C · 公园重逢新增"
+        },
+        {
+          "id": "CGFU16C",
+          "label": "CGFU16C · 公园重逢新增"
+        },
+        {
+          "id": "CGFU19C",
+          "label": "CGFU19C · 公园重逢新增"
+        },
+        {
+          "id": "CGFU20C",
+          "label": "CGFU20C · 公园重逢新增"
+        },
+        {
+          "id": "CGFU21C",
+          "label": "CGFU21C · 公园重逢新增"
+        },
+        {
+          "id": "CGFU30C",
+          "label": "CGFU30C · 公园重逢新增"
+        },
+        {
+          "id": "CGFU31C",
+          "label": "CGFU31C · 公园重逢新增"
+        },
+        {
+          "id": "CGFU32C",
+          "label": "CGFU32C · 公园重逢新增"
+        },
+        {
+          "id": "CGFU33C",
+          "label": "CGFU33C · 公园重逢新增"
         }
       ],
       "versions": [
@@ -22855,6 +22895,136 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "40d3bc407d105f44426fc5010f2152a4fc2eb583c81e68447259853759459e11",
               "source": "reference/original/images/cgfu15b/cgfu15b.png"
+            },
+            "CGFU10C": {
+              "src": "../reference/original/images/cgfu10c/cgfu10c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "b09a2b81413c9e00b4e2f937a641f84539441973ff624a487e6ef28ce1f45b6d",
+              "source": "reference/original/images/cgfu10c/cgfu10c.png"
+            },
+            "CGFU13C": {
+              "src": "../reference/original/images/cgfu13c/cgfu13c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "cc2bc1f47749fea65ef8cc804ab0c3cd4919d19f84de59d100448831edee835c",
+              "source": "reference/original/images/cgfu13c/cgfu13c.png"
+            },
+            "CGFU16C": {
+              "src": "../reference/original/images/cgfu16c/cgfu16c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "880233edae46f6d8b16074e6d4e630f7184bb7648485e6e5d4f5fa5a47e47df5",
+              "source": "reference/original/images/cgfu16c/cgfu16c.png"
+            },
+            "CGFU19C": {
+              "src": "../reference/original/images/cgfu19c/cgfu19c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "a11d52620e9d61e3550f0d346d5d081be04946176b5bf99b8d3ef4906fe15e3a",
+              "source": "reference/original/images/cgfu19c/cgfu19c.png"
+            },
+            "CGFU20C": {
+              "src": "../reference/original/images/cgfu20c/cgfu20c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "6b90e2524e0e865ef7011d798d2d7e2fd68f0746fa6d74acec6960a9ec7d8bb4",
+              "source": "reference/original/images/cgfu20c/cgfu20c.png"
+            },
+            "CGFU21C": {
+              "src": "../reference/original/images/cgfu21c/cgfu21c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "e89a8b2a5e586a122143e54cc7cda51d1bde8a78688eb56a586d1b5b40dcfe93",
+              "source": "reference/original/images/cgfu21c/cgfu21c.png"
+            },
+            "CGFU30C": {
+              "src": "../reference/original/images/cgfu30c/cgfu30c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                226,
+                252,
+                929,
+                960
+              ],
+              "sha256": "a5401dff9bb0742201118aa55b65ca0459cb7428be9c522770c777743b8b74be",
+              "source": "reference/original/images/cgfu30c/cgfu30c.png"
+            },
+            "CGFU31C": {
+              "src": "../reference/original/images/cgfu31c/cgfu31c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                226,
+                252,
+                929,
+                960
+              ],
+              "sha256": "2a266ad254cff046c1e82c469ccb21f3d85b3e31af37132648cd577e41be2133",
+              "source": "reference/original/images/cgfu31c/cgfu31c.png"
+            },
+            "CGFU32C": {
+              "src": "../reference/original/images/cgfu32c/cgfu32c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                226,
+                252,
+                929,
+                960
+              ],
+              "sha256": "ede90246f61f2d38ef0dee5b61786544996936e08fa1cc751ce292a3fa7b3f88",
+              "source": "reference/original/images/cgfu32c/cgfu32c.png"
+            },
+            "CGFU33C": {
+              "src": "../reference/original/images/cgfu33c/cgfu33c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                226,
+                252,
+                929,
+                960
+              ],
+              "sha256": "b803bc2cc4d7b6914be731f549d3fa3b7e4057490a28635dc54eca99b0e670dd",
+              "source": "reference/original/images/cgfu33c/cgfu33c.png"
             }
           }
         },
@@ -23499,6 +23669,136 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "cfd8cccfdac5fd3b9db1bc897ad5de714f596c3d2a1372ee344d99c4a6474e91",
               "source": "assets/art/may18/CGFU15B.png"
+            },
+            "CGFU10C": {
+              "src": "../assets/art/after76/CGFU10C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                19,
+                338,
+                996,
+                1448
+              ],
+              "sha256": "81d8ae4d81ee4b80613783ff128b71e1c759394930bd2de482774ffe8e4f92bd",
+              "source": "assets/art/after76/CGFU10C.png"
+            },
+            "CGFU13C": {
+              "src": "../assets/art/after76/CGFU13C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                18,
+                338,
+                997,
+                1448
+              ],
+              "sha256": "a0995fb56e8ae926092d3cf2742eb7e2a323f5a317a448f4c9c1e3711b5b2834",
+              "source": "assets/art/after76/CGFU13C.png"
+            },
+            "CGFU16C": {
+              "src": "../assets/art/after76/CGFU16C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                16,
+                335,
+                999,
+                1448
+              ],
+              "sha256": "8681e990538e90daeec6f34f99b1d5c570f327fa308d4690c915b6e19db2dcd7",
+              "source": "assets/art/after76/CGFU16C.png"
+            },
+            "CGFU19C": {
+              "src": "../assets/art/after76/CGFU19C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                18,
+                337,
+                997,
+                1448
+              ],
+              "sha256": "28d0827bbb38af13a291be1e696e8de9b01e79a48a9f2d9bf4ccd0e1bb7c4668",
+              "source": "assets/art/after76/CGFU19C.png"
+            },
+            "CGFU20C": {
+              "src": "../assets/art/after76/CGFU20C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                21,
+                338,
+                998,
+                1448
+              ],
+              "sha256": "ba630af9e19aa2e1d3aa3f91c5e754893832308a04efb478f83d55592889eb5c",
+              "source": "assets/art/after76/CGFU20C.png"
+            },
+            "CGFU21C": {
+              "src": "../assets/art/after76/CGFU21C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                19,
+                338,
+                997,
+                1448
+              ],
+              "sha256": "44df3f36b6b18094701ed2dc4c930e6c70a938446448315ccbe81afa70f2342d",
+              "source": "assets/art/after76/CGFU21C.png"
+            },
+            "CGFU30C": {
+              "src": "../assets/art/after76/CGFU30C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                6,
+                336,
+                993,
+                1448
+              ],
+              "sha256": "8249aebea20a86796ebd900c6e00e6451fb929e148474efdfa0c5e314fc3ffa9",
+              "source": "assets/art/after76/CGFU30C.png"
+            },
+            "CGFU31C": {
+              "src": "../assets/art/after76/CGFU31C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                6,
+                335,
+                993,
+                1448
+              ],
+              "sha256": "15ecefe1f167c21cda8c5afecb0c60c82ee826c4b57c4c274caf8fc018ab24aa",
+              "source": "assets/art/after76/CGFU31C.png"
+            },
+            "CGFU32C": {
+              "src": "../assets/art/after76/CGFU32C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                6,
+                335,
+                994,
+                1448
+              ],
+              "sha256": "14baaf75a2e16feb64e1bfe8dbdeb64b16017a1d97eeeccc2dcf46b76ddf1650",
+              "source": "assets/art/after76/CGFU32C.png"
+            },
+            "CGFU33C": {
+              "src": "../assets/art/after76/CGFU33C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                5,
+                336,
+                993,
+                1448
+              ],
+              "sha256": "4dfcd20b60ebe6d3caec3ee5cb958b64103fb211435e7f614e788330c9c7fa5d",
+              "source": "assets/art/after76/CGFU33C.png"
             }
           }
         }
@@ -37827,6 +38127,22 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGUS21K",
           "label": "CGUS21K · 父女生活新增"
+        },
+        {
+          "id": "CGUS10A",
+          "label": "CGUS10A · 公园重逢新增"
+        },
+        {
+          "id": "CGUS11A",
+          "label": "CGUS11A · 公园重逢新增"
+        },
+        {
+          "id": "CGUS19A",
+          "label": "CGUS19A · 公园重逢新增"
+        },
+        {
+          "id": "CGUS24A",
+          "label": "CGUS24A · 公园重逢新增"
         }
       ],
       "versions": [
@@ -38159,6 +38475,58 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "b968d629ebf83f07a9fbd37011f85cf3c3b6a57fac10473235375af6e1217171",
               "source": "reference/original/images/cgus21k/cgus21k.png"
+            },
+            "CGUS10A": {
+              "src": "../reference/original/images/cgus10a/cgus10a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "ae209cdaac93701dc9d3e2b0fc16886f29f7eda744277cced3a629e55b7930b2",
+              "source": "reference/original/images/cgus10a/cgus10a.png"
+            },
+            "CGUS11A": {
+              "src": "../reference/original/images/cgus11a/cgus11a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "71d2c01428e9c3c8302038ba711ab47a5ab1197b646d081e75aba5fadfaeaf12",
+              "source": "reference/original/images/cgus11a/cgus11a.png"
+            },
+            "CGUS19A": {
+              "src": "../reference/original/images/cgus19a/cgus19a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "335a76af2fe3d4eefce3189b20b9e444e2fcd853f5e27525a0b827c6203fc716",
+              "source": "reference/original/images/cgus19a/cgus19a.png"
+            },
+            "CGUS24A": {
+              "src": "../reference/original/images/cgus24a/cgus24a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "8fd67bfd47f6e510d3ddbe3a49cb4bdeecd548455ccae52d8f66cdf11728c4fc",
+              "source": "reference/original/images/cgus24a/cgus24a.png"
             }
           }
         },
@@ -38491,6 +38859,58 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "01441113b94cab95fe0aa2463099dfbea76ce86b2482fe2a67b7122b66923934",
               "source": "assets/art/after75/CGUS21K.png"
+            },
+            "CGUS10A": {
+              "src": "../assets/art/after76/CGUS10A.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                183,
+                293,
+                906,
+                1448
+              ],
+              "sha256": "882c5f6c1afe48c32f6ae45949fd815c0fffb095eaed16ea97a65f6e10a7c892",
+              "source": "assets/art/after76/CGUS10A.png"
+            },
+            "CGUS11A": {
+              "src": "../assets/art/after76/CGUS11A.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                183,
+                292,
+                906,
+                1448
+              ],
+              "sha256": "911783b171bb6b0a5c5294fde7565cc25d710ae13355c6749c10c3979651865a",
+              "source": "assets/art/after76/CGUS11A.png"
+            },
+            "CGUS19A": {
+              "src": "../assets/art/after76/CGUS19A.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                183,
+                293,
+                908,
+                1448
+              ],
+              "sha256": "b0a62378ee10674cf4eeaaf99b5bb50990481e2a4c7c13520b9db5c1d765988b",
+              "source": "assets/art/after76/CGUS19A.png"
+            },
+            "CGUS24A": {
+              "src": "../assets/art/after76/CGUS24A.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                182,
+                294,
+                905,
+                1448
+              ],
+              "sha256": "5d2d44119bb6d8aac31fc81b653d4fcdf7d03e1fde42eb6cd7086b88c84c875e",
+              "source": "assets/art/after76/CGUS24A.png"
             }
           }
         }
@@ -46846,6 +47266,52 @@ window.ART_REVIEW_DATA = {
         "CGUS21K",
         "CGYS10H",
         "CGYS11H"
+      ]
+    },
+    {
+      "id": "chapter-after-76",
+      "date": "after-76",
+      "name": "After Story · 公园里的重逢",
+      "resources": [
+        "BG007",
+        "BG038",
+        "CGAK13E",
+        "CGAK14E",
+        "CGAK19E",
+        "CGAK22E",
+        "CGAK23E",
+        "CGFU10C",
+        "CGFU13C",
+        "CGFU16C",
+        "CGFU19C",
+        "CGFU20C",
+        "CGFU21C",
+        "CGFU30C",
+        "CGFU31C",
+        "CGFU32C",
+        "CGFU33C",
+        "CGKO10",
+        "CGKO11",
+        "CGKO12",
+        "CGKO13",
+        "CGKO19",
+        "CGSN10",
+        "CGSN11",
+        "CGSN12",
+        "CGSN12H",
+        "CGSN15",
+        "CGSN21",
+        "CGUS10A",
+        "CGUS11A",
+        "CGUS19A",
+        "CGUS24A",
+        "CGYS11A",
+        "CGYS12A",
+        "CGYS13A",
+        "CGYS14A",
+        "CGYS16A",
+        "CGYS17A",
+        "SHGET01"
       ]
     }
   ],
@@ -122209,7 +122675,679 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "CGFU10C": {
+      "id": "CGFU10C",
+      "resource": "CGFU10C",
+      "label": "CGFU10C · 公园重逢新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGFU10C": {
+              "src": "../reference/original/images/cgfu10c/cgfu10c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "b09a2b81413c9e00b4e2f937a641f84539441973ff624a487e6ef28ce1f45b6d",
+              "source": "reference/original/images/cgfu10c/cgfu10c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGFU10C": {
+              "src": "../assets/art/after76/CGFU10C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                19,
+                338,
+                996,
+                1448
+              ],
+              "sha256": "81d8ae4d81ee4b80613783ff128b71e1c759394930bd2de482774ffe8e4f92bd",
+              "source": "assets/art/after76/CGFU10C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGFU13C": {
+      "id": "CGFU13C",
+      "resource": "CGFU13C",
+      "label": "CGFU13C · 公园重逢新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGFU13C": {
+              "src": "../reference/original/images/cgfu13c/cgfu13c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "cc2bc1f47749fea65ef8cc804ab0c3cd4919d19f84de59d100448831edee835c",
+              "source": "reference/original/images/cgfu13c/cgfu13c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGFU13C": {
+              "src": "../assets/art/after76/CGFU13C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                18,
+                338,
+                997,
+                1448
+              ],
+              "sha256": "a0995fb56e8ae926092d3cf2742eb7e2a323f5a317a448f4c9c1e3711b5b2834",
+              "source": "assets/art/after76/CGFU13C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGFU16C": {
+      "id": "CGFU16C",
+      "resource": "CGFU16C",
+      "label": "CGFU16C · 公园重逢新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGFU16C": {
+              "src": "../reference/original/images/cgfu16c/cgfu16c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "880233edae46f6d8b16074e6d4e630f7184bb7648485e6e5d4f5fa5a47e47df5",
+              "source": "reference/original/images/cgfu16c/cgfu16c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGFU16C": {
+              "src": "../assets/art/after76/CGFU16C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                16,
+                335,
+                999,
+                1448
+              ],
+              "sha256": "8681e990538e90daeec6f34f99b1d5c570f327fa308d4690c915b6e19db2dcd7",
+              "source": "assets/art/after76/CGFU16C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGFU19C": {
+      "id": "CGFU19C",
+      "resource": "CGFU19C",
+      "label": "CGFU19C · 公园重逢新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGFU19C": {
+              "src": "../reference/original/images/cgfu19c/cgfu19c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "a11d52620e9d61e3550f0d346d5d081be04946176b5bf99b8d3ef4906fe15e3a",
+              "source": "reference/original/images/cgfu19c/cgfu19c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGFU19C": {
+              "src": "../assets/art/after76/CGFU19C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                18,
+                337,
+                997,
+                1448
+              ],
+              "sha256": "28d0827bbb38af13a291be1e696e8de9b01e79a48a9f2d9bf4ccd0e1bb7c4668",
+              "source": "assets/art/after76/CGFU19C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGFU20C": {
+      "id": "CGFU20C",
+      "resource": "CGFU20C",
+      "label": "CGFU20C · 公园重逢新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGFU20C": {
+              "src": "../reference/original/images/cgfu20c/cgfu20c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "6b90e2524e0e865ef7011d798d2d7e2fd68f0746fa6d74acec6960a9ec7d8bb4",
+              "source": "reference/original/images/cgfu20c/cgfu20c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGFU20C": {
+              "src": "../assets/art/after76/CGFU20C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                21,
+                338,
+                998,
+                1448
+              ],
+              "sha256": "ba630af9e19aa2e1d3aa3f91c5e754893832308a04efb478f83d55592889eb5c",
+              "source": "assets/art/after76/CGFU20C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGFU21C": {
+      "id": "CGFU21C",
+      "resource": "CGFU21C",
+      "label": "CGFU21C · 公园重逢新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGFU21C": {
+              "src": "../reference/original/images/cgfu21c/cgfu21c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                248,
+                246,
+                927,
+                960
+              ],
+              "sha256": "e89a8b2a5e586a122143e54cc7cda51d1bde8a78688eb56a586d1b5b40dcfe93",
+              "source": "reference/original/images/cgfu21c/cgfu21c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGFU21C": {
+              "src": "../assets/art/after76/CGFU21C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                19,
+                338,
+                997,
+                1448
+              ],
+              "sha256": "44df3f36b6b18094701ed2dc4c930e6c70a938446448315ccbe81afa70f2342d",
+              "source": "assets/art/after76/CGFU21C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGFU30C": {
+      "id": "CGFU30C",
+      "resource": "CGFU30C",
+      "label": "CGFU30C · 公园重逢新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGFU30C": {
+              "src": "../reference/original/images/cgfu30c/cgfu30c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                226,
+                252,
+                929,
+                960
+              ],
+              "sha256": "a5401dff9bb0742201118aa55b65ca0459cb7428be9c522770c777743b8b74be",
+              "source": "reference/original/images/cgfu30c/cgfu30c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGFU30C": {
+              "src": "../assets/art/after76/CGFU30C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                6,
+                336,
+                993,
+                1448
+              ],
+              "sha256": "8249aebea20a86796ebd900c6e00e6451fb929e148474efdfa0c5e314fc3ffa9",
+              "source": "assets/art/after76/CGFU30C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGFU31C": {
+      "id": "CGFU31C",
+      "resource": "CGFU31C",
+      "label": "CGFU31C · 公园重逢新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGFU31C": {
+              "src": "../reference/original/images/cgfu31c/cgfu31c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                226,
+                252,
+                929,
+                960
+              ],
+              "sha256": "2a266ad254cff046c1e82c469ccb21f3d85b3e31af37132648cd577e41be2133",
+              "source": "reference/original/images/cgfu31c/cgfu31c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGFU31C": {
+              "src": "../assets/art/after76/CGFU31C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                6,
+                335,
+                993,
+                1448
+              ],
+              "sha256": "15ecefe1f167c21cda8c5afecb0c60c82ee826c4b57c4c274caf8fc018ab24aa",
+              "source": "assets/art/after76/CGFU31C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGFU32C": {
+      "id": "CGFU32C",
+      "resource": "CGFU32C",
+      "label": "CGFU32C · 公园重逢新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGFU32C": {
+              "src": "../reference/original/images/cgfu32c/cgfu32c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                226,
+                252,
+                929,
+                960
+              ],
+              "sha256": "ede90246f61f2d38ef0dee5b61786544996936e08fa1cc751ce292a3fa7b3f88",
+              "source": "reference/original/images/cgfu32c/cgfu32c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGFU32C": {
+              "src": "../assets/art/after76/CGFU32C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                6,
+                335,
+                994,
+                1448
+              ],
+              "sha256": "14baaf75a2e16feb64e1bfe8dbdeb64b16017a1d97eeeccc2dcf46b76ddf1650",
+              "source": "assets/art/after76/CGFU32C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGFU33C": {
+      "id": "CGFU33C",
+      "resource": "CGFU33C",
+      "label": "CGFU33C · 公园重逢新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGFU33C": {
+              "src": "../reference/original/images/cgfu33c/cgfu33c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                226,
+                252,
+                929,
+                960
+              ],
+              "sha256": "b803bc2cc4d7b6914be731f549d3fa3b7e4057490a28635dc54eca99b0e670dd",
+              "source": "reference/original/images/cgfu33c/cgfu33c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGFU33C": {
+              "src": "../assets/art/after76/CGFU33C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                5,
+                336,
+                993,
+                1448
+              ],
+              "sha256": "4dfcd20b60ebe6d3caec3ee5cb958b64103fb211435e7f614e788330c9c7fa5d",
+              "source": "assets/art/after76/CGFU33C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS10A": {
+      "id": "CGUS10A",
+      "resource": "CGUS10A",
+      "label": "CGUS10A · 公园重逢新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS10A": {
+              "src": "../reference/original/images/cgus10a/cgus10a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "ae209cdaac93701dc9d3e2b0fc16886f29f7eda744277cced3a629e55b7930b2",
+              "source": "reference/original/images/cgus10a/cgus10a.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS10A": {
+              "src": "../assets/art/after76/CGUS10A.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                183,
+                293,
+                906,
+                1448
+              ],
+              "sha256": "882c5f6c1afe48c32f6ae45949fd815c0fffb095eaed16ea97a65f6e10a7c892",
+              "source": "assets/art/after76/CGUS10A.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS11A": {
+      "id": "CGUS11A",
+      "resource": "CGUS11A",
+      "label": "CGUS11A · 公园重逢新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS11A": {
+              "src": "../reference/original/images/cgus11a/cgus11a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "71d2c01428e9c3c8302038ba711ab47a5ab1197b646d081e75aba5fadfaeaf12",
+              "source": "reference/original/images/cgus11a/cgus11a.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS11A": {
+              "src": "../assets/art/after76/CGUS11A.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                183,
+                292,
+                906,
+                1448
+              ],
+              "sha256": "911783b171bb6b0a5c5294fde7565cc25d710ae13355c6749c10c3979651865a",
+              "source": "assets/art/after76/CGUS11A.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS19A": {
+      "id": "CGUS19A",
+      "resource": "CGUS19A",
+      "label": "CGUS19A · 公园重逢新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS19A": {
+              "src": "../reference/original/images/cgus19a/cgus19a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "335a76af2fe3d4eefce3189b20b9e444e2fcd853f5e27525a0b827c6203fc716",
+              "source": "reference/original/images/cgus19a/cgus19a.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS19A": {
+              "src": "../assets/art/after76/CGUS19A.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                183,
+                293,
+                908,
+                1448
+              ],
+              "sha256": "b0a62378ee10674cf4eeaaf99b5bb50990481e2a4c7c13520b9db5c1d765988b",
+              "source": "assets/art/after76/CGUS19A.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS24A": {
+      "id": "CGUS24A",
+      "resource": "CGUS24A",
+      "label": "CGUS24A · 公园重逢新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS24A": {
+              "src": "../reference/original/images/cgus24a/cgus24a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "8fd67bfd47f6e510d3ddbe3a49cb4bdeecd548455ccae52d8f66cdf11728c4fc",
+              "source": "reference/original/images/cgus24a/cgus24a.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS24A": {
+              "src": "../assets/art/after76/CGUS24A.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                182,
+                294,
+                905,
+                1448
+              ],
+              "sha256": "5d2d44119bb6d8aac31fc81b653d4fcdf7d03e1fde42eb6cd7086b88c84c875e",
+              "source": "assets/art/after76/CGUS24A.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-75"
+  "defaultChapter": "chapter-after-76"
 };

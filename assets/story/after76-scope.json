@@ -1,0 +1,38 @@
+{
+  "previous_git_commit": "3582d803df910cb5621b1f7b7a4d36c5f9e05dd6",
+  "previous_fingerprint": "db098797a213ede5",
+  "previous_events": 194271,
+  "previous_messages": 98374,
+  "previous_score": "assets/direction/opening-after75-complete-v5.json",
+  "previous_story": "assets/story/opening-after75-complete-v5.json",
+  "chapter_key": "after-76",
+  "title": "After Story · 公园里的重逢",
+  "source_ranges": {
+    "seen6802.ss": [
+      4370,
+      5695
+    ]
+  },
+  "previous_art_count": 1537,
+  "previous_art_canonical_sha256": "37393ec5360fdb6a062b12e422ca89be0fe8c3eb366b478348e5c1aab4806d63",
+  "previous_scene_anchors": 4409,
+  "previous_scene_anchors_canonical_sha256": "def4ed2c5cc479c64e9b6ddbd7d7237f97bed58e53786a0535c5226f164dece1",
+  "scope_notes": [
+    "Original seen6802:4370–5695,including initial no-spent-Fuko-light skip assignment/GOTO#KOUEN,complete visit/wait choice,Kouko/Yoshino histories,Fuko awakening reunion and source once-only recovered light,then common father-daughter park through28660 with3000ms music fade. Stop before5696 unseen-event predicate;wedding is next chapter.",
+    "426 nodes:425 regular original messages plus one original simultaneous-message node retaining both19128310/19128320 and one active Sanae voice680214660. Do not count it as a new choice or drop a parallel line. One original visit/wait choice.",
+    "All11 genuine profiles have spent-Fuko-light1;34 existing prefixes×two restaurant choices×two park choices give136 genuine paths. One explicit isolated0 fixture adds only the original entry skip edge,no exclusive messages or normal progress;all426 nodes retain preferred genuine inspection routes.",
+    "Address macros from _CL_forCLANNAD.inc375/376 set one saved teacher-form boolean. Japanese伊吹先生/伊吹さん follows actual source flag;official Chinese source explicitly renders both as伊吹老师. Raw localized/japanese messages retain original placeholders.",
+    "14 raw PNGs(ten Fuko casual front/turned portraits,four Ushio green-check casual portraits),25 direct art reuses,194 active original voices. All music/HGET reused. New content/media and affected prior kindergarten/call-return/summer-ending saves/history/navigation only;no whole-library sweep."
+  ],
+  "genuine_runtime_validation": {
+    "base_paths": 136,
+    "supplemental_paths": 1,
+    "total_paths": 137,
+    "supplemental_source": "Actual compiled genuine route to19127040;initial flags equal genuine profile5.start_flags;full original authored choices played from After Story entry.",
+    "supplemental_messages": [
+      "after-story.19127040",
+      "after-story.19127050"
+    ],
+    "new_message_snapshots_restored": 426
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "status": "completed",
+  "chapter_key": "after-76",
+  "title": "After Story · 公园里的重逢",
+  "score_fingerprint": "c134b44b3f3cd1b7",
+  "user_art_acceptance": "pending",
+  "review_scope": "New original optional Kouko/Fuko reunion and common father-daughter park,14 new transparent PNGs,194 new voices and affected previous kindergarten/call-return/summer-ending saves/history/navigation only.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "3582d803df910cb5621b1f7b7a4d36c5f9e05dd6",
+    "previous_fingerprint": "db098797a213ede5",
+    "previous_events": 194271,
+    "previous_messages": 98374,
+    "previous_score": "assets/direction/opening-after75-complete-v5.json",
+    "previous_story": "assets/story/opening-after75-complete-v5.json",
+    "chapter_key": "after-76",
+    "title": "After Story · 公园里的重逢",
+    "source_ranges": {
+      "seen6802.ss": [
+        4370,
+        5695
+      ]
+    },
+    "previous_art_count": 1537,
+    "previous_art_canonical_sha256": "37393ec5360fdb6a062b12e422ca89be0fe8c3eb366b478348e5c1aab4806d63",
+    "previous_scene_anchors": 4409,
+    "previous_scene_anchors_canonical_sha256": "def4ed2c5cc479c64e9b6ddbd7d7237f97bed58e53786a0535c5226f164dece1",
+    "scope_notes": [
+      "Original seen6802:4370–5695,including initial no-spent-Fuko-light skip assignment/GOTO#KOUEN,complete visit/wait choice,Kouko/Yoshino histories,Fuko awakening reunion and source once-only recovered light,then common father-daughter park through28660 with3000ms music fade. Stop before5696 unseen-event predicate;wedding is next chapter.",
+      "426 nodes:425 regular original messages plus one original simultaneous-message node retaining both19128310/19128320 and one active Sanae voice680214660. Do not count it as a new choice or drop a parallel line. One original visit/wait choice.",
+      "All11 genuine profiles have spent-Fuko-light1;34 existing prefixes×two restaurant choices×two park choices give136 genuine paths. One explicit isolated0 fixture adds only the original entry skip edge,no exclusive messages or normal progress;all426 nodes retain preferred genuine inspection routes.",
+      "Address macros from _CL_forCLANNAD.inc375/376 set one saved teacher-form boolean. Japanese伊吹先生/伊吹さん follows actual source flag;official Chinese source explicitly renders both as伊吹老师. Raw localized/japanese messages retain original placeholders.",
+      "14 raw PNGs(ten Fuko casual front/turned portraits,four Ushio green-check casual portraits),25 direct art reuses,194 active original voices. All music/HGET reused. New content/media and affected prior kindergarten/call-return/summer-ending saves/history/navigation only;no whole-library sweep."
+    ],
+    "genuine_runtime_validation": {
+      "base_paths": 136,
+      "supplemental_paths": 1,
+      "total_paths": 137,
+      "supplemental_source": "Actual compiled genuine route to19127040;initial flags equal genuine profile5.start_flags;full original authored choices played from After Story entry.",
+      "supplemental_messages": [
+        "after-story.19127040",
+        "after-story.19127050"
+      ],
+      "new_message_snapshots_restored": 426
+    }
+  },
+  "totals": {
+    "messages": 98800,
+    "events": 195142,
+    "original_voices": 41799,
+    "logical_art_resources": 1551,
+    "canonical_art_pngs": 1543,
+    "checkpoints": 6794,
+    "timeline_anchors": 4614,
+    "timeline_kinds": {
+      "scene": 5867,
+      "choice": 307
+    },
+    "timeline_links": 7142
+  },
+  "incremental": {
+    "messages": 426,
+    "regular_source_messages": 425,
+    "parallel_source_messages": 2,
+    "combined_parallel_nodes": 1,
+    "events": 871,
+    "original_voices_used": 194,
+    "new_voice_files": 194,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 14,
+    "new_portraits": 14,
+    "new_backgrounds": 0,
+    "new_whole_cgs": 0,
+    "new_logical_resources": 14,
+    "new_physical_aliases": 0,
+    "reused_art": 25,
+    "new_timeline_anchors": 205,
+    "new_choices": 1
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 4,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after76/python-tests.log",
+      "artifacts/after76/rust-tests.log",
+      "artifacts/after76/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after76/new-audio-verification.json",
+    "comparison": "artifacts/after76/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 67,
+      "record": "artifacts/after76/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 37,
+      "record": "artifacts/after76/native-saves/checkpoints.json"
+    },
+    "native-light-sound": {
+      "count": 1,
+      "record": "artifacts/after76/native-light-sound/checkpoints.json"
+    }
+  },
+  "native_total": 105,
+  "manual_native_review": {
+    "status": "passed",
+    "native_cases": 105,
+    "contact_sheets_viewed": 9,
+    "contacts": [
+      "artifacts/after76/native-review/native-light-sound-0.jpg",
+      "artifacts/after76/native-review/native-navigation-0.jpg",
+      "artifacts/after76/native-review/native-navigation-1.jpg",
+      "artifacts/after76/native-review/native-navigation-2.jpg",
+      "artifacts/after76/native-review/native-navigation-3.jpg",
+      "artifacts/after76/native-review/native-navigation-4.jpg",
+      "artifacts/after76/native-review/native-saves-0.jpg",
+      "artifacts/after76/native-review/native-saves-1.jpg",
+      "artifacts/after76/native-review/native-saves-2.jpg"
+    ],
+    "full_frames_viewed": [
+      "after76-address-0",
+      "after76-art-CGFU10C",
+      "after76-art-CGFU30C",
+      "after76-art-CGUS24A",
+      "after76-parallel-congratulations",
+      "native19125320-Yoshino-outdoor",
+      "after76-recovered-light-HGET-phase"
+    ],
+    "comparison_page_representative": "artifacts/after76/review-browser/after76-CGFU30C.png",
+    "findings": [
+      "All14 new sprites viewed at full raw resolution and on gray before adoption;all new native art combinations viewed. Fuko front/turned-head and exact open/closed expression differences retained.",
+      "Ushio uses original preschool screen height and casual A wardrobe;no adult scaling.",
+      "Fuko park neutral light and existing Yoshino visible silver-blue hair gloss/costume/expressions remain coherent. Yoshino12A original alpha begins at0 and source head is cropped at frame top;current0..720 placement preserves that existing source framing.",
+      "Parallel speaker and two Chinese original lines visibly readable;one actual Sanae voice680214660 playing. Both source address flags render official Chinese伊吹老师;both Japanese forms verified by UI test.",
+      "Original wait-hour and no-spent-light skip resume correctly,visit and wait finish on common park boundary;old Kyou callee and summer scene retain prior state.",
+      "Existing original music BGM14/BGM08D/BGM15 playing;focused reward phase shows authored white stage with HGET playing on pcm0,not a claimed visible-hand frame. Reward animation runtime snapshots and eventual park continuation verified;unchanged visual effect reuses existing evidence.",
+      "Native interrupted worker first20 records retained;only47 missing cases resumed. All own native processes closed. No historical full-art/audio sweep,no extra PNG copies."
+    ],
+    "user_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19124160"
+    ],
+    "first_message": "after-story.19124190",
+    "first_background": "BG007",
+    "terminal_messages": [
+      "after-story.19128660"
+    ],
+    "last_message_background": "BG038",
+    "finished_background": "BG038",
+    "extra_end_fade_added": false,
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_source_line": 5696,
+    "next_boundary_requirement": "Include original unseen-Kouko-event predicate and GOTO#AKI before wedding prelude;do not start at5718.",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "appended_original_park_choices": [
+      0,
+      1
+    ],
+    "genuine_entry_paths": 137,
+    "base_witness_paths": 136,
+    "supplemental_genuine_known_lover_path": {
+      "profile_index": 5,
+      "route": "after-story.19127040",
+      "source_of_choices": "Genuine compiled review route,initial flags asserted equal to genuine profile5.start_flags;played from After Story entry without runtime overrides.",
+      "exclusive_messages": [
+        "after-story.19127040",
+        "after-story.19127050"
+      ]
+    },
+    "predicate_only_fixtures": 1,
+    "predicate_fixture_source": "assets/direction/after76-conditional-fixtures.json",
+    "predicate_fixture_is_recovered_normal_progress": false,
+    "isolated_no_spent_messages": 21,
+    "isolated_exclusive_messages": 0,
+    "all_new_node_snapshots_restored": 426,
+    "normal_progress_not_granted_by_inspection": true,
+    "inherited_Naoyuki_clear_flag": 1,
+    "inherited_light_counts": [
+      8,
+      9,
+      10
+    ],
+    "visit_light_counts": [
+      9,
+      10,
+      11
+    ],
+    "wait_light_increment": 0,
+    "visit_light_increment_once": 1,
+    "recovered_flag": "@風子の光を取り戻した",
+    "actual_completion_replay_no_second_light": true,
+    "address_flag": "@呼称＿朋也→公子＿伊吹先生",
+    "japanese_address_forms": [
+      "伊吹さん",
+      "伊吹先生"
+    ],
+    "official_chinese_both_forms": "伊吹老师",
+    "parallel_text_ids": [
+      19128310,
+      19128320
+    ],
+    "parallel_voice": "680214660",
+    "parallel_render": "Combined speaker and both original lines in dialogue;one actual Sanae voice cue.",
+    "original_music": [
+      "BGM14",
+      "BGM08D",
+      "BGM15"
+    ],
+    "original_music_fades_ms": [
+      2500,
+      2500,
+      3000,
+      3000
+    ],
+    "original_reward_wait_ms": [
+      5100,
+      4800
+    ],
+    "original_hour_passage_ms": [
+      1000,
+      1000
+    ],
+    "inherited_name_flag": {
+      "variable": "G[1600]",
+      "value": 1,
+      "new_assignment": false
+    },
+    "source_alpha_bounds_scale": 0.75,
+    "child_screen_height_preserved": true,
+    "fuko_front_and_turned_poses_distinct": true,
+    "fuko_30_to_33_are_normal_portraits_not_chibi": true,
+    "actual_Yoshino_outdoor_light_checked": true,
+    "no_added_wedding_swing_headpat_or_singing_cg": true
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after76/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "093eb74cd931952bf85ea76b2250c175fb68de3ce5aa021e26222174c3ea4443",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus this chapter only, preserving private UI/art/music changes.",
+      "base_commit": "3582d803df910cb5621b1f7b7a4d36c5f9e05dd6",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after76/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after76.rs",
+        "src/ui/text.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after76-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 14,
+    "new_logical_resources": 14,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  },
+  "native_controller_recovery": {
+    "reason": "Original native supervisor returned143;navigation process stopped after20 persisted cases without a final cleanup record. Saved-scene worker37 and focused original HGET worker1 completed with exit0. Resumed only47 uncompleted navigation cases in a separate session;all47 completed with exit0 and cleanup true. No completed cases rerun.",
+    "original_supervisor_exit": 143,
+    "first_navigation_cases": 20,
+    "resumed_navigation_cases": 47,
+    "combined_navigation_cases": 67,
+    "original_navigation_child_returncode": "unavailable",
+    "resumed_exit": 0,
+    "original_processes_observed_closed": true,
+    "pinned_executable_in_use": false,
+    "combined_checkpoints": "artifacts/after76/native-navigation/checkpoints.json",
+    "pngs_copied": 0
+  }
+}

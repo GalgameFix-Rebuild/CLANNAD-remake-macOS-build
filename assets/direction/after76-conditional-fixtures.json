@@ -1,0 +1,14 @@
+{
+  "scope": "Isolated original no-spent-Fuko-light skip predicate. All eleven current genuine profiles have @風子のために光を使った=1. This synthetic0 fixture preserves the entry skip edge and adds no exclusive messages; all426 new nodes are reachable with genuine profiles. Do not represent this as recovered normal progress. Prefer genuine routes for all shared inspection nodes.",
+  "fixtures": [
+    {
+      "id": "no-spent-fuko-light-skip-predicate",
+      "base_profile_file": "assets/direction/after44-review-profiles.json",
+      "base_profile_index": 0,
+      "overrides": {"@風子のために光を使った": 0},
+      "synthetic": true,
+      "normal_progress_granted": false,
+      "expected_exclusive_messages": []
+    }
+  ]
+}

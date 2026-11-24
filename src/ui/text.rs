@@ -155,10 +155,17 @@ pub(super) fn resolve_names(
         (false, true) => "岡崎さん",
         (false, false) => "冈崎同学",
     };
+    // Original Chinese localization uses the teacher form for both name slots.
+    let address_kouko = match (named("@呼称＿朋也→公子＿伊吹先生"), japanese) {
+        (true, true) => "伊吹先生",
+        (false, true) => "伊吹さん",
+        (_, false) => "伊吹老师",
+    };
     value
         .replace("《＄呼称＿朋也→渚》", address_nagisa)
         .replace("《＄呼称＿渚→朋也》", address_tomoya)
         .replace("《＄呼称＿早苗→朋也》", address_sanae)
+        .replace("《＄呼称＿朋也→公子》", address_kouko)
         .replace("＄名前＿渚", nagisa)
         // The Fuko scripts use short aliases for the same saved name slots.
         .replace("＄渚", nagisa)

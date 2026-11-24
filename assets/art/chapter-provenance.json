@@ -55279,5 +55279,658 @@
     "screen_top": 276.75,
     "screen_bottom": 720.0,
     "source_layout": "Original1280x960 alpha>=128 bounds mapped to1280x720 at0.75, preserving source character screen height; generated PNG unchanged."
+  },
+  {
+    "resource": "CGFU10C",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after76/CGFU10C.png",
+    "reference": "reference/original/images/cgfu10c/cgfu10c.png",
+    "people": [
+      "Fuko Ibuki"
+    ],
+    "prompt": "Use case: illustration-story. Asset CGFU10C, Fuko Ibuki in casual red hoodie, one transparent CLANNAD remake portrait. ONLY input image is this resource's ORIGINAL identity/pose/expression/costume authority; no existing redraw is a fixed style template. Recreate recognizable youthful Fuko face/age,amber-brown OPEN eyes,original quiet slightly curious expression with tiny CLOSED neutral mouth,subtle blush,head tilted toward viewer-right,original shoulder/bust pose and crop with arms down/outside bottom. Gray-brown long hair with original fringe coverage,side locks,backhair length/silhouette,and large pale lavender bow behind her back visible on viewerLEFT. Costume EXACT original red/coral zip-front soft hoodie,open upper zipper showing white button shirt with small light blue and pink check lines,folded standing shirt collar and visible placket/buttons. No sailoruniform or new props. HAIR ROOTS: reconstruct continuous natural growth over rounded skull into fringe with distributed roots and staggered locks;remove original transverse zigzag/scalloped crown-fringe seam and cap-like attached patch,not merely blur it;no single-point radial black knot. Clean varied-weight anime contours,large/medium overlapping hairlocks with selected tapered finestrands,moderate layered volume and soft broad controlled low-contrast highlights. No dense parallel scratch hatching,oily narrow white ribbons,rigid plastic panels,featureless flat chunks or blurry gray fog. Preserve source facial geometry/eye size,gaze,ears,head angle,brow/mouth meaning;no generic smile/rebeautification/chibi or adult glamour. Matte hoodie/shirt with coherent seams,zipper and collar thickness. Soft restrained neutral daylight suitable reusable sprite,not strong sunset rim. Output exactly one isolated character on genuine transparentRGBA3:4 canvas about1086x1448,margin above crown,all visible bow/hair/shoulders inside sides,lower torso cut at bottom. No background/floor shadow/checkerboard/specks,text/UI/watermark.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ddc39168-0c82-4907-9fc8-00057529a41f.png",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgfu10c/cgfu10c.png",
+        "role": "Original exact Fuko identity,pose,expression,costume authority;continuous hair roots rebuilt by text guidance,no fixed old redraw template",
+        "sha256": "b09a2b81413c9e00b4e2f937a641f84539441973ff624a487e6ef28ce1f45b6d"
+      }
+    ],
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      19,
+      338,
+      996,
+      1448
+    ],
+    "sha256": "81d8ae4d81ee4b80613783ff128b71e1c759394930bd2de482774ffe8e4f92bd",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full original inputs and all14 full raw PNGs viewed before adoption. Gray alpha contacts viewed for all14 sprites. Fuko front and turned-head poses,earvisibility,hair-root continuity,exact open/closed eye and mouth meanings,hoodie/checkshirt/backbow reviewed individually. Ushio actual A casual shirt/ribbons and preschool proportions retained. Raw generator bytes unchanged.",
+    "source_opaque_bounds": [
+      248,
+      246,
+      927,
+      960
+    ],
+    "screen_top": 184.5,
+    "screen_bottom": 720.0,
+    "source_layout": "Original1280x960 alpha>=128 bounds mapped to1280x720 at0.75, preserving source character screen height; generated PNG unchanged."
+  },
+  {
+    "resource": "CGFU13C",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after76/CGFU13C.png",
+    "reference": "reference/original/images/cgfu13c/cgfu13c.png",
+    "people": [
+      "Fuko Ibuki"
+    ],
+    "prompt": "Use case: precise-object-edit. Asset CGFU13C,Fuko Ibuki red-hoodie facial variant. Image1 newly accepted same-batch10C is EXACT pose/hair/costume edit target;image2 originalCGFU13C is exact expression authority. Change ONLY eyes,brows,mouth/blush: Both amber-brown eyes OPEN slightly wider/rounder and attentive,source subtly lifted brows,tiny OPEN pale oval/o-shaped mouth of surprise/curiosity,source blush. Preserve youthful Fuko face geometry/age/headtilt,gray-brown hair/fringe coverage/side locks/backlength,large lavender backbow,red/coral zipped hoodie and white pale-blue/pink small-check collared shirt,arms down/crop/bodyproportions/framing and neutral soft illumination. Hair roots must remain continuous from skull into fringe,with NO transverse zigzag/scalloped seam,cap patch or single black radial knot. Keep natural large/medium layered locks,selected tapered strands and soft restrained broad highlights;no dense oily white scratch lines/plastic panels/flat blurred mass. Matte hoodie/shirt and coherent zipper/collar. No rebeautification/generic smile/newgesture or prop. Same3:4 genuine transparentRGBA about1086x1448,no background/floorshadow/checkerboard/specks/text/UI/watermark.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-fcaa3cec-0052-4cba-b6ed-7e5a4a63810d.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after76/CGFU10C.png",
+        "role": "Newly accepted same-pose/costume edit target,preserve unchanged details",
+        "sha256": "81d8ae4d81ee4b80613783ff128b71e1c759394930bd2de482774ffe8e4f92bd"
+      },
+      {
+        "path": "reference/original/images/cgfu13c/cgfu13c.png",
+        "role": "Original exact expression and per-variant performance authority",
+        "sha256": "cc2bc1f47749fea65ef8cc804ab0c3cd4919d19f84de59d100448831edee835c"
+      }
+    ],
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      18,
+      338,
+      997,
+      1448
+    ],
+    "sha256": "a0995fb56e8ae926092d3cf2742eb7e2a323f5a317a448f4c9c1e3711b5b2834",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full original inputs and all14 full raw PNGs viewed before adoption. Gray alpha contacts viewed for all14 sprites. Fuko front and turned-head poses,earvisibility,hair-root continuity,exact open/closed eye and mouth meanings,hoodie/checkshirt/backbow reviewed individually. Ushio actual A casual shirt/ribbons and preschool proportions retained. Raw generator bytes unchanged.",
+    "source_opaque_bounds": [
+      248,
+      246,
+      927,
+      960
+    ],
+    "screen_top": 184.5,
+    "screen_bottom": 720.0,
+    "source_layout": "Original1280x960 alpha>=128 bounds mapped to1280x720 at0.75, preserving source character screen height; generated PNG unchanged."
+  },
+  {
+    "resource": "CGFU16C",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after76/CGFU16C.png",
+    "reference": "reference/original/images/cgfu16c/cgfu16c.png",
+    "people": [
+      "Fuko Ibuki"
+    ],
+    "prompt": "Use case: precise-object-edit. Asset CGFU16C,Fuko Ibuki red-hoodie facial variant. Image1 newly accepted same-batch10C is EXACT pose/hair/costume edit target;image2 originalCGFU16C is exact expression authority. Change ONLY eyes,brows,mouth/blush: Both eyes TIGHTLY SQUEEZED CLOSED with original angled three-stroke comic/scrunched eyelid shapes,inner-raised worried eyebrows,and small OPEN triangular speaking mouth,original blush. Preserve this scrunched emphatic expression,do NOT replace by smooth happy arcs or tiny closed smile. Preserve youthful Fuko face geometry/age/headtilt,gray-brown hair/fringe coverage/side locks/backlength,large lavender backbow,red/coral zipped hoodie and white pale-blue/pink small-check collared shirt,arms down/crop/bodyproportions/framing and neutral soft illumination. Hair roots must remain continuous from skull into fringe,with NO transverse zigzag/scalloped seam,cap patch or single black radial knot. Keep natural large/medium layered locks,selected tapered strands and soft restrained broad highlights;no dense oily white scratch lines/plastic panels/flat blurred mass. Matte hoodie/shirt and coherent zipper/collar. No rebeautification/generic smile/newgesture or prop. Same3:4 genuine transparentRGBA about1086x1448,no background/floorshadow/checkerboard/specks/text/UI/watermark.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-360cad83-10fd-4d40-96c4-4218d11480a5.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after76/CGFU10C.png",
+        "role": "Newly accepted same-pose/costume edit target,preserve unchanged details",
+        "sha256": "81d8ae4d81ee4b80613783ff128b71e1c759394930bd2de482774ffe8e4f92bd"
+      },
+      {
+        "path": "reference/original/images/cgfu16c/cgfu16c.png",
+        "role": "Original exact expression and per-variant performance authority",
+        "sha256": "880233edae46f6d8b16074e6d4e630f7184bb7648485e6e5d4f5fa5a47e47df5"
+      }
+    ],
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      16,
+      335,
+      999,
+      1448
+    ],
+    "sha256": "8681e990538e90daeec6f34f99b1d5c570f327fa308d4690c915b6e19db2dcd7",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full original inputs and all14 full raw PNGs viewed before adoption. Gray alpha contacts viewed for all14 sprites. Fuko front and turned-head poses,earvisibility,hair-root continuity,exact open/closed eye and mouth meanings,hoodie/checkshirt/backbow reviewed individually. Ushio actual A casual shirt/ribbons and preschool proportions retained. Raw generator bytes unchanged.",
+    "source_opaque_bounds": [
+      248,
+      246,
+      927,
+      960
+    ],
+    "screen_top": 184.5,
+    "screen_bottom": 720.0,
+    "source_layout": "Original1280x960 alpha>=128 bounds mapped to1280x720 at0.75, preserving source character screen height; generated PNG unchanged."
+  },
+  {
+    "resource": "CGFU19C",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after76/CGFU19C.png",
+    "reference": "reference/original/images/cgfu19c/cgfu19c.png",
+    "people": [
+      "Fuko Ibuki"
+    ],
+    "prompt": "Use case: precise-object-edit. Asset CGFU19C Fuko Ibuki casual red-hoodie expression variant. Image1 newly accepted10C is EXACT same-pose/costume edit target;image2 originalCGFU19C is exact face expression authority. Change ONLY eyes/brows/mouth: Both amber-brown eyes OPEN with usual source gaze/brows,very small OPEN rounded speaking mouth showing subtle reddish interior,source blush;not smile or large surprise. Keep youthful Fuko face geometry/age/headtilt,gray-brown fringe and long hair/side locks/backlength,lavender bow behindback,red/coral zip hoodie over white fine pale-blue/pink checked collared shirt,visible placket/buttons,arms down/body/crop/framing,neutral soft daylight. Continuous naturally growing crown-to-fringe roots with staggered overlapping locks,NO zigzag/scalloped seam/cap patch/single-point black knot. Moderate refined large/medium hairlock detail,selected tapered strands/soft broad highlights,no dense scratch hatching,oilywhite ribbons/rigidplastic/blurredflatmass. Mattecloth,unchanged zipper/collar. Same3:4 genuinely transparentRGBA about1086x1448,no addedgesture/props,background/floorshadow/checkerboard/specks/text/UI/watermark.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-aa07c734-ed7d-4a11-8011-dbdcf1483014.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after76/CGFU10C.png",
+        "role": "Newly accepted same-pose/costume edit target,preserve unchanged details",
+        "sha256": "81d8ae4d81ee4b80613783ff128b71e1c759394930bd2de482774ffe8e4f92bd"
+      },
+      {
+        "path": "reference/original/images/cgfu19c/cgfu19c.png",
+        "role": "Original exact expression and per-variant performance authority",
+        "sha256": "a11d52620e9d61e3550f0d346d5d081be04946176b5bf99b8d3ef4906fe15e3a"
+      }
+    ],
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      18,
+      337,
+      997,
+      1448
+    ],
+    "sha256": "28d0827bbb38af13a291be1e696e8de9b01e79a48a9f2d9bf4ccd0e1bb7c4668",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full original inputs and all14 full raw PNGs viewed before adoption. Gray alpha contacts viewed for all14 sprites. Fuko front and turned-head poses,earvisibility,hair-root continuity,exact open/closed eye and mouth meanings,hoodie/checkshirt/backbow reviewed individually. Ushio actual A casual shirt/ribbons and preschool proportions retained. Raw generator bytes unchanged.",
+    "source_opaque_bounds": [
+      248,
+      246,
+      927,
+      960
+    ],
+    "screen_top": 184.5,
+    "screen_bottom": 720.0,
+    "source_layout": "Original1280x960 alpha>=128 bounds mapped to1280x720 at0.75, preserving source character screen height; generated PNG unchanged."
+  },
+  {
+    "resource": "CGFU20C",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after76/CGFU20C.png",
+    "reference": "reference/original/images/cgfu20c/cgfu20c.png",
+    "people": [
+      "Fuko Ibuki"
+    ],
+    "prompt": "Use case: precise-object-edit. Asset CGFU20C Fuko Ibuki casual red-hoodie expression variant. Image1 newly accepted10C is EXACT same-pose/costume edit target;image2 originalCGFU20C is exact face expression authority. Change ONLY eyes/brows/mouth: Both amber-brown eyes OPEN with source slightly more level/lowered brows,and small OPEN round o-shaped speaking mouth slightly larger than19C,original gaze/blush;not smile. Keep youthful Fuko face geometry/age/headtilt,gray-brown fringe and long hair/side locks/backlength,lavender bow behindback,red/coral zip hoodie over white fine pale-blue/pink checked collared shirt,visible placket/buttons,arms down/body/crop/framing,neutral soft daylight. Continuous naturally growing crown-to-fringe roots with staggered overlapping locks,NO zigzag/scalloped seam/cap patch/single-point black knot. Moderate refined large/medium hairlock detail,selected tapered strands/soft broad highlights,no dense scratch hatching,oilywhite ribbons/rigidplastic/blurredflatmass. Mattecloth,unchanged zipper/collar. Same3:4 genuinely transparentRGBA about1086x1448,no addedgesture/props,background/floorshadow/checkerboard/specks/text/UI/watermark.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-1ee8225c-6600-44c6-8018-a421c01f7f52.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after76/CGFU10C.png",
+        "role": "Newly accepted same-pose/costume edit target,preserve unchanged details",
+        "sha256": "81d8ae4d81ee4b80613783ff128b71e1c759394930bd2de482774ffe8e4f92bd"
+      },
+      {
+        "path": "reference/original/images/cgfu20c/cgfu20c.png",
+        "role": "Original exact expression and per-variant performance authority",
+        "sha256": "6b90e2524e0e865ef7011d798d2d7e2fd68f0746fa6d74acec6960a9ec7d8bb4"
+      }
+    ],
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      21,
+      338,
+      998,
+      1448
+    ],
+    "sha256": "ba630af9e19aa2e1d3aa3f91c5e754893832308a04efb478f83d55592889eb5c",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full original inputs and all14 full raw PNGs viewed before adoption. Gray alpha contacts viewed for all14 sprites. Fuko front and turned-head poses,earvisibility,hair-root continuity,exact open/closed eye and mouth meanings,hoodie/checkshirt/backbow reviewed individually. Ushio actual A casual shirt/ribbons and preschool proportions retained. Raw generator bytes unchanged.",
+    "source_opaque_bounds": [
+      248,
+      246,
+      927,
+      960
+    ],
+    "screen_top": 184.5,
+    "screen_bottom": 720.0,
+    "source_layout": "Original1280x960 alpha>=128 bounds mapped to1280x720 at0.75, preserving source character screen height; generated PNG unchanged."
+  },
+  {
+    "resource": "CGFU21C",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after76/CGFU21C.png",
+    "reference": "reference/original/images/cgfu21c/cgfu21c.png",
+    "people": [
+      "Fuko Ibuki"
+    ],
+    "prompt": "Use case: precise-object-edit. Asset CGFU21C Fuko Ibuki calm closed-eye smiling variant. Image1 newly accepted10C exact same-drawing edit target;image2 original21C exact face authority. Change ONLY face to BOTH eyes CLOSED soft happy upward arcs,relaxed raised brows,and tiny CLOSED warm smiling mouth,source blush. This is gentle closed-mouth21C,NOT tight scrunched eyelids/open mouth16C. Preserve youthful Fuko geometry/age/headtilt,gray-brown long hair/fringe/side locks,large lavender backbow,red/coral zip hoodie/white pale-blue pink fine checked collared shirt,body/arms-downpose/crop/framing/neutralsoftlight. Crown-to-fringe hair roots remain continuous and naturally overlapping,no zigzag/scalloped seam/cap patch/single-point knot. Moderate large/medium locks,selected tapered strands/soft broad highlights,no oily scratch hatching/plastic/flatblur. Matte cloth,unchanged zipper/collar. Same3:4 genuine transparentRGBA about1086x1448,no background/floorshadow/checkerboard/specks/newprops/UI/watermark.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-0d4f1009-fc6c-4c2c-b05c-777be4e63385.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after76/CGFU10C.png",
+        "role": "Newly accepted same-pose/costume edit target,preserve unchanged details",
+        "sha256": "81d8ae4d81ee4b80613783ff128b71e1c759394930bd2de482774ffe8e4f92bd"
+      },
+      {
+        "path": "reference/original/images/cgfu21c/cgfu21c.png",
+        "role": "Original exact expression and per-variant performance authority",
+        "sha256": "e89a8b2a5e586a122143e54cc7cda51d1bde8a78688eb56a586d1b5b40dcfe93"
+      }
+    ],
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      19,
+      338,
+      997,
+      1448
+    ],
+    "sha256": "44df3f36b6b18094701ed2dc4c930e6c70a938446448315ccbe81afa70f2342d",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full original inputs and all14 full raw PNGs viewed before adoption. Gray alpha contacts viewed for all14 sprites. Fuko front and turned-head poses,earvisibility,hair-root continuity,exact open/closed eye and mouth meanings,hoodie/checkshirt/backbow reviewed individually. Ushio actual A casual shirt/ribbons and preschool proportions retained. Raw generator bytes unchanged.",
+    "source_opaque_bounds": [
+      248,
+      246,
+      927,
+      960
+    ],
+    "screen_top": 184.5,
+    "screen_bottom": 720.0,
+    "source_layout": "Original1280x960 alpha>=128 bounds mapped to1280x720 at0.75, preserving source character screen height; generated PNG unchanged."
+  },
+  {
+    "resource": "CGFU30C",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after76/CGFU30C.png",
+    "reference": "reference/original/images/cgfu30c/cgfu30c.png",
+    "people": [
+      "Fuko Ibuki"
+    ],
+    "prompt": "Use case: identity-preserve. Asset CGFU30C Fuko Ibuki NEW turned-head/right-facing bust pose. Image1 ORIGINAL30C is exact head angle,body perspective,earvisibility,framing/expression/costume authority. Image2 newly accepted10C supports ONLY same-batch Fuko identity,hair root continuity and costume/material drawing;do NOT transfer its front-facing head tilt,eye positions or body/crop. Recreate ORIGINAL30C: head and torso turn toward viewerRIGHT,face in three-quarter profile with farther right eye foreshortened,LEFT ear visibly between hair,amber-brown eyes OPEN gentle source gaze,tiny CLOSED neutral mouth/slight blush,source youthful identity/age/proportions. Gray-brown long layered hair with original swept fringe and side locks,backhair shape following turn;large pale lavender bow behindback visible viewerLEFT. Exact red/coral zip hoodie with source turned shoulder/open zipper/collar-overlap and white fine pale-blue/pink checked button shirt. Arms down/outside bottomcrop;no addedhand or gesture. Hair roots grow continuously over curved skull into bangs,remove original transverse zigzag/scalloped attachment seam/cap patch without changing silhouette,no single black radial whorl. Clean varied anime contours,moderate large/medium locks with selected tapered fine strands,soft broad low-contrast highlights,no dense oily white stripes/rigidplastic/flatblur. Matte cloth,coherent neck/ear/shoulder anatomy and collar thickness. Neutral softly lit reusable portrait,not chibi or a newly invented comic expression. One isolated genuine transparentRGBA3:4 canvas about1086x1448,whole visible hair/bow inside side margins,crownmargin,original lower-body crop;no background/floorshadow/checkerboard/specks/text/UI/watermark.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-fcbdcc36-f0c5-4848-a87b-13cf46998ecc.png",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/cgfu30c/cgfu30c.png",
+        "role": "Original exact NEW turned-head pose,earvisibility,expression,costume authority",
+        "sha256": "a5401dff9bb0742201118aa55b65ca0459cb7428be9c522770c777743b8b74be"
+      },
+      {
+        "path": "assets/art/after76/CGFU10C.png",
+        "role": "Newly accepted same-batch Fuko identity/costume/materials only;do not transfer10C frontal pose/angle/expression",
+        "sha256": "81d8ae4d81ee4b80613783ff128b71e1c759394930bd2de482774ffe8e4f92bd"
+      }
+    ],
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      6,
+      336,
+      993,
+      1448
+    ],
+    "sha256": "8249aebea20a86796ebd900c6e00e6451fb929e148474efdfa0c5e314fc3ffa9",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full original inputs and all14 full raw PNGs viewed before adoption. Gray alpha contacts viewed for all14 sprites. Fuko front and turned-head poses,earvisibility,hair-root continuity,exact open/closed eye and mouth meanings,hoodie/checkshirt/backbow reviewed individually. Ushio actual A casual shirt/ribbons and preschool proportions retained. Raw generator bytes unchanged.",
+    "source_opaque_bounds": [
+      226,
+      252,
+      929,
+      960
+    ],
+    "screen_top": 189.0,
+    "screen_bottom": 720.0,
+    "source_layout": "Original1280x960 alpha>=128 bounds mapped to1280x720 at0.75, preserving source character screen height; generated PNG unchanged."
+  },
+  {
+    "resource": "CGFU31C",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after76/CGFU31C.png",
+    "reference": "reference/original/images/cgfu31c/cgfu31c.png",
+    "people": [
+      "Fuko Ibuki"
+    ],
+    "prompt": "Use case: precise-object-edit. Asset CGFU31C Fuko Ibuki red-hoodie TURNED-HEAD expression. Image1 newly accepted30C is EXACT same-drawing pose/angle/costume edit target;image2 originalCGFU31C exact face expression authority. Change ONLY eyes,brows,mouth: BOTH eyes CLOSED as original shallow upward-arched/squeezed lids,source concerned/slanted brows,and tiny CLOSED nearly straight/downturned mouth. Preserve the restrained reluctant/pouting expression,NOT a happy smiling mouth. Keep youthful Fuko identity/facegeometry/headangle/earvisibility,three-quarter face toward viewerRIGHT,neck/shoulders/body/crop,gray-brown longhair with original fringe coverage/side locks/backlength,lavender bow behindback,red/coral hoodie/zipper and white fine pale-blue/pink checked collaredshirt/placket/buttons,neutral softly lit mattecloth. Preserve selected continuous skull-to-fringe hair roots,NO zigzag/scalloped seam/cap patch/single-point black knot;natural large/medium locks/selected tapered strands/soft broad restrained highlights,no oilywhite scratch lines/rigidplastic/flatblur. No rebeautification/chibi/pose transfer from front-facing10C,newhands or props. Same3:4 genuine transparentRGBA about1086x1448,no background/floorshadow/checkerboard/specks/text/UI/watermark.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f39d6f55-8e02-4004-9339-e9ffc2b90e5b.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after76/CGFU30C.png",
+        "role": "Newly accepted same-pose/costume edit target,preserve unchanged details",
+        "sha256": "8249aebea20a86796ebd900c6e00e6451fb929e148474efdfa0c5e314fc3ffa9"
+      },
+      {
+        "path": "reference/original/images/cgfu31c/cgfu31c.png",
+        "role": "Original exact expression and per-variant performance authority",
+        "sha256": "2a266ad254cff046c1e82c469ccb21f3d85b3e31af37132648cd577e41be2133"
+      }
+    ],
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      6,
+      335,
+      993,
+      1448
+    ],
+    "sha256": "15ecefe1f167c21cda8c5afecb0c60c82ee826c4b57c4c274caf8fc018ab24aa",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full original inputs and all14 full raw PNGs viewed before adoption. Gray alpha contacts viewed for all14 sprites. Fuko front and turned-head poses,earvisibility,hair-root continuity,exact open/closed eye and mouth meanings,hoodie/checkshirt/backbow reviewed individually. Ushio actual A casual shirt/ribbons and preschool proportions retained. Raw generator bytes unchanged.",
+    "source_opaque_bounds": [
+      226,
+      252,
+      929,
+      960
+    ],
+    "screen_top": 189.0,
+    "screen_bottom": 720.0,
+    "source_layout": "Original1280x960 alpha>=128 bounds mapped to1280x720 at0.75, preserving source character screen height; generated PNG unchanged."
+  },
+  {
+    "resource": "CGFU32C",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after76/CGFU32C.png",
+    "reference": "reference/original/images/cgfu32c/cgfu32c.png",
+    "people": [
+      "Fuko Ibuki"
+    ],
+    "prompt": "Use case: precise-object-edit. Asset CGFU32C Fuko Ibuki red-hoodie TURNED-HEAD expression. Image1 newly accepted30C is EXACT same-drawing pose/angle/costume edit target;image2 originalCGFU32C exact face expression authority. Change ONLY eyes,brows,mouth: BOTH amber-brown eyes OPEN wider/rounder in original attentive expression,slightly raised brows,and tiny CLOSED neutral mouth/very small source line. Maintain perspective with farther eye foreshortened,not symmetric frontface or large speaking mouth. Keep youthful Fuko identity/facegeometry/headangle/earvisibility,three-quarter face toward viewerRIGHT,neck/shoulders/body/crop,gray-brown longhair with original fringe coverage/side locks/backlength,lavender bow behindback,red/coral hoodie/zipper and white fine pale-blue/pink checked collaredshirt/placket/buttons,neutral softly lit mattecloth. Preserve selected continuous skull-to-fringe hair roots,NO zigzag/scalloped seam/cap patch/single-point black knot;natural large/medium locks/selected tapered strands/soft broad restrained highlights,no oilywhite scratch lines/rigidplastic/flatblur. No rebeautification/chibi/pose transfer from front-facing10C,newhands or props. Same3:4 genuine transparentRGBA about1086x1448,no background/floorshadow/checkerboard/specks/text/UI/watermark.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f3800b44-97e5-463f-bb58-ef76695aa1b3.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after76/CGFU30C.png",
+        "role": "Newly accepted same-pose/costume edit target,preserve unchanged details",
+        "sha256": "8249aebea20a86796ebd900c6e00e6451fb929e148474efdfa0c5e314fc3ffa9"
+      },
+      {
+        "path": "reference/original/images/cgfu32c/cgfu32c.png",
+        "role": "Original exact expression and per-variant performance authority",
+        "sha256": "ede90246f61f2d38ef0dee5b61786544996936e08fa1cc751ce292a3fa7b3f88"
+      }
+    ],
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      6,
+      335,
+      994,
+      1448
+    ],
+    "sha256": "14baaf75a2e16feb64e1bfe8dbdeb64b16017a1d97eeeccc2dcf46b76ddf1650",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full original inputs and all14 full raw PNGs viewed before adoption. Gray alpha contacts viewed for all14 sprites. Fuko front and turned-head poses,earvisibility,hair-root continuity,exact open/closed eye and mouth meanings,hoodie/checkshirt/backbow reviewed individually. Ushio actual A casual shirt/ribbons and preschool proportions retained. Raw generator bytes unchanged.",
+    "source_opaque_bounds": [
+      226,
+      252,
+      929,
+      960
+    ],
+    "screen_top": 189.0,
+    "screen_bottom": 720.0,
+    "source_layout": "Original1280x960 alpha>=128 bounds mapped to1280x720 at0.75, preserving source character screen height; generated PNG unchanged."
+  },
+  {
+    "resource": "CGFU33C",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after76/CGFU33C.png",
+    "reference": "reference/original/images/cgfu33c/cgfu33c.png",
+    "people": [
+      "Fuko Ibuki"
+    ],
+    "prompt": "Use case: precise-object-edit. Asset CGFU33C Fuko Ibuki turned-head red-hoodie calm closed-eyes variant. Image1 newly accepted30C is EXACT same-drawing edit target;image2 original33C exact facial expression authority. Change ONLY face to BOTH eyes CLOSED with original low/downward curved resting eyelids (not31C upward-arched squeezed lids),gently raised/relaxed source brows,tiny CLOSED neutral slightly pensive mouth,source blush. No smile/open mouth. Keep same youthful Fuko identity/facegeometry,three-quarter turn toward viewerRIGHT,left ear visible,headtilt/neck/shoulders/body/crop,gray-brown hair/fringe/side locks/backlength,large lavender backbow,red/coral ziphoodie and white fine pale-blue/pink checked collaredshirt with same buttons/placket. Hair roots remain continuous across skull and bangs,NO transverse zigzag/scalloped seam/cap patch/single black radial knot. Moderate large/medium layered locks/selected fine strands/soft broad restrained highlights,no oily white scratch hatching/plastic/flatblur. Soft neutral illumination/matte cloth. Same3:4 genuine transparentRGBA about1086x1448,no posechange/chibi/newgesture/props/background/floorshadow/checkerboard/specks/text/UI/watermark.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d98b2c4b-f817-4190-bcbb-1f3a05bf3f40.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after76/CGFU30C.png",
+        "role": "Newly accepted same-pose/costume edit target,preserve unchanged details",
+        "sha256": "8249aebea20a86796ebd900c6e00e6451fb929e148474efdfa0c5e314fc3ffa9"
+      },
+      {
+        "path": "reference/original/images/cgfu33c/cgfu33c.png",
+        "role": "Original exact expression and per-variant performance authority",
+        "sha256": "b803bc2cc4d7b6914be731f549d3fa3b7e4057490a28635dc54eca99b0e670dd"
+      }
+    ],
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      5,
+      336,
+      993,
+      1448
+    ],
+    "sha256": "4dfcd20b60ebe6d3caec3ee5cb958b64103fb211435e7f614e788330c9c7fa5d",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full original inputs and all14 full raw PNGs viewed before adoption. Gray alpha contacts viewed for all14 sprites. Fuko front and turned-head poses,earvisibility,hair-root continuity,exact open/closed eye and mouth meanings,hoodie/checkshirt/backbow reviewed individually. Ushio actual A casual shirt/ribbons and preschool proportions retained. Raw generator bytes unchanged.",
+    "source_opaque_bounds": [
+      226,
+      252,
+      929,
+      960
+    ],
+    "screen_top": 189.0,
+    "screen_bottom": 720.0,
+    "source_layout": "Original1280x960 alpha>=128 bounds mapped to1280x720 at0.75, preserving source character screen height; generated PNG unchanged."
+  },
+  {
+    "resource": "CGUS10A",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after76/CGUS10A.png",
+    "reference": "reference/original/images/cgus10a/cgus10a.png",
+    "people": [
+      "Ushio Okazaki"
+    ],
+    "prompt": "Use case: precise-object-edit. Asset CGUS10A Ushio Okazaki green checked casual-shirt portrait. Image1 current Ushio10 is exact identity/face/hair/pose/framing edit target;image2 original10A exact wardrobe/ribbon authority. Change ONLY wardrobe and ribbon color: replace navy sailoruniform/white collar/tie with original soft green small-check long-sleeved button-front shirt,plain pale yellow pointed shirt collar and pale oval buttons;side hair ribbons become warm light cream/pale yellow matching source. No hat,apron or new accessories. Preserve current preschool little girl age/face geometry,brown OPEN eyes,gaze,tiny CLOSED neutral mouth,light blush,brown bob/bangs/headshape,shoulders,arms down,crop/bodyproportions and same3:4 framing. Refined clean anime hair in layered locks with moderate broad soft highlights,coherent fine checked fabric and soft neutral daylight,no baked sunset. One isolated genuine transparentRGBA3:4 portrait about1086x1448,no background/floorshadow/checkerboard/specks/text/UI/watermark.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d960b440-5baf-46ec-b404-9d3523a94a73.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after70/CGUS10.png",
+        "role": "Selected identity/face/hair/pose edit target;change wardrobe only",
+        "sha256": "24e253ae6f30bd2f561c51060d6c4b2496081116a4ff32ecb7b08f3d8949c121"
+      },
+      {
+        "path": "reference/original/images/cgus10a/cgus10a.png",
+        "role": "Original exact A wardrobe/ribbon and source pose/expression authority",
+        "sha256": "ae209cdaac93701dc9d3e2b0fc16886f29f7eda744277cced3a629e55b7930b2"
+      }
+    ],
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      183,
+      293,
+      906,
+      1448
+    ],
+    "sha256": "882c5f6c1afe48c32f6ae45949fd815c0fffb095eaed16ea97a65f6e10a7c892",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full original inputs and all14 full raw PNGs viewed before adoption. Gray alpha contacts viewed for all14 sprites. Fuko front and turned-head poses,earvisibility,hair-root continuity,exact open/closed eye and mouth meanings,hoodie/checkshirt/backbow reviewed individually. Ushio actual A casual shirt/ribbons and preschool proportions retained. Raw generator bytes unchanged.",
+    "source_opaque_bounds": [
+      444,
+      375,
+      839,
+      960
+    ],
+    "screen_top": 281.25,
+    "screen_bottom": 720.0,
+    "source_layout": "Original1280x960 alpha>=128 bounds mapped to1280x720 at0.75, preserving source character screen height; generated PNG unchanged."
+  },
+  {
+    "resource": "CGUS11A",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after76/CGUS11A.png",
+    "reference": "reference/original/images/cgus11a/cgus11a.png",
+    "people": [
+      "Ushio Okazaki"
+    ],
+    "prompt": "Use case: precise-object-edit. Asset CGUS11A Ushio Okazaki green-check casual-shirt expression variant. Image1 newly accepted10A is EXACT same-drawing edit target;image2 originalCGUS11A exact face expression authority. Change ONLY eyes,brows,mouth/blush: Both eyes CLOSED soft happy arcs,relaxed gently lifted brows and tiny CLOSED warm smile,source blush. Keep preschool child identity/age/facegeometry,brown bob/fringe,cream pale-yellow side ribbons,nohat,green small-check button-front longsleeve shirt/pale yellow pointed collar/pale ovalbuttons,arms down/bodyproportions/crop/framing/neutralsoftlight. No addedgesture,props,costumechange or rebeautification. Clean refined anime,moderate layered hair/soft broad highlights,coherent matte checked fabric. Same3:4 genuine transparentRGBA about1086x1448,no background/floorshadow/checkerboard/specks/text/UI/watermark.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7912f085-8930-4d35-a5ca-138af921e1e5.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after76/CGUS10A.png",
+        "role": "Newly accepted same-pose/costume edit target,preserve unchanged details",
+        "sha256": "882c5f6c1afe48c32f6ae45949fd815c0fffb095eaed16ea97a65f6e10a7c892"
+      },
+      {
+        "path": "reference/original/images/cgus11a/cgus11a.png",
+        "role": "Original exact expression and per-variant performance authority",
+        "sha256": "71d2c01428e9c3c8302038ba711ab47a5ab1197b646d081e75aba5fadfaeaf12"
+      }
+    ],
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      183,
+      292,
+      906,
+      1448
+    ],
+    "sha256": "911783b171bb6b0a5c5294fde7565cc25d710ae13355c6749c10c3979651865a",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full original inputs and all14 full raw PNGs viewed before adoption. Gray alpha contacts viewed for all14 sprites. Fuko front and turned-head poses,earvisibility,hair-root continuity,exact open/closed eye and mouth meanings,hoodie/checkshirt/backbow reviewed individually. Ushio actual A casual shirt/ribbons and preschool proportions retained. Raw generator bytes unchanged.",
+    "source_opaque_bounds": [
+      444,
+      375,
+      839,
+      960
+    ],
+    "screen_top": 281.25,
+    "screen_bottom": 720.0,
+    "source_layout": "Original1280x960 alpha>=128 bounds mapped to1280x720 at0.75, preserving source character screen height; generated PNG unchanged."
+  },
+  {
+    "resource": "CGUS19A",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after76/CGUS19A.png",
+    "reference": "reference/original/images/cgus19a/cgus19a.png",
+    "people": [
+      "Ushio Okazaki"
+    ],
+    "prompt": "Use case: precise-object-edit. Asset CGUS19A Ushio Okazaki green-check casual-shirt expression variant. Image1 newly accepted10A is EXACT same-drawing edit target;image2 originalCGUS19A exact face expression authority. Change ONLY eyes,brows,mouth/blush: Both brown eyes OPEN with relaxed source gaze/brows,and tiny CLOSED gentle smiling mouth,source blush;do not turn it into open laugh. Keep preschool child identity/age/facegeometry,brown bob/fringe,cream pale-yellow side ribbons,nohat,green small-check button-front longsleeve shirt/pale yellow pointed collar/pale ovalbuttons,arms down/bodyproportions/crop/framing/neutralsoftlight. No addedgesture,props,costumechange or rebeautification. Clean refined anime,moderate layered hair/soft broad highlights,coherent matte checked fabric. Same3:4 genuine transparentRGBA about1086x1448,no background/floorshadow/checkerboard/specks/text/UI/watermark.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-3e082fd6-34e5-4353-bfe8-40a29d67e20d.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after76/CGUS10A.png",
+        "role": "Newly accepted same-pose/costume edit target,preserve unchanged details",
+        "sha256": "882c5f6c1afe48c32f6ae45949fd815c0fffb095eaed16ea97a65f6e10a7c892"
+      },
+      {
+        "path": "reference/original/images/cgus19a/cgus19a.png",
+        "role": "Original exact expression and per-variant performance authority",
+        "sha256": "335a76af2fe3d4eefce3189b20b9e444e2fcd853f5e27525a0b827c6203fc716"
+      }
+    ],
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      183,
+      293,
+      908,
+      1448
+    ],
+    "sha256": "b0a62378ee10674cf4eeaaf99b5bb50990481e2a4c7c13520b9db5c1d765988b",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full original inputs and all14 full raw PNGs viewed before adoption. Gray alpha contacts viewed for all14 sprites. Fuko front and turned-head poses,earvisibility,hair-root continuity,exact open/closed eye and mouth meanings,hoodie/checkshirt/backbow reviewed individually. Ushio actual A casual shirt/ribbons and preschool proportions retained. Raw generator bytes unchanged.",
+    "source_opaque_bounds": [
+      444,
+      375,
+      839,
+      960
+    ],
+    "screen_top": 281.25,
+    "screen_bottom": 720.0,
+    "source_layout": "Original1280x960 alpha>=128 bounds mapped to1280x720 at0.75, preserving source character screen height; generated PNG unchanged."
+  },
+  {
+    "resource": "CGUS24A",
+    "kind": "sprite",
+    "alpha": true,
+    "output": "assets/art/after76/CGUS24A.png",
+    "reference": "reference/original/images/cgus24a/cgus24a.png",
+    "people": [
+      "Ushio Okazaki"
+    ],
+    "prompt": "Use case: precise-object-edit. Asset CGUS24A Ushio Okazaki green-check casual-shirt speaking smile. Image1 newly accepted10A is EXACT edit target;image2 original24A is exact expression authority. Change ONLY face eyes/brows/mouth: both brown eyes OPEN but upper lids lowered to original gentle half-open/soft relaxed shape,subtly raised source brows,tiny OPEN friendly smiling speaking mouth with small pink interior,source blush. Not10A neutral/closedmouth,not19A tinyclosed smile,not broad laugh or angry face. Preserve preschool identity/facegeometry/age,brown bob/fringe,cream side ribbons,green fine-check button longsleeve shirt,pale yellow pointed collar/pale ovalbuttons,armsdown/bodyproportions/crop/framing/neutral softlight. Clean refined anime,moderate hairlock detail/soft highlights/matte checkedcloth. Same3:4 genuinely transparentRGBA about1086x1448,no hat/newgesture/props/background/floorshadow/checkerboard/specks/text/UI/watermark.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-bb4f16fc-fbb8-4ada-8091-f6603156c0be.png",
+    "reference_inputs": [
+      {
+        "path": "assets/art/after76/CGUS10A.png",
+        "role": "Newly accepted same-pose/costume edit target,preserve unchanged details",
+        "sha256": "882c5f6c1afe48c32f6ae45949fd815c0fffb095eaed16ea97a65f6e10a7c892"
+      },
+      {
+        "path": "reference/original/images/cgus24a/cgus24a.png",
+        "role": "Original exact expression and per-variant performance authority",
+        "sha256": "8fd67bfd47f6e510d3ddbe3a49cb4bdeecd548455ccae52d8f66cdf11728c4fc"
+      }
+    ],
+    "size": [
+      1086,
+      1448
+    ],
+    "opaque_bounds": [
+      182,
+      294,
+      905,
+      1448
+    ],
+    "sha256": "5d2d44119bb6d8aac31fc81b653d4fcdf7d03e1fde42eb6cd7086b88c84c875e",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full original inputs and all14 full raw PNGs viewed before adoption. Gray alpha contacts viewed for all14 sprites. Fuko front and turned-head poses,earvisibility,hair-root continuity,exact open/closed eye and mouth meanings,hoodie/checkshirt/backbow reviewed individually. Ushio actual A casual shirt/ribbons and preschool proportions retained. Raw generator bytes unchanged.",
+    "source_opaque_bounds": [
+      444,
+      375,
+      839,
+      960
+    ],
+    "screen_top": 281.25,
+    "screen_bottom": 720.0,
+    "source_layout": "Original1280x960 alpha>=128 bounds mapped to1280x720 at0.75, preserving source character screen height; generated PNG unchanged."
   }
 ]

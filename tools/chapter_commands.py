@@ -168,6 +168,10 @@ def command(c,scene,line,text):
         emit('assign',variable='@野球エンド見た',value=dict(literal=1))
     elif text in ['@RETURNMENU_NOFADEOUT','RETURNMENU']:
         c.ends.append(emit('goto',target=0,next_scene=scene+':ending'))
+    elif text in ['@呼称＿朋也→公子＿伊吹さん','@呼称＿朋也→公子＿伊吹先生']:
+        teacher=text.endswith('伊吹先生')
+        emit('assign',variable='@呼称＿朋也→公子＿伊吹先生',value=dict(literal=int(teacher)),
+             macro_source=dict(file='_CL_forCLANNAD.inc',line=376 if teacher else 375))
     elif text=='@@勝平の名前判明' or text in ['@名前＿渚＿渚','@呼称＿朋也→渚＿渚','@呼称＿渚→朋也＿朋也くん']:
         emit('assign',variable=text,value=dict(literal=1))
     elif text in ['@PUSH_GF_SV_KOEDONTSTOP','@POP_GF_SV_KOEDONTSTOP','@SET_CFET_MOD_KOEDONTSTOP(@ON)']:
