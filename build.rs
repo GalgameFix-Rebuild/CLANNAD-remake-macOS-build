@@ -229,6 +229,7 @@ fn main() {
         "assets/art/after84",
         "assets/art/after85",
         "assets/art/after86",
+        "assets/art/after88",
         "assets/art/after67",
         "assets/art/after66",
         "assets/art/after65",
@@ -304,6 +305,31 @@ pub fn art(resource:&str)->Option<&'static Art>{
         let bytes = embedded.slice(file);
         source.push_str(&format!("({},{bytes}),\n", 17 + arts.len() + i));
     }
+    source.push_str("];\n");
+    let memory_folder = base.join("assets/cinematics/memories");
+    println!("cargo:rerun-if-changed={}", memory_folder.display());
+    let frame_index = fs::read_to_string(memory_folder.join("frames.txt")).unwrap();
+    let memory_frames: Vec<_> = frame_index.lines().collect();
+    assert_eq!(memory_frames.len(), 7200);
+    let mut memory_indices = HashMap::new();
+    let mut canonical = Vec::new();
+    for name in &memory_frames {
+        if !memory_indices.contains_key(name) {
+            memory_indices.insert(*name, canonical.len());
+            canonical.push(*name);
+        }
+    }
+    source.push_str("pub static SZZC_CANONICAL_FRAMES: &[(usize,&[u8])] = &[\n");
+    for (i, name) in canonical.iter().enumerate() {
+        let bytes = embedded.slice(&memory_folder.join(name));
+        source.push_str(&format!("({},{bytes}),\n", 17 + arts.len() + movie_frames.len() + i));
+    }
+    source.push_str("];\npub static SZZC_FRAMES: &[(usize,&[u8])] = &[\n");
+    for name in &memory_frames {
+        source.push_str(&format!("SZZC_CANONICAL_FRAMES[{}],\n", memory_indices[name]));
+    }
+    source.push_str("];\npub static SZZC_FRAME_FILES: &[&str] = &[\n");
+    for name in &memory_frames { source.push_str(&format!("{name:?},\n")); }
     source.push_str("];\n");
     source.push_str("pub static MUSIC_ASSETS: &[(&str,&[u8])] = &[\n");
     for (resource, filename) in [

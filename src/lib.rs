@@ -1,5 +1,6 @@
 pub mod profile;
 pub mod captions;
+pub mod movies;
 pub mod direction;
 pub mod persistence;
 pub mod story;

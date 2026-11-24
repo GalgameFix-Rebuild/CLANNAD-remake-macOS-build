@@ -186,6 +186,9 @@ pub enum Step {
     MessageGate,
     ClockStart { index: usize },
     ClockWait { index: usize, target_ms: u64 },
+    ClockBranch { index: usize, before_ms: u64, target: usize },
+    ClockReset { index: usize },
+    MovieFadeToWhite { duration_ms: u64 },
     GraphicCaption { index: usize, resource: String, x: f32, y: f32, duration_ms: u64, replace: bool },
     CaptionClear { duration_ms: u64, #[serde(default)] index: Option<usize> },
     MusicVolume { volume: u8, duration_ms: u64 },
@@ -992,6 +995,9 @@ impl Director {
                     );
                 }
                 Step::Goto { target } => ensure!(*target <= score.steps.len(), "跳转超出范围"),
+                Step::ClockBranch { index, before_ms, target } => ensure!(*index < 16 && *before_ms <= 300000 && *target < score.steps.len(), "影片跳过条件无效"),
+                Step::ClockReset { index } => ensure!(*index < 16, "影片时钟编号无效"),
+                Step::MovieFadeToWhite { duration_ms } => ensure!(*duration_ms <= 10000, "影片淡出时长无效"),
                 Step::Call { target } => {
                     ensure!(target.is_none_or(|t| t < score.steps.len()), "调用超出范围")
                 }
@@ -1142,9 +1148,8 @@ impl Director {
                     duration_ms,
                     ..
                 } => ensure!(
-                    resource == "OP00"
-                        && *duration_ms == 152818
-                        && !crate::assets::OP00_FRAMES.is_empty(),
+                    crate::movies::duration_ms(resource) == Some(*duration_ms)
+                        && !crate::movies::frames(resource).is_empty(),
                     "未绑定的影片"
                 ),
                 Step::RouteCredits { .. } => ensure!(
@@ -1509,6 +1514,11 @@ impl Director {
                     }
                 }
                 Step::ClockStart { index } => { self.state.effects.real_clocks.insert(index,self.now_ms); }
+                Step::ClockBranch { index, before_ms, target } => {
+                    if self.state.effects.real_clocks.get(&index).is_some_and(|start| self.now_ms.saturating_sub(*start) < before_ms) { self.cursor = target; }
+                }
+                Step::ClockReset { index } => { self.state.effects.real_clocks.remove(&index); }
+                Step::MovieFadeToWhite { duration_ms } => { self.state.effects.movie_fade_to_white = Some((self.now_ms, duration_ms)); }
                 Step::ClockWait { index, target_ms } => {
                     let start=*self.state.effects.real_clocks.get(&index).unwrap_or(&self.now_ms);
                     self.wait(start.saturating_add(target_ms).saturating_sub(self.now_ms),false,Barrier::Wait);
@@ -1803,6 +1813,7 @@ impl Director {
                     resource,
                     duration_ms,
                 } => {
+                    self.state.effects.movie_fade_to_white = None;
                     self.state.effects.movie = show.then_some(Movie {
                         resource,
                         started_ms: self.now_ms,
@@ -2198,7 +2209,7 @@ impl Director {
             match self.score.steps.get(cursor) {
                 None | Some(Step::Message { .. }) => (),
                 Some(Step::Goto { target }) => pending.push((*target, stack)),
-                Some(Step::Branch { false_target, .. }) => {
+                Some(Step::Branch { false_target, .. }) | Some(Step::ClockBranch { target: false_target, .. }) => {
                     pending.push((*false_target, stack.clone()));
                     pending.push((cursor + 1, stack));
                 }
@@ -2495,9 +2506,9 @@ impl Director {
                 .effects
                 .movie
                 .as_ref()
-                .is_none_or(|movie| movie.resource == "OP00"
-                    && movie.duration_ms == 152818
+                .is_none_or(|movie| crate::movies::duration_ms(&movie.resource) == Some(movie.duration_ms)
                     && movie.started_ms <= saved.now_ms)
+                && saved.state.effects.movie_fade_to_white.is_none_or(|(start, duration)| saved.state.effects.movie.is_some() && start <= saved.now_ms && duration <= 10000)
                 && saved
                     .state
                     .effects
@@ -3567,3 +3578,6 @@ mod tests_after86;
 
 #[cfg(test)]
 mod tests_after87;
+
+#[cfg(test)]
+mod tests_after88;

@@ -683,6 +683,10 @@ window.ART_REVIEW_DATA = {
         {
           "id": "FGSB12B",
           "label": ""
+        },
+        {
+          "id": "FGNG19",
+          "label": ""
         }
       ],
       "versions": [
@@ -3031,6 +3035,20 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "83d90b96196c47ce384f8046af122ba126178255c61f56645a60b47b672de667",
               "source": "reference/original/images/FGSB12B/FGSB12B.png"
+            },
+            "FGNG19": {
+              "src": "../reference/original/images/FGNG19/FGNG19.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "960cb21e7da28d10a8abd3dad834938b1e4a45707b3bc80bdd742674565da500",
+              "source": "reference/original/images/FGNG19/FGNG19.png",
+              "presentation": "scene"
             }
           }
         },
@@ -6049,6 +6067,20 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "fbc8faae9312fb34e987448eaf2d2b95373f803ab2dd66435ed4f35350ee51ff",
               "source": "assets/art/after86/FGSB12B.png"
+            },
+            "FGNG19": {
+              "src": "../assets/art/after88/FGNG19.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "14be0d34bef92df882536e30222aac7aefe82fa6015e723452325ce05945e877",
+              "source": "assets/art/after88/FGNG19.png",
+              "presentation": "scene"
             }
           }
         },
@@ -48724,6 +48756,16 @@ window.ART_REVIEW_DATA = {
         "FGNG17A",
         "FGNG17B",
         "FGNG17D"
+      ]
+    },
+    {
+      "id": "chapter-after-88",
+      "date": "after-88",
+      "name": "After Story · 小镇的奇迹",
+      "resources": [
+        "BG244BM",
+        "FGNG15A",
+        "FGNG19"
       ]
     }
   ],
@@ -127159,7 +127201,57 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "FGNG19": {
+      "id": "FGNG19",
+      "resource": "FGNG19",
+      "label": "FGNG19 · 小镇光景新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGNG19": {
+              "src": "../reference/original/images/FGNG19/FGNG19.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "960cb21e7da28d10a8abd3dad834938b1e4a45707b3bc80bdd742674565da500",
+              "source": "reference/original/images/FGNG19/FGNG19.png",
+              "presentation": "scene"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGNG19": {
+              "src": "../assets/art/after88/FGNG19.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "14be0d34bef92df882536e30222aac7aefe82fa6015e723452325ce05945e877",
+              "source": "assets/art/after88/FGNG19.png",
+              "presentation": "scene"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-87"
+  "defaultChapter": "chapter-after-88"
 };

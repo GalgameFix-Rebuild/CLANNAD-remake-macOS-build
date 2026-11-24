@@ -11,6 +11,7 @@ def build_chapter(compiler,spec):
  inputs=[base_score,base_story,base_links,profiles_path,Path(__file__),BASE/f'tools/{epoch}.py',*[BASE/'tools'/name for name in ['compile_chapters.py','chapter_commands.py','chapter_explore.py','chapter_dates.py','chapter-explorer/src/main.rs']],BASE/'reference/original/scripts/source/_CL_forCLANNAD.ss',BASE/'reference/original/scripts/source/_CL_sys01.inc']
  inputs += [BASE/f'reference/original/scripts/source/{scene}.ss' for scene in ranges]+[BASE/f'reference/original/scripts/dialogue-zh/{scene}.json' for scene in ranges]+sorted((BASE/'reference/original/localization').glob('text*.csv'))
  if spec.get('conditional_fixtures'):inputs.append(BASE/spec['conditional_fixtures'])
+ inputs += [BASE/p for p in spec.get('extra_inputs',[])]
  h=hashlib.sha256()
  for p in inputs:h.update(p.read_bytes())
  cache=BASE/f'artifacts/{epoch}'/f'compiled-{h.hexdigest()}.json';cache.parent.mkdir(exist_ok=True)

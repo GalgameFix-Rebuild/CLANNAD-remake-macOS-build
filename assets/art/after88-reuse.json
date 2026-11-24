@@ -1,0 +1,29 @@
+{
+  "scope": "One new town-light CG;two unchanged birth resources read directly.",
+  "resources": 3,
+  "new": 1,
+  "reused": 2,
+  "new_physical_pngs": 1,
+  "physical_aliases": 0,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "BG244BM",
+      "output": "assets/art/after65/BG244BM.png",
+      "sha256": "daefab12f1dc4f7ed71a13e0a3b98ac6b6cd9d982c20ca8b81866fc175463f63",
+      "new": false
+    },
+    {
+      "resource": "FGNG15A",
+      "output": "assets/art/after65/FGNG15A.png",
+      "sha256": "96ef80ace8544afdee5586626918ea3ba2398b290852a6ae12bf3922849539f1",
+      "new": false
+    },
+    {
+      "resource": "FGNG19",
+      "output": "assets/art/after88/FGNG19.png",
+      "sha256": "14be0d34bef92df882536e30222aac7aefe82fa6015e723452325ce05945e877",
+      "new": true
+    }
+  ]
+}

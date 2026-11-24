@@ -487,15 +487,29 @@ def main():
                 evidence.append(record)
                 effects=saved['direction']['state']['effects']
                 if effects.get('movie'):
-                    assert 'render overlay resource=OP00 frame=' in result,result
-                    assert 'audio bgm id=OP00 ' in result and 'state=playing' in result,result
-                    advanced=click()
-                    if fixture.stem=='op-first-view':
-                        assert 'blocked_wait' in advanced and 'render overlay resource=OP00 frame=' in advanced,advanced
-                    elif fixture.stem=='op-rewatch':
-                        advanced=wait_for_node('fantasy.01005160')
-                        assert 'movie=None' in advanced and 'cursor_hidden=false' in advanced,advanced
-                        capture(shot+'-returned')
+                    movie_resource=effects['movie']['resource']
+                    assert f'render overlay resource={movie_resource} frame=' in result,result
+                    if movie_resource=='OP00':
+                        assert 'audio bgm id=OP00 ' in result and 'state=playing' in result,result
+                        advanced=click()
+                        if fixture.stem=='op-first-view':
+                            assert 'blocked_wait' in advanced and 'render overlay resource=OP00 frame=' in advanced,advanced
+                        elif fixture.stem=='op-rewatch':
+                            advanced=wait_for_node('fantasy.01005160')
+                            assert 'movie=None' in advanced and 'cursor_hidden=false' in advanced,advanced
+                            capture(shot+'-returned')
+                    elif movie_resource=='SZZC':
+                        assert 'audio bgm id=BGM26A ' in result and 'state=playing' in result,result
+                        assert 'asset=assets/cinematics/memories/' in result and 'cursor_hidden=true' in result,result
+                        advanced=click()
+                        if saved['direction']['gate'].get('interruptible'):
+                            if saved['direction']['state']['flags'].get('@渚は助けた',0)==1:
+                                assert 'movie_fade_to_white=Some(' in advanced,advanced
+                            else:
+                                assert 'resource: "SZZD00"' in advanced,advanced
+                        else:assert 'blocked_wait' in advanced,advanced
+                        capture(shot+'-after-key')
+                    else:raise AssertionError(movie_resource)
                     record['advance']=advanced
                 if effects.get('route_credits') is not None:
                     assert all(f'resource=SR_NAME3_{i} ' in result for i in range(3)),result

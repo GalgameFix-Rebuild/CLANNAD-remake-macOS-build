@@ -1,0 +1,56 @@
+{
+  "scope": "One original raw town-light CG;birth background and Nagisa CG unchanged/direct reuse.",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "newly_generated_images": 1,
+  "new_logical_resources": 1,
+  "physical_aliases": 0,
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "assets": [
+    {
+      "resource": "FGNG19",
+      "kind": "scene",
+      "alpha": false,
+      "output": "assets/art/after88/FGNG19.png",
+      "reference": "reference/original/images/FGNG19/FGNG19.png",
+      "people": [],
+      "prompt": "Use case: illustration-story. Asset type: complete visual-novel event CG FGNG19, for the next After Story chapter. Input image is the ORIGINAL composition/reference only. Redraw this Japanese town miracle as a polished hand-painted 2D anime background, clean architecture/perspective and finely painted trees, preserving this elevated view over tiled residential rooftops toward layered town buildings, a dark green tree band and distant low mountains. Foreground central broad purple tiled roof and small gabled house to its left; near-right balcony house and tall TV antenna remain on the right; mid-distance flat-roof buildings, left brighter. The sky occupies roughly upper 45 percent, pale blue-lavender, with soft faint clouds. Hundreds of softly glowing small white and ice-blue orbs drift throughout the sky and between the rooftops in layered depth, some larger near-camera lights, gentle bloom; these are magical light orbs in spring, not snowflakes, not stars or fireworks. Preserve calm hopeful miraculous atmosphere and original lilac/cool lighting, soft bright haze from upper-left, readable buildings and roof details. Composition: widen laterally to a full 16:9 landscape around 1672 by 941, extending town and sky on both sides while retaining original central camera angle and relationships; do not crop out foreground houses or mountain horizon. Opaque full-bleed final CG. No people, no characters, no interior window frame, no text, no logo, no border or watermark. Do not introduce unrelated city towers or change into photorealistic scenery.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-68b1f39f-6aea-4048-be01-ff1af1fac47e.png",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/FGNG19/FGNG19.png",
+          "role": "Original town composition and miraculous cool lighting",
+          "sha256": "960cb21e7da28d10a8abd3dad834938b1e4a45707b3bc80bdd742674565da500"
+        }
+      ],
+      "generation_reference": "reference/original/images/FGNG19/FGNG19.png",
+      "generation_reference_sha256": "960cb21e7da28d10a8abd3dad834938b1e4a45707b3bc80bdd742674565da500",
+      "source_g00": "g00/FGNG19.g00",
+      "source_g00_sha256": "bd873805a079c1354a9482a07ddc20d0d1a678b938f0a0a47c6c7a74e898e8ca",
+      "size": [
+        1672,
+        941
+      ],
+      "opaque_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "source_opaque_bounds": [
+        0,
+        0,
+        1280,
+        960
+      ],
+      "sha256": "14be0d34bef92df882536e30222aac7aefe82fa6015e723452325ce05945e877",
+      "raw_generated_png_preserved": true,
+      "visual_review": [
+        "Full original and complete raw PNG viewed before adoption. Elevated Japanese rooftops/near-right antenna,tree band,mountain horizon and lilac spring light retained;glowing white-blue orbs throughout depth,no people. Lateral16:9extension,opaque full CG,raw bytes unchanged."
+      ]
+    }
+  ],
+  "verification": "assets/art/after88-verification.json"
+}

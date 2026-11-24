@@ -287,11 +287,14 @@ pub(super) fn overlays(
     japanese: bool,
 ) {
     if let Some(movie) = &effects.movie {
-        let frames = clannad_remake::assets::OP00_FRAMES;
-        let index = ((now.saturating_sub(movie.started_ms) * 30000) / (1001 * 1000)) as usize;
+        let frames = clannad_remake::movies::frames(&movie.resource);
+        let index = clannad_remake::movies::frame_index(&movie.resource, now.saturating_sub(movie.started_ms));
         f.rect([0., 0., 1280., 720.], [0., 0., 0., 1.]);
         if let Some((texture, _)) = frames.get(index.min(frames.len().saturating_sub(1))) {
             f.image([160., 0., 960., 720.], *texture, 1.);
+        }
+        if let Some((start, duration)) = effects.movie_fade_to_white {
+            f.rect([0., 0., 1280., 720.], [1., 1., 1., (now.saturating_sub(start) as f32 / duration.max(1) as f32).min(1.)]);
         }
     }
     if let Some(start) = effects.route_credits {
@@ -335,10 +338,17 @@ pub(super) fn overlays(
                 1. - (elapsed / duration.max(1) as f32).min(1.)
             } else {
                 // SPAPA10 GAN0 is invisible for1700ms, then reveals over2310ms.
-                let delay = if c.resource == "SPAPA10" { 1700 } else { 0 };
+                let delay = match c.resource.as_str() { "SPAPA10" => 1700, "SZZD00" => 500, "SZZD10" => 1800, _ => 0 };
                 ((elapsed - delay as f32).max(0.) / c.duration_ms.saturating_sub(delay).max(1) as f32).min(1.)
             };
-            super::draw_native_caption(f, &c.resource, alpha, c.y * 0.75);
+            if let Some((prefix, suffix, first)) = match c.resource.as_str() {
+                "SZZD20_3" => Some(("SZZD20_3", "SZZD20_4", true)),
+                "SZZD20_4" => Some(("SZZD20_3", "SZZD20_4", false)),
+                "SZZD20_6" => Some(("SZZD20_6", "SZZD20_7", true)),
+                "SZZD20_7" => Some(("SZZD20_6", "SZZD20_7", false)), _ => None,
+            } {
+                draw_memory_split(f, prefix, suffix, first, alpha, c.y * 0.75);
+            } else { super::draw_native_caption(f, &c.resource, alpha, c.y * 0.75); }
             continue;
         }
         if c.resource == "KOTOMI_CARD" {
@@ -1137,5 +1147,23 @@ mod may16_tests {
                 assert!((q.tint[3] - p.alpha as f32 / 255.).abs() < 0.001);
             }
         }
+    }
+}
+
+// Both delayed source halves are laid out as one localized line.
+fn draw_memory_split(f: &mut Frame, prefix: &str, suffix: &str, first: bool, alpha: f32, center_y: f32) {
+    let a = clannad_remake::captions::get(prefix).unwrap();
+    let b = clannad_remake::captions::get(suffix).unwrap();
+    let lines = if f.text_mode.bilingual() {
+        vec![(&a.chinese, &b.chinese, FontTarget::Game, center_y - 56., 28.), (&a.japanese, &b.japanese, FontTarget::Japanese, center_y - 8., 24.)]
+    } else if f.text_mode.primary() == FontTarget::Japanese {
+        vec![(&a.japanese, &b.japanese, FontTarget::Japanese, center_y - 26., 28.)]
+    } else { vec![(&a.chinese, &b.chinese, FontTarget::Game, center_y - 26., 28.)] };
+    for (i, (a, b, font, y, size)) in lines.into_iter().enumerate() {
+        let aw = a.chars().count() as f32 * size; let bw = b.chars().count() as f32 * size;
+        let left = 640. - (aw + bw) / 2.;
+        let (text, x, width) = if first { (a, left, aw) } else { (b, left + aw, bw) };
+        f.styled_text(format!("memory.{prefix}.{first}.{i}"), text, [x,y,width,52.], size, [0,0,0,(255.*alpha)as u8], TextStyle { centered: true, ..Default::default() });
+        f.text.last_mut().unwrap().font = font;
     }
 }

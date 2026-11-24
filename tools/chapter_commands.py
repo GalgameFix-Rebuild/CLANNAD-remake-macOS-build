@@ -131,6 +131,9 @@ def command(c,scene,line,text):
         emit('wait',duration_ms=152818,interruptible=bool(m[1]))
         emit('movie',show=False,resource='OP00',duration_ms=152818)
         emit('music_fade',duration_ms=0)
+    elif text=='@旅の記憶（再生Ｃ）':
+        from chapter_memories import expand
+        expand(c,scene,line)
     elif text=='FARCALL(seen9999,00)':
         emit('route_credits',show=True,macro_source=dict(file='seen9999.ss',line=8))
         emit('music',resource='BGM33',fade_ms=4000,looping=False)

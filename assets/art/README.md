@@ -309,3 +309,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 秋生的承诺：新增BG040A／BG053N医院背景、4张秋生睡衣差分、FGSB02秋生近景与FGSB12A／B早苗含泪差分，共9张原始生成PNG；按实际人物核对成年比例、表情、颈肩／手部与叶隙光照。10项章节美术及3段既有片尾字片直接复用，页面不复制PNG。见 [after86-reuse.json](after86-reuse.json) 与 [after86-verification.json](after86-verification.json)。
 
 - After Story 再次呼唤：FGNG16／17A／17B／17D四张CG直接引用after67现用源文件；复用既有画法基线并检查本章游戏构图。无新PNG、物理别名或页面PNG副本。见 [after87-reuse.json](after87-reuse.json) 与 [after87-verification.json](after87-verification.json)。
+
+- After Story 小镇的奇迹：新增1张原始生成FGNG19小镇光景CG，出生背景BG244BM／渚CG FGNG15A直接复用。页面原图／现用图均引用源文件，无PNG副本。原旅途记忆影片在独立cinematics清单中维护，重复保持帧引用同一JPEG。见 [after88-reuse.json](after88-reuse.json)、[after88-verification.json](after88-verification.json) 与 [影片来源](../cinematics/memories/provenance.json)。

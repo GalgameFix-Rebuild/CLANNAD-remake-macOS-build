@@ -1,0 +1,255 @@
+{
+  "status": "completed",
+  "chapter_key": "after-88",
+  "title": "After Story · 小镇的奇迹",
+  "score_fingerprint": "315fe0f1a4ba5678",
+  "user_art_acceptance": "pending",
+  "review_scope": "New104original messages/234events/36voices,one raw town-light CG,original silent memory movie/captions/clock predicate and actual rescue progress;affected prior saves/history/navigation only,no whole historical media sweep.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "3ffab247f24f43e94a40d5d4873abb56d7375aa1",
+    "previous_fingerprint": "fd43e4db4b27bffe",
+    "previous_events": 199188,
+    "previous_messages": 101144,
+    "previous_score": "assets/direction/opening-after87-complete-v5.json",
+    "previous_story": "assets/story/opening-after87-complete-v5.json",
+    "previous_boundary": "after-story.19139380",
+    "chapter_key": "after-88",
+    "title": "After Story · 小镇的奇迹",
+    "source_ranges": {
+      "seen6803.ss": [
+        190,
+        623
+      ]
+    },
+    "expanded_source_macros": {
+      "seen9081.ss": [
+        50,
+        266
+      ]
+    },
+    "previous_art_count": 1601,
+    "previous_art_canonical_sha256": "647647c7b83f4eddc09bb6548966178ca78a5fb4585cd95a4e35986dd2538691",
+    "previous_scene_anchors": 5328,
+    "previous_scene_anchors_canonical_sha256": "0cd727fae607d256cdfd59ed4dd6ee70bc19cfb4a758569fca724d123fbef3e1",
+    "scope_notes": [
+      "104original messages/234events/36activevoices;full actual memory movie,healthy birth,town lights and family/dango talk through40430,before#Z03 coda.",
+      "Genuine exact13 source gate retained. Rescue flag assigned1 only after memory movie;no new light/HGET or truecredits completion. Original normal birth art directly reused.",
+      "seen9081#Z03 key155900ms plus actual elapsed-clock/prior rescue predicate;first-ever early key still plays all captions,previous rescue plus early key skips them;natural230180ms includes2400ms whitefade. Held ctrl skip disabled only while SZZC movie owns playback.",
+      "7200source30Hz timeline frames share5434physical JPEGs;source240000ms silent movie,original encoded holds reconstructed,not a full-file wait substituted for authored230180ms display.",
+      "One raw opaque16:9FGNG19 CG;no people/new familyCG until actual laterFGNG20cue. Source original/commented FGMS/FGED sequence remains excluded. Incremental new media/affected saves/history/navigation only.",
+      "Movie end directly creates its white backing with0ms;the subsequent original bedroom BC00(000) retains500ms. From priorFinished to39400 totals236680ms. No ordinary500ms transition is inserted into the movie macro."
+    ]
+  },
+  "totals": {
+    "messages": 101248,
+    "events": 199422,
+    "original_voices": 42572,
+    "logical_art_resources": 1602,
+    "canonical_art_pngs": 1593,
+    "checkpoints": 7584,
+    "timeline_anchors": 5352,
+    "timeline_kinds": {
+      "scene": 6606,
+      "choice": 310
+    },
+    "timeline_links": 7893
+  },
+  "incremental": {
+    "messages": 104,
+    "genuine_messages": 104,
+    "events": 234,
+    "original_voices_used": 36,
+    "new_voice_files": 36,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 1,
+    "reused_art": 2,
+    "new_timeline_anchors": 24,
+    "new_choices": 0,
+    "new_original_silent_movies": 1,
+    "new_movie_timeline_frames": 7200,
+    "new_movie_unique_JPEGs": 5434
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 4,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after88/python-tests.log",
+      "artifacts/after88/rust-tests.log",
+      "artifacts/after88/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after88/new-audio-verification.json",
+    "comparison": "artifacts/after88/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 13,
+      "record": "artifacts/after88/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 24,
+      "record": "artifacts/after88/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 37,
+  "native_movie_clock_check": {
+    "passed": true,
+    "checks": [
+      {
+        "fixture": "after88-movie-white-fade",
+        "source_gate": "time",
+        "source_clock_ms": 2546480,
+        "source_remaining_ms": 3200,
+        "source_first_birth_clock_ms": 2549680,
+        "native_first_birth_clock_ms": 2549823,
+        "source_clock_preserved": true
+      },
+      {
+        "fixture": "after88-actual-rescued-replay-skip",
+        "source_gate": "time",
+        "source_clock_ms": 2319000,
+        "source_remaining_ms": 3900,
+        "source_first_birth_clock_ms": 2322900,
+        "native_first_birth_clock_ms": 2323089,
+        "source_clock_preserved": true
+      },
+      {
+        "fixture": "after87-finished",
+        "source_gate": "finished",
+        "source_clock_ms": 2313000,
+        "source_remaining_ms": 236680,
+        "source_first_birth_clock_ms": 2549680,
+        "native_first_birth_clock_ms": 2549958,
+        "source_clock_preserved": true
+      }
+    ],
+    "natural_memory_macro_ms": 230180,
+    "macro_direct_white_create_ms": 0,
+    "post_movie_wait_ms": 1000,
+    "actual_bedroom_transition_ms": 500,
+    "old_finished_to_first_birth_ms": 236680
+  },
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "Only new104messages,original new memory movie/captions,one raw town-light CG,two birth-art reuses and affected old/film saves/navigation.",
+    "contact_sheets_viewed": [
+      "artifacts/after88/native-review/native-navigation-0.jpg",
+      "artifacts/after88/native-review/native-saves-0.jpg",
+      "artifacts/after88/native-review/native-saves-1.jpg"
+    ],
+    "full_native_viewed": [
+      "saved-scenes/after88-art-FGNG19-19140010.png",
+      "saved-scenes/after88-movie-20s.png",
+      "saved-scenes/after88-movie-caption00.png",
+      "saved-scenes/after88-movie-caption10.png",
+      "saved-scenes/after88-movie-split34.png",
+      "saved-scenes/after88-movie-split67.png",
+      "resumed-saves/after87-finished.png"
+    ],
+    "full_new_original_and_raw_viewed": true,
+    "comparison_pages_viewed": [
+      "BG244BM",
+      "FGNG15A",
+      "FGNG19"
+    ],
+    "findings": [
+      "New town-light CG keeps rooftops/right antenna/mountain layout and layered spring white-blue orbs,no people,opaque16:9and uncropped in actual game.",
+      "Existing bedroom and awake Nagisa birthCG reused directly in correct new scenes.",
+      "Original film retains4:3composition within native16:9without stretch,source visible moving footage and live centered Chinese captions;split lines separately reveal rather than overprint.",
+      "Movie key/white-fade/restores and actual prior Finished fully resume into39400 with hidden calendar/normal window.",
+      "Genuine rescued replay uses its own actual prior message bookmark;old Akio and parenting ends remain their own source endings."
+    ],
+    "baseline_art_evidence": "assets/art/after65-verification.json",
+    "new_art_generated": 1,
+    "raw_PNG_unchanged": true,
+    "unrelated_historical_art_rechecked": false
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "source_entry_retained": "seen6801 exact @光==13,then seen6803#Z00 original call route",
+    "previous_boundary": "after-story.19139380",
+    "old_auto_live_time_finished_continue_to": "after-story.19139400",
+    "old_Akio_and_parenting_endings_remain_closed": true,
+    "genuine_paths": 2,
+    "initial_lights": [
+      12,
+      13
+    ],
+    "upstream_12_to_13_reward": "Existing Yoshino source route,not a new reward in this chapter",
+    "all_new_message_bookmarks_restored": 104,
+    "genuine_completion_record": "artifacts/after88/genuine-completions.json",
+    "memory_macro": "seen9081#Z03",
+    "memory_resource": "SZZC",
+    "movie_resource_duration_ms": 240000,
+    "movie_natural_macro_duration_ms": 230180,
+    "movie_initial_key_wait_ms": 155900,
+    "movie_source_direct_white_create_ms": 0,
+    "movie_white_fade_ms": 2400,
+    "movie_post_return_wait_ms": 1000,
+    "birth_source_BC00_000_transition_ms": 500,
+    "old_finished_to_first_birth_ms": 236680,
+    "actual_time_gates_restored": 36,
+    "movie_four_key_modes_tested": true,
+    "first_early_key_does_not_skip_captions": true,
+    "previous_real_rescue_and_early_key_required_for_skip": true,
+    "natural_replay_keeps_captions": true,
+    "held_fast_forward_disabled_during_source_movie": true,
+    "source_rescue_flag_assigned_after_movie": true,
+    "new_rescue_flag_persisted_once": true,
+    "new_light_reward": false,
+    "new_true_credit_completion": false,
+    "commented_retrospect_and_photos_remain_disabled": true,
+    "first": "after-story.19139400",
+    "first_background": "BG244BM",
+    "first_music": "BGM26A fading",
+    "last": "after-story.19140430",
+    "last_wait_for_input": true,
+    "last_background": "BG244BM",
+    "last_music": "BGM02B",
+    "post_last_added_delay_ms": 0,
+    "stop_before": "seen6803#Z03 final song coda and true credits"
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after88/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "c3c02a7ef9815f7784ff14a67575829f59c664d0883a7c1d75a8c4a639b6ed42",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed source baseline plus this chapter,excluding private UI/font/history changes.",
+      "base_commit": "3ffab247f24f43e94a40d5d4873abb56d7375aa1",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after88/build-src",
+      "assets": "Direct source asset symlink,no PNGcopies;only new/affected resources/layout rows checked.",
+      "overlaid_sources": [
+        "build.rs",
+        "src/lib.rs",
+        "src/movies.rs",
+        "src/direction.rs",
+        "src/direction/effects.rs",
+        "src/direction/tests_after88.rs",
+        "src/ui/stage.rs",
+        "src/ui/progress.rs",
+        "src/render.rs",
+        "src/ui/diagnostics.rs",
+        "src/ui/preferences.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after88-reuse.json",
+  "movie_provenance": "assets/cinematics/memories/provenance.json",
+  "storage": {
+    "new_canonical_pngs": 1,
+    "new_logical_art_resources": 1,
+    "physical_art_aliases": 0,
+    "new_unique_movie_JPEGs": 5434,
+    "movie_frames_shared_without_file_copy": 1766,
+    "page_png_copies": 0,
+    "raw_PNG_unmodified": true,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

@@ -408,15 +408,11 @@ impl Ui {
                 "  movie={:?} route_credits={:?} light_gain={:?} cursor_hidden={}",
                 effects.movie, effects.route_credits, effects.light_gain, effects.cursor_hidden
             );
+            let _ = writeln!(out, "  movie_fade_to_white={:?}", effects.movie_fade_to_white);
+            if effects.movie.as_ref().is_some_and(|m| m.resource == "SZZC") { let _ = writeln!(out, "  memory_captions={:?}", effects.graphic_captions); }
             if let Some(movie) = &effects.movie {
-                let index = (((now.saturating_sub(movie.started_ms) * 30000) / (1001 * 1000))
-                    as usize)
-                    .min(clannad_remake::assets::OP00_FRAMES.len().saturating_sub(1));
-                let _ = writeln!(
-                    out,
-                    "  render overlay resource=OP00 frame={index} asset=assets/cinematics/op00/{:05}.jpg",
-                    index + 1
-                );
+                let index = clannad_remake::movies::frame_index(&movie.resource, now.saturating_sub(movie.started_ms));
+                let _ = writeln!(out, "  render overlay resource={} frame={index} asset={}", movie.resource, clannad_remake::movies::frame_file(&movie.resource, index));
             }
             if effects.route_credits.is_some() {
                 for i in 0..3 {
