@@ -1,0 +1,59 @@
+{
+  "scope": "Ushio fever:four raw PNGs and four unchanged art resources reused directly. No PNG page copies.",
+  "resources": 8,
+  "new": 4,
+  "reused": 4,
+  "new_physical_pngs": 4,
+  "physical_aliases": 0,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "BG044B",
+      "output": "assets/art/after77/BG044B.png",
+      "sha256": "b46346dc62252a652dbae5f94a04184107154953b5ec84937381caac6bd01a1c",
+      "new": false
+    },
+    {
+      "resource": "BG044BH",
+      "output": "assets/art/after79/BG044BH.png",
+      "sha256": "30b13d8b6377b48569a89f2252e864a4c7cb932859fea2609c3b1794c569c094",
+      "new": true
+    },
+    {
+      "resource": "BG044BYH",
+      "output": "assets/art/after79/BG044BYH.png",
+      "sha256": "127a96c97a042881fb76211b0e932717088ebd5aba9b6a3416d69efe25bcee07",
+      "new": true
+    },
+    {
+      "resource": "CGAK14T",
+      "output": "assets/art/april16-18/CGAK14T.png",
+      "sha256": "f6b59c22536c94305c97288008ad76ea39e857e3a0ca7e3fbafec6218ecb97e2",
+      "new": false
+    },
+    {
+      "resource": "CGSN10",
+      "output": "assets/art/april16-18/CGSN10.png",
+      "sha256": "875a5be0c5134450e9c7f3c5f41442ce6e06069ac1e29334d88bfad31f690e40",
+      "new": false
+    },
+    {
+      "resource": "CGSN11",
+      "output": "assets/art/april16-18/CGSN11.png",
+      "sha256": "baae4a543dd71e91266e47e544573d71932bedf55b5094f7f7f5b40d7804b755",
+      "new": false
+    },
+    {
+      "resource": "CGUS12C",
+      "output": "assets/art/after79/CGUS12C.png",
+      "sha256": "83e9ded24f105c93b9146bbbafebbbb97895141a0b1d3903423e313763252ac9",
+      "new": true
+    },
+    {
+      "resource": "CGUS23C",
+      "output": "assets/art/after79/CGUS23C.png",
+      "sha256": "0c109191187f06b4b4e8147dc281f487368a09d9c54c94bfb37b7712dcd466f4",
+      "new": true
+    }
+  ]
+}

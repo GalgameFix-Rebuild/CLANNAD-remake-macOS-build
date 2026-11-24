@@ -291,3 +291,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 公子的婚礼与风子的来访：十张原始PNG（五张风子便装表情、三张汐便装／团子睡衣、两张无风扇公寓背景），18项既有素材直接复用。逐张核对表情、发根、服装、儿童高度、三只团子与日／夜背景，婚礼和傍晚人物显示按本章检查；原图、正式图与对照页仍直接读取源文件。见 [provenance.json](after77/provenance.json)、[after77-reuse.json](after77-reuse.json) 与 [after77-verification.json](after77-verification.json)。
 
 - After Story 运动会前的约定：十张原始PNG（八张杏教师装表情／托腮姿势、一张汐帽装、一张不同天空日光的BG033B），23项其他素材直接复用。原表情、姿势、服装层次、儿童高度、幼儿园八位匿名成人与儿童群、芳野工作场景已按本章检查；所有引用继续读取源文件。见 [provenance.json](after78/provenance.json)、[after78-reuse.json](after78-reuse.json) 与 [after78-verification.json](after78-verification.json)。
+
+- After Story 汐的发烧：四张原始PNG（无桌房间日光／夕阳、汐两种睡衣表情），四项其他美术直接复用。原表情、儿童高度、三只团子、小块被褥边缘与实际场景受光已按本章检查。所有引用读取源文件，无PNG副本。见 [provenance.json](after79/provenance.json)、[after79-reuse.json](after79-reuse.json) 与 [after79-verification.json](after79-verification.json)。

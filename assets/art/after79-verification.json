@@ -1,0 +1,188 @@
+{
+  "status": "completed",
+  "chapter_key": "after-79",
+  "title": "After Story · 汐的发烧",
+  "score_fingerprint": "4623b7b78cc3b2b6",
+  "user_art_acceptance": "pending",
+  "review_scope": "Original fever prelude,parental care,offscreen doctor and family advice,missed sports day and father promise;four new PNGs,30 new voices and affected previous training/Z01/reward/bad saves,history/navigation only.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "7e5670aa68d1a740655098672d08a3972ef6635a",
+    "previous_fingerprint": "ce5b273fc6ab22a0",
+    "previous_events": 196285,
+    "previous_messages": 99390,
+    "previous_score": "assets/direction/opening-after78-complete-v5.json",
+    "previous_story": "assets/story/opening-after78-complete-v5.json",
+    "previous_boundary": "after-story.19133770",
+    "chapter_key": "after-79",
+    "title": "After Story · 汐的发烧",
+    "source_ranges": {
+      "seen6802.ss": [
+        7119,
+        7391
+      ]
+    },
+    "previous_art_count": 1571,
+    "previous_art_canonical_sha256": "ecfb9cd64bc3e3a9862bdd6df8ad8171e89306edb0a8f5570aac1cd9755a39c0",
+    "previous_scene_anchors": 4853,
+    "previous_scene_anchors_canonical_sha256": "5397b5c665a069d9b559077338a1dcff8ad7af92d00cf2a061afedafd067af34",
+    "scope_notes": [
+      "Complete130 original messages,204events,30voices;includeMFADE4000 andblack prelude,do notskipto bedroom.",
+      "No newchoices,conditional fixtures,rewards or effects. Preserve inherited real optional wedding/park flags and light counts. Sunsettone7 resets0before oneweeklater.",
+      "Four raw PNGs(two no-table apartment daylight/sunset backgrounds,two preschool Ushio pajama expressions)and four direct reuses. Doctor offscreen,fireworkssignal narrated only,no invented sound.",
+      "End35070 before7392 job resignation;no extraendfade. Incremental new content/media and affected prior finished/live/Z01/reward/bad saves,history/navigation only."
+    ]
+  },
+  "totals": {
+    "messages": 99520,
+    "events": 196489,
+    "original_voices": 42093,
+    "logical_art_resources": 1575,
+    "canonical_art_pngs": 1567,
+    "checkpoints": 7090,
+    "timeline_anchors": 4886,
+    "timeline_kinds": {
+      "scene": 6139,
+      "choice": 307
+    },
+    "timeline_links": 7417
+  },
+  "incremental": {
+    "messages": 130,
+    "events": 204,
+    "original_voices_used": 30,
+    "new_voice_files": 30,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 4,
+    "new_portraits": 2,
+    "new_backgrounds": 2,
+    "new_whole_cgs": 0,
+    "reused_art": 4,
+    "new_timeline_anchors": 33,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after79/python-tests.log",
+      "artifacts/after79/rust-tests.log",
+      "artifacts/after79/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after79/new-audio-verification.json",
+    "comparison": "artifacts/after79/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 16,
+      "record": "artifacts/after79/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 20,
+      "record": "artifacts/after79/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 36,
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "All36 new/affected native cases visually reviewed via three contact sheets,plus full representative screenshots. No historical sweep.",
+    "contact_sheets": [
+      "artifacts/after79/native-review/native-navigation-0.jpg",
+      "artifacts/after79/native-review/native-saves-0.jpg",
+      "artifacts/after79/native-review/native-saves-1.jpg"
+    ],
+    "full_representatives": [
+      "artifacts/after79/native-navigation/group-6/after-story.19133970.png",
+      "artifacts/after79/native-navigation/group-6/after-story.19134410.png",
+      "artifacts/after79/native-navigation/group-37/after-story.19134330.png",
+      "artifacts/after79/native-navigation/group-37/after-story.19135070.png",
+      "artifacts/after79/native-saves/saved-scenes/after79-scene-sunset.png",
+      "artifacts/after79/review-browser/after79-BG044BH.png"
+    ],
+    "checks": [
+      "All four complete original inputs and complete raw generated images viewed before adoption;two transparent children composited on gray and viewed",
+      "Distinct12C closed mouth and23C open mouth,raised brows,blue ribbons,DANGO pajamas and original preschool child height retained",
+      "No-table day and sunset room retain exposed tatami,small checked futon edge and three dango plushes;correct later return to day room",
+      "Existing Sanae day and Akio sunset portraits match room light,source acting and costume",
+      "Original fever prelude,week-later black and ending,all old Finished/live/callee/reward/bad states display correctly",
+      "Page reads original and canonical current PNG directly"
+    ],
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "previous_boundary": "after-story.19133770",
+    "old_finished_saves_resume_to": "after-story.19133780",
+    "first_background": "KURO",
+    "terminal": "after-story.19135070",
+    "finished_background": "BG044BH",
+    "extra_end_fade_added": false,
+    "next_source_line": 7392,
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witness_count": 34,
+    "prefix_witnesses_reused_without_copy": true,
+    "genuine_entry_paths": 136,
+    "after_visited_wedding_paths": 68,
+    "after_skipped_wedding_paths": 68,
+    "genuine_messages_per_path": 130,
+    "all_new_node_snapshots_restored": 130,
+    "isolated_previous_teacher_save_continues": true,
+    "isolated_fixture_is_recovered_normal_progress": false,
+    "normal_progress_not_granted_by_inspection": true,
+    "no_new_light_or_permanent_reward": true,
+    "all_permanent_flags_and_lights_preserved": true,
+    "actual_completion_replays_keep_prior_light_counts": true,
+    "original_music": [
+      "BGM08D",
+      "BGM01"
+    ],
+    "original_music_fades_ms": [
+      4000,
+      3000
+    ],
+    "original_opening_black_ms": 2000,
+    "sunset_tone": 7,
+    "one_week_later_tone_reset": 0,
+    "source_alpha_bounds_scale": 0.75,
+    "child_screen_height_preserved": true,
+    "US12C_closed_and_US23C_open_mouth_preserved": true,
+    "apartment_no_table_day_sunset_geometry_preserved": true,
+    "three_dango_plushes_preserved": true,
+    "no_invented_doctor_image_or_fireworks_sound": true
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after79/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "68ab4283be0b3ad1cf1b823ba200832e40145e44a48305110fcd5e2ca87a0b68",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus this chapter only, preserving private UI/art/music changes.",
+      "base_commit": "7e5670aa68d1a740655098672d08a3972ef6635a",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after79/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after79.rs",
+        "src/ui/text.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after79-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 4,
+    "new_logical_resources": 4,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

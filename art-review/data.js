@@ -38549,6 +38549,14 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGUS18K",
           "label": "CGUS18K · 运动会约定新增"
+        },
+        {
+          "id": "CGUS12C",
+          "label": "CGUS12C · 汐发烧新增"
+        },
+        {
+          "id": "CGUS23C",
+          "label": "CGUS23C · 汐发烧新增"
         }
       ],
       "versions": [
@@ -38985,6 +38993,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "efaf0ee9e3d94038d7263fdda655fb30a991f95fe938dc236008fecaab37172d",
               "source": "reference/original/images/cgus18k/cgus18k.png"
+            },
+            "CGUS12C": {
+              "src": "../reference/original/images/cgus12c/cgus12c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "035e8c69be4ad6795881d22ec7dc17f479b487acf5a7cb9ac34d9c01bb97e656",
+              "source": "reference/original/images/cgus12c/cgus12c.png"
+            },
+            "CGUS23C": {
+              "src": "../reference/original/images/cgus23c/cgus23c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "13131b935c9b3995a7f0969a2e26fbe03c290daff6abcb248c7ec9c5d5e0162b",
+              "source": "reference/original/images/cgus23c/cgus23c.png"
             }
           }
         },
@@ -39421,6 +39455,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "2e30516720a82e2fc959184b56e5ea7dba93d47d2477313491e4cfd93d3078aa",
               "source": "assets/art/after78/CGUS18K.png"
+            },
+            "CGUS12C": {
+              "src": "../assets/art/after79/CGUS12C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                183,
+                289,
+                909,
+                1448
+              ],
+              "sha256": "83e9ded24f105c93b9146bbbafebbbb97895141a0b1d3903423e313763252ac9",
+              "source": "assets/art/after79/CGUS12C.png"
+            },
+            "CGUS23C": {
+              "src": "../assets/art/after79/CGUS23C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                177,
+                289,
+                911,
+                1448
+              ],
+              "sha256": "0c109191187f06b4b4e8147dc281f487368a09d9c54c94bfb37b7712dcd466f4",
+              "source": "assets/art/after79/CGUS23C.png"
             }
           }
         }
@@ -47897,6 +47957,21 @@ window.ART_REVIEW_DATA = {
         "CGUS19A",
         "CGUS19K",
         "CGYS15"
+      ]
+    },
+    {
+      "id": "chapter-after-79",
+      "date": "after-79",
+      "name": "After Story · 汐的发烧",
+      "resources": [
+        "BG044B",
+        "BG044BH",
+        "BG044BYH",
+        "CGAK14T",
+        "CGSN10",
+        "CGSN11",
+        "CGUS12C",
+        "CGUS23C"
       ]
     }
   ],
@@ -124892,7 +124967,199 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG044BH": {
+      "id": "BG044BH",
+      "resource": "BG044BH",
+      "label": "BG044BH · 汐发烧新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG044BH": {
+              "src": "../reference/original/images/BG044BH/BG044BH.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "0895f17cdb16362e908b630de5732b0741ba933c1ce9a6bb37437106be02bbc1",
+              "source": "reference/original/images/BG044BH/BG044BH.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG044BH": {
+              "src": "../assets/art/after79/BG044BH.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "30b13d8b6377b48569a89f2252e864a4c7cb932859fea2609c3b1794c569c094",
+              "source": "assets/art/after79/BG044BH.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG044BYH": {
+      "id": "BG044BYH",
+      "resource": "BG044BYH",
+      "label": "BG044BYH · 汐发烧新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG044BYH": {
+              "src": "../reference/original/images/BG044BYH/BG044BYH.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "35b6468e431a3760aca12441acdca7c5b07006b8e91b3f712fdca68970147b59",
+              "source": "reference/original/images/BG044BYH/BG044BYH.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG044BYH": {
+              "src": "../assets/art/after79/BG044BYH.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "127a96c97a042881fb76211b0e932717088ebd5aba9b6a3416d69efe25bcee07",
+              "source": "assets/art/after79/BG044BYH.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS12C": {
+      "id": "CGUS12C",
+      "resource": "CGUS12C",
+      "label": "CGUS12C · 汐发烧新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS12C": {
+              "src": "../reference/original/images/cgus12c/cgus12c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "035e8c69be4ad6795881d22ec7dc17f479b487acf5a7cb9ac34d9c01bb97e656",
+              "source": "reference/original/images/cgus12c/cgus12c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS12C": {
+              "src": "../assets/art/after79/CGUS12C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                183,
+                289,
+                909,
+                1448
+              ],
+              "sha256": "83e9ded24f105c93b9146bbbafebbbb97895141a0b1d3903423e313763252ac9",
+              "source": "assets/art/after79/CGUS12C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS23C": {
+      "id": "CGUS23C",
+      "resource": "CGUS23C",
+      "label": "CGUS23C · 汐发烧新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS23C": {
+              "src": "../reference/original/images/cgus23c/cgus23c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "13131b935c9b3995a7f0969a2e26fbe03c290daff6abcb248c7ec9c5d5e0162b",
+              "source": "reference/original/images/cgus23c/cgus23c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS23C": {
+              "src": "../assets/art/after79/CGUS23C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                177,
+                289,
+                911,
+                1448
+              ],
+              "sha256": "0c109191187f06b4b4e8147dc281f487368a09d9c54c94bfb37b7712dcd466f4",
+              "source": "assets/art/after79/CGUS23C.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-78"
+  "defaultChapter": "chapter-after-79"
 };
