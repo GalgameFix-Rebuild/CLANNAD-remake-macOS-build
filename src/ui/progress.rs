@@ -1291,4 +1291,14 @@ mod tests {
         ui.perform(Action::Jump("fantasy.01010260".into()));for _ in 0..100{if ui.director.gate==clannad_remake::direction::Gate::Finished{break;}tick(&mut ui);}assert_eq!(ui.director.gate,clannad_remake::direction::Gate::Finished);assert_eq!(ui.director.state.message.as_deref(),Some("fantasy.01010260"));assert_eq!(ui.director.state.date,"After Story · 幻想世界的告别");assert!(ui.frame().text.iter().any(|t|t.value.contains("幻想世界的告别")));ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
 
+    #[test]
+    fn after87_earned13_reunion_saves_optional_replay_return_and_history_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after87-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["after-story.19138620","after-story.19138660","after-story.19138970","after-story.19139080","after-story.19139120","after-story.19139380"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert_eq!(ui.director.state.flags.get("@光"),Some(&13));assert!(!ui.director.state.date_visible());assert!(ui.director.state.return_stack.is_empty());}
+        ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("再次呼唤")));assert!(ui.story_progress.flags.is_empty());ui.perform(Action::Jump("after-story.19138830".into()));for _ in 0..20{if ui.engine.node().id=="after-story.19138910"{break;}assert_ne!(ui.director.gate,clannad_remake::direction::Gate::Choice);tick(&mut ui);}assert_eq!(ui.engine.node().id,"after-story.19138910");
+        // Same declared isolated future predicate as the direction test;actual13 unchanged.
+        ui.perform(Action::Jump("after-story.19138830".into()));ui.director.state.flags.insert("@渚は助けた".into(),1);for _ in 0..20{if ui.director.gate==clannad_remake::direction::Gate::Choice{break;}tick(&mut ui);}assert_eq!(ui.director.gate,clannad_remake::direction::Gate::Choice);ui.save(2);ui.load(2);ui.perform(Action::Choice(1));for _ in 0..200{if ui.engine.node().id=="after-story.19104210"{break;}tick(&mut ui);}assert_eq!(ui.engine.node().id,"after-story.19104210");assert_eq!(ui.director.state.date,"After Story · 流逝的岁月");assert!(ui.story_progress.flags.is_empty());
+        ui.perform(Action::Jump("after-story.19139380".into()));for _ in 0..20{if ui.director.gate==clannad_remake::direction::Gate::Finished{break;}tick(&mut ui);}assert_eq!(ui.director.gate,clannad_remake::direction::Gate::Finished);assert_eq!(ui.director.state.resource,"KURO");ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
+    }
+
 }

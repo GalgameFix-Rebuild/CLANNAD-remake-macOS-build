@@ -1,0 +1,16 @@
+{
+  "scope": "Original optional replay menu only;source genuine earned13 is retained,only the future Nagisa-help predicate is isolated. No normal progress is granted.",
+  "fixtures": [
+    {
+      "name": "previously-saved-Nagisa-menu",
+      "synthetic": true,
+      "normal_progress_granted": false,
+      "base_profile_file": "assets/direction/after86-completion-profiles.json",
+      "base_profile_index": 9,
+      "overrides": {
+        "@渚は助けた": 1
+      },
+      "expected_exclusive_messages": []
+    }
+  ]
+}

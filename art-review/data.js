@@ -48714,6 +48714,17 @@ window.ART_REVIEW_DATA = {
         "FGSB12B",
         "SHGET01"
       ]
+    },
+    {
+      "id": "chapter-after-87",
+      "date": "after-87",
+      "name": "After Story · 再次呼唤",
+      "resources": [
+        "FGNG16",
+        "FGNG17A",
+        "FGNG17B",
+        "FGNG17D"
+      ]
     }
   ],
   "chapterAssets": {
@@ -127150,5 +127161,5 @@ window.ART_REVIEW_DATA = {
       ]
     }
   },
-  "defaultChapter": "chapter-after-86"
+  "defaultChapter": "chapter-after-87"
 };

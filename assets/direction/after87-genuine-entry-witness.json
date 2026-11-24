@@ -1,0 +1,37 @@
+{
+  "scope": "Additional authored route into exact13 gate from an actual12-light completed profile;no initial light override.",
+  "base_profile_file": "assets/direction/after86-completion-profiles.json",
+  "base_profile_index": 5,
+  "choices": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "initial_light": 12,
+  "expected_entry_light": 13,
+  "expected_original_reward_source": {
+    "file": "seen7100.ss",
+    "line": 4934
+  },
+  "expected_new_clear_flag": "@芳野シナリオをクリアした",
+  "synthetic_flags": false
+}

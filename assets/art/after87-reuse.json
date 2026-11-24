@@ -1,0 +1,35 @@
+{
+  "scope": "All4unchanged CGs directly reused from after67;no newraw,copy or alias.",
+  "resources": 4,
+  "new": 0,
+  "reused": 4,
+  "new_physical_pngs": 0,
+  "physical_aliases": 0,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "FGNG16",
+      "output": "assets/art/after67/FGNG16.png",
+      "sha256": "1704eef740ca4f525f388aa773a15543ec0ca0dbd6dd294e9592969aa6af0ac7",
+      "new": false
+    },
+    {
+      "resource": "FGNG17A",
+      "output": "assets/art/after67/FGNG17A.png",
+      "sha256": "6995393cfabc5e792a5730d07e7293fe6e07738818bff1c796fa7a7b81cbb244",
+      "new": false
+    },
+    {
+      "resource": "FGNG17B",
+      "output": "assets/art/after67/FGNG17B.png",
+      "sha256": "9855cd9174a677c5c206dbdb2c9a04b70a946457720a534acbd290dddb1f2429",
+      "new": false
+    },
+    {
+      "resource": "FGNG17D",
+      "output": "assets/art/after67/FGNG17D.png",
+      "sha256": "796241facb1f3357a2bb45ce8d395936e66b4a8c6412f95dedaa2cc7b59cf81e",
+      "new": false
+    }
+  ]
+}

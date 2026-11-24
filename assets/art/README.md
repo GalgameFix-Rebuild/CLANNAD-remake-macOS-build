@@ -307,3 +307,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 秋生的旅行：新增CGNG15E／19EZ／26EZ渚睡衣差分，保留放下手臂／胸前合手、眼口与汗珠区别；37项既有美术直接复用。原始生成PNG保持不变，页面直接引用，无PNG副本。见 [after85-reuse.json](after85-reuse.json) 与 [after85-verification.json](after85-verification.json)。
 
 - After Story 秋生的承诺：新增BG040A／BG053N医院背景、4张秋生睡衣差分、FGSB02秋生近景与FGSB12A／B早苗含泪差分，共9张原始生成PNG；按实际人物核对成年比例、表情、颈肩／手部与叶隙光照。10项章节美术及3段既有片尾字片直接复用，页面不复制PNG。见 [after86-reuse.json](after86-reuse.json) 与 [after86-verification.json](after86-verification.json)。
+
+- After Story 再次呼唤：FGNG16／17A／17B／17D四张CG直接引用after67现用源文件；复用既有画法基线并检查本章游戏构图。无新PNG、物理别名或页面PNG副本。见 [after87-reuse.json](after87-reuse.json) 与 [after87-verification.json](after87-verification.json)。

@@ -17,7 +17,7 @@ def build_chapter(compiler,spec):
  if cache.exists():
   r=load(cache);return r['story'],r['score'],{tuple(row) for row in r['message_links']}
  story,score=load(base_story),load(base_score);old_end=len(score['steps']);old_count=len(story['nodes']);entry=score['entry_points']['after-story']['cursor']
- compiler.story,compiler.score=story,score;compiler.nodes,compiler.steps=story['nodes'],score['steps'];compiler.coverage=copy.deepcopy(score['coverage']['active_source_lines']);compiler.reuse_message_ids=True;compiler.known_message_nodes={n['id']:n for n in story['nodes']};compiler.inline_message_tails=True;compiler.effect_only_combo_voices=True;compiler.bounded_next_scenes=set(spec.get('bounded_next_scenes',[]));compiler.resumable_pcm={'HOWACHA'}|set(spec.get('resumable_pcm',[]));compiler.chapter_key=key
+ compiler.story,compiler.score=story,score;compiler.nodes,compiler.steps=story['nodes'],score['steps'];compiler.coverage=copy.deepcopy(score['coverage']['active_source_lines']);compiler.reuse_message_ids=True;compiler.known_message_nodes={n['id']:n for n in story['nodes']};compiler.inline_message_tails=True;compiler.effect_only_combo_voices=True;compiler.bounded_next_scenes=set(spec.get('bounded_next_scenes',[]))|set(spec.get('existing_scene_entries',{}));compiler.resumable_pcm={'HOWACHA'}|set(spec.get('resumable_pcm',[]));compiler.chapter_key=key
  source=sys.modules[type(compiler).__module__]
  for scene in ranges:
   if scene not in source.SCENES:source.SCENES.append(scene)
@@ -32,6 +32,16 @@ def build_chapter(compiler,spec):
  for step,label in compiler.fixups:step['target']=compiler.labels[label]
  for step,scene,label in compiler.calls:step['target']=compiler.labels[(scene,f'#Z{label:02d}')]
  for step in compiler.ends:step['target']=len(score['steps'])
+ # A newly imported replay branch can jump into an already compiled scene.
+ # Reuse its exact source opening,including its authored setup effects.
+ existing_entries={}
+ for scene,line in spec.get('existing_scene_entries',{}).items():
+  matches=[pc for pc,step in enumerate(score['steps'][:old_end])if step['kind']=='chapter'and step['source']==dict(file=scene+'.ss',line=line)]
+  assert len(matches)==1,(scene,line,matches)
+  jumps=[step for step in score['steps'][old_end:]if step['kind']=='goto'and step.get('next_scene')==scene]
+  assert jumps,(scene,'No new original jump to link')
+  for step in jumps:step['target']=matches[0]
+  existing_entries[scene]=matches[0]
  resumed=0;resume_at=None
  for pc,step in enumerate(score['steps'][:old_end]):
   for field in ['target','false_target']:
@@ -85,6 +95,7 @@ def build_chapter(compiler,spec):
  if prior_observed:score['coverage'][epoch+'_incremental'].update(new_message_nodes=len(ids),observed_prior_callee_messages=len(prior_observed),prior_routes_and_menus_reused=True)
  if conditional:
   score['coverage'][epoch+'_incremental'].update(genuine_profiles=len(profiles),synthetic_predicate_fixtures=len(conditional),conditional_fixture_source=spec['conditional_fixtures'])
+ if existing_entries:score['coverage'][epoch+'_incremental']['existing_source_scene_entries_reused']=existing_entries
  score['scope']=spec['scope'];story.update(title='学园篇与 After Story',scope=score['scope']);score['review_routes']=dict(sorted(score['review_routes'].items()));links={tuple(row) for row in load(base_links)}|result['message_links']
  sources={row['file'] for row in score['sources']}
  score['sources'] += [dict(file=scene+'.ss',sha256=hashlib.sha256((BASE/f'reference/original/scripts/source/{scene}.ss').read_bytes()).hexdigest()) for scene in ranges if scene+'.ss' not in sources]

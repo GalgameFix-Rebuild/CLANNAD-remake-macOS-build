@@ -1,0 +1,249 @@
+{
+  "status": "completed",
+  "chapter_key": "after-87",
+  "title": "After Story · 再次呼唤",
+  "score_fingerprint": "fd43e4db4b27bffe",
+  "review_scope": "New70genuine exact13-light messages/19voices,source automatic ending and optional replay call/no-call return into existing parenting opening;actual old13live/Time/Finished,closed Akio/parenting endings and affected saves/history/navigation only. Four existing CGs/direct reuse,no old whole-story/media sweep.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "3bee2e92cb315e47329c45e70197907f963a81a1",
+    "previous_fingerprint": "5945e4fa1f3d6753",
+    "previous_events": 199053,
+    "previous_messages": 101074,
+    "previous_score": "assets/direction/opening-after86-complete-v5.json",
+    "previous_story": "assets/story/opening-after86-complete-v5.json",
+    "previous_boundary": "after-story.19103550",
+    "chapter_key": "after-87",
+    "title": "After Story · 再次呼唤",
+    "source_ranges": {
+      "seen6803.ss": [
+        1,
+        189
+      ]
+    },
+    "previous_art_count": 1601,
+    "previous_art_canonical_sha256": "647647c7b83f4eddc09bb6548966178ca78a5fb4585cd95a4e35986dd2538691",
+    "previous_scene_anchors": 5308,
+    "previous_scene_anchors_canonical_sha256": "ff6331cb650f1d5eb4c48d312a135c5d3a75bbb21caefa359f69326891b36298",
+    "scope_notes": [
+      "70genuine originalmessages,135events,19activevoices;all commented/voice-muted lines excluded. Explicit after-story namespace,not a fake school date.",
+      "Exact source13-light entry after actual Akio reward. Ten actual completion states derivedfrom40realpaths;1earned13,9earned12. No light/clear overrides;replay original recorded help-decline prefix.",
+      "Original optional 呼ぶ/呼ばない menu only whenNagisa-help flag1;isolated future-predicate fixture grants no normal progress and no new exclusive messages. No-call originalJUMPseen6802 returns to existing exact source opening190854,without reimporting parenting scripts.",
+      "Last39380 automatic3000mswait,1000mswindowclose and5000msblack;stopbefore#Z01. No new reward;Akio/parenting menu endings remain terminal.",
+      "All4CGs use their existing after67canonicalfiles;no new PNG,alias or reviewcopy. Incremental affected saves/history/navigation only.",
+      "Recorded-parenting-prefix split1entered/9blocked is not a ban on other genuine choices. One additional actual12-light profile can complete the existing Yoshino route,earn13atseen7100:4934,and then enter;this exact authored witness is separately runtime validated without light override."
+    ]
+  },
+  "totals": {
+    "messages": 101144,
+    "events": 199188,
+    "original_voices": 42536,
+    "logical_art_resources": 1601,
+    "canonical_art_pngs": 1592,
+    "checkpoints": 7559,
+    "timeline_anchors": 5328,
+    "timeline_kinds": {
+      "scene": 6582,
+      "choice": 310
+    },
+    "timeline_links": 7869
+  },
+  "incremental": {
+    "messages": 70,
+    "genuine_messages": 70,
+    "events": 135,
+    "original_voices_used": 19,
+    "new_voice_files": 19,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 0,
+    "reused_art": 4,
+    "new_timeline_anchors": 20,
+    "new_conditional_replay_menus": 1
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 4,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after87/python-tests.log",
+      "artifacts/after87/rust-tests.log",
+      "artifacts/after87/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after87/new-audio-verification.json",
+    "comparison": "artifacts/after87/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 12,
+      "record": "artifacts/after87/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 23,
+      "record": "artifacts/after87/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 35,
+  "native_outro_clock_check": {
+    "passed": true,
+    "checks": [
+      {
+        "fixture": "after87-outro-time-0",
+        "original_gate": "Time",
+        "source_clock_ms": 2306900,
+        "source_remaining_ms": 9000,
+        "source_finish_clock_ms": 2315900,
+        "native_finish_clock_ms": 2315910,
+        "source_clock_preserved": true
+      },
+      {
+        "fixture": "after87-outro-time-1",
+        "original_gate": "Time",
+        "source_clock_ms": 2309900,
+        "source_remaining_ms": 6000,
+        "source_finish_clock_ms": 2315900,
+        "native_finish_clock_ms": 2315909,
+        "source_clock_preserved": true
+      },
+      {
+        "fixture": "after87-outro-time-2",
+        "original_gate": "Time",
+        "source_clock_ms": 2310900,
+        "source_remaining_ms": 5000,
+        "source_finish_clock_ms": 2315900,
+        "native_finish_clock_ms": 2315909,
+        "source_clock_preserved": true
+      },
+      {
+        "fixture": "after87-old13-time",
+        "original_gate": "Time",
+        "source_clock_ms": 2285150,
+        "source_remaining_ms": 8150,
+        "source_finish_clock_ms": 2293300,
+        "native_finish_clock_ms": 2293593,
+        "source_clock_preserved": true
+      },
+      {
+        "fixture": "after86-actual13-gate-time",
+        "original_gate": "Time",
+        "source_clock_ms": 2284800,
+        "source_remaining_ms": 8500,
+        "source_finish_clock_ms": 2293300,
+        "native_finish_clock_ms": 2293629,
+        "source_clock_preserved": true
+      },
+      {
+        "fixture": "after87-no-call-transition",
+        "original_gate": "Time",
+        "source_clock_ms": 2296400,
+        "source_remaining_ms": 38800,
+        "source_finish_clock_ms": 2335200,
+        "native_finish_clock_ms": 2335532,
+        "source_clock_preserved": true
+      }
+    ],
+    "source_post_last_total_ms": 9000,
+    "source_phases_ms": [
+      3000,
+      1000,
+      5000
+    ]
+  },
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "Only new70messages,4directly reused CGs in this chapter,and affected genuine gates/replay-return/saves/navigation",
+    "contact_sheets_viewed": [
+      "artifacts/after87/native-review/native-navigation-0.jpg",
+      "artifacts/after87/native-review/native-saves-0.jpg",
+      "artifacts/after87/native-review/native-saves-1.jpg"
+    ],
+    "full_native_viewed": [
+      "saved-scenes/after87-reused-FGNG16.png",
+      "saved-scenes/after87-reused-FGNG17A.png",
+      "saved-scenes/after87-reused-FGNG17B.png",
+      "saved-scenes/after87-reused-FGNG17D.png",
+      "saved-scenes/after87-isolated-replay-menu.png",
+      "saved-scenes/after87-no-call-parenting-first.png",
+      "resumed-saves/after87-outro-time-0.png"
+    ],
+    "comparison_pages_viewed": [
+      "FGNG16",
+      "FGNG17A",
+      "FGNG17B",
+      "FGNG17D"
+    ],
+    "findings": [
+      "Four reused CG framing correct;original source full-CG layout retained,no newart or PNGcopies",
+      "Normal source13 and actual12-to13-Yoshino entry show hidden-date white opening",
+      "Optional declared replay menu and source no-call parenting return displayed correctly",
+      "Actual old13Time/Finished saves continue,Akio13 and parenting endings retain their own end screens",
+      "Natural9second outro reaches closed black end without fake timing;three savedTime cases preserve remaining source clock"
+    ],
+    "baseline_art_evidence": "assets/art/after67-verification.json",
+    "new_art_generated": 0,
+    "unrelated_historical_art_rechecked": false
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "source_entry_retained": "seen6801:5055 exact @光==13 JUMP(seen6803)",
+    "actual_parenting_prefix_profiles": 10,
+    "actual_parenting_prefix_entered": 1,
+    "actual_parenting_prefix_blocked": 9,
+    "additional_actual12_earns13_from_existing_Yoshino_route": true,
+    "additional_witness": "assets/direction/after87-genuine-entry-witness.json",
+    "no_initial_light_override": true,
+    "old_actual13_live_time_finished_continue_to": "after-story.19138620",
+    "actual_previous_save_files_loaded_directly": 3,
+    "old_Akio13_and_parenting_endings_remain_closed": true,
+    "all_new_message_bookmarks_restored": 70,
+    "normal_play_skips_optional_menu": true,
+    "isolated_future_replay_fixture": "assets/direction/after87-conditional-fixtures.json",
+    "optional_call_remaining_messages": 48,
+    "optional_no_call_returns_to": "seen6802.ss:1 existing chapter cursor190854",
+    "optional_no_call_first_message": "after-story.19104210",
+    "optional_no_call_elapsed_ms": 38800,
+    "first": "after-story.19138620",
+    "first_background": "SIRO",
+    "first_music": "BGM02B",
+    "first_scene_ms": 2000,
+    "last": "after-story.19139380",
+    "last_wait_for_input": false,
+    "source_post_last_elapsed_ms": 9000,
+    "source_auto_last_wait_ms": 3000,
+    "source_window_close_ms": 1000,
+    "source_black_scene_ms": 5000,
+    "finished_resource": "KURO",
+    "finished_window_shown": false,
+    "new_reward": false,
+    "normal_progress_unchanged": true
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after87/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "dae534a24ecd956ed3389b54c16d7596dacd574ab8f0bc1e8910df2776c14ad2",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed source baseline plus this chapter,excluding private UI/font/history changes.",
+      "base_commit": "3bee2e92cb315e47329c45e70197907f963a81a1",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after87/build-src",
+      "assets": "Direct source asset symlink,no PNGcopies;only new/affected resources/layout rows checked.",
+      "overlaid_sources": [
+        "src/direction.rs",
+        "src/direction/tests_after87.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after87-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 0,
+    "new_logical_resources": 0,
+    "physical_aliases": 0,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}
