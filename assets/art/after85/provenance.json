@@ -1,0 +1,163 @@
+{
+  "scope": "Three source-different Nagisa pajama expressions/poses for the actual second bakery morning.",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "newly_generated_images": 3,
+  "new_logical_resources": 3,
+  "physical_aliases": 0,
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "assets": [
+    {
+      "resource": "CGNG15E",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after85/CGNG15E.png",
+      "reference": "reference/original/images/cgng15e/cgng15e.png",
+      "people": [
+        "Nagisa Furukawa"
+      ],
+      "prompt": "Use case: precise identity-preserving expression/pose variant edit. Asset: ONE transparent CLANNAD visual-novel sprite at 1086x1448 (portrait3:4), Nagisa Furukawa in her cream/yellow floral pajamas. IMAGE1 is the exact existing CGNG10EZ pajama mother edit target; IMAGE2 is the corresponding original-game variant authority for the expression and pose, not a style template. Preserve IMAGE1's recognizable chestnut shoulder-length hair, two long curved antenna locks, tiny red side clips, brown/amber eyes, same facial proportions, pale skin, soft blush, cream pajama body, muted yellow floral collar and sleeves, brown buttons and soft cotton. Keep its head angle, overall bust scale and bottom torso crop. This is the same adult Nagisa, not a child redesign. Clean confident thick-to-thin contour lines, refined uncluttered interior detail, coherent soft cel shading, layered broad/medium hair locks and selected tapered strands with natural broad soft highlights, no dense oily white hair-lines, metallic fabric or blur. Use soft neutral indoor lighting suitable for shared scenes. True transparent RGBA background throughout, clean natural alpha edges; no scenery, text, watermark, UI, borders, glow or shadow panel. VARIANT CGNG15E: Match IMAGE2's clearly worried/surprised OPEN brown eyes, raised/curved worried brows and small horizontally OPEN mouth. Do not smile or close her eyes. Unlike the clasped-hands Z mother, this non-Z pose has relaxed lowered arms and NO hands/clasped fingers visible at the chest: remove the mother's crossed forearms and chest hand, continue the pajama front/collar/buttons naturally, let the lowered sleeves/arms continue beyond the bottom bust crop. Preserve her shoulder width and identity; do not extend to hips, legs or feet. Preserve the full antenna hair silhouette with a small transparent top margin and original bust-only framing.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-282aeb55-eadc-4d03-a018-da8737a521a8.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may10/CGNG10EZ.png",
+          "role": "exact current pajama mother edit target",
+          "sha256": "8594982aef1bfa1ddc3bc70df5e960f8f8617c115110a4dd1147e541e6d1a7b0"
+        },
+        {
+          "path": "reference/original/images/cgng15e/cgng15e.png",
+          "role": "original expression and lowered-arm pose authority",
+          "sha256": "9796698a30efb2ae796cb41b2c1ac1336342ae398903d611db9abf91bdbaab16"
+        }
+      ],
+      "generation_reference": "assets/art/may10/CGNG10EZ.png",
+      "generation_reference_sha256": "8594982aef1bfa1ddc3bc70df5e960f8f8617c115110a4dd1147e541e6d1a7b0",
+      "source_g00": "g00/cgng15e.g00",
+      "source_g00_sha256": "19d16a867df2c8c72a9d54e2412bc46642dc9ec0dd4617b43da30d0fffb5e8b8",
+      "size": [
+        1086,
+        1448
+      ],
+      "opaque_bounds": [
+        197,
+        20,
+        898,
+        1448
+      ],
+      "source_opaque_bounds": [
+        381,
+        113,
+        927,
+        960
+      ],
+      "sha256": "65e22e8630f7d3df5130676f25a1a04be53014fd725635f398af87b57b5e6518",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "raw_generated_png_preserved": true,
+      "visual_review": "Full original and raw PNG actually viewed;gray alpha review passed. Same Nagisa pajama identity/costume and coherent bust proportions.15E worried eyes/horizontally open mouth/lowered arms and no chest hand;19EZ worried open eyes/tiny round mouth/clasped chest hands;26EZ closed eyes/closed shy smile/one viewer-left sweat bead/same clasped hands. Neutral soft indoor lighting;no invented props. Raw PNG unmodified."
+    },
+    {
+      "resource": "CGNG19EZ",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after85/CGNG19EZ.png",
+      "reference": "reference/original/images/cgng19ez/cgng19ez.png",
+      "people": [
+        "Nagisa Furukawa"
+      ],
+      "prompt": "Use case: precise identity-preserving expression/pose variant edit. Asset: ONE transparent CLANNAD visual-novel sprite at 1086x1448 (portrait3:4), Nagisa Furukawa in her cream/yellow floral pajamas. IMAGE1 is the exact existing CGNG10EZ pajama mother edit target; IMAGE2 is the corresponding original-game variant authority for the expression and pose, not a style template. Preserve IMAGE1's recognizable chestnut shoulder-length hair, two long curved antenna locks, tiny red side clips, brown/amber eyes, same facial proportions, pale skin, soft blush, cream pajama body, muted yellow floral collar and sleeves, brown buttons and soft cotton. Keep its head angle, overall bust scale and bottom torso crop. This is the same adult Nagisa, not a child redesign. Clean confident thick-to-thin contour lines, refined uncluttered interior detail, coherent soft cel shading, layered broad/medium hair locks and selected tapered strands with natural broad soft highlights, no dense oily white hair-lines, metallic fabric or blur. Use soft neutral indoor lighting suitable for shared scenes. True transparent RGBA background throughout, clean natural alpha edges; no scenery, text, watermark, UI, borders, glow or shadow panel. VARIANT CGNG19EZ: Preserve IMAGE1's exact clasped-hands-at-chest Z pose, visible anatomically correct fingers, loose sleeve overlap and garment folds. Change only her expression to IMAGE2: worried raised/curved brows, fully OPEN attentive brown eyes and a tiny rounded O-shaped OPEN mouth, light shy blush. This mouth is a small round O, not the wider horizontal surprised mouth of15E, and not a smile. Retain exact mother head/body/hand framing, hair and costume; no extra gesture or prop.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-4b3c92f6-c384-4575-b831-eaea438c4072.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may10/CGNG10EZ.png",
+          "role": "exact current pajama mother edit target",
+          "sha256": "8594982aef1bfa1ddc3bc70df5e960f8f8617c115110a4dd1147e541e6d1a7b0"
+        },
+        {
+          "path": "reference/original/images/cgng19ez/cgng19ez.png",
+          "role": "original round-open-mouth expression authority",
+          "sha256": "b92c039812987a1abda0fb9a1be879c22f12f453bf9da91fd89493f11b0d5765"
+        }
+      ],
+      "generation_reference": "assets/art/may10/CGNG10EZ.png",
+      "generation_reference_sha256": "8594982aef1bfa1ddc3bc70df5e960f8f8617c115110a4dd1147e541e6d1a7b0",
+      "source_g00": "g00/cgng19ez.g00",
+      "source_g00_sha256": "9eac66c57143aee4e9fc4d47e6985f37b890b786de5aae3e82397ac021218d5d",
+      "size": [
+        1086,
+        1448
+      ],
+      "opaque_bounds": [
+        198,
+        20,
+        906,
+        1448
+      ],
+      "source_opaque_bounds": [
+        381,
+        113,
+        927,
+        960
+      ],
+      "sha256": "7cc26d0756fe95643e8995cecd356f95c40386e06f4af3442ba280ea394f6c68",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "raw_generated_png_preserved": true,
+      "visual_review": "Full original and raw PNG actually viewed;gray alpha review passed. Same Nagisa pajama identity/costume and coherent bust proportions.15E worried eyes/horizontally open mouth/lowered arms and no chest hand;19EZ worried open eyes/tiny round mouth/clasped chest hands;26EZ closed eyes/closed shy smile/one viewer-left sweat bead/same clasped hands. Neutral soft indoor lighting;no invented props. Raw PNG unmodified."
+    },
+    {
+      "resource": "CGNG26EZ",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after85/CGNG26EZ.png",
+      "reference": "reference/original/images/cgng26ez/cgng26ez.png",
+      "people": [
+        "Nagisa Furukawa"
+      ],
+      "prompt": "Use case: precise expression-only edit. Asset: ONE transparent CLANNAD visual-novel Nagisa Furukawa pajama sprite CGNG26EZ,1086x1448 portrait3:4 RGBA. IMAGE1 is the exact newly generated CGNG19EZ edit target; IMAGE2 is the original CGNG26EZ expression authority. Keep IMAGE1's identity,facial proportions,head angle,chestnut layered hair and two curved antenna locks,red side clips,body scale,cream/yellow floral pajamas,collar/buttons,anatomically correct clasped chest hands,visible fingers,sleeve overlap,cotton folds,bottom torso crop and transparent margins EXACTLY. Change ONLY the expression to IMAGE2: both eyes gently CLOSED in shy happy upward curves,soft small CLOSED smile,blushing cheeks and ONE small visible sweat/embarrassment bead on her right cheek at viewer LEFT. No visible irises or open mouth,no tears flowing down the face. This is Nagisa's embarrassed morning smile after Sanae sees them;do not turn it into crying or laughing. Preserve same clean thick-to-thin contours,refined uncluttered detail,layered medium/broad locks with soft natural highlights,neutral soft indoor lighting and cel shading. No metallic or oily white lines,additional fingers,pose/costume changes,background,props,text,UI,watermark,borders,glow or shadow panel. Genuine transparent RGBA and natural clean alpha edges.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7153fdb5-1d62-4436-9988-b11823e48c7a.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after85/CGNG19EZ.png",
+          "role": "exact new CGNG19EZ mother expression edit target",
+          "sha256": "7cc26d0756fe95643e8995cecd356f95c40386e06f4af3442ba280ea394f6c68"
+        },
+        {
+          "path": "reference/original/images/cgng26ez/cgng26ez.png",
+          "role": "original closed-eye embarrassed-smile and sweat-bead authority",
+          "sha256": "a8d46d5441fb981ba5568c7f058d1cc608009459613e0f9c750c06f4af78d5f1"
+        }
+      ],
+      "generation_reference": "assets/art/after85/CGNG19EZ.png",
+      "generation_reference_sha256": "7cc26d0756fe95643e8995cecd356f95c40386e06f4af3442ba280ea394f6c68",
+      "source_g00": "g00/cgng26ez.g00",
+      "source_g00_sha256": "3d2815eb5d4fc99f647e67a6c42f88a93d37af5ac6a2ac96d5013b92a591804e",
+      "size": [
+        1086,
+        1448
+      ],
+      "opaque_bounds": [
+        198,
+        20,
+        906,
+        1448
+      ],
+      "source_opaque_bounds": [
+        381,
+        113,
+        927,
+        960
+      ],
+      "sha256": "48efbca52fcc38c5aa9ccee40afa7fe1381d49ffc21c11b80f878088e87b0e2d",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "raw_generated_png_preserved": true,
+      "visual_review": "Full original and raw PNG actually viewed;gray alpha review passed. Same Nagisa pajama identity/costume and coherent bust proportions.15E worried eyes/horizontally open mouth/lowered arms and no chest hand;19EZ worried open eyes/tiny round mouth/clasped chest hands;26EZ closed eyes/closed shy smile/one viewer-left sweat bead/same clasped hands. Neutral soft indoor lighting;no invented props. Raw PNG unmodified."
+    }
+  ],
+  "verification": "assets/art/after85-verification.json"
+}

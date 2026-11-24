@@ -3,7 +3,8 @@ import copy,csv,json,re,hashlib,unittest,subprocess
 from pathlib import Path
 from after84 import BASE,RANGES,PREVIOUS_FINGERPRINT,CHAPTER_KEY
 
-def read(p):return json.loads((BASE/p).read_text())
+from chapter_test_fixture import fixture_reader
+read=fixture_reader('after84')
 class AfterAkioBakeryDayTests(unittest.TestCase):
  @classmethod
  def setUpClass(c):

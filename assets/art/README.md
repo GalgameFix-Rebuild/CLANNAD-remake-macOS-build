@@ -303,3 +303,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 幻想世界的告别：BG300直接复用开篇 `opening-v3/snow.png`，本章不新增PNG；SPAPA00／SPAPA10原告别文字以中日原生字形重建，并保留原淡入、延迟及独立淡出。无PNG副本。见 [after83-reuse.json](after83-reuse.json) 与 [after83-verification.json](after83-verification.json)。
 
 - After Story 为秋生守店：新增BG001A空陈列外景、CGAK14BT／19BT／20BT无烟近景，保留原裁边及眼口区别；32项既有美术直接复用。原始生成PNG不经重编码，页面直接引用，无PNG副本。见 [after84-reuse.json](after84-reuse.json) 与 [after84-verification.json](after84-verification.json)。
+
+- After Story 秋生的旅行：新增CGNG15E／19EZ／26EZ渚睡衣差分，保留放下手臂／胸前合手、眼口与汗珠区别；37项既有美术直接复用。原始生成PNG保持不变，页面直接引用，无PNG副本。见 [after85-reuse.json](after85-reuse.json) 与 [after85-verification.json](after85-verification.json)。

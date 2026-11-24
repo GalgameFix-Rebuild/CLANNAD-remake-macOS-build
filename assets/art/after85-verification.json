@@ -1,0 +1,242 @@
+{
+  "status": "completed",
+  "chapter_key": "after-85",
+  "title": "After Story · 秋生的旅行",
+  "score_fingerprint": "a84222800574bfb8",
+  "user_art_acceptance": "pending",
+  "review_scope": "New430messages/three raw Nagisa pajama variants,original waking choice,real source-gated paths through both prior night choices,source light/timing effects,new143voices and affected old live/Time/Finished/parenting/callee/reward/bad saves/history/navigation only.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "5c69ce30b353a3490a4870ea9bd8f1cea8a0540d",
+    "previous_fingerprint": "9159b73b2f103b0c",
+    "previous_events": 198059,
+    "previous_messages": 100503,
+    "previous_score": "assets/direction/opening-after84-complete-v5.json",
+    "previous_story": "assets/story/opening-after84-complete-v5.json",
+    "previous_boundary": "akio-after.12004430",
+    "previous_parenting_ending_preserved": "fantasy.01010260",
+    "chapter_key": "after-85",
+    "title": "After Story · 秋生的旅行",
+    "source_ranges": {
+      "seen7200.ss": [
+        1051,
+        2055
+      ]
+    },
+    "previous_art_count": 1589,
+    "previous_art_canonical_sha256": "d068533398744e27a24ba5242897bd7358cdd25848993e74cd3972e8c8bb232a",
+    "previous_scene_anchors": 5133,
+    "previous_scene_anchors_canonical_sha256": "85572e3987b6c0f48bb140463c011fdfb58f50e13a2ed0c084afdae24e7feff1",
+    "scope_notes": [
+      "430originalmessages,733events,143active originalvoices. Original morning menu12004500/12004510;no predicate-only new messages.",
+      "Continue actual source-gated Akio route with24 actual persisted parenting states,10eligible and14blocked;both prior night choices and both waking choices. Parenting fantasy ending stays closed.",
+      "Second morning/day,park/sunset and televised bus hijacking through announcement8780;stopbefore#Z01 epilogue. Tone6/3/6/3/0,seven3000msfades,original initial1000mswait and500msblack.",
+      "Three source-different raw PNGs CGNG15E/19EZ/26EZ with correct pajama identity,pose and eye/mouth/sweat differences;unchanged art/music directreuse,no PNGcopies. No invented TV/bus wholeCG.",
+      "New content/media and directly affected saves/history/navigation only."
+    ]
+  },
+  "totals": {
+    "messages": 100933,
+    "events": 198792,
+    "original_voices": 42482,
+    "logical_art_resources": 1592,
+    "canonical_art_pngs": 1583,
+    "checkpoints": 7490,
+    "timeline_anchors": 5268,
+    "timeline_kinds": {
+      "scene": 6522,
+      "choice": 309
+    },
+    "timeline_links": 7806
+  },
+  "incremental": {
+    "messages": 430,
+    "genuine_messages": 430,
+    "isolated_historical_predicate_messages": 0,
+    "events": 733,
+    "original_voices_used": 143,
+    "new_voice_files": 143,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 3,
+    "reused_art": 37,
+    "new_timeline_anchors": 135,
+    "new_choices": 1
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 4,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after85/python-tests.log",
+      "artifacts/after85/rust-tests.log",
+      "artifacts/after85/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after85/new-audio-verification.json",
+    "comparison": "artifacts/after85/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 22,
+      "record": "artifacts/after85/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 29,
+      "record": "artifacts/after85/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 51,
+  "native_intro_clock_check": {
+    "passed": true,
+    "checks": [
+      {
+        "fixture": "after85-initial-time-0",
+        "original_gate": "Time",
+        "source_clock_ms": 919550,
+        "source_remaining_to_first_ms": 2650,
+        "source_intro_total_ms": 2800,
+        "native_message": "akio-after.12004440",
+        "native_clock_ms": 922566,
+        "source_clock_preserved": true
+      },
+      {
+        "fixture": "after85-initial-time-1",
+        "original_gate": "Time",
+        "source_clock_ms": 920200,
+        "source_remaining_to_first_ms": 2000,
+        "source_intro_total_ms": 2800,
+        "native_message": "akio-after.12004440",
+        "native_clock_ms": 922566,
+        "source_clock_preserved": true
+      },
+      {
+        "fixture": "after85-initial-time-2",
+        "original_gate": "Time",
+        "source_clock_ms": 921200,
+        "source_remaining_to_first_ms": 1000,
+        "source_intro_total_ms": 2800,
+        "native_message": "akio-after.12004440",
+        "native_clock_ms": 922482,
+        "source_clock_preserved": true
+      }
+    ],
+    "source_window_close_ms": 300,
+    "source_black_ms": 500,
+    "source_wait_ms": 1000,
+    "source_scene_ms": 1000
+  },
+  "manual_native_review": {
+    "status": "passed",
+    "contact_sheets_actually_viewed": [
+      "artifacts/after85/native-review/native-navigation-0.jpg",
+      "artifacts/after85/native-review/native-navigation-1.jpg",
+      "artifacts/after85/native-review/native-saves-0.jpg",
+      "artifacts/after85/native-review/native-saves-1.jpg"
+    ],
+    "full_native_actually_viewed": [
+      "artifacts/after85/native-saves/saved-scenes/after85-art-CGNG15E.png",
+      "artifacts/after85/native-saves/saved-scenes/after85-art-CGNG19EZ.png",
+      "artifacts/after85/native-saves/saved-scenes/after85-art-CGNG26EZ.png",
+      "artifacts/after85/native-saves/resumed-saves/after85-finished-0-0.png"
+    ],
+    "page_all_three_actually_viewed": "artifacts/after85/review-browser/contact.jpg",
+    "raw_and_gray_review": "artifacts/after85/raw-reviewed.json",
+    "notes": [
+      "All3fulloriginals/raws and mother/gray actually viewed. Pajama15E lowered arms/worried horizontal open mouth,19EZ clasped hands/round open mouth,26EZ closed eyes/closed smile/one viewer-left sweat bead retained.",
+      "Native BG005 morning indoor diffuse light,source alpha-height bounds/bust crop,clean edges,correct hands and same character identity/costume checked.",
+      "Both waking options and both branch starts display;source bakery6/outside3/bakery6/outside3/night0 cues and televised incident framing checked.",
+      "29 saves including3real Time gates preserve source clocks and reach4440;both old Finished paths resume;new End title/background BG002N1 correct,old parenting Time/Finished stay at fantasy ending.",
+      "Review navigation22 cases passed;inspection progress remains isolated;all3page comparisons use direct original/canonical paths with no PNGcopies."
+    ]
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "source_entry_retained": "seen6800:10727 JUMP(seen7200),original help choice19038610 and @光>10",
+    "previous_boundary": "akio-after.12004430",
+    "old_previous_live_and_both_finished_saves_resume_to": "akio-after.12004440",
+    "old_parenting_ending": "fantasy.01010260",
+    "old_parenting_live_time_finished_remain_ending": true,
+    "actual_completion_progress_states": 24,
+    "eligible_progress_states": 10,
+    "blocked_progress_states": 14,
+    "genuine_paths": 40,
+    "prior_night_choices": 2,
+    "new_waking_choices": 2,
+    "genuine_messages_per_waking_choice": [
+      381,
+      391
+    ],
+    "all_new_message_snapshots_restored": 430,
+    "no_new_light_or_clear_reward": true,
+    "first": "akio-after.12004440",
+    "first_background": "BG005",
+    "inherited_music": "BGM08D",
+    "initial_FADE0_ms": 500,
+    "initial_wait_ms": 1000,
+    "initial_BC00_ms": 1000,
+    "initial_actual_elapsed_ms": 2800,
+    "initial_window_close_ms": 300,
+    "initial_actual_Time_restores": 3,
+    "terminal": "akio-after.12008780",
+    "last_background": "BG002N1",
+    "last_music": "BGM01",
+    "last_music_original_fade_ms": 3000,
+    "waking_choice_owner": "akio-after.12004480",
+    "waking_option_ids": [
+      12004500,
+      12004510
+    ],
+    "source_tones": [
+      6,
+      3,
+      6,
+      3,
+      0
+    ],
+    "source_music_fades_ms": [
+      3000,
+      3000,
+      3000,
+      3000,
+      3000,
+      3000,
+      3000
+    ],
+    "source_waits_ms": [
+      1000
+    ],
+    "source_calls": 0,
+    "next_boundary": "seen7200:#Z01 line2056 epilogue"
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after85/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "a399e244aaf190dcdd2386a7fd09f2d3d9a701c7508a071e8df1cab1d7d37217",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed source baseline plus this chapter,excluding private UI/font/history changes.",
+      "base_commit": "5c69ce30b353a3490a4870ea9bd8f1cea8a0540d",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after85/build-src",
+      "assets": "Direct source asset symlink,no PNGcopies;only new/affected resources/layout rows checked.",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after85.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after85-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 3,
+    "new_logical_resources": 3,
+    "physical_aliases": 0,
+    "page_png_copies": 0,
+    "raw_PNGs_unmodified": true,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}
