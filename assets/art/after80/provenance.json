@@ -1,0 +1,72 @@
+{
+  "scope": "One logical identical-source alias,twelve existing logical reuses;all13 use existing canonical PNGs.",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "newly_generated_images": 0,
+  "new_logical_resources": 1,
+  "physical_aliases": 1,
+  "actual_people_checked": {
+    "BG044BN1H": []
+  },
+  "raw_review_notes": "Full original BG044BN1H and current BG044BN1 viewed;original decodedRGBA matches exactly. This nighttime variant retains TABLE and striped cushion,closed curtain,three dango plushes and indoor light,unlike daytimeBH. Reuse original selected file without newPNG. Native display pending.",
+  "character_rule_scope": [
+    {
+      "resources": [
+        "CGYS10",
+        "CGYS12",
+        "CGYS13",
+        "CGYS16"
+      ],
+      "actual_people": [
+        "Yoshino Yusuke"
+      ],
+      "image_form": "unchanged existing work portraits",
+      "original_authority": "Exact original resource and workplace farewell scene",
+      "drawing": "Preserve selected canonical bytes,adult face,source head framing,exact eyes/mouth/pose/workclothes,moderate layered hair and visible silverblue gloss. Check new sunset workplace combination;no redraw or fixed style template.",
+      "fixed_old_redraw_template": false
+    }
+  ],
+  "unadopted_candidates_retained": 0,
+  "assets": [
+    {
+      "resource": "BG044BN1H",
+      "kind": "background",
+      "alpha": false,
+      "output": "assets/art/after77/BG044BN1.png",
+      "reference": "reference/original/images/BG044BN1H/BG044BN1H.png",
+      "people": [],
+      "sha256": "6d5b2da0a5fda3e37afd8e7901152d453777af2d64b63a42fda70b906ffa5d93",
+      "size": [
+        1672,
+        941
+      ],
+      "opaque_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "physical_alias_of": "BG044BN1",
+      "new_physical_png": false,
+      "generator": "No generation:identical original decoded RGBA,existing canonical PNG and GPU asset reused",
+      "source_alias_proof": {
+        "resource": "BG044BN1H",
+        "existing_resource": "BG044BN1",
+        "source": "reference/original/images/BG044BN1H/BG044BN1H.png",
+        "same_decoded_rgba_sha256": "42e5ea56133766e0d5577cba9909ff3c694eeb22fb0fc94bc7ea4927676b79c9",
+        "output": "assets/art/after77/BG044BN1.png",
+        "output_sha256": "6d5b2da0a5fda3e37afd8e7901152d453777af2d64b63a42fda70b906ffa5d93"
+      },
+      "raw_generated_png_preserved": false,
+      "visual_review": "Full original BG044BN1H and current BG044BN1 viewed;original decodedRGBA matches exactly. This nighttime variant retains TABLE and striped cushion,closed curtain,three dango plushes and indoor light,unlike daytimeBH. Reuse original selected file without newPNG. Native display pending.",
+      "source_opaque_bounds": [
+        0,
+        0,
+        1280,
+        960
+      ]
+    }
+  ],
+  "verification": "assets/art/after80-verification.json"
+}

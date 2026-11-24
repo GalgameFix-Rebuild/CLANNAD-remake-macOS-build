@@ -1,0 +1,89 @@
+{
+  "scope": "Father decision:one logical alias,twelve existing logical reuses;all13 use existing PNGs. No PNG page copies.",
+  "resources": 13,
+  "new": 1,
+  "reused": 12,
+  "new_physical_pngs": 0,
+  "physical_aliases": 1,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "BG033",
+      "output": "assets/art/opening-v3/gate.png",
+      "sha256": "62307f1079c0c059ee7405927d459f04425f33382b66c53da303dfa5a9cf1002",
+      "new": false
+    },
+    {
+      "resource": "BG044BH",
+      "output": "assets/art/after79/BG044BH.png",
+      "sha256": "30b13d8b6377b48569a89f2252e864a4c7cb932859fea2609c3b1794c569c094",
+      "new": false
+    },
+    {
+      "resource": "BG044BN1H",
+      "output": "assets/art/after77/BG044BN1.png",
+      "sha256": "6d5b2da0a5fda3e37afd8e7901152d453777af2d64b63a42fda70b906ffa5d93",
+      "new": true
+    },
+    {
+      "resource": "BG048",
+      "output": "assets/art/after14/BG048.png",
+      "sha256": "1408cced7fb08548b0f9b725b57dfd02e4dbc3d70101264e4e457eeeb863fb63",
+      "new": false
+    },
+    {
+      "resource": "BG048Y",
+      "output": "assets/art/after22/BG048Y.png",
+      "sha256": "e9d71ee4c3a7a1cee5c67a82539ce501118e8913227fb3f68caf18bebffc1ac5",
+      "new": false
+    },
+    {
+      "resource": "CGAK13",
+      "output": "assets/art/april16-18/CGAK13.png",
+      "sha256": "3e0b0e2b7e0a489e53aa1440b157ac6da5877edd6ba26f4a385c81c154b79761",
+      "new": false
+    },
+    {
+      "resource": "CGAK14",
+      "output": "assets/art/april26/CGAK14.png",
+      "sha256": "09c96ae93b7951e510a6219558907bdfc8cb722487aa3f8331fd087e50fb9175",
+      "new": false
+    },
+    {
+      "resource": "CGAK20",
+      "output": "assets/art/april26/CGAK20.png",
+      "sha256": "e65c5499fe77b3c15119e434867f51f55f302ed08a2721cc9fb1003eb5875b9c",
+      "new": false
+    },
+    {
+      "resource": "CGUS23C",
+      "output": "assets/art/after79/CGUS23C.png",
+      "sha256": "0c109191187f06b4b4e8147dc281f487368a09d9c54c94bfb37b7712dcd466f4",
+      "new": false
+    },
+    {
+      "resource": "CGYS10",
+      "output": "assets/art/april19-21/CGYS10.png",
+      "sha256": "69ebfbd9e338a4d34f77937b35fef7ae6d0758824cfee53909591750cc850b64",
+      "new": false
+    },
+    {
+      "resource": "CGYS12",
+      "output": "assets/art/april19-21/CGYS12.png",
+      "sha256": "c56b1db36e7073b931860446313db08ca0e097a8d7416ff0240b53f83c71decc",
+      "new": false
+    },
+    {
+      "resource": "CGYS13",
+      "output": "assets/art/april29/CGYS13.png",
+      "sha256": "be739027a7357527144f0ca446f20556a0a6a81647ae0d4e32522751d53e3271",
+      "new": false
+    },
+    {
+      "resource": "CGYS16",
+      "output": "assets/art/april19-21/CGYS16.png",
+      "sha256": "90c1b8401ffef4b65cb8d032b74f14f7eba60795e8cc1f5a789e04ea81d9ade3",
+      "new": false
+    }
+  ]
+}

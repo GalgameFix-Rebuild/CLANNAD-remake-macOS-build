@@ -57037,5 +57037,43 @@
     "screen_top": 281.25,
     "screen_bottom": 720.0,
     "source_layout": "Original alpha>=128 bounds mapped to screen at0.75, preserving preschool child height;raw PNG unchanged."
+  },
+  {
+    "resource": "BG044BN1H",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after77/BG044BN1.png",
+    "reference": "reference/original/images/BG044BN1H/BG044BN1H.png",
+    "people": [],
+    "sha256": "6d5b2da0a5fda3e37afd8e7901152d453777af2d64b63a42fda70b906ffa5d93",
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "physical_alias_of": "BG044BN1",
+    "new_physical_png": false,
+    "generator": "No generation:identical original decoded RGBA,existing canonical PNG and GPU asset reused",
+    "source_alias_proof": {
+      "resource": "BG044BN1H",
+      "existing_resource": "BG044BN1",
+      "source": "reference/original/images/BG044BN1H/BG044BN1H.png",
+      "same_decoded_rgba_sha256": "42e5ea56133766e0d5577cba9909ff3c694eeb22fb0fc94bc7ea4927676b79c9",
+      "output": "assets/art/after77/BG044BN1.png",
+      "output_sha256": "6d5b2da0a5fda3e37afd8e7901152d453777af2d64b63a42fda70b906ffa5d93"
+    },
+    "raw_generated_png_preserved": false,
+    "visual_review": "Full original BG044BN1H and current BG044BN1 viewed;original decodedRGBA matches exactly. This nighttime variant retains TABLE and striped cushion,closed curtain,three dango plushes and indoor light,unlike daytimeBH. Reuse original selected file without newPNG. Native display pending.",
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ]
   }
 ]

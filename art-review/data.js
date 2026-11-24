@@ -47973,6 +47973,26 @@ window.ART_REVIEW_DATA = {
         "CGUS12C",
         "CGUS23C"
       ]
+    },
+    {
+      "id": "chapter-after-80",
+      "date": "after-80",
+      "name": "After Story · 父亲的决意",
+      "resources": [
+        "BG033",
+        "BG044BH",
+        "BG044BN1H",
+        "BG048",
+        "BG048Y",
+        "CGAK13",
+        "CGAK14",
+        "CGAK20",
+        "CGUS23C",
+        "CGYS10",
+        "CGYS12",
+        "CGYS13",
+        "CGYS16"
+      ]
     }
   ],
   "chapterAssets": {
@@ -125159,7 +125179,55 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG044BN1H": {
+      "id": "BG044BN1H",
+      "resource": "BG044BN1H",
+      "label": "BG044BN1H · 同源夜间房间",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG044BN1H": {
+              "src": "../reference/original/images/BG044BN1H/BG044BN1H.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "1d893377f0817830f63e77d047d565c9d224906dcc758db08ed4297fa469d19b",
+              "source": "reference/original/images/BG044BN1H/BG044BN1H.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG044BN1H": {
+              "src": "../assets/art/after77/BG044BN1.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "6d5b2da0a5fda3e37afd8e7901152d453777af2d64b63a42fda70b906ffa5d93",
+              "source": "assets/art/after77/BG044BN1.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-79"
+  "defaultChapter": "chapter-after-80"
 };
