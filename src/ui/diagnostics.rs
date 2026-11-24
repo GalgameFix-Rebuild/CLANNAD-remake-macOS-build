@@ -99,6 +99,9 @@ impl Logger {
 
 impl Ui {
     pub fn mouse_pressed(&mut self, button: MouseButton) {
+        if button == MouseButton::Left && self.gallery_compare_press() {
+            return;
+        }
         if button == MouseButton::Left && self.start_music_drag() {
             return;
         }
@@ -133,6 +136,7 @@ impl Ui {
     }
 
     fn mouse_released_into(&mut self, button: MouseButton, output: &mut impl Write) -> Signal {
+        let gallery_compared = button == MouseButton::Left && self.cg_gallery.release_mouse();
         let music_dragged = button == MouseButton::Left && self.end_music_drag();
         let before_view = self.view;
         let before_node = self.engine.node().id.clone();
@@ -153,7 +157,7 @@ impl Ui {
             .flatten();
         let input = crate::bindings::mouse(button);
         let action = match button {
-            MouseButton::Left if music_dragged => None,
+            MouseButton::Left if music_dragged || gallery_compared => None,
             MouseButton::Left if slider_released => slider_target.map(Action::Slider),
             MouseButton::Left if self.view == View::Title && !self.title.ready() => {
                 Some(Action::SkipTitle)

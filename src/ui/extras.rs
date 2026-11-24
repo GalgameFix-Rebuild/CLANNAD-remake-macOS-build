@@ -12,9 +12,10 @@ pub(super) const ROMAN: &str = "EB Garamond";
 pub(super) const GREEN: [u8; 3] = [38, 72, 62];
 pub(super) const MUTED_GREEN: [u8; 3] = [85, 108, 93];
 const EDGE: f32 = 716.8;
-const ROWS: [Rect; 2] = [[782., 353., 432., 91.], [782., 444., 432., 91.]];
-const ENTRIES: [(View, &str, &str, &str); 2] = [
+const ROWS: [Rect; 3] = [[782., 331., 432., 85.], [782., 416., 432., 85.], [782., 501., 432., 85.]];
+const ENTRIES: [(View, &str, &str, &str); 3] = [
     (View::MusicRoom, "音乐鉴赏", "Music Room", "BG303"),
+    (View::CgGallery, "CG 鉴赏", "CG Gallery", "FGKT01A"),
     (View::Credits, "制作人员", "Staff", "uphill"),
 ];
 
@@ -22,7 +23,7 @@ const ENTRIES: [(View, &str, &str, &str); 2] = [
 pub(super) struct State {
     pub progress: f32,
     focus: Option<usize>,
-    scenery: [f32; 2],
+    scenery: [f32; 3],
 }
 
 pub(super) fn label(
@@ -85,6 +86,7 @@ impl Ui {
                 }
             }
             View::MusicRoom => self.enter_music_room(),
+            View::CgGallery => self.cg_gallery.enter(!self.settings.no_window_animation),
             View::Title if before == View::Extras => {
                 self.focus_extras_title();
                 if self.settings.no_window_animation {
@@ -95,6 +97,10 @@ impl Ui {
         }
     }
     pub(super) fn tick_collection(&mut self, elapsed: u64) {
+        if self.view == View::CgGallery {
+            self.cg_gallery.tick(elapsed, !self.settings.no_window_animation);
+            return;
+        }
         if self.view == View::MusicRoom {
             self.tick_music_room(elapsed);
             return;
@@ -128,6 +134,9 @@ impl Ui {
         }
     }
     pub(super) fn collection_key(&mut self, key: &Key) -> Option<Signal> {
+        if self.view == View::CgGallery {
+            return self.gallery_key(key);
+        }
         if self.view == View::MusicRoom {
             return self.music_key(key);
         }
@@ -270,6 +279,14 @@ impl Ui {
                         1.4,
                     );
                 }
+            } else if view == View::CgGallery {
+                let x = 786. + dx;
+                f.rect([x, y+35., 32., 1.], tint);
+                f.rect([x, y+35., 1., 23.], tint);
+                f.rect([x, y+58., 32., 1.], tint);
+                f.rect([x+32., y+35., 1., 24.], tint);
+                line(f, [x+3.,y+54.], [x+13.,y+44.], tint);
+                line(f, [x+13.,y+44.], [x+22.,y+53.], tint);
             } else {
                 for side in [0., 1.] {
                     let left = 786. + dx + side * 15.;
@@ -313,7 +330,7 @@ impl Ui {
                 });
             }
         }
-        f.rect([782. + dx, 535., 432., 1.], color([197, 207, 185], ink));
+        f.rect([782. + dx, 586., 432., 1.], color([197, 207, 185], ink));
         if opening && t >= 1. {
             self.buttons.push(Button {
                 rect: [1112., 25., 149., 55.],

@@ -21,6 +21,7 @@ mod confirm;
 mod continuation;
 mod credits;
 mod extras;
+mod cg_gallery;
 mod music_room;
 mod diagnostics;
 mod fonts;
@@ -56,6 +57,7 @@ pub enum View {
     Credits,
     Extras,
     MusicRoom,
+    CgGallery,
     QuitConfirm,
     Continue,
 }
@@ -117,6 +119,7 @@ pub enum Action {
     Quit,
     Fullscreen,
     Music(music_room::Control),
+    Gallery(cg_gallery::Control),
     SkipTitle,
     TitleSelect(usize),
     ReviewGroup(usize),
@@ -161,6 +164,7 @@ pub struct Ui {
     credits: credits::State,
     extras: extras::State,
     music_room: music_room::State,
+    cg_gallery: cg_gallery::State,
     menu: menu::MenuState,
     choices: choices::ChoiceState,
     confirmation: confirm::State,
@@ -282,6 +286,7 @@ impl Ui {
         let archive = archive::Archive::new(&engine)?;
         let music_room = music_room::State::load(&save_dir);
         Ok(Self {
+            cg_gallery: cg_gallery::State::load(&save_dir),
             extras: Default::default(),
             music_room,
             archive,
@@ -788,6 +793,9 @@ impl Ui {
                 }
             }
             Action::Back => {
+                if self.view == View::CgGallery && self.cg_gallery.back() {
+                    return Signal::None;
+                }
                 if self.view == View::History && self.history.close_languages() {
                     return Signal::None;
                 }
@@ -1038,6 +1046,7 @@ impl Ui {
             }
             Action::Quit => return Signal::Quit,
             Action::Fullscreen => return Signal::Fullscreen,
+            Action::Gallery(control) => self.gallery_control(control),
             Action::Music(control) => self.music_control(control),
             Action::SkipTitle => self.title.finish(),
             Action::TitleSelect(index) => self.select_title(index),
@@ -1368,6 +1377,10 @@ impl Ui {
             self.draw_extras(&mut f);
             return f;
         }
+        if self.view == View::CgGallery {
+            self.draw_cg_gallery(&mut f);
+            return f;
+        }
         if self.view == View::MusicRoom {
             self.draw_music_room(&mut f);
             if let Some((message, started)) = &self.toast {
@@ -1505,6 +1518,9 @@ impl Ui {
                     line.style.centered = true;
                 }
             }
+        }
+        if self.view == View::Play && !self.review_mode && !self.menu.closing() {
+            self.cg_gallery.observe_stage(&f);
         }
         if menu::is_menu(self.view) || self.menu.closing() {
             f.frost = Some((f.quads.len(), f.text.len(), self.menu.amount));

@@ -366,7 +366,7 @@ impl Ui {
                         | View::Settings
                         | View::Fonts
                         | View::Extras
-                        | View::MusicRoom
+                        | View::MusicRoom | View::CgGallery
                         | View::Credits
                         | View::QuitConfirm
                 ))

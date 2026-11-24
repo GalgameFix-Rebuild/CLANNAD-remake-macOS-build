@@ -29,6 +29,7 @@ pub const STAFF_ORNAMENTS_TEXTURE: usize = STAFF_ALBUM_TEXTURE + 1;
 pub const STAFF_DEDICATION_TEXTURE: usize = STAFF_ALBUM_TEXTURE + 2;
 pub const TITLE_LETTERS_TEXTURE: usize = STAFF_DEDICATION_TEXTURE + 1;
 pub const TITLE_LIGHTS_TEXTURE: usize = TITLE_LETTERS_TEXTURE + 1;
+pub const CG_THUMBNAILS_TEXTURE: usize = TITLE_LIGHTS_TEXTURE + 1;
 pub type Rect = [f32; 4];
 
 pub fn scene_texture(scene: Scene) -> usize {
@@ -534,6 +535,7 @@ impl Renderer {
             Some(include_bytes!("../assets/branding/staff/dedication.png").as_slice()),
             None, // Title letter masks are generated from the bundled font.
             Some(include_bytes!("../assets/art/title-v1/lights.png").as_slice()),
+            Some(include_bytes!("../assets/cg-gallery/thumbnails.jpg").as_slice()),
         ])
         .collect();
         let textures = textures::TextureCache::new(layout, sampler, texture_bytes);

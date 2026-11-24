@@ -257,6 +257,9 @@ impl ApplicationHandler for App {
             WindowEvent::KeyboardInput { event, .. } => {
                 let held = ui::HeldInput::Key(event.physical_key);
                 if event.state == ElementState::Released {
+                    if event.logical_key == Key::Named(NamedKey::Space) {
+                        self.ui.release_gallery_space();
+                    }
                     self.ui.release_input(held);
                     return;
                 }
