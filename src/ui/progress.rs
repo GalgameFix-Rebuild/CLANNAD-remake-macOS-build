@@ -1252,4 +1252,16 @@ mod tests {
         ui.perform(Action::Jump("after-story.19138580".into()));let mut flags=ui.director.state.flags.clone();flags.insert("@キャラ色".into(),0);for _ in 0..20{if ui.director.gate==clannad_remake::direction::Gate::Finished{break;}tick(&mut ui);}assert_eq!(ui.director.gate,clannad_remake::direction::Gate::Finished);assert_eq!(ui.director.state.resource,"SIRO");assert_eq!(ui.director.state.flags,flags);assert!(!ui.director.state.window.shown);assert_eq!(ui.director.state.window.animation_ms,300);assert_eq!(ui.director.state.music.resource.as_deref(),Some("BGM26A"));ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());ui.review_mode=false;ui.sync_story_progress();assert_eq!(ui.story_progress.flags.get("@光"),flags.get("@光"));assert_ne!(ui.story_progress.flags.get("@子育て編クリアした"),Some(&1));std::fs::remove_dir_all(path).unwrap();
     }
 
+
+    #[test]
+    fn after83_fantasy_song_captions_history_and_inspection_progress_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after83-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["fantasy.01008300","fantasy.01008330","fantasy.01010110","fantasy.01010220","fantasy.01010260"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert_eq!(ui.director.state.window.style,"fantasy");assert_eq!(ui.director.state.return_stack.len(),1);}
+        ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("幻想世界的告别")));assert!(ui.story_progress.flags.is_empty());ui.perform(Action::Jump("fantasy.01010260".into()));for _ in 0..100{if ui.director.gate==clannad_remake::direction::Gate::Finished{break;}tick(&mut ui);}assert_eq!(ui.director.gate,clannad_remake::direction::Gate::Finished);assert_eq!(ui.director.state.flags.get("@子育て編クリアした"),Some(&1));assert_eq!(ui.director.state.window.style,"normal");ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());ui.review_mode=false;ui.sync_story_progress();assert_eq!(ui.story_progress.flags.get("@子育て編クリアした"),Some(&1));
+        for mode in TextMode::ALL {for id in ["SPAPA00","SPAPA10"]{let mut f=Frame::default();f.text_mode=mode;draw_native_caption(&mut f,id,1.,360.);let c=clannad_remake::captions::get(id).unwrap();assert_eq!(f.text.len(),if mode.bilingual(){2}else{1});for t in f.text{assert_eq!(t.value,if t.font==FontTarget::Japanese{c.japanese.clone()}else{c.chinese.clone()});assert_eq!(t.color,[0,0,0,255]);}}}
+        // Actual renderer must keep the second caption invisible for1700ms.
+        ui.perform(Action::Jump("fantasy.01010260".into()));ui.director.advance();ui.director.tick(300);ui.director.tick(1000);ui.director.tick(1320);ui.director.tick(2400);for(delta,visible)in[(0,false),(1700,false),(1155,true),(1155,true)]{ui.director.tick(delta);let frame=ui.frame();assert_eq!(frame.text.iter().any(|t|t.id.starts_with("card.SPAPA10.")&&t.color[3]>0),visible);}
+        std::fs::remove_dir_all(path).unwrap();
+    }
+
 }

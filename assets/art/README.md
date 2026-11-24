@@ -299,3 +299,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 小镇与家人的牵绊：新增BG040医院外景一张原始PNG，保留原建筑、车道、树荫、八辆车与两座黄色路障；CGAK13／CGAK20直接复用。医院、秋生立绘与原黑场按本章实际显示核对，无PNG副本。见 [after81-reuse.json](after81-reuse.json) 与 [after81-verification.json](after81-verification.json)。
 
 - After Story 雪中的旅途：新增BG233／BG241冬景、四张汐冬装立绘及FGNG18A／18B父女整幅CG，共八张原始PNG；BG244B／BG282直接复用。冬装眼口差异、幼儿身高、父女手脚及跪姿、原街景与积雪边界已按实际游戏显示核对，无PNG副本。见 [after82-reuse.json](after82-reuse.json) 与 [after82-verification.json](after82-verification.json)。
+
+- After Story 幻想世界的告别：BG300直接复用开篇 `opening-v3/snow.png`，本章不新增PNG；SPAPA00／SPAPA10原告别文字以中日原生字形重建，并保留原淡入、延迟及独立淡出。无PNG副本。见 [after83-reuse.json](after83-reuse.json) 与 [after83-verification.json](after83-verification.json)。

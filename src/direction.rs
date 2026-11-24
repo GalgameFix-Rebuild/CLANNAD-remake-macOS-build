@@ -187,7 +187,9 @@ pub enum Step {
     ClockStart { index: usize },
     ClockWait { index: usize, target_ms: u64 },
     GraphicCaption { index: usize, resource: String, x: f32, y: f32, duration_ms: u64, replace: bool },
-    CaptionClear { duration_ms: u64 },
+    CaptionClear { duration_ms: u64, #[serde(default)] index: Option<usize> },
+    MusicVolume { volume: u8, duration_ms: u64 },
+    AmbientVolume { channel: usize, volume: u8 },
     ClearMessage,
     Movie {
         show: bool,
@@ -667,8 +669,30 @@ pub struct ActivePsc {
     pub started_ms: u64,
 }
 
+/// Source channel volume is independent of play/stop fades and the playhead.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct VolumeState {
+    pub started_ms: u64,
+    pub duration_ms: u64,
+    pub from: f32,
+    pub to: f32,
+}
+impl Default for VolumeState {
+    fn default() -> Self { Self { started_ms: 0, duration_ms: 0, from: 1., to: 1. } }
+}
+impl VolumeState {
+    pub fn gain(&self, now: u64) -> f32 {
+        self.from + (self.to - self.from) * fraction(now.saturating_sub(self.started_ms), self.duration_ms)
+    }
+    fn valid(&self, now: u64) -> bool {
+        self.started_ms <= now && self.duration_ms <= 60000 && self.from.is_finite() && self.to.is_finite()
+            && (0. ..=1.).contains(&self.from) && (0. ..=1.).contains(&self.to)
+    }
+}
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct MusicState {
+    #[serde(default)]
+    pub volume: VolumeState,
     pub resource: Option<String>,
     #[serde(default = "default_true")]
     pub looping: bool,
@@ -681,6 +705,7 @@ pub struct MusicState {
 impl Default for MusicState {
     fn default() -> Self {
         Self {
+            volume: VolumeState::default(),
             resource: None,
             looping: true,
             started_ms: 0,
@@ -692,7 +717,8 @@ impl Default for MusicState {
     }
 }
 impl MusicState {
-    pub fn gain(&self, now: u64) -> f32 {
+    pub fn gain(&self, now: u64) -> f32 { self.fade_gain(now) * self.volume.gain(now) }
+    fn fade_gain(&self, now: u64) -> f32 {
         self.fade_from
             + (self.fade_to - self.fade_from)
                 * fraction(
@@ -1057,11 +1083,15 @@ impl Director {
                     ["background", "parts"].contains(&phase.as_str()),
                     "日期演出阶段无效"
                 ),
-                Step::Sound { channel, .. }
-                | Step::Ambient { channel, .. }
-                | Step::AmbientFade { channel, .. } => {
-                    ensure!(*channel < 8, "声音通道无效");
+                Step::Sound { channel, .. } => ensure!(*channel < 8, "声音通道无效"),
+                Step::Ambient { channel, resource, .. } => {
+                    ensure!(*channel < 8 || (*channel == 15 && resource == "DANGO"), "环境声音通道无效");
                 }
+                Step::AmbientFade { channel, .. } | Step::AmbientVolume { channel, .. } => {
+                    ensure!(*channel < 8 || *channel == 15, "环境声音通道无效");
+                }
+                Step::MusicVolume { duration_ms, .. } => ensure!(*duration_ms <= 60000, "音量包络时长无效"),
+                Step::CaptionClear { index, .. } => ensure!(index.is_none_or(|i| i < 16), "图形文字索引无效"),
                 _ => {}
             }
         }
@@ -1354,6 +1384,7 @@ impl Director {
                         continue;
                     }
                     self.state.music = MusicState {
+                        volume: self.state.music.volume.clone(),
                         resource: Some(resource.clone()),
                         started_ms: self.now_ms,
                         fade_started_ms: self.now_ms,
@@ -1365,7 +1396,7 @@ impl Director {
                     cues.push(Cue::Music(resource));
                 }
                 Step::MusicFade { duration_ms } => {
-                    let gain = self.state.music.gain(self.now_ms);
+                    let gain = self.state.music.fade_gain(self.now_ms);
                     self.state.music.fade_from = gain;
                     self.state.music.fade_to = 0.;
                     self.state.music.fade_started_ms = self.now_ms;
@@ -1381,6 +1412,7 @@ impl Director {
                     self.state.effects.ambient.insert(
                         channel,
                         MusicState {
+                            volume: VolumeState { from: self.state.effects.pcm_volumes.get(&channel).copied().unwrap_or(255) as f32 / 255., to: self.state.effects.pcm_volumes.get(&channel).copied().unwrap_or(255) as f32 / 255., ..VolumeState::default() },
                             resource: Some(resource),
                             started_ms: self.now_ms,
                             fade_started_ms: self.now_ms,
@@ -1396,7 +1428,7 @@ impl Director {
                     duration_ms,
                 } => {
                     if let Some(track) = self.state.effects.ambient.get_mut(&channel) {
-                        track.fade_from = track.gain(self.now_ms);
+                        track.fade_from = track.fade_gain(self.now_ms);
                         track.fade_to = 0.;
                         track.fade_started_ms = self.now_ms;
                         track.fade_duration_ms = duration_ms;
@@ -1487,8 +1519,20 @@ impl Director {
                     captions.retain(|c| c.index!=index);
                     captions.push(effects::GraphicCaption {index,resource,x,y,started_ms:self.now_ms,duration_ms,clearing_ms:None});
                 }
-                Step::CaptionClear { duration_ms } => {
-                    for c in &mut self.state.effects.graphic_captions { c.started_ms=self.now_ms;c.clearing_ms=Some(duration_ms); }
+                Step::CaptionClear { duration_ms, index } => {
+                    for c in &mut self.state.effects.graphic_captions {
+                        if index.is_none_or(|i| i == c.index) { c.started_ms=self.now_ms;c.clearing_ms=Some(duration_ms); }
+                    }
+                }
+                Step::MusicVolume { volume, duration_ms } => {
+                    let gain = self.state.music.volume.gain(self.now_ms);
+                    self.state.music.volume = VolumeState { started_ms: self.now_ms, duration_ms, from: gain, to: volume as f32 / 255. };
+                }
+                Step::AmbientVolume { channel, volume } => {
+                    self.state.effects.pcm_volumes.insert(channel, volume);
+                    if let Some(track) = self.state.effects.ambient.get_mut(&channel) {
+                        track.volume = VolumeState { started_ms: self.now_ms, duration_ms: 0, from: volume as f32 / 255., to: volume as f32 / 255. };
+                    }
                 }
                 Step::Wait {
                     duration_ms,
@@ -2323,7 +2367,8 @@ impl Director {
             "动画起点无效"
         );
         ensure!(
-            saved.state.music.fade_from.is_finite()
+            saved.state.music.volume.valid(saved.now_ms)
+                && saved.state.music.fade_from.is_finite()
                 && (0. ..=1.).contains(&saved.state.music.fade_from),
             "音乐包络无效"
         );
@@ -2336,13 +2381,15 @@ impl Director {
             "加算白幕时钟无效"
         );
         ensure!(
-            saved.state.effects.ambient.len() <= 8
+            saved.state.effects.pcm_volumes.len() <= 16
+                && saved.state.effects.pcm_volumes.keys().all(|channel| *channel < 16)
+                && saved.state.effects.ambient.len() <= 9
                 && saved
                     .state
                     .effects
                     .ambient
                     .iter()
-                    .all(|(channel, track)| *channel < 8
+                    .all(|(channel, track)| (*channel < 8 || (*channel == 15 && track.resource.as_deref() == Some("DANGO")))
                         && matches!(
                             track.resource.as_deref(),
                             Some(
@@ -2362,13 +2409,15 @@ impl Director {
                                     | "RAIN_IN"
                                     | "RAIN_OUT"
                                     | "KUMA"
+                                    | "DANGO"
                             )
                         )
                         && (track.looping
                             == matches!(
                                 track.resource.as_deref(),
-                                Some("AME" | "NAMI" | "RING" | "MUSHI" | "RAIN_IN" | "RAIN_OUT" | "HIGURASHI" | "ABURA")
+                                Some("AME" | "NAMI" | "RING" | "MUSHI" | "RAIN_IN" | "RAIN_OUT" | "HIGURASHI" | "ABURA" | "DANGO")
                             ))
+                        && track.volume.valid(saved.now_ms)
                         && track.started_ms <= saved.now_ms
                         && track.fade_started_ms <= saved.now_ms
                         && track.fade_duration_ms <= 60000
@@ -3503,3 +3552,6 @@ mod tests_after81;
 
 #[cfg(test)]
 mod tests_after82;
+
+#[cfg(test)]
+mod tests_after83;

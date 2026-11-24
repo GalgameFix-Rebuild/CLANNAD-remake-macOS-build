@@ -1,0 +1,17 @@
+{
+  "scope": "Existing opening-v3/snow.png as BG300;native farewell words without bitmap copies.",
+  "resources": 1,
+  "new": 0,
+  "reused": 1,
+  "new_physical_pngs": 0,
+  "physical_aliases": 0,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "BG300",
+      "output": "assets/art/opening-v3/snow.png",
+      "sha256": "5f40c7a8afa1c3c58673b2a058ec1f62b6db964623b785dc24be9bfbdf7be1e2",
+      "new": false
+    }
+  ]
+}

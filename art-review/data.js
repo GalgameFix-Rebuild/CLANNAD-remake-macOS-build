@@ -48200,6 +48200,14 @@ window.ART_REVIEW_DATA = {
         "FGNG18A",
         "FGNG18B"
       ]
+    },
+    {
+      "id": "chapter-after-83",
+      "date": "after-83",
+      "name": "After Story · 幻想世界的告别",
+      "resources": [
+        "BG300"
+      ]
     }
   ],
   "chapterAssets": {
@@ -125868,5 +125876,5 @@ window.ART_REVIEW_DATA = {
       ]
     }
   },
-  "defaultChapter": "chapter-after-82"
+  "defaultChapter": "chapter-after-83"
 };

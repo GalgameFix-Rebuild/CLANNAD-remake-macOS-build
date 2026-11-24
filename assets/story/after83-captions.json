@@ -1,0 +1,58 @@
+{
+  "captions": [
+    {
+      "resource": "SPAPA00",
+      "chinese": "…再见了…",
+      "japanese": "…さようなら…",
+      "originals": [
+        {
+          "path": "reference/original/images/SPAPA00/SPAPA00_cut000.png",
+          "sha256": "f2f8cf857541f32d19976369b3db62d90fe82abe1ab98ab127dca6fed89a667d"
+        },
+        {
+          "path": "reference/original/images/spapa00_ZH/spapa00_ZH_cut000.png",
+          "sha256": "cf054605f99793717c8cdbbffef12a916db687769199eebd496cada4ce4b03fc"
+        },
+        {
+          "path": "reference/original/animation/spapa00.gan",
+          "sha256": "00263b2981f51ce6db469f8d19ac03439e395602b26315a2042b3477ade0a596"
+        }
+      ],
+      "rendering": "Native localized glyphs;no copied PNG",
+      "viewed": "Original Japanese and official Chinese full word strips composited on white and actually viewed."
+    },
+    {
+      "resource": "SPAPA10",
+      "chinese": "…爸爸…",
+      "japanese": "…パパっ…",
+      "originals": [
+        {
+          "path": "reference/original/images/SPAPA10/SPAPA10_cut000.png",
+          "sha256": "e71a364efb7f6bda305a709d2e10fc56201858bbd053b93dff4de444bf517e5d"
+        },
+        {
+          "path": "reference/original/images/spapa10_ZH/spapa10_ZH_cut000.png",
+          "sha256": "ebe03e4253222e0d42044227a4dd6f13814c81d071beeb8a27933bd40e6cf947"
+        },
+        {
+          "path": "reference/original/animation/spapa10.gan",
+          "sha256": "dfb139cb70d2ace7064540cfbb3fe67027b96e7aabcecaa3ce83d91d358628ec"
+        }
+      ],
+      "rendering": "Native localized glyphs;no copied PNG",
+      "viewed": "Original Japanese and official Chinese full word strips composited on white and actually viewed."
+    }
+  ],
+  "source_macro": "seen9083.ss:53–69",
+  "waits_ms": [
+    1320,
+    2400,
+    4010,
+    2600,
+    2700
+  ],
+  "first_clear_ms": 2250,
+  "second_reveal_delay_ms": 1700,
+  "second_reveal_ms": 2310,
+  "second_clear_ms": 2700
+}

@@ -333,7 +333,11 @@ pub(super) fn overlays(
             let elapsed = now.saturating_sub(c.started_ms) as f32;
             let alpha = if let Some(duration) = c.clearing_ms {
                 1. - (elapsed / duration.max(1) as f32).min(1.)
-            } else { (elapsed / c.duration_ms.max(1) as f32).min(1.) };
+            } else {
+                // SPAPA10 GAN0 is invisible for1700ms, then reveals over2310ms.
+                let delay = if c.resource == "SPAPA10" { 1700 } else { 0 };
+                ((elapsed - delay as f32).max(0.) / c.duration_ms.saturating_sub(delay).max(1) as f32).min(1.)
+            };
             super::draw_native_caption(f, &c.resource, alpha, c.y * 0.75);
             continue;
         }

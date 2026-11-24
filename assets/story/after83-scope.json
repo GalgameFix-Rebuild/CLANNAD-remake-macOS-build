@@ -1,0 +1,32 @@
+{
+  "previous_git_commit": "1c33cbdbbfc3f7a9ad90624be7ed7d7defa3f84d",
+  "previous_fingerprint": "a8bb2948533b0a84",
+  "previous_events": 197037,
+  "previous_messages": 99871,
+  "previous_score": "assets/direction/opening-after82-complete-v5.json",
+  "previous_story": "assets/story/opening-after82-complete-v5.json",
+  "previous_boundary": "after-story.19138580",
+  "chapter_key": "after-83",
+  "title": "After Story · 幻想世界的告别",
+  "source_ranges": {
+    "seen6802.ss": [
+      8120,
+      8131
+    ],
+    "seen6900.ss": [
+      1379,
+      1651
+    ]
+  },
+  "previous_art_count": 1585,
+  "previous_art_canonical_sha256": "cc14bb00c3aff45f527de465ce7212cfd3edd849429bed30f45662c9d8b0c5cd",
+  "previous_scene_anchors": 4973,
+  "previous_scene_anchors_canonical_sha256": "c6806cdd0baf10d4a5d95fe883672cf37f816bd81afa1462fe773a32ac93934b",
+  "scope_notes": [
+    "197messages,253events,no originalvoice clips. Complete original fantasyXII call AND return,parentingclear flag,2000mswait and titleexit.",
+    "Existing opaque opening-v3/snow.png reused asBG300,no invented robot/girlCG. ExistingBGM26A reused. NewDANGO originalWAV loopchannel15 at180/255,5000msfade,100msstop and255reset.",
+    "OriginalBGM channelvolume5000ms150/255 and255/255 are independent of playhead/play-stop fade. Native farewell/papa glyphs recreate originalJapanese/officialChinesePNGwords without bitmapcopies. Preserve1320/2400/4010/2600/2700ms waits,1700msdelayedsecondcaption andindependent2250/2700msclears.",
+    "All197calledmessages stackdepth1;clear only after actualreturn stack0. Preserve existing lightcounts/replay,no reward. Do not linearly append future source13light birth.",
+    "Incremental source/resources and necessary previouswinter timed/live/Finished/callee/reward/bad saves,history/navigation only."
+  ]
+}

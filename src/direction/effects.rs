@@ -21,6 +21,7 @@ pub struct StageEffects {
     pub message_voice: Option<String>,
     pub message_voice_bound: bool,
     pub ambient: HashMap<usize, super::MusicState>,
+    pub pcm_volumes: HashMap<usize, u8>,
     pub botan: Option<Botan>,
     pub horizontal_beam: Option<(u64, u64)>,
     pub skill_master: Option<SkillMaster>,

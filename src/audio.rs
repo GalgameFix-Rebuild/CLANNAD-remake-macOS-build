@@ -475,7 +475,8 @@ impl Audio {
             result.push(track(
                 [
                     "ambient0", "ambient1", "ambient2", "ambient3", "ambient4", "ambient5",
-                    "ambient6", "ambient7",
+                    "ambient6", "ambient7", "ambient8", "ambient9", "ambient10", "ambient11",
+                    "ambient12", "ambient13", "ambient14", "ambient15",
                 ][ambient.channel],
                 &ambient.resource,
                 format!("assets/audio/effect-{}.wav", ambient.resource),

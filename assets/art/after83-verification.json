@@ -1,0 +1,282 @@
+{
+  "status": "completed",
+  "chapter_key": "after-83",
+  "title": "After Story · 幻想世界的告别",
+  "score_fingerprint": "c47686543c32c01a",
+  "user_art_acceptance": "pending",
+  "review_scope": "Complete fantasyXII call and return,parentingclear,source farewell glyphs,channel15DANGO/music volumes and originaltimings;all197new snapshots,previous fourTime/live/Finished/callee/reward/bad saves and affected history/navigation only.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "1c33cbdbbfc3f7a9ad90624be7ed7d7defa3f84d",
+    "previous_fingerprint": "a8bb2948533b0a84",
+    "previous_events": 197037,
+    "previous_messages": 99871,
+    "previous_score": "assets/direction/opening-after82-complete-v5.json",
+    "previous_story": "assets/story/opening-after82-complete-v5.json",
+    "previous_boundary": "after-story.19138580",
+    "chapter_key": "after-83",
+    "title": "After Story · 幻想世界的告别",
+    "source_ranges": {
+      "seen6802.ss": [
+        8120,
+        8131
+      ],
+      "seen6900.ss": [
+        1379,
+        1651
+      ]
+    },
+    "previous_art_count": 1585,
+    "previous_art_canonical_sha256": "cc14bb00c3aff45f527de465ce7212cfd3edd849429bed30f45662c9d8b0c5cd",
+    "previous_scene_anchors": 4973,
+    "previous_scene_anchors_canonical_sha256": "c6806cdd0baf10d4a5d95fe883672cf37f816bd81afa1462fe773a32ac93934b",
+    "scope_notes": [
+      "197messages,253events,no originalvoice clips. Complete original fantasyXII call AND return,parentingclear flag,2000mswait and titleexit.",
+      "Existing opaque opening-v3/snow.png reused asBG300,no invented robot/girlCG. ExistingBGM26A reused. NewDANGO originalWAV loopchannel15 at180/255,5000msfade,100msstop and255reset.",
+      "OriginalBGM channelvolume5000ms150/255 and255/255 are independent of playhead/play-stop fade. Native farewell/papa glyphs recreate originalJapanese/officialChinesePNGwords without bitmapcopies. Preserve1320/2400/4010/2600/2700ms waits,1700msdelayedsecondcaption andindependent2250/2700msclears.",
+      "All197calledmessages stackdepth1;clear only after actualreturn stack0. Preserve existing lightcounts/replay,no reward. Do not linearly append future source13light birth.",
+      "Incremental source/resources and necessary previouswinter timed/live/Finished/callee/reward/bad saves,history/navigation only."
+    ]
+  },
+  "totals": {
+    "messages": 100068,
+    "events": 197290,
+    "original_voices": 42177,
+    "logical_art_resources": 1585,
+    "canonical_art_pngs": 1576,
+    "checkpoints": 7215,
+    "timeline_anchors": 5000,
+    "timeline_kinds": {
+      "scene": 6253,
+      "choice": 307
+    },
+    "timeline_links": 7531
+  },
+  "incremental": {
+    "messages": 197,
+    "events": 253,
+    "original_voices_used": 0,
+    "new_voice_files": 0,
+    "new_music": 0,
+    "new_effects": 1,
+    "new_pngs": 0,
+    "reused_art": 1,
+    "new_timeline_anchors": 27,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 4,
+    "rust_ui": 1,
+    "affected_core_audio": 3,
+    "result": "passed",
+    "logs": [
+      "artifacts/after83/python-tests.log",
+      "artifacts/after83/rust-tests.log",
+      "artifacts/after83/rust-ui-tests.log",
+      "artifacts/after83/core-audio-tests.log"
+    ],
+    "audio": "artifacts/after83/new-audio-verification.json",
+    "comparison": "artifacts/after83/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 9,
+      "record": "artifacts/after83/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 40,
+      "record": "artifacts/after83/native-saves/checkpoints.json"
+    },
+    "native-legacy-schema": {
+      "count": 2,
+      "record": "artifacts/after83/native-legacy-schema/checkpoints.json"
+    }
+  },
+  "native_total": 51,
+  "native_outro_clock_check": {
+    "passed": true,
+    "source": "Actual End diagnostics versus five unmodified runtime Time snapshots;no fake clocks or Finished substitution.",
+    "checks": [
+      {
+        "fixture": "after83-outro-mid-window",
+        "start_game_ms": 2902818,
+        "end_game_ms": 2929511,
+        "expected_remaining_ms": 26680,
+        "actual_elapsed_game_ms": 26693
+      },
+      {
+        "fixture": "after83-outro-music-final-fade",
+        "start_game_ms": 2920498,
+        "end_game_ms": 2929523,
+        "expected_remaining_ms": 9000,
+        "actual_elapsed_game_ms": 9025
+      },
+      {
+        "fixture": "after83-outro-papa-delayed",
+        "start_game_ms": 2907688,
+        "end_game_ms": 2929542,
+        "expected_remaining_ms": 21810,
+        "actual_elapsed_game_ms": 21854
+      },
+      {
+        "fixture": "after83-outro-papa-held",
+        "start_game_ms": 2911698,
+        "end_game_ms": 2929549,
+        "expected_remaining_ms": 17800,
+        "actual_elapsed_game_ms": 17851
+      },
+      {
+        "fixture": "after83-outro-returned-clear",
+        "start_game_ms": 2927498,
+        "end_game_ms": 2929514,
+        "expected_remaining_ms": 2000,
+        "actual_elapsed_game_ms": 2016
+      }
+    ]
+  },
+  "actual_old_schema_sources": [
+    {
+      "path": "artifacts/after82/legacy-saves/after82-outro-mid-window.json",
+      "sha256": "36e8cc62732f63e8c830f9db5d32f306688537c04e0fb568c21e0b4061c3f632",
+      "actual_pre_volume_schema": true,
+      "gate": "time"
+    },
+    {
+      "path": "artifacts/after82/legacy-saves/after82-finished-0.json",
+      "sha256": "4e087614b9c3c000acee126bba077c72eb78765d60b9a4e5c760558a8f3bdf59",
+      "actual_pre_volume_schema": true,
+      "gate": "finished"
+    }
+  ],
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "All51 new/affected native cases reviewed via five contact sheets and six full representatives;no historical sweep.",
+    "contact_sheets": [
+      "artifacts/after83/native-review/native-navigation-0.jpg",
+      "artifacts/after83/native-review/native-saves-0.jpg",
+      "artifacts/after83/native-review/native-saves-1.jpg",
+      "artifacts/after83/native-review/native-saves-2.jpg",
+      "artifacts/after83/native-review/native-legacy-schema-0.jpg"
+    ],
+    "full_representatives": [
+      "artifacts/after83/native-saves/saved-scenes/after83-ec-title.png",
+      "artifacts/after83/native-saves/saved-scenes/after83-outro-farewell-held.png",
+      "artifacts/after83/native-saves/saved-scenes/after83-outro-papa-mid-in.png",
+      "artifacts/after83/native-saves/saved-scenes/after83-scene-song.png",
+      "artifacts/after83/review-browser/after83-BG300.png",
+      "artifacts/after83/native-saves/resumed-saves/after83-outro-returned-clear.png"
+    ],
+    "checks": [
+      "Full original and existing opening snow PNG viewed;same empty cool whiteout field reused without new PNG",
+      "Original Japanese and official Chinese farewell word strips actually viewed on white;native glyphs preserve words,centered layout,black color and independent source timing",
+      "FantasyXII title and white transition,hidden date,fantasy dialogue window,snow narration/song and white ending display correctly",
+      "Farewell and delayed papa captions show distinct fade/hold/clear phases without overlap errors or clipping",
+      "Five real Time saves waited to actual End/Finished;default source remaining game times within51ms;13 timed unit snapshots restore exact final state",
+      "Two actual pre-volume-schema files from after82 reused directly and natively resume fantasy first message;no invented new-field substitutions",
+      "Actual DANGO audio is playing on ambient15 while existing BGM26A plays;source WAV bytes and reused music hashes checked separately",
+      "136 real completions preserve lights,set parenting clear after call return,and export actual persistent profiles;inspection grants no player progress",
+      "Previous live/Finished/four Time/teacher/callee/reward/bad interfaces reviewed;existing scenes retain their established art",
+      "Comparison page directly reads original BG300 and existing opening-v3/snow.png;no asset PNGcopies"
+    ],
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "previous_boundary": "after-story.19138580",
+    "old_finished_saves_resume_to": "fantasy.01008300",
+    "old_four_time_saves_continue_into_actual_callee": true,
+    "first_background": "SIRO",
+    "terminal": "fantasy.01010260",
+    "last_readable_background": "SIRO",
+    "last_readable_music": "BGM26A",
+    "last_readable_window_style": "fantasy",
+    "last_readable_call_stack_depth": 1,
+    "finished_background": "SIRO",
+    "finished_window_style": "normal",
+    "finished_call_stack_depth": 0,
+    "finished_window_shown": false,
+    "source_post_last_message_elapsed_ms": 26830,
+    "source_window_close_ms": 300,
+    "source_farewell_waits_ms": [
+      1320,
+      2400,
+      4010,
+      2600,
+      2700
+    ],
+    "first_caption_clear_ms": 2250,
+    "second_caption_reveal_delay_ms": 1700,
+    "second_caption_clear_ms": 2700,
+    "source_final_music_fade_ms": 7000,
+    "parenting_clear_only_after_actual_callee_return": true,
+    "parenting_clear_persists_once_and_actual_replay_no_new_rewards": true,
+    "genuine_profiles": 11,
+    "prefix_witness_count": 34,
+    "prefix_witnesses_reused_without_copy": true,
+    "genuine_entry_paths": 136,
+    "actual_completion_profile_record": "artifacts/after83/genuine-completions.json",
+    "after_visited_wedding_paths": 68,
+    "after_skipped_wedding_paths": 68,
+    "genuine_messages_per_path": 197,
+    "all_new_message_snapshots_restored": 197,
+    "no_new_light": true,
+    "inherited_music": "BGM26A",
+    "source_music_channel_volume": [
+      {
+        "volume": 150,
+        "duration_ms": 5000
+      },
+      {
+        "volume": 255,
+        "duration_ms": 5000
+      }
+    ],
+    "source_PCM": {
+      "resource": "DANGO",
+      "channel": 15,
+      "volume": 180,
+      "looping": true,
+      "fade_ms": 5000,
+      "stop_ms": 100,
+      "reset_volume": 255
+    },
+    "playhead_stopfade_and_channelvolume_independent": true,
+    "legacy_snapshot_missing_volume_defaults_to_full_gain": true,
+    "caption_source": "assets/story/after83-captions.json",
+    "native_glyphs_no_caption_pngs": true,
+    "future_Akio_and_13light_birth_remain_source_gated": true
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after83/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "718fd07b06b3ce75e23ca214d127f69b7edf5f5b9a4729f141e07a4c3f8e3123",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus this chapter;preserve private UI/art/music changes.",
+      "base_commit": "1c33cbdbbfc3f7a9ad90624be7ed7d7defa3f84d",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after83/build-src",
+      "assets": "Direct symlink,no PNGcopies",
+      "overlaid_sources": [
+        "src/direction.rs",
+        "src/direction/effects.rs",
+        "src/direction/tests_after83.rs",
+        "src/ui/stage.rs",
+        "src/ui/progress.rs",
+        "src/audio.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after83-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 0,
+    "new_logical_resources": 0,
+    "physical_aliases": 0,
+    "page_png_copies": 0,
+    "reused_opening_snow_canonical": "assets/art/opening-v3/snow.png",
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}
