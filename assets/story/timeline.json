@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "4bbf3fc412fffb1bfb668c136ad32d02c838b91eef26b6a62db074ddc791a08a",
-    "score": "4bb953452d8ccc8be3d1fc4094765f261bb15748b92591adaa31fe200575ef0c",
-    "scenes": "3003cf1e453c70fef22c4f937b78cc28e47e0c1f1dd24e27a04f0a551524d11a"
+    "story": "9201deb23f7c812b8d4c3fc7bbb47365536faa67e8cdd1e5dc4b9b50e67a0f12",
+    "score": "698e30243f77ec404cd36b8e5f79cbd6c044a60a85d06e7182474b60c7692305",
+    "scenes": "72ee34902d32034e2f504e881ef76536c1cbf3c12524ef4b368f5c3fe3018c29"
   },
   "nodes": [
     {
@@ -75827,6 +75827,526 @@
       ]
     },
     {
+      "id": "scene.after86.akio-after.12008790",
+      "kind": "scene",
+      "title": "现在，年少的罪犯一定笑着吧。",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12008790",
+      "entry_message": "akio-after.12008790",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12008890",
+      "kind": "scene",
+      "title": "可是，他一定在享受着。",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12008890",
+      "entry_message": "akio-after.12008890",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12008990",
+      "kind": "scene",
+      "title": "我不是很明白。",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12008990",
+      "entry_message": "akio-after.12008990",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009070",
+      "kind": "scene",
+      "title": "邻镇的大医院。",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009070",
+      "entry_message": "akio-after.12009070",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009080",
+      "kind": "scene",
+      "title": "日光灯照射的走廊，充斥的凝重的氛围。",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009080",
+      "entry_message": "akio-after.12009080",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009090",
+      "kind": "scene",
+      "title": "医生告知早苗阿姨已经尽了最大努力。",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009090",
+      "entry_message": "akio-after.12009090",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009190",
+      "kind": "scene",
+      "title": "大叔，是一名出色的人。",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009190",
+      "entry_message": "akio-after.12009190",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009250",
+      "kind": "scene",
+      "title": "「………」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009250",
+      "entry_message": "akio-after.12009250",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009260",
+      "kind": "scene",
+      "title": "我将视线离开她的侧脸。",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009260",
+      "entry_message": "akio-after.12009260",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009290",
+      "kind": "scene",
+      "title": "我祈祷着。",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009290",
+      "entry_message": "akio-after.12009290",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009310",
+      "kind": "scene",
+      "title": "大叔他睡了一整天。",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009310",
+      "entry_message": "akio-after.12009310",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009350",
+      "kind": "scene",
+      "title": "「啊，朋也君。」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009350",
+      "entry_message": "akio-after.12009350",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009370",
+      "kind": "scene",
+      "title": "「爸爸他，不知道去哪里了。」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009370",
+      "entry_message": "akio-after.12009370",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009400",
+      "kind": "scene",
+      "title": "「哇…」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009400",
+      "entry_message": "akio-after.12009400",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009470",
+      "kind": "scene",
+      "title": "我们兵分两路，开始寻找大叔的身影。",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009470",
+      "entry_message": "akio-after.12009470",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009500",
+      "kind": "scene",
+      "title": "刚醒过来，就立马藏起来的病患。",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009500",
+      "entry_message": "akio-after.12009500",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009560",
+      "kind": "scene",
+      "title": "…找到了。",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009560",
+      "entry_message": "akio-after.12009560",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009590",
+      "kind": "scene",
+      "title": "「嘁…被找到了啊。」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009590",
+      "entry_message": "akio-after.12009590",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009600",
+      "kind": "scene",
+      "title": "表情痛苦地抬头看向我。",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009600",
+      "entry_message": "akio-after.12009600",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009630",
+      "kind": "scene",
+      "title": "「哼…是啊。」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009630",
+      "entry_message": "akio-after.12009630",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009650",
+      "kind": "scene",
+      "title": "「再等等，让我再休息会。」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009650",
+      "entry_message": "akio-after.12009650",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009670",
+      "kind": "scene",
+      "title": "大叔从烟盒里拿出一支烟，叼在嘴里。",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009670",
+      "entry_message": "akio-after.12009670",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009680",
+      "kind": "scene",
+      "title": "「刚才，遇到了警察…听他们说了。」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009680",
+      "entry_message": "akio-after.12009680",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009700",
+      "kind": "scene",
+      "title": "「果然，那家伙的奶奶已经过世了。」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009700",
+      "entry_message": "akio-after.12009700",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009800",
+      "kind": "scene",
+      "title": "「已经，做好心理准备了吧…」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009800",
+      "entry_message": "akio-after.12009800",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009820",
+      "kind": "scene",
+      "title": "「是吗？」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009820",
+      "entry_message": "akio-after.12009820",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009850",
+      "kind": "scene",
+      "title": "「在我要失去意识之前，他说了句，已经够了。」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009850",
+      "entry_message": "akio-after.12009850",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009900",
+      "kind": "scene",
+      "title": "「……啥？」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009900",
+      "entry_message": "akio-after.12009900",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009910",
+      "kind": "scene",
+      "title": "「好疼…果然去不了啊。伤口好像又裂开了。」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009910",
+      "entry_message": "akio-after.12009910",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009940",
+      "kind": "scene",
+      "title": "「算了算了。抽完这支烟，今天就老老实实回去了。」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009940",
+      "entry_message": "akio-after.12009940",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12009960",
+      "kind": "scene",
+      "title": "真的…真是个让人无话可说的人。",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12009960",
+      "entry_message": "akio-after.12009960",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12010000",
+      "kind": "scene",
+      "title": "「秋生。」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12010000",
+      "entry_message": "akio-after.12010000",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12010020",
+      "kind": "scene",
+      "title": "「哟，早苗。」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12010020",
+      "entry_message": "akio-after.12010020",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12010030",
+      "kind": "scene",
+      "title": "「………」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12010030",
+      "entry_message": "akio-after.12010030",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12010080",
+      "kind": "scene",
+      "title": "「………」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12010080",
+      "entry_message": "akio-after.12010080",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12010100",
+      "kind": "scene",
+      "title": "然后缓缓站起身。",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12010100",
+      "entry_message": "akio-after.12010100",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12010130",
+      "kind": "scene",
+      "title": "「我…」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12010130",
+      "entry_message": "akio-after.12010130",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12010140",
+      "kind": "scene",
+      "title": "「不会消失的。」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12010140",
+      "entry_message": "akio-after.12010140",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12010180",
+      "kind": "scene",
+      "title": "「………」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12010180",
+      "entry_message": "akio-after.12010180",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
+      "id": "scene.after86.akio-after.12010200",
+      "kind": "scene",
+      "title": "「我相信你。」",
+      "date": "after-86",
+      "section_id": "scene.after86.akio-after.12010200",
+      "entry_message": "akio-after.12010200",
+      "route_tags": [
+        "after-story",
+        "nagisa",
+        "akio"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -97638,6 +98158,166 @@
     {
       "source": "scene.after85.akio-after.12008690",
       "target": "scene.after85.akio-after.12008780"
+    },
+    {
+      "source": "scene.after85.akio-after.12008780",
+      "target": "scene.after86.akio-after.12008790"
+    },
+    {
+      "source": "scene.after86.akio-after.12008790",
+      "target": "scene.after86.akio-after.12008890"
+    },
+    {
+      "source": "scene.after86.akio-after.12008890",
+      "target": "scene.after86.akio-after.12008990"
+    },
+    {
+      "source": "scene.after86.akio-after.12008990",
+      "target": "scene.after86.akio-after.12009070"
+    },
+    {
+      "source": "scene.after86.akio-after.12009070",
+      "target": "scene.after86.akio-after.12009080"
+    },
+    {
+      "source": "scene.after86.akio-after.12009080",
+      "target": "scene.after86.akio-after.12009090"
+    },
+    {
+      "source": "scene.after86.akio-after.12009090",
+      "target": "scene.after86.akio-after.12009190"
+    },
+    {
+      "source": "scene.after86.akio-after.12009190",
+      "target": "scene.after86.akio-after.12009250"
+    },
+    {
+      "source": "scene.after86.akio-after.12009250",
+      "target": "scene.after86.akio-after.12009260"
+    },
+    {
+      "source": "scene.after86.akio-after.12009260",
+      "target": "scene.after86.akio-after.12009290"
+    },
+    {
+      "source": "scene.after86.akio-after.12009290",
+      "target": "scene.after86.akio-after.12009310"
+    },
+    {
+      "source": "scene.after86.akio-after.12009310",
+      "target": "scene.after86.akio-after.12009350"
+    },
+    {
+      "source": "scene.after86.akio-after.12009350",
+      "target": "scene.after86.akio-after.12009370"
+    },
+    {
+      "source": "scene.after86.akio-after.12009370",
+      "target": "scene.after86.akio-after.12009400"
+    },
+    {
+      "source": "scene.after86.akio-after.12009400",
+      "target": "scene.after86.akio-after.12009470"
+    },
+    {
+      "source": "scene.after86.akio-after.12009470",
+      "target": "scene.after86.akio-after.12009500"
+    },
+    {
+      "source": "scene.after86.akio-after.12009500",
+      "target": "scene.after86.akio-after.12009560"
+    },
+    {
+      "source": "scene.after86.akio-after.12009560",
+      "target": "scene.after86.akio-after.12009590"
+    },
+    {
+      "source": "scene.after86.akio-after.12009590",
+      "target": "scene.after86.akio-after.12009600"
+    },
+    {
+      "source": "scene.after86.akio-after.12009600",
+      "target": "scene.after86.akio-after.12009630"
+    },
+    {
+      "source": "scene.after86.akio-after.12009630",
+      "target": "scene.after86.akio-after.12009650"
+    },
+    {
+      "source": "scene.after86.akio-after.12009650",
+      "target": "scene.after86.akio-after.12009670"
+    },
+    {
+      "source": "scene.after86.akio-after.12009670",
+      "target": "scene.after86.akio-after.12009680"
+    },
+    {
+      "source": "scene.after86.akio-after.12009680",
+      "target": "scene.after86.akio-after.12009700"
+    },
+    {
+      "source": "scene.after86.akio-after.12009700",
+      "target": "scene.after86.akio-after.12009800"
+    },
+    {
+      "source": "scene.after86.akio-after.12009800",
+      "target": "scene.after86.akio-after.12009820"
+    },
+    {
+      "source": "scene.after86.akio-after.12009820",
+      "target": "scene.after86.akio-after.12009850"
+    },
+    {
+      "source": "scene.after86.akio-after.12009850",
+      "target": "scene.after86.akio-after.12009900"
+    },
+    {
+      "source": "scene.after86.akio-after.12009900",
+      "target": "scene.after86.akio-after.12009910"
+    },
+    {
+      "source": "scene.after86.akio-after.12009910",
+      "target": "scene.after86.akio-after.12009940"
+    },
+    {
+      "source": "scene.after86.akio-after.12009940",
+      "target": "scene.after86.akio-after.12009960"
+    },
+    {
+      "source": "scene.after86.akio-after.12009960",
+      "target": "scene.after86.akio-after.12010000"
+    },
+    {
+      "source": "scene.after86.akio-after.12010000",
+      "target": "scene.after86.akio-after.12010020"
+    },
+    {
+      "source": "scene.after86.akio-after.12010020",
+      "target": "scene.after86.akio-after.12010030"
+    },
+    {
+      "source": "scene.after86.akio-after.12010030",
+      "target": "scene.after86.akio-after.12010080"
+    },
+    {
+      "source": "scene.after86.akio-after.12010080",
+      "target": "scene.after86.akio-after.12010100"
+    },
+    {
+      "source": "scene.after86.akio-after.12010100",
+      "target": "scene.after86.akio-after.12010130"
+    },
+    {
+      "source": "scene.after86.akio-after.12010130",
+      "target": "scene.after86.akio-after.12010140"
+    },
+    {
+      "source": "scene.after86.akio-after.12010140",
+      "target": "scene.after86.akio-after.12010180"
+    },
+    {
+      "source": "scene.after86.akio-after.12010180",
+      "target": "scene.after86.akio-after.12010200"
     },
     {
       "source": "scene.apr14.class",

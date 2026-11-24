@@ -1,0 +1,148 @@
+{
+  "scope": "Nine raw original scene/sprite variants;ten unchanged chapter art resources plus3existing builtin cinematic credit strips read directly.",
+  "resources": 19,
+  "new": 9,
+  "reused": 10,
+  "new_physical_pngs": 9,
+  "physical_aliases": 0,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "BG002N1",
+      "output": "assets/art/april16-18/BG002N1.png",
+      "sha256": "2361cefb3b79f19b4d4701d65fc7e33b9df2e20da60d0530ba1b56e1f024f983",
+      "new": false
+    },
+    {
+      "resource": "BG040A",
+      "output": "assets/art/after86/BG040A.png",
+      "sha256": "32581e9b0f4517f6345632f056856a926c1aee9871d08cc3db4dc91eebebd80d",
+      "new": true
+    },
+    {
+      "resource": "BG053",
+      "output": "assets/art/school-routes/BG053.png",
+      "sha256": "c2dc6120f8b0247ec316bd2dc97f4242e9afdbe652296178c29817de69a06e46",
+      "new": false
+    },
+    {
+      "resource": "BG053N",
+      "output": "assets/art/after86/BG053N.png",
+      "sha256": "b708d5a98fb16dc6bf2cedd3a64ec27689ac2cfd9b6f6898cb82a29eabb80751",
+      "new": true
+    },
+    {
+      "resource": "CGAK10P",
+      "output": "assets/art/after86/CGAK10P.png",
+      "sha256": "ee9bcd3eea602a6d8c0d9eaa9a1fb47dab6ac52cb625875dcfc8fe691f01e0a6",
+      "new": true
+    },
+    {
+      "resource": "CGAK13P",
+      "output": "assets/art/may04-06/CGAK13P.png",
+      "sha256": "41c4ac65a1e5984137f471032ccf0081aa421a515078f1b3a89f388139f834f1",
+      "new": false
+    },
+    {
+      "resource": "CGAK13PT",
+      "output": "assets/art/may04-06/CGAK13PT.png",
+      "sha256": "288efdfba07adb8af8673a4b4130eca5222e75c61257a8559a9cd4f40c3b74ff",
+      "new": false
+    },
+    {
+      "resource": "CGAK18PT",
+      "output": "assets/art/after86/CGAK18PT.png",
+      "sha256": "63926a9d0e2792884b66353ec20993246933071e994371cd54db6223c88d0a1e",
+      "new": true
+    },
+    {
+      "resource": "CGAK19P",
+      "output": "assets/art/may04-06/CGAK19P.png",
+      "sha256": "d30cc1975fdf26f0ae6a9b497dfaddec55b652d918f4983b87947fd3daf1f1d8",
+      "new": false
+    },
+    {
+      "resource": "CGAK19PT",
+      "output": "assets/art/after86/CGAK19PT.png",
+      "sha256": "4faf09c15c15ccabc3a4102df76f0f4165114a31ded59154763f8c237e66b8d2",
+      "new": true
+    },
+    {
+      "resource": "CGAK24PT",
+      "output": "assets/art/after86/CGAK24PT.png",
+      "sha256": "ca65929e02595416e1c2ed305785a414d38c228e8e39e81c0c33cad392aca51a",
+      "new": true
+    },
+    {
+      "resource": "CGNG15A",
+      "output": "assets/art/april29/CGNG15A.png",
+      "sha256": "b2d63cdfc5069ed860ccc1104ef64c6c9034aa82cce14fa992d362f0718bc899",
+      "new": false
+    },
+    {
+      "resource": "CGNG16AZ",
+      "output": "assets/art/april16-18/CGNG16AZ.png",
+      "sha256": "6c4c036e28564f426ad6bbf9687706ed3cb3159a441c217f14b9d00fa6b5cb09",
+      "new": false
+    },
+    {
+      "resource": "CGSN15",
+      "output": "assets/art/april16-18/CGSN15.png",
+      "sha256": "795247581c5b283980156f49bccc353f1cebf9cae8a86f0530b71cd0fb794d78",
+      "new": false
+    },
+    {
+      "resource": "CGSN18",
+      "output": "assets/art/april19-21/CGSN18.png",
+      "sha256": "7b0c86dc21b1b20fd69dbd503bd7bc04d364760c665936c6aad2c9f37533c7e0",
+      "new": false
+    },
+    {
+      "resource": "FGSB02",
+      "output": "assets/art/after86/FGSB02.png",
+      "sha256": "23ab9f6d0f9f4a08a20f5f0247edec8296c92b37468b9567926733a5c057f3c7",
+      "new": true
+    },
+    {
+      "resource": "FGSB12A",
+      "output": "assets/art/after86/FGSB12A.png",
+      "sha256": "b1f4ca5e2091bbba959639ea974c9851bcf584cd5010eefc629c2d865f360ec4",
+      "new": true
+    },
+    {
+      "resource": "FGSB12B",
+      "output": "assets/art/after86/FGSB12B.png",
+      "sha256": "fbc8faae9312fb34e987448eaf2d2b95373f803ab2dd66435ed4f35350ee51ff",
+      "new": true
+    },
+    {
+      "resource": "SHGET01",
+      "output": "assets/art/may13/SHGET01.png",
+      "sha256": "c930d9363b96abcd0d62d2d769ec7a7eee582652ac0d6d15965821d710747ffa",
+      "new": false
+    }
+  ],
+  "reused_cinematic_credit_strips": [
+    {
+      "resource": "SR_NAME3_0",
+      "output": "assets/cinematics/credits/SR_NAME3_0.png",
+      "sha256": "f884b7c1961a07f36cc7a3027a5fe631c5c51e080cf49f49bef3f3a2c299dee4",
+      "builtin": true,
+      "new": false
+    },
+    {
+      "resource": "SR_NAME3_1",
+      "output": "assets/cinematics/credits/SR_NAME3_1.png",
+      "sha256": "292a26c407129b67929412ade42dea4761f5215630f24747f33fae8e8ae00ba6",
+      "builtin": true,
+      "new": false
+    },
+    {
+      "resource": "SR_NAME3_2",
+      "output": "assets/cinematics/credits/SR_NAME3_2.png",
+      "sha256": "8b2a4d68a19eeb228394b83bf31b525af541885248ca1a7ce6939d89e5af1716",
+      "builtin": true,
+      "new": false
+    }
+  ]
+}

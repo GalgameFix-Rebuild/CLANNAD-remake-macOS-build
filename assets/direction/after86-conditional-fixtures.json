@@ -1,0 +1,17 @@
+{
+  "scope": "Isolated original first-credit noninterruptible wait; no genuine message requires this override and no normal progress is granted.",
+  "fixtures": [
+    {
+      "name": "unseen-staff-roll",
+      "synthetic": true,
+      "normal_progress_granted": false,
+      "base_profile_file": "assets/direction/after83-completion-profiles.json",
+      "base_profile_index": 0,
+      "base_snapshot_message": "akio-after.12010200",
+      "overrides": {"@スタッフロール見た": 0},
+      "expected_credit_wait_ms": 154000,
+      "expected_interruptible": false,
+      "expected_exclusive_messages": []
+    }
+  ]
+}

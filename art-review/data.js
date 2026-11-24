@@ -671,6 +671,18 @@ window.ART_REVIEW_DATA = {
         {
           "id": "FGNG18B",
           "label": "FGNG18B · 冬季旅途新增"
+        },
+        {
+          "id": "FGSB02",
+          "label": ""
+        },
+        {
+          "id": "FGSB12A",
+          "label": ""
+        },
+        {
+          "id": "FGSB12B",
+          "label": ""
         }
       ],
       "versions": [
@@ -2980,6 +2992,45 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "a6dcb455e218162e3012f49916481ec6de9a1b30c4b714f8009cbedd83690ae9",
               "source": "reference/original/images/FGNG18B/FGNG18B.png"
+            },
+            "FGSB02": {
+              "src": "../reference/original/images/FGSB02/FGSB02.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "e1e9954e2ae8be0a2edd711385041f86d40940bb8619fca69c4b1dd960aacdf2",
+              "source": "reference/original/images/FGSB02/FGSB02.png"
+            },
+            "FGSB12A": {
+              "src": "../reference/original/images/FGSB12A/FGSB12A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "8c03198467944ff6213f58c95717cfa608274f5ec9befeabf3a2b431cad91370",
+              "source": "reference/original/images/FGSB12A/FGSB12A.png"
+            },
+            "FGSB12B": {
+              "src": "../reference/original/images/FGSB12B/FGSB12B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "83d90b96196c47ce384f8046af122ba126178255c61f56645a60b47b672de667",
+              "source": "reference/original/images/FGSB12B/FGSB12B.png"
             }
           }
         },
@@ -5959,6 +6010,45 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "3e2529d32aab2e0d60e127cb6740a4379ea02efa7a64b47529bd669d02887b4e",
               "source": "assets/art/after82/FGNG18B.png"
+            },
+            "FGSB02": {
+              "src": "../assets/art/after86/FGSB02.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "23ab9f6d0f9f4a08a20f5f0247edec8296c92b37468b9567926733a5c057f3c7",
+              "source": "assets/art/after86/FGSB02.png"
+            },
+            "FGSB12A": {
+              "src": "../assets/art/after86/FGSB12A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "b1f4ca5e2091bbba959639ea974c9851bcf584cd5010eefc629c2d865f360ec4",
+              "source": "assets/art/after86/FGSB12A.png"
+            },
+            "FGSB12B": {
+              "src": "../assets/art/after86/FGSB12B.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "fbc8faae9312fb34e987448eaf2d2b95373f803ab2dd66435ed4f35350ee51ff",
+              "source": "assets/art/after86/FGSB12B.png"
             }
           }
         },
@@ -31112,6 +31202,22 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGAK20BT",
           "label": ""
+        },
+        {
+          "id": "CGAK10P",
+          "label": ""
+        },
+        {
+          "id": "CGAK18PT",
+          "label": ""
+        },
+        {
+          "id": "CGAK19PT",
+          "label": ""
+        },
+        {
+          "id": "CGAK24PT",
+          "label": ""
         }
       ],
       "versions": [
@@ -32718,6 +32824,58 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "ffff77b63c408b03fc0f66e5a01b0776143b84ea68555f81f622a9ac59254524",
               "source": "reference/original/images/cgak20bt/cgak20bt.png"
+            },
+            "CGAK10P": {
+              "src": "../reference/original/images/cgak10p/cgak10p.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                260,
+                0,
+                1051,
+                960
+              ],
+              "sha256": "4bbbb0b4a9095bde6b6e5f980aad98391fda3f899f1a49a435941487108c5d8d",
+              "source": "reference/original/images/cgak10p/cgak10p.png"
+            },
+            "CGAK18PT": {
+              "src": "../reference/original/images/cgak18pt/cgak18pt.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                260,
+                0,
+                1051,
+                960
+              ],
+              "sha256": "8da6694a40b9c3d3138d8ced478b2eae7edca5cd8d0c1d2f6c82ee151d16e4d6",
+              "source": "reference/original/images/cgak18pt/cgak18pt.png"
+            },
+            "CGAK19PT": {
+              "src": "../reference/original/images/cgak19pt/cgak19pt.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                260,
+                0,
+                1051,
+                960
+              ],
+              "sha256": "59ab2374914349641a3aaa6f3b28d975e2b198ae5cdc592e64c4c4f2d04382a9",
+              "source": "reference/original/images/cgak19pt/cgak19pt.png"
+            },
+            "CGAK24PT": {
+              "src": "../reference/original/images/cgak24pt/cgak24pt.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                260,
+                0,
+                1051,
+                960
+              ],
+              "sha256": "d1f26730a5065113564657aee2191cacd86e5ab09203a73b2ec4c31be1a8ee2e",
+              "source": "reference/original/images/cgak24pt/cgak24pt.png"
             }
           }
         },
@@ -34324,6 +34482,58 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "4bc69be4e5a369da3d8964a326cad1e1e9eedb8551ab60358e03889ee0f19334",
               "source": "assets/art/after84/CGAK20BT.png"
+            },
+            "CGAK10P": {
+              "src": "../assets/art/after86/CGAK10P.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                285,
+                0,
+                1198,
+                1086
+              ],
+              "sha256": "ee9bcd3eea602a6d8c0d9eaa9a1fb47dab6ac52cb625875dcfc8fe691f01e0a6",
+              "source": "assets/art/after86/CGAK10P.png"
+            },
+            "CGAK18PT": {
+              "src": "../assets/art/after86/CGAK18PT.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                286,
+                0,
+                1199,
+                1086
+              ],
+              "sha256": "63926a9d0e2792884b66353ec20993246933071e994371cd54db6223c88d0a1e",
+              "source": "assets/art/after86/CGAK18PT.png"
+            },
+            "CGAK19PT": {
+              "src": "../assets/art/after86/CGAK19PT.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                283,
+                0,
+                1198,
+                1086
+              ],
+              "sha256": "4faf09c15c15ccabc3a4102df76f0f4165114a31ded59154763f8c237e66b8d2",
+              "source": "assets/art/after86/CGAK19PT.png"
+            },
+            "CGAK24PT": {
+              "src": "../assets/art/after86/CGAK24PT.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                283,
+                0,
+                1201,
+                1086
+              ],
+              "sha256": "ca65929e02595416e1c2ed305785a414d38c228e8e39e81c0c33cad392aca51a",
+              "source": "assets/art/after86/CGAK24PT.png"
             }
           }
         }
@@ -48477,6 +48687,32 @@ window.ART_REVIEW_DATA = {
         "CGSN14E",
         "CGSN15E",
         "CGSN21E"
+      ]
+    },
+    {
+      "id": "chapter-after-86",
+      "date": "after-86",
+      "name": "After Story · 秋生的承诺",
+      "resources": [
+        "BG002N1",
+        "BG040A",
+        "BG053",
+        "BG053N",
+        "CGAK10P",
+        "CGAK13P",
+        "CGAK13PT",
+        "CGAK18PT",
+        "CGAK19P",
+        "CGAK19PT",
+        "CGAK24PT",
+        "CGNG15A",
+        "CGNG16AZ",
+        "CGSN15",
+        "CGSN18",
+        "FGSB02",
+        "FGSB12A",
+        "FGSB12B",
+        "SHGET01"
       ]
     }
   ],
@@ -126480,7 +126716,439 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG053N": {
+      "id": "BG053N",
+      "resource": "BG053N",
+      "label": "BG053N · 医院尾声新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG053N": {
+              "src": "../reference/original/images/BG053N/BG053N.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "b33c648aebde4a1a64350c4c81ae0734b816151e897560375465919fb87ad4a5",
+              "source": "reference/original/images/BG053N/BG053N.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG053N": {
+              "src": "../assets/art/after86/BG053N.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "b708d5a98fb16dc6bf2cedd3a64ec27689ac2cfd9b6f6898cb82a29eabb80751",
+              "source": "assets/art/after86/BG053N.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG040A": {
+      "id": "BG040A",
+      "resource": "BG040A",
+      "label": "BG040A · 医院尾声新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG040A": {
+              "src": "../reference/original/images/BG040A/BG040A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "6ec1761a3a974447073fd3e74e954917c71f091a185715bcde63eb46a58e0d0c",
+              "source": "reference/original/images/BG040A/BG040A.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG040A": {
+              "src": "../assets/art/after86/BG040A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "32581e9b0f4517f6345632f056856a926c1aee9871d08cc3db4dc91eebebd80d",
+              "source": "assets/art/after86/BG040A.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK10P": {
+      "id": "CGAK10P",
+      "resource": "CGAK10P",
+      "label": "CGAK10P · 医院尾声新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK10P": {
+              "src": "../reference/original/images/cgak10p/cgak10p.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                260,
+                0,
+                1051,
+                960
+              ],
+              "sha256": "4bbbb0b4a9095bde6b6e5f980aad98391fda3f899f1a49a435941487108c5d8d",
+              "source": "reference/original/images/cgak10p/cgak10p.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK10P": {
+              "src": "../assets/art/after86/CGAK10P.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                285,
+                0,
+                1198,
+                1086
+              ],
+              "sha256": "ee9bcd3eea602a6d8c0d9eaa9a1fb47dab6ac52cb625875dcfc8fe691f01e0a6",
+              "source": "assets/art/after86/CGAK10P.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK18PT": {
+      "id": "CGAK18PT",
+      "resource": "CGAK18PT",
+      "label": "CGAK18PT · 医院尾声新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK18PT": {
+              "src": "../reference/original/images/cgak18pt/cgak18pt.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                260,
+                0,
+                1051,
+                960
+              ],
+              "sha256": "8da6694a40b9c3d3138d8ced478b2eae7edca5cd8d0c1d2f6c82ee151d16e4d6",
+              "source": "reference/original/images/cgak18pt/cgak18pt.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK18PT": {
+              "src": "../assets/art/after86/CGAK18PT.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                286,
+                0,
+                1199,
+                1086
+              ],
+              "sha256": "63926a9d0e2792884b66353ec20993246933071e994371cd54db6223c88d0a1e",
+              "source": "assets/art/after86/CGAK18PT.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK19PT": {
+      "id": "CGAK19PT",
+      "resource": "CGAK19PT",
+      "label": "CGAK19PT · 医院尾声新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK19PT": {
+              "src": "../reference/original/images/cgak19pt/cgak19pt.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                260,
+                0,
+                1051,
+                960
+              ],
+              "sha256": "59ab2374914349641a3aaa6f3b28d975e2b198ae5cdc592e64c4c4f2d04382a9",
+              "source": "reference/original/images/cgak19pt/cgak19pt.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK19PT": {
+              "src": "../assets/art/after86/CGAK19PT.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                283,
+                0,
+                1198,
+                1086
+              ],
+              "sha256": "4faf09c15c15ccabc3a4102df76f0f4165114a31ded59154763f8c237e66b8d2",
+              "source": "assets/art/after86/CGAK19PT.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGAK24PT": {
+      "id": "CGAK24PT",
+      "resource": "CGAK24PT",
+      "label": "CGAK24PT · 医院尾声新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGAK24PT": {
+              "src": "../reference/original/images/cgak24pt/cgak24pt.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                260,
+                0,
+                1051,
+                960
+              ],
+              "sha256": "d1f26730a5065113564657aee2191cacd86e5ab09203a73b2ec4c31be1a8ee2e",
+              "source": "reference/original/images/cgak24pt/cgak24pt.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGAK24PT": {
+              "src": "../assets/art/after86/CGAK24PT.png",
+              "width": 1448,
+              "height": 1086,
+              "bounds": [
+                283,
+                0,
+                1201,
+                1086
+              ],
+              "sha256": "ca65929e02595416e1c2ed305785a414d38c228e8e39e81c0c33cad392aca51a",
+              "source": "assets/art/after86/CGAK24PT.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGSB02": {
+      "id": "FGSB02",
+      "resource": "FGSB02",
+      "label": "FGSB02 · 医院尾声新增",
+      "kind": "scene",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGSB02": {
+              "src": "../reference/original/images/FGSB02/FGSB02.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "e1e9954e2ae8be0a2edd711385041f86d40940bb8619fca69c4b1dd960aacdf2",
+              "source": "reference/original/images/FGSB02/FGSB02.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGSB02": {
+              "src": "../assets/art/after86/FGSB02.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "23ab9f6d0f9f4a08a20f5f0247edec8296c92b37468b9567926733a5c057f3c7",
+              "source": "assets/art/after86/FGSB02.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGSB12A": {
+      "id": "FGSB12A",
+      "resource": "FGSB12A",
+      "label": "FGSB12A · 医院尾声新增",
+      "kind": "scene",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGSB12A": {
+              "src": "../reference/original/images/FGSB12A/FGSB12A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "8c03198467944ff6213f58c95717cfa608274f5ec9befeabf3a2b431cad91370",
+              "source": "reference/original/images/FGSB12A/FGSB12A.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGSB12A": {
+              "src": "../assets/art/after86/FGSB12A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "b1f4ca5e2091bbba959639ea974c9851bcf584cd5010eefc629c2d865f360ec4",
+              "source": "assets/art/after86/FGSB12A.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGSB12B": {
+      "id": "FGSB12B",
+      "resource": "FGSB12B",
+      "label": "FGSB12B · 医院尾声新增",
+      "kind": "scene",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGSB12B": {
+              "src": "../reference/original/images/FGSB12B/FGSB12B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "83d90b96196c47ce384f8046af122ba126178255c61f56645a60b47b672de667",
+              "source": "reference/original/images/FGSB12B/FGSB12B.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGSB12B": {
+              "src": "../assets/art/after86/FGSB12B.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "fbc8faae9312fb34e987448eaf2d2b95373f803ab2dd66435ed4f35350ee51ff",
+              "source": "assets/art/after86/FGSB12B.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-85"
+  "defaultChapter": "chapter-after-86"
 };

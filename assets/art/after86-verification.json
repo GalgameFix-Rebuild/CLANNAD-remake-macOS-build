@@ -1,0 +1,308 @@
+{
+  "status": "completed",
+  "chapter_key": "after-86",
+  "title": "After Story · 秋生的承诺",
+  "score_fingerprint": "5945e4fa1f3d6753",
+  "user_art_acceptance": "pending",
+  "review_scope": "New141messages/nine raw hospital/pajama/actual Akio-Sanae event CGs;real source-gated40paths,automatic last line/source credits and once-only light,new35voices and affected old live/Finished/parenting/callee/reward/bad/timed saves/history/navigation only.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "e17afe58d5474c6a73bed9e8359af0a000420eee",
+    "previous_fingerprint": "a84222800574bfb8",
+    "previous_events": 198792,
+    "previous_messages": 100933,
+    "previous_score": "assets/direction/opening-after85-complete-v5.json",
+    "previous_story": "assets/story/opening-after85-complete-v5.json",
+    "previous_boundary": "akio-after.12008780",
+    "previous_parenting_ending_preserved": "fantasy.01010260",
+    "chapter_key": "after-86",
+    "title": "After Story · 秋生的承诺",
+    "source_ranges": {
+      "seen7200.ss": [
+        2056,
+        2384
+      ]
+    },
+    "previous_art_count": 1592,
+    "previous_art_canonical_sha256": "b5145e278f14f52c4335bf3f4ffa1a5df8d8797cabfbf8da07b03fae20fa92bf",
+    "previous_scene_anchors": 5268,
+    "previous_scene_anchors_canonical_sha256": "8787e9b2f8c8b928db746ad704f62eb5f136e76bdd73c69525fc91ee77bed714",
+    "scope_notes": [
+      "141originalmessages,261events,35activevoices;muted720006720 excluded. Full#Z01 epilogue through originalRETURNMENU.",
+      "Retain actual Akio help-choice/light>10 entry,24actual parenting completion profiles and original prefix witnesses;no artificial initial13light. Old parenting ending remains closed.",
+      "Automatic last10200 has5000mswait,1000msclose,154000ms source credits,original seen/unseen credit predicate,once-only Akio clear/light withSHGET01/HGET and2000ms finalwait. Future true ending stays at exact source13gate inseen6801.",
+      "Nine raw source-different PNGs:distinct closer hospitalBG040A,night-windowBG053N,four pajama expressions/props with cropped4:3adultbusts,and actual adult Akio/Sanae soloCGs. All9originals/raws/fullinputs and4gray sprites actually viewed.",
+      "Only new/affected content/media,saves/history/navigation;all unchanged art/music/credit strips directly reused,no PNGcopies."
+    ]
+  },
+  "totals": {
+    "messages": 101074,
+    "events": 199053,
+    "original_voices": 42517,
+    "logical_art_resources": 1601,
+    "canonical_art_pngs": 1592,
+    "checkpoints": 7539,
+    "timeline_anchors": 5308,
+    "timeline_kinds": {
+      "scene": 6562,
+      "choice": 309
+    },
+    "timeline_links": 7846
+  },
+  "incremental": {
+    "messages": 141,
+    "genuine_messages": 141,
+    "events": 261,
+    "original_voices_used": 35,
+    "new_voice_files": 35,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 9,
+    "reused_art": 10,
+    "reused_builtin_credit_strips": 3,
+    "new_timeline_anchors": 40,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 4,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after86/python-tests.log",
+      "artifacts/after86/rust-tests.log",
+      "artifacts/after86/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after86/new-audio-verification.json",
+    "comparison": "artifacts/after86/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 25,
+      "record": "artifacts/after86/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 44,
+      "record": "artifacts/after86/native-saves/checkpoints.json"
+    },
+    "native-light-sound": {
+      "count": 1,
+      "record": "artifacts/after86/native-light-sound/checkpoints.json"
+    }
+  },
+  "native_total": 70,
+  "native_outro_clock_check": {
+    "passed": true,
+    "checks": [
+      {
+        "fixture": "after86-outro-time-3",
+        "original_gate": "Time",
+        "source_clock_ms": 1173700,
+        "source_remaining_ms": 12900,
+        "source_finish_clock_ms": 1186600,
+        "native_finish_clock_ms": 1186611,
+        "source_clock_preserved": true
+      },
+      {
+        "fixture": "after86-outro-time-4",
+        "original_gate": "Time",
+        "source_clock_ms": 1174200,
+        "source_remaining_ms": 12400,
+        "source_finish_clock_ms": 1186600,
+        "native_finish_clock_ms": 1186603,
+        "source_clock_preserved": true
+      },
+      {
+        "fixture": "after86-outro-time-5",
+        "original_gate": "Time",
+        "source_clock_ms": 1179300,
+        "source_remaining_ms": 7300,
+        "source_finish_clock_ms": 1186600,
+        "native_finish_clock_ms": 1186654,
+        "source_clock_preserved": true
+      },
+      {
+        "fixture": "after86-outro-time-6",
+        "original_gate": "Time",
+        "source_clock_ms": 1184100,
+        "source_remaining_ms": 2500,
+        "source_finish_clock_ms": 1186600,
+        "native_finish_clock_ms": 1186624,
+        "source_clock_preserved": true
+      },
+      {
+        "fixture": "after86-outro-time-7",
+        "original_gate": "Time",
+        "source_clock_ms": 1184600,
+        "source_remaining_ms": 2000,
+        "source_finish_clock_ms": 1186600,
+        "native_finish_clock_ms": 1186619,
+        "source_clock_preserved": true
+      },
+      {
+        "fixture": "after86-credit-near-end",
+        "original_gate": "Time",
+        "source_clock_ms": 1173200,
+        "source_remaining_ms": 13400,
+        "source_finish_clock_ms": 1186600,
+        "native_finish_clock_ms": 1186606,
+        "source_clock_preserved": true
+      },
+      {
+        "fixture": "after86-old-parent-time",
+        "original_gate": "Time",
+        "source_clock_ms": 2907688,
+        "source_remaining_ms": 21810,
+        "source_finish_clock_ms": 2929498,
+        "native_finish_clock_ms": 2929524,
+        "source_clock_preserved": true
+      },
+      {
+        "fixture": "after86-actual13-gate-time",
+        "original_gate": "Time",
+        "source_clock_ms": 2284800,
+        "source_remaining_ms": 6500,
+        "source_finish_clock_ms": 2291300,
+        "native_finish_clock_ms": 2291341,
+        "source_clock_preserved": true
+      }
+    ],
+    "source_post_last_total_ms": 172900,
+    "source_phases_ms": [
+      5000,
+      1000,
+      154000,
+      500,
+      5100,
+      4800,
+      500,
+      2000
+    ],
+    "source_credits_fade_to_white_ms": 20000
+  },
+  "manual_native_review": {
+    "status": "passed",
+    "contact_sheets_actually_viewed": [
+      "artifacts/after86/native-review/native-light-sound-0.jpg",
+      "artifacts/after86/native-review/native-navigation-0.jpg",
+      "artifacts/after86/native-review/native-navigation-1.jpg",
+      "artifacts/after86/native-review/native-saves-0.jpg",
+      "artifacts/after86/native-review/native-saves-1.jpg",
+      "artifacts/after86/native-review/native-saves-2.jpg"
+    ],
+    "all_nine_full_native_actually_viewed": [
+      "artifacts/after86/native-saves/saved-scenes/after86-art-BG053N.png",
+      "artifacts/after86/native-saves/saved-scenes/after86-art-BG040A.png",
+      "artifacts/after86/native-saves/saved-scenes/after86-art-CGAK10P.png",
+      "artifacts/after86/native-saves/saved-scenes/after86-art-CGAK18PT.png",
+      "artifacts/after86/native-saves/saved-scenes/after86-art-CGAK19PT.png",
+      "artifacts/after86/native-saves/saved-scenes/after86-art-CGAK24PT.png",
+      "artifacts/after86/native-saves/saved-scenes/after86-art-FGSB02.png",
+      "artifacts/after86/native-saves/saved-scenes/after86-art-FGSB12A.png",
+      "artifacts/after86/native-saves/saved-scenes/after86-art-FGSB12B.png"
+    ],
+    "full_native_credit_scroll_actually_viewed": "artifacts/after86/native-saves/saved-scenes/after86-credit-scroll.png",
+    "page_all_nine_actually_viewed": [
+      "artifacts/after86/review-browser/contact-0.jpg",
+      "artifacts/after86/review-browser/contact-1.jpg",
+      "artifacts/after86/review-browser/contact-2.jpg"
+    ],
+    "raw_and_gray_review": "artifacts/after86/raw-reviewed.json",
+    "notes": [
+      "Both hospital backgrounds preserve original scene intent:closer parking viewpoint/car arrangement and fluorescent interior with dark night windows.",
+      "All4Akio pajama busts individually viewed in native:source top-hair/torso crop,adult face/neck/shoulders,correct cigarette/smoke/eye/mouth/sweat distinctions,neutral soft daylight and clean actual edges;24PT low-alpha RGB preview cloud invisible in actual composition.",
+      "FGSB02 native solo adult Akio open-eyed reassuring smile,blue pajamas,foreground face/neck/shoulder proportions and leafy dappled sunlight checked separately from background.",
+      "FGSB12A/B native solo adult Sanae,open tear-lined/closed relieved eyes,lavender bow,argyle/yellow collar,long flowing hair/cropped hand and coherent leaf-filtered light checked separately from luminous foliage background;actual identity preserved,not Sunohara.",
+      "Native automatic last line preserves window and5000ms wait,then windowclose/credit fade and existing original strips;first-unseen credit wait blocks click while seen-roll fixtures allow skip.",
+      "Native actual HGET playing verified on original first-light Time snapshot;postcredit clear/light occur once,earned13 and both12/13replays retain correct source gates,normal progress stays isolated in review.",
+      "All44saved cases,25navigation cases and1sound case viewed through final contact sheets;8actual Time ending resumes preserve source remaining clocks;old parenting and current Akio endings remain terminal.",
+      "All9page comparisons directly reference existing original/canonical files with no PNGcopies."
+    ]
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "source_entry_retained": "seen6800:10727 JUMP(seen7200),original help choice19038610 and @光>10",
+    "previous_boundary": "akio-after.12008780",
+    "old_all_four_live_finished_combinations_continue_to": "akio-after.12008790",
+    "old_parenting_ending": "fantasy.01010260",
+    "old_parenting_live_time_finished_remain_ending": true,
+    "actual_completion_progress_states": 24,
+    "eligible_progress_states": 10,
+    "blocked_progress_states": 14,
+    "genuine_paths": 40,
+    "genuine_messages_per_path": 141,
+    "all_new_message_bookmarks_restored": 141,
+    "normal_clear_and_light_granted_once": true,
+    "actual_completion_record": "artifacts/after86/genuine-completions.json",
+    "actual_normal_post_reward_lights": {
+      "12": 36,
+      "13": 4
+    },
+    "actual_replays_starting_with_earned_lights": [
+      12,
+      13
+    ],
+    "replay_no_duplicate_HGET_or_light": true,
+    "actual13_replayed_original_help_decline_reaches_bounded_true_gate": "after-story.19103550 / seen6801 exact @光==13 JUMP(seen6803)",
+    "no_initial13_override": true,
+    "first": "akio-after.12008790",
+    "first_background": "BG002N1",
+    "first_music": "BGM18B",
+    "last": "akio-after.12010200",
+    "last_background": "FGSB12B",
+    "last_music": "BGM17A",
+    "last_wait_for_input": false,
+    "source_post_last_elapsed_ms": 172900,
+    "source_auto_last_wait_ms": 5000,
+    "source_window_close_ms": 1000,
+    "source_credit_wait_ms": 154000,
+    "source_credit_fade_to_white_ms": 20000,
+    "source_credit_music": "BGM33",
+    "source_credit_music_fade_in_ms": 4000,
+    "source_credit_music_looping": false,
+    "isolated_first_credits_fixture": "assets/direction/after86-conditional-fixtures.json",
+    "source_light_resource": "SHGET01",
+    "source_light_before_HGET_ms": 5100,
+    "source_light_after_HGET_ms": 4800,
+    "source_final_wait_ms": 2000,
+    "source_title_metadata": [
+      1,
+      1,
+      2
+    ],
+    "finished_resource": "SIRO",
+    "finished_window_shown": false,
+    "source_light_and_clear_only_after_credits": true,
+    "future_true_ending_remains_exact13_source_gated": true
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after86/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "a2c4519de541534f1b4a5e76f630e193ccd78c5cb91e218a47c03a000f9470c2",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed source baseline plus this chapter,excluding private UI/font/history changes.",
+      "base_commit": "e17afe58d5474c6a73bed9e8359af0a000420eee",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after86/build-src",
+      "assets": "Direct source asset symlink,no PNGcopies;only new/affected resources/layout rows checked.",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after86.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after86-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 9,
+    "new_logical_resources": 9,
+    "physical_aliases": 0,
+    "page_png_copies": 0,
+    "raw_PNGs_unmodified": true,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}
