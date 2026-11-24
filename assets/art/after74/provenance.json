@@ -1,0 +1,336 @@
+{
+  "scope": "Complete Naoyuki reconciliation/farewell: six raw PNGs,one byte-identical-original alias and ten unchanged resources reused.",
+  "status": "completed",
+  "user_acceptance": "pending",
+  "copied_review_images": 0,
+  "raw_pngs_preserved": true,
+  "newly_generated_images": 6,
+  "new_logical_resources": 7,
+  "physical_aliases": 1,
+  "actual_people_checked": {
+    "BG108": [],
+    "CGNY12A": [
+      "Naoyuki Okazaki"
+    ],
+    "FGSB11A": [
+      "Naoyuki Okazaki"
+    ],
+    "BG008A": [],
+    "CGNY10A": [
+      "Naoyuki Okazaki"
+    ],
+    "FGSB11B": [
+      "Naoyuki Okazaki"
+    ],
+    "BG110": []
+  },
+  "raw_review_notes": "All six selected full raw PNGs viewed. Naoyuki original eyes remain closed in both portraits/wholeCGs,exact subtle mouth/brow differences and older male face/glasses/stubble/soft cloth preserved. Original wholeCGs show Naoyuki alone,not Sunohara despite FGSB prefix; background/light/large closeup anatomy checked independently. Same street geometry retained with source daylight/morning variants. BG110 originalRGBA byte-equalsBG010 and reuses its canonical file/GPU asset without generating or copying a PNG. One unadopted over-frowned CG candidate removed,not archived.",
+  "unadopted_candidates_retained": 0,
+  "assets": [
+    {
+      "resource": "BG108",
+      "kind": "background",
+      "alpha": false,
+      "output": "assets/art/after74/BG108.png",
+      "reference": "reference/original/images/BG108/BG108.png",
+      "people": [],
+      "prompt": "Use case: lighting-weather. Asset type: one opaque16:9 anime background BG108. Image1 selected BG008 is SAME-STREET EDIT TARGET; image2 ORIGINAL BG108 is exact clear bright summer daylight/sky authority. Change ONLY atmosphere/light to source BG108: vivid summer cyan-blue clearer sky with sparse small whiteclouds/whitebright upper-left, source strong pale summer sunlight and cool neutral building shadows. Preserve exact selected narrow residential alley camera/geometry/object positions and materials: dark wooden house/right latticed slidingdoor/fence, low whiteconcrete wall and plants/tools at right, left concretewall/recesseddoor/utilitybox, liquorstoreverticalsign retaining selected text, poles/wires, far houses/trees, asphalt/whiteline/drainage/manhole/orangesquare. SAME source house/street, not years of new construction or dereliction. Clean controlled painted anime detail, coherent perspective. No people/vehicles/luggage/newobjects/newtext/UI/collage, same whole opaque16:9 PNG. Do not apply the very pale hazy BG008A treatment yet.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d3111f04-95f3-47f8-8339-fa35eff49654.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/april19-21/BG008.png",
+          "role": "Selected edit target, preserve unchanged drawing",
+          "sha256": "0284d83030bca92efa9cfdc3612864dc144e37a220d0367f9ab7e7b551758302"
+        },
+        {
+          "path": "reference/original/images/BG108/BG108.png",
+          "role": "Original exact variant authority",
+          "sha256": "6f044979e426b917bc3daa49d75fc37abf111e9ba7b78afe509bde388a14b2fd"
+        }
+      ],
+      "size": [
+        1672,
+        941
+      ],
+      "opaque_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "70aafb2781e85b2e193d5263020095ed039eac0e080a75d982a8d9a7bac0900c",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+      "source_opaque_bounds": [
+        0,
+        0,
+        1280,
+        960
+      ]
+    },
+    {
+      "resource": "CGNY12A",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after74/CGNY12A.png",
+      "reference": "reference/original/images/cgny12a/cgny12a.png",
+      "people": [
+        "Naoyuki Okazaki"
+      ],
+      "prompt": "Use case: lighting-weather. Asset type: one transparent Naoyuki Okazaki CGNY12A light variant. Image1 selected CGNY12 is SAME-DRAWING EDIT TARGET; image2 ORIGINAL CGNY12A is exact pale cool A-variant color/light and expression authority. Preserve selected older adult father identity,headtilt,pose,crop,proportions,gray/darkgrayshort layered hair,rectangularglasses,closedeyes,slight worried/neutral brow and tiny CLOSED neutral mouth,agecreases/mustache/chinstubble,white collaredshirt overwhiteundershirt,buttons andbreastpocket. Change ONLY rendering color/light to original A variant: soft pale cool morning fill,slightly lower skin saturation/grayblue hair and gentle whitecloth shading,not harshbluecast or glowingtransparency. Do not change hair roots/head silhouette,face shape,clothes or expression,do not turn into a young smiling man. Hands stay outside crop. Same calm bust with original crop and natural shoulders/neck, moderate refined anime drawing, transparent3:4 RGBA canvas with unchanged visible figure/crop/pose and neutralsoftedges. No background/floorshadow/newgesture/text/UI/collage.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-07db1a4f-f422-4fc4-bc35-6c928b20c3fc.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may01-02/CGNY12.png",
+          "role": "Selected edit target, preserve unchanged drawing",
+          "sha256": "ae50bb62ba92efc82490c367eb97948e0095e4ea1cb8f19a399d9cfab928b236"
+        },
+        {
+          "path": "reference/original/images/cgny12a/cgny12a.png",
+          "role": "Original exact variant authority",
+          "sha256": "c42caee804b170e39cfbd589ba60f3fc2aa07d47c34ea5784f92a839a560368c"
+        }
+      ],
+      "size": [
+        1086,
+        1448
+      ],
+      "opaque_bounds": [
+        160,
+        0,
+        1083,
+        1448
+      ],
+      "sha256": "e0dc97acef9a5fd2baf349f3235a1446dca1e8af90500b03629b99550f655850",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+      "source_opaque_bounds": [
+        363,
+        0,
+        981,
+        960
+      ],
+      "screen_top": 0.0,
+      "screen_bottom": 720.0,
+      "source_layout": "Original1280x960 alpha>=128 bounds mapped to1280x720 at0.75, preserving source character screen height; generated PNG unchanged."
+    },
+    {
+      "resource": "FGSB11A",
+      "kind": "cg",
+      "alpha": false,
+      "output": "assets/art/after74/FGSB11A.png",
+      "reference": "reference/original/images/FGSB11A/FGSB11A.png",
+      "people": [
+        "Naoyuki Okazaki"
+      ],
+      "prompt": "Use case: illustration-story. Asset type: one WHOLE OPAQUE16:9 anime eventCG FGSB11A, Naoyuki farewell. Image1 ORIGINAL fullCG is exact scene/camera/closeup/headangle/expression/crop/clothes/light authority. Image2 selected Naoyuki portrait supports identity/hair/glasses/stubble/drawing only; do NOT transfer its neutral mouth,pose,crop,background. PEOPLE: ONE actual older father Naoyuki Okazaki, NOT Sunohara despite FGSB prefix. Original close three-quarter face gently tilted toward viewer, BOTH eyes CLOSED into kind smile arcs behind rectangularglasses, tiny CLOSED warm smiling mouth,soft raisedbrows,believable older male face/nose/cheeks/ears/neck and slight forehead/eye/nasolabial lines, short mustache/chin/jaw stubble, dark gray-blue short layeredhair with moderate restrained highlights. Preserve adult skull and source headtilt; no giantgirl eyes/youngface/oilycomb-lines. White soft open-collared shirt overwhite crewneckundershirt,original collar/folds/shoulder crop. No visible hands or added limbs. Head/face must remain LARGE, original intimate closeup occupying nearly full height with hair naturally cropped by top edge, chest/shoulders cropped at bottom, face nearcenter-left; NOT a small portraitfloating in a background. BACKGROUND: original soft pale morning residential street, nearby grayconcretewall with coping/greenplants at right, old houses/roof/eaves/cables behind, white-cyan brightlight/haze from upperLEFT, coherent source perspective and source mutedcyan daylight. Extend original whole4:3scene naturally to16:9 along sides,without stretching figure or changing source key content. Refined clean painted anime,cloth matte,glasses coherent perspective,nose/ear/neck/shoulders anatomically connected,light integrated with scene. Do not add Tomoya/Ushio/otherpeople/hat/bag/props/newtext/UI/collage. One complete fully opaqueCG,NOT transparent sprite or splitlayers.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ab5cabfa-71bb-49da-8dc4-6e251e5ef3df.png",
+      "reference_inputs": [
+        {
+          "path": "reference/original/images/FGSB11A/FGSB11A.png",
+          "role": "Original fullCG composition/pose/expression/costume/background/light authority",
+          "sha256": "1df2c4b45da41bbd7fd1bfce3f1a6c9d5e4b92deb9c6e427b459d4473667f3a7"
+        },
+        {
+          "path": "assets/art/may01-02/CGNY12.png",
+          "role": "Selected Naoyuki identity/hair/glasses/stubble support only; no pose/expression/crop transfer",
+          "sha256": "ae50bb62ba92efc82490c367eb97948e0095e4ea1cb8f19a399d9cfab928b236"
+        }
+      ],
+      "size": [
+        1672,
+        941
+      ],
+      "opaque_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "71d298d8a57cb3ed847aa88145d46936a87884f563a176d5debaeb2c88b1d0e1",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+      "source_opaque_bounds": [
+        0,
+        0,
+        1280,
+        960
+      ]
+    },
+    {
+      "resource": "BG008A",
+      "kind": "background",
+      "alpha": false,
+      "output": "assets/art/after74/BG008A.png",
+      "reference": "reference/original/images/BG008A/BG008A.png",
+      "people": [],
+      "prompt": "Use case: lighting-weather. Asset type: one opaque16:9 anime street BG008A. Image1 selected BG108 is SAME-STREET EDIT TARGET; image2 ORIGINAL BG008A is exact pale morning atmosphere/lighting authority. Change ONLY lighting/color: original very soft bright pale white-cyan morning haze fills sky/top and upper-left, lower contrast and desaturated cool-neutral street/building shadows, diffuse light across walls/wood/plants,keep all underlying details legible. Preserve EXACT selected street camera/geometry/objects and paintedmaterial detail: right woodenhouse/latticeddoor/fence/whitewall/plants/tools, leftwall/door/utilitybox/liquorstore-sign with same selected text, poles/wires/rooflines/asphalt/whiteline/manhole/orangesquare and vegetation. Do not alter signs,buildings,perspective,plants or objects; do not addpeople/vehicles/bags. Calm source morning,not fogweather or sepia. Same whole opaque16:9 PNG, no text/UI/collage/newobjects.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-03ddf8a8-5433-4112-a1e5-7597076eb99c.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after74/BG108.png",
+          "role": "Selected edit target, preserve unchanged drawing",
+          "sha256": "70aafb2781e85b2e193d5263020095ed039eac0e080a75d982a8d9a7bac0900c"
+        },
+        {
+          "path": "reference/original/images/BG008A/BG008A.png",
+          "role": "Original exact variant authority",
+          "sha256": "22bf0b0a658d0b19fd69b1dfd45220784746076e29cf6be6d6ac90e5616f51ba"
+        }
+      ],
+      "size": [
+        1671,
+        941
+      ],
+      "opaque_bounds": [
+        0,
+        0,
+        1671,
+        941
+      ],
+      "sha256": "1e2f18cac6748048e2a6816a9e48b376741f8971f37261a5d5b6edce9ccda678",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+      "source_opaque_bounds": [
+        0,
+        0,
+        1280,
+        960
+      ]
+    },
+    {
+      "resource": "CGNY10A",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after74/CGNY10A.png",
+      "reference": "reference/original/images/cgny10a/cgny10a.png",
+      "people": [
+        "Naoyuki Okazaki"
+      ],
+      "prompt": "Use case: identity-preserve. Asset type: one transparent3:4 Naoyuki Okazaki expression CGNY10A. Image1 selected CGNY12A is EDIT TARGET; image2 ORIGINAL CGNY10A is exact expression authority. Change ONLY brows/mouth from worried-neutral to source gentle contentment: original BOTH eyes remain CLOSED behind rectangular glasses,soft relaxed brows,tiny CLOSED kind smile line. Preserve selected older male identity/face/headtilt/pose/scale/crop,gray-blue layeredhair and all stubble/agecreases/glasses,whitecollaredshirt/whiteundershirt/pocket/buttons/folds,all soft pale cool A-variant lighting and existing transparency unchanged. No openeyes/pupils/teeth/openmouth/newhands/gesture/props,not youngerface,bigsmile or feminizedfeatures. Rawportrait3:4 truly transparent RGBA; no background/floorshadow/UI/text/collage.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b829e916-fd73-43ad-8bc5-ff78429f3fc0.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after74/CGNY12A.png",
+          "role": "Selected edit target, preserve unchanged drawing",
+          "sha256": "e0dc97acef9a5fd2baf349f3235a1446dca1e8af90500b03629b99550f655850"
+        },
+        {
+          "path": "reference/original/images/cgny10a/cgny10a.png",
+          "role": "Original exact variant authority",
+          "sha256": "e049f62f786501e12b0ca4b65a81cf7770c73ba57bee987afc0966ee3f46a40e"
+        }
+      ],
+      "size": [
+        1086,
+        1448
+      ],
+      "opaque_bounds": [
+        161,
+        0,
+        1084,
+        1448
+      ],
+      "sha256": "cdabfc1641ebec61c7030b36e859bfbc4696d30b878da065ea1b54ecbc1f580f",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+      "source_opaque_bounds": [
+        363,
+        0,
+        981,
+        960
+      ],
+      "screen_top": 0.0,
+      "screen_bottom": 720.0,
+      "source_layout": "Original1280x960 alpha>=128 bounds mapped to1280x720 at0.75, preserving source character screen height; generated PNG unchanged."
+    },
+    {
+      "resource": "FGSB11B",
+      "kind": "cg",
+      "alpha": false,
+      "output": "assets/art/after74/FGSB11B.png",
+      "reference": "reference/original/images/FGSB11B/FGSB11B.png",
+      "people": [
+        "Naoyuki Okazaki"
+      ],
+      "prompt": "Use case: identity-preserve. Asset type: complete opaque16:9 FGSB11B. Image1 selected FGSB11A is SAME-SCENE EDIT TARGET. Image2 original FGSB11B is exact expression authority. Make ONLY the original MINIMAL mouth/brow change: replace kind smile with a small CLOSED NEARLY STRAIGHT HORIZONTAL neutral mouth, and source barely concerned eyebrows. Keep the brow change restrained and close to the original; no high lifted inner brow, deep forehead folds, strongly arched sad brows or down-curved frown. BOTH eyes remain CLOSED in exactly the same arcs. Preserve selected older father Naoyuki identity,large face/headangle/crop/scale,graybluehair/stubble/rectangularglasses,ears/neck/shoulders,whitecollaredshirt/undershirt,entire pale morning streetbackground/light/haze and all other drawing unchanged. OriginalB is quiet neutral concern rather than overt sadness. One original older father only, no otherpeople/hands/props. Same complete opaque16:9 image, no transparency/splitlayers/text/UI/collage.",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-6a3ac6a0-c0db-48f3-aed7-268d5de6dd8e.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/after74/FGSB11A.png",
+          "role": "Selected edit target, preserve unchanged drawing",
+          "sha256": "71d298d8a57cb3ed847aa88145d46936a87884f563a176d5debaeb2c88b1d0e1"
+        },
+        {
+          "path": "reference/original/images/FGSB11B/FGSB11B.png",
+          "role": "Original exact variant authority",
+          "sha256": "f94822bf4fa1fff81f09247ecd63022ec7e2609edf7d448a1f829f63456a09eb"
+        }
+      ],
+      "size": [
+        1671,
+        941
+      ],
+      "opaque_bounds": [
+        0,
+        0,
+        1671,
+        941
+      ],
+      "sha256": "d9c69e3ba42ee6b3470203cd78f9f935c2ba8686aa6b1b0fe2223c33fc1f3907",
+      "raw_generated_png_preserved": true,
+      "visual_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+      "source_opaque_bounds": [
+        0,
+        0,
+        1280,
+        960
+      ]
+    },
+    {
+      "resource": "BG110",
+      "kind": "background",
+      "alpha": false,
+      "output": "assets/art/april16-18/BG010.png",
+      "reference": "reference/original/images/BG110/BG110.png",
+      "people": [],
+      "sha256": "36cb48a40a83dd2f5ad1e564ebdf44dc261609abecd1d35d4fb71171feb0674b",
+      "size": [
+        1672,
+        941
+      ],
+      "opaque_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "physical_alias_of": "BG010",
+      "new_physical_png": false,
+      "generator": "No generation: identical original decoded RGBA, existing canonical file reused",
+      "source_alias_proof": {
+        "resource": "BG110",
+        "existing_resource": "BG010",
+        "source": "reference/original/images/BG110/BG110.png",
+        "same_decoded_rgba_sha256": "b63e18977e13e9286eb191d5b08088463cfd5bf4fc5ab647b2e18fdf2f0e1d0b",
+        "output": "assets/art/april16-18/BG010.png",
+        "output_sha256": "36cb48a40a83dd2f5ad1e564ebdf44dc261609abecd1d35d4fb71171feb0674b"
+      },
+      "raw_generated_png_preserved": false,
+      "visual_review": "Original BG110 full PNG viewed; original BG110 and BG010 decoded1280x960 RGBA are byte-identical. Reuse existing canonical output/GPU asset without generating or copying any PNG. Native scene check pending.",
+      "source_opaque_bounds": [
+        0,
+        0,
+        1280,
+        960
+      ]
+    }
+  ],
+  "verification": "assets/art/after74-verification.json"
+}

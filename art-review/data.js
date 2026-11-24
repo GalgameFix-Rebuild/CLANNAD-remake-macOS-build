@@ -655,6 +655,14 @@ window.ART_REVIEW_DATA = {
         {
           "id": "FGSB20",
           "label": "FGSB20 · 花田重逢新增"
+        },
+        {
+          "id": "FGSB11A",
+          "label": "FGSB11A · 父亲归途新增"
+        },
+        {
+          "id": "FGSB11B",
+          "label": "FGSB11B · 父亲归途新增"
         }
       ],
       "versions": [
@@ -2912,6 +2920,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "2644c8674b933a7ca17d94565f49a7649c170e0cd091dae1fa0e55dfcb97afd2",
               "source": "reference/original/images/FGSB20/FGSB20.png"
+            },
+            "FGSB11A": {
+              "src": "../reference/original/images/FGSB11A/FGSB11A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "1df2c4b45da41bbd7fd1bfce3f1a6c9d5e4b92deb9c6e427b459d4473667f3a7",
+              "source": "reference/original/images/FGSB11A/FGSB11A.png"
+            },
+            "FGSB11B": {
+              "src": "../reference/original/images/FGSB11B/FGSB11B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "f94822bf4fa1fff81f09247ecd63022ec7e2609edf7d448a1f829f63456a09eb",
+              "source": "reference/original/images/FGSB11B/FGSB11B.png"
             }
           }
         },
@@ -5839,6 +5873,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "8301e6e81acaeca297b4da98603f119fb7727ca904ce123c041cbe64a2f95d13",
               "source": "assets/art/after72/FGSB20.png"
+            },
+            "FGSB11A": {
+              "src": "../assets/art/after74/FGSB11A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "71d298d8a57cb3ed847aa88145d46936a87884f563a176d5debaeb2c88b1d0e1",
+              "source": "assets/art/after74/FGSB11A.png"
+            },
+            "FGSB11B": {
+              "src": "../assets/art/after74/FGSB11B.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "d9c69e3ba42ee6b3470203cd78f9f935c2ba8686aa6b1b0fe2223c33fc1f3907",
+              "source": "assets/art/after74/FGSB11B.png"
             }
           }
         },
@@ -33055,6 +33115,14 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGNY12",
           "label": ""
+        },
+        {
+          "id": "CGNY10A",
+          "label": "CGNY10A · 父亲归途新增"
+        },
+        {
+          "id": "CGNY12A",
+          "label": "CGNY12A · 父亲归途新增"
         }
       ],
       "versions": [
@@ -33101,6 +33169,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "6339811740e99bb88e0471bc457966f18305937241ac039a234e7810126050b1",
               "source": "reference/original/images/cgny12/cgny12.png"
+            },
+            "CGNY10A": {
+              "src": "../reference/original/images/cgny10a/cgny10a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                363,
+                0,
+                981,
+                960
+              ],
+              "sha256": "e049f62f786501e12b0ca4b65a81cf7770c73ba57bee987afc0966ee3f46a40e",
+              "source": "reference/original/images/cgny10a/cgny10a.png"
+            },
+            "CGNY12A": {
+              "src": "../reference/original/images/cgny12a/cgny12a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                363,
+                0,
+                981,
+                960
+              ],
+              "sha256": "c42caee804b170e39cfbd589ba60f3fc2aa07d47c34ea5784f92a839a560368c",
+              "source": "reference/original/images/cgny12a/cgny12a.png"
             }
           }
         },
@@ -33147,6 +33241,32 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "ae50bb62ba92efc82490c367eb97948e0095e4ea1cb8f19a399d9cfab928b236",
               "source": "assets/art/may01-02/CGNY12.png"
+            },
+            "CGNY10A": {
+              "src": "../assets/art/after74/CGNY10A.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                161,
+                0,
+                1084,
+                1448
+              ],
+              "sha256": "cdabfc1641ebec61c7030b36e859bfbc4696d30b878da065ea1b54ecbc1f580f",
+              "source": "assets/art/after74/CGNY10A.png"
+            },
+            "CGNY12A": {
+              "src": "../assets/art/after74/CGNY12A.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                160,
+                0,
+                1083,
+                1448
+              ],
+              "sha256": "e0dc97acef9a5fd2baf349f3235a1446dca1e8af90500b03629b99550f655850",
+              "source": "assets/art/after74/CGNY12A.png"
             }
           }
         }
@@ -46061,6 +46181,30 @@ window.ART_REVIEW_DATA = {
         "CGUS11HR",
         "CGUS19",
         "CGUS19HR"
+      ]
+    },
+    {
+      "id": "chapter-after-74",
+      "date": "after-74",
+      "name": "After Story · 父亲的归途",
+      "resources": [
+        "BG008A",
+        "BG102",
+        "BG107",
+        "BG108",
+        "BG110",
+        "CGNY10",
+        "CGNY10A",
+        "CGNY12",
+        "CGNY12A",
+        "CGSN10C",
+        "CGSN11C",
+        "CGSN11CH",
+        "CGSN14C",
+        "CGUS10",
+        "FGSB11A",
+        "FGSB11B",
+        "SHGET01"
       ]
     }
   ],
@@ -119936,7 +120080,343 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG008A": {
+      "id": "BG008A",
+      "resource": "BG008A",
+      "label": "BG008A · 父亲归途新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG008A": {
+              "src": "../reference/original/images/BG008A/BG008A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "22bf0b0a658d0b19fd69b1dfd45220784746076e29cf6be6d6ac90e5616f51ba",
+              "source": "reference/original/images/BG008A/BG008A.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG008A": {
+              "src": "../assets/art/after74/BG008A.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "1e2f18cac6748048e2a6816a9e48b376741f8971f37261a5d5b6edce9ccda678",
+              "source": "assets/art/after74/BG008A.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG108": {
+      "id": "BG108",
+      "resource": "BG108",
+      "label": "BG108 · 父亲归途新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG108": {
+              "src": "../reference/original/images/BG108/BG108.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "6f044979e426b917bc3daa49d75fc37abf111e9ba7b78afe509bde388a14b2fd",
+              "source": "reference/original/images/BG108/BG108.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG108": {
+              "src": "../assets/art/after74/BG108.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "70aafb2781e85b2e193d5263020095ed039eac0e080a75d982a8d9a7bac0900c",
+              "source": "assets/art/after74/BG108.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG110": {
+      "id": "BG110",
+      "resource": "BG110",
+      "label": "BG110 · 父亲归途新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG110": {
+              "src": "../reference/original/images/BG110/BG110.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "7cc5d6f9d98a71c0384868fb1bfc34a0a8ff4be458bbe605950897896447485e",
+              "source": "reference/original/images/BG110/BG110.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG110": {
+              "src": "../assets/art/april16-18/BG010.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "36cb48a40a83dd2f5ad1e564ebdf44dc261609abecd1d35d4fb71171feb0674b",
+              "source": "assets/art/april16-18/BG010.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNY10A": {
+      "id": "CGNY10A",
+      "resource": "CGNY10A",
+      "label": "CGNY10A · 父亲归途新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNY10A": {
+              "src": "../reference/original/images/cgny10a/cgny10a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                363,
+                0,
+                981,
+                960
+              ],
+              "sha256": "e049f62f786501e12b0ca4b65a81cf7770c73ba57bee987afc0966ee3f46a40e",
+              "source": "reference/original/images/cgny10a/cgny10a.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNY10A": {
+              "src": "../assets/art/after74/CGNY10A.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                161,
+                0,
+                1084,
+                1448
+              ],
+              "sha256": "cdabfc1641ebec61c7030b36e859bfbc4696d30b878da065ea1b54ecbc1f580f",
+              "source": "assets/art/after74/CGNY10A.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGNY12A": {
+      "id": "CGNY12A",
+      "resource": "CGNY12A",
+      "label": "CGNY12A · 父亲归途新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGNY12A": {
+              "src": "../reference/original/images/cgny12a/cgny12a.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                363,
+                0,
+                981,
+                960
+              ],
+              "sha256": "c42caee804b170e39cfbd589ba60f3fc2aa07d47c34ea5784f92a839a560368c",
+              "source": "reference/original/images/cgny12a/cgny12a.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGNY12A": {
+              "src": "../assets/art/after74/CGNY12A.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                160,
+                0,
+                1083,
+                1448
+              ],
+              "sha256": "e0dc97acef9a5fd2baf349f3235a1446dca1e8af90500b03629b99550f655850",
+              "source": "assets/art/after74/CGNY12A.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGSB11A": {
+      "id": "FGSB11A",
+      "resource": "FGSB11A",
+      "label": "FGSB11A · 父亲归途新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGSB11A": {
+              "src": "../reference/original/images/FGSB11A/FGSB11A.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "1df2c4b45da41bbd7fd1bfce3f1a6c9d5e4b92deb9c6e427b459d4473667f3a7",
+              "source": "reference/original/images/FGSB11A/FGSB11A.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGSB11A": {
+              "src": "../assets/art/after74/FGSB11A.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "71d298d8a57cb3ed847aa88145d46936a87884f563a176d5debaeb2c88b1d0e1",
+              "source": "assets/art/after74/FGSB11A.png"
+            }
+          }
+        }
+      ]
+    },
+    "FGSB11B": {
+      "id": "FGSB11B",
+      "resource": "FGSB11B",
+      "label": "FGSB11B · 父亲归途新增",
+      "kind": "cg",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "FGSB11B": {
+              "src": "../reference/original/images/FGSB11B/FGSB11B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "f94822bf4fa1fff81f09247ecd63022ec7e2609edf7d448a1f829f63456a09eb",
+              "source": "reference/original/images/FGSB11B/FGSB11B.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "FGSB11B": {
+              "src": "../assets/art/after74/FGSB11B.png",
+              "width": 1671,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1671,
+                941
+              ],
+              "sha256": "d9c69e3ba42ee6b3470203cd78f9f935c2ba8686aa6b1b0fe2223c33fc1f3907",
+              "source": "assets/art/after74/FGSB11B.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-73"
+  "defaultChapter": "chapter-after-74"
 };

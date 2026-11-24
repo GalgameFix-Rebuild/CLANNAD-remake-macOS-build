@@ -1,0 +1,386 @@
+{
+  "status": "completed",
+  "chapter_key": "after-74",
+  "title": "After Story · 父亲的归途",
+  "score_fingerprint": "967dda328d0c49bb",
+  "user_art_acceptance": "pending",
+  "review_scope": "Complete next-morning promise,full Naoyuki reconciliation and farewell,original delayed smile and once-only light reward. Six new raw PNGs,one source-identical existing-file alias,52 new voices and affected preceding family-night saves/history/navigation;prior evidence reused.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "f86586001e0659cd9b33a36b2cfce0522230bf67",
+    "previous_fingerprint": "5da2f02f777a6010",
+    "previous_events": 193500,
+    "previous_messages": 97916,
+    "previous_score": "assets/direction/opening-after73-complete-v5.json",
+    "previous_story": "assets/story/opening-after73-complete-v5.json",
+    "chapter_key": "after-74",
+    "title": "After Story · 父亲的归途",
+    "source_ranges": {
+      "seen6802.ss": [
+        3566,
+        4036
+      ]
+    },
+    "previous_art_count": 1506,
+    "previous_art_canonical_sha256": "18aee3a27d8b1855a0d22f35c626bacc8074e5e45443c3f691412f01b200a4b6",
+    "previous_scene_anchors": 4278,
+    "previous_scene_anchors_canonical_sha256": "955cd03a68663cf6f1013fa5c6f9800a065bba485989003ac9fbee675e3af29b",
+    "scope_notes": [
+      "Full original next morning,promise kept with Naoyuki,complete reconciliation,quiet night and next-morning farewell;source3566–4036,next19122710.",
+      "Seven logical assets,six raw PNGs and one alias BG110→BG010 proven originalRGBA identical;ten other resources reused. Whole FGSB11A/B contains Naoyuki only. No PNG page copies.",
+      "52 active voices,muted680210000 excluded and corrected680209970 retained. Original BUP_TIME2414 means2114ms delay plus300ms fade. Three metadata-only unsupported commands kept deliberately:OS title and two WINDOW_CLOSE_OFF. No invented800ms pauses,bath/headpat/handholdingCG.",
+      "Original Naoyuki clear flag and light increment are conditional and once-only;check genuine completion/replay and review-progress isolation. Keep original HGET sound/SHGET01 art,all music reused. Incremental affected previous family-night saves/history/navigation only."
+    ]
+  },
+  "totals": {
+    "messages": 98120,
+    "events": 193837,
+    "original_voices": 41532,
+    "logical_art_resources": 1513,
+    "canonical_art_pngs": 1505,
+    "checkpoints": 6469,
+    "timeline_anchors": 4327,
+    "timeline_kinds": {
+      "scene": 5577,
+      "choice": 306
+    },
+    "timeline_links": 6843
+  },
+  "incremental": {
+    "messages": 204,
+    "events": 337,
+    "original_voices_used": 52,
+    "new_voice_files": 52,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 6,
+    "new_portraits": 2,
+    "new_backgrounds": 2,
+    "new_whole_cgs": 2,
+    "new_logical_resources": 7,
+    "new_physical_aliases": 1,
+    "reused_art": 10,
+    "new_timeline_anchors": 49,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 4,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after74/python-tests.log",
+      "artifacts/after74/rust-tests.log",
+      "artifacts/after74/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after74/new-audio-verification.json",
+    "comparison": "artifacts/after74/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 56,
+      "record": "artifacts/after74/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 28,
+      "record": "artifacts/after74/native-saves/checkpoints.json"
+    },
+    "native-light": {
+      "count": 1,
+      "record": "artifacts/after74/native-light/checkpoints.json"
+    },
+    "native-light-sound": {
+      "count": 1,
+      "record": "artifacts/after74/native-light-sound/checkpoints.json"
+    }
+  },
+  "native_total": 86,
+  "manual_native_review": {
+    "status": "passed",
+    "raw_contacts_viewed": [
+      "naoyuki-alpha-review.jpg"
+    ],
+    "native_contacts_viewed": [
+      "native-review/native-navigation-0.jpg",
+      "native-review/native-navigation-1.jpg",
+      "native-review/native-navigation-2.jpg",
+      "native-review/native-navigation-3.jpg",
+      "native-review/native-saves-0.jpg",
+      "native-review/native-saves-1.jpg",
+      "native-review/native-light-0.jpg",
+      "native-review/native-light-sound-0.jpg"
+    ],
+    "focused_full_frames_viewed": [
+      "native-saves/saved-scenes/after74-art-CGNY12A.png",
+      "native-saves/saved-scenes/after74-art-CGNY10A.png",
+      "native-saves/saved-scenes/after74-art-FGSB11A.png",
+      "native-saves/saved-scenes/after74-art-FGSB11B.png",
+      "native-saves/saved-scenes/after74-delayed-before.png",
+      "native-saves/saved-scenes/after74-delayed-after.png",
+      "native-saves/saved-scenes/after74-art-BG110.png",
+      "native-light-sound/saved-scenes/after74-light-gain.png"
+    ],
+    "observed": "All six selected full raw PNGs viewed before adoption,original alias proof checked,and all86 actual navigation/art/save/replay/reward-phase cases inspected in eight contacts. Full new Naoyuki portraits preserve older adult identity,closed eyes,subtle closed neutral mouth versus smile,glasses/stubble/white cloth and soft pale morning light. WholeCGs show Naoyuki alone with original large closeup/headangle and exact morning streetbackground;all source anatomy/crop/light retained. Original10A/12A have identical alpha silhouettes,selected variants retain pose. Both eyes closed and neutral/worried-versus-kind mouth/brow differences retained. Full native delayed-before/after frames and middle unit snapshot confirm original2114ms delay/300ms fade with reused CGNY12→10. BG110 actual diagnostics point to existingBG010 file;unit asserts same art pointer/GPUtexture,no duplicate asset. Three actual CG transition saves preserve authored window keeping,old save resumes,new genuine completion-based replay skips second gain,old bad ending remains finished. Source SHGET01 hand/light graphic seen before flash;additionalactual7s load captures sourcewhite flash with HGET playing in5100+4800ms reward timeline. Nominal5.4s earlycapture preceded HGET because menus pause directorclock;no gameclock/timing changed. First completion ends sourceSIRO,cleared replayKURO. Review does not grant normal progress;isolated normal-profile test persists original clear flag. Ten reused bytes match committed baseline.",
+    "native_alias": {
+      "passed": true,
+      "diagnostic": "render base resource=BG110 scene=Chapter cg=none asset=assets/art/april16-18/BG010.png",
+      "source": "artifacts/after74/native-saves/checkpoints.json"
+    },
+    "native_light": {
+      "passed": true,
+      "node": "after-story.19122680",
+      "light_graphic": "render overlay resource=SHGET01 scene=Chapter cg=none asset=assets/art/may13/SHGET01.png",
+      "original_sound": "audio pcm0 id=HGET asset=assets/audio/effect-HGET.wav original=wav/HGET.nwa state=playing position_ms=1445 volume=1.000",
+      "actual_source_clock": "timeline=193833/193837 time_ms=2542036 event=wait source=seen6802.ss:4032 gate=Time { until_ms: 2545368, interruptible: false, barrier: Wait }",
+      "source": "artifacts/after74/native-light-sound/checkpoints.json",
+      "notes": "First additional5.4s nominal capture fell before source5100ms because opening/closing menus pauses the director clock. Focused7s capture confirms original HGET playing during source second4800ms wait. No game timing or clock changed."
+    },
+    "user_art_acceptance": "pending",
+    "resources": [
+      {
+        "resource": "BG108",
+        "sha256": "70aafb2781e85b2e193d5263020095ed039eac0e080a75d982a8d9a7bac0900c",
+        "actual_people": [],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after74-art-BG108.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGNY12A",
+        "sha256": "e0dc97acef9a5fd2baf349f3235a1446dca1e8af90500b03629b99550f655850",
+        "actual_people": [
+          "Naoyuki Okazaki"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after74-art-CGNY12A.png",
+        "result": "passed"
+      },
+      {
+        "resource": "FGSB11A",
+        "sha256": "71d298d8a57cb3ed847aa88145d46936a87884f563a176d5debaeb2c88b1d0e1",
+        "actual_people": [
+          "Naoyuki Okazaki"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after74-art-FGSB11A.png",
+        "result": "passed"
+      },
+      {
+        "resource": "BG008A",
+        "sha256": "1e2f18cac6748048e2a6816a9e48b376741f8971f37261a5d5b6edce9ccda678",
+        "actual_people": [],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after74-art-BG008A.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGNY10A",
+        "sha256": "cdabfc1641ebec61c7030b36e859bfbc4696d30b878da065ea1b54ecbc1f580f",
+        "actual_people": [
+          "Naoyuki Okazaki"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after74-art-CGNY10A.png",
+        "result": "passed"
+      },
+      {
+        "resource": "FGSB11B",
+        "sha256": "d9c69e3ba42ee6b3470203cd78f9f935c2ba8686aa6b1b0fe2223c33fc1f3907",
+        "actual_people": [
+          "Naoyuki Okazaki"
+        ],
+        "raw_review": "Full raw PNG viewed before adoption.  Raw bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after74-art-FGSB11B.png",
+        "result": "passed"
+      },
+      {
+        "resource": "BG110",
+        "sha256": "36cb48a40a83dd2f5ad1e564ebdf44dc261609abecd1d35d4fb71171feb0674b",
+        "actual_people": [],
+        "raw_review": "Original BG110 full PNG viewed; original BG110 and BG010 decoded1280x960 RGBA are byte-identical. Reuse existing canonical output/GPU asset without generating or copying any PNG. Native scene check pending.",
+        "native_screenshot": "native-saves/saved-scenes/after74-art-BG110.png",
+        "result": "passed"
+      }
+    ]
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19120630"
+    ],
+    "first_message": "after-story.19120640",
+    "first_background": "BG102",
+    "terminal_messages": [
+      "after-story.19122680"
+    ],
+    "last_message_background": "BG008A",
+    "first_completion_finished_background": "SIRO",
+    "cleared_replay_finished_background": "KURO",
+    "extra_end_fade_added": false,
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19122710",
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "predicate_only_fixtures": 0,
+    "genuine_entry_paths": 68,
+    "genuine_completion_replay_checked": true,
+    "branch_message_counts": [
+      204
+    ],
+    "all_new_node_snapshots_restored": 204,
+    "light_reward": {
+      "condition": "@直幸シナリオをクリアした ==0",
+      "set_flag": 1,
+      "increment": 1,
+      "inherited_counts": [
+        7,
+        8,
+        9
+      ],
+      "first_completed_counts": [
+        8,
+        9,
+        10
+      ],
+      "replay_gain": 0,
+      "macro_source": "seen9079.ss:67",
+      "graphic": "SHGET01",
+      "waits_ms": [
+        5100,
+        4800
+      ],
+      "sound": "HGET",
+      "final_white_ms": 500,
+      "native_visual_and_sound": {
+        "passed": true,
+        "node": "after-story.19122680",
+        "light_graphic": "render overlay resource=SHGET01 scene=Chapter cg=none asset=assets/art/may13/SHGET01.png",
+        "original_sound": "audio pcm0 id=HGET asset=assets/audio/effect-HGET.wav original=wav/HGET.nwa state=playing position_ms=1445 volume=1.000",
+        "actual_source_clock": "timeline=193833/193837 time_ms=2542036 event=wait source=seen6802.ss:4032 gate=Time { until_ms: 2545368, interruptible: false, barrier: Wait }",
+        "source": "artifacts/after74/native-light-sound/checkpoints.json",
+        "notes": "First additional5.4s nominal capture fell before source5100ms because opening/closing menus pauses the director clock. Focused7s capture confirms original HGET playing during source second4800ms wait. No game timing or clock changed."
+      }
+    },
+    "normal_progress_not_granted_by_inspection": true,
+    "normal_play_persists_clear_flag": true,
+    "original_character_tones": [],
+    "retained_character_tone": 0,
+    "prior_routes_and_menus_unchanged": true,
+    "concrete_date_invented": false,
+    "new_backgrounds": [
+      "BG108",
+      "BG008A"
+    ],
+    "new_portraits": [
+      "CGNY12A",
+      "CGNY10A"
+    ],
+    "new_whole_cgs": [
+      "FGSB11A",
+      "FGSB11B"
+    ],
+    "whole_cg_people": [
+      "Naoyuki Okazaki only"
+    ],
+    "original_music": [
+      "BGM08D",
+      "BGM01",
+      "BGM25B"
+    ],
+    "original_music_fades_ms": [
+      3000,
+      3000
+    ],
+    "new_music": [],
+    "muted_voices_excluded": [
+      "680210000"
+    ],
+    "corrected_voice_retained": "680209970",
+    "inherited_name_flag": {
+      "variable": "G[1600]",
+      "value": 1,
+      "new_assignment": false
+    },
+    "delayed_portrait": {
+      "node": "after-story.19121850",
+      "from_resource": "CGNY12",
+      "to_resource": "CGNY10",
+      "source_deadline_ms": 2414,
+      "delay_ms": 2114,
+      "fade_ms": 300,
+      "middle_snapshot_restored": true,
+      "before_after_native_checked": true
+    },
+    "whole_cg_source_durations_ms": [
+      2000,
+      1000,
+      1000
+    ],
+    "whole_cg_runtime_with_window_ms": [
+      2300,
+      1000,
+      1000
+    ],
+    "window_close_off_preserved": true,
+    "actual_timed_cg_snapshots_restored": 3,
+    "actual_light_snapshot_restored": true,
+    "native_timed_resume": [
+      "after-story.19122210",
+      "after-story.19122460",
+      "after-story.19122610"
+    ],
+    "source_alpha_bounds_scale": 0.75,
+    "adult_screen_height_preserved": true,
+    "alias": {
+      "resource": "BG110",
+      "canonical": "BG010",
+      "source_identical_rgba": {
+        "resource": "BG110",
+        "existing_resource": "BG010",
+        "source": "reference/original/images/BG110/BG110.png",
+        "same_decoded_rgba_sha256": "b63e18977e13e9286eb191d5b08088463cfd5bf4fc5ab647b2e18fdf2f0e1d0b",
+        "output": "assets/art/april16-18/BG010.png",
+        "output_sha256": "36cb48a40a83dd2f5ad1e564ebdf44dc261609abecd1d35d4fb71171feb0674b"
+      },
+      "same_native_art_pointer_and_texture": true
+    },
+    "no_added_bath_headpat_handholding_or_flashback_cg": true
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after74/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "340d452db0fc81c3d65e8ecef68aaf4ca45e5c1669bdfc9bbd66ce7178f5bfc7",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus this chapter only, preserving private UI/art/music changes.",
+      "base_commit": "f86586001e0659cd9b33a36b2cfce0522230bf67",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after74/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after74.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after74-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 6,
+    "new_logical_resources": 7,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

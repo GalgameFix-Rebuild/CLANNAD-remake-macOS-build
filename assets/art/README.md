@@ -281,3 +281,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 花田里的重逢：新增六张空背景、史乃与汐四张透明差分及朋也／汐完整拥抱CG，六项美术直接复用。保持儿童高度、原表情、和服与完整CG的手部／身体结构；原图与成图直接引用，无PNG副本。见 [provenance.json](after72/provenance.json)、[after72-reuse.json](after72-reuse.json) 与 [after72-verification.json](after72-verification.json)。
 
 - After Story 归途与家人的心意：新增三团子房间、夕阳公园与汐闭眼闭嘴帽子差分，35项美术直接复用；保持同场景结构、原表情与儿童高度。见 [provenance.json](after73/provenance.json)、[after73-reuse.json](after73-reuse.json) 与 [after73-verification.json](after73-verification.json)。
+
+- After Story 父亲的归途：新增六张原始PNG（街景两张、直幸两张透明晨光差分与两张完整告别CG）及一项现有文件别名，另十项资源直接复用。`BG110` 原图RGBA与 `BG010` 一致，运行时共用同一文件、素材指针和纹理；`FGSB11A/B` 实际人物为直幸。见 [provenance.json](after74/provenance.json)、[after74-reuse.json](after74-reuse.json) 与 [after74-verification.json](after74-verification.json)。

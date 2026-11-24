@@ -1,0 +1,113 @@
+{
+  "scope": "Naoyuki farewell: six raw PNGs,one existing-file alias and ten unchanged art resources reused directly. No PNG page copies.",
+  "resources": 17,
+  "new": 7,
+  "reused": 10,
+  "new_physical_pngs": 6,
+  "physical_aliases": 1,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "BG008A",
+      "output": "assets/art/after74/BG008A.png",
+      "sha256": "1e2f18cac6748048e2a6816a9e48b376741f8971f37261a5d5b6edce9ccda678",
+      "new": true
+    },
+    {
+      "resource": "BG102",
+      "output": "assets/art/after51/BG102.png",
+      "sha256": "90e050f35fef9fa2fb591b517ec945b9a1b61dae3e02d6851c4566ec821569c8",
+      "new": false
+    },
+    {
+      "resource": "BG107",
+      "output": "assets/art/after37/BG107.png",
+      "sha256": "7455bc67e7273fc359d20a81f660b427d5a0a1821f0a1522c84e7f19a54a1462",
+      "new": false
+    },
+    {
+      "resource": "BG108",
+      "output": "assets/art/after74/BG108.png",
+      "sha256": "70aafb2781e85b2e193d5263020095ed039eac0e080a75d982a8d9a7bac0900c",
+      "new": true
+    },
+    {
+      "resource": "BG110",
+      "output": "assets/art/april16-18/BG010.png",
+      "sha256": "36cb48a40a83dd2f5ad1e564ebdf44dc261609abecd1d35d4fb71171feb0674b",
+      "new": true
+    },
+    {
+      "resource": "CGNY10",
+      "output": "assets/art/april16-18/CGNY10.png",
+      "sha256": "475e0a1975d2ac9631992d58dc5ea644f0fd5bbc771b5c67e855b3a3c0910296",
+      "new": false
+    },
+    {
+      "resource": "CGNY10A",
+      "output": "assets/art/after74/CGNY10A.png",
+      "sha256": "cdabfc1641ebec61c7030b36e859bfbc4696d30b878da065ea1b54ecbc1f580f",
+      "new": true
+    },
+    {
+      "resource": "CGNY12",
+      "output": "assets/art/may01-02/CGNY12.png",
+      "sha256": "ae50bb62ba92efc82490c367eb97948e0095e4ea1cb8f19a399d9cfab928b236",
+      "new": false
+    },
+    {
+      "resource": "CGNY12A",
+      "output": "assets/art/after74/CGNY12A.png",
+      "sha256": "e0dc97acef9a5fd2baf349f3235a1446dca1e8af90500b03629b99550f655850",
+      "new": true
+    },
+    {
+      "resource": "CGSN10C",
+      "output": "assets/art/after69/CGSN10C.png",
+      "sha256": "078b6ef48c042667ccc15ed12933e7096feb751998b0974a49157a399df7ad7c",
+      "new": false
+    },
+    {
+      "resource": "CGSN11C",
+      "output": "assets/art/after69/CGSN11C.png",
+      "sha256": "0181c8f4820afc9396d013fc10623d809c8c83fddfc299339317e99201ed21bb",
+      "new": false
+    },
+    {
+      "resource": "CGSN11CH",
+      "output": "assets/art/after69/CGSN11CH.png",
+      "sha256": "63a97291d58fac2d275d0e76bf84ab6c33fb000f59573a0b83f5cc592aec8c1f",
+      "new": false
+    },
+    {
+      "resource": "CGSN14C",
+      "output": "assets/art/after69/CGSN14C.png",
+      "sha256": "c0eb2087f8e092ab3ac71eef8e1ee41f2e63b326d331117e40abb7cd4c033990",
+      "new": false
+    },
+    {
+      "resource": "CGUS10",
+      "output": "assets/art/after70/CGUS10.png",
+      "sha256": "24e253ae6f30bd2f561c51060d6c4b2496081116a4ff32ecb7b08f3d8949c121",
+      "new": false
+    },
+    {
+      "resource": "FGSB11A",
+      "output": "assets/art/after74/FGSB11A.png",
+      "sha256": "71d298d8a57cb3ed847aa88145d46936a87884f563a176d5debaeb2c88b1d0e1",
+      "new": true
+    },
+    {
+      "resource": "FGSB11B",
+      "output": "assets/art/after74/FGSB11B.png",
+      "sha256": "d9c69e3ba42ee6b3470203cd78f9f935c2ba8686aa6b1b0fe2223c33fc1f3907",
+      "new": true
+    },
+    {
+      "resource": "SHGET01",
+      "output": "assets/art/may13/SHGET01.png",
+      "sha256": "c930d9363b96abcd0d62d2d769ec7a7eee582652ac0d6d15965821d710747ffa",
+      "new": false
+    }
+  ]
+}
