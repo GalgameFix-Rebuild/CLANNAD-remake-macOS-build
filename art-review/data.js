@@ -14214,6 +14214,46 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGKY20B",
           "label": ""
+        },
+        {
+          "id": "CGKY11I",
+          "label": "CGKY11I · 父女生活新增"
+        },
+        {
+          "id": "CGKY12I",
+          "label": "CGKY12I · 父女生活新增"
+        },
+        {
+          "id": "CGKY12K",
+          "label": "CGKY12K · 父女生活新增"
+        },
+        {
+          "id": "CGKY16I",
+          "label": "CGKY16I · 父女生活新增"
+        },
+        {
+          "id": "CGKY18K",
+          "label": "CGKY18K · 父女生活新增"
+        },
+        {
+          "id": "CGKY19K",
+          "label": "CGKY19K · 父女生活新增"
+        },
+        {
+          "id": "CGKY20I",
+          "label": "CGKY20I · 父女生活新增"
+        },
+        {
+          "id": "CGKY21I",
+          "label": "CGKY21I · 父女生活新增"
+        },
+        {
+          "id": "CGKY22J",
+          "label": "CGKY22J · 父女生活新增"
+        },
+        {
+          "id": "CGKY24K",
+          "label": "CGKY24K · 父女生活新增"
         }
       ],
       "versions": [
@@ -15807,6 +15847,136 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "078aed487fb5ec3ff5fca14822b047b0f0a0ac5025d42dbba165e2fcb368bad8",
               "source": "reference/original/images/cgky20b/cgky20b.png"
+            },
+            "CGKY11I": {
+              "src": "../reference/original/images/cgky11i/cgky11i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "240e5144d65ed9dc1d93ed49f3b3cba2f9fd2fdb40d9783cc5ba9177ed9e6563",
+              "source": "reference/original/images/cgky11i/cgky11i.png"
+            },
+            "CGKY12I": {
+              "src": "../reference/original/images/cgky12i/cgky12i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "d10c241f8d770f6b1643ecd263a040d531be50fa681cb463e4a29153ddb02575",
+              "source": "reference/original/images/cgky12i/cgky12i.png"
+            },
+            "CGKY12K": {
+              "src": "../reference/original/images/cgky12k/cgky12k.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "28e47749f9aeb2a40de33f1a432ddf4b70f1e6bb33d07d9e528aaa1fa9b645b8",
+              "source": "reference/original/images/cgky12k/cgky12k.png"
+            },
+            "CGKY16I": {
+              "src": "../reference/original/images/cgky16i/cgky16i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "4e08e0665da4ef4375c694a9c9acf21356bb81a78c3eceb2f65df30670299993",
+              "source": "reference/original/images/cgky16i/cgky16i.png"
+            },
+            "CGKY18K": {
+              "src": "../reference/original/images/cgky18k/cgky18k.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "bda09541e4e513881a14078b1ae7a96bc3981be9ab4b0b269dd12eb5437bad2f",
+              "source": "reference/original/images/cgky18k/cgky18k.png"
+            },
+            "CGKY19K": {
+              "src": "../reference/original/images/cgky19k/cgky19k.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "5595c3870baa034f4fc9e28268241d2ea54c8abf77bca9a6f6d6cb3cec087820",
+              "source": "reference/original/images/cgky19k/cgky19k.png"
+            },
+            "CGKY20I": {
+              "src": "../reference/original/images/cgky20i/cgky20i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "dfdc5b97642c517d693c132b9942408595d42fb5ea7c3523aed17dbe72148430",
+              "source": "reference/original/images/cgky20i/cgky20i.png"
+            },
+            "CGKY21I": {
+              "src": "../reference/original/images/cgky21i/cgky21i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "9bd56d52a8c493d766c60ed023e2670879c9f76ef91caeba223db311da8f193e",
+              "source": "reference/original/images/cgky21i/cgky21i.png"
+            },
+            "CGKY22J": {
+              "src": "../reference/original/images/cgky22j/cgky22j.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "50b84b876cf1563654904f55107f8341e58445a2d640f90772f722df35d99bbc",
+              "source": "reference/original/images/cgky22j/cgky22j.png"
+            },
+            "CGKY24K": {
+              "src": "../reference/original/images/cgky24k/cgky24k.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "15eda80188d7746db664bc0d541fe8f6e1df98b51a72d90c0773c29d5315ad1c",
+              "source": "reference/original/images/cgky24k/cgky24k.png"
             }
           }
         },
@@ -17400,6 +17570,136 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "441e7ed18376441985745ef54ecebbc3deb8a25569801e5e14d3390d708e6830",
               "source": "assets/art/school-routes/CGKY20B.png"
+            },
+            "CGKY11I": {
+              "src": "../assets/art/after75/CGKY11I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                12,
+                42,
+                1077,
+                1448
+              ],
+              "sha256": "03bc62e89c68255cae02c6a381a83e798f4937d635ebf34e790c1bce1fa401cf",
+              "source": "assets/art/after75/CGKY11I.png"
+            },
+            "CGKY12I": {
+              "src": "../assets/art/after75/CGKY12I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                10,
+                40,
+                1080,
+                1448
+              ],
+              "sha256": "2f9a0064476ce140daa0410236e73608be73c919234839504899cbfb06a40237",
+              "source": "assets/art/after75/CGKY12I.png"
+            },
+            "CGKY12K": {
+              "src": "../assets/art/after75/CGKY12K.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                7,
+                38,
+                1084,
+                1448
+              ],
+              "sha256": "d792c8fbe694152e45edf26a958618c5cc722f23cd94d7cd696a0d4968ed7ba2",
+              "source": "assets/art/after75/CGKY12K.png"
+            },
+            "CGKY16I": {
+              "src": "../assets/art/after75/CGKY16I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                11,
+                39,
+                1079,
+                1448
+              ],
+              "sha256": "601befff99e0ea40b49246314e8f3a65e00a05a5d9e2297a44e015bbdc96541f",
+              "source": "assets/art/after75/CGKY16I.png"
+            },
+            "CGKY18K": {
+              "src": "../assets/art/after75/CGKY18K.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                5,
+                37,
+                1084,
+                1448
+              ],
+              "sha256": "7512945c158f805cee6c68a1005ea073862d530f18117f567812b9a049187bff",
+              "source": "assets/art/after75/CGKY18K.png"
+            },
+            "CGKY19K": {
+              "src": "../assets/art/after75/CGKY19K.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                6,
+                36,
+                1084,
+                1448
+              ],
+              "sha256": "9808c6ac9ba7face0de4cf64f7ac1693ce55971f73c37f368fd48bd4e92e3a91",
+              "source": "assets/art/after75/CGKY19K.png"
+            },
+            "CGKY20I": {
+              "src": "../assets/art/after75/CGKY20I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                10,
+                39,
+                1080,
+                1448
+              ],
+              "sha256": "f90505d30b3ddbc4ecede321dd8a58fb20e4bb45f828c2f8d7ccc048d1d3e7ae",
+              "source": "assets/art/after75/CGKY20I.png"
+            },
+            "CGKY21I": {
+              "src": "../assets/art/after75/CGKY21I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                11,
+                39,
+                1081,
+                1448
+              ],
+              "sha256": "700ed339db08812ab24019739ff6d71ade68cecd336ad463bf59795ca569bbde",
+              "source": "assets/art/after75/CGKY21I.png"
+            },
+            "CGKY22J": {
+              "src": "../assets/art/after75/CGKY22J.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                10,
+                40,
+                1080,
+                1448
+              ],
+              "sha256": "40715af7f24df789ea5ef7e0b51c2aed1c32223d993b3b317ea9a09c12df4e91",
+              "source": "assets/art/after75/CGKY22J.png"
+            },
+            "CGKY24K": {
+              "src": "../assets/art/after75/CGKY24K.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                2,
+                34,
+                1086,
+                1448
+              ],
+              "sha256": "83f7a21fcbbd9e4cfe6bee95468a7d41ccd5849e47677ef85dd30f90f131ff93",
+              "source": "assets/art/after75/CGKY24K.png"
             }
           }
         }
@@ -35680,6 +35980,22 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGBT17",
           "label": ""
+        },
+        {
+          "id": "CGBT20",
+          "label": "CGBT20 · 父女生活新增"
+        },
+        {
+          "id": "CGBT21",
+          "label": "CGBT21 · 父女生活新增"
+        },
+        {
+          "id": "CGBT23",
+          "label": "CGBT23 · 父女生活新增"
+        },
+        {
+          "id": "CGBT25",
+          "label": "CGBT25 · 父女生活新增"
         }
       ],
       "versions": [
@@ -35791,6 +36107,58 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "4e1263ca623f6e51a413627bc82233ed6e33eb568cbf77e46da1660df70d69a1",
               "source": "reference/original/images/cgbt17/cgbt17_cut000.png"
+            },
+            "CGBT20": {
+              "src": "../reference/original/images/cgbt20/cgbt20_cut000.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                356,
+                160,
+                932,
+                638
+              ],
+              "sha256": "43b7b988e554a3184908f9dee4b52f20bc0603a92e06d071a4dff0c9ccda14fb",
+              "source": "reference/original/images/cgbt20/cgbt20_cut000.png"
+            },
+            "CGBT21": {
+              "src": "../reference/original/images/cgbt21/cgbt21_cut000.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                356,
+                160,
+                932,
+                638
+              ],
+              "sha256": "4178c01480091f6629951f0434869cb018d67eaaafe2bf26614bd2f04a64f1aa",
+              "source": "reference/original/images/cgbt21/cgbt21_cut000.png"
+            },
+            "CGBT23": {
+              "src": "../reference/original/images/cgbt23/cgbt23_cut000.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                356,
+                160,
+                932,
+                638
+              ],
+              "sha256": "35d8622753fe94dda96a8ce57d6cc1cd9c592d9db477cdd2fb799db7039a7900",
+              "source": "reference/original/images/cgbt23/cgbt23_cut000.png"
+            },
+            "CGBT25": {
+              "src": "../reference/original/images/cgbt25/cgbt25_cut000.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                356,
+                160,
+                932,
+                638
+              ],
+              "sha256": "5662654779c1c60b60bf4edfa15091b1a2777914cc9f5c7fce46847761ea2c3c",
+              "source": "reference/original/images/cgbt25/cgbt25_cut000.png"
             }
           }
         },
@@ -35902,6 +36270,58 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "c360aef37b6e2df50035840b339996af6855f8cf3a46c4af28f32b1614d1b72a",
               "source": "assets/art/april22/CGBT17.png"
+            },
+            "CGBT20": {
+              "src": "../assets/art/after75/CGBT20.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                109,
+                361,
+                979,
+                1142
+              ],
+              "sha256": "eebfdeae2ead1ebe9fde335f9cb09e1921008e15c687b1b92d8702b79da78ea4",
+              "source": "assets/art/after75/CGBT20.png"
+            },
+            "CGBT21": {
+              "src": "../assets/art/after75/CGBT21.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                109,
+                361,
+                980,
+                1143
+              ],
+              "sha256": "6c7965ea1e0a6e3577d924d24127f8359e0143f3a5d3b3cae145a51c75e522e0",
+              "source": "assets/art/after75/CGBT21.png"
+            },
+            "CGBT23": {
+              "src": "../assets/art/after75/CGBT23.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                109,
+                359,
+                979,
+                1143
+              ],
+              "sha256": "bcbdf43d747ce2d03bed8a6ebdddf8eaac11d554f3e7b426f36748a93f4e7539",
+              "source": "assets/art/after75/CGBT23.png"
+            },
+            "CGBT25": {
+              "src": "../assets/art/after75/CGBT25.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                109,
+                357,
+                980,
+                1146
+              ],
+              "sha256": "0aeb0736b1855110f861a7053f073f9725656272b4bcbe36fd6de0c90e38fe92",
+              "source": "assets/art/after75/CGBT25.png"
             }
           }
         }
@@ -37383,6 +37803,30 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGUS11HR",
           "label": "CGUS11HR · 归途返家新增"
+        },
+        {
+          "id": "CGUS10C",
+          "label": "CGUS10C · 父女生活新增"
+        },
+        {
+          "id": "CGUS10K",
+          "label": "CGUS10K · 父女生活新增"
+        },
+        {
+          "id": "CGUS11K",
+          "label": "CGUS11K · 父女生活新增"
+        },
+        {
+          "id": "CGUS19K",
+          "label": "CGUS19K · 父女生活新增"
+        },
+        {
+          "id": "CGUS21C",
+          "label": "CGUS21C · 父女生活新增"
+        },
+        {
+          "id": "CGUS21K",
+          "label": "CGUS21K · 父女生活新增"
         }
       ],
       "versions": [
@@ -37637,6 +38081,84 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "f49dcf5a6e6c44b206a1110a6dc2ee929ea3fc2db5a741c55e64c1ae5ddec41d",
               "source": "reference/original/images/cgus11hr/cgus11hr.png"
+            },
+            "CGUS10C": {
+              "src": "../reference/original/images/cgus10c/cgus10c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "6888ffbe9819449dabd90fbc699099aae9e8067d533e04842e6adca7583009ea",
+              "source": "reference/original/images/cgus10c/cgus10c.png"
+            },
+            "CGUS10K": {
+              "src": "../reference/original/images/cgus10k/cgus10k.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "d3d439f3ac92348a460c877f005cb915819edb752d6ef781e018b2b8b0a45cff",
+              "source": "reference/original/images/cgus10k/cgus10k.png"
+            },
+            "CGUS11K": {
+              "src": "../reference/original/images/cgus11k/cgus11k.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "10cac5dbcddf5f13a7d910e4a8432837809079f09a12d323c3ec1c5e77e35a26",
+              "source": "reference/original/images/cgus11k/cgus11k.png"
+            },
+            "CGUS19K": {
+              "src": "../reference/original/images/cgus19k/cgus19k.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "833b18e749337b67ae1af5614c113a4a6742c86584b08bc2fa337ef20eb261e4",
+              "source": "reference/original/images/cgus19k/cgus19k.png"
+            },
+            "CGUS21C": {
+              "src": "../reference/original/images/cgus21c/cgus21c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "e16b82a7d3abea83524280f48f172f3511492e192ae74b9abaa537dfc19de6d5",
+              "source": "reference/original/images/cgus21c/cgus21c.png"
+            },
+            "CGUS21K": {
+              "src": "../reference/original/images/cgus21k/cgus21k.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "b968d629ebf83f07a9fbd37011f85cf3c3b6a57fac10473235375af6e1217171",
+              "source": "reference/original/images/cgus21k/cgus21k.png"
             }
           }
         },
@@ -37891,6 +38413,84 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "e040928a23d7d88d5fa4c4cc015b31b7c3da3c9390c18c5c1da4ff5086d142fd",
               "source": "assets/art/after73/CGUS11HR.png"
+            },
+            "CGUS10C": {
+              "src": "../assets/art/after75/CGUS10C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                183,
+                292,
+                908,
+                1448
+              ],
+              "sha256": "04b9f6266d890a6603998182d88f6b50c91a39f36dff5c44a100e625185fa62c",
+              "source": "assets/art/after75/CGUS10C.png"
+            },
+            "CGUS10K": {
+              "src": "../assets/art/after75/CGUS10K.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                169,
+                297,
+                908,
+                1448
+              ],
+              "sha256": "aed89e0100bedf0e00a7ade26486c95800c31e5e15ac4a8d083b4901ff65dae3",
+              "source": "assets/art/after75/CGUS10K.png"
+            },
+            "CGUS11K": {
+              "src": "../assets/art/after75/CGUS11K.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                167,
+                295,
+                909,
+                1448
+              ],
+              "sha256": "78679a345d96fc78f35f76dd4c752a521a110a6237a7e905b906378c54eac581",
+              "source": "assets/art/after75/CGUS11K.png"
+            },
+            "CGUS19K": {
+              "src": "../assets/art/after75/CGUS19K.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                163,
+                293,
+                908,
+                1448
+              ],
+              "sha256": "6231126ad6998cc0ddcec5627043bbecfcd7878e3fd782701e06c7723d568540",
+              "source": "assets/art/after75/CGUS19K.png"
+            },
+            "CGUS21C": {
+              "src": "../assets/art/after75/CGUS21C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                177,
+                290,
+                907,
+                1448
+              ],
+              "sha256": "6e119df638b908ddcc65ab42bdd719417bf3310681ea2e71799da14dd86e4f3b",
+              "source": "assets/art/after75/CGUS21C.png"
+            },
+            "CGUS21K": {
+              "src": "../assets/art/after75/CGUS21K.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                169,
+                296,
+                909,
+                1448
+              ],
+              "sha256": "01441113b94cab95fe0aa2463099dfbea76ce86b2482fe2a67b7122b66923934",
+              "source": "assets/art/after75/CGUS21K.png"
             }
           }
         }
@@ -46205,6 +46805,47 @@ window.ART_REVIEW_DATA = {
         "FGSB11A",
         "FGSB11B",
         "SHGET01"
+      ]
+    },
+    {
+      "id": "chapter-after-75",
+      "date": "after-75",
+      "name": "After Story · 父女的新生活",
+      "resources": [
+        "BG049",
+        "BG090",
+        "BG108",
+        "BG133B",
+        "BG141",
+        "BG144AN2",
+        "BG144B",
+        "BG144BN1",
+        "BG144BY",
+        "BG180",
+        "CGBT20",
+        "CGBT21",
+        "CGBT23",
+        "CGBT25",
+        "CGKY11I",
+        "CGKY12I",
+        "CGKY12K",
+        "CGKY16I",
+        "CGKY18K",
+        "CGKY19K",
+        "CGKY20I",
+        "CGKY21I",
+        "CGKY22J",
+        "CGKY24K",
+        "CGUS10",
+        "CGUS10C",
+        "CGUS10K",
+        "CGUS11K",
+        "CGUS19",
+        "CGUS19K",
+        "CGUS21C",
+        "CGUS21K",
+        "CGYS10H",
+        "CGYS11H"
       ]
     }
   ],
@@ -120416,7 +121057,1159 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG133B": {
+      "id": "BG133B",
+      "resource": "BG133B",
+      "label": "BG133B · 父女生活新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG133B": {
+              "src": "../reference/original/images/BG133B/BG133B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "7ee18a82ef2772ea947776032231bf1ea794cd093dee5c83f80ff71f81124fdc",
+              "source": "reference/original/images/BG133B/BG133B.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG133B": {
+              "src": "../assets/art/after75/BG133B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "de90136ef517b1a322e500396c4f901b881680b7e7cff6886fa65c667023e201",
+              "source": "assets/art/after75/BG133B.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG144B": {
+      "id": "BG144B",
+      "resource": "BG144B",
+      "label": "BG144B · 父女生活新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG144B": {
+              "src": "../reference/original/images/BG144B/BG144B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "89856fbe1b4ea6c1c80eff5030fa8b3caac182fa5e7083401021e24be709fffd",
+              "source": "reference/original/images/BG144B/BG144B.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG144B": {
+              "src": "../assets/art/after75/BG144B.png",
+              "width": 1670,
+              "height": 942,
+              "bounds": [
+                0,
+                0,
+                1670,
+                942
+              ],
+              "sha256": "c35cd01958194d63c12e39ef4bc68bba9e05c91ad8b589a3eeeaa88120e266db",
+              "source": "assets/art/after75/BG144B.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG144BN1": {
+      "id": "BG144BN1",
+      "resource": "BG144BN1",
+      "label": "BG144BN1 · 父女生活新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG144BN1": {
+              "src": "../reference/original/images/BG144BN1/BG144BN1.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "9964d60f853b91d98df5453e0c0ae2637824a26b37f1b098443a15b279712bba",
+              "source": "reference/original/images/BG144BN1/BG144BN1.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG144BN1": {
+              "src": "../assets/art/after75/BG144BN1.png",
+              "width": 1670,
+              "height": 942,
+              "bounds": [
+                0,
+                0,
+                1670,
+                942
+              ],
+              "sha256": "1a37d8da2d139b9744d3e9e03e5f7bc0d747f04c414f088335ece7a4be83b78c",
+              "source": "assets/art/after75/BG144BN1.png"
+            }
+          }
+        }
+      ]
+    },
+    "BG144BY": {
+      "id": "BG144BY",
+      "resource": "BG144BY",
+      "label": "BG144BY · 父女生活新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG144BY": {
+              "src": "../reference/original/images/BG144BY/BG144BY.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "66e1593490b67b2bc29c861dd29086e0fae7dc952c85f21b0310f9a7c923071a",
+              "source": "reference/original/images/BG144BY/BG144BY.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG144BY": {
+              "src": "../assets/art/after75/BG144BY.png",
+              "width": 1670,
+              "height": 942,
+              "bounds": [
+                0,
+                0,
+                1670,
+                942
+              ],
+              "sha256": "34e94bb1c430e15e4e97f3901823c580d5b4317e994f1945b776cd2c7244c615",
+              "source": "assets/art/after75/BG144BY.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGBT20": {
+      "id": "CGBT20",
+      "resource": "CGBT20",
+      "label": "CGBT20 · 父女生活新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGBT20": {
+              "src": "../reference/original/images/cgbt20/cgbt20_cut000.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                356,
+                160,
+                932,
+                638
+              ],
+              "sha256": "43b7b988e554a3184908f9dee4b52f20bc0603a92e06d071a4dff0c9ccda14fb",
+              "source": "reference/original/images/cgbt20/cgbt20_cut000.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGBT20": {
+              "src": "../assets/art/after75/CGBT20.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                109,
+                361,
+                979,
+                1142
+              ],
+              "sha256": "eebfdeae2ead1ebe9fde335f9cb09e1921008e15c687b1b92d8702b79da78ea4",
+              "source": "assets/art/after75/CGBT20.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGBT21": {
+      "id": "CGBT21",
+      "resource": "CGBT21",
+      "label": "CGBT21 · 父女生活新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGBT21": {
+              "src": "../reference/original/images/cgbt21/cgbt21_cut000.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                356,
+                160,
+                932,
+                638
+              ],
+              "sha256": "4178c01480091f6629951f0434869cb018d67eaaafe2bf26614bd2f04a64f1aa",
+              "source": "reference/original/images/cgbt21/cgbt21_cut000.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGBT21": {
+              "src": "../assets/art/after75/CGBT21.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                109,
+                361,
+                980,
+                1143
+              ],
+              "sha256": "6c7965ea1e0a6e3577d924d24127f8359e0143f3a5d3b3cae145a51c75e522e0",
+              "source": "assets/art/after75/CGBT21.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGBT23": {
+      "id": "CGBT23",
+      "resource": "CGBT23",
+      "label": "CGBT23 · 父女生活新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGBT23": {
+              "src": "../reference/original/images/cgbt23/cgbt23_cut000.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                356,
+                160,
+                932,
+                638
+              ],
+              "sha256": "35d8622753fe94dda96a8ce57d6cc1cd9c592d9db477cdd2fb799db7039a7900",
+              "source": "reference/original/images/cgbt23/cgbt23_cut000.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGBT23": {
+              "src": "../assets/art/after75/CGBT23.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                109,
+                359,
+                979,
+                1143
+              ],
+              "sha256": "bcbdf43d747ce2d03bed8a6ebdddf8eaac11d554f3e7b426f36748a93f4e7539",
+              "source": "assets/art/after75/CGBT23.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGBT25": {
+      "id": "CGBT25",
+      "resource": "CGBT25",
+      "label": "CGBT25 · 父女生活新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGBT25": {
+              "src": "../reference/original/images/cgbt25/cgbt25_cut000.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                356,
+                160,
+                932,
+                638
+              ],
+              "sha256": "5662654779c1c60b60bf4edfa15091b1a2777914cc9f5c7fce46847761ea2c3c",
+              "source": "reference/original/images/cgbt25/cgbt25_cut000.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGBT25": {
+              "src": "../assets/art/after75/CGBT25.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                109,
+                357,
+                980,
+                1146
+              ],
+              "sha256": "0aeb0736b1855110f861a7053f073f9725656272b4bcbe36fd6de0c90e38fe92",
+              "source": "assets/art/after75/CGBT25.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY11I": {
+      "id": "CGKY11I",
+      "resource": "CGKY11I",
+      "label": "CGKY11I · 父女生活新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY11I": {
+              "src": "../reference/original/images/cgky11i/cgky11i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "240e5144d65ed9dc1d93ed49f3b3cba2f9fd2fdb40d9783cc5ba9177ed9e6563",
+              "source": "reference/original/images/cgky11i/cgky11i.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY11I": {
+              "src": "../assets/art/after75/CGKY11I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                12,
+                42,
+                1077,
+                1448
+              ],
+              "sha256": "03bc62e89c68255cae02c6a381a83e798f4937d635ebf34e790c1bce1fa401cf",
+              "source": "assets/art/after75/CGKY11I.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY12I": {
+      "id": "CGKY12I",
+      "resource": "CGKY12I",
+      "label": "CGKY12I · 父女生活新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY12I": {
+              "src": "../reference/original/images/cgky12i/cgky12i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "d10c241f8d770f6b1643ecd263a040d531be50fa681cb463e4a29153ddb02575",
+              "source": "reference/original/images/cgky12i/cgky12i.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY12I": {
+              "src": "../assets/art/after75/CGKY12I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                10,
+                40,
+                1080,
+                1448
+              ],
+              "sha256": "2f9a0064476ce140daa0410236e73608be73c919234839504899cbfb06a40237",
+              "source": "assets/art/after75/CGKY12I.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY12K": {
+      "id": "CGKY12K",
+      "resource": "CGKY12K",
+      "label": "CGKY12K · 父女生活新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY12K": {
+              "src": "../reference/original/images/cgky12k/cgky12k.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "28e47749f9aeb2a40de33f1a432ddf4b70f1e6bb33d07d9e528aaa1fa9b645b8",
+              "source": "reference/original/images/cgky12k/cgky12k.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY12K": {
+              "src": "../assets/art/after75/CGKY12K.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                7,
+                38,
+                1084,
+                1448
+              ],
+              "sha256": "d792c8fbe694152e45edf26a958618c5cc722f23cd94d7cd696a0d4968ed7ba2",
+              "source": "assets/art/after75/CGKY12K.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY16I": {
+      "id": "CGKY16I",
+      "resource": "CGKY16I",
+      "label": "CGKY16I · 父女生活新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY16I": {
+              "src": "../reference/original/images/cgky16i/cgky16i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "4e08e0665da4ef4375c694a9c9acf21356bb81a78c3eceb2f65df30670299993",
+              "source": "reference/original/images/cgky16i/cgky16i.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY16I": {
+              "src": "../assets/art/after75/CGKY16I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                11,
+                39,
+                1079,
+                1448
+              ],
+              "sha256": "601befff99e0ea40b49246314e8f3a65e00a05a5d9e2297a44e015bbdc96541f",
+              "source": "assets/art/after75/CGKY16I.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY18K": {
+      "id": "CGKY18K",
+      "resource": "CGKY18K",
+      "label": "CGKY18K · 父女生活新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY18K": {
+              "src": "../reference/original/images/cgky18k/cgky18k.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "bda09541e4e513881a14078b1ae7a96bc3981be9ab4b0b269dd12eb5437bad2f",
+              "source": "reference/original/images/cgky18k/cgky18k.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY18K": {
+              "src": "../assets/art/after75/CGKY18K.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                5,
+                37,
+                1084,
+                1448
+              ],
+              "sha256": "7512945c158f805cee6c68a1005ea073862d530f18117f567812b9a049187bff",
+              "source": "assets/art/after75/CGKY18K.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY19K": {
+      "id": "CGKY19K",
+      "resource": "CGKY19K",
+      "label": "CGKY19K · 父女生活新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY19K": {
+              "src": "../reference/original/images/cgky19k/cgky19k.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "5595c3870baa034f4fc9e28268241d2ea54c8abf77bca9a6f6d6cb3cec087820",
+              "source": "reference/original/images/cgky19k/cgky19k.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY19K": {
+              "src": "../assets/art/after75/CGKY19K.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                6,
+                36,
+                1084,
+                1448
+              ],
+              "sha256": "9808c6ac9ba7face0de4cf64f7ac1693ce55971f73c37f368fd48bd4e92e3a91",
+              "source": "assets/art/after75/CGKY19K.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY20I": {
+      "id": "CGKY20I",
+      "resource": "CGKY20I",
+      "label": "CGKY20I · 父女生活新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY20I": {
+              "src": "../reference/original/images/cgky20i/cgky20i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "dfdc5b97642c517d693c132b9942408595d42fb5ea7c3523aed17dbe72148430",
+              "source": "reference/original/images/cgky20i/cgky20i.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY20I": {
+              "src": "../assets/art/after75/CGKY20I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                10,
+                39,
+                1080,
+                1448
+              ],
+              "sha256": "f90505d30b3ddbc4ecede321dd8a58fb20e4bb45f828c2f8d7ccc048d1d3e7ae",
+              "source": "assets/art/after75/CGKY20I.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY21I": {
+      "id": "CGKY21I",
+      "resource": "CGKY21I",
+      "label": "CGKY21I · 父女生活新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY21I": {
+              "src": "../reference/original/images/cgky21i/cgky21i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "9bd56d52a8c493d766c60ed023e2670879c9f76ef91caeba223db311da8f193e",
+              "source": "reference/original/images/cgky21i/cgky21i.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY21I": {
+              "src": "../assets/art/after75/CGKY21I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                11,
+                39,
+                1081,
+                1448
+              ],
+              "sha256": "700ed339db08812ab24019739ff6d71ade68cecd336ad463bf59795ca569bbde",
+              "source": "assets/art/after75/CGKY21I.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY22J": {
+      "id": "CGKY22J",
+      "resource": "CGKY22J",
+      "label": "CGKY22J · 父女生活新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY22J": {
+              "src": "../reference/original/images/cgky22j/cgky22j.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "50b84b876cf1563654904f55107f8341e58445a2d640f90772f722df35d99bbc",
+              "source": "reference/original/images/cgky22j/cgky22j.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY22J": {
+              "src": "../assets/art/after75/CGKY22J.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                10,
+                40,
+                1080,
+                1448
+              ],
+              "sha256": "40715af7f24df789ea5ef7e0b51c2aed1c32223d993b3b317ea9a09c12df4e91",
+              "source": "assets/art/after75/CGKY22J.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY24K": {
+      "id": "CGKY24K",
+      "resource": "CGKY24K",
+      "label": "CGKY24K · 父女生活新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY24K": {
+              "src": "../reference/original/images/cgky24k/cgky24k.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "15eda80188d7746db664bc0d541fe8f6e1df98b51a72d90c0773c29d5315ad1c",
+              "source": "reference/original/images/cgky24k/cgky24k.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY24K": {
+              "src": "../assets/art/after75/CGKY24K.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                2,
+                34,
+                1086,
+                1448
+              ],
+              "sha256": "83f7a21fcbbd9e4cfe6bee95468a7d41ccd5849e47677ef85dd30f90f131ff93",
+              "source": "assets/art/after75/CGKY24K.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS10C": {
+      "id": "CGUS10C",
+      "resource": "CGUS10C",
+      "label": "CGUS10C · 父女生活新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS10C": {
+              "src": "../reference/original/images/cgus10c/cgus10c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "6888ffbe9819449dabd90fbc699099aae9e8067d533e04842e6adca7583009ea",
+              "source": "reference/original/images/cgus10c/cgus10c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS10C": {
+              "src": "../assets/art/after75/CGUS10C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                183,
+                292,
+                908,
+                1448
+              ],
+              "sha256": "04b9f6266d890a6603998182d88f6b50c91a39f36dff5c44a100e625185fa62c",
+              "source": "assets/art/after75/CGUS10C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS10K": {
+      "id": "CGUS10K",
+      "resource": "CGUS10K",
+      "label": "CGUS10K · 父女生活新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS10K": {
+              "src": "../reference/original/images/cgus10k/cgus10k.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "d3d439f3ac92348a460c877f005cb915819edb752d6ef781e018b2b8b0a45cff",
+              "source": "reference/original/images/cgus10k/cgus10k.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS10K": {
+              "src": "../assets/art/after75/CGUS10K.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                169,
+                297,
+                908,
+                1448
+              ],
+              "sha256": "aed89e0100bedf0e00a7ade26486c95800c31e5e15ac4a8d083b4901ff65dae3",
+              "source": "assets/art/after75/CGUS10K.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS11K": {
+      "id": "CGUS11K",
+      "resource": "CGUS11K",
+      "label": "CGUS11K · 父女生活新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS11K": {
+              "src": "../reference/original/images/cgus11k/cgus11k.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "10cac5dbcddf5f13a7d910e4a8432837809079f09a12d323c3ec1c5e77e35a26",
+              "source": "reference/original/images/cgus11k/cgus11k.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS11K": {
+              "src": "../assets/art/after75/CGUS11K.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                167,
+                295,
+                909,
+                1448
+              ],
+              "sha256": "78679a345d96fc78f35f76dd4c752a521a110a6237a7e905b906378c54eac581",
+              "source": "assets/art/after75/CGUS11K.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS19K": {
+      "id": "CGUS19K",
+      "resource": "CGUS19K",
+      "label": "CGUS19K · 父女生活新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS19K": {
+              "src": "../reference/original/images/cgus19k/cgus19k.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "833b18e749337b67ae1af5614c113a4a6742c86584b08bc2fa337ef20eb261e4",
+              "source": "reference/original/images/cgus19k/cgus19k.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS19K": {
+              "src": "../assets/art/after75/CGUS19K.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                163,
+                293,
+                908,
+                1448
+              ],
+              "sha256": "6231126ad6998cc0ddcec5627043bbecfcd7878e3fd782701e06c7723d568540",
+              "source": "assets/art/after75/CGUS19K.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS21C": {
+      "id": "CGUS21C",
+      "resource": "CGUS21C",
+      "label": "CGUS21C · 父女生活新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS21C": {
+              "src": "../reference/original/images/cgus21c/cgus21c.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                444,
+                375,
+                839,
+                960
+              ],
+              "sha256": "e16b82a7d3abea83524280f48f172f3511492e192ae74b9abaa537dfc19de6d5",
+              "source": "reference/original/images/cgus21c/cgus21c.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS21C": {
+              "src": "../assets/art/after75/CGUS21C.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                177,
+                290,
+                907,
+                1448
+              ],
+              "sha256": "6e119df638b908ddcc65ab42bdd719417bf3310681ea2e71799da14dd86e4f3b",
+              "source": "assets/art/after75/CGUS21C.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS21K": {
+      "id": "CGUS21K",
+      "resource": "CGUS21K",
+      "label": "CGUS21K · 父女生活新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS21K": {
+              "src": "../reference/original/images/cgus21k/cgus21k.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "b968d629ebf83f07a9fbd37011f85cf3c3b6a57fac10473235375af6e1217171",
+              "source": "reference/original/images/cgus21k/cgus21k.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS21K": {
+              "src": "../assets/art/after75/CGUS21K.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                169,
+                296,
+                909,
+                1448
+              ],
+              "sha256": "01441113b94cab95fe0aa2463099dfbea76ce86b2482fe2a67b7122b66923934",
+              "source": "assets/art/after75/CGUS21K.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-74"
+  "defaultChapter": "chapter-after-75"
 };

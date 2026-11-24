@@ -1,0 +1,52 @@
+{
+  "scope": "Isolated original unmet-Fujibayashi teacher predicate. All eleven current genuine profiles have @@藤林姉妹と渚知り合った=1; do not represent this synthetic source0 fixture as recovered normal player progress. Only new alternative teacher messages are added.",
+  "fixtures": [
+    {
+      "id": "unmet-fujibayashi-teacher-predicate",
+      "base_profile_file": "assets/direction/after44-review-profiles.json",
+      "base_profile_index": 0,
+      "overrides": {
+        "@@藤林姉妹と渚知り合った": 0
+      },
+      "synthetic": true,
+      "normal_progress_granted": false,
+      "expected_exclusive_messages": [
+        "after-story.19123810",
+        "after-story.19123820",
+        "after-story.19123830",
+        "after-story.19123840",
+        "after-story.19123850",
+        "after-story.19123860",
+        "after-story.19123870",
+        "after-story.19123880",
+        "after-story.19123890",
+        "after-story.19123900",
+        "after-story.19123910",
+        "after-story.19123920",
+        "after-story.19123930",
+        "after-story.19123940",
+        "after-story.19123950",
+        "after-story.19123960",
+        "after-story.19123970",
+        "after-story.19123980",
+        "after-story.19123990",
+        "after-story.19124000",
+        "after-story.19124010",
+        "after-story.19124020",
+        "after-story.19124030",
+        "after-story.19124040",
+        "after-story.19124050",
+        "after-story.19124060",
+        "after-story.19124070",
+        "after-story.19124080",
+        "after-story.19124090",
+        "after-story.19124100",
+        "after-story.19124110",
+        "after-story.19124120",
+        "after-story.19124130",
+        "after-story.19124140",
+        "after-story.19124150"
+      ]
+    }
+  ]
+}

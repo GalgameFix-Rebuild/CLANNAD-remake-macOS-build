@@ -1,0 +1,536 @@
+{
+  "status": "completed",
+  "chapter_key": "after-75",
+  "title": "After Story · 父女的新生活",
+  "score_fingerprint": "db098797a213ede5",
+  "user_art_acceptance": "pending",
+  "review_scope": "Full original new father-daughter daily life and both kindergarten teacher branches,including bounded111-message seen3001#Z00 call/return.24 new raw PNGs,73 voices and affected previous farewell/reward saves/history/navigation only.",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "551397c2ed484696fcad93f9dc33bcb5df6b9eca",
+    "previous_fingerprint": "967dda328d0c49bb",
+    "previous_events": 193837,
+    "previous_messages": 98120,
+    "previous_score": "assets/direction/opening-after74-complete-v5.json",
+    "previous_story": "assets/story/opening-after74-complete-v5.json",
+    "chapter_key": "after-75",
+    "title": "After Story · 父女的新生活",
+    "source_ranges": {
+      "seen6802.ss": [
+        4037,
+        4369
+      ],
+      "seen3001.ss": [
+        1,
+        313
+      ]
+    },
+    "previous_art_count": 1513,
+    "previous_art_canonical_sha256": "d80f678d28b2c34461bdf9607f62d6ab0482539ce1083b63a27cc8420c0b3f91",
+    "previous_scene_anchors": 4327,
+    "previous_scene_anchors_canonical_sha256": "96df76f7d40ba186d0b6f3facec08f1ef1f56e5b6689990147f979c607e5eb33",
+    "scope_notes": [
+      "Original seen6802:4037–4369 including title prelude and complete daily life/common summer-ending24160;called seen3001#Z00:1–313 includes all111 original Botan/Kyou messages. Later #Z01 is excluded. Next chapter starts4370 including Fuko/Kouko skip predicate.",
+      "All11 genuine profiles met Fujibayashis:219 messages/path. One explicitly synthetic source0 fixture preserves complete alternative Ichii teacher35 messages,143 messages/path,without granting normal progress. Distinct kyou-after namespace preserves source02000010..02001110.",
+      "24 raw PNGs:four backgrounds,10 Kyou teacher,six child Ushio,four adult Botan;ten other resources directly reused. Source alpha bounds×.75 retain child/animal scale. Full embedded crowd and all poses/expressions inspected;review pages direct source files,no PNG copies.",
+      "73 active original voices;commented alternate voice-channel declarations not executed. Existing BGM17A reused;source3000/4000ms music fades and1000ms prelude wait,one OS-title metadata command. No extra singing track/SFX/CG. Previous Naoyuki clear/light remains set once and inherited8/9/10 counts unchanged. Incremental affected farewell/reward saves/history/navigation only."
+    ]
+  },
+  "totals": {
+    "messages": 98374,
+    "events": 194271,
+    "original_voices": 41605,
+    "logical_art_resources": 1537,
+    "canonical_art_pngs": 1529,
+    "checkpoints": 6575,
+    "timeline_anchors": 4409,
+    "timeline_kinds": {
+      "scene": 5659,
+      "choice": 306
+    },
+    "timeline_links": 6926
+  },
+  "incremental": {
+    "messages": 254,
+    "events": 434,
+    "original_voices_used": 73,
+    "new_voice_files": 73,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 24,
+    "new_portraits": 20,
+    "new_backgrounds": 4,
+    "new_whole_cgs": 0,
+    "new_logical_resources": 24,
+    "new_physical_aliases": 0,
+    "reused_art": 10,
+    "new_timeline_anchors": 82,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 4,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after75/python-tests.log",
+      "artifacts/after75/rust-tests.log",
+      "artifacts/after75/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after75/new-audio-verification.json",
+    "comparison": "artifacts/after75/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 106,
+      "record": "artifacts/after75/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 42,
+      "record": "artifacts/after75/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 148,
+  "manual_native_review": {
+    "status": "passed",
+    "raw_contacts_viewed": [
+      "kyou-alpha-review.jpg",
+      "ushio-botan-alpha-review.jpg",
+      "BG133B-final-crowd-review.jpg"
+    ],
+    "native_contacts_viewed": [
+      "native-review/native-navigation-0.jpg",
+      "native-review/native-navigation-1.jpg",
+      "native-review/native-navigation-2.jpg",
+      "native-review/native-navigation-3.jpg",
+      "native-review/native-navigation-4.jpg",
+      "native-review/native-navigation-5.jpg",
+      "native-review/native-navigation-6.jpg",
+      "native-review/native-saves-0.jpg",
+      "native-review/native-saves-1.jpg",
+      "native-review/native-saves-2.jpg"
+    ],
+    "focused_full_frames_viewed": [
+      "native-saves/saved-scenes/after75-art-CGKY12K.png",
+      "native-saves/saved-scenes/after75-art-CGUS10C.png",
+      "native-saves/saved-scenes/after75-art-CGBT20.png",
+      "native-saves/saved-scenes/after75-art-BG133B.png",
+      "native-saves/saved-scenes/after75-art-BG144BN1.png",
+      "native-saves/saved-scenes/after75-art-CGUS10K.png"
+    ],
+    "all_24_raw_pngs_viewed": true,
+    "all_42_native_saved_cases_viewed": true,
+    "all_148_cases_viewed": true,
+    "user_art_acceptance": "pending",
+    "native_navigation_count": 106,
+    "native_saved_case_count": 42,
+    "native_controller_recovery": {
+      "status": "completed evidence recovered",
+      "controller_returncode": 143,
+      "child_exit_status_recorded": false,
+      "success_log_observed": true,
+      "navigation_count": 106,
+      "saved_case_count": 42,
+      "both_cleanup_records_closed": true,
+      "pin_in_use": false,
+      "reason": "Both asynchronous controller sessions ended with143 after navigation child emitted its complete success marker and wrote cleanup. Recovered completion from exact case records,success log and closed resources;no native cases repeated.",
+      "new_runtime_or_content_change": false
+    },
+    "observed": "All24 full raw images and20 sprite gray composites viewed before adoption; final kindergarten crowd independently enlarged. All148 new native navigation/art/live/timed/finished/callee/teacher-condition cases viewed in ten contacts. Six full frames additionally inspect Kyou chin-hand/supporting-arm pose and teacher wardrobe,hair/face/neutral daylight,child pajamas and hat/uniform height,source-position complete adult boar insert,whole embedded kindergarten crowd and curtain-closed lights-on apartment with three plushes. Original small eye/mouth and three arm-pose differences remain distinct;child and full-animal insert preserve original screen-height/layout rather than adult-human height. Native captions remain undated;prior reward/introwait and both final-return timed saves resume correctly with readable rollback. First new-message diagnostic confirms unchanged BGM17A playing. No invented extraCGs or singing audio;ten reused art bytes match baseline.",
+    "resources": [
+      {
+        "resource": "BG133B",
+        "sha256": "de90136ef517b1a322e500396c4f901b881680b7e7cff6886fa65c667023e201",
+        "actual_people": [
+          "anonymous kindergarten parents,teacher and children"
+        ],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-BG133B.png",
+        "result": "passed"
+      },
+      {
+        "resource": "BG144B",
+        "sha256": "c35cd01958194d63c12e39ef4bc68bba9e05c91ad8b589a3eeeaa88120e266db",
+        "actual_people": [],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-BG144B.png",
+        "result": "passed"
+      },
+      {
+        "resource": "BG144BN1",
+        "sha256": "1a37d8da2d139b9744d3e9e03e5f7bc0d747f04c414f088335ece7a4be83b78c",
+        "actual_people": [],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-BG144BN1.png",
+        "result": "passed"
+      },
+      {
+        "resource": "BG144BY",
+        "sha256": "34e94bb1c430e15e4e97f3901823c580d5b4317e994f1945b776cd2c7244c615",
+        "actual_people": [],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-BG144BY.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGBT20",
+        "sha256": "eebfdeae2ead1ebe9fde335f9cb09e1921008e15c687b1b92d8702b79da78ea4",
+        "actual_people": [
+          "adult Botan boar"
+        ],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-CGBT20.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGBT21",
+        "sha256": "6c7965ea1e0a6e3577d924d24127f8359e0143f3a5d3b3cae145a51c75e522e0",
+        "actual_people": [
+          "adult Botan boar"
+        ],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-CGBT21.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGBT23",
+        "sha256": "bcbdf43d747ce2d03bed8a6ebdddf8eaac11d554f3e7b426f36748a93f4e7539",
+        "actual_people": [
+          "adult Botan boar"
+        ],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-CGBT23.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGBT25",
+        "sha256": "0aeb0736b1855110f861a7053f073f9725656272b4bcbe36fd6de0c90e38fe92",
+        "actual_people": [
+          "adult Botan boar"
+        ],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-CGBT25.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGKY11I",
+        "sha256": "03bc62e89c68255cae02c6a381a83e798f4937d635ebf34e790c1bce1fa401cf",
+        "actual_people": [
+          "Kyou Fujibayashi"
+        ],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-CGKY11I.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGKY12I",
+        "sha256": "2f9a0064476ce140daa0410236e73608be73c919234839504899cbfb06a40237",
+        "actual_people": [
+          "Kyou Fujibayashi"
+        ],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-CGKY12I.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGKY12K",
+        "sha256": "d792c8fbe694152e45edf26a958618c5cc722f23cd94d7cd696a0d4968ed7ba2",
+        "actual_people": [
+          "Kyou Fujibayashi"
+        ],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-CGKY12K.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGKY16I",
+        "sha256": "601befff99e0ea40b49246314e8f3a65e00a05a5d9e2297a44e015bbdc96541f",
+        "actual_people": [
+          "Kyou Fujibayashi"
+        ],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-CGKY16I.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGKY18K",
+        "sha256": "7512945c158f805cee6c68a1005ea073862d530f18117f567812b9a049187bff",
+        "actual_people": [
+          "Kyou Fujibayashi"
+        ],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-CGKY18K.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGKY19K",
+        "sha256": "9808c6ac9ba7face0de4cf64f7ac1693ce55971f73c37f368fd48bd4e92e3a91",
+        "actual_people": [
+          "Kyou Fujibayashi"
+        ],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-CGKY19K.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGKY20I",
+        "sha256": "f90505d30b3ddbc4ecede321dd8a58fb20e4bb45f828c2f8d7ccc048d1d3e7ae",
+        "actual_people": [
+          "Kyou Fujibayashi"
+        ],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-CGKY20I.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGKY21I",
+        "sha256": "700ed339db08812ab24019739ff6d71ade68cecd336ad463bf59795ca569bbde",
+        "actual_people": [
+          "Kyou Fujibayashi"
+        ],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-CGKY21I.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGKY22J",
+        "sha256": "40715af7f24df789ea5ef7e0b51c2aed1c32223d993b3b317ea9a09c12df4e91",
+        "actual_people": [
+          "Kyou Fujibayashi"
+        ],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-CGKY22J.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGKY24K",
+        "sha256": "83f7a21fcbbd9e4cfe6bee95468a7d41ccd5849e47677ef85dd30f90f131ff93",
+        "actual_people": [
+          "Kyou Fujibayashi"
+        ],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-CGKY24K.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS10C",
+        "sha256": "04b9f6266d890a6603998182d88f6b50c91a39f36dff5c44a100e625185fa62c",
+        "actual_people": [
+          "Ushio Okazaki"
+        ],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-CGUS10C.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS10K",
+        "sha256": "aed89e0100bedf0e00a7ade26486c95800c31e5e15ac4a8d083b4901ff65dae3",
+        "actual_people": [
+          "Ushio Okazaki"
+        ],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-CGUS10K.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS11K",
+        "sha256": "78679a345d96fc78f35f76dd4c752a521a110a6237a7e905b906378c54eac581",
+        "actual_people": [
+          "Ushio Okazaki"
+        ],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-CGUS11K.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS19K",
+        "sha256": "6231126ad6998cc0ddcec5627043bbecfcd7878e3fd782701e06c7723d568540",
+        "actual_people": [
+          "Ushio Okazaki"
+        ],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-CGUS19K.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS21C",
+        "sha256": "6e119df638b908ddcc65ab42bdd719417bf3310681ea2e71799da14dd86e4f3b",
+        "actual_people": [
+          "Ushio Okazaki"
+        ],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-CGUS21C.png",
+        "result": "passed"
+      },
+      {
+        "resource": "CGUS21K",
+        "sha256": "01441113b94cab95fe0aa2463099dfbea76ce86b2482fe2a67b7122b66923934",
+        "actual_people": [
+          "Ushio Okazaki"
+        ],
+        "raw_review": "Full original inputs and full raw PNG viewed before adoption. Gray alpha contacts viewed for all20 sprites; final kindergarten crowd also inspected enlarged. Raw generator bytes unchanged.",
+        "native_screenshot": "native-saves/saved-scenes/after75-art-CGUS21K.png",
+        "result": "passed"
+      }
+    ]
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "continued_previous_boundaries": [
+      "after-story.19122680"
+    ],
+    "first_message": "after-story.19122710",
+    "first_background": "KURO",
+    "terminal_messages": [
+      "after-story.19124160"
+    ],
+    "last_message_background": "BG180",
+    "finished_background": "BG180",
+    "extra_end_fade_added": false,
+    "prior_bad_ending_stays_finished": "after-story.19055830",
+    "next_original_message": "after-story.19124190",
+    "next_source_line": 4370,
+    "independent_start": "fantasy.01007910",
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witnesses_reused_without_copy": true,
+    "prefix_witness_count": 34,
+    "appended_original_restaurant_choices": [
+      0,
+      1
+    ],
+    "predicate_only_fixtures": 1,
+    "predicate_fixture_source": "assets/direction/after75-conditional-fixtures.json",
+    "predicate_fixture_is_recovered_normal_progress": false,
+    "genuine_entry_paths": 68,
+    "genuine_branch_messages": 219,
+    "synthetic_branch_messages": 143,
+    "predicate_exclusive_messages": 35,
+    "all_new_node_snapshots_restored": 254,
+    "called_story": {
+      "scene": "seen3001.ss",
+      "range": [
+        1,
+        313
+      ],
+      "label": "#Z00",
+      "messages": 111,
+      "namespace": "kyou-after",
+      "first": "kyou-after.02000010",
+      "last": "kyou-after.02001110",
+      "later_Z01_excluded": true,
+      "return_stack_preserved_in_live_saves": true,
+      "both_branches_return_to": "after-story.19124160"
+    },
+    "normal_progress_not_granted_by_inspection": true,
+    "inherited_Naoyuki_clear_flag": 1,
+    "inherited_light_counts": [
+      8,
+      9,
+      10
+    ],
+    "light_increment_in_this_chapter": 0,
+    "original_character_tones": [],
+    "retained_character_tone": 0,
+    "prior_routes_and_menus_unchanged": true,
+    "concrete_date_invented": false,
+    "new_backgrounds": [
+      "BG133B",
+      "BG144B",
+      "BG144BY",
+      "BG144BN1"
+    ],
+    "new_portraits": [
+      "CGBT20",
+      "CGBT21",
+      "CGBT23",
+      "CGBT25",
+      "CGKY11I",
+      "CGKY12I",
+      "CGKY12K",
+      "CGKY16I",
+      "CGKY18K",
+      "CGKY19K",
+      "CGKY20I",
+      "CGKY21I",
+      "CGKY22J",
+      "CGKY24K",
+      "CGUS10C",
+      "CGUS10K",
+      "CGUS11K",
+      "CGUS19K",
+      "CGUS21C",
+      "CGUS21K"
+    ],
+    "original_music": [
+      "BGM17A"
+    ],
+    "original_music_fades_ms": [
+      3000,
+      4000
+    ],
+    "new_music": [],
+    "inherited_name_flag": {
+      "variable": "G[1600]",
+      "value": 1,
+      "new_assignment": false
+    },
+    "prelude_wait_ms": 1000,
+    "source_scene_durations_ms": [
+      2000,
+      2000,
+      2000,
+      1000
+    ],
+    "summer_closing_runtime_black_ms": 2300,
+    "both_summer_closing_timed_snapshots_restored": true,
+    "prior_reward_timed_snapshot_restored": true,
+    "source_alpha_bounds_scale": 0.75,
+    "child_and_animal_screen_height_preserved": true,
+    "embedded_crowd_people_checked": true,
+    "apartment_three_dango_plushes_and_light_variants_preserved": true,
+    "no_added_breakfast_bath_or_singing_cg": true
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after75/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "046300a486f3da2ae2b2c59f75ed546dbb76f9bc6f89e1435f7e67b658c6688e",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus this chapter only, preserving private UI/art/music changes.",
+      "base_commit": "551397c2ed484696fcad93f9dc33bcb5df6b9eca",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after75/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after75.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after75-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 24,
+    "new_logical_resources": 24,
+    "raw_generator_bytes_preserved": true,
+    "generator_locations_are_symlinks": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  },
+  "native_controller_recovery": {
+    "status": "completed evidence recovered",
+    "controller_returncode": 143,
+    "child_exit_status_recorded": false,
+    "success_log_observed": true,
+    "navigation_count": 106,
+    "saved_case_count": 42,
+    "both_cleanup_records_closed": true,
+    "pin_in_use": false,
+    "reason": "Both asynchronous controller sessions ended with143 after navigation child emitted its complete success marker and wrote cleanup. Recovered completion from exact case records,success log and closed resources;no native cases repeated.",
+    "new_runtime_or_content_change": false
+  }
+}

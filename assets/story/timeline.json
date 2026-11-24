@@ -3,9 +3,9 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "04b34c1ccef62779858bca8af47ea639b6a95a2c660e9d20c68f293968b9832a",
-    "score": "4f4f38258a89402a5b60dd8c0f70586f1dba9b61de0fa766eaa101bf1de3ce9b",
-    "scenes": "36143e6f869a6f2a5c4298c8e7ecc2b5b602319ef1a5eb4c8ab1f8936f994373"
+    "story": "7c4afe4757d1f4a3ed9ef3cf9a388326c0405b9935b4ea8c4c0e842fc92874d4",
+    "score": "35fb12a884660e841dd87bf45d73570df08832dd87d41f77152a04d634739483",
+    "scenes": "e5cebe5724b976594c29eaef85290deb8b7e6aefc69d30b6c830157cdc155e35"
   },
   "nodes": [
     {
@@ -64191,6 +64191,990 @@
       ]
     },
     {
+      "id": "scene.after75.after-story.19122710",
+      "kind": "scene",
+      "title": "我们今后的生活，也打算继续居住在之前的公寓里。",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19122710",
+      "entry_message": "after-story.19122710",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19122760",
+      "kind": "scene",
+      "title": "和老爸两个人生活过的屋子，已经不是我们的家了。",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19122760",
+      "entry_message": "after-story.19122760",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19122830",
+      "kind": "scene",
+      "title": "接着，我和汐两个人的生活开始了。",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19122830",
+      "entry_message": "after-story.19122830",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19122850",
+      "kind": "scene",
+      "title": "「…这是什么。」",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19122850",
+      "entry_message": "after-story.19122850",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19122860",
+      "kind": "scene",
+      "title": "「第一次见吗？这叫法国吐司。」",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19122860",
+      "entry_message": "after-story.19122860",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19122870",
+      "kind": "scene",
+      "title": "「…法窝吐式。」",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19122870",
+      "entry_message": "after-story.19122870",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19122890",
+      "kind": "scene",
+      "title": "用叉子叉起吐司，啊呜咬了一口。",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19122890",
+      "entry_message": "after-story.19122890",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19122940",
+      "kind": "scene",
+      "title": "吃完后，我帮她换好了衣服，两个人一起出门了。",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19122940",
+      "entry_message": "after-story.19122940",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19122950",
+      "kind": "scene",
+      "title": "直到在幼儿园前，把汐交给老师，上午的老爸任务才算完。",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19122950",
+      "entry_message": "after-story.19122950",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123010",
+      "kind": "scene",
+      "title": "（似乎发生了很多事…）",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123010",
+      "entry_message": "after-story.19123010",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123160",
+      "kind": "scene",
+      "title": "今后，我会努力加油，做一个好父亲。",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123160",
+      "entry_message": "after-story.19123160",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123170",
+      "kind": "scene",
+      "title": "「努力是好事，但脑子别太热。」",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123170",
+      "entry_message": "after-story.19123170",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123190",
+      "kind": "scene",
+      "title": "「虽然不知道你发生了什么，但看得出你干劲十足。」",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123190",
+      "entry_message": "after-story.19123190",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123260",
+      "kind": "scene",
+      "title": "到了下午３点的时候，我勉强从工作中挤出时间，去了幼儿园。",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123260",
+      "entry_message": "after-story.19123260",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123270",
+      "kind": "scene",
+      "title": "穿着脏兮兮工装接自己孩子的家长，就只有我一个人。",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123270",
+      "entry_message": "after-story.19123270",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123300",
+      "kind": "scene",
+      "title": "终于，汐出来了。",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123300",
+      "entry_message": "after-story.19123300",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123310",
+      "kind": "scene",
+      "title": "东张西望地在找我。",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123310",
+      "entry_message": "after-story.19123310",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123320",
+      "kind": "scene",
+      "title": "「汐，我在这里ーー！」",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123320",
+      "entry_message": "after-story.19123320",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123360",
+      "kind": "scene",
+      "title": "「…太好找了。」",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123360",
+      "entry_message": "after-story.19123360",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123400",
+      "kind": "scene",
+      "title": "「…嗯。」",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123400",
+      "entry_message": "after-story.19123400",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123450",
+      "kind": "scene",
+      "title": "把汐送回家后，暂时让她一个人在家一会，我再次回到公司。",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123450",
+      "entry_message": "after-story.19123450",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123460",
+      "kind": "scene",
+      "title": "过了６点，工作终于忙完了，我踏上归途。",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123460",
+      "entry_message": "after-story.19123460",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123480",
+      "kind": "scene",
+      "title": "回到家后，立刻就开始准备晚饭。",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123480",
+      "entry_message": "after-story.19123480",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123510",
+      "kind": "scene",
+      "title": "「…汉堡肉。」",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123510",
+      "entry_message": "after-story.19123510",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123530",
+      "kind": "scene",
+      "title": "「…最喜欢了。」",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123530",
+      "entry_message": "after-story.19123530",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123570",
+      "kind": "scene",
+      "title": "汐认真吃着汉堡肉的模样，只是看着，就让人嘴角上扬。",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123570",
+      "entry_message": "after-story.19123570",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123580",
+      "kind": "scene",
+      "title": "一起洗了澡，到了１０点，关灯休息。",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123580",
+      "entry_message": "after-story.19123580",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123590",
+      "kind": "scene",
+      "title": "汐抱着团子的玩偶，钻在被窝里面。",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123590",
+      "entry_message": "after-story.19123590",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123610",
+      "kind": "scene",
+      "title": "汐央求着我。",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123610",
+      "entry_message": "after-story.19123610",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123730",
+      "kind": "scene",
+      "title": "「…渚。」",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123730",
+      "entry_message": "after-story.19123730",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123760",
+      "kind": "scene",
+      "title": "「我终于成为了家的一员…」",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123760",
+      "entry_message": "after-story.19123760",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123770",
+      "kind": "scene",
+      "title": "「成为了让别人幸福的同时，自己也会感到幸福的家庭一员…」",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123770",
+      "entry_message": "after-story.19123770",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123810",
+      "kind": "scene",
+      "title": "「早上好。」",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123810",
+      "entry_message": "after-story.19123810",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19123940",
+      "kind": "scene",
+      "title": "「汐在班里乖不乖。」",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19123940",
+      "entry_message": "after-story.19123940",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19124090",
+      "kind": "scene",
+      "title": "转过身，发现昨天说一些闲言碎语的主妇们也在。",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19124090",
+      "entry_message": "after-story.19124090",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19124150",
+      "kind": "scene",
+      "title": "…我醒悟到了这一点。",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19124150",
+      "entry_message": "after-story.19124150",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.after-story.19124160",
+      "kind": "scene",
+      "title": "然后，今年的夏天也要画上句号了。",
+      "date": "after-75",
+      "section_id": "scene.after75.after-story.19124160",
+      "entry_message": "after-story.19124160",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000010",
+      "kind": "scene",
+      "title": "「呼哧ー呼哧ー」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000010",
+      "entry_message": "kyou-after.02000010",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000050",
+      "kind": "scene",
+      "title": "「火锅。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000050",
+      "entry_message": "kyou-after.02000050",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000070",
+      "kind": "scene",
+      "title": "「嗯，是火锅。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000070",
+      "entry_message": "kyou-after.02000070",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000080",
+      "kind": "scene",
+      "title": "汐朝着那个声响跑了过去。",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000080",
+      "entry_message": "kyou-after.02000080",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000100",
+      "kind": "scene",
+      "title": "「哇！」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000100",
+      "entry_message": "kyou-after.02000100",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000130",
+      "kind": "scene",
+      "title": "「火锅！」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000130",
+      "entry_message": "kyou-after.02000130",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000150",
+      "kind": "scene",
+      "title": "说时迟那时快。",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000150",
+      "entry_message": "kyou-after.02000150",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000170",
+      "kind": "scene",
+      "title": "「呼哧～呼哧～♪」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000170",
+      "entry_message": "kyou-after.02000170",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000180",
+      "kind": "scene",
+      "title": "「火锅～火锅～」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000180",
+      "entry_message": "kyou-after.02000180",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000200",
+      "kind": "scene",
+      "title": "「是幼儿园的宠物。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000200",
+      "entry_message": "kyou-after.02000200",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000230",
+      "kind": "scene",
+      "title": "「呼哧～」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000230",
+      "entry_message": "kyou-after.02000230",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000250",
+      "kind": "scene",
+      "title": "「不是。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000250",
+      "entry_message": "kyou-after.02000250",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000280",
+      "kind": "scene",
+      "title": "「唔…忘了。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000280",
+      "entry_message": "kyou-after.02000280",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000290",
+      "kind": "scene",
+      "title": "「呼哧…」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000290",
+      "entry_message": "kyou-after.02000290",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000350",
+      "kind": "scene",
+      "title": "「嗯。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000350",
+      "entry_message": "kyou-after.02000350",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000360",
+      "kind": "scene",
+      "title": "「呼哧～」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000360",
+      "entry_message": "kyou-after.02000360",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000370",
+      "kind": "scene",
+      "title": "一个大人一个小孩外加一头野猪并排走在路上。",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000370",
+      "entry_message": "kyou-after.02000370",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000380",
+      "kind": "scene",
+      "title": "相当奇特的画面。",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000380",
+      "entry_message": "kyou-after.02000380",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000520",
+      "kind": "scene",
+      "title": "「朋也，你是朋也吧？」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000520",
+      "entry_message": "kyou-after.02000520",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000530",
+      "kind": "scene",
+      "title": "「杏？！…你怎么会在这儿？？」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000530",
+      "entry_message": "kyou-after.02000530",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000540",
+      "kind": "scene",
+      "title": "「这还看不出来吗？」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000540",
+      "entry_message": "kyou-after.02000540",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000560",
+      "kind": "scene",
+      "title": "「怎么就不会了。我就是这里正儿八经的老师。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000560",
+      "entry_message": "kyou-after.02000560",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000590",
+      "kind": "scene",
+      "title": "「嗯。我看这孩子叫冈崎，就在想是不是你的孩子。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000590",
+      "entry_message": "kyou-after.02000590",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000630",
+      "kind": "scene",
+      "title": "「噢，你已经见到啦？长大了吧～」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000630",
+      "entry_message": "kyou-after.02000630",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000640",
+      "kind": "scene",
+      "title": "「不过你总算舍得露面了。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000640",
+      "entry_message": "kyou-after.02000640",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000660",
+      "kind": "scene",
+      "title": "「嗯…你挺不容易的吧。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000660",
+      "entry_message": "kyou-after.02000660",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000680",
+      "kind": "scene",
+      "title": "「是吗…」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000680",
+      "entry_message": "kyou-after.02000680",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000690",
+      "kind": "scene",
+      "title": "「不过既然你都能大大方方地出来露面了，说明结已经解的差不多了吧。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000690",
+      "entry_message": "kyou-after.02000690",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000720",
+      "kind": "scene",
+      "title": "「嗯，这女孩很乖巧。乖巧得不敢让人相信是你的孩子。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000720",
+      "entry_message": "kyou-after.02000720",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000730",
+      "kind": "scene",
+      "title": "「最重要的是不像你这么乖僻。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000730",
+      "entry_message": "kyou-after.02000730",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000750",
+      "kind": "scene",
+      "title": "「哈哈哈，你知道就好，说明还是成长了嘛。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000750",
+      "entry_message": "kyou-after.02000750",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000760",
+      "kind": "scene",
+      "title": "「不过今年暑假后，她变得开朗多了。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000760",
+      "entry_message": "kyou-after.02000760",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000790",
+      "kind": "scene",
+      "title": "「………」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000790",
+      "entry_message": "kyou-after.02000790",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000810",
+      "kind": "scene",
+      "title": "「一个夏天的体验改变了她的人生…？」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000810",
+      "entry_message": "kyou-after.02000810",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000830",
+      "kind": "scene",
+      "title": "「哈哈哈，讨厌死了，我开玩笑嘛。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000830",
+      "entry_message": "kyou-after.02000830",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000840",
+      "kind": "scene",
+      "title": "「那你要去上班了吗？」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000840",
+      "entry_message": "kyou-after.02000840",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000890",
+      "kind": "scene",
+      "title": "「我会把你学生时代的糗事都告诉她。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000890",
+      "entry_message": "kyou-after.02000890",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000930",
+      "kind": "scene",
+      "title": "「不过，你要有什么困难就开口，我会帮你的。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000930",
+      "entry_message": "kyou-after.02000930",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000940",
+      "kind": "scene",
+      "title": "「呃…不过我可不是为了你哟，再怎么说也是为了小汐，你可别误会了啊。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000940",
+      "entry_message": "kyou-after.02000940",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000960",
+      "kind": "scene",
+      "title": "「直接这么说太没礼貌了吧，多少误会一下嘛。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000960",
+      "entry_message": "kyou-after.02000960",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02000980",
+      "kind": "scene",
+      "title": "还真是一点儿都没变。",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02000980",
+      "entry_message": "kyou-after.02000980",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02001000",
+      "kind": "scene",
+      "title": "「嗯，加油哦。努力地为小汐去挣钱吧。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02001000",
+      "entry_message": "kyou-after.02001000",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02001020",
+      "kind": "scene",
+      "title": "「放心好了。」",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02001020",
+      "entry_message": "kyou-after.02001020",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02001050",
+      "kind": "scene",
+      "title": "回过头来，看见昨天那群在讨论的我的主妇们。",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02001050",
+      "entry_message": "kyou-after.02001050",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
+      "id": "scene.after75.kyou-after.02001110",
+      "kind": "scene",
+      "title": "…我醒悟到了这一点。",
+      "date": "after-75",
+      "section_id": "scene.after75.kyou-after.02001110",
+      "entry_message": "kyou-after.02001110",
+      "route_tags": [
+        "after-story",
+        "nagisa"
+      ]
+    },
+    {
       "id": "choice.seen0414.00002410.00002420",
       "kind": "choice",
       "title": "（这种东西根本没办法听…）",
@@ -82109,6 +83093,338 @@
     {
       "source": "scene.after74.after-story.19122650",
       "target": "scene.after74.after-story.19122680"
+    },
+    {
+      "source": "scene.after74.after-story.19122680",
+      "target": "scene.after75.after-story.19122710"
+    },
+    {
+      "source": "scene.after75.after-story.19122710",
+      "target": "scene.after75.after-story.19122760"
+    },
+    {
+      "source": "scene.after75.after-story.19122760",
+      "target": "scene.after75.after-story.19122830"
+    },
+    {
+      "source": "scene.after75.after-story.19122830",
+      "target": "scene.after75.after-story.19122850"
+    },
+    {
+      "source": "scene.after75.after-story.19122850",
+      "target": "scene.after75.after-story.19122860"
+    },
+    {
+      "source": "scene.after75.after-story.19122860",
+      "target": "scene.after75.after-story.19122870"
+    },
+    {
+      "source": "scene.after75.after-story.19122870",
+      "target": "scene.after75.after-story.19122890"
+    },
+    {
+      "source": "scene.after75.after-story.19122890",
+      "target": "scene.after75.after-story.19122940"
+    },
+    {
+      "source": "scene.after75.after-story.19122940",
+      "target": "scene.after75.after-story.19122950"
+    },
+    {
+      "source": "scene.after75.after-story.19122950",
+      "target": "scene.after75.after-story.19123010"
+    },
+    {
+      "source": "scene.after75.after-story.19123010",
+      "target": "scene.after75.after-story.19123160"
+    },
+    {
+      "source": "scene.after75.after-story.19123160",
+      "target": "scene.after75.after-story.19123170"
+    },
+    {
+      "source": "scene.after75.after-story.19123170",
+      "target": "scene.after75.after-story.19123190"
+    },
+    {
+      "source": "scene.after75.after-story.19123190",
+      "target": "scene.after75.after-story.19123260"
+    },
+    {
+      "source": "scene.after75.after-story.19123260",
+      "target": "scene.after75.after-story.19123270"
+    },
+    {
+      "source": "scene.after75.after-story.19123270",
+      "target": "scene.after75.after-story.19123300"
+    },
+    {
+      "source": "scene.after75.after-story.19123300",
+      "target": "scene.after75.after-story.19123310"
+    },
+    {
+      "source": "scene.after75.after-story.19123310",
+      "target": "scene.after75.after-story.19123320"
+    },
+    {
+      "source": "scene.after75.after-story.19123320",
+      "target": "scene.after75.after-story.19123360"
+    },
+    {
+      "source": "scene.after75.after-story.19123360",
+      "target": "scene.after75.after-story.19123400"
+    },
+    {
+      "source": "scene.after75.after-story.19123400",
+      "target": "scene.after75.after-story.19123450"
+    },
+    {
+      "source": "scene.after75.after-story.19123450",
+      "target": "scene.after75.after-story.19123460"
+    },
+    {
+      "source": "scene.after75.after-story.19123460",
+      "target": "scene.after75.after-story.19123480"
+    },
+    {
+      "source": "scene.after75.after-story.19123480",
+      "target": "scene.after75.after-story.19123510"
+    },
+    {
+      "source": "scene.after75.after-story.19123510",
+      "target": "scene.after75.after-story.19123530"
+    },
+    {
+      "source": "scene.after75.after-story.19123530",
+      "target": "scene.after75.after-story.19123570"
+    },
+    {
+      "source": "scene.after75.after-story.19123570",
+      "target": "scene.after75.after-story.19123580"
+    },
+    {
+      "source": "scene.after75.after-story.19123580",
+      "target": "scene.after75.after-story.19123590"
+    },
+    {
+      "source": "scene.after75.after-story.19123590",
+      "target": "scene.after75.after-story.19123610"
+    },
+    {
+      "source": "scene.after75.after-story.19123610",
+      "target": "scene.after75.after-story.19123730"
+    },
+    {
+      "source": "scene.after75.after-story.19123730",
+      "target": "scene.after75.after-story.19123760"
+    },
+    {
+      "source": "scene.after75.after-story.19123760",
+      "target": "scene.after75.after-story.19123770"
+    },
+    {
+      "source": "scene.after75.after-story.19123770",
+      "target": "scene.after75.after-story.19123810"
+    },
+    {
+      "source": "scene.after75.after-story.19123770",
+      "target": "scene.after75.kyou-after.02000010"
+    },
+    {
+      "source": "scene.after75.after-story.19123810",
+      "target": "scene.after75.after-story.19123940"
+    },
+    {
+      "source": "scene.after75.after-story.19123940",
+      "target": "scene.after75.after-story.19124090"
+    },
+    {
+      "source": "scene.after75.after-story.19124090",
+      "target": "scene.after75.after-story.19124150"
+    },
+    {
+      "source": "scene.after75.after-story.19124150",
+      "target": "scene.after75.after-story.19124160"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000010",
+      "target": "scene.after75.kyou-after.02000050"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000050",
+      "target": "scene.after75.kyou-after.02000070"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000070",
+      "target": "scene.after75.kyou-after.02000080"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000080",
+      "target": "scene.after75.kyou-after.02000100"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000100",
+      "target": "scene.after75.kyou-after.02000130"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000130",
+      "target": "scene.after75.kyou-after.02000150"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000150",
+      "target": "scene.after75.kyou-after.02000170"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000170",
+      "target": "scene.after75.kyou-after.02000180"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000180",
+      "target": "scene.after75.kyou-after.02000200"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000200",
+      "target": "scene.after75.kyou-after.02000230"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000230",
+      "target": "scene.after75.kyou-after.02000250"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000250",
+      "target": "scene.after75.kyou-after.02000280"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000280",
+      "target": "scene.after75.kyou-after.02000290"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000290",
+      "target": "scene.after75.kyou-after.02000350"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000350",
+      "target": "scene.after75.kyou-after.02000360"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000360",
+      "target": "scene.after75.kyou-after.02000370"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000370",
+      "target": "scene.after75.kyou-after.02000380"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000380",
+      "target": "scene.after75.kyou-after.02000520"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000520",
+      "target": "scene.after75.kyou-after.02000530"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000530",
+      "target": "scene.after75.kyou-after.02000540"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000540",
+      "target": "scene.after75.kyou-after.02000560"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000560",
+      "target": "scene.after75.kyou-after.02000590"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000590",
+      "target": "scene.after75.kyou-after.02000630"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000630",
+      "target": "scene.after75.kyou-after.02000640"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000640",
+      "target": "scene.after75.kyou-after.02000660"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000660",
+      "target": "scene.after75.kyou-after.02000680"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000680",
+      "target": "scene.after75.kyou-after.02000690"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000690",
+      "target": "scene.after75.kyou-after.02000720"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000720",
+      "target": "scene.after75.kyou-after.02000730"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000730",
+      "target": "scene.after75.kyou-after.02000750"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000750",
+      "target": "scene.after75.kyou-after.02000760"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000760",
+      "target": "scene.after75.kyou-after.02000790"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000790",
+      "target": "scene.after75.kyou-after.02000810"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000810",
+      "target": "scene.after75.kyou-after.02000830"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000830",
+      "target": "scene.after75.kyou-after.02000840"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000840",
+      "target": "scene.after75.kyou-after.02000890"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000890",
+      "target": "scene.after75.kyou-after.02000930"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000930",
+      "target": "scene.after75.kyou-after.02000940"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000940",
+      "target": "scene.after75.kyou-after.02000960"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000960",
+      "target": "scene.after75.kyou-after.02000980"
+    },
+    {
+      "source": "scene.after75.kyou-after.02000980",
+      "target": "scene.after75.kyou-after.02001000"
+    },
+    {
+      "source": "scene.after75.kyou-after.02001000",
+      "target": "scene.after75.kyou-after.02001020"
+    },
+    {
+      "source": "scene.after75.kyou-after.02001020",
+      "target": "scene.after75.kyou-after.02001050"
+    },
+    {
+      "source": "scene.after75.kyou-after.02001050",
+      "target": "scene.after75.kyou-after.02001110"
+    },
+    {
+      "source": "scene.after75.kyou-after.02001110",
+      "target": "scene.after75.after-story.19124160"
     },
     {
       "source": "scene.apr14.class",
