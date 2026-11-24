@@ -47993,6 +47993,16 @@ window.ART_REVIEW_DATA = {
         "CGYS13",
         "CGYS16"
       ]
+    },
+    {
+      "id": "chapter-after-81",
+      "date": "after-81",
+      "name": "After Story · 小镇与家人的牵绊",
+      "resources": [
+        "BG040",
+        "CGAK13",
+        "CGAK20"
+      ]
     }
   ],
   "chapterAssets": {
@@ -125227,7 +125237,55 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG040": {
+      "id": "BG040",
+      "resource": "BG040",
+      "label": "BG040 · 医院外景新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG040": {
+              "src": "../reference/original/images/BG040/BG040.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "0d2b70b7bfedffb55cd34ade0be56ae88b5b9b5b2ccce68c08bda17b2f7e691e",
+              "source": "reference/original/images/BG040/BG040.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG040": {
+              "src": "../assets/art/after81/BG040.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "f71795d1a8dd24b8d88f7803b0358b79f212a26f3100683f717ba300e50ea6f6",
+              "source": "assets/art/after81/BG040.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-80"
+  "defaultChapter": "chapter-after-81"
 };

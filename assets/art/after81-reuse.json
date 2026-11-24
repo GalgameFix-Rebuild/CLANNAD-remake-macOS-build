@@ -1,0 +1,29 @@
+{
+  "scope": "Town and family:one new hospital background,two portraits reused directly. No PNG page copies.",
+  "resources": 3,
+  "new": 1,
+  "reused": 2,
+  "new_physical_pngs": 1,
+  "physical_aliases": 0,
+  "page_png_copies": 0,
+  "resources_list": [
+    {
+      "resource": "BG040",
+      "output": "assets/art/after81/BG040.png",
+      "sha256": "f71795d1a8dd24b8d88f7803b0358b79f212a26f3100683f717ba300e50ea6f6",
+      "new": true
+    },
+    {
+      "resource": "CGAK13",
+      "output": "assets/art/april16-18/CGAK13.png",
+      "sha256": "3e0b0e2b7e0a489e53aa1440b157ac6da5877edd6ba26f4a385c81c154b79761",
+      "new": false
+    },
+    {
+      "resource": "CGAK20",
+      "output": "assets/art/april26/CGAK20.png",
+      "sha256": "e65c5499fe77b3c15119e434867f51f55f302ed08a2721cc9fb1003eb5875b9c",
+      "new": false
+    }
+  ]
+}

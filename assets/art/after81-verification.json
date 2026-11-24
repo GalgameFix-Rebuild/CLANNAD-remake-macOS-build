@@ -1,0 +1,178 @@
+{
+  "status": "completed",
+  "chapter_key": "after-81",
+  "title": "After Story · 小镇与家人的牵绊",
+  "score_fingerprint": "1bc5fcae784ab424",
+  "user_art_acceptance": "pending",
+  "review_scope": "Original hospital/secret-place conversation,black memory,town/Nagisa/Ushio connection and family hopes;19newvoices,one new hospital background,two reused portraits and affected priorfather-decision saves/history/navigation only",
+  "historical_chapter_sweep_executed": false,
+  "historical_audio_sweep_executed": false,
+  "historical_art_sweep_executed": false,
+  "source_scope": {
+    "previous_git_commit": "b8f481ec2e988b049c42d6363e78fd147cd9f152",
+    "previous_fingerprint": "7532efa38a97cd05",
+    "previous_events": 196721,
+    "previous_messages": 99667,
+    "previous_score": "assets/direction/opening-after80-complete-v5.json",
+    "previous_story": "assets/story/opening-after80-complete-v5.json",
+    "previous_boundary": "after-story.19136540",
+    "chapter_key": "after-81",
+    "title": "After Story · 小镇与家人的牵绊",
+    "source_ranges": {
+      "seen6802.ss": [
+        7699,
+        7835
+      ]
+    },
+    "previous_art_count": 1576,
+    "previous_art_canonical_sha256": "54e702406ecb7bc8d2277f7a6132e3f8bd213ec60dc560e4e87b4060d23e9e9e",
+    "previous_scene_anchors": 4923,
+    "previous_scene_anchors_canonical_sha256": "86f37d94fbe12a357834fca1258f5ec7d2e1f82fd77e04286e76699ad2b9b007",
+    "scope_notes": [
+      "65originalmessages,100events,19voices. IncludeFADE0 prelude,hospitalbench conversation,black memory,Nagisa/Ushio/town connection and wishforhappiness.",
+      "End37190 before7836 winterblack/wait;do notadd finalfade or commented-out600msvoicepause. No newchoice,assignment,reward,sound or inventeddoctor/flowers/cigaretteCG.",
+      "One raw BG040 hospital exterior follows its original architecture,daylight/eight parked cars;two Akio portraits directly reused. One new physical/logical background,noPNGcopies. BGM18B reused. Preserve genuine priorlight/flags and undatedhistory.",
+      "Incremental new content/audio and affected priorfather-decision saves/history/navigation only."
+    ]
+  },
+  "totals": {
+    "messages": 99732,
+    "events": 196821,
+    "original_voices": 42156,
+    "logical_art_resources": 1577,
+    "canonical_art_pngs": 1568,
+    "checkpoints": 7147,
+    "timeline_anchors": 4941,
+    "timeline_kinds": {
+      "scene": 6194,
+      "choice": 307
+    },
+    "timeline_links": 7472
+  },
+  "incremental": {
+    "messages": 65,
+    "events": 100,
+    "original_voices_used": 19,
+    "new_voice_files": 19,
+    "new_music": 0,
+    "new_effects": 0,
+    "new_pngs": 1,
+    "new_portraits": 0,
+    "new_backgrounds": 1,
+    "new_whole_cgs": 0,
+    "new_logical_art_aliases": 0,
+    "reused_canonical_art": 2,
+    "new_timeline_anchors": 18,
+    "new_choices": 0
+  },
+  "tests": {
+    "python": 4,
+    "rust_library": 3,
+    "rust_ui": 1,
+    "result": "passed",
+    "logs": [
+      "artifacts/after81/python-tests.log",
+      "artifacts/after81/rust-tests.log",
+      "artifacts/after81/rust-ui-tests.log"
+    ],
+    "audio": "artifacts/after81/new-audio-verification.json",
+    "comparison": "artifacts/after81/review-browser/results.json"
+  },
+  "native": {
+    "native-navigation": {
+      "count": 8,
+      "record": "artifacts/after81/native-navigation/checkpoints.json"
+    },
+    "native-saves": {
+      "count": 19,
+      "record": "artifacts/after81/native-saves/checkpoints.json"
+    }
+  },
+  "native_total": 27,
+  "manual_native_review": {
+    "status": "passed",
+    "scope": "All27 new/affected native cases visually reviewed via three contact sheets and full representatives;no historical sweep.",
+    "contact_sheets": [
+      "artifacts/after81/native-review/native-navigation-0.jpg",
+      "artifacts/after81/native-review/native-saves-0.jpg",
+      "artifacts/after81/native-review/native-saves-1.jpg"
+    ],
+    "full_representatives": [
+      "artifacts/after81/native-navigation/group-37/after-story.19136610.png",
+      "artifacts/after81/review-browser/after81-BG040.png"
+    ],
+    "checks": [
+      "Full original and raw BG040 viewed before adoption;cream stepped hospital/windowbands/entrance canopy,curveddrive/curbs,trees/grass/eight visible or partially visible cars/two yellow barriers checked",
+      "Hospital background and both reused Akio portraits show coherent daylight,correct source acting and clothes",
+      "Source black prelude/memory/hospitalreturn/goodbye and old live/Finished/callee/reward/bad states display correctly",
+      "Two genuine previousFinished saves and separate prior teacher condition save resume36550 without granting inspection progress",
+      "No extra600ms voicepause or invented people/medical/flowerCG;all source dialogue/voice/music retained",
+      "Browser directly reads original and canonical new PNG,no PNGcopies"
+    ],
+    "user_art_acceptance": "pending"
+  },
+  "direction": {
+    "calendar": null,
+    "date_badge_visible": false,
+    "previous_boundary": "after-story.19136540",
+    "old_finished_saves_resume_to": "after-story.19136550",
+    "first_background": "KURO",
+    "original_FADE0_prelude_ms": 500,
+    "terminal": "after-story.19137190",
+    "finished_background": "BG040",
+    "finished_portraits": [],
+    "extra_end_fade_added": false,
+    "next_source_line": 7836,
+    "genuine_profiles": 11,
+    "authored_prefix_witnesses": "assets/direction/after44-prefix-witnesses.json",
+    "prefix_witness_count": 34,
+    "prefix_witnesses_reused_without_copy": true,
+    "genuine_entry_paths": 136,
+    "after_visited_wedding_paths": 68,
+    "after_skipped_wedding_paths": 68,
+    "genuine_messages_per_path": 65,
+    "all_new_node_snapshots_restored": 65,
+    "isolated_previous_teacher_save_continues": true,
+    "isolated_fixture_is_recovered_normal_progress": false,
+    "normal_progress_not_granted_by_inspection": true,
+    "no_new_light_or_permanent_reward": true,
+    "all_runtime_flags_preserved": true,
+    "actual_completion_replays_keep_prior_light_counts": true,
+    "original_music": [
+      "BGM18B"
+    ],
+    "original_music_fades_ms": [],
+    "no_source_wait_or_commented600ms_voice_pause_added": true,
+    "new_hospital_background_geometry_vehicles_daylight_checked": true,
+    "no_invented_doctor_flower_or_cigarette_CG": true
+  },
+  "build": {
+    "profile": "dev",
+    "command": "CARGO_BUILD_JOBS=1 bash tools/build.sh build --manifest-path artifacts/after81/build-src/Cargo.toml --target-dir target --locked",
+    "sha256": "be39838343e9371d474c5c1182114c0f8d46d5df0e19644b938289665e189a8b",
+    "release_rebuilt": false,
+    "source_isolation": {
+      "reason": "Validate committed baseline plus this chapter only, preserving private UI/art/music changes.",
+      "base_commit": "b8f481ec2e988b049c42d6363e78fd147cd9f152",
+      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after81/build-src",
+      "assets": "Direct symlink to canonical source assets, no PNG copies",
+      "overlaid_sources": [
+        "build.rs",
+        "src/direction.rs",
+        "src/direction/tests_after81.rs",
+        "src/ui/text.rs",
+        "src/ui/progress.rs"
+      ]
+    }
+  },
+  "reuse": "assets/art/after81-reuse.json",
+  "storage": {
+    "new_canonical_pngs": 1,
+    "new_logical_resources": 1,
+    "physical_aliases": 0,
+    "raw_generator_bytes_preserved": true,
+    "generator_location_is_symlink": true,
+    "page_png_copies": 0,
+    "unrelated_private_changes_excluded_from_commit": true
+  }
+}

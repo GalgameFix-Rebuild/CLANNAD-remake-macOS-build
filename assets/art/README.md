@@ -295,3 +295,5 @@ OP沿用原作影片，离线转为 `assets/cinematics/op00/` 的4,566张960×72
 - After Story 汐的发烧：四张原始PNG（无桌房间日光／夕阳、汐两种睡衣表情），四项其他美术直接复用。原表情、儿童高度、三只团子、小块被褥边缘与实际场景受光已按本章检查。所有引用读取源文件，无PNG副本。见 [provenance.json](after79/provenance.json)、[after79-reuse.json](after79-reuse.json) 与 [after79-verification.json](after79-verification.json)。
 
 - After Story 父亲的决意：13项美术均使用已有PNG；BG044BN1H与原BG044BN1解码像素完全相同，清单和运行时共用同一夜间房间图及纹理，新增PNG为0。芳野既有四种工作立绘的表情、原取景、发流和光泽及本章夕阳场景按实际显示核对。见 [provenance.json](after80/provenance.json)、[after80-reuse.json](after80-reuse.json) 与 [after80-verification.json](after80-verification.json)。
+
+- After Story 小镇与家人的牵绊：新增BG040医院外景一张原始PNG，保留原建筑、车道、树荫、八辆车与两座黄色路障；CGAK13／CGAK20直接复用。医院、秋生立绘与原黑场按本章实际显示核对，无PNG副本。见 [after81-reuse.json](after81-reuse.json) 与 [after81-verification.json](after81-verification.json)。

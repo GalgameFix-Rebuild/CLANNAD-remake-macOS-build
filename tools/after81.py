@@ -1,0 +1,8 @@
+"""Original hospital/secret-place conversation,before the winter transition."""
+from export_timeline import BASE
+from after_followup import build_chapter as build_day
+CHAPTER_KEY='after-81';TITLE='After Story · 小镇与家人的牵绊';REVIEW_GROUP=37
+RANGES={'seen6802':(7699,7835)};NEW_SCENES=[]
+PREVIOUS_FINGERPRINT='7532efa38a97cd05'
+SPEC=dict(epoch='after81',previous_epoch='after80',chapter_key=CHAPTER_KEY,title=TITLE,ranges=RANGES,previous_fingerprint=PREVIOUS_FINGERPRINT,previous_jump='seen6802:after-father-decision',next_jump='seen6802:after-town-and-family',previous_boundary='after-story.19136540',first_message='after-story.19136550',last_message='after-story.19137190',calendar=None,order=116,message_count=65,profiles='assets/direction/after44-review-profiles.json',scope='Complete original secret-place/hospital conversation,seen6802:7699–7835(#Z04). Include originalFADE0 prelude,Akio and Tomoya discussing the changing town,Nagisa/Ushio connection and the discharged girl narrated offscreen,ending with Akio wishing happiness to the town and its residents. Stop37190 before7836 winterblack/wait;no invented finalfade,cigarette/doctor/flowerCG,extra pause or rewards. Preserve65 originalmessages,19voices,BGM18B,real inherited optional-wedding/light flags and undated history. NewBG040 hospital exterior faithfully follows its original geometry,daylight and eight parked vehicles,no people;reuse CGAK13/CGAK20 canonical portraits directly. One rawPNG,no page copies. Incremental new content/audio and affected prior father-decision live/Finished/callee/reward/bad saves,history/navigation only;no full historical sweep.')
+def build_chapter(compiler):return build_day(compiler,SPEC)

@@ -57075,5 +57075,44 @@
       1280,
       960
     ]
+  },
+  {
+    "resource": "BG040",
+    "kind": "background",
+    "alpha": false,
+    "output": "assets/art/after81/BG040.png",
+    "reference": "reference/original/images/BG040/BG040.png",
+    "people": [],
+    "prompt": "Create one finished opaque widescreen CLANNAD visual-novel hospital exterior background BG040,faithfully reconstructing the supplied ORIGINAL image. The image is the authority for exact hospital architecture,viewpoint,landscape,parked vehicles and daylight;it is not a style template. Preserve the cream rectangular hospital with tall central stepped block,its exact offset floor volumes and blue-gray horizontal window bands,left glass grid,central tall glazed opening,right low entrance wing and dark flat entrance canopy. Retain the curved asphalt entrance drive,white curbs,foreground grass and shrubs,dense trees beyond the right wing,and leafy branches framing the upper left with coherent dappled shadows. Preserve the eight visible/partially visible original parked cars in their positions and relative colors:far-left partly screened light sedan,gray van behind left shrubs,central white station wagon,burgundy SUV,mustard sedan,silver sedan,dark gray van by canopy,and cropped white van at far right. Cars have coherent wheels,windows,body geometry and perspective;no new traffic or extra rows of vehicles. Retain two small yellow folding barriers near the entrance. Warm clear daytime sun,blue sky and soft clouds,believable consistent shadows and restrained reflections. No people are drawn in the original;do not add the narrated discharged girl,nurses,family or any named character. No medical or character CG,no text/signage/logo/watermark/UI. Render as a polished hand-painted Japanese visual-novel environment with clean confident architectural edges,refined foliage,convincing material depth and moderate detail,not a photograph or shiny 3D render. Expand the original4:3composition naturally to16:9 without stretching or chopping away its distinctive architecture/foreground. Output one opaque landscape PNG about1672x941.",
+    "generator": "built-in image_gen",
+    "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-c64dfc80-ac2d-4bda-8bcd-0b7170d3f5b7.png",
+    "reference_inputs": [
+      {
+        "path": "reference/original/images/BG040/BG040.png",
+        "role": "Original authority for exact hospital geometry,car count/layout,landscape and sunlight;no existing generated image used as fixed template.",
+        "sha256": "0d2b70b7bfedffb55cd34ade0be56ae88b5b9b5b2ccce68c08bda17b2f7e691e"
+      }
+    ],
+    "source_g00": "g00/BG040.g00",
+    "source_g00_sha256": "a6f24d0c0b42e3529329379b9fd3149e87d83ff927d132de10b13a6a171d3c50",
+    "size": [
+      1672,
+      941
+    ],
+    "opaque_bounds": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "source_opaque_bounds": [
+      0,
+      0,
+      1280,
+      960
+    ],
+    "sha256": "f71795d1a8dd24b8d88f7803b0358b79f212a26f3100683f717ba300e50ea6f6",
+    "raw_generated_png_preserved": true,
+    "visual_review": "Full original and full raw hospital exterior viewed before adoption. Hospital massing,window bands,entrance canopy,curveddrive/curbs,trees/foreground shade,eight original parked vehicles and two yellow barriers checked. No people,named characters or invented medical/flowers/cigaretteCG. Widescreen composition and daylight checked;raw PNG bytes unchanged."
   }
 ]
