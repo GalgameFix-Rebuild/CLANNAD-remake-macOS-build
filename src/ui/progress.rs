@@ -1207,4 +1207,13 @@ mod tests {
         ui.perform(Action::Jump("after-story.19128830".into()));let before=ui.director.state.flags.get("@光").copied().unwrap_or(0);for _ in 0..100{if ui.director.state.flags.get("@公子シナリオをクリアした")==Some(&1){break;}tick(&mut ui);}assert_eq!(ui.director.state.flags.get("@光"),Some(&(before+1)));assert!(ui.story_progress.flags.is_empty());ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());ui.review_mode=false;ui.sync_story_progress();for flag in["@公子シナリオをクリアした","@風子の光を取り戻した","@直幸シナリオをクリアした"]{assert_eq!(ui.story_progress.flags.get(flag),Some(&1));}assert_eq!(ui.story_progress.flags.get("@光"),Some(&(before+1)));assert_ne!(ui.story_progress.flags.get("@子育て編クリアした"),Some(&1));std::fs::remove_dir_all(path).unwrap();
     }
 
+
+    #[test]
+    fn after78_kyou_Z01_and_teacher_saves_history_name_and_progress_isolation() {
+        let path=std::env::temp_dir().join(format!("clannad-after78-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
+        for id in ["kyou-after.02001130","kyou-after.02001990","after-story.19132420","after-story.19132820","after-story.19133770"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert_eq!(ui.director.state.flags.get("G[1600]"),Some(&1));assert_eq!(ui.director.state.return_stack.len(),usize::from(id.starts_with("kyou-after.")));}
+        ui.perform(Action::Jump("kyou-after.02001130".into()));assert_eq!(ui.director.state.return_stack.len(),1);ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("运动会前的约定")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());
+        ui.perform(Action::Jump("after-story.19133770".into()));let flags=ui.director.state.flags.clone();tick(&mut ui);assert_eq!(ui.director.gate,clannad_remake::direction::Gate::Finished);assert_eq!(ui.director.state.resource,"BG049");assert_eq!(ui.director.state.flags,flags);ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());ui.review_mode=false;ui.sync_story_progress();assert_eq!(ui.story_progress.flags.get("@光"),flags.get("@光"));assert_eq!(ui.story_progress.flags.get("@直幸シナリオをクリアした"),Some(&1));assert_ne!(ui.story_progress.flags.get("@子育て編クリアした"),Some(&1));std::fs::remove_dir_all(path).unwrap();
+    }
+
 }

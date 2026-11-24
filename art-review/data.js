@@ -14254,6 +14254,38 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGKY24K",
           "label": "CGKY24K · 父女生活新增"
+        },
+        {
+          "id": "CGKY10K",
+          "label": "CGKY10K · 运动会约定新增"
+        },
+        {
+          "id": "CGKY13I",
+          "label": "CGKY13I · 运动会约定新增"
+        },
+        {
+          "id": "CGKY14I",
+          "label": "CGKY14I · 运动会约定新增"
+        },
+        {
+          "id": "CGKY15I",
+          "label": "CGKY15I · 运动会约定新增"
+        },
+        {
+          "id": "CGKY17I",
+          "label": "CGKY17I · 运动会约定新增"
+        },
+        {
+          "id": "CGKY24I",
+          "label": "CGKY24I · 运动会约定新增"
+        },
+        {
+          "id": "CGKY25I",
+          "label": "CGKY25I · 运动会约定新增"
+        },
+        {
+          "id": "CGKY26I",
+          "label": "CGKY26I · 运动会约定新增"
         }
       ],
       "versions": [
@@ -15977,6 +16009,110 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "15eda80188d7746db664bc0d541fe8f6e1df98b51a72d90c0773c29d5315ad1c",
               "source": "reference/original/images/cgky24k/cgky24k.png"
+            },
+            "CGKY10K": {
+              "src": "../reference/original/images/cgky10k/cgky10k.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "d5a5396406591762f90e22f259259f97d8e8efc5d55080f30128e824d1c13bb5",
+              "source": "reference/original/images/cgky10k/cgky10k.png"
+            },
+            "CGKY13I": {
+              "src": "../reference/original/images/cgky13i/cgky13i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "00d16937ab169f3b3dccfdfa8808b9bd79c24d3c6205354da8b9ff6c6a3bda85",
+              "source": "reference/original/images/cgky13i/cgky13i.png"
+            },
+            "CGKY14I": {
+              "src": "../reference/original/images/cgky14i/cgky14i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "ad842ca78a603bd51cb0478c07e6ab5703b27b2d45eb86852da1eab0b4ef683d",
+              "source": "reference/original/images/cgky14i/cgky14i.png"
+            },
+            "CGKY15I": {
+              "src": "../reference/original/images/cgky15i/cgky15i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "44a0e2fe28c6649512bbacb73d78debf554f62e4fda8410858732b6438e34ba2",
+              "source": "reference/original/images/cgky15i/cgky15i.png"
+            },
+            "CGKY17I": {
+              "src": "../reference/original/images/cgky17i/cgky17i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "9272482891a22b8e5f2e4a7801bfc3d77454cb9c794a097541adce4541cf00f3",
+              "source": "reference/original/images/cgky17i/cgky17i.png"
+            },
+            "CGKY24I": {
+              "src": "../reference/original/images/cgky24i/cgky24i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "70b3fdba0fb1cb100370d2561ab4056703aa98cf621c61762e1646c005508de2",
+              "source": "reference/original/images/cgky24i/cgky24i.png"
+            },
+            "CGKY25I": {
+              "src": "../reference/original/images/cgky25i/cgky25i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "5eacc52d47080821f20426604e2f0f8f06bbff9a272ec860c145b6c01c538d16",
+              "source": "reference/original/images/cgky25i/cgky25i.png"
+            },
+            "CGKY26I": {
+              "src": "../reference/original/images/cgky26i/cgky26i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "f18b1b7307a9ba8f792cc7c10cf354a8630afc946610b95cfd0d54df6bee4875",
+              "source": "reference/original/images/cgky26i/cgky26i.png"
             }
           }
         },
@@ -17700,6 +17836,110 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "83f7a21fcbbd9e4cfe6bee95468a7d41ccd5849e47677ef85dd30f90f131ff93",
               "source": "assets/art/after75/CGKY24K.png"
+            },
+            "CGKY10K": {
+              "src": "../assets/art/after78/CGKY10K.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                5,
+                35,
+                1085,
+                1448
+              ],
+              "sha256": "7372d5bed1d2f7a17cec0b04174e13eb61b5ea04687eea3ea76dc7c7bcdd2e1b",
+              "source": "assets/art/after78/CGKY10K.png"
+            },
+            "CGKY13I": {
+              "src": "../assets/art/after78/CGKY13I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                3,
+                38,
+                1083,
+                1448
+              ],
+              "sha256": "211440d89fc8ffcc7df1e26c13cbcba2ab6e881617e98fb6ea5b6dc503322b15",
+              "source": "assets/art/after78/CGKY13I.png"
+            },
+            "CGKY14I": {
+              "src": "../assets/art/after78/CGKY14I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                7,
+                39,
+                1083,
+                1448
+              ],
+              "sha256": "d721baf63d13618030414b5628d5b19a7aa627b46d600c36dcecc7764ab1eb8f",
+              "source": "assets/art/after78/CGKY14I.png"
+            },
+            "CGKY15I": {
+              "src": "../assets/art/after78/CGKY15I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                8,
+                39,
+                1082,
+                1448
+              ],
+              "sha256": "cb567dc77830acdd60ac0b24ecc1479928008b64d0c453dc05793d5f795692a9",
+              "source": "assets/art/after78/CGKY15I.png"
+            },
+            "CGKY17I": {
+              "src": "../assets/art/after78/CGKY17I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                9,
+                39,
+                1084,
+                1448
+              ],
+              "sha256": "de3790f40a3eadcd85667b8e31b2a5f1e0b1de44ee1946d493a6865aea3c938f",
+              "source": "assets/art/after78/CGKY17I.png"
+            },
+            "CGKY24I": {
+              "src": "../assets/art/after78/CGKY24I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                7,
+                37,
+                1083,
+                1448
+              ],
+              "sha256": "7bd46bb1ea8ccb09d42ad11f99c719178cfb9ea66d25eb1247f961a303a39ebd",
+              "source": "assets/art/after78/CGKY24I.png"
+            },
+            "CGKY25I": {
+              "src": "../assets/art/after78/CGKY25I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                7,
+                39,
+                1082,
+                1448
+              ],
+              "sha256": "4a88d4d8792f53f63d40bbb880c23d6be048ed9934d4bdde9d6d21382b46edbb",
+              "source": "assets/art/after78/CGKY25I.png"
+            },
+            "CGKY26I": {
+              "src": "../assets/art/after78/CGKY26I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                8,
+                37,
+                1083,
+                1448
+              ],
+              "sha256": "067a142bcead7ece0bed0caf2c51eff0949385eeafdae5d826b73743abd3e080",
+              "source": "assets/art/after78/CGKY26I.png"
             }
           }
         }
@@ -38305,6 +38545,10 @@ window.ART_REVIEW_DATA = {
         {
           "id": "CGUS19C",
           "label": "CGUS19C · 婚礼与来访新增"
+        },
+        {
+          "id": "CGUS18K",
+          "label": "CGUS18K · 运动会约定新增"
         }
       ],
       "versions": [
@@ -38728,6 +38972,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "4c7fa05292483a6e0f88e67bac6b8bbce00ca9d4badb0e71f3c443eb52287478",
               "source": "reference/original/images/cgus19c/cgus19c.png"
+            },
+            "CGUS18K": {
+              "src": "../reference/original/images/cgus18k/cgus18k.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "efaf0ee9e3d94038d7263fdda655fb30a991f95fe938dc236008fecaab37172d",
+              "source": "reference/original/images/cgus18k/cgus18k.png"
             }
           }
         },
@@ -39151,6 +39408,19 @@ window.ART_REVIEW_DATA = {
               ],
               "sha256": "56d3ce4f6541559067a73d3fc33484b8d8a7a132ec3825983fa54e66d75ec0dd",
               "source": "assets/art/after77/CGUS19C.png"
+            },
+            "CGUS18K": {
+              "src": "../assets/art/after78/CGUS18K.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                166,
+                294,
+                909,
+                1448
+              ],
+              "sha256": "2e30516720a82e2fc959184b56e5ea7dba93d47d2477313491e4cfd93d3078aa",
+              "source": "assets/art/after78/CGUS18K.png"
             }
           }
         }
@@ -47587,6 +47857,46 @@ window.ART_REVIEW_DATA = {
         "CGUS19A",
         "CGUS19C",
         "SHGET01"
+      ]
+    },
+    {
+      "id": "chapter-after-78",
+      "date": "after-78",
+      "name": "After Story · 运动会前的约定",
+      "resources": [
+        "BG001",
+        "BG007",
+        "BG033B",
+        "BG049",
+        "CGAK11AT",
+        "CGAK12AT",
+        "CGAK13AT",
+        "CGAK14AT",
+        "CGAK22AT",
+        "CGKY10K",
+        "CGKY11I",
+        "CGKY12I",
+        "CGKY13I",
+        "CGKY14I",
+        "CGKY15I",
+        "CGKY17I",
+        "CGKY24I",
+        "CGKY25I",
+        "CGKY26I",
+        "CGSN10",
+        "CGSN10H",
+        "CGSN11",
+        "CGSN11H",
+        "CGSN12H",
+        "CGUS10A",
+        "CGUS10K",
+        "CGUS11A",
+        "CGUS11K",
+        "CGUS18A",
+        "CGUS18K",
+        "CGUS19A",
+        "CGUS19K",
+        "CGYS15"
       ]
     }
   ],
@@ -124102,7 +124412,487 @@ window.ART_REVIEW_DATA = {
           }
         }
       ]
+    },
+    "BG033B": {
+      "id": "BG033B",
+      "resource": "BG033B",
+      "label": "BG033B · 运动会约定新增",
+      "kind": "background",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "BG033B": {
+              "src": "../reference/original/images/BG033B/BG033B.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                0,
+                0,
+                1280,
+                960
+              ],
+              "sha256": "51733c699eccdeefc5f965bb76cbc27a51cd823a236ae6d53d0c5ee9b00c2bad",
+              "source": "reference/original/images/BG033B/BG033B.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "BG033B": {
+              "src": "../assets/art/after78/BG033B.png",
+              "width": 1672,
+              "height": 941,
+              "bounds": [
+                0,
+                0,
+                1672,
+                941
+              ],
+              "sha256": "d95e399c31aec78c56702c3479940637ad5714edbcd8fdacef6b3c981bafc7ad",
+              "source": "assets/art/after78/BG033B.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY10K": {
+      "id": "CGKY10K",
+      "resource": "CGKY10K",
+      "label": "CGKY10K · 运动会约定新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY10K": {
+              "src": "../reference/original/images/cgky10k/cgky10k.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "d5a5396406591762f90e22f259259f97d8e8efc5d55080f30128e824d1c13bb5",
+              "source": "reference/original/images/cgky10k/cgky10k.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY10K": {
+              "src": "../assets/art/after78/CGKY10K.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                5,
+                35,
+                1085,
+                1448
+              ],
+              "sha256": "7372d5bed1d2f7a17cec0b04174e13eb61b5ea04687eea3ea76dc7c7bcdd2e1b",
+              "source": "assets/art/after78/CGKY10K.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY13I": {
+      "id": "CGKY13I",
+      "resource": "CGKY13I",
+      "label": "CGKY13I · 运动会约定新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY13I": {
+              "src": "../reference/original/images/cgky13i/cgky13i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "00d16937ab169f3b3dccfdfa8808b9bd79c24d3c6205354da8b9ff6c6a3bda85",
+              "source": "reference/original/images/cgky13i/cgky13i.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY13I": {
+              "src": "../assets/art/after78/CGKY13I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                3,
+                38,
+                1083,
+                1448
+              ],
+              "sha256": "211440d89fc8ffcc7df1e26c13cbcba2ab6e881617e98fb6ea5b6dc503322b15",
+              "source": "assets/art/after78/CGKY13I.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY14I": {
+      "id": "CGKY14I",
+      "resource": "CGKY14I",
+      "label": "CGKY14I · 运动会约定新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY14I": {
+              "src": "../reference/original/images/cgky14i/cgky14i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "ad842ca78a603bd51cb0478c07e6ab5703b27b2d45eb86852da1eab0b4ef683d",
+              "source": "reference/original/images/cgky14i/cgky14i.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY14I": {
+              "src": "../assets/art/after78/CGKY14I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                7,
+                39,
+                1083,
+                1448
+              ],
+              "sha256": "d721baf63d13618030414b5628d5b19a7aa627b46d600c36dcecc7764ab1eb8f",
+              "source": "assets/art/after78/CGKY14I.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY15I": {
+      "id": "CGKY15I",
+      "resource": "CGKY15I",
+      "label": "CGKY15I · 运动会约定新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY15I": {
+              "src": "../reference/original/images/cgky15i/cgky15i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "44a0e2fe28c6649512bbacb73d78debf554f62e4fda8410858732b6438e34ba2",
+              "source": "reference/original/images/cgky15i/cgky15i.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY15I": {
+              "src": "../assets/art/after78/CGKY15I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                8,
+                39,
+                1082,
+                1448
+              ],
+              "sha256": "cb567dc77830acdd60ac0b24ecc1479928008b64d0c453dc05793d5f795692a9",
+              "source": "assets/art/after78/CGKY15I.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY17I": {
+      "id": "CGKY17I",
+      "resource": "CGKY17I",
+      "label": "CGKY17I · 运动会约定新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY17I": {
+              "src": "../reference/original/images/cgky17i/cgky17i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "9272482891a22b8e5f2e4a7801bfc3d77454cb9c794a097541adce4541cf00f3",
+              "source": "reference/original/images/cgky17i/cgky17i.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY17I": {
+              "src": "../assets/art/after78/CGKY17I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                9,
+                39,
+                1084,
+                1448
+              ],
+              "sha256": "de3790f40a3eadcd85667b8e31b2a5f1e0b1de44ee1946d493a6865aea3c938f",
+              "source": "assets/art/after78/CGKY17I.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY24I": {
+      "id": "CGKY24I",
+      "resource": "CGKY24I",
+      "label": "CGKY24I · 运动会约定新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY24I": {
+              "src": "../reference/original/images/cgky24i/cgky24i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "70b3fdba0fb1cb100370d2561ab4056703aa98cf621c61762e1646c005508de2",
+              "source": "reference/original/images/cgky24i/cgky24i.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY24I": {
+              "src": "../assets/art/after78/CGKY24I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                7,
+                37,
+                1083,
+                1448
+              ],
+              "sha256": "7bd46bb1ea8ccb09d42ad11f99c719178cfb9ea66d25eb1247f961a303a39ebd",
+              "source": "assets/art/after78/CGKY24I.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY25I": {
+      "id": "CGKY25I",
+      "resource": "CGKY25I",
+      "label": "CGKY25I · 运动会约定新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY25I": {
+              "src": "../reference/original/images/cgky25i/cgky25i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "5eacc52d47080821f20426604e2f0f8f06bbff9a272ec860c145b6c01c538d16",
+              "source": "reference/original/images/cgky25i/cgky25i.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY25I": {
+              "src": "../assets/art/after78/CGKY25I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                7,
+                39,
+                1082,
+                1448
+              ],
+              "sha256": "4a88d4d8792f53f63d40bbb880c23d6be048ed9934d4bdde9d6d21382b46edbb",
+              "source": "assets/art/after78/CGKY25I.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGKY26I": {
+      "id": "CGKY26I",
+      "resource": "CGKY26I",
+      "label": "CGKY26I · 运动会约定新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGKY26I": {
+              "src": "../reference/original/images/cgky26i/cgky26i.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                251,
+                71,
+                1100,
+                960
+              ],
+              "sha256": "f18b1b7307a9ba8f792cc7c10cf354a8630afc946610b95cfd0d54df6bee4875",
+              "source": "reference/original/images/cgky26i/cgky26i.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGKY26I": {
+              "src": "../assets/art/after78/CGKY26I.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                8,
+                37,
+                1083,
+                1448
+              ],
+              "sha256": "067a142bcead7ece0bed0caf2c51eff0949385eeafdae5d826b73743abd3e080",
+              "source": "assets/art/after78/CGKY26I.png"
+            }
+          }
+        }
+      ]
+    },
+    "CGUS18K": {
+      "id": "CGUS18K",
+      "resource": "CGUS18K",
+      "label": "CGUS18K · 运动会约定新增",
+      "kind": "sprite",
+      "versions": [
+        {
+          "id": "original",
+          "name": "原始素材",
+          "number": 0,
+          "images": {
+            "CGUS18K": {
+              "src": "../reference/original/images/cgus18k/cgus18k.png",
+              "width": 1280,
+              "height": 960,
+              "bounds": [
+                407,
+                369,
+                849,
+                960
+              ],
+              "sha256": "efaf0ee9e3d94038d7263fdda655fb30a991f95fe938dc236008fecaab37172d",
+              "source": "reference/original/images/cgus18k/cgus18k.png"
+            }
+          }
+        },
+        {
+          "id": "current",
+          "name": "项目现用",
+          "number": 1,
+          "images": {
+            "CGUS18K": {
+              "src": "../assets/art/after78/CGUS18K.png",
+              "width": 1086,
+              "height": 1448,
+              "bounds": [
+                166,
+                294,
+                909,
+                1448
+              ],
+              "sha256": "2e30516720a82e2fc959184b56e5ea7dba93d47d2477313491e4cfd93d3078aa",
+              "source": "assets/art/after78/CGUS18K.png"
+            }
+          }
+        }
+      ]
     }
   },
-  "defaultChapter": "chapter-after-77"
+  "defaultChapter": "chapter-after-78"
 };
