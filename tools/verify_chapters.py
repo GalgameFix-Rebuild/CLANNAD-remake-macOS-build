@@ -91,7 +91,7 @@ def main():
     OUT.mkdir(parents=True,exist_ok=True)
     launch=[str(args.executable.resolve())] if args.executable else [str(BASE/'launch.sh')]
     if args.release:launch.append('--release')
-    launch.append('--x11')
+    launch.extend(['--x11', '--verbose-audio'])
     # Hold a process lock before Xvfb starts, so parallel focused runs
     # cannot select and later terminate each other's display server.
     import fcntl

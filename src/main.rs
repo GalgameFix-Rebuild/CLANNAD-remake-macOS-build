@@ -484,6 +484,9 @@ fn main() -> Result<()> {
         ui.perform(Action::Open(View::Scenes));
     }
     let args: Vec<String> = std::env::args().collect();
+    if args.iter().any(|a| a == "--verbose-audio") {
+        ui.enable_verbose_audio_diagnostics();
+    }
     if let Some(position) = args.iter().position(|a| a == "--calendar") {
         let day = args
             .get(position + 1)

@@ -53,6 +53,7 @@ struct AudioAsset {
 pub(super) struct Logger {
     sequence: u64,
     started: Instant,
+    verbose_audio: bool,
     events: Vec<Event>,
     messages: HashMap<String, usize>,
     voices: HashMap<String, usize>,
@@ -78,6 +79,7 @@ impl Logger {
         Ok(Self {
             sequence: 0,
             started: Instant::now(),
+            verbose_audio: false,
             events: score.steps,
             messages,
             voices,
@@ -99,6 +101,10 @@ impl Logger {
 }
 
 impl Ui {
+    pub fn enable_verbose_audio_diagnostics(&mut self) {
+        self.diagnostics.verbose_audio = true;
+    }
+
     pub fn mouse_pressed(&mut self, button: MouseButton) {
         if button == MouseButton::Left && self.view == View::Timeline {
             self.timeline.press(self.cursor);
@@ -546,6 +552,46 @@ impl Ui {
                 }
             }
         }
+        if logger.verbose_audio {
+            self.write_verbose_audio_report(&mut out);
+        } else {
+            self.write_audio_summary(&mut out);
+        }
+        if let Some((notice, _)) = &self.toast {
+            let _ = writeln!(out, "  notice={notice:?}");
+        }
+        out.push('\n');
+        out
+    }
+
+    fn write_audio_summary(&self, out: &mut String) {
+        if !self.audio.available() {
+            let _ = writeln!(out, "  audio device=unavailable");
+            return;
+        }
+        let tracks = self.audio.diagnostics();
+        let mut current = tracks
+            .iter()
+            .filter(|track| matches!(track.state, "playing" | "not_loaded"))
+            .peekable();
+        if current.peek().is_none() {
+            let _ = writeln!(out, "  audio idle");
+            return;
+        }
+        out.push_str("  audio");
+        for track in current {
+            let _ = write!(out, " {}={}", track.channel, track.id);
+            if track.state == "not_loaded" {
+                out.push_str("(not_loaded)");
+            }
+        }
+        out.push('\n');
+    }
+
+    fn write_verbose_audio_report(&self, out: &mut String) {
+        let logger = &self.diagnostics;
+        let director = &self.director;
+        let now = director.now_ms;
         let _ = writeln!(
             out,
             "  audio device={} score_bgm={:?} score_gain={:.3}",
@@ -610,11 +656,6 @@ impl Ui {
                 out.push('\n');
             }
         }
-        if let Some((notice, _)) = &self.toast {
-            let _ = writeln!(out, "  notice={notice:?}");
-        }
-        out.push('\n');
-        out
     }
 }
 
@@ -730,6 +771,7 @@ mod tests {
     #[test]
     fn click_reveals_text_and_reports_actual_cg_voice_sources_and_blank_line() {
         let mut ui = ui();
+        ui.enable_verbose_audio_diagnostics();
         ui.perform(Action::Jump("hill.00360".into()));
         ui.reveal_all = false;
         let mut output = Capture::default();
@@ -792,6 +834,7 @@ mod tests {
     #[test]
     fn new_shots_report_source_art_and_clear_the_previous_voice() {
         let mut ui = ui();
+        ui.enable_verbose_audio_diagnostics();
         for (node, resource, asset) in [
             (
                 "hill.breeze",
@@ -822,12 +865,17 @@ mod tests {
             text.contains("action=none")
                 && text.contains("render title asset=assets/art/title-v1/grove.png cg=none")
         );
-        assert!(text.contains("audio bgm=none") && text.contains("audio voice=none"));
+        let audio: Vec<_> = text
+            .lines()
+            .filter(|line| line.starts_with("  audio "))
+            .collect();
+        assert_eq!(audio, ["  audio device=unavailable"]);
         assert!(!text.contains("assets/art/opening-v3/snow.png"));
     }
     #[test]
     fn narration_does_not_report_a_stopped_previous_voice() {
         let mut ui = ui();
+        ui.enable_verbose_audio_diagnostics();
         ui.perform(Action::Jump("hill.sigh".into()));
         ui.perform(Action::Jump("hill.girl".into()));
         let mut output = Vec::new();

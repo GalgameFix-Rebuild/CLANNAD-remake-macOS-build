@@ -50,7 +50,7 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
             global app, window, x, y, log_path, clicks, scale
             log_path = OUT / (label + '.log')
             with log_path.open('w') as log:
-                app = subprocess.Popen([str(BINARY), '--x11', '--shot', 'hill.question'], cwd=BASE, env=env, stdout=log, stderr=subprocess.STDOUT)
+                app = subprocess.Popen([str(BINARY), '--x11', '--verbose-audio', '--shot', 'hill.question'], cwd=BASE, env=env, stdout=log, stderr=subprocess.STDOUT)
             deadline = time.monotonic() + 45
             while time.monotonic() < deadline:
                 assert app.poll() is None, log_path.read_text()
