@@ -3,7 +3,7 @@
   "story_id": "clannad-april14-and-april15-two-scenes-v5",
   "entry_node": "scene.prologue.snow",
   "inputs": {
-    "story": "eb383e85d7e3a05a8fa8cf9790bc7853beffa9a7d7ae8350d34ea49d4dedbe18",
+    "story": "05dd31f61a93643f02d552041da78a0ae0d585f35d8e02de7c23dde215d53643",
     "score": "9922b70d5576ab20be465a6f5e2f05cf0d2243acfac21adad82e95f845710741",
     "scenes": "6f565665829c7eed4564370e39ac2baae960d88b03d175bab9cea86e377fce40"
   },
@@ -91755,8 +91755,24 @@
       "target": "scene.after44.after-story.19068570"
     },
     {
+      "source": "scene.after44.after-story.19068510",
+      "target": "scene.after44.after-story.19068600"
+    },
+    {
+      "source": "scene.after44.after-story.19068510",
+      "target": "scene.after44.after-story.19068610"
+    },
+    {
       "source": "scene.after44.after-story.19068550",
       "target": "scene.after44.after-story.19068570"
+    },
+    {
+      "source": "scene.after44.after-story.19068550",
+      "target": "scene.after44.after-story.19068600"
+    },
+    {
+      "source": "scene.after44.after-story.19068550",
+      "target": "scene.after44.after-story.19068610"
     },
     {
       "source": "scene.after44.after-story.19068570",
@@ -92493,6 +92509,10 @@
     {
       "source": "scene.after48.after-story.19081460",
       "target": "scene.after48.after-story.19081480"
+    },
+    {
+      "source": "scene.after48.after-story.19081460",
+      "target": "scene.after48.after-story.19081530"
     },
     {
       "source": "scene.after48.after-story.19081480",

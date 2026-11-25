@@ -37,6 +37,7 @@ mod after_captions;
 mod text;
 mod title;
 mod toast;
+mod timeline;
 
 const INK: [u8; 4] = [35, 51, 57, 255];
 const MUTED: [u8; 4] = [95, 109, 108, 255];
@@ -58,6 +59,7 @@ pub enum View {
     Extras,
     MusicRoom,
     CgGallery,
+    Timeline,
     QuitConfirm,
     Continue,
 }
@@ -120,6 +122,7 @@ pub enum Action {
     Fullscreen,
     Music(music_room::Control),
     Gallery(cg_gallery::Control),
+    Timeline(timeline::Control),
     SkipTitle,
     TitleSelect(usize),
     ReviewGroup(usize),
@@ -152,6 +155,7 @@ pub struct Ui {
     history: history::History,
     save_dir: PathBuf,
     archive: archive::Archive,
+    timeline: timeline::Timeline,
     toast: Option<(String, Instant)>,
     pub director: Director,
     animations: AnimationBank,
@@ -289,6 +293,7 @@ impl Ui {
             cg_gallery: cg_gallery::State::load(&save_dir),
             extras: Default::default(),
             music_room,
+            timeline: timeline::Timeline::new(&save_dir),
             archive,
             engine,
             audio,
@@ -431,8 +436,17 @@ impl Ui {
                     if self.engine.node().id != id {
                         if let Some(saved) = self.departure.take() {
                             self.direction_history.push(saved);
+                            self.engine.visit(&id).expect("validated direction message");
+                        } else if self.engine.history_nodes().next().is_none() {
+                            // A calendar or intro may have a script anchor before its first spoken line.
+                            self.engine.seek(&id).expect("validated direction message");
+                        } else {
+                            // Older saves can resume inside a timed cue without a pending bookmark.
+                            let mut replay = self.director.clone();
+                            replay.seek(&self.engine.node().id).expect("previous message entry");
+                            self.direction_history.push(replay.snapshot());
+                            self.engine.visit(&id).expect("validated direction message");
                         }
-                        self.engine.visit(&id).expect("validated direction message");
                         // Engine keeps the newest 1,000 messages. Evict matching
                         // stage snapshots with the same boundary, so a long day
                         // remains loadable and rollback stays aligned.
@@ -441,6 +455,9 @@ impl Ui {
                             .len()
                             .saturating_sub(self.engine.history_nodes().count());
                         self.direction_history.drain(..excess);
+                    }
+                    if !self.review_mode && let Some(stage) = &entry {
+                        self.timeline.journal.scene(&id, stage);
                     }
                     self.departure = entry;
                     message_changed = true;
@@ -460,6 +477,12 @@ impl Ui {
                     self.audio.stop_ambient();
                     self.autosave();
                 }
+            }
+        }
+        if !self.review_mode {
+            self.timeline.journal.choice(&self.director);
+            if self.timeline.journal.cursor.is_some() {
+                self.timeline.journal.resume = self.timeline.journal.cursor.map(|c| c.0);
             }
         }
         if message_changed {
@@ -482,17 +505,21 @@ impl Ui {
     fn slot(&self, slot: usize) -> PathBuf {
         self.save_dir.join(format!("slot-{slot}.json"))
     }
+    fn write_slot(&self, slot: usize) -> anyhow::Result<()> {
+        let mut snapshot = self.engine.snapshot();
+        snapshot.review = self.review_mode;
+        snapshot.timeline_visit = self.timeline.journal.cursor.filter(|_| !self.review_mode);
+        snapshot.direction = Some(self.director.snapshot());
+        snapshot.direction_history = self.direction_history.clone();
+        snapshot.direction_pending = self.departure.clone();
+        persistence::write_snapshot(&self.slot(slot), &snapshot)
+    }
     pub fn save(&mut self, slot: usize) {
         if self.director.gate == clannad_remake::direction::Gate::Ready {
             self.notify("开始阅读后再保存");
             return;
         }
-        let mut snapshot = self.engine.snapshot();
-        snapshot.review = self.review_mode;
-        snapshot.direction = Some(self.director.snapshot());
-        snapshot.direction_history = self.direction_history.clone();
-        snapshot.direction_pending = self.departure.clone();
-        match persistence::write_snapshot(&self.slot(slot), &snapshot) {
+        match self.write_slot(slot) {
             Ok(()) => {
                 if slot == 0 {
                     self.notify("快速存档已保存");
@@ -540,18 +567,28 @@ impl Ui {
             }
             let direction = saved.direction.clone();
             let mut history = saved.direction_history.clone();
-            let pending = saved.direction_pending.clone();
+            let mut pending = saved.direction_pending.clone();
             if let Some(pending) = &pending {
                 self.director.validate_snapshot(pending, &saved.node_id)?;
+            } else if let Some(stage) = &direction
+                && !matches!(stage.gate, clannad_remake::direction::Gate::Message)
+                && stage.state.message.as_deref() == Some(&saved.node_id)
+            {
+                // Early saves may contain the live choice or transition but no bookmark
+                // for the spoken line. Recover its message gate independently of the live gate.
+                let mut replay = self.director.clone();
+                replay.seek(&saved.node_id)?;
+                pending = Some(replay.snapshot());
             }
             if history.len() < saved.history.len() {
                 let mut replay = self.director.clone();
-                history.clear();
-                for id in &saved.history {
+                for id in &saved.history[history.len()..] {
                     replay.seek(id)?;
                     history.push(replay.snapshot());
                 }
             }
+            let visit = saved.timeline_visit.filter(|(id, _)| self.timeline.journal.by_id.contains_key(id));
+            let legacy_bookmark = (!review && visit.is_none()).then(|| saved.clone());
             self.engine.restore(saved)?;
             if let Some(direction) = direction {
                 self.director.restore(direction, &self.engine.node().id)?;
@@ -559,7 +596,14 @@ impl Ui {
                 self.director.seek(&self.engine.node().id)?;
             }
             self.direction_history = history;
-            self.departure = pending;
+            self.departure = pending.or_else(|| self.director.is_message().then(|| self.director.snapshot()));
+            self.timeline.journal.cursor = visit.filter(|_| !review);
+            if let Some(saved) = legacy_bookmark {
+                self.timeline.journal.restore_slot(&saved, &self.engine, &self.archive, &self.director);
+            }
+            if !review {
+                self.timeline.journal.resume = self.timeline.journal.cursor.map(|c| c.0);
+            }
             Ok(review)
         })();
         match restored {
@@ -599,6 +643,9 @@ impl Ui {
         let signal = self.perform_inner(action);
         if before != self.view {
             self.collection_view_changed(before);
+            if before == View::Timeline && self.view == View::Title {
+                self.focus_title_view(View::Timeline);
+            }
             self.inputs.edit = None;
             self.buttons.clear();
             self.menu_view_changed();
@@ -607,10 +654,12 @@ impl Ui {
     }
     fn perform_inner(&mut self, action: Action) -> Signal {
         match action {
+            Action::Timeline(control) => self.timeline_control(control),
             Action::StartAfterStory => return self.start_after_story(),
             Action::Start(preview) => {
                 self.stop_skipping();
                 self.review_mode = preview;
+                self.timeline.journal.cursor = None;
                 self.navigation.clear();
                 self.engine.restart(preview);
                 self.view = View::Play;
@@ -625,6 +674,7 @@ impl Ui {
                     self.director
                         .seek(&self.engine.node().id)
                         .expect("preview direction");
+                    self.departure = Some(self.director.snapshot());
                     self.line_changed();
                     self.sync_audio(true);
                 } else {
@@ -649,7 +699,7 @@ impl Ui {
                     }
                     .expect("shot direction");
                     self.direction_history.clear();
-                    self.departure = None;
+                    self.departure = Some(self.director.snapshot());
                     self.line_changed();
                     self.sync_audio(true);
                     self.last_tick = Instant::now();
@@ -737,8 +787,9 @@ impl Ui {
                             .seek(&self.engine.node().id)
                             .expect("rollback entry");
                     }
+                    self.timeline.journal.rewind(&self.director.snapshot());
                     self.install_story_globals();
-                    self.departure = None;
+                    self.departure = Some(self.director.snapshot());
                     self.line_changed();
                     self.sync_audio(true);
                     self.last_tick = Instant::now();
@@ -785,6 +836,9 @@ impl Ui {
                     self.navigation.push(self.view);
                 }
                 self.view = view;
+                if view == View::Timeline {
+                    self.open_timeline();
+                }
                 if view == View::Fonts {
                     self.show_selected_fonts();
                 }
@@ -793,6 +847,9 @@ impl Ui {
                 }
             }
             Action::Back => {
+                if self.view == View::Timeline && self.timeline.dismiss_details() {
+                    return Signal::None;
+                }
                 if self.view == View::CgGallery && self.cg_gallery.back() {
                     return Signal::None;
                 }
@@ -1032,6 +1089,10 @@ impl Ui {
             Action::Choice(i) => {
                 if self.view == View::Play {
                     if let Ok(cues) = self.director.choose(i) {
+                        if let Some(cursor) = &mut self.timeline.journal.cursor {
+                            cursor.1 = Some(i);
+                        }
+
                         if !self.director.state.effects.preserve_scene_voice {
                             self.audio.stop_voice_for_advance();
                         }
@@ -1378,6 +1439,13 @@ impl Ui {
             self.draw_extras(&mut f);
             return f;
         }
+        if self.view == View::Timeline {
+            self.draw_timeline(&mut f);
+            if let Some((message, started)) = &self.toast {
+                toast::draw(&mut f, message, started.elapsed());
+            }
+            return f;
+        }
         if self.view == View::CgGallery {
             self.draw_cg_gallery(&mut f);
             return f;
@@ -1599,6 +1667,7 @@ impl Ui {
                 );
                 let labels = [
                     ("history", "历史", Action::Open(View::History)),
+                    ("timeline", "时间线", Action::Open(View::Timeline)),
                     ("replay", "重听", Action::Replay),
                     (
                         "auto",

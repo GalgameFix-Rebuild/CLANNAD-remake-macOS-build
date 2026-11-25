@@ -188,6 +188,10 @@ impl Ui {
         if y == 0. {
             return Signal::None;
         }
+        if self.view == View::Timeline {
+            self.timeline.wheel(y,self.cursor);
+            return Signal::None;
+        }
         if self.view == View::CgGallery {
             self.gallery_wheel(y);
             return Signal::None;

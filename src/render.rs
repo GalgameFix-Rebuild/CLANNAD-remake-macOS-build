@@ -191,6 +191,8 @@ pub struct Frame {
     /// End of an outgoing menu surface, below the incoming surface and its text.
     pub menu_underlay_end: Option<(usize, usize)>,
     pub frost: Option<(usize, usize, f32)>,
+    /// Logical viewport for an inset stage, including rotated and oversized layers.
+    pub underlay_clip: Option<Rect>,
 }
 impl Frame {
     pub fn with_fonts(fonts: FontPreferences) -> Self {
@@ -1034,6 +1036,14 @@ impl Renderer {
                 }
                 if layer == 2 && frame.overlay_start.is_none() {
                     break;
+                }
+                if let Some(clip) = frame.underlay_clip {
+                    let [x, y, w, h] = if layer == 0 { clip } else { [0., 0., W, H] };
+                    let left = (ox + x * scale).ceil() as u32;
+                    let top = (oy + y * scale).ceil() as u32;
+                    let right = ((ox + (x + w) * scale).floor() as u32).min(self.config.width);
+                    let bottom = ((oy + (y + h) * scale).floor() as u32).min(self.config.height);
+                    pass.set_scissor_rect(left, top, right.saturating_sub(left), bottom.saturating_sub(top));
                 }
                 // Glyphon also binds vertex slot 0. Restore our compositor
                 // vertices before drawing the quads of the next layer.

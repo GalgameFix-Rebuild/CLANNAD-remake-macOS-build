@@ -191,7 +191,7 @@ fn card_rect(index: usize) -> Rect {
 }
 
 // Crop all stage layers through the same camera so portraits stay in their original positions.
-fn thumbnail_quad(mut q: Quad, [x, y, w, h]: Rect, focus: f32) -> Option<Quad> {
+pub(super) fn thumbnail_quad(mut q: Quad, [x, y, w, h]: Rect, focus: f32) -> Option<Quad> {
     q.standard_art = true;
     let scale = (w / 1280.).max(h / 720.);
     let top = (720. - h / scale) * 0.25;

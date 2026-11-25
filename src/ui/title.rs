@@ -11,7 +11,7 @@ use winit::keyboard::{Key, NamedKey};
 pub(super) const INTRO_MS: u64 = 5200;
 const TITLE_AXIS: f32 = 1000.;
 const MENU_Y: f32 = 293.76;
-const MENU_STEP: f32 = 57.6;
+const MENU_STEP: f32 = 52.;
 const MENU_WIDTH: f32 = 403.2;
 const MENU_HEIGHT: f32 = 46.85;
 const LIFT_MS: f32 = 260.;
@@ -194,7 +194,7 @@ mod tests {
         assert!(ui.title.ready());
         assert_eq!(ui.director.snapshot(), before);
         ui.frame();
-        assert_eq!(ui.buttons.len(), 6);
+        assert_eq!(ui.buttons.len(), 7);
         ui.perform(Action::Advance);
         assert_eq!(ui.view, View::Title);
         assert!(ui.title.pending.is_some());
@@ -208,9 +208,10 @@ mod tests {
     fn keyboard_routes_initial_menu_and_return_preserves_story_clock() {
         for (index, view) in [
             (1, View::Continue),
-            (3, View::Settings),
-            (4, View::Extras),
-            (5, View::QuitConfirm),
+            (3, View::Timeline),
+            (4, View::Settings),
+            (5, View::Extras),
+            (6, View::QuitConfirm),
         ] {
             let (mut ui, _) = ui(&format!("route-{index}"));
             let before = ui.director.snapshot();
@@ -254,13 +255,13 @@ mod tests {
         let (mut ui, _) = ui("extras-motion");
         ui.settings.no_window_animation = true;
         ui.title.finish();
-        ui.perform(Action::TitleSelect(4));
+        ui.perform(Action::TitleSelect(5));
         assert_eq!(ui.extras.progress, 1.);
         assert!(ui.frame().text.iter().any(|t| t.value == "音乐鉴赏"));
         ui.escape();
         assert_eq!(ui.view, View::Title);
         assert_eq!(ui.extras.progress, 0.);
-        assert_eq!(ui.title.focused(), Some(4));
+        assert_eq!(ui.title.focused(), Some(5));
     }
     #[test]
     fn title_load_exposes_and_restores_the_quick_save() {
@@ -303,10 +304,11 @@ impl TitleState {
     }
 }
 
-const MENU_ITEMS: [(Word, Action); 6] = [
+const MENU_ITEMS: [(Word, Action); 7] = [
     (Word::NewGame, Action::Start(false)),
     (Word::Load, Action::Open(View::Continue)),
     (Word::AfterStory, Action::StartAfterStory),
+    (Word::Timeline, Action::Open(View::Timeline)),
     (Word::Config, Action::Open(View::Settings)),
     (Word::Extras, Action::Open(View::Extras)),
     (Word::Quit, Action::Open(View::QuitConfirm)),
@@ -366,7 +368,7 @@ impl Ui {
                         | View::Settings
                         | View::Fonts
                         | View::Extras
-                        | View::MusicRoom | View::CgGallery
+                        | View::Timeline | View::MusicRoom | View::CgGallery
                         | View::Credits
                         | View::QuitConfirm
                 ))
@@ -375,6 +377,7 @@ impl Ui {
         if pointer == (-1., -1.) && self.panel.dragging.is_some() {
             return;
         }
+        if self.view == View::Timeline { self.timeline.pointer_moved(pointer); }
         if pointer != self.cursor {
             self.collection_pointer(pointer);
             if self.view == View::Title && self.title.ready() && self.extras.progress == 0. {
@@ -395,8 +398,9 @@ impl Ui {
         self.cursor = pointer;
         self.drag_slider();
     }
-    pub(super) fn focus_extras_title(&mut self) {
-        self.title.selection = 4;
+    pub(super) fn focus_title_view(&mut self, view: View) {
+        let Some(index) = MENU_ITEMS.iter().position(|(_, action)| matches!(action, Action::Open(target) if *target == view)) else { return; };
+        self.title.selection = index;
         self.title.has_focus = true;
         self.title.finish();
     }
@@ -445,6 +449,7 @@ impl Ui {
         }
     }
     pub fn menu_key(&mut self, key: &Key) -> Option<Signal> {
+        if self.view == View::Timeline { return self.timeline_key(key); }
         if let Some(signal) = self.collection_key(key) {
             return Some(signal);
         }

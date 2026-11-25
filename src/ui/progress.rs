@@ -72,6 +72,7 @@ impl Ui {
         };
         self.stop_skipping();
         self.review_mode = false;
+        self.timeline.journal.cursor = None;
         self.automatic = false;
         self.navigation.clear();
         self.engine.seek(&first).expect("After Story entry");
@@ -113,7 +114,7 @@ mod tests {
         assert!(ui.story_progress.flags.is_empty());
         ui.title.finish();
         ui.frame();
-        assert_eq!(ui.buttons.len(), 6);
+        assert_eq!(ui.buttons.len(), 7);
         ui.perform(ui.buttons[2].action.clone());
         ui.tick_title(1000);
         assert_eq!(ui.view, View::Play);
@@ -148,7 +149,7 @@ mod tests {
         let after_word = crate::title_lettering::Word::AfterStory.layout();
         assert!(after_word.letters.iter().all(|letter| f.quads.iter().any(|q|
             q.texture == crate::render::TITLE_LETTERS_TEXTURE && q.uv == letter.uv)));
-        assert_eq!(ui.buttons.len(), 6);
+        assert_eq!(ui.buttons.len(), 7);
         ui.perform(Action::TitleSelect(2));
         ui.tick_title(1000);
         assert_eq!(ui.view, View::Play);

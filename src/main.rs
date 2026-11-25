@@ -246,6 +246,7 @@ impl ApplicationHandler for App {
             WindowEvent::MouseWheel { delta, .. } => {
                 let y = match delta {
                     MouseScrollDelta::LineDelta(_, y) => y,
+                    MouseScrollDelta::PixelDelta(p) if self.ui.view == View::Timeline => (p.y / 60.) as f32,
                     MouseScrollDelta::PixelDelta(p) => p.y as f32,
                 };
                 let signal = self.ui.wheel(y);
@@ -356,6 +357,9 @@ fn main() -> Result<()> {
     let mut ui = Ui::new(save_dir.clone())?;
     if std::env::args().any(|a| a == "--preview") {
         ui.perform(Action::Start(true));
+    }
+    if std::env::args().any(|a| a == "--timeline") {
+        ui.perform(Action::Open(View::Timeline));
     }
     if std::env::args().any(|a| a == "--gallery") {
         ui.perform(Action::Open(View::Scenes));

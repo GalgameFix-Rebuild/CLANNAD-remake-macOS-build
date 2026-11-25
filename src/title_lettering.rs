@@ -15,6 +15,7 @@ pub enum Word {
     NewGame,
     AfterStory,
     Load,
+    Timeline,
     Config,
     Extras,
     Quit,
@@ -37,7 +38,7 @@ pub struct Layout {
 
 pub struct Atlas {
     pub image: RgbaImage,
-    words: [Layout; 6],
+    words: [Layout; 7],
 }
 
 impl Word {
@@ -57,7 +58,7 @@ pub static ATLAS: LazyLock<Atlas> = LazyLock::new(|| {
     let mut halos = Vec::new();
     let mut atlas_width = 0;
     let mut atlas_height = 0;
-    let mut words = ["New Game", "After Story", "Load", "Config", "Extras", "Quit"].map(|label| {
+    let mut words = ["New Game", "After Story", "Load", "Timeline", "Config", "Extras", "Quit"].map(|label| {
         buffer.set_text(label, &attrs, Shaping::Advanced, None);
         buffer.shape_until_scroll(&mut fonts, false);
         let run = buffer.layout_runs().next().expect("title word has a line");

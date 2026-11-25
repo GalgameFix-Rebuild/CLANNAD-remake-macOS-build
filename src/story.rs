@@ -149,6 +149,9 @@ pub struct Snapshot {
     pub direction_history: Vec<crate::direction::PlaybackSnapshot>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub direction_pending: Option<crate::direction::PlaybackSnapshot>,
+    /// Last visited scene or choice, and the chosen exit pending its next scene.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub timeline_visit: Option<(u64, Option<usize>)>,
 }
 
 pub struct Engine {
@@ -331,6 +334,7 @@ impl Engine {
             direction: None,
             direction_history: Vec::new(),
             direction_pending: None,
+            timeline_visit: None,
         }
     }
 

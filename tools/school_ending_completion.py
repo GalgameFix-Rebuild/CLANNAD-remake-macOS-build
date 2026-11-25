@@ -10,7 +10,7 @@ from export_timeline import BASE
 KEY='school-ending-completion';PREVIOUS_FINGERPRINT='4cfb9547a5b7d3fd';OLD_END=199881
 IDS=[f'school-ending.{i:08d}'for i in range(90780,90810,10)]
 
-def trace(score,route,wanted):
+def trace(score,route,wanted,menu_choices=None,collect_from=()):
  from compile_chapters import condition,evaluate
  from chapter_dates import parse_label,parse_id
  from chapter_combo import apply as combo
@@ -23,10 +23,11 @@ def trace(score,route,wanted):
   elif k=='goto':pc=s['target']
   elif k=='assign':flags[s['variable']]=evaluate(s['value'],flags)
   elif k=='choice':
-   value=next(choices);assert 0<=value<len(s['options']);used.append(value);flags[s['variable']]=value
+   value=next(choices) if menu_choices is None else menu_choices.get(s['options'][0]['text_id'],0)
+   assert 0<=value<len(s['options']);used.append(value);flags[s['variable']]=value
   elif k=='combo':combo(flags,s['action'])
   elif k=='chapter':day=s.get('review_day',parse_label(s['date'])if not s['date'].startswith('After Story')else 0)
-  elif k=='calendar_start':day=s.get('review_day',parse_id(s['id']))
+  elif k=='calendar_start':day=s['review_day'] if 'review_day' in s else parse_id(s['id'])
   elif k=='call'and s.get('target')is not None:
    stack.append(pc);pc=s['target']
    if s.get('source')==dict(file='seen0444.ss',line=82):actual_calls.append(dict(cursor=at,return_cursor=at+1,flags=copy.deepcopy(flags),previous=previous))
@@ -37,12 +38,45 @@ def trace(score,route,wanted):
   elif k=='music':music=s['resource']
   elif k=='message':
    ident=s['node_id']
-   if previous and(previous in wanted or ident in wanted):edges.add((previous,ident,None))
+   if previous and(previous in wanted or ident in wanted or previous in collect_from):edges.add((previous,ident,None))
    if ident in wanted:found[ident]=dict(background=bg,portraits=portraits,music=music,day=day,flags=copy.deepcopy(flags),choices=used.copy(),previous=previous,return_stack=stack.copy())
    previous=ident
    if len(found)==len(wanted)and ident not in wanted:return found,edges,actual_calls
  assert len(found)==len(wanted),(list(found),len(used),previous,pc)
  return found,edges,actual_calls
+
+def add_inherited_message_links(story, score, links):
+    """Replay school choices that change the graduation guests and restaurant memories."""
+    from chapter_witness import replay_choices
+    from after_story_profiles import permanent_names
+
+    witness_path = BASE / 'assets/direction/after44-profile-witnesses.json'
+    witness = json.loads(witness_path.read_text())['additional_profiles'][-1]
+    base_choices = {row['pc']: row['option'] for row in witness['authored_menu_trail']}
+    school_options = {option['text_id']: (pc, index) for pc in base_choices
+                      for index, option in enumerate(score['steps'][pc]['options'])}
+    permanent = set(permanent_names())
+    entry = score['entry_points']['after-story']['cursor']
+    owners = {'after-story.19068530', 'after-story.19068550', 'after-story.19081460'}
+    # Both reconciliation menus must continue the visit for this prefix to reach graduation.
+    menu_choices = {19040840: 1, 19043970: 1}
+    # Consult the teacher before the twins meet Nagisa. The two other school
+    # menus independently determine Tomoyo's and Mei's graduation attendance.
+    variants = [(18035730, tomoyo, mei) for tomoyo in (18031770, 18031780)
+                for mei in (18062240, 18062250)]
+    variants.append((49270,))  # Decline the April 23 phone call, so Mei never plans the visit.
+    for choices in variants:
+        school_choices = dict(base_choices)
+        school_choices.update(school_options[choice] for choice in choices)
+        _, _, flags = replay_choices(score, witness, overrides=school_choices)
+        assert flags.get('@渚シナリオをクリアした') and flags.get('@光', 0) >= 7
+        route = dict(initial_flags={k: v for k, v in flags.items() if k in permanent},
+                     start_cursor=entry, choices=[])
+        _, edges, _ = trace(score, route, {'after-story.19081530'}, menu_choices, owners)
+        links.update(edge for edge in edges if edge[0] in owners)
+    for node in story['nodes']:
+        if node['id'] in owners:
+            node['alternatives'] = sorted({target for source, target, _ in links if source == node['id']})
 
 def build_chapter(compiler):
  story=json.loads((BASE/'assets/story/opening-after90-complete-v5.json').read_text());score=json.loads((BASE/'assets/direction/opening-after90-complete-v5.json').read_text());links={tuple(r)for r in json.loads((BASE/'assets/direction/after90-message-links.json').read_text())};assert len(score['steps'])==OLD_END

@@ -622,9 +622,12 @@ class Compiler:
 
 
 def main():
-    from school_ending_completion import build_chapter
+    from school_ending_completion import add_inherited_message_links, build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
+    add_inherited_message_links(story,score,message_links)
+    (BASE/'assets/direction/school-ending-completion-message-links.json').write_text(
+        json.dumps(sorted(message_links,key=lambda row:(row[0],row[1],row[2] or -1)),ensure_ascii=False,indent=2)+'\n')
     links_by_option={}
     for link in message_links:
         if link[2] is not None:links_by_option.setdefault(link[2],[]).append(link)

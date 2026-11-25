@@ -88,7 +88,7 @@ impl Ui {
             View::MusicRoom => self.enter_music_room(),
             View::CgGallery => self.cg_gallery.enter(!self.settings.no_window_animation),
             View::Title if before == View::Extras => {
-                self.focus_extras_title();
+                self.focus_title_view(View::Extras);
                 if self.settings.no_window_animation {
                     self.extras.progress = 0.;
                 }

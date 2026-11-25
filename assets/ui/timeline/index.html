@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6"><link rel="icon" href="data:,">
+  <title>CLANNAD · 剧情时间线</title><link rel="stylesheet" href="./timeline.css">
+  <script type="module" src="./timeline.js"></script>
+</head>
+<body>
+<main id="app">
+  <header class="mast">
+    <a class="back" href="#map" aria-label="返回剧情图">‹ <span>剧情图</span></a>
+    <h1>剧情时间线</h1>
+    <section class="saved" aria-label="当前游戏进度"><span class="saved-label">当前路线</span><strong id="saved-route">读取中</strong><small id="saved-place"></small></section>
+    <div class="tools"><div class="zoom-tools"><button id="out" aria-label="缩小">−</button><button id="scale" title="恢复 100% 缩放">90%</button><button id="in" aria-label="放大">+</button></div><button id="fit">全图</button><button class="primary" id="locate">定位当前路线</button></div>
+  </header>
+  <div class="body">
+    <aside id="directory" aria-label="故事线目录">
+      <div class="dir-top"><h2>故事线</h2><button class="icon" id="collapse" aria-label="收起故事线目录">‹</button></div>
+      <button id="all" class="all">全部路线</button>
+      <h3 id="legend-title"></h3><nav id="route-list" aria-labelledby="legend-title"></nav>
+    </aside>
+    <section id="stage" tabindex="0" aria-label="剧情分支图，可拖动或用方向键导航">
+      <div class="spring-scenery" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <canvas id="tracks" aria-hidden="true"></canvas><div id="nodes"></div><span id="spine-label" hidden></span><div id="atlas" hidden></div>
+      <div class="map-heading"><button id="expand" hidden>故事线</button><strong id="day"></strong><span id="browsing"></span><button id="shared-view" aria-pressed="false">共通段落</button></div>
+      <section id="passages" hidden aria-label="共通段落"></section>
+      <p id="loading" role="status">正在读取剧情时间线…</p>
+    </section>
+  </div>
+  <section id="details" hidden aria-live="polite"><img id="detail-image" alt=""><div><small id="detail-meta"></small><h2 id="detail-title"></h2><div id="detail-text"></div></div></section>
+  <footer><span id="counts"></span><span class="hints">单击查看<span>　按住拖动　滚轮缩放　</span>Esc 返回</span>
+    <span id="trace-key" hidden><span class="before">必经此处的前序</span><span class="after">从此必达的后续</span><span class="alone">此处没有无条件相连的剧情</span></span>
+  </footer>
+  <p class="feedback" id="feedback" role="status" hidden></p>
+</main>
+</body></html>

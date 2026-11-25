@@ -98,6 +98,14 @@ impl EmbeddedBytes {
 }
 fn main() {
     let base = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap());
+    for input in ["assets/ui/timeline", "assets/story/timeline.json", "assets/story/opening.json",
+                  "assets/direction/opening.json", "tools/build_timeline_layout.mjs"] {
+        println!("cargo:rerun-if-changed={input}");
+    }
+    let layout = PathBuf::from(env::var_os("OUT_DIR").unwrap()).join("timeline-layout.json");
+    let status = Command::new("node").arg("tools/build_timeline_layout.mjs").arg(layout)
+        .current_dir(&base).status().expect("Node.js 18+ is required to build the timeline layout");
+    assert!(status.success(), "timeline layout generation failed");
     let mut embedded = EmbeddedBytes::new();
     let mut source = String::from("static VOICE_ASSETS: &[(&str, &[u8])] = &[\n");
     println!("cargo:rerun-if-changed=assets/audio");

@@ -99,6 +99,10 @@ impl Logger {
 
 impl Ui {
     pub fn mouse_pressed(&mut self, button: MouseButton) {
+        if button == MouseButton::Left && self.view == View::Timeline {
+            self.timeline.press(self.cursor);
+            return;
+        }
         if button == MouseButton::Left && self.gallery_compare_press() {
             return;
         }
@@ -136,6 +140,9 @@ impl Ui {
     }
 
     fn mouse_released_into(&mut self, button: MouseButton, output: &mut impl Write) -> Signal {
+        if button == MouseButton::Left && self.view == View::Timeline && self.timeline.release() {
+            return Signal::None;
+        }
         let gallery_compared = button == MouseButton::Left && self.cg_gallery.release_mouse();
         let music_dragged = button == MouseButton::Left && self.end_music_drag();
         let before_view = self.view;
@@ -148,6 +155,11 @@ impl Ui {
         self.release_input(super::HeldInput::Mouse(button));
         let hit = (button == MouseButton::Left && self.menu.pointer_ready())
             .then(|| {
+                if self.view == View::Timeline
+                    && let Some(control) = self.timeline.pending_double_click(self.cursor)
+                {
+                    return Some(Action::Timeline(control));
+                }
                 self.buttons
                     .iter()
                     .rev()
