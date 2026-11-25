@@ -1,0 +1,70 @@
+/* The same full image is cropped by each frame. Its natural proportions survive the pan. */
+.home-ui, .grove-frame { position: absolute; inset: 0; }
+.grove-frame { container-type: size; overflow: hidden; pointer-events: none; }
+.grove-frame img {
+  --crop-x: 50%; --crop-y: 50%;
+  width: max(100cqw, calc(100cqh * 1672 / 941)); height: auto;
+  position: absolute; left: var(--crop-x); top: var(--crop-y);
+  translate: calc(-1 * var(--crop-x)) calc(-1 * var(--crop-y));
+}
+.plate .grove-frame img { --crop-x: 35%; }
+@media (max-aspect-ratio: 1/1) { .stage .grove-frame img { --crop-x: 68%; } }
+@media (max-width: 700px) and (orientation: portrait) {
+  .plate .grove-frame img { --crop-x: 37%; --crop-y: 54%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .grove-frame img { view-transition-name: grove; }
+  .home-ui { view-transition-name: home-menu; }
+  #extras { view-transition-name: extras-choice; }
+  .plate { view-transition-name: grove-print; }
+  .leaf { view-transition-name: paper; }
+  .index { view-transition-name: contents; }
+
+  ::view-transition { background: #192e28; pointer-events: none; }
+  ::view-transition-group(root) { display: none; }
+  ::view-transition-group(*) { animation-duration: 600ms; animation-timing-function: cubic-bezier(.35,0,.19,1); }
+  .home-page::view-transition-group(*) { animation-duration: 350ms; }
+  ::view-transition-group(grove) { z-index: 1; }
+  ::view-transition-group(grove-print) { z-index: 2; }
+  ::view-transition-group(home-menu), ::view-transition-group(extras-choice) { z-index: 3; }
+  ::view-transition-group(paper) { z-index: 4; }
+  ::view-transition-group(contents) { z-index: 5; }
+  /* In both directions the landscape comes from the uncropped home-side capture. */
+  .extras-page::view-transition-new(grove), .home-page::view-transition-old(grove) { display: none; }
+  .extras-page::view-transition-old(grove), .home-page::view-transition-new(grove) {
+    animation: none; mix-blend-mode: normal; height: 100%; width: 100%;
+  }
+
+  .extras-page::view-transition-old(home-menu) { animation: dissolve 145ms ease-in both; }
+  .extras-page::view-transition-old(extras-choice) { animation: dissolve 145ms 65ms ease-in both; }
+  .extras-page::view-transition-new(grove-print) { animation: appear 280ms 260ms ease-out both; }
+  .extras-page::view-transition-new(paper) { animation: unfold 540ms 60ms cubic-bezier(.25,.08,.18,1) both; }
+  .extras-page::view-transition-new(contents) { animation: settle 240ms 360ms ease-out both; }
+
+  .home-page::view-transition-old(contents) { animation: dissolve 95ms ease-in both; }
+  .home-page::view-transition-old(paper) { animation: fold 300ms cubic-bezier(.46,0,.66,1) both; }
+  .home-page::view-transition-old(grove-print) { animation: dissolve 145ms ease-out both; }
+  .home-page::view-transition-new(home-menu), .home-page::view-transition-new(extras-choice) {
+    animation: appear 165ms 185ms ease-out both;
+  }
+}
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dissolve { from { opacity: 1; } to { opacity: 0; } }
+@keyframes unfold { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes fold { from { transform: none; } to { transform: translateX(100%); } }
+@keyframes settle { from { opacity: 0; translate: 9px 0; } to { opacity: 1; translate: 0; } }
+
+@media (max-width: 700px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .extras-page::view-transition-new(paper) { animation: unfold-up 600ms cubic-bezier(.35,0,.19,1) both; }
+  .home-page::view-transition-old(paper) { animation: fold-down 350ms cubic-bezier(.35,0,.19,1) both; }
+  .extras-page::view-transition-new(contents) { animation-name: appear; }
+}
+@keyframes unfold-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes fold-down { from { transform: none; } to { transform: translateY(100%); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-passage :is(.grove-frame img,.plate,.leaf,.index) { view-transition-name: none; }
+  .gallery-passage::view-transition-group(root) { display: block; animation-duration: 220ms; }
+}

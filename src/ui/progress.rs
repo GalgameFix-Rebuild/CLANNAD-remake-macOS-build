@@ -58,6 +58,7 @@ impl Ui {
             .story_progress
             .observe(&self.director.state.flags, self.director.persistent_flags())
         {
+            self.achievements.observe_progress(&self.story_progress, true);
             if let Err(error) =
                 crate::settings::write_json(&self.story_progress_path, &self.story_progress)
             {
@@ -202,7 +203,6 @@ mod tests {
             std::env::temp_dir().join(format!("clannad-after01-review-{}", std::process::id()));
         let mut ui = Ui::new(path.clone()).unwrap();
         ui.perform(Action::Open(View::Continue));
-        ui.perform(Action::ReviewGroup(37));
         ui.menu.tick(1000, true);
         let frame = ui.frame();
         let button = ui
@@ -212,8 +212,12 @@ mod tests {
             .unwrap();
         assert!(button.rect[1] + button.rect[3] <= 654.);
         assert!(frame.text.iter().any(|t| t.value == "After Story"));
+        ui.perform(Action::ReviewGroup(37));
+        assert!(ui.frame().text.iter().any(|t| t.value == "After Story · 章节目录"));
         ui.perform(Action::Jump("fantasy.01007910".into()));
         assert!(ui.review_mode);
+        // Exercise an actual completion now that later chapters follow the opening.
+        ui.perform(Action::Jump("after-story.19141800".into()));
         for _ in 0..1500 {
             if ui.director.gate == Gate::Finished {
                 break;
@@ -260,17 +264,46 @@ mod tests {
         assert!(ui.story_progress_path.exists());
         std::fs::remove_dir_all(path).unwrap();
     }
+
+    #[test]
+    fn after_story_completed_play_keeps_the_end_screen_and_final_progress() {
+        let (mut ui, path) = super::super::tests::temporary_ui("after-story-complete");
+        let last = "after-story.19141800";
+        ui.perform(Action::Jump(last.into()));
+        ui.review_mode = false;
+        ui.director.state.flags.insert("@トゥルーエンドを見た".into(), 0);
+        for _ in 0..100 {
+            if ui.view == View::End {
+                break;
+            }
+            tick(&mut ui);
+        }
+        assert_eq!(ui.view, View::End);
+        assert_eq!(ui.story_progress.flags.get("@トゥルーエンドを見た"), Some(&1));
+        let saved = clannad_remake::persistence::read_snapshot(&ui.slot(0)).unwrap();
+        assert_eq!(saved.node_id, last);
+        assert_eq!(saved.direction.unwrap().gate, Gate::Finished);
+        ui.load(0);
+        assert_eq!(ui.view, View::End);
+        std::fs::remove_dir_all(path).unwrap();
+    }
+    fn open_after_calendar(ui: &mut Ui, chapter: usize, calendar: &str) {
+        ui.perform(Action::Open(View::Continue));
+        ui.perform(Action::ReviewGroup(37));
+        ui.perform(Action::ReviewChapter(Some(chapter)));
+        ui.menu.tick(1000, true);
+        ui.frame();
+        let button = ui.buttons.iter().find(|button| {
+            matches!(&button.action, Action::Calendar(id) if id == calendar)
+        }).expect("calendar card in its After Story chapter");
+        ui.perform(button.action.clone());
+    }
+
     #[test]
     fn after02_calendar_thumbnail_history_and_save_keep_the_after_story_date() {
         let path = std::env::temp_dir().join(format!("clannad-after02-ui-{}", std::process::id()));
         let mut ui = Ui::new(path.clone()).unwrap();
-        ui.perform(Action::Open(View::Continue));
-        ui.perform(Action::ReviewGroup(37));
-        ui.perform(Action::ReviewPage(1));
-        ui.menu.tick(1000, true);
-        let f = ui.frame();
-        assert!(f.text.iter().any(|t| t.value == "4 / 5"));
-        ui.perform(Action::Calendar("B0405".into()));
+        open_after_calendar(&mut ui, 1, "B0405");
         assert!(ui.review_mode);
         assert_eq!(ui.director.state.date, "After Story · 4月5日");
         ui.director.tick(1370);
@@ -292,19 +325,7 @@ mod tests {
     fn after03_tuesday_calendar_history_and_save_keep_the_new_day() {
         let path = std::env::temp_dir().join(format!("clannad-after03-ui-{}", std::process::id()));
         let mut ui = Ui::new(path.clone()).unwrap();
-        let entries: Vec<serde_json::Value> =
-            serde_json::from_str(include_str!("../../assets/story/checkpoints.json")).unwrap();
-        let index = entries
-            .iter()
-            .filter(|e| e["group"] == 37)
-            .position(|e| e["calendar"] == "B0406")
-            .unwrap();
-        ui.perform(Action::Open(View::Continue));
-        ui.perform(Action::ReviewGroup(37));
-        ui.perform(Action::ReviewPage((index / 6) as i32));
-        ui.menu.tick(1000, true);
-        assert!(ui.frame().text.iter().any(|t| t.value == "4 / 6"));
-        ui.perform(Action::Calendar("B0406".into()));
+        open_after_calendar(&mut ui, 2, "B0406");
         assert_eq!(ui.director.state.date, "After Story · 4月6日");
         ui.director.tick(1370);
         let saved = ui.director.snapshot();
@@ -324,19 +345,7 @@ mod tests {
     fn after04_wednesday_calendar_history_and_save_keep_the_new_day() {
         let path = std::env::temp_dir().join(format!("clannad-after04-ui-{}", std::process::id()));
         let mut ui = Ui::new(path.clone()).unwrap();
-        let entries: Vec<serde_json::Value> =
-            serde_json::from_str(include_str!("../../assets/story/checkpoints.json")).unwrap();
-        let index = entries
-            .iter()
-            .filter(|e| e["group"] == 37)
-            .position(|e| e["calendar"] == "B0407")
-            .unwrap();
-        ui.perform(Action::Open(View::Continue));
-        ui.perform(Action::ReviewGroup(37));
-        ui.perform(Action::ReviewPage((index / 6) as i32));
-        ui.menu.tick(1000, true);
-        assert!(ui.frame().text.iter().any(|t| t.value == "4 / 7"));
-        ui.perform(Action::Calendar("B0407".into()));
+        open_after_calendar(&mut ui, 3, "B0407");
         assert_eq!(ui.director.state.date, "After Story · 4月7日");
         ui.director.tick(1370);
         let saved = ui.director.snapshot();
@@ -356,19 +365,7 @@ mod tests {
     fn after05_thursday_calendar_history_and_save_keep_the_new_day() {
         let path = std::env::temp_dir().join(format!("clannad-after05-ui-{}", std::process::id()));
         let mut ui = Ui::new(path.clone()).unwrap();
-        let entries: Vec<serde_json::Value> =
-            serde_json::from_str(include_str!("../../assets/story/checkpoints.json")).unwrap();
-        let index = entries
-            .iter()
-            .filter(|e| e["group"] == 37)
-            .position(|e| e["calendar"] == "B0408")
-            .unwrap();
-        ui.perform(Action::Open(View::Continue));
-        ui.perform(Action::ReviewGroup(37));
-        ui.perform(Action::ReviewPage((index / 6) as i32));
-        ui.menu.tick(1000, true);
-        assert!(ui.frame().text.iter().any(|t| t.value == "4 / 8"));
-        ui.perform(Action::Calendar("B0408".into()));
+        open_after_calendar(&mut ui, 4, "B0408");
         assert_eq!(ui.director.state.date, "After Story · 4月8日");
         ui.director.tick(1370);
         let saved = ui.director.snapshot();
@@ -388,19 +385,7 @@ mod tests {
     fn after06_saturday_calendar_history_and_save_keep_the_new_day() {
         let path = std::env::temp_dir().join(format!("clannad-after06-ui-{}", std::process::id()));
         let mut ui = Ui::new(path.clone()).unwrap();
-        let entries: Vec<serde_json::Value> =
-            serde_json::from_str(include_str!("../../assets/story/checkpoints.json")).unwrap();
-        let index = entries
-            .iter()
-            .filter(|e| e["group"] == 37)
-            .position(|e| e["calendar"] == "B0410")
-            .unwrap();
-        ui.perform(Action::Open(View::Continue));
-        ui.perform(Action::ReviewGroup(37));
-        ui.perform(Action::ReviewPage((index / 6) as i32));
-        ui.menu.tick(1000, true);
-        assert!(ui.frame().text.iter().any(|t| t.value == "4 / 10"));
-        ui.perform(Action::Calendar("B0410".into()));
+        open_after_calendar(&mut ui, 5, "B0410");
         assert_eq!(ui.director.state.date, "After Story · 4月10日");
         ui.director.tick(1370);
         let saved = ui.director.snapshot();
@@ -420,19 +405,7 @@ mod tests {
     fn after07_monday_calendar_history_and_save_keep_the_new_day() {
         let path = std::env::temp_dir().join(format!("clannad-after07-ui-{}", std::process::id()));
         let mut ui = Ui::new(path.clone()).unwrap();
-        let entries: Vec<serde_json::Value> =
-            serde_json::from_str(include_str!("../../assets/story/checkpoints.json")).unwrap();
-        let index = entries
-            .iter()
-            .filter(|e| e["group"] == 37)
-            .position(|e| e["calendar"] == "B0412")
-            .unwrap();
-        ui.perform(Action::Open(View::Continue));
-        ui.perform(Action::ReviewGroup(37));
-        ui.perform(Action::ReviewPage((index / 6) as i32));
-        ui.menu.tick(1000, true);
-        assert!(ui.frame().text.iter().any(|t| t.value == "4 / 12"));
-        ui.perform(Action::Calendar("B0412".into()));
+        open_after_calendar(&mut ui, 6, "B0412");
         assert_eq!(ui.director.state.date, "After Story · 4月12日");
         ui.director.tick(1370);
         let saved = ui.director.snapshot();

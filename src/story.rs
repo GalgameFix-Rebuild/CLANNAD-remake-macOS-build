@@ -310,12 +310,15 @@ impl Engine {
     }
 
     pub fn rollback(&mut self) -> bool {
-        if let Some(previous) = self.history.pop() {
-            self.current = self.index[&previous];
-            true
-        } else {
-            false
-        }
+        self.history.len().checked_sub(1).is_some_and(|index| self.rollback_to(index))
+    }
+
+    /// Rewind to a specific visit, including when the same node occurs more than once.
+    pub fn rollback_to(&mut self, index: usize) -> bool {
+        let Some(id) = self.history.get(index) else { return false };
+        self.current = self.index[id];
+        self.history.truncate(index);
+        true
     }
 
     pub fn history_nodes(&self) -> impl DoubleEndedIterator<Item = &Node> {

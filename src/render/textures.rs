@@ -1,5 +1,5 @@
 //! Upload only artwork used by the current frame; keep a small GPU cache.
-use super::{Quad, hd_art};
+use super::{PresentedArtwork, Quad, hd_art};
 use anyhow::{Result, ensure};
 use image::RgbaImage;
 use std::{
@@ -25,12 +25,12 @@ struct HdRequest {
 
 struct HdTexture {
     group: wgpu::BindGroup,
+    scale: u32,
     bytes: u64,
     last_used: u64,
 }
 
 struct HdCache {
-    #[cfg(debug_assertions)]
     pack: &'static hd_art::Pack,
     entries: Vec<Option<usize>>,
     requests: mpsc::Sender<HdRequest>,
@@ -59,7 +59,6 @@ impl HdCache {
             })
             .ok()?;
         Some(Self {
-            #[cfg(debug_assertions)]
             pack,
             entries: sources
                 .iter()
@@ -108,6 +107,7 @@ pub(super) struct TextureCache {
     layout: wgpu::BindGroupLayout,
     sampler: wgpu::Sampler,
     bytes: Vec<Option<&'static [u8]>>,
+    artwork_paths: Vec<Option<&'static str>>,
     groups: Vec<Option<wgpu::BindGroup>>,
     last_used: Vec<u64>,
     frame: u64,
@@ -126,10 +126,11 @@ impl TextureCache {
             layout,
             sampler,
             bytes,
+            hd: hd_art::installed().and_then(|pack| HdCache::new(pack, &sources)),
+            artwork_paths: sources,
             groups: (0..count).map(|_| None).collect(),
             last_used: vec![0; count],
             frame: 0,
-            hd: hd_art::installed().and_then(|pack| HdCache::new(pack, &sources)),
         }
     }
     pub fn prepare(
@@ -176,6 +177,7 @@ impl TextureCache {
                             HdTexture {
                                 bytes: u64::from(image.width()) * u64::from(image.height()) * 4,
                                 group: upload(device, queue, &self.layout, &self.sampler, &image),
+                                scale: hd.pack.scale(key.entry),
                                 last_used: self.frame,
                             },
                         );
@@ -211,7 +213,7 @@ impl TextureCache {
         }
         let used: HashSet<_> = quads
             .iter()
-            .filter(|quad| self.hd_group(quad).is_none())
+            .filter(|quad| self.hd_texture(quad).is_none())
             .map(|quad| quad.texture)
             .collect();
         for &index in &used {
@@ -225,6 +227,8 @@ impl TextureCache {
             }
             let image = if index == super::TITLE_LETTERS_TEXTURE {
                 Cow::Borrowed(&crate::title_lettering::ATLAS.image)
+            } else if (super::TIMELINE_NAV_TEXTURE..super::TIMELINE_NAV_TEXTURE+3).contains(&index) {
+                Cow::Owned(crate::ui::timeline_navigation_texture(index-super::TIMELINE_NAV_TEXTURE))
             } else if (clannad_remake::credits::texture_start()
                 ..clannad_remake::credits::texture_start() + clannad_remake::credits::PHOTO_COUNT)
                 .contains(&index)
@@ -264,14 +268,26 @@ impl TextureCache {
         }
         Ok(())
     }
-    fn hd_group(&self, quad: &Quad) -> Option<&wgpu::BindGroup> {
+    fn hd_texture(&self, quad: &Quad) -> Option<&HdTexture> {
         let hd = self.hd.as_ref()?;
-        hd.textures
-            .get(&hd.key(quad)?)
-            .map(|texture| &texture.group)
+        hd.textures.get(&hd.key(quad)?)
     }
-    pub fn get(&self, quad: &Quad) -> &wgpu::BindGroup {
-        self.hd_group(quad).unwrap_or_else(|| {
+    pub fn get(&self, quad: &Quad, presented: &mut Vec<PresentedArtwork>) -> &wgpu::BindGroup {
+        let hd = self.hd_texture(quad);
+        if (quad.tint[3] > 0. || quad.bottom_tint[3] > 0.)
+            && let Some(&Some(path)) = self.artwork_paths.get(quad.texture)
+        {
+            let variant = match hd {
+                Some(texture) if texture.scale == 4 => "4x",
+                Some(_) => "1x-pack",
+                None => "standard",
+            };
+            let artwork = PresentedArtwork { path, variant };
+            if !presented.contains(&artwork) {
+                presented.push(artwork);
+            }
+        }
+        hd.map(|texture| &texture.group).unwrap_or_else(|| {
             self.groups[quad.texture]
                 .as_ref()
                 .expect("current frame texture uploaded")

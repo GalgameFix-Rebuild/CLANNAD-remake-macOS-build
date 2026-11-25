@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN" class="home-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1c3830">
+  <title>CLANNAD · 首页菜单预览</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="../assets/fonts/EBGaramondSC12-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="title.css?v=timeline">
+  <link rel="stylesheet" href="../extras/passage.css">
+  <script src="title.js?v=timeline" defer></script>
+</head>
+<body>
+  <main class="stage" data-style="sidelight" data-breath="letters" aria-label="CLANNAD 首页菜单预览">
+    <div class="grove-frame" aria-hidden="true"><img src="../assets/art/title-v1/grove.png" width="1672" height="941" alt=""></div>
+    <div class="home-ui">
+      <div class="brand">
+        <img class="wordmark" src="../assets/branding/clannad-wordmark.png" alt="CLANNAD">
+        <img class="ruby" src="../assets/branding/clannad-ruby.png" alt="">
+      </div>
+      <fieldset class="styles" aria-label="预览样式">
+        <label><input type="radio" name="style" value="letters" checked><span>逐字呼吸</span></label>
+        <label><input type="radio" name="style" value="word"><span>整词呼吸</span></label>
+        <label><input type="radio" name="style" value="original"><span>原样</span></label>
+      </fieldset>
+      <div class="menu" role="group" aria-label="首页菜单文字" lang="en">
+        <button type="button" aria-pressed="false"><span class="word">New Game</span></button>
+        <button type="button" aria-pressed="false"><span class="word">Load</span></button>
+        <button type="button" aria-pressed="false"><span class="word">After Story</span></button>
+        <button type="button" aria-pressed="false"><span class="word">Config</span></button>
+        <button type="button" id="extras" aria-pressed="false"><span class="word">Extras</span></button>
+        <button type="button" aria-pressed="false"><span class="word">Quit</span></button>
+      </div>
+      <img class="copyright" src="../assets/branding/clannad-copyright.png" alt="© VisualArt's / Key">
+    </div>
+  </main>
+</body>
+</html>

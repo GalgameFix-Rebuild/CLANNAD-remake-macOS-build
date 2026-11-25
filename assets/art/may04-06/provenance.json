@@ -2930,105 +2930,111 @@
       "output": "assets/art/may04-06/FGKY02A.png",
       "reference": "reference/original/images/FGKY02A/FGKY02A.png",
       "references": [
-        "reference/original/images/FGKY02A/FGKY02A.png"
+        "assets/art/style-trials/ryou-arcade-hands-v3/FGKY02A.png"
       ],
       "reference_inputs": [
         {
-          "path": "reference/original/images/FGKY02A/FGKY02A.png",
-          "role": "original identity, exact expression, costume, pose, props and background",
-          "sha256": "b935621954a5b97cd97540d15ccb8cea412ed7c3708006f221dc1a0e06a78e80"
+          "path": "assets/art/style-trials/ryou-arcade-hands-v3/FGKY02A.png",
+          "role": "edit target for right-arm length and elbow height; accepted male hand used as visual baseline",
+          "sha256": "6e5a33d8b89c3eabcc852658a6f111185caf552002c28b2d58a4f88ce419bd9f"
         }
       ],
       "alpha": false,
-      "variant": "Ryou Fujibayashi in an enclosed arcade relationship-test booth; blue monitor light, star-pattern curtains and cream cylindrical prize cabinet. Image-left foreground: her hand rests gently ON THE BACK of Tomoya's larger hand, both clearly connected to separate wrists/cropped arms. Image-right: her other hand softly clenched. Exact shy open eyes and small closed mouth; white blouse, dark-blue pinafore, ochre collar trim, white ribbon and purple bob.",
-      "prompt": "Use case: identity-preserve / illustration-story. Production CLANNAD remake opaque full scene FGKY02A. IMAGE 1 is the original exact identity, expression, costumes, props and composition reference. Ryou Fujibayashi in an enclosed arcade relationship-test booth; blue monitor light, star-pattern curtains and cream cylindrical prize cabinet. Image-left foreground: her hand rests gently ON THE BACK of Tomoya's larger hand, both clearly connected to separate wrists/cropped arms. Image-right: her other hand softly clenched. Exact shy open eyes and small closed mouth; white blouse, dark-blue pinafore, ochre collar trim, white ribbon and purple bob. BACKGROUND REQUIREMENTS: at image-left, tilted dark arcade screen/frame throws blue-white artificial light across her face/hands, NO outdoor window, moon or sky. At right behind star-printed plastic curtain, rounded CREAM ARCADE CABINET, with dark rectangular prize-return slot and orange raised hood, as original. This is a gaming booth; absolutely NO books, pencil holder, desk stationery or invented room furnishings. CHARACTER/HAND REQUIREMENTS: recognizable short lavender bob, blue eyes, white side ribbon; naturally moderate anime eyes, plausible skull/neck/shoulder structure. In lower-left foreground a visibly larger male hand enters from bottom edge, BACK side up; her slender fingers rest ON TOP of his hand, as exact original. Keep both distinct hands and clear contact, correct connected wrists and fingers; do not replace the male hand with a tabletop, fingertip sliver or extra finger. Her other hand is softly clenched at lower right. Preserve her exact shy blush, eye openness, small CLOSED mouth and face tilt. Refined contemporary anime visual-novel linework, broad/medium layered hair locks, selected fine tapered strands, no dense oily streaks; matte cloth with coherent monitor lighting. Expand sides naturally to opaque 16:9 1920x1080 without stretching. One scene, no text/UI/watermark/collage or extra people.",
+      "variant": "User-approved fourth hand revision: slim male left hand, distinct thumbs, girl right upper arm lengthened with elbow below the bottom crop.",
+      "prompt": "Use case: precise-object-edit. Asset: CLANNAD remake CG FGKY02A. Correct only the GIRL'S RIGHT ARM LENGTH AND ELBOW HEIGHT.\nINPUT IMAGE is the edit target. Her contacting right arm is on SCREEN LEFT of her torso. The user says the visible right arm is unnaturally short because its elbow is bent too high. They explicitly want the elbow extended DOWNWARD, even if the elbow and part of the arm disappear below the frame. Do not try to fit the entire limb inside this composition.\nMAIN EDIT: redraw the white-sleeved anatomical right arm from shoulder through upper arm and forearm to the existing contacting hand. Keep the right shoulder in place. Let the upper arm descend naturally along her right side with adult-proportioned length. Place the elbow substantially lower than now, at or just BELOW the image's BOTTOM CROP; remove the small high sideways elbow bend currently visible beside her waist. The right upper arm should visibly continue down out of the frame. The forearm should return naturally diagonally UP AND SCREEN-LEFT from that low/out-of-frame elbow toward the existing sleeve cuff and hand resting on the boy's hand. Let the lower edge of the image crop part of her right arm. Give a convincing shoulder–elbow–wrist length ratio and natural foreshortening; no short compact U-shaped limb squeezed inside the frame. Avoid an exaggerated inflated sleeve to simulate length. Use long coherent sleeve seams and folds with a gradual elbow-to-forearm direction change. Adjust cuff angle and the small wrist transition enough to keep the hand connected naturally; no dislocation, no corkscrew and no reversed left hand. Her hand remains her RIGHT hand, gently touching the back of the boy's LEFT hand, and the two thumbs remain visibly separate. Preserve the contacting fingers' general pose and delicate proportions from the target as far as anatomically possible.\nThe male LEFT hand and wrist have already been accepted by the user. Preserve their present slender shape, visible thumb, skin contour, position and size; preserve his white shirt cuff and navy blazer. Keep the two-hand contact near its current location at bottom-left. It is the girl's elbow that moves downward, not the boy's hand that moves upward. Do not enlarge either hand.\nPreserve all unrelated contents: Ryou's exact purple bob and white lace ribbon, blue eyes, shy blush, small mouth, face tilt and torso placement, navy pinafore and gold-brown collar trim; her other arm and softly clenched hand on screen-right; arcade monitor, blue monitor lighting, star-pattern curtains and cream prize cabinet with orange hood. Same anime linework, cloth rendering and blue shading. Same opaque 1672x941 canvas, NO zooming out, no cropping the whole image, no canvas extension, no new objects, no annotations, no text, UI or watermark. The natural solution is a low elbow cropped by the bottom boundary.",
       "size": [
-        1672,
+        1670,
         941
       ],
       "mode": "RGB",
-      "sha256": "f5132533aede4c9c9de0f26a2dc3dd8704ef90fefd37035a1fb7f9f6979e3b54",
+      "sha256": "90621e307eba09cddaa56d34886c09e8a246033187a24f816a368339bcfdbf28",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8846f425-aa1f-4a74-8cc3-97f521fc7101.png",
-      "storage": "One canonical project PNG; generator location is a symbolic link to it."
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-5e32171e-347b-4c71-97c5-804a149aaca5.png",
+      "storage": "One canonical project PNG; the fourth-trial path is a symbolic link to this current image.",
+      "revision_provenance": "assets/art/style-trials/ryou-arcade-hands-v4/provenance.json",
+      "user_acceptance": "approved"
     },
     {
       "resource": "FGKY02B",
       "output": "assets/art/may04-06/FGKY02B.png",
       "reference": "reference/original/images/FGKY02B/FGKY02B.png",
       "references": [
-        "assets/art/may04-06/FGKY02A.png",
+        "assets/art/style-trials/ryou-arcade-hands-v4/FGKY02A.png",
         "reference/original/images/FGKY02B/FGKY02B.png"
       ],
       "reference_inputs": [
         {
-          "path": "assets/art/may04-06/FGKY02A.png",
-          "role": "corrected arcade master; exact cabinet, lighting, character anatomy and composition",
-          "sha256": "f5132533aede4c9c9de0f26a2dc3dd8704ef90fefd37035a1fb7f9f6979e3b54"
+          "path": "assets/art/style-trials/ryou-arcade-hands-v4/FGKY02A.png",
+          "role": "user-approved edit target/master; strict arm, hands, body, lighting and background authority",
+          "sha256": "90621e307eba09cddaa56d34886c09e8a246033187a24f816a368339bcfdbf28"
         },
         {
           "path": "reference/original/images/FGKY02B/FGKY02B.png",
-          "role": "original identity, exact expression, costume, pose, props and background",
+          "role": "face expression reference only; original arm/hand pose must not be copied",
           "sha256": "f8faff272f4a377c65e69b1a7ccb0830eb53ce99101e66bbf2be8bb1b0a80c87"
         }
       ],
       "alpha": false,
-      "variant": "Ryou at blue-lit arcade machine, Keep BOTH stacked hands exactly as Image1: Ryou slender fingers rest on back of Tomoya larger foreground hand. Keep his visible wrist and her separate wrist, correct hand contact and no extra digits. Preserve original slightly lowered gaze and closed small mouth; no open speaking mouth.",
-      "prompt": "Use case: precise-object-edit / identity-preserve. One CLANNAD remake complete CG FGKY02B. IMAGE1 is the corrected remake MASTER to edit. IMAGE2 is the original exact facial acting and hand-position reference for this variant. Lock Image1 framing, believable body/neck/shoulder structure, hairstyle, character proportions, white ribbon and blue/white clothing, light and all background/cabinet geometry. CHARACTER CHANGES ONLY: Keep BOTH stacked hands exactly as Image1: Ryou slender fingers rest on back of Tomoya larger foreground hand. Keep his visible wrist and her separate wrist, correct hand contact and no extra digits. Preserve original slightly lowered gaze and closed small mouth; no open speaking mouth. Read exact eyes/brows/mouth/blush from Image2, do not unify all variants. Hair uses clear large/medium locks with selected restrained tapered fine strands and soft highlights, no oily dense parallel lines. Matte cloth. BACKGROUND LOCK: dark blue star-pattern plastic curtains, tilted arcade monitor at left casting artificial blue-white light, rounded cream PRIZE cabinet with orange hood and dark output slot at right. Preserve the corrected arcade cabinet of Image1; NO books, pencil cup, stationery, real moon or outdoor window. One opaque 16:9 image, no text, UI, collage or watermark.",
+      "variant": "闭口、稍低视线、汗滴; approved A-based slim male left hand, distinct thumbs, girl right elbow below frame.",
+      "prompt": "Use case: precise-object-edit / identity-preserve. Production visual-novel event CG, CLANNAD remake. IMAGE 1 is the USER-APPROVED FGKY02A MASTER and the edit target. IMAGE 2 is an ORIGINAL expression reference ONLY. Make a local FACE-EXPRESSION VARIANT of Image 1. Everything outside facial acting must follow Image 1 as closely as possible.\nCRITICAL APPROVED ANATOMY LOCK: preserve Image 1's girl's RIGHT shoulder and longer upper arm descending along screen-left side of her torso, elbow BELOW THE BOTTOM CROP and partial forearm entering back up to the contact. Do not raise her elbow to her waist and do not squeeze the entire arm into frame. Preserve the natural wrist transition and her slender RIGHT hand laid over the back of the boy's LEFT hand. Preserve his accepted slim hand, fine wrist, separate visible thumb and white cuff/navy blazer. Keep both thumbs visible and distinct. Keep precisely the master's placement/scale of the hand contact and same sleeve folds and silhouette. Do NOT copy the original's hands, arm pose or crop from Image 2. Image 2 is for the face only.\nIDENTITY/SCENE LOCK: same Ryou's purple bob, white lace ribbon, blue eyes, face structure and head tilt; white blouse, navy pinafore, ochre collar trim; her other softly clenched hand at lower-right; same tilted arcade monitor at far-left, artificial blue-white monitor light, blue star-print plastic curtains, cream prize cabinet and orange return-slot hood. Same clothing contours, hair strands and background geometry. No restyling, no body or anatomy changes. Keep the same opaque landscape framing as Image 1, approximately 1670x941, no crop/zoom or canvas expansion, no new objects or people, no text/UI/watermarks, no annotations.\nONLY FACE CHANGE FOR FGKY02B: match Image 2's exact shy uneasy expression. Slightly lowered gaze and somewhat lower upper lids than A; small CLOSED mouth drawn as a tiny subdued line, not speaking. Keep blushing cheeks and the distinct small anime SWEAT DROP on her screen-right cheek (as in Image 2). Read the eyebrow/eye/mouth acting from Image 2 while retaining the master remake's identity, anatomy and rendering. The sweat drop is an intentional expression feature only in B.",
       "size": [
-        1671,
+        1670,
         941
       ],
       "mode": "RGB",
-      "sha256": "bc99a5d7f5056ad49ca7ff3280a40159cc359f82de2a5672d4d4f26aea867b9a",
+      "sha256": "aab888aa15d99e207c2a5adeae265b9b472f2049265ef44ecf99cd7b6251c187",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d08a3091-13b5-44b4-beed-0cfcebfdf249.png",
-      "storage": "One canonical project PNG; generator location is a symbolic link to it."
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-8a7c71af-a559-4ca1-ad2a-3b64b69c142e.png",
+      "storage": "One canonical project PNG; the fourth-trial path is a symbolic link to this current image.",
+      "revision_provenance": "assets/art/style-trials/ryou-arcade-hands-v4/provenance.json",
+      "user_acceptance": "approved"
     },
     {
       "resource": "FGKY02C",
       "output": "assets/art/may04-06/FGKY02C.png",
       "reference": "reference/original/images/FGKY02C/FGKY02C.png",
       "references": [
-        "assets/art/may04-06/FGKY02A.png",
+        "assets/art/style-trials/ryou-arcade-hands-v4/FGKY02A.png",
         "reference/original/images/FGKY02C/FGKY02C.png"
       ],
       "reference_inputs": [
         {
-          "path": "assets/art/may04-06/FGKY02A.png",
-          "role": "corrected arcade master; exact cabinet, lighting, character anatomy and composition",
-          "sha256": "f5132533aede4c9c9de0f26a2dc3dd8704ef90fefd37035a1fb7f9f6979e3b54"
+          "path": "assets/art/style-trials/ryou-arcade-hands-v4/FGKY02A.png",
+          "role": "user-approved edit target/master; strict arm, hands, body, lighting and background authority",
+          "sha256": "90621e307eba09cddaa56d34886c09e8a246033187a24f816a368339bcfdbf28"
         },
         {
           "path": "reference/original/images/FGKY02C/FGKY02C.png",
-          "role": "original identity, exact expression, costume, pose, props and background",
+          "role": "face expression reference only; original arm/hand pose must not be copied",
           "sha256": "8865e1c5823157c438d8863c2f6d5280c27cd6eff82e36a458d0ad649f1e574a"
         }
       ],
       "alpha": false,
-      "variant": "Ryou at blue-lit arcade machine, Keep BOTH stacked hands exactly as Image1: Ryou slender fingers rest on back of Tomoya larger foreground hand. Keep his visible wrist and her separate wrist, correct hand contact and no extra digits. Preserve original open blue eyes and tiny open speaking mouth.",
-      "prompt": "Use case: precise-object-edit / identity-preserve. One CLANNAD remake complete CG FGKY02C. IMAGE1 is the corrected remake MASTER to edit. IMAGE2 is the original exact facial acting and hand-position reference for this variant. Lock Image1 framing, believable body/neck/shoulder structure, hairstyle, character proportions, white ribbon and blue/white clothing, light and all background/cabinet geometry. CHARACTER CHANGES ONLY: Keep BOTH stacked hands exactly as Image1: Ryou slender fingers rest on back of Tomoya larger foreground hand. Keep his visible wrist and her separate wrist, correct hand contact and no extra digits. Preserve original open blue eyes and tiny open speaking mouth. Read exact eyes/brows/mouth/blush from Image2, do not unify all variants. Hair uses clear large/medium locks with selected restrained tapered fine strands and soft highlights, no oily dense parallel lines. Matte cloth. BACKGROUND LOCK: dark blue star-pattern plastic curtains, tilted arcade monitor at left casting artificial blue-white light, rounded cream PRIZE cabinet with orange hood and dark output slot at right. Preserve the corrected arcade cabinet of Image1; NO books, pencil cup, stationery, real moon or outdoor window. One opaque 16:9 image, no text, UI, collage or watermark.",
+      "variant": "睁眼、小幅开口说话、无汗滴; approved A-based slim male left hand, distinct thumbs, girl right elbow below frame.",
+      "prompt": "Use case: precise-object-edit / identity-preserve. Production visual-novel event CG, CLANNAD remake. IMAGE 1 is the USER-APPROVED FGKY02A MASTER and the edit target. IMAGE 2 is an ORIGINAL expression reference ONLY. Make a local FACE-EXPRESSION VARIANT of Image 1. Everything outside facial acting must follow Image 1 as closely as possible.\nCRITICAL APPROVED ANATOMY LOCK: preserve Image 1's girl's RIGHT shoulder and longer upper arm descending along screen-left side of her torso, elbow BELOW THE BOTTOM CROP and partial forearm entering back up to the contact. Do not raise her elbow to her waist and do not squeeze the entire arm into frame. Preserve the natural wrist transition and her slender RIGHT hand laid over the back of the boy's LEFT hand. Preserve his accepted slim hand, fine wrist, separate visible thumb and white cuff/navy blazer. Keep both thumbs visible and distinct. Keep precisely the master's placement/scale of the hand contact and same sleeve folds and silhouette. Do NOT copy the original's hands, arm pose or crop from Image 2. Image 2 is for the face only.\nIDENTITY/SCENE LOCK: same Ryou's purple bob, white lace ribbon, blue eyes, face structure and head tilt; white blouse, navy pinafore, ochre collar trim; her other softly clenched hand at lower-right; same tilted arcade monitor at far-left, artificial blue-white monitor light, blue star-print plastic curtains, cream prize cabinet and orange return-slot hood. Same clothing contours, hair strands and background geometry. No restyling, no body or anatomy changes. Keep the same opaque landscape framing as Image 1, approximately 1670x941, no crop/zoom or canvas expansion, no new objects or people, no text/UI/watermarks, no annotations.\nONLY FACE CHANGE FOR FGKY02C: match Image 2's exact speaking expression. Open blue eyes with the original lid/gaze and brow shape; a small clearly OPEN oval speaking mouth with a restrained pink interior, visibly different from A's tiny nearly closed mouth and from B's closed line. Preserve shy blush. NO sweat drop in C. Read the eyebrow/eye/mouth acting from Image 2 while retaining the master remake's identity, anatomy and rendering.",
       "size": [
-        1672,
+        1670,
         941
       ],
       "mode": "RGB",
-      "sha256": "115dd15a4a6f718797948366756a77cf88bfe0ad14cba01cf83fde824d42e48e",
+      "sha256": "2598499f22320f8a18e221d235a5f7fd713320df97067fcf07c93b956924e90a",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-5e92b661-e91a-4713-a624-04c689db1064.png",
-      "storage": "One canonical project PNG; generator location is a symbolic link to it."
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-989388b4-bce3-489e-a90d-611915f9515b.png",
+      "storage": "One canonical project PNG; the fourth-trial path is a symbolic link to this current image.",
+      "revision_provenance": "assets/art/style-trials/ryou-arcade-hands-v4/provenance.json",
+      "user_acceptance": "approved"
     },
     {
       "resource": "FGKY02G",
       "output": "assets/art/may04-06/FGKY02G.png",
       "reference": "reference/original/images/FGKY02G/FGKY02G.png",
       "references": [
-        "assets/art/may04-06/FGKY02A.png",
+        "assets/art/style-trials/ryou-arcade-hands-v4/before/FGKY02A.png",
         "reference/original/images/FGKY02G/FGKY02G.png"
       ],
       "reference_inputs": [
         {
-          "path": "assets/art/may04-06/FGKY02A.png",
+          "path": "assets/art/style-trials/ryou-arcade-hands-v4/before/FGKY02A.png",
           "role": "corrected arcade master; exact cabinet, lighting, character anatomy and composition",
           "sha256": "f5132533aede4c9c9de0f26a2dc3dd8704ef90fefd37035a1fb7f9f6979e3b54"
         },
@@ -3056,12 +3062,12 @@
       "output": "assets/art/may04-06/FGKY02H.png",
       "reference": "reference/original/images/FGKY02H/FGKY02H.png",
       "references": [
-        "assets/art/may04-06/FGKY02A.png",
+        "assets/art/style-trials/ryou-arcade-hands-v4/before/FGKY02A.png",
         "reference/original/images/FGKY02H/FGKY02H.png"
       ],
       "reference_inputs": [
         {
-          "path": "assets/art/may04-06/FGKY02A.png",
+          "path": "assets/art/style-trials/ryou-arcade-hands-v4/before/FGKY02A.png",
           "role": "corrected arcade master; exact cabinet, lighting, character anatomy and composition",
           "sha256": "f5132533aede4c9c9de0f26a2dc3dd8704ef90fefd37035a1fb7f9f6979e3b54"
         },
@@ -3089,12 +3095,12 @@
       "output": "assets/art/may04-06/FGKY02I.png",
       "reference": "reference/original/images/FGKY02I/FGKY02I.png",
       "references": [
-        "assets/art/may04-06/FGKY02A.png",
+        "assets/art/style-trials/ryou-arcade-hands-v4/before/FGKY02A.png",
         "reference/original/images/FGKY02I/FGKY02I.png"
       ],
       "reference_inputs": [
         {
-          "path": "assets/art/may04-06/FGKY02A.png",
+          "path": "assets/art/style-trials/ryou-arcade-hands-v4/before/FGKY02A.png",
           "role": "corrected arcade master; exact cabinet, lighting, character anatomy and composition",
           "sha256": "f5132533aede4c9c9de0f26a2dc3dd8704ef90fefd37035a1fb7f9f6979e3b54"
         },
@@ -3217,25 +3223,21 @@
       "references": [
         "reference/original/images/FGNG05/FGNG05.png"
       ],
-      "reference_inputs": [
-        {
-          "path": "reference/original/images/FGNG05/FGNG05.png",
-          "role": "original identity, exact expression, costume, pose, props and background",
-          "sha256": "fe39900eabc3cf2dc6ac96bed3ed5734decac916661144acab8727493489efef"
-        }
-      ],
       "alpha": false,
-      "variant": "CHARACTERS: Nagisa and Tomoya kissing, both CLOSED eyes and gentle natural expressions. Tomoya short dark blue hair and burgundy checked short-sleeve shirt over black long sleeves; Nagisa short brown hair with red pins, cream ribbed turtleneck under dark pinafore tied at back. Preserve side-facing leaning seated kiss, credible connected heads, necks and shoulders; lips gently touch. Third ADULT Akio is cropped at left/back, only cream sweater torso and blue jeans visible, no new face; two small anonymous children playing far behind. BACKGROUND: sunny leafy park, plaid picnic blanket under couple, supported trees, hedge and sandy paths. Match diffuse daylight and perspective. Do not add visible hands where hidden.",
-      "prompt": "Use case: identity-preserve / illustration-story. One production CLANNAD remake complete opaque scene FGNG05. IMAGE 1: original identity, precise facial acting, pose, clothing, props and composition reference. CHARACTERS: Nagisa and Tomoya kissing, both CLOSED eyes and gentle natural expressions. Tomoya short dark blue hair and burgundy checked short-sleeve shirt over black long sleeves; Nagisa short brown hair with red pins, cream ribbed turtleneck under dark pinafore tied at back. Preserve side-facing leaning seated kiss, credible connected heads, necks and shoulders; lips gently touch. Third ADULT Akio is cropped at left/back, only cream sweater torso and blue jeans visible, no new face; two small anonymous children playing far behind. BACKGROUND: sunny leafy park, plaid picnic blanket under couple, supported trees, hedge and sandy paths. Match diffuse daylight and perspective. Do not add visible hands where hidden. Refined contemporary anime visual-novel illustration, clean expressive thick-to-thin contours, restrained precise interior linework, believable bodies and naturally proportioned faces. Hair with large/medium overlapping locks, continuous natural roots, selected tapered fine strands and soft varied highlights. No dense oily white hair hatching, helmet seams, flat doll faces or plastic/satin cloth. Preserve original camera/props and character-environment lighting, expand sides naturally to opaque 16:9 1920x1080, no stretched bodies. No text, UI, logo, watermark, collage or extra people.",
+      "variant": "移除左侧人物，高对比鲜艳明亮调色",
       "size": [
         1672,
         941
       ],
       "mode": "RGB",
-      "sha256": "b03952c4eff67337e71f0f08efed7801fdaddb8da05781b5a06624fb317a6d74",
+      "sha256": "b32acde8f3c3753eca8a274871fd21800b848d96650f2a846024f0c3bc3866ba",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f9b33e94-c30f-43a3-b16d-bf176fc4abdd.png",
-      "storage": "One canonical project PNG; generator location is a symbolic link to it."
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-a5d53d38-d405-454c-8fb1-2b9416c0f1ef.png",
+      "storage": "One canonical project PNG; generator location is a symbolic link to it.",
+      "trial_alias": "assets/art/style-trials/nagisa-first-kiss-clean-foreground-v1/FGNG05.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-first-kiss-clean-foreground-v1/provenance.json"
     },
     {
       "resource": "FGTM02",
@@ -3393,25 +3395,21 @@
       "references": [
         "reference/original/images/FGYK03/FGYK03.png"
       ],
-      "reference_inputs": [
-        {
-          "path": "reference/original/images/FGYK03/FGYK03.png",
-          "role": "original identity, exact expression, costume, pose, props and background",
-          "sha256": "5491ebb7278a8f035f6222390d438387feae5271a7f35beae98b61734c7fa603"
-        }
-      ],
       "alpha": false,
-      "variant": "CHARACTERS: Tomoya Okazaki with short dark blue hair, white shirt and burgundy tie, gently kisses Yukine Miyazawa on lips, hand resting behind her head/ear, naturally separated visible fingers and credible wrist. Yukine long brown hair and blue eyes, eyes OPEN wide and shy flushed cheeks, white blouse. Preserve exact close-up side angles and her surprised emotion, his eyes closed, correct necks and face anatomy. BACKGROUND: blurred soft green daylight with white bloom and no detail added. Tasteful tender romance, no additional characters.",
-      "prompt": "Use case: identity-preserve / illustration-story. One production CLANNAD remake complete opaque scene FGYK03. IMAGE 1: original identity, precise facial acting, pose, clothing, props and composition reference. CHARACTERS: Tomoya Okazaki with short dark blue hair, white shirt and burgundy tie, gently kisses Yukine Miyazawa on lips, hand resting behind her head/ear, naturally separated visible fingers and credible wrist. Yukine long brown hair and blue eyes, eyes OPEN wide and shy flushed cheeks, white blouse. Preserve exact close-up side angles and her surprised emotion, his eyes closed, correct necks and face anatomy. BACKGROUND: blurred soft green daylight with white bloom and no detail added. Tasteful tender romance, no additional characters. Refined contemporary anime visual-novel illustration, clean expressive thick-to-thin contours, restrained precise interior linework, believable bodies and naturally proportioned faces. Hair with large/medium overlapping locks, continuous natural roots, selected tapered fine strands and soft varied highlights. No dense oily white hair hatching, helmet seams, flat doll faces or plastic/satin cloth. Preserve original camera/props and character-environment lighting, expand sides naturally to opaque 16:9 1920x1080, no stretched bodies. No text, UI, logo, watermark, collage or extra people.",
+      "variant": "有纪宁人物优化，保留睁眼害羞神态",
       "size": [
         1672,
         941
       ],
       "mode": "RGB",
-      "sha256": "e3566611f19f65f9e5fa9268371b563aeb6e6ecf1163f8c176dfc4dcf87c9dd1",
+      "sha256": "c1b49e1a79b3df3c93984a87bc34cf453579cfc984788c52b9a6c298670d5519",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-fb3ff141-cf8f-430d-bef7-87c435478f55.png",
-      "storage": "One canonical project PNG; generator location is a symbolic link to it."
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-4af52e74-762f-4e64-9b80-cda431163998.png",
+      "storage": "One canonical project PNG; generator location is a symbolic link to it.",
+      "trial_alias": "assets/art/style-trials/yukine-kiss-character-polish-v1/FGYK03.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/yukine-kiss-character-polish-v1/provenance.json"
     }
   ]
 }

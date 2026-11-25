@@ -1,0 +1,644 @@
+{
+  "status": "adopted",
+  "user_acceptance": "approved",
+  "assets": [
+    {
+      "resource": "CGNG10F",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after48/CGNG10F.png",
+      "reference": "reference/original/images/cgng10f/cgng10f.png",
+      "people": [
+        "Nagisa Okazaki"
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-c9974ccf-9641-43a6-bed7-3c0255d81f38.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        382,
+        13,
+        1084,
+        1086
+      ],
+      "sha256": "f497fdcb7687a712786b75a929eac79b49e490470d91dc23532a927a627f5009",
+      "raw_generated_png_preserved": true,
+      "source_opaque_bounds": [
+        366,
+        112,
+        946,
+        960
+      ],
+      "layout_reference": "CGNG10A",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "reference/original/images/cgng10f/cgng10f.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
+    },
+    {
+      "resource": "CGNG10FZ",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after48/CGNG10FZ.png",
+      "reference": "reference/original/images/cgng10fz/cgng10fz.png",
+      "people": [
+        "Nagisa Okazaki"
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-8c5386c5-a41c-4aec-ab03-4bd9737ad433.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        369,
+        9,
+        1087,
+        1086
+      ],
+      "sha256": "cb01cb072cbde3194c4ceaa8eb4c136488b61950d369b1650b504fe08fe28662",
+      "raw_generated_png_preserved": true,
+      "source_opaque_bounds": [
+        366,
+        112,
+        946,
+        960
+      ],
+      "layout_reference": "CGNG10AZ",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng10fz/cgng10fz.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10FZ.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
+    },
+    {
+      "resource": "CGNG13F",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after48/CGNG13F.png",
+      "reference": "reference/original/images/cgng13f/cgng13f.png",
+      "people": [
+        "Nagisa Okazaki"
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-271de648-d0ea-4ae7-b283-2575da4cb60f.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        376,
+        11,
+        1091,
+        1086
+      ],
+      "sha256": "a0c8c801e6c376491f64558db0c3a61ffafc7ead6a8584b805cbf13c16f8b97c",
+      "raw_generated_png_preserved": true,
+      "source_opaque_bounds": [
+        366,
+        112,
+        946,
+        960
+      ],
+      "layout_reference": "CGNG10A",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng13f/cgng13f.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG13F.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
+    },
+    {
+      "resource": "CGNG14F",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after48/CGNG14F.png",
+      "reference": "reference/original/images/cgng14f/cgng14f.png",
+      "people": [
+        "Nagisa Okazaki"
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-3361133d-917b-46b0-9c34-e655e0b94c17.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        379,
+        10,
+        1086,
+        1086
+      ],
+      "sha256": "d0327d62c06b5e0dabaa226c2456281298f4c917f57727e15c83b1a8b187ed4b",
+      "raw_generated_png_preserved": true,
+      "source_opaque_bounds": [
+        366,
+        112,
+        946,
+        960
+      ],
+      "layout_reference": "CGNG10A",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng14f/cgng14f.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG14F.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
+    },
+    {
+      "resource": "CGNG16F",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after48/CGNG16F.png",
+      "reference": "reference/original/images/cgng16f/cgng16f.png",
+      "people": [
+        "Nagisa Okazaki"
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-1dc310a2-64f4-4487-a9ba-61ff63954877.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        378,
+        10,
+        1085,
+        1086
+      ],
+      "sha256": "9036b5ee8b1406edf118d2c992db1bce847e2e39bfdf0a7abdc689b7c3c3531c",
+      "raw_generated_png_preserved": true,
+      "source_opaque_bounds": [
+        366,
+        112,
+        946,
+        960
+      ],
+      "layout_reference": "CGNG10A",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng16f/cgng16f.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG16F.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
+    },
+    {
+      "resource": "CGNG16FZ",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after48/CGNG16FZ.png",
+      "reference": "reference/original/images/cgng16fz/cgng16fz.png",
+      "people": [
+        "Nagisa Okazaki"
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-8bc1f944-b4c0-4529-84c0-248552f9e41e.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        364,
+        7,
+        1087,
+        1086
+      ],
+      "sha256": "17ddc080fd57ee5070dae45fe4f5f585b9a7fa3c60df29c42ba8aaeed79f560a",
+      "raw_generated_png_preserved": true,
+      "source_opaque_bounds": [
+        366,
+        112,
+        946,
+        960
+      ],
+      "layout_reference": "CGNG10AZ",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng16fz/cgng16fz.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG16FZ.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
+    },
+    {
+      "resource": "CGNG17F",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after48/CGNG17F.png",
+      "reference": "reference/original/images/cgng17f/cgng17f.png",
+      "people": [
+        "Nagisa Okazaki"
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-355bcf64-cfdd-4594-a8b3-8fd5bebd49c9.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        380,
+        10,
+        1087,
+        1086
+      ],
+      "sha256": "2830e01d46ecf6b5abab06839bc6f3af7c4a30fc135ff62c264dff9c1c42fd36",
+      "raw_generated_png_preserved": true,
+      "source_opaque_bounds": [
+        366,
+        112,
+        946,
+        960
+      ],
+      "layout_reference": "CGNG10A",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng17f/cgng17f.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG17F.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
+    },
+    {
+      "resource": "CGNG22F",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after48/CGNG22F.png",
+      "reference": "reference/original/images/cgng22f/cgng22f.png",
+      "people": [
+        "Nagisa Okazaki"
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-827fd84b-6da7-4a15-8df0-dab3aa990afe.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        387,
+        10,
+        1104,
+        1086
+      ],
+      "sha256": "60aed6643e7274284aa2eefe8cbce5996fb4c71292704391d4b90a10cc8b402b",
+      "raw_generated_png_preserved": true,
+      "source_opaque_bounds": [
+        366,
+        112,
+        946,
+        960
+      ],
+      "layout_reference": "CGNG10A",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng22f/cgng22f.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG22F.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
+    },
+    {
+      "resource": "CGNG23F",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after48/CGNG23F.png",
+      "reference": "reference/original/images/cgng23f/cgng23f.png",
+      "people": [
+        "Nagisa Okazaki"
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-ab791531-c4c1-4c92-bf88-51a0e0ece42b.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        381,
+        10,
+        1087,
+        1086
+      ],
+      "sha256": "f5a853fdc074225d45dbe61c686309085da55274f10307ca98e9d8d26f127503",
+      "raw_generated_png_preserved": true,
+      "source_opaque_bounds": [
+        366,
+        112,
+        946,
+        960
+      ],
+      "layout_reference": "CGNG10A",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng23f/cgng23f.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG23F.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
+    },
+    {
+      "resource": "CGNG23FZ",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after48/CGNG23FZ.png",
+      "reference": "reference/original/images/cgng23fz/cgng23fz.png",
+      "people": [
+        "Nagisa Okazaki"
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-6461db39-83c5-47c0-98fa-215337a617c8.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        366,
+        5,
+        1089,
+        1086
+      ],
+      "sha256": "cc13760650917b48ae9b5f947ce8ff286d17d762b5c14548f81b221024793e4f",
+      "raw_generated_png_preserved": true,
+      "source_opaque_bounds": [
+        366,
+        112,
+        946,
+        960
+      ],
+      "layout_reference": "CGNG10AZ",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng23fz/cgng23fz.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG23FZ.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
+    },
+    {
+      "resource": "CGNG25F",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after48/CGNG25F.png",
+      "reference": "reference/original/images/cgng25f/cgng25f.png",
+      "people": [
+        "Nagisa Okazaki"
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-31a7844e-c326-48fa-96ba-55e007a67eab.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        378,
+        11,
+        1089,
+        1086
+      ],
+      "sha256": "91e3a3a33946cdb8bc37a9c2ebdc6e8d897d7e646e0b41dd3deef9efb471a9ee",
+      "raw_generated_png_preserved": true,
+      "source_opaque_bounds": [
+        366,
+        112,
+        946,
+        960
+      ],
+      "layout_reference": "CGNG10A",
+      "screen_top": 84.75,
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng25f/cgng25f.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG25F.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
+    },
+    {
+      "resource": "CGNG30F",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after48/CGNG30F.png",
+      "reference": "reference/original/images/cgng30f/cgng30f.png",
+      "people": [
+        "Nagisa Okazaki"
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-da3c8c4e-c709-4af5-af23-f8adc28b70d3.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        382,
+        10,
+        1068,
+        1086
+      ],
+      "sha256": "8b5cf44e8cd44d42931a6abdd4a2f5bed2a784d3c617f61ed92dafa9d207081b",
+      "raw_generated_png_preserved": true,
+      "source_opaque_bounds": [
+        356,
+        73,
+        950,
+        960
+      ],
+      "layout_reference": "CGNG30A",
+      "screen_top": 55.5,
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng30f/cgng30f.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG30F.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
+    },
+    {
+      "resource": "CGNG32F",
+      "kind": "sprite",
+      "alpha": true,
+      "output": "assets/art/after48/CGNG32F.png",
+      "reference": "reference/original/images/cgng32f/cgng32f.png",
+      "people": [
+        "Nagisa Okazaki"
+      ],
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-0c0b2c70-3b19-439e-b78b-82ab153922f3.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "opaque_bounds": [
+        380,
+        5,
+        1077,
+        1086
+      ],
+      "sha256": "d38bef3ae1aaf415804e66ddcac5c253cda480ba325f00119ffcf0ac2ffa5340",
+      "raw_generated_png_preserved": true,
+      "source_opaque_bounds": [
+        356,
+        73,
+        950,
+        960
+      ],
+      "layout_reference": "CGNG30A",
+      "screen_top": 55.5,
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng32f/cgng32f.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG32F.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
+    }
+  ],
+  "before": [
+    {
+      "resource": "CGNG10F",
+      "output": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG10F.png",
+      "sha256": "497791cfe27a4ca45676f595b8692ec496f99dfa73370ac4ae6946e56db6c08f"
+    },
+    {
+      "resource": "CGNG10FZ",
+      "output": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG10FZ.png",
+      "sha256": "b5679f64a8c0be7febfad633458e5028de5c0fa5c46a13d4c1ded4fd64bed8b6"
+    },
+    {
+      "resource": "CGNG13F",
+      "output": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG13F.png",
+      "sha256": "177a30d70ef5eb73fe7cc4942c227c0461d825a9a5278760a9d1e4663a9870e6"
+    },
+    {
+      "resource": "CGNG14F",
+      "output": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG14F.png",
+      "sha256": "084f1debe2036e80790d43c2ed51045e114fc0edd1ba0d8213be9c6cea656b7d"
+    },
+    {
+      "resource": "CGNG16F",
+      "output": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG16F.png",
+      "sha256": "66db778c9d6d4751149ea29b1af242df86d75fb569b5e4e41b7eadd453acc86d"
+    },
+    {
+      "resource": "CGNG16FZ",
+      "output": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG16FZ.png",
+      "sha256": "4b8bcb2f6e40a39259357123c1c11222051ffbbc529282506b31e5321d1a1416"
+    },
+    {
+      "resource": "CGNG17F",
+      "output": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG17F.png",
+      "sha256": "0f1276eb46661da05232393d89e36693605b824855d7056dbd3792df8a3a3b58"
+    },
+    {
+      "resource": "CGNG22F",
+      "output": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG22F.png",
+      "sha256": "637de2ae193fadfdb506a4daed8a30d56e7a811052e905ad60140fe6abc076c9"
+    },
+    {
+      "resource": "CGNG23F",
+      "output": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG23F.png",
+      "sha256": "e4c4d304acae895e550c8ac8ad8456b6e90fb73e9269ebcebb4caa1ecca0eb82"
+    },
+    {
+      "resource": "CGNG23FZ",
+      "output": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG23FZ.png",
+      "sha256": "c2f5a0c59f2c3e78acbdb3f98e8b387766ecac2bc5b036a04ab923ae84288685"
+    },
+    {
+      "resource": "CGNG25F",
+      "output": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG25F.png",
+      "sha256": "7610805c496135adb6a225c99ce2b72eb5fd6816ad7de466980d2c5a251529ee"
+    },
+    {
+      "resource": "CGNG30F",
+      "output": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG30F.png",
+      "sha256": "9bacda21b52ec0247f6c67b1559e417bf725127f4b0bfe06608ba41545e52ad0"
+    },
+    {
+      "resource": "CGNG32F",
+      "output": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG32F.png",
+      "sha256": "277d69c59096934a364413228ac1a1ed550631ca233ecad1d12ebb709e978a57"
+    }
+  ]
+}

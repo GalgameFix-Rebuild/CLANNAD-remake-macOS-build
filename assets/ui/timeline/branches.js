@@ -46,9 +46,9 @@ export function traceOption(row) {
   row.trail={source:row.source,row,color:row.color,edges,nodes,returns};return row.trail;
 }
 
-const palette = ['#327c70', '#80619a', '#9b682e', '#486f9a', '#a14f72'];
+const defaultChoiceInks = ['#327c70', '#80619a', '#9b682e', '#486f9a', '#a14f72'];
 
-function layoutOptions(node) {
+function layoutOptions(node, choiceInks) {
   const rows = node.options.map((option,index) => {
     const targets = [...new Set(node.outs.filter(e => e.option === index).map(e => e.b))];
     return {option, index, source:node, targets, color:null, offset:0};
@@ -76,7 +76,7 @@ function layoutOptions(node) {
   }
   best.forEach((row,slot) => {
     if (!row.color) {
-      row.color = palette.find(color => !reserved.has(color));
+      row.color = choiceInks.find(color => !reserved.has(color));
       reserved.add(row.color);
     }
     row.offset = CHOICE_HEADER + (slot+.5)*OPTION_HEIGHT - cardHeight(node)/2;
@@ -122,10 +122,10 @@ function passage(columns, first, last, startY, endY) {
   return hit.reduce((a,b)=>Math.abs(startY-a)+Math.abs(endY-a)<=Math.abs(startY-b)+Math.abs(endY-b)?a:b);
 }
 
-export function layoutConnections(nodes, edges, width, pitch) {
+export function layoutConnections(nodes, edges, width, pitch, choiceInks = defaultChoiceInks) {
   const cols = new Map();
   for(const n of nodes) {
-    if(n.options.length) layoutOptions(n);
+    if(n.options.length) layoutOptions(n, choiceInks);
     if(!cols.has(n.x)) cols.set(n.x,[]);
     cols.get(n.x).push(n);
   }

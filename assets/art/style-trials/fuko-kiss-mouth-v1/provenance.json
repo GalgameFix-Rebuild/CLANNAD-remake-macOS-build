@@ -1,0 +1,39 @@
+{
+  "status": "preview",
+  "assets": [
+    {
+      "resource": "FGFU06B",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-9030792e-9133-449d-a81e-3120f350cb76.png",
+      "prompt": "Use case: precise-object-edit.\nAsset: CLANNAD remake FGFU06B complete opaque landscape CG, around 1672x941.\nIMAGE 1 is the CURRENT REMAKE EDIT TARGET. IMAGE 2 is the ORIGINAL GAME reference ONLY for the small visible mouth shape and lip contact. Do not transfer image 2's old hair rendering, facial proportions, palette or crop.\n\nREQUEST: locally repair the mouth-to-mouth contact so TOMOYA'S MOUTH IS ACTUALLY VISIBLE AND ANATOMICALLY READABLE. In image 1 the boy's mouth has disappeared into the girl's facial silhouette; it looks like her mouth meets a blank cheek. Reconstruct the small contact area so each face has its own coherent nose -> upper lip -> mouth -> lower lip -> chin profile. The boy at upper right must have a clearly discernible small mouth beside the girl's lips, consistent with his tilted face, similar in narrative meaning to the tiny slightly parted mouth visible in image 2.\nShow a restrained fine lip contour and a tiny dark mouth seam/opening at the contact point, with subtle lip/chin shading separating the two faces. Their lips gently touch in a tender innocent kiss. If necessary adjust the VERY SMALL local overlap of the lips and adjoining cheek/chin edge to make that contact work in three dimensions. Do not merely draw a random mouth line on his cheek or add a second floating mouth. Do not pull the heads apart or change the camera. The boy's recognizable male lower face and jaw must stay coherent.\nNatural modest anime mouths, understated color. No exaggerated puckering, thick lipstick, large open mouth, tongue, saliva or teeth display. Fully clothed, ordinary tender romantic scene.\n\nCHARACTERS TO PRESERVE:\n- Fuko Ibuki at left foreground: exact gray-brown long hair, continuous crown/fringe roots with layered large/medium locks and selected fine strands, restrained soft highlights; no hair-cap seam or new oily white stripes. Preserve her face/age/identity, visible HALF-OPEN amber-brown eye and gaze, blush and one small cheek sweat bead. Keep the existing head angle, neck, cream sailor uniform with white burgundy-trimmed collar, navy high neck, lavender back bow, all existing hands/fingers and body position. Only the tiny lip contact contour may change.\n- Tomoya Okazaki at upper right: exact dark blue hair and youthful male face, CLOSED eye, same head/neck angle, shoulders, cream blazer, thin blue-striped white shirt and burgundy tie. Only his mouth and immediately connected lower-face contact contours are repaired.\nPreserve clean restrained anime contours, soft coherent cel shading, matte fabric, hair volume and the current cool blue-purple night light.\n\nBACKGROUND / COMPOSITION LOCK: same quiet blue-purple night classroom/window glow, tilted close-up camera, exact full crop, positions, scale, clothing coverage and every existing object. No global redraw, new hands, props, characters, text, UI, watermark, strong bloom or changed lighting.\nOutput the complete original scene with only this local mouth/contact correction, one opaque PNG.",
+      "size": [
+        1671,
+        941
+      ],
+      "mode": "RGB",
+      "alpha": false,
+      "output": "assets/art/style-trials/fuko-kiss-mouth-v1/FGFU06B.png",
+      "sha256": "91f554edce7156be5aa8e2c7513d30ec34e9a2327ee67d416da0e573f3395828",
+      "generator": "built-in image_gen",
+      "status": "preview",
+      "characters": [
+        "Fuko Ibuki",
+        "Tomoya Okazaki"
+      ],
+      "image_form": "complete event CG",
+      "variant": "Fuko half-open amber-brown eye, blush and sweat bead; Tomoya closed eye; small visible male mouth and coherent lip contact. Existing pose, hands, uniform and cool night scene preserved.",
+      "reference": "reference/original/images/FGFU06B/FGFU06B.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may16/FGFU06B.png",
+          "sha256": "36a6d49446f25efddbacd6de3e518fc1ee0d7dd85ef32f0e3daf830eaa35df3d",
+          "role": "current complete CG edit target; local mouth/contact repair only"
+        },
+        {
+          "path": "reference/original/images/FGFU06B/FGFU06B.png",
+          "sha256": "e558396c5557ea0681403c25790afb900eed4503a7365396941794b3df98c09e",
+          "role": "original B visible male mouth shape, eye-state and contact reference only"
+        }
+      ]
+    }
+  ]
+}

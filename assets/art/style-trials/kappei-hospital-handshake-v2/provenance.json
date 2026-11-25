@@ -1,0 +1,54 @@
+{
+  "status": "adopted",
+  "user_acceptance": "approved",
+  "assets": [
+    {
+      "resource": "FGSB13A",
+      "output": "assets/art/school-routes/FGSB13A.png",
+      "reference": "reference/original/images/FGSB13A/FGSB13A.png",
+      "alpha": false,
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-ca99ef6a-c5f5-4991-9316-edf0a19a7d0f.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "1ccf04c6685b306cd880351e25d65df312e7f8a0b03990942bb6e85a144bd289",
+      "trial_alias": "assets/art/style-trials/kappei-hospital-handshake-v2/FGSB13A.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/kappei-hospital-handshake-v2/provenance.json",
+      "variant": "床边站立视角的右手握手"
+    },
+    {
+      "resource": "FGSB13B",
+      "output": "assets/art/school-routes/FGSB13B.png",
+      "reference": "reference/original/images/FGSB13B/FGSB13B.png",
+      "alpha": false,
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-a4809023-c06b-464e-87ab-40d0ae8390ee.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "5b892ac0ba106dc6e2984a3ab0d22556debaa44fe02d8e291d21c5e2235a65ed",
+      "trial_alias": "assets/art/style-trials/kappei-hospital-handshake-v2/FGSB13B.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/kappei-hospital-handshake-v2/provenance.json",
+      "variant": "床边站立视角的右手握手，保留淡白收尾效果"
+    }
+  ],
+  "before": [
+    {
+      "resource": "FGSB13A",
+      "output": "assets/art/style-trials/kappei-hospital-handshake-v2/before/FGSB13A.png",
+      "sha256": "28990429ecd5b6a1b5ce4e3436fb5cf3061dd06e35cca71fdb1c22af2c95e87c"
+    },
+    {
+      "resource": "FGSB13B",
+      "output": "assets/art/style-trials/kappei-hospital-handshake-v2/before/FGSB13B.png",
+      "sha256": "988dc4a2f93f62fdcbae33734c86859be5198901e6bf0fd49b90c70701ab8748"
+    }
+  ]
+}

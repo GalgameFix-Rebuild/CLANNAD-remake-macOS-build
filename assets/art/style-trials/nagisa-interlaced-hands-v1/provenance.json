@@ -1,0 +1,34 @@
+{
+  "status": "rejected",
+  "assets": [
+    {
+      "resource": "FGNG08",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-23b45c41-ab0f-4477-98c2-abf992a1b8cc.png",
+      "prompt": "Use case: precise-object-edit.\nAsset: CLANNAD remake FGNG08 complete opaque event CG, preserve 1672x941 landscape frame.\nInput image 1 is the CURRENT REMAKE and EXACT EDIT TARGET. This is a LOCAL ANATOMY CORRECTION, NOT a scene redesign.\n\nPRIMARY REQUEST: repair ONLY the couple's interlaced hands at the lower-right of the image, plus the smallest directly adjacent wrist/cuff contours necessary. They are happily walking together holding hands with fingers naturally intertwined (ten-finger clasp). The current long tangled digits and unclear hand ownership must become a believable, tender, relaxed interlocking grip.\n\nHAND CONSTRUCTION:\n- Follow the existing two arms into this small lower-right clasp. Tomoya's slightly larger but slender teenage hand emerges from the foreground cream blazer sleeve and pale striped shirt cuff. Nagisa's smaller delicate hand connects naturally to the cream sleeve coming from her side at image right. Keep both wrists in their current locations and maintain the existing arm paths.\n- Reconstruct two distinct coherent palms and exactly five digits belonging to each hand, with normal thumb roots, knuckles, tapered finger widths, appropriate joint lengths and gentle natural bends. Interleave the four fingers of one hand between those of the other in a comfortable human clasp. Each visible fingertip must trace plausibly back to its own palm; use correct occlusion so the grip reads instantly.\n- Thumbs rest comfortably outside/across the joined hands and remain attached at the correct base on their respective palms. No finger grows from a knuckle of the other hand; no looped twig fingers, duplicated thumbs, fused fingers, unnaturally long digits, broken wrists or impossible crossing.\n- Natural perspective and foreshortening, subtle contact pressure and soft shadows between fingers. Keep the same restrained anime linework and pastel cel/pencil shading. Male hand only moderately larger, not muscular or bulky. Do not force all ten digits to be fully exposed; allow believable overlapping/occluded fingers and existing bottom crop.\n- Keep the joined hands at approximately the same size, placement and silhouette extent near lower right. This is a two-person interlaced handhold, not prayer hands, a handshake, pinky promise, or one person holding their own hand.\n\nLOCK EVERYTHING ELSE: Tomoya's blue-violet hair, closed eyes, gentle closed smile, profile, head/neck, cream blazer, shirt and red tie; Nagisa's auburn hair, antenna strands, red clips, closed eyes and delighted open smile, exact face and teenage body, cream sailor uniform and insignia; both full poses, shoulder positions, sleeve lengths, camera tilt, crop, soft pink cherry-blossom memory background, colored-pencil texture, white vignette and light pastel palette. Do not shrink figures, change expression, redraw faces or change composition. No added objects, text, UI or watermark.\nReturn the complete original composition with only the lower-right handhold corrected, one coherent opaque PNG.",
+      "size": [
+        1671,
+        941
+      ],
+      "mode": "RGB",
+      "alpha": false,
+      "output": "assets/art/style-trials/nagisa-interlaced-hands-v1/FGNG08.png",
+      "sha256": "e9ce3f6b182e87612b69ba291a7a293a4cd4ed6094b913e4f0167839e5a48838",
+      "generator": "built-in image_gen",
+      "status": "rejected",
+      "characters": [
+        "Nagisa Furukawa",
+        "Tomoya Okazaki"
+      ],
+      "variant": "Lower-right interlaced handhold rebuilt with natural palms, fingers, thumbs and wrist connections.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/FGNG08.png",
+          "sha256": "5878cf434ada7fc0d734010e912575a4a5f041c5a468605632db53c77f61317a",
+          "role": "current complete CG edit target; local hand and wrist anatomy correction only"
+        }
+      ]
+    }
+  ],
+  "superseded_by": "assets/art/style-trials/nagisa-interlaced-hands-v2/provenance.json",
+  "user_feedback": "Hand ownership unclear; appeared to be Nagisa clasping both her own hands. Required Nagisa right hand with Tomoya left hand."
+}

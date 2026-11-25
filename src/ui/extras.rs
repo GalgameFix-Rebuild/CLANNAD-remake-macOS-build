@@ -12,18 +12,25 @@ pub(super) const ROMAN: &str = "EB Garamond";
 pub(super) const GREEN: [u8; 3] = [38, 72, 62];
 pub(super) const MUTED_GREEN: [u8; 3] = [85, 108, 93];
 const EDGE: f32 = 716.8;
-const ROWS: [Rect; 3] = [[782., 331., 432., 85.], [782., 416., 432., 85.], [782., 501., 432., 85.]];
-const ENTRIES: [(View, &str, &str, &str); 3] = [
+const ROW_HEIGHT: f32 = 68.;
+const ROW_TOP: f32 = 324.;
+const ENTRIES: [(View, &str, &str, &str); 5] = [
     (View::MusicRoom, "音乐鉴赏", "Music Room", "BG303"),
     (View::CgGallery, "CG 鉴赏", "CG Gallery", "FGKT01A"),
+    (View::Timeline, "剧情时间线", "Timeline", "nagisa-a"),
     (View::Credits, "制作人员", "Staff", "uphill"),
+    (View::Achievements, "本地成就", "Achievements", "grove"),
 ];
+
+fn row(index: usize) -> Rect {
+    [782., ROW_TOP + index as f32 * ROW_HEIGHT, 432., ROW_HEIGHT]
+}
 
 #[derive(Default)]
 pub(super) struct State {
     pub progress: f32,
     focus: Option<usize>,
-    scenery: [f32; 3],
+    scenery: [f32; ENTRIES.len()],
 }
 
 pub(super) fn label(
@@ -52,6 +59,7 @@ pub(super) fn cover(f: &mut Frame, resource: &str, rect: Rect, anchor: f32, alph
     let (texture, size) = match resource {
         "grove" => (TITLE_BACKGROUND_TEXTURE, [1672., 941.]),
         "uphill" => (scene_texture(Scene::Uphill), [1672., 941.]),
+        "nagisa-a" => (scene_texture(Scene::NagisaA), [1672., 941.]),
         id => {
             let art = clannad_remake::assets::art(id).expect("catalog background");
             (art.texture, art.size)
@@ -128,7 +136,7 @@ impl Ui {
     }
     pub(super) fn collection_pointer(&mut self, pointer: (f32, f32)) {
         if self.view == View::Extras && self.extras.progress >= 1. {
-            self.extras.focus = ROWS.iter().position(|r| contains(*r, pointer));
+            self.extras.focus = (0..ENTRIES.len()).find(|&index| contains(row(index), pointer));
         } else if self.view == View::MusicRoom {
             self.music_drag(pointer);
         }
@@ -139,6 +147,9 @@ impl Ui {
         }
         if self.view == View::MusicRoom {
             return self.music_key(key);
+        }
+        if self.view == View::Achievements {
+            return self.achievement_key(key);
         }
         if self.view == View::Title && self.extras.progress > 0. {
             return Some(Signal::None);
@@ -256,21 +267,18 @@ impl Ui {
             ink,
         );
         f.rect([902. + dx, 302., 45., 1.], color([155, 129, 76], ink));
-        for (i, (r, (view, cn, en, _))) in ROWS
-            .into_iter()
-            .zip(ENTRIES)
-            .enumerate()
-        {
-            let y = r[1];
+        for (i, (view, cn, en, _)) in ENTRIES.into_iter().enumerate() {
+            let r = row(i);
+            let y = r[1] - 4.;
             let tint = color(MUTED_GREEN, ink);
-            f.rect([r[0] + dx, y, r[2], 1.], color([197, 207, 185], ink));
+            f.rect([r[0] + dx, r[1], r[2], 1.], color([197, 207, 185], ink));
             if i == 0 {
                 for diameter in [31., 12., 3.] {
                     rounded_all_corners(
                         f,
                         [
                             802. + dx - diameter / 2.,
-                            y + 47. - diameter / 2.,
+                            y + 39. - diameter / 2.,
                             diameter,
                             diameter,
                         ],
@@ -281,20 +289,30 @@ impl Ui {
                 }
             } else if view == View::CgGallery {
                 let x = 786. + dx;
-                f.rect([x, y+35., 32., 1.], tint);
-                f.rect([x, y+35., 1., 23.], tint);
-                f.rect([x, y+58., 32., 1.], tint);
-                f.rect([x+32., y+35., 1., 24.], tint);
-                line(f, [x+3.,y+54.], [x+13.,y+44.], tint);
-                line(f, [x+13.,y+44.], [x+22.,y+53.], tint);
+                f.rect([x, y+27., 32., 1.], tint);
+                f.rect([x, y+27., 1., 23.], tint);
+                f.rect([x, y+50., 32., 1.], tint);
+                f.rect([x+32., y+27., 1., 24.], tint);
+                line(f, [x+3.,y+46.], [x+13.,y+36.], tint);
+                line(f, [x+13.,y+36.], [x+22.,y+45.], tint);
+            } else if view == View::Timeline {
+                let x = 786. + dx;
+                line(f, [x + 4., y + 44.], [x + 28., y + 44.], tint);
+                line(f, [x + 12., y + 44.], [x + 22., y + 32.], tint);
+                line(f, [x + 22., y + 32.], [x + 28., y + 32.], tint);
+                for (cx, cy) in [(2., 44.), (30., 44.), (30., 32.)] {
+                    rounded_all_corners(f, [x + cx - 2., y + cy - 2., 4., 4.], tint, 2., 1.2);
+                }
+            } else if view == View::Achievements {
+                achievements::icon(f, "light", [785. + dx, y + 22., 34., 34.], tint);
             } else {
                 for side in [0., 1.] {
                     let left = 786. + dx + side * 15.;
                     for (a, b) in [
-                        ([left, y + 35.], [left + 15., y + 36.]),
-                        ([left, y + 54.], [left + 15., y + 55.]),
-                        ([left, y + 35.], [left, y + 54.]),
-                        ([left + 15., y + 36.], [left + 15., y + 55.]),
+                        ([left, y + 27.], [left + 15., y + 28.]),
+                        ([left, y + 46.], [left + 15., y + 47.]),
+                        ([left, y + 27.], [left, y + 46.]),
+                        ([left + 15., y + 28.], [left + 15., y + 47.]),
                     ] {
                         line(f, a, b, tint);
                     }
@@ -305,7 +323,7 @@ impl Ui {
                 f,
                 &format!("extras.cn{i}"),
                 cn,
-                [tx, y + 15., 300., 43.],
+                [tx, y + 8., 300., 41.],
                 25.,
                 SERIF,
                 GREEN,
@@ -315,14 +333,14 @@ impl Ui {
                 f,
                 &format!("extras.en{i}"),
                 en,
-                [tx, y + 53., 300., 28.],
+                [tx, y + 45., 300., 27.],
                 18.,
                 ROMAN,
                 MUTED_GREEN,
                 ink,
             );
-            line(f, [1200. + dx, y + 42.], [1205. + dx, y + 47.], tint);
-            line(f, [1205. + dx, y + 47.], [1200. + dx, y + 52.], tint);
+            line(f, [1200. + dx, y + 34.], [1205. + dx, y + 39.], tint);
+            line(f, [1205. + dx, y + 39.], [1200. + dx, y + 44.], tint);
             if opening && t >= 1. {
                 self.buttons.push(Button {
                     rect: r,
@@ -330,7 +348,7 @@ impl Ui {
                 });
             }
         }
-        f.rect([782. + dx, 586., 432., 1.], color([197, 207, 185], ink));
+        f.rect([782. + dx, ROW_TOP + ENTRIES.len() as f32 * ROW_HEIGHT, 432., 1.], color([197, 207, 185], ink));
         if opening && t >= 1. {
             self.buttons.push(Button {
                 rect: [1112., 25., 149., 55.],

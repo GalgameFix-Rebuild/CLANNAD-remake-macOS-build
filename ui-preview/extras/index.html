@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN" class="extras-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9eddf">
+  <title>特别收录 · CLANNAD</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="extras.css">
+  <link rel="stylesheet" href="passage.css">
+</head>
+<body>
+  <main class="spread">
+    <div class="plate" aria-hidden="true">
+      <div class="grove-frame"><img src="../assets/art/title-v1/grove.png" width="1672" height="941" alt=""></div>
+      <div class="landscape music"></div>
+      <div class="landscape gallery"></div>
+      <div class="landscape timeline"></div>
+      <div class="landscape staff"></div>
+      <img class="wordmark" alt="" src="../assets/branding/clannad-wordmark.png">
+    </div>
+    <section class="leaf" aria-labelledby="page-title">
+      <a class="return" href="../title-menu/#extras"><span aria-hidden="true">←</span>返回标题</a>
+      <div class="index">
+        <header>
+          <p class="english" lang="en">Extras</p>
+          <h1 id="page-title">特别收录</h1>
+        </header>
+        <nav aria-label="特别收录">
+          <a class="entry" id="music" href="../music-room/">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><circle cx="18" cy="18" r="5"/><circle cx="18" cy="18" r="1"/><path d="M8 18a10 10 0 0 1 9-10m11 10a10 10 0 0 1-9 10"/></svg>
+            <span class="name">音乐鉴赏<span lang="en">Music Room</span></span>
+            <i aria-hidden="true"></i>
+          </a>
+          <a class="entry" id="gallery" href="../cg-gallery/?v=cg-backdrop">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 7h27v21H4zM8 31h26V11M7 24l7-8 5 5 5-7 5 8"/><circle cx="23" cy="12" r="2"/></svg>
+            <span class="name">CG 鉴赏<span lang="en">CG Gallery</span></span>
+            <i aria-hidden="true"></i>
+          </a>
+          <a class="entry" id="timeline" href="../timeline/">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 23h24M13 23l10-12h7"/><circle cx="4" cy="23" r="2"/><circle cx="32" cy="23" r="2"/><circle cx="32" cy="11" r="2"/></svg>
+            <span class="name">剧情时间线<span lang="en">Timeline</span></span>
+            <i aria-hidden="true"></i>
+          </a>
+          <a class="entry" id="staff" href="../staff/">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 8q8-3 14 2 6-5 14-2v21q-8-3-14 1-6-4-14-1Zm14 2v20M8 13q3-.5 6 1m-6 4q3-.5 6 1m8-5q3-1.5 6-1m-6 6q3-1.5 6-1"/></svg>
+            <span class="name">制作人员<span lang="en">Staff</span></span>
+            <i aria-hidden="true"></i>
+          </a>
+          <a class="entry" id="achievements" href="../achievements/">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="6"/><path d="M18 2v7m0 18v7M2 18h7m18 0h7M6 6l5 5m14 14 5 5M6 30l5-5m14-14 5-5"/></svg>
+            <span class="name">本地成就<span lang="en">Achievements</span></span>
+            <i aria-hidden="true"></i>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+  <script>
+    const entries = [...document.querySelectorAll('.entry')];
+    // Use a short dissolve for the album. The grove pan belongs to the title page.
+    const root = document.documentElement;
+    const gallery = document.getElementById('gallery');
+    function galleryPath(url) {
+      return url && new URL(url, location.href).pathname.replace(/\/$/, '') === '/cg-gallery';
+    }
+    window.addEventListener('pageswap', event => {
+      root.classList.toggle('gallery-passage', Boolean(galleryPath(event.activation?.entry?.url)));
+    });
+    window.addEventListener('pagereveal', () => {
+      root.classList.toggle('gallery-passage', Boolean(galleryPath(window.navigation?.activation?.from?.url)));
+    });
+    const destination = entries.find(entry => '#' + entry.id === location.hash);
+    if (destination) destination.focus({preventScroll:true});
+    document.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'Escape') {
+        document.querySelector('.return').click();
+      } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const index = entries.indexOf(document.activeElement);
+        const next = event.key === 'ArrowDown' ? index + 1 : (index <= 0 ? entries.length - 1 : index - 1);
+        entries[next % entries.length].focus();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1267,41 +1267,77 @@ impl Ui {
                 action: Action::RequestReset(scope),
             });
         }
-        let rect = [948., 623., 212., 40.];
-        let hover = contains(rect, self.menu.local_point(false, self.cursor));
-        rounded(
-            f,
-            rect,
-            color(if hover { [29, 96, 74] } else { [36, 111, 87] }, 1.),
-            18.,
-            0.,
-        );
-        let white = color([246, 252, 236], 1.);
-        line(f, [964., 639.], [964., 652.], white);
-        line(f, [964., 639.], [975., 645.5], white);
-        line(f, [975., 645.5], [964., 652.], white);
+        let rect = [1006., 620., 154., 44.];
+        let [x, y, width, height] = rect;
+        let mid = y + height * 0.5;
+        let hover = self.settings_hover_amount(rect);
+        let shift = if self.settings.no_window_animation {
+            0.
+        } else {
+            3. * hover
+        };
+        let arrow_x = x + 7. + shift;
+        let ink = color([27, 78, 64], 1.);
+        for segment in [
+            [0., -6.],
+            [0., -3.],
+            [0.5, -1.],
+            [2., 0.5],
+            [4., 1.],
+            [17., 1.],
+        ]
+        .windows(2)
+        {
+            line(
+                f,
+                [arrow_x + segment[0][0], mid + segment[0][1]],
+                [arrow_x + segment[1][0], mid + segment[1][1]],
+                ink,
+            );
+        }
+        line(f, [arrow_x + 12., mid - 4.], [arrow_x + 17., mid + 1.], ink);
+        line(f, [arrow_x + 17., mid + 1.], [arrow_x + 12., mid + 6.], ink);
         let title = if self.previous == View::Title {
             "返回标题"
         } else {
             "返回游戏"
         };
+        let label_x = x + 33.;
         f.styled_text(
             "settings_return",
             title,
-            [986., 634., 115., 30.],
+            [label_x, mid - 13.5, 78., 27.],
             18.,
-            [246, 252, 236, 255],
+            [27, 78, 64, 255],
             TextStyle {
-                weight: Weight::SEMIBOLD,
+                weight: Weight::BOLD,
                 ..Default::default()
             },
         );
-        f.text(
+        let underline = if self.panel.focus == Some(rect) {
+            1.
+        } else {
+            hover
+        };
+        if underline > 0. {
+            f.rect(
+                [label_x, mid + 13., 72. * underline, 1.],
+                color([27, 78, 64], 0.55),
+            );
+        }
+        let key = [x + width - 37., mid - 10., 31., 20.];
+        rounded_all_corners(f, key, color([246, 250, 240], 0.24), 4., 0.);
+        rounded_all_corners(f, key, color([65, 102, 84], 0.4), 4., 1.);
+        f.styled_text(
             "settings_return_key",
             "Esc",
-            [1113., 637., 40., 23.],
-            13.,
-            [232, 243, 215, 190],
+            [key[0], mid - 9., key[2], 18.],
+            12.,
+            [56, 89, 75, 255],
+            TextStyle {
+                centered: true,
+                ..Default::default()
+            },
         );
         self.buttons.push(Button {
             rect,
@@ -2247,7 +2283,7 @@ mod tests {
                 keys
             );
             ui.mouse_pressed(winit::event::MouseButton::Left);
-            ui.mouse_released(winit::event::MouseButton::Left);
+            ui.mouse_released(winit::event::MouseButton::Left, &[]);
             assert_eq!(ui.settings_design.shortcut, shortcut);
             assert!(ui.inputs.edit.is_some());
             ui.key_pressed(&Key::Named(NamedKey::Escape));

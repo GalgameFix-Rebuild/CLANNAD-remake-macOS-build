@@ -330,73 +330,54 @@
       "output": "assets/art/may16/FGFU05.png",
       "reference": "reference/original/images/FGFU05/FGFU05.png",
       "alpha": false,
-      "prompt": "Use case: illustration-story. One complete opaque16:9 CLANNAD remake event CG,1536x864, tender innocent fully clothed romantic scene. Input1 ORIGINAL defines exact camera tilt, character positions, faces, hands, clothes and blue night lighting. Character1 Fuko Ibuki at left foreground leaning over Tomoya, eyes gently CLOSED, relaxed small closed lips near his face but NOT yet touching his lips; gray-brown long hair with coherent natural roots flowing down the foreground, cream sailor uniform, white collar with burgundy edges, navy high-neck undershirt, lavender back bow. Character2 Tomoya Okazaki at upper right lying back, dark blue hair, one visible blue eye OPEN in surprise, tiny sweat bead, small parted mouth, cream school jacket over white thin-blue-striped shirt and burgundy tie. Fuko's visible hand rests on his fully clothed UPPER chest near lapel: five natural slender fingers with credible wrist and overlaps. No party hat, no wooden star, no exposed torso. CHARACTER RENDERING: recognizable youthful anime faces of moderate proportions, coherent neck/shoulders and hand anatomy, clean variable-weight contours and restrained internal detail. Fuko hair roots must flow continuously from skull into fringe, no transverse zigzag join or hair-cap seam; layered broad/medium locks, selected tapered strands and broad low-contrast highlights, no oily white scratches or plastic sheen. Matte soft uniforms with believable collar thickness and folds. BACKGROUND: same intimate tilted overhead closeup with classroom/night blue-purple ambient light, head and shoulder framing from original, extend edges naturally to widescreen; preserve skin warmth under cool light, do not make blue metallic skin. No additional characters, captions, watermark, bloom or erotic framing.",
-      "reference_inputs": [
-        {
-          "path": "reference/original/images/FGFU05/FGFU05.png",
-          "sha256": "d1900dae94dc5db0710113094809a892a866a5168bafb327588727686a840137",
-          "role": "original-game identity, variant and composition reference"
-        }
-      ],
-      "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-0951f3ce-9446-43e8-b3b6-727ec9f770d9.png",
       "size": [
         1672,
         941
       ],
-      "sha256": "9c29e0c3a89fa7386a553d71341bddf222b40504dd303c26aa1f7d7dc50006bc"
+      "sha256": "104b841d697218655c7da02030e3aa40d2e40e2ea866312f3cf9b3e768900bbf",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-b64c570c-9ebc-4562-82ed-5d8435c8d820.png",
+      "trial_alias": "assets/art/style-trials/fuko-standing-cheek-kiss-v4/FGFU05.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "variant": "Standing cheek kiss; Fuko closed eyes, Tomoya partially out of frame at right with visible local nose/mouth.",
+      "revision_provenance": "assets/art/style-trials/fuko-standing-kiss-variants-v1/provenance.json"
     },
     {
       "resource": "FGFU06A",
       "output": "assets/art/may16/FGFU06A.png",
       "reference": "reference/original/images/FGFU06A/FGFU06A.png",
       "alpha": false,
-      "prompt": "Use case: identity-preserve. One complete opaque16:9 CLANNAD remake event CG1536x864, tender innocent fully clothed kiss. Input1 ORIGINAL locks this exact expression/eye state and lip contact; input2 SAME-BATCH MASTER FGFU05 locks all character design, tilted closeup composition, body/hand anatomy, clothing, hair and blue-purple classroom night lighting. Preserve Fuko at left foreground leaning across Tomoya at upperright, her five-finger hand on his cream school jacket upper chest near burgundy tie, white thin-blue-striped shirt; cream sailor collar burgundy trim and lavender back bow. Gray-brown Fuko hair with continuous natural crown/fringe roots, layered broad/medium locks, selected strands and restrained varied highlights, no zigzag hair-cap seam, oily scratch ribbons or metallic shine. Tomoya has dark blue hair, coherent youthful male face and shoulders; both fully clothed, no party hat or wooden star. Background stays quiet close-up blue-purple night with original overlaps. Change expression/contact to ORIGINAL A: both Tomoya and Fuko eyes gently CLOSED, lips touch in a soft small CLOSED-mouth kiss, Fuko cheek blush but NO sweat bead. Keep body and hand identical to master. Clean expressive moderate anime facial proportions, matte uniform fabric and coherent natural skin under cool ambient light, no extra people, exposure, erotic framing, text, UI, bloom or watermark.",
-      "reference_inputs": [
-        {
-          "path": "reference/original/images/FGFU06A/FGFU06A.png",
-          "sha256": "f2feb78b1ab501583d273c16f1a16cab45fd56dc6ab9fef0d4812e1b7900a7d3",
-          "role": "original-game identity, variant and composition reference"
-        },
-        {
-          "path": "assets/art/may16/FGFU05.png",
-          "sha256": "9c29e0c3a89fa7386a553d71341bddf222b40504dd303c26aa1f7d7dc50006bc",
-          "role": "same-batch master for pose, costume and scene continuity"
-        }
-      ],
-      "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-71dcd96e-a485-4181-8385-83da9e758a1d.png",
       "size": [
         1672,
         941
       ],
-      "sha256": "cb4bfce34361a9ce0187a7d3b300a2bab25c75a55adaa476f11c894a159a0819"
+      "sha256": "babf4e92878eec0bbee1b76f8fa7f9755a91ee79a6414473dfab467cfd35557d",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-0396527e-0c37-4c93-bfd0-24355192b577.png",
+      "trial_alias": "assets/art/style-trials/fuko-standing-kiss-variants-v1/FGFU06A.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "variant": "Same standing composition; accidental lip contact, Fuko closed eyes without sweat.",
+      "revision_provenance": "assets/art/style-trials/fuko-standing-kiss-variants-v1/provenance.json"
     },
     {
       "resource": "FGFU06B",
       "output": "assets/art/may16/FGFU06B.png",
       "reference": "reference/original/images/FGFU06B/FGFU06B.png",
       "alpha": false,
-      "prompt": "Use case: identity-preserve. One complete opaque16:9 CLANNAD remake event CG1536x864, tender innocent fully clothed kiss. Input1 ORIGINAL locks this exact expression/eye state and lip contact; input2 SAME-BATCH MASTER FGFU05 locks all character design, tilted closeup composition, body/hand anatomy, clothing, hair and blue-purple classroom night lighting. Preserve Fuko at left foreground leaning across Tomoya at upperright, her five-finger hand on his cream school jacket upper chest near burgundy tie, white thin-blue-striped shirt; cream sailor collar burgundy trim and lavender back bow. Gray-brown Fuko hair with continuous natural crown/fringe roots, layered broad/medium locks, selected strands and restrained varied highlights, no zigzag hair-cap seam, oily scratch ribbons or metallic shine. Tomoya has dark blue hair, coherent youthful male face and shoulders; both fully clothed, no party hat or wooden star. Background stays quiet close-up blue-purple night with original overlaps. Change expression/contact to ORIGINAL B: Tomoya eyes stay CLOSED; Fuko's visible amber-brown eye HALF-OPEN looking toward him with embarrassment, faint blush and one tiny sweat bead by her cheek, lips still softly touching. Do NOT make Fuko eyes fully closed, and do not enlarge or redesign her face. Keep body and hand identical to master. Clean expressive moderate anime facial proportions, matte uniform fabric and coherent natural skin under cool ambient light, no extra people, exposure, erotic framing, text, UI, bloom or watermark.",
-      "reference_inputs": [
-        {
-          "path": "reference/original/images/FGFU06B/FGFU06B.png",
-          "sha256": "e558396c5557ea0681403c25790afb900eed4503a7365396941794b3df98c09e",
-          "role": "original-game identity, variant and composition reference"
-        },
-        {
-          "path": "assets/art/may16/FGFU05.png",
-          "sha256": "9c29e0c3a89fa7386a553d71341bddf222b40504dd303c26aa1f7d7dc50006bc",
-          "role": "same-batch master for pose, costume and scene continuity"
-        }
-      ],
-      "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8f64f196-9955-406c-af36-243698d5ecda.png",
       "size": [
         1672,
         941
       ],
-      "sha256": "36a6d49446f25efddbacd6de3e518fc1ee0d7dd85ef32f0e3daf830eaa35df3d"
+      "sha256": "4338c51ef490a024c7aa5b6dc06ebba5e81e67dbd6da9d4a4661570c8bfcee57",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-7e449b18-3aaf-45cf-89ca-0518a89ae474.png",
+      "trial_alias": "assets/art/style-trials/fuko-standing-kiss-variants-v1/FGFU06B.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "variant": "Same lip contact; Fuko half-open amber eye, blush and one sweat bead.",
+      "revision_provenance": "assets/art/style-trials/fuko-standing-kiss-variants-v1/provenance.json"
     }
   ],
   "newly_generated_images": 12,

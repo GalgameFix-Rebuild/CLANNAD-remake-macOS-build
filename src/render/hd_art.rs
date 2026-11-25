@@ -12,6 +12,7 @@ use std::{
 };
 
 const PACK_DIR: &str = "assets/art-upscaled/4x";
+const PACK_SCALE: u32 = 4;
 const MAX_FILE_BYTES: u64 = 64 * 1024 * 1024;
 const MAX_IMAGE_EDGE: u32 = 8192;
 static INSTALLED: LazyLock<Option<Pack>> = LazyLock::new(find_pack);
@@ -35,6 +36,8 @@ struct Entry {
     size: [u32; 2],
     input_sha256: String,
     sha256: String,
+    #[serde(default)]
+    scale: Option<u32>,
 }
 
 pub(super) struct Pack {
@@ -77,7 +80,7 @@ impl Pack {
         ensure!(
             manifest.format_version == 1
                 && manifest.pack_id == "clannad-art-animesharp-4x"
-                && manifest.scale == 4,
+                && manifest.scale == PACK_SCALE,
             "Unsupported HD artwork pack"
         );
         let mut entries = Vec::new();
@@ -113,6 +116,10 @@ impl Pack {
         } else {
             self.sources.get(source).copied()
         }
+    }
+
+    pub(super) fn scale(&self, index: usize) -> u32 {
+        self.entries[index].scale.unwrap_or(PACK_SCALE)
     }
 
     #[cfg(debug_assertions)]
@@ -161,7 +168,9 @@ impl Pack {
 
 impl Entry {
     fn usable(&self, scale: u32) -> bool {
-        self.status == "ready"
+        let scale = self.scale.unwrap_or(scale);
+        matches!(scale, 1 | 4)
+            && self.status == "ready"
             && self.lossless_verified
             && (1..=MAX_FILE_BYTES).contains(&self.bytes)
             && self

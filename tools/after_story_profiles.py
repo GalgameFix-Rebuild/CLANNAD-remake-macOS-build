@@ -8,11 +8,13 @@ def permanent_names():
  text=(BASE/'reference/original/scripts/source/_CL_sys01.inc').read_text()
  return sorted(m[1].replace('＠','@') for m in re.finditer(r'#DEFINE\s+([＠@]\S+)\s+G\[(\d+)\]',text) if int(m[2])<64)
 
-def completed_profile(score):
+def completed_profile(score, proof_path=None):
  names=permanent_names();profile={};proof=[]
  def replay(target,stop=False):
   route=score['review_routes'][target];_,menus,_=replay_choices(score,route)
-  flags={**route['initial_flags'],**profile};pc=0;stack=[];selected=[];previous=None
+  # The review route supplies input decisions. Start a normal new game with
+  # only the permanent flags earned on previous runs.
+  flags=profile.copy();pc=0;stack=[];selected=[];previous=None
   for _ in range(len(score['steps'])*2):
    if pc>=len(score['steps']):break
    i=pc;s=score['steps'][pc];pc+=1;k=s['kind']
@@ -49,5 +51,6 @@ def completed_profile(score):
  target=next(s['node_id'] for s in score['steps'][index:] if s['kind']=='message');replay(target,stop=True)
  assert profile.get('@ヒトデは親父にあげた')==1
  profiles=[baseline,profile.copy()]
- path=BASE/'artifacts/after01/profile-witnesses.json';path.parent.mkdir(exist_ok=True);path.write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n')
+ path=proof_path if proof_path is not None else BASE/'artifacts/after01/profile-witnesses.json'
+ path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n')
  return profiles

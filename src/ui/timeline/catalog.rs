@@ -75,6 +75,7 @@ pub struct Connection {
 }
 #[derive(Deserialize)]
 pub struct Day {
+    pub weighted: f32,
     pub name: String,
     pub x: f32,
 }
@@ -150,6 +151,30 @@ impl Map {
             }
         }
         map
+    }
+    // The atlas expands branching dates; below the card threshold it blends back to world space.
+    pub fn project(&self, value: f32, zoom: f32, inverse: bool) -> f32 {
+        if zoom >= 0.085 || value <= 0. || value >= self.width {
+            return value;
+        }
+        let t = ((0.085 - zoom) / 0.0425).clamp(0., 1.);
+        let blend = t * t * (3. - 2. * t);
+        let stops = |d: &Day| {
+            let weighted = d.x + (d.weighted - d.x) * blend;
+            if inverse {
+                (weighted, d.x)
+            } else {
+                (d.x, weighted)
+            }
+        };
+        let end = self.days.partition_point(|d| stops(d).0 <= value);
+        let (a, b) = stops(&self.days[end.saturating_sub(1)]);
+        let (c, d) = self
+            .days
+            .get(end)
+            .map(stops)
+            .unwrap_or((self.width, self.width));
+        b + (value - a) / (c - a) * (d - b)
     }
     pub fn on_route(&self, i: usize, filter: Option<usize>) -> bool {
         filter.is_none_or(|r| {

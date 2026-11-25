@@ -192,12 +192,19 @@ impl Ui {
             self.timeline.wheel(y,self.cursor);
             return Signal::None;
         }
+        if self.view == View::Continue {
+            return self.review_wheel(y);
+        }
         if self.view == View::CgGallery {
             self.gallery_wheel(y);
             return Signal::None;
         }
         if self.view == View::MusicRoom {
             self.scroll_music(if y > 0. { -3 } else { 3 });
+            return Signal::None;
+        }
+        if self.view == View::Achievements {
+            self.achievement_wheel(y);
             return Signal::None;
         }
         let input = if y > 0. { "WheelUp" } else { "WheelDown" };

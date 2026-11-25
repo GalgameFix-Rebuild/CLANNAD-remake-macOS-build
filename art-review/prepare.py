@@ -40,6 +40,21 @@ def load_image_metadata():
                     IMAGE_METADATA[(image['sha256'], image.get('presentation', 'sprite'))] = image
 
 
+def refresh_sprite_bounds(catalog):
+    """Prefer measured visible bounds over cached faint-alpha padding."""
+    for row in catalog:
+        if not row['resource'].startswith('CG'):
+            continue
+        bounds, size = row.get('opaque_bounds'), row.get('size')
+        key = (row['sha256'], 'sprite')
+        cached = IMAGE_METADATA.get(key)
+        if cached is None or not bounds or not size:
+            continue
+        assert 0 <= bounds[0] < bounds[2] <= size[0], row['resource']
+        assert 0 <= bounds[1] < bounds[3] <= size[1], row['resource']
+        IMAGE_METADATA[key] = dict(cached, width=size[0], height=size[1], bounds=list(bounds))
+
+
 def prepare_image(source, expected=None, kind='sprite'):
     source = source_path(source)
     assert source.is_file(), ('Missing source image; restore the existing original/reference file', source)
@@ -72,6 +87,7 @@ def main():
     load_image_metadata()
     config = json.loads((HERE / 'versions.json').read_text())
     catalog = json.loads((GAME / 'assets/art/chapter-provenance.json').read_text())
+    refresh_sprite_bounds(catalog)
     assets = {row['resource']: row for row in catalog}
     assert len(assets) == len(catalog), 'Duplicate catalog resources'
     sprites = {resource: row for resource, row in assets.items() if resource.startswith('CG')}

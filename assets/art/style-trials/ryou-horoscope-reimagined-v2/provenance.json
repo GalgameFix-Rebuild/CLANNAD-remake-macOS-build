@@ -1,0 +1,563 @@
+{
+  "status": "adopted",
+  "variant_staging": "D/E/F: Ryou right hand alone on crystal control, left hand on console edge; no male hand. J/K/L: Tomoya left hand alone on crystal control; both Ryou hands withdrawn to her side of deck. No stacked hands. Same new scene, separate original facial acting.",
+  "assets": [
+    {
+      "resource": "FGKY02D",
+      "output": "assets/art/april23-25/FGKY02D.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "sha256": "8718d337f6e5510137671b02972a15eebd700329b0baf0aef014490af43241b2",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-04bcf70e-3377-4cf9-92d2-278970273544.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/april23-25/CGRY10.png",
+          "role": "Ryou identity and uniform only; not a pose, scene or lighting template",
+          "sha256": "9557c080a9b314fcc3c81445add6ac39bfd31f88421eb71fa9b5a0333f2cc9fd"
+        },
+        {
+          "path": "assets/art/april23-25/CGRY13.png",
+          "role": "supporting Ryou identity and shy expression only; not a composition template",
+          "sha256": "53c1509109a21368db7e7c215fda7c5a5ec7d844306253f88dab9a71132d76e5"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "status": "adopted",
+      "prompt": "Use case: illustration-story.\nAsset type: entirely NEW CLANNAD remake FGKY02D event-scene composition, one polished opaque 16:9 landscape illustration, around 1672x941.\n\nREFERENCE ROLES: Images 1 and 2 are RYOU FUJIBAYASHI CHARACTER IDENTITY SHEETS ONLY. Keep her recognizable short lavender-purple bob, asymmetric longer face-framing locks, large deep blue eyes, gentle shy facial character, SINGLE white bow with dangling lace at her RIGHT temple (viewer-left when facing her), and cream school sailor jacket with white/burgundy collar and cuffs, navy high-neck undershirt, school crest and navy pleated skirt. Use natural high-school-age proportions and refined modern anime painting. Invent a new scene, camera and anatomically coherent pose; do not copy the static standing poses or flat lighting of these identity sheets.\n\nSCENE: a small two-person HOROSCOPE FORTUNE-TELLING arcade booth after school. Dark navy vinyl curtains printed with modest pale star speckles enclose the booth, with heavy folds and a narrow entrance gap showing only a hint of the dim arcade beyond. The curtains are physical material. A credible early-2000s arcade cabinet has a cream molded housing, a bulky inset monitor, a dark blue waist-height operating deck, a single hand-sized milky translucent CRYSTAL TRACKBALL recessed into a circular metal bearing bezel, a couple of simple confirmation buttons and a receipt-printer slot integrated into the cabinet's lower front. The monitor depicts a restrained pale blue solar-system/horoscope animation and star-chart graphics without readable text. These are machine graphics, not real outer space. The machine's screen and controls must face its standing operator.\n\nNEW COMPOSITION: a level, natural medium-wide three-quarter view, from an off-screen companion standing beside the console. Show Ryou from head to hips on the right half, with the monitor on the left and the operating deck crossing the lower foreground. Give the scene comfortable depth and enough room to read BOTH complete shoulder–upper-arm–elbow–forearm–wrist chains. Choose a believable cabinet height and body position together. No steep Dutch angle, extreme perspective or doll-like huge head. Her head, neck and torso align naturally; she stands close enough to operate without reaching awkwardly or compressing her arms.\n\nACTION FOR THIS D PREVIEW: ONLY RYOU'S HAND touches the crystal ball. Her RIGHT palm rests lightly over its curved top, relaxed fingers conforming to the sphere and a correctly attached right thumb along its side. Her right upper arm hangs naturally from her shoulder to an elbow near her waist, then a normal-length forearm reaches forward to the control. Her LEFT hand rests gently on the nearby edge of the deck closer to her body, with slightly curled relaxed fingers and a neutral wrist. Both hands have five coherent digits and believable contact, knuckles and size. Her posture is a little shy with subtly drawn-in shoulders, but physically comfortable. She turns a soft, faintly blushing, slightly uncertain glance toward her off-screen companion, lips barely parted as though answering him. No broad smile, crying or exaggerated surprise. Exactly ONE girl and TWO visible hands, both hers. The boy remains completely off-screen: no male hands, sleeves, body or reflection.\n\nLIGHT / FINISH: soft pale blue monitor light illuminates her face, hair, uniform and hands, with gentle dim ambient fill so her features and anatomy remain readable. Intimate, quiet and a little awkward amid her sincere interest in fortune-telling. Clean confident contours, delicately layered facial rendering and blue irises, broad/medium violet hair locks with restrained soft sheen and selected fine strands, matte fabric with purposeful folds, solid believable machine geometry and material depth. Aim for a noticeably thoughtful new illustration, not a detail-upscale of a vintage CG.\n\nKeep all narrative essentials above, but design their placement coherently from scratch. No extra person, decorative props, books, school sports storage, bedroom, sunlight, magical floating orb, cosmic portal, dreamy bloom, text, brand logos, UI overlay, watermark, collage or border.",
+      "trial_alias": "assets/art/style-trials/ryou-horoscope-reimagined-v2/FGKY02D.png",
+      "user_acceptance": "approved"
+    },
+    {
+      "resource": "FGKY02E",
+      "output": "assets/art/april23-25/FGKY02E.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "sha256": "bae711b8ba6b3f60eb3e3fa232f18027f0afde013f7c7b32d021c11d4e03ee5a",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-96e768fa-bf29-4d93-99fe-66a9f6821d69.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/style-trials/ryou-horoscope-reimagined-v2/FGKY02D.png",
+          "role": "approved reimagined D master; expression-only variant, same scene and both girl hands",
+          "sha256": "8718d337f6e5510137671b02972a15eebd700329b0baf0aef014490af43241b2"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "status": "adopted",
+      "prompt": "Use case: identity-preserve. Asset type: CLANNAD remake horoscope-booth CG expression variant.\nThe supplied image is the approved NEW COMPOSITION FGKY02D MASTER, the exact EDIT TARGET. Make a FACE-EXPRESSION-ONLY variation. Preserve every part of the image outside Ryou's eyelids, pupils, brows, lips and the specified small cheek detail.\nLOCK Ryou's recognizable short purple bob and individual hair locks, one white lace side ribbon, deep blue eye identity, face proportions, head position/angle, neck, natural teenage body proportions and school uniform. Keep BOTH complete arm chains, sleeves, cuffs, hand and finger poses identical. ONLY Ryou is visible: her RIGHT hand rests directly on the mounted crystal trackball, her LEFT hand rests on the console edge. Exactly two visible hands, both hers; no male hand or sleeve.\nLOCK the exact level camera, framing, cream arcade cabinet, screen's blue solar-system/star-chart graphics, dark blue deck, mounted translucent crystal trackball and metal bezel, two buttons, printer/receipt, navy star-pattern curtains, narrow entrance gap, all object positions and the soft blue screen lighting. Do not borrow a vintage CG layout or redraw the scene. Same polished anime finish, opaque 16:9 canvas around 1672x941. No text, UI, crop, zoom, extra characters, props, hands or watermark.\nEXPRESSION E: She quietly concentrates on the monitor to image-left. Keep the same head angle, but direct her blue pupils gently toward the screen, with slightly lowered upper lids and a small CLOSED mouth, a delicate neutral lip line. Retain gentle blush and add exactly ONE small subtle sweat drop on her LEFT cheek (image-right side of her face), as in this expression variant's nervous absorption. She looks shy, intent and a little tense, not smiling or crying. Do not change head/body/hand pose. Eyes and closed mouth must visibly differ from the master D's tiny open conversational mouth.",
+      "trial_alias": "assets/art/style-trials/ryou-horoscope-reimagined-v2/FGKY02E.png",
+      "user_acceptance": "approved"
+    },
+    {
+      "resource": "FGKY02F",
+      "output": "assets/art/april23-25/FGKY02F.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "sha256": "647f693e26ed8bb79e3c0b5297b785e600f93872ba552433c2dae962ea5301df",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-04344db7-3a2e-4a1d-95fd-583fa2081eaa.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/style-trials/ryou-horoscope-reimagined-v2/FGKY02D.png",
+          "role": "approved reimagined D master; expression-only variant, same scene and both girl hands",
+          "sha256": "8718d337f6e5510137671b02972a15eebd700329b0baf0aef014490af43241b2"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "status": "adopted",
+      "prompt": "Use case: identity-preserve. Asset type: CLANNAD remake horoscope-booth CG expression variant.\nThe supplied image is the approved NEW COMPOSITION FGKY02D MASTER, the exact EDIT TARGET. Make a FACE-EXPRESSION-ONLY variation. Preserve every part of the image outside Ryou's eyelids, pupils, brows, lips and the specified small cheek detail.\nLOCK Ryou's recognizable short purple bob and individual hair locks, one white lace side ribbon, deep blue eye identity, face proportions, head position/angle, neck, natural teenage body proportions and school uniform. Keep BOTH complete arm chains, sleeves, cuffs, hand and finger poses identical. ONLY Ryou is visible: her RIGHT hand rests directly on the mounted crystal trackball, her LEFT hand rests on the console edge. Exactly two visible hands, both hers; no male hand or sleeve.\nLOCK the exact level camera, framing, cream arcade cabinet, screen's blue solar-system/star-chart graphics, dark blue deck, mounted translucent crystal trackball and metal bezel, two buttons, printer/receipt, navy star-pattern curtains, narrow entrance gap, all object positions and the soft blue screen lighting. Do not borrow a vintage CG layout or redraw the scene. Same polished anime finish, opaque 16:9 canvas around 1672x941. No text, UI, crop, zoom, extra characters, props, hands or watermark.\nEXPRESSION F: She notices that her off-screen companion has become quiet and asks him with gentle concern, 'Okazaki-kun...?' Keep the head angle and face construction, turn ONLY the pupils/gaze toward the nearby off-screen companion/camera. Slightly more open attentive blue eyes, subtly raised inner eyebrows and a clearly small OPEN oval speaking mouth with a dark interior, visibly more open than the tiny parted lips in D. Keep her faint blush. NO cheek sweat drop, no tears, broad grin, shouting or exaggerated surprise. Preserve the girl's identity and every part of the scene and body outside this precise facial acting change.",
+      "trial_alias": "assets/art/style-trials/ryou-horoscope-reimagined-v2/FGKY02F.png",
+      "user_acceptance": "approved"
+    },
+    {
+      "resource": "FGKY02J",
+      "output": "assets/art/april23-25/FGKY02J.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "sha256": "19dcd09c01f8bd71a5cfa6a54824349f85c1474144593ed126775febfb76d532",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-bdd71270-7f94-4ba8-8b93-a25b459cb93b.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/style-trials/ryou-horoscope-reimagined-v2/FGKY02J-shy.png",
+          "role": "pre-profile shy J: exact character scale, body silhouette and scene",
+          "sha256": "c0ca0308696a2135497260fbbddbe24e9fc1fa10dc133bb7fe69a7a1eb5f35d7"
+        },
+        {
+          "path": "assets/art/april23-25/CGRY10.png",
+          "role": "Ryou identity only: face, blue eyes, bob and ribbon",
+          "sha256": "9557c080a9b314fcc3c81445add6ac39bfd31f88421eb71fa9b5a0333f2cc9fd"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "status": "adopted",
+      "prompt": "Use case: precise-object-edit / identity-preserve.\nCreate a corrected screen-facing SIDE VIEW for FGKY02J, editing Image 1 ONLY.\nIMAGE 1 is the full pre-profile shy J scene: it is the absolute authority for character size, body silhouette, head scale, identity, pose and scene.\nIMAGE 2 is Ryou Fujibayashi's identity sheet ONLY: use its distinctive face and bob, not its standing pose or lighting.\n\nEDIT REGION: only the head/hair and the small neck connection above the existing collar. EVERYTHING BELOW THE COLLAR MUST STAY THE SAME as Image 1, including shoulder width, chest/waist shape, torso volume, sleeve volume, arm lengths, both girl hands, the boy's left hand on the trackball and all clothing contours. Do not make her thinner, shorter, smaller, younger or more distant. Do not turn her torso or change her camera scale.\nMaintain the same crown height, large rounded skull volume, overall head size and placement over the existing neck. Her on-canvas presence must match Image 1. Only rotate her head naturally toward the monitor at image-left, about 60–65 degrees from the camera: a clear side-dominant three-quarter view, with the near cheek/nose/lips in profile and at most a narrow sliver of the far eye. She actively watches the diagram on the UPRIGHT screen, not the trackball or viewer.\n\nIDENTITY IS CRITICAL: this is the SAME Ryou from Images 1/2 seen from the side. Preserve her soft full cheek, short rounded chin, tiny delicate nose, LARGE deep blue near eye with her characteristic eyelid/iris design, gentle brows and soft youthful face proportions. Keep her feminine rounded A-line short purple bob, ample hair volume and the distinct longer face-framing locks extending below the jaw toward the collar. Her bob should not become a short spiky boy haircut. Keep the relative length/volume of the original fringe and side locks when rotated. Her single white lace ribbon remains at her RIGHT temple and follows perspective; show only the parts naturally visible around the far-side hair, without swapping it to the near temple or duplicating it.\nRetain the shy expression: warm blush across the visible cheek and ear, gentle vulnerable eyebrow, soft attentive eye, tiny hesitantly parted neutral lips. Do not draw a narrow generic adult eye, long pointed nose, sharp jaw, thin elongated face, chibi head or unrelated generic anime girl.\n\nLOCK the pre-profile body and the entire rest of Image 1: exactly the existing three hands, male left hand alone on sphere and both female hands on her side of deck, cabinet, screen graphics, crystal ball/bezel, buttons, printer/receipt, navy star curtains, entrance gap, level camera and dim blue light. No global redraw, scale change, altered crop, zoom, new props, text/UI/watermark. One opaque 16:9 scene around 1672x941.",
+      "revisions": [
+        {
+          "resource": "FGKY02J",
+          "output": "assets/art/style-trials/ryou-horoscope-reimagined-v2/FGKY02J.png",
+          "size": [
+            1672,
+            941
+          ],
+          "mode": "RGB",
+          "sha256": "130bf8a4a7cd3be06c7f7f5751e81b48f45f7f3007099aa1b71c6751ff0188ba",
+          "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-2d38f307-3db1-416a-a429-9f9a12d5a450.png",
+          "reference_inputs": [
+            {
+              "path": "assets/art/style-trials/ryou-horoscope-reimagined-v2/FGKY02D.png",
+              "role": "new-composition D scene and identity master; change staging to male hand alone on ball",
+              "sha256": "8718d337f6e5510137671b02972a15eebd700329b0baf0aef014490af43241b2"
+            }
+          ],
+          "generator": "built-in image_gen",
+          "status": "preview",
+          "prompt": "Use case: precise-object-edit.\nAsset type: CLANNAD remake FGKY02J event CG, one opaque 16:9 scene around 1672x941.\nThe supplied approved FGKY02D NEW COMPOSITION is the exact edit target. Make the J HAND-STAGING variant while preserving the entire scene and character.\n\nPRIMARY CHANGE: the single hand operating the crystal trackball now belongs to TOMOYA, the off-screen boy. Remove Ryou's right hand from the ball. Draw one slim teenage MALE LEFT forearm entering diagonally from the LOWER-LEFT foreground, with a dark navy school-uniform sleeve, subtle brass cuff buttons and a white shirt cuff. His LEFT hand rests PALM DOWN on the existing crystal sphere; the back of the hand faces up, fingers gently curve over the ball toward the monitor, and a correctly attached LEFT thumb is visible along the near side. The hand is only modestly larger than the girl's, with a narrow natural wrist and normal fingers, not a muscular adult hand. Make physical contact, sphere curvature and contact shadows clear. Keep the crystal ball, its metal bezel and console geometry in exactly the same positions.\n\nRYOU'S HANDS: withdraw ONLY her right arm/hand from the ball and bring it back toward her side of the console. Let her RIGHT hand rest gently on the right-side deck near her body, a little behind/above her existing LEFT hand, fingers relaxed. Her LEFT hand remains near the front edge of the console as before. Both her hand/wrist/cuff connections must be clear and her upper arms, elbows and forearms have believable lengths and comfortable bends. Do not leave a duplicate girl hand on the ball. No girl hand touches the boy's hand. Exactly THREE visible hands: the boy's LEFT hand alone on the crystal ball, and the girl's TWO hands on her own side of the deck. The boy's face, torso, other arm and any reflection remain completely off-screen.\n\nEXPRESSION J: preserve the D master's shy small partly open mouth, gentle blush and attentive blue eyes looking toward her off-screen companion. No sweat drop or smile. Preserve exact Ryou identity and head angle, purple bob, one white lace ribbon, face proportions, school uniform, torso placement and body size. Only adjust her immediately adjoining right sleeve as necessary for the withdrawn right hand.\n\nLOCK ALL ELSE: identical level camera, frame, cream horoscope machine, screen solar-system graphics, crystal-ball position, blue deck, two buttons, printer and receipt, navy star-pattern curtains, narrow entrance gap, dim blue screen light, materials and painted anime finish. No new props, additional characters, extra hands/fingers, text, UI, watermark, crop, zoom or lighting change."
+        },
+        {
+          "resource": "FGKY02J",
+          "output": "assets/art/style-trials/ryou-horoscope-reimagined-v2/FGKY02J-shy.png",
+          "size": [
+            1672,
+            941
+          ],
+          "mode": "RGB",
+          "sha256": "c0ca0308696a2135497260fbbddbe24e9fc1fa10dc133bb7fe69a7a1eb5f35d7",
+          "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-3b73318f-7ca3-4cda-b0a9-4572e6195aae.png",
+          "reference_inputs": [
+            {
+              "path": "assets/art/style-trials/ryou-horoscope-reimagined-v2/FGKY02J.png",
+              "role": "J new scene and male-hand staging; change shy facial acting only",
+              "sha256": "130bf8a4a7cd3be06c7f7f5751e81b48f45f7f3007099aa1b71c6751ff0188ba"
+            }
+          ],
+          "generator": "built-in image_gen",
+          "status": "preview",
+          "prompt": "Use case: precise-object-edit / identity-preserve.\nEdit ONLY Ryou Fujibayashi's facial acting in this FGKY02J preview, making her unmistakably SHY AND SELF-CONSCIOUS beside the boy she likes.\nThe current straight, open gaze and casual face lack the bashful emotional tension of this scene. Give her a tender hesitant sidelong glance: pupils slightly averted downward/sideways rather than directly meeting the viewer's eyes; softly lowered upper eyelids, gentle vulnerable brows with only a small lift at their inner ends. Preserve her recognizable large blue eyes, face construction and exact age. Add a noticeably warmer, softly diffused flush ACROSS BOTH UPPER CHEEKS AND THE BRIDGE OF HER NOSE, with faint pink at visible ear tips; let this read through the cool screen lighting. Her mouth is tiny and tentatively parted as if struggling to answer, with neutral restrained corners. She wants to look at him but feels embarrassed. No cheerful smile, relaxed confidence, flirtatious smirk, sleepy eyes, angry expression, frightened gasp, distress, tears or cartoon symbols. The shyness must come from gaze, eyelids, brows, hesitant mouth and flush working together, not just blush stripes.\n\nMaintain the EXACT head angle, head scale, facial identity, hair, white lace ribbon, costume, body and shoulder positions. Keep all THREE hands and arms EXACTLY unchanged: the off-screen boy's navy-sleeved LEFT hand alone operates the crystal ball, and both of Ryou's hands remain on her side of the console, without touching his. No pose edits or new fingers.\nPreserve the whole new scene: camera, cream cabinet, blue horoscope screen graphics, ball/bezel, deck, buttons, printer/receipt, navy star curtains, entrance gap, dim blue light and painted finish. Only modify the facial expression and local blush, no global recoloring, crop, zoom, text, UI, watermark or extra person. One opaque 16:9 image around 1672x941."
+        },
+        {
+          "resource": "FGKY02J",
+          "output": "assets/art/style-trials/ryou-horoscope-reimagined-v2/FGKY02J-profile.png",
+          "size": [
+            1672,
+            941
+          ],
+          "mode": "RGB",
+          "sha256": "9874a951381f775f75779d15c19d042dc6fb1624f21cf10af8019c1afca92929",
+          "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-7cb2c819-9dea-4e33-9179-7e52e4245f89.png",
+          "reference_inputs": [
+            {
+              "path": "assets/art/style-trials/ryou-horoscope-reimagined-v2/FGKY02J-shy.png",
+              "role": "shy J edit target; rotate head naturally toward monitor",
+              "sha256": "c0ca0308696a2135497260fbbddbe24e9fc1fa10dc133bb7fe69a7a1eb5f35d7"
+            }
+          ],
+          "generator": "built-in image_gen",
+          "status": "rejected",
+          "prompt": "Use case: precise-object-edit / identity-preserve.\nEdit this FGKY02J preview so Ryou Fujibayashi TURNS HER HEAD TO WATCH THE MONITOR IN FRONT OF HER, at image-left. The camera stays exactly where it is. We now see her SIDE PROFILE / very near side profile instead of her front-facing face.\n\nRotate her head naturally toward the blue horoscope screen, about 75–85 degrees from the camera: her nose/lips/chin silhouette points toward image-left; only the nearer blue eye is clearly visible, the far eye is naturally hidden by the nose/face turn. Her visible iris is aimed at the luminous chart on the upright screen, not at the viewer, trackball or floor. Preserve the skull size and location, recognizable short lavender-purple bob and Ryou's soft youthful facial features. Rotate hair/fringe and ears with the head in convincing perspective. Her SINGLE white lace bow remains at her anatomical RIGHT temple; it may become mostly occluded on the far side. Do not swap the ribbon to the exposed left temple or add another bow. Keep her neck seated correctly between her existing shoulders with only a small plausible local neck/collar adjustment.\n\nRetain the tender SHY mood: clearly warm blush on the visible cheek and ear, a softly lowered upper lid, gentle vulnerable brow, tiny hesitantly parted neutral lips. She looks quietly absorbed in the screen while embarrassed beside her companion. No smile, confident pose, glance back at the camera, fear, tears or grimace. The visible profile eye and cheek still read as recognizable blue-eyed Ryou, not purple-eyed Kyou or a different person.\n\nLOCK EVERYTHING ELSE: exact body/shoulder placement, torso and uniform; both of Ryou's hands withdrawn to her side of the deck; the off-screen boy's navy-sleeved LEFT arm and LEFT hand alone on the trackball; all three hand shapes, fingers, wrist/cuff connections and hand contact positions; machine, blue celestial screen graphics, trackball/bezel, controls, printer/receipt, star-pattern curtains, entrance gap, lighting and camera framing. Do not move the monitor, rotate the camera, rebuild the booth or change her hand staging. One opaque 16:9 scene around 1672x941, no crop/zoom, extra person, hands, text, UI or watermark.",
+          "rejection_reason": "User rejected the previous profile for identity drift and reduced figure size."
+        }
+      ],
+      "trial_alias": "assets/art/style-trials/ryou-horoscope-reimagined-v2/FGKY02J-profile-v2.png",
+      "user_acceptance": "approved"
+    },
+    {
+      "resource": "FGKY02K",
+      "output": "assets/art/april23-25/FGKY02K.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "sha256": "71640278cbc4b24a3350f79695eccaeb6a03c0f639b797fffdaad64bc673db89",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-47e239d4-c245-43d3-b7e4-c55c465e64ea.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/style-trials/ryou-horoscope-reimagined-v2/FGKY02J-profile-v2.png",
+          "role": "corrected J identity and scale master; K expression only",
+          "sha256": "19dcd09c01f8bd71a5cfa6a54824349f85c1474144593ed126775febfb76d532"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "status": "adopted",
+      "prompt": "Use case: precise-object-edit / identity-preserve.\nCreate FGKY02K from this corrected FGKY02J identity-and-size master.\nCHANGE ONLY the small facial expression region: close the tiny parted mouth into a delicate neutral lip line; slightly soften/lower the upper eyelid while keeping the characteristic large blue Ryou eye looking directly at the upright screen to image-left; add ONE subtle small sweat drop on the visible cheek. Retain her warm shy blush, gentle brows and embarrassed concentration. Do not make the eye into a narrow sleepy slit, the face sad/angry or the mouth smiling.\n\nEverything about her identity and size is FIXED to this image: same rounded cheek, short chin, delicate nose, large blue eye design, head size, crown height, head angle and position, feminine lavender bob with the same long cheek-framing locks and single far-side white lace ribbon, ear and natural neck connection. Preserve the exact same character scale and ALL pixels below the collar as closely as possible: shoulder width, torso volume, chest/waist silhouette, uniform folds and cuffs, arms and both girl hands. No slimming, shrinking, distant camera, reposing or turning the body.\nKeep the off-screen boy's navy-sleeved LEFT hand alone on the crystal trackball, all three hands/fingers/wrists, machine, blue horoscope screen, ball/bezel, deck, buttons, printer/receipt, navy star curtains, entrance gap, frame and cool lighting unchanged. Exactly the existing three hands, no extra people or hands. One opaque 16:9 around 1672x941, no global redraw, crop/zoom, text, UI or watermark.",
+      "revisions": [
+        {
+          "resource": "FGKY02K",
+          "output": "assets/art/style-trials/ryou-horoscope-reimagined-v2/FGKY02K.png",
+          "size": [
+            1672,
+            941
+          ],
+          "mode": "RGB",
+          "sha256": "f6fea6cf6eb6f6a2b7640c58ff3187f6dbc006a33069150d7371a7d67ce33f7a",
+          "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-07bc526e-1c2d-4443-b3aa-d49d68701a95.png",
+          "reference_inputs": [
+            {
+              "path": "assets/art/style-trials/ryou-horoscope-reimagined-v2/FGKY02J.png",
+              "role": "J male-hand staging master; change expression only",
+              "sha256": "130bf8a4a7cd3be06c7f7f5751e81b48f45f7f3007099aa1b71c6751ff0188ba"
+            }
+          ],
+          "generator": "built-in image_gen",
+          "status": "preview",
+          "prompt": "Use case: identity-preserve. Asset type: one CLANNAD remake FGKY02 horoscope-booth CG expression variant, opaque 16:9 landscape around 1672x941.\nThe supplied image is the NEW FGKY02J MASTER / exact EDIT TARGET. Make a facial expression change ONLY.\nLOCK the boy's navy-sleeved LEFT arm entering from the lower-left, his slim LEFT hand alone resting on the crystal trackball with its correctly visible left thumb, all wrist/cuff/finger positions, the ball/bezel, and BOTH of Ryou's hands withdrawn to her own side of the deck. Exactly THREE hands in the scene: one male on the ball and two female on the girl's side. No stacking, touching or new hands. Keep both her complete arm poses and sleeves unchanged.\nLOCK Ryou Fujibayashi's face identity, proportions, head angle/position, violet bob and hair strands, one white lace ribbon, blue irises, uniform and body. Preserve the exact camera, cream cabinet, blue horoscope/solar-system screen, dark console, buttons, printer and receipt, navy star-pattern curtains, entrance gap, dim blue monitor light and painted anime quality. No changes outside eyelids/pupils/brows/lips and the specifically requested cheek detail. No crop/zoom, extra character or prop, text/UI, watermark, or new male body.\nK EXPRESSION: her upper eyelids relax slightly lower, eyes gently looking toward the machine to image-left with quiet shy concentration and a little nervous tension. Change her mouth into a small CLOSED neutral lip line. Keep the blush. Add exactly ONE subtle small sweat drop on her LEFT cheek, at image-right. The head stays in the same position and angle; only gaze and facial acting change. Not smiling, crying, glaring or exhausted. Preserve the distinct closed-mouth/sweat-drop variant."
+        },
+        {
+          "resource": "FGKY02K",
+          "output": "assets/art/style-trials/ryou-horoscope-reimagined-v2/FGKY02K-profile.png",
+          "size": [
+            1672,
+            941
+          ],
+          "mode": "RGB",
+          "sha256": "64a9061d924654202258d10ee5e056cd500547d9d71f5f9d8a73061c3c2d9e3a",
+          "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-b97a474d-76f5-49b5-8540-3dc054ab04c1.png",
+          "reference_inputs": [
+            {
+              "path": "assets/art/style-trials/ryou-horoscope-reimagined-v2/FGKY02J-profile.png",
+              "role": "J side-profile master; closed mouth and sweat-drop K expression only",
+              "sha256": "9874a951381f775f75779d15c19d042dc6fb1624f21cf10af8019c1afca92929"
+            }
+          ],
+          "generator": "built-in image_gen",
+          "status": "rejected",
+          "prompt": "Use case: precise-object-edit / identity-preserve.\nMake the FGKY02K expression variant from this FGKY02J SIDE-PROFILE MASTER.\nKeep the EXACT side-facing head pose, skull size, hairstyle, hidden far-side ribbon placement, visible ear, neck connection and blue eye gaze directed at the upright monitor to image-left. Do not turn her back toward the viewer.\n\nChange only the facial acting into K: a tiny CLOSED neutral lip line; softly lowered upper eyelid with shy concentrated attention, still clearly watching the screen; gentle slightly tense brow and the SAME warm bashful blush on the visible cheek and ear. Add exactly ONE small subtle sweat drop on her visible LEFT cheek near the temple. She is embarrassed and absorbed, not sleepy, annoyed, frightened, smiling or crying. Preserve Ryou's youthful identity and the natural side-profile nose/chin silhouette. No wide mouth, wink or cartoon emotion marks.\n\nAll other details remain identical: Ryou's two hands on her side of the console; the off-screen boy's navy-sleeved LEFT hand alone on the crystal trackball; all fingers, cuffs, arms and body; cream machine, blue celestial screen graphics, deck, ball/bezel, buttons, printer/receipt, navy star curtains, entrance gap, camera and cool lighting. Exactly THREE existing hands, no extra person or hands. No scene, framing or color changes. One opaque 16:9 PNG around 1672x941, no text/UI/watermark.",
+          "rejection_reason": "User rejected the previous profile for identity drift and reduced figure size."
+        }
+      ],
+      "trial_alias": "assets/art/style-trials/ryou-horoscope-reimagined-v2/FGKY02K-profile-v2.png",
+      "user_acceptance": "approved"
+    },
+    {
+      "resource": "FGKY02L",
+      "output": "assets/art/april23-25/FGKY02L.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "sha256": "2ce22edba9b2d79606298e3e9a6dfa84ea0f5590d914a11bd27c290fad3f6c87",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-d016dcbe-760e-4c99-a7ef-cf118702120c.png",
+      "reference_inputs": [
+        {
+          "path": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-678666ff-527d-4cee-8c54-0c2c03fbd81f.png",
+          "role": "L expression draft; reduce smiling mouth to neutral small speaking opening",
+          "sha256": "6f32f231a47997123587860352b9eb9c9e2f5604ddfe03a92d0f1ae3fda3c761"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "status": "adopted",
+      "prompt": "Use case: precise-object-edit. Correct ONLY Ryou's mouth expression in this FGKY02L preview.\nThe current mouth is an upward-curving open smile, which is the wrong acting. Replace it with a SMALL NEUTRAL OPEN SPEAKING MOUTH: a modest short vertical oval / softly rounded tiny opening with a dark interior, approximately HALF the current mouth width, relaxed neutral corners without upward hooks. She is shyly answering a question, not smiling or looking happy. No teeth, broad grin or round exaggerated gasp.\nKeep her eyes, pupils, eyebrows, blush, entire facial geometry and head angle EXACTLY as they are. Preserve every other pixel as closely as possible: hair, ribbon, uniform, both her arms/hands withdrawn to her side of the deck, the navy-sleeved male LEFT arm and LEFT hand alone on the crystal ball, all fingers and thumb, machine, monitor graphics, console, printer, curtains, camera and lighting. Exactly the existing three hands. One opaque 16:9 image around 1672x941. No other changes, crop, zoom, text, UI or watermark.",
+      "revisions": [
+        {
+          "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-678666ff-527d-4cee-8c54-0c2c03fbd81f.png",
+          "sha256": "6f32f231a47997123587860352b9eb9c9e2f5604ddfe03a92d0f1ae3fda3c761",
+          "reference_inputs": [
+            {
+              "path": "assets/art/style-trials/ryou-horoscope-reimagined-v2/FGKY02J.png",
+              "role": "J male-hand staging master; change expression only",
+              "sha256": "130bf8a4a7cd3be06c7f7f5751e81b48f45f7f3007099aa1b71c6751ff0188ba"
+            }
+          ],
+          "prompt": "Use case: identity-preserve. Asset type: one CLANNAD remake FGKY02 horoscope-booth CG expression variant, opaque 16:9 landscape around 1672x941.\nThe supplied image is the NEW FGKY02J MASTER / exact EDIT TARGET. Make a facial expression change ONLY.\nLOCK the boy's navy-sleeved LEFT arm entering from the lower-left, his slim LEFT hand alone resting on the crystal trackball with its correctly visible left thumb, all wrist/cuff/finger positions, the ball/bezel, and BOTH of Ryou's hands withdrawn to her own side of the deck. Exactly THREE hands in the scene: one male on the ball and two female on the girl's side. No stacking, touching or new hands. Keep both her complete arm poses and sleeves unchanged.\nLOCK Ryou Fujibayashi's face identity, proportions, head angle/position, violet bob and hair strands, one white lace ribbon, blue irises, uniform and body. Preserve the exact camera, cream cabinet, blue horoscope/solar-system screen, dark console, buttons, printer and receipt, navy star-pattern curtains, entrance gap, dim blue monitor light and painted anime quality. No changes outside eyelids/pupils/brows/lips and the specifically requested cheek detail. No crop/zoom, extra character or prop, text/UI, watermark, or new male body.\nL EXPRESSION: she looks toward her nearby off-screen companion/camera with attentive slightly more open blue eyes and gentle questioning brows, faintly blushing. Make a modest SMALL OPEN speaking mouth with visible dark interior, clearly open rather than the J master's barely parted lips, but not a wide shout or big round gasp. She is quietly explaining or answering a question. No cheek sweat drop, tears, grin, wink or exaggerated surprise. Keep her head angle and every hand/arm/background detail fixed."
+        }
+      ],
+      "trial_alias": "assets/art/style-trials/ryou-horoscope-reimagined-v2/FGKY02L.png",
+      "user_acceptance": "approved"
+    }
+  ],
+  "before": [
+    {
+      "resource": "FGKY02D",
+      "output": "assets/art/style-trials/ryou-horoscope-reimagined-v2/before/FGKY02D.png",
+      "sha256": "e5f4535a12c8dca651ffb282024dae63e13d4d9afe8ba098625e021eef68da7c",
+      "original_record": {
+        "resource": "FGKY02D",
+        "output": "assets/art/april23-25/FGKY02D.png",
+        "reference": "reference/original/images/FGKY02D/FGKY02D.png",
+        "references": [
+          "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-5e6e5b5c-bcd8-454b-8a61-0c2336d0a258.png",
+          "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/FGKY02D/FGKY02D.png"
+        ],
+        "reference_inputs": [
+          {
+            "path": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-5e6e5b5c-bcd8-454b-8a61-0c2336d0a258.png",
+            "sha256": "d66750dc4cc508ad5d985c402f0f27f3b61d5129ff9e9286235387920846d309",
+            "role": "edit target"
+          },
+          {
+            "path": "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/FGKY02D/FGKY02D.png",
+            "sha256": "395e9b22b6c7e04f9a241479b081eabc373fc376aca4d75a2d2a7550293f03c9",
+            "role": "original variant authority"
+          }
+        ],
+        "alpha": false,
+        "characters": [
+          "Ryou Fujibayashi"
+        ],
+        "variant": "Ryou Fujibayashi in the horoscope fortune-telling arcade booth. Exact individual reference eyes, mouth, hands and blush; navy star-pattern vinyl curtain, blue light from monitor at left; cream prize-out panel at lower right. No school sports storage or daylight.",
+        "prompt": "Use case: precise-object-edit. Image 1 is the current remake FGKY02D, the EDIT TARGET. Image 2 is its original game frame, for exact character pose, eyes, mouth, hands and actual location. Correct ONLY the invented environment at the RIGHT of the girl and curtains. This scene is an arcade HOROSCOPE FORTUNE-TELLING MACHINE BOOTH enclosed by dark blue plastic/vinyl star-pattern curtains; the pale BLUE LIGHT at left is the MACHINE MONITOR, NOT a window. Remove ALL school gym storage elements from the current right extension: sports balls, racks, vaulting boxes, mats, traffic cones, concrete storage room, exterior windows, sunbeams and plants. Replace the right extension coherently with the same dark navy star-speckled vinyl curtain curving around this small enclosed booth, dark arcade interior barely glimpsed through a narrow curtain gap, and the original cream prize-out cabinet lower-right exactly as in image 2. Dim cool monitor glow, no daylight or school gym. Preserve EVERYTHING about Ryou Fujibayashi from image 1: exact face geometry, eye openness/gaze, eyebrows, small mouth, blush, short purple bob, white ribbon, refined broad/medium hair locks and soft low-contrast sheen, matte uniform, exact left and right hand poses, fingers, head angle, body crop and left console. Do not beautify or change expression or hair. Keep one girl only and same 1672x941 opaque 16:9 composition, no UI, text additions or watermark.",
+        "generator": "built-in image_gen",
+        "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-40a22c31-aa08-4dd8-8fc0-18f1ecf21d70.png",
+        "size": [
+          1672,
+          941
+        ],
+        "sha256": "e5f4535a12c8dca651ffb282024dae63e13d4d9afe8ba098625e021eef68da7c",
+        "revisions": [
+          {
+            "sha256": "45c6ffce3e6da773c4d59d0c809317b056538defe6ac87edd893635b4db4ee74",
+            "prompt": "Use case: illustration-story / identity-preserve. Production full event CG FGKY02D. IMAGE ROLE: this exact original locks composition, all named character identities, camera, clothing, poses and individual variant expressions. CHARACTER REQUIREMENTS: Intimate school storage room/PE equipment shed, Ryou Fujibayashi with short violet bob and white ribbon at viewer left, cream sailor uniform with burgundy trim and navy knit neck. Leaning near diagonal bright blue left window; dark cool blue interior behind. Retain exact camera, position of left visible hand and right hand, lean, face, blush, eye gaze and mouth of this individual original expression variant. No Kyou, long hair or invented second person. Preserve facial geometry, eye openness/gaze, eyebrows, mouth, blush, body proportions and all visible fingers/occlusion. Clean confident thick-to-thin contours, layered broad and medium hair locks, moderate selected fine tapered accents, broad soft highlights, matte clothing and restrained coherent folds; no oily bright stripes, dense hatching or plastic hair. ENVIRONMENT REQUIREMENTS: preserve original architecture, trees/window/light direction and mood, extend naturally horizontally to 16:9 target 1672x941 without stretching faces. Polished Japanese anime visual novel event art, crisp detailed but coherent environment, soft painted depth. Keep this single original camera and exact emotion, do not use montage, split panels or unify all variants into a smile. No UI, dialogue, captions, logo or watermark.",
+            "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-c36a21db-c46a-4446-81f9-05ce8dd9de8e.png"
+          },
+          {
+            "sha256": "d66750dc4cc508ad5d985c402f0f27f3b61d5129ff9e9286235387920846d309",
+            "prompt": "Use case: precise-object-edit. Edit ONLY Ryou Fujibayashi's violet bob hair rendering in this CLANNAD full event image. Keep the same short bob silhouette, white side ribbon, exact large blue eyes/face geometry/gaze, blush, tiny round mouth, pose, both hands, uniform, camera and every background object/lighting unchanged. The current fringe has dense parallel bright white-oily narrow strips; replace them with layered broad and medium violet locks, selected delicate tapered strand accents, coherent overlap shadows and SOFT broad LOW-CONTRAST blue-violet highlights that follow the curved locks. Preserve attractive volume, refined linework and moderate detail, but NO repeated white shiny stripes, metallic glare, scratch-like parallel hatching, rigid plastic plates, or blurry flat hair. Hair stays clearly purple with brighter blue from window on left, not silver or white. Do not beautify face or alter emotion. Preserve complete exact 1672x941 16:9 scene and opaque background; no UI or text.",
+            "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-5e6e5b5c-bcd8-454b-8a61-0c2336d0a258.png"
+          }
+        ]
+      }
+    },
+    {
+      "resource": "FGKY02E",
+      "output": "assets/art/style-trials/ryou-horoscope-reimagined-v2/before/FGKY02E.png",
+      "sha256": "59a2d959a01c71c816951123f7c740f7103e57cc1838bcdc4791934ef318581d",
+      "original_record": {
+        "resource": "FGKY02E",
+        "output": "assets/art/april23-25/FGKY02E.png",
+        "reference": "reference/original/images/FGKY02E/FGKY02E.png",
+        "references": [
+          "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-1ecf73d6-133a-4b8e-8abc-6e0b46ea50eb.png",
+          "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/FGKY02E/FGKY02E.png"
+        ],
+        "reference_inputs": [
+          {
+            "path": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-1ecf73d6-133a-4b8e-8abc-6e0b46ea50eb.png",
+            "sha256": "a05514e9b48a0e5ba75d761bb3a297816c884b2e5e2db8157be2203603bedba9",
+            "role": "edit target"
+          },
+          {
+            "path": "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/FGKY02E/FGKY02E.png",
+            "sha256": "ffc634ef120fb41eadae642aabbe38fa35a90da56e6546d99d9683ee5864a709",
+            "role": "original variant authority"
+          }
+        ],
+        "alpha": false,
+        "characters": [
+          "Ryou Fujibayashi"
+        ],
+        "variant": "Ryou Fujibayashi in the horoscope fortune-telling arcade booth. Exact individual reference eyes, mouth, hands and blush; navy star-pattern vinyl curtain, blue light from monitor at left; cream prize-out panel at lower right. No school sports storage or daylight.",
+        "prompt": "Use case: precise-object-edit. Image 1 is the current remake FGKY02E, the EDIT TARGET. Image 2 is its original game frame, for exact character pose, eyes, mouth, hands and actual location. Correct ONLY the invented environment at the RIGHT of the girl and curtains. This scene is an arcade HOROSCOPE FORTUNE-TELLING MACHINE BOOTH enclosed by dark blue plastic/vinyl star-pattern curtains; the pale BLUE LIGHT at left is the MACHINE MONITOR, NOT a window. Remove ALL school gym storage elements from the current right extension: sports balls, racks, vaulting boxes, mats, traffic cones, concrete storage room, exterior windows, sunbeams and plants. Replace the right extension coherently with the same dark navy star-speckled vinyl curtain curving around this small enclosed booth, dark arcade interior barely glimpsed through a narrow curtain gap, and the original cream prize-out cabinet lower-right exactly as in image 2. Dim cool monitor glow, no daylight or school gym. Preserve EVERYTHING about Ryou Fujibayashi from image 1: exact face geometry, eye openness/gaze, eyebrows, small mouth, blush, short purple bob, white ribbon, refined broad/medium hair locks and soft low-contrast sheen, matte uniform, exact left and right hand poses, fingers, head angle, body crop and left console. Do not beautify or change expression or hair. Keep one girl only and same 1672x941 opaque 16:9 composition, no UI, text additions or watermark.",
+        "generator": "built-in image_gen",
+        "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-ebdf9f6a-56b0-4a22-a147-8fbf857ce728.png",
+        "size": [
+          1672,
+          941
+        ],
+        "sha256": "59a2d959a01c71c816951123f7c740f7103e57cc1838bcdc4791934ef318581d",
+        "revisions": [
+          {
+            "sha256": "a05514e9b48a0e5ba75d761bb3a297816c884b2e5e2db8157be2203603bedba9",
+            "prompt": "Use case: illustration-story / identity-preserve. Production full event CG FGKY02E. IMAGE ROLE: this exact original locks composition, all named character identities, camera, clothing, poses and individual variant expressions. CHARACTER REQUIREMENTS: Intimate school storage room/PE equipment shed, Ryou Fujibayashi with short violet bob and white ribbon at viewer left, cream sailor uniform with burgundy trim and navy knit neck. Leaning near diagonal bright blue left window; dark cool blue interior behind. Retain exact camera, position of left visible hand and right hand, lean, face, blush, eye gaze and mouth of this individual original expression variant. No Kyou, long hair or invented second person. Preserve facial geometry, eye openness/gaze, eyebrows, mouth, blush, body proportions and all visible fingers/occlusion. Clean confident thick-to-thin contours, layered broad and medium hair locks, moderate selected fine tapered accents, broad soft highlights, matte clothing and restrained coherent folds; no oily bright stripes, dense hatching or plastic hair. ENVIRONMENT REQUIREMENTS: preserve original architecture, trees/window/light direction and mood, extend naturally horizontally to 16:9 target 1672x941 without stretching faces. Polished Japanese anime visual novel event art, crisp detailed but coherent environment, soft painted depth. Keep this single original camera and exact emotion, do not use montage, split panels or unify all variants into a smile. No UI, dialogue, captions, logo or watermark. REPAINT THE HAIR rather than reproducing old glossy hair texture: broad and medium curved violet bob locks, coherent overlapping shadows, selected delicate tapered strand accents, soft broad LOW-CONTRAST blue-violet highlights. No repeated bright white shiny strips, narrow metallic bands or dense parallel hatching across fringe. Keep short bob silhouette and white ribbon exactly.",
+            "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-1ecf73d6-133a-4b8e-8abc-6e0b46ea50eb.png"
+          }
+        ]
+      }
+    },
+    {
+      "resource": "FGKY02F",
+      "output": "assets/art/style-trials/ryou-horoscope-reimagined-v2/before/FGKY02F.png",
+      "sha256": "08f3a1e497f31a11cf6c5c804c9d763ab1b80a4726b8475bd303b502652dcfb8",
+      "original_record": {
+        "resource": "FGKY02F",
+        "output": "assets/art/april23-25/FGKY02F.png",
+        "reference": "reference/original/images/FGKY02F/FGKY02F.png",
+        "references": [
+          "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-4d67cf32-e06c-465d-8078-81a0d824b74e.png",
+          "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/FGKY02F/FGKY02F.png"
+        ],
+        "reference_inputs": [
+          {
+            "path": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-4d67cf32-e06c-465d-8078-81a0d824b74e.png",
+            "sha256": "aa5063aca69fac1ff3103486237c9ca6dee888a17f03cc45d327a18be3548be9",
+            "role": "edit target"
+          },
+          {
+            "path": "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/FGKY02F/FGKY02F.png",
+            "sha256": "05a5f4175490e518bbd9396e980728871d67fd1724d1c15b642cea0c29f37794",
+            "role": "original variant authority"
+          }
+        ],
+        "alpha": false,
+        "characters": [
+          "Ryou Fujibayashi"
+        ],
+        "variant": "Ryou Fujibayashi in the horoscope fortune-telling arcade booth. Exact individual reference eyes, mouth, hands and blush; navy star-pattern vinyl curtain, blue light from monitor at left; cream prize-out panel at lower right. No school sports storage or daylight.",
+        "prompt": "Use case: precise-object-edit. Image 1 is the current remake FGKY02F, the EDIT TARGET. Image 2 is its original game frame, for exact character pose, eyes, mouth, hands and actual location. Correct ONLY the invented environment at the RIGHT of the girl and curtains. This scene is an arcade HOROSCOPE FORTUNE-TELLING MACHINE BOOTH enclosed by dark blue plastic/vinyl star-pattern curtains; the pale BLUE LIGHT at left is the MACHINE MONITOR, NOT a window. Remove ALL school gym storage elements from the current right extension: sports balls, racks, vaulting boxes, mats, traffic cones, concrete storage room, exterior windows, sunbeams and plants. Replace the right extension coherently with the same dark navy star-speckled vinyl curtain curving around this small enclosed booth, dark arcade interior barely glimpsed through a narrow curtain gap, and the original cream prize-out cabinet lower-right exactly as in image 2. Dim cool monitor glow, no daylight or school gym. Preserve EVERYTHING about Ryou Fujibayashi from image 1: exact face geometry, eye openness/gaze, eyebrows, small mouth, blush, short purple bob, white ribbon, refined broad/medium hair locks and soft low-contrast sheen, matte uniform, exact left and right hand poses, fingers, head angle, body crop and left console. Do not beautify or change expression or hair. Keep one girl only and same 1672x941 opaque 16:9 composition, no UI, text additions or watermark.",
+        "generator": "built-in image_gen",
+        "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-9b884e7f-f7a1-49a4-b9d3-0ade6ee775ea.png",
+        "size": [
+          1672,
+          941
+        ],
+        "sha256": "08f3a1e497f31a11cf6c5c804c9d763ab1b80a4726b8475bd303b502652dcfb8",
+        "revisions": [
+          {
+            "sha256": "aa5063aca69fac1ff3103486237c9ca6dee888a17f03cc45d327a18be3548be9",
+            "prompt": "Use case: illustration-story / identity-preserve. Production full event CG FGKY02F. IMAGE ROLE: this exact original locks composition, all named character identities, camera, clothing, poses and individual variant expressions. CHARACTER REQUIREMENTS: Intimate school storage room/PE equipment shed, Ryou Fujibayashi with short violet bob and white ribbon at viewer left, cream sailor uniform with burgundy trim and navy knit neck. Leaning near diagonal bright blue left window; dark cool blue interior behind. Retain exact camera, position of left visible hand and right hand, lean, face, blush, eye gaze and mouth of this individual original expression variant. No Kyou, long hair or invented second person. Preserve facial geometry, eye openness/gaze, eyebrows, mouth, blush, body proportions and all visible fingers/occlusion. Clean confident thick-to-thin contours, layered broad and medium hair locks, moderate selected fine tapered accents, broad soft highlights, matte clothing and restrained coherent folds; no oily bright stripes, dense hatching or plastic hair. ENVIRONMENT REQUIREMENTS: preserve original architecture, trees/window/light direction and mood, extend naturally horizontally to 16:9 target 1672x941 without stretching faces. Polished Japanese anime visual novel event art, crisp detailed but coherent environment, soft painted depth. Keep this single original camera and exact emotion, do not use montage, split panels or unify all variants into a smile. No UI, dialogue, captions, logo or watermark. REPAINT THE HAIR rather than reproducing old glossy hair texture: broad and medium curved violet bob locks, coherent overlapping shadows, selected delicate tapered strand accents, soft broad LOW-CONTRAST blue-violet highlights. No repeated bright white shiny strips, narrow metallic bands or dense parallel hatching across fringe. Keep short bob silhouette and white ribbon exactly.",
+            "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-4d67cf32-e06c-465d-8078-81a0d824b74e.png"
+          }
+        ]
+      }
+    },
+    {
+      "resource": "FGKY02J",
+      "output": "assets/art/style-trials/ryou-horoscope-reimagined-v2/before/FGKY02J.png",
+      "sha256": "74bcf98e0f78a93ba18b0e8824ee7227f499cbcf56618800c44b4c62e74b1a1c",
+      "original_record": {
+        "resource": "FGKY02J",
+        "output": "assets/art/april23-25/FGKY02J.png",
+        "reference": "reference/original/images/FGKY02J/FGKY02J.png",
+        "references": [
+          "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-edae73ec-0b4a-4da2-9340-84118ab20a20.png",
+          "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/FGKY02J/FGKY02J.png"
+        ],
+        "reference_inputs": [
+          {
+            "path": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-edae73ec-0b4a-4da2-9340-84118ab20a20.png",
+            "sha256": "eea092f9adbe05f153e79e865e9119caf72cadd2159a08d96eaea5c9781503ef",
+            "role": "edit target"
+          },
+          {
+            "path": "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/FGKY02J/FGKY02J.png",
+            "sha256": "a5c2b7441ac1cf00cc8669fa52ebc126de71110300f5c1f9f53e9473262afc6b",
+            "role": "original variant authority"
+          }
+        ],
+        "alpha": false,
+        "characters": [
+          "Ryou Fujibayashi"
+        ],
+        "variant": "Ryou Fujibayashi in the horoscope fortune-telling arcade booth. Exact individual reference eyes, mouth, hands and blush; navy star-pattern vinyl curtain, blue light from monitor at left; cream prize-out panel at lower right. No school sports storage or daylight.",
+        "prompt": "Use case: precise-object-edit. Image 1 is the current remake FGKY02J, the EDIT TARGET. Image 2 is its original game frame, for exact character pose, eyes, mouth, hands and actual location. Correct ONLY the invented environment at the RIGHT of the girl and curtains. This scene is an arcade HOROSCOPE FORTUNE-TELLING MACHINE BOOTH enclosed by dark blue plastic/vinyl star-pattern curtains; the pale BLUE LIGHT at left is the MACHINE MONITOR, NOT a window. Remove ALL school gym storage elements from the current right extension: sports balls, racks, vaulting boxes, mats, traffic cones, concrete storage room, exterior windows, sunbeams and plants. Replace the right extension coherently with the same dark navy star-speckled vinyl curtain curving around this small enclosed booth, dark arcade interior barely glimpsed through a narrow curtain gap, and the original cream prize-out cabinet lower-right exactly as in image 2. Dim cool monitor glow, no daylight or school gym. Preserve EVERYTHING about Ryou Fujibayashi from image 1: exact face geometry, eye openness/gaze, eyebrows, small mouth, blush, short purple bob, white ribbon, refined broad/medium hair locks and soft low-contrast sheen, matte uniform, exact left and right hand poses, fingers, head angle, body crop and left console. Do not beautify or change expression or hair. Keep one girl only and same 1672x941 opaque 16:9 composition, no UI, text additions or watermark.",
+        "generator": "built-in image_gen",
+        "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-079d754b-d880-4e28-bc8c-27cad0b5abea.png",
+        "size": [
+          1672,
+          941
+        ],
+        "sha256": "74bcf98e0f78a93ba18b0e8824ee7227f499cbcf56618800c44b4c62e74b1a1c",
+        "revisions": [
+          {
+            "sha256": "eea092f9adbe05f153e79e865e9119caf72cadd2159a08d96eaea5c9781503ef",
+            "prompt": "Use case: illustration-story / identity-preserve. Production full event CG FGKY02J. IMAGE ROLE: this exact original locks composition, all named character identities, camera, clothing, poses and individual variant expressions. CHARACTER REQUIREMENTS: Intimate school storage room/PE equipment shed, Ryou Fujibayashi with short violet bob and white ribbon at viewer left, cream sailor uniform with burgundy trim and navy knit neck. Leaning near diagonal bright blue left window; dark cool blue interior behind. Retain exact camera, position of left visible hand and right hand, lean, face, blush, eye gaze and mouth of this individual original expression variant. No Kyou, long hair or invented second person. Preserve facial geometry, eye openness/gaze, eyebrows, mouth, blush, body proportions and all visible fingers/occlusion. Clean confident thick-to-thin contours, layered broad and medium hair locks, moderate selected fine tapered accents, broad soft highlights, matte clothing and restrained coherent folds; no oily bright stripes, dense hatching or plastic hair. ENVIRONMENT REQUIREMENTS: preserve original architecture, trees/window/light direction and mood, extend naturally horizontally to 16:9 target 1672x941 without stretching faces. Polished Japanese anime visual novel event art, crisp detailed but coherent environment, soft painted depth. Keep this single original camera and exact emotion, do not use montage, split panels or unify all variants into a smile. No UI, dialogue, captions, logo or watermark. REPAINT THE HAIR rather than reproducing old glossy hair texture: broad and medium curved violet bob locks, coherent overlapping shadows, selected delicate tapered strand accents, soft broad LOW-CONTRAST blue-violet highlights. No repeated bright white shiny strips, narrow metallic bands or dense parallel hatching across fringe. Keep short bob silhouette and white ribbon exactly.",
+            "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-edae73ec-0b4a-4da2-9340-84118ab20a20.png"
+          }
+        ]
+      }
+    },
+    {
+      "resource": "FGKY02K",
+      "output": "assets/art/style-trials/ryou-horoscope-reimagined-v2/before/FGKY02K.png",
+      "sha256": "feebd8add2ac12250c44c27c56f21c9761f77c3a74e4e9c3c05e8d1d248fda27",
+      "original_record": {
+        "resource": "FGKY02K",
+        "output": "assets/art/april23-25/FGKY02K.png",
+        "reference": "reference/original/images/FGKY02K/FGKY02K.png",
+        "references": [
+          "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-9b044780-9259-4d8e-b579-14395e64ef4b.png",
+          "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/FGKY02K/FGKY02K.png"
+        ],
+        "reference_inputs": [
+          {
+            "path": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-9b044780-9259-4d8e-b579-14395e64ef4b.png",
+            "sha256": "44d11afcac81daa26af412656e27e4840b2b50ceeaa7455308f3de409de84294",
+            "role": "edit target"
+          },
+          {
+            "path": "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/FGKY02K/FGKY02K.png",
+            "sha256": "4f93f97483b94c1a0f5ac530dc64afb55c18c7063ed441bf7039d4d074e86735",
+            "role": "original variant authority"
+          }
+        ],
+        "alpha": false,
+        "characters": [
+          "Ryou Fujibayashi"
+        ],
+        "variant": "Ryou Fujibayashi in the horoscope fortune-telling arcade booth. Exact individual reference eyes, mouth, hands and blush; navy star-pattern vinyl curtain, blue light from monitor at left; cream prize-out panel at lower right. No school sports storage or daylight.",
+        "prompt": "Use case: precise-object-edit. Image 1 is the current remake FGKY02K, the EDIT TARGET. Image 2 is its original game frame, for exact character pose, eyes, mouth, hands and actual location. Correct ONLY the invented environment at the RIGHT of the girl and curtains. This scene is an arcade HOROSCOPE FORTUNE-TELLING MACHINE BOOTH enclosed by dark blue plastic/vinyl star-pattern curtains; the pale BLUE LIGHT at left is the MACHINE MONITOR, NOT a window. Remove ALL school gym storage elements from the current right extension: sports balls, racks, vaulting boxes, mats, traffic cones, concrete storage room, exterior windows, sunbeams and plants. Replace the right extension coherently with the same dark navy star-speckled vinyl curtain curving around this small enclosed booth, dark arcade interior barely glimpsed through a narrow curtain gap, and the original cream prize-out cabinet lower-right exactly as in image 2. Dim cool monitor glow, no daylight or school gym. Preserve EVERYTHING about Ryou Fujibayashi from image 1: exact face geometry, eye openness/gaze, eyebrows, small mouth, blush, short purple bob, white ribbon, refined broad/medium hair locks and soft low-contrast sheen, matte uniform, exact left and right hand poses, fingers, head angle, body crop and left console. Do not beautify or change expression or hair. Keep one girl only and same 1672x941 opaque 16:9 composition, no UI, text additions or watermark.",
+        "generator": "built-in image_gen",
+        "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-efe6a4ca-42b8-4c94-aa63-d7b3b2ad1fe7.png",
+        "size": [
+          1672,
+          941
+        ],
+        "sha256": "feebd8add2ac12250c44c27c56f21c9761f77c3a74e4e9c3c05e8d1d248fda27",
+        "revisions": [
+          {
+            "sha256": "44d11afcac81daa26af412656e27e4840b2b50ceeaa7455308f3de409de84294",
+            "prompt": "Use case: illustration-story / identity-preserve. Production full event CG FGKY02K. IMAGE ROLE: this exact original locks composition, all named character identities, camera, clothing, poses and individual variant expressions. CHARACTER REQUIREMENTS: Intimate school storage room/PE equipment shed, Ryou Fujibayashi with short violet bob and white ribbon at viewer left, cream sailor uniform with burgundy trim and navy knit neck. Leaning near diagonal bright blue left window; dark cool blue interior behind. Retain exact camera, position of left visible hand and right hand, lean, face, blush, eye gaze and mouth of this individual original expression variant. No Kyou, long hair or invented second person. Preserve facial geometry, eye openness/gaze, eyebrows, mouth, blush, body proportions and all visible fingers/occlusion. Clean confident thick-to-thin contours, layered broad and medium hair locks, moderate selected fine tapered accents, broad soft highlights, matte clothing and restrained coherent folds; no oily bright stripes, dense hatching or plastic hair. ENVIRONMENT REQUIREMENTS: preserve original architecture, trees/window/light direction and mood, extend naturally horizontally to 16:9 target 1672x941 without stretching faces. Polished Japanese anime visual novel event art, crisp detailed but coherent environment, soft painted depth. Keep this single original camera and exact emotion, do not use montage, split panels or unify all variants into a smile. No UI, dialogue, captions, logo or watermark. REPAINT THE HAIR rather than reproducing old glossy hair texture: broad and medium curved violet bob locks, coherent overlapping shadows, selected delicate tapered strand accents, soft broad LOW-CONTRAST blue-violet highlights. No repeated bright white shiny strips, narrow metallic bands or dense parallel hatching across fringe. Keep short bob silhouette and white ribbon exactly.",
+            "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-9b044780-9259-4d8e-b579-14395e64ef4b.png"
+          }
+        ]
+      }
+    },
+    {
+      "resource": "FGKY02L",
+      "output": "assets/art/style-trials/ryou-horoscope-reimagined-v2/before/FGKY02L.png",
+      "sha256": "3c1851cbec687253cab46ad13d44684930631f572a82df123450fba84adb5e4f",
+      "original_record": {
+        "resource": "FGKY02L",
+        "output": "assets/art/april23-25/FGKY02L.png",
+        "reference": "reference/original/images/FGKY02L/FGKY02L.png",
+        "references": [
+          "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-9129b9c7-fdf7-4e4b-8ef6-50cfe39b1d88.png",
+          "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/FGKY02L/FGKY02L.png"
+        ],
+        "reference_inputs": [
+          {
+            "path": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-9129b9c7-fdf7-4e4b-8ef6-50cfe39b1d88.png",
+            "sha256": "a70d9fdb2885b242785277d77f9a583f6bf8276e71f98f272e342938ba4e98ce",
+            "role": "edit target"
+          },
+          {
+            "path": "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/FGKY02L/FGKY02L.png",
+            "sha256": "71ce2308783e2d92cac666e1f6c058e7302d6ac08d995c01217251fb69586565",
+            "role": "original variant authority"
+          }
+        ],
+        "alpha": false,
+        "characters": [
+          "Ryou Fujibayashi"
+        ],
+        "variant": "Ryou Fujibayashi in the horoscope fortune-telling arcade booth. Exact individual reference eyes, mouth, hands and blush; navy star-pattern vinyl curtain, blue light from monitor at left; cream prize-out panel at lower right. No school sports storage or daylight.",
+        "prompt": "Use case: precise-object-edit. Image 1 is the current remake FGKY02L, the EDIT TARGET. Image 2 is its original game frame, for exact character pose, eyes, mouth, hands and actual location. Correct ONLY the invented environment at the RIGHT of the girl and curtains. This scene is an arcade HOROSCOPE FORTUNE-TELLING MACHINE BOOTH enclosed by dark blue plastic/vinyl star-pattern curtains; the pale BLUE LIGHT at left is the MACHINE MONITOR, NOT a window. Remove ALL school gym storage elements from the current right extension: sports balls, racks, vaulting boxes, mats, traffic cones, concrete storage room, exterior windows, sunbeams and plants. Replace the right extension coherently with the same dark navy star-speckled vinyl curtain curving around this small enclosed booth, dark arcade interior barely glimpsed through a narrow curtain gap, and the original cream prize-out cabinet lower-right exactly as in image 2. Dim cool monitor glow, no daylight or school gym. Preserve EVERYTHING about Ryou Fujibayashi from image 1: exact face geometry, eye openness/gaze, eyebrows, small mouth, blush, short purple bob, white ribbon, refined broad/medium hair locks and soft low-contrast sheen, matte uniform, exact left and right hand poses, fingers, head angle, body crop and left console. Do not beautify or change expression or hair. Keep one girl only and same 1672x941 opaque 16:9 composition, no UI, text additions or watermark.",
+        "generator": "built-in image_gen",
+        "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-f0539237-d563-4d8a-9e3a-78b5c0970613.png",
+        "size": [
+          1672,
+          941
+        ],
+        "sha256": "3c1851cbec687253cab46ad13d44684930631f572a82df123450fba84adb5e4f",
+        "revisions": [
+          {
+            "sha256": "a70d9fdb2885b242785277d77f9a583f6bf8276e71f98f272e342938ba4e98ce",
+            "prompt": "Use case: illustration-story / identity-preserve. Production full event CG FGKY02L. IMAGE ROLE: this exact original locks composition, all named character identities, camera, clothing, poses and individual variant expressions. CHARACTER REQUIREMENTS: Intimate school storage room/PE equipment shed, Ryou Fujibayashi with short violet bob and white ribbon at viewer left, cream sailor uniform with burgundy trim and navy knit neck. Leaning near diagonal bright blue left window; dark cool blue interior behind. Retain exact camera, position of left visible hand and right hand, lean, face, blush, eye gaze and mouth of this individual original expression variant. No Kyou, long hair or invented second person. Preserve facial geometry, eye openness/gaze, eyebrows, mouth, blush, body proportions and all visible fingers/occlusion. Clean confident thick-to-thin contours, layered broad and medium hair locks, moderate selected fine tapered accents, broad soft highlights, matte clothing and restrained coherent folds; no oily bright stripes, dense hatching or plastic hair. ENVIRONMENT REQUIREMENTS: preserve original architecture, trees/window/light direction and mood, extend naturally horizontally to 16:9 target 1672x941 without stretching faces. Polished Japanese anime visual novel event art, crisp detailed but coherent environment, soft painted depth. Keep this single original camera and exact emotion, do not use montage, split panels or unify all variants into a smile. No UI, dialogue, captions, logo or watermark. REPAINT THE HAIR rather than reproducing old glossy hair texture: broad and medium curved violet bob locks, coherent overlapping shadows, selected delicate tapered strand accents, soft broad LOW-CONTRAST blue-violet highlights. No repeated bright white shiny strips, narrow metallic bands or dense parallel hatching across fringe. Keep short bob silhouette and white ribbon exactly.",
+            "generated_source": "/home/lrxin/.codex/generated_images/01a1e3d2-cde5-7823-bf96-378e1b7097ab/exec-9129b9c7-fdf7-4e4b-8ef6-50cfe39b1d88.png"
+          }
+        ]
+      }
+    }
+  ],
+  "user_acceptance": "approved"
+}

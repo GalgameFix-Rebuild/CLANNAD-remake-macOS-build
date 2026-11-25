@@ -11,6 +11,25 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parents[1]
 OUTPUT = BASE / 'assets/story/japanese.json'
 
+def localize_after_story_speakers(story, score):
+    """Fill untranslated speaker fields with the game's Chinese name lookup."""
+    with (BASE / 'reference/original/localization/text23.dbs.csv').open(encoding='utf-8-sig') as f:
+        names = {}
+        for row in csv.reader(f):
+            if row[0].isdigit():
+                names.setdefault(row[1], row[2])  # The original find_str uses the first entry.
+    entry = score['entry_points']['after-story']['cursor']
+    for node in story['nodes']:
+        route = score['review_routes'].get(node['id'], {})
+        if route.get('start_cursor') != entry:
+            continue
+        parts = node.get('parallel', [node])
+        for part in parts:
+            speaker = part['speaker']
+            part['speaker'] = names.get(speaker, speaker)
+        if 'parallel' in node:
+            node['speaker'] = ' / '.join(part['speaker'] for part in parts)
+
 
 def build_catalogue(story, score):
     rows, sources = {}, []

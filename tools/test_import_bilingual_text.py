@@ -1,3 +1,4 @@
+import csv
 import json
 import unittest
 from import_bilingual_text import BASE, OUTPUT, build_catalogue
@@ -26,6 +27,24 @@ class BilingualTextTests(unittest.TestCase):
                 entry = self.catalogue['messages'][node['id']]
                 self.assertEqual(entry['text'].count('　　'), len(node['parallel']) - 1)
                 self.assertEqual(entry['speaker'].count(' / '), len(node['parallel']) - 1)
+
+    def test_after_story_chinese_speakers_use_official_name_table(self):
+        names = {}
+        with (BASE / 'reference/original/localization/text23.dbs.csv').open(encoding='utf-8-sig') as f:
+            for row in csv.reader(f):
+                if row[0].isdigit():
+                    names.setdefault(row[1], row[2])
+        entry = self.score['entry_points']['after-story']['cursor']
+        for node in self.story['nodes']:
+            if self.score['review_routes'].get(node['id'], {}).get('start_cursor') != entry:
+                continue
+            japanese = self.catalogue['messages'][node['id']]['speaker'].split(' / ')
+            parts = node.get('parallel', [node])
+            self.assertEqual(len(parts), len(japanese), node['id'])
+            for part, original in zip(parts, japanese):
+                if original in names and (original, part['speaker']) != ('声', '声音'):
+                    self.assertEqual(part['speaker'], names[original], node['id'])
+            self.assertEqual(node['speaker'], ' / '.join(p['speaker'] for p in parts), node['id'])
 
 
 if __name__ == '__main__':

@@ -38,7 +38,7 @@ function routeFor(n, scene) {
   const style = matching.find(t=>key===t || key?.startsWith(t+'-') || (t==='fuko-prank' && key?.startsWith(t)));
   return [after, style || (after ? 'main' : 'common')];
 }
-export function buildGraph(raw) {
+export function buildGraph(raw, {routeInk, choiceInks} = {}) {
   const nodes = raw.nodes.map((n,i)=>({...n,i,outs:[],ins:[],col:0,options:n.options || []}));
   const byId = new Map(nodes.map(n=>[n.id,n]));
   const scenes = new Map(nodes.filter(n=>!n.options.length).map(n=>[n.entry_message,n]));
@@ -47,7 +47,8 @@ export function buildGraph(raw) {
     const [after,key] = routeFor(n,scenes.get(n.entry_message));
     const id = (after?'after':'school')+'/'+key;
     if (!families.has(id)) {
-      const [,name,color]=definitions[order.get(key)];
+      const [,name,defaultInk]=definitions[order.get(key)];
+      const color=routeInk?.(key) || defaultInk;
       families.set(id,{id,key,name,color,after,nodes:[],spans:[]});
     }
     n.route=families.get(id); n.route.nodes.push(n);
@@ -105,7 +106,7 @@ export function buildGraph(raw) {
       else r.spans.push({first:n,last:n});
     }
   }
-  layoutConnections(nodes,edges,CARD,COLUMN);
+  layoutConnections(nodes,edges,CARD,COLUMN,choiceInks);
   const passages=sharedPassages(nodes,routes);
   const firstAfter=days.findIndex(day=>day.nodes[0].route.after);
   const bookBoundary=firstAfter<0?Infinity:firstAfter===0?-Infinity:(days[firstAfter].x+days[firstAfter-1].end)/2;

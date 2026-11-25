@@ -1,0 +1,74 @@
+{
+  "status": "adopted",
+  "assets": [
+    {
+      "resource": "FGSB09",
+      "output": "assets/art/april29/FGSB09.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "alpha": false,
+      "sha256": "607541db3d3d4fc8c7dd5f14e714a1495e790995c3c034765bf9119858161bee",
+      "characters": [
+        "Mei Sunohara",
+        "Tomoya Okazaki"
+      ],
+      "variant": "Mei excitedly laughing with closed eyes and wide open mouth, clinging to Tomoya left arm while pulling him through a 100-yen variety store; coherent arms and bent raised leg, same clothes and Dutch view.",
+      "scene_basis": "reference/original/scripts/dialogue-zh/seen7400.json",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-f3c2f3f4-2a6d-4bc7-be5e-a29d29eff589.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/style-trials/mei-variety-store-anatomy-v1/before/FGSB09.png",
+          "role": "current CG edit target: identity, costume, camera and store; repair body anatomy",
+          "sha256": "f844c29bc1eea4ef5c486740809d071f65f5404398e78846c406bfe0da3efa13"
+        },
+        {
+          "path": "reference/original/images/FGSB09/FGSB09.png",
+          "role": "original narrative action, character identities, costumes and camera only",
+          "sha256": "7f97a455e7921974307a00742d6323f508e1acc9d4030571f36ac2082f5cef3a"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "status": "adopted",
+      "prompt": "Use case: precise-object-edit / identity-preserve.\nAsset type: one complete opaque CLANNAD remake event CG FGSB09, landscape around 1672x941.\nIMAGE 1 is the current remake EDIT TARGET. Repair the TWO PEOPLE'S BODY ANATOMY and limb ownership/occlusion, preserving their identities, emotional acting, costumes and the shop.\nIMAGE 2 is the original game frame for narrative action, character identities, clothes and camera only. Do not copy its exaggerated or unclear anatomy.\n\nACTUAL STORY: Mei Sunohara is EXCITEDLY LAUGHING, clinging to Tomoya Okazaki's ARM and eagerly pulling him around a 100-yen variety shop. She is not crying, being carried, hugging his waist or hanging horizontally from his body.\n\nCHARACTER 1 — TOMOYA: teenage boy, short dark navy hair, partial lower side face cropped at image-left, cream school blazer with silver buttons, white shirt and wine-red tie. Reconstruct his visible LEFT arm as a human upper arm coming from the left shoulder, a correctly located relaxed elbow and a normal-length forearm tapering to the wrist. Keep a natural schoolboy arm thickness inside the cream sleeve; the current long uninterrupted giant cloth tube must become clear shoulder/elbow/wrist structure. The arm hangs with a modest natural bend beside his body while Mei holds it. His torso, shoulder girdle and arm should have consistent perspective and believable proportions. Retain his cropped face and existing mild speaking reaction; don't add his other arm or a second body.\n\nCHARACTER 2 — MEI: petite middle-school-age girl with navy/dark-blue twin tails, yellow ribbon bows and small yellow hairclip, closed happy eyes, flushed cheeks and a wide open LAUGHING mouth. Keep her identity and exuberant comedy acting; no tears or distressed crying. Preserve the blue long-sleeve jacket/top with gold buttons and white collar, white pleated overskirt with navy border over the navy skirt, navy socks and brown loafers.\nRebuild her head–neck–shoulder–ribcage–pelvis chain so she is a coherent upright girl leaning eagerly toward Tomoya. Retain her petite age/scale without a huge detached head, collapsed torso or twisted pelvis. Her TWO blue-sleeved arms belong to her TWO shoulders and wrap naturally around Tomoya's ONE cream-sleeved arm. Show a legible nearer elbow/forearm/wrist and a small five-fingered hand gripping his sleeve; the farther hand can be genuinely occluded behind his arm. Avoid doubled shoulders, blue sleeves fused into one loop, a hand emerging from the wrong joint, floating cuff, spare hand or limbs blending into clothing. Use believable contact/compression where she clasps his arm; her body remains independently supported, not dangling from it.\nCorrect the raised-leg gag: one leg continues downward naturally from her pelvis toward/beyond the lower crop; the other knee bends backward in excitement, with a plausible thigh–knee–calf–ankle connection and the brown loafer attached to her socked foot. Adjust the raised shoe's position and nearby skirt folds as needed for coherent anatomy, rather than leaving a disconnected shoe stuck at hip level. Maintain appropriate original skirt coverage; no shortened skirt or added exposure. Her white/navy skirt folds follow one pelvis and the leg action.\n\nDRAWING: both people have clean expressive anime contours, clear broad/medium hair locks and restrained selected fine strands, soft non-metallic highlights, matte cloth and folds that follow actual joints/contact. Preserve each person's established face, hair colors and clothes; don't replace them with generic people or beautify away the laugh.\n\nBACKGROUND / CAMERA: keep the same lively low Dutch-angle view, relative positions (Tomoya cropped on left, Mei leaning against his arm at center/right), bright indoor fluorescent store light, colorful shelves of plastic household boxes, bowls, stationery/media and hanging bath sponges. Maintain the existing shelf perspective, ceiling lights, floor, store palette and pricing/packaging areas. No outdoor scenery, new room, invented props or extra people. Only reposition the necessary adjacent character parts to fix anatomy; don't zoom, shrink the people, flatten the composition or expand the crop. One coherent opaque scene, no montage, text/UI overlay, watermark, decorative particles or added signage.",
+      "trial_alias": "assets/art/style-trials/mei-variety-store-anatomy-v1/FGSB09.png",
+      "user_acceptance": "approved"
+    }
+  ],
+  "user_acceptance": "approved",
+  "before": [
+    {
+      "resource": "FGSB09",
+      "output": "assets/art/style-trials/mei-variety-store-anatomy-v1/before/FGSB09.png",
+      "sha256": "f844c29bc1eea4ef5c486740809d071f65f5404398e78846c406bfe0da3efa13",
+      "original_record": {
+        "resource": "FGSB09",
+        "output": "assets/art/april29/FGSB09.png",
+        "reference": "reference/original/images/FGSB09/FGSB09.png",
+        "references": [
+          "reference/original/images/FGSB09/FGSB09.png"
+        ],
+        "reference_inputs": [
+          {
+            "path": "reference/original/images/FGSB09/FGSB09.png",
+            "role": "exact original: identity, variant, composition, outfit, props and light",
+            "sha256": "7f97a455e7921974307a00742d6323f508e1acc9d4030571f36ac2082f5cef3a"
+          }
+        ],
+        "alpha": false,
+        "character": "Mei Sunohara with Tomoya Okazaki",
+        "variant": "Mei crying with eyes squeezed shut and mouth wide open, hugging Tomoya around the waist in a supermarket with groceries on shelves. Mei has navy twin tails and yellow ribbons and wears her blue dress with gold buttons over a white collar and white apron skirt; Tomoya wears cream school uniform with wine red tie. Keep exact hug, emotional acting, hands and low Dutch camera angle.",
+        "prompt": "Use case: identity-preserve / illustration-story. One complete CLANNAD remake event CG FGSB09. IMAGE 1 is exact original controlling camera, perspective, identities, acting, clothing, pose and props. CHARACTERS: Mei crying with eyes squeezed shut and mouth wide open, hugging Tomoya around the waist in a supermarket with groceries on shelves. Mei has navy twin tails and yellow ribbons and wears her blue dress with gold buttons over a white collar and white apron skirt; Tomoya wears cream school uniform with wine red tie. Keep exact hug, emotional acting, hands and low Dutch camera angle. Preserve both identities and exact anatomy, emotion, eye closure, head angles, hands and all clothing details. Refined contemporary anime rendering with layered broad/medium hair, restrained tapered accents, soft controlled highlights, matte cloth with clear natural folds. BACKGROUND: faithfully rebuild the supermarket shelves, colorful grocery packages and bright indoor lighting; preserve Dutch angle and warm pale store colors, extend naturally to 16:9. Keep characters and backdrop in coherent same light. One opaque 1920x1080 PNG, complete scene, no extra people, text, UI, decorative particles, logo, watermark or collage.",
+        "generator": "built-in image_gen",
+        "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-8c6b1dfe-ab63-43e2-a3d4-9520733d212d.png",
+        "size": [
+          1672,
+          941
+        ],
+        "sha256": "f844c29bc1eea4ef5c486740809d071f65f5404398e78846c406bfe0da3efa13"
+      }
+    }
+  ]
+}

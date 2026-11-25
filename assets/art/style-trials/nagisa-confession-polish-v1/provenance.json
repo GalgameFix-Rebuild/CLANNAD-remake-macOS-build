@@ -1,0 +1,205 @@
+{
+  "status": "adopted",
+  "assets": [
+    {
+      "resource": "FGNG02A",
+      "output": "assets/art/april23-25/FGNG02A.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "sha256": "0d0042e0feb48bd4b36ac4b340149299f5a3e3675eb5d38a6245f6d7b5042a8c",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-cbcbda4d-d78a-4faf-b38f-9920ab3efdd5.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/style-trials/nagisa-confession-polish-v1/before/FGNG02A.png",
+          "role": "edit target: composition, pose, light and scene layout",
+          "sha256": "68ee0481f3fde78cd8226bf010cb964ba3d9ac3943573144a7d6ca49dbcfb5aa"
+        },
+        {
+          "path": "reference/original/images/FGNG02A/FGNG02A.png",
+          "role": "original identity and exact restrained teary emotion",
+          "sha256": "16954780faa62503756835d7826aefcce67f8234a7a512c3e3440e65971112eb"
+        },
+        {
+          "path": "assets/art/april16-18/CGNG13.png",
+          "role": "supporting Nagisa identity only, not pose or rendering",
+          "sha256": "7ca1e50fc3da7e80ce0ce872e429c12758b50616a8553bb6c0b1c2f5c0e348c8"
+        }
+      ],
+      "status": "adopted",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: identity-preserve / illustration-story. Asset: a visibly improved production-quality redraw trial of CLANNAD event CG FGNG02A.\nINPUT ROLES: IMAGE 1 is the CURRENT REMAKE EDIT TARGET and authority for the 16:9 framing, tilted camera, head/body pose and placement, costume, sunset direction and background layout. IMAGE 2 is the ORIGINAL CG, authority for Nagisa's recognizable identity and this exact restrained emotional expression. IMAGE 3 is the project's Nagisa character sprite, supporting IDENTITY reference for her soft face, amber-brown eyes, chestnut hair, two antenna strands and paired red clips only; do not copy its frontal pose, eye exaggeration, shiny rendering or transparent background.\nREQUEST: Redraw the illustration with a clearly more accomplished contemporary Japanese anime event-CG finish, especially the face, eyes, hair and clothing. The prior remake mostly copied the original's dated shapes and shiny gradients; this trial should show a meaningful artistic improvement at ordinary viewing size. Keep the same person and moment. Use confident varied fine-to-medium line weights, coherent anatomy, clean dimensional forms and soft nuanced color design. An expressive high-quality anime illustration, not realism, 3D, a filter or a trace.\nCHARACTER: Nagisa Furukawa, short layered warm chestnut/burgundy-brown hair, two long thin naturally rooted antenna tufts, two red barrettes at the visible temple. Preserve the original gentle vulnerable shy expression, inclined head, looking toward the viewer, small almost-closed neutral mouth and faint blush. Eyes are OPEN with transparent tears pooled delicately on the lower waterlines, WITHOUT running tear trails or a smile. Refine the face into a believable soft rounded cranial volume, a gently tapered chin, coherent cheeks/nose/ear and natural neck-to-shoulder connection. Her amber irises should have translucent warm depth, readable pupils and restrained layered catchlights; make the eyelids, lashes, tear meniscus and eye corners delicate and intentional. Keep emotionally expressive anime eyes but improve their fit to the face and avoid enormous black glassy discs. Preserve Nagisa's youthful recognizable charm, without generic glamour makeup or a different character's face. Skin should have gentle peach warmth, subtle cheek/nose/eyelid modeling and soft translucency rather than a flat orange fill.\nHAIR: redraw as clear overlapping large and medium locks following the skull, with natural roots, air between selected tapered ends and a few purposeful fine strands. Soft broken warm highlights and subtle cool-brown shadow variation. Replace the dense parallel metallic highlight stripes with controlled volume and luster. Keep the same bob silhouette, fringe direction and clips.\nCLOTHING: cream school sailor uniform, white collar with double burgundy trim, navy high-neck inner layer and the existing blue/gold school badge. Redraw matte woven cloth with believable gravity, seam tension and a small number of well-placed creases. Distinguish soft cotton uniform from the dark knit collar; coherent shoulder, collar and chest depth, no plastic gloss or satin-like streaks. Arms remain below the crop, no new hands.\nBACKGROUND: maintain Image 1's sunny school courtyard, broad tree trunk at screen-right, bushes, grass and school windows, same tilted perspective and sunset light from upper-right. Refine painted leaf masses, bark and depth with a controlled focal hierarchy: crisp enough near Nagisa, quieter and softer behind her, warm rim light and gentle shaded separation. Do not redesign the location or replace the original camera. Keep the warm tender sunset mood without flooding all skin and white fabric with yellow. Character lighting and environment lighting agree.\nOUTPUT: one complete opaque landscape illustration at the same composition and approximately 1672x941. Preserve head orientation, body gesture, object positions and the original serious teary emotion. No extra people, props, text, UI, captions, signature, watermark, collage, exaggerated bloom or blur that hides drawing quality.",
+      "trial_alias": "assets/art/style-trials/nagisa-confession-polish-v1/FGNG02A.png"
+    },
+    {
+      "resource": "FGNG02B",
+      "output": "assets/art/april23-25/FGNG02B.png",
+      "sha256": "f34c98e45252f59c4d420adad738fc4bfb8250021c25a016a6c8b9ec7c8e864a",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-8cf838da-e54e-4ee7-bbf8-a5093acd7e5d.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/style-trials/nagisa-confession-polish-v1/FGNG02A.png",
+          "role": "polished scene/identity master and edit target",
+          "sha256": "0d0042e0feb48bd4b36ac4b340149299f5a3e3675eb5d38a6245f6d7b5042a8c"
+        },
+        {
+          "path": "reference/original/images/FGNG02B/FGNG02B.png",
+          "role": "matching original expression, tear state, hands and people reference only",
+          "sha256": "3888202de6e70ec05650e0041e0b3d1e43ca068c9df9ad5aa4c584c49581d013"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "status": "adopted",
+      "prompt": "Use case: identity-preserve / illustration-story. One full opaque CLANNAD event-CG variant in the FGNG02 family.\nIMAGE 1 is the NEW POLISHED FGNG02A MASTER and the edit target: match this exact Nagisa identity, delicate face and eyes, softer dimensional skin, layered chestnut hair with broken warm highlights, matte woven cream uniform and subtle fabric texture. Match its refined anime linework, rendering quality, warm sunset colors, Dutch camera angle and 1672x941 framing. Lock the school courtyard, windows, bushes, right-side tree, grass and upper-right warm sunlight of Image 1. Preserve Nagisa's head position, head tilt and body scale so this reads as a genuine same-scene difference rather than a new composition. Her two red hair clips, two long naturally rooted antenna strands, navy high collar, white burgundy-trimmed sailor collar and blue/gold school crest all remain consistent.\nIMAGE 2 is the matching ORIGINAL variant, authority for the exact face acting, tears, hands/arms, people present and their interaction ONLY. Apply ONLY the changes needed for this variant, rendered entirely in Image 1's newly improved style. Do not import the old original's glossy striped hair, flat face or satin-like clothes. Do not copy its narrower 4:3 crop or compress the characters. Keep one full opaque landscape image approximately 1672x941, no extra objects or people beyond those specified, no collage, no annotations, UI, dialogue, signature, text or watermark. Maintain clear natural anatomy and meaningful emotional acting. No generic happy smile or big open sobbing mouth if absent in the original.\nFGNG02B ONLY: Nagisa ALONE, both amber eyes open with the original sad vulnerable gaze, a tiny nearly closed mouth and faint blush. Unlike A, tears visibly RUN down BOTH CHEEKS from the lower lids, with thin transparent tracks and small drops following the face surface as in Image 2. Keep her arms and hands BELOW the bottom crop. Her expression is restrained distress, no smile. No Tomoya or anyone else.",
+      "trial_alias": "assets/art/style-trials/nagisa-confession-polish-v1/FGNG02B.png"
+    },
+    {
+      "resource": "FGNG02C",
+      "output": "assets/art/april23-25/FGNG02C.png",
+      "sha256": "57b744f6658ab14b552a04c8bd4a7baf406329beede37381f90effa51a29c581",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-c76c23b7-14fa-44c7-a509-c7754d2ca6eb.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/style-trials/nagisa-confession-polish-v1/FGNG02A.png",
+          "role": "polished scene/identity master and edit target",
+          "sha256": "0d0042e0feb48bd4b36ac4b340149299f5a3e3675eb5d38a6245f6d7b5042a8c"
+        },
+        {
+          "path": "reference/original/images/FGNG02C/FGNG02C.png",
+          "role": "matching original expression, tear state, hands and people reference only",
+          "sha256": "8304fd535d62cb26aff665749bd3e432e6c394828b6114b85bfa5bae0337ff5a"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "status": "adopted",
+      "prompt": "Use case: identity-preserve / illustration-story. One full opaque CLANNAD event-CG variant in the FGNG02 family.\nIMAGE 1 is the NEW POLISHED FGNG02A MASTER and the edit target: match this exact Nagisa identity, delicate face and eyes, softer dimensional skin, layered chestnut hair with broken warm highlights, matte woven cream uniform and subtle fabric texture. Match its refined anime linework, rendering quality, warm sunset colors, Dutch camera angle and 1672x941 framing. Lock the school courtyard, windows, bushes, right-side tree, grass and upper-right warm sunlight of Image 1. Preserve Nagisa's head position, head tilt and body scale so this reads as a genuine same-scene difference rather than a new composition. Her two red hair clips, two long naturally rooted antenna strands, navy high collar, white burgundy-trimmed sailor collar and blue/gold school crest all remain consistent.\nIMAGE 2 is the matching ORIGINAL variant, authority for the exact face acting, tears, hands/arms, people present and their interaction ONLY. Apply ONLY the changes needed for this variant, rendered entirely in Image 1's newly improved style. Do not import the old original's glossy striped hair, flat face or satin-like clothes. Do not copy its narrower 4:3 crop or compress the characters. Keep one full opaque landscape image approximately 1672x941, no extra objects or people beyond those specified, no collage, no annotations, UI, dialogue, signature, text or watermark. Maintain clear natural anatomy and meaningful emotional acting. No generic happy smile or big open sobbing mouth if absent in the original.\nFGNG02C ONLY: Nagisa ALONE, eyes squeezed CLOSED in crying emotion, soft tense brows, tiny restrained mouth, blush and tears RUNNING down both cheeks as in Image 2. Her TWO HANDS are raised close to her sternum and clutch her own uniform, with oversized white sleeve cuffs bordered in burgundy. Match the original exact finger grouping and the two separate wrists emerging from their own sleeves: gently curled fingers bunch the cloth near her upper chest. This is clutching her clothes, not praying, shaking hands or holding an object. Show believable separated fingers/thumbs, no extra digits, naturally connected elbows and sleeves. No Tomoya or anyone else.",
+      "trial_alias": "assets/art/style-trials/nagisa-confession-polish-v1/FGNG02C.png"
+    },
+    {
+      "resource": "FGNG02D",
+      "output": "assets/art/april23-25/FGNG02D.png",
+      "sha256": "5c58c3d01ff46314f0b8fec3326bbca186b14ace99a866f8c14870e7d2100763",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-a273d421-1ec6-4750-993b-318ba2011215.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/style-trials/nagisa-confession-polish-v1/FGNG02A.png",
+          "role": "polished scene/identity master and edit target",
+          "sha256": "0d0042e0feb48bd4b36ac4b340149299f5a3e3675eb5d38a6245f6d7b5042a8c"
+        },
+        {
+          "path": "reference/original/images/FGNG02D/FGNG02D.png",
+          "role": "matching original expression, tear state, hands and people reference only",
+          "sha256": "92ee4a5b169bcb26d50949551d25bff40e10506bf774857f897c399b2553e9b7"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "status": "adopted",
+      "prompt": "Use case: identity-preserve / illustration-story. One full opaque CLANNAD event-CG variant in the FGNG02 family.\nIMAGE 1 is the NEW POLISHED FGNG02A MASTER and the edit target: match this exact Nagisa identity, delicate face and eyes, softer dimensional skin, layered chestnut hair with broken warm highlights, matte woven cream uniform and subtle fabric texture. Match its refined anime linework, rendering quality, warm sunset colors, Dutch camera angle and 1672x941 framing. Lock the school courtyard, windows, bushes, right-side tree, grass and upper-right warm sunlight of Image 1. Preserve Nagisa's head position, head tilt and body scale so this reads as a genuine same-scene difference rather than a new composition. Her two red hair clips, two long naturally rooted antenna strands, navy high collar, white burgundy-trimmed sailor collar and blue/gold school crest all remain consistent.\nIMAGE 2 is the matching ORIGINAL variant, authority for the exact face acting, tears, hands/arms, people present and their interaction ONLY. Apply ONLY the changes needed for this variant, rendered entirely in Image 1's newly improved style. Do not import the old original's glossy striped hair, flat face or satin-like clothes. Do not copy its narrower 4:3 crop or compress the characters. Keep one full opaque landscape image approximately 1672x941, no extra objects or people beyond those specified, no collage, no annotations, UI, dialogue, signature, text or watermark. Maintain clear natural anatomy and meaningful emotional acting. No generic happy smile or big open sobbing mouth if absent in the original.\nFGNG02D ONLY: Render BOTH NAMED CHARACTERS. Nagisa remains the same polished character from Image 1, eyes CLOSED while crying, tears running down cheeks, tiny quiet mouth, with both hands drawn up clutching her own uniform at the upper chest as in Image 2. Behind her, add Tomoya Okazaki in the exact close supportive embrace from Image 2. His short dark blue/slate hair, partly visible gentle CLOSED eye and lower face appear above/behind her head; most of his upper head is cropped by the TOP edge, not a second full portrait. His torso is immediately behind her, wearing the cream school blazer with school crest, pale fine-striped shirt and burgundy tie. His cream-sleeved forearm wraps around her at the bottom foreground as in the original; do not invent a prominent grasping hand or extra arms if outside the crop. Match the original relative placement, shoulder contact and occlusion: his body fills the area just behind and to the right of Nagisa. Correctly connect both of her own hands to her own sleeves, and his embracing forearm to his own body. Her hands clutch cloth, not a prayer pose. Tender comforting romance, original serious crying emotion, no smiling or extra people. Render Tomoya's face, hair and matte clothing with the SAME high-quality anime finish as the new Nagisa master; warm rim light and coherent face/neck/shoulder proportions. Keep all remaining environment geometry from Image 1, naturally occluded by him.",
+      "trial_alias": "assets/art/style-trials/nagisa-confession-polish-v1/FGNG02D.png"
+    },
+    {
+      "resource": "FGNG02E",
+      "output": "assets/art/april23-25/FGNG02E.png",
+      "sha256": "1a9cc3ff8d9046cbb715b9c38b9ad46b72f990c4c5ffcd3cf840de4ff54585e6",
+      "size": [
+        1671,
+        941
+      ],
+      "mode": "RGB",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-65978ca2-5027-4d75-be10-c1580c0ef743.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/style-trials/nagisa-confession-polish-v1/FGNG02D.png",
+          "role": "polished scene/identity master and edit target",
+          "sha256": "5c58c3d01ff46314f0b8fec3326bbca186b14ace99a866f8c14870e7d2100763"
+        },
+        {
+          "path": "reference/original/images/FGNG02E/FGNG02E.png",
+          "role": "matching original expression, tear state, hands and people reference only",
+          "sha256": "1b232ca84dc0d3739bd3e6496e0d0cf71d397420af5545bd25c798621c7a7e29"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "status": "adopted",
+      "prompt": "Use case: precise-object-edit / identity-preserve. One complete CLANNAD FGNG02 embrace-scene expression variant.\nIMAGE 1 is the new polished FGNG02D double-character MASTER and edit target. Strictly preserve both character identities and the exact scene framing, camera tilt, their head/body positions, Tomoya's close embracing pose, cropped upper head, dark blue hair, closed eye, neck, striped pale shirt, burgundy tie, cream blazer and foreground hugging forearm. Preserve Nagisa's new soft facial anatomy, layered warm chestnut hair, two antenna strands and red clips, delicate anime linework and matte woven cream school uniform. Keep the school, window positions, bushes, grass, tree trunk, warm sunset direction and color/rendering style of this master.\nIMAGE 2 is the matching ORIGINAL variant: authority ONLY for Nagisa's expression, tears and her own arm/hand state. Do not copy its old rendering, 4:3 crop or redesign the male character.\nSHARED CHANGE FROM D: Lower Nagisa's own two hands away from her chest so her hands are OUT OF VIEW BELOW THE CROP, exactly as in Image 2. Remove ONLY her raised clenched hands and their cuffs. Reconstruct the cream uniform chest, buttons, school crest, burgundy-trimmed sailor collar, arms and natural cloth folds in their place. Preserve Tomoya's CREAM-SLEEVED HUGGING FOREARM across the bottom foreground and its believable connection to his own body; do not remove his embrace together with her hands. Keep her small, safe, close posture in front of him and no extra hands. Preserve the exact improved face/hair/fabric quality of Image 1, no oily hair stripes, plastic cloth or flat old-style face.\nFGNG02E ONLY: Nagisa's eyes remain CLOSED, quiet emotionally relieved/exhausted crying expression, small restrained mouth and light blush as in Image 2, not a big smile. Preserve the original thin remaining cheek tear tracks and small drops; no exaggerated streams or new water splashes. Her hands are lowered below frame. Tomoya remains behind her embracing, closed eye and same head/body position.\nOne full opaque approximately 1672x941 image, same master composition without zoom/crop/canvas expansion. No new people or objects, UI, text, captions, watermark or collage.",
+      "trial_alias": "assets/art/style-trials/nagisa-confession-polish-v1/FGNG02E.png"
+    },
+    {
+      "resource": "FGNG02F",
+      "output": "assets/art/april23-25/FGNG02F.png",
+      "sha256": "f2efd5f53d48a8ed199b61a43584f491ee3b35f0bb1e61796f3c463d6d7e5a0a",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-f656dccd-710c-4846-bcf1-de4bd64f4879.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/style-trials/nagisa-confession-polish-v1/FGNG02D.png",
+          "role": "polished scene/identity master and edit target",
+          "sha256": "5c58c3d01ff46314f0b8fec3326bbca186b14ace99a866f8c14870e7d2100763"
+        },
+        {
+          "path": "reference/original/images/FGNG02F/FGNG02F.png",
+          "role": "matching original expression, tear state, hands and people reference only",
+          "sha256": "d052d754da8dcec549d7ac6e44789d8250a6b0868b77b818349bd9ad7475f7ac"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "status": "adopted",
+      "prompt": "Use case: precise-object-edit / identity-preserve. One complete CLANNAD FGNG02 embrace-scene expression variant.\nIMAGE 1 is the new polished FGNG02D double-character MASTER and edit target. Strictly preserve both character identities and the exact scene framing, camera tilt, their head/body positions, Tomoya's close embracing pose, cropped upper head, dark blue hair, closed eye, neck, striped pale shirt, burgundy tie, cream blazer and foreground hugging forearm. Preserve Nagisa's new soft facial anatomy, layered warm chestnut hair, two antenna strands and red clips, delicate anime linework and matte woven cream school uniform. Keep the school, window positions, bushes, grass, tree trunk, warm sunset direction and color/rendering style of this master.\nIMAGE 2 is the matching ORIGINAL variant: authority ONLY for Nagisa's expression, tears and her own arm/hand state. Do not copy its old rendering, 4:3 crop or redesign the male character.\nSHARED CHANGE FROM D: Lower Nagisa's own two hands away from her chest so her hands are OUT OF VIEW BELOW THE CROP, exactly as in Image 2. Remove ONLY her raised clenched hands and their cuffs. Reconstruct the cream uniform chest, buttons, school crest, burgundy-trimmed sailor collar, arms and natural cloth folds in their place. Preserve Tomoya's CREAM-SLEEVED HUGGING FOREARM across the bottom foreground and its believable connection to his own body; do not remove his embrace together with her hands. Keep her small, safe, close posture in front of him and no extra hands. Preserve the exact improved face/hair/fabric quality of Image 1, no oily hair stripes, plastic cloth or flat old-style face.\nFGNG02F ONLY: Nagisa's amber eyes are HALF OPEN, with the original low lids and gentle tired watery gaze. Lower-lid tears remain POOLED with tiny highlights, but NO long running cheek tear trails. Small quiet nearly closed mouth and light blush as in Image 2, not a broad smile. Her hands are lowered below frame. Tomoya remains behind her embracing, closed eye and same head/body position.\nOne full opaque approximately 1672x941 image, same master composition without zoom/crop/canvas expansion. No new people or objects, UI, text, captions, watermark or collage.",
+      "trial_alias": "assets/art/style-trials/nagisa-confession-polish-v1/FGNG02F.png"
+    }
+  ],
+  "user_acceptance": "approved",
+  "before": [
+    {
+      "resource": "FGNG02A",
+      "output": "assets/art/style-trials/nagisa-confession-polish-v1/before/FGNG02A.png",
+      "sha256": "68ee0481f3fde78cd8226bf010cb964ba3d9ac3943573144a7d6ca49dbcfb5aa"
+    },
+    {
+      "resource": "FGNG02B",
+      "output": "assets/art/style-trials/nagisa-confession-polish-v1/before/FGNG02B.png",
+      "sha256": "22999a1fb6fb58bf066cb340024411d0453194d4baf5e64b07ca58b5ee84b102"
+    },
+    {
+      "resource": "FGNG02C",
+      "output": "assets/art/style-trials/nagisa-confession-polish-v1/before/FGNG02C.png",
+      "sha256": "578080dec55879bd2bed5b4ebf0800784e1d2475f5dddb585d0448560605d175"
+    },
+    {
+      "resource": "FGNG02D",
+      "output": "assets/art/style-trials/nagisa-confession-polish-v1/before/FGNG02D.png",
+      "sha256": "bcf50676fc2a5635528047b5b4669f3343050037e232909ff85fb12a20451a1a"
+    },
+    {
+      "resource": "FGNG02E",
+      "output": "assets/art/style-trials/nagisa-confession-polish-v1/before/FGNG02E.png",
+      "sha256": "4f4412c1609a24b27f506288d7dfe1669842f53ee1b81d86acdd625177b88164"
+    },
+    {
+      "resource": "FGNG02F",
+      "output": "assets/art/style-trials/nagisa-confession-polish-v1/before/FGNG02F.png",
+      "sha256": "528f4cb265594b7695e70fe612af900f9f3b797926f4a56cbe39e59737b01229"
+    }
+  ]
+}

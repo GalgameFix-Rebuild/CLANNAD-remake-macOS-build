@@ -156,34 +156,20 @@
         "古河渚"
       ],
       "layout_reference": "CGNG16DZ",
-      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual novel sprite CGNG12DZ. IMAGE1 is the adopted same-pose EDIT TARGET. IMAGE2 is ONLY the original exact facial acting reference. Change ONLY facial acting to Eyes OPEN, relaxed brows, tiny CLOSED neutral straight mouth; no smile. Keep BOTH HANDS clasped exactly as IMAGE1. Keep IMAGE1's exact face proportions, eye size, head/body angle, chestnut bob with layered locks, red hairclips, two ahoge, pale-pink floral short-sleeved blouse, gathered/ruffled neckline and tied ribbon, printed flowers, cuff ruffles, silver necklace and small pendant, arms/hands and body crop. Preserve character age/identity; no face beautification or enlarged eyes. Clean varied contours, restrained precise lines, soft coherent cel shading, matte fabric and moderate selected hair detail; broadly neutral diffuse light, no baked sunset rim or hard window beam. Same4:3 upper-body canvas, head size, location and crop as IMAGE1, approximately1448x1086; crown and ahoge fully inside, no zoom-out or legs. Genuine clean transparent alpha outside character; no extra hands/fingers, room, external shadow, white rectangle, checkerboard, specks, text, logos or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b2213e8b-b59a-4ab3-ad80-d25b5a6a70dd.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after35/CGNG16DZ.png",
-          "role": "Adopted exact identity/costume/pose and framing edit target; facial acting changes only.",
-          "sha256": "b3b4b95510bb576a7a817fdba045a987c9271e0cdbe9b458b18d1032a382dd5c"
-        },
-        {
-          "path": "reference/original/images/cgng12dz/cgng12dz.png",
-          "role": "Original exact facial acting and pose validation reference only.",
-          "sha256": "9605a55f162859ef6fb13077e62934d9cda91e7be2f3814f58c64a20157fc23d"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-567b03ab-9931-41ba-8133-214cda9ec851.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        405,
-        5,
-        1048,
+        395,
+        1,
+        1061,
         1086
       ],
-      "sha256": "e98e2dd0ff605cd7e65e4a8c95c0a6b10b8ff46fad0fd48bc56013dc2800fe58",
+      "sha256": "264fe294d563ecbfdad264adf63e80c1a3d574b06f3c35c4ed79a826f1329c1f",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         380,
         112,
@@ -191,7 +177,18 @@
         960
       ],
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-home-hair-v7/CGNG13D.png",
+        "reference/original/images/cgng12dz/cgng12dz.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-home-hair-v7/CGNG12DZ.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-home-hair-v7/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "粉色花纹居家服统一重绘：修长脸型、适度蓬松发束与干净平滑上色；保留表情、朝向、交握及分开握拳差分"
     },
     {
       "resource": "CGNG18DZ",
@@ -204,34 +201,20 @@
         "古河渚"
       ],
       "layout_reference": "CGNG16DZ",
-      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual novel sprite CGNG18DZ. IMAGE1 is the adopted same-pose EDIT TARGET. IMAGE2 is ONLY the original exact facial acting reference. Change ONLY facial acting to Eyes OPEN, worried/hesitant raised inner brows and tiny CLOSED slightly downturned mouth. Keep BOTH HANDS clasped exactly as IMAGE1. Keep IMAGE1's exact face proportions, eye size, head/body angle, chestnut bob with layered locks, red hairclips, two ahoge, pale-pink floral short-sleeved blouse, gathered/ruffled neckline and tied ribbon, printed flowers, cuff ruffles, silver necklace and small pendant, arms/hands and body crop. Preserve character age/identity; no face beautification or enlarged eyes. Clean varied contours, restrained precise lines, soft coherent cel shading, matte fabric and moderate selected hair detail; broadly neutral diffuse light, no baked sunset rim or hard window beam. Same4:3 upper-body canvas, head size, location and crop as IMAGE1, approximately1448x1086; crown and ahoge fully inside, no zoom-out or legs. Genuine clean transparent alpha outside character; no extra hands/fingers, room, external shadow, white rectangle, checkerboard, specks, text, logos or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a46e81e8-bbf2-400b-852d-5fefec92f043.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after35/CGNG16DZ.png",
-          "role": "Adopted exact identity/costume/pose and framing edit target; facial acting changes only.",
-          "sha256": "b3b4b95510bb576a7a817fdba045a987c9271e0cdbe9b458b18d1032a382dd5c"
-        },
-        {
-          "path": "reference/original/images/cgng18dz/cgng18dz.png",
-          "role": "Original exact facial acting and pose validation reference only.",
-          "sha256": "9238c6dbd9e41192ead1e8449e801283204b114107cb3d2147a1dcd8658beb84"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-2750a7a8-52f4-4e95-88a9-b00d6e216323.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        404,
-        6,
-        1047,
+        395,
+        0,
+        1060,
         1086
       ],
-      "sha256": "606bc7519856e633e0460082e021b4d8950c3bb100083a1c4b5e1892c329a91e",
+      "sha256": "6190a0a00f8cf71f6e35306f265ab01d82775549146cb7bd74549153f05c5b4f",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         380,
         112,
@@ -239,7 +222,18 @@
         960
       ],
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-home-hair-v7/CGNG13D.png",
+        "reference/original/images/cgng18dz/cgng18dz.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-home-hair-v7/CGNG18DZ.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-home-hair-v7/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "粉色花纹居家服统一重绘：修长脸型、适度蓬松发束与干净平滑上色；保留表情、朝向、交握及分开握拳差分"
     },
     {
       "resource": "CGNG19D",
@@ -252,34 +246,20 @@
         "古河渚"
       ],
       "layout_reference": "CGNG10D",
-      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual novel sprite CGNG19D. IMAGE1 is the adopted same-pose EDIT TARGET. IMAGE2 is ONLY the original exact facial acting reference. Change ONLY facial acting to Eyes OPEN, gently raised inner brows, tiny rounded OPEN speaking mouth with the original shy blush. Keep IMAGE1's exact face proportions, eye size, head/body angle, chestnut bob with layered locks, red hairclips, two ahoge, pale-pink floral short-sleeved blouse, gathered/ruffled neckline and tied ribbon, printed flowers, cuff ruffles, silver necklace and small pendant, arms/hands and body crop. Preserve character age/identity; no face beautification or enlarged eyes. Clean varied contours, restrained precise lines, soft coherent cel shading, matte fabric and moderate selected hair detail; broadly neutral diffuse light, no baked sunset rim or hard window beam. Same4:3 upper-body canvas, head size, location and crop as IMAGE1, approximately1448x1086; crown and ahoge fully inside, no zoom-out or legs. Genuine clean transparent alpha outside character; no extra hands/fingers, room, external shadow, white rectangle, checkerboard, specks, text, logos or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-71b92c23-2222-4264-a154-377896fbeb3b.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after35/CGNG10D.png",
-          "role": "Adopted exact identity/costume/pose and framing edit target; facial acting changes only.",
-          "sha256": "89bed6b2a612e73ac2885c685a97b0c5e50a51292e74bbbcee74a20968243da4"
-        },
-        {
-          "path": "reference/original/images/cgng19d/cgng19d.png",
-          "role": "Original exact facial acting and pose validation reference only.",
-          "sha256": "70d1228918c8381b6c48505b6a28ebd3b81ac09181827a780f4f4340820e7c4b"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-488d64ce-4c6c-4145-9d74-232d416cdf7b.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        406,
-        7,
-        1046,
+        401,
+        0,
+        1055,
         1086
       ],
-      "sha256": "ba4d530fc323c8ff70ba0a1e06b48d4319575501015edfb827cd45a1207814f4",
+      "sha256": "65c020cde1b84b6e5fb2991edc57e9beb9a104202af3c63bd96da45677d2b19e",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         380,
         112,
@@ -287,7 +267,18 @@
         960
       ],
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-home-hair-v7/CGNG13D.png",
+        "reference/original/images/cgng19d/cgng19d.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-home-hair-v7/CGNG19D.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-home-hair-v7/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "粉色花纹居家服统一重绘：修长脸型、适度蓬松发束与干净平滑上色；保留表情、朝向、交握及分开握拳差分"
     },
     {
       "resource": "CGNG22D",
@@ -300,34 +291,20 @@
         "古河渚"
       ],
       "layout_reference": "CGNG10D",
-      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual novel sprite CGNG22D. IMAGE1 is the adopted same-pose EDIT TARGET. IMAGE2 is ONLY the original exact facial acting reference. Change ONLY facial acting to Both eyes fully CLOSED in smiling upward arcs, shy happy small OPEN smile with a little upper tooth highlight and original blush, not a wide laughing mouth. Keep IMAGE1's exact face proportions, eye size, head/body angle, chestnut bob with layered locks, red hairclips, two ahoge, pale-pink floral short-sleeved blouse, gathered/ruffled neckline and tied ribbon, printed flowers, cuff ruffles, silver necklace and small pendant, arms/hands and body crop. Preserve character age/identity; no face beautification or enlarged eyes. Clean varied contours, restrained precise lines, soft coherent cel shading, matte fabric and moderate selected hair detail; broadly neutral diffuse light, no baked sunset rim or hard window beam. Same4:3 upper-body canvas, head size, location and crop as IMAGE1, approximately1448x1086; crown and ahoge fully inside, no zoom-out or legs. Genuine clean transparent alpha outside character; no extra hands/fingers, room, external shadow, white rectangle, checkerboard, specks, text, logos or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-10aba632-2e64-42cc-adcb-c7232f73fd44.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after35/CGNG10D.png",
-          "role": "Adopted exact identity/costume/pose and framing edit target; facial acting changes only.",
-          "sha256": "89bed6b2a612e73ac2885c685a97b0c5e50a51292e74bbbcee74a20968243da4"
-        },
-        {
-          "path": "reference/original/images/cgng22d/cgng22d.png",
-          "role": "Original exact facial acting and pose validation reference only.",
-          "sha256": "f503498ae4f87bbf70f3ef98b031c07460110b591284a7fb69a331636e32162a"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-2ab212f7-8305-4472-9caf-985ad72c20c3.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        401,
-        7,
-        1046,
+        405,
+        0,
+        1055,
         1086
       ],
-      "sha256": "0de8719243d4b1cb91756be765842195adc05f5a4d3a8ccb33c5c61122947db1",
+      "sha256": "07f5a52a68fedb9e6b9e910d2c997c8a2a34afaabbed42281577e5fa14ae4a3e",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         380,
         112,
@@ -335,7 +312,18 @@
         960
       ],
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-home-hair-v7/CGNG13D.png",
+        "reference/original/images/cgng22d/cgng22d.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-home-hair-v7/CGNG22D.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-home-hair-v7/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "粉色花纹居家服统一重绘：修长脸型、适度蓬松发束与干净平滑上色；保留表情、朝向、交握及分开握拳差分"
     },
     {
       "resource": "CGNG26D",
@@ -348,34 +336,20 @@
         "古河渚"
       ],
       "layout_reference": "CGNG10D",
-      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual novel sprite CGNG26D. IMAGE1 is the adopted same-pose EDIT TARGET. IMAGE2 is ONLY the original exact facial acting reference. Change ONLY facial acting to Both eyes fully CLOSED in smiling upward arcs, tiny CLOSED nervous smile, light blush and ONE clear teardrop-shaped SWEAT BEAD on the viewer-left cheek, exactly as source. Keep IMAGE1's exact face proportions, eye size, head/body angle, chestnut bob with layered locks, red hairclips, two ahoge, pale-pink floral short-sleeved blouse, gathered/ruffled neckline and tied ribbon, printed flowers, cuff ruffles, silver necklace and small pendant, arms/hands and body crop. Preserve character age/identity; no face beautification or enlarged eyes. Clean varied contours, restrained precise lines, soft coherent cel shading, matte fabric and moderate selected hair detail; broadly neutral diffuse light, no baked sunset rim or hard window beam. Same4:3 upper-body canvas, head size, location and crop as IMAGE1, approximately1448x1086; crown and ahoge fully inside, no zoom-out or legs. Genuine clean transparent alpha outside character; no extra hands/fingers, room, external shadow, white rectangle, checkerboard, specks, text, logos or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-4149c59e-8348-4ccf-ab84-476161aa3e24.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after35/CGNG10D.png",
-          "role": "Adopted exact identity/costume/pose and framing edit target; facial acting changes only.",
-          "sha256": "89bed6b2a612e73ac2885c685a97b0c5e50a51292e74bbbcee74a20968243da4"
-        },
-        {
-          "path": "reference/original/images/cgng26d/cgng26d.png",
-          "role": "Original exact facial acting and pose validation reference only.",
-          "sha256": "af9108c0617597501d0455981d4cb1f9aa7ffa7af887c4544c66c3cc183f692e"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-1b1fdfd1-0ba3-43c2-818a-02f7a939b5b4.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        404,
-        5,
-        1046,
+        402,
+        1,
+        1057,
         1086
       ],
-      "sha256": "f69928e8310e1069183f36b30df7cd4006e655045da93afb9135f15da2aeb6a2",
+      "sha256": "dccb5537d18a2c2775e93e5c1de9d1211215975e239af5e391b851ab44951fb0",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         380,
         112,
@@ -383,7 +357,18 @@
         960
       ],
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-home-hair-v7/CGNG13D.png",
+        "reference/original/images/cgng26d/cgng26d.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-home-hair-v7/CGNG26D.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-home-hair-v7/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "粉色花纹居家服统一重绘：修长脸型、适度蓬松发束与干净平滑上色；保留表情、朝向、交握及分开握拳差分"
     },
     {
       "resource": "CGSN11A",

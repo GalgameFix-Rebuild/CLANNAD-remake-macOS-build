@@ -625,6 +625,8 @@ def main():
     from school_ending_completion import add_inherited_message_links, build_chapter
     compiler=Compiler()
     story,score,message_links=build_chapter(compiler)
+    from import_bilingual_text import localize_after_story_speakers
+    localize_after_story_speakers(story,score)
     add_inherited_message_links(story,score,message_links)
     (BASE/'assets/direction/school-ending-completion-message-links.json').write_text(
         json.dumps(sorted(message_links,key=lambda row:(row[0],row[1],row[2] or -1)),ensure_ascii=False,indent=2)+'\n')

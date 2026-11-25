@@ -1,0 +1,57 @@
+{
+  "revision": "ryou-arcade-hands-v1",
+  "status": "preview",
+  "user_acceptance": "rejected; user identified unclear/missing thumbs and an overly bulky male hand",
+  "followup_request": "女生为右手、男主为左手，两只拇指均须可见，男主手掌和手腕应收细。后续试修见 ../ryou-arcade-hands-v2/provenance.json。",
+  "generator": "built-in image_gen",
+  "request": "第22章 FGKY02A，用户截图指出左下方两人叠手状态奇怪，局部修正手部结构。",
+  "user_screenshot": "/home/lrxin/截图/截图 2026-11-20 13-23-46.png",
+  "scope": "Only FGKY02A. Preserve the current illustration and repair the two-hand contact and wrist transitions. New trial is reviewed alongside the current image.",
+  "assets": [
+    {
+      "resource": "FGKY02A",
+      "output": "assets/art/style-trials/ryou-arcade-hands-v1/FGKY02A.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/style-trials/ryou-arcade-hands-v4/before/FGKY02A.png",
+          "role": "edit target; strict authority for image, character, composition and lighting",
+          "sha256": "f5132533aede4c9c9de0f26a2dc3dd8704ef90fefd37035a1fb7f9f6979e3b54"
+        },
+        {
+          "path": "reference/original/images/FGKY02A/FGKY02A.png",
+          "role": "supporting reference for hand contact and arm ownership only",
+          "sha256": "b935621954a5b97cd97540d15ccb8cea412ed7c3708006f221dc1a0e06a78e80"
+        }
+      ],
+      "prompt": "Use case: precise-object-edit. Asset: CLANNAD remake FGKY02A, local anatomy correction of the two overlapping hands at bottom left.\nIMAGE 1 is the EDIT TARGET and the strict authority for the entire illustration, character identity, face, hair, expression, pose, clothes, lighting, framing and background. IMAGE 2 is the ORIGINAL CG, supporting reference ONLY for the narrative contact and arm ownership, not for restyling or changing the composition.\nPrimary request: redraw ONLY the connected two-hand cluster and immediately adjoining wrist/cuff transitions in the lower-left corner of image 1 (roughly x=430..740,y=755..940 on the 1672x941 target). Make the action anatomically lucid: Ryou Fujibayashi gently rests her slender hand OVER THE BACK of Tomoya's larger hand. This is a soft hand laid over another hand, not an interlaced-fingers handshake, not a fist gripping a floating set of fingers. Tomoya's dark school blazer sleeve with narrow white shirt cuff enters from the bottom-left; his wrist must flow naturally into a recognizable relaxed masculine hand with a broad metacarpal plane and plausible, softly bent fingers. Ryou's white blouse sleeve comes from screen-right of this cluster, with a slender wrist that continues coherently into the upper hand. Her FOUR visible fingers curve softly onto his hand back with separated knuckles, plausible lengths and small fingernails; her thumb has an anatomically correct base and may be naturally occluded by the overlap. Each visible finger must visibly belong to its own hand. Resolve palm volumes, proper thumb position and wrist-to-hand joins. Use subtle contact shadow to separate the two hands. No bulbous fused flesh, no detached finger ridge, no extra fingers, no disconnected wrist or dislocated thumb. Keep contact and hands approximately at the same location and scale. The viewer should instantly read TWO separate hands belonging to TWO separate arms.\nPRESERVE the remainder of IMAGE 1 as closely as possible: Ryou's exact purple bob and white lace bow, blue eyes and shy blush, small mouth and head angle; her other softly clenched hand at lower-right; white and navy school dress, gold-brown collar trim; tilted dark monitor at far left, blue monitor illumination, star-pattern blue plastic curtains, cream prize-return machine and orange hood behind her. Keep the same restrained anime linework, skin rendering and cool blue light. No changes to her face, eye size, hair texture or background. Full opaque image at the same 1672x941 canvas and aspect ratio, no crop or zoom, no annotations, no UI, no text or watermark. Perform an in-place local repair, not a reimagined new illustration.",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-679269b0-fa51-4762-a30c-98582a5d1cdd.png",
+      "sha256": "8204d9deba2dfba2b5c0cc810615509faf9b09e7a2a1614eb43b24d7980050bf",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "raw_png_preserved": true,
+      "review": {
+        "contact": "Ryou's slender fingers lie over Tomoya's larger hand; no finger interlacing.",
+        "wrists": "Male dark blazer/white cuff enters from lower-left; female white sleeve connects from the right.",
+        "visibility": "Four female fingertips and nails separate clearly. Other digits are partially occluded by the contact.",
+        "remaining_variation": "Minor generative line and texture differences outside the hand edit; visual approval pending."
+      }
+    }
+  ],
+  "review_page": {
+    "group": "event-cgs",
+    "version": "ryou-arcade-hands-v1",
+    "label": "试修 · 叠手结构",
+    "source_policy": "Directly reference this existing trial PNG. Current chapter source continues to be read from the formal catalog."
+  },
+  "verification": {
+    "scope": "Only FGKY02A original/current/trial images and the affected review row.",
+    "source_hashes": "All three image paths and SHA-256 values verified.",
+    "browser": "Headless Chrome loaded all three images at their expected native dimensions; FGKY02A is the first event-CG row.",
+    "visual_check": "Compared the full frame and enlarged hand cluster. The four upper fingertips have clearer spacing, the lower hand has more defined finger/thumb contours, and the overlap reads more gently. Trial remains pending user review.",
+    "review_screenshot": "/tmp/fgky02a-review-loaded.png",
+    "hand_detail_screenshot": "/tmp/fgky02a-hands-detail.png"
+  }
+}

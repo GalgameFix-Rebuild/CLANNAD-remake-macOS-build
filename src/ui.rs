@@ -6,12 +6,13 @@ use crate::{
     settings::{ReadProgress, Settings},
 };
 use clannad_remake::{
-    direction::{AnimationBank, Cue, Director, PlaybackSnapshot},
+    direction::{AnimationBank, Cue, Director, PlaybackSnapshot, State as StageState},
     persistence,
     story::{Engine, OPENING_SHOTS, Scene},
 };
 use std::{path::PathBuf, time::Instant};
 mod archive;
+mod achievements;
 mod bindings;
 use bindings::BindingAction;
 pub use bindings::HeldInput;
@@ -38,6 +39,7 @@ mod text;
 mod title;
 mod toast;
 mod timeline;
+pub(crate) use timeline::navigator::texture as timeline_navigation_texture;
 
 const INK: [u8; 4] = [35, 51, 57, 255];
 const MUTED: [u8; 4] = [95, 109, 108, 255];
@@ -59,6 +61,7 @@ pub enum View {
     Extras,
     MusicRoom,
     CgGallery,
+    Achievements,
     Timeline,
     QuitConfirm,
     Continue,
@@ -113,6 +116,8 @@ pub enum Action {
     ReplayPreview,
     Skip,
     HistoryVoice(String),
+    HistoryJump(usize),
+    FinishHistoryJump,
     CloseHistory,
     HistoryLanguages,
     HistoryLanguage(TextMode),
@@ -122,11 +127,16 @@ pub enum Action {
     Fullscreen,
     Music(music_room::Control),
     Gallery(cg_gallery::Control),
+    Achievement(achievements::Control),
     Timeline(timeline::Control),
     SkipTitle,
     TitleSelect(usize),
     ReviewGroup(usize),
     ReviewPage(i32),
+    ReviewChapter(Option<usize>),
+    ReviewChapterPage(i32),
+    ReviewSearch,
+    ReviewClearSearch,
 }
 pub enum Signal {
     None,
@@ -169,6 +179,7 @@ pub struct Ui {
     extras: extras::State,
     music_room: music_room::State,
     cg_gallery: cg_gallery::State,
+    achievements: achievements::State,
     menu: menu::MenuState,
     choices: choices::ChoiceState,
     confirmation: confirm::State,
@@ -177,6 +188,7 @@ pub struct Ui {
     review_group: usize,
     review_month: usize,
     review_page: usize,
+    review_browser: continuation::Browser,
     font_preferences: FontPreferences,
     font_preferences_path: PathBuf,
     available_fonts: Vec<crate::fonts::FontFamily>,
@@ -291,6 +303,7 @@ impl Ui {
         let music_room = music_room::State::load(&save_dir);
         Ok(Self {
             cg_gallery: cg_gallery::State::load(&save_dir),
+            achievements: achievements::State::load(&save_dir, &story_progress),
             extras: Default::default(),
             music_room,
             timeline: timeline::Timeline::new(&save_dir),
@@ -329,6 +342,7 @@ impl Ui {
             review_group: 0,
             review_month: 0,
             review_page: 0,
+            review_browser: Default::default(),
             font_preferences,
             font_preferences_path,
             available_fonts: vec![DEFAULT_FAMILY.into()],
@@ -471,6 +485,8 @@ impl Ui {
                 }
                 Cue::Voice(id) => self.audio.play_voice(Some(&id)),
                 Cue::Sound { resource, channel } => self.audio.play_effect(&resource, channel),
+                Cue::Achievement(id) if !self.review_mode => self.achievements.queue(id, true),
+                Cue::Achievement(_) => {}
                 Cue::End => {
                     self.view = View::End;
                     self.audio.play_voice(None);
@@ -492,6 +508,7 @@ impl Ui {
             .set_music_gain(self.director.state.music.gain(self.director.now_ms));
         self.sync_ambience();
         self.sync_story_progress();
+        self.save_achievements();
     }
     fn sync_ambience(&mut self) {
         // Only original PCM loop commands start ambient tracks. SIZEN is
@@ -642,10 +659,8 @@ impl Ui {
         let before = self.view;
         let signal = self.perform_inner(action);
         if before != self.view {
+            self.blur_review_search();
             self.collection_view_changed(before);
-            if before == View::Timeline && self.view == View::Title {
-                self.focus_title_view(View::Timeline);
-            }
             self.inputs.edit = None;
             self.buttons.clear();
             self.menu_view_changed();
@@ -653,6 +668,15 @@ impl Ui {
         signal
     }
     fn perform_inner(&mut self, action: Action) -> Signal {
+        if self.view == View::History && self.history.rewinding() {
+            match action {
+                Action::Back | Action::CloseHistory | Action::FinishHistoryJump => self.finish_history_jump(),
+                Action::Fullscreen => return Signal::Fullscreen,
+                Action::Quit => return Signal::Quit,
+                _ => {}
+            }
+            return Signal::None;
+        }
         match action {
             Action::Timeline(control) => self.timeline_control(control),
             Action::StartAfterStory => return self.start_after_story(),
@@ -822,6 +846,7 @@ impl Ui {
                     self.audio.pause_scene_audio();
                 }
                 if view == View::Title {
+                    self.toast = None;
                     self.autosave();
                     self.navigation.clear();
                     self.start_title_audio();
@@ -851,6 +876,9 @@ impl Ui {
                     return Signal::None;
                 }
                 if self.view == View::CgGallery && self.cg_gallery.back() {
+                    return Signal::None;
+                }
+                if self.view == View::Achievements && self.achievements.close_memory() {
                     return Signal::None;
                 }
                 if self.view == View::History && self.history.close_languages() {
@@ -1072,6 +1100,8 @@ impl Ui {
                     self.automatic = false;
                 }
             }
+            Action::HistoryJump(index) => self.begin_history_jump(index),
+            Action::FinishHistoryJump => {}
             Action::HistoryVoice(id) => {
                 if self.audio.previewing_clip(&id) {
                     self.audio.stop_preview();
@@ -1105,9 +1135,14 @@ impl Ui {
                 let max = self.review_page_count().saturating_sub(1);
                 self.review_page = (self.review_page as i32 + delta).clamp(0, max as i32) as usize;
             }
+            Action::ReviewChapter(chapter) => self.select_review_chapter(chapter),
+            Action::ReviewChapterPage(delta) => self.scroll_review_chapters(delta),
+            Action::ReviewSearch => self.focus_review_search(),
+            Action::ReviewClearSearch => self.clear_review_query(),
             Action::Quit => return Signal::Quit,
             Action::Fullscreen => return Signal::Fullscreen,
             Action::Gallery(control) => self.gallery_control(control),
+            Action::Achievement(control) => self.achievement_control(control),
             Action::Music(control) => self.music_control(control),
             Action::SkipTitle => self.title.finish(),
             Action::TitleSelect(index) => self.select_title(index),
@@ -1176,6 +1211,10 @@ impl Ui {
             _ => MusicContext::Scene,
         };
         self.audio.update_mix(delta, music_context);
+        if matches!(self.view, View::Play | View::End) && !self.review_mode {
+            self.achievements.tick_notice(delta, !self.settings.no_window_animation);
+        }
+        self.save_achievements();
         self.tick_collection(delta);
         if self.title_background() && self.view != View::MusicRoom {
             self.tick_title_orbs(delta);
@@ -1213,6 +1252,9 @@ impl Ui {
             })
         {
             self.perform(Action::Advance);
+        }
+        if self.view == View::History && self.history.tick_rewind(delta) {
+            self.perform(Action::FinishHistoryJump);
         }
         if self
             .toast
@@ -1333,9 +1375,9 @@ impl Ui {
         self.buttons.push(Button { rect, action });
     }
 
-    fn draw_direction_layers(&self, f: &mut Frame, text_fade: f32) {
+    fn draw_direction_layers(&self, f: &mut Frame, state: &StageState, now: u64, text_fade: f32) {
         let mut layers = Vec::new();
-        for active in &self.director.state.psc {
+        for active in &state.psc {
             if let Some(definition) = self.director.psc_definition(active.index) {
                 for layer in &definition.layers {
                     if layer.visible {
@@ -1346,7 +1388,7 @@ impl Ui {
         }
         layers.sort_by_key(|(_, _, layer)| layer.object_offset);
         for (active, definition, layer) in layers {
-            let elapsed = self.director.now_ms.saturating_sub(active.started_ms);
+            let elapsed = now.saturating_sub(active.started_ms);
             let Some(frame) = self
                 .animations
                 .sample(&layer.animation, layer.start_set, elapsed)
@@ -1389,7 +1431,7 @@ impl Ui {
                 f.rect([x, y, 929., 1.], [0.45, 0.55, 0.68, alpha * 0.6]);
             } else {
                 let light_background = matches!(
-                    resource_scene(&self.director.state.resource),
+                    resource_scene(&state.resource),
                     Scene::Snow | Scene::White
                 );
                 let color = if light_background {
@@ -1400,10 +1442,10 @@ impl Ui {
                 let key = format!("psc{}.{}", active.index, layer.object_offset);
                 if let Some(credit) = &definition.credit {
                     let heading = resource.starts_with("SPSCJOB");
-                    let text = if heading {
-                        &credit.heading
-                    } else {
-                        &credit.names
+                    let text = match (heading, credit.heading.as_str()) {
+                        (true, heading) => heading,
+                        (false, "program") => "murongxin",
+                        (false, _) => credit.names.as_str(),
                     };
                     if !light_background {
                         f.game_text(
@@ -1422,6 +1464,136 @@ impl Ui {
                         color,
                     );
                 }
+            }
+        }
+    }
+
+    fn draw_story_stage(&self, f: &mut Frame, state: &StageState, now: u64, hide_portraits: bool, in_play: bool) {
+        let transition = state.transition.as_ref();
+        if let Some(transition) = transition.filter(|t| t.progress(now) < 1.) {
+            let fade = transition.progress(now);
+            let card_text_start = f.text.len();
+            stage::draw(
+                f,
+                &transition.from,
+                if hide_portraits {
+                    &[]
+                } else {
+                    &transition.from_portraits
+                },
+                1.,
+                stage::Effects {
+                    composition: Some(&transition.from_composition),
+                    filter: &transition.from_filter,
+                    tone: transition.from_tone,
+                    motion: transition.from_motion.as_ref(),
+                    change: None,
+                    now,
+                    animations: &self.animations,
+                    botan: None,
+                },
+            );
+            if let Some(calendar) = &transition.from_calendar {
+                calendar::draw(
+                    f,
+                    calendar,
+                    now,
+                    in_play,
+                );
+            }
+            // Text is composited after quads; explicitly fade outgoing
+            // source title cards rather than relying on the next background.
+            for text in &mut f.text[card_text_start..] {
+                text.color[3] = (text.color[3] as f32 * (1. - fade)) as u8;
+            }
+            self.draw_direction_layers(f, state, now, 1. - fade);
+            stage::draw(
+                f,
+                &transition.to,
+                if hide_portraits {
+                    &[]
+                } else {
+                    &transition.to_portraits
+                },
+                fade,
+                stage::Effects {
+                    composition: Some(&transition.to_composition),
+                    filter: &transition.to_filter,
+                    tone: transition.to_tone,
+                    motion: None,
+                    change: None,
+                    now,
+                    animations: &self.animations,
+                    botan: None,
+                },
+            );
+        } else {
+            stage::draw(
+                f,
+                &state.resource,
+                if hide_portraits {
+                    &[]
+                } else {
+                    &state.portraits
+                },
+                1.,
+                stage::Effects {
+                    composition: Some(&state.effects.composition),
+                    filter: &state.filter_mode,
+                    tone: *state.flags.get("@キャラ色").unwrap_or(&0),
+                    motion: state.portrait_motion.as_ref(),
+                    change: if hide_portraits {
+                        None
+                    } else {
+                        state.portrait_change.as_ref()
+                    },
+                    now,
+                    animations: &self.animations,
+                    botan: state.effects.botan.as_ref(),
+                },
+            );
+            self.draw_direction_layers(f, state, now, 1.);
+            if let Some(calendar) = &state.calendar {
+                calendar::draw(
+                    f,
+                    calendar,
+                    now,
+                    in_play,
+                );
+            }
+        }
+    }
+
+    fn draw_story_overlays(&self, f: &mut Frame, state: &StageState, now: u64) {
+        stage::overlays(
+            f,
+            &state.effects,
+            now,
+            self.settings.text_mode.primary() == FontTarget::Japanese,
+        );
+        if let Some(skill) = &state.effects.skill_master {
+            let t =
+                (now.saturating_sub(skill.started_ms) as f32 / 1000.).min(1.);
+            let y = 260. + 38. * (1. - t);
+            f.rect([240., y, 800., 88.], [0.93, 0.96, 1., t * 0.93]);
+            let blocks = text::language_blocks(
+                &skill.text,
+                &skill.japanese,
+                self.settings.text_mode,
+                [260., y + 12., 760., 72.],
+                28.,
+                2,
+            );
+            let start = f.text.len();
+            text::draw_blocks(
+                f,
+                "skill.master",
+                &blocks,
+                None,
+                [38, 66, 92, (255. * t) as u8],
+            );
+            for line in &mut f.text[start..] {
+                line.style.centered = true;
             }
         }
     }
@@ -1450,6 +1622,10 @@ impl Ui {
             self.draw_cg_gallery(&mut f);
             return f;
         }
+        if self.view == View::Achievements {
+            self.draw_achievements(&mut f);
+            return f;
+        }
         if self.view == View::MusicRoom {
             self.draw_music_room(&mut f);
             if let Some((message, started)) = &self.toast {
@@ -1460,136 +1636,18 @@ impl Ui {
         if self.title_background() {
             self.draw_title_background(&mut f);
         } else {
-            let hide_portraits = self.confirmation_replaces_stage_portraits();
-            let transition = self.director.state.transition.as_ref();
-            if let Some(transition) = transition.filter(|t| t.progress(self.director.now_ms) < 1.) {
-                let fade = transition.progress(self.director.now_ms);
-                let card_text_start = f.text.len();
-                stage::draw(
-                    &mut f,
-                    &transition.from,
-                    if hide_portraits {
-                        &[]
-                    } else {
-                        &transition.from_portraits
-                    },
-                    1.,
-                    stage::Effects {
-                        composition: Some(&transition.from_composition),
-                        filter: &transition.from_filter,
-                        tone: transition.from_tone,
-                        motion: transition.from_motion.as_ref(),
-                        change: None,
-                        now: self.director.now_ms,
-                        animations: &self.animations,
-                        botan: None,
-                    },
-                );
-                if let Some(calendar) = &transition.from_calendar {
-                    calendar::draw(
-                        &mut f,
-                        calendar,
-                        self.director.now_ms,
-                        self.view == View::Play,
-                    );
-                }
-                // Text is composited after quads; explicitly fade outgoing
-                // source title cards rather than relying on the next background.
-                for text in &mut f.text[card_text_start..] {
-                    text.color[3] = (text.color[3] as f32 * (1. - fade)) as u8;
-                }
-                self.draw_direction_layers(&mut f, 1. - fade);
-                stage::draw(
-                    &mut f,
-                    &transition.to,
-                    if hide_portraits {
-                        &[]
-                    } else {
-                        &transition.to_portraits
-                    },
-                    fade,
-                    stage::Effects {
-                        composition: Some(&transition.to_composition),
-                        filter: &transition.to_filter,
-                        tone: transition.to_tone,
-                        motion: None,
-                        change: None,
-                        now: self.director.now_ms,
-                        animations: &self.animations,
-                        botan: None,
-                    },
-                );
-            } else {
-                stage::draw(
-                    &mut f,
-                    &self.director.state.resource,
-                    if hide_portraits {
-                        &[]
-                    } else {
-                        &self.director.state.portraits
-                    },
-                    1.,
-                    stage::Effects {
-                        composition: Some(&self.director.state.effects.composition),
-                        filter: &self.director.state.filter_mode,
-                        tone: *self.director.state.flags.get("@キャラ色").unwrap_or(&0),
-                        motion: self.director.state.portrait_motion.as_ref(),
-                        change: if hide_portraits {
-                            None
-                        } else {
-                            self.director.state.portrait_change.as_ref()
-                        },
-                        now: self.director.now_ms,
-                        animations: &self.animations,
-                        botan: self.director.state.effects.botan.as_ref(),
-                    },
-                );
-                self.draw_direction_layers(&mut f, 1.);
-                if let Some(calendar) = &self.director.state.calendar {
-                    calendar::draw(
-                        &mut f,
-                        calendar,
-                        self.director.now_ms,
-                        self.view == View::Play,
-                    );
-                }
-            }
+            self.draw_story_stage(&mut f, &self.director.state, self.director.now_ms,
+                self.confirmation_replaces_stage_portraits(), self.view == View::Play);
         }
         if self.view != View::Title {
-            stage::overlays(
-                &mut f,
-                &self.director.state.effects,
-                self.director.now_ms,
-                self.settings.text_mode.primary() == FontTarget::Japanese,
-            );
-            if let Some(skill) = &self.director.state.effects.skill_master {
-                let t =
-                    (self.director.now_ms.saturating_sub(skill.started_ms) as f32 / 1000.).min(1.);
-                let y = 260. + 38. * (1. - t);
-                f.rect([240., y, 800., 88.], [0.93, 0.96, 1., t * 0.93]);
-                let blocks = text::language_blocks(
-                    &skill.text,
-                    &skill.japanese,
-                    self.settings.text_mode,
-                    [260., y + 12., 760., 72.],
-                    28.,
-                    2,
-                );
-                let start = f.text.len();
-                text::draw_blocks(
-                    &mut f,
-                    "skill.master",
-                    &blocks,
-                    None,
-                    [38, 66, 92, (255. * t) as u8],
-                );
-                for line in &mut f.text[start..] {
-                    line.style.centered = true;
-                }
-            }
+            self.draw_story_overlays(&mut f, &self.director.state, self.director.now_ms);
         }
         if self.view == View::Play && !self.review_mode && !self.menu.closing() {
             self.cg_gallery.observe_stage(&f);
+        }
+        if self.view == View::History && self.history.rewinding() {
+            self.draw_history_rewind(&mut f);
+            return f;
         }
         if menu::is_menu(self.view) || self.menu.closing() {
             f.frost = Some((f.quads.len(), f.text.len(), self.menu.amount));
@@ -1894,6 +1952,9 @@ impl Ui {
             // System feedback stays above all UI text and outside scene shake.
             toast::draw(&mut f, message, started.elapsed());
         }
+        if matches!(self.view, View::Play | View::End) && !self.review_mode {
+            self.draw_achievement_notice(&mut f);
+        }
         f
     }
 }
@@ -2144,7 +2205,7 @@ mod tests {
         for elapsed in [500, 1250, 2500, 5250, 6000] {
             ui.director.now_ms = started_ms + elapsed;
             let mut frame = Frame::default();
-            ui.draw_direction_layers(&mut frame, 1.);
+            ui.draw_direction_layers(&mut frame, &ui.director.state, ui.director.now_ms, 1.);
             assert!(
                 frame
                     .text

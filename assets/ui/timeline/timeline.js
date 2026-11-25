@@ -1,7 +1,8 @@
 import {buildGraph,caption,CARD,COLUMN} from './graph.js';
 import {cardHeight, CHOICE_HEADER, traceNode, traceOption} from './branches.js';
-import {Camera} from './viewport.js';
+import {Camera,ATLAS_Z} from './viewport.js';
 import {DETAIL_Z} from './route-layout.js';
+import {createMinimap} from './minimap.js';
 
 const $=s=>document.querySelector(s);
 function el(tag,cls,text){
@@ -13,6 +14,7 @@ const picture=(n,large=false)=>new URL('image?id='+encodeURIComponent(n.id)+(lar
 let map,cam,current,chosen,filter=null,visible=null,bookmark,dirs,atlasDay='',viewMode='',rendered=new Map(),folded=new Set(),seen=new Set(),active=new Set();
 const stage=$('#stage'), nodesLayer=$('#nodes'), tracks=$('#tracks'), atlas=$('#atlas');
 const routeList=$('#route-list');
+const mountAtlasHover=atlasHover(atlas);
 const ctx=tracks.getContext('2d');
 const isSmall=()=>matchMedia('(max-width:650px)').matches;
 let dirOpen=!isSmall();
@@ -20,11 +22,10 @@ let noticeTimer, hovered=null, pinned=null, hoverNode=null, library=false, libra
 let focusedOption=null, nodeTrail=null;
 const theme=getComputedStyle(document.documentElement);
 const upstreamColor=theme.getPropertyValue('--upstream').trim(),downstreamColor=theme.getPropertyValue('--downstream').trim();
-const spineBand=theme.getPropertyValue('--spine-band').trim(),savedPath=theme.getPropertyValue('--leaf').trim(),paper=theme.getPropertyValue('--card').trim();
-const ATLAS_Z=.085;
+const spineBand=theme.getPropertyValue('--spine-band').trim(),savedPath=theme.getPropertyValue('--leaf').trim(),paper=theme.getPropertyValue('--canvas').trim();
 let wheelAnchor=null;
 let legendBook=null;
-let routeSlots, atlasHighlight=null;
+let routeSlots,renderMinimap;
 const bookKey=after=>after?'after':'school';
 const bookTitle=after=>after?'After Story':'学园篇';
 function setLegend(after){
@@ -38,6 +39,7 @@ function setLegend(after){
 }
 function legendAt(e){
   const target=e.target;
+  if(target.closest('#navigator'))return;
   const item=target.closest('[data-book]');
   if(item){setLegend(item.dataset.book==='after');return;}
   if(e.type==='focusin' || library || target.closest('.map-heading'))return;
@@ -50,7 +52,7 @@ function legendAt(e){
     x=e.clientX-stage.getBoundingClientRect().left;
     if(x<0||x>cam.w)return;
   }
-  setLegend((x-cam.x)/cam.z>=map.bookBoundary);
+  setLegend(cam.worldAt(x)>=map.bookBoundary);
 }
 function currentTrace(){
   const row=hovered || (!hoverNode && (focusedOption || pinned));
@@ -80,8 +82,8 @@ function setDir(open){
   cam?.update();
 }
 function toolbar(){
-  $('#out').onclick=()=>cam.zoom(cam.z/1.22);$('#in').onclick=()=>cam.zoom(cam.z*1.22);
-  $('#scale').onclick=()=>cam.zoom(1);$('#fit').onclick=()=>{library=false;filter=null;hideDetails();clearFolds();cam.fit();};
+  $('#out').onclick=()=>zoomAtCenter(cam.z/1.22);$('#in').onclick=()=>zoomAtCenter(cam.z*1.22);
+  $('#scale').onclick=()=>zoomAtCenter(1);$('#fit').onclick=()=>{library=false;filter=null;hideDetails();clearFolds();cam.fit();};
   $('#locate').onclick=()=>{library=false;filter=null;clearFolds();hideDetails();setLegend(current.route.after);chosen=current;cam.focus(current);stage.focus();};
   $('#all').onclick=()=>{filter=null;hideDetails();cam.update();if(isSmall())setDir(false);};
   $('#collapse').onclick=()=>setDir(false);$('#expand').onclick=()=>setDir(true);
@@ -109,8 +111,6 @@ function directory(){
       b.dataset.legendBook=bookKey(route.after);b.dataset.route=route.id;b.style.setProperty('--route',route.color);
       b.append(el('i','swatch'),el('span','',route.name));
       if(route===current.route)b.append(el('span','saved-mark','当前'));
-      b.onpointerenter=b.onfocus=()=>atlasHighlight?.(route);
-      b.onpointerleave=b.onblur=()=>atlasHighlight?.(null);
       slot.append(b);dirs.set(route,b);
     }
     fragment.append(slot);
@@ -404,18 +404,17 @@ function atlasTransfers(canvas,rows,x0,x1,focus){
   const plot=body.querySelector('.span-plot');
   const left=plot.getBoundingClientRect().left-body.getBoundingClientRect().left, width=plot.clientWidth;
   if(width<=0)return;
-  const rowY=new Map([...rows].map(([r,row])=>[r,row.offsetTop+row.offsetHeight/2]));
-  const x=value=>left+Math.max(0,Math.min(1,(value-x0)/(x1-x0)))*width;
+  const rowY=new Map([...rows].map(([r,row])=>[r,row.offsetTop+row.offsetHeight*.66]));
+  const x=value=>left+Math.max(0,Math.min(1,cam.screenX(value)/cam.w))*width;
   const junctions=new Map();
   for(const {a,b} of map.edges){
     if(a.route.after!==b.route.after || a.route.spine===b.route.spine)continue;
     const route=a.route.spine?b.route:a.route;
-    if(focus && focus!==route && focus!==(a.route.spine?a.route:b.route))continue;
+    if(focus!==a.route && focus!==b.route)continue;
     if(Math.max(a.x,b.x)<x0 || Math.min(a.x,b.x)>x1)continue;
     const fromCentre=a.route.spine;
-    // On the whole map show the first departure and last return for each route.
-    // Focusing a row unfolds the junctions on every date of its story.
-    const key=route.id+'/'+fromCentre+(focus?'/'+a.day.key+'/'+b.day.key:'');
+    // Keep one departure or return per route and date pair.
+    const key=[route.id,fromCentre,a.day.key,b.day.key].join('/');
     const old=junctions.get(key);
     if(!old || (fromCentre?a.x<old.a.x:b.x>old.b.x))junctions.set(key,{a,b,route});
   }
@@ -424,15 +423,66 @@ function atlasTransfers(canvas,rows,x0,x1,focus){
     const bend=Math.abs(bx-ax)<9?8:0;
     pen.beginPath();pen.moveTo(ax,ay);
     pen.bezierCurveTo((ax+bx)/2+bend,ay,(ax+bx)/2+bend,by,bx,by);
-    pen.strokeStyle=route.color;pen.lineWidth=focus?1.9:1.3;pen.globalAlpha=focus ? .88 : .62;pen.stroke();
-    pen.beginPath();pen.arc(bx,by,focus?2.3:1.7,0,2*Math.PI);pen.fillStyle=route.color;pen.fill();
+    pen.strokeStyle=route.color;pen.lineWidth=2.5;pen.globalAlpha=.98;pen.stroke();
+    pen.beginPath();pen.arc(bx,by,2.3,0,2*Math.PI);pen.fillStyle=route.color;pen.fill();
   }
+}
+function atlasHover(host){
+  const marker=el('div','atlas-date-marker'),label=el('b');
+  marker.setAttribute('aria-hidden','true');marker.append(label);marker.hidden=true;
+  let plot,highlight,ticks=[],pointer=null;
+
+  function show(target,clientX){
+    const item=target?.closest('.atlas-route, #route-list button[data-route]');
+    if(!host.hidden)highlight?.(item?.dataset.route);
+    const span=target?.closest('.atlas-span');
+    if(!plot || !span || !host.contains(span) || host.hidden){
+      if(!marker.hidden){
+        marker.hidden=true;
+        for(const {tick} of ticks)tick.classList.remove('beneath-date');
+      }
+      return;
+    }
+    const bounds=plot.getBoundingClientRect();
+    if(clientX==null){
+      const rect=span.getBoundingClientRect();
+      clientX=rect.left+rect.width/2;
+    }
+    const x=Math.max(0,Math.min(clientX-bounds.left,bounds.width));
+    if(label.textContent!==span.dataset.date)label.textContent=span.dataset.date;
+    marker.hidden=false;
+    const width=label.getBoundingClientRect().width,left=Math.max(0,Math.min(x-width/2,bounds.width-width));
+    marker.style.setProperty('--tick-x',x+'px');
+    label.style.left=left+'px';
+    for(const {tick,start,end} of ticks){
+      tick.classList.toggle('beneath-date',start<left+width+3 && end>left-3);
+    }
+  }
+  function refresh(){
+    if(pointer)show(document.elementFromPoint(pointer.x,pointer.y),pointer.x);
+    else show(document.activeElement?.matches(':focus-visible')?document.activeElement:null);
+  }
+  for(const surface of [host,routeList]){
+    surface.addEventListener('pointermove',e=>{
+      if(e.pointerType==='touch')return;
+      pointer={x:e.clientX,y:e.clientY};show(e.target,e.clientX);
+    });
+    surface.addEventListener('pointerleave',()=>{pointer=null;refresh();});
+    surface.addEventListener('focusin',e=>{pointer=null;show(e.target);});
+    surface.addEventListener('focusout',e=>{if(!pointer)show(e.relatedTarget);});
+    surface.addEventListener('scroll',refresh,{passive:true});
+  }
+  return (axisPlot,onRoute)=>{
+    plot=axisPlot;highlight=onRoute;
+    ticks=Array.from(plot.children,tick=>({tick,start:tick.offsetLeft,end:tick.offsetLeft+tick.offsetWidth}));
+    plot.append(marker);refresh();
+  };
 }
 function renderAtlas(){
   // At very small scales a date band stays legible even when thousands of scenes project onto one pixel.
-  const w=cam.w,x0=-cam.x/cam.z,x1=(w-cam.x)/cam.z;
-  const range=Math.max(1,x1-x0), pct=x=>(x-x0)/range*100;
-  const key=[Math.round(x0),Math.round(x1),w,cam.h,filter?.id].join(':');
+  const w=cam.w,x0=cam.worldAt(0),x1=cam.worldAt(w);
+  const pct=x=>cam.screenX(x)/w*100;
+  const key=[cam.x,cam.z,w,cam.h,dirOpen,filter?.id].join(':');
   if(atlasDay===key)return;atlasDay=key;
   const oldScroll=dirOpen?routeList.scrollTop:atlas.scrollTop;const fragment=document.createDocumentFragment();
   const axis=el('div','atlas-axis');
@@ -447,9 +497,9 @@ function renderAtlas(){
   if(bothBooks){
     const seam=el('span','atlas-seam','After Story');seam.style.left=split+'%';ap.append(seam);
   }
-  const body=el('div','atlas-tracks'),canvas=el('canvas','atlas-crossings'),rows=new Map();
+  const body=el('div','atlas-tracks'),canvas=el('canvas','atlas-crossings'),rows=new Map(),groups=new Map();
   body.style.setProperty('--book-split',Math.max(0,Math.min(100,split))+'%');
-  canvas.setAttribute('aria-hidden','true');body.append(canvas);fragment.append(body);
+  canvas.hidden=true;canvas.setAttribute('aria-hidden','true');body.append(canvas);fragment.append(body);
 
   for(const routes of routeSlots){
     const r=el('div','atlas-row');
@@ -458,12 +508,29 @@ function renderAtlas(){
     for(const route of routes){
       const book=bookKey(route.after);r.dataset[book]=route.id;
       if(route.spine)r.classList.add(book+'-spine');
+      const group=el('div','atlas-route');
+      group.dataset.route=route.id;group.style.setProperty('--route',route.color);
+      groups.set(route.id,group);plot.append(group);
+      let named=false;
       for(const span of route.spans){
-        if(span.last.x<x0||span.first.x>x1)continue;
+        if(span.last.x+CARD/2<x0||span.first.x>x1)continue;
         const lo=Math.max(0,pct(span.first.x)),hi=Math.min(100,pct(span.last.x+CARD/2));
-        const t=button(route.spine?'spine-span':'',null,()=>chooseRoute(route,span.first));t.title=route.name+' · '+span.first.day.name;
-        t.setAttribute('aria-label',bookTitle(route.after)+' · '+t.title);t.dataset.book=book;
-        t.style.setProperty('--route',route.color);t.style.left=lo+'%';t.style.width=(hi-lo)+'%';plot.append(t);
+        const enter=()=>chooseRoute(route,span.first.x>=x0?span.first:
+          route.nodes.find(n=>n.day===span.first.day && n.x>=x0) || span.last);
+        const t=button(route.spine?'atlas-span spine-span':'atlas-span',null,enter);t.title=route.name+' · '+span.first.day.name;
+        t.setAttribute('aria-label',bookTitle(route.after)+' · '+t.title);t.dataset.book=book;t.dataset.date=span.first.day.name;
+        t.style.left=lo+'%';t.style.width=(hi-lo)+'%';group.append(t);
+        if(!named){
+          // Shrink the leading space when the name would run into the next book or off screen.
+          const start=route.after?Math.max(0,split):0,end=route.after?100:Math.min(100,split);
+          const band=el('div','atlas-name-band');
+          band.style.left=start+'%';band.style.right=(100-end)+'%';
+          band.style.setProperty('--indent',((lo-start)/Math.max(.001,end-start)*100)+'%');
+          const label=button('atlas-name',route.name,enter);
+          label.dataset.book=book;
+          label.dataset.route=route.id;label.title=t.title;label.setAttribute('aria-label',t.getAttribute('aria-label'));
+          band.append(label);group.append(band);named=true;
+        }
       }
       if(route===current.route&&current.x>=x0&&current.x<=x1){
         const m=el('i','atlas-current');m.title='当前位置';m.style.left=pct(current.x)+'%';plot.append(m);
@@ -473,19 +540,16 @@ function renderAtlas(){
     r.dataset.route=r.dataset[legendBook]||'';body.append(r);
   }
   let highlighted;
-  function transfers(route){
-    if(highlighted===route)return;
-    highlighted=route;atlasTransfers(canvas,rows,x0,x1,route);
+  function transfers(routeId){
+    if(highlighted===routeId)return;
+    groups.get(highlighted)?.classList.remove('is-focused');
+    groups.get(routeId)?.classList.add('is-focused');
+    highlighted=routeId;
+    canvas.hidden=!routeId;
+    body.classList.toggle('has-route-focus',Boolean(routeId));
+    if(routeId)atlasTransfers(canvas,rows,x0,x1,map.routes.find(r=>r.id===routeId));
   }
-  const hoverRow=e=>{
-    const row=e.target.closest('.atlas-row');
-    transfers(map.routes.find(r=>r.id===row?.dataset.route)||null);
-  };
-  body.onpointermove=hoverRow;body.onfocusin=hoverRow;
-  body.onpointerleave=()=>transfers(null);
-  body.onfocusout=e=>{if(!body.contains(e.relatedTarget))transfers(null);};
-  atlasHighlight=transfers;
-  atlas.replaceChildren(fragment);atlas.scrollTop=oldScroll;transfers(null);
+  atlas.replaceChildren(fragment);atlas.scrollTop=oldScroll;mountAtlasHover(ap,transfers);
 }
 function renderLibrary(){
   const key=filter?.id||'all';
@@ -528,12 +592,12 @@ function renderLibrary(){
 function render(){
   if(!cam)return;
   const w=cam.w,h=cam.h,z=cam.z;
-  const percent=z<.01?(100*z).toFixed(1):Math.round(100*z);
+  const percent=z<.01?(100*z).toFixed(z<.001?2:1):Math.round(100*z);
   $('#scale').textContent=percent+'%';$('#out').disabled=z<=cam.minimum()+1e-9;$('#in').disabled=z>=2;
   for(const [r,b] of dirs)b.setAttribute('aria-pressed',String(r===filter));
   $('#all').setAttribute('aria-pressed',String(!filter));
   const overview=!library && z<ATLAS_Z;
-  const left=-cam.x/z,right=(cam.w-cam.x)/z;
+  const left=cam.worldAt(0),right=cam.worldAt(w);
   routeList.classList.toggle('both-books',overview && left<map.bookBoundary && right>map.bookBoundary);
   if(library||overview){hoverNode=null;hovered=null;focusedOption=null;}
   if(z<DETAIL_Z){hovered=null;focusedOption=null;}
@@ -542,28 +606,29 @@ function render(){
   legend.hidden=!trail || !!trail.row;
   legend.classList.toggle('isolated',!!trail && !trail.edges.size);
   $('.hints').hidden=!legend.hidden;
-  if(!overview)atlasHighlight=null;
   document.querySelector('.body').classList.toggle('library',library);
   $('#shared-view').setAttribute('aria-pressed',String(library));
   $('#shared-view').textContent=library?'返回路线图':'共通段落';
-  $('#fit').setAttribute('aria-pressed',String(overview && z<=cam.minimum()+1e-9 && cam.x>=-1 && cam.x+map.width*z<=w+1));
+  const wholeMap=overview && z<=cam.minimum()+1e-9 && cam.x>=-1 && cam.x+map.width*z<=w+1;
+  $('#fit').setAttribute('aria-pressed',String(wholeMap));
   $('#passages').hidden=!library;
   atlas.hidden=!overview;tracks.hidden=overview||library;nodesLayer.hidden=overview||library;
   $('#scale').disabled=library;$('#out').disabled=library||z<=cam.minimum()+1e-9;$('#in').disabled=library||z>=2;
   if(library||overview)$('#spine-label').hidden=true;
   if(library){
-    $('#day').textContent='共通段落';renderLibrary();viewMode='library';return;
+    renderMinimap(false);$('#day').textContent='共通段落';renderLibrary();viewMode='library';return;
   }
   if(right<map.bookBoundary)setLegend(false);
   else if(left>=map.bookBoundary)setLegend(true);
-  const day=map.days.findLast(d=>d.x<=(w/2-cam.x)/z)||map.days[0];
+  const centerX=cam.worldAt(w/2);
+  const day=map.days.findLast(d=>d.x<=centerX)||map.days[0];
   $('#day').textContent=overview?'路线总览':day.name;
   $('#browsing').textContent=filter?filter.name:'';
   if(overview){
     if(viewMode!=='overview'){nodesLayer.replaceChildren();rendered.clear();}
-    viewMode='overview';renderAtlas();return;
+    viewMode='overview';renderAtlas();renderMinimap(!wholeMap);return;
   }
-  viewMode='graph';atlasDay='';drawLines(trail);
+  renderMinimap(true);viewMode='graph';atlasDay='';drawLines(trail);
   const onScreen=new Set(),cards=[];
   if(z>=DETAIL_Z){
     for(const n of map.nodes){
@@ -606,48 +671,91 @@ function atlasFraction(clientX){
   const plot=atlas.querySelector('.axis-plot').getBoundingClientRect();
   return (clientX-plot.left)/plot.width;
 }
+// Atlas rows are fixed screen positions. On entering the graph, get the
+// vertical coordinate from a scene at the pointed date, including in empty rows.
+function anchorGraphAt(worldX,x,y,routeId){
+  const z=cam.z;
+  cam.x=x-worldX*z;
+  const left=-cam.x/z,right=(cam.w-cam.x)/z;
+  const route=map.routes.find(r=>r.id===routeId);
+  const local=route?.nodes.filter(n=>n.x>=left && n.x<=right && visibleNode(n));
+  let anchor,anchorY=0,distance=Infinity;
+  const candidates=local?.length?local:map.nodes;
+  for(const n of candidates){
+    if(!visibleNode(n))continue;
+    const dx=Math.abs(n.x-worldX),ny=z>=DETAIL_Z?n.y:n.stop.y;
+    if(dx<distance || (dx===distance && Math.abs(ny)<Math.abs(anchorY))){
+      anchor=n;anchorY=ny;distance=dx;
+    }
+  }
+  if(!anchor)return;
+  const [width,height]=z>=DETAIL_Z?dims(anchor,z):sampleSize(z);
+  const top=$('.map-heading').offsetHeight;
+  const padX=Math.min(width/2,cam.w/2),padY=Math.min(height/2,(cam.h-top)/2);
+  const sx=cam.screenX(anchor.x);
+  if(sx<0 || sx>cam.w)cam.x+=Math.max(padX,Math.min(cam.w-padX,sx))-sx;
+  cam.y=Math.max(top+padY,Math.min(cam.h-padY,y))-anchorY*z;
+}
+// Sparse dates and the switch from compact stops to full cards can leave
+// the pointer over a gap. Keep its exact projection while any scene is in view.
+function recoverEmptyGraph(x,y){
+  const z=cam.z,detail=z>=DETAIL_Z,top=$('.map-heading').offsetHeight;
+  const halfWidth=detail?CARD*z/2:0;
+  const occupied=map.nodes.some(n=>{
+    const sx=cam.x+n.x*z;
+    if(sx+halfWidth<4 || sx-halfWidth>cam.w-4 || !visibleNode(n))return false;
+    const sy=cam.y+(detail?n.y:n.stop.y)*z;
+    const halfHeight=detail?cardHeight(n)*z/2:0;
+    return sy+halfHeight>=top+4 && sy-halfHeight<=cam.h-4;
+  });
+  if(!occupied)anchorGraphAt(cam.worldAt(x),x,y);
+}
+function zoomAtCenter(z){
+  const rect=stage.getBoundingClientRect();
+  zoomAt(z,rect.left+rect.width/2,rect.top+rect.height/2);
+}
 function wheelZoom(e){
-  if(library)return;
-  cam.flush();
-  const hit=document.elementFromPoint(e.clientX,e.clientY);
+  if(library || e.target.closest('.map-heading'))return;
   e.preventDefault();
   const unit=e.deltaMode===1?16:e.deltaMode===2?cam.h:1;
-  const next=cam.limit(cam.z*Math.exp(-e.deltaY*unit*.0016));
-  if(next===cam.z)return;
   legendAt(e);
-
+  zoomAt(cam.z*Math.exp(-e.deltaY*unit*.0016),e.clientX,e.clientY);
+}
+function zoomAt(z,clientX,clientY){
+  cam.flush();
+  const next=cam.limit(z);
+  if(next===cam.z)return;
+  const hit=document.elementFromPoint(clientX,clientY);
   const stageRect=stage.getBoundingClientRect();
-  const x=e.clientX-stageRect.left,y=e.clientY-stageRect.top;
-  const fromAtlas=cam.z<ATLAS_Z,toAtlas=next<ATLAS_Z;
-  const worldX=((fromAtlas?atlasFraction(e.clientX)*cam.w:x)-cam.x)/cam.z;
+  const x=clientX-stageRect.left,y=clientY-stageRect.top;
+  const fromAtlas=cam.z<ATLAS_Z,toAtlas=next<ATLAS_Z,zoomingIn=next>cam.z;
+  const pointedX=cam.worldAt(fromAtlas?atlasFraction(clientX)*cam.w:x);
+  const worldX=fromAtlas?Math.max(0,Math.min(map.days.at(-1).end,pointedX)):pointedX;
   const card=hit?.closest('#nodes .node');
   const node=card && map.byId.get(card.dataset.id);
   const rect=card?.getBoundingClientRect();
-  const row=hit?.closest('.atlas-row')?.dataset.route;
   wheelAnchor=node && next<DETAIL_Z && !toAtlas?{node,mode:card.dataset.mode==='dot'?'dot':'sample'}:null;
   cam.zoom(next,x,y);
   if(!fromAtlas && toAtlas)cam.flush();
   if(toAtlas){
-    cam.x=atlasFraction(e.clientX)*cam.w-worldX*next;
+    cam.x=atlasFraction(clientX)*cam.w-cam.axis.project(worldX,next)*next;
+    cam.y=cam.h/2;
     if(!fromAtlas && node && !dirOpen){
       const routeRow=atlas.querySelector(`.atlas-row[data-${bookKey(node.route.after)}="${node.route.id}"]`).getBoundingClientRect();
-      atlas.scrollTop+=routeRow.top+routeRow.height/2-e.clientY;
+      atlas.scrollTop+=routeRow.top+routeRow.height/2-clientY;
     }
   }else if(node){
     // Hold the exact spot in the on-screen card, including off-centre hits.
     const [width,height]=next>=DETAIL_Z?dims(node,next):wheelAnchor.mode==='dot'?[14,14]:sampleSize(next);
-    const dx=((e.clientX-rect.left)/rect.width-.5)*width;
-    const dy=((e.clientY-rect.top)/rect.height-.5)*height;
+    const dx=((clientX-rect.left)/rect.width-.5)*width;
+    const dy=((clientY-rect.top)/rect.height-.5)*height;
     const worldY=next>=DETAIL_Z?node.y:node.stop.y;
-    cam.x=e.clientX-stageRect.left-node.x*next-dx;
-    cam.y=e.clientY-stageRect.top-worldY*next-dy;
+    cam.x=x-node.x*next-dx;
+    cam.y=y-worldY*next-dy;
   }else if(fromAtlas){
-    cam.x=e.clientX-stageRect.left-worldX*next;
-    const route=map.routes.find(r=>r.id===row);
-    if(route){
-      const nearest=route.nodes.reduce((a,b)=>Math.abs(b.x-worldX)<Math.abs(a.x-worldX)?b:a);
-      cam.y=e.clientY-stageRect.top-(next>=DETAIL_Z?nearest.y:nearest.stop.y)*next;
-    }
+    anchorGraphAt(worldX,x,y,hit?.closest('.atlas-route')?.dataset.route);
+  }else if(zoomingIn){
+    recoverEmptyGraph(x,y);
   }
   cam.update();
 }
@@ -660,7 +768,7 @@ function keys(e){
     else $('#fit').click();
     e.preventDefault();return;
   }
-  if(library || e.target.closest('.answer,.fold,.map-heading') || (e.target.closest('button,a')&&!stage.contains(e.target)))return;
+  if(library || e.target.closest('.answer,.fold,.map-heading,#navigator') || (e.target.closest('button,a')&&!stage.contains(e.target)))return;
   const n=chosen||current;
   if(e.key==='Enter'){e.preventDefault();entry(n);return;}
   if(e.key===' '){e.preventDefault();showDetails(n);return;}
@@ -679,12 +787,24 @@ async function json(url){
 }
 async function init(){
   const [raw,progress]=await Promise.all([json(new URL('graph',api)),json(new URL('progress',api))]);
-  map=buildGraph(raw);bookmark=progress;current=map.byId.get(progress.current)||map.start;chosen=current;
+  map=buildGraph(raw, {
+    routeInk:key=>theme.getPropertyValue('--line-'+key).trim(),
+    choiceInks:theme.getPropertyValue('--choice-inks').trim().split(/\s+/),
+  });
+  bookmark=progress;current=map.byId.get(progress.current)||map.start;chosen=current;
   seen=new Set(progress.visited);active=new Set(progress.path.slice(1).map((id,i)=>progress.path[i]+'|'+id));
   $('#saved-route').textContent=(current.route.after?'After Story':'学园篇')+' · '+current.route.name;
   $('#saved-place').textContent=current.day.name+' · '+caption(current.title)+(progress.answer?' · 上次选择「'+progress.answer+'」':'');
   $('#counts').textContent='全部 '+map.nodes.length.toLocaleString('zh-CN')+' 个节点　·　已走过 '+seen.size;
-  setLegend(current.route.after);directory();toolbar();cam=new Camera(stage,map,render);cam.focus(current);$('#loading').hidden=true;
+  setLegend(current.route.after);directory();toolbar();cam=new Camera(stage,map,render);
+  const navigatorPanel=$('#navigator');
+  renderMinimap=createMinimap(navigatorPanel,cam,atlas,routeSlots,worldX=>{
+    wheelAnchor=null;
+    if(cam.z>=ATLAS_Z)recoverEmptyGraph(cam.w/2,cam.h/2);
+    setLegend(worldX>=map.bookBoundary);
+  });
+  navigatorPanel.addEventListener('wheel',wheelZoom,{passive:false});
+  cam.focus(current);$('#loading').hidden=true;
   let restore;
   try{restore=JSON.parse(sessionStorage.getItem('timeline-design-view'));if(restore?.url!==location.search || restore?.layout!==2)restore=null;}catch{}
   if(restore && restore.current===current.id){
@@ -692,8 +812,14 @@ async function init(){
     filter=map.routes.find(r=>r.id===restore.filter)||null;chosen=map.byId.get(restore.chosen)||current;
     for(const id of restore.folded||[])if(map.byId.has(id))folded.add(map.byId.get(id));
     visible=map.visible(folded);setDir(restore.directory);cam.z=Math.min(2,Math.max(cam.minimum(),restore.z));cam.x=restore.x;cam.y=restore.y;
+    if(!restore.weightedAtlas && cam.z<ATLAS_Z){
+      if(cam.z<=cam.minimum()+1e-9)cam.fit();
+      else cam.x=cam.w/2-cam.axis.project((cam.w/2-restore.x)/restore.z,cam.z)*cam.z;
+    }
     setLegend(restore.legendBook?restore.legendBook==='after':chosen.route.after);
-    if(restore.details)showDetails(chosen);cam.update();
+    if(restore.details)showDetails(chosen);
+    if(!library && cam.z>=ATLAS_Z)recoverEmptyGraph(cam.w/2,cam.h/2);
+    cam.update();
   }
   const params=new URLSearchParams(location.search);
   if(!restore && !params.has('view') && !params.has('node'))cam.zoom(.54,...cam.point(current),current);
@@ -710,7 +836,7 @@ async function init(){
   document.addEventListener('pointerdown',()=>{wheelAnchor=null;});
   stage.addEventListener('click',e=>{if(!library && !e.target.closest('button,.node,.atlas-row')){hideDetails();stage.focus({preventScroll:true});cam.update();}});
   window.addEventListener('keydown',keys);
-  const saveView=()=>{try{sessionStorage.setItem('timeline-design-view',JSON.stringify({layout:2,url:location.search,library,legendBook,current:current.id,chosen:chosen.id,filter:filter?.id,x:cam.x,y:cam.y,z:cam.z,directory:dirOpen,details:!$('#details').hidden,folded:[...folded].map(n=>n.id)}));}catch{}};
+  const saveView=()=>{try{sessionStorage.setItem('timeline-design-view',JSON.stringify({layout:2,weightedAtlas:true,url:location.search,library,legendBook,current:current.id,chosen:chosen.id,filter:filter?.id,x:cam.x,y:cam.y,z:cam.z,directory:dirOpen,details:!$('#details').hidden,folded:[...folded].map(n=>n.id)}));}catch{}};
   window.addEventListener('pagehide',saveView);
   let version=JSON.stringify(await json(new URL('version',api)));
   setInterval(async()=>{try{const v=JSON.stringify(await json(new URL('version',api)));if(v!==version){saveView();location.reload();}}catch{}},1600);

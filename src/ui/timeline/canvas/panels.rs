@@ -5,7 +5,7 @@ pub(super) fn directory(f: &mut Frame, b: &mut Vec<Button>, s: &Timeline) {
         return;
     }
     let w = s.left();
-    f.rect([0., 64., w, s.bottom() - 64.], color(PAPER, 1.));
+    f.rect([0., 64., w, s.bottom() - 64.], color(PANEL, 1.));
     f.rect([w - 1., 64., 1., s.bottom() - 64.], color(RULE, 1.));
     label(
         f,
@@ -53,12 +53,12 @@ pub(super) fn directory(f: &mut Frame, b: &mut Vec<Button>, s: &Timeline) {
             continue;
         };
         if s.browsing == Some(id) {
-            f.rect(clip, color(mix(PAPER, route.ink, 0.14), 1.));
+            f.rect(clip, color(mix(PANEL, route.ink, 0.14), 1.));
         }
         if route.rank == 0 {
             for edge in [y, y + row - 1.] {
                 if edge >= area[1] && edge < s.bottom() {
-                    f.rect([8., edge, w - 17., 1.], color([218, 204, 179], 1.));
+                    f.rect([8., edge, w - 17., 1.], color([85, 79, 78], 1.));
                 }
             }
         }
@@ -71,7 +71,7 @@ pub(super) fn directory(f: &mut Frame, b: &mut Vec<Button>, s: &Timeline) {
             &route.name,
             [32., y + 4., w - 40., 24.],
             14.,
-            ink(if route.rank == 0 { [114, 84, 48] } else { TEXT }),
+            ink(if route.rank == 0 { route.ink } else { TEXT }),
         );
         f.text.last_mut().unwrap().clip = Some(clip);
         if id == MAP.route_ids[s.current] {
@@ -156,7 +156,7 @@ pub(super) fn library(
             continue;
         }
         let [x, y, w, h] = r;
-        f.rect(r, color(PAPER, 1.));
+        f.rect(r, color(PANEL, 1.));
         outline(f, r, 1., RULE);
         still(f, engine, s, section.scene, [x, y, 90., h]);
         let fs = 15.;
@@ -236,6 +236,21 @@ pub(super) fn library(
     s.library_scroll = s.library_scroll.min(s.library_height);
 }
 
+fn detail_button(
+    f: &mut Frame,
+    b: &mut Vec<Button>,
+    key: &str,
+    name: &str,
+    r: Rect,
+    c: Control,
+    enabled: bool,
+) {
+    f.rect(r, color([230, 233, 223], 1.));
+    outline(f, r, 1., [184, 193, 179]);
+    control(f, b, key, name, r, c, false, enabled);
+    f.text.last_mut().unwrap().color = ink(if enabled { PAPER_INK } else { [108, 117, 110] });
+}
+
 pub(super) fn details(
     f: &mut Frame,
     b: &mut Vec<Button>,
@@ -271,7 +286,7 @@ pub(super) fn details(
         ),
         [180., y + 4., 1050., 21.],
         13.,
-        ink(ACTIVE),
+        ink(PAPER_INK),
     );
     label(
         f,
@@ -279,7 +294,7 @@ pub(super) fn details(
         &short(&MAP.nodes[i].title, 1060., 21.),
         [180., y + 24., 1070., 32.],
         21.,
-        ink(TEXT),
+        ink(PAPER_INK),
     );
     f.text
         .last_mut()
@@ -344,7 +359,7 @@ pub(super) fn details(
                     &format!("共用 · {names}"),
                     [850., y + 4., 405., 22.],
                     13.,
-                    ink(ACTIVE),
+                    ink(PAPER_INK),
                 );
             }
         }
@@ -363,26 +378,24 @@ pub(super) fn details(
     let pages = links.len().div_ceil(4).max(1);
     s.detail_page = s.detail_page.min(pages - 1);
     for (j, (text, c)) in links.iter().skip(s.detail_page * 4).take(4).enumerate() {
-        control(
+        detail_button(
             f,
             b,
             &format!("tl-detail-link-{j}"),
             &short(text, 205., 16.),
             [180. + j as f32 * 224., y + 62., 218., 31.],
             c.clone(),
-            false,
             true,
         );
     }
     if pages > 1 {
-        control(
+        detail_button(
             f,
             b,
             "tl-detail-prev",
             "‹",
             [1092., y + 62., 34., 31.],
             Control::DetailPage(-1),
-            false,
             s.detail_page > 0,
         );
         label(
@@ -391,16 +404,15 @@ pub(super) fn details(
             &format!("{} / {pages}", s.detail_page + 1),
             [1132., y + 66., 70., 25.],
             13.,
-            ink(QUIET),
+            ink([82, 103, 90]),
         );
-        control(
+        detail_button(
             f,
             b,
             "tl-detail-next",
             "›",
             [1208., y + 62., 34., 31.],
             Control::DetailPage(1),
-            false,
             s.detail_page + 1 < pages,
         );
     }

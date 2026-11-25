@@ -1,0 +1,127 @@
+{
+  "status": "adopted",
+  "assets": [
+    {
+      "resource": "FGKY07A",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-7bb6ad6b-99ec-4b8b-a918-46409056772b.png",
+      "prompt": "Use case: lighting-weather.\nAsset type: CLANNAD remake FGKY07A complete opaque event CG, landscape 1672x941.\nINPUT 1 is the CURRENT REMAKE EDIT TARGET. Preserve Kyou's exact identity, face, crying expression, body scale, hand pose, costume, camera tilt and entire widescreen composition.\nINPUT 2 is the ORIGINAL GAME atmospheric reference ONLY: recover its tangible downpour and thoroughly drenched feeling, without adopting its older face proportions, crop or rendering.\n\nSCENE: Fujibayashi Kyou stands alone in dark deserted woodland under relentless heavy rain, hunched shoulders, both of her own hands held tightly together at her chest. Her violet eyes are partly open, filled with tears, brows painfully knitted, mouth OPEN in a small vulnerable crying/speaking shape. She is cold, distressed and soaked. Keep this exact emotional acting, tear tracks and gaze, not a smile or a different face.\n\nCHANGE ONLY THE CONNECTED RAIN / WETNESS:\n- Layer believable diagonal rainfall through foreground, character plane and distant trees. Follow the current image's existing rain fall direction and tilted perspective. Fine bright streaks must visibly pass IN FRONT of hair, face margins, ribbon, sleeves and hands, with some larger softly focused near-camera drops. Keep face and fingers legible. Rain must not stop at the silhouette.\n- Wet long violet hair: subtly heavier connected locks, irregular soft water sheen, rivulets and beads on fringe and long strands, droplets detaching from tips. Keep exact hair outline, length, color, movement and single white lace bow. Avoid dense parallel metallic white hair stripes.\n- Clear water beads/rivulets along the lace bow, cheeks, chin and bare fingers, blending with the existing crying tears. Preserve tears and sad identity.\n- Make cream school jacket and white/burgundy sailor collar visibly rain-soaked through cooler slightly deeper fabric tones, uneven damp patches on shoulders and sleeves, damp fold valleys, thin streams and small wet edge glints. Keep all cloth fully OPAQUE, covered and structurally unchanged. No transparency, underwear detail, new skin exposure, shiny latex or exaggerated body contours.\n- Add restrained cold gray-green rain haze between existing forest layers, wet sheen on existing foliage/trunks/path and fine splash texture where rain reaches ground. Overcast diffuse light, subdued heavy storm air. No sunbeams, lightning, magic, new scenery, uniform blur or merely darkening everything.\n\nLOCK: Kyou's visible purple eyes and their construction, head angle, head/neck connection, teenage body proportions, face, blush, small OPEN crying mouth, both clasped hands and individual fingers, shoulders and elbows, cream/burgundy/navy school uniform, exact objects, original current subject scale and tilted camera/crop. Do not recompose or shrink her. One coherent refined anime CG, no other person, umbrella, new prop, text, UI, watermark or collage.",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "alpha": false,
+      "output": "assets/art/may13/FGKY07A.png",
+      "sha256": "d6d82283cbdaf02913ba8899b85b750e11598ec7c56b42a17123fc2202818cfe",
+      "generator": "built-in image_gen",
+      "status": "adopted",
+      "character": "Kyou Fujibayashi",
+      "variant": "Teary partly open purple eyes and small open crying/speaking mouth; heavier rain and drenched surfaces.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/style-trials/kyou-crying-rain-v1/before/FGKY07A.png",
+          "sha256": "281a23d58b10ab75489b5c67ab2030940cabfdca3fbee845d23726cd9f9b13f3",
+          "role": "current scene and identity edit target; rain/wetness only"
+        },
+        {
+          "path": "reference/original/images/FGKY07A/FGKY07A.png",
+          "sha256": "55da4cc08c301cc7844983ab29ee2348d289e69c557696b7be659ec1af2c21c2",
+          "role": "original heavy downpour atmosphere only"
+        }
+      ],
+      "trial_alias": "assets/art/style-trials/kyou-crying-rain-v1/FGKY07A.png",
+      "user_acceptance": "approved"
+    },
+    {
+      "resource": "FGKY07B",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-ae44d09c-b098-4840-81aa-7514b8aec92b.png",
+      "prompt": "Use case: precise-object-edit / identity-preserve.\nAsset: CLANNAD remake FGKY07B, one opaque landscape CG, 1672x941.\nIMAGE 1 is the NEW HEAVY-RAIN FGKY07A MASTER and precise edit target.\nIMAGE 2 is the CURRENT FGKY07B expression reference ONLY.\nKeep IMAGE 1 exactly intact except for the following tiny facial acting change, matching IMAGE 2's variant:\nB EXPRESSION: both purple eyes fully CLOSED in natural tense curved eyelids, eyebrows raised/knitted with grief, mouth CLOSED as a short strained slightly downturned line. Keep her crying tears and flushed cheeks. She is quietly holding back sobs, not smiling. Preserve the exact eye sockets, face shape, head angle and character identity.\n\nLOCK the entire image 1: same Kyou, head and teenage body size, hair geometry and flowing long purple locks, one white lace side bow, same two hands clasped at her chest with identical fingers and sleeves, hunched shoulders, complete cream/burgundy/navy opaque school uniform, same diagonal camera and crop. Preserve every improvement in the new rain master: thick layered foreground rainfall across the figure, rain-soaked darkened fabric, wet hair/ribbon, skin and hand rivulets, cold diffuse gray-green woodland haze, wet foliage/path. Match the same rain direction, density, scene objects, colors and contrast.\nNo extra people, pose changes, shrinking figure, scene redraw, additional props, umbrella, sun, lightning, text, UI or watermark. No transparency in cloth or extra exposure. Change only the eyelids, brows and mouth needed for this closed-eye closed-mouth expression.",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "alpha": false,
+      "output": "assets/art/may13/FGKY07B.png",
+      "sha256": "c02dca9a6b987ead270fb249714e48eeedb3d5454a79d2ff3f777b1fa3869a03",
+      "generator": "built-in image_gen",
+      "status": "adopted",
+      "character": "Kyou Fujibayashi",
+      "variant": "Closed grief-stricken eyes and closed strained mouth, tears retained; same enhanced rain master.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/style-trials/kyou-crying-rain-v1/FGKY07A.png",
+          "sha256": "d6d82283cbdaf02913ba8899b85b750e11598ec7c56b42a17123fc2202818cfe",
+          "role": "enhanced rain master and exact edit target; change facial acting only"
+        },
+        {
+          "path": "assets/art/style-trials/kyou-crying-rain-v1/before/FGKY07B.png",
+          "sha256": "e6ab89a0bdf920000700d4dd4f10510642534bed4fab3e84a80730f877c533fa",
+          "role": "current closed-eye closed-mouth expression reference only"
+        }
+      ],
+      "trial_alias": "assets/art/style-trials/kyou-crying-rain-v1/FGKY07B.png",
+      "user_acceptance": "approved"
+    }
+  ],
+  "user_acceptance": "approved",
+  "before": [
+    {
+      "resource": "FGKY07A",
+      "output": "assets/art/style-trials/kyou-crying-rain-v1/before/FGKY07A.png",
+      "sha256": "281a23d58b10ab75489b5c67ab2030940cabfdca3fbee845d23726cd9f9b13f3",
+      "original_record": {
+        "resource": "FGKY07A",
+        "output": "assets/art/may13/FGKY07A.png",
+        "reference": "reference/original/images/FGKY07A/FGKY07A.png",
+        "alpha": false,
+        "prompt": "Use case: illustration-story. One final CLANNAD remake visual-novel full event CG, widescreen 16:9, 1536x864. Input 1 is ORIGINAL identity, expression, costume and camera reference only. Redraw in clean confident thick-to-thin anime contours, refined controlled interior detail, soft coherent cel shading. Natural head/neck/shoulder anatomy and hands. Hair has overlapping broad and medium locks, modest selected tapered strand detail, soft varied broad low-contrast highlights; no dense parallel white stripes, oily metallic ribbons, plastic sheets or blurry featureless masses. Matte fabric and coherent gentle folds. Preserve intentional camera tilt. No captions, UI, watermark, extra people. PERSON: Fujibayashi Kyou in same violet long hair and white lace ribbon and cream white/burgundy sailor uniform, both hands gently clasped tightly together at chest, fingers correct, shoulders hunched. Forward three-quarter waist-up with tilted camera; purple eyes partly open teary and mouth open crying/speaking, pain and vulnerability, blush, wet bangs. BACKGROUND: heavy diagonal rain dark wooded riverside, deep green trees and wet gray path; restrained rain light without white highlight stripes in hair.",
+        "reference_inputs": [
+          {
+            "path": "reference/original/images/FGKY07A/FGKY07A.png",
+            "sha256": "55da4cc08c301cc7844983ab29ee2348d289e69c557696b7be659ec1af2c21c2",
+            "role": "original-game identity, variant and composition reference"
+          }
+        ],
+        "generator": "built-in image_gen",
+        "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-db700370-4c69-465c-8563-7bd1c15af6d7.png",
+        "size": [
+          1672,
+          941
+        ],
+        "sha256": "281a23d58b10ab75489b5c67ab2030940cabfdca3fbee845d23726cd9f9b13f3"
+      }
+    },
+    {
+      "resource": "FGKY07B",
+      "output": "assets/art/style-trials/kyou-crying-rain-v1/before/FGKY07B.png",
+      "sha256": "e6ab89a0bdf920000700d4dd4f10510642534bed4fab3e84a80730f877c533fa",
+      "original_record": {
+        "resource": "FGKY07B",
+        "output": "assets/art/may13/FGKY07B.png",
+        "reference": "reference/original/images/FGKY07B/FGKY07B.png",
+        "alpha": false,
+        "prompt": "Use case: identity-preserve. Asset FGKY07B, one widescreen16:9 final PNG. IMAGE1 is the just-generated SAME-BATCH master/edit target, preserve its whole scene, identity, clean linework, proportions, layered hair and restrained sheen, matte costume, camera and light. IMAGE2 is original-game reference for THIS variant meaning and any changed object/expression only, do not bring its old glossy hair rendering back. Change only this exact variant: Kyou hands clasped in rain: both eyes completely CLOSED, eyebrows sad and knitted, mouth CLOSED as a short tense line, no open speaking mouth; keep tears and blush as original. Do not add UI, words or watermark. Keep hands anatomically correct and hair locks continuous, no dense oily highlight stripes.",
+        "reference_inputs": [
+          {
+            "path": "assets/art/may13/FGKY07A.png",
+            "sha256": "281a23d58b10ab75489b5c67ab2030940cabfdca3fbee845d23726cd9f9b13f3",
+            "role": "same-batch master for pose, costume and scene continuity"
+          },
+          {
+            "path": "reference/original/images/FGKY07B/FGKY07B.png",
+            "sha256": "c53d67b27f3c2b0b669fa4f71a59680f56d01666b26ff6252b406893f3f3dbf2",
+            "role": "original-game identity, variant and composition reference"
+          }
+        ],
+        "generator": "built-in image_gen",
+        "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-107d6799-8178-48d5-a043-425a254d5c90.png",
+        "size": [
+          1672,
+          941
+        ],
+        "sha256": "e6ab89a0bdf920000700d4dd4f10510642534bed4fab3e84a80730f877c533fa"
+      }
+    }
+  ]
+}

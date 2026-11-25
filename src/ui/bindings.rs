@@ -220,7 +220,7 @@ mod tests {
         ui.menu.tick(1000, false);
         let save = Shortcut::Save;
         ui.edit_binding(BindingAction::Edit(save, 1));
-        ui.mouse_released(MouseButton::Middle);
+        ui.mouse_released(MouseButton::Middle, &[]);
         assert_eq!(
             ui.inputs.edit.as_ref().unwrap().conflict.as_deref(),
             Some("MouseMiddle")
@@ -231,7 +231,7 @@ mod tests {
             Shortcut::Hide
         );
         ui.edit_binding(BindingAction::Edit(save, 1));
-        ui.mouse_released(MouseButton::Middle);
+        ui.mouse_released(MouseButton::Middle, &[]);
         ui.edit_binding(BindingAction::Confirm);
         for (i, k) in ["J", "K", "L"].iter().enumerate() {
             ui.edit_binding(BindingAction::Edit(save, i + 2));

@@ -210,13 +210,13 @@ fn draw_paths(f: &mut Frame, s: &Timeline, v: Rect) {
                     }
                 } else if e.adjacent {
                     if marked {
-                        curve(f, p, q, w + 3., color(PAPER, 1.), 0.);
+                        curve(f, p, q, w + 3., color(PANEL, 1.), 0.);
                     }
                     curve(f, p, q, w, t, 0.);
                 } else {
                     let pts: Vec<_> = e.points.iter().map(|p| at(s, p[0], p[1])).collect();
                     if marked {
-                        rounded(f, &pts, w + 3., color(PAPER, 1.), 24. * s.zoom);
+                        rounded(f, &pts, w + 3., color(PANEL, 1.), 24. * s.zoom);
                     }
                     rounded(f, &pts, w, t, 24. * s.zoom);
                 }
@@ -278,9 +278,9 @@ fn draw_card(
         f,
         r,
         border.map_or(1., |a| a.0),
-        border.map_or(mix(tone, PAPER, 0.40), |a| a.1),
+        border.map_or(mix(tone, PANEL, 0.40), |a| a.1),
     );
-    f.rect(r, color([255, 254, 253], 1.));
+    f.rect(r, color(CARD_INK,1.));
     let choice = detail && !p.rows.is_empty();
     let title_size = if detail { (16. * z).clamp(12., 23.) } else { 12. };
     let shared_size = (11. * z).clamp(9., 16.);
@@ -314,7 +314,7 @@ fn draw_card(
     let tag_w = (tag.chars().count() as f32 * tag_size + 8.).min(w);
     f.rect(
         [x, y, tag_w, tag_size * 1.5],
-        color(mix(tone, PAPER, 0.82), 1.),
+        color(mix(tone, PANEL, 0.82), 1.),
     );
     label(
         f,
@@ -327,7 +327,7 @@ fn draw_card(
     if choice {
         let fs = (15. * z).clamp(11., 22.);
         let band = fs * 1.6;
-        f.rect([x, y + image_h - band, w, band], color(TEXT, 0.85));
+        f.rect([x, y + image_h - band, w, band], color(PANEL, 0.92));
         label(
             f,
             format!("tl-question-{i}"),
@@ -341,7 +341,7 @@ fn draw_card(
             let rect = [x, y, w, ROW * z];
             let on = s.trace.origin == Some(Origin::Answer(i, j));
             if on {
-                f.rect(rect, color(mix(PAPER, row.ink, 0.17), 1.));
+                f.rect(rect, color(mix(PANEL, row.ink, 0.17), 1.));
             }
             f.rect([x, y, 3., ROW * z], color(row.ink, 1.));
             f.rect([x + 3., y, w - 3., 1.], color(RULE, 1.));
@@ -390,7 +390,7 @@ fn draw_card(
             if s.folded.contains(&i) { "+" } else { "−" },
             [fold[0] + 3., fold[1] - 1., 15., 18.],
             13.,
-            [255; 4],
+            ink(PANEL),
         );
         hit(buttons, fold, v, Control::Fold(i));
     } else {
@@ -431,7 +431,7 @@ fn draw_card(
         }
     }
     if faded {
-        f.rect(r, color(PAPER, 0.62));
+        f.rect(r, color(PANEL, 0.62));
         for t in &mut f.text[first..] {
             t.color[3] = 112;
         }
@@ -457,14 +457,14 @@ pub(super) fn draw(
                 && s.y - h / 2. < s.bottom()
             {
                 let label_y = s.y - h / 2. - 18.;
-                f.rect([x + 6., label_y, 52., 18.], color(PAPER, 0.96));
+                f.rect([x + 6., label_y, 52., 18.], color(PANEL, 0.96));
                 label(
                     f,
                     "tl-spine",
                     &MAP.routes[route].name,
                     [x + 10., label_y, 48., 18.],
                     11.,
-                    ink([116, 82, 40]),
+                    ink([229,189,133]),
                 );
                 label_drawn = true;
             }
@@ -575,7 +575,7 @@ pub(super) fn draw(
                 },
                 [marker[0] + 8., marker[1], 66., 21.],
                 13.,
-                [255; 4],
+                ink(PANEL),
             );
             hit(buttons, marker, v, Control::Pick(i));
         }

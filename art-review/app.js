@@ -7,6 +7,25 @@
     return;
   }
   data.characters = data.characters.filter(item => item.id !== 'CGBT');
+  // Chapter kind remains authoritative when an incremental index omits presentation.
+  const fitWholeImage = (info, presentation) => {
+    if (!info) return;
+    info.presentation = presentation;
+    info.bounds = [0, 0, info.width, info.height];
+  };
+  for (const asset of Object.values(data.chapterAssets || {})) {
+    if (!['background', 'cg', 'calendar'].includes(asset.kind)) continue;
+    const presentation = asset.kind === 'calendar' ? 'calendar' : 'scene';
+    for (const version of asset.versions) {
+      for (const info of Object.values(version.images)) fitWholeImage(info, presentation);
+    }
+  }
+  for (const group of data.characters) {
+    if (group.kind !== 'scene') continue;
+    for (const version of group.versions) {
+      for (const info of Object.values(version.images)) fitWholeImage(info, 'scene');
+    }
+  }
   const state = { mode: data.chapters?.length ? 'chapters' : 'characters', chapter: data.defaultChapter,
     character: data.defaultCharacter, kind: 'all', query: '', variant: null, modalIndex: 0 };
   const kindNames = { background: '背景', sprite: '立绘', cg: '事件 CG', calendar: '日期插画' };
@@ -74,7 +93,14 @@
     image.decoding = 'async';
     // Absolute positioning gives the image its display size before lazy loading.
     image.loading = lazy ? 'lazy' : 'eager';
-    image.addEventListener('load', () => positionFrame(frame));
+    image.addEventListener('load', () => {
+      if (info.naturalSize) {
+        info.width = image.naturalWidth;
+        info.height = image.naturalHeight;
+        info.bounds = [0, 0, info.width, info.height];
+      }
+      positionFrame(frame);
+    });
     image.addEventListener('error', () => {
       image.remove();
       frame.append(element('span', 'stage-error', '图片未找到，请刷新页面或重新准备素材。'));

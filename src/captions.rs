@@ -34,6 +34,8 @@ pub struct AlbumCover {
     pub blue_backdrop: bool,
     #[serde(default)]
     pub pale_backdrop: bool,
+    #[serde(default)]
+    pub baked_text: bool,
 }
 
 pub fn album_cover(resource: &str) -> Option<&'static AlbumCover> {
@@ -50,15 +52,16 @@ pub fn album_cover(resource: &str) -> Option<&'static AlbumCover> {
 #[cfg(test)]
 mod tests {
     #[test]
-    fn after36_delivered_album_reuses_case_with_original_english_title() {
+    fn after36_delivered_album_uses_approved_cover_with_printed_english_title() {
         let art = crate::assets::art("FGCD07").unwrap();
         let shared = crate::assets::art("FGCD01_ZH").unwrap();
-        assert_eq!((art.path, art.texture), (shared.path, shared.texture));
-        assert!(std::ptr::eq(art.bytes.as_ptr(), shared.bytes.as_ptr()));
+        assert_eq!(art.path, "assets/art/after36/FGCD07.png");
+        assert_ne!((art.path, art.texture), (shared.path, shared.texture));
         let caption = super::album_cover("fgcd07").unwrap();
         assert_eq!(caption.chinese, "Love & Spanner");
         assert_eq!(caption.japanese, caption.chinese);
         assert!(caption.pale_backdrop);
+        assert!(caption.baked_text);
         assert!(!caption.blue_backdrop);
         assert!(caption.red_prefix_chinese.is_empty());
     }
@@ -74,6 +77,7 @@ mod tests {
             assert_eq!(art.texture, first.texture);
             assert!(std::ptr::eq(art.bytes.as_ptr(), first.bytes.as_ptr()));
             let caption = super::album_cover(&id).unwrap();
+            assert!(!caption.baked_text);
             assert!(chinese.insert(caption.chinese.as_str()));
             assert!(japanese.insert(caption.japanese.as_str()));
             assert!(caption.chinese.starts_with(&caption.red_prefix_chinese));

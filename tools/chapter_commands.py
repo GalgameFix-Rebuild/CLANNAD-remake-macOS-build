@@ -84,8 +84,8 @@ def command(c,scene,line,text):
     elif m:=re.fullmatch(r'@GMES_CLS_ALL\((\d+)\)',text):
         emit('caption_clear',duration_ms=int(m[1]))
         emit('wait',duration_ms=int(m[1]),interruptible=True)
-    elif text in ['@WAIP_ANM_SO_SET(@ON)','@WAIP_ANM_SO_RESET']:
-        metadata('Original per-transition animation preference override; native authored transitions are always timed and resumable.')
+    elif text in ['@WAIP_ANM_SO_SET(@ON)', '@WAIP_ANM_SO_SET(@OFF)', '@WAIP_ANM_SO_RESET']:
+        metadata('The director applies this local animation preference to the enclosed transitions.')
     elif m:=re.fullmatch(r'@プレイデータ＿セーブ\((@\w+)\)',text):
         # Reserved IDs identify adapted system labels, not original story option rows.
         emit('choice',variable='@プレイデータ＿選択',system_dialog=True,options=[dict(text='保存学园篇数据，保留至 After Story',text_id=99005141,japanese_text='学園編のプレイデータを保存する'),dict(text='不保存本次学园篇数据',text_id=99005142,japanese_text='今回のプレイデータを保存しない')],macro_source=dict(file='_CL_forCLANNAD.inc',line=1170))

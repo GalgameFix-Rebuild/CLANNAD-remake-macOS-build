@@ -32,14 +32,13 @@
       "people": [
         "Nagisa Furukawa (school-day memory)"
       ],
-      "prompt": "Use case: style-transfer, original-faithful full opaque16:9 CLANNAD event CG FGNG16. The single input is ORIGINAL FGNG16 for exact camera, pose, composition, costume and dream environment, not its old pixel rendering. Repaint as refined clean painted anime. PERSON: Nagisa seen entirely from behind, solitary centered small figure from two antenna-like chestnut hair tufts to above knees, head turned away no face visible, coherent skull/neck and sloping shoulders, short chestnut bob locks ending at nape. Cream winter school uniform, large pale sailor collar with double burgundy stripes across back, navy pleated skirt, arms held quietly in front not extra arms; original modest upright slightly apprehensive posture. Clean thick-to-thin contour, layered broad/medium hair locks and sparse tapered accents, soft broad highlights without oily white ribbons, matte cloth and natural creases. BACKGROUND: original ethereal washed-out school-hill memory, pale blue sky opening behind her head, soft pink cherry blossom canopies along upper and side edges, faint cool blue-green hedge flecks at lower sides, enormous white luminous atmospheric void fading out her lower legs. Preserve original sparse dreamlike glow, do not invent rendered school gate/buildings/road/extra people/petals over face. Expand white and blossom edges horizontally to16:9 while keeping figure centered and original relative height about70 percent canvas, upper hair margin and lower soft fade. Preserve source soft light pink-white palette and diffuse backlight; increased drawing/anatomy quality without turning it into a normal detailed landscape or a transparent sprite. One full opaque PNG, no collage, UI/text/logo, border, sexualization, added objects or fingers.",
+      "prompt": "Make one small localized clothing edit to this finished 2D anime visual-novel CG of Nagisa Furukawa viewed directly from behind. Give the cream school uniform jacket a clearly defined but modestly fitted waist: smoothly bring in both jacket side contours at her natural waist, then let the jacket flare gently out again toward its existing hem over the pleated skirt. Adjust only the surrounding fabric folds and shading as needed so the tailoring looks natural, with some comfortable cloth ease, rather than skin-tight or an exaggerated hourglass. Preserve her anatomy and pose, the exact size, location and proportions of her head and shoulders, her chestnut bob hair and its highlights, antenna hairs, sailor collar and burgundy stripes, sleeves, skirt, legs, lighting, colors, and every part of the cherry-blossom background. Both arms remain concealed in front as before. Retain the original wide framing and girl scale. Only make the jacket waist taper more visible and elegant; do not add a belt, bow, fastener, exposed skin or accessories. No new objects, text or watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-5eadc679-ddeb-4bf6-ad86-9f524a96ffb0.png",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-2dac145d-30be-4736-aee7-9e7a700fe935.png",
       "reference_inputs": [
         {
-          "path": "reference/original/images/FGNG16/FGNG16.png",
-          "role": "Original exact identity/pose/expression/costume/composition and dream-light reference",
-          "sha256": "4dacd4691f69fcc9e818d3aaa4de89e2cc7645f2caf7a0880c866807d3bcebc7"
+          "path": "assets/art/style-trials/nagisa-back-view-v1/FGNG16.png",
+          "role": "Back-view refinement, preserved hair and composition; localized natural waist tailoring"
         }
       ],
       "size": [
@@ -52,15 +51,21 @@
         1672,
         941
       ],
-      "sha256": "1704eef740ca4f525f388aa773a15543ec0ca0dbd6dd294e9592969aa6af0ac7",
+      "sha256": "51395ba8c5e3de04707918f7b48f3ca32a5cce557e2dfe98815402a79242e7a9",
       "raw_generated_png_preserved": true,
-      "visual_review": "Full raw PNG viewed before adoption. Solitary rear-view Nagisa, connected head/neck/shoulders, two antenna tufts, original sailor collar and pleated skirt, quiet arms in front; white lower fade/pink blossoms/pale blue opening retained, no face/extra people/buildings. Raw bytes unchanged.",
+      "visual_review": "User-approved back-view hair refinement and natural jacket waist; composition, uniform and cherry-blossom memory atmosphere retained. Raw PNG unchanged.",
       "source_opaque_bounds": [
         0,
         0,
         1280,
         960
-      ]
+      ],
+      "mode": "RGB",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "trial_alias": "assets/art/style-trials/nagisa-back-view-v2/FGNG16.png",
+      "previous_output": "assets/art/style-trials/nagisa-back-view-v2/before/FGNG16.png",
+      "previous_sha256": "1704eef740ca4f525f388aa773a15543ec0ca0dbd6dd294e9592969aa6af0ac7"
     },
     {
       "resource": "FGNG17B",
@@ -71,35 +76,50 @@
       "people": [
         "Nagisa Furukawa (school-day memory)"
       ],
-      "prompt": "Use case: style-transfer, original-faithful full opaque16:9 CLANNAD event CG FGNG17B. The single input is ORIGINAL FGNG17B for exact identity/pose/expression/costume/white field, not its old pixel rendering. PERSON: frontal Nagisa in school-day memory, moderate youthful face/skull and coherent visible ear/neck/shoulders, recognizable chestnut short bob with two long thin antenna hair tufts and small visible red hairclip at right temple, amber-gold eyes OPEN looking gently toward viewer, tiny CLOSED gentle smile and faint cheek blush exactly original B. Torso leans slightly forward, shoulders modestly rounded and both upper arms slope inward, lower forearms/cuffs and dark schoolbag partly cut by bottom edge as original; hands remain below crop, do not invent hand gestures. Cream sailor uniform jacket with white collar and double burgundy stripes, soft dark navy high neck folded inner layer, visible silver buttons and blue/gold school crest at viewer-right chest; navy skirt/dark bag only where originally visible. Full coherent arms/chest/neck, modest normal uniform proportions. Clean confident thick-to-thin contours, layered broad and medium hair locks with overlap shadows and sparse tapered fine strands, broad soft low-contrast highlights, no dense parallel hair hatching or oily white strips. Fine expressive amber irises, soft cel/painterly shading, matte cloth. BACKGROUND: PURE luminous near-white dream field, no scenery, props or other people. Keep original centered nearly canvas-height head-to-lower-forearms composition, two tufts fully included with small top margin, same original camera, expand pure white sideways to16:9 without zooming face or changing body scale. Gentle diffuse high-key light and soft subtle white edge glow, no harsh rim. One full opaque PNG not transparent sprite, no UI/text/logo/collage, extra fingers/arms, medical props, sweat, tears or open mouth.",
+      "prompt": "Use approved FGNG17A dreamy remake as the master; preserve face shape, chestnut bob, pose, uniform, character scale, upper-left bloom, pink-pearl light and white dissolving edges. Change expression only: both amber-brown eyes open, tiny gentle closed smile and relaxed brows. Use this variant's previous remake and original only for expression distinction. Clean 2D anime painting; no new scenery, props or particles.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-92a6a10d-7048-4216-a3db-b96d353bb063.png",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-7a25adc6-0e2b-4fc6-957c-c51ffb0c9355.png",
       "reference_inputs": [
         {
+          "path": "assets/art/style-trials/nagisa-memory-smile-v2/FGNG17A.png",
+          "role": "Approved refined identity, pose, clothing and dreamy-light master",
+          "sha256": "911e9f29e13bada6472c664c687b9640cebfefb4c1cc700a69c12690e91c447c"
+        },
+        {
+          "path": "assets/art/style-trials/nagisa-memory-smile-v2/before/FGNG17B.png",
+          "role": "Previous expression variant: eye and mouth state only",
+          "sha256": "9855cd9174a677c5c206dbdb2c9a04b70a946457720a534acbd290dddb1f2429"
+        },
+        {
           "path": "reference/original/images/FGNG17B/FGNG17B.png",
-          "role": "Original exact identity/pose/expression/costume/composition and dream-light reference",
-          "sha256": "28d01b9840ee08bbb6f2cdcf5b4c4e1d295fac5df31af05cd14cf3e5b3308d31"
+          "role": "Original expression distinction"
         }
       ],
       "size": [
-        1672,
-        941
+        1670,
+        942
       ],
       "opaque_bounds": [
         0,
         0,
-        1672,
-        941
+        1670,
+        942
       ],
-      "sha256": "9855cd9174a677c5c206dbdb2c9a04b70a946457720a534acbd290dddb1f2429",
+      "sha256": "1e253ab8dc07d72ca5d66da679a91a91a80cc46d99498c8c040d4fe1792e2d55",
       "raw_generated_png_preserved": true,
-      "visual_review": "Full raw PNG viewed before adoption. Frontal gently leaning Nagisa, original open amber eyes and tiny closed gentle smile/faint blush, connected head/neck/shoulders and inward arms, school collar/high-neck/crest/buttons and lower crop retained. Pure white dream field, no hands invented or props added. Raw bytes unchanged.",
+      "visual_review": "User-approved pre-calibration dreamy-light series. Refined Nagisa identity and original expression variants preserved; raw PNG unchanged.",
       "source_opaque_bounds": [
         0,
         0,
         1280,
         960
-      ]
+      ],
+      "mode": "RGB",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "trial_alias": "assets/art/style-trials/nagisa-memory-smile-v2/FGNG17B.png",
+      "previous_output": "assets/art/style-trials/nagisa-memory-smile-v2/before/FGNG17B.png",
+      "previous_sha256": "9855cd9174a677c5c206dbdb2c9a04b70a946457720a534acbd290dddb1f2429"
     },
     {
       "resource": "FGNG17A",
@@ -110,40 +130,44 @@
       "people": [
         "Nagisa Furukawa (school-day memory)"
       ],
-      "prompt": "Use case: precise-object-edit. Asset type: one full opaque16:9 CLANNAD dream event CG FGNG17A. Image1 is newly selected FGNG17B EDIT TARGET. Image2 is ORIGINAL FGNG17A authoritative expression reference only. Change ONLY the face expression to: eyes gently CLOSED into the original joyful narrow arcs, tiny softly smiling mouth with just the original small pale lip/near-closed opening (not a big open grin), original faint blush. No tears or sweat. Preserve exact selected B adult Nagisa school-memory identity, head/ear/neck/shoulder anatomy, slight forward lean, antenna tufts, chestnut bob and red side clip, school-uniform collar/burgundy stripes/navy high neck/buttons/crest/matte fabric, full arm/forearm/cuff and schoolbag bottom cropping, head and body scale, pure luminous white background, original gentle diffuse light, palette and refined painted anime style. Both arms slope naturally inward; hands remain below lower crop, no new gestures. No pose/camera/body/hair/light changes, new props/scenery, extra hands/fingers, enlarged eyes, UI/text/collage or transparency. Preserve same16:9 white side space and original restrained smile/uncertainty. One opaquePNG.",
+      "prompt": "Preserve the refined Nagisa identity, closed-eye tender smile, head/body scale, school uniform and white memory composition. Restore original luminous dreamy quality: soft upper-left bloom, rosy pearl/lavender highlights, lifted shadows, gently softened contours dissolving into white; keep face and hair legible, no added scenery or particles.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7ec2af13-da85-4aaa-9554-022d00ba0cb7.png",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-e95daa2b-923c-4323-9e2c-429479d4fbff.png",
       "reference_inputs": [
         {
-          "path": "assets/art/after67/FGNG17B.png",
-          "role": "Selected same-group edit target, preserve camera/body/costume/light",
-          "sha256": "9855cd9174a677c5c206dbdb2c9a04b70a946457720a534acbd290dddb1f2429"
+          "path": "assets/art/style-trials/nagisa-memory-smile-v1/FGNG17A.png",
+          "role": "Refined identity, exact pose and expression"
         },
         {
           "path": "reference/original/images/FGNG17A/FGNG17A.png",
-          "role": "Original authoritative expression difference",
-          "sha256": "94583dab0bb9d97720a16ef5da375299e71d713301fad207c6ce96611bfee11c"
+          "role": "Original dreamy lighting and memory atmosphere"
         }
       ],
       "size": [
-        1672,
+        1670,
         941
       ],
       "opaque_bounds": [
         0,
         0,
-        1672,
+        1670,
         941
       ],
-      "sha256": "6995393cfabc5e792a5730d07e7293fe6e07738818bff1c796fa7a7b81cbb244",
+      "sha256": "911e9f29e13bada6472c664c687b9640cebfefb4c1cc700a69c12690e91c447c",
       "raw_generated_png_preserved": true,
-      "visual_review": "Full raw PNG viewed before adoption. Closed smiling eyes and tiny restrained pale smiling mouth, no big grin. Same selected B face/skull/neck/shoulders, inward arms/cuff and cropped schoolbag, sailor-uniform details, pure white field and diffuse light retained. No extra hands, props or scenery. Raw PNG bytes unchanged.",
+      "visual_review": "User-approved pre-calibration dreamy-light series. Refined Nagisa identity and original expression variants preserved; raw PNG unchanged.",
       "source_opaque_bounds": [
         0,
         0,
         1280,
         960
-      ]
+      ],
+      "mode": "RGB",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "trial_alias": "assets/art/style-trials/nagisa-memory-smile-v2/FGNG17A.png",
+      "previous_output": "assets/art/style-trials/nagisa-memory-smile-v2/before/FGNG17A.png",
+      "previous_sha256": "6995393cfabc5e792a5730d07e7293fe6e07738818bff1c796fa7a7b81cbb244"
     },
     {
       "resource": "FGNG17D",
@@ -154,40 +178,50 @@
       "people": [
         "Nagisa Furukawa (school-day memory)"
       ],
-      "prompt": "Use case: precise-object-edit. Asset type: one full opaque16:9 CLANNAD dream event CG FGNG17D. Image1 is newly selected FGNG17B EDIT TARGET. Image2 is ORIGINAL FGNG17D authoritative expression reference only. Change ONLY the face expression to: eyes OPEN in the same original amber shape and gaze, a tiny slightly OPEN hesitant neutral mouth instead of the base closed smile, original mildly uncertain expression and faint blush; keep the exact original D eyebrow difference subtle. No tears or sweat. Preserve exact selected B adult Nagisa school-memory identity, head/ear/neck/shoulder anatomy, slight forward lean, antenna tufts, chestnut bob and red side clip, school-uniform collar/burgundy stripes/navy high neck/buttons/crest/matte fabric, full arm/forearm/cuff and schoolbag bottom cropping, head and body scale, pure luminous white background, original gentle diffuse light, palette and refined painted anime style. Both arms slope naturally inward; hands remain below lower crop, no new gestures. No pose/camera/body/hair/light changes, new props/scenery, extra hands/fingers, enlarged eyes, UI/text/collage or transparency. Preserve same16:9 white side space and original restrained smile/uncertainty. One opaquePNG.",
+      "prompt": "Use approved FGNG17A dreamy remake as the master; preserve face shape, chestnut bob, pose, uniform, character scale, upper-left bloom, pink-pearl light and white dissolving edges. Change expression only: both amber-brown eyes open, tiny slightly parted mouth and a quiet hesitant expression. Use this variant's previous remake and original only for expression distinction. Clean 2D anime painting; no new scenery, props or particles.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-bd477fef-cf0f-4edb-9e81-d0171ab7aee4.png",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-75d97417-de9f-4a89-8197-75bdf7179361.png",
       "reference_inputs": [
         {
-          "path": "assets/art/after67/FGNG17B.png",
-          "role": "Selected same-group edit target, preserve camera/body/costume/light",
-          "sha256": "9855cd9174a677c5c206dbdb2c9a04b70a946457720a534acbd290dddb1f2429"
+          "path": "assets/art/style-trials/nagisa-memory-smile-v2/FGNG17A.png",
+          "role": "Approved refined identity, pose, clothing and dreamy-light master",
+          "sha256": "911e9f29e13bada6472c664c687b9640cebfefb4c1cc700a69c12690e91c447c"
+        },
+        {
+          "path": "assets/art/style-trials/nagisa-memory-smile-v2/before/FGNG17D.png",
+          "role": "Previous expression variant: eye and mouth state only",
+          "sha256": "796241facb1f3357a2bb45ce8d395936e66b4a8c6412f95dedaa2cc7b59cf81e"
         },
         {
           "path": "reference/original/images/FGNG17D/FGNG17D.png",
-          "role": "Original authoritative expression difference",
-          "sha256": "833e190f3edb2df8e8baff6c3930fcce69e5e085f3b9283704d579d5f4f81ea6"
+          "role": "Original expression distinction"
         }
       ],
       "size": [
-        1672,
-        941
+        1670,
+        942
       ],
       "opaque_bounds": [
         0,
         0,
-        1672,
-        941
+        1670,
+        942
       ],
-      "sha256": "796241facb1f3357a2bb45ce8d395936e66b4a8c6412f95dedaa2cc7b59cf81e",
+      "sha256": "c5e144b4962ebad7e988631afb65306a9aff79483f8daf5c610e7215821b9f4f",
       "raw_generated_png_preserved": true,
-      "visual_review": "Full raw PNG viewed before adoption. Open amber eyes and tiny slightly open hesitant mouth, subtle original uncertain expression. Same selected B face/skull/neck/shoulders, inward arms/cuff and cropped schoolbag, sailor-uniform details, pure white field and diffuse light retained. No extra hands, props or scenery. Raw PNG bytes unchanged.",
+      "visual_review": "User-approved pre-calibration dreamy-light series. Refined Nagisa identity and original expression variants preserved; raw PNG unchanged.",
       "source_opaque_bounds": [
         0,
         0,
         1280,
         960
-      ]
+      ],
+      "mode": "RGB",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "trial_alias": "assets/art/style-trials/nagisa-memory-smile-v2/FGNG17D.png",
+      "previous_output": "assets/art/style-trials/nagisa-memory-smile-v2/before/FGNG17D.png",
+      "previous_sha256": "796241facb1f3357a2bb45ce8d395936e66b4a8c6412f95dedaa2cc7b59cf81e"
     }
   ],
   "verification": "assets/art/after67-verification.json"

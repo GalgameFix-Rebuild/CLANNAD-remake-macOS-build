@@ -25,6 +25,19 @@ class AfterOpeningTests(unittest.TestCase):
   for n in self.nodes:
    line,tid=expected[n['id']];self.assertEqual(n['source']['line'],line);self.assertEqual(n['text'],rows[tid][3] or rows[tid][2])
   self.assertEqual(sum(n['source']['scene']=='seen6800' for n in self.nodes),115)
+ def test_normal_school_progress_uses_earned_flags_on_every_playthrough(self):
+  from tempfile import TemporaryDirectory
+  from after_story_profiles import completed_profile
+  with TemporaryDirectory() as folder:
+   path=Path(folder)/'school.json'
+   baseline,donation=completed_profile(self.old,path)
+   runs=json.loads(path.read_text())
+  for run in runs:
+   self.assertEqual(run['actual_ending'],run['requested_witness'])
+   self.assertEqual(run['permanent_flags'].get('@トゥルーエンドを見た',0),0)
+  self.assertEqual(baseline['@渚シナリオをクリアした'],1)
+  self.assertEqual(baseline['@光'],7)
+  self.assertEqual(donation['@ヒトデは親父にあげた'],1)
  def test_all_old_stages_and_endings_remain_closed(self):
   end=len(self.score['steps'])
   for a,b in zip(self.old['steps'],self.score['steps']):

@@ -1,0 +1,76 @@
+{
+  "status": "adopted",
+  "assets": [
+    {
+      "resource": "FGNG03",
+      "output": "assets/art/april19-21/FGNG03.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "sha256": "0162d893b615daea8702edef4df835b3b19eaa1eb117e4ff616f6f09325b2f70",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-c59e8c80-31f0-4cd7-a62e-6c7baf4ccc67.png",
+      "reference_inputs": [
+        {
+          "path": "assets/art/style-trials/nagisa-basketball-polish-v1/before/FGNG03.png",
+          "role": "current full scene edit target; preserve framing, pose, ball, school and rain",
+          "sha256": "fdd7ef1cab1b078265acd8a5196161a479f87f01e9d4b17296c21b1e641dca7c"
+        },
+        {
+          "path": "reference/original/images/FGNG03/FGNG03.png",
+          "role": "original narrative reference; quiet worried waiting pose and restrained expression",
+          "sha256": "2bad4a0d4f17171488bf8cbf4046c273824fcd11e9460ba587e1a52ad7dd1e06"
+        },
+        {
+          "path": "assets/art/april23-25/FGNG02A.png",
+          "role": "approved Nagisa character painting quality and identity; no sunset or tears transfer",
+          "sha256": "0d0042e0feb48bd4b36ac4b340149299f5a3e3675eb5d38a6245f6d7b5042a8c"
+        },
+        {
+          "path": "assets/art/april16-18/CGNG13.png",
+          "role": "supporting Nagisa identity, hair, eyes and costume only",
+          "sha256": "7ca1e50fc3da7e80ce0ce872e429c12758b50616a8553bb6c0b1c2f5c0e348c8"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "status": "adopted",
+      "prompt": "Use case: identity-preserve / style-transfer.\nAsset type: one complete CLANNAD remake FGNG03 event CG, polished anime visual-novel illustration, opaque landscape around 1672x941.\nImage 1 is the CURRENT FULL SCENE edit target: preserve its framing, tilted camera, placement and scale of the girl, basketball, school and fence.\nImage 2 is the ORIGINAL NARRATIVE reference: preserve the quiet waiting pose and exact emotional restraint, her closed/small resting mouth, concerned tired gaze and the wet rainy circumstances. It does not prescribe the old face rendering.\nImage 3 is the USER-APPROVED NAGISA CHARACTER PAINTING STANDARD. Use its recognizable face construction, sensitive eyes and mature drawing quality, adapted to this rainy pose. Do not transfer its sunset, trees, tears or background.\nImage 4 is supporting Nagisa identity only: chestnut-brown bob, two slender long antenna-like hair strands growing continuously from the crown, two red rectangular hairclips at her left temple, warm amber-brown eyes, gentle shy personality and recognizable school uniform.\n\nPRIMARY CHANGE: meaningfully REPAINT NAGISA as the same girl in the approved modern character drawing of Image 3, beyond adding surface detail to Image 1. Give her a gentle rounded cheek-to-jaw transition, delicate coherent nose/mouth/chin placement, naturally seated eyes with soft upper lids and layered amber irises, subtle facial volume and believable neck/shoulder anatomy. Preserve a high-school girl's age, vulnerability and recognizable Nagisa identity. Keep her head tilted and turned as in the rainy scene, with the face, neck and torso connected plausibly. Eye proportions and facial linework should feel considered and expressive, avoiding the current overlarge glittery eyes and extremely tiny sharp chin. Emotion is quiet worry, fatigue and patient sincerity while waiting alone without an umbrella; small closed resting lips, no grin, glamorous makeup or added crying trails.\nRepaint rain-damp brown hair as clear connected locks with soft grouped highlights and selected delicate strands; flattened/wet areas, droplets and a few face-adjacent strands are believable. Her face remains readable in gray daylight. No dense shiny wire-like hair strokes. Improve the figure's cohesive anatomy, collar/shoulder construction and softly folded opaque cream school jacket, white/burgundy sailor collar, navy high neck and pleated skirt. Keep the school crest. Exactly two hands gently cradle the SAME basketball at chest level in the SAME overlapping arrangement, fingers separated and naturally jointed, wrists connected to their own sleeves. Keep hand/ball contact and the original pose; no extra fingers, arms or objects.\n\nBACKGROUND / LIGHTING LOCK: heavy overcast rain at the school basketball court, teal metal sports fence and chain mesh, pale school facade with brick sections and windows, soaked dark ground with puddles and rain ripples. Keep their perspective and arrangement from Image 1. Gray diffuse sky light, cool ambient shadows, restrained warm skin; no sunbeams, sunset, blossoms, decorative bokeh, lens flare or dreamy glow. Preserve rain streaks and wet surfaces without obscuring the character. No new people, props, text, UI, watermark, collage or border. One coherent opaque scene; no crop, zoom or change to the camera angle.",
+      "trial_alias": "assets/art/style-trials/nagisa-basketball-polish-v1/FGNG03.png",
+      "user_acceptance": "approved"
+    }
+  ],
+  "user_acceptance": "approved",
+  "before": [
+    {
+      "resource": "FGNG03",
+      "output": "assets/art/style-trials/nagisa-basketball-polish-v1/before/FGNG03.png",
+      "sha256": "fdd7ef1cab1b078265acd8a5196161a479f87f01e9d4b17296c21b1e641dca7c",
+      "original_record": {
+        "resource": "FGNG03",
+        "reference": "reference/original/images/FGNG03/FGNG03.png",
+        "references": [
+          "reference/original/images/FGNG03/FGNG03.png"
+        ],
+        "input_images": [
+          {
+            "path": "reference/original/images/FGNG03/FGNG03.png",
+            "role": "original identity/expression/pose/scene reference",
+            "sha256": "2bad4a0d4f17171488bf8cbf4046c273824fcd11e9460ba587e1a52ad7dd1e06"
+          }
+        ],
+        "prompt": "Production CLANNAD remake FGNG03, event CG. Image 1 is the exact original camera, layout, people, pose, expression, clothing, objects, time, weather and lighting reference. Redraw as polished detailed anime visual-novel art. Preserve the actual original scene and every narrative object, naturally extend sideways to full 16:9, no stretching or arbitrary additions. Clean readable details and convincing light/shadow. Respect actual time, weather and physical light sources: overcast/rain remains cloudy with diffuse light; night interiors use room lamps, not sunset shafts. No invented dreamy atmosphere, extra blossoms/petals, bokeh, glow or new characters. Full opaque 16:9 landscape PNG, target 1672x941. No text, UI, logo, watermark, panels or collage.",
+        "alpha": false,
+        "output": "assets/art/april19-21/FGNG03.png",
+        "generator": "built-in image_gen",
+        "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-3b4c2b48-57d4-485b-961b-10a537e05630.png",
+        "size": [
+          1672,
+          941
+        ],
+        "sha256": "fdd7ef1cab1b078265acd8a5196161a479f87f01e9d4b17296c21b1e641dca7c",
+        "mode": "RGB"
+      }
+    }
+  ]
+}

@@ -20,8 +20,8 @@ impl Origin {
         }
     }
 }
-pub(super) const BEFORE: [u8; 3] = [146, 85, 18];
-pub(super) const AFTER: [u8; 3] = [20, 111, 105];
+pub(super) const BEFORE: [u8; 3] = [255,191,112];
+pub(super) const AFTER: [u8; 3] = [121,229,211];
 #[derive(Default)]
 pub(super) struct Trace {
     pub origin: Option<Origin>,

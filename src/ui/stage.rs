@@ -238,6 +238,9 @@ fn draw_album_title(
     cover: &clannad_remake::captions::AlbumCover,
     alpha: f32,
 ) {
+    if cover.baked_text {
+        return;
+    }
     let mode = f.text_mode;
     let lines: Vec<(FontTarget, f32, f32)> = if mode.bilingual() {
         let primary = mode.primary();

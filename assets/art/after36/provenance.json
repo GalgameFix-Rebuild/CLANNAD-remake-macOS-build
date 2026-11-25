@@ -1,10 +1,10 @@
 {
-  "scope": "Mid-July: thirteen Nagisa variants, one Yoshino denim expression, three summer apartment backgrounds and one shared delivered-CD alias.",
+  "scope": "Mid-July: thirteen Nagisa variants, one Yoshino denim expression, three summer apartment backgrounds and the approved delivered-CD cover.",
   "status": "completed",
   "user_acceptance": "pending",
   "copied_review_images": 0,
   "raw_pngs_preserved": true,
-  "newly_generated_images": 17,
+  "newly_generated_images": 18,
   "logical_resources": 18,
   "assets": [
     {
@@ -483,34 +483,20 @@
         "古河渚"
       ],
       "layout_reference": "CGNG16DZ",
-      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual novel sprite CGNG10DZ. IMAGE1 is the EDIT TARGET and adopted same-pose mother. IMAGE2 is ONLY the original exact expression reference. Change only the facial expression to the original CGNG10DZ: Eyes OPEN, relaxed brows, gentle tiny CLOSED smile. Keep BOTH HANDS clasped together exactly as IMAGE1. Keep IMAGE1's exact face geometry, eye size, head angle, chestnut bob and layered locks, red clips, both ahoge, age and body proportions, the exact pale pink floral short-sleeved blouse, neckline ruffle and tied ribbon, cuff ruffles, print placement, silver chain and small pendant, arms/hands/pose, clean varied contour style and neutral soft diffuse light. Preserve all hand ownership and overlaps, no extra fingers. Do not beautify, enlarge eyes, redesign clothes/hair or make a generic smile. Hair has coherent broad/medium locks and moderate selected strands; matte soft fabric. Keep same4:3 upper-body framing and character scale/location as IMAGE1, approximately1448x1086; complete crown and ahoge remain inside, no zoom-out, no legs. One isolated person only on genuine transparent alpha. Clean antialiased edges, no background, external shadow, painted checkerboard, white rectangle, floating specks, text, logo, watermark or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-457b3adf-ba1e-46dc-9211-fa6dfbff3ccf.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after35/CGNG16DZ.png",
-          "role": "Adopted exact pose/costume/identity/layout edit target; facial expression changes only.",
-          "sha256": "b3b4b95510bb576a7a817fdba045a987c9271e0cdbe9b458b18d1032a382dd5c"
-        },
-        {
-          "path": "reference/original/images/cgng10dz/cgng10dz.png",
-          "role": "Original exact expression and pose reference only.",
-          "sha256": "614d06d37392967074cb9eda913590c02f0890913bd43253e7a000fc5941a0a9"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-3ba5f006-fdb3-4364-a0a0-45051c92c702.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        404,
-        3,
-        1048,
+        398,
+        1,
+        1060,
         1086
       ],
-      "sha256": "9e509c0e22233c00a4259bf2137a9b5d61c6def83fd6720cc77617e0dbee5239",
+      "sha256": "5627f7398b1badcec42e9cd2a20ecaf91d449ba7d9d202ac8ea83dcec2e94d53",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         380,
         112,
@@ -518,7 +504,18 @@
         960
       ],
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-home-hair-v7/CGNG13D.png",
+        "reference/original/images/cgng10dz/cgng10dz.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-home-hair-v7/CGNG10DZ.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-home-hair-v7/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "粉色花纹居家服统一重绘：修长脸型、适度蓬松发束与干净平滑上色；保留表情、朝向、交握及分开握拳差分"
     },
     {
       "resource": "CGNG13DZ",
@@ -531,34 +528,20 @@
         "古河渚"
       ],
       "layout_reference": "CGNG16DZ",
-      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual novel sprite CGNG13DZ. IMAGE1 is the EDIT TARGET and adopted same-pose mother. IMAGE2 is ONLY the original exact expression reference. Change only the facial expression to the original CGNG13DZ: Eyes OPEN, relaxed brows, tiny rounded OPEN speaking mouth. Keep BOTH HANDS clasped together exactly as IMAGE1. Keep IMAGE1's exact face geometry, eye size, head angle, chestnut bob and layered locks, red clips, both ahoge, age and body proportions, the exact pale pink floral short-sleeved blouse, neckline ruffle and tied ribbon, cuff ruffles, print placement, silver chain and small pendant, arms/hands/pose, clean varied contour style and neutral soft diffuse light. Preserve all hand ownership and overlaps, no extra fingers. Do not beautify, enlarge eyes, redesign clothes/hair or make a generic smile. Hair has coherent broad/medium locks and moderate selected strands; matte soft fabric. Keep same4:3 upper-body framing and character scale/location as IMAGE1, approximately1448x1086; complete crown and ahoge remain inside, no zoom-out, no legs. One isolated person only on genuine transparent alpha. Clean antialiased edges, no background, external shadow, painted checkerboard, white rectangle, floating specks, text, logo, watermark or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-5fa6de55-20f0-4dbe-858f-a6768a508273.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after35/CGNG16DZ.png",
-          "role": "Adopted exact pose/costume/identity/layout edit target; facial expression changes only.",
-          "sha256": "b3b4b95510bb576a7a817fdba045a987c9271e0cdbe9b458b18d1032a382dd5c"
-        },
-        {
-          "path": "reference/original/images/cgng13dz/cgng13dz.png",
-          "role": "Original exact expression and pose reference only.",
-          "sha256": "c729ee54c0bf17bf2aa3ca0a9253d6635b792c888420807dd9b6e0868107e35e"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-6eda509d-9c46-4936-a668-926a943a6e95.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        405,
-        5,
-        1047,
+        397,
+        1,
+        1059,
         1086
       ],
-      "sha256": "28e31145a0892580e67dc8a78a3b1cafea626829b52374a4ba1f32fb0e961605",
+      "sha256": "580bc9227e3c01b47f2c909559630d8737af1f3508acfb85b6ab46f6895df6ff",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         380,
         112,
@@ -566,7 +549,18 @@
         960
       ],
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-home-hair-v7/CGNG13D.png",
+        "reference/original/images/cgng13dz/cgng13dz.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-home-hair-v7/CGNG13DZ.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-home-hair-v7/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "粉色花纹居家服统一重绘：修长脸型、适度蓬松发束与干净平滑上色；保留表情、朝向、交握及分开握拳差分"
     },
     {
       "resource": "CGNG17DZ",
@@ -579,34 +573,20 @@
         "古河渚"
       ],
       "layout_reference": "CGNG16DZ",
-      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual novel sprite CGNG17DZ. IMAGE1 is the EDIT TARGET and adopted same-pose mother. IMAGE2 is ONLY the original exact expression reference. Change only the facial expression to the original CGNG17DZ: Eyes OPEN, raised inner brows and worried small OPEN mouth. Keep BOTH HANDS clasped together exactly as IMAGE1. Keep IMAGE1's exact face geometry, eye size, head angle, chestnut bob and layered locks, red clips, both ahoge, age and body proportions, the exact pale pink floral short-sleeved blouse, neckline ruffle and tied ribbon, cuff ruffles, print placement, silver chain and small pendant, arms/hands/pose, clean varied contour style and neutral soft diffuse light. Preserve all hand ownership and overlaps, no extra fingers. Do not beautify, enlarge eyes, redesign clothes/hair or make a generic smile. Hair has coherent broad/medium locks and moderate selected strands; matte soft fabric. Keep same4:3 upper-body framing and character scale/location as IMAGE1, approximately1448x1086; complete crown and ahoge remain inside, no zoom-out, no legs. One isolated person only on genuine transparent alpha. Clean antialiased edges, no background, external shadow, painted checkerboard, white rectangle, floating specks, text, logo, watermark or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-51bfe012-8caf-4652-a929-d7890ec6cc5a.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after35/CGNG16DZ.png",
-          "role": "Adopted exact pose/costume/identity/layout edit target; facial expression changes only.",
-          "sha256": "b3b4b95510bb576a7a817fdba045a987c9271e0cdbe9b458b18d1032a382dd5c"
-        },
-        {
-          "path": "reference/original/images/cgng17dz/cgng17dz.png",
-          "role": "Original exact expression and pose reference only.",
-          "sha256": "c89ccec37f6a743aa487151a015ef1ec4feced4c8d8f04942254f8f1baba953d"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-0a4f26f1-28c7-4a69-ae1c-2cb517c27dfc.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        408,
-        3,
-        1054,
+        393,
+        1,
+        1060,
         1086
       ],
-      "sha256": "d2bb2910a1e9a3673e37254b008e9dd598a254bc1837f53ed233fafae7829fbf",
+      "sha256": "ca988d7261708d81889231a1ca42d88193d053adbea008fd3d51263fe270b562",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         380,
         112,
@@ -614,7 +594,18 @@
         960
       ],
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-home-hair-v7/CGNG13D.png",
+        "reference/original/images/cgng17dz/cgng17dz.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-home-hair-v7/CGNG17DZ.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-home-hair-v7/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "粉色花纹居家服统一重绘：修长脸型、适度蓬松发束与干净平滑上色；保留表情、朝向、交握及分开握拳差分"
     },
     {
       "resource": "CGNG25DZ",
@@ -627,34 +618,20 @@
         "古河渚"
       ],
       "layout_reference": "CGNG16DZ",
-      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual novel sprite CGNG25DZ. IMAGE1 is the EDIT TARGET and adopted same-pose mother. IMAGE2 is ONLY the original exact expression reference. Change only the facial expression to the original CGNG25DZ: Both eyes fully CLOSED in smiling arcs, tiny CLOSED gentle smile. Keep BOTH HANDS clasped together exactly as IMAGE1. Keep IMAGE1's exact face geometry, eye size, head angle, chestnut bob and layered locks, red clips, both ahoge, age and body proportions, the exact pale pink floral short-sleeved blouse, neckline ruffle and tied ribbon, cuff ruffles, print placement, silver chain and small pendant, arms/hands/pose, clean varied contour style and neutral soft diffuse light. Preserve all hand ownership and overlaps, no extra fingers. Do not beautify, enlarge eyes, redesign clothes/hair or make a generic smile. Hair has coherent broad/medium locks and moderate selected strands; matte soft fabric. Keep same4:3 upper-body framing and character scale/location as IMAGE1, approximately1448x1086; complete crown and ahoge remain inside, no zoom-out, no legs. One isolated person only on genuine transparent alpha. Clean antialiased edges, no background, external shadow, painted checkerboard, white rectangle, floating specks, text, logo, watermark or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ad0bde2d-26db-470f-af41-f822df4c6e39.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after35/CGNG16DZ.png",
-          "role": "Adopted exact pose/costume/identity/layout edit target; facial expression changes only.",
-          "sha256": "b3b4b95510bb576a7a817fdba045a987c9271e0cdbe9b458b18d1032a382dd5c"
-        },
-        {
-          "path": "reference/original/images/cgng25dz/cgng25dz.png",
-          "role": "Original exact expression and pose reference only.",
-          "sha256": "846af171503fa04c833997ec8285e40e0747e185d5c79d7246cce1b19c35b387"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-fa49ce8c-bb5a-4493-a292-7d30303e7e50.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        403,
-        7,
-        1048,
+        398,
+        0,
+        1061,
         1086
       ],
-      "sha256": "508216468af161a94bca21e5b4f9bdcbdb3cad30ae6317360896eede2efb4726",
+      "sha256": "1ff6f3ff015b7f859cc05ede84fe0ba2ae465719b75af847bdd2e640a766f5d0",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         380,
         112,
@@ -662,7 +639,18 @@
         960
       ],
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-home-hair-v7/CGNG13D.png",
+        "reference/original/images/cgng25dz/cgng25dz.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-home-hair-v7/CGNG25DZ.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-home-hair-v7/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "粉色花纹居家服统一重绘：修长脸型、适度蓬松发束与干净平滑上色；保留表情、朝向、交握及分开握拳差分"
     },
     {
       "resource": "CGNG12D",
@@ -675,34 +663,20 @@
         "古河渚"
       ],
       "layout_reference": "CGNG10D",
-      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual novel sprite CGNG12D. IMAGE1 is the EDIT TARGET and adopted same-pose mother. IMAGE2 is ONLY the original exact expression reference. Change only the facial expression to the original CGNG12D: Eyes OPEN, relaxed brows, tiny CLOSED neutral straight mouth; do not smile. Keep IMAGE1's exact face geometry, eye size, head angle, chestnut bob and layered locks, red clips, both ahoge, age and body proportions, the exact pale pink floral short-sleeved blouse, neckline ruffle and tied ribbon, cuff ruffles, print placement, silver chain and small pendant, arms/hands/pose, clean varied contour style and neutral soft diffuse light. Preserve all hand ownership and overlaps, no extra fingers. Do not beautify, enlarge eyes, redesign clothes/hair or make a generic smile. Hair has coherent broad/medium locks and moderate selected strands; matte soft fabric. Keep same4:3 upper-body framing and character scale/location as IMAGE1, approximately1448x1086; complete crown and ahoge remain inside, no zoom-out, no legs. One isolated person only on genuine transparent alpha. Clean antialiased edges, no background, external shadow, painted checkerboard, white rectangle, floating specks, text, logo, watermark or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-37a90aa8-bbc4-41dc-ac3a-197168764220.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after35/CGNG10D.png",
-          "role": "Adopted exact pose/costume/identity/layout edit target; facial expression changes only.",
-          "sha256": "89bed6b2a612e73ac2885c685a97b0c5e50a51292e74bbbcee74a20968243da4"
-        },
-        {
-          "path": "reference/original/images/cgng12d/cgng12d.png",
-          "role": "Original exact expression and pose reference only.",
-          "sha256": "25259ee42f207d413f4a13f725b4546eb3e74bbe701bee3de71c56a1dc30f9f2"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-edbc31ae-10af-47e0-822a-bdcd59602aeb.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        405,
-        8,
-        1046,
+        404,
+        0,
+        1056,
         1086
       ],
-      "sha256": "8e06e3261a96f52c973ff9d1ae8ae093af80a4ded944b5e07eaf44e1fa02af63",
+      "sha256": "eaad1e591af474ee33c0ffca02c17139ecba955b1044d7a71de9e1b4593ba924",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         380,
         112,
@@ -710,7 +684,18 @@
         960
       ],
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-home-hair-v7/CGNG13D.png",
+        "reference/original/images/cgng12d/cgng12d.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-home-hair-v7/CGNG12D.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-home-hair-v7/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "粉色花纹居家服统一重绘：修长脸型、适度蓬松发束与干净平滑上色；保留表情、朝向、交握及分开握拳差分"
     },
     {
       "resource": "CGNG15D",
@@ -723,34 +708,20 @@
         "古河渚"
       ],
       "layout_reference": "CGNG10D",
-      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual novel sprite CGNG15D. IMAGE1 is the EDIT TARGET and adopted same-pose mother. IMAGE2 is ONLY the original exact expression reference. Change only the facial expression to the original CGNG15D: Eyes OPEN, raised inner brows and small horizontally OPEN startled mouth, matching the original. Keep IMAGE1's exact face geometry, eye size, head angle, chestnut bob and layered locks, red clips, both ahoge, age and body proportions, the exact pale pink floral short-sleeved blouse, neckline ruffle and tied ribbon, cuff ruffles, print placement, silver chain and small pendant, arms/hands/pose, clean varied contour style and neutral soft diffuse light. Preserve all hand ownership and overlaps, no extra fingers. Do not beautify, enlarge eyes, redesign clothes/hair or make a generic smile. Hair has coherent broad/medium locks and moderate selected strands; matte soft fabric. Keep same4:3 upper-body framing and character scale/location as IMAGE1, approximately1448x1086; complete crown and ahoge remain inside, no zoom-out, no legs. One isolated person only on genuine transparent alpha. Clean antialiased edges, no background, external shadow, painted checkerboard, white rectangle, floating specks, text, logo, watermark or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-9f7931df-bde7-49d4-99dc-e8019016299e.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after35/CGNG10D.png",
-          "role": "Adopted exact pose/costume/identity/layout edit target; facial expression changes only.",
-          "sha256": "89bed6b2a612e73ac2885c685a97b0c5e50a51292e74bbbcee74a20968243da4"
-        },
-        {
-          "path": "reference/original/images/cgng15d/cgng15d.png",
-          "role": "Original exact expression and pose reference only.",
-          "sha256": "c79fe29d5fd639c844ee80de88b4e0440d882a1d3aeca161b0a3e3a2eea76748"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-e67a727a-2e9a-4ae7-8ba1-41dc4467f744.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        405,
-        7,
-        1044,
+        403,
+        1,
+        1056,
         1086
       ],
-      "sha256": "2938c4c3344f8745388ceb43379941c0807c587cf32a645bfef1b63ea06708df",
+      "sha256": "861f179737a67f8911313115688f3b84351f59b92ab694b629901d329b304eb7",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         380,
         112,
@@ -758,7 +729,18 @@
         960
       ],
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-home-hair-v7/CGNG13D.png",
+        "reference/original/images/cgng15d/cgng15d.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-home-hair-v7/CGNG15D.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-home-hair-v7/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "粉色花纹居家服统一重绘：修长脸型、适度蓬松发束与干净平滑上色；保留表情、朝向、交握及分开握拳差分"
     },
     {
       "resource": "CGNG30D",
@@ -771,34 +753,20 @@
         "古河渚"
       ],
       "layout_reference": "CGNG31D",
-      "prompt": "Use case: identity-preserve. One transparent adult Nagisa Furukawa visual novel sprite CGNG30D. IMAGE1 is the EDIT TARGET and adopted same-pose mother. IMAGE2 is ONLY the original exact expression reference. Change only the facial expression to the original CGNG30D: Keep exact quarter-turn toward viewer LEFT, eyes OPEN looking down-left at the original angle, relaxed brows and tiny CLOSED neutral mouth. Change no body angle or hair silhouette. Keep IMAGE1's exact face geometry, eye size, head angle, chestnut bob and layered locks, red clips, both ahoge, age and body proportions, the exact pale pink floral short-sleeved blouse, neckline ruffle and tied ribbon, cuff ruffles, print placement, silver chain and small pendant, arms/hands/pose, clean varied contour style and neutral soft diffuse light. Preserve all hand ownership and overlaps, no extra fingers. Do not beautify, enlarge eyes, redesign clothes/hair or make a generic smile. Hair has coherent broad/medium locks and moderate selected strands; matte soft fabric. Keep same4:3 upper-body framing and character scale/location as IMAGE1, approximately1448x1086; complete crown and ahoge remain inside, no zoom-out, no legs. One isolated person only on genuine transparent alpha. Clean antialiased edges, no background, external shadow, painted checkerboard, white rectangle, floating specks, text, logo, watermark or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-800f86a9-aab1-4a6d-a12d-5d0f044694a4.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after35/CGNG31D.png",
-          "role": "Adopted exact pose/costume/identity/layout edit target; facial expression changes only.",
-          "sha256": "e3a7a123582ded42fb18bae7e8b6662242a85eeb2d602c8a2ad985da9b9bd958"
-        },
-        {
-          "path": "reference/original/images/cgng30d/cgng30d.png",
-          "role": "Original exact expression and pose reference only.",
-          "sha256": "18b2669bda969ec04c93dcaec65c098bb5bbaf9ded48be0e5327e726638e7153"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-b5135df3-5d1b-4df8-bbfa-a95a95850776.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        445,
-        12,
-        1039,
+        384,
+        3,
+        1057,
         1086
       ],
-      "sha256": "a2d4cc70e4382ad9d5d2ff277944f55b6463b0050218bc9f8a2084bcb6edecc6",
+      "sha256": "d8b0f9c975f78efcc54abce8524db1a2157db31364d230ecd62b8f1bcac92605",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         356,
         73,
@@ -806,59 +774,65 @@
         960
       ],
       "screen_top": 55.5,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-home-hair-v7/CGNG13D.png",
+        "reference/original/images/cgng30d/cgng30d.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-home-hair-v7/CGNG30D.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-home-hair-v7/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "粉色花纹居家服统一重绘：修长脸型、适度蓬松发束与干净平滑上色；保留表情、朝向、交握及分开握拳差分"
     },
     {
       "resource": "FGCD07",
-      "output": "assets/art/after34/FGCD01_ZH.png",
-      "reference": "reference/original/images/fgcd01_ZH/fgcd01_ZH.png",
+      "output": "assets/art/after36/FGCD07.png",
+      "reference": "reference/original/images/FGCD07/FGCD07.png",
       "alpha": true,
       "kind": "event-cg",
       "presentation": "scene",
-      "prompt": "Use case: identity-preserve / illustration-story. Asset type: one full visual-novel event graphic of Yoshino Yusuke's fictional album in its CD jewel case, to be shared by six changing titles. IMAGE1 is the original-game composition and performance reference, not a style-quality target. Create a refined new illustration with the same CD case and album performance-photo idea. IMPORTANT OUTPUT: a wide16:9 landscape canvas,1536x864 preferred, genuine transparent alpha everywhere OUTSIDE the complete jewel case; no room, tabletop, external glow or opaque background. One straight front-facing clear plastic jewel case centered in the canvas, approximately from22% to78% canvas width and5% to95% height. Preserve its square-ish CD-cover proportions, dark narrow ribbed spine at left, clear edges and opaque white paper insert. Keep the complete case inside the canvas. COVER LAYOUT: leave the upper22% of the white insert clean and BLANK for game-rendered changing titles; also keep the upper-right artist-name area blank. No letters, no Chinese text, no English text, no logo anywhere. The same illustrated performance photograph occupies the middle/lower insert, retaining ample white negative space above and to the right, like the original. CHARACTER REQUIREMENTS: only Yoshino Yusuke, an adult male rock musician. Preserve the original reference's dynamic singing performance: head angled up toward the microphone at left, mouth open in song, blue-black side-parted hair and bangs, black short-sleeved stage shirt, light electric guitar hanging across his lower body with its neck pointing diagonally right, shoulder strap, microphone and vertical stand. Preserve plausible original arm/hand positions and their overlaps with microphone and guitar; don't invent extra hands, fingers, instruments or performers. Render him as the recognizable adult male, not a generic pretty boy or female singer; original high-key lighting may partly shade/obscure his eyes, so don't invent a front-facing portrait or change the head angle. HAIR AND CLOTH: clean varied thick-to-thin contours, refined restrained inner detail; layered broad/medium blue-black hair locks with natural roots and visible silver-blue lustre along their curves, clear light/midtone/overlap depth. No radial black-point whorl, uniform bright ring, dense parallel scratches, oily white ribbons, matte blurry hair mass or plastic panels. Keep black stage clothing soft matte fabric, coherent folds, shoulders and anatomy; no electrician jacket, helmet or other costume. SCENE/LIGHTING INSIDE THE PHOTO: convincing white/cool-blue/purple concert backlighting and soft bright stage atmosphere, preserving the original luminous performance mood while making human and instrument structure legible. The musician and photo lighting must agree; no unrelated scenery or other people. The case and paper remain clean believable product materials. Single unified jewel-case artwork with the musician and photograph already composed into its insert; keep all title areas entirely blank for native text. Exactly one case, no collage, no duplicate figure, no extra graphic tiles, no watermark, checkerboard, labels, typography or baked backdrop. Preserve actual transparent alpha around the case and clean antialiased edges.",
-      "reference_inputs": [
-        {
-          "path": "reference/original/images/fgcd01_ZH/fgcd01_ZH.png",
-          "role": "Original jewel-case composition, Yoshino singing performance, black shirt, microphone, guitar and blue-purple stage lighting; title areas made blank for native text",
-          "sha256": "43e54c232ff544dca1fc790247c9afb6ab059cc606583b1ba1bf600379e659f5"
-        }
-      ],
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-cd975530-9b39-40c7-800f-bc6b1ed4f077.png",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-755cd945-2fd3-48c1-83c7-b051bb352e1e.png",
       "size": [
-        1672,
-        941
+        1670,
+        942
       ],
       "opaque_bounds": [
-        324,
-        28,
-        1349,
-        919
+        303,
+        13,
+        1369,
+        933
       ],
-      "sha256": "463b7aa2c6b68b5e2011e951655fb67484a3f5bedd73efd870d83b1bdeb1b08d",
-      "actual_people": [
-        "芳野祐介"
-      ],
-      "picture_form": "Full jewel-case performance illustration; transparent outside case, opaque insert and native title overlay",
-      "raw_generated_png_preserved": true,
-      "logical_aliases": [
-        "FGCD02_ZH",
-        "FGCD03_ZH",
-        "FGCD04_ZH",
-        "FGCD05_ZH",
-        "FGCD06_ZH"
-      ],
-      "visual_review": "Raw generated case and performance viewed: adult side-parted blue-black hair with silver-blue stage highlights, head angled toward microphone, open singing mouth, black short-sleeved shirt, plausible visible hand and microphone overlap, light electric guitar and strap. Complete case fits transparent canvas, header and artist-name regions blank.",
       "source_opaque_bounds": [
         0,
         0,
         1280,
         960
       ],
-      "alias_of": "FGCD01_ZH",
-      "native_title_resource": "FGCD07",
-      "source_validation_reference": "reference/original/images/FGCD07/FGCD07.png",
-      "source_validation_role": "Original delivered album retains the same performance photograph and jewel case, with the fixed English Love & Spanner title and pale white-blue outside backdrop. Existing image reused directly; no new generation or PNG copy."
+      "mode": "RGBA",
+      "sha256": "e39458adb7ec30b3ed960270b4c914a450930a58b9cbe9730f50f224e8b5e2db",
+      "raw_generated_png_preserved": true,
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "trial_alias": "assets/art/style-trials/yoshino-album-cover-v6/FGCD07.png",
+      "previous_output": "assets/art/after34/FGCD01_ZH.png",
+      "previous_sha256": "463b7aa2c6b68b5e2011e951655fb67484a3f5bedd73efd870d83b1bdeb1b08d",
+      "actual_people": [
+        "芳野祐介"
+      ],
+      "picture_form": "Complete transparent jewel case with printed Love & Spanner title and artist signature",
+      "baked_text": true,
+      "prompt": "Preserve the approved mature Yoshino face, raised-chin powerful singing expression, compact two-handed microphone grip, guitar and dreamy blue-violet concert lighting. Integrate hand and forearm shading with the face and neck. Route the guitar shoulder strap across the chest behind the raised left arm, fully occluded at overlap, connecting to the guitar upper horn. Preserve printed title and signature, complete case, opaque insert and genuine transparency outside. No microphone stand.",
+      "reference_inputs": [
+        {
+          "path": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-3f95e699-94ae-412a-b244-be9c3e122338.png",
+          "role": "Approved compact grip and integrated cool hand/arm rendering; local strap occlusion correction",
+          "sha256": "47d11729c0ad686591b5839adfea7aacd7f1db7b2b32f07d1e20d3ca40fad1f0"
+        }
+      ]
     }
   ],
   "verification": "assets/art/after36-verification.json"

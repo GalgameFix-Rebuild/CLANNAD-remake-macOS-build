@@ -1880,47 +1880,36 @@
       "output": "assets/art/school-routes/FGSB13A.png",
       "reference": "reference/original/images/FGSB13A/FGSB13A.png",
       "alpha": false,
-      "prompt": "Use case: illustration-story. Asset FGSB13A. Image1 is the original identity, pose, costume and framing reference. Full opaque16:9 event CG,1920x1080. Image1 exact composition and pose reference. CHARACTER: Kappei Hiiragi, youthful young ADULT MALE, short tousled golden-brown hair, large soft brown-gray eyes OPEN, gentle slightly shy closed smile and blush. Seated supported by white pillow in hospital bed, light blue pajama shirt with dark blue vertical stripes and button front. His RIGHT arm reaches toward camera in strong gentle foreshortening; viewer's hand clasps it at lower left, preserve two distinct wrists and credible fingers, no fused or surplus fingers. Natural layered hair, matte soft pajama fabric, preserve original male identity. BACKGROUND: understated pale clinical hospital room with white bedding, pillow and bedside cabinet at left, soft calm window daylight. Keep original intimate slightly elevated camera; expand to wide framing without stretching face or cutting the handshake. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. ",
-      "reference_inputs": [
-        {
-          "path": "reference/original/images/FGSB13A/FGSB13A.png",
-          "sha256": "96d272a05ccbdaf764e6b8cc44dd180c41a9ab618d6dae27d0abcddeb011466e",
-          "role": "original-game identity, variant and composition reference"
-        }
-      ],
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-24eb82f0-6e29-47fd-8ad8-67d612ebe406.png",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-ca99ef6a-c5f5-4991-9316-edf0a19a7d0f.png",
       "size": [
         1672,
         941
       ],
-      "sha256": "28990429ecd5b6a1b5ce4e3436fb5cf3061dd06e35cca71fdb1c22af2c95e87c"
+      "sha256": "1ccf04c6685b306cd880351e25d65df312e7f8a0b03990942bb6e85a144bd289",
+      "trial_alias": "assets/art/style-trials/kappei-hospital-handshake-v2/FGSB13A.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/kappei-hospital-handshake-v2/provenance.json",
+      "variant": "床边站立视角的右手握手"
     },
     {
       "resource": "FGSB13B",
       "output": "assets/art/school-routes/FGSB13B.png",
       "reference": "reference/original/images/FGSB13B/FGSB13B.png",
       "alpha": false,
-      "prompt": "Use case: identity-preserve. Asset FGSB13B. Image1 same-batch master fixes identity, hair, costume, pose and framing. Image2 original fixes the exact expression and any specified pose difference. Change only the listed variant. Original2 is the softly FADING TO WHITE ending variant. Preserve exact Kappei brown-gray eyes OPEN and small gentle smile, same original face and layered golden-brown hair, striped pajamas, bed pose, foreshortened arm and natural handshake. Add the original luminous pale WHITE veil/fade across hospital room and character while keeping eyes, face and fingers readable. Do not change pose, framing, identity or add characters. Polished contemporary anime visual novel art. Clean tapered outlines, refined uncluttered interior strokes, layered broad and medium hair locks, natural roots and restrained broad highlights, coherent soft cel shading, matte fabric with credible folds. Keep original character identity, facial proportions, age, gaze, exact expression, head tilt, posture, costume and visible accessories. No oily thin highlight ribbons, dense scratches, metallic hair, plastic fabric, generic replacement smile, text, UI, logos or watermark. Full opaque16:9 scene, same wide framing as master when supplied.",
-      "reference_inputs": [
-        {
-          "path": "assets/art/school-routes/FGSB13A.png",
-          "sha256": "28990429ecd5b6a1b5ce4e3436fb5cf3061dd06e35cca71fdb1c22af2c95e87c",
-          "role": "same-batch master for pose, costume and scene continuity"
-        },
-        {
-          "path": "reference/original/images/FGSB13B/FGSB13B.png",
-          "sha256": "f702b03d24410fdaccb8f100cc4bd4ec5db2b7be8a3f4a30a0f147baf5ca73e7",
-          "role": "original-game identity, variant and composition reference"
-        }
-      ],
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-149b98ee-55ab-4625-9a10-c5b41ad52f95.png",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-a4809023-c06b-464e-87ab-40d0ae8390ee.png",
       "size": [
         1672,
         941
       ],
-      "sha256": "988dc4a2f93f62fdcbae33734c86859be5198901e6bf0fd49b90c70701ab8748"
+      "sha256": "5b892ac0ba106dc6e2984a3ab0d22556debaa44fe02d8e291d21c5e2235a65ed",
+      "trial_alias": "assets/art/style-trials/kappei-hospital-handshake-v2/FGSB13B.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/kappei-hospital-handshake-v2/provenance.json",
+      "variant": "床边站立视角的右手握手，保留淡白收尾效果"
     }
   ],
   "newly_generated_images": 55,

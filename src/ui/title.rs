@@ -194,7 +194,7 @@ mod tests {
         assert!(ui.title.ready());
         assert_eq!(ui.director.snapshot(), before);
         ui.frame();
-        assert_eq!(ui.buttons.len(), 7);
+        assert_eq!(ui.buttons.len(), 6);
         ui.perform(Action::Advance);
         assert_eq!(ui.view, View::Title);
         assert!(ui.title.pending.is_some());
@@ -208,10 +208,9 @@ mod tests {
     fn keyboard_routes_initial_menu_and_return_preserves_story_clock() {
         for (index, view) in [
             (1, View::Continue),
-            (3, View::Timeline),
-            (4, View::Settings),
-            (5, View::Extras),
-            (6, View::QuitConfirm),
+            (3, View::Settings),
+            (4, View::Extras),
+            (5, View::QuitConfirm),
         ] {
             let (mut ui, _) = ui(&format!("route-{index}"));
             let before = ui.director.snapshot();
@@ -228,15 +227,33 @@ mod tests {
                 assert!(ui.frame().text.iter().any(|t| t.value == "音乐鉴赏"));
                 ui.menu_key(&Key::Named(NamedKey::ArrowUp));
                 ui.menu_key(&Key::Named(NamedKey::Enter));
+                assert_eq!(ui.view, View::Achievements);
+                assert!(ui.frame().text.iter().any(|t| t.value == "本地成就"));
+                ui.escape();
+                assert_eq!(ui.view, View::Extras);
+                ui.menu_key(&Key::Named(NamedKey::ArrowUp));
+                ui.menu_key(&Key::Named(NamedKey::Enter));
                 assert_eq!(ui.view, View::Credits);
                 assert!(ui.frame().text.iter().any(|t| t.value == "MuRongxin"));
                 ui.escape();
                 assert_eq!(ui.view, View::Extras);
                 ui.menu_key(&Key::Named(NamedKey::ArrowDown));
+                ui.menu_key(&Key::Named(NamedKey::ArrowDown));
                 ui.menu_key(&Key::Named(NamedKey::Enter));
                 assert_eq!(ui.view, View::MusicRoom);
                 assert!(ui.frame().text.iter().any(|t| t.value == "音乐鉴赏室"));
                 ui.escape();
+                assert_eq!(ui.view, View::Extras);
+                ui.menu_key(&Key::Named(NamedKey::ArrowDown));
+                ui.menu_key(&Key::Named(NamedKey::ArrowDown));
+                ui.menu_key(&Key::Named(NamedKey::Enter));
+                assert_eq!(ui.view, View::Timeline);
+                assert!(ui.frame().text.iter().any(|t| t.value == "← 返回特别收录"));
+                ui.menu_key(&Key::Named(NamedKey::Escape));
+                assert_eq!(ui.view, View::Extras);
+                ui.menu_key(&Key::Named(NamedKey::Enter));
+                assert_eq!(ui.view, View::Timeline);
+                ui.perform(Action::Timeline(super::timeline::Control::Exit));
                 assert_eq!(ui.view, View::Extras);
             }
             ui.escape();
@@ -255,13 +272,13 @@ mod tests {
         let (mut ui, _) = ui("extras-motion");
         ui.settings.no_window_animation = true;
         ui.title.finish();
-        ui.perform(Action::TitleSelect(5));
+        ui.perform(Action::TitleSelect(4));
         assert_eq!(ui.extras.progress, 1.);
         assert!(ui.frame().text.iter().any(|t| t.value == "音乐鉴赏"));
         ui.escape();
         assert_eq!(ui.view, View::Title);
         assert_eq!(ui.extras.progress, 0.);
-        assert_eq!(ui.title.focused(), Some(5));
+        assert_eq!(ui.title.focused(), Some(4));
     }
     #[test]
     fn title_load_exposes_and_restores_the_quick_save() {
@@ -304,11 +321,10 @@ impl TitleState {
     }
 }
 
-const MENU_ITEMS: [(Word, Action); 7] = [
+const MENU_ITEMS: [(Word, Action); 6] = [
     (Word::NewGame, Action::Start(false)),
     (Word::Load, Action::Open(View::Continue)),
     (Word::AfterStory, Action::StartAfterStory),
-    (Word::Timeline, Action::Open(View::Timeline)),
     (Word::Config, Action::Open(View::Settings)),
     (Word::Extras, Action::Open(View::Extras)),
     (Word::Quit, Action::Open(View::QuitConfirm)),
@@ -368,7 +384,7 @@ impl Ui {
                         | View::Settings
                         | View::Fonts
                         | View::Extras
-                        | View::Timeline | View::MusicRoom | View::CgGallery
+                        | View::Timeline | View::MusicRoom | View::CgGallery | View::Achievements
                         | View::Credits
                         | View::QuitConfirm
                 ))
@@ -461,6 +477,9 @@ impl Ui {
         }
         if self.view == View::History {
             return self.history_key(key);
+        }
+        if self.view == View::Continue {
+            return self.review_key(key);
         }
         if let Some(signal) = self.pause_key(key) {
             return Some(signal);

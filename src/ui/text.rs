@@ -100,6 +100,11 @@ pub(super) fn language_blocks(
         .collect()
 }
 
+pub(super) fn story_dialogue_blocks(zh: &str, ja: &str, mode: TextMode, size: f32) -> Vec<LanguageBlock> {
+    let height = text_height(zh, ja, mode, 1080., size, 2).min(360.);
+    language_blocks(zh, ja, mode, [100., 669. - height, 1080., height], size, 2)
+}
+
 pub(super) fn draw_blocks(
     frame: &mut Frame,
     id: &str,
@@ -219,16 +224,7 @@ impl Ui {
         let node = self.engine.node();
         let zh = self.resolve_node_names(node, &node.text, false);
         let ja = self.resolve_node_names(node, node.japanese(), true);
-        let height =
-            text_height(&zh, &ja, self.settings.text_mode, 1080., node.text_size, 2).min(360.);
-        language_blocks(
-            &zh,
-            &ja,
-            self.settings.text_mode,
-            [100., 669. - height, 1080., height],
-            node.text_size,
-            2,
-        )
+        story_dialogue_blocks(&zh, &ja, self.settings.text_mode, node.text_size)
     }
     pub(super) fn dialogue_speaker(&self, node: &Node) -> String {
         let zh = self.resolve_node_names(node, &node.speaker, false);

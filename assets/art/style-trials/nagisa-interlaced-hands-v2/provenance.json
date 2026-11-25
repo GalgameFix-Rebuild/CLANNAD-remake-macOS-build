@@ -1,0 +1,33 @@
+{
+  "status": "not-adopted",
+  "assets": [
+    {
+      "resource": "FGNG08",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-b809fc54-9ac6-4bb4-bce9-20c1853b3ff0.png",
+      "prompt": "Use case: precise-object-edit.\nAsset: CLANNAD remake FGNG08, one complete opaque landscape event CG, about 1672x941.\nThe supplied image is the CURRENT GAME CG, the edit target. Keep both faces and upper bodies unchanged. Repair the couple's handhold AND the directly adjoining lower sleeves/forearms so the ownership and anatomical left/right are unambiguous.\n\nCRITICAL STAGING: Nagisa's RIGHT HAND holds Tomoya's LEFT HAND, fingers intertwined. ONE hand from EACH person. They must not resemble Nagisa clasping both of her own hands.\nTomoya is the boy on IMAGE LEFT. Nagisa is the girl on IMAGE RIGHT. Anatomical left/right are the CHARACTERS' own, not the viewer's.\n\nTRACE THE ARM CONNECTIONS before drawing the fingers:\n1. TOMOYA'S LEFT ARM is the near foreground arm originating at the boy's large cream blazer shoulder on image left. Keep a continuous visible cream blazer sleeve travelling diagonally across the lower foreground to his LEFT wrist and LEFT hand. Its cuff is a pale striped shirt cuff beneath the blazer. Make his hand slender but subtly larger/broader than Nagisa's. This is HIS hand, with correct LEFT thumb placement.\n2. NAGISA'S RIGHT ARM is the arm on her body side CLOSEST TO TOMOYA (her anatomical right, starting near the image-left side of her torso at roughly x=740,y=650). Show this right sleeve naturally passing down and across the front of her LOWER torso toward the shared handhold near lower centre-right. Her burgundy-and-white sailor cuff must be visibly connected to THIS right forearm. Her small RIGHT hand reaches from that cuff to interlace with the boy's LEFT hand. Preserve plausible elbow position, sleeve length and foreshortening. Her RIGHT wrist approaches the clasp from above/centre, while Tomoya's LEFT wrist approaches from the lower-left foreground. Their two wrists must clearly lead back to TWO DIFFERENT bodies.\n3. NAGISA'S OTHER ARM (her LEFT arm, at the far IMAGE RIGHT shoulder) is NOT holding hands. Let it hang relaxed down her far side and exit the right/lower crop, with that sleeve visually separate from the clasp. DO NOT connect the image-right far sleeve to either hand in the clasp. No second Nagisa hand near the joined hands.\n\nHANDHOLD: a tender natural interlaced couple's grip near the existing lower-right area, shift a little toward the gap between their bodies if needed for clear arm ownership. Exactly TWO hands/two wrists: his LEFT and her RIGHT, each with one thumb and four fingers. Correct thumb bases and opposing palms, natural interleaving, relaxed knuckle bends and tapered fingers with normal segment lengths. Show only anatomically visible digits, allow natural occlusion and existing bottom crop. Soft contact shadows clearly separate each person's fingers. No prayer pose, self-clasp, fused palms, floating fingertips, extra fingers, backward thumb, tangled noodle fingers or broken wrists.\nThe clasp should read as him holding her RIGHT hand across the space between them, not as two hands emerging from the girl's sleeves.\n\nEDIT SCOPE: local lower-third hands and their adjoining sleeve/forearm contours only; their arm paths may be corrected as specified to make the requested anatomy work.\nLOCK BOTH CHARACTERS' exact face identity, head sizes, closed smiling eyes, Nagisa's open happy smile, Tomoya's gentle closed smile, hair, Nagisa's clips and antenna strands, necks, upper shoulder positions, teenage proportions, costume colors/design/insignia, pink cherry-blossom pencil memory background, white vignette, soft light and full camera/crop. Keep refined restrained anime/pastel pencil rendering. No extra person, new props, text, UI, watermark, face redesign or figure shrinking.",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "alpha": false,
+      "output": "assets/art/style-trials/nagisa-interlaced-hands-v2/FGNG08.png",
+      "sha256": "f5eba3da1461416fef28d8ddda2bdfb914a902009664d9aca59ac47af441b196",
+      "generator": "built-in image_gen",
+      "status": "not-adopted",
+      "characters": [
+        "Nagisa Furukawa",
+        "Tomoya Okazaki"
+      ],
+      "variant": "Nagisa RIGHT hand interlaced with Tomoya LEFT hand; her right forearm crosses lower torso, separate far left arm hangs down.",
+      "reference_inputs": [
+        {
+          "path": "assets/art/may14/FGNG08.png",
+          "sha256": "5878cf434ada7fc0d734010e912575a4a5f041c5a468605632db53c77f61317a",
+          "role": "current game CG edit target; correct hand ownership, anatomical sides and adjoining forearms"
+        }
+      ]
+    }
+  ],
+  "user_feedback": "用户取消本轮FGNG08美化，保留游戏现用图。"
+}

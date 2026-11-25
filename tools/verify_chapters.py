@@ -22,6 +22,33 @@ def read_runtime(path):
     # Buffer only that incomplete suffix; malformed completed text still fails.
     return codecs.getincrementaldecoder('utf-8')().decode(path.read_bytes(), final=False)
 
+def stop_game(app):
+    if app and app.poll() is None:
+        app.terminate()
+        try:
+            app.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            app.kill()
+            app.wait()
+
+def after_story_positions(entries):
+    """Map a checkpoint's original group index to its chapter and card position."""
+    chapters = {}
+    dates = []
+    for index, entry in enumerate(entries):
+        if entry.get('calendar'):
+            dates.append(index)
+            continue
+        cards = chapters.setdefault(entry['detail'], [])
+        cards.extend(dates)
+        dates.clear()
+        cards.append(index)
+    if dates:
+        chapters[next(reversed(chapters))].extend(dates)
+    return {index: (chapter, card)
+            for chapter, cards in enumerate(chapters.values())
+            for card, index in enumerate(cards)}
+
 def main():
     global OUT
     entries=json.loads((BASE/'assets/story/checkpoints.json').read_text())
@@ -177,13 +204,14 @@ def main():
                     time.sleep(.05)
             evidence=[]
             def return_to_hub():
-                key(0xff1b);time.sleep(.3)
-                returned=click(150,550);deadline=time.monotonic()+5
-                while 'view=Pause->Pause' in returned and 'action=none' in returned:
-                    assert time.monotonic()<deadline,returned
-                    time.sleep(.15);returned=click(150,550)
-                assert 'view=Pause->TitleConfirm' in returned,returned
+                key(0xff1b)
+                returned=click(button=8)
+                assert 'view=Pause->Pause' in returned,returned
+                # The drawer resets to Continue. Up wraps to Return to Title
+                # even while the drawer is moving into the window.
+                key(0xff52);key(0xff0d)
                 deadline=time.monotonic()+15;returned=click(button=8)
+                assert 'view=TitleConfirm->TitleConfirm' in returned,returned
                 while 'view=TitleConfirm->TitleConfirm' in returned:
                     assert time.monotonic()<deadline,returned
                     key(0xff53);key(0xff0d);time.sleep(.2);returned=click(button=8)
@@ -225,13 +253,25 @@ def main():
                 click(960,continue_y);time.sleep(1.2)
                 assert 'view=Continue->Continue' in click(button=8)
             capture('continue-first-chapter')
+            def saved_files(name):
+                return {p.relative_to(saves):p.read_bytes() for p in Path(saves).rglob(name)}
+            progress_before=saved_files('story-progress.json')
+            continue_before=saved_files('slot-0.json')
             choices_verified=False
             quick_choice_owner=None
+            in_after_story=False
+            chapter_offset=0
             for group in args.groups:
                 group_entries=[e for e in entries if e['group']==group]
+                positions=after_story_positions(group_entries) if group==37 else {}
                 group_entries=list(enumerate(group_entries))[args.start_at:]
                 if args.nodes:group_entries=[(i,e) for i,e in group_entries if e['node_id'] in args.nodes]
                 if args.max_per_group is not None:group_entries=group_entries[:args.max_per_group]
+                if in_after_story:
+                    result=click(202,614)
+                    assert 'action=ReviewGroup(0)' in result,result
+                    calendar_month=dates[0].month
+                    in_after_story=False
                 if group in dates:
                     date=dates[group]
                     while calendar_month!=date.month:
@@ -244,16 +284,36 @@ def main():
                 else:
                     result=click(245,537) if group==37 else click(202,579 if group==5 else 620)
                 assert f'action=ReviewGroup({group})' in result,result
+                in_after_story=group==37
                 time.sleep(.35)
                 page=0
+                selected_chapter=None
+                previous_location=None
                 for ordinal,(index,entry) in enumerate(group_entries):
+                    if in_after_story:
+                        chapter,index=positions[index]
+                        if chapter!=selected_chapter:
+                            while chapter_offset!=chapter//7:
+                                direction=1 if chapter_offset<chapter//7 else -1
+                                result=click(290 if direction==1 else 114,555)
+                                assert f'action=ReviewChapterPage({direction})' in result,result
+                                chapter_offset+=direction
+                            result=click(200,312+(chapter%7)*34)
+                            assert f'action=ReviewChapter(Some({chapter}))' in result,result
+                            page=0
+                            selected_chapter=chapter
                     while page<index//6:
-                        click(1142,636)
+                        result=click(1142,636)
+                        assert 'action=ReviewPage(1)' in result,result
                         page+=1
                         time.sleep(.15)
-                    if ordinal and index//6!=group_entries[ordinal-1][0]//6:
+                    location=(selected_chapter,page)
+                    if ordinal and location!=previous_location:
                         time.sleep(.2)
-                        capture(f'continue-group-{group}-page-{page+1}')
+                        prefix=f'continue-group-{group}'
+                        if in_after_story:prefix+=f'-chapter-{selected_chapter+1}'
+                        capture(f'{prefix}-page-{page+1}')
+                    previous_location=location
                     if ordinal==0:capture(f'continue-group-{group}')
                     pos=index%6
                     result=click(559+429*(pos%2),288+124*(pos//2))
@@ -420,6 +480,10 @@ def main():
                 quick=list(Path(saves).rglob('slot-0.json'));assert len(quick)==1
                 saved=json.loads(quick[0].read_text())
                 assert saved['node_id']==quick_choice_owner and saved['review'], 'Review autosave replaced explicit save'
+            elif args.groups:
+                assert saved_files('slot-0.json')==continue_before,'Review changed the normal continue slot'
+            if args.groups:
+                assert saved_files('story-progress.json')==progress_before,'Review changed permanent story progress'
             assert read_runtime(path).count('[CLICK #')==seq
             def load_fixture(fixture):
                 saved=json.loads(fixture.read_text())
@@ -432,7 +496,7 @@ def main():
                 saved=load_fixture(fixture)
                 time.sleep(args.saved_scene_delay if args.saved_scene_delay is not None else (.2 if fixture.stem.startswith('may12-additive-') else 1.5))
                 result=click(button=8)
-                if (saved['direction']['gate']['kind']=='time'
+                if (saved['direction']['gate']['kind'] in {'time','message','choice'}
                         and args.saved_scene_delay is not None and args.saved_scene_delay<1):
                     # Loading from a menu pauses the authored clock until its
                     # exit animation finishes. Capture the resumed stage, not
@@ -636,20 +700,17 @@ def main():
                 evidence.append(record)
                 (OUT/'checkpoints.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n')
                 print(f'RESUME_SAVE_OK {fixture.stem} -> {node}',flush=True)
-            app.terminate();app.wait(timeout=5)
+            stop_game(app)
             if not args.skip_smoke:
                 with (OUT/'smoke.log').open('w') as log:
                     result=subprocess.run([*launch,'--smoke-test'],cwd=BASE,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=60)
                 assert result.returncode==0,(OUT/'smoke.log').read_text()[-3000:]
             (OUT/'checkpoints.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n')
             checked=len(evidence)
-            print(f'CHAPTERS_NATIVE_OK checkpoints={checked} groups={args.groups} choices_save_restore={choices_verified} review_progress_isolated=true date_flags_and_ambience=true',flush=True)
+            print(f'CHAPTERS_NATIVE_OK checkpoints={checked} groups={args.groups} choices_save_restore={choices_verified} review_progress_isolated={bool(args.groups)}',flush=True)
         finally:
             if connection:x11.XCloseDisplay(connection)
-            if app and app.poll() is None:
-                app.terminate()
-                try:app.wait(timeout=5)
-                except subprocess.TimeoutExpired:app.kill();app.wait()
+            stop_game(app)
             if xvfb:xvfb.terminate();xvfb.wait(timeout=5)
             if sink_module:subprocess.run(['pactl','unload-module',sink_module],check=True)
             display_lock.close()

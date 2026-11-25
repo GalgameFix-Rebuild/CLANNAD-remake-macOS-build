@@ -169,8 +169,12 @@ impl Ui {
         });
         controls.dedup_by(|a, b| a.rect == b.rect);
         if matches!(key, Key::Named(NamedKey::Escape)) {
-            self.perform(Action::Back);
-            return Some(Signal::None);
+            let action = if self.view == View::Settings && self.panel.reset.is_none() {
+                Action::ReturnFromSettings
+            } else {
+                Action::Back
+            };
+            return Some(self.perform(action));
         }
         let current = self
             .panel

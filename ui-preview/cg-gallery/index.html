@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>CG 鉴赏 · CLANNAD</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="album.css?v=cg-backdrop">
+</head>
+<body>
+  <main class="album">
+    <div class="cg-backdrop" id="album-backdrop" aria-hidden="true"><img src="prints/slope-1.webp" alt=""></div>
+    <div class="orb-field" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <header class="mast">
+      <div class="identity"><img src="../assets/branding/clannad-wordmark.png" alt="CLANNAD"><h1>CG 鉴赏</h1></div>
+      <button class="index-toggle" id="index-toggle" aria-controls="catalog" aria-expanded="true">收起目录</button>
+      <a class="back" href="../extras/#gallery"><i class="arrow left" aria-hidden="true"></i>返回特别收录</a>
+    </header>
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <header class="catalog-head">
+        <h2 id="catalog-title">场景目录</h2>
+        <div class="paging">
+          <button id="previous" aria-label="上一组场景"><i class="chevron up"></i></button>
+          <button id="next" aria-label="下一组场景"><i class="chevron"></i></button>
+        </div>
+      </header>
+      <nav id="rail" aria-label="相簿场景"></nav>
+    </section>
+    <section class="feature" aria-label="场景预览">
+      <div class="preview-space">
+        <figure class="plate">
+          <button class="print" id="cover" aria-haspopup="dialog" aria-label="查看《坡道上的渚》大图">
+            <span id="preview-image"><img src="prints/slope.webp" width="1440" height="810" alt=""></span>
+            <span class="enlarge"><i class="corners" aria-hidden="true"></i>查看大图</span>
+          </button>
+          <figcaption>
+            <div class="inscription"><h2 id="title">坡道上的渚</h2><p id="person">古河渚</p></div>
+            <nav id="preview-frames" aria-label="预览差分"></nav>
+            <div class="playback">
+              <span class="variation-count" id="preview-count"></span>
+              <button id="rotation" aria-controls="preview-image"><i aria-hidden="true"></i><span>暂停轮播</span></button>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="cg-backdrop" id="viewer-backdrop" aria-hidden="true"></div>
+    <div class="orb-field" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <header class="viewer-head">
+      <div class="viewer-heading"><h2 id="viewer-title"></h2><span id="viewer-person"></span></div>
+      <button class="back" id="close"><i class="arrow left" aria-hidden="true"></i>返回相簿</button>
+    </header>
+    <div class="view-stage">
+      <button id="screen" aria-label="进入净画模式" aria-pressed="false" aria-describedby="screen-help">
+        <span id="full-image"></span>
+        <span class="screen-hint" aria-hidden="true">点击画面进入净画</span>
+      </button>
+    </div>
+    <p id="screen-help" class="sr-only">点击画面可隐藏或显示工具，左右方向键切换画面，Esc 逐级返回。</p>
+    <button class="step" id="prev-frame" aria-label="上一张"><i class="arrow left"></i></button>
+    <button class="step" id="next-frame" aria-label="下一张"><i class="arrow"></i></button>
+    <footer class="viewer-foot">
+      <button id="compare" disabled aria-label="按住对照上次查看的画面" aria-keyshortcuts="Space"><kbd>空格</kbd><span>按住对照</span></button>
+      <nav id="frames" aria-label="同场景画面"></nav>
+      <span id="frame-count" aria-live="polite"></span>
+    </footer>
+  </dialog>
+  <script type="module" src="album.js?v=cg-backdrop"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@ use std::collections::HashMap;
 use winit::keyboard::{Key, NamedKey};
 
 pub(super) fn is_menu(view: View) -> bool {
-    !matches!(view, View::Play | View::Title | View::Extras | View::MusicRoom | View::CgGallery | View::Timeline)
+    !matches!(view, View::Play | View::Title | View::Extras | View::MusicRoom | View::CgGallery | View::Achievements | View::Timeline)
 }
 const PANEL: Rect = [26., 30., 330., 660.];
 const SHEET: Rect = [70., 55., 1140., 610.];
@@ -257,7 +257,7 @@ impl MenuState {
         self.drawer.change(view == View::Pause, animate, true);
         self.sheet
             .change(is_menu(view) && view != View::Pause, animate, false);
-        if matches!(view, View::Title | View::Extras | View::MusicRoom | View::CgGallery | View::Timeline) {
+        if matches!(view, View::Title | View::Extras | View::MusicRoom | View::CgGallery | View::Achievements | View::Timeline) {
             self.amount = 0.;
             self.target = 0.;
             self.drawer = SurfaceMotion::default();
@@ -978,7 +978,7 @@ mod tests {
         ui.frame();
         let before = ui.director.snapshot();
         ui.pointer_moved((900., 360.));
-        ui.mouse_released(winit::event::MouseButton::Left);
+        ui.mouse_released(winit::event::MouseButton::Left, &[]);
         assert_eq!(ui.view, View::Play);
         assert!(ui.menu.closing());
         ui.update();
@@ -1254,7 +1254,7 @@ mod tests {
                     .find(|b| matches!(b.action, Action::Open(target) if target == view))
                     .unwrap();
                 ui.pointer_moved((button.rect[0] + 40., button.rect[1] + 20.));
-                ui.mouse_released(winit::event::MouseButton::Left);
+                ui.mouse_released(winit::event::MouseButton::Left, &[]);
                 assert_eq!(ui.view, view);
                 let mut previous_right = PANEL[0] + PANEL[2];
                 let mut previous_alpha = 1.;

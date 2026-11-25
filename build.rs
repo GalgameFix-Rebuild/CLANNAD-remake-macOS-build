@@ -296,7 +296,7 @@ fn main() {
     source.push_str(
         r#"];
 pub fn art(resource:&str)->Option<&'static Art>{
-    let resource=if ["FGCD02_ZH","FGCD03_ZH","FGCD04_ZH","FGCD05_ZH","FGCD06_ZH","FGCD07"]
+    let resource=if ["FGCD02_ZH","FGCD03_ZH","FGCD04_ZH","FGCD05_ZH","FGCD06_ZH"]
         .iter().any(|alias|alias.eq_ignore_ascii_case(resource)){"FGCD01_ZH"}else{resource};
     let resource=if resource.eq_ignore_ascii_case("BG107N"){"BG007N1"}else if resource.eq_ignore_ascii_case("BG110"){"BG010"}else if resource.eq_ignore_ascii_case("BG044BN1H"){"BG044BN1"}else{resource};
     CHAPTER_ART.iter().find(|a|a.resource.eq_ignore_ascii_case(resource))

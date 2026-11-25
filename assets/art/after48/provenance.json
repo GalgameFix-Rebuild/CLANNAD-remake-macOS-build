@@ -109,34 +109,20 @@
       "people": [
         "Nagisa Okazaki"
       ],
-      "prompt": "Use case: identity-preserve. One transparent 1448x1086 upper-body game sprite of Nagisa Okazaki, a married adult in her early20s, CGNG10F. IMAGE1 is the exact original F waitress uniform, front arms-down pose, crop and small CLOSED-MOUTH smile reference. IMAGE2 is current Nagisa FACE/HAIR and polished line/rendering reference only; do not copy its pajamas. Redraw with the same chestnut shoulder-length layered hair, two thin long ahoge, right-side two red clips, golden-brown eyes and modest gentle expression, natural connected neck/shoulders and balanced anime proportions. Clothing must match IMAGE1: white/lavender angular zigzag waitress headdress, separate burgundy stand collar with pale piping and center button, pale cream ruffled shoulder straps edged pink, white ruffled-front blouse and pale lavender sleeves; keep exactly original neckline and normal adult body proportions without exaggerating bust. Keep full ahoge/head/shoulders and upper torso at the original front crop; arms down, no hands visible, no legs or zoom-out. Soft neutral diffuse portrait light, fine clear lines and matte low-contrast shading, cohesive skin/hair materials. Genuine transparent alpha, clean edges without colored fringe, no backing color, checkerboard, halo, scenery, text, watermark, border or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-276b51b4-dc0c-48a3-a918-f1058dbbadee.png",
-      "reference_inputs": [
-        {
-          "path": "reference/original/images/cgng10f/cgng10f.png",
-          "role": "exact original costume, pose, expression and upper-body crop",
-          "sha256": "c5f0ca87bb48715bd0e1f8759c95dcd15d90de45687e6295c8a01ecfd2234d18"
-        },
-        {
-          "path": "assets/art/may10/CGNG10E.png",
-          "role": "current Nagisa face/hair and rendering identity reference only, not its clothing",
-          "sha256": "9dfa3e77aa27d58b42f4f60f027319c624a113da9e1641bdd0e1d999aee92191"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-c9974ccf-9641-43a6-bed7-3c0255d81f38.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        389,
-        20,
-        1078,
+        382,
+        13,
+        1084,
         1086
       ],
-      "sha256": "497791cfe27a4ca45676f595b8692ec496f99dfa73370ac4ae6946e56db6c08f",
+      "sha256": "f497fdcb7687a712786b75a929eac79b49e490470d91dc23532a927a627f5009",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         366,
         112,
@@ -145,7 +131,17 @@
       ],
       "layout_reference": "CGNG10A",
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "reference/original/images/cgng10f/cgng10f.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
     },
     {
       "resource": "CGAK10H",
@@ -250,34 +246,20 @@
       "people": [
         "Nagisa Okazaki"
       ],
-      "prompt": "Use case: identity-preserve. One transparent1448x1086 adult Nagisa waitress sprite CGNG10FZ. IMAGE1 is adopted front waitress mother EDIT TARGET; lock its exact face/hair/head size, ahoge/headdress, original upper-body crop, burgundy collar, pale ruffled blouse/cream-pink shoulder frills, pale lavender sleeves, clothing colors and soft neutral diffuse light. IMAGE2 is ONLY original exact hand-pose and expression reference. Keep the same front camera and small closed-mouth gentle smile; change only arms/hands into original compact light clasp in front of her chest, right hand gently over left, natural five-finger contacts and coherent wrists/elbows. Match original modest hand size and height, not hands covering face or hovering disconnected; do not change costume neckline or adult proportions. Crisp polished anime lines and matte shading. Keep original scale and crop with no added legs or zoom-out. Genuine transparent alpha with clean edges, no colored fringe/glow, backing color, checkerboard, scene, text/logo/watermark or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ce4ac624-c824-48ce-b993-2d1b047b40c9.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after48/CGNG10F.png",
-          "role": "adopted front waitress mother; lock identity/costume/materials and scale",
-          "sha256": "497791cfe27a4ca45676f595b8692ec496f99dfa73370ac4ae6946e56db6c08f"
-        },
-        {
-          "path": "reference/original/images/cgng10fz/cgng10fz.png",
-          "role": "original exact pose, expression and crop reference",
-          "sha256": "f80089be3a990aeeb894414bbba093cda9ffbe541ad5d587316d31bef98dfa4e"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-8c5386c5-a41c-4aec-ab03-4bd9737ad433.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        397,
-        15,
-        1061,
+        369,
+        9,
+        1087,
         1086
       ],
-      "sha256": "b5679f64a8c0be7febfad633458e5028de5c0fa5c46a13d4c1ded4fd64bed8b6",
+      "sha256": "cb01cb072cbde3194c4ceaa8eb4c136488b61950d369b1650b504fe08fe28662",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         366,
         112,
@@ -286,7 +268,18 @@
       ],
       "layout_reference": "CGNG10AZ",
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng10fz/cgng10fz.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10FZ.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
     },
     {
       "resource": "CGNG30F",
@@ -297,34 +290,20 @@
       "people": [
         "Nagisa Okazaki"
       ],
-      "prompt": "Use case: identity-preserve. One transparent1448x1086 adult Nagisa waitress sprite CGNG30F. IMAGE1 is adopted front waitress mother identity/costume/line rendering reference. IMAGE2 is original exact three-quarter side pose/camera/crop/expression target. Redraw this same Nagisa in IMAGE2 exact slight three-quarter turn toward viewer LEFT with head and gaze slightly lowered, gentle shy/worried expression and tiny CLOSED mouth, original light blush, arms lowered without hands; preserve the two thin ahoge, chestnut layered shoulder hair, right red clips, angular white/lavender headdress, separate burgundy pale-piped collar and white/lavender waitress blouse with cream ruffles edged pink. Keep natural head/neck/shoulder anatomy and original torso crop, same face size and proportions as mother, no zoom-out, new legs, excessive bust or costume changes. Soft neutral diffuse portrait light, clean polished anime lines, restrained matte shading. Genuine transparent alpha, clean edges with no colored fringe, backing color/checkerboard, halo, scenery, text/logo/watermark/border/collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d056f1d8-e63b-4e37-b072-bb5d73edca61.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after48/CGNG10F.png",
-          "role": "adopted front waitress mother; lock identity/costume/materials and scale",
-          "sha256": "497791cfe27a4ca45676f595b8692ec496f99dfa73370ac4ae6946e56db6c08f"
-        },
-        {
-          "path": "reference/original/images/cgng30f/cgng30f.png",
-          "role": "original exact pose, expression and crop reference",
-          "sha256": "7e2da4fbd131cceb05c0d0cc2dec488b7743c98b258faae7791fad79518a59b5"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-da3c8c4e-c709-4af5-af23-f8adc28b70d3.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        377,
-        41,
-        1066,
+        382,
+        10,
+        1068,
         1086
       ],
-      "sha256": "9bacda21b52ec0247f6c67b1559e417bf725127f4b0bfe06608ba41545e52ad0",
+      "sha256": "8b5cf44e8cd44d42931a6abdd4a2f5bed2a784d3c617f61ed92dafa9d207081b",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         356,
         73,
@@ -333,7 +312,18 @@
       ],
       "layout_reference": "CGNG30A",
       "screen_top": 55.5,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng30f/cgng30f.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG30F.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
     },
     {
       "resource": "BG047Y",
@@ -381,34 +371,20 @@
       "people": [
         "Nagisa Okazaki"
       ],
-      "prompt": "Use case: identity-preserve. One genuinely transparent1448x1086 Nagisa Okazaki upper-body sprite CGNG13F. IMAGE1 is the adopted exact SAME-POSE EDIT TARGET CGNG10F; IMAGE2 is ONLY the original exact expression reference. Change only facial expression into IMAGE2: open golden-brown eyes with original questioning brows and tiny rounded open mouth; exact original lid/brow positions, no closed smile. Lock IMAGE1 same married adult Nagisa identity, chestnut layered hair/two ahoge/red clips, angular white-lavender headdress, separate burgundy collar, white ruffled blouse/lavender sleeves and cream shoulder frills edged pink, exact face size, head-neck-shoulder anatomy, body shape, framing/crop, costume colors, materials, pose (front arms down), finger contacts if present and alpha silhouette. No zoom-out, legs, extra hands, torso rotation, head enlargement or body proportion change. Preserve subtle original expression differences rather than copying mother smile. Soft neutral diffuse portrait light, fine coherent polished anime lines, restrained matte shading, no hard spotlight or color cast. Clean actual alpha without colored fringe, halo, backing color/checkerboard, scenery, text/logo/watermark, border or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-4b1431cc-0ea8-45e4-b3e6-22a13e8248f0.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after48/CGNG10F.png",
-          "role": "adopted exact same-pose mother edit target; lock body, costume and rendering",
-          "sha256": "497791cfe27a4ca45676f595b8692ec496f99dfa73370ac4ae6946e56db6c08f"
-        },
-        {
-          "path": "reference/original/images/cgng13f/cgng13f.png",
-          "role": "original exact expression reference only",
-          "sha256": "a6abb502405c3c5b33e9726369a2f704434ebed5f143f3376eeab0585da083a9"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-271de648-d0ea-4ae7-b283-2575da4cb60f.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        389,
-        15,
-        1081,
+        376,
+        11,
+        1091,
         1086
       ],
-      "sha256": "177a30d70ef5eb73fe7cc4942c227c0461d825a9a5278760a9d1e4663a9870e6",
+      "sha256": "a0c8c801e6c376491f64558db0c3a61ffafc7ead6a8584b805cbf13c16f8b97c",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         366,
         112,
@@ -417,7 +393,18 @@
       ],
       "layout_reference": "CGNG10A",
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng13f/cgng13f.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG13F.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
     },
     {
       "resource": "CGNG14F",
@@ -428,34 +415,20 @@
       "people": [
         "Nagisa Okazaki"
       ],
-      "prompt": "Use case: identity-preserve. One genuinely transparent1448x1086 Nagisa Okazaki upper-body sprite CGNG14F. IMAGE1 is the adopted exact SAME-POSE EDIT TARGET CGNG10F; IMAGE2 is ONLY the original exact expression reference. Change only facial expression into IMAGE2: original half-lidded sidelong eyes and flatter slightly doubtful brows, small round open mouth; keep original mildly questioning look instead of wide-eyed smile. Lock IMAGE1 same married adult Nagisa identity, chestnut layered hair/two ahoge/red clips, angular white-lavender headdress, separate burgundy collar, white ruffled blouse/lavender sleeves and cream shoulder frills edged pink, exact face size, head-neck-shoulder anatomy, body shape, framing/crop, costume colors, materials, pose (front arms down), finger contacts if present and alpha silhouette. No zoom-out, legs, extra hands, torso rotation, head enlargement or body proportion change. Preserve subtle original expression differences rather than copying mother smile. Soft neutral diffuse portrait light, fine coherent polished anime lines, restrained matte shading, no hard spotlight or color cast. Clean actual alpha without colored fringe, halo, backing color/checkerboard, scenery, text/logo/watermark, border or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ba4abce9-a806-490a-a400-11704d7baaa0.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after48/CGNG10F.png",
-          "role": "adopted exact same-pose mother edit target; lock body, costume and rendering",
-          "sha256": "497791cfe27a4ca45676f595b8692ec496f99dfa73370ac4ae6946e56db6c08f"
-        },
-        {
-          "path": "reference/original/images/cgng14f/cgng14f.png",
-          "role": "original exact expression reference only",
-          "sha256": "13b4ab3e8ed439bc91128b3e32b422dff3658e4311fd86acc7e9e7e45bc0612b"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-3361133d-917b-46b0-9c34-e655e0b94c17.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        388,
-        14,
-        1081,
+        379,
+        10,
+        1086,
         1086
       ],
-      "sha256": "084f1debe2036e80790d43c2ed51045e114fc0edd1ba0d8213be9c6cea656b7d",
+      "sha256": "d0327d62c06b5e0dabaa226c2456281298f4c917f57727e15c83b1a8b187ed4b",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         366,
         112,
@@ -464,7 +437,18 @@
       ],
       "layout_reference": "CGNG10A",
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng14f/cgng14f.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG14F.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
     },
     {
       "resource": "CGNG16F",
@@ -475,34 +459,20 @@
       "people": [
         "Nagisa Okazaki"
       ],
-      "prompt": "Use case: identity-preserve. One genuinely transparent1448x1086 Nagisa Okazaki upper-body sprite CGNG16F. IMAGE1 is the adopted exact SAME-POSE EDIT TARGET CGNG10F; IMAGE2 is ONLY the original exact expression reference. Change only facial expression into IMAGE2: open eyes, worried raised inner brows and small slightly flattened open oval mouth exactly as source; no tears or sweat. Lock IMAGE1 same married adult Nagisa identity, chestnut layered hair/two ahoge/red clips, angular white-lavender headdress, separate burgundy collar, white ruffled blouse/lavender sleeves and cream shoulder frills edged pink, exact face size, head-neck-shoulder anatomy, body shape, framing/crop, costume colors, materials, pose (front arms down), finger contacts if present and alpha silhouette. No zoom-out, legs, extra hands, torso rotation, head enlargement or body proportion change. Preserve subtle original expression differences rather than copying mother smile. Soft neutral diffuse portrait light, fine coherent polished anime lines, restrained matte shading, no hard spotlight or color cast. Clean actual alpha without colored fringe, halo, backing color/checkerboard, scenery, text/logo/watermark, border or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a3fb91de-68f3-41a4-a3fc-53c09b44e522.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after48/CGNG10F.png",
-          "role": "adopted exact same-pose mother edit target; lock body, costume and rendering",
-          "sha256": "497791cfe27a4ca45676f595b8692ec496f99dfa73370ac4ae6946e56db6c08f"
-        },
-        {
-          "path": "reference/original/images/cgng16f/cgng16f.png",
-          "role": "original exact expression reference only",
-          "sha256": "dcb8730808d40e96e9e3a352c2fbbae84799d286af4ec178b0cd369ab5ecc2ff"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-1dc310a2-64f4-4487-a9ba-61ff63954877.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        389,
-        18,
-        1080,
+        378,
+        10,
+        1085,
         1086
       ],
-      "sha256": "66db778c9d6d4751149ea29b1af242df86d75fb569b5e4e41b7eadd453acc86d",
+      "sha256": "9036b5ee8b1406edf118d2c992db1bce847e2e39bfdf0a7abdc689b7c3c3531c",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         366,
         112,
@@ -511,7 +481,18 @@
       ],
       "layout_reference": "CGNG10A",
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng16f/cgng16f.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG16F.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
     },
     {
       "resource": "CGNG17F",
@@ -522,34 +503,20 @@
       "people": [
         "Nagisa Okazaki"
       ],
-      "prompt": "Use case: identity-preserve. One genuinely transparent1448x1086 Nagisa Okazaki upper-body sprite CGNG17F. IMAGE1 is the adopted exact SAME-POSE EDIT TARGET CGNG10F; IMAGE2 is ONLY the original exact expression reference. Change only facial expression into IMAGE2: original slightly lowered head/chin and eyes glancing upward with raised inner brows, tiny open questioning mouth; match original eye/lid/brow geometry, keep distinct from16F. Lock IMAGE1 same married adult Nagisa identity, chestnut layered hair/two ahoge/red clips, angular white-lavender headdress, separate burgundy collar, white ruffled blouse/lavender sleeves and cream shoulder frills edged pink, exact face size, head-neck-shoulder anatomy, body shape, framing/crop, costume colors, materials, pose (front arms down), finger contacts if present and alpha silhouette. No zoom-out, legs, extra hands, torso rotation, head enlargement or body proportion change. Preserve subtle original expression differences rather than copying mother smile. Soft neutral diffuse portrait light, fine coherent polished anime lines, restrained matte shading, no hard spotlight or color cast. Clean actual alpha without colored fringe, halo, backing color/checkerboard, scenery, text/logo/watermark, border or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-460031bb-ac88-47bb-bb81-7f857d2597d5.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after48/CGNG10F.png",
-          "role": "adopted exact same-pose mother edit target; lock body, costume and rendering",
-          "sha256": "497791cfe27a4ca45676f595b8692ec496f99dfa73370ac4ae6946e56db6c08f"
-        },
-        {
-          "path": "reference/original/images/cgng17f/cgng17f.png",
-          "role": "original exact expression reference only",
-          "sha256": "0803be1a83444ff091ed6d3f06981584a5a32ed3756c2999fa7fe04cd30311aa"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-355bcf64-cfdd-4594-a8b3-8fd5bebd49c9.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        387,
-        19,
-        1081,
+        380,
+        10,
+        1087,
         1086
       ],
-      "sha256": "0f1276eb46661da05232393d89e36693605b824855d7056dbd3792df8a3a3b58",
+      "sha256": "2830e01d46ecf6b5abab06839bc6f3af7c4a30fc135ff62c264dff9c1c42fd36",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         366,
         112,
@@ -558,7 +525,18 @@
       ],
       "layout_reference": "CGNG10A",
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng17f/cgng17f.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG17F.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
     },
     {
       "resource": "CGNG22F",
@@ -569,34 +547,20 @@
       "people": [
         "Nagisa Okazaki"
       ],
-      "prompt": "Use case: identity-preserve. One genuinely transparent1448x1086 Nagisa Okazaki upper-body sprite CGNG22F. IMAGE1 is the adopted exact SAME-POSE EDIT TARGET CGNG10F; IMAGE2 is ONLY the original exact expression reference. Change only facial expression into IMAGE2: both eyes gently closed in happy arcs, small OPEN smiling speech mouth showing a thin white edge, original restrained blush. Lock IMAGE1 same married adult Nagisa identity, chestnut layered hair/two ahoge/red clips, angular white-lavender headdress, separate burgundy collar, white ruffled blouse/lavender sleeves and cream shoulder frills edged pink, exact face size, head-neck-shoulder anatomy, body shape, framing/crop, costume colors, materials, pose (front arms down), finger contacts if present and alpha silhouette. No zoom-out, legs, extra hands, torso rotation, head enlargement or body proportion change. Preserve subtle original expression differences rather than copying mother smile. Soft neutral diffuse portrait light, fine coherent polished anime lines, restrained matte shading, no hard spotlight or color cast. Clean actual alpha without colored fringe, halo, backing color/checkerboard, scenery, text/logo/watermark, border or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-5a76817d-3459-47ee-b003-3d6a9ab2830e.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after48/CGNG10F.png",
-          "role": "adopted exact same-pose mother edit target; lock body, costume and rendering",
-          "sha256": "497791cfe27a4ca45676f595b8692ec496f99dfa73370ac4ae6946e56db6c08f"
-        },
-        {
-          "path": "reference/original/images/cgng22f/cgng22f.png",
-          "role": "original exact expression reference only",
-          "sha256": "e5750c42bbe1133d26ace72d9d677e083003345821394ef2b36d76287a858ff6"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-827fd84b-6da7-4a15-8df0-dab3aa990afe.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
         387,
-        16,
-        1080,
+        10,
+        1104,
         1086
       ],
-      "sha256": "637de2ae193fadfdb506a4daed8a30d56e7a811052e905ad60140fe6abc076c9",
+      "sha256": "60aed6643e7274284aa2eefe8cbce5996fb4c71292704391d4b90a10cc8b402b",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         366,
         112,
@@ -605,7 +569,18 @@
       ],
       "layout_reference": "CGNG10A",
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng22f/cgng22f.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG22F.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
     },
     {
       "resource": "CGNG23F",
@@ -616,34 +591,20 @@
       "people": [
         "Nagisa Okazaki"
       ],
-      "prompt": "Use case: identity-preserve. One genuinely transparent1448x1086 Nagisa Okazaki upper-body sprite CGNG23F. IMAGE1 is the adopted exact SAME-POSE EDIT TARGET CGNG10F; IMAGE2 is ONLY the original exact expression reference. Change only facial expression into IMAGE2: both eyes gently closed in happy arcs, tiny CLOSED-MOUTH content smile, original blush; no open-mouth speech. Lock IMAGE1 same married adult Nagisa identity, chestnut layered hair/two ahoge/red clips, angular white-lavender headdress, separate burgundy collar, white ruffled blouse/lavender sleeves and cream shoulder frills edged pink, exact face size, head-neck-shoulder anatomy, body shape, framing/crop, costume colors, materials, pose (front arms down), finger contacts if present and alpha silhouette. No zoom-out, legs, extra hands, torso rotation, head enlargement or body proportion change. Preserve subtle original expression differences rather than copying mother smile. Soft neutral diffuse portrait light, fine coherent polished anime lines, restrained matte shading, no hard spotlight or color cast. Clean actual alpha without colored fringe, halo, backing color/checkerboard, scenery, text/logo/watermark, border or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-1429d79f-3eb5-4a5f-9f96-15385b97ca61.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after48/CGNG10F.png",
-          "role": "adopted exact same-pose mother edit target; lock body, costume and rendering",
-          "sha256": "497791cfe27a4ca45676f595b8692ec496f99dfa73370ac4ae6946e56db6c08f"
-        },
-        {
-          "path": "reference/original/images/cgng23f/cgng23f.png",
-          "role": "original exact expression reference only",
-          "sha256": "008f1be3286ac642956843e4c89689e115c4c9967defd161fbaf48e5370f6fd9"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-ab791531-c4c1-4c92-bf88-51a0e0ece42b.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        388,
-        16,
-        1080,
+        381,
+        10,
+        1087,
         1086
       ],
-      "sha256": "e4c4d304acae895e550c8ac8ad8456b6e90fb73e9269ebcebb4caa1ecca0eb82",
+      "sha256": "f5a853fdc074225d45dbe61c686309085da55274f10307ca98e9d8d26f127503",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         366,
         112,
@@ -652,7 +613,18 @@
       ],
       "layout_reference": "CGNG10A",
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng23f/cgng23f.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG23F.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
     },
     {
       "resource": "CGNG25F",
@@ -663,34 +635,20 @@
       "people": [
         "Nagisa Okazaki"
       ],
-      "prompt": "Use case: identity-preserve. One genuinely transparent1448x1086 Nagisa Okazaki upper-body sprite CGNG25F. IMAGE1 is the adopted exact SAME-POSE EDIT TARGET CGNG10F; IMAGE2 is ONLY the original exact expression reference. Change only facial expression into IMAGE2: both eyes closed in happy arcs with original stronger cheek blush and small OPEN happy speech smile; preserve original mouth width and brow height. Lock IMAGE1 same married adult Nagisa identity, chestnut layered hair/two ahoge/red clips, angular white-lavender headdress, separate burgundy collar, white ruffled blouse/lavender sleeves and cream shoulder frills edged pink, exact face size, head-neck-shoulder anatomy, body shape, framing/crop, costume colors, materials, pose (front arms down), finger contacts if present and alpha silhouette. No zoom-out, legs, extra hands, torso rotation, head enlargement or body proportion change. Preserve subtle original expression differences rather than copying mother smile. Soft neutral diffuse portrait light, fine coherent polished anime lines, restrained matte shading, no hard spotlight or color cast. Clean actual alpha without colored fringe, halo, backing color/checkerboard, scenery, text/logo/watermark, border or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-1cce682d-9c69-4d21-9bf5-e2dcd93f22c4.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after48/CGNG10F.png",
-          "role": "adopted exact same-pose mother edit target; lock body, costume and rendering",
-          "sha256": "497791cfe27a4ca45676f595b8692ec496f99dfa73370ac4ae6946e56db6c08f"
-        },
-        {
-          "path": "reference/original/images/cgng25f/cgng25f.png",
-          "role": "original exact expression reference only",
-          "sha256": "f22ae4db6e38fbf082542fb57e23bdda60d1e5a914fbffab2ba011a6a5a8fa97"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-31a7844e-c326-48fa-96ba-55e007a67eab.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        388,
-        17,
-        1079,
+        378,
+        11,
+        1089,
         1086
       ],
-      "sha256": "7610805c496135adb6a225c99ce2b72eb5fd6816ad7de466980d2c5a251529ee",
+      "sha256": "91e3a3a33946cdb8bc37a9c2ebdc6e8d897d7e646e0b41dd3deef9efb471a9ee",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         366,
         112,
@@ -699,7 +657,18 @@
       ],
       "layout_reference": "CGNG10A",
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng25f/cgng25f.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG25F.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
     },
     {
       "resource": "CGNG32F",
@@ -710,34 +679,20 @@
       "people": [
         "Nagisa Okazaki"
       ],
-      "prompt": "Use case: identity-preserve. One genuinely transparent1448x1086 Nagisa Okazaki upper-body sprite CGNG32F. IMAGE1 is the adopted exact SAME-POSE EDIT TARGET CGNG30F; IMAGE2 is ONLY the original exact expression reference. Change only facial expression into IMAGE2: original raised worried inner brows and wider eyes, tiny OPEN round speech mouth; preserve the exact adopted side pose and hair/costume silhouette. Lock IMAGE1 same married adult Nagisa identity, chestnut layered hair/two ahoge/red clips, angular white-lavender headdress, separate burgundy collar, white ruffled blouse/lavender sleeves and cream shoulder frills edged pink, exact face size, head-neck-shoulder anatomy, body shape, framing/crop, costume colors, materials, pose (three-quarter side turn toward viewer LEFT, gaze slightly down), finger contacts if present and alpha silhouette. No zoom-out, legs, extra hands, torso rotation, head enlargement or body proportion change. Preserve subtle original expression differences rather than copying mother smile. Soft neutral diffuse portrait light, fine coherent polished anime lines, restrained matte shading, no hard spotlight or color cast. Clean actual alpha without colored fringe, halo, backing color/checkerboard, scenery, text/logo/watermark, border or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7e73626f-d481-4168-922b-65374ce0fdd6.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after48/CGNG30F.png",
-          "role": "adopted exact same-pose mother edit target; lock body, costume and rendering",
-          "sha256": "9bacda21b52ec0247f6c67b1559e417bf725127f4b0bfe06608ba41545e52ad0"
-        },
-        {
-          "path": "reference/original/images/cgng32f/cgng32f.png",
-          "role": "original exact expression reference only",
-          "sha256": "7666096b02abc6a9eceaf89308ac8f29030f9e4fb5f0f50c3e095949f50f8b4a"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-0c0b2c70-3b19-439e-b78b-82ab153922f3.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        376,
-        39,
-        1067,
+        380,
+        5,
+        1077,
         1086
       ],
-      "sha256": "277d69c59096934a364413228ac1a1ed550631ca233ecad1d12ebb709e978a57",
+      "sha256": "d38bef3ae1aaf415804e66ddcac5c253cda480ba325f00119ffcf0ac2ffa5340",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         356,
         73,
@@ -746,7 +701,18 @@
       ],
       "layout_reference": "CGNG30A",
       "screen_top": 55.5,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng32f/cgng32f.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG32F.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
     },
     {
       "resource": "CGNG16FZ",
@@ -757,34 +723,20 @@
       "people": [
         "Nagisa Okazaki"
       ],
-      "prompt": "Use case: identity-preserve. One genuinely transparent1448x1086 Nagisa Okazaki upper-body sprite CGNG16FZ. IMAGE1 is the adopted exact SAME-POSE EDIT TARGET CGNG10FZ; IMAGE2 is ONLY the original exact expression reference. Change only facial expression into IMAGE2: open eyes and original worried raised inner brows, small open oval mouth; preserve the exact adopted hand/finger contacts unchanged. Lock IMAGE1 same married adult Nagisa identity, chestnut layered hair/two ahoge/red clips, angular white-lavender headdress, separate burgundy collar, white ruffled blouse/lavender sleeves and cream shoulder frills edged pink, exact face size, head-neck-shoulder anatomy, body shape, framing/crop, costume colors, materials, pose (front compact right-over-left hand clasp at chest), finger contacts if present and alpha silhouette. No zoom-out, legs, extra hands, torso rotation, head enlargement or body proportion change. Preserve subtle original expression differences rather than copying mother smile. Soft neutral diffuse portrait light, fine coherent polished anime lines, restrained matte shading, no hard spotlight or color cast. Clean actual alpha without colored fringe, halo, backing color/checkerboard, scenery, text/logo/watermark, border or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d864baba-7327-4b48-a164-9265945b1b97.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after48/CGNG10FZ.png",
-          "role": "adopted exact same-pose mother edit target; lock body, costume and rendering",
-          "sha256": "b5679f64a8c0be7febfad633458e5028de5c0fa5c46a13d4c1ded4fd64bed8b6"
-        },
-        {
-          "path": "reference/original/images/cgng16fz/cgng16fz.png",
-          "role": "original exact expression reference only",
-          "sha256": "bda534ec502e45e846e06b55029b3f79a16efcdf9c883564c2639d67bae0280f"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-8bc1f944-b4c0-4529-84c0-248552f9e41e.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        397,
-        13,
-        1064,
+        364,
+        7,
+        1087,
         1086
       ],
-      "sha256": "4b8bcb2f6e40a39259357123c1c11222051ffbbc529282506b31e5321d1a1416",
+      "sha256": "17ddc080fd57ee5070dae45fe4f5f585b9a7fa3c60df29c42ba8aaeed79f560a",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         366,
         112,
@@ -793,7 +745,18 @@
       ],
       "layout_reference": "CGNG10AZ",
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng16fz/cgng16fz.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG16FZ.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
     },
     {
       "resource": "CGNG23FZ",
@@ -804,34 +767,20 @@
       "people": [
         "Nagisa Okazaki"
       ],
-      "prompt": "Use case: identity-preserve. One genuinely transparent1448x1086 Nagisa Okazaki upper-body sprite CGNG23FZ. IMAGE1 is the adopted exact SAME-POSE EDIT TARGET CGNG10FZ; IMAGE2 is ONLY the original exact expression reference. Change only facial expression into IMAGE2: both eyes closed in happy arcs and tiny CLOSED-MOUTH content smile, original blush; preserve adopted hand/finger contacts unchanged. Lock IMAGE1 same married adult Nagisa identity, chestnut layered hair/two ahoge/red clips, angular white-lavender headdress, separate burgundy collar, white ruffled blouse/lavender sleeves and cream shoulder frills edged pink, exact face size, head-neck-shoulder anatomy, body shape, framing/crop, costume colors, materials, pose (front compact right-over-left hand clasp at chest), finger contacts if present and alpha silhouette. No zoom-out, legs, extra hands, torso rotation, head enlargement or body proportion change. Preserve subtle original expression differences rather than copying mother smile. Soft neutral diffuse portrait light, fine coherent polished anime lines, restrained matte shading, no hard spotlight or color cast. Clean actual alpha without colored fringe, halo, backing color/checkerboard, scenery, text/logo/watermark, border or collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-55613080-b4e1-4052-a012-6ca696f006b0.png",
-      "reference_inputs": [
-        {
-          "path": "assets/art/after48/CGNG10FZ.png",
-          "role": "adopted exact same-pose mother edit target; lock body, costume and rendering",
-          "sha256": "b5679f64a8c0be7febfad633458e5028de5c0fa5c46a13d4c1ded4fd64bed8b6"
-        },
-        {
-          "path": "reference/original/images/cgng23fz/cgng23fz.png",
-          "role": "original exact expression reference only",
-          "sha256": "63b81b58f1e421b0fca67acdd8587d2cb8c1e11afd558dd24ac789ecfd190869"
-        }
-      ],
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-6461db39-83c5-47c0-98fa-215337a617c8.png",
       "size": [
         1448,
         1086
       ],
       "opaque_bounds": [
-        397,
-        13,
-        1062,
+        366,
+        5,
+        1089,
         1086
       ],
-      "sha256": "c2f5a0c59f2c3e78acbdb3f98e8b387766ecac2bc5b036a04ab923ae84288685",
+      "sha256": "cc13760650917b48ae9b5f947ce8ff286d17d762b5c14548f81b221024793e4f",
       "raw_generated_png_preserved": true,
-      "visual_review": "Generated raw PNG viewed before adoption; original identity, expression, pose, clothing, geometry and lighting checked; raw bytes preserved.",
       "source_opaque_bounds": [
         366,
         112,
@@ -840,7 +789,18 @@
       ],
       "layout_reference": "CGNG10AZ",
       "screen_top": 84.75,
-      "screen_bottom": 720.0
+      "screen_bottom": 720.0,
+      "mode": "RGBA",
+      "references": [
+        "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG10F.png",
+        "reference/original/images/cgng23fz/cgng23fz.png"
+      ],
+      "trial_alias": "assets/art/style-trials/nagisa-restaurant-natural-v2/CGNG23FZ.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-restaurant-natural-v2/provenance.json",
+      "storage": "Canonical project PNG; preview alias is a symbolic link; generated raw PNG retained unchanged.",
+      "variant": "餐厅工作服统一重绘：暖栗棕发色、鲜艳原服装与自然曲线，保留各表情、朝向和交握双手差分"
     },
     {
       "resource": "CGAK12H",

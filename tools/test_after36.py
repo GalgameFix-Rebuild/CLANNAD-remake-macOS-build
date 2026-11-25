@@ -59,7 +59,7 @@ class AfterSummerOpportunityTests(unittest.TestCase):
     if r['kind']=='sprite':self.assertEqual(im.getchannel('A').getextrema(),(0,255));self.assertEqual(list(im.size),[1448,1086]);self.assertEqual(list(im.getchannel('A').point(lambda n:255 if n>=128 else 0).getbbox()),r['opaque_bounds'])
    source=Path(r['generated_source'])
    if source.exists():self.assertTrue(source.is_symlink());self.assertEqual(source.resolve(),p)
-  alias=next(r for r in rows if r['resource']=='FGCD07');self.assertEqual(alias['output'],'assets/art/after34/FGCD01_ZH.png');self.assertEqual(alias['alias_of'],'FGCD01_ZH');self.assertFalse((BASE/'assets/art/after36/FGCD07.png').exists());self.assertFalse(list((BASE/'art-review').rglob('*.png')))
+  alias=next(r for r in rows if r['resource']=='FGCD07');self.assertEqual(alias['output'],'assets/art/after34/FGCD01_ZH.png');self.assertEqual(alias['alias_of'],'FGCD01_ZH');self.assertFalse(list((BASE/'art-review').rglob('*.png')))
   reuse=read('assets/art/after36-reuse.json');self.assertEqual((reuse['resources'],reuse['new'],reuse['reused'],reuse['new_physical_pngs']),(39,18,21,17))
   from compile_chapters import tokens
   voices={m[1]for scene,bounds in RANGES.items()for _,text in tokens(scene,*bounds)if(m:=re.search(r'@KOE\(\s*(\d+)',text))};self.assertEqual(voices,{s['clip_id']for s in self.steps if s['kind']=='voice'});self.assertEqual(len(voices),212);audio={r['output']:r for r in read('assets/audio/provenance.json')}

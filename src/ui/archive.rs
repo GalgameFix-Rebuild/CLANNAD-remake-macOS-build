@@ -717,17 +717,6 @@ impl Ui {
                 f.rect([807., 638., 156., 2.], accent);
             }
         }
-        f.styled_text(
-            "archive_return",
-            "Esc  返回",
-            [1022., 609., 156., 31.],
-            15.,
-            muted,
-            TextStyle {
-                right_aligned: true,
-                ..Default::default()
-            },
-        );
     }
 }
 

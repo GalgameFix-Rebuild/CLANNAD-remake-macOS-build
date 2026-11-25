@@ -4,12 +4,15 @@ use crate::ui::settings_design::color;
 mod atlas;
 mod graph;
 mod panels;
-const ACTIVE: [u8; 3] = [64, 92, 125];
-const RULE: [u8; 3] = [203, 211, 215];
-const PAPER: [u8; 3] = [250, 249, 246];
-const TEXT: [u8; 3] = [40, 56, 75];
-const QUIET: [u8; 3] = [81, 97, 114];
-const SAKURA: [u8; 3] = [146, 81, 106];
+const PANEL: [u8; 3] = [39, 45, 60];
+const CARD_INK: [u8; 3] = [48, 55, 71];
+const ACTIVE: [u8; 3] = [200, 217, 235];
+const RULE: [u8; 3] = [76, 82, 99];
+const PAPER: [u8; 3] = [242, 241, 231];
+const PAPER_INK: [u8; 3] = [40, 68, 56];
+const TEXT: [u8; 3] = [244, 239, 231];
+const QUIET: [u8; 3] = [196, 197, 209];
+const SAKURA: [u8; 3] = [242, 168, 194];
 const CARD: f32 = 222.;
 const HEADER: f32 = 68.;
 const ROW: f32 = 42.;
@@ -28,7 +31,9 @@ fn intersect(a: Rect, b: Rect) -> Option<Rect> {
 }
 fn label(f: &mut Frame, key: impl Into<String>, s: &str, r: Rect, size: f32, c: [u8; 4]) {
     f.text(key, s, r, size, c);
-    f.text.last_mut().unwrap().clip = Some(r);
+    let t = f.text.last_mut().unwrap();
+    t.clip = Some(r);
+    t.set_fixed_font(crate::ui::extras::SERIF);
 }
 fn control(
     f: &mut Frame,
@@ -41,22 +46,22 @@ fn control(
     enabled: bool,
 ) {
     let [x, y, w, h] = r;
-    f.rect(r, color(if active { ACTIVE } else { RULE }, 1.));
-    if !active {
-        f.rect([x + 1., y + 1., w - 2., h - 2.], [1.; 4]);
+    if active {
+        f.rect(r, color(CARD_INK, 1.));
+        f.rect([x, y + h - 2., w, 2.], color(ACTIVE, 1.));
     }
     f.styled_text(
         key,
         name,
         [x, y + (h - 24.) * 0.5, w, 25.],
         16.,
-        if !enabled {
-            [153, 165, 157, 255]
+        ink(if !enabled {
+            [136, 142, 156]
         } else if active {
-            [255; 4]
+            ACTIVE
         } else {
-            INK
-        },
+            TEXT
+        }),
         TextStyle {
             centered: true,
             ..Default::default()
@@ -189,34 +194,52 @@ pub(super) fn dimensions(i: usize, z: f32, dot: bool) -> (f32, f32) {
 }
 fn scenery(f: &mut Frame, r: Rect, time: f32, overview: bool, motion: bool) {
     let [x, y, w, h] = r;
-    f.rect(r, color([244, 246, 245], 1.));
-    f.image(
-        r,
-        crate::render::scene_texture(Scene::Uphill),
-        if overview { 0.30 } else { 0.53 },
-    );
-    let q = f.quads.last_mut().unwrap();
-    let frac = (w / h) / (16. / 9.);
-    if frac < 1. {
-        q.uv = [(1. - frac) * 0.5, 0., frac, 1.];
+    f.vertical_gradient(r, color([37, 50, 71], 1.), color([64, 61, 82], 1.));
+    f.horizontal_gradient(r, color([63, 46, 68], 0.), color([100, 68, 89], 0.24));
+    let phase = if motion {
+        (time / 32. * std::f32::consts::PI).cos()
     } else {
-        q.uv = [0., (1. - 1. / frac) * 0.46, 1., 1. / frac];
+        0.
+    };
+    f.glow(
+        [
+            x + w * (0.12 + 0.035 * phase),
+            y + h * 0.62,
+            w * 1.5,
+            h * 0.70,
+        ],
+        color([189, 131, 156], 0.14),
+        false,
+    );
+    for (sx, sy, sz, delay, period) in [
+        (0.07, 0.46, 1.7, 4., 6.7),
+        (0.19, 0.17, 3., 1., 5.5),
+        (0.23, 0.32, 1.5, 7., 6.7),
+        (0.37, 0.73, 2., 3., 7.4),
+        (0.51, 0.26, 1.5, 8., 6.7),
+        (0.64, 0.58, 2., 2., 5.9),
+        (0.77, 0.22, 3., 5., 7.1),
+        (0.82, 0.4, 1.5, 3., 6.7),
+        (0.94, 0.62, 2., 6., 6.7),
+    ] {
+        let alpha = if motion {
+            0.54 + 0.32 * ((time + delay) * std::f32::consts::PI / period).sin()
+        } else {
+            0.58
+        };
+        let c = color([244, 233, 215], alpha);
+        let (cx, cy) = (x + w * sx, y + 41. + (h * 0.24).min(155.) * sy);
+        f.glow([cx - sz / 2., cy - sz / 2., sz, sz], c, false);
+        if sz > 2. {
+            f.rect([cx - 3., cy - 0.5, 6., 1.], c);
+            f.rect([cx - 0.5, cy - 3., 1., 6.], c);
+        }
     }
-    let stops = [
-        (0., 0.15),
-        (0.2, 0.72),
-        (0.55, 0.84),
-        (0.84, 0.55),
-        (1., 0.30),
-    ];
-    for pair in stops.windows(2) {
-        let [(a, aa), (b, bb)] = [pair[0], pair[1]];
-        f.vertical_gradient(
-            [x, y + a * h, w, (b - a) * h],
-            color(PAPER, aa),
-            color(PAPER, bb),
-        );
-    }
+    f.image(
+        [1248. - 126., y + h - 43., 126., 28.875],
+        crate::render::TITLE_WORDMARK_TEXTURE,
+        0.72,
+    );
     if !motion {
         return;
     }
@@ -236,7 +259,7 @@ fn scenery(f: &mut Frame, r: Rect, time: f32, overview: bool, motion: bool) {
         let pw = size * (0.68 + 0.25 * turn);
         f.glow(
             [px - pw / 2., py - size * 0.24, pw, size * 0.48],
-            color([190, 116, 148], 0.78),
+            color([208, 167, 189], if overview { 0.16 } else { 0.40 }),
             false,
         );
         let q = f.quads.last_mut().unwrap();
@@ -249,9 +272,9 @@ impl Ui {
         let s = &mut self.timeline;
         let z = s.zoom;
         let viewport = [s.left(), 64., 1280. - s.left(), s.bottom() - 64.];
-        if s.x + MAP.boundary * z < s.left() {
+        if s.screen_x(MAP.boundary) < s.left() {
             s.book(true);
-        } else if s.x + MAP.boundary * z > 1280. {
+        } else if s.screen_x(MAP.boundary) > 1280. {
             s.book(false);
         }
         f.underlay_clip = Some(viewport);
@@ -272,7 +295,43 @@ impl Ui {
             graph::draw(f, &mut self.buttons, &self.engine, s, viewport);
         }
         f.begin_overlay();
+        if s.mini_visible() {
+            let r = s.mini_panel();
+            let plot = s.mini_plot();
+            let seam = MAP.project(MAP.boundary, 0., false) / MAP.width * plot[2];
+            f.rect(r, color(PANEL, 1.));
+            outline(f, r, 1., RULE);
+            label(
+                f,
+                "tl-mini-school",
+                "学园篇",
+                [plot[0], r[1] + 1., seam, 17.],
+                11.,
+                ink(QUIET),
+            );
+            label(
+                f,
+                "tl-mini-after",
+                "After Story",
+                [plot[0] + seam + 4., r[1] + 1., 90., 17.],
+                11.,
+                ink(QUIET),
+            );
+            f.rect(plot, color([34, 40, 56], 1.));
+            f.image(
+                plot,
+                crate::render::TIMELINE_NAV_TEXTURE + s.mini_mode(),
+                1.,
+            );
+            f.rect([plot[0] + seam, plot[1], 1., plot[3]], color(QUIET, 0.35));
+            let range = s.mini_frame();
+            f.rect(range, color([255, 217, 155], 0.17));
+            outline(f, range, 1., [255, 226, 171]);
+            hit(&mut self.buttons, r, viewport, Control::Blank);
+        }
         panels::directory(f, &mut self.buttons, s);
+        f.rect([s.left(), 64., viewport[2], 40.], color(PANEL, 1.));
+        f.rect([s.left(), 103., viewport[2], 1.], color(RULE, 1.));
         let mut x = s.left() + 10.;
         if !s.directory {
             control(
@@ -300,7 +359,7 @@ impl Ui {
             .name
         };
         let w = 16. * title.chars().count() as f32 + 16.;
-        f.rect([x, 72., w, 27.], color(PAPER, 0.96));
+        f.rect([x, 72., w, 27.], color(PANEL, 1.));
         label(
             f,
             "tl-day",
@@ -334,7 +393,7 @@ impl Ui {
         };
         if !context.is_empty() {
             let width = context.chars().count() as f32 * 13. + 12.;
-            f.rect([x + w, 72., width, 27.], color(PAPER, 0.96));
+            f.rect([x + w, 72., width, 27.], color(PANEL, 1.));
             label(
                 f,
                 "tl-browsing",
@@ -359,34 +418,43 @@ impl Ui {
             s.library,
             true,
         );
-        f.rect([0., 0., 1280., 65.], color(PAPER, 1.));
-        f.rect([0., 64., 1280., 1.], color(RULE, 1.));
-        control(
-            f,
-            &mut self.buttons,
-            "tl-back",
-            if self.navigation.last() == Some(&View::Play) {
-                "‹ 返回剧情"
-            } else {
-                "‹ 返回标题"
-            },
-            [16., 15., 112., 34.],
-            Control::Exit,
-            false,
-            true,
+        f.rect([0., 0., 1280., 64.], color(PAPER, 1.));
+        f.rect([0., 63., 1280., 1.], color([163, 143, 100], 1.));
+        f.image(
+            [24., 20., 110., 25.2],
+            crate::render::TITLE_WORDMARK_TEXTURE,
+            0.84,
         );
+        let logo = f.quads.last_mut().unwrap();
+        logo.overlay_tint = color(PAPER_INK, 1.);
+        logo.bottom_overlay_tint = logo.overlay_tint;
+        f.rect([149., 20., 1., 25.], color([168, 176, 163], 1.));
         label(
             f,
             "tl-title",
             "剧情时间线",
-            [145., 9., 185., 48.],
-            30.,
-            ink(TEXT),
+            [165., 16., 156., 34.],
+            20.,
+            ink(PAPER_INK),
         );
-        let title = f.text.last_mut().unwrap();
-        title.set_fixed_font(crate::ui::extras::SERIF);
-        title.style.weight = glyphon::Weight::SEMIBOLD;
-        f.rect([334., 11., 3., 43.], color(ACTIVE, 1.));
+        let back = [1131., 12., 138., 40.];
+        let back_text = match self.navigation.last() {
+            Some(View::Extras) => "← 返回特别收录",
+            Some(View::Play) => "← 返回剧情",
+            _ => "← 返回标题",
+        };
+        label(
+            f,
+            "tl-back",
+            back_text,
+            [1138., 20., 131., 28.],
+            16.,
+            ink(PAPER_INK),
+        );
+        self.buttons.push(Button {
+            rect: back,
+            action: Action::Timeline(Control::Exit),
+        });
         let route = MAP.route(s.current);
         let current_day = &MAP.days[MAP.points[s.current].group].name;
         label(
@@ -395,7 +463,7 @@ impl Ui {
             &format!("当前路线　{route}"),
             [349., 5., 412., 29.],
             19.,
-            ink(ACTIVE),
+            ink(PAPER_INK),
         );
         let section = self
             .engine
@@ -413,9 +481,11 @@ impl Ui {
             &short(&context, 396., 13.),
             [349., 35., 408., 23.],
             13.,
-            MUTED,
+            ink([82, 103, 90]),
         );
-        let percent = if z < 0.01 {
+        let percent = if z < 0.001 {
+            format!("{:.2}%", 100. * z)
+        } else if z < 0.01 {
             format!("{:.1}%", 100. * z)
         } else {
             format!("{:.0}%", 100. * z)
@@ -424,7 +494,7 @@ impl Ui {
             (
                 "minus",
                 "−",
-                766.,
+                944.,
                 38.,
                 Control::Zoom(1. / 1.22),
                 false,
@@ -433,21 +503,29 @@ impl Ui {
             (
                 "scale",
                 percent.as_str(),
-                810.,
+                982.,
                 65.,
                 Control::Reset,
                 false,
                 true,
             ),
-            ("plus", "+", 881., 38., Control::Zoom(1.22), false, z < 2.),
-            ("fit", "全图", 931., 75., Control::Fit, false, true),
+            ("plus", "+", 1045., 38., Control::Zoom(1.22), false, z < 2.),
+            (
+                "fit",
+                "全图",
+                1085.,
+                54.,
+                Control::Fit,
+                !s.library && !s.mini_visible(),
+                true,
+            ),
             (
                 "locate",
                 "定位当前路线",
-                1025.,
-                229.,
+                1141.,
+                128.,
                 Control::Locate,
-                true,
+                false,
                 true,
             ),
         ] {
@@ -456,7 +534,7 @@ impl Ui {
                 &mut self.buttons,
                 id,
                 text,
-                [x, 15., w, 34.],
+                [x, 68., w, 30.],
                 c,
                 active,
                 enabled && (!s.library || id == "fit" || id == "locate"),
@@ -468,7 +546,7 @@ impl Ui {
         {
             panels::details(f, &mut self.buttons, &self.engine, s, i);
         }
-        f.rect([0., 680., 1280., 40.], color(PAPER, 1.));
+        f.rect([0., 680., 1280., 40.], color(PANEL, 1.));
         f.rect([0., 680., 1280., 1.], color(RULE, 1.));
         label(
             f,

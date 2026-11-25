@@ -17,7 +17,7 @@ GAME = Path(__file__).resolve().parents[1]
 HERE = GAME / "assets/ui/timeline"
 ASSETS = GAME / "assets"
 ART = ASSETS / "art"
-EDITABLE = ("index.html", "timeline.css", "timeline.js", "graph.js", "route-layout.js", "branches.js", "viewport.js")
+EDITABLE = ("index.html", "timeline.css", "timeline.js", "graph.js", "route-layout.js", "branches.js", "viewport.js", "minimap.js")
 OPENING = dict(snow="snow", road="road", gate="gate", sky="sky", hill="road", uphill="uphill",
                **{f"nagisa_{c}": f"nagisa-{c}" for c in "abcde"})
 SPECIAL = dict(BG300="snow", BG031="road", BG033="gate", BG080="sky", BG011="uphill",
@@ -167,8 +167,8 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path)
         if not path.path.startswith("/timeline/api/"):
-            if path.path == "/assets/art/opening-v4/uphill.png":
-                data = (ART / "opening-v4/uphill.png").read_bytes()
+            if path.path in {"/assets/art/opening-v4/uphill.png", "/assets/branding/clannad-wordmark.png"}:
+                data = (GAME / path.path.lstrip("/")).read_bytes()
                 self.send_response(200)
                 self.send_header("Content-Type", "image/png")
                 self.send_header("Content-Length", str(len(data)))

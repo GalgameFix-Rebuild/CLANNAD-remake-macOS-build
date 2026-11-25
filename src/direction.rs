@@ -324,6 +324,8 @@ pub enum Step {
     Scene {
         #[serde(default)]
         composition: Composition,
+        #[serde(default)]
+        wipe_animation: Option<bool>,
         resource: String,
         #[serde(default)]
         inherit_filter: bool,
@@ -429,6 +431,8 @@ pub enum Step {
     },
     Unsupported {
         classification: String,
+        #[serde(default)]
+        command: Option<String>,
     },
 }
 
@@ -962,6 +966,7 @@ pub enum Cue {
     Music(String),
     Voice(String),
     Sound { resource: String, channel: usize },
+    Achievement(u8),
     End,
 }
 
@@ -982,17 +987,32 @@ pub struct Director {
 
 impl Director {
     pub fn parse(json: &str) -> Result<Self> {
-        let score: Score = serde_json::from_str(json).context("演出时间轴格式无效")?;
+        let mut score: Score = serde_json::from_str(json).context("演出时间轴格式无效")?;
         ensure!(!score.steps.is_empty(), "演出时间轴为空");
         ensure!(score.review_routes.values().chain(score.dated_review_routes.values()).all(|r|r.start_cursor<score.steps.len()),"篇章检查起点无效");
         ensure!(score.entry_points.values().all(|e|e.cursor<score.steps.len() && score.steps.iter().any(|s|matches!(s,Step::Message{node_id,..} if node_id==&e.first_message))),"篇章入口无效");
-        for step in &score.steps {
-            if let Step::Unsupported { classification } = step {
-                ensure!(
-                    classification == "nonvisual_metadata",
-                    "仍有未解析的视觉指令：{classification}"
-                );
+        // Published scores retain the paired wipe switches as metadata. Their
+        // straight-line sequences can be bound to the affected scenes without
+        // changing event cursors or adding transient preferences to old saves.
+        let mut scoped_wipe = None;
+        for step in &mut score.steps {
+            match step {
+                Step::Unsupported { classification, command } => {
+                    ensure!(classification == "nonvisual_metadata", "仍有未解析的视觉指令：{classification}");
+                    match command.as_deref() {
+                        Some("@WAIP_ANM_SO_SET(@ON)") => scoped_wipe = Some(true),
+                        Some("@WAIP_ANM_SO_SET(@OFF)") => scoped_wipe = Some(false),
+                        Some("@WAIP_ANM_SO_RESET") => scoped_wipe = None,
+                        _ => {}
+                    }
+                }
+                Step::Scene { wipe_animation, .. } if scoped_wipe.is_some() => {
+                    *wipe_animation = scoped_wipe;
+                }
+                _ => {}
             }
+        }
+        for step in &score.steps {
             match step {
                 Step::Branch {
                     op, false_target, ..
@@ -1315,6 +1335,7 @@ impl Director {
                 }
                 Step::Scene {
                     composition,
+                    wipe_animation,
                     resource,
                     inherit_filter,
                     update_background,
@@ -1357,7 +1378,8 @@ impl Director {
 
                     self.state.effects.fantasy_title = None;
                     self.state.effects.botan = None;
-                    let duration_ms = self.visual_duration(duration_ms, self.no_transitions);
+                    let animate = wipe_animation.unwrap_or(!self.no_transitions);
+                    let duration_ms = self.visual_duration(duration_ms, !animate);
                     let close_ms = if close_window && self.state.window.shown {
                         self.show_window(false);
                         self.state.window.duration_ms
@@ -1902,7 +1924,17 @@ impl Director {
                         })
                     }
                 }
-                Step::Call { target: None } | Step::Unsupported { .. } => {}
+                Step::Unsupported { command, .. } => {
+                    if let Some(id) = command
+                        .as_deref()
+                        .and_then(|cmd| cmd.strip_prefix("@アチーブメント("))
+                        .and_then(|cmd| cmd.strip_suffix(')'))
+                        .and_then(|id| id.parse().ok())
+                    {
+                        cues.push(Cue::Achievement(id));
+                    }
+                }
+                Step::Call { target: None } => {}
             }
         }
         if self.cursor == self.score.steps.len() && self.gate == Gate::Ready {
@@ -2675,6 +2707,33 @@ mod tests {
             assert_eq!(d.state.message.as_deref(), Some("b"));
             assert_eq!(d.state.window.duration_ms, window_ms);
         }
+    }
+
+    #[test]
+    fn scoped_wipe_animation_survives_restore_and_returns_to_player_preference() {
+        let score = r#"{"steps":[
+            {"kind":"message","node_id":"a"},
+            {"kind":"unsupported","classification":"nonvisual_metadata","command":"@WAIP_ANM_SO_SET(@ON)"},
+            {"kind":"scene","resource":"SIRO","duration_ms":1000},
+            {"kind":"scene","resource":"KURO","duration_ms":2000},
+            {"kind":"unsupported","classification":"nonvisual_metadata","command":"@WAIP_ANM_SO_RESET"},
+            {"kind":"scene","resource":"SIRO","duration_ms":3000},
+            {"kind":"message","node_id":"b"}]}"#;
+        let mut director = Director::parse(score).unwrap();
+        director.set_visual_preferences(0, true, true);
+        director.reset();
+        director.advance();
+        assert_eq!(director.state.transition.as_ref().unwrap().duration_ms, 1000);
+        director.tick(400);
+        let saved = director.snapshot();
+        let mut resumed = Director::parse(score).unwrap();
+        resumed.set_visual_preferences(0, true, true);
+        resumed.restore(saved, "a").unwrap();
+        resumed.tick(600);
+        assert_eq!(resumed.state.transition.as_ref().unwrap().duration_ms, 2000);
+        resumed.tick(2000);
+        assert_eq!(resumed.state.message.as_deref(), Some("b"));
+        assert_eq!(resumed.state.transition.as_ref().unwrap().duration_ms, 0);
     }
 
     #[test]

@@ -1,5 +1,6 @@
 //! On-demand interaction snapshots. No per-frame logging or playback mutation.
 use super::{Action, Scene, Signal, Ui, View, contains, resource_scene};
+use crate::render::PresentedArtwork;
 use clannad_remake::direction::Gate;
 use serde::Deserialize;
 use std::{collections::HashMap, fmt::Write as _, io::Write, time::Instant};
@@ -111,10 +112,10 @@ impl Ui {
         }
         if button == MouseButton::Left {
             if self
-                .font_search_rect()
+                .text_search_rect()
                 .is_some_and(|rect| !contains(rect, self.cursor))
             {
-                self.blur_font_search();
+                self.blur_text_search();
             }
             self.slider_pressed();
         }
@@ -135,11 +136,16 @@ impl Ui {
     }
 
     /// One snapshot per release, including actions already handled on press.
-    pub fn mouse_released(&mut self, button: MouseButton) -> Signal {
-        self.mouse_released_into(button, &mut std::io::stdout().lock())
+    pub fn mouse_released(&mut self, button: MouseButton, artwork: &[PresentedArtwork]) -> Signal {
+        self.mouse_released_into(button, artwork, &mut std::io::stdout().lock())
     }
 
-    fn mouse_released_into(&mut self, button: MouseButton, output: &mut impl Write) -> Signal {
+    fn mouse_released_into(
+        &mut self,
+        button: MouseButton,
+        artwork: &[PresentedArtwork],
+        output: &mut impl Write,
+    ) -> Signal {
         if button == MouseButton::Left && self.view == View::Timeline && self.timeline.release() {
             return Signal::None;
         }
@@ -241,8 +247,14 @@ impl Ui {
             "handled"
         };
         self.diagnostics.sequence += 1;
-        let report =
-            self.interaction_report(button, action.as_ref(), result, before_view, &before_node);
+        let report = self.interaction_report(
+            button,
+            action.as_ref(),
+            result,
+            before_view,
+            &before_node,
+            artwork,
+        );
         // Diagnostics must not terminate gameplay if a pipe/terminal is closed.
         let _ = output.write_all(report.as_bytes());
         let _ = output.flush();
@@ -256,6 +268,7 @@ impl Ui {
         result: &str,
         before_view: View,
         before_node: &str,
+        artwork: &[PresentedArtwork],
     ) -> String {
         let logger = &self.diagnostics;
         let node = self.engine.node();
@@ -276,6 +289,17 @@ impl Ui {
             "  view={before_view:?}->{:?} story_node={before_node:?}->{:?} story={:?}",
             self.view, node.id, self.engine.story.id
         );
+        let _ = write!(out, "  shown_art=[");
+        for (index, art) in artwork.iter().enumerate() {
+            let path = art
+                .path
+                .strip_prefix("assets/art/")
+                .or_else(|| art.path.strip_prefix("assets\\art\\"))
+                .unwrap_or(art.path);
+            let separator = if index == 0 { "" } else { ", " };
+            let _ = write!(out, "{separator}{path}:{}", art.variant);
+        }
+        let _ = writeln!(out, "]");
         if let Some(event) = logger
             .messages
             .get(&node.id)
@@ -680,7 +704,7 @@ mod tests {
         assert!(ui.hidden && !ui.reveal_all);
         assert!(!ui.frame().text.iter().any(|t| t.id.starts_with("dialogue")));
         let mut output = Vec::new();
-        ui.mouse_released_into(MouseButton::Middle, &mut output);
+        ui.mouse_released_into(MouseButton::Middle, &[], &mut output);
         assert!(ui.hidden); // A physical click must toggle on press only.
         ui.menu_key(&winit::keyboard::Key::Character("h".into()));
         assert!(!ui.hidden);
@@ -709,11 +733,22 @@ mod tests {
         ui.perform(Action::Jump("hill.00360".into()));
         ui.reveal_all = false;
         let mut output = Capture::default();
-        ui.mouse_released_into(MouseButton::Left, &mut output);
+        let artwork = [
+            PresentedArtwork {
+                path: "assets/art/opening-v3/nagisa-a.png",
+                variant: "4x",
+            },
+            PresentedArtwork {
+                path: "assets/art/opening-v3/road.png",
+                variant: "standard",
+            },
+        ];
+        ui.mouse_released_into(MouseButton::Left, &artwork, &mut output);
         let text = String::from_utf8(output.bytes).unwrap();
         assert_eq!(ui.engine.node().id, "hill.00360");
         assert!(ui.reveal_all && output.flushed);
         assert_eq!(text.matches("[CLICK #").count(), 1);
+        assert!(text.contains("shown_art=[opening-v3/nagisa-a.png:4x, opening-v3/road.png:standard]"));
         assert!(text.contains("cg=FGNG01A") && text.contains("assets/art/opening-v3/nagisa-a.png"));
         assert!(text.contains("seen0414.ss:") && text.contains("text_id=360"));
         assert!(text.contains("voice_id=041400020") && text.contains("assets/audio/voice-020.ogg"));
@@ -727,7 +762,7 @@ mod tests {
         ui.perform(Action::Start(false));
         let before = ui.director.snapshot();
         let mut output = Vec::new();
-        ui.mouse_released_into(MouseButton::Middle, &mut output);
+        ui.mouse_released_into(MouseButton::Middle, &[], &mut output);
         let text = String::from_utf8(output).unwrap();
         assert!(text.contains("event=scene source=seen6900.ss:13"));
         assert!(text.contains("asset=procedural:white") && text.contains("duration_ms=2000"));
@@ -740,7 +775,7 @@ mod tests {
         ui.perform(Action::Jump("hill.sigh".into()));
         let before = ui.director.snapshot();
         let mut output = Vec::new();
-        ui.mouse_released_into(MouseButton::Right, &mut output);
+        ui.mouse_released_into(MouseButton::Right, &[], &mut output);
         let text = String::from_utf8(output).unwrap();
         assert_eq!(ui.view, View::Pause);
         assert!(text.contains("resource=SPSCKEY00 binding=assets/art/opening-v3/sky.png"));
@@ -750,7 +785,7 @@ mod tests {
         ui.update();
         assert_eq!(ui.diagnostics.sequence, 1);
         let mut output = Vec::new();
-        ui.mouse_released_into(MouseButton::Right, &mut output);
+        ui.mouse_released_into(MouseButton::Right, &[], &mut output);
         assert_eq!(ui.view, View::Play);
         assert!(String::from_utf8(output).unwrap().starts_with("[CLICK #2]"));
     }
@@ -768,7 +803,7 @@ mod tests {
             ui.perform(Action::Jump("hill.00640".into()));
             ui.perform(Action::Jump(node.into()));
             let mut output = Vec::new();
-            ui.mouse_released_into(MouseButton::Middle, &mut output);
+            ui.mouse_released_into(MouseButton::Middle, &[], &mut output);
             let text = String::from_utf8(output).unwrap();
             assert!(text.contains(&format!("render base resource={resource}")));
             assert!(text.contains(asset));
@@ -781,7 +816,7 @@ mod tests {
     fn title_and_ignored_buttons_report_rendered_title_not_selected_story_background() {
         let mut ui = ui();
         let mut output = Vec::new();
-        ui.mouse_released_into(MouseButton::Middle, &mut output);
+        ui.mouse_released_into(MouseButton::Middle, &[], &mut output);
         let text = String::from_utf8(output).unwrap();
         assert!(
             text.contains("action=none")
@@ -796,7 +831,7 @@ mod tests {
         ui.perform(Action::Jump("hill.sigh".into()));
         ui.perform(Action::Jump("hill.girl".into()));
         let mut output = Vec::new();
-        ui.mouse_released_into(MouseButton::Middle, &mut output);
+        ui.mouse_released_into(MouseButton::Middle, &[], &mut output);
         let text = String::from_utf8(output).unwrap();
         assert!(text.contains("audio voice=none"));
         assert!(!text.contains("voice_id=041400000"));
@@ -807,7 +842,7 @@ mod tests {
         ui.perform(Action::Jump("hill.sigh".into()));
         ui.animations.animations.remove("spsckey00");
         let mut output = Vec::new();
-        ui.mouse_released_into(MouseButton::Middle, &mut output);
+        ui.mouse_released_into(MouseButton::Middle, &[], &mut output);
         let text = String::from_utf8(output).unwrap();
         assert!(
             text.contains("resource=SPSCKEY00 gan=SPSCKEY00 set=0 status=missing_animation_or_set")

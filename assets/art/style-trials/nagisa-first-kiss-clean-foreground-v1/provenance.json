@@ -1,0 +1,36 @@
+{
+  "status": "adopted",
+  "user_acceptance": "approved",
+  "assets": [
+    {
+      "resource": "FGNG05",
+      "output": "assets/art/may04-06/FGNG05.png",
+      "reference": "reference/original/images/FGNG05/FGNG05.png",
+      "references": [
+        "reference/original/images/FGNG05/FGNG05.png"
+      ],
+      "alpha": false,
+      "variant": "移除左侧人物，高对比鲜艳明亮调色",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "sha256": "b32acde8f3c3753eca8a274871fd21800b848d96650f2a846024f0c3bc3866ba",
+      "generator": "built-in image_gen",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-a5d53d38-d405-454c-8fb1-2b9416c0f1ef.png",
+      "storage": "One canonical project PNG; generator location is a symbolic link to it.",
+      "trial_alias": "assets/art/style-trials/nagisa-first-kiss-clean-foreground-v1/FGNG05.png",
+      "status": "adopted",
+      "user_acceptance": "approved",
+      "revision_provenance": "assets/art/style-trials/nagisa-first-kiss-clean-foreground-v1/provenance.json"
+    }
+  ],
+  "before": [
+    {
+      "resource": "FGNG05",
+      "output": "assets/art/style-trials/nagisa-first-kiss-clean-foreground-v1/before/FGNG05.png",
+      "sha256": "b03952c4eff67337e71f0f08efed7801fdaddb8da05781b5a06624fb317a6d74"
+    }
+  ]
+}

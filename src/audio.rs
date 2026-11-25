@@ -339,8 +339,8 @@ impl Audio {
                     eprintln!("Music restore seek failed: {error}");
                 }
                 let player = Player::connect_new(device.mixer());
-                player.append(source);
                 player.set_volume(self.music_output_gain());
+                player.append(source);
                 self.music = Some(player);
             }
             Err(error) => eprintln!("Music decode failed: {error}"),
@@ -792,6 +792,10 @@ impl Audio {
     }
 
     fn music_output_gain(&self) -> f32 {
+        // The score schedules the OP on the music player to keep it in sync on restore.
+        if self.theme == "OP00" {
+            return self.settings.bus_gain(AudioBus::Movie, self.focused) * self.music_gain;
+        }
         // In settings a paused line should not lower the level used to adjust the sliders.
         let dialogue_gain = self.duck_gain + (1. - self.duck_gain) * self.settings_blend;
         self.settings.bus_gain(AudioBus::Music, self.focused)
@@ -955,6 +959,30 @@ mod tests {
     }
 
     #[test]
+    fn opening_movie_and_story_music_follow_independent_volume_controls() {
+        let mut audio = Audio::inactive();
+        let mut settings = AudioSettings::default();
+        settings.volumes[AudioBus::Master.index()] = 0.5;
+        settings.volumes[AudioBus::Music.index()] = 0.;
+        settings.volumes[AudioBus::Movie.index()] = 0.75;
+        settings.mute_unfocused = true;
+        audio.restore_music("OP00", 8000);
+        let (player, _output) = Player::new();
+        audio.music = Some(player);
+        audio.apply_settings(&settings);
+        assert_eq!(audio.music.as_ref().unwrap().volume(), 0.375);
+        audio.set_focused(false);
+        assert_eq!(audio.music.as_ref().unwrap().volume(), 0.);
+        audio.set_focused(true);
+        settings.enabled[AudioBus::Movie.index()] = false;
+        settings.volumes[AudioBus::Music.index()] = 0.5;
+        audio.apply_settings(&settings);
+        assert_eq!(audio.music.as_ref().unwrap().volume(), 0.);
+        audio.set_theme("town");
+        assert_eq!(audio.music_output_gain(), 0.25);
+    }
+
+    #[test]
     fn live_settings_share_bus_levels_and_focus_mute() {
         let mut audio = Audio::inactive();
         let mut settings = AudioSettings::default();
@@ -991,7 +1019,8 @@ mod tests {
                 s["kind"] == "voice"
                     && (["seen1427.ss", "seen4427.ss", "seen6427.ss", "seen6727.ss"]
                         .contains(&file)
-                        || (file == "seen7400.ss" && (5488..=8116).contains(&s["source"]["line"].as_u64().unwrap())))
+                        || (file == "seen7400.ss"
+                            && (5488..=8116).contains(&s["source"]["line"].as_u64().unwrap())))
             })
             .map(|s| s["clip_id"].as_str().unwrap())
             .collect();

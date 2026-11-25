@@ -31,6 +31,8 @@ pub const STAFF_DEDICATION_TEXTURE: usize = STAFF_ALBUM_TEXTURE + 2;
 pub const TITLE_LETTERS_TEXTURE: usize = STAFF_DEDICATION_TEXTURE + 1;
 pub const TITLE_LIGHTS_TEXTURE: usize = TITLE_LETTERS_TEXTURE + 1;
 pub const CG_THUMBNAILS_TEXTURE: usize = TITLE_LIGHTS_TEXTURE + 1;
+pub const ACHIEVEMENT_ICONS_TEXTURE: usize = CG_THUMBNAILS_TEXTURE + 1;
+pub const TIMELINE_NAV_TEXTURE: usize = ACHIEVEMENT_ICONS_TEXTURE + 1;
 pub type Rect = [f32; 4];
 
 pub fn scene_texture(scene: Scene) -> usize {
@@ -373,6 +375,12 @@ struct CachedText {
     caption: Option<(usize, f32, Weight)>,
 }
 
+#[derive(PartialEq, Eq)]
+pub(crate) struct PresentedArtwork {
+    pub path: &'static str,
+    pub variant: &'static str,
+}
+
 pub struct Renderer {
     instance: wgpu::Instance,
     surface: wgpu::Surface<'static>,
@@ -382,6 +390,7 @@ pub struct Renderer {
     pipeline: wgpu::RenderPipeline,
     additive_pipeline: wgpu::RenderPipeline,
     textures: textures::TextureCache,
+    presented_artwork: Vec<PresentedArtwork>,
     vertices: wgpu::Buffer,
     capacity: usize,
     fonts: FontSystem,
@@ -556,6 +565,8 @@ impl Renderer {
             None, // Title letter masks are generated from the bundled font.
             Some(include_bytes!("../assets/art/title-v1/lights.png").as_slice()),
             Some(include_bytes!("../assets/cg-gallery/thumbnails.jpg").as_slice()),
+            Some(include_bytes!("../assets/ui/achievements/icons.png").as_slice()),
+            None, None, None, // Three navigation maps, rasterized from the story layout on demand.
         ]);
         let textures = textures::TextureCache::new(layout, sampler, texture_bytes, hd_sources);
         let fonts = fonts::font_system();
@@ -587,6 +598,7 @@ impl Renderer {
             pipeline,
             additive_pipeline,
             textures,
+            presented_artwork: Vec::new(),
             vertices,
             capacity,
             fonts,
@@ -606,6 +618,9 @@ impl Renderer {
     }
     pub fn font_families(&self) -> Vec<fonts::FontFamily> {
         fonts::available_families(&self.fonts)
+    }
+    pub(crate) fn presented_artwork(&self) -> &[PresentedArtwork] {
+        &self.presented_artwork
     }
     pub fn resize(&mut self, width: u32, height: u32) {
         if width == 0 || height == 0 {
@@ -949,6 +964,7 @@ impl Renderer {
             }
             wgpu::CurrentSurfaceTexture::Validation => anyhow::bail!("图形表面校验失败"),
         };
+        self.presented_artwork.clear();
         let view = output.texture.create_view(&Default::default());
         let mut encoder = self.device.create_command_encoder(&Default::default());
         if frame.frost.is_some() {
@@ -987,7 +1003,11 @@ impl Renderer {
                     } else {
                         &self.pipeline
                     });
-                    pass.set_bind_group(0, self.textures.get(quad), &[]);
+                    pass.set_bind_group(
+                        0,
+                        self.textures.get(quad, &mut self.presented_artwork),
+                        &[],
+                    );
                     pass.draw(i as u32 * 6..i as u32 * 6 + 6, 0..1);
                 }
                 self.scene_text_renderer
@@ -1055,7 +1075,11 @@ impl Renderer {
                     } else {
                         &self.pipeline
                     });
-                    pass.set_bind_group(0, self.textures.get(quad), &[]);
+                    pass.set_bind_group(
+                        0,
+                        self.textures.get(quad, &mut self.presented_artwork),
+                        &[],
+                    );
                     pass.draw((i as u32 * 6)..(i as u32 * 6 + 6), 0..1);
                 }
                 text.render(&self.atlas, &self.viewport, &mut pass)?;

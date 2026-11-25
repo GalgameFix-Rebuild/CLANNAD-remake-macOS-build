@@ -1,0 +1,27 @@
+{
+  "status": "preview",
+  "variant_staging": "Latest user clarification: FGKY02D/E/F show only the girl hand on the crystal control. J/K/L show the male hand. This preview changes D only.",
+  "assets": [
+    {
+      "resource": "FGKY02D",
+      "output": "assets/art/style-trials/ryou-horoscope-control-v1/FGKY02D.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "sha256": "41a21c2900dafaa3820cc6a9326b045cedfdc12ff0f79f311c26f1815da6276e",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-aaab8af0-f888-431e-aca6-90f35e3733cd.png",
+      "reference_inputs": [
+        {
+          "path": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-be5854d7-0855-4255-9351-fb2619739c72.png",
+          "role": "previous preview edit target: preserve sphere, scene and identity; correct left hand and right arm length",
+          "sha256": "7a5f381d840b8cd37aac26c4c8f998f1e41f92229f72ddfc91a82f32971fa2cd"
+        }
+      ],
+      "generator": "built-in image_gen",
+      "status": "preview",
+      "prompt": "Use case: precise-object-edit.\nAsset type: one opaque CLANNAD remake event CG FGKY02D, same 1672x941 landscape composition.\nThe provided image is the EDIT TARGET. Make a localized anatomical correction to BOTH of Ryou Fujibayashi's arms/hands. Keep exactly two visible hands, both the girl's. NO male hand, male sleeve or male body.\n\n1. LENGTHEN AND RESTRUCTURE HER RIGHT ARM (the arm reaching to the crystal control at image-left). The current wrist/cuff seems to connect almost directly to a stubby elbow beside her waist. Give her a proper shoulder-to-upper-arm-to-elbow-to-forearm-to-wrist chain with natural teenage proportions. Her RIGHT upper arm descends from the existing right shoulder along her side to a LOW elbow; the elbow can be BELOW THE BOTTOM CROP. From that low elbow, a sufficiently long forearm rises diagonally toward the existing wrist/cuff and hand on the ball. Repaint the necessary right sleeve area and its silhouette/folds to show this longer bent arm, with natural volume around the elbow and a clear narrowing toward the wrist. A portion of the right arm can disappear below frame; do not compress the forearm into a tiny nub to fit it all inside the image. Keep her right shoulder position, body, hand-to-ball contact point and the control ball's exact location unchanged. Her right palm and relaxed fingers still rest naturally on the sphere; maintain a correct RIGHT thumb and finger anatomy. Do not stretch her hand or simply enlarge the cuff as a substitute for forearm length.\n\n2. REDRAW HER LEFT HAND (the free hand held shyly near her lower chest, image-right of the ball). The current giant parallel finger bars look rigid and anatomically vague. Replace them with a proportionate small relaxed half-closed LEFT hand: gently curled fingers folding into the palm, softly varied knuckle arcs, correct index/middle/ring/little-finger lengths and an anatomically connected thumb resting loosely outside the curled fingers. Preserve the shy near-chest gesture, not a punching fist. Give it a slim wrist connecting visibly and naturally to HER left uniform cuff/forearm from below, with the left elbow allowed outside the crop. Repaint the immediately adjoining left sleeve/cuff only as needed. Clear palm/back orientation, believable joints and subtle overlap shadows; no inflated fingers, five identical sausages, detached thumb, fused digits or twisted wrist.\n\nLOCK: Ryou's exact facial identity, big blue eyes and gaze, tiny open mouth and blush, head angle, short violet bob, single lace ribbon, chest/torso proportions, sailor collar, school crest and costume colors. Keep her RIGHT hand on the same mounted milky blue crystal trackball, same metal bezel and dark console geometry in the lower-left. Keep the current two-hand-only staging for D. The navy star-pattern vinyl curtains, cream rear cabinet, monitor at left, dark floor, camera framing, dim cool blue light and all background locations remain unchanged. Repaint the arms and connected local fabric, leave the rest of the illustration alone. No new people, extra hands, text, UI, labels, magical effects, crop, zoom or watermark."
+    }
+  ]
+}

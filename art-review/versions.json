@@ -22,6 +22,34 @@
       "kind": "scene",
       "description": "完整事件CG与结局演出底图，逐张对照原图和项目现用版本。FGKY01A～C另列杏形象与原姿态校准试画；双子便当保留人物结构修改前版本；春原演出小人仍在春原分类。",
       "resources": [
+        "FGCD07",
+        "FGNG17D",
+        "FGNG17B",
+        "FGNG17A",
+        "FGNG16",
+        "FGYK03",
+        "FGNG05",
+        "FGSB13A",
+        "FGSB13B",
+        "FGFU05",
+        "FGFU06A",
+        "FGFU06B",
+        "FGNG08",
+        "FGKY07A",
+        "FGKY07B",
+        "FGKY06A",
+        "FGKY06B",
+        "FGKY06C",
+        "FGSB07C",
+        "SHGET00",
+        "FGSB09",
+        "FGKY02J",
+        "FGKY02K",
+        "FGKY02L",
+        "FGKY02D",
+        "FGKY02E",
+        "FGKY02F",
+        "FGNG03",
         "FGKY01A",
         "FGKY01B",
         "FGKY01C",
@@ -36,12 +64,6 @@
         "FGKT01C",
         "FGFU01A",
         "FGFU01B",
-        "FGKY02D",
-        "FGKY02E",
-        "FGKY02F",
-        "FGKY02J",
-        "FGKY02K",
-        "FGKY02L",
         "FGNG02A",
         "FGNG02B",
         "FGNG02C",
@@ -51,7 +73,6 @@
         "FGKT03A",
         "FGKT03B",
         "FGKT03C",
-        "FGSB09",
         "FGKY04A",
         "FGKY04B",
         "FGKY04C",
@@ -71,7 +92,6 @@
         "FGTM01B",
         "FGTM01C",
         "FGTM01D",
-        "SHGET00",
         "FGTM01G",
         "FGTM01F",
         "FGTM01I",
@@ -90,13 +110,11 @@
         "FGKY03A",
         "FGKY03B",
         "FGKY03C",
-        "FGNG05",
         "FGTM02",
         "FGYK01A",
         "FGYK01B",
         "FGYK01C",
         "FGYK02",
-        "FGYK03",
         "FGKT05",
         "FGTM03A",
         "FGFU03A",
@@ -109,7 +127,6 @@
         "FGNG07B",
         "FGSB07A",
         "FGSB07B",
-        "FGSB07C",
         "FGSB07D",
         "FGKT06A",
         "FGKT06B",
@@ -125,13 +142,7 @@
         "FGKT09A",
         "FGKT09B",
         "FGKT09C",
-        "FGKY06A",
-        "FGKY06B",
-        "FGKY06C",
-        "FGKY07A",
-        "FGKY07B",
         "SHGET01",
-        "FGNG08",
         "FGTM06A",
         "FGTM06B",
         "FGTM06C",
@@ -140,9 +151,6 @@
         "FGTM07B",
         "FGTM08",
         "SHGET02",
-        "FGFU05",
-        "FGFU06A",
-        "FGFU06B",
         "FGKY08",
         "FGKY09A",
         "FGKY09B",
@@ -158,16 +166,14 @@
         "FGKY11A",
         "FGKY11B",
         "FGSB10",
-        "FGSB13A",
-        "FGSB13B",
+        "FGSB03",
+        "FGSB06",
         "FGCD01_ZH",
         "FGCD02_ZH",
         "FGCD03_ZH",
         "FGCD04_ZH",
         "FGCD05_ZH",
-        "FGCD06_ZH",
-        "FGSB03",
-        "FGSB06"
+        "FGCD06_ZH"
       ],
       "labels": {
         "FGKT02E": "琴美 · 书店 · 回望（问题截图）",
@@ -262,9 +268,11 @@
         "FGTM07B": "智代与朋也 · 雪中拥抱 · B",
         "FGTM08": "智代与鹰文 · 樱花 · 8",
         "SHGET02": "工作服 · 光玉演出底图",
+        "FGNG03": "渚 · 雨中抱球",
         "FGFU05": "风子与朋也 · 接吻前",
         "FGFU06A": "风子与朋也 · 闭眼接吻",
         "FGFU06B": "风子与朋也 · 害羞睁眼",
+        "FGSB09": "芽衣 · 百元店 · 挽臂大笑",
         "FGKY08": "杏 · 短发的决心",
         "FGKY09A": "杏与朋也 · 惊讶的吻",
         "FGKY09B": "杏与朋也 · 回应的吻",
@@ -282,14 +290,15 @@
         "FGSB10": "幸村 · 留在记忆中的学生",
         "FGSB13A": "胜平 · 病房中的约定",
         "FGSB13B": "胜平 · 光中的约定",
+        "FGSB03": "早苗与五名孩子 · 面包店",
+        "FGSB06": "芳野祐介 · 泪水的回忆",
         "FGCD01_ZH": "芳野唱片 · 标题1（游戏文字，共用封面）",
         "FGCD02_ZH": "芳野唱片 · 标题2（游戏文字，共用封面）",
         "FGCD03_ZH": "芳野唱片 · 标题3（游戏文字，共用封面）",
         "FGCD04_ZH": "芳野唱片 · 标题4（游戏文字，共用封面）",
         "FGCD05_ZH": "芳野唱片 · 标题5（游戏文字，共用封面）",
         "FGCD06_ZH": "芳野唱片 · 标题6（游戏文字，共用封面）",
-        "FGSB03": "早苗与五名孩子 · 面包店",
-        "FGSB06": "芳野祐介 · 泪水的回忆"
+        "FGCD07": "芳野祐介 · 新CD"
       },
       "versions": [
         {
@@ -340,9 +349,9 @@
             "FGKY04A",
             "FGKY04B",
             "FGKY04C",
-            "FGKY04D",
             "FGKY04E",
             "FGKY04F",
+            "FGKY04D",
             "FGKY04G",
             "FGKY04H",
             "FGKY04I",
@@ -361,10 +370,6 @@
               "source": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/FGKY04C.png",
               "sha256": "082124bbc16fa1bad07e780ce23a7ae255e49095b5d0deb3610f1ca19c01b17b"
             },
-            "FGKY04D": {
-              "source": "assets/art/style-trials/kyou-picnic-identity-v3/before/FGKY04D.png",
-              "sha256": "ff8daf830aebc0e388a4020d48ca1728c163a18dd49be8ea823c9a2ba9a03019"
-            },
             "FGKY04E": {
               "source": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/FGKY04E.png",
               "sha256": "eb9aa26269da31c777a079c25944b78d4622d622d3de2b7978d3e05c51dd0079"
@@ -372,6 +377,10 @@
             "FGKY04F": {
               "source": "assets/art/style-trials/fujibayashi-picnic-anatomy-v2/FGKY04F.png",
               "sha256": "c42d204816c4deadc2b0e22068a3ad2e5682a78df487788c1a7835f6a818cd01"
+            },
+            "FGKY04D": {
+              "source": "assets/art/style-trials/kyou-picnic-identity-v3/before/FGKY04D.png",
+              "sha256": "ff8daf830aebc0e388a4020d48ca1728c163a18dd49be8ea823c9a2ba9a03019"
             },
             "FGKY04G": {
               "source": "assets/art/style-trials/kyou-picnic-identity-v3/before/FGKY04G.png",
@@ -411,8 +420,304 @@
           }
         },
         {
-          "id": "latest",
+          "id": "before-ryou-arcade-hands-v4",
+          "name": "修正前 · 叠手与右臂",
           "number": 4,
+          "resources": [
+            "FGKY02A",
+            "FGKY02B",
+            "FGKY02C"
+          ],
+          "overrides": {
+            "FGKY02A": {
+              "source": "assets/art/style-trials/ryou-arcade-hands-v4/before/FGKY02A.png",
+              "sha256": "f5132533aede4c9c9de0f26a2dc3dd8704ef90fefd37035a1fb7f9f6979e3b54"
+            },
+            "FGKY02B": {
+              "source": "assets/art/style-trials/ryou-arcade-hands-v4/before/FGKY02B.png",
+              "sha256": "bc99a5d7f5056ad49ca7ff3280a40159cc359f82de2a5672d4d4f26aea867b9a"
+            },
+            "FGKY02C": {
+              "source": "assets/art/style-trials/ryou-arcade-hands-v4/before/FGKY02C.png",
+              "sha256": "115dd15a4a6f718797948366756a77cf88bfe0ad14cba01cf83fde824d42e48e"
+            }
+          }
+        },
+        {
+          "id": "before-nagisa-confession-polish-v1",
+          "name": "修正前 · 渚告白",
+          "number": 5,
+          "resources": [
+            "FGNG02A",
+            "FGNG02B",
+            "FGNG02C",
+            "FGNG02D",
+            "FGNG02E",
+            "FGNG02F"
+          ],
+          "overrides": {
+            "FGNG02A": {
+              "source": "assets/art/style-trials/nagisa-confession-polish-v1/before/FGNG02A.png",
+              "sha256": "68ee0481f3fde78cd8226bf010cb964ba3d9ac3943573144a7d6ca49dbcfb5aa"
+            },
+            "FGNG02B": {
+              "source": "assets/art/style-trials/nagisa-confession-polish-v1/before/FGNG02B.png",
+              "sha256": "22999a1fb6fb58bf066cb340024411d0453194d4baf5e64b07ca58b5ee84b102"
+            },
+            "FGNG02C": {
+              "source": "assets/art/style-trials/nagisa-confession-polish-v1/before/FGNG02C.png",
+              "sha256": "578080dec55879bd2bed5b4ebf0800784e1d2475f5dddb585d0448560605d175"
+            },
+            "FGNG02D": {
+              "source": "assets/art/style-trials/nagisa-confession-polish-v1/before/FGNG02D.png",
+              "sha256": "bcf50676fc2a5635528047b5b4669f3343050037e232909ff85fb12a20451a1a"
+            },
+            "FGNG02E": {
+              "source": "assets/art/style-trials/nagisa-confession-polish-v1/before/FGNG02E.png",
+              "sha256": "4f4412c1609a24b27f506288d7dfe1669842f53ee1b81d86acdd625177b88164"
+            },
+            "FGNG02F": {
+              "source": "assets/art/style-trials/nagisa-confession-polish-v1/before/FGNG02F.png",
+              "sha256": "528f4cb265594b7695e70fe612af900f9f3b797926f4a56cbe39e59737b01229"
+            }
+          }
+        },
+        {
+          "id": "before-kyou-scooter-sunlight-v13",
+          "name": "修改前 · 杏摩托",
+          "resources": [
+            "FGKY01A",
+            "FGKY01B",
+            "FGKY01C"
+          ],
+          "overrides": {
+            "FGKY01A": {
+              "source": "assets/art/style-trials/kyou-scooter-sunlight-v13/before/FGKY01A.png",
+              "sha256": "89cb0a0555b5bfbe60895116a7bbfeab5417705afbf8f97024c520faf4fd5255"
+            },
+            "FGKY01B": {
+              "source": "assets/art/style-trials/kyou-scooter-sunlight-v13/before/FGKY01B.png",
+              "sha256": "edf9f0ffb1317be237211fb08b2c81f42872444711bcee7f2133affa9efcccea"
+            },
+            "FGKY01C": {
+              "source": "assets/art/style-trials/kyou-scooter-sunlight-v13/before/FGKY01C.png",
+              "sha256": "b64945286db864b009c47fd47707fbcf6f52677f3e7c3ab413db8a7dd609045b"
+            }
+          },
+          "number": 6
+        },
+        {
+          "id": "before-nagisa-basketball-polish-v1",
+          "name": "修改前 · 渚雨中抱球",
+          "resources": [
+            "FGNG03"
+          ],
+          "overrides": {
+            "FGNG03": {
+              "source": "assets/art/style-trials/nagisa-basketball-polish-v1/before/FGNG03.png",
+              "sha256": "fdd7ef1cab1b078265acd8a5196161a479f87f01e9d4b17296c21b1e641dca7c"
+            }
+          },
+          "number": 7
+        },
+        {
+          "id": "before-ryou-horoscope-reimagined-v2",
+          "name": "修改前 · 椋占卜场景",
+          "resources": [
+            "FGKY02D",
+            "FGKY02E",
+            "FGKY02F",
+            "FGKY02J",
+            "FGKY02K",
+            "FGKY02L"
+          ],
+          "overrides": {
+            "FGKY02D": {
+              "source": "assets/art/style-trials/ryou-horoscope-reimagined-v2/before/FGKY02D.png",
+              "sha256": "e5f4535a12c8dca651ffb282024dae63e13d4d9afe8ba098625e021eef68da7c"
+            },
+            "FGKY02E": {
+              "source": "assets/art/style-trials/ryou-horoscope-reimagined-v2/before/FGKY02E.png",
+              "sha256": "59a2d959a01c71c816951123f7c740f7103e57cc1838bcdc4791934ef318581d"
+            },
+            "FGKY02F": {
+              "source": "assets/art/style-trials/ryou-horoscope-reimagined-v2/before/FGKY02F.png",
+              "sha256": "08f3a1e497f31a11cf6c5c804c9d763ab1b80a4726b8475bd303b502652dcfb8"
+            },
+            "FGKY02J": {
+              "source": "assets/art/style-trials/ryou-horoscope-reimagined-v2/before/FGKY02J.png",
+              "sha256": "74bcf98e0f78a93ba18b0e8824ee7227f499cbcf56618800c44b4c62e74b1a1c"
+            },
+            "FGKY02K": {
+              "source": "assets/art/style-trials/ryou-horoscope-reimagined-v2/before/FGKY02K.png",
+              "sha256": "feebd8add2ac12250c44c27c56f21c9761f77c3a74e4e9c3c05e8d1d248fda27"
+            },
+            "FGKY02L": {
+              "source": "assets/art/style-trials/ryou-horoscope-reimagined-v2/before/FGKY02L.png",
+              "sha256": "3c1851cbec687253cab46ad13d44684930631f572a82df123450fba84adb5e4f"
+            }
+          },
+          "number": 8
+        },
+        {
+          "id": "before-mei-variety-store-anatomy-v1",
+          "name": "修改前 · 芽衣人物结构",
+          "resources": [
+            "FGSB09"
+          ],
+          "overrides": {
+            "FGSB09": {
+              "source": "assets/art/style-trials/mei-variety-store-anatomy-v1/before/FGSB09.png",
+              "sha256": "f844c29bc1eea4ef5c486740809d071f65f5404398e78846c406bfe0da3efa13"
+            }
+          },
+          "number": 9
+        },
+        {
+          "id": "before-tomoya-light-palm-polish-v1",
+          "name": "修改前 · 男主手掌",
+          "resources": [
+            "SHGET00"
+          ],
+          "overrides": {
+            "SHGET00": {
+              "source": "assets/art/style-trials/tomoya-light-palm-polish-v1/before/SHGET00.png",
+              "sha256": "561aa02e07f0a3f4ff4c90e6ee7eeb5ae57072f7292c5932b9a0b3bbd526e049"
+            }
+          },
+          "number": 10
+        },
+        {
+          "id": "before-misae-eye-spacing-v1",
+          "name": "修改前 · 美佐枝眼距",
+          "resources": [
+            "FGSB07C"
+          ],
+          "overrides": {
+            "FGSB07C": {
+              "source": "assets/art/style-trials/misae-eye-spacing-v1/before/FGSB07C.png",
+              "sha256": "25a8fe7bfbf3dfb0d93691675991c7bc462d9b0e81479817eb362a381ad494ba"
+            }
+          },
+          "number": 11
+        },
+        {
+          "id": "before-kyou-heavy-rain-v1",
+          "name": "修改前 · 杏雨中场景",
+          "resources": [
+            "FGKY06A",
+            "FGKY06B",
+            "FGKY06C"
+          ],
+          "overrides": {
+            "FGKY06A": {
+              "source": "assets/art/style-trials/kyou-heavy-rain-v1/before/FGKY06A.png",
+              "sha256": "334f625850299d162220c5eae0134f08ec22662e383a883d3a734734af512178"
+            },
+            "FGKY06B": {
+              "source": "assets/art/style-trials/kyou-heavy-rain-v1/before/FGKY06B.png",
+              "sha256": "b8f1078023c7d6b6760e3d51face729a60af5e0d7639a2a24e7cc06f071e7689"
+            },
+            "FGKY06C": {
+              "source": "assets/art/style-trials/kyou-heavy-rain-v1/before/FGKY06C.png",
+              "sha256": "c8bac754d3305175d6aff3a68dd045785361f2f9b5e9ee75b16bf2eff1b13005"
+            }
+          },
+          "number": 12
+        },
+        {
+          "id": "before-kyou-crying-rain-v1",
+          "name": "修改前 · 杏雨中哭泣",
+          "resources": [
+            "FGKY07A",
+            "FGKY07B"
+          ],
+          "overrides": {
+            "FGKY07A": {
+              "source": "assets/art/style-trials/kyou-crying-rain-v1/before/FGKY07A.png",
+              "sha256": "281a23d58b10ab75489b5c67ab2030940cabfdca3fbee845d23726cd9f9b13f3"
+            },
+            "FGKY07B": {
+              "source": "assets/art/style-trials/kyou-crying-rain-v1/before/FGKY07B.png",
+              "sha256": "e6ab89a0bdf920000700d4dd4f10510642534bed4fab3e84a80730f877c533fa"
+            }
+          },
+          "number": 13
+        },
+        {
+          "id": "before-fuko-standing-kiss-v1",
+          "name": "修改前 · 风子亲吻场景",
+          "resources": [
+            "FGFU05",
+            "FGFU06A",
+            "FGFU06B"
+          ],
+          "overrides": {
+            "FGFU05": {
+              "source": "assets/art/style-trials/fuko-standing-kiss-variants-v1/before/FGFU05.png",
+              "sha256": "9c29e0c3a89fa7386a553d71341bddf222b40504dd303c26aa1f7d7dc50006bc"
+            },
+            "FGFU06A": {
+              "source": "assets/art/style-trials/fuko-standing-kiss-variants-v1/before/FGFU06A.png",
+              "sha256": "cb4bfce34361a9ce0187a7d3b300a2bab25c75a55adaa476f11c894a159a0819"
+            },
+            "FGFU06B": {
+              "source": "assets/art/style-trials/fuko-standing-kiss-variants-v1/before/FGFU06B.png",
+              "sha256": "36a6d49446f25efddbacd6de3e518fc1ee0d7dd85ef32f0e3daf830eaa35df3d"
+            }
+          },
+          "number": 14
+        },
+        {
+          "id": "before-kappei-hospital-handshake-v2",
+          "name": "修改前 · 胜平握手",
+          "resources": [
+            "FGSB13A",
+            "FGSB13B"
+          ],
+          "overrides": {
+            "FGSB13A": {
+              "source": "assets/art/style-trials/kappei-hospital-handshake-v2/before/FGSB13A.png",
+              "sha256": "28990429ecd5b6a1b5ce4e3436fb5cf3061dd06e35cca71fdb1c22af2c95e87c"
+            },
+            "FGSB13B": {
+              "source": "assets/art/style-trials/kappei-hospital-handshake-v2/before/FGSB13B.png",
+              "sha256": "988dc4a2f93f62fdcbae33734c86859be5198901e6bf0fd49b90c70701ab8748"
+            }
+          },
+          "number": 15
+        },
+        {
+          "id": "before-nagisa-first-kiss-clean-foreground-v1",
+          "name": "修改前 · 渚初吻",
+          "resources": [
+            "FGNG05"
+          ],
+          "overrides": {
+            "FGNG05": {
+              "source": "assets/art/style-trials/nagisa-first-kiss-clean-foreground-v1/before/FGNG05.png",
+              "sha256": "b03952c4eff67337e71f0f08efed7801fdaddb8da05781b5a06624fb317a6d74"
+            }
+          },
+          "number": 16
+        },
+        {
+          "id": "before-yukine-kiss-character-polish-v1",
+          "name": "修改前 · 有纪宁接吻",
+          "resources": [
+            "FGYK03"
+          ],
+          "overrides": {
+            "FGYK03": {
+              "source": "assets/art/style-trials/yukine-kiss-character-polish-v1/before/FGYK03.png",
+              "sha256": "e3566611f19f65f9e5fa9268371b563aeb6e6ecf1163f8c176dfc4dcf87c9dd1"
+            }
+          },
+          "number": 17
+        },
+        {
+          "id": "latest",
+          "number": 18,
           "name": "最新重绘",
           "sourceField": "output",
           "imageNames": {
@@ -427,81 +732,285 @@
             "FGKY04I": "杏形象修正 · 对照重制立绘",
             "FGKY04J": "杏形象修正 · 对照重制立绘",
             "FGSB01A": "春原形象修正",
-            "FGSB01B": "春原形象修正"
+            "FGSB01B": "春原形象修正",
+            "FGKY01A": "已选用 · 杏摩托重绘",
+            "FGKY01B": "已选用 · 杏摩托重绘",
+            "FGKY01C": "已选用 · 杏摩托重绘",
+            "FGNG03": "已选用 · 渚雨中抱球人物优化",
+            "FGKY02D": "已选用 · 占卜场景新构图",
+            "FGKY02E": "已选用 · 占卜场景新构图",
+            "FGKY02F": "已选用 · 占卜场景新构图",
+            "FGKY02J": "已选用 · 侧脸形象重修",
+            "FGKY02K": "已选用 · 侧脸重修与汗滴",
+            "FGKY02L": "已选用 · 占卜场景新构图",
+            "FGSB09": "已选用 · 芽衣挽臂结构修正",
+            "SHGET00": "已选用 · 手掌结构与质感精修",
+            "FGSB07C": "已选用 · 第一版眼距微调",
+            "FGKY06A": "已选用 · 雨感与淋湿优化",
+            "FGKY06B": "已选用 · 雨感与淋湿优化",
+            "FGKY06C": "已选用 · 雨感与淋湿优化",
+            "FGKY07A": "已选用 · 哭泣雨感与淋湿优化",
+            "FGKY07B": "已选用 · 哭泣雨感与淋湿优化",
+            "FGFU05": "已选用 · 站立亲脸颊",
+            "FGFU06A": "已选用 · 意外接吻（闭眼）",
+            "FGFU06B": "已选用 · 意外接吻（察觉）",
+            "FGSB13A": "已选用 · 床边站立握手",
+            "FGSB13B": "已选用 · 床边站立握手（淡白）",
+            "FGNG05": "已选用 · 明亮鲜艳／移除左侧人物",
+            "FGYK03": "已选用 · 有纪宁人物优化",
+            "FGNG16": "已选用 · 背影自然收腰",
+            "FGNG17A": "已选用 · 闭眼微笑与梦幻柔光",
+            "FGNG17B": "已选用 · 温柔目光与梦幻柔光",
+            "FGNG17D": "已选用 · 轻声开口与梦幻柔光"
           }
         },
         {
-          "id": "kyou-scooter-identity-v2",
-          "number": 5,
-          "name": "试画2 · 立绘形象校准",
+          "id": "ryou-arcade-hands-v1",
+          "name": "试修 · 叠手结构",
+          "number": 19,
           "status": "preview",
           "resources": [
-            "FGKY01A"
+            "FGKY02A"
           ],
           "overrides": {
-            "FGKY01A": {
-              "source": "assets/art/style-trials/kyou-scooter-identity-v2/FGKY01A.png",
-              "sha256": "a8c629f5ecb257d124783ccfc5c3f7f7746c94ea7eea21c0226abff9a1de13a8"
+            "FGKY02A": {
+              "source": "assets/art/style-trials/ryou-arcade-hands-v1/FGKY02A.png",
+              "sha256": "8204d9deba2dfba2b5c0cc810615509faf9b09e7a2a1614eb43b24d7980050bf"
             }
           }
         },
         {
-          "id": "kyou-scooter-pose-identity-v4",
-          "number": 6,
-          "name": "试画4 · 原姿态与杏形象",
+          "id": "ryou-arcade-hands-v2",
+          "name": "试修2 · 左右手与比例",
+          "number": 20,
           "status": "preview",
           "resources": [
-            "FGKY01A",
-            "FGKY01B",
-            "FGKY01C"
+            "FGKY02A"
           ],
           "overrides": {
-            "FGKY01A": {
-              "source": "assets/art/style-trials/kyou-scooter-pose-identity-v4/FGKY01A.png",
-              "sha256": "aa477b62e2fe9aec09ea95a98c1e398fe23509950e4a74591348856842b63101"
+            "FGKY02A": {
+              "source": "assets/art/style-trials/ryou-arcade-hands-v2/FGKY02A.png",
+              "sha256": "149c80e4c4ec591325d2f3867da6d77d5d4fbf2d6d57cb68895b66e9cb0081b1"
+            }
+          }
+        },
+        {
+          "id": "ryou-arcade-hands-v3",
+          "name": "试修3 · 右臂整体校正",
+          "number": 21,
+          "status": "preview",
+          "resources": [
+            "FGKY02A"
+          ],
+          "overrides": {
+            "FGKY02A": {
+              "source": "assets/art/style-trials/ryou-arcade-hands-v3/FGKY02A.png",
+              "sha256": "6e5a33d8b89c3eabcc852658a6f111185caf552002c28b2d58a4f88ce419bd9f"
+            }
+          }
+        },
+        {
+          "id": "nagisa-bedside-hands-v1",
+          "name": "试修 · 男主双手握渚的左手",
+          "status": "preview",
+          "resources": [
+            "FGNG15A"
+          ],
+          "imageNames": {
+            "FGNG15A": "试修 · 男主双手握渚的左手"
+          },
+          "overrides": {
+            "FGNG15A": {
+              "source": "assets/art/style-trials/nagisa-bedside-hands-v1/FGNG15A.png",
+              "sha256": null
+            }
+          },
+          "number": 22
+        },
+        {
+          "id": "nagisa-back-view-v1",
+          "name": "试画 · 渚背影层次优化",
+          "number": 23,
+          "status": "preview",
+          "resources": [
+            "FGNG16"
+          ],
+          "imageNames": {
+            "FGNG16": "试画 · 渚背影层次优化"
+          },
+          "overrides": {
+            "FGNG16": {
+              "source": "assets/art/style-trials/nagisa-back-view-v1/FGNG16.png",
+              "sha256": null
+            }
+          }
+        },
+        {
+          "id": "before-nagisa-back-view-v2",
+          "name": "修改前 · 渚背影",
+          "number": 25,
+          "resources": [
+            "FGNG16"
+          ],
+          "overrides": {
+            "FGNG16": {
+              "source": "assets/art/style-trials/nagisa-back-view-v2/before/FGNG16.png",
+              "sha256": "1704eef740ca4f525f388aa773a15543ec0ca0dbd6dd294e9592969aa6af0ac7"
+            }
+          }
+        },
+        {
+          "id": "nagisa-memory-smile-v1",
+          "name": "试画 · 渚形象与温柔笑容",
+          "number": 26,
+          "status": "preview",
+          "resources": [
+            "FGNG17A"
+          ],
+          "imageNames": {
+            "FGNG17A": "试画 · 渚形象与温柔笑容"
+          },
+          "overrides": {
+            "FGNG17A": {
+              "source": "assets/art/style-trials/nagisa-memory-smile-v1/FGNG17A.png",
+              "sha256": null
+            }
+          }
+        },
+        {
+          "id": "before-nagisa-memory-smile-v2",
+          "name": "修改前 · 渚回忆CG",
+          "number": 29,
+          "resources": [
+            "FGNG17A",
+            "FGNG17B",
+            "FGNG17D"
+          ],
+          "overrides": {
+            "FGNG17A": {
+              "source": "assets/art/style-trials/nagisa-memory-smile-v2/before/FGNG17A.png",
+              "sha256": "6995393cfabc5e792a5730d07e7293fe6e07738818bff1c796fa7a7b81cbb244"
             },
-            "FGKY01B": {
-              "source": "assets/art/style-trials/kyou-scooter-pose-identity-v4/FGKY01B.png",
-              "sha256": "c86b39c2a0c3610d8a5b7ec2225051adfb9dc3901a17a1aaef087a0cdd198fc4"
+            "FGNG17B": {
+              "source": "assets/art/style-trials/nagisa-memory-smile-v2/before/FGNG17B.png",
+              "sha256": "9855cd9174a677c5c206dbdb2c9a04b70a946457720a534acbd290dddb1f2429"
             },
-            "FGKY01C": {
-              "source": "assets/art/style-trials/kyou-scooter-pose-identity-v4/FGKY01C.png",
-              "sha256": "6f4772e5b9fee4c2de97c1afe220f7860ccb2b1721b35bafa3785d65e4522c6a"
+            "FGNG17D": {
+              "source": "assets/art/style-trials/nagisa-memory-smile-v2/before/FGNG17D.png",
+              "sha256": "796241facb1f3357a2bb45ce8d395936e66b4a8c6412f95dedaa2cc7b59cf81e"
             }
           }
         },
         {
-          "id": "kyou-scooter-expression-v1",
-          "number": 7,
-          "name": "上次试画 · 表情调整",
+          "id": "yoshino-album-cover-v1",
+          "name": "试画 · 芳野唱片重绘",
+          "number": 30,
           "status": "preview",
           "resources": [
-            "FGKY01A"
+            "FGCD07"
           ],
+          "imageNames": {
+            "FGCD07": "试画 · 芳野唱片重绘"
+          },
           "overrides": {
-            "FGKY01A": {
-              "source": "assets/art/style-trials/kyou-scooter-expression-v1/FGKY01A.png",
-              "sha256": "5aa67e5fecb7d5995a2f282f911146f49fe9a0785c604cba4fdc5827bd401875"
+            "FGCD07": {
+              "source": "assets/art/style-trials/yoshino-album-cover-v1/FGCD07.png",
+              "sha256": null
             }
           }
         },
         {
-          "id": "kyou-scooter-face-v3",
-          "number": 8,
-          "name": "试画3 · 初版五官校准",
+          "id": "yoshino-album-cover-v2",
+          "name": "试画2 · 双手握麦热唱（保留封面文字）",
+          "number": 31,
           "status": "preview",
           "resources": [
-            "FGKY01A"
+            "FGCD07"
           ],
+          "imageNames": {
+            "FGCD07": "试画2 · 双手握麦热唱（保留封面文字）"
+          },
           "overrides": {
-            "FGKY01A": {
-              "source": "assets/art/style-trials/kyou-scooter-face-v3/FGKY01A.png",
-              "sha256": "ebb0a960b12938758c1bf6b591075debc592d05a28a97462f707b8ef8b8a4096"
+            "FGCD07": {
+              "source": "assets/art/style-trials/yoshino-album-cover-v2/FGCD07.png",
+              "sha256": null
+            }
+          }
+        },
+        {
+          "id": "yoshino-album-cover-v3",
+          "name": "试画3 · 原形象手部修正",
+          "number": 32,
+          "status": "preview",
+          "resources": [
+            "FGCD07"
+          ],
+          "imageNames": {
+            "FGCD07": "试画3 · 原形象手部修正"
+          },
+          "overrides": {
+            "FGCD07": {
+              "source": "assets/art/style-trials/yoshino-album-cover-v3/FGCD07.png",
+              "sha256": null
+            }
+          }
+        },
+        {
+          "id": "yoshino-album-cover-v4",
+          "name": "试画4 · 双手实际握住话筒",
+          "number": 33,
+          "status": "preview",
+          "resources": [
+            "FGCD07"
+          ],
+          "imageNames": {
+            "FGCD07": "试画4 · 双手实际握住话筒"
+          },
+          "overrides": {
+            "FGCD07": {
+              "source": "assets/art/style-trials/yoshino-album-cover-v4/FGCD07.png",
+              "sha256": null
+            }
+          }
+        },
+        {
+          "id": "yoshino-album-cover-v5",
+          "name": "试画5 · 参考图双手贴合握麦",
+          "number": 34,
+          "status": "preview",
+          "resources": [
+            "FGCD07"
+          ],
+          "imageNames": {
+            "FGCD07": "试画5 · 参考图双手贴合握麦"
+          },
+          "overrides": {
+            "FGCD07": {
+              "source": "assets/art/style-trials/yoshino-album-cover-v5/FGCD07.png",
+              "sha256": null
+            }
+          }
+        },
+        {
+          "id": "yoshino-album-cover-v6",
+          "name": "已采用 · 手臂色调融合与背带遮挡",
+          "number": 35,
+          "status": "adopted",
+          "resources": [
+            "FGCD07"
+          ],
+          "imageNames": {
+            "FGCD07": "已采用 · 手臂色调融合与背带遮挡"
+          },
+          "overrides": {
+            "FGCD07": {
+              "source": "assets/art/after36/FGCD07.png",
+              "sha256": "e39458adb7ec30b3ed960270b4c914a450930a58b9cbe9730f50f224e8b5e2db"
             }
           }
         }
       ],
-      "firstSprite": "FGKY01A"
+      "firstSprite": "FGCD07"
     },
     {
       "id": "CGKT",
@@ -518,7 +1027,300 @@
     {
       "id": "CGNG",
       "name": "渚",
-      "fullName": "古河渚"
+      "fullName": "古河渚",
+      "versions": [
+        {
+          "id": "original",
+          "number": 0,
+          "name": "原始图像",
+          "sourceField": "reference"
+        },
+        {
+          "id": "before-nagisa-restaurant-natural-v2",
+          "name": "修改前 · 渚餐厅工作服",
+          "resources": [
+            "CGNG10F",
+            "CGNG10FZ",
+            "CGNG13F",
+            "CGNG14F",
+            "CGNG16F",
+            "CGNG17F",
+            "CGNG22F",
+            "CGNG30F",
+            "CGNG25F",
+            "CGNG23F",
+            "CGNG32F",
+            "CGNG23FZ",
+            "CGNG16FZ"
+          ],
+          "overrides": {
+            "CGNG17F": {
+              "source": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG17F.png",
+              "sha256": "0f1276eb46661da05232393d89e36693605b824855d7056dbd3792df8a3a3b58"
+            },
+            "CGNG14F": {
+              "source": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG14F.png",
+              "sha256": "084f1debe2036e80790d43c2ed51045e114fc0edd1ba0d8213be9c6cea656b7d"
+            },
+            "CGNG25F": {
+              "source": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG25F.png",
+              "sha256": "7610805c496135adb6a225c99ce2b72eb5fd6816ad7de466980d2c5a251529ee"
+            },
+            "CGNG16FZ": {
+              "source": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG16FZ.png",
+              "sha256": "4b8bcb2f6e40a39259357123c1c11222051ffbbc529282506b31e5321d1a1416"
+            },
+            "CGNG23FZ": {
+              "source": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG23FZ.png",
+              "sha256": "c2f5a0c59f2c3e78acbdb3f98e8b387766ecac2bc5b036a04ab923ae84288685"
+            },
+            "CGNG10F": {
+              "source": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG10F.png",
+              "sha256": "497791cfe27a4ca45676f595b8692ec496f99dfa73370ac4ae6946e56db6c08f"
+            },
+            "CGNG10FZ": {
+              "source": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG10FZ.png",
+              "sha256": "b5679f64a8c0be7febfad633458e5028de5c0fa5c46a13d4c1ded4fd64bed8b6"
+            },
+            "CGNG13F": {
+              "source": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG13F.png",
+              "sha256": "177a30d70ef5eb73fe7cc4942c227c0461d825a9a5278760a9d1e4663a9870e6"
+            },
+            "CGNG30F": {
+              "source": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG30F.png",
+              "sha256": "9bacda21b52ec0247f6c67b1559e417bf725127f4b0bfe06608ba41545e52ad0"
+            },
+            "CGNG32F": {
+              "source": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG32F.png",
+              "sha256": "277d69c59096934a364413228ac1a1ed550631ca233ecad1d12ebb709e978a57"
+            },
+            "CGNG16F": {
+              "source": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG16F.png",
+              "sha256": "66db778c9d6d4751149ea29b1af242df86d75fb569b5e4e41b7eadd453acc86d"
+            },
+            "CGNG23F": {
+              "source": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG23F.png",
+              "sha256": "e4c4d304acae895e550c8ac8ad8456b6e90fb73e9269ebcebb4caa1ecca0eb82"
+            },
+            "CGNG22F": {
+              "source": "assets/art/style-trials/nagisa-restaurant-natural-v2/before/CGNG22F.png",
+              "sha256": "637de2ae193fadfdb506a4daed8a30d56e7a811052e905ad60140fe6abc076c9"
+            }
+          },
+          "number": 1
+        },
+        {
+          "id": "before-nagisa-home-hair-v7",
+          "name": "修改前 · 渚粉色居家服",
+          "resources": [
+            "CGNG13D",
+            "CGNG10D",
+            "CGNG12D",
+            "CGNG14D",
+            "CGNG15D",
+            "CGNG16D",
+            "CGNG17D",
+            "CGNG18D",
+            "CGNG19D",
+            "CGNG22D",
+            "CGNG23D",
+            "CGNG25D",
+            "CGNG26D",
+            "CGNG30D",
+            "CGNG31D",
+            "CGNG32D",
+            "CGNG33D",
+            "CGNG10DZ",
+            "CGNG12DZ",
+            "CGNG13DZ",
+            "CGNG16DZ",
+            "CGNG17DZ",
+            "CGNG18DZ",
+            "CGNG22DZ",
+            "CGNG23DZ",
+            "CGNG25DZ",
+            "CGNG17DY"
+          ],
+          "overrides": {
+            "CGNG13D": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG13D.png",
+              "sha256": "eb1aa906ad9fae67aa5ddaff45e30823de4f3e50d42d26110060467be7fe2828"
+            },
+            "CGNG18D": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG18D.png",
+              "sha256": "0a03796b2aaa26d9353748687b2e0506feaf46bf02f546b3733284e1c0dac4ea"
+            },
+            "CGNG26D": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG26D.png",
+              "sha256": "f69928e8310e1069183f36b30df7cd4006e655045da93afb9135f15da2aeb6a2"
+            },
+            "CGNG31D": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG31D.png",
+              "sha256": "e3a7a123582ded42fb18bae7e8b6662242a85eeb2d602c8a2ad985da9b9bd958"
+            },
+            "CGNG32D": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG32D.png",
+              "sha256": "07d8d8c248f390361e1f5ac850d4d1d8c2c6ec0a7d504c9cce95a2c89acbd751"
+            },
+            "CGNG14D": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG14D.png",
+              "sha256": "4dc699a8913adb72a0d0fa272ac33610713783bb68f9ec686da01d40b9848925"
+            },
+            "CGNG22D": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG22D.png",
+              "sha256": "0de8719243d4b1cb91756be765842195adc05f5a4d3a8ccb33c5c61122947db1"
+            },
+            "CGNG10DZ": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG10DZ.png",
+              "sha256": "9e509c0e22233c00a4259bf2137a9b5d61c6def83fd6720cc77617e0dbee5239"
+            },
+            "CGNG16DZ": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG16DZ.png",
+              "sha256": "b3b4b95510bb576a7a817fdba045a987c9271e0cdbe9b458b18d1032a382dd5c"
+            },
+            "CGNG22DZ": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG22DZ.png",
+              "sha256": "032288fe5d219dc5da3d267b8d5af3d424d829418cc5483f6106bbb50c89af73"
+            },
+            "CGNG17DZ": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG17DZ.png",
+              "sha256": "d2bb2910a1e9a3673e37254b008e9dd598a254bc1837f53ed233fafae7829fbf"
+            },
+            "CGNG25DZ": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG25DZ.png",
+              "sha256": "508216468af161a94bca21e5b4f9bdcbdb3cad30ae6317360896eede2efb4726"
+            },
+            "CGNG17D": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG17D.png",
+              "sha256": "5959130595349d1635a03c43266121366faffcba87ec647c8ea99a586b19ee9f"
+            },
+            "CGNG23DZ": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG23DZ.png",
+              "sha256": "7ca7c5c6027738bb466a77c2308b43b9bb3300a51dcfbc3c74361c6b6bf351fc"
+            },
+            "CGNG12D": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG12D.png",
+              "sha256": "8e06e3261a96f52c973ff9d1ae8ae093af80a4ded944b5e07eaf44e1fa02af63"
+            },
+            "CGNG16D": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG16D.png",
+              "sha256": "0b142e74e1c58864e0328231d6bd596151b1bba850f2ca26bfb689a04808a366"
+            },
+            "CGNG18DZ": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG18DZ.png",
+              "sha256": "606bc7519856e633e0460082e021b4d8950c3bb100083a1c4b5e1892c329a91e"
+            },
+            "CGNG15D": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG15D.png",
+              "sha256": "2938c4c3344f8745388ceb43379941c0807c587cf32a645bfef1b63ea06708df"
+            },
+            "CGNG10D": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG10D.png",
+              "sha256": "89bed6b2a612e73ac2885c685a97b0c5e50a51292e74bbbcee74a20968243da4"
+            },
+            "CGNG13DZ": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG13DZ.png",
+              "sha256": "28e31145a0892580e67dc8a78a3b1cafea626829b52374a4ba1f32fb0e961605"
+            },
+            "CGNG19D": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG19D.png",
+              "sha256": "ba4d530fc323c8ff70ba0a1e06b48d4319575501015edfb827cd45a1207814f4"
+            },
+            "CGNG23D": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG23D.png",
+              "sha256": "4fc452fed6cece8ea3ec2b89b43979b7541554853f5ead52bae003d4c5a8e8da"
+            },
+            "CGNG30D": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG30D.png",
+              "sha256": "a2d4cc70e4382ad9d5d2ff277944f55b6463b0050218bc9f8a2084bcb6edecc6"
+            },
+            "CGNG25D": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG25D.png",
+              "sha256": "2d8586e9145ef23c3600063ef2596ba1a5a4c16df236dfbd5157a99899e47d3c"
+            },
+            "CGNG17DY": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG17DY.png",
+              "sha256": "613ee66f29f144cbe435805b72d34dd80906e1ba31b352e4fca4c04f2d5269be"
+            },
+            "CGNG33D": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG33D.png",
+              "sha256": "efbc0087697678b5d9172e5b7e951775ff0a4e10e9ea070df996d143162a4b7d"
+            },
+            "CGNG12DZ": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v7/before/CGNG12DZ.png",
+              "sha256": "e98e2dd0ff605cd7e65e4a8c95c0a6b10b8ff46fad0fd48bc56013dc2800fe58"
+            }
+          },
+          "number": 2
+        },
+        {
+          "id": "latest",
+          "number": 3,
+          "name": "最新重绘",
+          "sourceField": "output",
+          "imageNames": {
+            "CGNG17F": "已选用 · 餐厅工作服统一重绘",
+            "CGNG14F": "已选用 · 餐厅工作服统一重绘",
+            "CGNG25F": "已选用 · 餐厅工作服统一重绘",
+            "CGNG16FZ": "已选用 · 餐厅工作服统一重绘",
+            "CGNG23FZ": "已选用 · 餐厅工作服统一重绘",
+            "CGNG10F": "已选用 · 餐厅工作服统一重绘",
+            "CGNG10FZ": "已选用 · 餐厅工作服统一重绘",
+            "CGNG13F": "已选用 · 餐厅工作服统一重绘",
+            "CGNG30F": "已选用 · 餐厅工作服统一重绘",
+            "CGNG32F": "已选用 · 餐厅工作服统一重绘",
+            "CGNG16F": "已选用 · 餐厅工作服统一重绘",
+            "CGNG23F": "已选用 · 餐厅工作服统一重绘",
+            "CGNG22F": "已选用 · 餐厅工作服统一重绘",
+            "CGNG13D": "已选用 · 居家服干净上色",
+            "CGNG18D": "已选用 · 居家服干净上色",
+            "CGNG26D": "已选用 · 居家服干净上色",
+            "CGNG31D": "已选用 · 居家服干净上色",
+            "CGNG32D": "已选用 · 居家服干净上色",
+            "CGNG14D": "已选用 · 居家服干净上色",
+            "CGNG22D": "已选用 · 居家服干净上色",
+            "CGNG10DZ": "已选用 · 居家服干净上色",
+            "CGNG16DZ": "已选用 · 居家服干净上色",
+            "CGNG22DZ": "已选用 · 居家服干净上色",
+            "CGNG17DZ": "已选用 · 居家服干净上色",
+            "CGNG25DZ": "已选用 · 居家服干净上色",
+            "CGNG17D": "已选用 · 居家服干净上色",
+            "CGNG23DZ": "已选用 · 居家服干净上色",
+            "CGNG12D": "已选用 · 居家服干净上色",
+            "CGNG16D": "已选用 · 居家服干净上色",
+            "CGNG18DZ": "已选用 · 居家服干净上色",
+            "CGNG15D": "已选用 · 居家服干净上色",
+            "CGNG10D": "已选用 · 居家服干净上色",
+            "CGNG13DZ": "已选用 · 居家服干净上色",
+            "CGNG19D": "已选用 · 居家服干净上色",
+            "CGNG23D": "已选用 · 居家服干净上色",
+            "CGNG30D": "已选用 · 居家服干净上色",
+            "CGNG25D": "已选用 · 居家服干净上色",
+            "CGNG17DY": "已选用 · 居家服干净上色",
+            "CGNG33D": "已选用 · 居家服干净上色",
+            "CGNG12DZ": "已选用 · 居家服干净上色"
+          }
+        },
+        {
+          "id": "nagisa-home-hair-v1",
+          "name": "试画2 · 发束层次优化",
+          "status": "preview",
+          "resources": [
+            "CGNG13D"
+          ],
+          "imageNames": {
+            "CGNG13D": "试画2 · 发束层次优化"
+          },
+          "overrides": {
+            "CGNG13D": {
+              "source": "assets/art/style-trials/nagisa-home-hair-v1/CGNG13D.png",
+              "sha256": null
+            }
+          },
+          "number": 4
+        }
+      ],
+      "firstSprite": "CGNG13D"
     },
     {
       "id": "CGKY",
@@ -618,17 +1420,17 @@
           "number": 1,
           "name": "优化前重绘",
           "resources": [
-            "CGYS12",
+            "CGYS14",
             "CGYS10",
             "CGYS11",
-            "CGYS14",
+            "CGYS12",
             "CGYS15",
             "CGYS16"
           ],
           "overrides": {
-            "CGYS12": {
-              "source": "assets/art/style-trials/review-history/before-hair-test/CGYS12.png",
-              "sha256": "750f2ee08c54d95cc53c29f296b491097a89a6a18ed6da09d12283e61b669f1c"
+            "CGYS14": {
+              "source": "assets/art/style-trials/review-history/before-hair-test/CGYS14.png",
+              "sha256": "ea67161c59b21a735b64599ea7bde14686ec043ea0c117d17918cef8f85ad09a"
             },
             "CGYS10": {
               "source": "assets/art/style-trials/review-history/before-hair-test/CGYS10.png",
@@ -638,9 +1440,9 @@
               "source": "assets/art/style-trials/review-history/before-hair-test/CGYS11.png",
               "sha256": "f79f34403033c6f4188cac3a84af95cc706b36142e4702711fd314c182269775"
             },
-            "CGYS14": {
-              "source": "assets/art/style-trials/review-history/before-hair-test/CGYS14.png",
-              "sha256": "ea67161c59b21a735b64599ea7bde14686ec043ea0c117d17918cef8f85ad09a"
+            "CGYS12": {
+              "source": "assets/art/style-trials/review-history/before-hair-test/CGYS12.png",
+              "sha256": "750f2ee08c54d95cc53c29f296b491097a89a6a18ed6da09d12283e61b669f1c"
             },
             "CGYS15": {
               "source": "assets/art/style-trials/review-history/before-hair-test/CGYS15.png",

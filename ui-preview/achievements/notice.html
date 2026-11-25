@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151e28">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="notice.css">
+  <script src="notice.js" defer></script>
+  <title>成就提示预览 · CLANNAD</title>
+</head>
+<body>
+  <main class="editor">
+    <header class="editor-header">
+      <h1>成就提示预览</h1>
+      <a href="index.html">返回成就页</a>
+    </header>
+    <div class="workspace">
+      <section class="preview" aria-label="游戏画面预览">
+        <div class="preview-controls">
+          <label for="scene-mode">画面</label>
+          <select id="scene-mode">
+            <option value="opening">开场台词</option>
+            <option value="long">双行台词</option>
+            <option value="clear">无台词</option>
+          </select>
+        </div>
+        <div class="viewport">
+          <div class="scene">
+            <img class="scene-art" src="../assets/art/may01-02/BG031.png" alt="">
+            <div class="dialogue" aria-hidden="true">
+              <span class="speaker">朋也</span>
+              <p id="dialogue">（我的生活，什么时候才会有改变…）</p>
+              <span class="continue-mark">◇</span>
+              <div class="game-toolbar">
+                <span>历史</span><span>时间线</span><span>重听</span><span>自动</span><span>快进</span>
+                <span>存档</span><span>读取</span><span>设置</span><span>菜单</span>
+              </div>
+            </div>
+            <div id="notice" class="notice" aria-hidden="true">
+              <span class="notice-icon"></span>
+              <div class="notice-copy"><span>解锁新成就</span><strong>长长的坡道</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="transport">
+          <div class="play-actions">
+            <button id="replay" type="button" class="primary">模拟解锁</button>
+            <output id="status" role="status">已停在显示位置</output>
+          </div>
+          <label class="scrub" for="phase">
+            <span>播放进度</span>
+            <input type="range" id="phase" min="0" max="100" value="100">
+            <output id="phase-value" for="phase">100%</output>
+          </label>
+        </div>
+      </section>
+
+      <aside class="inspector">
+        <form id="settings">
+          <fieldset>
+            <legend>位置与大小</legend>
+            <div class="values">
+              <label><span>距左边</span><span class="number"><input id="left" type="number" min="0" max="1040" value="0"><span>px</span></span></label>
+              <label><span>距底边</span><span class="number"><input id="bottom" type="number" min="0" max="600" value="0"><span>px</span></span></label>
+              <label><span>宽度</span><span class="number"><input id="width" type="number" min="100" max="450" value="100"><span>px</span></span></label>
+              <label><span>高度</span><span class="number"><input id="height" type="number" min="40" max="100" value="40"><span>px</span></span></label>
+            </div>
+            <label class="check-option"><input id="avoid-dialogue" type="checkbox" checked> 避开台词</label>
+          </fieldset>
+          <fieldset>
+            <legend>动画与时序</legend>
+            <div class="values">
+              <label><span>滑动距离</span><span class="number"><input id="distance" type="number" min="0" max="600" value="244"><span>px</span></span></label>
+              <label><span>滑入时长</span><span class="number"><input id="slide" type="number" min="0" max="2500" step="10" value="320"><span>ms</span></span></label>
+              <label><span>淡入时长</span><span class="number"><input id="fade" type="number" min="0" max="2500" step="10" value="320"><span>ms</span></span></label>
+              <label><span>完整显示时长</span><span class="number"><input id="hold" type="number" min="0" max="15000" step="100" value="2000"><span>ms</span></span></label>
+              <label><span>滑出与淡出时长</span><span class="number"><input id="exit" type="number" min="0" max="2500" step="10" value="320"><span>ms</span></span></label>
+            </div>
+          </fieldset>
+          <div class="parameter-actions">
+            <button id="restore" type="button">恢复预览参数</button>
+            <button id="copy" type="button">复制参数</button>
+          </div>
+          <output id="copy-status" role="status"></output>
+          <textarea id="copy-fallback" aria-label="可手动复制的参数" readonly hidden></textarea>
+        </form>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

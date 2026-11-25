@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#edf3ed">
+  <title>本地成就 · CLANNAD</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="achievements.css?v=1">
+  <script src="achievements.js?v=2" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-light" viewBox="0 0 32 32"><circle cx="16" cy="16" r="5"/><path d="M16 2v5m0 18v5M2 16h5m18 0h5M6 6l4 4m12 12 4 4M6 26l4-4m12-12 4-4"/></symbol>
+      <symbol id="i-flower" viewBox="0 0 32 32"><path d="M16 13C5-2 2 11 12 16-2 23 11 31 16 20c5 11 18 3 4-4C30 11 27-2 16 13Zm0 0c-5-15 12-15 0 0"/><circle cx="16" cy="16" r="2"/></symbol>
+      <symbol id="i-star" viewBox="0 0 32 32"><path d="m16 3 4 8 9 2-6 7 1 9-8-4-8 4 1-9-6-7 9-2Z"/></symbol>
+      <symbol id="i-music" viewBox="0 0 32 32"><path d="M12 23V8l14-3v15M12 13l14-3"/><ellipse cx="8" cy="24" rx="4" ry="3"/><ellipse cx="22" cy="21" rx="4" ry="3"/></symbol>
+      <symbol id="i-ribbon" viewBox="0 0 32 32"><path d="M16 16C1-1 0 27 16 16Zm0 0C31-1 32 27 16 16ZM14 18 8 29m10-11 6 11"/><circle cx="16" cy="16" r="2"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 32 32"><path d="M27 4C6 3 2 14 8 23 17 30 29 21 27 4ZM5 28 23 9M12 20l-1-7m7 1 6 1"/></symbol>
+      <symbol id="i-cup" viewBox="0 0 32 32"><path d="M5 12h18v7a9 9 0 0 1-18 0Zm18 1h3a4 4 0 0 1 0 8h-3M3 29h24M10 3v4m8-4v4"/></symbol>
+      <symbol id="i-cat" viewBox="0 0 32 32"><path d="m7 14-2-9 9 5h4l9-5-2 9c7 17-25 17-18 0Z"/><path d="M11 18h1m8 0h1m-7 5 2 1 2-1M3 20l6 1m14 0 6-1"/></symbol>
+      <symbol id="i-home" viewBox="0 0 32 32"><path d="m3 15 13-11 13 11M7 13v15h18V13M13 28v-9h6v9"/></symbol>
+      <symbol id="i-book" viewBox="0 0 32 32"><path d="M3 6q7-3 13 2 6-5 13-2v21q-7-3-13 1-6-4-13-1Zm13 2v20M7 12h5m-5 5h5m8-5h5m-5 5h5"/></symbol>
+      <symbol id="i-bread" viewBox="0 0 32 32"><path d="M6 14C-1 6 12 1 16 7c4-6 17-1 10 7v14H6ZM12 14v7m8-7v7"/></symbol>
+      <symbol id="i-comet" viewBox="0 0 32 32"><path d="m26 4-9 8m12-1-7 6M18 3l-6 7"/><circle cx="11" cy="21" r="7"/><path d="m11 17 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 32 32"><rect x="7" y="14" width="18" height="14" rx="3"/><path d="M11 14V9a5 5 0 0 1 10 0v5m-5 6v3"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    </defs>
+  </svg>
+
+  <main class="achievement-book">
+    <header class="masthead">
+      <div class="heading"><h1>本地成就</h1><span lang="en">Achievements</span></div>
+      <img class="wordmark" src="../assets/branding/clannad-wordmark.png" alt="CLANNAD">
+      <a class="back" href="../extras/#achievements">返回特别收录</a>
+    </header>
+
+    <div class="workspace">
+      <aside class="journey" aria-label="成就总进度">
+        <div class="journey-art" aria-hidden="true"></div>
+        <div class="journey-top"><p>光的足迹</p><h2>把相遇<br>留在这里。</h2></div>
+        <div class="light-garden" id="light-garden" aria-hidden="true"></div>
+        <div class="journey-progress">
+          <div class="progress-title"><span>成就收集</span><span><strong id="total-unlocked">8</strong> / <span id="total-count">22</span></span></div>
+          <progress id="total-progress" max="22" value="8" aria-label="成就收集进度"></progress>
+          <p id="progress-note">还有一些故事，等着与你相遇。</p>
+        </div>
+        <div class="journey-bottom"><svg aria-hidden="true"><use href="#i-light"/></svg><span>每一个完成的故事<br>都会留下自己的光。</span></div>
+      </aside>
+
+      <section class="collection" aria-labelledby="collection-title">
+        <div class="collection-heading"><h2 id="collection-title">故事中的纪念</h2><span id="collection-count" aria-live="polite"></span></div>
+        <nav id="categories" class="categories" aria-label="成就分类"></nav>
+        <div class="filters">
+          <div class="state-filters" role="group" aria-label="解锁状态">
+            <button data-status="all" aria-pressed="true">全部</button>
+            <button data-status="unlocked" aria-pressed="false">已解锁</button>
+            <button data-status="locked" aria-pressed="false">未解锁</button>
+          </div>
+          <label class="sort-label"><span class="sr-only">成就排序</span><select id="sort"><option value="story">故事顺序</option><option value="recent">最近解锁</option></select></label>
+        </div>
+        <div id="achievement-list" class="achievement-list" role="group" aria-label="成就列表"></div>
+        <div id="empty" class="empty" hidden><svg aria-hidden="true"><use href="#i-light"/></svg><h3>这里还没有留下足迹</h3><p id="empty-description"></p><button id="clear-filter">查看全部成就</button></div>
+        <p class="collection-foot"><svg aria-hidden="true"><use href="#i-lock"/></svg>隐藏成就会在解锁后展现完整内容。</p>
+      </section>
+
+      <aside id="detail" class="detail" aria-labelledby="detail-title">
+        <button id="close-detail" class="close-detail" aria-label="关闭成就详情">关闭</button>
+        <div class="memory-frame"><button id="open-memory" aria-label="放大纪念画面"><img id="detail-image" alt=""><span>查看纪念画面</span></button><div id="locked-memory" class="locked-memory" hidden><svg aria-hidden="true"><use href="#i-lock"/></svg><span>故事尚未揭晓</span></div></div>
+        <div class="detail-copy">
+          <div class="detail-meta"><span id="detail-category"></span><span id="detail-status"></span></div>
+          <div class="detail-title-row"><span id="detail-symbol" class="detail-symbol" aria-hidden="true"></span><h2 id="detail-title"></h2></div>
+          <p id="detail-description" class="detail-description"></p>
+          <section class="condition"><h3>解锁条件</h3><p id="detail-condition"></p><div id="detail-progress" hidden><div class="condition-count"><span id="condition-caption"></span><span id="condition-value"></span></div><progress id="condition-progress" aria-label="成就条件进度"></progress></div></section>
+          <button id="reveal" class="reveal" hidden><svg aria-hidden="true"><use href="#i-eye"/></svg>查看隐藏条件<span>含剧情提示</span></button>
+          <p id="detail-date" class="detail-date"></p>
+        </div>
+        <div class="detail-bottom"><span class="tiny-light" aria-hidden="true"></span>属于你与这座小镇的记忆</div>
+      </aside>
+    </div>
+
+    <footer class="book-footer"><span>成就记录保存在本地</span><span class="keyboard-hint"><kbd>↑</kbd><kbd>↓</kbd> 选择成就 <kbd>Esc</kbd> 返回</span></footer>
+  </main>
+
+  <div class="preview-bar"><span>设计预览<span class="preview-note"> · 示例进度，不读取游戏存档</span></span><div><label>进度样例<select id="scenario" aria-label="选择预览进度"><option value="journey">游玩途中</option><option value="new">初次游玩</option><option value="complete">全部解锁</option></select></label><button id="demo-unlock">演示解锁提示</button><a class="notice-preview-link" href="notice.html">游戏内弹窗预览</a></div></div>
+
+  <dialog id="memory-viewer" aria-label="纪念画面"><button id="close-viewer" aria-label="关闭纪念画面">关闭画面</button><img id="memory-image" alt=""><p id="memory-caption"></p></dialog>
+  <div id="unlock-toast" class="unlock-toast" role="status" aria-live="polite" hidden><span id="toast-symbol" class="toast-symbol" aria-hidden="true"></span><div><span>解锁新成就</span><strong id="toast-title"></strong></div><button id="toast-view">查看</button></div>
+  <noscript>请启用 JavaScript，查看成就和解锁详情。</noscript>
+</body>
+</html>

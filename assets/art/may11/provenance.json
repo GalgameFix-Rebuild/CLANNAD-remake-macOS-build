@@ -758,27 +758,30 @@
       "resource": "FGSB07C",
       "output": "assets/art/may11/FGSB07C.png",
       "reference": "reference/original/images/FGSB07C/FGSB07C.png",
-      "alpha": false,
-      "prompt": "Use case: identity-preserve. Image1 original C defines exact surprised expression, image2 new A master supplies finished adult Misae Sagara and identical classroom/costume/posture. Change her eyes to visibly WIDE OPEN round green-gold eyes and raised lids, tiny open surprised speaking mouth as source, blush. Same blue looped bun and long cheek strands, rolled white blouse, loose palegold tie, cream jacket draped hips, denim lower. Keep lean between desks, same diagonal metal supports and chairs, gray ceiling/pink light left. No cat, no added hands, no new exposure, no text,16:9.",
+      "references": [
+        "assets/art/style-trials/misae-eye-spacing-v1/before/FGSB07C.png"
+      ],
       "reference_inputs": [
         {
-          "path": "reference/original/images/FGSB07C/FGSB07C.png",
-          "sha256": "4d4d4d56cbf9dd8c6536df8ab7c168e7d7527336e98fc73fb266c4f589f22ebd",
-          "role": "original-game identity, variant and composition reference"
-        },
-        {
-          "path": "assets/art/may11/FGSB07A.png",
-          "sha256": "07c4ebc87532910f4c952728876572378e54ae364efab94424075f60f720b3f5",
-          "role": "same-batch master for pose, costume and scene continuity"
+          "path": "assets/art/style-trials/misae-eye-spacing-v1/before/FGSB07C.png",
+          "role": "current CG edit target: modest inward eye spacing and shape correction only",
+          "sha256": "25a8fe7bfbf3dfb0d93691675991c7bc462d9b0e81479817eb362a381ad494ba"
         }
       ],
+      "alpha": false,
+      "revision_provenance": "assets/art/style-trials/misae-eye-spacing-v1/provenance.json",
+      "user_acceptance": "approved",
+      "character": "Misae Sagara",
+      "variant": "Local eye-spacing and eye-shape adjustment, preserving head angle, body scale, olive-gold irises, open surprised eyes and small O-shaped mouth.",
+      "prompt": "Use case: precise-object-edit / identity-preserve.\nAsset type: one CLANNAD remake event CG FGSB07C, same opaque landscape around 1672x941.\nThe supplied image is the exact EDIT TARGET. Make a SMALL LOCAL CORRECTION TO MISAЕ SAGARA'S EYE SPACING AND EYE SHAPE. Keep the entire scene and her recognizable identity.\n\nThe eyes currently sit a little too far toward the outer sides of her face, leaving excessive visual space across the nose bridge. Shift BOTH complete eye shapes modestly inward toward the facial centerline, by roughly one-tenth of each eye's width per eye, so the inner-eye gap is visibly but gently reduced. Move eyelid contours, corners, sclera, iris and lashes coherently as one eye socket; DO NOT simply push the pupils inward or make her cross-eyed. Anchor the correction to her existing nose bridge, head tilt and slight facial perspective. Preserve a consistent eye axis and plausible relative near/far-eye projection.\nKeep her large olive-gold/amber-green irises, original eye color, highlights and forward/downward gaze. Make the eye opening slightly more naturally almond-shaped and less circular, with restrained corner definition, while retaining the clearly OPEN SURPRISED expression. Do not turn the eyes into tiny mature slits, close them, remove the surprise or create a generic different woman's face. Adjust the directly adjoining brows only as necessary to stay aligned with the repositioned eyes.\n\nIDENTITY / EXPRESSION LOCK: same young-adult Misae, exact skull/head size, face silhouette, cheeks, chin, nose position, tiny OPEN O-shaped surprised mouth, blush, head angle and scale. Same blue hair updo with long loose face-framing locks, hairline and hair volume. Keep nearby bangs and their correct occlusion rather than restyling the hair. No face slimming, smaller head, beauty makeup or new smile.\n\nEVERYTHING OUTSIDE THIS SMALL EYE/BROW AREA IS UNCHANGED: body size/shape/pose, white rolled-sleeve blouse, cream/yellow apron and straps, jeans, neck/shoulders, chair and table legs in foreground, tilted low camera, ceiling fixtures, pink light at upper-left, furniture, lighting and painting style. No new props/people, crop, zoom, global filter, text, UI, signature or watermark. One coherent opaque scene.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d15cc638-bb7c-47c4-9d2e-841881117bf4.png",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-8a6e0d52-f31b-4d15-934d-78591859250e.png",
       "size": [
         1672,
         941
       ],
-      "sha256": "25a8fe7bfbf3dfb0d93691675991c7bc462d9b0e81479817eb362a381ad494ba"
+      "mode": "RGB",
+      "sha256": "2cd9be62fd37c78a5acab2205059a16c670453a16051b39773c4920dc168d116"
     },
     {
       "resource": "FGSB07D",

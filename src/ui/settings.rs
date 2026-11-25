@@ -310,7 +310,7 @@ impl Ui {
         self.draw_segmented_choices(
             f,
             "auto_speed",
-            [555., 336., 240., 40.],
+            [375., 336., 240., 40.],
             waits.map(|(label, speed)| (label, Action::Setting(SettingChange::AutoSpeed(speed)))),
             selected,
             motion,

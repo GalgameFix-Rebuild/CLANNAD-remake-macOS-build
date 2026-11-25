@@ -1259,27 +1259,30 @@
       "output": "assets/art/may01-02/SHGET00.png",
       "reference": "reference/original/images/SHGET00/SHGET00.png",
       "references": [
-        "reference/original/images/SHGET00/SHGET00.png"
+        "assets/art/style-trials/tomoya-light-palm-polish-v1/before/SHGET00.png"
       ],
       "reference_inputs": [
         {
-          "path": "reference/original/images/SHGET00/SHGET00.png",
-          "role": "exact original: identity, expression, pose, props and composition",
-          "sha256": "aaa695e11f5a5995811aa47a78001acc8c214504d19d0dd0136e1d74d26686f3"
+          "path": "assets/art/style-trials/tomoya-light-palm-polish-v1/before/SHGET00.png",
+          "role": "current open-palm base painting; preserve pose, placement, scale, cuff and light background",
+          "sha256": "561aa02e07f0a3f4ff4c90e6ee7eeb5ae57072f7292c5932b9a0b3bbd526e049"
         }
       ],
       "alpha": false,
-      "variant": "SUBJECT: First-person view of ONE right human hand reaching upward, palm facing the viewer, FIVE fingers correctly articulated and separated, thumb at right of image. Cream boys school blazer cuff and thin blue-striped white shirt cuff at bottom. Preserve original hand pose, wrist/palm proportions, bottom-center placement and upward gesture. Natural refined anime anatomy with matte skin and thin clean contours. BACKGROUND: luminous abstract pale green-grey bokeh and diagonal white shafts of light, lower-left subdued sage shadow fading to brilliant upper-right light. This is the base hand painting for an animated orb effect; DO NOT paint a fixed orb, flare covering fingers, lettering or UI. Extend naturally to complete opaque 16:9 scene.",
-      "prompt": "Use case: identity-preserve / illustration-story. Production complete CLANNAD remake event CG SHGET00. IMAGE 1 is the original identity, acting, clothing, exact props, composition and setting reference. SUBJECT: First-person view of ONE right human hand reaching upward, palm facing the viewer, FIVE fingers correctly articulated and separated, thumb at right of image. Cream boys school blazer cuff and thin blue-striped white shirt cuff at bottom. Preserve original hand pose, wrist/palm proportions, bottom-center placement and upward gesture. Natural refined anime anatomy with matte skin and thin clean contours. BACKGROUND: luminous abstract pale green-grey bokeh and diagonal white shafts of light, lower-left subdued sage shadow fading to brilliant upper-right light. This is the base hand painting for an animated orb effect; DO NOT paint a fixed orb, flare covering fingers, lettering or UI. Extend naturally to complete opaque 16:9 scene. Render as refined contemporary anime visual-novel art with meaningful natural face planes and believable anatomy, controlled thick-to-thin contours, restrained fine detail and consistent light. Preserve original eye/mouth acting and character age/identity. Naturally extend original framing to opaque 16:9 1920x1080 without stretching. No extra people, limbs, changed props, UI, text, watermark or collage.",
+      "revision_provenance": "assets/art/style-trials/tomoya-light-palm-polish-v1/provenance.json",
+      "user_acceptance": "approved",
+      "character": "Tomoya Okazaki, hand only",
+      "variant": "One upward-reaching open palm, thumb at image-right, original placement and scale, cream blazer/striped shirt cuff. Refined palm pads, thumb base, finger joints and skin planes. Existing background preserved; no baked light orb.",
+      "runtime_effect": "light_gain",
+      "prompt": "Use case: precise-object-edit.\nAsset type: CLANNAD remake SHGET00 open-palm effect base painting, opaque landscape around 1672x941.\nThe supplied current image is the exact EDIT TARGET. Repaint ONLY the visible hand with substantially finer, anatomically thoughtful anime rendering. Preserve its existing first-person open upward-reaching gesture, palm toward viewer, thumb at IMAGE-RIGHT, five fingers separated, same overall silhouette/bounds, hand scale, palm center, wrist location and cuff position. Do not mirror it or shift the pose. It is Tomoya's youthful teenage male hand, normal and slim rather than muscular, aged, tiny or feminine.\n\nMake the hand feel like a solid natural hand, not a flat glove cutout. Establish delicate thenar/thumb-base and little-finger-side pads, a subtly cupped palm, a believable metacarpal arch, tendon transitions at the wrist, thumb saddle joint/opposition and natural finger webs. Give the four fingers coherent lengths and tapered segments: middle longest, index/ring naturally comparable, little shorter; finger roots and web heights should vary anatomically rather than forming identical slots. Use gentle natural finger curvature while preserving the current spread and reach. Exactly four fingers plus one two-phalange thumb, each attached to the correct part of the palm; no extra digits, fused webs, floating fingertips, swollen pads or dislocated knuckles.\n\nRefine each palm-facing finger with soft fingerpad volume, subtle joint creases at believable PIP/DIP positions, small changes of plane and skin compression. We see the PALMAR side: show fingerpads, not full fingernails painted on the pads. Only a tiny nail edge where genuinely visible at a turning fingertip is appropriate. Add a restrained few major palm creases following the real anatomy, softly broken fine skin folds and a natural wrist crease; no over-etched palmistry map, dirty wrinkles, heavy veins, body hair, scars or photoreal pores.\n\nPaint clean varying thin contours, soft layered skin tones and controlled small highlights. Warm translucent peach in the lit fingertips/palm edges, gentle cooler half-tones in the webs and curved palm, delicate reflected light; enough form separation to read at normal game display size while remaining clean polished anime visual-novel art. Avoid heavy brown outlines, plastic shine, crude cel shading or overly airbrushed featureless skin.\n\nLOCK the cream school blazer cuff and thin blue-striped white shirt cuff in place and preserve their design. Keep the ENTIRE background exactly as supplied: pale sage/gray light field, existing soft bokeh and diagonal white light shafts, brighter upper-right, same color and lighting. Preserve the large empty light area above the hand for the game's animated effect. DO NOT paint a light orb, ball, magic glow on top of the fingers, added particles, lens flare, new arm/body, text, UI, watermark, crop, zoom or border. One complete opaque image, no transparency and no overall color/filter change.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-c01422e4-1b6b-4f73-ab88-f997b8d85f2b.png",
+      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-743cbe9d-05bf-4c52-8274-a0942bac82c0.png",
       "size": [
         1672,
         941
       ],
-      "sha256": "561aa02e07f0a3f4ff4c90e6ee7eeb5ae57072f7292c5932b9a0b3bbd526e049",
-      "runtime_effect": "light_gain",
-      "review_notes": "One original-pose hand with five fingers; moving orb and white fade are native overlays, checked through the saved ending scene."
+      "mode": "RGB",
+      "sha256": "97f8d86962239d1f3555f887b17a415ad78087ace272b15edbb34f119576d398"
     },
     {
       "resource": "BG031",

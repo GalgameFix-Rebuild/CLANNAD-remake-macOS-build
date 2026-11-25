@@ -1,0 +1,243 @@
+[
+  {
+    "id": 1,
+    "category": "school",
+    "title": "长长的坡道",
+    "person": "故事的开始",
+    "icon": "leaf",
+    "image": "nagisa-a",
+    "description": "在这座小镇，\n一个故事从相遇开始。",
+    "condition": "读完序章，开启学园篇。"
+  },
+  {
+    "id": 3,
+    "category": "school",
+    "title": "樱花再开时",
+    "person": "古河渚",
+    "icon": "flower",
+    "image": "nagisa-a",
+    "description": "一起走过那条长长的坡道。\n从一个人的勇气，到两个人的约定。",
+    "condition": "完成古河渚的学园篇故事。",
+    "anchor": 0.61,
+    "flag": "@渚シナリオをクリアした"
+  },
+  {
+    "id": 4,
+    "category": "school",
+    "title": "送给你的星星",
+    "person": "伊吹风子",
+    "icon": "star",
+    "image": "FGFU01A",
+    "description": "有些心意，不会因为遗忘而消失。",
+    "condition": "完成伊吹风子的故事。",
+    "flag": "@風子シナリオをクリアした"
+  },
+  {
+    "id": 5,
+    "category": "school",
+    "title": "传到世界尽头",
+    "person": "一之濑琴美",
+    "icon": "music",
+    "image": "FGKT01A",
+    "description": "书页之外，也有一个温柔的世界。\n那封信，终于抵达了这里。",
+    "condition": "完成一之濑琴美的故事。",
+    "flag": "@ことみシナリオをクリアした"
+  },
+  {
+    "id": 6,
+    "category": "school",
+    "title": "雨过天晴",
+    "person": "藤林杏",
+    "icon": "ribbon",
+    "image": "FGKY06A",
+    "description": "穿过迟疑与雨声，\n终于坦率地说出自己的心意。",
+    "condition": "完成藤林杏的故事。",
+    "flag": "@杏シナリオをクリアした"
+  },
+  {
+    "id": 7,
+    "category": "school",
+    "title": "守护樱花的人",
+    "person": "坂上智代",
+    "icon": "flower",
+    "image": "FGTM01A",
+    "description": "想要守护的，不只是樱花树，\n还有一起走下去的未来。",
+    "condition": "完成坂上智代的故事。",
+    "flag": "@智代シナリオをクリアした"
+  },
+  {
+    "id": 8,
+    "category": "school",
+    "title": "资料室的温度",
+    "person": "宫泽有纪宁",
+    "icon": "cup",
+    "image": "FGYK03",
+    "description": "热茶、咒语，和愿意倾听的人。\n这里总有为你留着的位置。",
+    "condition": "完成宫泽有纪宁的故事。",
+    "flag": "@有紀寧シナリオをクリアした"
+  },
+  {
+    "id": 9,
+    "category": "school",
+    "title": "不会忘记的约定",
+    "person": "相乐美佐枝",
+    "icon": "cat",
+    "description": "岁月流逝，有些约定仍在原地。",
+    "condition": "完成相乐美佐枝的故事。",
+    "flag": "@美佐枝シナリオをクリアした"
+  },
+  {
+    "id": 10,
+    "category": "school",
+    "title": "兄妹之间",
+    "person": "春原阳平与芽衣",
+    "icon": "home",
+    "image": "FGSB09",
+    "description": "即使笨拙，也有想要守护的人。",
+    "condition": "完成春原兄妹的故事。",
+    "flag": "@春原・芽衣シナリオをクリアした"
+  },
+  {
+    "id": 11,
+    "category": "school",
+    "title": "再一次向前",
+    "person": "柊胜平",
+    "icon": "leaf",
+    "description": "停下脚步之后，\n仍然可以再一次奔向未来。",
+    "condition": "完成柊胜平的故事。",
+    "flag": "@椋・勝平シナリオをクリアした"
+  },
+  {
+    "id": 12,
+    "category": "school",
+    "title": "最后一堂课",
+    "person": "幸村俊夫",
+    "icon": "book",
+    "description": "那些曾经被温柔接住的日子，\n会在很久以后，重新想起。",
+    "condition": "完成幸村俊夫的故事。",
+    "flag": "@幸村シナリオをクリアした"
+  },
+  {
+    "id": 13,
+    "category": "school",
+    "title": "另一种可能",
+    "person": "藤林椋",
+    "icon": "ribbon",
+    "description": "牌面之外，未来由自己的心决定。",
+    "condition": "完成藤林椋的结局。"
+  },
+  {
+    "id": 14,
+    "category": "lights",
+    "title": "第一束光",
+    "person": "光玉收集",
+    "icon": "light",
+    "description": "一个小小的幸福，\n在掌心留下了温暖的光。",
+    "condition": "获得第一颗光玉。",
+    "target": 1
+  },
+  {
+    "id": 15,
+    "category": "lights",
+    "title": "光所归处",
+    "person": "光玉收集",
+    "icon": "light",
+    "description": "散落在小镇的愿望，\n终于汇成了同一片光。",
+    "condition": "集齐十三颗光玉。",
+    "target": 13
+  },
+  {
+    "id": 16,
+    "category": "after",
+    "title": "小小的手心",
+    "person": "After Story",
+    "icon": "home",
+    "image": "FGNG17A",
+    "description": "所有的相遇与别离，\n终将通向属于这个家的明天。",
+    "condition": "抵达 After Story 的真正结局。",
+    "secret": true,
+    "hint": "继续这座小镇的故事。答案在相遇之后。",
+    "flag": "@トゥルーエンドを見た"
+  },
+  {
+    "id": 17,
+    "category": "special",
+    "title": "风子大师",
+    "person": "伊吹风子",
+    "icon": "star",
+    "image": "FGFU01A",
+    "description": "关于风子的奇妙观察，\n今天也有了新的发现。",
+    "condition": "达成风子大师的特别事件。",
+    "secret": true,
+    "hint": "和风子一起度过更多有趣的日常。",
+    "flag": "@風子マスター"
+  },
+  {
+    "id": 18,
+    "category": "special",
+    "title": "最终兵器",
+    "person": "坂上智代",
+    "icon": "comet",
+    "image": "FGTM01A",
+    "description": "这一连串的攻击，\n大概会让春原终生难忘。",
+    "condition": "在智代连击事件中达成 64 连击。",
+    "secret": true,
+    "hint": "某些默契，能让连击持续得更久。",
+    "flag": "@智代コンボパーフェクト"
+  },
+  {
+    "id": 19,
+    "category": "special",
+    "title": "光荣的古河面包队",
+    "person": "棒球篇",
+    "icon": "bread",
+    "description": "以古河面包店之名，\n和伙伴们一起拿下这场胜利。",
+    "condition": "在棒球篇中赢得比赛。",
+    "secret": true,
+    "hint": "召集小镇里的伙伴，一起走上球场。",
+    "flag": "@野球エンド見た"
+  },
+  {
+    "id": 20,
+    "category": "special",
+    "title": "另一本故事书",
+    "person": "特别记录",
+    "icon": "book",
+    "description": "在故事里，\n读完了另一个故事。",
+    "condition": "通关游戏书《这里是心跳☆学园》。",
+    "secret": true,
+    "hint": "有些支线，藏在日常的意外选择里。"
+  },
+  {
+    "id": 21,
+    "category": "special",
+    "title": "喷射斋藤",
+    "person": "特别记录",
+    "icon": "comet",
+    "description": "小镇的日常，\n偶尔也会留下意想不到的传说。",
+    "condition": "遇见喷射斋藤。",
+    "secret": true,
+    "hint": "试着留意那些平时不会做的选择。"
+  },
+  {
+    "id": 22,
+    "category": "special",
+    "title": "意料之外的结局",
+    "person": "春原阳平",
+    "icon": "home",
+    "description": "也许，是另一种友情的证明。",
+    "condition": "抵达春原的特别结局。",
+    "secret": true,
+    "hint": "有一段特别的故事，属于身边那位老朋友。"
+  },
+  {
+    "id": 2,
+    "category": "special",
+    "title": "CLANNAD",
+    "person": "全部故事",
+    "icon": "light",
+    "description": "每一次相遇，都在这里留下了光。\n这座小镇的故事，已经成为你的回忆。",
+    "condition": "解锁其他全部 21 项成就。",
+    "target": 21
+  }
+]

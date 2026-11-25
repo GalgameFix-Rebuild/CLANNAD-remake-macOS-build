@@ -2,6 +2,7 @@
 // map travels in the game executable; no web server or JavaScript runtime is needed to play.
 import fs from 'node:fs';
 import {buildGraph} from '../assets/ui/timeline/graph.js';
+import {AtlasAxis} from '../assets/ui/timeline/viewport.js';
 import {traceOption} from '../assets/ui/timeline/branches.js';
 
 const read=path=>JSON.parse(fs.readFileSync(path,'utf8'));
@@ -17,7 +18,15 @@ for(const node of raw.nodes){
     for(const next of lines.get(message))if(!scenes.has(next))pending.add(next);
   }
 }
-const map=buildGraph(raw);
+// Read the approved timeline inks and date spacing from the frontend.
+const css=fs.readFileSync('assets/ui/timeline/timeline.css','utf8');
+const tokens=new Map([...css.matchAll(/--([\w-]+)\s*:\s*([^;{}]+);/g)].map(m=>[m[1],m[2].trim()]));
+const routeInk=key=>{
+  const value=tokens.get('line-'+key);
+  return value?.startsWith('var(')?tokens.get(value.slice(6,-1)):value;
+};
+const map=buildGraph(raw,{routeInk,choiceInks:tokens.get('choice-inks').split(/\s+/)});
+const axis=new AtlasAxis(map);
 const rgb=hex=>hex.slice(1).match(/../g).map(s=>parseInt(s,16));
 const ids=items=>Array.from(items,n=>n.i);
 const edges=new Map(map.edges.map((e,i)=>[e,i]));
@@ -32,7 +41,7 @@ const layout={
     nodes:ids(r.nodes),spans:r.spans.map(s=>[s.first.i,s.last.i])})),
   directory:[false,true].map(after=>map.spatialRoutes.filter(r=>r.after===after).map(r=>r.index)),
   route_ids:map.nodes.map(n=>n.route.index),
-  days:map.days.map(d=>({name:d.name,x:d.x})),
+  days:map.days.map((d,i)=>({name:d.name,x:d.x,weighted:axis.weighted[i]})),
   points:map.nodes.map(n=>({x:n.x,y:n.y,group:days.get(n.day),stop:n.stop.i,
     enters:ids(n.enters.map(e=>e.a)),returns:ids(n.returns.map(e=>e.a)),passage:parts.get(n.passage),
     related:[...n.passage.routes].map(r=>r.index),next:edges.get(n.continuation),rows:(n.rows||[]).map(r=>{

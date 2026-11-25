@@ -9,6 +9,7 @@ mod render;
 mod settings;
 mod ui;
 mod title_lettering;
+mod window_size;
 use anyhow::{Context, Result};
 use clannad_remake::story::{OPENING_SHOTS, Scene};
 use std::{
@@ -18,12 +19,67 @@ use std::{
 use ui::{Action, Signal, Ui, View};
 use winit::{
     application::ApplicationHandler,
-    dpi::LogicalSize,
-    event::{ElementState, Ime, MouseScrollDelta, WindowEvent},
+    dpi::{LogicalSize, PhysicalPosition},
+    event::{ElementState, Ime, MouseButton, MouseScrollDelta, WindowEvent},
     event_loop::{ActiveEventLoop, ControlFlow, EventLoop},
     keyboard::{Key, NamedKey},
-    window::{Fullscreen, Window, WindowId},
+    window::{CursorIcon, Fullscreen, ResizeDirection, Window, WindowId},
 };
+
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+enum WindowGrip {
+    #[default]
+    Content,
+    Move,
+    Resize(ResizeDirection),
+}
+
+impl WindowGrip {
+    fn at(window: &Window, position: PhysicalPosition<f64>) -> Self {
+        if window.fullscreen().is_some() {
+            return Self::Content;
+        }
+        let scale = window.scale_factor();
+        let pos = position.to_logical::<f64>(scale);
+        let size = window.inner_size().to_logical::<f64>(scale);
+        const EDGE: f64 = 5.;
+        const DRAG_BAND_HEIGHT: f64 = 32.;
+        use ResizeDirection::*;
+        let edge = match (
+            pos.x < EDGE,
+            pos.x >= size.width - EDGE,
+            pos.y < EDGE,
+            pos.y >= size.height - EDGE,
+        ) {
+            (true, _, true, _) => Some(NorthWest),
+            (_, true, true, _) => Some(NorthEast),
+            (true, _, _, true) => Some(SouthWest),
+            (_, true, _, true) => Some(SouthEast),
+            (true, _, _, _) => Some(West),
+            (_, true, _, _) => Some(East),
+            (_, _, true, _) => Some(North),
+            (_, _, _, true) => Some(South),
+            _ => None,
+        };
+        if let Some(direction) = edge
+            && !window.is_maximized()
+        {
+            Self::Resize(direction)
+        } else if pos.y < DRAG_BAND_HEIGHT {
+            Self::Move
+        } else {
+            Self::Content
+        }
+    }
+
+    fn cursor(self) -> CursorIcon {
+        match self {
+            Self::Content => CursorIcon::Default,
+            Self::Move => CursorIcon::Grab,
+            Self::Resize(direction) => direction.into(),
+        }
+    }
+}
 
 struct App {
     renderer: Option<render::Renderer>,
@@ -36,6 +92,10 @@ struct App {
     error: Option<String>,
     occluded: bool,
     font_ime: Option<[i32; 4]>,
+    window_grip: WindowGrip,
+    resize_direction: Option<ResizeDirection>,
+    native_aspect: bool,
+    consumed_window_press: bool,
 }
 impl App {
     fn signal(&mut self, signal: Signal, events: &ActiveEventLoop) {
@@ -50,9 +110,12 @@ impl App {
             Signal::None => {}
         }
     }
-    fn apply_window_settings(&self) {
+    fn apply_window_settings(&mut self) {
         if let Some(renderer) = &self.renderer {
             let fullscreen = self.ui.settings.fullscreen;
+            self.window_grip = WindowGrip::Content;
+            self.resize_direction = None;
+            renderer.window.set_cursor(CursorIcon::Default);
             renderer
                 .window
                 .set_fullscreen(fullscreen.then_some(Fullscreen::Borderless(None)));
@@ -160,6 +223,7 @@ impl ApplicationHandler for App {
         }
         let attributes = Window::default_attributes()
             .with_title("CLANNAD")
+            .with_decorations(false)
             .with_inner_size({
                 let (width, height) = settings::WINDOW_SIZES[self.ui.settings.window_size];
                 LogicalSize::new(width, height)
@@ -170,10 +234,17 @@ impl ApplicationHandler for App {
                     .fullscreen
                     .then_some(Fullscreen::Borderless(None)),
             )
-            .with_min_inner_size(LogicalSize::new(800., 450.))
+            .with_min_inner_size(window_size::MIN_SIZE)
             .with_visible(false);
         let result = (|| -> Result<render::Renderer> {
             let window = Arc::new(events.create_window(attributes)?);
+            #[cfg(target_os = "linux")]
+            if winit::platform::x11::ActiveEventLoopExtX11::is_x11(events) {
+                match window_size::set_x11_aspect(&window) {
+                    Ok(()) => self.native_aspect = true,
+                    Err(error) => eprintln!("X11 window aspect hint: {error}"),
+                }
+            }
             pollster::block_on(render::Renderer::new(window, events))
         })();
         match result {
@@ -202,6 +273,11 @@ impl ApplicationHandler for App {
             }
             WindowEvent::Resized(size) => {
                 if let Some(r) = &mut self.renderer {
+                    let size = if self.native_aspect {
+                        size
+                    } else {
+                        window_size::constrain(&r.window, size, self.resize_direction)
+                    };
                     r.resize(size.width, size.height);
                 }
             }
@@ -212,7 +288,7 @@ impl ApplicationHandler for App {
             WindowEvent::Focused(focused) => {
                 self.ui.audio.set_focused(focused);
                 if !focused {
-                    self.ui.blur_font_search();
+                    self.ui.blur_text_search();
                     self.ui.clear_held_inputs();
                     self.ui.finish_slider();
                     self.ui.set_settings_shift(false);
@@ -220,16 +296,51 @@ impl ApplicationHandler for App {
             }
             WindowEvent::CursorMoved { position, .. } => {
                 if let Some(r) = &self.renderer {
-                    self.ui
-                        .pointer_moved(r.logical_pointer(position.x as f32, position.y as f32));
+                    let pointer = r.logical_pointer(position.x as f32, position.y as f32);
+                    let mut grip = WindowGrip::at(&r.window, position);
+                    if grip == WindowGrip::Move && (self.ui.gallery_hit(pointer) || self.ui.timeline_header_hit(pointer)) {
+                        grip = WindowGrip::Content;
+                    }
+                    if grip != self.window_grip {
+                        r.window.set_cursor(grip.cursor());
+                        self.window_grip = grip;
+                    }
+                    self.ui.pointer_moved(pointer);
                 }
             }
-            WindowEvent::CursorLeft { .. } => self.ui.pointer_moved((-1., -1.)),
+            WindowEvent::CursorLeft { .. } => {
+                if let Some(r) = &self.renderer
+                    && self.window_grip != WindowGrip::Content
+                {
+                    r.window.set_cursor(CursorIcon::Default);
+                }
+                self.window_grip = WindowGrip::Content;
+                self.ui.pointer_moved((-1., -1.));
+            }
             WindowEvent::MouseInput {
                 state: ElementState::Pressed,
                 button,
                 ..
             } => {
+                if button == MouseButton::Left
+                    && let Some(r) = &self.renderer
+                {
+                    self.resize_direction = None;
+                    self.consumed_window_press = match self.window_grip {
+                        WindowGrip::Move => r.window.drag_window().is_ok(),
+                        WindowGrip::Resize(direction) => {
+                            let started = r.window.drag_resize_window(direction).is_ok();
+                            if started {
+                                self.resize_direction = Some(direction);
+                            }
+                            started
+                        }
+                        WindowGrip::Content => false,
+                    };
+                    if self.consumed_window_press {
+                        return;
+                    }
+                }
                 self.ui.mouse_pressed(button);
             }
             WindowEvent::ModifiersChanged(modifiers) => {
@@ -240,7 +351,15 @@ impl ApplicationHandler for App {
                 button,
                 ..
             } => {
-                let signal = self.ui.mouse_released(button);
+                if button == MouseButton::Left && std::mem::take(&mut self.consumed_window_press) {
+                    self.resize_direction = None;
+                    return;
+                }
+                let artwork = self
+                    .renderer
+                    .as_ref()
+                    .map_or(&[][..], render::Renderer::presented_artwork);
+                let signal = self.ui.mouse_released(button, artwork);
                 self.signal(signal, events);
             }
             WindowEvent::MouseWheel { delta, .. } => {
@@ -252,9 +371,9 @@ impl ApplicationHandler for App {
                 let signal = self.ui.wheel(y);
                 self.signal(signal, events);
             }
-            WindowEvent::Ime(Ime::Commit(text)) => self.ui.type_font_query(&text),
-            WindowEvent::Ime(Ime::Preedit(text, _)) => self.ui.font_search_preedit(text),
-            WindowEvent::Ime(Ime::Disabled) => self.ui.font_search_preedit(String::new()),
+            WindowEvent::Ime(Ime::Commit(text)) => self.ui.type_search_query(&text),
+            WindowEvent::Ime(Ime::Preedit(text, _)) => self.ui.search_preedit(text),
+            WindowEvent::Ime(Ime::Disabled) => self.ui.search_preedit(String::new()),
             WindowEvent::KeyboardInput { event, .. } => {
                 let held = ui::HeldInput::Key(event.physical_key);
                 if event.state == ElementState::Released {
@@ -265,7 +384,7 @@ impl ApplicationHandler for App {
                     return;
                 }
                 if event.repeat
-                    && !self.ui.font_search_active()
+                    && !self.ui.text_search_active()
                     && !(matches!(self.ui.view, View::Settings | View::Fonts)
                         && matches!(
                             event.logical_key,
@@ -294,7 +413,7 @@ impl ApplicationHandler for App {
                 self.ui.update();
                 let frame = self.ui.frame();
                 if let Some(renderer) = &mut self.renderer {
-                    let ime_rect = self.ui.font_search_rect().map(|[x, y, w, h]| {
+                    let ime_rect = self.ui.text_search_rect().map(|[x, y, w, h]| {
                         let (scale, ox, oy) = renderer.geometry();
                         [ox + x * scale, oy + y * scale, w * scale, h * scale]
                             .map(|v| v.round() as i32)
@@ -411,6 +530,10 @@ fn main() -> Result<()> {
         error: None,
         occluded: false,
         font_ime: None,
+        window_grip: WindowGrip::Content,
+        resize_direction: None,
+        native_aspect: false,
+        consumed_window_press: false,
     };
     event_loop.run_app(&mut app)?;
     if smoke {

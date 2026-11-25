@@ -4,6 +4,7 @@ use chrono::{Datelike, NaiveDate};
 use glyphon::Weight;
 use serde::Deserialize;
 use std::sync::LazyLock;
+use winit::keyboard::{Key, NamedKey};
 
 pub(super) const REVIEW_GROUP_LABELS: [&str; 38] = [
     "4月14日",
@@ -69,6 +70,8 @@ static CHECKPOINTS: LazyLock<Vec<Checkpoint>> = LazyLock::new(|| {
 });
 
 const PAGE_SIZE: usize = 6;
+const AFTER_STORY: usize = 37;
+const CHAPTER_ROWS: usize = 7;
 const SHEET: Rect = [50., 38., 1180., 644.];
 const LEAF: [u8; 3] = [46, 108, 83];
 const DARK: [u8; 4] = [35, 63, 53, 255];
@@ -88,6 +91,67 @@ static GROUPS: LazyLock<Vec<Vec<&Checkpoint>>> = LazyLock::new(|| {
     }
     groups
 });
+
+struct ReviewChapter {
+    title: &'static str,
+    entries: Vec<&'static Checkpoint>,
+}
+
+// Date transitions introduce the following chapter, rather than a separate group.
+static AFTER_CHAPTERS: LazyLock<Vec<ReviewChapter>> = LazyLock::new(|| {
+    let mut chapters: Vec<ReviewChapter> = Vec::new();
+    let mut dates = Vec::new();
+    for &entry in &GROUPS[AFTER_STORY] {
+        if entry.calendar.is_some() {
+            dates.push(entry);
+            continue;
+        }
+        let title = entry
+            .detail
+            .strip_prefix("After Story · ")
+            .unwrap_or(&entry.detail);
+        let index = chapters
+            .iter()
+            .position(|c| c.title == title)
+            .unwrap_or_else(|| {
+                chapters.push(ReviewChapter {
+                    title,
+                    entries: Vec::new(),
+                });
+                chapters.len() - 1
+            });
+        chapters[index].entries.append(&mut dates);
+        chapters[index].entries.push(entry);
+    }
+    if let Some(chapter) = chapters.last_mut() {
+        chapter.entries.append(&mut dates);
+    }
+    chapters
+});
+
+pub(super) struct Browser {
+    chapter: Option<usize>,
+    offset: usize,
+    query: String,
+    preedit: String,
+    focused: bool,
+    matches: Vec<&'static Checkpoint>,
+    chapters: Vec<usize>,
+}
+
+impl Default for Browser {
+    fn default() -> Self {
+        Self {
+            chapter: Some(0),
+            offset: 0,
+            query: String::new(),
+            preedit: String::new(),
+            focused: false,
+            matches: Vec::new(),
+            chapters: Vec::new(),
+        }
+    }
+}
 
 static MONTHS: LazyLock<Vec<ReviewMonth>> = LazyLock::new(|| {
     let mut months = std::collections::BTreeMap::new();
@@ -157,8 +221,12 @@ impl Ui {
     pub fn autosave(&mut self) {
         self.record_read();
         self.flush_read_progress();
-        if !self.review_mode && self.director.state.message.is_some() {
-            self.save(0);
+        if !self.review_mode
+            && self.director.state.message.is_some()
+            && self.director.gate != clannad_remake::direction::Gate::Ready
+            && let Err(error) = self.write_slot(0)
+        {
+            self.notify(format!("保存失败：{error}"));
         }
     }
 
@@ -168,13 +236,222 @@ impl Ui {
         }
         self.review_group = group;
         self.review_page = 0;
+        self.review_browser.focused = false;
+        self.review_browser.preedit.clear();
+        if group == AFTER_STORY {
+            self.filter_review();
+        }
         if let Some(month) = MONTHS.iter().position(|m| m.groups.contains(&Some(group))) {
             self.review_month = month;
         }
     }
 
     pub(super) fn review_page_count(&self) -> usize {
-        GROUPS[self.review_group].len().div_ceil(PAGE_SIZE)
+        self.review_entries().len().div_ceil(PAGE_SIZE).max(1)
+    }
+
+    fn review_entries(&self) -> &[&'static Checkpoint] {
+        if self.review_group == AFTER_STORY {
+            &self.review_browser.matches
+        } else {
+            &GROUPS[self.review_group]
+        }
+    }
+
+    fn filter_review(&mut self) {
+        let query = self.review_browser.query.trim().to_lowercase();
+        let mut chapters = Vec::new();
+        let mut matches = Vec::new();
+        for (index, chapter) in AFTER_CHAPTERS.iter().enumerate() {
+            let chapter_matches = chapter.title.to_lowercase().contains(&query);
+            let entries: Vec<_> = chapter
+                .entries
+                .iter()
+                .copied()
+                .filter(|entry| {
+                    chapter_matches
+                        || [&entry.label, &entry.node_id]
+                            .iter()
+                            .any(|s| s.to_lowercase().contains(&query))
+                        || self.engine.node_by_id(&entry.node_id).is_some_and(|node| {
+                            node.background.to_lowercase().contains(&query)
+                                || node
+                                    .portraits
+                                    .iter()
+                                    .any(|s| s.to_lowercase().contains(&query))
+                        })
+                })
+                .collect();
+            if !entries.is_empty() {
+                chapters.push(index);
+                if self
+                    .review_browser
+                    .chapter
+                    .is_none_or(|selected| selected == index)
+                {
+                    matches.extend(entries);
+                }
+            }
+        }
+        self.review_browser.chapters = chapters;
+        self.review_browser.matches = matches;
+        self.review_page = 0;
+        self.review_browser.offset = self.review_browser.offset.min(
+            self.review_browser.chapters.len().saturating_sub(1) / CHAPTER_ROWS * CHAPTER_ROWS,
+        );
+    }
+
+    pub(super) fn select_review_chapter(&mut self, chapter: Option<usize>) {
+        if chapter.is_some_and(|index| index >= AFTER_CHAPTERS.len()) {
+            return;
+        }
+        self.review_browser.chapter = chapter;
+        self.filter_review();
+        if let Some(position) = self
+            .review_browser
+            .chapters
+            .iter()
+            .position(|&c| Some(c) == chapter)
+        {
+            self.review_browser.offset = position / CHAPTER_ROWS * CHAPTER_ROWS;
+        }
+    }
+
+    pub(super) fn scroll_review_chapters(&mut self, delta: i32) {
+        let page = self.review_browser.offset / CHAPTER_ROWS;
+        let last = self.review_browser.chapters.len().saturating_sub(1) / CHAPTER_ROWS;
+        self.review_browser.offset =
+            (page as i32 + delta).clamp(0, last as i32) as usize * CHAPTER_ROWS;
+    }
+
+    fn adjacent_review_chapter(&self, delta: i32) -> Option<usize> {
+        let current = self.review_browser.chapter?;
+        let position = self
+            .review_browser
+            .chapters
+            .iter()
+            .position(|&index| index == current)?;
+        let next = position as i32 + delta;
+        (next >= 0)
+            .then(|| self.review_browser.chapters.get(next as usize).copied())
+            .flatten()
+    }
+
+    fn review_query_changed(&mut self) {
+        self.review_browser.chapter = None;
+        self.review_browser.offset = 0;
+        self.review_browser.preedit.clear();
+        self.filter_review();
+    }
+
+    pub(super) fn clear_review_query(&mut self) {
+        self.review_browser.query.clear();
+        self.review_query_changed();
+    }
+
+    fn review_search_active(&self) -> bool {
+        self.view == View::Continue
+            && self.review_group == AFTER_STORY
+            && self.review_browser.focused
+    }
+
+    pub fn text_search_active(&self) -> bool {
+        self.review_search_active() || self.font_search_active()
+    }
+
+    pub fn text_search_rect(&self) -> Option<Rect> {
+        if self.review_search_active() {
+            self.buttons
+                .iter()
+                .find(|b| matches!(b.action, Action::ReviewSearch))
+                .map(|b| b.rect)
+        } else {
+            self.font_search_rect()
+        }
+    }
+
+    pub(super) fn blur_review_search(&mut self) {
+        self.review_browser.focused = false;
+        self.review_browser.preedit.clear();
+    }
+
+    pub fn blur_text_search(&mut self) {
+        self.blur_review_search();
+        self.blur_font_search();
+    }
+
+    pub fn search_preedit(&mut self, text: String) {
+        if self.review_search_active() {
+            self.review_browser.preedit = text;
+        } else {
+            self.font_search_preedit(text);
+        }
+    }
+
+    pub fn type_search_query(&mut self, text: &str) {
+        if self.review_search_active() {
+            self.review_browser
+                .query
+                .extend(text.chars().filter(|c| !c.is_control()));
+            self.review_query_changed();
+        } else {
+            self.type_font_query(text);
+        }
+    }
+
+    pub(super) fn focus_review_search(&mut self) {
+        self.review_browser.focused = true;
+    }
+
+    pub(super) fn review_key(&mut self, key: &Key) -> Option<Signal> {
+        if self.review_search_active() {
+            match key {
+                Key::Named(NamedKey::Escape | NamedKey::Enter | NamedKey::Tab) => {
+                    self.blur_text_search()
+                }
+                Key::Named(NamedKey::Backspace) if self.review_browser.preedit.is_empty() => {
+                    self.review_browser.query.pop();
+                    self.review_query_changed();
+                }
+                Key::Character(text) if self.review_browser.preedit.is_empty() => {
+                    self.type_search_query(text)
+                }
+                Key::Named(NamedKey::Space) => self.type_search_query(" "),
+                _ => {}
+            }
+            return Some(Signal::None);
+        }
+        let action = match key {
+            Key::Named(NamedKey::PageUp | NamedKey::ArrowLeft) => Action::ReviewPage(-1),
+            Key::Named(NamedKey::PageDown | NamedKey::ArrowRight) => Action::ReviewPage(1),
+            Key::Named(NamedKey::ArrowUp | NamedKey::ArrowDown)
+                if self.review_group == AFTER_STORY =>
+            {
+                let delta = if matches!(key, Key::Named(NamedKey::ArrowUp)) {
+                    -1
+                } else {
+                    1
+                };
+                Action::ReviewChapter(Some(self.adjacent_review_chapter(delta)?))
+            }
+            Key::Named(NamedKey::Tab) if self.review_group == AFTER_STORY => Action::ReviewSearch,
+            _ => return None,
+        };
+        Some(self.perform(action))
+    }
+
+    pub(super) fn review_wheel(&mut self, y: f32) -> Signal {
+        let delta = if y > 0. { -1 } else { 1 };
+        if self.review_group == AFTER_STORY
+            && contains(
+                [77., 163., 250., 491.],
+                self.menu.local_point(false, self.cursor),
+            )
+        {
+            self.perform(Action::ReviewChapterPage(delta))
+        } else {
+            self.perform(Action::ReviewPage(delta))
+        }
     }
 
     fn review_control(
@@ -241,6 +518,10 @@ impl Ui {
             10.,
             0.,
         );
+        if self.review_group == AFTER_STORY {
+            self.draw_after_sidebar(f);
+            return;
+        }
         f.text(
             "review_dates",
             "剧情日期",
@@ -328,7 +609,7 @@ impl Ui {
             QUIET,
         );
         if !GROUPS[37].is_empty() {
-            self.review_group_button(f,37,"After Story",[180.,522.,130.,30.]);
+            self.review_group_button(f, 37, "After Story", [180., 522., 130., 30.]);
         }
         for (index, group) in [5, 6].into_iter().enumerate() {
             self.review_group_button(
@@ -338,6 +619,162 @@ impl Ui {
                 [93., 561. + 41. * index as f32, 218., 36.],
             );
         }
+    }
+
+    fn draw_after_sidebar(&mut self, f: &mut Frame) {
+        heading(
+            f,
+            "review_chapters",
+            "After Story · 章节目录",
+            [94., 177., 218., 30.],
+            17.,
+            DARK,
+        );
+        let search = [93., 216., 218., 35.];
+        rounded_all_corners(f, search, color([255, 255, 251], 0.95), 5., 0.);
+        rounded_all_corners(
+            f,
+            search,
+            color(
+                LEAF,
+                if self.review_browser.focused {
+                    0.8
+                } else {
+                    0.25
+                },
+            ),
+            5.,
+            1.,
+        );
+        let value = format!(
+            "{}{}{}",
+            self.review_browser.query,
+            self.review_browser.preedit,
+            if self.review_browser.focused {
+                "│"
+            } else {
+                ""
+            }
+        );
+        let empty = value.is_empty();
+        // Keep the insertion end visible when entering a long resource name.
+        let mut value: String = value
+            .chars()
+            .rev()
+            .take(18)
+            .collect::<Vec<_>>()
+            .into_iter()
+            .rev()
+            .collect();
+        while text::lines(&value, 179., 13.) > 1 {
+            value.remove(0);
+        }
+        f.text(
+            "review_query",
+            if empty {
+                "搜索章节 / 片段 / CG"
+            } else {
+                &value
+            },
+            [102., 224., 179., 24.],
+            13.,
+            if empty { QUIET } else { DARK },
+        );
+        self.buttons.push(Button {
+            rect: search,
+            action: Action::ReviewSearch,
+        });
+        if !self.review_browser.query.is_empty() {
+            centered(f, "review_clear", "×", [283., 219., 25., 29.], 20., QUIET);
+            self.buttons.push(Button {
+                rect: [283., 219., 25., 29.],
+                action: Action::ReviewClearSearch,
+            });
+        }
+        let all = [93., 260., 218., 29.];
+        if self.review_browser.chapter.is_none() {
+            rounded_all_corners(f, all, color(LEAF, 0.14), 4., 0.);
+        }
+        centered(f, "review_all_chapters", "全部章节", all, 15., GREEN);
+        self.buttons.push(Button {
+            rect: all,
+            action: Action::ReviewChapter(None),
+        });
+        let visible: Vec<_> = self
+            .review_browser
+            .chapters
+            .iter()
+            .copied()
+            .skip(self.review_browser.offset)
+            .take(CHAPTER_ROWS)
+            .collect();
+        for (row, index) in visible.into_iter().enumerate() {
+            let rect = [93., 295. + row as f32 * 34., 218., 34.];
+            let selected = self.review_browser.chapter == Some(index);
+            let hover = contains(rect, self.menu.local_point(false, self.cursor));
+            if selected || hover {
+                rounded_all_corners(
+                    f,
+                    rect,
+                    color(LEAF, if selected { 0.22 } else { 0.08 }),
+                    4.,
+                    0.,
+                );
+            }
+            if selected {
+                f.rect([93., rect[1] + 7., 3., 20.], color(LEAF, 1.));
+            }
+            let title = format!("{:02}  {}", index + 1, AFTER_CHAPTERS[index].title);
+            let size = if title.chars().count() > 16 { 12. } else { 14. };
+            f.text(
+                format!("review_chapter{index}"),
+                title,
+                [103., rect[1] + 7., 204., 25.],
+                size,
+                if selected { GREEN } else { DARK },
+            );
+            self.buttons.push(Button {
+                rect,
+                action: Action::ReviewChapter(Some(index)),
+            });
+        }
+        let page = self.review_browser.offset / CHAPTER_ROWS;
+        let pages = self
+            .review_browser
+            .chapters
+            .len()
+            .div_ceil(CHAPTER_ROWS)
+            .max(1);
+        self.review_control(
+            f,
+            "review_chapters_prev",
+            "‹",
+            [93., 540., 42., 30.],
+            (page > 0).then_some(Action::ReviewChapterPage(-1)),
+        );
+        centered(
+            f,
+            "review_chapters_page",
+            format!("{} / {}", page + 1, pages),
+            [135., 540., 134., 30.],
+            13.,
+            QUIET,
+        );
+        self.review_control(
+            f,
+            "review_chapters_next",
+            "›",
+            [269., 540., 42., 30.],
+            (page + 1 < pages).then_some(Action::ReviewChapterPage(1)),
+        );
+        f.rect([93., 581., 218., 1.], color(LEAF, 0.20));
+        self.review_control(
+            f,
+            "review_school",
+            "‹ 学园篇日期",
+            [93., 596., 218., 36.],
+            Some(Action::ReviewGroup(0)),
+        );
     }
 
     fn draw_review_card(&mut self, f: &mut Frame, slot: usize, entry: &Checkpoint) {
@@ -370,7 +807,9 @@ impl Ui {
         if let Some(id) = &entry.calendar {
             f.rect(picture, color([226, 237, 224], 1.));
             f.rect([picture[0], picture[1], picture[2], 3.], color(LEAF, 0.75));
-            let stamp = id.strip_prefix('B').map_or_else(|| format!("2003{id}"), |date| format!("2004{date}"));
+            let stamp = id
+                .strip_prefix('B')
+                .map_or_else(|| format!("2003{id}"), |date| format!("2004{date}"));
             let date = NaiveDate::parse_from_str(&stamp, "%Y%m%d").expect("story calendar date");
             centered(
                 f,
@@ -482,15 +921,55 @@ impl Ui {
         f.rect([78., 149., 1117., 1.], color(LEAF, 0.24));
 
         self.draw_review_sidebar(f);
-        let group = GROUPS[self.review_group].as_slice();
-        heading(
-            f,
-            "review_selected_group",
-            REVIEW_GROUP_LABELS[self.review_group],
-            [352., 169., 520., 54.],
-            31.,
-            DARK,
-        );
+        let group = self.review_entries().to_vec();
+        if self.review_group == AFTER_STORY {
+            let (kicker, title) = self.review_browser.chapter.map_or_else(
+                || {
+                    (
+                        "After Story".to_string(),
+                        if self.review_browser.query.is_empty() {
+                            "全部片段"
+                        } else {
+                            "搜索结果"
+                        },
+                    )
+                },
+                |index| {
+                    (
+                        format!(
+                            "After Story · 第 {} / {} 章",
+                            index + 1,
+                            AFTER_CHAPTERS.len()
+                        ),
+                        AFTER_CHAPTERS[index].title,
+                    )
+                },
+            );
+            f.text(
+                "review_selected_group",
+                kicker,
+                [352., 168., 610., 24.],
+                14.,
+                QUIET,
+            );
+            heading(
+                f,
+                "review_selected_chapter",
+                title,
+                [352., 191., 610., 40.],
+                26.,
+                DARK,
+            );
+        } else {
+            heading(
+                f,
+                "review_selected_group",
+                REVIEW_GROUP_LABELS[self.review_group],
+                [352., 169., 520., 54.],
+                31.,
+                DARK,
+            );
+        }
         f.styled_text(
             "review_count",
             format!("{} 个片段", group.len()),
@@ -510,6 +989,16 @@ impl Ui {
         {
             self.draw_review_card(f, slot, entry);
         }
+        if group.is_empty() {
+            centered(
+                f,
+                "review_empty",
+                "没有匹配的片段，请尝试章节名、片段标题或 CG 编号。",
+                [352., 350., 843., 80.],
+                18.,
+                QUIET,
+            );
+        }
         f.rect([352., 610., 843., 1.], color(LEAF, 0.20));
         let pages = self.review_page_count();
         centered(
@@ -520,6 +1009,28 @@ impl Ui {
             17.,
             QUIET,
         );
+        if self.review_group == AFTER_STORY {
+            let previous = self
+                .adjacent_review_chapter(-1)
+                .map(|i| Action::ReviewChapter(Some(i)));
+            let next = self
+                .adjacent_review_chapter(1)
+                .map(|i| Action::ReviewChapter(Some(i)));
+            self.review_control(
+                f,
+                "review_previous_chapter",
+                "‹ 上一章",
+                [666., 616., 102., 40.],
+                previous,
+            );
+            self.review_control(
+                f,
+                "review_next_chapter",
+                "下一章 ›",
+                [780., 616., 102., 40.],
+                next,
+            );
+        }
         self.review_control(
             f,
             "review_prev",
@@ -540,7 +1051,10 @@ impl Ui {
 #[cfg(test)]
 fn assert_review_calendar(ui: &Ui, frame: &Frame) {
     let month = &MONTHS[ui.review_month];
-    for entry in CHECKPOINTS.iter().filter(|entry| entry.calendar.is_some() && entry.group <= 36) {
+    for entry in CHECKPOINTS
+        .iter()
+        .filter(|entry| entry.calendar.is_some() && entry.group <= 36)
+    {
         let calendar = entry.calendar.as_ref().unwrap();
         let date = NaiveDate::parse_from_str(&format!("2003{calendar}"), "%Y%m%d").unwrap();
         let id = format!("review_group{}", entry.group);
@@ -571,6 +1085,153 @@ mod tests {
         let p =
             std::env::temp_dir().join(format!("clannad-continue-{name}-{}", std::process::id()));
         (Ui::new(p.clone()).unwrap(), p)
+    }
+
+    #[test]
+    fn after_story_browser_catalog_keeps_every_checkpoint_and_date_transition() {
+        let entries = &GROUPS[AFTER_STORY];
+        let catalog: Vec<_> = AFTER_CHAPTERS
+            .iter()
+            .flat_map(|c| c.entries.iter().copied())
+            .collect();
+        assert_eq!(catalog.len(), entries.len());
+        let unique: std::collections::HashSet<_> =
+            catalog.iter().map(|e| *e as *const Checkpoint).collect();
+        assert_eq!(unique.len(), entries.len());
+        for (index, entry) in entries.iter().enumerate() {
+            assert!(unique.contains(&(*entry as *const Checkpoint)));
+            if entry.calendar.is_some() {
+                let next = entries[index + 1..]
+                    .iter()
+                    .find(|e| e.calendar.is_none())
+                    .unwrap();
+                let chapter = AFTER_CHAPTERS
+                    .iter()
+                    .find(|c| c.entries.iter().any(|e| std::ptr::eq(*e, *next)))
+                    .unwrap();
+                assert!(chapter.entries.iter().any(|e| std::ptr::eq(*e, *entry)));
+            }
+        }
+    }
+
+    #[test]
+    fn after_story_browser_chapter_navigation_limits_pages_and_returns_to_calendar() {
+        let (mut ui, _) = ui("after-chapters");
+        ui.perform(Action::Open(View::Continue));
+        ui.perform(Action::ReviewGroup(AFTER_STORY));
+        assert_eq!(ui.review_entries().len(), AFTER_CHAPTERS[0].entries.len());
+        assert!(ui.review_page_count() < 5);
+        let chapter = AFTER_CHAPTERS
+            .iter()
+            .position(|c| c.title == "暑假的来电")
+            .unwrap();
+        ui.perform(Action::ReviewPage(1));
+        ui.perform(Action::ReviewChapter(Some(chapter)));
+        assert_eq!(ui.review_page, 0);
+        assert_eq!(
+            ui.review_browser.offset,
+            chapter / CHAPTER_ROWS * CHAPTER_ROWS
+        );
+        let frame = ui.frame();
+        assert!(
+            frame
+                .text
+                .iter()
+                .any(|t| t.id == "review_selected_chapter" && t.value == "暑假的来电")
+        );
+        assert!(!frame.text.iter().any(|t| t.id == "review_month"));
+        assert_eq!(
+            ui.buttons
+                .iter()
+                .filter(|b| matches!(b.action, Action::Jump(_) | Action::Calendar(_)))
+                .count(),
+            PAGE_SIZE
+        );
+        ui.key_pressed(&Key::Named(NamedKey::ArrowDown));
+        assert_eq!(ui.review_browser.chapter, Some(chapter + 1));
+        ui.perform(Action::ReviewPage(i32::MAX));
+        assert_eq!(ui.review_page + 1, ui.review_page_count());
+        ui.perform(Action::ReviewGroup(0));
+        let frame = ui.frame();
+        assert_review_calendar(&ui, &frame);
+    }
+
+    #[test]
+    fn after_story_browser_search_handles_cg_codes_chinese_and_empty_results() {
+        let (mut ui, _) = ui("after-search");
+        ui.perform(Action::Open(View::Continue));
+        ui.perform(Action::ReviewGroup(AFTER_STORY));
+        ui.perform(Action::ReviewSearch);
+        ui.type_search_query("fgng15a");
+        assert!(!ui.review_entries().is_empty());
+        assert!(
+            ui.review_entries().iter().all(|e| ui
+                .engine
+                .node_by_id(&e.node_id)
+                .unwrap()
+                .background
+                == "FGNG15A")
+        );
+        assert!(ui.review_browser.chapter.is_none());
+        assert_eq!(ui.review_page, 0);
+        ui.perform(Action::ReviewClearSearch);
+        ui.search_preedit("暑假".into());
+        assert_eq!(ui.review_entries().len(), GROUPS[AFTER_STORY].len());
+        ui.type_search_query("暑假的来电");
+        assert!(
+            ui.review_entries()
+                .iter()
+                .all(|e| e.detail.ends_with("暑假的来电"))
+        );
+        assert_eq!(ui.review_browser.chapters.len(), 1);
+        ui.key_pressed(&Key::Named(NamedKey::Escape));
+        assert_eq!(ui.view, View::Continue);
+        assert!(!ui.text_search_active());
+        ui.perform(Action::ReviewSearch);
+        ui.perform(Action::ReviewClearSearch);
+        ui.type_search_query("不存在的章节或素材");
+        assert!(ui.review_entries().is_empty());
+        let frame = ui.frame();
+        assert!(frame.text.iter().any(|t| t.id == "review_empty"));
+        assert_eq!(ui.review_page_count(), 1);
+        assert!(
+            !ui.buttons
+                .iter()
+                .any(|b| matches!(b.action, Action::Jump(_) | Action::Calendar(_)))
+        );
+        ui.perform(Action::ReviewClearSearch);
+        assert_eq!(ui.review_entries().len(), GROUPS[AFTER_STORY].len());
+    }
+
+    #[test]
+    fn after_story_browser_selected_clip_opens_without_replacing_continue_save() {
+        let (mut ui, path) = ui("after-jump");
+        ui.perform(Action::Start(false));
+        let cues = ui.director.tick(10000);
+        ui.apply_cues(cues);
+        ui.autosave();
+        let normal = std::fs::read(ui.slot(0)).unwrap();
+        ui.perform(Action::Open(View::Continue));
+        ui.perform(Action::ReviewGroup(AFTER_STORY));
+        ui.perform(Action::ReviewSearch);
+        ui.type_search_query("FGNG15A");
+        ui.frame();
+        let action = ui
+            .buttons
+            .iter()
+            .find_map(|b| match &b.action {
+                Action::Jump(id) => Some(Action::Jump(id.clone())),
+                _ => None,
+            })
+            .unwrap();
+        ui.perform(action);
+        assert_eq!(ui.view, View::Play);
+        assert!(ui.review_mode);
+        assert!(!ui.text_search_active());
+        assert_eq!(ui.engine.node().background, "FGNG15A");
+        ui.autosave();
+        assert_eq!(normal, std::fs::read(ui.slot(0)).unwrap());
+        std::fs::remove_dir_all(path).unwrap();
     }
     #[test]
     fn daily_checkpoints_restore_the_selected_day_including_shared_events() {
@@ -607,6 +1268,9 @@ mod tests {
         assert!(ui.title_background());
         for group in 0..=CHECKPOINTS.iter().map(|c| c.group).max().unwrap() {
             ui.perform(Action::ReviewGroup(group));
+            if group == AFTER_STORY {
+                ui.perform(Action::ReviewChapter(None));
+            }
             let mut shown = 0;
             for _ in 0..ui.review_page_count() {
                 ui.frame();

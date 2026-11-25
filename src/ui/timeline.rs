@@ -1,4 +1,5 @@
 mod canvas;
+pub(super) mod navigator;
 mod trace;
 use trace::{Origin, Trace};
 mod catalog;
@@ -62,6 +63,8 @@ pub(super) struct Timeline {
     y: f32,
     width: f32,
     height: f32,
+    mini_drag: Option<(f32, f32)>,
+    mini_focus: bool,
     drag: Option<((f32, f32), (f32, f32))>,
     dragged: bool,
     last_click: Option<(usize, Instant, (f32, f32))>,
@@ -96,6 +99,8 @@ impl Timeline {
             y: 0.,
             width: 1.,
             height: 1.,
+            mini_drag: None,
+            mini_focus: false,
             drag: None,
             dragged: false,
             last_click: None,
@@ -172,8 +177,8 @@ impl Timeline {
     }
     fn directory_height(&self) -> f32 {
         let both = self.zoom < 0.085
-            && self.x + MAP.boundary * self.zoom > self.left()
-            && self.x + MAP.boundary * self.zoom < 1280.;
+            && self.screen_x(MAP.boundary) > self.left()
+            && self.screen_x(MAP.boundary) < 1280.;
         let rows = if both {
             MAP.directory[0].len().max(MAP.directory[1].len())
         } else {
@@ -192,6 +197,9 @@ impl Timeline {
         if z < 0.64 { MAP.stops[p.stop].y } else { p.y }
     }
     fn row_at(&self, p: (f32, f32)) -> Option<usize> {
+        if !(175. ..self.bottom()).contains(&p.1) {
+            return None;
+        }
         let row = (p.1 - 175. + self.directory_offset) / self.directory_row();
         if row < 0. {
             return None;
@@ -253,6 +261,68 @@ impl Timeline {
         let half = self.height * self.zoom * 0.5;
         self.y = self.y.clamp(95. - half, self.bottom() - 24. + half);
     }
+    fn center(&self) -> (f32, f32) {
+        ((self.left() + 1280.) / 2., (104. + self.bottom()) / 2.)
+    }
+    fn screen_x(&self, x: f32) -> f32 {
+        self.x + MAP.project(x, self.zoom, false) * self.zoom
+    }
+    fn world_at(&self, x: f32) -> f32 {
+        MAP.project((x - self.x) / self.zoom, self.zoom, true)
+    }
+    fn anchor_scene(&mut self, p: (f32, f32), wx: f32, route: Option<usize>) {
+        let mut best = None;
+        for (i, n) in MAP
+            .points
+            .iter()
+            .enumerate()
+            .filter(|(i, _)| self.visible[*i])
+        {
+            let sx = self.screen_x(n.x);
+            let preferred = Some(MAP.route_ids[i]) == route && (self.left()..=1280.).contains(&sx);
+            let key = (
+                !preferred,
+                (n.x - wx).abs(),
+                self.world_y(i, self.zoom).abs(),
+            );
+            if best.is_none_or(|(_, k)| key < k) {
+                best = Some((i, key));
+            }
+        }
+        if let Some((i, _)) = best {
+            let (w, h) = canvas::dimensions(i, self.zoom, false);
+            let sx = self.screen_x(MAP.points[i].x);
+            let py = (h / 2.).min((self.bottom() - 104.) / 2.);
+            if !(self.left()..=1280.).contains(&sx) {
+                self.x += sx.clamp(self.left() + w / 2., 1280. - w / 2.) - sx;
+            }
+            self.y =
+                p.1.clamp(104. + py, self.bottom() - py) - self.world_y(i, self.zoom) * self.zoom;
+        }
+    }
+    fn recover_empty(&mut self, p: (f32, f32)) {
+        let occupied = MAP.points.iter().enumerate().any(|(i, n)| {
+            let x = self.x + n.x * self.zoom;
+            let hw = if self.zoom >= 0.64 {
+                111. * self.zoom
+            } else {
+                0.
+            };
+            if x + hw < self.left() + 4. || x - hw > 1276. || !self.visible[i] {
+                return false;
+            }
+            let y = self.y + self.world_y(i, self.zoom) * self.zoom;
+            let hh = if self.zoom >= 0.64 {
+                canvas::dimensions(i, self.zoom, false).1 / 2.
+            } else {
+                0.
+            };
+            y + hh >= 108. && y - hh <= self.bottom() - 4.
+        });
+        if !occupied {
+            self.anchor_scene(p, self.world_at(p.0), None);
+        }
+    }
     fn scale_to(&mut self, scale: f32, p: (f32, f32)) {
         let next = scale.clamp(self.min_zoom(), 2.);
         let old = self.zoom;
@@ -262,9 +332,19 @@ impl Timeline {
             .rev()
             .find(|(_, r)| contains(*r, p))
             .copied();
-        let world_x = (p.0 - self.x) / old;
+        let world_x = self.world_at(p.0);
+        let world_x = if old < 0.085 {
+            world_x.clamp(0., MAP.width - 222.)
+        } else {
+            world_x
+        };
+        let route = if old < 0.085 {
+            self.atlas_route_at(p)
+        } else {
+            None
+        };
         let ratio = next / self.zoom;
-        self.x = p.0 - (p.0 - self.x) * ratio;
+        self.x = p.0 - MAP.project(world_x, next, false) * next;
         self.y = p.1 - (p.1 - self.y) * ratio;
         self.zoom = next;
         self.anchor = None;
@@ -275,17 +355,13 @@ impl Timeline {
                 let (w, h) = canvas::dimensions(i, next, dot);
                 self.x = p.0 - MAP.points[i].x * next - ((p.0 - r[0]) / r[2] - 0.5) * w;
                 self.y = p.1 - self.world_y(i, next) * next - ((p.1 - r[1]) / r[3] - 0.5) * h;
-            } else if old < 0.085
-                && let Some(route) = self.row_at(p)
-            {
-                if let Some(&i) = MAP.routes[route].nodes.iter().min_by(|&&a, &&b| {
-                    (MAP.points[a].x - world_x)
-                        .abs()
-                        .total_cmp(&(MAP.points[b].x - world_x).abs())
-                }) {
-                    self.y = p.1 - self.world_y(i, next) * next;
-                }
+            } else if old < 0.085 {
+                self.anchor_scene(p, world_x, route);
+            } else if next > old {
+                self.recover_empty(p);
             }
+        } else {
+            self.y = self.center().1;
         }
         self.clamp_pan();
     }
@@ -319,13 +395,17 @@ impl Timeline {
             self.library_scroll = (self.library_scroll - y * 75.).clamp(0., self.library_height);
         } else if self.directory && p.0 < self.left() && p.1 >= 64. && p.1 < self.bottom() {
             self.scroll_directory(-y * 55.);
-        } else if p.1 >= 64. && p.1 < self.bottom() {
+        } else if p.0 >= self.left() && p.1 >= 104. && p.1 < self.bottom() {
             self.scale_to(self.zoom * 1.22f32.powf(y.clamp(-4., 4.)), p);
         }
     }
     pub(super) fn press(&mut self, p: (f32, f32)) {
         self.anchor = None;
         self.dragged = false;
+        self.drag = None;
+        if self.mini_press(p) {
+            return;
+        }
         let top = if self.library {
             self.library_scroll
         } else if self.zoom < 0.085 {
@@ -334,15 +414,23 @@ impl Timeline {
             self.y
         };
         self.drag =
-            (p.0 >= self.left() && p.1 > 64. && p.1 < self.bottom()).then_some((p, (self.x, top)));
+            (p.0 >= self.left() && p.1 > 104. && p.1 < self.bottom()).then_some((p, (self.x, top)));
     }
     pub(super) fn pointer_moved(&mut self, p: (f32, f32)) {
         if p == (-1., -1.) {
+            self.mini_drag = None;
             self.drag = None;
             return;
         }
-        if !self.library && p.0 >= self.left() && p.1 >= 64. && p.1 < self.bottom() {
-            self.book((p.0 - self.x) / self.zoom >= MAP.boundary);
+        if self.mini_drag.is_some() {
+            self.mini_move(p);
+            return;
+        }
+        if self.mini_visible() && contains(self.mini_panel(), p) {
+            return;
+        }
+        if !self.library && p.0 >= self.left() && p.1 >= 104. && p.1 < self.bottom() {
+            self.book(self.world_at(p.0) >= MAP.boundary);
         }
         if let Some((origin, offset)) = self.drag {
             let dx = p.0 - origin.0;
@@ -372,6 +460,7 @@ impl Timeline {
             .then_some(Control::Pick(i))
     }
     pub(super) fn release(&mut self) -> bool {
+        self.mini_drag = None;
         self.drag = None;
         std::mem::take(&mut self.dragged)
     }
@@ -423,6 +512,13 @@ fn canonical_entry(source: &Director, node: &catalog::Node) -> Option<(Director,
 }
 
 impl Ui {
+    pub fn timeline_header_hit(&self, point: (f32, f32)) -> bool {
+        self.view == View::Timeline
+            && self
+                .buttons
+                .iter()
+                .any(|b| matches!(b.action, Action::Timeline(_)) && contains(b.rect, point))
+    }
     pub(super) fn open_timeline(&mut self) {
         let s = &mut self.timeline;
         if !s.journal.imported {
@@ -457,6 +553,8 @@ impl Ui {
         s.anchor = None;
         s.cards.clear();
         s.opened = Instant::now();
+        s.mini_focus = false;
+        s.mini_drag = None;
         s.details = false;
         s.last_click = None;
         s.folded.clear();
@@ -633,8 +731,8 @@ impl Ui {
                 s.fit();
                 s.last_click = None;
             }
-            Control::Zoom(k) => s.scale_to(s.zoom * k, (640., 360.)),
-            Control::Reset => s.scale_to(1., (640., 360.)),
+            Control::Zoom(k) => s.scale_to(s.zoom * k, s.center()),
+            Control::Reset => s.scale_to(1., s.center()),
             Control::Directory => {
                 let fit = s.zoom <= s.min_zoom() + f32::EPSILON;
                 let old = s.left();
@@ -669,6 +767,9 @@ impl Ui {
     }
     pub(super) fn timeline_key(&mut self, key: &Key) -> Option<Signal> {
         let s = &mut self.timeline;
+        if s.mini_key(key) {
+            return Some(Signal::None);
+        }
         let current = s.selected.unwrap_or(s.current);
         if s.library && !matches!(key, Key::Named(NamedKey::Escape)) {
             let delta = match key {
@@ -871,6 +972,45 @@ mod tests {
     }
 
     #[test]
+    fn atlas_zoom_and_navigator_keep_the_browsed_scene_in_view() {
+        let (mut ui, dir) = super::super::tests::temporary_ui("timeline-navigation");
+        ui.perform(Action::Open(View::Timeline));
+        ui.timeline_control(Control::Fit);
+        let s = &mut ui.timeline;
+        let saved = s.current;
+        assert!(!s.mini_visible());
+        let seam = (s.screen_x(MAP.boundary) - s.left()) / (1280. - s.left());
+        assert!((0.57..0.65).contains(&seam));
+        let pointer = (595., 665.);
+        let date = s.world_at(pointer.0);
+        while s.zoom < 0.1 {
+            s.scale_to(s.zoom * 1.22, pointer);
+        }
+        assert!((s.screen_x(date) - pointer.0).abs() < 1.);
+        let onscreen = |s: &Timeline| {
+            MAP.points.iter().enumerate().any(|(i, n)| {
+                let x = s.screen_x(n.x);
+                let y = s.y + s.world_y(i, s.zoom) * s.zoom;
+                s.visible[i] && (s.left()..1280.).contains(&x) && (104. ..s.bottom()).contains(&y)
+            })
+        };
+        assert!(s.mini_visible() && onscreen(s));
+        let scale = s.zoom;
+        let [x, y, w, h] = s.mini_plot();
+        s.press((x + w * 0.9, y + h * 0.5));
+        assert!(s.release() && s.after && onscreen(s));
+        let [x, y, w, h] = s.mini_frame();
+        let start = (x + w / 2., y + h / 2.);
+        let before = s.x;
+        s.press(start);
+        s.pointer_moved((start.0 - 30., start.1));
+        assert!(s.release() && (s.x - before).abs() > 100. && onscreen(s));
+        assert_eq!((s.zoom, s.current), (scale, saved));
+        assert!(!ui.slot(0).exists());
+        assert!(!dir.exists());
+    }
+
+    #[test]
     fn hover_only_follows_guaranteed_paths_and_keeps_the_pointer_anchor() {
         let meeting = MAP.scenes["chapter3.15340"];
         let left = MAP.scenes["chapter3.15290"];
@@ -918,18 +1058,35 @@ mod tests {
     fn zoomed_scene_cards_fit_the_title_and_optional_route_line() {
         let (mut ui, _) = super::super::tests::temporary_ui("timeline-card-caption");
         ui.perform(Action::Open(View::Timeline));
-        let shared = MAP.points.iter().position(|p| p.rows.is_empty() && p.passage.is_some()).unwrap();
+        let shared = MAP
+            .points
+            .iter()
+            .position(|p| p.rows.is_empty() && p.passage.is_some())
+            .unwrap();
         for i in [MAP.scenes["nagisa-mei.18152710"], shared] {
             for z in [0.9, 2.] {
                 ui.timeline.zoom = z;
                 ui.timeline.x = 680. - MAP.points[i].x * z;
                 ui.timeline.y = 360. - MAP.points[i].y * z;
                 let frame = ui.frame();
-                let (_, card) = ui.timeline.cards.iter().find(|(node, _)| *node == i).unwrap();
-                let title = frame.text.iter().find(|t| t.id == format!("tl-card-{}", MAP.nodes[i].id)).unwrap();
+                let (_, card) = ui
+                    .timeline
+                    .cards
+                    .iter()
+                    .find(|(node, _)| *node == i)
+                    .unwrap();
+                let title = frame
+                    .text
+                    .iter()
+                    .find(|t| t.id == format!("tl-card-{}", MAP.nodes[i].id))
+                    .unwrap();
                 let mut bottom = card[1] + card[3];
                 if MAP.points[i].passage.is_some() {
-                    let second = frame.text.iter().find(|t| t.id == format!("tl-shared-{i}")).unwrap();
+                    let second = frame
+                        .text
+                        .iter()
+                        .find(|t| t.id == format!("tl-shared-{i}"))
+                        .unwrap();
                     assert!(second.rect[1] + second.size * 1.5 <= bottom);
                     bottom = second.rect[1];
                 }
