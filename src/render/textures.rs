@@ -1,7 +1,108 @@
 //! Upload only artwork used by the current frame; keep a small GPU cache.
+use super::{Quad, hd_art};
 use anyhow::{Result, ensure};
-use std::{borrow::Cow, collections::HashSet};
+use image::RgbaImage;
+use std::{
+    borrow::Cow,
+    collections::{HashMap, HashSet},
+    sync::mpsc,
+};
 use wgpu::util::DeviceExt;
+
+const HD_CACHE_BYTES: u64 = 256 * 1024 * 1024;
+const HD_PENDING_LIMIT: usize = 2;
+
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
+struct HdKey {
+    entry: usize,
+    edge: u32,
+}
+
+struct HdRequest {
+    key: HdKey,
+    standard: &'static [u8],
+}
+
+struct HdTexture {
+    group: wgpu::BindGroup,
+    bytes: u64,
+    last_used: u64,
+}
+
+struct HdCache {
+    #[cfg(debug_assertions)]
+    pack: &'static hd_art::Pack,
+    entries: Vec<Option<usize>>,
+    requests: mpsc::Sender<HdRequest>,
+    results: mpsc::Receiver<(HdKey, Result<RgbaImage>)>,
+    pending: HashSet<HdKey>,
+    unavailable: HashSet<usize>,
+    textures: HashMap<HdKey, HdTexture>,
+    edge: u32,
+}
+
+impl HdCache {
+    fn new(pack: &'static hd_art::Pack, sources: &[Option<&str>]) -> Option<Self> {
+        let (requests, work) = mpsc::channel::<HdRequest>();
+        let (completed, results) = mpsc::channel();
+        std::thread::Builder::new()
+            .name("hd-artwork".into())
+            .spawn(move || {
+                while let Ok(HdRequest { key, standard }) = work.recv() {
+                    if completed
+                        .send((key, pack.decode(key.entry, standard, key.edge)))
+                        .is_err()
+                    {
+                        break;
+                    }
+                }
+            })
+            .ok()?;
+        Some(Self {
+            #[cfg(debug_assertions)]
+            pack,
+            entries: sources
+                .iter()
+                .map(|source| source.and_then(|path| pack.entry(path)))
+                .collect(),
+            requests,
+            results,
+            pending: HashSet::new(),
+            unavailable: HashSet::new(),
+            textures: HashMap::new(),
+            edge: 0,
+        })
+    }
+
+    fn key(&self, quad: &Quad) -> Option<HdKey> {
+        if self.edge == 0 || quad.standard_art {
+            return None;
+        }
+        Some(HdKey {
+            entry: self.entries.get(quad.texture).copied().flatten()?,
+            edge: self.edge,
+        })
+    }
+
+    fn trim(&mut self, active: &HashSet<HdKey>) {
+        let mut resident: u64 = self.textures.values().map(|texture| texture.bytes).sum();
+        if resident <= HD_CACHE_BYTES {
+            return;
+        }
+        let mut candidates = self
+            .textures
+            .iter()
+            .map(|(&key, texture)| (active.contains(&key), texture.last_used, key))
+            .collect::<Vec<_>>();
+        candidates.sort_unstable_by_key(|&(active, last_used, _)| (active, last_used));
+        for (_, _, key) in candidates {
+            resident -= self.textures.remove(&key).unwrap().bytes;
+            if resident <= HD_CACHE_BYTES {
+                break;
+            }
+        }
+    }
+}
 
 pub(super) struct TextureCache {
     layout: wgpu::BindGroupLayout,
@@ -10,6 +111,7 @@ pub(super) struct TextureCache {
     groups: Vec<Option<wgpu::BindGroup>>,
     last_used: Vec<u64>,
     frame: u64,
+    hd: Option<HdCache>,
 }
 
 impl TextureCache {
@@ -17,6 +119,7 @@ impl TextureCache {
         layout: wgpu::BindGroupLayout,
         sampler: wgpu::Sampler,
         bytes: Vec<Option<&'static [u8]>>,
+        sources: Vec<Option<&'static str>>,
     ) -> Self {
         let count = bytes.len();
         Self {
@@ -26,16 +129,91 @@ impl TextureCache {
             groups: (0..count).map(|_| None).collect(),
             last_used: vec![0; count],
             frame: 0,
+            hd: hd_art::installed().and_then(|pack| HdCache::new(pack, &sources)),
         }
     }
     pub fn prepare(
         &mut self,
         device: &wgpu::Device,
         queue: &wgpu::Queue,
-        indices: impl Iterator<Item = usize>,
+        quads: &[Quad],
+        hd_enabled: bool,
+        scale: f32,
     ) -> Result<()> {
         self.frame += 1;
-        let used: HashSet<_> = indices.collect();
+        if let Some(hd) = &mut self.hd {
+            // Choose a sampling size for the current viewport. Decode one source
+            // at a time off the render thread while the bundled art remains visible.
+            let desired = super::W * scale * 1.25;
+            hd.edge = if hd_enabled {
+                // Pack sources can be up to 2048 px before upscaling.
+                [2160, 2880, 4096]
+                    .into_iter()
+                    .find(|&edge| edge as f32 >= desired)
+                    .unwrap_or(4096)
+                    .min(device.limits().max_texture_dimension_2d)
+            } else {
+                0
+            };
+            hd.textures.retain(|key, _| key.edge == hd.edge);
+            let active = quads
+                .iter()
+                .filter_map(|quad| hd.key(quad))
+                .collect::<HashSet<_>>();
+            while let Ok((key, result)) = hd.results.try_recv() {
+                hd.pending.remove(&key);
+                match result {
+                    Ok(image) if active.contains(&key) => {
+                        #[cfg(debug_assertions)]
+                        eprintln!(
+                            "HD artwork: {} ({}x{})",
+                            hd.pack.path(key.entry).display(),
+                            image.width(),
+                            image.height()
+                        );
+                        hd.textures.insert(
+                            key,
+                            HdTexture {
+                                bytes: u64::from(image.width()) * u64::from(image.height()) * 4,
+                                group: upload(device, queue, &self.layout, &self.sampler, &image),
+                                last_used: self.frame,
+                            },
+                        );
+                    }
+                    Ok(_) => {}
+                    Err(error) => {
+                        #[cfg(debug_assertions)]
+                        eprintln!(
+                            "HD fallback: {}: {error}",
+                            hd.pack.path(key.entry).display()
+                        );
+                        let _ = error;
+                        hd.unavailable.insert(key.entry);
+                    }
+                }
+            }
+            hd.trim(&active);
+            for quad in quads {
+                let Some(key) = hd.key(quad) else { continue };
+                if let Some(texture) = hd.textures.get_mut(&key) {
+                    texture.last_used = self.frame;
+                } else if hd.pending.len() < HD_PENDING_LIMIT
+                    && !hd.unavailable.contains(&key.entry)
+                    && let Some(standard) = self.bytes[quad.texture]
+                    && hd.pending.insert(key)
+                {
+                    if hd.requests.send(HdRequest { key, standard }).is_err() {
+                        hd.pending.remove(&key);
+                        hd.unavailable.insert(key.entry);
+                    }
+                }
+            }
+        }
+        let used: HashSet<_> = quads
+            .iter()
+            .filter(|quad| self.hd_group(quad).is_none())
+            .map(|quad| quad.texture)
+            .collect();
         for &index in &used {
             ensure!(
                 index < self.bytes.len(),
@@ -47,8 +225,13 @@ impl TextureCache {
             }
             let image = if index == super::TITLE_LETTERS_TEXTURE {
                 Cow::Borrowed(&crate::title_lettering::ATLAS.image)
-            } else if (clannad_remake::credits::texture_start()..clannad_remake::credits::texture_start()+clannad_remake::credits::PHOTO_COUNT).contains(&index) {
-                Cow::Owned(clannad_remake::credits::photo_image(index-clannad_remake::credits::texture_start())?)
+            } else if (clannad_remake::credits::texture_start()
+                ..clannad_remake::credits::texture_start() + clannad_remake::credits::PHOTO_COUNT)
+                .contains(&index)
+            {
+                Cow::Owned(clannad_remake::credits::photo_image(
+                    index - clannad_remake::credits::texture_start(),
+                )?)
             } else if let Some(bytes) = self.bytes[index] {
                 Cow::Owned(image::load_from_memory(bytes)?.to_rgba8())
             } else {
@@ -58,41 +241,7 @@ impl TextureCache {
                     image::Rgba([255, 255, 255, 255]),
                 ))
             };
-            let (width, height) = image.dimensions();
-            let texture = device.create_texture_with_data(
-                queue,
-                &wgpu::TextureDescriptor {
-                    label: Some("current artwork"),
-                    size: wgpu::Extent3d {
-                        width,
-                        height,
-                        depth_or_array_layers: 1,
-                    },
-                    mip_level_count: 1,
-                    sample_count: 1,
-                    dimension: wgpu::TextureDimension::D2,
-                    format: wgpu::TextureFormat::Rgba8UnormSrgb,
-                    usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
-                    view_formats: &[],
-                },
-                wgpu::util::TextureDataOrder::LayerMajor,
-                image.as_raw(),
-            );
-            let view = texture.create_view(&Default::default());
-            self.groups[index] = Some(device.create_bind_group(&wgpu::BindGroupDescriptor {
-                label: Some("cached artwork"),
-                layout: &self.layout,
-                entries: &[
-                    wgpu::BindGroupEntry {
-                        binding: 0,
-                        resource: wgpu::BindingResource::TextureView(&view),
-                    },
-                    wgpu::BindGroupEntry {
-                        binding: 1,
-                        resource: wgpu::BindingResource::Sampler(&self.sampler),
-                    },
-                ],
-            }));
+            self.groups[index] = Some(upload(device, queue, &self.layout, &self.sampler, &image));
         }
         let mut resident = self.groups.iter().filter(|g| g.is_some()).count();
         let limit = 24.max(used.len());
@@ -115,9 +264,61 @@ impl TextureCache {
         }
         Ok(())
     }
-    pub fn get(&self, index: usize) -> &wgpu::BindGroup {
-        self.groups[index]
-            .as_ref()
-            .expect("current frame texture uploaded")
+    fn hd_group(&self, quad: &Quad) -> Option<&wgpu::BindGroup> {
+        let hd = self.hd.as_ref()?;
+        hd.textures
+            .get(&hd.key(quad)?)
+            .map(|texture| &texture.group)
     }
+    pub fn get(&self, quad: &Quad) -> &wgpu::BindGroup {
+        self.hd_group(quad).unwrap_or_else(|| {
+            self.groups[quad.texture]
+                .as_ref()
+                .expect("current frame texture uploaded")
+        })
+    }
+}
+
+fn upload(
+    device: &wgpu::Device,
+    queue: &wgpu::Queue,
+    layout: &wgpu::BindGroupLayout,
+    sampler: &wgpu::Sampler,
+    image: &RgbaImage,
+) -> wgpu::BindGroup {
+    let (width, height) = image.dimensions();
+    let texture = device.create_texture_with_data(
+        queue,
+        &wgpu::TextureDescriptor {
+            label: Some("current artwork"),
+            size: wgpu::Extent3d {
+                width,
+                height,
+                depth_or_array_layers: 1,
+            },
+            mip_level_count: 1,
+            sample_count: 1,
+            dimension: wgpu::TextureDimension::D2,
+            format: wgpu::TextureFormat::Rgba8UnormSrgb,
+            usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
+            view_formats: &[],
+        },
+        wgpu::util::TextureDataOrder::LayerMajor,
+        image.as_raw(),
+    );
+    let view = texture.create_view(&Default::default());
+    device.create_bind_group(&wgpu::BindGroupDescriptor {
+        label: Some("cached artwork"),
+        layout,
+        entries: &[
+            wgpu::BindGroupEntry {
+                binding: 0,
+                resource: wgpu::BindingResource::TextureView(&view),
+            },
+            wgpu::BindGroupEntry {
+                binding: 1,
+                resource: wgpu::BindingResource::Sampler(sampler),
+            },
+        ],
+    })
 }

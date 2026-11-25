@@ -32,6 +32,13 @@ impl Ui {
                 self.settings.click_skip_transitions = !self.settings.click_skip_transitions
             }
             ReduceCpu => self.settings.reduce_cpu = !self.settings.reduce_cpu,
+            HdArt => {
+                if !crate::render::hd_art::available() {
+                    self.notify("请下载高清素材包，解压到 assets 后重启游戏");
+                    return Signal::None;
+                }
+                self.settings.hd_art = !self.settings.hd_art;
+            }
             NoWindowAnimation => {
                 self.settings.no_window_animation = !self.settings.no_window_animation
             }

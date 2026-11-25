@@ -295,6 +295,7 @@ impl Ui {
                 self.settings.click_skip_transitions = d.click_skip_transitions;
                 self.settings.window_opacity = d.window_opacity;
                 self.settings.reduce_cpu = d.reduce_cpu;
+                self.settings.hd_art = d.hd_art;
             }
             ResetScope::Page(1) => {
                 self.reveal_all |= self.complete();

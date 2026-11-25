@@ -1,4 +1,5 @@
 mod frost;
+pub(crate) mod hd_art;
 mod textures;
 use crate::fonts::{self, FontPreferences, FontTarget, TextMode};
 use anyhow::{Context, Result};
@@ -52,6 +53,8 @@ pub fn scene_texture(scene: Scene) -> usize {
 pub struct Quad {
     pub rect: Rect,
     pub texture: usize,
+    /// Save and chapter previews use the bundled artwork.
+    pub standard_art: bool,
     /// Keep logical viewport coordinates during menu transitions while fading with the layer.
     pub fixed_in_menu: bool,
     pub tint: [f32; 4],
@@ -179,6 +182,7 @@ impl Default for TextStyle {
 #[derive(Clone, Default)]
 pub struct Frame {
     pub quads: Vec<Quad>,
+    pub hd_art: bool,
     pub text: Vec<Text>,
     pub fonts: FontPreferences,
     pub text_mode: TextMode,
@@ -201,6 +205,7 @@ impl Frame {
     }
     pub fn rect(&mut self, rect: Rect, tint: [f32; 4]) {
         self.quads.push(Quad {
+            standard_art: false,
             fixed_in_menu: false,
             rect,
             texture: 0,
@@ -219,6 +224,7 @@ impl Frame {
     }
     pub fn image(&mut self, rect: Rect, texture: usize, alpha: f32) {
         self.quads.push(Quad {
+            standard_art: false,
             fixed_in_menu: false,
             rect,
             texture,
@@ -237,6 +243,7 @@ impl Frame {
     }
     pub fn vertical_gradient(&mut self, rect: Rect, top: [f32; 4], bottom: [f32; 4]) {
         self.quads.push(Quad {
+            standard_art: false,
             fixed_in_menu: false,
             rect,
             texture: 0,
@@ -255,6 +262,7 @@ impl Frame {
     }
     pub fn horizontal_gradient(&mut self, rect: Rect, left: [f32; 4], right: [f32; 4]) {
         self.quads.push(Quad {
+            standard_art: false,
             fixed_in_menu: false,
             rect,
             texture: 0,
@@ -273,6 +281,7 @@ impl Frame {
     }
     pub fn glow(&mut self, rect: Rect, tint: [f32; 4], ring: bool) {
         self.quads.push(Quad {
+            standard_art: false,
             fixed_in_menu: false,
             rect,
             texture: 0,
@@ -493,52 +502,60 @@ impl Renderer {
             min_filter: wgpu::FilterMode::Linear,
             ..Default::default()
         });
-        let texture_bytes = [
-            None,
-            Some(include_bytes!("../assets/art/hill.png").as_slice()),
-            Some(include_bytes!("../assets/art/opening-v3/snow.png").as_slice()),
-            Some(include_bytes!("../assets/art/opening-v3/road.png").as_slice()),
-            Some(include_bytes!("../assets/art/opening-v3/gate.png").as_slice()),
-            Some(include_bytes!("../assets/art/opening-v3/sky.png").as_slice()),
-            Some(include_bytes!("../assets/art/opening-v3/nagisa-a.png").as_slice()),
-            Some(include_bytes!("../assets/art/opening-v3/nagisa-b.png").as_slice()),
-            Some(include_bytes!("../assets/art/opening-v3/nagisa-c.png").as_slice()),
-            Some(include_bytes!("../assets/art/opening-v3/nagisa-d.png").as_slice()),
-            Some(include_bytes!("../assets/branding/key-presented.png").as_slice()),
-            Some(include_bytes!("../assets/art/title-v1/grove.png").as_slice()),
-            Some(include_bytes!("../assets/branding/clannad-wordmark.png").as_slice()),
-            Some(include_bytes!("../assets/branding/clannad-ruby.png").as_slice()),
-            Some(include_bytes!("../assets/branding/clannad-copyright.png").as_slice()),
-            Some(include_bytes!("../assets/art/opening-v4/nagisa-e.png").as_slice()),
-            Some(include_bytes!("../assets/art/opening-v4/uphill.png").as_slice()),
+        macro_rules! artwork {
+            ($path:literal) => {
+                (
+                    Some(include_bytes!(concat!("../", $path)).as_slice()),
+                    Some($path),
+                )
+            };
+        }
+        let (mut texture_bytes, hd_sources): (Vec<_>, Vec<_>) = [
+            (None, None),
+            artwork!("assets/art/hill.png"),
+            artwork!("assets/art/opening-v3/snow.png"),
+            artwork!("assets/art/opening-v3/road.png"),
+            artwork!("assets/art/opening-v3/gate.png"),
+            artwork!("assets/art/opening-v3/sky.png"),
+            artwork!("assets/art/opening-v3/nagisa-a.png"),
+            artwork!("assets/art/opening-v3/nagisa-b.png"),
+            artwork!("assets/art/opening-v3/nagisa-c.png"),
+            artwork!("assets/art/opening-v3/nagisa-d.png"),
+            (Some(include_bytes!("../assets/branding/key-presented.png").as_slice()), None),
+            artwork!("assets/art/title-v1/grove.png"),
+            (Some(include_bytes!("../assets/branding/clannad-wordmark.png").as_slice()), None),
+            (Some(include_bytes!("../assets/branding/clannad-ruby.png").as_slice()), None),
+            (Some(include_bytes!("../assets/branding/clannad-copyright.png").as_slice()), None),
+            artwork!("assets/art/opening-v4/nagisa-e.png"),
+            artwork!("assets/art/opening-v4/uphill.png"),
         ]
         .into_iter()
         .chain(
             clannad_remake::assets::CHAPTER_ART
                 .iter()
-                .map(|a| Some(a.bytes)),
+                .map(|art| (Some(art.bytes), Some(art.path))),
         )
-        .chain(
+        .unzip();
+        texture_bytes.extend(
             clannad_remake::assets::OP00_FRAMES
                 .iter()
                 .map(|(_, bytes)| Some(*bytes)),
-        )
-        .chain(
+        );
+        texture_bytes.extend(
             clannad_remake::assets::SZZC_CANONICAL_FRAMES
                 .iter()
                 .map(|(_, bytes)| Some(*bytes)),
-        )
-        .chain(std::iter::repeat_n(None,clannad_remake::credits::PHOTO_COUNT))
-        .chain([
+        );
+        texture_bytes.extend(std::iter::repeat_n(None, clannad_remake::credits::PHOTO_COUNT));
+        texture_bytes.extend([
             Some(include_bytes!("../assets/branding/staff/album.png").as_slice()),
             Some(include_bytes!("../assets/branding/staff/ornaments.png").as_slice()),
             Some(include_bytes!("../assets/branding/staff/dedication.png").as_slice()),
             None, // Title letter masks are generated from the bundled font.
             Some(include_bytes!("../assets/art/title-v1/lights.png").as_slice()),
             Some(include_bytes!("../assets/cg-gallery/thumbnails.jpg").as_slice()),
-        ])
-        .collect();
-        let textures = textures::TextureCache::new(layout, sampler, texture_bytes);
+        ]);
+        let textures = textures::TextureCache::new(layout, sampler, texture_bytes, hd_sources);
         let fonts = fonts::font_system();
         let cache = Cache::new(&device);
         let viewport = Viewport::new(&device, &cache);
@@ -609,12 +626,14 @@ impl Renderer {
         )
     }
     pub fn draw(&mut self, frame: &Frame) -> Result<()> {
+        let (scale, ox, oy) = self.geometry();
         self.textures.prepare(
             &self.device,
             &self.queue,
-            frame.quads.iter().map(|q| q.texture),
+            &frame.quads,
+            frame.hd_art,
+            scale,
         )?;
-        let (scale, ox, oy) = self.geometry();
         let mut vertices = Vec::with_capacity(frame.quads.len() * 6);
         for quad in &frame.quads {
             let [x, y, w, h] = quad.rect;
@@ -966,7 +985,7 @@ impl Renderer {
                     } else {
                         &self.pipeline
                     });
-                    pass.set_bind_group(0, self.textures.get(quad.texture), &[]);
+                    pass.set_bind_group(0, self.textures.get(quad), &[]);
                     pass.draw(i as u32 * 6..i as u32 * 6 + 6, 0..1);
                 }
                 self.scene_text_renderer
@@ -1026,7 +1045,7 @@ impl Renderer {
                     } else {
                         &self.pipeline
                     });
-                    pass.set_bind_group(0, self.textures.get(quad.texture), &[]);
+                    pass.set_bind_group(0, self.textures.get(quad), &[]);
                     pass.draw((i as u32 * 6)..(i as u32 * 6 + 6), 0..1);
                 }
                 text.render(&self.atlas, &self.viewport, &mut pass)?;

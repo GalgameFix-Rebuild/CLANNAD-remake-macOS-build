@@ -1370,6 +1370,7 @@ impl Ui {
             self.menu_view_changed();
         }
         let mut f = Frame::with_fonts(self.font_preferences.clone());
+        f.hd_art = self.settings.hd_art;
         f.text_mode = self.settings.text_mode;
         self.buttons.clear();
         self.panel.sliders.clear();

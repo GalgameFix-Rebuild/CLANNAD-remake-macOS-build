@@ -21,6 +21,7 @@ pub enum SettingChange {
     WheelAdvance,
     ClickSkipTransitions,
     ReduceCpu,
+    HdArt,
     Fullscreen(bool),
     NoWindowAnimation,
     AudioVolume(AudioBus, f32),
@@ -266,6 +267,15 @@ impl Ui {
                 16.,
                 MUTED,
             );
+        }
+        let available = crate::render::hd_art::available();
+        f.text("hd_art_label", "高清素材", [835., 504., 170., 30.], 18., INK);
+        self.settings_toggle(
+            f, "hd_art", 1037., 496., available && self.settings.hd_art,
+            SettingChange::HdArt,
+        );
+        if !available {
+            f.text("hd_art_missing", "未安装高清包", [835., 544., 310., 28.], 16., MUTED);
         }
     }
     fn draw_reading_settings(&mut self, f: &mut Frame) {
