@@ -1,24 +1,24 @@
 # CLANNAD 重制
 
-在原有 `clannad-remake` 目录中重写的 Rust 桌面视觉小说原型。旧 Ren'Py 框架、脚本、素材与发行包已移除。
+基于 Rust 的《CLANNAD》视觉小说重制版，保留原作剧情、分支和配音，重新制作美术与游戏界面。
 
-当前开发主线是 **Linux 原生版**，重点验证 Wayland / X11、原声音频播放、窗口缩放、存档和桌面运行包。Windows 与 macOS 只保留平台适配和打包位置，最后接入。
+当前开发和验证以 **Linux 原生版**为主。Windows 10/11 x64 的交付目标是便携 ZIP，标准资源全部内置于 `clannad-remake.exe`，玩家解压后双击即可离线游玩。Android 计划交付离线签名 APK。两者都待实机验收。macOS 保留构建与打包入口。各平台进度见[功能待办](TODO.md)。
 
-正式剧情已接入第三十五章（5月18日），并补齐完整性检查发现的美佐枝回忆、胜平与幸村路线缺口。首页‘继续游戏’提供进度恢复、存档浏览和4,164个检查入口。范围与演出适配见 [章节制作说明](docs/chapters-v5.md)。现已接入 After Story 开篇、4月5—14日、“渚·后日”、“开始工作的契机”及“翌日的坦白”，可直接从首页 Load 下方的 After Story 进入。
+学园篇从雪原序章接到各角色结局。After Story 已接入 90 节，涵盖育儿篇、秋生线、真结局与尾声，可从标题的「After Story」直接进入。真结局在一家人给汐唱《团子大家族》时接入动画，片后按剧情条件进入尾声或返回标题。[章节制作与增量验收](docs/chapters-v5.md)
 
-标题菜单的「Extras → 剧情时间线」 可以浏览学园篇与 After Story 的完整剧情图，查看选项、共通段落和当前存档的位置。双击场景或选择节点即可进入正式剧情。也可直接运行 `./launch.sh --timeline`。[玩家剧情时间线](docs/timeline.md)
+标题的「Extras」收录音乐鉴赏、CG 鉴赏、剧情时间线、制作人员和本地成就。时间线连通学园篇与 After Story，单击查看详情，双击从节点正式游玩。也可直接运行 `./launch.sh --timeline`。[玩家剧情时间线](docs/timeline.md)
 
 第一章对照验收记录：[逐场静态核对表](docs/chapter-one-audit.md)、[原版与重制观察账本](docs/chapter-one-observations.md)。循环配乐已接入原循环点，棒球片尾曲按原作单次播放，日期显示、强调字号和环境声使用已按原脚本校正。
 
-## 本次约定
+## 剧情与素材
 
-- 保留《CLANNAD》的人物与剧情。当前有 **84,485条可显示消息**，包含共享子场景与并行对话；279处原剧情选择与1处继承数据确认按条件与调用栈执行，编译位置含620个选项条目。覆盖4月14日至5月18日的日脚本及其条件事件。
-- **沿用原作音频**：接入38首章节配乐、OP声轨及36,015个原配音文件，保留原音效资源。新增语音使用完整九位编号，避免跨场景重名。来源与哈希见 `assets/audio/provenance.json`。
+- 当前剧本有 101,384 个消息节点。时间线将它们归入 6,700 个场景，另有 310 个选择节点、7,993 条连接。条件分支和共享剧情按玩家的变量与调用栈执行。[剧情数据](assets/story/opening.json) · [时间线数据](assets/story/timeline.json)
+- 剧情沿用原配音、配乐与音效。片头与真结局动画受「影片声音」控制。[音频来源](assets/audio/provenance.json) · [播放与设置](docs/settings.md)
 - 程序、剧情执行、界面、存档与回退逻辑重新编写。
 - 日常内容与界面迭代使用开发版复查。需要对外打包或验证发布配置时构建 `release`，按需生成压缩发行包。
-- **以原图为重绘依据**：十张开场画面之外，章节美术共有209张16:9背景绑定、136张完整FG画面、3张光玉演出底图与866张透明角色差分，另有8张日期过场插画。4月19日至21日新增132张位于 `assets/art/april19-21/`，4月22日新增44张位于 `assets/art/april22/`，4月23日至25日新增84张（含美佐枝补全4张）位于 `assets/art/april23-25/`，4月26日新增48张透明差分及8张背景位于 `assets/art/april26/`。4月27日新增17张透明差分与2张背景位于 `assets/art/april27/`。4月28日新增13张位于 `assets/art/april28/`；4月29日新增99张位于 `assets/art/april29/`，包含93张透明差分、5张背景及芽衣事件CG；4月30日新增16张位于 `assets/art/april30/`，包含8张剧情立绘、5张双子便当CG和3张春原演出差分。5月1—2日新增37张重绘图及2个指向已有开场背景的资源链接，位于 `assets/art/may01-02/`；5月3日新增43张原始PNG，位于 `assets/art/may03/`，包含33张便服等人物差分、8张事件CG与2张背景，已有资源继续跨章复用；5月4—6日新增93张原始PNG位于 `assets/art/may04-06/`，包含70张透明差分、17张完整FG画面及6张背景。5月7日新增体育馆背景和杏的校服差分，位于 `assets/art/may07/`；5月8日新增12张图位于 `assets/art/may08/`，包含智代眼镜差分、琴美纸片CG、智代与朋也事件CG及庭院回忆背景；5月9日全部复用既有美术，不新增PNG副本；5月10日新增21张图位于 `assets/art/may10/`；5月11日新增30张图位于 `assets/art/may11/`，包含14张背景、12张完整CG和4张透明差分。5月12日新增25张图位于 `assets/art/may12/`，包含4张背景、8张琴美事件CG和13张透明差分。双子便当共十张差分统一改善人物结构，修改前五张保留对照。原始生成PNG保持不变，透明立绘通过绘制位置统一构图及角色相对身高。提示词、参考和哈希见 `assets/art/chapter-provenance.json`；早期开场记录见 `art-prompts.json`。
+- 背景、事件 CG、角色差分和日期插画以原图为重绘依据。跨章节复用同一素材，立绘按透明边界和角色相对身高定位。[章节美术清单](assets/art/chapter-provenance.json) · [早期开场记录](art-prompts.json)
 - **沿用最初重制版的画风**（2026-11-14确认）：保持现用重制画风；具体输入图按角色制作指导选择，搁置进一步重新设计画风。春原的 `sunohara-modern-v1`、`v2` 仅保留为风格试验预览，不替换现用CG，也不作为后续人物制作基准。
-- **琴美、春原与风子的制作要求**：遵循[角色绘制指导](docs/character-sprite-guide.md)，约束跟随画面中的人物，覆盖 `CGKT/CGSH/CGFU` 独立立绘、`FGKT/FGFU` 等完整事件CG、背景内人物及特殊演出。整幅图须分别写明人物与背景要求，逐名检查人物画法，并核对实际游戏显示；不能只检查立绘或把背景验收等同于人物验收。新资源核对各自原版，保留五官、表情、服装与动作，不默认附加旧重绘图作固定模板。风子需重建连续发根，喜剧网纹闭眼等差分保持原意。
+- 琴美、春原、风子及芳野祐介的制作要求适用于立绘、完整事件 CG、背景内人物和特殊演出。具体画法及差分要求见[角色绘制指导](docs/character-sprite-guide.md)。
 - **画面遵循实际场景**（2026-11-15确认）：按真实时间、天气和光照提高细节、清晰度与自然光影，不额外添加梦幻樱花、光斑或辉光；保留角色身份和现用画风。
 - 新程序自行实现运行逻辑。开发工具可以只读提取原图、脚本、文本、配置和音频；运行包使用已嵌入的资源，无须安装原游戏。
 
@@ -35,7 +35,7 @@
 
 `src/story.rs` 与 `src/persistence.rs` 独立于窗口和 GPU。场景引用经过启动校验，分支停留、回退与存档恢复都有测试。界面在统一逻辑坐标系中绘制，缩放与命中检测共用同一视口换算。
 
-`src/direction.rs` 执行带源位置的154,032条章节事件及GAN帧，共享逻辑时钟处理台词、等待、转场、角色差分、震动和音频包络。条件跳转、选项和变量参与执行及存档，检查跳转重放原条件路径来重建画面与声音。它是当前章节范围的编译执行器，尚非完整原引擎解释器。
+`src/direction.rs` 执行 199,885 条演出事件。台词、等待、转场、角色差分及音频包络共用剧情时钟。存档保留分支条件与调用栈，章节检查可重建对应的画面和声音。
 
 ## 启动和操作
 
@@ -43,7 +43,7 @@
 
 Linux 可通过 `--wayland` 或 `--x11` 显式选择窗口后端，例如 `./launch.sh --wayland`；不传参数时自动选择。
 
-标题页“开始游戏”从雪原序章开始，可连续读完当前范围。“继续游戏”中的4月14日至5月2日、“早期分支”及“立绘检查”二十一组入口可以分页跳转，暂停菜单也可进入“章节检查”。“立绘检查”提供512个原剧情镜头，包含5月新增的琴美小提琴、智代做饭、双子便当与春原和朋也事件CG；春原变脸演出可从4月30日列表进入，覆盖琴美、春原、风子等人物及完整事件CG；原入口相对顺序保留。第一页为渚走廊右侧窗光的六种表情，第一项可直达截图中的闭眼镜头；第二页为琴美书店六张事件CG，随后为新增琴美立绘。琴美图书室剪书、便当、微笑CG及原有入口继续保留。检查跳转和自动结束不会覆盖正常快速存档；主动按F5或保存到某个槽位仍会写入所选存档。检查存档保留其检查状态。各日列表均提供一个完整日期标题入口，详见 [日期过场](docs/date-calendar.md)。
+标题的「New Game」从雪原序章开始。「Load」提供继续上次、手动存档和章节检查。7,679 个检查入口按 38 组编排，涵盖学园篇日期、早期分支、立绘检查和 After Story。暂停菜单也可进入章节检查。检查跳转和自动结束保留正常游玩的快速存档，主动保存会写入所选槽位。[章节检查目录](assets/story/checkpoints.json)
 
 开发时可用 `--shot snow`、`road`、`gate`、`sky`、`nagisa-a`～`nagisa-e`、`uphill`，也可用任意剧情节点，例如 `./launch.sh --shot chapter1.02210` 或 `./launch.sh --shot chapter2.03030`。
 
@@ -54,16 +54,16 @@ Linux 可通过 `--wayland` 或 `--x11` 显式选择窗口后端，例如 `./lau
 - 右键或 Esc：菜单 / 返回。
 - F5、F9：快速存档 / 快速读取。
 - 空格或 H：隐藏或显示对话框。F11：切换全屏。
-- 对话框下方提供历史、原声重听、自动阅读、存档、读取和设置。
+- 阅读工具条可打开历史、时间线、存读档和设置，也可重听配音或切换自动阅读。快进中点击游戏窗口任意位置即可恢复正常阅读。
 - “文本与字体”是紧接“显示”的一级设置页，可选择仅中文、仅日文、双语中文主体或双语日文主体。双语时，主体在下方使用较大字号，副文本在上方使用较小字号。对话、姓名、选项、历史和开场文字过场同步切换；日文直接取自官方文本表。中文、日文、界面各有字体下拉列表、粗体、描边和阴影，文字、描边及阴影颜色均可独立设置，支持色块与RGB滑块实时预览。样式保存在 `saves/font-settings.json`，字幕模式保存在 `saves/settings.json`，重启后恢复；旧设置默认保持仅中文。
 - 环境设置分为显示、文本与字体、阅读、声音、角色语音和系统六页，提供窗口大小、转场与文本窗动画、浓度、日期、自动阅读三档、未读快进、六路声音及20组角色配音、滚轮和后台静音等控制。按住Ctrl或点击“快进”跳过已读文字；允许未读快进可在阅读页开启。字体、语言和颜色样式在“文本与字体”页统一调整。数值使用可拖动滑块，声音页提供音乐、语音和混合试听；Tab / Shift+Tab、方向键与回车可操作整个设置菜单。所有设置自动保存，各页恢复默认和系统页“恢复所有设置”均需确认，后者同时重置字体和窗口设置。原版对照、默认值及当前范围见 [设置说明](docs/settings.md)。
 - 关闭正常阅读的窗口或返回标题时，会写入快速存档；标题页“继续游戏”中的“继续上次”恢复它。
 
-每次鼠标点击结束后，控制台立即输出一组定位日志，以空行结束：点击动作与结果、剧情节点/台词及原脚本行号、当前演出事件与等待、实际背景/CG和重绘文件、转场及GAN图层、配乐/配音/环境声的资源名、原始来源和播放状态。日志区分转场前后画面、声音暂停/结束/设备不可用，并报告缺失动画。可用 `./launch.sh 2>&1 | tee session.log` 保存完整输出。
+鼠标点击日志记录操作结果、剧情节点、原脚本位置、演出事件和当前画面。默认音频摘要列出正在播放的资源。排查音频时可运行 `./launch.sh --verbose-audio 2>&1 | tee session.log` 记录各声道的来源、播放位置和音量。
 
 自动阅读、存读档和错误提示统一显示在对话框右上方，紧贴游戏画面右边缘。常规提示为32px高的浅色细长条，背景从左侧透明雾白渐变至右侧淡蓝，使用深蓝文字。提示在320ms内从右边缘完整滑入，停留后260ms滑出淡隐，整体约3秒；长提示最多三行，完整错误仍写入点击日志。提示不拦截操作，也不跟随场景震动。
 
-重制程序自行管理存档，未实现原引擎存档导入。重制版可迁移所有已接入的旧演出修订，已扩展日期的普通路线结束存档会续入各自的下一日；原作结局与当前范围边界保留结束状态。不同故事修订版使用各自的存档子目录，早期样片存档保留。当前章节采用原转场时间，接入春原拖拽GAN、延时表情、幻想世界I至VII标题及原TCC调色数据；wipe 101、quake 013、泛黄回忆、人物旋转、飞行、弹跳、连击、窗口形态和光效以确定性的原生效果适配；音频设备端时序、原生fade/duck曲线和范围外章节仍需后续工作。
+存档保存在重制版自己的用户数据目录。旧版重制存档按演出修订迁移，已扩展章节的边界存档按实际分支续接。原引擎存档导入尚未实现。
 
 ## 构建
 
@@ -71,27 +71,27 @@ Linux 可通过 `--wayland` 或 `--x11` 显式选择窗口后端，例如 `./lau
 
 Linux 的日常开发构建用 `bash tools/build.sh build --locked`。x86_64下仅本项目通过工作区编译包装器使用medium代码模型，避免内嵌音画超过2GB时的相对寻址溢出；第三方依赖复用既有缓存。配音使用有序编号表，避免编译两万余条字符串匹配分支。通常需要 ALSA 开发包；本机已有 ALSA 运行库时，脚本也可建立私有链接支持，不修改系统目录。
 
-Windows / macOS：`cargo build --release --locked`。
+Windows 和 macOS 的手动 CI 使用 `cargo build --release --locked` 构建发行配置。Windows 移植需先验证包含完整标准资源的发行版可执行文件，再用便携 ZIP 在 Windows 10/11 上检查首次启动、音画和存读档。[平台计划](TODO.md)
 
 日常章节采用增量复查，复用旧章节的记录和编译缓存。4月30日用 `python3 -m unittest discover -s tools -p 'test_april30_chapters.py'` 检查续接和时间线，用 `bash tools/build.sh test --locked april30` 检查新增消息路径、演出及旧存档续接。`python3 tools/verify_chapters.py --groups 18 --skip-smoke` 通过 `./launch.sh` 启动开发版，在独立Xvfb窗口和临时存档中验证日期过场、检查入口、选择、回退和存读档。
 
 需要准备发行包时，先运行 `bash tools/build.sh build --release --locked`，再运行 `python tools/package.py --profile release`。使用 `python3 tools/verify_chapters.py --release` 可指定发行版进行原生复查。
 
-`.github/workflows/desktop.yml` 默认只编译和测试 Linux。推送和PR使用开发版构建，当前只运行 After Story“翌日的坦白”及存档／续接接口的定向 Rust 检查；发行构建、打包和上传归档仅在手动运行时勾选 `build_release` 后执行。预留的 `enable_future_platforms` 手动选项默认关闭，最后进入移植阶段时再开启 Windows 和 macOS。目前仅在本机 Linux 验证；其他平台不能视为已测试。打包工具预留 macOS `.app` 与 Windows `.exe` 的分支。正式对外发行的签名与安装程序需在对应系统上另行准备。
+推送和 PR 默认在 Linux 校验时间线导出、运行 `school_ending_completion` 定向测试并构建开发版。手动运行可用 `build_release` 构建并归档发行包，`enable_future_platforms` 可把 Windows、macOS 加入矩阵。Android 的编译和签名流程待接入。[构建工作流](.github/workflows/desktop.yml)
 
 ## 素材制作与来源
 
-正式图片的读取范围、来源清单、试验与历史目录，以及超分素材的分层规划见 [美术素材目录](assets/art/README.md)。高清包 ZIP 的顶层为 `art-upscaled/`，解压目标是游戏目录中的 `assets/`，该目录不存在时可以先创建。游戏启动时会识别已安装的高清包，并默认启用。
+桌面 4× 高清包默认随安装启用。将 ZIP 顶层的 `art-upscaled/` 解压到可执行文件同级的 `assets/`，重启游戏后可在「Config → 显示与画面 → 高清素材」切换。缺失或过期的单张高清图会回退到标准图，存读档缩略图始终使用标准图。[美术素材目录](assets/art/README.md)
 
-各角色的原版及最新重绘可直接打开 [立绘与事件CG对照页](art-review/index.html)。章节视图已同步至5月6日，共24个章节（含序章）和974个实际引用素材；角色视图收录723张透明差分与75张完整FG画面。原图、现用图和历史对照直接读取已有文件，页面不保存PNG副本，见 [对照页说明](art-review/README.md)。
+[立绘与事件 CG 对照页](art-review/index.html)按人物或章节对照原图、现用图和历史版本。页面直接引用已有图片，收录范围由审阅索引决定。[对照页说明](art-review/README.md)
 
-后续新增或改进含琴美、春原、风子的图片时，统一参阅 [角色绘制指导](docs/character-sprite-guide.md) 的适用范围、文字画法原则、差分保持要求与独立立绘／完整CG提示词模板。制作前按原版命名与脚本筛选本轮人物资源；人物与背景画在一张图中同样执行要求。风子的头顶与刘海衔接修正、表情及道具保留要求也收录其中，具体绘制保留发挥空间。
+制作含琴美、春原、风子或芳野祐介的图片时，按原版命名和脚本定位人物，再核对其在立绘、完整 CG 或背景中的画法与表情。[角色绘制指导](docs/character-sprite-guide.md)
 
-美术：内置 image_gen 重绘的前八张图位于 `assets/art/opening-v3/`，新增两张位于 `assets/art/opening-v4/`。环境对应 `BG300`、`BG031`、`BG033`、`BG080`、`BG011`，人物事件 CG 对应 `FGNG01A`～`E`。对话、姓名和制作人员署名由 Rust 绘制，未烘焙进图像。开场 Key 标识使用原版 `SPSCKEY10` 透明贴图，包含 “presented by” 和图形 Logo，按原 GAN 时序显隐并保持贴图比例；来源与哈希见 `assets/branding/provenance.json`。首页按原版 `STT_BG00` 重绘树林背景，位于 `assets/art/title-v1/`；字标、片假名和版权标识使用原版透明贴图，五项初始菜单由 Rust 绘制。入场、菜单操作、来源与实现范围见 [标题首页](docs/title-screen.md)。未使用的早期全身立绘已清理，当前人物镜头使用完整事件 CG。早期生成记录分别保存在 `assets/art/archive/`。镜头表及美术说明见 [开场场景](docs/opening-eight-scenes.md)，提取工作流程见 [原素材参考说明](docs/original-reference.md)。
+美术：内置 image_gen 重绘的前八张图位于 `assets/art/opening-v3/`，新增两张位于 `assets/art/opening-v4/`。环境对应 `BG300`、`BG031`、`BG033`、`BG080`、`BG011`，人物事件 CG 对应 `FGNG01A`～`E`。对话、姓名和制作人员署名由 Rust 绘制，未烘焙进图像。开场 Key 标识使用原版 `SPSCKEY10` 透明贴图，包含 “presented by” 和图形 Logo，按原 GAN 时序显隐并保持贴图比例；来源与哈希见 `assets/branding/provenance.json`。首页按原版 `STT_BG00` 重绘树林背景，位于 `assets/art/title-v1/`；字标、片假名和版权标识使用原版透明贴图，六项英文菜单由 Rust 绘制。入场、菜单操作、来源与实现范围见 [标题首页](docs/title-screen.md)。未使用的早期全身立绘已清理，当前人物镜头使用完整事件 CG。早期生成记录分别保存在 `assets/art/archive/`。镜头表及美术说明见 [开场场景](docs/opening-eight-scenes.md)，提取工作流程见 [原素材参考说明](docs/original-reference.md)。
 
-字体：默认使用思源黑体 Noto Sans CJK SC，Regular（400）与 Bold（700）从系统 `fonts-noto-cjk` 字体包提取简体中文独立字面，来源及哈希见 `assets/fonts/sans-provenance.json`。首页菜单沿用600字重请求，由黑体 Bold 字面匹配。保留思源宋体作为可选字体，其 Regular 来自 [Noto CJK 官方仓库](https://github.com/notofonts/noto-cjk)，SemiBold 来源见 `assets/fonts/semibold-provenance.json`。OFL 许可附于 `assets/fonts/OFL.txt`，未从游戏目录复制。
+字体：默认使用思源黑体 Noto Sans CJK SC，Regular（400）与 Bold（700）从系统 `fonts-noto-cjk` 字体包提取简体中文独立字面，来源及哈希见 `assets/fonts/sans-provenance.json`。标题英文菜单使用专用字体。保留思源宋体作为可选字体，其 Regular 来自 [Noto CJK 官方仓库](https://github.com/notofonts/noto-cjk)，SemiBold 来源见 `assets/fonts/semibold-provenance.json`。OFL 许可附于 `assets/fonts/OFL.txt`，未从游戏目录复制。
 
-章节制作：`tools/compile_chapters.py` 从原脚本、官方中文表和已复核序章生成生产剧情与演出，从8种原始录音次数及额外通关／变形级别状态共14组初始条件探索实际分支与调用栈，验证全部台词可达。`tools/import_chapter_audio.py` 导入新增原音频和PCM循环点，`tools/export_stage_effects.py` 导出原人物调色表，`tools/catalog_chapter_art.py` 校验生成图片及透明立绘的绘制位置。`tools/import_opening.py` 与 `tools/parse_opening_direction.py` 只重建 `prologue.json` 序章回归基线；随后运行章节编译器更新生产文件。
+章节制作：`tools/compile_chapters.py` 从原脚本、官方中文表和已复核序章生成生产剧情与演出。学园篇按初始条件探索分支与调用栈，After Story 的逐章验收使用相应的继承进度。`tools/import_chapter_audio.py` 导入新增原音频和PCM循环点，`tools/export_stage_effects.py` 导出原人物调色表，`tools/catalog_chapter_art.py` 校验生成图片及透明立绘的绘制位置。`tools/import_opening.py` 与 `tools/parse_opening_direction.py` 只重建 `prologue.json` 序章回归基线；随后运行章节编译器更新生产文件。
 
 原资料：`tools/extract_reference.py` 解包完整图片、原脚本与编译场景、官方中文数据库、声音、动画数据和影片；`tools/index_reference.py` 建立文本编号、原配音及图片的静态对照。分支、跳转和计时指令保留在原脚本中，对照表不等于可执行的完整新剧本。参考库不进入 Git 和运行包；详细路径、重跑命令和验证限制见 [原素材参考说明](docs/original-reference.md)。
 

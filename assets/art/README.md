@@ -1,12 +1,12 @@
 # 美术素材目录
 
-本文件说明游戏现用图片、制作历史与后续超分素材的存放边界。记录日期：2026-11-20。
+标准美术随当前桌面程序嵌入，4× 高清图由可选包在运行时加载。下文列出源图、清单和玩家安装路径。
 
 ## 当前正式读取范围
 
-章节图片由 `build.rs` 扫描以下目录的直接子文件，以PNG文件名作为资源编号；不会递归扫描子目录。资源编号在这些目录间必须唯一，大小写也不能构成冲突。
+构建时从明确列入的目录读取 PNG，以文件名作为章节资源编号。范围包括学园篇、After Story 和片尾等演出目录，资源编号须唯一。下表摘录早期制作目录，完整列表见[构建脚本](../../build.rs)。
 
-| 目录 | 当前PNG数 | 内容 |
+| 目录 | 该批次 PNG 数 | 内容 |
 |---|---:|---|
 | `chapter-one/` | 21 | 早期章节背景及春原差分 |
 | `chapter-two/` | 78 | 早期章节背景、角色差分及事件CG |
@@ -29,7 +29,7 @@
 
 此外，`opening-v3/`、`opening-v4/`、`title-v1/` 及根目录的 `hill.png` 由 `src/render.rs` 显式嵌入；首页标识等图片位于 `assets/branding/`。未使用的早期 `nagisa.png` 已清理。
 
-当前目录按章节和制作批次划分，未按角色集中。琴美75张透明立绘分布在 `april16-18/`、`april19-21/`、`april22/`、`april23-25/` 及 `april28/29/30`、`may01-02/`、`may04-06/` 对应目录，另外16张事件CG `FGKT01A/B/C`、`FGKT02A`～`F`、`FGKT03A/B/C`、`FGKT03A2/B2/C2`、`FGKT05` 分布在 `chapter-two/`、`april19-21/` 、`april28/`、`may01-02/` 与 `may08/`；两类图片需要分别更新人物画法。春原42张（含演出用 `CGSH30` 与三张变脸差分）分布为 `chapter-one/` 11张、`chapter-two/` 21张、`april16-18/` 4张、`april19-21/` 2张、`april23-25/` 1张、`april30/` 3张。查找现用资源以清单中的 `resource` 和 `output` 为准，不根据所在章节猜测版本。
+目录按章节和制作批次划分。以表中早期批次为例，琴美75张透明立绘分布在 `april16-18/`、`april19-21/`、`april22/`、`april23-25/` 及 `april28/29/30`、`may01-02/`、`may04-06/` 对应目录，另外16张事件CG `FGKT01A/B/C`、`FGKT02A`～`F`、`FGKT03A/B/C`、`FGKT03A2/B2/C2`、`FGKT05` 分布在 `chapter-two/`、`april19-21/` 、`april28/`、`may01-02/` 与 `may08/`；两类图片需要分别更新人物画法。春原42张（含演出用 `CGSH30` 与三张变脸差分）分布为 `chapter-one/` 11张、`chapter-two/` 21张、`april16-18/` 4张、`april19-21/` 2张、`april23-25/` 1张、`april30/` 3张。查找现用资源以清单中的 `resource` 和 `output` 为准，不根据所在章节猜测版本。
 
 含琴美、春原、风子或芳野祐介的图片均须执行[角色绘制指导](../../docs/character-sprite-guide.md)，包括完整事件CG、其他前缀的背景内人物和特殊演出。制作前利用 `CGKT/CGSH/CGFU/CGYS`、`FGKT/FGFU` 等原版命名及脚本信息筛选；当前未见 `FGSH` 系列，春原在其他图片中的出现需按原图与脚本确认。芳野事件CG也按原图与脚本确认，不猜测前缀。前缀不是人物有无的保证。整幅图的人物要求须单独写入提示词，分别检查背景、逐名人物画法与实际游戏显示，并把结论关联到现用图片哈希；不能以更新立绘代替更新事件CG。
 
@@ -37,7 +37,7 @@
 
 ## 清单与制作历史
 
-- [chapter-provenance.json](chapter-provenance.json)：1048张章节素材的现用路径、尺寸、哈希与来源。包括761张角色差分、183张背景绑定、97张完整FG画面、1张光玉演出底图及6张日期插画。
+- [chapter-provenance.json](chapter-provenance.json)：章节素材的编号、现用路径、尺寸、哈希与来源，含角色差分、背景、完整 CG 和日期插画。
 - [第17—19章便当CG的杏形象修正](style-trials/kyou-picnic-identity-v3/provenance.json)：按用户指定的现用重制立绘统一 `FGKY04A`～`J` 十张中杏的脸型、紫眼与发型；保留双人／单人、表情、椋与场景，修正前版本留作对照。成图仍在 `april30/` 和 `may01-02/`，逐项检查见[验证记录](style-trials/kyou-picnic-identity-v3/verification.json)。
 - [第19章春原受伤CG形象修正](style-trials/sunohara-injured-identity-v1/provenance.json)：校准 `FGSB01A/B` 中春原的脸型、蓝眼与金发，保留绷带、朋也和各自的对话／大笑及光照差分；成图仍在 `may01-02/`，检查见[验证记录](style-trials/sunohara-injured-identity-v1/verification.json)。
 - [5月7日验证记录](may07-verification.json)：第二十四章、两张新增PNG、368段原配音、日期导航、受击配音绑定及八份旧边界存档的增量验证。完整提示词和输入记录见 [may07/provenance.json](may07/provenance.json)。
@@ -87,7 +87,7 @@ assets/
 
 固定采用 AnimeSharp 整图超分，宽高各4倍，成品使用无损WebP。沿用 `assets/art/` 之后的相对目录和文件名，扩展名改为 `.webp`。只处理正式使用的重绘图，按源文件SHA256去重。不同编号及显式源路径通过清单共享同一个输出。
 
-高清包 ZIP 的顶层是 `art-upscaled/`。玩家将它解压到游戏目录里的 `assets/`，如该目录不存在则先创建。解压后清单位于 `assets/art-upscaled/4x/manifest.json`。
+桌面高清包 ZIP 的顶层是 `art-upscaled/`。玩家将它解压到游戏目录里的 `assets/`，如该目录不存在则先创建。解压后清单位于可执行文件同级的 `assets/art-upscaled/4x/manifest.json`。在工程内用 Cargo 开发构建时，也可从工程根目录的同一路径加载。Android 直接从 ZIP 读取高清图仍在[移植计划](../../TODO.md)中。
 
 入口为 `python3 tools/upscale_assets.py --help`：支持清单、子集、待处理项筛选、环境准备、直接上传、既有结果复用、云端断点推理、增量回传、校验、审阅索引和资源包打包。源文件直接从现用目录上传，不在本地创建图片上传副本。推理、WebP编码和解码像素校验在云端执行，本地进行传输哈希核对。2026年11月25日，1621张整图WebP已全部制作并回传，合计19770356580 bytes，本地源图与成品哈希核对通过；审阅索引已更新为全部素材。
 

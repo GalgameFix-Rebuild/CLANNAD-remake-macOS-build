@@ -7,11 +7,20 @@
     "package": "native executable with notices in tar.gz"
   },
   "windows": {
-    "status": "deferred_until_linux_is_stable",
+    "status": "planned",
     "reserved_window_backend": "winit Win32",
     "reserved_graphics_backend": "wgpu DirectX 12",
     "reserved_audio_backend": "CPAL WASAPI",
-    "reserved_package": ".exe"
+    "target": "Windows 10/11 x64",
+    "reserved_package": "portable ZIP with all standard game assets embedded in clannad-remake.exe",
+    "optional_artwork": "separate 4x artwork pack"
+  },
+  "android": {
+    "status": "planned",
+    "reserved_graphics_backend": "Vulkan",
+    "reserved_audio_backend": "AAudio",
+    "reserved_package": "signed offline APK with standard assets",
+    "optional_artwork": "4x artwork in separate ZIPs"
   },
   "macos": {
     "status": "deferred_until_linux_is_stable",
