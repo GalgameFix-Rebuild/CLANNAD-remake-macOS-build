@@ -83,7 +83,7 @@ Windows 和 macOS 的手动 CI 使用 `cargo build --release --locked` 构建发
 
 桌面 4× 高清包默认随安装启用。将 ZIP 顶层的 `art-upscaled/` 解压到可执行文件同级的 `assets/`，重启游戏后可在「Config → 显示与画面 → 高清素材」切换。缺失或过期的单张高清图会回退到标准图，存读档缩略图始终使用标准图。[美术素材目录](assets/art/README.md)
 
-[立绘与事件 CG 对照页](art-review/index.html)按人物或章节对照原图、现用图和历史版本。页面直接引用已有图片，收录范围由审阅索引决定。[对照页说明](art-review/README.md)
+美术对照、高清对照和界面原型分别在本地 `art-review/`、`upscale-review/`、`ui-preview/` 维护。浅克隆包含游戏源码、正式资源和构建工具。
 
 制作含琴美、春原、风子或芳野祐介的图片时，按原版命名和脚本定位人物，再核对其在立绘、完整 CG 或背景中的画法与表情。[角色绘制指导](docs/character-sprite-guide.md)
 
@@ -95,7 +95,7 @@ Windows 和 macOS 的手动 CI 使用 `cargo build --release --locked` 构建发
 
 原资料：`tools/extract_reference.py` 解包完整图片、原脚本与编译场景、官方中文数据库、声音、动画数据和影片；`tools/index_reference.py` 建立文本编号、原配音及图片的静态对照。分支、跳转和计时指令保留在原脚本中，对照表不等于可执行的完整新剧本。参考库不进入 Git 和运行包；详细路径、重跑命令和验证限制见 [原素材参考说明](docs/original-reference.md)。
 
-个人美术对照页直接引用项目已有PNG，不保存图片副本或独立导出包。原图对照需要本地 `reference/original/` 提取目录；运行 `python3 art-review/prepare.py` 仅刷新路径、布局和哈希索引。
+本地美术对照页直接读取已有图片。备有 `art-review/` 和 `reference/original/` 时，可运行 `python3 art-review/prepare.py` 刷新路径、布局和哈希索引。
 
 5月10日新增21张内置 image_gen 原始PNG（7张背景、14张渚的居家服差分），读取路径与完整提示词见 [美术来源](assets/art/may10/provenance.json)。本章110项美术继续直接读取源文件，没有新增对照页图片副本；增量验证见 [5月10日记录](assets/art/may10-verification.json)。
 

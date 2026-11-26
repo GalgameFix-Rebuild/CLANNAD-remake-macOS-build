@@ -251,7 +251,7 @@ Only the hair-root structure and related hair rendering change.
 4. 每张记录 `resource`、输出路径、原始生成路径、实际尺寸、RGBA情况、SHA-256、完整提示词、各输入图的用途／路径／哈希及生成工具。区分预览和已接入游戏的状态。只保存提示词而不保存输入图版本不足以复现参考关系。
 5. 游戏素材按所属章节放置，更新 `assets/art/chapter-provenance.json`。其中 **`reference` 始终保留对应原版图**，布局工具会读取它；修改底图另存 `generation_reference`，不要把两者混为一谈。运行 `python3 tools/catalog_chapter_art.py` 更新透明边界和GPU布局；不改变PNG。
 6. 若同一资源在 `artifacts/april16-18/`、`artifacts/april19-21/` 等批次下有 `generated/` 元数据或 `staged/` 暂存图，同步到现用版本，避免之后运行 `tools/publish_chapter_art.py` 时覆盖回旧图。布局测量后同步最新边界记录。该发布脚本会读取整批缓存，不能拿旧缓存直接重放。
-7. 审阅页默认保留原始图像与最新重绘；优化测试保留用户要求的上一重绘对照。更新当前来源后运行 `python3 art-review/prepare.py`，只刷新直接引用路径与布局、哈希索引，不为页面复制原图、现用图或历史图。历史对照引用已有原件；若是唯一旧版本，在替换现用图前移动到历史目录，不再额外保留页面副本。清理旧缓存前按哈希确认对应原件，不能误删历史唯一文件。未接入游戏的最新预览使用对应资源的覆盖项。具体见 [审阅页说明](../art-review/README.md)。这是个人审阅工具，不因新增图片修改HTML/CSS/JS、增加分类或发布到云端。
+7. 审阅页默认保留原始图像与最新重绘；优化测试保留用户要求的上一重绘对照。更新当前来源后运行 `python3 art-review/prepare.py`，只刷新直接引用路径与布局、哈希索引，不为页面复制原图、现用图或历史图。历史对照引用已有原件；若是唯一旧版本，在替换现用图前移动到历史目录，不再额外保留页面副本。清理旧缓存前按哈希确认对应原件，不能误删历史唯一文件。未接入游戏的最新预览使用对应资源的覆盖项。本地审阅页的操作见 `art-review/README.md`。这是个人审阅工具，不因新增图片修改HTML/CSS/JS、增加分类或发布到云端。
 8. 对新资源，在 `assets/story/art-review-checkpoints.json` 的分组6追加真实出场节点，供“继续游戏 → 立绘检查”查看。节点必须实际以人物层或完整事件CG背景绑定该资源；已有资源替换时复用原入口，缺少便捷入口的事件CG可补入同组。通过 `python3 tools/compile_chapters.py` 更新生成清单，并确认新节点有检查重放路径；编译器会校验并保留这些入口。不要只改生成的 `checkpoints.json`。
 
 ## 6. 验证到实际游戏画面

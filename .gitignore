@@ -5,6 +5,13 @@
 /assets/art-upscaled/
 /reference/
 /AGENTS.md
+
+# Local artwork review and interface prototypes
+/art-review/
+/ui-preview/
+/upscale-review/
+/assets/art/style-trials/**/*.png
+
 *.log
 *.tmp
 __pycache__/

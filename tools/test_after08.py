@@ -45,10 +45,15 @@ class AfterApril13Tests(unittest.TestCase):
  def test_no_new_media_and_empty_art_chapter_is_preserved(self):
   scope=read('assets/story/after08-scope.json');old_audio=json.loads(subprocess.check_output(['git','show',scope['previous_git_commit']+':assets/audio/provenance.json']));self.assertEqual(old_audio,read('assets/audio/provenance.json')[:len(old_audio)]);self.assertFalse(any(s['kind'] in ('voice','music','sound','ambient') for s in self.steps))
   self.assertFalse((BASE/'assets/art/after08').exists());self.assertFalse(list((BASE/'art-review').rglob('*.png')))
-  data=json.loads((BASE/'art-review/data.js').read_text().removeprefix('window.ART_REVIEW_DATA = ').removesuffix(';\n'))
+ def test_local_art_review_catalog_preserves_the_empty_chapter(self):
+  review = BASE / 'art-review'
+  index = review / 'data.js'
+  if not index.is_file() or not (review / 'chapter_catalog.py').is_file():
+   self.skipTest('Local artwork review files are unavailable')
+  data=json.loads(index.read_text().removeprefix('window.ART_REVIEW_DATA = ').removesuffix(';\n'))
   chapter=next(c for c in data['chapters'] if c['date']==CHAPTER_KEY);self.assertEqual(chapter['resources'],[])
   # Rebuilding the catalog must retain the authored chapter even with zero images.
-  sys.path.insert(0,str(BASE/'art-review'))
+  sys.path.insert(0,str(review))
   from chapter_catalog import build_chapters
   result={'characters':data['characters']}
   build_chapters(BASE,result,lambda path,*args,**kwargs:{'src':'../'+str(path.relative_to(BASE)),'sha256':'cached'})
