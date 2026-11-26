@@ -12,6 +12,12 @@
 /upscale-review/
 /assets/art/style-trials/**/*.png
 
+# Local chapter tooling and original-game probes
+/tools/chapter-explorer/
+/tools/probes/
+/tools/chapter-test-revisions.json
+/tools/requirements-reference.txt
+
 # Local Python tools, with exceptions for build, CI and release workflows
 /tools/**/*.py
 !/tools/prepare_linux.py
