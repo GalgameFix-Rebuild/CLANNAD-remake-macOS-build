@@ -67,7 +67,7 @@ Linux 可通过 `--wayland` 或 `--x11` 显式选择窗口后端，例如 `./lau
 
 ## 构建
 
-安装 Rust 1.94 或更高版本，以及 Node.js 18 或更高版本。构建时用 Node.js 生成时间线布局，运行游戏只需原生程序。依赖版本锁定在 `Cargo.lock`。
+安装 Rust 1.94 或更高版本、Node.js 18 或更高版本、Python 3 和 FFmpeg（含 ffprobe）。构建时用 Node.js 生成时间线布局，用 FFmpeg 把两段 TV 结局视频转换为可定位到单帧的游戏资源。转换结果缓存在 Cargo 构建目录，运行游戏只需原生程序。依赖版本锁定在 `Cargo.lock`。
 
 Linux 的日常开发构建用 `bash tools/build.sh build --locked`。x86_64下仅本项目通过工作区编译包装器使用medium代码模型，避免内嵌音画超过2GB时的相对寻址溢出；第三方依赖复用既有缓存。配音使用有序编号表，避免编译两万余条字符串匹配分支。通常需要 ALSA 开发包；本机已有 ALSA 运行库时，脚本也可建立私有链接支持，不修改系统目录。
 

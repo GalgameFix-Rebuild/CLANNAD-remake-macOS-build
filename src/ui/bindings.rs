@@ -33,6 +33,8 @@ pub enum HeldInput {
 pub(super) struct InputState {
     pub edit: Option<Edit>,
     pub held: HashSet<HeldInput>,
+    /// Presses used for fast-forward. Ignore the matching releases over other controls.
+    pub skip_clicks: HashSet<MouseButton>,
 }
 
 impl Ui {

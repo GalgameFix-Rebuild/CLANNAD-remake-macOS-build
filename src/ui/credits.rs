@@ -15,6 +15,7 @@ const FIELD: Rect = [58., 351., 512., 306.];
 const BACK: Rect = [1028., 597., 146., 44.];
 const SERIF: &str = "Noto Serif CJK SC";
 const GARAMOND: &str = "EB Garamond";
+const STAFF_NAME_SIZE: f32 = 16.9;
 const INK: [u8; 4] = [35, 62, 55, 255];
 const GOLD: [u8; 4] = [117, 91, 53, 255];
 const CREAM: [u8; 4] = [247, 239, 219, 255];
@@ -225,7 +226,7 @@ impl Ui {
                 DEFAULT_FAMILY,
                 [111, 97, 79, 255],
             );
-            label(f, people, 845., y, 16.9, SERIF, INK);
+            label(f, people, 845., y, STAFF_NAME_SIZE, SERIF, INK);
         }
         label(
             f,
@@ -245,7 +246,7 @@ impl Ui {
             ("suzutan", 924., 551.),
             ("Mirau", 1002., 551.),
         ] {
-            label(f, name, x, y, 16.9, SERIF, INK);
+            label(f, name, x, y, STAFF_NAME_SIZE, SERIF, INK);
         }
 
         let rule = entrance(ms, 90, 680.);
@@ -258,12 +259,12 @@ impl Ui {
         label(f, "重制制作", 628., 390., 16.3, SERIF, GOLD)
             .style
             .tracking = 0.12;
-        let name = label(f, "MuRongxin", 718., 388., 45.4, GARAMOND, INK);
+        let name = label(f, "MuRongxin", 718., 390., STAFF_NAME_SIZE, GARAMOND, INK);
         name.style.italic = true;
         name.style.tracking = -0.025;
         let reveal = entrance(ms, 260, 610.);
         if reveal < 1. {
-            name.clip = Some([712., 338., 220. * reveal, 95.]);
+            name.clip = Some([716., 368., 5. * STAFF_NAME_SIZE * reveal, 44.]);
         }
         for (work, x) in [
             ("程序与界面设计", 628.),

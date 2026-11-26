@@ -1419,7 +1419,7 @@ mod tests {
         let (mut ui, p) = ui("whole-route-save");
         ui.perform(Action::Start(false));
         for _ in 0..20000 {
-            if ui.view == View::End {
+            if ui.director.gate == Gate::Finished {
                 break;
             }
             match ui.director.gate {
@@ -1437,13 +1437,13 @@ mod tests {
                 _ => panic!("unexpected chapter gate"),
             }
         }
-        assert_eq!(ui.view, View::End);
+        assert_eq!(ui.view, View::Title);
         assert!(std::fs::metadata(ui.slot(0)).unwrap().len() <= persistence::MAX_SAVE_BYTES);
         let saved = persistence::read_snapshot(&ui.slot(0)).unwrap();
         assert!(saved.history.len() > 350);
         ui.perform(Action::Start(false));
         ui.load(0);
-        assert_eq!(ui.view, View::End);
+        assert_eq!(ui.view, View::Title);
         assert_eq!(ui.engine.node().id, saved.node_id);
         assert_eq!(ui.direction_history.len(), saved.history.len());
         std::fs::remove_dir_all(p).unwrap();
@@ -1470,7 +1470,7 @@ mod tests {
         let cues = ui.director.tick(0);
         ui.apply_cues(cues);
         for _ in 0..40000 {
-            if ui.view == View::End {
+            if ui.director.gate == Gate::Finished {
                 break;
             }
             match ui.director.gate {
@@ -1501,7 +1501,7 @@ mod tests {
                 _ => panic!("unexpected April-27 gate"),
             }
         }
-        assert_eq!(ui.view, View::End);
+        assert_eq!(ui.view, View::Title);
         assert!(std::fs::metadata(ui.slot(0)).unwrap().len() <= persistence::MAX_SAVE_BYTES);
         let saved = persistence::read_snapshot(&ui.slot(0)).unwrap();
         assert_eq!(saved.history.len(), 1000);
@@ -1509,7 +1509,7 @@ mod tests {
         assert_eq!(saved.direction.as_ref(), Some(&ui.director.snapshot()));
         ui.perform(Action::Start(false));
         ui.load(0);
-        assert_eq!(ui.view, View::End);
+        assert_eq!(ui.view, View::Title);
         assert_eq!(ui.engine.node().id, saved.node_id);
         assert_eq!(ui.direction_history.len(), saved.history.len());
         assert_eq!(ui.director.snapshot(), saved.direction.unwrap());

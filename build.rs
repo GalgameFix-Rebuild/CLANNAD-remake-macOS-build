@@ -256,6 +256,7 @@ fn main() {
                 .filter(|p| p.extension().is_some_and(|s| s == "png")),
         );
     }
+    arts.push(base.join("assets/art/title-v1/STT_BG10.png"));
     arts.sort();
     println!("cargo:rerun-if-changed=assets/art/chapter-layout.tsv");
     let layouts = fs::read_to_string(base.join("assets/art/chapter-layout.tsv")).unwrap();
@@ -342,7 +343,28 @@ pub fn art(resource:&str)->Option<&'static Art>{
     source.push_str("];\npub static SZZC_FRAME_FILES: &[&str] = &[\n");
     for name in &memory_frames { source.push_str(&format!("{name:?},\n")); }
     source.push_str("];\n");
+    println!("cargo:rerun-if-changed=assets/cinematics/tv-ending");
+    println!("cargo:rerun-if-changed=tools/import_tv_ending.py");
+    let tv_folder = PathBuf::from(env::var_os("OUT_DIR").unwrap()).join("tv-ending");
+    let python = if cfg!(windows) { "python" } else { "python3" };
+    let status = Command::new(python).arg("tools/import_tv_ending.py").arg(&tv_folder)
+        .current_dir(&base).status().expect("Python is required to prepare the ending movie");
+    assert!(status.success(), "could not prepare the two ending clips with FFmpeg");
+    let mut banks: Vec<_> = fs::read_dir(&tv_folder).unwrap().map(|e| e.unwrap().path())
+        .filter(|p| p.extension().is_some_and(|ext| ext == "mjpg")).collect();
+    banks.sort();
+    assert!(!banks.is_empty(), "missing TV ending frames");
+    source.push_str("pub static TV_ENDING_BANKS: &[&[u8]] = &[\n");
+    for bank in banks {
+        source.push_str(&embedded.slice(&bank));
+        source.push_str(",\n");
+    }
+    source.push_str("];\n");
+    let sizes = embedded.slice(&tv_folder.join("sizes.le32"));
+    source.push_str(&format!("pub static TV_ENDING_SIZES: &[u8] = {sizes};\n"));
     source.push_str("pub static MUSIC_ASSETS: &[(&str,&[u8])] = &[\n");
+    let soundtrack = embedded.slice(&tv_folder.join("soundtrack.ogg"));
+    source.push_str(&format!("(\"TV_ENDING\",{soundtrack}),\n"));
     for (resource, filename) in [
         ("BGM26A", "fantasy.ogg"),
         ("BGM01", "town.ogg"),

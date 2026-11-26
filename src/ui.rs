@@ -216,39 +216,6 @@ pub struct Ui {
     read_dirty: bool,
 }
 impl Ui {
-    fn mei_ending(&self) -> bool {
-        self.engine.node().id == "mei.07054750"
-            && self.director.gate == clannad_remake::direction::Gate::Finished
-            && self
-                .director
-                .state
-                .flags
-                .get("@春原・芽衣シナリオをクリアした")
-                == Some(&1)
-    }
-    fn completed_ending_title(&self) -> Option<&'static str> {
-        use clannad_remake::direction::Gate;
-        if self.director.gate != Gate::Finished { return None; }
-        Some(match self.engine.node().id.as_str() {
-            "mei.07054750" => "春原与芽衣 · 结局",
-            "misae.10027710" => "美佐枝 · 结局",
-            "kappei.11032260" => "胜平 · 结局",
-            "yukimura-ending.09002590" => "幸村 · 结局",
-            "chapter17.yukine.08054380" => "有纪宁 · 结局",
-            "chapter22.ryou.02074410" | "chapter31.ryou.02120220" => "藤林姐妹 · 结局",
-            "chapter31.tomoyo.05090490" => "智代 · 结局",
-            "chapter31.nagisa.18149930" => "渚 · 学园篇结局",
-            "kotomi-epilogue.03115110" => "琴美 · 结局",
-            "chapter35.fuko.04110320" | "chapter35.fuko.04110710" => "风子 · 结局",
-            "chapter16.79760" | "chapter16.89270" | "chapter16.90400"
-            | "chapter25.tomoyo.05066580" | "chapter28.nagisa.18143250"
-            | "chapter28.nagisa.18143950" | "chapter34.fuko.04105720"
-            | "kotomi-bad-epilogue.03117710" | "misae.10014620"
-            | "nagisa-departure.18110330" | "school-ending.00091040"
-            | "sunohara-ending.06001960" => "故事结束",
-            _ => return None,
-        })
-    }
     pub fn cursor_visible(&self) -> bool {
         self.view != View::Play || !self.director.state.effects.cursor_hidden
     }
@@ -442,6 +409,7 @@ impl Ui {
             });
     }
     fn apply_cues(&mut self, cues: Vec<Cue>) {
+        let ended = matches!(cues.last(), Some(Cue::End));
         let mut message_changed = false;
         for cue in cues {
             match cue {
@@ -478,21 +446,21 @@ impl Ui {
                 }
                 Cue::Music(resource) => {
                     let theme = music_theme(&resource);
+                    if theme == clannad_remake::movies::TV_ENDING {
+                        self.audio.play_voice(None);
+                        self.audio.stop_effects();
+                    }
                     self.audio.restore_music(theme, 0);
                     if self.audio.available() {
                         self.heard_music(theme);
                     }
                 }
                 Cue::Voice(id) => self.audio.play_voice(Some(&id)),
+                Cue::StopMusic => self.audio.stop_music(),
                 Cue::Sound { resource, channel } => self.audio.play_effect(&resource, channel),
                 Cue::Achievement(id) if !self.review_mode => self.achievements.queue(id, true),
                 Cue::Achievement(_) => {}
-                Cue::End => {
-                    self.view = View::End;
-                    self.audio.play_voice(None);
-                    self.audio.stop_ambient();
-                    self.autosave();
-                }
+                Cue::End => {} // Finish after recording the final message and permanent flags.
             }
         }
         if !self.review_mode {
@@ -506,9 +474,17 @@ impl Ui {
         }
         self.audio
             .set_music_gain(self.director.state.music.gain(self.director.now_ms));
-        self.sync_ambience();
+        if ended {
+            self.toast = None;
+        }
         self.sync_story_progress();
         self.save_achievements();
+        if ended {
+            self.autosave();
+            self.show_story_end();
+        } else {
+            self.sync_ambience();
+        }
     }
     fn sync_ambience(&mut self) {
         // Only original PCM loop commands start ambient tracks. SIZEN is
@@ -625,22 +601,36 @@ impl Ui {
         })();
         match restored {
             Ok(review) => {
+                self.toast = None;
                 self.stop_skipping();
                 self.review_mode = review;
-                self.install_story_globals();
-                self.navigation.clear();
-                self.view = if self.director.gate == clannad_remake::direction::Gate::Finished {
-                    View::End
+                if self.director.is_story_ending() {
+                    self.restore_ending_progress();
                 } else {
-                    View::Play
-                };
+                    self.install_story_globals();
+                }
+                self.navigation.clear();
                 self.line_changed();
-                self.sync_audio(true);
-                self.audio.resume_scene_audio();
                 self.last_tick = Instant::now();
-                self.notify("已回到存档位置");
+                self.resume_story_view();
+                if self.view != View::Title {
+                    self.notify("已回到存档位置");
+                }
             }
             Err(error) => self.notify(format!("读取失败：{error}")),
+        }
+    }
+    fn resume_story_view(&mut self) {
+        if self.director.is_story_ending() {
+            self.show_story_end();
+        } else {
+            self.view = if self.director.gate == clannad_remake::direction::Gate::Finished {
+                View::End
+            } else {
+                View::Play
+            };
+            self.sync_audio(true);
+            self.audio.resume_scene_audio();
         }
     }
     pub fn perform(&mut self, action: Action) -> Signal {
@@ -903,7 +893,7 @@ impl Ui {
                 if self.view == View::Play
                     && self.director.gate == clannad_remake::direction::Gate::Finished
                 {
-                    self.view = View::End;
+                    self.show_story_end();
                 }
                 if !matches!(self.view, View::Settings | View::Fonts)
                     && (self.view == View::Play
@@ -1222,8 +1212,7 @@ impl Ui {
         if self.view == View::Play && !closing {
             let cues = self.director.tick(delta);
             self.apply_cues(cues);
-        }
-        if self.view == View::Title {
+        } else if self.view == View::Title {
             self.tick_title(delta);
         }
         self.tick_choices(delta);
@@ -1469,6 +1458,11 @@ impl Ui {
     }
 
     fn draw_story_stage(&self, f: &mut Frame, state: &StageState, now: u64, hide_portraits: bool, in_play: bool) {
+        if state.effects.route_credits.is_some() && clannad_remake::credits::misae_prelude(&state.flags) {
+            // The credits take over the final scene, including its existing FGMS15 portrait.
+            draw_stage(f, "BG043B", &[], 1.);
+            return;
+        }
         let transition = state.transition.as_ref();
         if let Some(transition) = transition.filter(|t| t.progress(now) < 1.) {
             let fade = transition.progress(now);
@@ -1568,9 +1562,13 @@ impl Ui {
         stage::overlays(
             f,
             &state.effects,
+            &state.flags,
             now,
             self.settings.text_mode.primary() == FontTarget::Japanese,
         );
+        if !self.hidden {
+            true_credits::draw_subtitles(f, &state.effects, now);
+        }
         if let Some(skill) = &state.effects.skill_master {
             let t =
                 (now.saturating_sub(skill.started_ms) as f32 / 1000.).min(1.);
@@ -1738,7 +1736,7 @@ impl Ui {
                     ),
                     (
                         "skip",
-                        if self.skipping || self.skip_held {
+                        if self.is_fast_forwarding() {
                             "停止快进"
                         } else {
                             "快进"
@@ -1800,7 +1798,7 @@ impl Ui {
                     View::Settings => "环境设置",
                     View::Fonts => "文本与字体",
                     View::Scenes => "开场场景",
-                    View::End => self.completed_ending_title().unwrap_or("章节结束"),
+                    View::End => "章节结束",
                     _ => "",
                 };
                 if matches!(self.view, View::Settings | View::Fonts) {
@@ -1858,11 +1856,7 @@ impl Ui {
                     View::End => {
                         f.text(
                             "end_note",
-                            if self.mei_ending() {
-                                "春原与芽衣的故事已结束。".into()
-                            } else if self.completed_ending_title().is_some() {
-                                "这条路线的故事已结束。".into()
-                            } else if self.director.state.date.starts_with("After Story") {
+                            if self.director.state.date.starts_with("After Story") {
                                 format!("已读完{}。",self.director.state.date)
                             } else {
                                 format!(
@@ -2308,7 +2302,7 @@ mod tests {
         std::fs::remove_dir_all(path).unwrap();
     }
     #[test]
-    fn end_save_and_back_keep_the_end_view_and_pause_keeps_the_clock() {
+    fn ending_save_and_back_return_to_title_and_pause_keeps_the_clock() {
         let (mut ui, path) = temporary_ui("end");
         let final_node = "misae.10014620".to_owned();
         ui.perform(Action::Jump(final_node));
@@ -2317,11 +2311,11 @@ mod tests {
         ui.apply_cues(cues);
         // Inspection does not autosave; a deliberate save can retain its exact end state.
         ui.save(0);
-        assert_eq!(ui.view, View::End);
+        assert_eq!(ui.view, View::Title);
         ui.perform(Action::Back);
-        assert_eq!(ui.view, View::End);
+        assert_eq!(ui.view, View::Title);
         ui.load(0);
-        assert_eq!(ui.view, View::End);
+        assert_eq!(ui.view, View::Title);
         ui.perform(Action::Jump("hill.sigh".into()));
         let before = ui.director.snapshot();
         ui.perform(Action::Open(View::Settings));
@@ -2383,10 +2377,10 @@ mod school_route_ui_tests {
     use super::*;
     use clannad_remake::direction::Gate;
     #[test]
-    fn school_routes_completed_endings_show_conclusions_after_real_playback() {
+    fn school_routes_completed_endings_return_to_title_after_playback() {
         let path=std::env::temp_dir().join(format!("clannad-school-end-{}",std::process::id()));
         let mut ui=Ui::new(path.clone()).unwrap();
-        for (id,title) in [("misae.10027710","美佐枝 · 结局"),("kappei.11032260","胜平 · 结局"),("yukimura-ending.09002590","幸村 · 结局"),("nagisa-departure.18110330","故事结束")] {
+        for id in ["misae.10027710", "kappei.11032260", "yukimura-ending.09002590", "nagisa-departure.18110330"] {
             ui.perform(Action::Jump(id.into()));
             for _ in 0..2500 {
                 let cues=match ui.director.gate {
@@ -2397,10 +2391,9 @@ mod school_route_ui_tests {
                     Gate::Choice=>panic!("Unexpected ending choice"),
                 };ui.apply_cues(cues);
             }
-            assert_eq!(ui.view,View::End);
-            let f=ui.frame();
-            assert_eq!(f.text.iter().find(|t|t.id=="panel_heading").unwrap().value,title);
-            assert_eq!(f.text.iter().find(|t|t.id=="end_note").unwrap().value,"这条路线的故事已结束。");
+            assert_eq!(ui.view, View::Title, "{id}");
+            assert!(ui.navigation.is_empty());
+            assert!(!ui.frame().text.iter().any(|text| text.id == "end_note"));
         }
         if path.exists() { std::fs::remove_dir_all(path).unwrap(); }
     }

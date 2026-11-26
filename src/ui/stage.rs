@@ -286,6 +286,7 @@ fn draw_album_title(
 pub(super) fn overlays(
     f: &mut Frame,
     effects: &clannad_remake::direction::StageEffects,
+    flags: &std::collections::HashMap<String, i32>,
     now: u64,
     japanese: bool,
 ) {
@@ -303,18 +304,20 @@ pub(super) fn overlays(
     super::true_credits::draw(f,effects,now);
     if let Some(start) = effects.route_credits {
         let elapsed = now.saturating_sub(start);
-        // The normal ending first fades its final CG to white over 20 seconds.
-        f.rect(
-            [0., 0., 1280., 720.],
-            [1., 1., 1., (elapsed as f32 / 20000.).min(1.)],
-        );
-        let y = 742.5 - ((elapsed.saturating_sub(21000) as f32 / 118000.).clamp(0., 1.)) * 4582.5;
-        for i in 0..3 {
-            if let Some(art) = clannad_remake::assets::art(&format!("SR_NAME3_{i}")) {
+        let white = (elapsed as f32 / 20000.).min(1.);
+        if clannad_remake::credits::misae_prelude(flags) && elapsed < 10000 {
+            // Native text is composited after the quads, so apply both source fades.
+            let alpha = (1. - elapsed as f32 / 10000.) * (1. - white);
+            super::draw_native_caption(f, "FGMS15", alpha, 360.);
+        }
+        f.rect([0., 0., 1280., 720.], [1., 1., 1., white]);
+        let roll = clannad_remake::credits::SchoolRoll::from_flags(flags);
+        let (y, fade) = roll.scroll(elapsed);
+        for (i, sheet) in roll.sheets.iter().enumerate() {
+            if let Some(art) = clannad_remake::assets::art(sheet) {
                 f.image([160., y + i as f32 * 1500., 960., 1500.], art.texture, 1.);
             }
         }
-        let fade = ((elapsed.saturating_sub(132000) as f32) / 3400.).min(1.);
         f.rect([0., 0., 1280., 720.], [1., 1., 1., fade]);
         if elapsed >= 137000 {
             let opacity = if elapsed < 142000 {
@@ -933,6 +936,41 @@ mod may_tests {
     use super::*;
     use clannad_remake::direction::{Movie, StageEffects};
     #[test]
+    fn school_credits_follow_session_flags_and_fade_the_localized_misae_card() {
+        use crate::fonts::TextMode;
+        let effects = StageEffects { route_credits: Some(100), ..Default::default() };
+        for (anarchy, kotomi, variant) in [(0, 0, 3), (0, 1, 2), (1, 0, 1), (1, 1, 1)] {
+            let flags = [("@アナキーエンドロール".into(), anarchy), ("@ことみエンドロール".into(), kotomi)].into();
+            let mut frame = Frame::default();
+            overlays(&mut frame, &effects, &flags, 60100, false);
+            for sheet in 0..3 {
+                let art = clannad_remake::assets::art(&format!("SR_NAME{variant}_{sheet}")).unwrap();
+                assert!(frame.quads.iter().any(|q| q.texture == art.texture));
+            }
+            assert!(frame.text.is_empty());
+        }
+
+        let flags = [("@美佐枝エンドロール".into(), 1)].into();
+        let caption = clannad_remake::captions::get("FGMS15").unwrap();
+        for (mode, expected) in [
+            (TextMode::Chinese, vec![caption.chinese.as_str()]),
+            (TextMode::Japanese, vec![caption.japanese.as_str()]),
+            (TextMode::BilingualChinese, vec![caption.chinese.as_str(), caption.japanese.as_str()]),
+        ] {
+            for (elapsed, opacity) in [(0, 255), (5000, 95), (10000, 0), (20000, 0)] {
+                let mut frame = Frame { text_mode: mode, ..Default::default() };
+                overlays(&mut frame, &effects, &flags, 100 + elapsed, mode == TextMode::Japanese);
+                if opacity == 0 {
+                    assert!(frame.text.is_empty());
+                } else {
+                    assert_eq!(frame.text.iter().map(|t| t.value.as_str()).collect::<Vec<_>>(), expected);
+                    assert!(frame.text.iter().all(|t| t.color[3] == opacity));
+                }
+            }
+        }
+    }
+
+    #[test]
     fn may01_02_cinematics_use_source_cadence_ratio_credits_and_new_hand_art() {
         let mut effects = StageEffects::default();
         effects.movie = Some(Movie {
@@ -942,7 +980,7 @@ mod may_tests {
         });
         for (elapsed, index) in [(0, 0), (1001, 30), (152818, 4565)] {
             let mut frame = Frame::default();
-            overlays(&mut frame, &effects, 100 + elapsed, false);
+            overlays(&mut frame, &effects, &Default::default(), 100 + elapsed, false);
             let quad = frame
                 .quads
                 .iter()
@@ -957,11 +995,11 @@ mod may_tests {
         effects.route_credits = Some(100);
         for (elapsed, alpha) in [(0, 0.), (10000, 0.5), (20000, 1.)] {
             let mut frame = Frame::default();
-            overlays(&mut frame, &effects, 100 + elapsed, false);
+            overlays(&mut frame, &effects, &Default::default(), 100 + elapsed, false);
             assert_eq!(frame.quads[0].tint[3], alpha);
         }
         let mut frame = Frame::default();
-        overlays(&mut frame, &effects, 45100, false);
+        overlays(&mut frame, &effects, &Default::default(), 45100, false);
         for i in 0..3 {
             let art = clannad_remake::assets::art(&format!("SR_NAME3_{i}")).unwrap();
             assert!(frame.quads.iter().any(|q| q.texture == art.texture));
@@ -969,7 +1007,7 @@ mod may_tests {
         effects.route_credits = None;
         effects.light_gain = Some(100);
         let mut frame = Frame::default();
-        overlays(&mut frame, &effects, 3100, false);
+        overlays(&mut frame, &effects, &Default::default(), 3100, false);
         let hand = clannad_remake::assets::art("SHGET00").unwrap();
         assert!(frame.quads.iter().any(|q| q.texture == hand.texture));
         assert!(frame.quads.len() > 8);
@@ -1031,14 +1069,14 @@ mod may04_06_tests {
             white_started_ms: None,
         });
         let mut frame = Frame::default();
-        overlays(&mut frame, &e, 2000, false);
+        overlays(&mut frame, &e, &Default::default(), 2000, false);
         assert!(frame.text.iter().any(|t| t.value == "IX"));
         e.fantasy_title = None;
         e.fuko_teaser=Some(serde_json::from_value(serde_json::json!({"text":"最终海星使·风子","japanese":"ファイナルヒトデ使い・風子","started_ms":100,"duration_ms":640})).unwrap());
         let mut a = Frame::default();
         let mut b = Frame::default();
-        overlays(&mut a, &e, 100, false);
-        overlays(&mut b, &e, 740, true);
+        overlays(&mut a, &e, &Default::default(), 100, false);
+        overlays(&mut b, &e, &Default::default(), 740, true);
         assert!(a.text.iter().any(|t| t.value == "最终海星使·风子"));
         assert!(
             b.text
@@ -1094,14 +1132,14 @@ mod may12_tests {
                 ..Default::default()
             };
             let mut frame = Frame::default();
-            overlays(&mut frame, &effects, 1750, false);
+            overlays(&mut frame, &effects, &Default::default(), 1750, false);
             let q = frame.quads.last().unwrap();
             assert!(q.additive);
             assert_eq!(q.rect, [0., 0., 1280., 720.]);
             assert!((q.tint[3] - expected).abs() < 0.001);
         }
         let mut frame = Frame::default();
-        overlays(&mut frame, &Default::default(), 1750, false);
+        overlays(&mut frame, &Default::default(), &Default::default(), 1750, false);
         assert!(frame.quads.is_empty());
     }
 }

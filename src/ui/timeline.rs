@@ -641,17 +641,11 @@ impl Ui {
         self.stop_skipping();
         self.automatic = false;
         self.choices = Default::default();
-        self.view = if self.director.gate == clannad_remake::direction::Gate::Finished {
-            View::End
-        } else {
-            View::Play
-        };
         self.departure = Some(self.director.snapshot());
         self.line_changed();
         self.last_tick = Instant::now();
         self.submillis_us = 0;
-        self.audio.resume_scene_audio();
-        self.sync_audio(true);
+        self.resume_story_view();
         if let Err(error) = self.write_slot(0) {
             self.notify(format!("续玩进度保存失败：{error}"));
         }

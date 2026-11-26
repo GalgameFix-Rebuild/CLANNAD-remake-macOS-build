@@ -398,12 +398,8 @@ impl MenuState {
 
 fn source(ui: &Ui) -> (usize, Option<&'static [u8]>, [f32; 2], [u8; 3]) {
     if ui.title_background() {
-        return (
-            crate::render::TITLE_BACKGROUND_TEXTURE,
-            Some(include_bytes!("../../assets/art/title-v1/grove.png")),
-            [1672., 941.],
-            [230, 240, 235],
-        );
+        let art = ui.title_art();
+        return (art.texture, Some(art.bytes), art.size, [230, 240, 235]);
     }
     let resource = ui
         .director

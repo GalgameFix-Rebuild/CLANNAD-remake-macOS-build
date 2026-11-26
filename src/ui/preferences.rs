@@ -112,6 +112,10 @@ impl Ui {
         crate::audio::voice_preview_id(character).map(str::to_owned)
     }
 
+    pub fn is_fast_forwarding(&self) -> bool {
+        self.view == View::Play && !self.skip_blocked && (self.skipping || self.skip_held)
+    }
+
     pub fn set_skip_held(&mut self, held: bool) {
         if held != self.skip_held {
             self.skip_blocked = false;
@@ -153,7 +157,7 @@ impl Ui {
 
     pub(super) fn update_skipping(&mut self) {
         if self.director.state.effects.true_credits.is_some() || self.director.state.effects.movie.as_ref().is_some_and(|m| m.resource == "SZZC") { return; }
-        if self.view != View::Play || !(self.skipping || self.skip_held) || self.skip_blocked {
+        if !self.is_fast_forwarding() {
             return;
         }
         match self.director.gate {

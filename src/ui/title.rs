@@ -8,7 +8,37 @@ use std::f32::consts::{PI, TAU};
 use std::sync::LazyLock;
 use winit::keyboard::{Key, NamedKey};
 
-pub(super) const INTRO_MS: u64 = 5200;
+// _system_title.ss #Pre_Menu. Menu items appear together after the logo.
+#[derive(Clone, Copy)]
+struct TitleIntro {
+    hold: u64,
+    fade: u64,
+    pause: u64,
+    logo: u64,
+    from_black: bool,
+    warm: bool,
+}
+
+impl TitleIntro {
+    const STARTUP: Self = Self { hold: 1200, fade: 1500, pause: 0, logo: 1000, from_black: false, warm: false };
+
+    fn from_ending(flags: &HashMap<String, i32>) -> Self {
+        // Shared staff rolls return directly with the slow, warm preset (seen9999).
+        let (hold, fade, pause, logo) = match flags.get("@タイトル＿速さ") {
+            Some(2) => (2200, 4000, 2000, 1500),
+            Some(0) => (1200, 1500, 0, 1000),
+            _ => (1800, 2400, 0, 1500),
+        };
+        let fade_mode = flags.get("@タイトル＿フェード").copied().unwrap_or(2);
+        Self { hold, fade, pause,
+            logo: if flags.get("@タイトル＿順序") == Some(&0) { 0 } else { logo },
+            from_black: fade_mode == 0, warm: fade_mode == 2,
+        }
+    }
+
+    fn menu_start(self) -> u64 { self.hold + self.fade + self.pause + self.logo }
+    fn duration(self) -> u64 { self.menu_start() + 1500 }
+}
 const TITLE_AXIS: f32 = 1000.;
 const MENU_Y: f32 = 293.76;
 const MENU_STEP: f32 = 52.;
@@ -138,6 +168,7 @@ impl WordMotion {
 #[derive(Default)]
 pub(super) struct TitleState {
     pub elapsed_ms: u64,
+    ending_intro: Option<TitleIntro>,
     orb_elapsed_ms: u64,
     pub selection: usize,
     pub pending: Option<(usize, u64)>,
@@ -183,6 +214,61 @@ mod tests {
         assert!(!ui.hidden);
         std::fs::remove_dir_all(path).ok();
     }
+    #[test]
+    fn true_ending_title_uses_ushio_grove_after_viewing_the_ending() {
+        let (mut ui, _) = ui("ushio-grove");
+        ui.story_progress.flags.insert("@光".into(), 13);
+        for (rescued, seen, original, count) in [
+            (0, 0, "STT_BG00", 13), (1, 0, "STT_BG00", 0), (1, 1, "STT_BG10", 0),
+        ] {
+            ui.story_progress.flags.insert("@渚は助けた".into(), rescued);
+            ui.story_progress.flags.insert("@トゥルーエンドを見た".into(), seen);
+            let mut frame = Frame::default();
+            ui.draw_title_background(&mut frame);
+            assert_eq!(ui.title_art().resource, original);
+            assert_eq!(frame.quads[0].texture, ui.title_art().texture);
+            assert_eq!(frame.quads.len(), 1 + count);
+        }
+    }
+
+    #[test]
+    fn ending_intro_uses_authored_white_black_and_skip_timing() {
+        let (mut ui, _) = ui("ending-intro-timing");
+        let flags = [
+            ("@タイトル＿速さ".into(), 2),
+            ("@タイトル＿順序".into(), 1),
+            ("@タイトル＿フェード".into(), 2),
+        ].into();
+        let intro = TitleIntro::from_ending(&flags);
+        assert_eq!((intro.menu_start(), intro.duration()), (9700, 11200));
+        ui.title.ending_intro = Some(intro);
+        ui.tick_title(4200);
+        let frame = ui.frame();
+        assert!(frame.quads.iter().any(|q| q.rect == [0., 0., 1280., 720.] && q.tint == [1., 1., 1., 0.5]));
+        assert!(frame.quads.iter().any(|q| q.texture == crate::render::TITLE_WORDMARK_TEXTURE && q.tint[3] == 0.));
+        assert!(ui.buttons.is_empty());
+        ui.tick_title(4750);
+        let frame = ui.frame();
+        assert!(frame.quads.iter().any(|q| q.texture == crate::render::TITLE_WORDMARK_TEXTURE && q.tint[3] == 0.5));
+        assert!(ui.buttons.is_empty());
+        ui.tick_title(2250);
+        ui.frame();
+        assert!(ui.title.ready() && ui.title.ending_intro.is_none());
+        assert_eq!(ui.buttons.len(), MENU_ITEMS.len());
+
+        let black = TitleIntro::from_ending(&[
+            ("@タイトル＿速さ".into(), 0),
+            ("@タイトル＿順序".into(), 0),
+            ("@タイトル＿フェード".into(), 0),
+        ].into());
+        ui.title = TitleState { ending_intro: Some(black), ..Default::default() };
+        assert!(ui.frame().quads.iter().any(|q| q.rect == [0., 0., 1280., 720.] && q.tint == [0., 0., 0., 1.]));
+        ui.perform(Action::Advance);
+        ui.tick_title(0);
+        assert!(ui.title.ready() && ui.title.pending.is_none());
+        assert_eq!(ui.view, View::Title);
+    }
+
     #[test]
     fn intro_skip_never_starts_story_and_selection_waits_for_departure() {
         let (mut ui, _) = ui("intro");
@@ -303,11 +389,13 @@ mod tests {
     }
 }
 impl TitleState {
+    fn intro(&self) -> TitleIntro { self.ending_intro.unwrap_or(TitleIntro::STARTUP) }
+
     pub fn ready(&self) -> bool {
-        self.elapsed_ms >= INTRO_MS && self.pending.is_none()
+        self.elapsed_ms >= self.intro().duration() && self.pending.is_none()
     }
     pub fn finish(&mut self) {
-        self.elapsed_ms = self.elapsed_ms.max(INTRO_MS);
+        self.elapsed_ms = self.elapsed_ms.max(self.intro().duration());
     }
     fn phase(&self, start: u64, duration: u64) -> f32 {
         (self.elapsed_ms.saturating_sub(start) as f32 / duration as f32).min(1.)
@@ -340,11 +428,43 @@ fn menu_rect(index: usize) -> Rect {
 }
 
 impl Ui {
+    pub(super) fn show_story_end(&mut self) {
+        self.audio.play_voice(None);
+        self.audio.stop_effects();
+        if !self.director.is_story_ending() {
+            self.view = View::End;
+            return;
+        }
+
+        self.stop_skipping();
+        self.automatic = false;
+        self.hidden = false;
+        self.buttons.clear();
+        self.navigation.clear();
+        self.previous = View::Title;
+        self.view = View::Title;
+        self.audio.stop_music();
+        self.audio.stop_preview();
+        self.title = TitleState {
+            ending_intro: Some(TitleIntro::from_ending(&self.director.state.flags)),
+            ..TitleState::default()
+        };
+        self.menu.change(View::Title, false);
+        if self.settings.no_window_animation {
+            self.title.finish();
+            self.tick_title(0);
+        }
+    }
+
+    fn ushio_title(&self) -> bool {
+        self.story_progress.flags.get("@トゥルーエンドを見た") == Some(&1)
+            || (self.review_mode && self.director.is_story_ending()
+                && self.director.state.flags.get("@トゥルーエンドを見た") == Some(&1))
+    }
+
     fn title_orb_count(&self) -> usize {
         let flags = &self.story_progress.flags;
-        if ["@渚は助けた", "@トゥルーエンドを見た"]
-            .iter()
-            .any(|key| flags.get(*key).copied().unwrap_or(0) != 0)
+        if self.ushio_title() || flags.get("@渚は助けた").copied().unwrap_or(0) != 0
         {
             return 0;
         }
@@ -367,6 +487,7 @@ impl Ui {
         }
     }
     pub(super) fn tick_title_orbs(&mut self, delta: u64) {
+        if self.title.ending_intro.is_some() { return; }
         let previous = self.title.orb_elapsed_ms;
         self.title.orb_elapsed_ms = previous.saturating_add(delta);
         if previous < SIGNAL_FADE_MS && self.title_orb_count() == ORB_CENTERS.len() {
@@ -442,6 +563,13 @@ impl Ui {
     }
     pub(super) fn tick_title(&mut self, delta: u64) {
         self.title.elapsed_ms = self.title.elapsed_ms.saturating_add(delta);
+        if let Some(intro) = self.title.ending_intro
+            && self.title.elapsed_ms >= intro.duration()
+        {
+            self.title.ending_intro = None;
+            self.title.finish();
+            self.start_title_audio();
+        }
         let focused = self.title.focused();
         for (index, motion) in self.title.motion.iter_mut().enumerate() {
             motion.tick(
@@ -526,14 +654,34 @@ impl Ui {
             _ => None,
         }
     }
+    pub(super) fn title_art(&self) -> &'static clannad_remake::assets::Art {
+        use clannad_remake::assets::{art, Art};
+        static GROVE: Art = Art {
+            resource: "STT_BG00",
+            texture: crate::render::TITLE_BACKGROUND_TEXTURE,
+            path: crate::render::TITLE_BACKGROUND_ASSET,
+            bytes: include_bytes!("../../assets/art/title-v1/grove.png"),
+            size: [1672., 941.],
+            sprite_rect: [0., 0., 1280., 720.],
+        };
+        if self.ushio_title() {
+            art("STT_BG10").expect("true-ending title grove")
+        } else {
+            &GROVE
+        }
+    }
+
+    #[cfg(test)]
+    pub(super) fn after_story_button(&self) -> Action {
+        self.buttons.iter().find(|button| matches!(button.action,
+            Action::TitleSelect(i) if matches!(MENU_ITEMS[i].1, Action::StartAfterStory)
+        )).expect("After Story title button").action.clone()
+    }
+
     pub(super) fn draw_title_background(&self, frame: &mut Frame) {
-        // Cover the very slightly wider/taller generator output without stretching.
-        let height = 1280. * 941. / 1672.;
-        frame.image(
-            [0., (720. - height) * 0.5, 1280., height],
-            crate::render::TITLE_BACKGROUND_TEXTURE,
-            1.,
-        );
+        let art = self.title_art();
+        let height = 1280. * art.size[1] / art.size[0];
+        frame.image([0., (720. - height) * 0.5, 1280., height], art.texture, 1.);
         let count = self.title_orb_count();
         let ms = self.title.orb_elapsed_ms;
         for (i, &(x, y)) in ORB_CENTERS.iter().take(count).enumerate() {
@@ -572,14 +720,21 @@ impl Ui {
         extras: f32,
         interactive: bool,
     ) {
-        let background = self.title.phase(1200, 1500);
-        frame.rect([0., 0., 1280., 720.], [1., 1., 1., 1. - background]);
+        let intro = self.title.intro();
+        let background = self.title.phase(intro.hold, intro.fade);
+        let shade = if intro.from_black { 0. } else { 1. };
+        let screen = [0., 0., 1280., 720.];
+        if intro.warm && background < 1. {
+            frame.rect(screen, [1., 1., 1., (96. / 255.) * (1. - background)]);
+            frame.quads.last_mut().unwrap().additive = true;
+        }
+        frame.rect(screen, [shade, shade, shade, 1. - background]);
         let leaving = self
             .title
             .pending
             .map_or(0., |(_, elapsed)| (elapsed as f32 / 1000.).min(1.).powi(2));
         let logo = chrome
-            * self.title.phase(2700, 1000)
+            * if intro.logo == 0 { background } else { self.title.phase(intro.menu_start() - intro.logo, intro.logo) }
             * if self.title.pending.is_some_and(|(index, _)| {
                 MENU_ITEMS
                     .get(index)
@@ -605,7 +760,7 @@ impl Ui {
             crate::render::TITLE_COPYRIGHT_TEXTURE,
             logo,
         );
-        let menu = self.title.phase(3700, 1500).powi(2) * (1. - leaving);
+        let menu = self.title.phase(intro.menu_start(), 1500).powi(2) * (1. - leaving);
         for (index, (word, _)) in MENU_ITEMS.iter().enumerate() {
             let rect = menu_rect(index);
             if menu > 0. {

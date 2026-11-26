@@ -33,6 +33,7 @@ pub const TITLE_LIGHTS_TEXTURE: usize = TITLE_LETTERS_TEXTURE + 1;
 pub const CG_THUMBNAILS_TEXTURE: usize = TITLE_LIGHTS_TEXTURE + 1;
 pub const ACHIEVEMENT_ICONS_TEXTURE: usize = CG_THUMBNAILS_TEXTURE + 1;
 pub const TIMELINE_NAV_TEXTURE: usize = ACHIEVEMENT_ICONS_TEXTURE + 1;
+pub const TV_ENDING_TEXTURE: usize = TIMELINE_NAV_TEXTURE + 3;
 pub type Rect = [f32; 4];
 
 pub fn scene_texture(scene: Scene) -> usize {
@@ -568,6 +569,8 @@ impl Renderer {
             Some(include_bytes!("../assets/ui/achievements/icons.png").as_slice()),
             None, None, None, // Three navigation maps, rasterized from the story layout on demand.
         ]);
+        debug_assert_eq!(texture_bytes.len(), TV_ENDING_TEXTURE);
+        texture_bytes.extend(clannad_remake::movies::TV_FILM.pictures.iter().copied().map(Some));
         let textures = textures::TextureCache::new(layout, sampler, texture_bytes, hd_sources);
         let fonts = fonts::font_system();
         let cache = Cache::new(&device);

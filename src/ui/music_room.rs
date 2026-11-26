@@ -113,6 +113,7 @@ impl Ui {
         self.audio.leave_album();
     }
     pub(super) fn heard_music(&mut self, theme: &str) {
+        let theme = if theme == clannad_remake::movies::TV_ENDING { "BGM34" } else { theme };
         if TRACKS.iter().any(|t| t.theme == theme)
             && self.music_room.heard.insert(theme.into())
             && let Err(e) = crate::settings::write_json(

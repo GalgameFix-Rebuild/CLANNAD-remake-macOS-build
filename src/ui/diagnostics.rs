@@ -106,6 +106,13 @@ impl Ui {
     }
 
     pub fn mouse_pressed(&mut self, button: MouseButton) {
+        if self.is_fast_forwarding() {
+            self.stop_skipping();
+            self.inputs.skip_clicks.insert(button);
+            return;
+        }
+        // A release can be lost when the window loses focus.
+        self.inputs.skip_clicks.remove(&button);
         if button == MouseButton::Left && self.view == View::Timeline {
             self.timeline.press(self.cursor);
             return;
@@ -133,6 +140,7 @@ impl Ui {
         }
         if let Some(input) = crate::bindings::mouse(button) {
             if self.hold_skip_input(input, super::HeldInput::Mouse(button)) {
+                self.inputs.skip_clicks.insert(button);
                 return;
             }
             if matches!(self.mapped_action(input), Some(Action::ToggleDialogue)) {
@@ -152,7 +160,8 @@ impl Ui {
         artwork: &[PresentedArtwork],
         output: &mut impl Write,
     ) -> Signal {
-        if button == MouseButton::Left && self.view == View::Timeline && self.timeline.release() {
+        let skip_click = self.inputs.skip_clicks.remove(&button);
+        if !skip_click && button == MouseButton::Left && self.view == View::Timeline && self.timeline.release() {
             return Signal::None;
         }
         let gallery_compared = button == MouseButton::Left && self.cg_gallery.release_mouse();
@@ -181,6 +190,7 @@ impl Ui {
             .flatten();
         let input = crate::bindings::mouse(button);
         let action = match button {
+            _ if skip_click => None,
             MouseButton::Left if music_dragged || gallery_compared => None,
             MouseButton::Left if slider_released => slider_target.map(Action::Slider),
             MouseButton::Left if self.view == View::Title && !self.title.ready() => {
@@ -225,7 +235,9 @@ impl Ui {
             self.archive.cancel_double_click();
         }
         let signal = action.clone().map_or(Signal::None, |a| self.perform(a));
-        let result = if music_dragged {
+        let result = if skip_click {
+            "skip_click_consumed"
+        } else if music_dragged {
             "music_dragged"
         } else if action.is_none() {
             "ignored"
@@ -357,11 +369,12 @@ impl Ui {
             let _ = writeln!(
                 out,
                 "  render title asset={} cg=none",
-                crate::render::TITLE_BACKGROUND_ASSET
+                self.title_art().path
             );
             let _ = writeln!(
                 out,
-                "  title original=STT_BG00 wordmark=assets/branding/clannad-wordmark.png ruby=assets/branding/clannad-ruby.png elapsed_ms={} ready={} selected={} source=_system_title.ss:728",
+                "  title original={} wordmark=assets/branding/clannad-wordmark.png ruby=assets/branding/clannad-ruby.png elapsed_ms={} ready={} selected={} source=_system_title.ss:728",
+                self.title_art().resource,
                 self.title.elapsed_ms,
                 self.title.ready(),
                 self.title.selection
@@ -466,19 +479,22 @@ impl Ui {
             if let Some((id,start))=&effects.caption_voice {let _=writeln!(out,"  caption_voice={id} started_ms={start} elapsed_ms={}",now.saturating_sub(*start));}
             if let Some(start) = effects.true_credits {
                 let elapsed=now.saturating_sub(start);
-                let photo=clannad_remake::credits::CUES.iter().rfind(|(at,_,_)| elapsed>=*at).map_or("FGNG20",|(_,r,_)|*r);
-                let _=writeln!(out,"  true_credits=Some({start}) elapsed_ms={elapsed} photo={photo} true_credits_skip_fade={:?}",effects.true_credits_skip_fade);
+                let picture = clannad_remake::movies::TV_FILM.picture_at(elapsed);
+                let _ = writeln!(out, "  true_credits=Some({start}) elapsed_ms={elapsed} movie=TV_ENDING picture={picture} true_credits_skip_fade={:?}", effects.true_credits_skip_fade);
             }
             if let Some(movie) = &effects.movie {
                 let index = clannad_remake::movies::frame_index(&movie.resource, now.saturating_sub(movie.started_ms));
                 let _ = writeln!(out, "  render overlay resource={} frame={index} asset={}", movie.resource, clannad_remake::movies::frame_file(&movie.resource, index));
             }
-            if effects.route_credits.is_some() {
-                for i in 0..3 {
+            if let Some(start) = effects.route_credits {
+                if clannad_remake::credits::misae_prelude(&director.state.flags) && now.saturating_sub(start) < 10000 {
+                    let _ = writeln!(out, "  route_credits prelude=BG043B caption=FGMS15");
+                }
+                for sheet in clannad_remake::credits::SchoolRoll::from_flags(&director.state.flags).sheets {
                     let _ = writeln!(
                         out,
                         "  render overlay {}",
-                        resource(&format!("SR_NAME3_{i}"))
+                        resource(sheet)
                     );
                 }
             }
@@ -731,6 +747,75 @@ mod tests {
     }
     fn ui() -> Ui {
         Ui::new(std::env::temp_dir().join("clannad-click-diagnostics-tests")).unwrap()
+    }
+
+    #[test]
+    fn skip_click_consumes_the_press_and_release_over_the_scene_and_toolbar() {
+        let (mut ui, path) = super::super::tests::temporary_ui("skip-click");
+        ui.perform(Action::Jump("hill.question".into()));
+        ui.director.tick(500);
+        ui.reveal_all = false;
+        ui.frame();
+        let button_center = |action: fn(&Action) -> bool| {
+            let [x, y, w, h] = ui.buttons.iter().find(|b| action(&b.action)).unwrap().rect;
+            (x + w / 2., y + h / 2.)
+        };
+        let save = button_center(|a| matches!(a, Action::Open(View::Save)));
+        let skip = button_center(|a| matches!(a, Action::Skip));
+        let scene = (400., 300.);
+        let before = ui.director.snapshot();
+        for (button, point) in [
+            (MouseButton::Left, scene),
+            (MouseButton::Left, save),
+            (MouseButton::Left, skip),
+            (MouseButton::Middle, scene),
+            (MouseButton::Right, scene),
+        ] {
+            ui.perform(Action::Skip);
+            ui.pointer_moved(point);
+            ui.mouse_pressed(button);
+            assert!(!ui.is_fast_forwarding());
+            ui.update_skipping();
+            ui.mouse_released_into(button, &[], &mut std::io::sink());
+            assert_eq!(ui.view, View::Play);
+            assert!(!ui.is_fast_forwarding() && !ui.reveal_all && !ui.hidden);
+            assert_eq!(ui.director.snapshot(), before);
+        }
+        ui.pointer_moved(save);
+        ui.mouse_pressed(MouseButton::Left);
+        ui.mouse_released_into(MouseButton::Left, &[], &mut std::io::sink());
+        assert_eq!(ui.view, View::Save);
+        std::fs::remove_dir_all(path).ok();
+    }
+
+    #[test]
+    fn skip_click_cancels_held_ctrl_and_preserves_a_pending_choice() {
+        use winit::keyboard::KeyCode;
+        let (mut ui, path) = super::super::tests::temporary_ui("skip-click-choice");
+        ui.perform(Action::Jump("chapter1.02520".into()));
+        ui.perform(Action::Advance);
+        ui.tick_choices(220);
+        ui.frame();
+        let [x, y, w, h] = ui.buttons.iter()
+            .find(|b| matches!(b.action, Action::Choice(0))).unwrap().rect;
+        ui.pointer_moved((x + w / 2., y + h / 2.));
+        let ctrl = super::super::HeldInput::Key(KeyCode::ControlLeft.into());
+        assert!(ui.hold_skip_input("Ctrl", ctrl));
+        let before = ui.director.snapshot();
+        ui.mouse_pressed(MouseButton::Left);
+        ui.mouse_released_into(MouseButton::Left, &[], &mut std::io::sink());
+        assert!(!ui.skip_held && ui.inputs.held.is_empty());
+        assert_eq!(ui.director.snapshot(), before);
+        ui.release_input(ctrl);
+
+        // A choice that has already stopped fast-forward accepts its first click.
+        assert!(ui.hold_skip_input("Ctrl", ctrl));
+        ui.update_skipping();
+        assert!(!ui.is_fast_forwarding());
+        ui.mouse_pressed(MouseButton::Left);
+        ui.mouse_released_into(MouseButton::Left, &[], &mut std::io::sink());
+        assert_ne!(ui.director.snapshot(), before);
+        std::fs::remove_dir_all(path).ok();
     }
 
     #[test]

@@ -964,6 +964,7 @@ pub struct PlaybackSnapshot {
 pub enum Cue {
     Message(String),
     Music(String),
+    StopMusic,
     Voice(String),
     Sound { resource: String, channel: usize },
     Achievement(u8),
@@ -1183,11 +1184,13 @@ impl Director {
                     "未绑定的影片"
                 ),
                 Step::TrueCredits { .. } => ensure!(
-                    crate::assets::art("FGNG20").is_some() && crate::credits::photos().len()==15 && crate::credits::CUES.iter().all(|(_,r,_)| *r=="SIRO" || crate::assets::art(r).is_some() || crate::credits::photos().iter().any(|p| p.resource==*r && crate::assets::art(&p.base_resource).is_some())) && (1..=5).all(|i| crate::assets::art(&format!("SR_ALS_{i}")).is_some()) && (0..3).all(|i| crate::assets::art(&format!("SR_ALS_NAME_{i}")).is_some()),
+                    !crate::movies::TV_FILM.pictures.is_empty()
+                        && crate::assets::music_bytes(crate::movies::TV_ENDING).is_some(),
                     "未绑定的真结局片尾资源"
                 ),
                 Step::RouteCredits { .. } => ensure!(
-                    (0..3).all(|i| crate::assets::art(&format!("SR_NAME3_{i}")).is_some()),
+                    crate::credits::SCHOOL_ROLLS.iter().flat_map(|roll| roll.sheets).all(|id| crate::assets::art(id).is_some())
+                        && crate::assets::art("BG043B").is_some() && crate::captions::get("FGMS15").is_some(),
                     "未绑定的片尾名单"
                 ),
                 Step::LightGain { resource, .. } => {
@@ -1863,6 +1866,10 @@ impl Director {
                 Step::TrueCredits { show } => {
                     self.state.effects.true_credits = show.then_some(self.now_ms);
                     self.state.effects.true_credits_skip_fade = None;
+                    if !show && self.state.music.resource.as_deref() == Some(crate::movies::TV_ENDING) {
+                        self.state.music = MusicState::default();
+                        cues.push(Cue::StopMusic);
+                    }
                 }
                 Step::TrueCreditsSkipFade { duration_ms } => { self.state.effects.true_credits_skip_fade = Some((self.now_ms, duration_ms)); }
                 Step::RouteCredits { show } => {
@@ -2062,6 +2069,12 @@ impl Director {
         Ok(self.pump())
     }
 
+    /// Completed story endings are distinguished from a bounded chapter or subroutine.
+    pub fn is_story_ending(&self) -> bool {
+        self.gate == Gate::Finished && self.state.message.as_ref()
+            .is_some_and(|id| self.score.terminal_messages.contains(id))
+    }
+
     /// Number of consumed events; identifies the source event owning the gate.
     pub fn cursor(&self) -> usize {
         self.cursor
@@ -2237,6 +2250,13 @@ impl Director {
                 saved.gate = Gate::Ready;
             }
             saved.fingerprint = self.fingerprint.clone();
+            if saved.state.effects.true_credits.is_some()
+                && saved.state.music.resource.as_deref() == Some("BGM34")
+                && self.score.steps.iter().any(|step| matches!(step,
+                    Step::Music { resource, .. } if resource == crate::movies::TV_ENDING))
+            {
+                saved.state.music.resource = Some(crate::movies::TV_ENDING.into());
+            }
         }
         Ok(saved)
     }

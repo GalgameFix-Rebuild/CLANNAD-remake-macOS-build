@@ -534,12 +534,12 @@ def main():
                 if fixture.stem=='may14-nagisa-carry':
                     assert 'choice_count=2' in result,result
                     click(600,454);time.sleep(2.5)
-                    assert 'view=End->End' in click(button=8)
+                    assert 'view=Title->Title' in click(button=8)
                     capture('saved-scenes/may14-carry-yes')
                     load_fixture(fixture);time.sleep(.5)
                     assert 'choice_count=2' in click(button=8)
                     click(600,502);time.sleep(2.5)
-                    assert 'view=End->End' in click(button=8)
+                    assert 'view=Title->Title' in click(button=8)
                     capture('saved-scenes/may14-carry-no')
                     load_fixture(fixture);time.sleep(.5)
                 if fixture.stem=='narration-after-kendo':
@@ -622,7 +622,7 @@ def main():
                     if fixture.stem.startswith('after89-actual-replay-'):
                         advanced=click();assert 'true_credits_skip_fade=Some(' in advanced,advanced
                         record['advance']=advanced;deadline=time.monotonic()+12
-                        while 'view=End->End' not in advanced:
+                        while 'view=Title->Title' not in advanced:
                             assert time.monotonic()<deadline,advanced
                             time.sleep(.1);advanced=click(button=8)
                         record['after_true_credit_skip']=advanced;capture(shot+'-skipped-ending')
@@ -630,7 +630,9 @@ def main():
                         advanced=click();assert 'blocked_wait' in advanced and 'true_credits=Some(' in advanced,advanced
                         record['advance']=advanced;capture(shot+'-after-blocked-key')
                 if effects.get('route_credits') is not None:
-                    assert all(f'resource=SR_NAME3_{i} ' in result for i in range(3)),result
+                    flags = saved['direction']['state']['flags']
+                    roll = 'SR_NAME1' if flags.get('@アナキーエンドロール') == 1 else 'SR_NAME2' if flags.get('@ことみエンドロール') == 1 else 'SR_NAME3'
+                    assert all(f'resource={roll}_{i} ' in result for i in range(3)),result
                     advanced=click()
                     if fixture.stem in ['mei-credits','mei-credits-intro']:assert 'blocked_wait' in advanced and 'route_credits=Some(' in advanced,advanced
                     elif fixture.stem=='mei-credits-rewatch':
@@ -653,6 +655,9 @@ def main():
                     record['light_sound']=audio
                     capture(shot+'-orb')
                 print(f'SAVED_SCENE_OK {fixture.stem} resource={resource}',flush=True)
+            terminal_messages = set()
+            if args.resume_ending_save:
+                terminal_messages.update(json.loads((BASE/'assets/direction/opening.json').read_text())['terminal_messages'])
             resumes=[(fixture,node,False) for fixture,node in args.resume_save]
             resumes += [(fixture,node,True) for fixture,node in args.resume_ending_save]
             for fixture, node, ending in resumes:
@@ -667,14 +672,16 @@ def main():
                             time.sleep(.7);capture('fantasy-title-vii');break
                         assert time.monotonic()<deadline,intro
                         time.sleep(.05)
+                expected_view = 'Title' if ending and node in terminal_messages else 'End' if ending else 'Play'
+                view_marker = f'view={expected_view}->{expected_view}'
                 deadline=time.monotonic()+args.resume_timeout
                 while True:
                     result=click(button=8)
                     if (f'->"{node}"' in result
-                            and (not ending or ('view=End->End' in result and 'gate=Finished' in result))):break
+                            and (not ending or (view_marker in result and 'gate=Finished' in result))):break
                     assert time.monotonic()<deadline, result
                     time.sleep(.2)
-                assert ('view=End->End' if ending else 'view=Play->Play') in result,result
+                assert view_marker in result,result
                 shot='resumed-saves/'+fixture.stem
                 capture(shot)
                 if ending:
@@ -682,7 +689,7 @@ def main():
                     assert source_gate in {'finished','time'},saved['direction']['gate']
                     # Finished optional chapters and timed post-message outros
                     # can retain the same message while transitioning. Require
-                    # the actual End/Finished state without advancing messages.
+                    # the expected screen and Finished gate without advancing messages.
                     evidence.append(dict(entry=dict(node_id=node,fixture=str(fixture)),
                                          diagnostics=result,reading=shot+'.png',ending_resume=True,ending_source_gate=source_gate))
                     (OUT/'checkpoints.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n')

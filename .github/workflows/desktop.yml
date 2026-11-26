@@ -32,7 +32,11 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - run: python tools/export_timeline.py --check
       - if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libxkbcommon-dev libwayland-dev
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libasound2-dev libxkbcommon-dev libwayland-dev
+      - if: runner.os == 'macOS'
+        run: command -v ffmpeg >/dev/null || brew install ffmpeg
+      - if: runner.os == 'Windows'
+        run: if (!(Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y }
       - if: runner.os == 'Linux'
         run: bash tools/build.sh test --locked --lib --bin clannad-remake school_ending_completion -- --test-threads=1
       - if: runner.os != 'Linux'

@@ -160,9 +160,9 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
         assert 'view=Pause->Settings' in click(160,495)
         capture('01-display')
         record_transitions()
-        click(704,316)
+        click(640,310)
         assert prefs()['no_transition_animation']
-        drag(560,496,437,496)
+        drag(560,472,425,472)
         assert prefs()['window_opacity'] < .1
         capture('02-display-transparent')
         click(430,643)
@@ -173,7 +173,7 @@ with tempfile.TemporaryDirectory(prefix='clannad-font-check-') as data:
         key(0xff53)
         key(0xff0d)
         assert not prefs()['no_transition_animation']
-        click(418,556)
+        click(418,526)
         assert prefs()['reduce_cpu']
         tab(1)
         capture('04-reading')

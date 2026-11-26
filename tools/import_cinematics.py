@@ -1,4 +1,4 @@
-"""Import only the original OP and credits first reached on May 2.
+"""Import the original opening movie and school-route credit rolls.
 
 Frames retain source cadence and 4:3 composition; the native renderer fits
 them within 16:9. Offline conversion avoids a runtime ffmpeg dependency.
@@ -26,6 +26,19 @@ def record_audio(data):
             sha256=data['audio']['sha256'],conversion_provenance='assets/cinematics/provenance.json'))
         path.write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
 
+def import_credits():
+    rows = []
+    for variant in ('SR_NAME1', 'SR_NAME2', 'SR_NAME3'):
+        for i in range(3):
+            src = BASE / f'reference/original/images/{variant}/{variant}_cut{i:03d}.png'
+            dst = OUT / f'credits/{variant}_{i}.png'
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            digest = sha(src)
+            if not dst.exists() or sha(dst) != digest:
+                shutil.copyfile(src, dst)
+            rows.append(dict(path=str(dst.relative_to(BASE)), source=str(src.relative_to(BASE)), sha256=digest))
+    return rows
+
 def main():
     frames = OUT / 'op00'
     frames.mkdir(parents=True, exist_ok=True)
@@ -36,6 +49,10 @@ def main():
         for row in data['frames'] + data['credits']:
             assert sha(BASE/row['path'])==row['sha256']
         assert sha(BASE/data['audio']['path'])==data['audio']['sha256']
+        credits = import_credits()
+        if credits != data['credits']:
+            data['credits'] = credits
+            marker.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
         record_audio(data)
         print('Reused verified OP and credits conversion')
         return
@@ -54,20 +71,13 @@ def main():
         asset_sha256=sha(audio),source=dict(path=str(SOURCE),role='original movie soundtrack'),
         sample_rate=48000,channels=2,frame_count=count,start_frame=0,end_frame=count,loop_frame=0))
     loops_path.write_text(json.dumps(loops,ensure_ascii=False,indent=2)+'\n')
-    credits=[]
-    for i in range(3):
-        src=BASE/f'reference/original/images/SR_NAME3/SR_NAME3_cut{i:03d}.png'
-        dst=OUT/f'credits/SR_NAME3_{i}.png'
-        dst.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copyfile(src,dst)
-        credits.append(dict(path=str(dst.relative_to(BASE)),source=str(src.relative_to(BASE)),sha256=sha(dst)))
     data=dict(source=str(SOURCE),source_sha256=sha(SOURCE),duration_ms=152818,
         fps_numerator=30000,fps_denominator=1001,source_size=[1280,960],frame_size=[960,720],
         conversion='Original OP decoded offline to JPEG quality 4 at source cadence; soundtrack encoded once to Vorbis quality 5. Native 4:3 fit without crop or stretch.',
         frames=[dict(path=str(p.relative_to(BASE)),sha256=sha(p)) for p in sorted(frames.glob('*.jpg'))],
-        audio=dict(path='assets/audio/OP00.ogg',sha256=sha(audio),sample_rate=48000,channels=2,frame_count=count),credits=credits)
+        audio=dict(path='assets/audio/OP00.ogg',sha256=sha(audio),sample_rate=48000,channels=2,frame_count=count),credits=import_credits())
     marker.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     record_audio(data)
-    print(f"Imported {len(data['frames'])} original OP frames, soundtrack and three unchanged credits images")
+    print(f"Imported {len(data['frames'])} original OP frames, soundtrack and three credit rolls")
 
 if __name__=='__main__':main()

@@ -1,7 +1,45 @@
-//! Original true-ending photo sequence. The fifteen recap CGs are reused;
+//! School-route credit rolls and original true-ending photo sequence. The fifteen recap CGs are reused;
 //! only their small numeric vignette masks are stored, with composites made in RAM.
 use serde::Deserialize;
 use std::sync::LazyLock;
+
+/// Staff sheets and scroll cues from seen9999 #Z00 (1280×960 source space).
+pub struct SchoolRoll {
+    pub sheets: [&'static str; 3],
+    end_y: f32,
+    fade_lead: f32,
+    fade_ms: f32,
+}
+
+pub const SCHOOL_ROLLS: [SchoolRoll; 3] = [
+    SchoolRoll { sheets: ["SR_NAME1_0", "SR_NAME1_1", "SR_NAME1_2"], end_y: -5320., fade_lead: 250., fade_ms: 2300. },
+    SchoolRoll { sheets: ["SR_NAME2_0", "SR_NAME2_1", "SR_NAME2_2"], end_y: -5320., fade_lead: 350., fade_ms: 3400. },
+    SchoolRoll { sheets: ["SR_NAME3_0", "SR_NAME3_1", "SR_NAME3_2"], end_y: -5120., fade_lead: 350., fade_ms: 3400. },
+];
+
+impl SchoolRoll {
+    pub fn from_flags(flags: &std::collections::HashMap<String, i32>) -> &'static Self {
+        if flags.get("@アナキーエンドロール") == Some(&1) {
+            &SCHOOL_ROLLS[0]
+        } else if flags.get("@ことみエンドロール") == Some(&1) {
+            &SCHOOL_ROLLS[1]
+        } else {
+            &SCHOOL_ROLLS[2]
+        }
+    }
+
+    pub fn scroll(&self, elapsed_ms: u64) -> (f32, f32) {
+        let ms = elapsed_ms.saturating_sub(21000) as f32;
+        let travel = 990. - self.end_y;
+        let y = 990. - travel * (ms / 118000.).min(1.);
+        let fade_start = 118000. * (1. - self.fade_lead / travel);
+        (y * 0.75, ((ms - fade_start) / self.fade_ms).clamp(0., 1.))
+    }
+}
+
+pub fn misae_prelude(flags: &std::collections::HashMap<String, i32>) -> bool {
+    flags.get("@美佐枝エンドロール") == Some(&1)
+}
 
 #[derive(Deserialize)]
 pub struct Photo {

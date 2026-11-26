@@ -20,5 +20,15 @@
     "source_resource": "g00/STT_LUM00.g00",
     "source_sha256": "fb31ac1da27a04695b9c2c0a91f18f7bfbf0240605fc9c45e0f4d9cc24fba0c6",
     "treatment": "Original emissive lights separated around their centers and packed into 128px cells in collection order from _system_title.ss. Drawn additively over the repainted grove."
+  },
+  "true_ending": {
+    "path": "assets/art/title-v1/STT_BG10.png",
+    "sha256": "7a8375b1051d969fa47aebe83b71f94cc52640c3920f274048bbc2cced065d6f",
+    "width": 1671,
+    "height": 941,
+    "original_reference": "reference/original/images/STT_BG10/STT_BG10.png",
+    "reference_sha256": "599afd40b80fd5c40c30b60bda84beaf47f4af4837415eb881f4a0db5c85fd4b",
+    "base_art": "assets/art/title-v1/grove.png",
+    "treatment": "ImageGen edit of the remake grove, using the original STT_BG10 for sleeping Ushio at the foot of the trees."
   }
 }

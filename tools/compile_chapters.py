@@ -621,6 +621,26 @@ class Compiler:
         return self.story,self.score
 
 
+def apply_tv_ending(score):
+    steps = score['steps']
+    song = next(i for i, row in enumerate(steps)
+                if row.get('node_id') == 'after-story.19140440')
+    # Keep the four narration bookmarks and all released save cursors. Normal
+    # playback continues without a click or the former still-image lead-in.
+    for row in steps[song:song + 3]:
+        assert row['kind'] == 'message'
+        row['wait_for_input'] = False
+    start = next(i for i in range(song, len(steps)) if steps[i]['kind'] == 'true_credits')
+    assert steps[start - 1]['resource'] == 'BGM34' and steps[start - 3]['kind'] == 'cursor'
+    steps[start - 1]['resource'] = 'TV_ENDING'
+    for i, replacement in enumerate([
+        dict(kind='clear_message'), dict(kind='window', show=False, animation_ms=0),
+        dict(kind='window', reset_time=True), dict(kind='goto', target=start - 3),
+    ], song + 4):
+        steps[i] = dict(**replacement, source=steps[i]['source'])
+    score['compatible_revisions'].append(dict(fingerprint='35e5fa7a9ffa0b43', identity_through=199885))
+
+
 def main():
     from school_ending_completion import add_inherited_message_links, build_chapter
     compiler=Compiler()
@@ -755,6 +775,7 @@ def main():
     ids={n['id'] for n in story['nodes']}
     assert all(e['node_id'] in ids for e in entries),[e for e in entries if e['node_id'] not in ids]
     from export_timeline import build_timeline, write_timeline
+    apply_tv_ending(score)
     timeline=build_timeline(story,score,metadata,message_links)
     from import_bilingual_text import write_catalogue
     write_catalogue(story, score)

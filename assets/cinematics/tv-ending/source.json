@@ -1,0 +1,41 @@
+{
+  "source": "[DBD-Raws][CLANNAD AFTER STORY][22][1080P][BDRip][HEVC-10bit][FLAC].mkv",
+  "sha256": "39bac86e2e811854db17c923ac0a659e010b096cb177671b77cb14296986bcf4",
+  "start_seconds": 693,
+  "duration_seconds": 284,
+  "fps": [
+    24000,
+    1001
+  ],
+  "frame_size": [
+    1280,
+    720
+  ],
+  "frames": 6809,
+  "source_size": [
+    1920,
+    1080
+  ],
+  "source_audio_channels": 6,
+  "source_audio_rate": 48000,
+  "parts": [
+    {
+      "file": "After-Story-11m33s-16m17s-part1.mp4",
+      "frames": 3373
+    },
+    {
+      "file": "After-Story-11m33s-16m17s-part2.mp4",
+      "frames": 3436
+    }
+  ],
+  "audio_source": {
+    "source": "22.mp4",
+    "sha256": "03b836d7a02e3b361ab246dfa8c18a6c117d8e0603370ede9ec988184505c544"
+  },
+  "subtitles": {
+    "source": "[DBD-Raws][CLANNAD AFTER STORY][22][1080P][BDRip][HEVC-10bit][FLAC].sc.ass",
+    "sha256": "78292d46b780bfcf1f1891aac4b9f4fc3df75fcff499b211de3bcdc02724f0bc",
+    "original_script": "SumiSora",
+    "clip_time_origin_ms": 693000
+  }
+}

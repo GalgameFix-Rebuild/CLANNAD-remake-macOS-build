@@ -327,6 +327,7 @@ impl ApplicationHandler for App {
                 {
                     self.resize_direction = None;
                     self.consumed_window_press = match self.window_grip {
+                        _ if self.ui.is_fast_forwarding() => false,
                         WindowGrip::Move => r.window.drag_window().is_ok(),
                         WindowGrip::Resize(direction) => {
                             let started = r.window.drag_resize_window(direction).is_ok();

@@ -181,7 +181,8 @@ impl Ui {
         self.settings_slider_presented(f, id, rect, target, enabled, value);
     }
     fn draw_display_settings(&mut self, f: &mut Frame) {
-        Self::settings_label(f, "display_mode_label", "画面模式", 236.);
+        let row_y = |row: u8| 236. + 54. * f32::from(row);
+        Self::settings_label(f, "display_mode_label", "画面模式", row_y(0));
         let animated = !self.settings.no_window_animation;
         let selected = usize::from(self.settings.fullscreen);
         let motion = self
@@ -191,7 +192,7 @@ impl Ui {
         self.draw_segmented_choices(
             f,
             "display_mode",
-            [375., 236., 216., 40.],
+            [375., row_y(0), 216., 40.],
             [
                 ("窗口", Action::Setting(SettingChange::Fullscreen(false))),
                 ("全屏", Action::Setting(SettingChange::Fullscreen(true))),
@@ -199,7 +200,7 @@ impl Ui {
             selected,
             motion,
         );
-        Self::settings_label(f, "transition_speed_label", "场景转场", 296.);
+        Self::settings_label(f, "transition_speed_label", "场景转场", row_y(1));
         let selected = if self.settings.no_transition_animation {
             2
         } else {
@@ -212,7 +213,7 @@ impl Ui {
         self.draw_segmented_choices(
             f,
             "transition_speed",
-            [375., 296., 320., 40.],
+            [375., row_y(1), 320., 40.],
             [("正常", 0), ("加快", 1), ("无动画", 2)].map(|(label, speed)| {
                 (
                     label,
@@ -222,41 +223,50 @@ impl Ui {
             selected,
             motion,
         );
-        Self::settings_label(f, "window_animation_label", "文本窗与菜单动画", 356.);
+        Self::settings_label(f, "window_animation_label", "文本窗与菜单动画", row_y(2));
         self.settings_toggle(
             f,
             "window_animation",
             375.,
-            356.,
+            row_y(2),
             !self.settings.no_window_animation,
             SettingChange::NoWindowAnimation,
         );
-        Self::settings_label(f, "click_skip_label", "单击跳过转场", 416.);
+        Self::settings_label(f, "click_skip_label", "单击跳过转场", row_y(3));
         self.settings_toggle(
             f,
             "click_skip",
             375.,
-            416.,
+            row_y(3),
             self.settings.click_skip_transitions,
             SettingChange::ClickSkipTransitions,
         );
-        Self::settings_label(f, "window_opacity_label", "对话框不透明度", 476.);
+        Self::settings_label(f, "window_opacity_label", "对话框不透明度", row_y(4));
         self.settings_slider(
             f,
             "window_opacity",
-            [375., 476., 420., 40.],
+            [375., row_y(4), 420., 40.],
             SliderTarget::Opacity,
             true,
         );
-        Self::settings_label(f, "reduce_cpu_label", "限制帧率（30 FPS）", 536.);
+        Self::settings_label(f, "reduce_cpu_label", "限制帧率（30 FPS）", row_y(5));
         self.settings_toggle(
             f,
             "reduce_cpu",
             375.,
-            536.,
+            row_y(5),
             self.settings.reduce_cpu,
             SettingChange::ReduceCpu,
         );
+        let available = crate::render::hd_art::available();
+        Self::settings_label(f, "hd_art_label", "高清素材", row_y(6));
+        self.settings_toggle(
+            f, "hd_art", 375., row_y(6), available && self.settings.hd_art,
+            SettingChange::HdArt,
+        );
+        if !available {
+            f.text("hd_art_missing", "未安装高清包", [505., row_y(6) + 9., 225., 30.], 16., MUTED);
+        }
         let preview = [835., 236., 310., 310. * 9. / 16.];
         self.settings_preview(f, "display", preview, false);
         if !self.settings.fullscreen {
@@ -267,15 +277,6 @@ impl Ui {
                 16.,
                 MUTED,
             );
-        }
-        let available = crate::render::hd_art::available();
-        f.text("hd_art_label", "高清素材", [835., 504., 170., 30.], 18., INK);
-        self.settings_toggle(
-            f, "hd_art", 1037., 496., available && self.settings.hd_art,
-            SettingChange::HdArt,
-        );
-        if !available {
-            f.text("hd_art_missing", "未安装高清包", [835., 544., 310., 28.], 16., MUTED);
         }
     }
     fn draw_reading_settings(&mut self, f: &mut Frame) {
