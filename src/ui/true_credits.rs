@@ -153,17 +153,6 @@ pub(super) fn draw_subtitles(f: &mut Frame, effects: &StageEffects, now: u64) {
         let top = style == CaptionStyle::TopLyric;
         let size = if top { 29. } else { 33. };
         let y = if top { 18. } else { 720. - 24. - size * 1.5 };
-        // Keep the backing close to the Chinese line, including half-width spaces.
-        let ems: f32 = value
-            .chars()
-            .map(|c| if c.is_ascii() { 0.55 } else { 1. })
-            .sum();
-        let width = (ems * size + 28.).min(1184.);
-        let rect = [(1280. - width) / 2., y, width, size * 1.5];
-        let [r, g, b] = f.fonts.text_color(FontTarget::Game).unwrap_or([255; 3]);
-        let light_text = 299 * r as u32 + 587 * g as u32 + 114 * b as u32 >= 128000;
-        let backing = if light_text { 0. } else { 1. };
-        f.rect(rect, [backing, backing, backing, 0.68 * opacity]);
         f.styled_text(
             if top {
                 "tv.subtitles.top"
@@ -171,9 +160,9 @@ pub(super) fn draw_subtitles(f: &mut Frame, effects: &StageEffects, now: u64) {
                 "tv.subtitles.bottom"
             },
             value,
-            rect,
+            [48., y, 1184., size * 1.5],
             size,
-            [r, g, b, (255. * opacity) as u8],
+            [255, 255, 255, (255. * opacity) as u8],
             TextStyle {
                 centered: true,
                 ..Default::default()
