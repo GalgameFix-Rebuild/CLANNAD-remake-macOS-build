@@ -1,8 +1,0 @@
-"""Original late-January fever, Akio search and ordinary family future."""
-from export_timeline import BASE
-from after_followup import build_chapter as build_day
-CHAPTER_KEY='after-63';TITLE='After Story · 普通的未来';REVIEW_GROUP=37
-RANGES={'seen6801':(4483,4750)};NEW_SCENES=[]
-PREVIOUS_FINGERPRINT='d09865da6e10e5e4'
-SPEC=dict(epoch='after63',previous_epoch='after62',chapter_key=CHAPTER_KEY,title=TITLE,ranges=RANGES,previous_fingerprint=PREVIOUS_FINGERPRINT,previous_jump='seen6801:after-new-year-song',next_jump='seen6801:after-ordinary-future',previous_boundary='after-story.19100460',first_message='after-story.19100470',last_message='after-story.19101730',calendar=None,order=98,message_count=127,profiles='assets/direction/after44-review-profiles.json',scope='Original late-January fever and black thoughts, full Sanae phone call, construction-site voice-only conversation, search for Akio and complete tree-preservation dialogue, then full nighttime Tomoya/Nagisa conversation about an ordinary future. Three raw winter Akio12C/19C/20C expression sprites and seven unchanged resources directly reused. Preserve source muted680114720 exclusion, commented-out childbirth dialogue omission, normal tone0 and source punch as text only; no added SFX, extra machines/rope/people props, phone/hand-holding/medical CGs or invented date. Final19101730 remains BG244BN1 without added endfade. Eleven real profiles and68 genuine paths without synthetic flags/future progress; only36 new original voices and affected New Year saves/history/navigation checked. Stop before childbirth section4751, next19101740.')
-def build_chapter(compiler):return build_day(compiler,SPEC)

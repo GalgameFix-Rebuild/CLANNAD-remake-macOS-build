@@ -1,8 +1,0 @@
-"""Original Akio route second bakery day and the televised bus incident."""
-from export_timeline import BASE
-from after_followup import build_chapter as build_day
-CHAPTER_KEY='after-85';TITLE='After Story · 秋生的旅行';REVIEW_GROUP=37
-RANGES={'seen7200':(1051,2055)};NEW_SCENES=[]
-PREVIOUS_FINGERPRINT='9159b73b2f103b0c'
-SPEC=dict(epoch='after85',previous_epoch='after84',chapter_key=CHAPTER_KEY,title=TITLE,ranges=RANGES,previous_fingerprint=PREVIOUS_FINGERPRINT,previous_jump='seen7200:after-first-bakery-day',next_jump='seen7200:#Z01',previous_boundary='akio-after.12004430',first_message='akio-after.12004440',last_message='akio-after.12008780',calendar=None,order=120,message_count=430,profiles='assets/direction/after83-completion-profiles.json',scope='Original seen7200#Z00:1051–2055 only:second bakery morning/both original waking choices,whole second day,park/sunset and televised bus hijacking through Akio announcement8780. Continue real source-gated Akio route from first-day black ending;keep parenting ending closed and source light gate intact. Reuse24 actually persisted parenting completion states and genuine original prefix witnesses. Three required source-different Nagisa pajama variants CGNG15E,CGNG19EZ,CGNG26EZ;unchanged art/music direct canonical reuse after source and builtin lookup,no PNGcopies. Preserve source expressions,poses,costumes,neutral shared lighting,source tone6/3/0,fades and initial1000mswait. No invented whole bus/hostage CG from narration,no new light/clear reward;stop before#Z01 musical epilogue. New content/media and necessary previous live/Finished,old parenting/callee/reward/bad saves/history/navigation only,no historical sweep.')
-def build_chapter(compiler):return build_day(compiler,SPEC)

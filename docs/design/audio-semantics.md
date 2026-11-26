@@ -55,7 +55,7 @@ WAVEFORMATEX的官方定义确认字段布局，PCM的blockAlign等于channels×
 
 ## 51曲可机读元数据与核对
 
-工具：[analyze_audio_semantics.py](../../tools/analyze_audio_semantics.py)。完整输出：`reference/model/audio-semantics.json`。
+工具：`tools/analyze_audio_semantics.py`。完整输出：`reference/model/audio-semantics.json`。
 
 ```bash
 .build-deps/media-venv/bin/python tools/analyze_audio_semantics.py --self-test
@@ -121,7 +121,7 @@ BGM01前0.5秒已非静音；0–0.5、0.5–1、1–1.5、1.5–2秒的原WAV R
 
 ## A/B原引擎录音对照结果
 
-分析工具：[verify_audio_probe.py](../../tools/verify_audio_probe.py)，使用已有全局python3/numpy：
+分析工具：`tools/verify_audio_probe.py`，使用已有全局python3/numpy：
 
 ```bash
 python3 tools/verify_audio_probe.py --self-test

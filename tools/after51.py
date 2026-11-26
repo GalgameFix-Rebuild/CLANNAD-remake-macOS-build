@@ -1,8 +1,0 @@
-"""Original birth story opening: pregnancy news, family and Yoshino congratulations."""
-from export_timeline import BASE
-from after_followup import build_chapter as build_day
-CHAPTER_KEY='after-51';TITLE='After Story · 新生命的消息';REVIEW_GROUP=37
-RANGES={'seen6801':(1,548)};NEW_SCENES=[]
-PREVIOUS_FINGERPRINT='1c9f3f8114315ee7'
-SPEC=dict(epoch='after51',previous_epoch='after50',chapter_key=CHAPTER_KEY,title=TITLE,ranges=RANGES,previous_fingerprint=PREVIOUS_FINGERPRINT,previous_jump='seen6801',next_jump='seen6801:after-pregnancy-news',previous_boundary='after-story.19083870',first_message='after-story.19083900',last_message='after-story.19085610',calendar=None,order=86,message_count=171,profiles='assets/direction/after44-review-profiles.json',scope='Original complete birth-story opening: summer daily life, Akio photographs, Nagisa sickness and pregnancy discovery, hospital result, family response and promise, sunset return and source sepia family memory, Yoshino congratulations and full speech. Preserve source names, voices, poses and original character tone4 then0; SET_TITLE remains OS window-title metadata, with no invented fullscreen title. Continue the prior reachable original JUMP(seen6801), not its unreachable generic fallback. Stop before original early-August title at549, next message19085620. Reuse eleven genuine profiles and68 actual entry paths through both restaurant choices without synthetic flags or future progress. Four new raw PNGs,29 existing art resources reused directly. Incremental content/media and affected save/history/navigation only; historical media evidence reused.')
-def build_chapter(compiler):return build_day(compiler,SPEC)

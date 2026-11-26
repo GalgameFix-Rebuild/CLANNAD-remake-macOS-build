@@ -1,8 +1,0 @@
-"""Original Nagisa fever, urgent help and continued family care."""
-from export_timeline import BASE
-from after_followup import build_chapter as build_day
-CHAPTER_KEY='after-56';TITLE='After Story · 退不去的热';REVIEW_GROUP=37
-RANGES={'seen6801':(2029,2227)};NEW_SCENES=[]
-PREVIOUS_FINGERPRINT='06670ba09d2c1411'
-SPEC=dict(epoch='after56',previous_epoch='after55',chapter_key=CHAPTER_KEY,title=TITLE,ranges=RANGES,previous_fingerprint=PREVIOUS_FINGERPRINT,previous_jump='seen6801:after-ushio-name',next_jump='seen6801:after-nagisa-fever',previous_boundary='after-story.19090500',first_message='after-story.19090510',last_message='after-story.19091400',calendar=None,order=91,message_count=90,profiles='assets/direction/after44-review-profiles.json',scope='Original complete fever discovery and urgent call, Sanae/Yagi visit, Nagisa awakening, night goodbye and ongoing care through fever not subsiding. Preserve source#Z01, original KEIKA00 black-and-return transition, exterior night character tone and reset, no extra final black fade from BG180. Source has no collapsed-Nagisa CG, Yagi sprite, telephone effect or imagined medical visual. No invented concrete date/calendar. Stop before Akio telephone call at2228, next19091410. One raw new night apartment background and10 existing resources directly reused. Eleven real profiles,34 authored prefixes plus both restaurant choices give68 genuine paths without synthetic flags or future progress. Incremental23 original voices and affected prior naming saves/history/navigation only; prior media evidence reused.')
-def build_chapter(compiler):return build_day(compiler,SPEC)

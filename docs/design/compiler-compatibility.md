@@ -4,7 +4,7 @@
 
 结论：保留 SSU 的主 profile 0，仅为 `keylist` 增加 `clear`、`next` 两个同码名称，可让全部 228 个 SS 获得 typed AST。已安装的 native 编译后端实际重编译全部场景，与官方包的 228 个场景逐项规范化比较，全部为 `same`。原引擎 profile 和历史编译器 build 仍为 `unknown`；这里确定的是可复现的接口和编译数据对应关系。
 
-证据：[机器报告](../../reference/verification/compiler-compat/report.json)、[执行日志](../../reference/verification/compiler-compat/run.log)、[native 编译日志](../../reference/verification/compiler-compat/native-build.log)、[工具](../../tools/resolve_compiler_compat.py)。原始游戏、源码和存档均未修改。编译输入是 `reference/verification/compiler-compat/native-input/` 中的副本。
+证据：[机器报告](../../reference/verification/compiler-compat/report.json)、[执行日志](../../reference/verification/compiler-compat/run.log)、[native 编译日志](../../reference/verification/compiler-compat/native-build.log)、`tools/resolve_compiler_compat.py`。原始游戏、源码和存档均未修改。编译输入是 `reference/verification/compiler-compat/native-input/` 中的副本。
 
 ## 官方 DAT 的直接证据
 

@@ -12,6 +12,20 @@
 /upscale-review/
 /assets/art/style-trials/**/*.png
 
+# Local Python tools, with exceptions for build, CI and release workflows
+/tools/**/*.py
+!/tools/prepare_linux.py
+!/tools/import_tv_ending.py
+!/tools/export_timeline.py
+!/tools/chapter_dates.py
+!/tools/package.py
+!/tools/sign_windows_release.py
+!/tools/test_sign_windows_release.py
+!/tools/upscale_assets.py
+!/tools/upscale_common.py
+!/tools/upscale_animesharp_fullframe.py
+!/tools/prepare_upscale_review.py
+
 *.log
 *.tmp
 __pycache__/

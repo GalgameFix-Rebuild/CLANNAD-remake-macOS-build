@@ -1,6 +1,6 @@
 # 系统路由、配置顺序与未接入的模板
 
-日期：2026-11-14。覆盖 `VE-CFG-001/002/003`。依据原始源码、官方 DAT、同一 PE 的定点反汇编、完整调用图，以及原引擎配置路由 H 正对照。机器数据由 [analyze_system_routes.py](../../tools/analyze_system_routes.py) 生成，保存在 [system-routes.json](../../reference/model/system-routes.json)。没有修改原游戏、原配置或存档，也没有改动编译器双轨模型。
+日期：2026-11-14。覆盖 `VE-CFG-001/002/003`。依据原始源码、官方 DAT、同一 PE 的定点反汇编、完整调用图，以及原引擎配置路由 H 正对照。机器数据由 `tools/analyze_system_routes.py` 生成，保存在 [system-routes.json](../../reference/model/system-routes.json)。没有修改原游戏、原配置或存档，也没有改动编译器双轨模型。
 
 ## 保存入口：错名确实存在，但暂停菜单绕过它
 

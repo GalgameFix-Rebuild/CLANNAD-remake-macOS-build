@@ -73,13 +73,15 @@ Linux 的日常开发构建用 `bash tools/build.sh build --locked`。x86_64下�
 
 Windows 和 macOS 的手动 CI 使用 `cargo build --release --locked` 构建发行配置。Windows 移植需先验证包含完整标准资源的发行版可执行文件，再用便携 ZIP 在 Windows 10/11 上检查首次启动、音画和存读档。[平台计划](TODO.md)
 
-日常章节采用增量复查，复用旧章节的记录和编译缓存。4月30日用 `python3 -m unittest discover -s tools -p 'test_april30_chapters.py'` 检查续接和时间线，用 `bash tools/build.sh test --locked april30` 检查新增消息路径、演出及旧存档续接。`python3 tools/verify_chapters.py --groups 18 --skip-smoke` 通过 `./launch.sh` 启动开发版，在独立Xvfb窗口和临时存档中验证日期过场、检查入口、选择、回退和存读档。
+日常章节采用增量复查，复用旧章节的记录和编译缓存。装有本地复查工具时，可用 `python3 -m unittest discover -s tools -p 'test_april30_chapters.py'` 检查4月30日的续接和时间线，用 `python3 tools/verify_chapters.py --groups 18 --skip-smoke` 在独立Xvfb窗口和临时存档中检查游戏。Rust 定向测试可用 `bash tools/build.sh test --locked april30` 运行。
 
-需要准备发行包时，先运行 `bash tools/build.sh build --release --locked`，再运行 `python tools/package.py --profile release`。使用 `python3 tools/verify_chapters.py --release` 可指定发行版进行原生复查。
+需要准备发行包时，先运行 `bash tools/build.sh build --release --locked`，再运行 `python tools/package.py --profile release`。本地原生复查脚本 `tools/verify_chapters.py` 可通过 `--release` 指定发行版。
 
 推送和 PR 默认在 Linux 校验时间线导出、运行 `school_ending_completion` 定向测试并构建开发版。手动运行可用 `build_release` 构建并归档发行包，`enable_future_platforms` 可把 Windows、macOS 加入矩阵。Android 的编译和签名流程待接入。[构建工作流](.github/workflows/desktop.yml)
 
 ## 素材制作与来源
+
+剧情编译、素材提取和历史章节复查的 Python 脚本在本地维护。以下制作命令需要备好对应的本地工具。
 
 桌面 4× 高清包默认随安装启用。将 ZIP 顶层的 `art-upscaled/` 解压到可执行文件同级的 `assets/`，重启游戏后可在「Config → 显示与画面 → 高清素材」切换。缺失或过期的单张高清图会回退到标准图，存读档缩略图始终使用标准图。[美术素材目录](assets/art/README.md)
 

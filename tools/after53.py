@@ -1,8 +1,0 @@
-"""Original late-August nausea, nighttime rice balls and Yoshino's consideration."""
-from export_timeline import BASE
-from after_followup import build_chapter as build_day
-CHAPTER_KEY='after-53';TITLE='After Story · 八月下旬的照料';REVIEW_GROUP=37
-RANGES={'seen6801':(833,1052)};NEW_SCENES=[]
-PREVIOUS_FINGERPRINT='915a7301b2a5ea56'
-SPEC=dict(epoch='after53',previous_epoch='after52',chapter_key=CHAPTER_KEY,title=TITLE,ranges=RANGES,previous_fingerprint=PREVIOUS_FINGERPRINT,previous_jump='seen6801:after-august-early',next_jump='seen6801:after-august-care',previous_boundary='after-story.19086520',first_message='after-story.19086530',last_message='after-story.19087300',calendar=None,order=88,message_count=78,profiles='assets/direction/after44-review-profiles.json',scope='Original complete first late-August section: Nagisa nausea and inability to rise, sharing chores and evening concerns, original ice/sour-food dialogue, researching care, preparing small rice balls, full2am and4am care and meal, then Yoshino allowing a tired Tomoya to rest and humming. Preserve original sunset tone7 then0 and indoor lights-ON night, source references and text; do not add invented alarm effects, rice-ball CGs, concrete date or calendar. Stop before second late-August section at1053, next message19087310. Reuse eleven genuine profiles and68 actual entry paths through both restaurant choices without synthetic flags or future progress. Five new raw PNGs and9 existing art resources reused directly. Incremental23 original voices, new content/media and affected save/history/navigation only; prior media evidence reused.')
-def build_chapter(compiler):return build_day(compiler,SPEC)
