@@ -320,7 +320,9 @@ mod tests {
                 ui.menu_key(&Key::Named(NamedKey::ArrowUp));
                 ui.menu_key(&Key::Named(NamedKey::Enter));
                 assert_eq!(ui.view, View::Credits);
-                assert!(ui.frame().text.iter().any(|t| t.value == "MuRongxin"));
+                let credits = ui.frame();
+                let credit = |name: &str| credits.text.iter().find(|t| t.value == name).unwrap();
+                assert!(credit("murongxin").size > credit("sanpaji").size);
                 ui.escape();
                 assert_eq!(ui.view, View::Extras);
                 ui.menu_key(&Key::Named(NamedKey::ArrowDown));

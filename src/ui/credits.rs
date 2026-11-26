@@ -259,12 +259,18 @@ impl Ui {
         label(f, "重制制作", 628., 390., 16.3, SERIF, GOLD)
             .style
             .tracking = 0.12;
-        let name = label(f, "MuRongxin", 718., 390., STAFF_NAME_SIZE, GARAMOND, INK);
+        // Garamond's lowercase letters need a larger size to match the other staff names.
+        let name = label(f, "murongxin", 718., 390., 26., GARAMOND, INK);
         name.style.italic = true;
         name.style.tracking = -0.025;
         let reveal = entrance(ms, 260, 610.);
         if reveal < 1. {
-            name.clip = Some([716., 368., 5. * STAFF_NAME_SIZE * reveal, 44.]);
+            name.clip = Some([
+                name.rect[0] - 2.,
+                name.rect[1],
+                5. * name.size * reveal,
+                name.rect[3],
+            ]);
         }
         for (work, x) in [
             ("程序与界面设计", 628.),
