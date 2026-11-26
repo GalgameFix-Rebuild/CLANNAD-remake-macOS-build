@@ -1,0 +1,3 @@
+# Exclude JavaScript build helpers from GitHub's language statistics.
+*.js -linguist-detectable
+*.mjs -linguist-detectable
