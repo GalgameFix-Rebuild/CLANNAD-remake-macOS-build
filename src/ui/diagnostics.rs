@@ -174,8 +174,13 @@ impl Ui {
         let slider_target = self.panel.dragging.map(|slider| slider.target);
         let slider_released = button == MouseButton::Left && self.finish_slider();
         self.release_input(super::HeldInput::Mouse(button));
+        let open_review = self.view == View::Timeline
+            && self.timeline.double_clicked_node_word(button == MouseButton::Left && !skip_click, self.cursor);
         let hit = (button == MouseButton::Left && self.menu.pointer_ready())
             .then(|| {
+                if open_review {
+                    return Some(Action::Open(View::Continue));
+                }
                 if self.view == View::Timeline
                     && let Some(control) = self.timeline.pending_double_click(self.cursor)
                 {

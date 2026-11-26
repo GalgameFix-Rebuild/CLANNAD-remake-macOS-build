@@ -293,7 +293,7 @@ mod tests {
     #[test]
     fn keyboard_routes_initial_menu_and_return_preserves_story_clock() {
         for (index, view) in [
-            (1, View::Continue),
+            (1, View::Load),
             (3, View::Settings),
             (4, View::Extras),
             (5, View::QuitConfirm),
@@ -379,9 +379,11 @@ mod tests {
         assert!(
             ui.buttons
                 .iter()
-                .any(|button| matches!(button.action, Action::Continue))
+                .any(|button| matches!(button.action, Action::PickArchive(0)))
         );
-        ui.perform(Action::Continue);
+        ui.perform(Action::PickArchive(0));
+        assert_eq!(ui.view, View::Load);
+        ui.perform(Action::PickArchive(0));
         assert_eq!(ui.view, View::Play);
         assert_eq!(ui.engine.node().id, "hill.question");
         assert_eq!(ui.director.snapshot(), before);
@@ -411,7 +413,7 @@ impl TitleState {
 
 const MENU_ITEMS: [(Word, Action); 6] = [
     (Word::NewGame, Action::Start(false)),
-    (Word::Load, Action::Open(View::Continue)),
+    (Word::Load, Action::Open(View::Load)),
     (Word::AfterStory, Action::StartAfterStory),
     (Word::Config, Action::Open(View::Settings)),
     (Word::Extras, Action::Open(View::Extras)),
@@ -738,7 +740,7 @@ impl Ui {
             * if self.title.pending.is_some_and(|(index, _)| {
                 MENU_ITEMS
                     .get(index)
-                    .is_some_and(|(_, action)| matches!(action, Action::Open(View::Continue)))
+                    .is_some_and(|(_, action)| matches!(action, Action::Open(View::Load)))
             }) {
                 1. - leaving
             } else {

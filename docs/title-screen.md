@@ -1,6 +1,6 @@
 # 标题首页
 
-从标题的「Load」可以继续上次进度、读取手动存档或进入章节检查。「After Story」常驻在「Load」下方，剧情时间线位于「Extras」。[章节检查目录](../assets/story/checkpoints.json)
+标题的「Load」直接打开存档列表，可以读取手动存档和快速存档。「After Story」常驻在「Load」下方，剧情时间线位于「Extras」。在时间线左下角的节点总数中双击「节点」两字，可打开原来的「继续游戏」与章节检查界面。[章节检查目录](../assets/story/checkpoints.json)
 
 首页使用 Rust、winit 和 wgpu。普通标题树林参考原版 `STT_BG00` 重绘，通关后可切换到 `STT_BG10` 对应的汐在树下画面。CLANNAD 字标、片假名和版权标识使用独立透明贴图。
 
@@ -17,7 +17,7 @@
 | 菜单 | 当前行为 | 原版依据 |
 | --- | --- | --- |
 | New Game | 从雪原序章开始学园篇 | `_system_title.ss:539` |
-| Load | 继续上次、读取手动存档（10 页，每页 8 槽），或进入章节检查 | `_system_title.ss:592` |
+| Load | 打开读档界面（10 页，每页 8 槽），也可读取快速存档 | `_system_title.ss:592` |
 | After Story | 进入 After Story | 重制版常驻入口 |
 | Config | 打开显示、字体、阅读、声音等六页设置 | [设置说明](settings.md) |
 | Extras | 音乐鉴赏、CG 鉴赏、剧情时间线、制作人员、本地成就 | [特别收录菜单](../src/ui/extras.rs) |

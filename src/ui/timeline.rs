@@ -68,6 +68,8 @@ pub(super) struct Timeline {
     drag: Option<((f32, f32), (f32, f32))>,
     dragged: bool,
     last_click: Option<(usize, Instant, (f32, f32))>,
+    node_word_pressed: bool,
+    last_node_word_click: Option<Instant>,
 }
 impl Timeline {
     pub fn new(dir: &Path) -> Self {
@@ -104,6 +106,8 @@ impl Timeline {
             drag: None,
             dragged: false,
             last_click: None,
+            node_word_pressed: false,
+            last_node_word_click: None,
         }
     }
     pub(super) fn dismiss_details(&mut self) -> bool {
@@ -400,6 +404,10 @@ impl Timeline {
         }
     }
     pub(super) fn press(&mut self, p: (f32, f32)) {
+        self.node_word_pressed = contains(canvas::node_word_rect(), p);
+        if !self.node_word_pressed {
+            self.last_node_word_click = None;
+        }
         self.anchor = None;
         self.dragged = false;
         self.drag = None;
@@ -417,6 +425,10 @@ impl Timeline {
             (p.0 >= self.left() && p.1 > 104. && p.1 < self.bottom()).then_some((p, (self.x, top)));
     }
     pub(super) fn pointer_moved(&mut self, p: (f32, f32)) {
+        if self.node_word_pressed && !contains(canvas::node_word_rect(), p) {
+            self.node_word_pressed = false;
+            self.last_node_word_click = None;
+        }
         if p == (-1., -1.) {
             self.mini_drag = None;
             self.drag = None;
@@ -458,6 +470,18 @@ impl Timeline {
         (last.elapsed() <= Duration::from_millis(500)
             && (point.0 - origin.0).hypot(point.1 - origin.1) <= 5.)
             .then_some(Control::Pick(i))
+    }
+    pub(super) fn double_clicked_node_word(&mut self, left: bool, point: (f32, f32)) -> bool {
+        let previous = self.last_node_word_click.take();
+        if !std::mem::take(&mut self.node_word_pressed) || !left || !contains(canvas::node_word_rect(), point) {
+            return false;
+        }
+        let now = Instant::now();
+        if previous.is_some_and(|time| now.duration_since(time) <= Duration::from_millis(500)) {
+            return true;
+        }
+        self.last_node_word_click = Some(now);
+        false
     }
     pub(super) fn release(&mut self) -> bool {
         self.mini_drag = None;
@@ -553,6 +577,8 @@ impl Ui {
         s.anchor = None;
         s.cards.clear();
         s.opened = Instant::now();
+        s.node_word_pressed = false;
+        s.last_node_word_click = None;
         s.mini_focus = false;
         s.mini_drag = None;
         s.details = false;
@@ -854,6 +880,37 @@ mod tests {
             ui.apply_cues(cues);
         }
         panic!("timeline anchor was not reached");
+    }
+
+    #[test]
+    fn only_double_clicking_the_node_word_opens_the_old_load_screen() {
+        use winit::event::MouseButton;
+        let (mut ui, _dir) = super::super::tests::temporary_ui("timeline-node-word");
+        ui.settings.no_window_animation = true;
+        ui.perform(Action::Open(View::Timeline));
+        let frame = ui.frame();
+        let word = frame.text.iter().find(|t| t.value == "节点" && t.id == "tl-node-word").unwrap().rect;
+        let inside = (word[0] + 7., word[1] + 12.);
+        let number = (word[0] - 18., inside.1);
+        let suffix = (word[0] + word[2] + 7., inside.1);
+        let click = |ui: &mut Ui, point| {
+            ui.pointer_moved(point);
+            ui.mouse_pressed(MouseButton::Left);
+            ui.mouse_released(MouseButton::Left, &[]);
+        };
+        for point in [number, number, inside, suffix, inside] {
+            click(&mut ui, point);
+            assert_eq!(ui.view, View::Timeline);
+        }
+        ui.timeline.last_node_word_click = Some(Instant::now() - Duration::from_secs(2));
+        click(&mut ui, inside);
+        assert_eq!(ui.view, View::Timeline);
+        click(&mut ui, inside);
+        assert_eq!(ui.view, View::Continue);
+        ui.escape();
+        assert_eq!(ui.view, View::Timeline);
+        click(&mut ui, inside);
+        assert_eq!(ui.view, View::Timeline);
     }
 
     #[test]

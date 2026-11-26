@@ -16,6 +16,13 @@ const SAKURA: [u8; 3] = [242, 168, 194];
 const CARD: f32 = 222.;
 const HEADER: f32 = 68.;
 const ROW: f32 = 42.;
+
+// The footer uses 14 px Noto Serif. Reserve space for three fullwidth characters,
+// two spaces and the digits in the count. Painting and hit-testing share this rect.
+pub(super) fn node_word_rect() -> Rect {
+    let digits = MAP.nodes.len().max(1).ilog10() + 1;
+    [16. + 50. + 8. * digits as f32, 687., 28., 25.]
+}
 fn ink(c: [u8; 3]) -> [u8; 4] {
     [c[0], c[1], c[2], 255]
 }
@@ -548,18 +555,12 @@ impl Ui {
         }
         f.rect([0., 680., 1280., 40.], color(PANEL, 1.));
         f.rect([0., 680., 1280., 1.], color(RULE, 1.));
-        label(
-            f,
-            "tl-count",
-            &format!(
-                "全部 {} 个节点　·　已走过 {}",
-                MAP.nodes.len(),
-                s.bookmarks.len()
-            ),
-            [16., 687., 410., 25.],
-            14.,
-            ink(QUIET),
-        );
+        let word = node_word_rect();
+        label(f, "tl-count", &format!("全部 {} 个", MAP.nodes.len()),
+              [16., word[1], word[0] - 16., word[3]], 14., ink(QUIET));
+        label(f, "tl-node-word", "节点", word, 14., ink(QUIET));
+        label(f, "tl-visited", &format!("　·　已走过 {}", s.bookmarks.len()),
+              [word[0] + word[2], word[1], 240., word[3]], 14., ink(QUIET));
         let hovering = if s.dragged || s.library || z < 0.085 {
             None
         } else {
