@@ -1433,7 +1433,7 @@ impl Ui {
                     let heading = resource.starts_with("SPSCJOB");
                     let text = match (heading, credit.heading.as_str()) {
                         (true, heading) => heading,
-                        (false, "program") => "murongxin",
+                        (false, "program") => "Murongxin",
                         (false, _) => credit.names.as_str(),
                     };
                     if !light_background {

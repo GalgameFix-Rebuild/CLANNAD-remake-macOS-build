@@ -322,7 +322,7 @@ mod tests {
                 assert_eq!(ui.view, View::Credits);
                 let credits = ui.frame();
                 let credit = |name: &str| credits.text.iter().find(|t| t.value == name).unwrap();
-                assert!(credit("murongxin").size > credit("sanpaji").size);
+                assert!(credit("Murongxin").size > credit("sanpaji").size);
                 ui.escape();
                 assert_eq!(ui.view, View::Extras);
                 ui.menu_key(&Key::Named(NamedKey::ArrowDown));
