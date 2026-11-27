@@ -52,7 +52,7 @@
 
 琴美、春原、风子的绘制要求按[角色绘制指导](character-sprite-guide.md)执行，适用范围由实际出场人物决定。`CGKT/CGSH/CGFU` 可筛选独立立绘，`FGKT/FGFU` 可筛选相应事件CG候选；当前提取目录未见 `FGSH` 系列，春原出现在其他资源时同样受约束。原脚本的“イベントＣＧ”注释及 `config/support/mode.cgm` 鉴赏表可辅助判断用途，但它们不提供严格的“含人物”保证，`BG` 中也可能已有画入的人物。含其中任一角色的完整CG须把人物与背景要求分别写入提示词，人物画法单独验收，不能仅按背景重绘处理。
 
-此前 `assets/art/hill.png` 和 `nagisa.png` 已按原图参考重新生成，记录另存 `assets/art/archive/reference-v2/`。当前八个开场镜头进一步重制为 `assets/art/opening-v3/` 中的完整背景与事件 CG；根目录 `art-prompts.json` 记录当前提示词、参考与哈希。85 句原中文已迁移为可执行片段，其余完整剧本仍留在参考库。具体范围见 [八个开场场景](opening-eight-scenes.md)。旧的纯文字草稿及原始提示词另存 `assets/art/archive/text-only-v1/`。
+此前 `assets/art/hill.png` 和 `nagisa.png` 已按原图参考重新生成，记录另存 `assets/art/archive/reference-v2/`。前八个开场镜头进一步重制为 `assets/art/opening-v3/` 中的完整背景与事件 CG，对应的提示词、参考与哈希见 `assets/art/opening-v3/provenance.json`。85 句原中文已迁移为可执行片段，其余完整剧本仍留在参考库。具体范围见 [开场十个场景](opening-eight-scenes.md)。旧的纯文字草稿及原始提示词另存 `assets/art/archive/text-only-v1/`。
 
 ## 对照表的边界
 

@@ -24,7 +24,7 @@
 首版面向 Windows 10/11 x64。玩家解压便携 ZIP 后，双击 `clannad-remake.exe` 即可离线游玩学园篇和 After Story。标准剧情、美术、字体、语音、配乐和影片全部内置于可执行文件。玩家选装的 4× 高清包使用 `assets/art-upscaled/4x/`。[现有构建](build.rs) · [高清包加载](src/render/hd_art.rs)
 
 1. [ ] **验证完整标准资源内嵌。** 用全量素材生成 Windows x64 发行版，将 `clannad-remake.exe` 单独复制到空目录。断网后启动，抽查标准立绘、配音、配乐及真结局动画。[当前资源嵌入](build.rs)
-2. [ ] **跑通 Windows x64 原生构建。** 在 Windows 上编译并启动，确认 DirectX 12 渲染、WASAPI 播放和本地存档可用。将验证通过的构建步骤接入现有 Windows CI 入口。[平台配置](platforms.json) · [构建工作流](.github/workflows/desktop.yml)
+2. [ ] **跑通 Windows x64 原生构建。** 在 Windows 上编译并启动，确认 DirectX 12 渲染、WASAPI 播放和本地存档可用。将验证通过的构建步骤接入现有 Windows CI 入口。[构建工作流](.github/workflows/desktop.yml)
 3. [ ] **生成便携 ZIP。** 归档内置完整标准资源的 `clannad-remake.exe`，随附说明与许可。4× 高清包独立分发，选装后默认启用，单图缺失时回退到标准图，存读档缩略图使用标准图。[现有打包脚本](tools/package.py)
 4. [ ] **用发行包在 Windows 10 和 11 实机验收。** 在未安装开发工具的干净系统中，将发行 ZIP 解压到中文路径，断网双击启动，检查窗口缩放、全屏和键鼠操作。抽查序章和 After Story 的剧情推进、分支、转场、音画同步及跨重启存读档，并验证标准版与高清包两种配置。
 

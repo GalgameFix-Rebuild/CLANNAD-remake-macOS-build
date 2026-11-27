@@ -24,7 +24,7 @@ shutil.copy2(source,binary)
 if system!='windows':binary.chmod(0o755)
 if args.profile=='debug' and system=='linux' and shutil.which('strip'):
     subprocess.run(['strip',str(binary)],check=True)
-for file,name_ in [(base/'README.md','README.md'),(base/'assets/fonts/OFL.txt','FONT-LICENSE.txt'),(base/'assets/audio/provenance.json','AUDIO-PROVENANCE.json'),(base/'art-prompts.json','ART-PROVENANCE.json'),(base/'assets/branding/provenance.json','BRAND-PROVENANCE.json'),(base/'assets/art/title-v1/provenance.json','TITLE-ART-PROVENANCE.json')]:
+for file,name_ in [(base/'README.md','README.md'),(base/'assets/fonts/OFL.txt','FONT-LICENSE.txt'),(base/'assets/audio/provenance.json','AUDIO-PROVENANCE.json'),(base/'assets/branding/provenance.json','BRAND-PROVENANCE.json'),(base/'assets/art/title-v1/provenance.json','TITLE-ART-PROVENANCE.json')]:
     if file.exists():shutil.copy2(file,output/name_)
 chapter_art=base/'assets/art/chapter-provenance.json'
 sans_provenance=base/'assets/fonts/sans-provenance.json'
@@ -48,6 +48,7 @@ music_loops=base/'assets/audio/music-loops.json'
 if music_loops.exists():shutil.copy2(music_loops,output/'MUSIC-LOOPS.json')
 legacy_guide=output/'docs/fuko-sprite-guide.md'
 if legacy_guide.exists():legacy_guide.unlink()
+(output/'ART-PROVENANCE.json').unlink(missing_ok=True)
 for name_ in ['settings.md','original-reference.md','opening-eight-scenes.md','title-screen.md','chapters-v5.md','date-calendar.md',
               'music-playback.md','timeline.md','chapter-one-audit.md','chapter-one-observations.md','character-sprite-guide.md']:
     guide=base/'docs'/name_
